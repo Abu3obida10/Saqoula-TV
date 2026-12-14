@@ -34,6 +34,10 @@ jobs:
         continue-on-error: true
         run: python scripts/collect_matches.py --only scorers
 
+      - name: Enrich arabic names and logos
+        continue-on-error: true
+        run: python scripts/enrich_arabic.py
+
       - name: Commit data
         run: |
           git config user.name "saqoula-data"
