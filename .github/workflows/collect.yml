@@ -22,8 +22,9 @@ jobs:
       - name: Collect
         run: python scripts/collect.py
 
-      - name: Collect news
-        run: python scripts/collect_news.py
+      - name: Collect matches
+        continue-on-error: true
+        run: python scripts/collect_matches.py
 
       - name: Commit data
         run: |
