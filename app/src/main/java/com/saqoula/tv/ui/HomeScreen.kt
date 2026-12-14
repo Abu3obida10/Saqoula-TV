@@ -3,18 +3,27 @@ package com.saqoula.tv.ui
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,12 +39,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.MaterialTheme
@@ -57,19 +71,32 @@ import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.OffsetDateTime
 import java.time.chrono.HijrahDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
+import kotlin.math.roundToInt
 
 private val arabicLocale = Locale("ar", "EG")
 private const val REFRESH_INTERVAL_MS = 5 * 60 * 1000L
+
+private data class MenuItem(val title: String, val ready: Boolean)
+
+private val menuItems = listOf(
+    MenuItem("كل التطبيقات", ready = true),
+    MenuItem("المفضلة", ready = false),
+    MenuItem("كل المباريات", ready = false),
+    MenuItem("IPTV", ready = false),
+    MenuItem("القرآن والإذاعات", ready = false),
+    MenuItem("الأذكار", ready = false),
+    MenuItem("الإعدادات", ready = false),
+)
 
 @Composable
 fun HomeScreen() {
     val context = LocalContext.current
 
-    // بيانات نقطة البداية من الملفات المحلية، وبعدها بنحدثها من طبقة البيانات المنشورة
     var matches by remember { mutableStateOf(SeedRepository.matches(context)) }
     var prayer by remember { mutableStateOf(SeedRepository.prayerTimes(context)) }
     var news by remember { mutableStateOf(SeedRepository.news(context)) }
@@ -78,6 +105,7 @@ fun HomeScreen() {
 
     var online by remember { mutableStateOf(isOnline(context)) }
     var lastUpdated by remember { mutableStateOf(LocalTime.now()) }
+    var menuOpen by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         while (true) {
@@ -91,7 +119,7 @@ fun HomeScreen() {
             if (freshWeather != null) weather = freshWeather
             if (freshNews != null && freshNews.isNotEmpty()) news = freshNews
 
-            val anyFresh = freshMatches != null ||freshPrayer != null || freshWeather != null || freshNews != null
+            val anyFresh = freshMatches != null || freshPrayer != null || freshWeather != null || freshNews != null
             online = isOnline(context) && anyFresh
             if (anyFresh) lastUpdated = LocalTime.now()
             delay(REFRESH_INTERVAL_MS)
@@ -101,55 +129,60 @@ fun HomeScreen() {
     val now = LocalDateTime.now()
     val next = nextPrayer(prayer.times, now.toLocalTime())
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 32.dp, vertical = 20.dp),
-    ) {
-        HeaderBar(nextPrayerName = next?.first, minutesLeft = next?.second)
-
-        Spacer(Modifier.height(14.dp))
-
-        Row(
+    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                .fillMaxSize()
+                .padding(horizontal = 32.dp, vertical = 20.dp),
         ) {
-            matches.forEach { match ->
-                MatchCard(match = match, modifier = Modifier.weight(1f))
+            HeaderBar(
+                nextPrayerName = next?.first,
+                minutesLeft = next?.second,
+                onMenu = { menuOpen = true },
+            )
+
+            Spacer(Modifier.height(14.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                matches.forEach { match ->
+                    MatchCard(match = match, modifier = Modifier.weight(1f))
+                }
+            }
+
+            Spacer(Modifier.height(14.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth().height(132.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                PrayerCard(prayer = prayer, nextName = next?.first, modifier = Modifier.weight(1.4f))
+                WeatherCard(weather = weather, modifier = Modifier.weight(1f))
+            }
+
+            Spacer(Modifier.height(14.dp))
+
+            AppsRow(apps = apps, context = context)
+
+            Spacer(Modifier.height(12.dp))
+
+            NewsTicker(news)
+
+            if (!online) {
+                OfflineBar(lastUpdated)
             }
         }
 
-        Spacer(Modifier.height(14.dp))
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(132.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            PrayerCard(prayer = prayer, nextName = next?.first, modifier = Modifier.weight(1.4f))
-            WeatherCard(weather = weather, modifier = Modifier.weight(1f))
-        }
-
-        Spacer(Modifier.height(14.dp))
-
-        AppsRow(apps = apps, context = context)
-
-        Spacer(Modifier.height(12.dp))
-
-        NewsTicker(news)
-
-        if (!online) {
-            OfflineBar(lastUpdated)
+        if (menuOpen) {
+            SideMenu(onClose = { menuOpen = false })
         }
     }
 }
 
 @Composable
-private fun HeaderBar(nextPrayerName: String?, minutesLeft: Long?) {
+private fun HeaderBar(nextPrayerName: String?, minutesLeft: Long?, onMenu: () -> Unit) {
     val today = LocalDate.now()
     val hijri = HijrahDate.from(today)
     val hijriText = DateTimeFormatter.ofPattern("d MMMM yyyy", arabicLocale).format(hijri)
@@ -160,14 +193,13 @@ private fun HeaderBar(nextPrayerName: String?, minutesLeft: Long?) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Column {
-            Text(
-                text = "Madrid",
-                color = Gold,
-                fontSize = 34.sp,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(text = "$gregorian  •  $hijriText هـ", color = Muted, fontSize = 16.sp)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            MenuButton(onMenu)
+            Spacer(Modifier.width(12.dp))
+            Column {
+                Text(text = "Madrid", color = Gold, fontSize = 34.sp, fontWeight = FontWeight.Bold)
+                Text(text = "$gregorian  •  $hijriText هـ", color = Muted, fontSize = 16.sp)
+            }
         }
 
         Column(horizontalAlignment = Alignment.End) {
@@ -177,6 +209,87 @@ private fun HeaderBar(nextPrayerName: String?, minutesLeft: Long?) {
             } else {
                 Text(text = "الصلاة القادمة: —", color = Muted, fontSize = 20.sp)
             }
+        }
+    }
+}
+
+@Composable
+private fun MenuButton(onMenu: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, RoundedCornerShape(10.dp))
+            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Color(0x33FFFFFF), RoundedCornerShape(10.dp))
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onMenu() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text = "≡", color = SoftWhite, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+private fun SideMenu(onClose: () -> Unit) {
+    val focusRequester = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+
+    Row(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .background(Color(0xB3000000))
+                .clickable { onClose() },
+        )
+        Column(
+            modifier = Modifier
+                .width(360.dp)
+                .fillMaxHeight()
+                .background(CardNavy)
+                .padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(text = "الأقسام", color = Gold, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(6.dp))
+            menuItems.forEachIndexed { index, item ->
+                MenuRow(
+                    item = item,
+                    onClose = onClose,
+                    modifier = if (index == 0) Modifier.focusRequester(focusRequester) else Modifier,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MenuRow(item: MenuItem, onClose: () -> Unit, modifier: Modifier = Modifier) {
+    var focused by remember { mutableStateOf(false) }
+    val base = modifier
+        .fillMaxWidth()
+        .background(if (focused) Gold.copy(alpha = 0.18f) else Color.Transparent, RoundedCornerShape(10.dp))
+        .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Color(0x22FFFFFF), RoundedCornerShape(10.dp))
+        .padding(horizontal = 16.dp, vertical = 12.dp)
+
+    val interactive = if (item.ready) {
+        base.onFocusChanged { focused = it.isFocused }.clickable { onClose() }
+    } else {
+        base
+    }
+
+    Row(
+        modifier = interactive,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = item.title,
+            color = if (item.ready) SoftWhite else Muted.copy(alpha = 0.6f),
+            fontSize = 20.sp,
+        )
+        if (!item.ready) {
+            Text(text = "قريبًا", color = Muted.copy(alpha = 0.6f), fontSize = 14.sp)
         }
     }
 }
@@ -206,12 +319,7 @@ private fun MatchCard(match: ClubMatch, modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TeamBlock(name = match.home, scorers = match.scorersHome, modifier = Modifier.weight(1f))
-            Text(
-                text = scoreText(match),
-                color = Gold,
-                fontSize = 30.sp,
-                fontWeight = FontWeight.Bold,
-            )
+            Text(text = scoreText(match), color = Gold, fontSize = 30.sp, fontWeight = FontWeight.Bold)
             TeamBlock(name = match.away, scorers = match.scorersAway, modifier = Modifier.weight(1f))
         }
 
@@ -255,17 +363,10 @@ private fun TeamBlock(name: String, scorers: List<String>, modifier: Modifier = 
                     row.forEach { scorer ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(
-                                modifier = Modifier
-                                    .size(20.dp)
-                                    .background(Gold.copy(alpha = 0.25f), CircleShape),
+                                modifier = Modifier.size(20.dp).background(Gold.copy(alpha = 0.25f), CircleShape),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text(
-                                    text = scorer.take(1),
-                                    color = Gold,
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                )
+                                Text(text = scorer.take(1), color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                             }
                             Spacer(Modifier.width(4.dp))
                             Text(text = scorer, color = SoftWhite, fontSize = 13.sp, maxLines = 1)
@@ -290,10 +391,7 @@ private fun PrayerCard(prayer: PrayerTimes, nextName: String?, modifier: Modifie
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(text = "مواقيت الصلاة • ${prayer.city}", color = Gold, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             prayer.times.forEach { (name, time) ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
@@ -334,10 +432,7 @@ private fun WeatherCard(weather: Weather, modifier: Modifier = Modifier) {
                 Text(text = weather.city, color = Muted, fontSize = 14.sp, maxLines = 1)
             }
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             weather.forecast.take(5).forEach { day ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(text = day.day, color = Muted, fontSize = 12.sp, maxLines = 1)
@@ -387,18 +482,43 @@ private fun AppsRow(apps: List<DeviceApp>, context: Context) {
 
 @Composable
 private fun NewsTicker(news: List<String>) {
-    Row(
+    if (news.isEmpty()) return
+    val line = news.joinToString("     •     ")
+
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
             .background(CardNavy, RoundedCornerShape(10.dp))
             .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = "عاجل", color = AlertRed, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.width(14.dp))
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
-            items(news) { item ->
-                Text(text = item, color = SoftWhite, fontSize = 16.sp, maxLines = 1)
+        val density = LocalDensity.current
+        val containerWidth = constraints.maxWidth.toFloat()
+        val textWidth = with(density) { (line.length * 9).dp.toPx() }
+        val duration = (((textWidth + containerWidth) / 55f).toInt()).coerceIn(12000, 60000)
+
+        val transition = rememberInfiniteTransition(label = "news")
+        val shift by transition.animateFloat(
+            initialValue = containerWidth,
+            targetValue = -textWidth,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = duration, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "newsShift",
+        )
+
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(text = "عاجل", color = AlertRed, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.width(14.dp))
+            Box(modifier = Modifier.weight(1f).clipToBounds()) {
+                Text(
+                    text = line,
+                    color = SoftWhite,
+                    fontSize = 16.sp,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.offset { IntOffset(shift.roundToInt(), 0) },
+                )
             }
         }
     }
@@ -431,15 +551,31 @@ private fun statusLine(match: ClubMatch): String = when (match.status) {
     "finished" -> "انتهت المباراة"
     "delayed" -> "متأجل"
     "unknown" -> "لسه"
-    else -> match.kickoff?.let { kickoffText(it) } ?: "لسه"
+    else -> countdownText(match) ?: kickoffText(match)
 }
 
-private fun kickoffText(kickoff: String): String = try {
-    val time = LocalDateTime.parse(kickoff.substringBeforeLast('+')).toLocalTime()
-    val formatter = DateTimeFormatter.ofPattern("h:mm a", arabicLocale)
-    "البداية ${formatter.format(time)}"
-} catch (error: Exception) {
-    "لسه"
+private fun countdownText(match: ClubMatch): String? {
+    val kickoff = match.kickoff ?: return null
+    return try {
+        val minutes = ChronoUnit.MINUTES.between(OffsetDateTime.now(), OffsetDateTime.parse(kickoff))
+        when {
+            minutes <= 0 -> null
+            minutes < 60 -> "بعد $minutes دقيقة"
+            else -> "بعد ${minutes / 60} ساعة و${minutes % 60} دقيقة"
+        }
+    } catch (error: Exception) {
+        null
+    }
+}
+
+private fun kickoffText(match: ClubMatch): String {
+    val kickoff = match.kickoff ?: return "لسه"
+    return try {
+        val time = OffsetDateTime.parse(kickoff).toLocalTime()
+        "البداية ${DateTimeFormatter.ofPattern("h:mm a", arabicLocale).format(time)}"
+    } catch (error: Exception) {
+        "لسه"
+    }
 }
 
 private fun nextPrayer(times: Map<String, LocalTime>, now: LocalTime): Pair<String, Long>? {
