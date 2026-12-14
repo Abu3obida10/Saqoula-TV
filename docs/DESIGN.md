@@ -1,6 +1,6 @@
 # نظام التصميم (Design System) - سقولة TV
 
-نخة 1.1 · 14 ديسمبر 2026 — تحديث: الحركة والمسافات اتنفّذت في الكود (Theme.kt + Motion.kt)
+نسخة 1.1 · 14 ديسمبر 2026 — تحديث: الحركة والمسافات اتنفّذت في الكود (Theme.kt + Motion.kt)
 مرجع قبل التنفيذ: القيم هنا هي المصدر الوحيد، والكود يتحوّل لها في مرحلة لاحقة.
 
 الملف ده مش وثيقة ذوق. كل رقم فيه قابل للقياس على الشاشة، وكل قاعدة ليها سبب واحد: الجهاز (JVC Android TV 11، معالج MT5862، Mali-G31، 1 جيجا رام، 1920×1080@60)، والريموت، والعربي. أي بند هنا لو اتكسر، الشاشة تبقى غلط حتى لو شكلها حلو.
@@ -347,7 +347,7 @@
 
 | الاسم في الكود | بيعمل إيه | الأرقام |
 |---|---|---|
-| `Modifier.focusLift(focused, shape, durationMillis)` | تكبير العنصر المفوكس + إطار ذهبي 4dp على بعد 2dp + 3 حلقات هالة خارجة (بدون Blur) | scale 1.00 ← 1.04، 180ms، `SaqoulaEase.standard` |
+| `Modifier.focusLift(focused, cornerRadius, durationMillis)` | تكبير العنصر المفوكس + إطار ذهبي 4dp على بعد 2dp + 3 حلقات هالة خارجة (بدون Blur) | scale 1.00 ← 1.04، 180ms، `SaqoulaEase.standard` |
 | `Modifier.pressBounce(interactionSource, pressScale, durationMillis)` | انكماش عند ضغط الريموت (OK/Enter) أو اللمس | 1.00 ← 0.97، 90ms |
 | `Modifier.entranceStagger(index, riseFrom, durationMillis, staggerMillis, enabled)` | دخول العناصر من تحت 16dp + شفافية، مرة واحدة عند فتح الشاشة | 260ms للعنصر، فاصل 60ms × الترتيب |
 | `ShimmerEffect(modifier, shape, baseColor, highlightColor, durationMillis)` | بلوك تحميل بلمعة بتعدي | دورة 1100ms، `linear` |
@@ -369,7 +369,7 @@ Box(
 قواعد مطبقة جوه التنفيذ:
 
 - الحركة كلها على `graphicsLayer` (scale / alpha / translationY) و`drawBehind`، مفيش أي تعديل Layout جوه أنيميشن.
-- مفيش Blur ولا `Modifier.shadow`: الهالة حلقات مرسومة بـ `drawOutline` وبس.
+- مفيش Blur ولا `Modifier.shadow`: الهالة حلقات مرسومة بـ `drawRoundRect` وبس.
 - الشيمر على مقاس العنصر اللي بيتحمّل بس (كارت أو صف)، مش على الشاشة كلها.
 - قراءة الحالة (progress / alpha) بتحصل جوه `graphicsLayer` و`drawBehind`، فمفيش Recomposition كل إطار.
 - كل الأرقام من `SaqoulaMotion` في `Theme.kt`، مفيش رقم حركة مكتوب في الشاشة.
