@@ -59,6 +59,7 @@ import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.DeviceApp
 import com.saqoula.tv.data.PrayerTimes
 import com.saqoula.tv.data.SeedRepository
+import com.saqoula.tv.data.TeamForm
 import com.saqoula.tv.data.Weather
 import com.saqoula.tv.data.WeatherRepository
 import com.saqoula.tv.net.RemoteData
@@ -101,6 +102,7 @@ fun HomeScreen() {
     var prayer by remember { mutableStateOf(SeedRepository.prayerTimes(context)) }
     var news by remember { mutableStateOf(SeedRepository.news(context)) }
     var weather by remember { mutableStateOf(WeatherRepository.load(context)) }
+    var forms by remember { mutableStateOf<Map<String, TeamForm>>(emptyMap()) }
     val apps = remember { AppsRepository.launchableApps(context) }
 
     var online by remember { mutableStateOf(isOnline(context)) }
@@ -118,6 +120,14 @@ fun HomeScreen() {
             if (freshPrayer != null) prayer = freshPrayer
             if (freshWeather != null) weather = freshWeather
             if (freshNews != null && freshNews.isNotEmpty()) news = freshNews
+
+            val loadedForms = mutableMapOf<String, TeamForm>()
+            val clubIds = (freshMatches ?: matches).map { it.clubId }.filter { it.isNotBlank() }
+            for (clubId in clubIds) {
+                val form = RemoteData.team(clubId)
+                if (form != null) loadedForms[clubId] = form
+            }
+            if (loadedForms.isNotEmpty()) forms = loadedForms
 
             val anyFresh = freshMatches != null || freshPrayer != null || freshWeather != null || freshNews != null
             online = isOnline(context) && anyFresh
@@ -148,7 +158,11 @@ fun HomeScreen() {
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 matches.forEach { match ->
-                    MatchCard(match = match, modifier = Modifier.weight(1f))
+                    MatchCard(
+                        match = match,
+                        form = forms[match.clubId],
+                        modifier = Modifier.weight(1f),
+                    )
                 }
             }
 
@@ -295,7 +309,7 @@ private fun MenuRow(item: MenuItem, onClose: () -> Unit, modifier: Modifier = Mo
 }
 
 @Composable
-private fun MatchCard(match: ClubMatch, modifier: Modifier = Modifier) {
+private fun MatchCard(match: ClubMatch, form: TeamForm?, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
 
     Column(
@@ -309,9 +323,20 @@ private fun MatchCard(match: ClubMatch, modifier: Modifier = Modifier) {
             )
             .onFocusChanged { focused = it.isFocused }
             .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(text = match.clubName, color = Gold, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+
+        if (form?.position != null) {
+            Text(
+                text = "المركز ${form.position} • ${form.points ?: 0} نقطة" +
+                    (form.competition?.let { " • $it" } ?: ""),
+                color = Muted,
+                fontSize = 15.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -319,7 +344,7 @@ private fun MatchCard(match: ClubMatch, modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TeamBlock(name = match.home, scorers = match.scorersHome, modifier = Modifier.weight(1f))
-            Text(text = scoreText(match), color = Gold, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+            Text(text = scoreText(match), color = Gold, fontSize = 28.sp, fontWeight = FontWeight.Bold)
             TeamBlock(name = match.away, scorers = match.scorersAway, modifier = Modifier.weight(1f))
         }
 
@@ -340,6 +365,29 @@ private fun MatchCard(match: ClubMatch, modifier: Modifier = Modifier) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+
+        val results = form?.results.orEmpty()
+        if (results.isNotEmpty()) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(text = "آخر 5", color = Muted, fontSize = 14.sp)
+                results.forEach { result ->
+                    val color = when (result) {
+                        "ف" -> Gold
+                        "خ" -> AlertRed
+                        else -> Muted
+                    }
+                    Box(
+                        modifier = Modifier.size(22.dp).background(color.copy(alpha = 0.25f), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(text = result, color = color, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -350,26 +398,26 @@ private fun TeamBlock(name: String, scorers: List<String>, modifier: Modifier = 
         Text(
             text = if (name.isBlank()) "—" else name,
             color = SoftWhite,
-            fontSize = 18.sp,
+            fontSize = 17.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         if (shown.isEmpty()) {
-            Text(text = "الهدافين: —", color = Muted, fontSize = 14.sp)
+            Text(text = "الهدافين: —", color = Muted, fontSize = 13.sp)
         } else {
             shown.chunked(2).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     row.forEach { scorer ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(
-                                modifier = Modifier.size(20.dp).background(Gold.copy(alpha = 0.25f), CircleShape),
+                                modifier = Modifier.size(18.dp).background(Gold.copy(alpha = 0.25f), CircleShape),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text(text = scorer.take(1), color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                Text(text = scorer.take(1), color = Gold, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                             }
                             Spacer(Modifier.width(4.dp))
-                            Text(text = scorer, color = SoftWhite, fontSize = 13.sp, maxLines = 1)
+                            Text(text = scorer, color = SoftWhite, fontSize = 12.sp, maxLines = 1)
                         }
                     }
                 }
@@ -429,7 +477,7 @@ private fun WeatherCard(weather: Weather, modifier: Modifier = Modifier) {
             Spacer(Modifier.width(10.dp))
             Column {
                 Text(text = weather.now.condition, color = SoftWhite, fontSize = 16.sp)
-                Text(text = weather.city, color = Muted, fontSize = 14.sp, maxLines = 1)
+                Text(text = weather.city, color = Muted, fontSize = 13.sp, maxLines = 1)
             }
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
