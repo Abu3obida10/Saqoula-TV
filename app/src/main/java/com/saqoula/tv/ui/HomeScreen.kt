@@ -94,8 +94,8 @@ private val menuItems = listOf(
     MenuItem("المفضلة", ready = false),
     MenuItem("كل المباريات", ready = true, route = "matches"),
     MenuItem("IPTV", ready = false),
-    MenuItem("القرآن والإذاعات", ready = false),
-    MenuItem("الأذكار", ready = false),
+    MenuItem("القرآن والإذاعات", ready = true, route = "quran"),
+    MenuItem("الأذكار", ready = true, route = "athkar"),
     MenuItem("الإعدادات", ready = false),
 )
 
@@ -109,7 +109,7 @@ private val menuItems = listOf(
 @Composable
 fun HomeScreen(
     matches: List<ClubMatch>,
-    onOpenMatches: () -> Unit,
+    onOpenRoute: (String) -> Unit,
     onOpenMatch: (ClubMatch) -> Unit,
 ) {
     val context = LocalContext.current
@@ -228,7 +228,7 @@ fun HomeScreen(
         if (menuOpen) {
             SideMenu(
                 onClose = { menuOpen = false },
-                onOpenMatches = onOpenMatches,
+                onOpenRoute = onOpenRoute,
             )
         }
     }
@@ -314,7 +314,7 @@ private fun MenuButton(onMenu: () -> Unit) {
 }
 
 @Composable
-private fun SideMenu(onClose: () -> Unit, onOpenMatches: () -> Unit) {
+private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
@@ -346,7 +346,7 @@ private fun SideMenu(onClose: () -> Unit, onOpenMatches: () -> Unit) {
                     item = item,
                     index = index,
                     onClose = onClose,
-                    onOpenMatches = onOpenMatches,
+                    onOpenRoute = onOpenRoute,
                     modifier = if (index == 0) Modifier.focusRequester(focusRequester) else Modifier,
                 )
             }
@@ -359,7 +359,7 @@ private fun MenuRow(
     item: MenuItem,
     index: Int,
     onClose: () -> Unit,
-    onOpenMatches: () -> Unit,
+    onOpenRoute: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -377,7 +377,8 @@ private fun MenuRow(
     val interactive = if (item.ready) {
         base.onFocusChanged { focused = it.isFocused }.clickable {
             onClose()
-            if (item.route == "matches") onOpenMatches()
+            val route = item.route
+            if (route != null) onOpenRoute(route)
         }
     } else {
         base
