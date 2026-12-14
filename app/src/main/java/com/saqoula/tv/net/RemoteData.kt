@@ -2,8 +2,10 @@ package com.saqoula.tv.net
 
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.PrayerTimes
+import com.saqoula.tv.data.ScorersTable
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.TeamForm
+import com.saqoula.tv.data.TeamProfile
 import com.saqoula.tv.data.TeamRepository
 import com.saqoula.tv.data.Weather
 import com.saqoula.tv.data.WeatherRepository
@@ -29,6 +31,12 @@ object RemoteData {
     suspend fun weather(): Weather? = fetch("weather.json") { WeatherRepository.parse(it) }
 
     suspend fun team(clubId: String): TeamForm? = fetch("team_$clubId.json") { TeamRepository.parse(it) }
+
+    suspend fun teamProfile(clubId: String): TeamProfile? =
+        fetch("team_$clubId.json") { TeamRepository.parseProfile(it) }
+
+    suspend fun scorers(clubId: String): ScorersTable? =
+        fetch("scorers_$clubId.json") { TeamRepository.parseScorers(it) }
 
     private suspend fun <T> fetch(file: String, parse: (String) -> T): T? = withContext(Dispatchers.IO) {
         try {
