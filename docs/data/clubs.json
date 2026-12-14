@@ -18,84 +18,6 @@
     "competition": "الدوري الإنجليزي"
   },
   {
-    "name": "AC Milan",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/227",
-    "competition": null
-  },
-  {
-    "name": "Al Nasr Cairo",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/49793",
-    "competition": null
-  },
-  {
-    "name": "Alcorcon",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6159",
-    "competition": null
-  },
-  {
-    "name": "CD Leganés",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9242",
-    "competition": null
-  },
-  {
-    "name": "CE Europa",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/13902",
-    "competition": null
-  },
-  {
-    "name": "CF Badalona",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9246",
-    "competition": null
-  },
-  {
-    "name": "Ferencvaros",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6020",
-    "competition": null
-  },
-  {
-    "name": "Fiorentina",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/228",
-    "competition": null
-  },
-  {
-    "name": "La Viena Fc",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/67727",
-    "competition": null
-  },
-  {
-    "name": "PSG",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/480",
-    "competition": null
-  },
-  {
-    "name": "Rosenborg",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1986",
-    "competition": null
-  },
-  {
-    "name": "Schalke 04",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/335",
-    "competition": null
-  },
-  {
-    "name": "Wrexham",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/75",
-    "competition": null
-  },
-  {
     "name": "Alaves",
     "name_ar": "ألافيس",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/168",
@@ -115,7 +37,7 @@
   },
   {
     "name": "Celta Vigo",
-    "name_ar": null,
+    "name_ar": "سيلتا فيجو",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/158",
     "competition": "الدوري الإسباني"
   },
@@ -151,7 +73,7 @@
   },
   {
     "name": "Levante",
-    "name_ar": null,
+    "name_ar": "ليفانتي",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/150",
     "competition": "الدوري الإسباني"
   },
@@ -181,7 +103,7 @@
   },
   {
     "name": "Real Betis",
-    "name_ar": null,
+    "name_ar": "ريال بيتيس",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/146",
     "competition": "الدوري الإسباني"
   },
@@ -193,19 +115,19 @@
   },
   {
     "name": "Sevilla",
-    "name_ar": null,
+    "name_ar": "إشبيلية",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/135",
     "competition": "الدوري الإسباني"
   },
   {
     "name": "Valencia",
-    "name_ar": null,
+    "name_ar": "فالنسيا",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/139",
     "competition": "الدوري الإسباني"
   },
   {
     "name": "Villarreal",
-    "name_ar": null,
+    "name_ar": "فياريال",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/133",
     "competition": "الدوري الإسباني"
   },
@@ -235,7 +157,7 @@
   },
   {
     "name": "Brighton",
-    "name_ar": null,
+    "name_ar": "برايتون",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/38",
     "competition": "الدوري الإنجليزي"
   },
@@ -265,7 +187,7 @@
   },
   {
     "name": "Fulham",
-    "name_ar": null,
+    "name_ar": "فولهام",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/120",
     "competition": "الدوري الإنجليزي"
   },
@@ -277,7 +199,7 @@
   },
   {
     "name": "Ipswich",
-    "name_ar": null,
+    "name_ar": "إبسويتش",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9",
     "competition": "الدوري الإنجليزي"
   },
@@ -325,7 +247,7 @@
   },
   {
     "name": "Abo Qir Semad",
-    "name_ar": null,
+    "name_ar": "أبو قير للأسمدة",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/19480",
     "competition": "الدوري المصري"
   },
@@ -367,7 +289,7 @@
   },
   {
     "name": "El Gounah",
-    "name_ar": null,
+    "name_ar": "الجونة",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8308",
     "competition": "الدوري المصري"
   },
@@ -421,7 +343,7 @@
   },
   {
     "name": "Wadi Degla",
-    "name_ar": null,
+    "name_ar": "وادي دجلة",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8311",
     "competition": "الدوري المصري"
   },
@@ -433,51 +355,9 @@
   },
   {
     "name": "Zed FC",
-    "name_ar": null,
+    "name_ar": "زد",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/29732",
     "competition": "الدوري المصري"
-  },
-  {
-    "name": "AEK Athens",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1024",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "AS Roma",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/225",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Bayern Munich",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/331",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Como",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6117",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Inter Milan",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/224",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "LASK Linz",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1743",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "PSV Eindhoven",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/725",
-    "competition": "دوري أبطال أوروبا"
   },
   {
     "name": "RB Leipzig",
@@ -486,33 +366,9 @@
     "competition": "دوري أبطال أوروبا"
   },
   {
-    "name": "Sabah",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/50201",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Shakhtar Donetsk",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1955",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Sporting CP",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/890",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
     "name": "ASKO Kara",
     "name_ar": "أسكو كارا",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10778",
-    "competition": "كأس الكونفدرالية الأفريقية"
-  },
-  {
-    "name": "Kitara Fc",
-    "name_ar": null,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/67967",
     "competition": "كأس الكونفدرالية الأفريقية"
   },
   {
