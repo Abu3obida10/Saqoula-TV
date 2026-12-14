@@ -1,6 +1,6 @@
 # نظام التصميم (Design System) - سقولة TV
 
-نسخة 1.0 · 14 ديسمبر 2026
+نخة 1.1 · 14 ديسمبر 2026 — تحديث: الحركة والمسافات اتنفّذت في الكود (Theme.kt + Motion.kt)
 مرجع قبل التنفيذ: القيم هنا هي المصدر الوحيد، والكود يتحوّل لها في مرحلة لاحقة.
 
 الملف ده مش وثيقة ذوق. كل رقم فيه قابل للقياس على الشاشة، وكل قاعدة ليها سبب واحد: الجهاز (JVC Android TV 11، معالج MT5862، Mali-G31، 1 جيجا رام، 1920×1080@60)، والريموت، والعربي. أي بند هنا لو اتكسر، الشاشة تبقى غلط حتى لو شكلها حلو.
@@ -269,7 +269,7 @@
 | `motion.s` | 140ms | فوكس، Scale الكارت، إطار |
 | `motion.m` | 180ms | مؤشر تبويب، ظهور طبقة (Scrim)، فتح الجزيرة |
 | `motion.l` | 220ms | دخول شاشة، لوحة القائمة الجانبية |
-| `motion.xl` | 280ms | أقصى قيمة مسموحة (مش للعناصر اليومية) |
+| `motion.xl` | 260ms | أقصى مدة مسموحة: دخول العناصر والشيمر (مش للعناصر اليومية) |
 
 المنحنيات:
 
@@ -281,16 +281,22 @@
 | `ease.linear` | `cubic-bezier(0, 0, 1, 1)` | شريط الأخبار والعدّاد فقط |
 | `spring.focus` | `dampingRatio 0.85, stiffness 900` | بديل اختياري للفوكس لو أرق على الجهاز (≤ 4dp حركة) |
 
+الأرقام دي منفّذة في `app/src/main/java/com/saqoula/tv/ui/theme/Theme.kt`: `SaqoulaMotion.instant / xs / s / m / l / xl` بنفس القيم،
+والأسماء القديمة `quick = xs`، `standard = s`، `entrance = m`، `emphasis = l` سايبينها زي ما هي عشان أي كود قديم يفضل يبني.
+المنحنيات في `SaqoulaEase.standard / decelerate / accelerate / linear`، و`spring.focus` في الكود = `spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMedium)`
+— أخف من 900 على Mali-G31، ومكانه اختياري بدل الـ tween مش بدال المدة.
+
 ### 4.3 الأنيميشن المطلوب
 
 | الحركة | التفاصيل | المدة والمنحنى |
 |---|---|---|
-| **الفوكس على الكارت** | تكبير 1.00 ← 1.045 حول مركز الكارت، ظهور إطار الفوكس، ظهور الهالة | 140ms، `ease.standard` |
+| **الفوكس على الكارت** | تكبير 1.00 ← 1.04 حول مركز الكارت، إطار ذهبي 4dp على بعد 2dp، وهالة ذهبية خارجة | 180ms، `ease.standard` |
 | **خروج الفوكس من الكارت** | رجوع لـ 1.00 وإخفاء الإطار | 120ms، `ease.accelerate` |
 | **الفوكس على صف في قائمة** (بدون Scale) | تغيير السطح `navy.700` ← `navy.600` + الإطار بس | 90ms، `ease.standard` |
 | **دخول شاشة** | المحتوى: شفافية 0 ← 1، تحرك لأعلى 16dp ← 0 | 220ms، `ease.decelerate` |
-| **دخول عناصر الشاشة (Stagger)** | 25ms بين العنصر واللي بعده، بحد أقصى 4 عناصر (100ms إجمالي) | 220ms لكل عنصر |
+| **دخول عناصر الشاشة (Stagger)** | 60ms بين العنصر واللي بعده، بحد أقصى 6 عناصر (300ms إجمالي) | 260ms لكل عنصر، `ease.decelerate` |
 | **خروج شاشة / رجوع** | شفافية 1 ← 0، 8dp لأسفل | 160ms، `ease.accelerate` |
+| **ضغط الريموت (OK/Enter)** | انكماش بسيط للعنصر المفوكس | 90ms، 1.00 ← 0.97 |
 | **القائمة الجانبية** | Scrim: شفافية 0 ← 0.55 (180ms). اللوحة: انزلاق 32dp من اليمين ← 0 (220ms) | `ease.decelerate` |
 | **شريط الأخبار** | مستمر، سرعة ثابتة 72dp/s، فاصل 48dp بين الخبر واللي بعده. يتوقف عند فتح طبقة، ويرجع من نفس الموضع لما ترجع للرئيسية | `ease.linear` |
 | **تغيّر النتيجة** | الرقم القديم: شفافية 1 ← 0 + 6dp لفوق (90ms). الجديد: 0 ← 1 + 6dp من تحت (120ms) | `ease.standard` |
@@ -335,6 +341,42 @@
 
 ---
 
+### 4.7 اللي اتنفّذ في الكود (Motion.kt)
+
+ده مش اقتراح: ده اللي في `app/src/main/java/com/saqoula/tv/ui/Motion.kt` بالأسماء والأرقام الفعلية.
+
+| الاسم في الكود | بيعمل إيه | الأرقام |
+|---|---|---|
+| `Modifier.focusLift(focused, shape, durationMillis)` | تكبير العنصر المفوكس + إطار ذهبي 4dp على بعد 2dp + 3 حلقات هالة خارجة (بدون Blur) | scale 1.00 ← 1.04، 180ms، `SaqoulaEase.standard` |
+| `Modifier.pressBounce(interactionSource, pressScale, durationMillis)` | انكماش عند ضغط الريموت (OK/Enter) أو اللمس | 1.00 ← 0.97، 90ms |
+| `Modifier.entranceStagger(index, riseFrom, durationMillis, staggerMillis, enabled)` | دخول العناصر من تحت 16dp + شفافية، مرة واحدة عند فتح الشاشة | 260ms للعنصر، فاصل 60ms × الترتيب |
+| `ShimmerEffect(modifier, shape, baseColor, highlightColor, durationMillis)` | بلوك تحميل بلمعة بتعدي | دورة 1100ms، `linear` |
+| `GradientBackdrop(modifier) { ... }` | خلفية الشاشة: تدرج نيفي `#060A14` ← `#101A2C` ← `#0B1220` + لمعة ذهبية 0.12 في كورنر البداية (يمين في RTL) | ثابتة، بدون حركة |
+| `PulseDot(color, modifier, dotSize)` | نقطة المباشر: نقطة 10dp + موجة بتطلع وتختفي كل نبضة | 1400ms |
+| `LocalReducedMotion` | CompositionLocal: لما يتحط `true` كل الحركة تبقى فورية (مقابل Animator duration scale = 0) | — |
+
+طريقة الاستخدام (سطر واحد على الكارت):
+
+```kotlin
+Box(
+    Modifier
+        .focusLift(focused)
+        .pressBounce()
+        .entranceStagger(index = 2)
+)
+```
+
+قواعد مطبقة جوه التنفيذ:
+
+- الحركة كلها على `graphicsLayer` (scale / alpha / translationY) و`drawBehind`، مفيش أي تعديل Layout جوه أنيميشن.
+- مفيش Blur ولا `Modifier.shadow`: الهالة حلقات مرسومة بـ `drawOutline` وبس.
+- الشيمر على مقاس العنصر اللي بيتحمّل بس (كارت أو صف)، مش على الشاشة كلها.
+- قراءة الحالة (progress / alpha) بتحصل جوه `graphicsLayer` و`drawBehind`، فمفيش Recomposition كل إطار.
+- كل الأرقام من `SaqoulaMotion` في `Theme.kt`، مفيش رقم حركة مكتوب في الشاشة.
+- `pressBounce` بترجع `false` من `onKeyEvent` عشان الـ `clickable` اللي جنبها ياخد الضغطة زي ما هي ومايتعطلش التنقل.
+
+---
+
 ## 5. التركيز (Focus)
 
 الشاشة بتتحكم بالريموت بس. التركيز هو أهم عنصر في التصميم، وأي عطل فيه = التطبيق مش مستخدم.
@@ -347,7 +389,7 @@
 | الفجوة | 2dp بين حافة العنصر والإطار | بلون الخلفية (`navy.900`)، عشان الإطار يبان على أي سطح |
 | الهالة | 12dp، `gold.400` بشفافية 26%، مرسومة ورا الإطار | بتتعمل بـ `drawBehind`، ممنوع Blur |
 | نصف القطر | نصف قطر العنصر + 6dp | عشان الإطار يلف مع الكارت |
-| Scale | 1.045 للكروت، 1.00 للصفوف والقوايم | الصفوف مش بتكبر، بتغير لون السطح |
+| Scale | 1.04 للكروت، 1.00 للصفوف والقوايم | الصفوف مش بتكبر، بتغير لون السطح |
 | السطح | `navy.700` ← `navy.600` عند الفوكس | تغيير درجة واحدة، مش أبيض |
 | الحد الأدنى للمساحة | 72×72dp | أي عنصر أصغر بيتكبر لـ 72dp |
 | الحد الأدنى للتباين | 3:1 بين الإطار والسطح اللي وراه | الفحص: `#E3C05A` على `#14233D` = 8.94:1 |
@@ -358,7 +400,7 @@
 
 | العنصر | الشكل |
 |---|---|
-| كارت مباراة / فريق | إطار 4dp + هالة + Scale 1.045، الكارت كله عنصر واحد قابل للفوكس (مفيش فوكس جوه الكارت على زر فرعي) |
+| كارت مباراة / فريق | إطار 4dp + هالة + Scale 1.04، الكارت كله عنصر واحد قابل للفوكس (مفيش فوكس جوه الكارت على زر فرعي) |
 | زر أساسي (HDMI، إعدادات) | إطار 4dp + خلفية `gold.500` بنص `navy.900` |
 | زر ثانوي | إطار 4dp + سطح `navy.600` |
 | تبويب يوم | مؤشر سفلي 4dp `gold.400` + نص `ivory` وزن 700 |
@@ -437,6 +479,12 @@
 - 12 عمود، Gutter 24dp، Margin 48dp.
 - المسافات: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64dp بس. ممنوع 5 أو 10 أو 18.
 - أنصاف الأقطار: 8 / 12 / 16 / 20 / 28 / Full. الكارت 20dp، العنصر الداخلي 12dp، الشيب Full.
+
+**اللي في الكود دلوقتي (`Theme.kt`):**
+
+- `SaqoulaSpace.Grid = 8.dp`، و`SaqoulaSpace.S4 / S8 / S12 / S16 / S24 / S32 / S48 / S64` — الـ 8dp هي الأساس، والـ 4dp استثناء للحاجات الصغيرة جوه العنصر (فاصل بين سطرين، حشو أيقونة).
+- `SaqoulaRadius.Xs 8 / S 12 / M 16 / Card 20 / L 28 / Pill 999` (dp).
+- الكود الحالي بيستخدم 24dp حشو أفقي و12dp رأسي في الرئيسية، وده على الشبكة (24 = 3×8، 12 = 8+4). أي رقم جديد لازم يبقى من القايمة.
 
 ### 6.3 توزيع الرئيسية (1080p)
 
@@ -567,7 +615,7 @@ object SaqoulaFocus {
     val HaloWidth = 12.dp
     val HaloAlpha = 0.26f
     val RingColor = SaqoulaColors.Gold400
-    val CardScale = 1.045f
+    val CardScale = 1.04f
     const val MinTargetDp = 72
 }
 ```
@@ -603,7 +651,7 @@ object SaqoulaMotion {
     const val Fast = 140
     const val Medium = 180
     const val Slow = 220
-    const val Max = 280
+    const val Max = 260
 }
 
 object SaqoulaEase {
@@ -670,7 +718,7 @@ fun Modifier.saqoulaFocus(focused: Boolean, scale: Float, radius: Dp): Modifier
   },
   "space": { "4": 4, "8": 8, "12": 12, "16": 16, "24": 24, "32": 32, "48": 48, "64": 64 },
   "radius": { "xs": 8, "s": 12, "m": 16, "card": 20, "l": 28, "full": 999 },
-  "motion": { "instant": 0, "xs": 90, "fast": 140, "medium": 180, "slow": 220, "max": 280 },
+  "motion": { "instant": 0, "xs": 90, "fast": 140, "medium": 180, "slow": 220, "xl": 260 },
   "ease": {
     "standard":   [0.2, 0, 0, 1],
     "decelerate": [0, 0, 0.2, 1],
@@ -678,7 +726,7 @@ fun Modifier.saqoulaFocus(focused: Boolean, scale: Float, radius: Dp): Modifier
     "linear":     [0, 0, 1, 1]
   },
   "focus": { "ringWidth": 4, "ringGap": 2, "haloWidth": 12, "haloAlpha": 0.26,
-             "ringColor": "gold.400", "cardScale": 1.045, "minTargetDp": 72 },
+             "ringColor": "gold.400", "cardScale": 1.04, "minTargetDp": 72 },
   "ticker": { "speedDpPerSecond": 72, "gapDp": 48, "heightDp": 56 }
 }
 ```
@@ -703,7 +751,10 @@ fun Modifier.saqoulaFocus(focused: Boolean, scale: Float, radius: Dp): Modifier
 | `docs/DESIGN.md` | جديد (الملف ده) |
 | `docs/design/logo-icon-512.png` | جديد: أيقونة مربعة 512×512 |
 | `docs/design/logo-banner-320x180.png` | جديد: بانر تلفزيون 320×180 |
+| `app/src/main/java/com/saqoula/tv/ui/Motion.kt` | جديد (تحديث الحركة، 14 ديسمبر 2026): موديفايرز وكومبوزابلز الحركة |
+| `app/src/main/java/com/saqoula/tv/ui/theme/Theme.kt` | محدّث: ColorScheme كامل + `SaqoulaMotion` / `SaqoulaEase` / `SaqoulaSpace` / `SaqoulaRadius` |
+| `app/src/main/res/values/themes.xml` | محدّث: خلفية نافذة كحلي وبدون فلاش أبيض |
 
-مفيش أي كود تطبيق أو ملف تاني اتغيّر. `app/src/main/res/drawable/app_banner.png` القديم سايب زي ما هو، والصورتين الجداد هما النسخة المرجعية في `docs/design/`.
+الشاشات (`HomeScreen.kt` / `MatchesScreen.kt` / `MainActivity.kt`) **مالمسة**: تحديث الحركة بيشتغل عليها من غير ما تتعدّل. `app/src/main/res/drawable/app_banner.png` القديم سايب زي ما هو، والصورتين الجداد هما النسخة المرجعية في `docs/design/`.
 
 الخطوات المنطقية بعد كده: اعتماد القرارات في القسم 12، وبعدها تحويل التوكنز لـ `core/design` واستبدال `Theme.kt` (القسم 10.4).
