@@ -102,8 +102,9 @@ private val menuItems = listOf(
 /**
  * الرئيسية — 1280×720dp
  *
- * الارتفاع مقسوم كده: هيدر ~56 + كروت الفرق weight(1) + صلاة/طقس 104 + تطبيقات 88
- * + شريط أخبار 44 + مسافات 38 + بادنج 24 = 354 ثابتة، والباقي (≈366) للكروت.
+ * حساب الارتفاع: بادنج 24 + هيدر 62 + مسافة 8 + صلاة/طقس 120 + مسافة 8 + تطبيقات 88
+ * + مسافة 6 + شريط أخبار 44 = 360dp ثابتة (394 مع شريط الأوفلاين)، والباقي ≈360
+ * لكروت الفرق اللي بتاخد weight(1f)، ومحتواها الأقصى ≈275dp فمكانش في قص.
  */
 @Composable
 fun HomeScreen(
@@ -201,7 +202,7 @@ fun HomeScreen(
             Spacer(Modifier.height(SaqoulaSpace.S8))
 
             Row(
-                modifier = Modifier.fillMaxWidth().height(104.dp),
+                modifier = Modifier.fillMaxWidth().height(120.dp),
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
                 PrayerCard(prayer = prayer, nextName = next?.first, modifier = Modifier.weight(1.4f))
@@ -425,7 +426,7 @@ private fun MatchCard(
             .onFocusChanged { focused = it.isFocused }
             .clickable { onClick() }
             .padding(SaqoulaSpace.S12),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -602,7 +603,7 @@ private fun WeatherCard(weather: Weather, modifier: Modifier = Modifier) {
             Text(
                 text = "${weather.now.tempC}°",
                 color = Gold,
-                fontSize = SaqoulaType.title,
+                fontSize = SaqoulaType.bodyLarge,
                 fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.width(SaqoulaSpace.S8))
