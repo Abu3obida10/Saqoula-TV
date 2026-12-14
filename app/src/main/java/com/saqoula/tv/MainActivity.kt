@@ -3,11 +3,55 @@ package com.saqoula.tv
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.SeedRepository
+import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.HomeScreen
+import com.saqoula.tv.ui.MatchDetailsScreen
+import com.saqoula.tv.ui.MatchesScreen
 import com.saqoula.tv.ui.theme.SaqoulaTheme
+
+/**
+ * الشاشة الحالية. الحالة محفوظة بـrememberSaveable عشان لو النظام قتل التطبيق
+ * يرجع لنفس المكان، ومعاها مفتاح المباراة عشان صفحة التفاصيل تلاقي بياناتها تاني.
+ */
+sealed class Screen {
+    data object Home : Screen()
+    data object Matches : Screen()
+    data class MatchDetails(val matchKey: String) : Screen()
+}
+
+internal fun matchKeyOf(match: ClubMatch): String =
+    "${match.clubId}|${match.kickoff.orEmpty()}|${match.home}|${match.away}"
+
+private val screenSaver = listSaver<Screen, String>(
+    save = { screen ->
+        when (screen) {
+            is Screen.Home -> listOf("home")
+            is Screen.Matches -> listOf("matches")
+            is Screen.MatchDetails -> listOf("details", screen.matchKey)
+        }
+    },
+    restore = { saved ->
+        when (saved.firstOrNull()) {
+            "matches" -> Screen.Matches
+            "details" -> Screen.MatchDetails(saved.getOrElse(1) { "" })
+            else -> Screen.Home
+        }
+    },
+)
 
 class MainActivity : ComponentActivity() {
 
@@ -16,8 +60,48 @@ class MainActivity : ComponentActivity() {
         setContent {
             SaqoulaTheme {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                    HomeScreen()
+                    SaqoulaApp()
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SaqoulaApp() {
+    val context = LocalContext.current
+    var screen by rememberSaveable(stateSaver = screenSaver) { mutableStateOf<Screen>(Screen.Home) }
+    var matches by remember { mutableStateOf(SeedRepository.matches(context)) }
+
+    // نسخة واحدة من قايمة المباريات بتتقرأ من الشبكة مرة واحدة وتتشارك بين الشاشات.
+    LaunchedEffect(Unit) {
+        val fresh = RemoteData.matches()
+        if (!fresh.isNullOrEmpty()) matches = fresh
+    }
+
+    when (val current = screen) {
+        is Screen.Home -> HomeScreen(
+            matches = matches,
+            onOpenMatches = { screen = Screen.Matches },
+            onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
+        )
+
+        is Screen.Matches -> MatchesScreen(
+            matches = matches,
+            onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
+            onBack = { screen = Screen.Home },
+        )
+
+        is Screen.MatchDetails -> {
+            val match = matches.firstOrNull { matchKeyOf(it) == current.matchKey }
+            if (match == null) {
+                LaunchedEffect(current.matchKey) { screen = Screen.Home }
+            } else {
+                MatchDetailsScreen(
+                    match = match,
+                    matches = matches,
+                    onBack = { screen = Screen.Home },
+                )
             }
         }
     }

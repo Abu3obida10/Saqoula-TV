@@ -36,6 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,12 +83,12 @@ import kotlin.math.roundToInt
 private val arabicLocale = Locale("ar", "EG")
 private const val REFRESH_INTERVAL_MS = 5 * 60 * 1000L
 
-private data class MenuItem(val title: String, val ready: Boolean)
+private data class MenuItem(val title: String, val ready: Boolean, val route: String? = null)
 
 private val menuItems = listOf(
     MenuItem("كل التطبيقات", ready = true),
     MenuItem("المفضلة", ready = false),
-    MenuItem("كل المباريات", ready = false),
+    MenuItem("كل المباريات", ready = true, route = "matches"),
     MenuItem("IPTV", ready = false),
     MenuItem("القرآن والإذاعات", ready = false),
     MenuItem("الأذكار", ready = false),
@@ -95,10 +96,14 @@ private val menuItems = listOf(
 )
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(
+    matches: List<ClubMatch>,
+    onOpenMatches: () -> Unit,
+    onOpenMatch: (ClubMatch) -> Unit,
+) {
     val context = LocalContext.current
+    val latestMatches by rememberUpdatedState(matches)
 
-    var matches by remember { mutableStateOf(SeedRepository.matches(context)) }
     var prayer by remember { mutableStateOf(SeedRepository.prayerTimes(context)) }
     var news by remember { mutableStateOf(SeedRepository.news(context)) }
     var weather by remember { mutableStateOf(WeatherRepository.load(context)) }
@@ -111,25 +116,23 @@ fun HomeScreen() {
 
     LaunchedEffect(Unit) {
         while (true) {
-            val freshMatches = RemoteData.matches()
             val freshPrayer = RemoteData.prayer()
             val freshWeather = RemoteData.weather()
             val freshNews = RemoteData.news()
 
-            if (freshMatches != null && freshMatches.isNotEmpty()) matches = freshMatches
             if (freshPrayer != null) prayer = freshPrayer
             if (freshWeather != null) weather = freshWeather
             if (freshNews != null && freshNews.isNotEmpty()) news = freshNews
 
             val loadedForms = mutableMapOf<String, TeamForm>()
-            val clubIds = (freshMatches ?: matches).map { it.clubId }.filter { it.isNotBlank() }
+            val clubIds = latestMatches.map { it.clubId }.filter { it.isNotBlank() }
             for (clubId in clubIds) {
                 val form = RemoteData.team(clubId)
                 if (form != null) loadedForms[clubId] = form
             }
             if (loadedForms.isNotEmpty()) forms = loadedForms
 
-            val anyFresh = freshMatches != null || freshPrayer != null || freshWeather != null || freshNews != null
+            val anyFresh = freshPrayer != null || freshWeather != null || freshNews != null
             online = isOnline(context) && anyFresh
             if (anyFresh) lastUpdated = LocalTime.now()
             delay(REFRESH_INTERVAL_MS)
@@ -161,6 +164,7 @@ fun HomeScreen() {
                     MatchCard(
                         match = match,
                         form = forms[match.clubId],
+                        onClick = { onOpenMatch(match) },
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                 }
@@ -193,7 +197,10 @@ fun HomeScreen() {
         }
 
         if (menuOpen) {
-            SideMenu(onClose = { menuOpen = false })
+            SideMenu(
+                onClose = { menuOpen = false },
+                onOpenMatches = onOpenMatches,
+            )
         }
     }
 }
@@ -247,7 +254,7 @@ private fun MenuButton(onMenu: () -> Unit) {
 }
 
 @Composable
-private fun SideMenu(onClose: () -> Unit) {
+private fun SideMenu(onClose: () -> Unit, onOpenMatches: () -> Unit) {
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
@@ -273,6 +280,7 @@ private fun SideMenu(onClose: () -> Unit) {
                 MenuRow(
                     item = item,
                     onClose = onClose,
+                    onOpenMatches = onOpenMatches,
                     modifier = if (index == 0) Modifier.focusRequester(focusRequester) else Modifier,
                 )
             }
@@ -281,7 +289,12 @@ private fun SideMenu(onClose: () -> Unit) {
 }
 
 @Composable
-private fun MenuRow(item: MenuItem, onClose: () -> Unit, modifier: Modifier = Modifier) {
+private fun MenuRow(
+    item: MenuItem,
+    onClose: () -> Unit,
+    onOpenMatches: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     var focused by remember { mutableStateOf(false) }
     val base = modifier
         .fillMaxWidth()
@@ -290,7 +303,10 @@ private fun MenuRow(item: MenuItem, onClose: () -> Unit, modifier: Modifier = Mo
         .padding(horizontal = 14.dp, vertical = 10.dp)
 
     val interactive = if (item.ready) {
-        base.onFocusChanged { focused = it.isFocused }.clickable { onClose() }
+        base.onFocusChanged { focused = it.isFocused }.clickable {
+            onClose()
+            if (item.route == "matches") onOpenMatches()
+        }
     } else {
         base
     }
@@ -312,7 +328,12 @@ private fun MenuRow(item: MenuItem, onClose: () -> Unit, modifier: Modifier = Mo
 }
 
 @Composable
-private fun MatchCard(match: ClubMatch, form: TeamForm?, modifier: Modifier = Modifier) {
+private fun MatchCard(
+    match: ClubMatch,
+    form: TeamForm?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     var focused by remember { mutableStateOf(false) }
 
     Column(
@@ -324,6 +345,7 @@ private fun MatchCard(match: ClubMatch, form: TeamForm?, modifier: Modifier = Mo
                 shape = RoundedCornerShape(18.dp),
             )
             .onFocusChanged { focused = it.isFocused }
+            .clickable { onClick() }
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
