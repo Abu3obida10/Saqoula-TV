@@ -34,6 +34,8 @@ ASSET_DIR = "app/src/main/assets"
 # فصول حصن المسلم: 27 = أذكار الصباح والمساء، 28 = أذكار النوم
 ATHKAR_CHAPTERS = (27, 28)
 
+FULL_SURAHS = list(range(1, 115))
+
 
 def get_json(url: str):
     request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
@@ -77,16 +79,14 @@ def build_reciters() -> list:
                     for part in (moshaf.get("surah_list") or "").split(",")
                     if part.strip().isdigit()
                 ]
-            surahs = [int(number) for number in surahs if str(number).isdigit()]
+            surahs = sorted({int(number) for number in surahs if str(number).isdigit()})
             if not server or not surahs:
                 continue
-            moshafs.append(
-                {
-                    "name": (moshaf.get("name") or "").strip(),
-                    "server": server,
-                    "surahs": sorted(set(surahs)),
-                }
-            )
+            entry = {"name": (moshaf.get("name") or "").strip(), "server": server}
+            # الرواية اللي فيها الـ114 سورة كاملة مش محتاجة تخزن أرقامها — التطبيق بيفترضها.
+            if surahs != FULL_SURAHS:
+                entry["surahs"] = surahs
+            moshafs.append(entry)
         name = (item.get("name") or "").strip()
         if name and moshafs:
             reciters.append({"id": item.get("id"), "name": name, "moshaf": moshafs})
@@ -150,9 +150,12 @@ def build_athkar() -> list:
     return sections
 
 
-def write_json(path: str, payload) -> bool:
+def write_json(path: str, payload, compact: bool = False) -> bool:
     """بيكتب الملف بس لو المحتوى اتغير، ويرجع True لو حصل تغيير."""
-    text = json.dumps(payload, ensure_ascii=False, indent=1) + "\n"
+    if compact:
+        text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+    else:
+        text = json.dumps(payload, ensure_ascii=False, indent=1) + "\n"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if os.path.exists(path):
         with open(path, encoding="utf-8") as handle:
@@ -161,7 +164,7 @@ def write_json(path: str, payload) -> bool:
                 return False
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(text)
-    print(f"wrote: {path}")
+    print(f"wrote: {path} ({os.path.getsize(path)} bytes)")
     return True
 
 
@@ -195,10 +198,14 @@ def main() -> int:
         if reciters:
             moshafs = sum(len(item["moshaf"]) for item in reciters)
             print(f"reciters: {len(reciters)} قارئ ({moshafs} رواية)")
-            write_json(f"{DATA_DIR}/reciters.json", {"source": "mp3quran.net/api/v3/reciters", "reciters": reciters})
+            write_json(
+                f"{DATA_DIR}/reciters.json",
+                {"source": "mp3quran.net/api/v3/reciters", "reciters": reciters},
+                compact=True,
+            )
             sample = reciters[0]["moshaf"][0]
-            sample_url = f"{sample['server']}/{int(sample['surahs'][0]):03d}.mp3"
-            print(f"sample surah url alive: {url_alive(sample_url)}")
+            sample_url = f"{sample['server']}/{int(sample.get('surahs', FULL_SURAHS)[0]):03d}.mp3"
+            print(f"sample surah url: {sample_url} -> {url_alive(sample_url)}")
         else:
             print("reciters: فاضي — مفيش كتابة")
             ok = False
@@ -209,9 +216,11 @@ def main() -> int:
     try:
         radios, tested = build_radios()
         print(f"radios: {len(radios)} شغال من {tested} رابط متختبر")
+        keep = [{k: row[k] for k in ("id", "name", "url")} for row in radios]
         write_json(
             f"{DATA_DIR}/radios.json",
-            {"source": "mp3quran.net/api/v3/radios", "tested": tested, "radios": radios},
+            {"source": "mp3quran.net/api/v3/radios", "tested": tested, "kept": len(keep), "radios": keep},
+            compact=True,
         )
     except Exception as error:  # noqa: BLE001
         print(f"radios failed: {error}")

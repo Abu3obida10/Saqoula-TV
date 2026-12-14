@@ -32,6 +32,7 @@ data class AthkarGroup(val title: String, val lines: List<AthkarLine>)
  * بيانات «القرآن والإذاعات والأذكار». المصادر كلها مجانية وما بتحتاجش مفتاح:
  * - القراء والإذاعات: mp3quran.net API v3، وبتتجمّع في docs/data بواسطة scripts/collect_quran.py
  *   (الإذاعات بتتختبر قبل النشر، واللي بيرجع غير 200 بيتشال).
+ *   الرواية اللي فيها السور الـ114 كاملة ما بتتخزنش أرقامها (بتوفر حجم على جهاز 1 جيجا).
  * - أسماء السور: mp3quran.net/api/v3/suwar محفوظة في assets/suwar.json.
  * - الأذكار: حصن المسلم (hisnmuslim.com) محفوظة في assets/athkar.json.
  * كل قراءة آمنة: لو الملف مش موجود أو باظ بترجع قايمة فاضية والشاشة بتقول كده.
@@ -42,6 +43,7 @@ object QuranRepository {
     private const val RADIOS_ASSET = "quran_radios.json"
     private const val SUWAR_ASSET = "suwar.json"
     private const val ATHKAR_ASSET = "athkar.json"
+    private const val TOTAL_SURAHS = 114
 
     fun recitersFromAsset(context: Context): List<Reciter> =
         recitersFrom(assetText(context, RECITERS_ASSET))
@@ -147,11 +149,10 @@ object QuranRepository {
             if (server.isEmpty()) continue
             val listed = item.optJSONArray("surahs")?.toIntList()
                 ?: item.optString("surah_list").split(',').mapNotNull { it.trim().toIntOrNull() }
-            if (listed.isEmpty()) continue
             moshafs += Moshaf(
                 name = item.optString("name").trim(),
                 server = server.trimEnd('/'),
-                surahs = listed,
+                surahs = if (listed.isEmpty()) (1..TOTAL_SURAHS).toList() else listed,
             )
         }
         return moshafs
