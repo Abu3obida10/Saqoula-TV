@@ -1,4 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SaqoulaTV" parent="android:Theme.Material.NoActionBar.Fullscreen" />
+    <!--
+        نفس قيم Theme.kt (SaqoulaColors) — المصدر الوحيد هو Theme.kt،
+        والدول دي للطبقة اللي قبل Compose بس: نافذة أندرويد نفسها.
+        الخلفية كحلي مش أسود، عشان مفيش فلاش أبيض لحظة فتح البرنامج.
+    -->
+    <color name="saqoula_navy_top">#FF060A14</color>
+    <color name="saqoula_navy_900">#FF0B1220</color>
+    <color name="saqoula_navy_800">#FF101A2C</color>
+    <color name="saqoula_navy_700">#FF14233D</color>
+    <color name="saqoula_gold">#FFD4AF37</color>
+
+    <style name="Theme.SaqoulaTV" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <!-- خلفية النافذة: الكحلي الغامق (بدل الأسود) — بتمنع الفلاش الأبيض وقت الفتح -->
+        <item name="android:windowBackground">@color/saqoula_navy_900</item>
+        <item name="android:colorBackground">@color/saqoula_navy_900</item>
+        <!-- نافذة معتمة تمامًا: مفيش شفافية ولا نافذة عايمة، فمفيش لون اللانشر بيبان من ورا -->
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <!-- أشرطة النظام غامقة: أيقونات فاتحة على كحلي -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/saqoula_navy_900</item>
+        <!-- لون التأكيد الافتراضي للعناصر الجاهزة قبل Compose -->
+        <item name="android:colorAccent">@color/saqoula_gold</item>
+    </style>
 </resources>
