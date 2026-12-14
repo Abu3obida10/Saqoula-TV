@@ -47,6 +47,7 @@ import com.saqoula.tv.data.PrayerTimes
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.Weather
 import com.saqoula.tv.data.WeatherRepository
+import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.AlertRed
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.Gold
@@ -62,14 +63,17 @@ import java.time.temporal.ChronoUnit
 import java.util.Locale
 
 private val arabicLocale = Locale("ar", "EG")
+private const val REFRESH_INTERVAL_MS = 5 * 60 * 1000L
 
 @Composable
 fun HomeScreen() {
     val context = LocalContext.current
-    val matches = remember { SeedRepository.matches(context) }
-    val prayer = remember { SeedRepository.prayerTimes(context) }
-    val news = remember { SeedRepository.news(context) }
-    val weather = remember { WeatherRepository.load(context) }
+
+    // بيانات نقطة البداية من الملفات المحلية، وبعدها بنحدثها من طبقة البيانات المنشورة
+    var matches by remember { mutableStateOf(SeedRepository.matches(context)) }
+    var prayer by remember { mutableStateOf(SeedRepository.prayerTimes(context)) }
+    var news by remember { mutableStateOf(SeedRepository.news(context)) }
+    var weather by remember { mutableStateOf(WeatherRepository.load(context)) }
     val apps = remember { AppsRepository.launchableApps(context) }
 
     var online by remember { mutableStateOf(isOnline(context)) }
@@ -77,12 +81,20 @@ fun HomeScreen() {
 
     LaunchedEffect(Unit) {
         while (true) {
-            val nowOnline = isOnline(context)
-            if (nowOnline != online) {
-                online = nowOnline
-                lastUpdated = LocalTime.now()
-            }
-            delay(5000)
+            val freshMatches = RemoteData.matches()
+            val freshPrayer = RemoteData.prayer()
+            val freshWeather = RemoteData.weather()
+            val freshNews = RemoteData.news()
+
+            if (freshMatches != null) matches = freshMatches
+            if (freshPrayer != null) prayer = freshPrayer
+            if (freshWeather != null) weather = freshWeather
+            if (freshNews != null && freshNews.isNotEmpty()) news = freshNews
+
+            val anyFresh = freshMatches != null ||freshPrayer != null || freshWeather != null || freshNews != null
+            online = isOnline(context) && anyFresh
+            if (anyFresh) lastUpdated = LocalTime.now()
+            delay(REFRESH_INTERVAL_MS)
         }
     }
 
