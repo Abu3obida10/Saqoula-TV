@@ -12,6 +12,8 @@
   - أي اسم مش في scripts/team_names.py بيتكتب null — ممنوع التخمين أو الترجمة الحرفية.
   - أي شعار أو صورة مش راجعة HTTP 200 و content-type صورة بيتكتب null.
   - الروابط بتتبني من الـid بس (CDN بتاع 365scores)، ومفيش أي رابط مخترع.
+  - clubs.json فيه فرق البطولات التلاتة (جداول الترتيب) + أي منافس ظاهر فعلاً
+    في matches.json أو team_<club>.json — من غير حشو مباريات ودية أو بطولات تانية.
 """
 
 from __future__ import annotations
@@ -114,6 +116,39 @@ def add_name_ar(entry: object) -> tuple[int, int]:
     return done, 2
 
 
+def match_entries(payload: object) -> list[dict]:
+    """كل عناصر المباريات في كارت matches.json أو في ملف team_<club>.json."""
+    entries: list[dict] = []
+    items = payload if isinstance(payload, list) else [payload]
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        if "home" in item and "away" in item:
+            entries.append(item)
+        if isinstance(item.get("current_or_next"), dict):
+            entries.append(item["current_or_next"])
+        for key in ("next_matches", "last_matches"):
+            entries.extend(entry for entry in item.get(key) or [] if isinstance(entry, dict))
+    return entries
+
+
+def displayed_names() -> set[str]:
+    """أسماء الفرق اللي بتظهر فعلاً في الملفات اللي التطبيق بيقراها."""
+    names: set[str] = set()
+    paths = [DATA_DIR / "matches.json"] + [
+        DATA_DIR / f"team_{club['club_id']}.json" for club in cm.CLUBS
+    ]
+    for path in paths:
+        if not path.exists():
+            continue
+        for entry in match_entries(read_json(path)):
+            for key in ("home", "away"):
+                name = (entry.get(key) or "").strip()
+                if name:
+                    names.add(name)
+    return names
+
+
 def enrich_matches() -> tuple[int, int]:
     path = DATA_DIR / "matches.json"
     if not path.exists():
@@ -137,16 +172,16 @@ def enrich_teams() -> tuple[int, int]:
             print(f"{path.name} مش موجود — تخطي")
             continue
         team = read_json(path)
-        entries: list[object] = []
         if isinstance(team, dict):
+            entries: list[object] = []
             if isinstance(team.get("current_or_next"), dict):
                 entries.append(team["current_or_next"])
             for key in ("next_matches", "last_matches"):
                 entries.extend(team.get(key) or [])
-        for entry in entries:
-            added, counted = add_name_ar(entry)
-            done += added
-            total += counted
+            for entry in entries:
+                added, counted = add_name_ar(entry)
+                done += added
+                total += counted
         write_json(path, team)
     return done, total
 
@@ -217,11 +252,13 @@ def league_clubs(seen: dict[int, dict]) -> None:
             name = (competitor.get("name") or "").strip()
             if not name or not isinstance(competitor_id, int):
                 continue
-            seen.setdefault(competitor_id, {"name": name, "competition": competition})
+            seen.setdefault(
+                competitor_id, {"name": name, "competition": competition, "from_league": True}
+            )
 
 
 def opponent_clubs(seen: dict[int, dict]) -> None:
-    """منافسين بره الجدول (زي أندية الكأس الأفريقية) من مباريات التلاتة نفسها."""
+    """منافسين ظاهرين في مباريات التلاتة (زي أندية الكأس الأفريقية أو الكأس المحلية)."""
     for club in cm.CLUBS:
         for path, label in ((cm.RESULTS_URL, "results"), (cm.FIXTURES_URL, "fixtures")):
             for game in cm.club_games(path, club["competitor_id"], label):
@@ -234,7 +271,10 @@ def opponent_clubs(seen: dict[int, dict]) -> None:
                     name = (competitor.get("name") or "").strip()
                     if not name or not isinstance(competitor_id, int):
                         continue
-                    seen.setdefault(competitor_id, {"name": name, "competition": competition})
+                    seen.setdefault(
+                        competitor_id,
+                        {"name": name, "competition": competition, "from_league": False},
+                    )
 
 
 def build_clubs() -> tuple[int, int]:
@@ -249,13 +289,24 @@ def build_clubs() -> tuple[int, int]:
             {
                 "name": club["en_name"],
                 "competition": competition_name_ar(club["competition_id"]),
+                "from_league": True,
             },
         )
 
+    # فرق الجداول كلها مفيدة، لكن منافسين من بره الجدول بندخلهم بس لو ظاهرين فعلاً
+    # في البيانات المنشورة — من غير حشو ودّي أو بطولات مش بتتعراض.
+    shown = displayed_names()
     rivals = sorted(
-        (cid for cid in seen if cid not in order),
+        (
+            cid
+            for cid, info in seen.items()
+            if cid not in order and (info.get("from_league") or info["name"] in shown)
+        ),
         key=lambda cid: ((seen[cid]["competition"] or ""), seen[cid]["name"]),
     )
+    dropped = len(seen) - len(order) - len(rivals)
+    if dropped:
+        print(f"clubs: {dropped} نادي من بره الجدول مش ظاهر في البيانات — اتشال")
 
     clubs: list[dict] = []
     logos = 0
