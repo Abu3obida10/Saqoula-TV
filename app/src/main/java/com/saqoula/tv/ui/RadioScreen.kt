@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -46,8 +45,9 @@ import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * شاشة «الإذاعات»: الإذاعات القرآنية اللي روابطها اتأكدت (بترجع 200) قبل النشر.
- * نفس مشغّل الصوت: ضغطة تشغّل، وضغطة تانية توقف، والخروج من الشاشة بيقفل الصوت.
+ * شاشة «الإذاعات»: الإذاعات القرآنية اللي روابطها اتأكدت إنها بترجع 200 قبل النشر
+ * (scripts/collect_quran.py بيختبر كل رابط). ضغطة تشغّل، وضغطة تانية توقف،
+ * والخروج من الشاشة بيقفل الصوت.
  */
 @Composable
 fun RadioScreen(
@@ -170,7 +170,6 @@ private fun RadioRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .fillMaxHeight(0.16f)
             .entranceStagger(index.coerceAtMost(6))
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()

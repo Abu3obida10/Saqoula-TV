@@ -4,6 +4,9 @@ import com.saqoula.tv.data.ClubBadge
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.PrayerTimes
+import com.saqoula.tv.data.QuranRepository
+import com.saqoula.tv.data.RadioStation
+import com.saqoula.tv.data.Reciter
 import com.saqoula.tv.data.ScorersTable
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.TeamForm
@@ -42,6 +45,12 @@ object RemoteData {
 
     /** شعارات الأندية وأسماؤها العربية من clubs.json. */
     suspend fun clubs(): List<ClubBadge>? = fetch("clubs.json") { ClubDirectory.parse(it) }
+
+    /** قرّاء القرآن ورواياتهم من reciters.json (مجمّعة من mp3quran.net). */
+    suspend fun reciters(): List<Reciter>? = fetch("reciters.json") { QuranRepository.recitersFrom(it) }
+
+    /** الإذاعات القرآنية المتأكدة من radios.json (بس اللي بيرجع 200). */
+    suspend fun radios(): List<RadioStation>? = fetch("radios.json") { QuranRepository.radiosFrom(it) }
 
     private suspend fun <T> fetch(file: String, parse: (String) -> T): T? = withContext(Dispatchers.IO) {
         try {
