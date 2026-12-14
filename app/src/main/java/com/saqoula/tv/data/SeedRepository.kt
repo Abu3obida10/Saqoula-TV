@@ -7,9 +7,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 /**
- * بيانات المرحلة الأولى: بتتقرا من ملفات JSON محلية (assets) بنفس عقد البيانات
- * اللي هيجي من طبقة البيانات المنشورة على الشبكة. ممنوع اختراع قناة أو معلق:
- * الحقل الفاضي بيتعرض كحالة واضحة في الواجهة.
+ * عقود البيانات المشتركة بين الملفات المحلية والملفات اللي بتنشرها طبقة البيانات.
  */
 data class Channel(
     val platform: String,
@@ -39,8 +37,16 @@ data class PrayerTimes(
 
 object SeedRepository {
 
-    fun matches(context: Context): List<ClubMatch> {
-        val text = context.assets.open("matches.json").bufferedReader().use { it.readText() }
+    fun matches(context: Context): List<ClubMatch> =
+        matchesFrom(context.assets.open("matches.json").bufferedReader().use { it.readText() })
+
+    fun prayerTimes(context: Context): PrayerTimes =
+        prayerFrom(context.assets.open("prayer_times.json").bufferedReader().use { it.readText() })
+
+    fun news(context: Context): List<String> =
+        newsFrom(context.assets.open("news.json").bufferedReader().use { it.readText() })
+
+    fun matchesFrom(text: String): List<ClubMatch> {
         val array = JSONArray(text)
         return (0 until array.length()).map { index ->
             val item = array.getJSONObject(index)
@@ -55,8 +61,8 @@ object SeedRepository {
                 homeScore = item.optNullableInt("home_score"),
                 awayScore = item.optNullableInt("away_score"),
                 channels = item.optJSONArray("channels")?.let { channels ->
-                    (0 until channels.length()).map { index2 ->
-                        val channel = channels.getJSONObject(index2)
+                    (0 until channels.length()).map { channelIndex ->
+                        val channel = channels.getJSONObject(channelIndex)
                         Channel(
                             platform = channel.optString("platform"),
                             name = channel.optString("name").ifBlank { null },
@@ -70,8 +76,7 @@ object SeedRepository {
         }
     }
 
-    fun prayerTimes(context: Context): PrayerTimes {
-        val text = context.assets.open("prayer_times.json").bufferedReader().use { it.readText() }
+    fun prayerFrom(text: String): PrayerTimes {
         val root = JSONObject(text)
         val timesJson = root.getJSONObject("times")
         val times = timesJson.keys().asSequence().associateWith { key ->
@@ -80,19 +85,31 @@ object SeedRepository {
         return PrayerTimes(city = root.optString("city"), times = times)
     }
 
-    fun news(context: Context): List<String> {
-        val text = context.assets.open("news.json").bufferedReader().use { it.readText() }
-        val array = JSONArray(text)
-        return (0 until array.length()).map { array.getString(it) }
+    fun newsFrom(text: String): List<String> {
+        val trimmed = text.trim()
+        if (!trimmed.startsWith("[")) {
+            val root = JSONObject(trimmed)
+            val items = root.optJSONArray("items") ?: return emptyList()
+            return (0 until items.length()).mapNotNull { index ->
+                items.optJSONObject(index)?.optString("title")?.ifBlank { null }
+            }
+        }
+        val array = JSONArray(trimmed)
+        return (0 until array.length()).mapNotNull { index ->
+            when {
+                array.isNull(index) -> null
+                else -> array.optString(index).ifBlank { null }
+            }
+        }
     }
 
     fun today(): LocalDate = LocalDate.now()
 }
 
 private fun JSONObject.optNullableInt(key: String): Int? =
-    if (has(key) && !isNull(key)) getInt(key) else null
+    if (has(key) && !isNull(key)) optInt(key) else null
 
 private fun JSONArray?.toStringList(): List<String> {
     if (this == null) return emptyList()
-    return (0 until length()).map { getString(it) }
+    return (0 until length()).map { optString(it) }
 }

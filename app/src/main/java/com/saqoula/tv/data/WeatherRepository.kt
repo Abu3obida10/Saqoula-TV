@@ -5,7 +5,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * الطقس لقرية سقولة بس. البيانات مؤقتاً من ملف محلي لحد ما تتربط طبقة البيانات.
+ * الطقس لقرية سقولة بس.
  */
 data class WeatherNow(val tempC: Int, val condition: String)
 
@@ -20,8 +20,10 @@ data class Weather(
 
 object WeatherRepository {
 
-    fun load(context: Context): Weather {
-        val text = context.assets.open("weather.json").bufferedReader().use { it.readText() }
+    fun load(context: Context): Weather =
+        parse(context.assets.open("weather.json").bufferedReader().use { it.readText() })
+
+    fun parse(text: String): Weather {
         val root = JSONObject(text)
         val nowJson = root.getJSONObject("now")
         val daysJson: JSONArray = root.optJSONArray("forecast") ?: JSONArray()

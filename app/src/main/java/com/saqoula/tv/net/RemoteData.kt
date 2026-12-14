@@ -1,0 +1,46 @@
+package com.saqoula.tv.net
+
+import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.PrayerTimes
+import com.saqoula.tv.data.SeedRepository
+import com.saqoula.tv.data.Weather
+import com.saqoula.tv.data.WeatherRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.net.HttpURLConnection
+import java.net.URL
+
+/**
+ * قراءة ملفات طبقة البيانات المنشورة. كل حاجة بترجع null لو فشلت، والتطبيق بيفضل
+ * على آخر بيانات متخزنة بدل ما يعرض شاشة فاضية.
+ */
+object RemoteData {
+
+    private const val BASE_URL = "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/data/"
+
+    suspend fun matches(): List<ClubMatch>? = fetch(BASE) { SeedRepository.matchesFrom(it) }
+
+    suspend fun prayer(): PrayerTimes? = fetch("prayer_times.json") { SeedRepository.prayerFrom(it) }
+
+    suspend fun news(): List<String>? = fetch("news.json") { SeedRepository.newsFrom(it) }
+
+    suspend fun weather(): Weather? = fetch("weather.json") { WeatherRepository.parse(it) }
+
+    private val BASE = "matches.json"
+
+    private suspend fun <T> fetch(file: String, parse: (String) -> T): T? = withContext(Dispatchers.IO) {
+        try {
+            val connection = (URL(BASE_URL + file).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 8000
+                readTimeout = 8000
+                setRequestProperty("Cache-Control", "no-cache")
+            }
+            val body = connection.inputStream.bufferedReader().use { it.readText() }
+            connection.disconnect()
+            parse(body)
+        } catch (error: Exception) {
+            null
+        }
+    }
+}
