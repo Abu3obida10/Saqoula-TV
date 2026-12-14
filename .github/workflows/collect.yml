@@ -22,6 +22,9 @@ jobs:
       - name: Collect
         run: python scripts/collect.py
 
+      - name: Collect news
+        run: python scripts/collect_news.py
+
       - name: Commit data
         run: |
           git config user.name "saqoula-data"
