@@ -1,0 +1,139 @@
+{
+  "club_id": "madrid",
+  "club_name": "ريال مدريد",
+  "competition": {
+    "id": 11,
+    "name": "LaLiga",
+    "name_ar": "الدوري الإسباني",
+    "season": 99
+  },
+  "standing": {
+    "competition_id": 11,
+    "competition_name": "LaLiga",
+    "season": 99,
+    "team": "Real Madrid",
+    "position": 2,
+    "points": 40,
+    "played": 17,
+    "wins": 13,
+    "draws": 1,
+    "losses": 3,
+    "goals_for": 44,
+    "goals_against": 14,
+    "rows_in_table": 20
+  },
+  "current_or_next": {
+    "game_id": 4906028,
+    "home": "Real Ávila",
+    "away": "Real Madrid",
+    "home_score": null,
+    "away_score": null,
+    "kickoff": "2026-12-17T22:00:00+02:00",
+    "status": "scheduled",
+    "competition": "Copa del Rey - 3rd Round",
+    "round": null,
+    "stage": "3rd Round"
+  },
+  "next_matches": [
+    {
+      "game_id": 4906028,
+      "home": "Real Ávila",
+      "away": "Real Madrid",
+      "home_score": null,
+      "away_score": null,
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "status": "scheduled",
+      "competition": "Copa del Rey - 3rd Round",
+      "round": null,
+      "stage": "3rd Round"
+    },
+    {
+      "game_id": 4750748,
+      "home": "Deportivo A Coruña",
+      "away": "Real Madrid",
+      "home_score": null,
+      "away_score": null,
+      "kickoff": "2026-12-20T22:00:00+02:00",
+      "status": "scheduled",
+      "competition": "LaLiga",
+      "round": 17,
+      "stage": ""
+    },
+    {
+      "game_id": 4750734,
+      "home": "Real Madrid",
+      "away": "Getafe",
+      "home_score": null,
+      "away_score": null,
+      "kickoff": "2027-01-03T17:15:00+02:00",
+      "status": "scheduled",
+      "competition": "LaLiga",
+      "round": 18,
+      "stage": ""
+    }
+  ],
+  "last_matches": [
+    {
+      "game_id": 4750754,
+      "home": "Real Madrid",
+      "away": "Osasuna",
+      "home_score": 5,
+      "away_score": 0,
+      "kickoff": "2026-12-13T22:00:00+02:00",
+      "status": "finished",
+      "competition": "LaLiga",
+      "round": 16,
+      "stage": ""
+    },
+    {
+      "game_id": 4828397,
+      "home": "Arsenal",
+      "away": "Real Madrid",
+      "home_score": 2,
+      "away_score": 4,
+      "kickoff": "2026-12-09T22:00:00+02:00",
+      "status": "finished",
+      "competition": "UEFA Champions League",
+      "round": 6,
+      "stage": ""
+    },
+    {
+      "game_id": 4750770,
+      "home": "Athletic Bilbao",
+      "away": "Real Madrid",
+      "home_score": 1,
+      "away_score": 1,
+      "kickoff": "2026-12-06T17:15:00+02:00",
+      "status": "finished",
+      "competition": "LaLiga",
+      "round": 15,
+      "stage": ""
+    },
+    {
+      "game_id": 4750685,
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "home_score": 0,
+      "away_score": 4,
+      "kickoff": "2026-12-02T20:00:00+02:00",
+      "status": "finished",
+      "competition": "LaLiga",
+      "round": 23,
+      "stage": ""
+    },
+    {
+      "game_id": 4750774,
+      "home": "Real Madrid",
+      "away": "Alaves",
+      "home_score": 1,
+      "away_score": 2,
+      "kickoff": "2026-11-28T22:00:00+02:00",
+      "status": "finished",
+      "competition": "LaLiga",
+      "round": 14,
+      "stage": ""
+    }
+  ],
+  "source": "365scores.com",
+  "fetched_at": "2026-12-14T15:53:52.398630+02:00"
+}

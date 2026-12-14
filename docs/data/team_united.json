@@ -1,0 +1,139 @@
+{
+  "club_id": "united",
+  "club_name": "مانشستر يونايتد",
+  "competition": {
+    "id": 7,
+    "name": "Premier League",
+    "name_ar": "الدوري الإنجليزي",
+    "season": 132
+  },
+  "standing": {
+    "competition_id": 7,
+    "competition_name": "Premier League",
+    "season": 132,
+    "team": "Manchester United",
+    "position": 19,
+    "points": 11,
+    "played": 15,
+    "wins": 2,
+    "draws": 5,
+    "losses": 8,
+    "goals_for": 19,
+    "goals_against": 32,
+    "rows_in_table": 20
+  },
+  "current_or_next": {
+    "game_id": 4741950,
+    "home": "Arsenal",
+    "away": "Manchester United",
+    "home_score": null,
+    "away_score": null,
+    "kickoff": "2026-12-20T18:30:00+02:00",
+    "status": "scheduled",
+    "competition": "Premier League",
+    "round": 16,
+    "stage": ""
+  },
+  "next_matches": [
+    {
+      "game_id": 4741950,
+      "home": "Arsenal",
+      "away": "Manchester United",
+      "home_score": null,
+      "away_score": null,
+      "kickoff": "2026-12-20T18:30:00+02:00",
+      "status": "scheduled",
+      "competition": "Premier League",
+      "round": 16,
+      "stage": ""
+    },
+    {
+      "game_id": 4741934,
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "home_score": null,
+      "away_score": null,
+      "kickoff": "2026-12-27T18:30:00+02:00",
+      "status": "scheduled",
+      "competition": "Premier League",
+      "round": 17,
+      "stage": ""
+    },
+    {
+      "game_id": 4741924,
+      "home": "Manchester United",
+      "away": "Sunderland",
+      "home_score": null,
+      "away_score": null,
+      "kickoff": "2026-12-30T21:30:00+02:00",
+      "status": "scheduled",
+      "competition": "Premier League",
+      "round": 18,
+      "stage": ""
+    }
+  ],
+  "last_matches": [
+    {
+      "game_id": 4741958,
+      "home": "Crystal Palace",
+      "away": "Manchester United",
+      "home_score": 2,
+      "away_score": 1,
+      "kickoff": "2026-12-13T21:00:00+02:00",
+      "status": "finished",
+      "competition": "Premier League",
+      "round": 15,
+      "stage": ""
+    },
+    {
+      "game_id": 4828408,
+      "home": "Manchester United",
+      "away": "RB Leipzig",
+      "home_score": 1,
+      "away_score": 1,
+      "kickoff": "2026-12-08T22:00:00+02:00",
+      "status": "finished",
+      "competition": "UEFA Champions League",
+      "round": 6,
+      "stage": ""
+    },
+    {
+      "game_id": 4741965,
+      "home": "Manchester United",
+      "away": "Coventry",
+      "home_score": 3,
+      "away_score": 1,
+      "kickoff": "2026-12-05T18:35:00+02:00",
+      "status": "finished",
+      "competition": "Premier League",
+      "round": 14,
+      "stage": ""
+    },
+    {
+      "game_id": 4741973,
+      "home": "Newcastle United",
+      "away": "Manchester United",
+      "home_score": 2,
+      "away_score": 1,
+      "kickoff": "2026-12-02T22:15:00+02:00",
+      "status": "finished",
+      "competition": "Premier League",
+      "round": 13,
+      "stage": ""
+    },
+    {
+      "game_id": 4741984,
+      "home": "Manchester United",
+      "away": "Brentford",
+      "home_score": 0,
+      "away_score": 4,
+      "kickoff": "2026-11-28T17:00:00+02:00",
+      "status": "finished",
+      "competition": "Premier League",
+      "round": 12,
+      "stage": ""
+    }
+  ],
+  "source": "365scores.com",
+  "fetched_at": "2026-12-14T15:53:52.398630+02:00"
+}

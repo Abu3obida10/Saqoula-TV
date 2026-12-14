@@ -1,0 +1,120 @@
+{
+  "club_id": "madrid",
+  "club_name": "ريال مدريد",
+  "competition": {
+    "id": 11,
+    "name": "LaLiga",
+    "name_ar": "الدوري الإسباني",
+    "season": 99
+  },
+  "ranked_by": "goals",
+  "scorers": [
+    {
+      "rank": 1,
+      "name": "Raphinha",
+      "team": "FC Barcelona",
+      "goals": 22,
+      "penalties": 5
+    },
+    {
+      "rank": 2,
+      "name": "Kylian Mbappe",
+      "team": "Real Madrid",
+      "goals": 15,
+      "penalties": 4
+    },
+    {
+      "rank": 3,
+      "name": "Yassir Zabiri",
+      "team": "Racing Santander",
+      "goals": 13,
+      "penalties": 0
+    },
+    {
+      "rank": 4,
+      "name": "Lamine Yamal",
+      "team": "FC Barcelona",
+      "goals": 12,
+      "penalties": 1
+    },
+    {
+      "rank": 5,
+      "name": "Fermín López",
+      "team": "FC Barcelona",
+      "goals": 10,
+      "penalties": 0
+    },
+    {
+      "rank": 6,
+      "name": "Ante Budimir",
+      "team": "Osasuna",
+      "goals": 10,
+      "penalties": 5
+    },
+    {
+      "rank": 7,
+      "name": "Roberto Fernández",
+      "team": "Espanyol",
+      "goals": 8,
+      "penalties": 0
+    },
+    {
+      "rank": 8,
+      "name": "Alex Grimaldo",
+      "team": "Atletico Madrid",
+      "goals": 8,
+      "penalties": 5
+    },
+    {
+      "rank": 9,
+      "name": "Adrián Niño",
+      "team": "Malaga",
+      "goals": 7,
+      "penalties": 0
+    },
+    {
+      "rank": 10,
+      "name": "Álex Baena",
+      "team": "Atletico Madrid",
+      "goals": 7,
+      "penalties": 0
+    },
+    {
+      "rank": 11,
+      "name": "Pierre Aubameyang",
+      "team": "Deportivo A Coruña",
+      "goals": 7,
+      "penalties": 0
+    },
+    {
+      "rank": 12,
+      "name": "Sergio Camello",
+      "team": "Rayo Vallecano",
+      "goals": 7,
+      "penalties": 0
+    },
+    {
+      "rank": 13,
+      "name": "Lucas Boyé",
+      "team": "Alaves",
+      "goals": 7,
+      "penalties": 2
+    },
+    {
+      "rank": 14,
+      "name": "Luka Sučić",
+      "team": "Real Sociedad",
+      "goals": 6,
+      "penalties": 0
+    },
+    {
+      "rank": 15,
+      "name": "Fer Niño",
+      "team": "Elche",
+      "goals": 6,
+      "penalties": 1
+    }
+  ],
+  "source": "365scores.com",
+  "fetched_at": "2026-12-14T15:53:53.684282+02:00"
+}

@@ -1,0 +1,120 @@
+{
+  "club_id": "ahly",
+  "club_name": "الأهلي",
+  "competition": {
+    "id": 552,
+    "name": "Premier League",
+    "name_ar": "الدوري المصري",
+    "season": 74
+  },
+  "ranked_by": "goals",
+  "scorers": [
+    {
+      "rank": 1,
+      "name": "Mahmoud Mamdouh",
+      "team": "Modern Sport FC",
+      "goals": 8,
+      "penalties": 0
+    },
+    {
+      "rank": 2,
+      "name": "Salah Mohsen",
+      "team": "Al Masry",
+      "goals": 5,
+      "penalties": 4
+    },
+    {
+      "rank": 3,
+      "name": "Hossam Hassan",
+      "team": "Al Ittehad",
+      "goals": 4,
+      "penalties": 0
+    },
+    {
+      "rank": 4,
+      "name": "Idrissa Thiam",
+      "team": "Al Mokawloon Al Arab",
+      "goals": 4,
+      "penalties": 0
+    },
+    {
+      "rank": 5,
+      "name": "Mawuli Wayo",
+      "team": "El Qanah FC",
+      "goals": 4,
+      "penalties": 0
+    },
+    {
+      "rank": 6,
+      "name": "Ahmed Sayed Zizo",
+      "team": "Al Ahly SC",
+      "goals": 4,
+      "penalties": 2
+    },
+    {
+      "rank": 7,
+      "name": "Ahmed Yasser Rayan",
+      "team": "National Bank Of Egypt",
+      "goals": 4,
+      "penalties": 2
+    },
+    {
+      "rank": 8,
+      "name": "Ahmed Bahbah",
+      "team": "Petrojet",
+      "goals": 3,
+      "penalties": 0
+    },
+    {
+      "rank": 9,
+      "name": "Chico Banza",
+      "team": "Zamalek SC",
+      "goals": 3,
+      "penalties": 0
+    },
+    {
+      "rank": 10,
+      "name": "Hossam Ghanem",
+      "team": "ENPPI",
+      "goals": 3,
+      "penalties": 0
+    },
+    {
+      "rank": 11,
+      "name": "Islam Mohareb",
+      "team": "El Geish",
+      "goals": 3,
+      "penalties": 0
+    },
+    {
+      "rank": 12,
+      "name": "Mohamed Reda Bobo",
+      "team": "Ceramica Cleopatra",
+      "goals": 3,
+      "penalties": 0
+    },
+    {
+      "rank": 13,
+      "name": "Mostafa El Badry",
+      "team": "Petrojet",
+      "goals": 3,
+      "penalties": 0
+    },
+    {
+      "rank": 14,
+      "name": "Mostafa Ziko",
+      "team": "Pyramids",
+      "goals": 3,
+      "penalties": 0
+    },
+    {
+      "rank": 15,
+      "name": "Salah Bouchama",
+      "team": "National Bank Of Egypt",
+      "goals": 3,
+      "penalties": 0
+    }
+  ],
+  "source": "365scores.com",
+  "fetched_at": "2026-12-14T15:53:53.684282+02:00"
+}

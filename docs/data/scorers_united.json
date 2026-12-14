@@ -1,0 +1,120 @@
+{
+  "club_id": "united",
+  "club_name": "مانشستر يونايتد",
+  "competition": {
+    "id": 7,
+    "name": "Premier League",
+    "name_ar": "الدوري الإنجليزي",
+    "season": 132
+  },
+  "ranked_by": "goals",
+  "scorers": [
+    {
+      "rank": 1,
+      "name": "Erling Haaland",
+      "team": "Manchester City",
+      "goals": 13,
+      "penalties": 1
+    },
+    {
+      "rank": 2,
+      "name": "Nicolas Jackson",
+      "team": "Aston Villa",
+      "goals": 9,
+      "penalties": 0
+    },
+    {
+      "rank": 3,
+      "name": "Dominic Calvert-Lewin",
+      "team": "Leeds United",
+      "goals": 8,
+      "penalties": 1
+    },
+    {
+      "rank": 4,
+      "name": "Alexander Isak",
+      "team": "Liverpool",
+      "goals": 7,
+      "penalties": 0
+    },
+    {
+      "rank": 5,
+      "name": "Thierno Barry",
+      "team": "Everton",
+      "goals": 7,
+      "penalties": 0
+    },
+    {
+      "rank": 6,
+      "name": "Alysson",
+      "team": "Aston Villa",
+      "goals": 6,
+      "penalties": 0
+    },
+    {
+      "rank": 7,
+      "name": "Evanilson",
+      "team": "Bournemouth",
+      "goals": 6,
+      "penalties": 0
+    },
+    {
+      "rank": 8,
+      "name": "Marcus Tavernier",
+      "team": "Bournemouth",
+      "goals": 6,
+      "penalties": 0
+    },
+    {
+      "rank": 9,
+      "name": "Morgan Rogers",
+      "team": "Chelsea",
+      "goals": 6,
+      "penalties": 0
+    },
+    {
+      "rank": 10,
+      "name": "Harvey Barnes",
+      "team": "Newcastle United",
+      "goals": 6,
+      "penalties": 1
+    },
+    {
+      "rank": 11,
+      "name": "Oliver McBurnie",
+      "team": "Hull City",
+      "goals": 6,
+      "penalties": 2
+    },
+    {
+      "rank": 12,
+      "name": "Bryan Mbeumo",
+      "team": "Manchester United",
+      "goals": 5,
+      "penalties": 0
+    },
+    {
+      "rank": 13,
+      "name": "Jean Philippe Mateta",
+      "team": "Crystal Palace",
+      "goals": 5,
+      "penalties": 0
+    },
+    {
+      "rank": 14,
+      "name": "João Pedro",
+      "team": "Chelsea",
+      "goals": 5,
+      "penalties": 0
+    },
+    {
+      "rank": 15,
+      "name": "Keane Lewis Potter",
+      "team": "Brentford",
+      "goals": 5,
+      "penalties": 0
+    }
+  ],
+  "source": "365scores.com",
+  "fetched_at": "2026-12-14T15:53:53.684282+02:00"
+}
