@@ -52,10 +52,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.AppsRepository
+import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.DeviceApp
 import com.saqoula.tv.data.PrayerTimes
@@ -63,11 +62,16 @@ import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.TeamForm
 import com.saqoula.tv.data.Weather
 import com.saqoula.tv.data.WeatherRepository
+import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
-import com.saqoula.tv.ui.theme.AlertRed
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.Gold
+import com.saqoula.tv.ui.theme.Line
+import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
+import com.saqoula.tv.ui.theme.SaqoulaRadius
+import com.saqoula.tv.ui.theme.SaqoulaSpace
+import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 import kotlinx.coroutines.delay
 import java.time.LocalDate
@@ -95,6 +99,12 @@ private val menuItems = listOf(
     MenuItem("الإعدادات", ready = false),
 )
 
+/**
+ * الرئيسية — 1280×720dp
+ *
+ * الارتفاع مقسوم كده: هيدر ~56 + كروت الفرق weight(1) + صلاة/طقس 104 + تطبيقات 88
+ * + شريط أخبار 44 + مسافات 38 + بادنج 24 = 354 ثابتة، والباقي (≈366) للكروت.
+ */
 @Composable
 fun HomeScreen(
     matches: List<ClubMatch>,
@@ -108,6 +118,7 @@ fun HomeScreen(
     var news by remember { mutableStateOf(SeedRepository.news(context)) }
     var weather by remember { mutableStateOf(WeatherRepository.load(context)) }
     var forms by remember { mutableStateOf<Map<String, TeamForm>>(emptyMap()) }
+    var scorerPhotos by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     val apps = remember { AppsRepository.launchableApps(context) }
 
     var online by remember { mutableStateOf(isOnline(context)) }
@@ -139,14 +150,29 @@ fun HomeScreen(
         }
     }
 
+    // صور الهدافين: بتتجاب مرة واحدة من جدول هدافي كل نادي، والربط بالاسم.
+    LaunchedEffect(matches) {
+        if (scorerPhotos.isNotEmpty()) return@LaunchedEffect
+        val photos = mutableMapOf<String, String>()
+        val clubIds = matches.map { it.clubId }.filter { it.isNotBlank() }.distinct()
+        for (clubId in clubIds) {
+            val table = RemoteData.scorers(clubId) ?: continue
+            table.rows.forEach { row ->
+                val url = row.image
+                if (url != null) photos[scorerKey(row.name)] = url
+            }
+        }
+        if (photos.isNotEmpty()) scorerPhotos = photos
+    }
+
     val now = LocalDateTime.now()
     val next = nextPrayer(prayer.times, now.toLocalTime())
 
-    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    GradientBackdrop {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 24.dp, vertical = 12.dp),
+                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
         ) {
             HeaderBar(
                 nextPrayerName = next?.first,
@@ -154,35 +180,37 @@ fun HomeScreen(
                 onMenu = { menuOpen = true },
             )
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(SaqoulaSpace.S8))
 
             Row(
                 modifier = Modifier.fillMaxWidth().weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
-                matches.forEach { match ->
+                matches.forEachIndexed { index, match ->
                     MatchCard(
                         match = match,
                         form = forms[match.clubId],
+                        photos = scorerPhotos,
+                        index = index,
                         onClick = { onOpenMatch(match) },
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                 }
             }
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(SaqoulaSpace.S8))
 
             Row(
-                modifier = Modifier.fillMaxWidth().height(100.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxWidth().height(104.dp),
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
                 PrayerCard(prayer = prayer, nextName = next?.first, modifier = Modifier.weight(1.4f))
                 WeatherCard(weather = weather, modifier = Modifier.weight(1f))
             }
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(SaqoulaSpace.S8))
 
-            Box(modifier = Modifier.fillMaxWidth().height(70.dp)) {
+            Box(modifier = Modifier.fillMaxWidth().height(88.dp)) {
                 AppsRow(apps = apps, context = context)
             }
 
@@ -217,21 +245,44 @@ private fun HeaderBar(nextPrayerName: String?, minutesLeft: Long?, onMenu: () ->
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        ) {
             MenuButton(onMenu)
-            Spacer(Modifier.width(10.dp))
             Column {
-                Text(text = "Madrid", color = Gold, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-                Text(text = "$gregorian  •  $hijriText هـ", color = Muted, fontSize = 14.sp)
+                Text(
+                    text = "Madrid",
+                    color = Gold,
+                    fontSize = SaqoulaType.title,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = "$gregorian  •  $hijriText هـ",
+                    color = Muted,
+                    fontSize = SaqoulaType.caption,
+                )
             }
         }
 
         Column(horizontalAlignment = Alignment.End) {
             if (nextPrayerName != null && minutesLeft != null) {
-                Text(text = "الصلاة القادمة: $nextPrayerName", color = SoftWhite, fontSize = 18.sp)
-                Text(text = "باقي $minutesLeft دقيقة", color = Gold, fontSize = 16.sp)
+                Text(
+                    text = "الصلاة القادمة: $nextPrayerName",
+                    color = SoftWhite,
+                    fontSize = SaqoulaType.body,
+                )
+                Text(
+                    text = "باقي $minutesLeft دقيقة",
+                    color = Gold,
+                    fontSize = SaqoulaType.caption,
+                )
             } else {
-                Text(text = "الصلاة القادمة: —", color = Muted, fontSize = 16.sp)
+                Text(
+                    text = "الصلاة القادمة: —",
+                    color = Muted,
+                    fontSize = SaqoulaType.caption,
+                )
             }
         }
     }
@@ -240,16 +291,24 @@ private fun HeaderBar(nextPrayerName: String?, minutesLeft: Long?, onMenu: () ->
 @Composable
 private fun MenuButton(onMenu: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
     Box(
         modifier = Modifier
-            .size(42.dp)
-            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, RoundedCornerShape(10.dp))
-            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Color(0x33FFFFFF), RoundedCornerShape(10.dp))
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
+            .size(48.dp)
+            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onMenu() },
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = "≡", color = SoftWhite, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Text(
+            text = "≡",
+            color = SoftWhite,
+            fontSize = SaqoulaType.body,
+            fontWeight = FontWeight.Bold,
+        )
     }
 }
 
@@ -268,17 +327,23 @@ private fun SideMenu(onClose: () -> Unit, onOpenMatches: () -> Unit) {
         )
         Column(
             modifier = Modifier
-                .width(340.dp)
+                .width(360.dp)
                 .fillMaxHeight()
                 .background(CardNavy)
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(SaqoulaSpace.S24),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Text(text = "الأقسام", color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "الأقسام",
+                color = Gold,
+                fontSize = SaqoulaType.title,
+                fontWeight = FontWeight.Bold,
+            )
+            Spacer(Modifier.height(SaqoulaSpace.S4))
             menuItems.forEachIndexed { index, item ->
                 MenuRow(
                     item = item,
+                    index = index,
                     onClose = onClose,
                     onOpenMatches = onOpenMatches,
                     modifier = if (index == 0) Modifier.focusRequester(focusRequester) else Modifier,
@@ -291,16 +356,22 @@ private fun SideMenu(onClose: () -> Unit, onOpenMatches: () -> Unit) {
 @Composable
 private fun MenuRow(
     item: MenuItem,
+    index: Int,
     onClose: () -> Unit,
     onOpenMatches: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+
     val base = modifier
+        .entranceStagger(index)
+        .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+        .pressBounce()
         .fillMaxWidth()
-        .background(if (focused) Gold.copy(alpha = 0.18f) else Color.Transparent, RoundedCornerShape(10.dp))
-        .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Color(0x22FFFFFF), RoundedCornerShape(10.dp))
-        .padding(horizontal = 14.dp, vertical = 10.dp)
+        .background(if (focused) Gold.copy(alpha = 0.18f) else Color.Transparent, shape)
+        .border(1.dp, if (focused) Gold else Line, shape)
+        .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S12)
 
     val interactive = if (item.ready) {
         base.onFocusChanged { focused = it.isFocused }.clickable {
@@ -318,11 +389,15 @@ private fun MenuRow(
     ) {
         Text(
             text = item.title,
-            color = if (item.ready) SoftWhite else Muted.copy(alpha = 0.6f),
-            fontSize = 18.sp,
+            color = if (item.ready) SoftWhite else Muted.copy(alpha = 0.7f),
+            fontSize = SaqoulaType.body,
         )
         if (!item.ready) {
-            Text(text = "قريبًا", color = Muted.copy(alpha = 0.6f), fontSize = 13.sp)
+            Text(
+                text = "قريبًا",
+                color = Muted.copy(alpha = 0.7f),
+                fontSize = SaqoulaType.caption,
+            )
         }
     }
 }
@@ -331,90 +406,142 @@ private fun MenuRow(
 private fun MatchCard(
     match: ClubMatch,
     form: TeamForm?,
+    photos: Map<String, String>,
+    index: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.Card)
+    val clubLogo = ClubDirectory.logoFor(match.clubName)
 
     Column(
         modifier = modifier
-            .background(CardNavy, RoundedCornerShape(18.dp))
-            .border(
-                width = if (focused) 4.dp else 1.dp,
-                color = if (focused) Gold else Color(0x33FFFFFF),
-                shape = RoundedCornerShape(18.dp),
-            )
+            .entranceStagger(index)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.Card)
+            .pressBounce()
+            .background(CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onClick() }
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(SaqoulaSpace.S12),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(text = match.clubName, color = Gold, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-
-        if (form?.position != null) {
-            Text(
-                text = "المركز ${form.position} • ${form.points ?: 0} نقطة",
-                color = Muted,
-                fontSize = 13.sp,
-                maxLines = 1,
-            )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        ) {
+            RemoteImage(url = clubLogo, size = 36.dp, letter = match.clubName)
+            Column {
+                Text(
+                    text = match.clubName,
+                    color = Gold,
+                    fontSize = SaqoulaType.bodyLarge,
+                    fontWeight = FontWeight.Bold,
+                )
+                if (form?.position != null) {
+                    Text(
+                        text = "المركز ${form.position} • ${form.points ?: 0} نقطة",
+                        color = Muted,
+                        fontSize = SaqoulaType.caption,
+                    )
+                }
+            }
         }
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TeamBlock(name = match.home, scorers = match.scorersHome, modifier = Modifier.weight(1f))
-            Text(text = scoreText(match), color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-            TeamBlock(name = match.away, scorers = match.scorersAway, modifier = Modifier.weight(1f))
+            TeamBlock(
+                name = match.home,
+                arabic = match.homeNameAr,
+                scorers = match.scorersHome,
+                photos = photos,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = scoreText(match),
+                color = Gold,
+                fontSize = SaqoulaType.title,
+                fontWeight = FontWeight.Bold,
+            )
+            TeamBlock(
+                name = match.away,
+                arabic = match.awayNameAr,
+                scorers = match.scorersAway,
+                photos = photos,
+                modifier = Modifier.weight(1f),
+            )
         }
 
-        Text(text = statusLine(match), color = SoftWhite, fontSize = 16.sp, maxLines = 2)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            if (isLiveMatch(match)) PulseDot(dotSize = 8.dp)
+            Text(
+                text = statusLine(match),
+                color = SoftWhite,
+                fontSize = SaqoulaType.caption,
+            )
+        }
 
         val channel = match.channels.firstOrNull()
         Text(
             text = if (channel?.name == null) "القناة: لم يُعلن بعد" else "القناة: ${channel.name}",
             color = Muted,
-            fontSize = 14.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = SaqoulaType.caption,
         )
         Text(
             text = if (channel?.commentator == null) "المعلق: لم يُعلن بعد" else "المعلق: ${channel.commentator}",
             color = Muted,
-            fontSize = 14.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = SaqoulaType.caption,
         )
     }
 }
 
 @Composable
-private fun TeamBlock(name: String, scorers: List<String>, modifier: Modifier = Modifier) {
+private fun TeamBlock(
+    name: String,
+    arabic: String?,
+    scorers: List<String>,
+    photos: Map<String, String>,
+    modifier: Modifier = Modifier,
+) {
     val shown = scorers.take(2)
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
-            text = if (name.isBlank()) "—" else name,
-            color = SoftWhite,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+    val display = matchTeamName(name, arabic)
+    val logo = ClubDirectory.logoFor(arabic, name)
+
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            RemoteImage(url = logo, size = 28.dp, letter = display)
+            Text(
+                text = display,
+                color = SoftWhite,
+                fontSize = SaqoulaType.caption,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+
         if (shown.isEmpty()) {
-            Text(text = "الهدافين: —", color = Muted, fontSize = 11.sp)
+            Text(text = "الهدافين: —", color = Muted, fontSize = SaqoulaType.caption)
         } else {
             shown.forEach { scorer ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier.size(14.dp).background(Gold.copy(alpha = 0.25f), CircleShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(text = scorer.take(1), color = Gold, fontSize = 8.sp, fontWeight = FontWeight.Bold)
-                    }
-                    Spacer(Modifier.width(3.dp))
-                    Text(text = scorer, color = SoftWhite, fontSize = 11.sp, maxLines = 1)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                ) {
+                    RemoteImage(url = photos[scorerKey(scorer)], size = 28.dp, letter = scorer)
+                    Text(
+                        text = scorer,
+                        color = SoftWhite,
+                        fontSize = SaqoulaType.caption,
+                    )
                 }
             }
         }
@@ -423,30 +550,36 @@ private fun TeamBlock(name: String, scorers: List<String>, modifier: Modifier = 
 
 @Composable
 private fun PrayerCard(prayer: PrayerTimes, nextName: String?, modifier: Modifier = Modifier) {
-    var focused by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
             .fillMaxHeight()
-            .background(CardNavy, RoundedCornerShape(14.dp))
-            .border(if (focused) 3.dp else 1.dp, if (focused) Gold else Color(0x33FFFFFF), RoundedCornerShape(14.dp))
-            .onFocusChanged { focused = it.isFocused }
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
+            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
+            .padding(SaqoulaSpace.S12),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        Text(text = "مواقيت الصلاة • ${prayer.city}", color = Gold, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(
+            text = "مواقيت الصلاة • ${prayer.city}",
+            color = Gold,
+            fontSize = SaqoulaType.caption,
+            fontWeight = FontWeight.Bold,
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
             prayer.times.forEach { (name, time) ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = name,
                         color = if (name == nextName) Gold else Muted,
-                        fontSize = 12.sp,
+                        fontSize = SaqoulaType.caption,
                         fontWeight = if (name == nextName) FontWeight.Bold else FontWeight.Normal,
                     )
                     Text(
                         text = DateTimeFormatter.ofPattern("h:mm", arabicLocale).format(time),
                         color = if (name == nextName) Gold else SoftWhite,
-                        fontSize = 15.sp,
+                        fontSize = SaqoulaType.caption,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
@@ -457,29 +590,35 @@ private fun PrayerCard(prayer: PrayerTimes, nextName: String?, modifier: Modifie
 
 @Composable
 private fun WeatherCard(weather: Weather, modifier: Modifier = Modifier) {
-    var focused by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
             .fillMaxHeight()
-            .background(CardNavy, RoundedCornerShape(14.dp))
-            .border(if (focused) 3.dp else 1.dp, if (focused) Gold else Color(0x33FFFFFF), RoundedCornerShape(14.dp))
-            .onFocusChanged { focused = it.isFocused }
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
+            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
+            .padding(SaqoulaSpace.S12),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(text = "${weather.now.tempC}°", color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.width(8.dp))
+            Text(
+                text = "${weather.now.tempC}°",
+                color = Gold,
+                fontSize = SaqoulaType.title,
+                fontWeight = FontWeight.Bold,
+            )
+            Spacer(Modifier.width(SaqoulaSpace.S8))
             Column {
-                Text(text = weather.now.condition, color = SoftWhite, fontSize = 13.sp)
-                Text(text = weather.city, color = Muted, fontSize = 11.sp, maxLines = 1)
+                Text(text = weather.now.condition, color = SoftWhite, fontSize = SaqoulaType.caption)
+                Text(text = weather.city, color = Muted, fontSize = SaqoulaType.caption)
             }
         }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
             weather.forecast.take(5).forEach { day ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(text = day.day, color = Muted, fontSize = 10.sp, maxLines = 1)
-                    Text(text = "${day.high}°", color = SoftWhite, fontSize = 13.sp)
+                    Text(text = day.day, color = Muted, fontSize = SaqoulaType.caption)
+                    Text(text = "${day.high}°", color = SoftWhite, fontSize = SaqoulaType.caption)
                 }
             }
         }
@@ -489,31 +628,38 @@ private fun WeatherCard(weather: Weather, modifier: Modifier = Modifier) {
 @Composable
 private fun AppsRow(apps: List<DeviceApp>, context: Context) {
     if (apps.isEmpty()) return
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12)) {
         items(apps) { app ->
             var focused by remember { mutableStateOf(false) }
+            val shape = RoundedCornerShape(SaqoulaRadius.S)
             Column(
                 modifier = Modifier
-                    .width(80.dp)
+                    .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+                    .pressBounce()
+                    .width(104.dp)
                     .fillMaxHeight()
-                    .background(CardNavy, RoundedCornerShape(12.dp))
-                    .border(if (focused) 3.dp else 1.dp, if (focused) Gold else Color(0x22FFFFFF), RoundedCornerShape(12.dp))
+                    .background(CardNavy, shape)
+                    .border(1.dp, if (focused) Gold else Line, shape)
                     .onFocusChanged { focused = it.isFocused }
                     .clickable { AppsRepository.launch(context, app.packageName) }
-                    .padding(6.dp),
+                    .padding(SaqoulaSpace.S8),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
             ) {
                 val icon = app.icon
                 if (icon != null) {
-                    Image(bitmap = icon, contentDescription = app.label, modifier = Modifier.size(32.dp))
+                    Image(
+                        bitmap = icon,
+                        contentDescription = app.label,
+                        modifier = Modifier.size(40.dp),
+                    )
                 } else {
-                    Box(modifier = Modifier.size(32.dp).background(Gold.copy(alpha = 0.2f), CircleShape))
+                    Box(modifier = Modifier.size(40.dp).background(Gold.copy(alpha = 0.2f), CircleShape))
                 }
                 Text(
                     text = app.label,
                     color = SoftWhite,
-                    fontSize = 10.sp,
+                    fontSize = SaqoulaType.caption,
                     maxLines = 1,
                     textAlign = TextAlign.Center,
                     overflow = TextOverflow.Ellipsis,
@@ -531,13 +677,13 @@ private fun NewsTicker(news: List<String>) {
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .height(40.dp)
-            .background(CardNavy, RoundedCornerShape(10.dp))
-            .padding(horizontal = 12.dp),
+            .height(44.dp)
+            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+            .padding(horizontal = SaqoulaSpace.S12),
     ) {
         val density = LocalDensity.current
         val containerWidth = constraints.maxWidth.toFloat()
-        val textWidth = with(density) { (line.length * 7).dp.toPx() }
+        val textWidth = with(density) { (line.length * 8).dp.toPx() }
         val duration = ((textWidth + containerWidth) / 40f).toInt().coerceIn(15000, 90000)
 
         val transition = rememberInfiniteTransition(label = "news")
@@ -555,13 +701,21 @@ private fun NewsTicker(news: List<String>) {
             modifier = Modifier.fillMaxHeight(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = "عاجل", color = AlertRed, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.width(10.dp))
-            Box(modifier = Modifier.weight(1f).fillMaxHeight().clipToBounds(), contentAlignment = Alignment.CenterStart) {
+            Text(
+                text = "عاجل",
+                color = Live,
+                fontSize = SaqoulaType.caption,
+                fontWeight = FontWeight.Bold,
+            )
+            Spacer(Modifier.width(SaqoulaSpace.S12))
+            Box(
+                modifier = Modifier.weight(1f).fillMaxHeight().clipToBounds(),
+                contentAlignment = Alignment.CenterStart,
+            ) {
                 Text(
                     text = line,
                     color = SoftWhite,
-                    fontSize = 14.sp,
+                    fontSize = SaqoulaType.caption,
                     maxLines = 1,
                     softWrap = false,
                     modifier = Modifier.offset { IntOffset(shift.roundToInt(), 0) },
@@ -577,12 +731,24 @@ private fun OfflineBar(lastUpdated: LocalTime) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(AlertRed.copy(alpha = 0.9f), RoundedCornerShape(8.dp))
-            .padding(horizontal = 12.dp, vertical = 4.dp),
+            .background(Live.copy(alpha = 0.22f), RoundedCornerShape(SaqoulaRadius.Xs))
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
         horizontalArrangement = Arrangement.Center,
     ) {
-        Text(text = "لا يوجد إنترنت • آخر تحديث $formatted", color = SoftWhite, fontSize = 13.sp)
+        Text(
+            text = "لا يوجد إنترنت • آخر تحديث $formatted",
+            color = SoftWhite,
+            fontSize = SaqoulaType.caption,
+        )
     }
+}
+
+/** مفتاح ربط اسم الهداف بين matches.json وجدول الهدافين (بينشال الدقيقة). */
+private fun scorerKey(raw: String): String {
+    var name = raw.trim().substringBefore("'")
+    name = name.substringBefore("’").trimEnd()
+    name = name.dropLastWhile { it.isDigit() || it == '\'' || it == '’' }
+    return name.trim().lowercase(Locale.ROOT)
 }
 
 private fun scoreText(match: ClubMatch): String {

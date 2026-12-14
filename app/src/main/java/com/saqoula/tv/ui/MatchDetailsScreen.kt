@@ -26,29 +26,31 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.ScorerRow
 import com.saqoula.tv.data.ScorersTable
 import com.saqoula.tv.data.TeamMatch
 import com.saqoula.tv.data.TeamProfile
 import com.saqoula.tv.data.TeamStanding
+import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
+import com.saqoula.tv.ui.theme.SaqoulaRadius
+import com.saqoula.tv.ui.theme.SaqoulaSpace
+import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * صفحة تفاصيل المباراة: الفريقين والنتيجة والقناة والمعلق، وآخر 5 مباريات وترتيب كل فريق
- * من team_<club>.json، وجدول الهدافين من scorers_<club>.json.
+ * صفحة تفاصيل المباراة: الفريقين والشعارين والنتيجة والقناة والمعلق، وآخر 5 مباريات
+ * وترتيب كل فريق من team_<club>.json، وجدول الهدافين بصورهم من scorers_<club>.json.
  * زر الرجوع في الريموت بيرجع خطوة (للرئيسية).
  */
 @Composable
@@ -77,98 +79,133 @@ fun MatchDetailsScreen(
     val arabicNames = remember(matches) {
         matches.groupBy { it.clubId }.mapValues { entry -> entry.value.first().clubName }
     }
-    val homeClubId = remember(match.home, profiles, arabicNames) {
-        clubIdOf(match.home, profiles, arabicNames)
+    val homeClubId = remember(match.home, match.homeNameAr, profiles, arabicNames) {
+        clubIdOf(match.home, match.homeNameAr, profiles, arabicNames)
     }
-    val awayClubId = remember(match.away, profiles, arabicNames) {
-        clubIdOf(match.away, profiles, arabicNames)
+    val awayClubId = remember(match.away, match.awayNameAr, profiles, arabicNames) {
+        clubIdOf(match.away, match.awayNameAr, profiles, arabicNames)
     }
     val homeProfile = homeClubId?.let { profiles[it] }
     val awayProfile = awayClubId?.let { profiles[it] }
     val scorersTable = scorers[match.clubId] ?: scorers.values.firstOrNull()
     val competition = profiles[match.clubId]?.competition ?: scorersTable?.competition
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 24.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+    val homeName = matchTeamName(match.home, match.homeNameAr)
+    val awayName = matchTeamName(match.away, match.awayNameAr)
+    val homeLogo = ClubDirectory.logoFor(match.homeNameAr, match.home)
+    val awayLogo = ClubDirectory.logoFor(match.awayNameAr, match.away)
+
+    GradientBackdrop {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            BackButton(onBack)
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = competition ?: "تفاصيل المباراة",
-                    color = Gold,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(text = matchDateLine(match), color = Muted, fontSize = 16.sp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+            ) {
+                BackButton(onBack)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = competition ?: "تفاصيل المباراة",
+                        color = Gold,
+                        fontSize = SaqoulaType.body,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(text = matchDateLine(match), color = Muted, fontSize = SaqoulaType.caption)
+                }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                ) {
+                    if (isLiveMatch(match)) PulseDot(dotSize = 8.dp)
+                    Text(
+                        text = matchStatusLabel(match),
+                        color = matchStatusColor(match),
+                        fontSize = SaqoulaType.body,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
             }
-            Text(
-                text = matchStatusLabel(match),
-                color = matchStatusColor(match),
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TeamTitle(name = homeName, logo = homeLogo, modifier = Modifier.weight(1f))
+                Text(
+                    text = matchScoreText(match),
+                    color = Gold,
+                    fontSize = SaqoulaType.score,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = SaqoulaSpace.S16),
+                )
+                TeamTitle(
+                    name = awayName,
+                    logo = awayLogo,
+                    modifier = Modifier.weight(1f),
+                    alignEnd = true,
+                )
+            }
+
+            Text(text = channelLine(match), color = SoftWhite, fontSize = SaqoulaType.caption)
+            Text(text = commentatorLine(match), color = Muted, fontSize = SaqoulaType.caption)
+
+            Row(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+            ) {
+                TeamColumn(
+                    title = homeName,
+                    logo = homeLogo,
+                    profile = homeProfile,
+                    modifier = Modifier.weight(1.15f),
+                )
+                TeamColumn(
+                    title = awayName,
+                    logo = awayLogo,
+                    profile = awayProfile,
+                    modifier = Modifier.weight(1.15f),
+                )
+                ScorersColumn(
+                    title = scorersTable?.competition ?: competition,
+                    table = scorersTable,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
+    }
+}
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = matchTeamName(match.home),
-                color = SoftWhite,
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.Start,
-            )
-            Text(
-                text = matchScoreText(match),
-                color = Gold,
-                fontSize = 44.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
-            Text(
-                text = matchTeamName(match.away),
-                color = SoftWhite,
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.End,
-            )
+@Composable
+private fun TeamTitle(
+    name: String,
+    logo: String?,
+    modifier: Modifier = Modifier,
+    alignEnd: Boolean = false,
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = if (alignEnd) Arrangement.End else Arrangement.Start,
+    ) {
+        if (!alignEnd) {
+            RemoteImage(url = logo, size = 40.dp, letter = name)
+            Spacer(Modifier.width(SaqoulaSpace.S12))
         }
-
-        Text(text = channelLine(match), color = SoftWhite, fontSize = 16.sp)
-        Text(text = commentatorLine(match), color = Muted, fontSize = 16.sp)
-
-        Row(
-            modifier = Modifier.fillMaxWidth().weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            TeamColumn(
-                title = matchTeamName(match.home),
-                profile = homeProfile,
-                modifier = Modifier.weight(1.15f),
-            )
-            TeamColumn(
-                title = matchTeamName(match.away),
-                profile = awayProfile,
-                modifier = Modifier.weight(1.15f),
-            )
-            ScorersColumn(
-                title = scorersTable?.competition ?: competition,
-                table = scorersTable,
-                modifier = Modifier.weight(1f),
-            )
+        Text(
+            text = name,
+            color = SoftWhite,
+            fontSize = SaqoulaType.title,
+            fontWeight = FontWeight.Bold,
+            textAlign = if (alignEnd) TextAlign.End else TextAlign.Start,
+        )
+        if (alignEnd) {
+            Spacer(Modifier.width(SaqoulaSpace.S12))
+            RemoteImage(url = logo, size = 40.dp, letter = name)
         }
     }
 }
@@ -176,37 +213,66 @@ fun MatchDetailsScreen(
 @Composable
 private fun BackButton(onBack: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
     Box(
         modifier = Modifier
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
             .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
-            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Color(0x33FFFFFF), shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onBack() }
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = "رجوع", color = SoftWhite, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(
+            text = "رجوع",
+            color = SoftWhite,
+            fontSize = SaqoulaType.caption,
+            fontWeight = FontWeight.Bold,
+        )
     }
 }
 
 @Composable
-private fun TeamColumn(title: String, profile: TeamProfile?, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(14.dp)
+private fun TeamColumn(
+    title: String,
+    logo: String?,
+    profile: TeamProfile?,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
         modifier = modifier
             .fillMaxHeight()
             .background(CardNavy, shape)
             .border(1.dp, Line, shape)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(SaqoulaSpace.S12),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        Text(text = title, color = Gold, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            RemoteImage(url = logo, size = 32.dp, letter = title)
+            Text(
+                text = title,
+                color = Gold,
+                fontSize = SaqoulaType.bodyLarge,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+
         val standing = profile?.standing
         if (standing != null) {
-            Text(text = standingLine(standing), color = SoftWhite, fontSize = 16.sp)
+            Text(
+                text = standingLine(standing),
+                color = SoftWhite,
+                fontSize = SaqoulaType.caption,
+            )
         }
-        Text(text = "آخر 5 مباريات", color = Muted, fontSize = 16.sp)
+
+        Text(text = "آخر 5 مباريات", color = Muted, fontSize = SaqoulaType.caption)
         val lastMatches = profile?.lastMatches.orEmpty().take(5)
         if (lastMatches.isEmpty()) {
             Text(
@@ -216,7 +282,7 @@ private fun TeamColumn(title: String, profile: TeamProfile?, modifier: Modifier 
                     "مفيش مباريات مسجلة"
                 },
                 color = Muted,
-                fontSize = 16.sp,
+                fontSize = SaqoulaType.caption,
             )
         } else {
             lastMatches.forEach { teamMatch ->
@@ -231,40 +297,63 @@ private fun TeamMatchRow(match: TeamMatch, teamName: String?) {
     val line = teamMatchLine(match, teamName)
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.size(10.dp).background(line.color, CircleShape))
-        Spacer(Modifier.width(6.dp))
-        Text(text = "${line.date} • ${line.text}", color = SoftWhite, fontSize = 16.sp)
+        Spacer(Modifier.width(SaqoulaSpace.S8))
+        Text(
+            text = "${line.date} • ${line.text}",
+            color = SoftWhite,
+            fontSize = SaqoulaType.caption,
+        )
     }
 }
 
 @Composable
 private fun ScorersColumn(title: String?, table: ScorersTable?, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
         modifier = modifier
             .fillMaxHeight()
             .background(CardNavy, shape)
             .border(1.dp, Line, shape)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(SaqoulaSpace.S12),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
         Text(
             text = if (title == null) "الهدافين" else "هدافين $title",
             color = Gold,
-            fontSize = 18.sp,
+            fontSize = SaqoulaType.bodyLarge,
             fontWeight = FontWeight.Bold,
         )
         val rows = table?.rows.orEmpty().take(6)
         if (rows.isEmpty()) {
-            Text(text = "جدول الهدافين لسه مش متاح", color = Muted, fontSize = 16.sp)
+            Text(text = "جدول الهدافين لسه مش متاح", color = Muted, fontSize = SaqoulaType.caption)
         } else {
             rows.forEach { row ->
-                Text(text = scorerLine(row), color = SoftWhite, fontSize = 16.sp)
+                ScorerLine(row)
             }
             val total = table?.rows?.size ?: 0
             if (total > rows.size) {
-                Text(text = "أول ${rows.size} من $total", color = Muted, fontSize = 16.sp)
+                Text(
+                    text = "أول ${rows.size} من $total",
+                    color = Muted,
+                    fontSize = SaqoulaType.caption,
+                )
             }
         }
+    }
+}
+
+@Composable
+private fun ScorerLine(row: ScorerRow) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        RemoteImage(url = row.image, size = 28.dp, letter = row.name)
+        Text(
+            text = scorerLine(row),
+            color = SoftWhite,
+            fontSize = SaqoulaType.caption,
+        )
     }
 }
 
@@ -295,14 +384,22 @@ private fun commentatorLine(match: ClubMatch): String {
 /** بيربط اسم الفريق في matches.json بملف team_<club>.json بتاعه (بالعربي أو الإنجليزي). */
 private fun clubIdOf(
     name: String,
+    arabic: String?,
     profiles: Map<String, TeamProfile>,
     arabicNames: Map<String, String>,
 ): String? {
-    val clean = name.trim()
-    if (clean.isBlank()) return null
+    val english = name.trim()
+    val ar = arabic?.trim().orEmpty()
     return profiles.entries.firstOrNull { (clubId, profile) ->
-        profile.standing?.teamName?.trim().equals(clean, ignoreCase = true) ||
-            profile.clubName.trim() == clean ||
-            arabicNames[clubId]?.trim() == clean
+        matchesName(profile.standing?.teamName, english, ar) ||
+            matchesName(profile.clubName, english, ar) ||
+            matchesName(arabicNames[clubId], english, ar)
     }?.key
+}
+
+private fun matchesName(candidate: String?, english: String, arabic: String): Boolean {
+    val value = candidate?.trim().orEmpty()
+    if (value.isBlank()) return false
+    if (english.isNotBlank() && value.equals(english, ignoreCase = true)) return true
+    return arabic.isNotBlank() && value == arabic
 }

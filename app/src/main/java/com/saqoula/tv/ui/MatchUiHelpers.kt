@@ -3,8 +3,8 @@ package com.saqoula.tv.ui
 import androidx.compose.ui.graphics.Color
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.TeamMatch
-import com.saqoula.tv.ui.theme.AlertRed
 import com.saqoula.tv.ui.theme.Gold
+import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
@@ -20,13 +20,24 @@ internal val matchFullFormat: DateTimeFormatter =
 internal val matchShortFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("d MMM", matchLocale)
 
-internal fun matchTeamName(raw: String): String = raw.ifBlank { "لم يُعلن" }
+/**
+ * اسم الفريق بالعربي الأول؛ لو القيمة العربية null بيرجع الاسم الإنجليزي،
+ * ولو الاتنين فاضيين بيرجع «لم يُعلن».
+ */
+internal fun matchTeamName(raw: String, arabic: String?): String {
+    val translated = arabic?.trim().orEmpty()
+    if (translated.isNotBlank()) return translated
+    return raw.trim().ifBlank { "لم يُعلن" }
+}
 
 internal fun matchScoreText(match: ClubMatch): String {
     val home = match.homeScore
     val away = match.awayScore
     return if (home != null && away != null) "$home - $away" else "—"
 }
+
+internal fun isLiveMatch(match: ClubMatch): Boolean =
+    match.status == "live" || match.status == "halftime"
 
 internal fun matchStatusLabel(match: ClubMatch): String = when (match.status) {
     "live" -> if (match.minute != null) "مباشر • الدقيقة ${match.minute}" else "مباشر"
@@ -36,8 +47,9 @@ internal fun matchStatusLabel(match: ClubMatch): String = when (match.status) {
     else -> "قادم"
 }
 
+/** الأحمر في النص هو Live؛ AlertRed محجوز للخلفيات بس عشان التباين. */
 internal fun matchStatusColor(match: ClubMatch): Color = when (match.status) {
-    "live", "halftime" -> AlertRed
+    "live", "halftime" -> Live
     "finished", "delayed" -> Muted
     else -> Gold
 }
@@ -76,11 +88,13 @@ internal data class TeamMatchLine(
 
 internal fun teamMatchLine(match: TeamMatch, teamName: String?): TeamMatchLine {
     val isHome = teamName != null && match.home.trim().equals(teamName.trim(), ignoreCase = true)
+    val homeBlank = match.home.isBlank() && match.homeNameAr.isNullOrBlank()
+    val awayBlank = match.away.isBlank() && match.awayNameAr.isNullOrBlank()
     val opponent = when {
-        match.home.isBlank() -> match.away
-        match.away.isBlank() -> match.home
-        isHome -> match.away
-        else -> match.home
+        homeBlank -> matchTeamName(match.away, match.awayNameAr)
+        awayBlank -> matchTeamName(match.home, match.homeNameAr)
+        isHome -> matchTeamName(match.away, match.awayNameAr)
+        else -> matchTeamName(match.home, match.homeNameAr)
     }
     val forGoals = if (isHome) match.homeScore else match.awayScore
     val againstGoals = if (isHome) match.awayScore else match.homeScore
@@ -93,12 +107,12 @@ internal fun teamMatchLine(match: TeamMatch, teamName: String?): TeamMatchLine {
     }
     val color = when (result) {
         "ف" -> Gold
-        "خ" -> AlertRed
+        "خ" -> Live
         else -> Muted
     }
     return TeamMatchLine(
         date = shortKickoff(match.kickoff),
-        text = "ضد ${opponent.ifBlank { "منافس مش معروف" }}  $score",
+        text = "ضد $opponent  $score",
         result = result,
         color = color,
     )
