@@ -334,6 +334,9 @@ def parse_block(inner_html: str) -> dict | None:
     """
     text = re.sub(r"<img[^>]*>", " ", inner_html, flags=re.I)
     text = re.sub(r"<[^>]+>", "|", text)
+    # الكروت في الصفحة بتفصل الأجزاء بشرطة مائلة أو مسافة غير قابلة للكسر، مش بوسوم بس.
+    text = re.sub(r"\\+", "|", text)
+    text = re.sub(r"\u00a0+", "|", text)
     tokens = [re.sub(r"\s+", " ", unescape(part)).strip() for part in text.split("|")]
     tokens = [token for token in tokens if token]
 
@@ -362,7 +365,20 @@ def parse_block(inner_html: str) -> dict | None:
         previous = tokens[time_index - 1]
         glued = score_like(previous)
         if is_placeholder(previous):
-            home_index = time_index - 2
+            # النتيجة أو الشوط ممكن ييجوا متقطعين على كذا توكن: «- - - 20:00» أو «2 - 1 20:00».
+            j = time_index - 1
+            while j >= 0 and is_placeholder(tokens[j]):
+                j -= 1
+            if (
+                j >= 2
+                and re.fullmatch(r"\d{1,2}", tokens[j])
+                and re.fullmatch(r"[-–:]", tokens[j - 1])
+                and re.fullmatch(r"\d{1,2}", tokens[j - 2])
+            ):
+                score = (int(tokens[j - 2]), int(tokens[j]))
+                home_index = j - 3
+            else:
+                home_index = j
         elif glued is not None:
             score = glued
             home_index = time_index - 2
@@ -411,9 +427,11 @@ def yallakora_matches() -> list[dict]:
     marks: list[tuple[int, str, str]] = []
     for match in re.finditer(r"<h[1-4][^>]*>(.*?)</h[1-4]>", html, flags=re.S | re.I):
         marks.append((match.start(), "head", clean_text(match.group(1))))
+    anchors = 0
     for match in re.finditer(
-        r"<a\b[^>]*title=\"تفاصيل المباراة\"[^>]*>(.*?)</a>", html, flags=re.S | re.I
+        r"<a\b[^>]*title=[\"']?تفاصيل المباراة[\"']?[^>]*>(.*?)</a>", html, flags=re.S | re.I
     ):
+        anchors += 1
         marks.append((match.start(), "match", match.group(1)))
     marks.sort(key=lambda item: item[0])
 
@@ -427,7 +445,7 @@ def yallakora_matches() -> list[dict]:
         if block:
             block["section"] = section
             blocks.append(block)
-    print(f"yallakora: {len(blocks)} match blocks on the page")
+    print(f"yallakora: {anchors} match links, {len(blocks)} parsed blocks")
     return blocks
 
 
