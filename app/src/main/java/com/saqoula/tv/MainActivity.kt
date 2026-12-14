@@ -15,13 +15,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.net.RemoteData
+import com.saqoula.tv.ui.AthkarScreen
 import com.saqoula.tv.ui.HomeScreen
 import com.saqoula.tv.ui.MatchDetailsScreen
 import com.saqoula.tv.ui.MatchesScreen
+import com.saqoula.tv.ui.QuranScreen
+import com.saqoula.tv.ui.RadioScreen
 import com.saqoula.tv.ui.theme.SaqoulaTheme
 
 /**
@@ -32,6 +36,9 @@ sealed class Screen {
     data object Home : Screen()
     data object Matches : Screen()
     data class MatchDetails(val matchKey: String) : Screen()
+    data object Quran : Screen()
+    data object Radio : Screen()
+    data object Athkar : Screen()
 }
 
 internal fun matchKeyOf(match: ClubMatch): String =
@@ -43,12 +50,18 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Home -> listOf("home")
             is Screen.Matches -> listOf("matches")
             is Screen.MatchDetails -> listOf("details", screen.matchKey)
+            is Screen.Quran -> listOf("quran")
+            is Screen.Radio -> listOf("radio")
+            is Screen.Athkar -> listOf("athkar")
         }
     },
     restore = { saved ->
         when (saved.firstOrNull()) {
             "matches" -> Screen.Matches
             "details" -> Screen.MatchDetails(saved.getOrElse(1) { "" })
+            "quran" -> Screen.Quran
+            "radio" -> Screen.Radio
+            "athkar" -> Screen.Athkar
             else -> Screen.Home
         }
     },
@@ -65,6 +78,12 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    // الصوت بيتقفل لما التطبيق يخرج من الشاشة: مفيش تشغيل في الخلفية ولا Service.
+    override fun onStop() {
+        SaqoulaAudio.stop()
+        super.onStop()
     }
 }
 
@@ -86,10 +105,22 @@ private fun SaqoulaApp() {
         if (!clubs.isNullOrEmpty()) ClubDirectory.load(clubs)
     }
 
+    // مسارات القائمة الجانبية: مفتاح واحد لكل شاشة.
+    val openRoute: (String) -> Unit = { route ->
+        val target = when (route) {
+            "matches" -> Screen.Matches
+            "quran" -> Screen.Quran
+            "radio" -> Screen.Radio
+            "athkar" -> Screen.Athkar
+            else -> null
+        }
+        if (target != null) screen = target
+    }
+
     when (val current = screen) {
         is Screen.Home -> HomeScreen(
             matches = matches,
-            onOpenMatches = { screen = Screen.Matches },
+            onOpenRoute = openRoute,
             onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
         )
 
@@ -111,5 +142,19 @@ private fun SaqoulaApp() {
                 )
             }
         }
+
+        is Screen.Quran -> QuranScreen(
+            onBack = { screen = Screen.Home },
+            onOpenRadios = { screen = Screen.Radio },
+        )
+
+        is Screen.Radio -> RadioScreen(
+            onBack = { screen = Screen.Home },
+            onOpenQuran = { screen = Screen.Quran },
+        )
+
+        is Screen.Athkar -> AthkarScreen(
+            onBack = { screen = Screen.Home },
+        )
     }
 }
