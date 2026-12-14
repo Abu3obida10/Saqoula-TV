@@ -28,16 +28,14 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.drawOutline
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -58,6 +56,7 @@ import com.saqoula.tv.ui.theme.SaqoulaEase
 import com.saqoula.tv.ui.theme.SaqoulaFocus
 import com.saqoula.tv.ui.theme.SaqoulaMotion
 import com.saqoula.tv.ui.theme.SaqoulaRadius
+import kotlin.math.min
 import kotlinx.coroutines.delay
 
 /**
@@ -72,7 +71,7 @@ import kotlinx.coroutines.delay
  */
 
 /**
- * بيخلي الحركة فورية لما الجهاز يطلب تقليل الحركة (Animator scale = 0 أو إعداد التطبيق).
+ * يخلي الحركة فورية لما الجهاز يطلب تقليل الحركة (Animator scale = 0 أو إعداد التطبيق).
  * الافتراضي false، فأي شاشة عادية بتاخد الحركة كاملة.
  */
 val LocalReducedMotion = staticCompositionLocalOf { false }
@@ -83,12 +82,12 @@ val LocalReducedMotion = staticCompositionLocalOf { false }
 
 /**
  * فوكس الكارت: تكبير 1.0 ← 1.04 + إطار ذهبي 4dp على بعد 2dp من حدود العنصر + هالة ذهبية خارجة.
- * المدة 180ms بمنحنى standard.
+ * المدة 180ms بمنحنى standard، والرجوع برضه 180ms (أهدى من الخطف).
  */
 @Composable
 fun Modifier.focusLift(
     focused: Boolean,
-    shape: Shape = RoundedCornerShape(SaqoulaRadius.Card),
+    cornerRadius: Dp = SaqoulaRadius.Card,
     durationMillis: Int = SaqoulaMotion.focus,
 ): Modifier {
     val reduced = LocalReducedMotion.current
@@ -108,53 +107,61 @@ fun Modifier.focusLift(
             scaleX = scale
             scaleY = scale
         }
-        .drawBehind { drawFocusRing(shape = shape, progress = ring) }
+        .drawBehind { drawFocusRing(cornerRadius = cornerRadius, progress = ring) }
 }
 
 /**
- * الإطار والهالة: حلقات مرسومة بـ drawOutline، بدون ظل ولا Blur.
+ * الإطار والهالة: حلقات مرسومة بـ drawRoundRect، بدون ظل ولا Blur.
  * الحلقة الأساسية 4dp ذهبي على بُعد 2dp من حدود العنصر، والتلات اللي وراها هالة بشفافية بتنزل.
  */
-private fun DrawScope.drawFocusRing(shape: Shape, progress: Float) {
+private fun DrawScope.drawFocusRing(cornerRadius: Dp, progress: Float) {
     if (progress <= 0.01f) return
     val gap = SaqoulaFocus.ringGap.toPx()
     val ring = SaqoulaFocus.ringWidth.toPx()
+    val baseRadius = cornerRadius.toPx()
 
     val haloSteps = floatArrayOf(0.8f, 2.0f, 3.4f)
     haloSteps.forEachIndexed { index, step ->
-        val inflate = gap + ring / 2f + step * ring
+        val out = gap + ring / 2f + step * ring
         val alpha = (SaqoulaFocus.haloAlpha / (index + 1).toFloat()) * progress
-        drawShapeRing(
-            shape = shape,
-            inflate = inflate,
+        drawRing(
+            out = out,
             width = ring * 0.9f,
+            baseRadius = baseRadius,
             color = Gold.copy(alpha = alpha.coerceIn(0f, 1f)),
         )
     }
 
-    drawShapeRing(
-        shape = shape,
-        inflate = gap + ring / 2f,
+    drawRing(
+        out = gap + ring / 2f,
         width = ring,
+        baseRadius = baseRadius,
         color = Gold.copy(alpha = progress.coerceIn(0f, 1f)),
     )
 }
 
-private fun DrawScope.drawShapeRing(
-    shape: Shape,
-    inflate: Float,
+/**
+ * حلقة واحدة مرسومة بـ drawRoundRect: نفس الصندوق بس مكبّر بـ out من كل ناحية.
+ * drawRoundRect بيقص نصف القطر على نص أقصر ضلع، فنفس الدالة بترسم كارت بـ 20dp
+ * أو دايرة كاملة لما cornerRadius = SaqoulaRadius.Pill.
+ */
+private fun DrawScope.drawRing(
+    out: Float,
     width: Float,
+    baseRadius: Float,
     color: Color,
 ) {
     if (color.alpha <= 0.01f) return
-    val outline: Outline = shape.createOutline(
-        size = Size(size.width + inflate * 2f, size.height + inflate * 2f),
-        layoutDirection = layoutDirection,
-        density = this,
+    val w = size.width + out * 2f
+    val h = size.height + out * 2f
+    val radius = (baseRadius + out).coerceAtMost(min(w, h) / 2f)
+    drawRoundRect(
+        color = color,
+        topLeft = Offset(-out, -out),
+        size = Size(w, h),
+        cornerRadius = CornerRadius(radius, radius),
+        style = Stroke(width = width),
     )
-    translate(left = -inflate, top = -inflate) {
-        drawOutline(outline = outline, color = color, style = Stroke(width = width))
-    }
 }
 
 // ---------------------------------------------------------------------------
@@ -348,6 +355,7 @@ fun GradientBackdrop(
 
 /**
  * نقطة نبض للمحتوى المباشر: نقطة ثابتة + موجة بتطلع وتختفي كل 1400ms.
+ * الحجم 10dp افتراضيًا (المسموح من 8 لـ 12 على شاشة 1080p).
  */
 @Composable
 fun PulseDot(
