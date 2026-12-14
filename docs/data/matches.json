@@ -1,0 +1,50 @@
+[
+  {
+    "club_id": "ahly",
+    "club_name": "الأهلي",
+    "home": "Al Ahly SC",
+    "away": "Petrol Asyut",
+    "kickoff": "2026-12-14T20:00:00+02:00",
+    "status": "scheduled",
+    "minute": null,
+    "home_score": null,
+    "away_score": null,
+    "channels": [],
+    "scorers_home": [],
+    "scorers_away": [],
+    "source": "365scores.com",
+    "fetched_at": "2026-12-14T13:49:26.075182+02:00"
+  },
+  {
+    "club_id": "madrid",
+    "club_name": "ريال مدريد",
+    "home": "Real Ávila",
+    "away": "Real Madrid",
+    "kickoff": "2026-12-17T22:00:00+02:00",
+    "status": "scheduled",
+    "minute": null,
+    "home_score": null,
+    "away_score": null,
+    "channels": [],
+    "scorers_home": [],
+    "scorers_away": [],
+    "source": "365scores.com",
+    "fetched_at": "2026-12-14T13:49:26.075182+02:00"
+  },
+  {
+    "club_id": "united",
+    "club_name": "مانشستر يونايتد",
+    "home": "Arsenal",
+    "away": "Manchester United",
+    "kickoff": "2026-12-20T18:30:00+02:00",
+    "status": "scheduled",
+    "minute": null,
+    "home_score": null,
+    "away_score": null,
+    "channels": [],
+    "scorers_home": [],
+    "scorers_away": [],
+    "source": "365scores.com",
+    "fetched_at": "2026-12-14T13:49:26.075182+02:00"
+  }
+]
