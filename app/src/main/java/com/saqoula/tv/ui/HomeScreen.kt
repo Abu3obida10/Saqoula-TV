@@ -143,7 +143,7 @@ fun HomeScreen() {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 28.dp, vertical = 14.dp),
+                .padding(horizontal = 24.dp, vertical = 12.dp),
         ) {
             HeaderBar(
                 nextPrayerName = next?.first,
@@ -151,11 +151,11 @@ fun HomeScreen() {
                 onMenu = { menuOpen = true },
             )
 
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(8.dp))
 
             Row(
-                modifier = Modifier.fillMaxWidth().height(268.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 matches.forEach { match ->
                     MatchCard(
@@ -166,23 +166,23 @@ fun HomeScreen() {
                 }
             }
 
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(8.dp))
 
             Row(
-                modifier = Modifier.fillMaxWidth().height(112.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier.fillMaxWidth().height(100.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 PrayerCard(prayer = prayer, nextName = next?.first, modifier = Modifier.weight(1.4f))
                 WeatherCard(weather = weather, modifier = Modifier.weight(1f))
             }
 
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(8.dp))
 
-            Box(modifier = Modifier.fillMaxWidth().height(84.dp)) {
+            Box(modifier = Modifier.fillMaxWidth().height(70.dp)) {
                 AppsRow(apps = apps, context = context)
             }
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(6.dp))
 
             NewsTicker(news)
 
@@ -212,19 +212,19 @@ private fun HeaderBar(nextPrayerName: String?, minutesLeft: Long?, onMenu: () ->
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             MenuButton(onMenu)
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(10.dp))
             Column {
-                Text(text = "Madrid", color = Gold, fontSize = 30.sp, fontWeight = FontWeight.Bold)
-                Text(text = "$gregorian  •  $hijriText هـ", color = Muted, fontSize = 15.sp)
+                Text(text = "Madrid", color = Gold, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                Text(text = "$gregorian  •  $hijriText هـ", color = Muted, fontSize = 14.sp)
             }
         }
 
         Column(horizontalAlignment = Alignment.End) {
             if (nextPrayerName != null && minutesLeft != null) {
-                Text(text = "الصلاة القادمة: $nextPrayerName", color = SoftWhite, fontSize = 20.sp)
-                Text(text = "باقي $minutesLeft دقيقة", color = Gold, fontSize = 18.sp)
+                Text(text = "الصلاة القادمة: $nextPrayerName", color = SoftWhite, fontSize = 18.sp)
+                Text(text = "باقي $minutesLeft دقيقة", color = Gold, fontSize = 16.sp)
             } else {
-                Text(text = "الصلاة القادمة: —", color = Muted, fontSize = 18.sp)
+                Text(text = "الصلاة القادمة: —", color = Muted, fontSize = 16.sp)
             }
         }
     }
@@ -235,14 +235,14 @@ private fun MenuButton(onMenu: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     Box(
         modifier = Modifier
-            .size(46.dp)
+            .size(42.dp)
             .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, RoundedCornerShape(10.dp))
             .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Color(0x33FFFFFF), RoundedCornerShape(10.dp))
             .onFocusChanged { focused = it.isFocused }
             .clickable { onMenu() },
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = "≡", color = SoftWhite, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Text(text = "≡", color = SoftWhite, fontSize = 20.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -261,14 +261,14 @@ private fun SideMenu(onClose: () -> Unit) {
         )
         Column(
             modifier = Modifier
-                .width(360.dp)
+                .width(340.dp)
                 .fillMaxHeight()
                 .background(CardNavy)
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(text = "الأقسام", color = Gold, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(6.dp))
+            Text(text = "الأقسام", color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(4.dp))
             menuItems.forEachIndexed { index, item ->
                 MenuRow(
                     item = item,
@@ -287,7 +287,7 @@ private fun MenuRow(item: MenuItem, onClose: () -> Unit, modifier: Modifier = Mo
         .fillMaxWidth()
         .background(if (focused) Gold.copy(alpha = 0.18f) else Color.Transparent, RoundedCornerShape(10.dp))
         .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Color(0x22FFFFFF), RoundedCornerShape(10.dp))
-        .padding(horizontal = 16.dp, vertical = 12.dp)
+        .padding(horizontal = 14.dp, vertical = 10.dp)
 
     val interactive = if (item.ready) {
         base.onFocusChanged { focused = it.isFocused }.clickable { onClose() }
@@ -303,10 +303,10 @@ private fun MenuRow(item: MenuItem, onClose: () -> Unit, modifier: Modifier = Mo
         Text(
             text = item.title,
             color = if (item.ready) SoftWhite else Muted.copy(alpha = 0.6f),
-            fontSize = 20.sp,
+            fontSize = 18.sp,
         )
         if (!item.ready) {
-            Text(text = "قريبًا", color = Muted.copy(alpha = 0.6f), fontSize = 14.sp)
+            Text(text = "قريبًا", color = Muted.copy(alpha = 0.6f), fontSize = 13.sp)
         }
     }
 }
@@ -317,53 +317,51 @@ private fun MatchCard(match: ClubMatch, form: TeamForm?, modifier: Modifier = Mo
 
     Column(
         modifier = modifier
-            .background(CardNavy, RoundedCornerShape(20.dp))
+            .background(CardNavy, RoundedCornerShape(18.dp))
             .border(
                 width = if (focused) 4.dp else 1.dp,
                 color = if (focused) Gold else Color(0x33FFFFFF),
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(18.dp),
             )
             .onFocusChanged { focused = it.isFocused }
-            .padding(16.dp),
+            .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(text = match.clubName, color = Gold, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+        Text(text = match.clubName, color = Gold, fontSize = 18.sp, fontWeight = FontWeight.Bold)
 
         if (form?.position != null) {
             Text(
-                text = "المركز ${form.position} • ${form.points ?: 0} نقطة" +
-                    (form.competition?.let { " • $it" } ?: ""),
+                text = "المركز ${form.position} • ${form.points ?: 0} نقطة",
                 color = Muted,
-                fontSize = 14.sp,
+                fontSize = 13.sp,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
         }
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TeamBlock(name = match.home, scorers = match.scorersHome, modifier = Modifier.weight(1f))
-            Text(text = scoreText(match), color = Gold, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+            Text(text = scoreText(match), color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
             TeamBlock(name = match.away, scorers = match.scorersAway, modifier = Modifier.weight(1f))
         }
 
-        Text(text = statusLine(match), color = SoftWhite, fontSize = 17.sp)
+        Text(text = statusLine(match), color = SoftWhite, fontSize = 16.sp, maxLines = 2)
 
         val channel = match.channels.firstOrNull()
         Text(
             text = if (channel?.name == null) "القناة: لم يُعلن بعد" else "القناة: ${channel.name}",
             color = Muted,
-            fontSize = 15.sp,
+            fontSize = 14.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = if (channel?.commentator == null) "المعلق: لم يُعلن بعد" else "المعلق: ${channel.commentator}",
             color = Muted,
-            fontSize = 15.sp,
+            fontSize = 14.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -372,9 +370,9 @@ private fun MatchCard(match: ClubMatch, form: TeamForm?, modifier: Modifier = Mo
         if (results.isNotEmpty()) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
             ) {
-                Text(text = "آخر 5", color = Muted, fontSize = 13.sp)
+                Text(text = "آخر 5", color = Muted, fontSize = 12.sp)
                 results.forEach { result ->
                     val color = when (result) {
                         "ف" -> Gold
@@ -382,10 +380,10 @@ private fun MatchCard(match: ClubMatch, form: TeamForm?, modifier: Modifier = Mo
                         else -> Muted
                     }
                     Box(
-                        modifier = Modifier.size(20.dp).background(color.copy(alpha = 0.25f), CircleShape),
+                        modifier = Modifier.size(18.dp).background(color.copy(alpha = 0.25f), CircleShape),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(text = result, color = color, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(text = result, color = color, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -396,32 +394,28 @@ private fun MatchCard(match: ClubMatch, form: TeamForm?, modifier: Modifier = Mo
 @Composable
 private fun TeamBlock(name: String, scorers: List<String>, modifier: Modifier = Modifier) {
     val shown = scorers.take(4)
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = if (name.isBlank()) "—" else name,
             color = SoftWhite,
-            fontSize = 16.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
         if (shown.isEmpty()) {
-            Text(text = "الهدافين: —", color = Muted, fontSize = 12.sp)
+            Text(text = "الهدافين: —", color = Muted, fontSize = 11.sp)
         } else {
-            shown.chunked(2).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    row.forEach { scorer ->
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier.size(16.dp).background(Gold.copy(alpha = 0.25f), CircleShape),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(text = scorer.take(1), color = Gold, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-                            }
-                            Spacer(Modifier.width(4.dp))
-                            Text(text = scorer, color = SoftWhite, fontSize = 12.sp, maxLines = 1)
-                        }
+            shown.take(2).forEach { scorer ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier.size(14.dp).background(Gold.copy(alpha = 0.25f), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(text = scorer.take(1), color = Gold, fontSize = 8.sp, fontWeight = FontWeight.Bold)
                     }
+                    Spacer(Modifier.width(3.dp))
+                    Text(text = scorer, color = SoftWhite, fontSize = 11.sp, maxLines = 1)
                 }
             }
         }
@@ -434,26 +428,26 @@ private fun PrayerCard(prayer: PrayerTimes, nextName: String?, modifier: Modifie
     Column(
         modifier = modifier
             .fillMaxHeight()
-            .background(CardNavy, RoundedCornerShape(16.dp))
-            .border(if (focused) 3.dp else 1.dp, if (focused) Gold else Color(0x33FFFFFF), RoundedCornerShape(16.dp))
+            .background(CardNavy, RoundedCornerShape(14.dp))
+            .border(if (focused) 3.dp else 1.dp, if (focused) Gold else Color(0x33FFFFFF), RoundedCornerShape(14.dp))
             .onFocusChanged { focused = it.isFocused }
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(text = "مواقيت الصلاة • ${prayer.city}", color = Gold, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(text = "مواقيت الصلاة • ${prayer.city}", color = Gold, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             prayer.times.forEach { (name, time) ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = name,
                         color = if (name == nextName) Gold else Muted,
-                        fontSize = 13.sp,
+                        fontSize = 12.sp,
                         fontWeight = if (name == nextName) FontWeight.Bold else FontWeight.Normal,
                     )
                     Text(
                         text = DateTimeFormatter.ofPattern("h:mm", arabicLocale).format(time),
                         color = if (name == nextName) Gold else SoftWhite,
-                        fontSize = 17.sp,
+                        fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
@@ -468,25 +462,25 @@ private fun WeatherCard(weather: Weather, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxHeight()
-            .background(CardNavy, RoundedCornerShape(16.dp))
-            .border(if (focused) 3.dp else 1.dp, if (focused) Gold else Color(0x33FFFFFF), RoundedCornerShape(16.dp))
+            .background(CardNavy, RoundedCornerShape(14.dp))
+            .border(if (focused) 3.dp else 1.dp, if (focused) Gold else Color(0x33FFFFFF), RoundedCornerShape(14.dp))
             .onFocusChanged { focused = it.isFocused }
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(text = "${weather.now.tempC}°", color = Gold, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+            Text(text = "${weather.now.tempC}°", color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.width(8.dp))
             Column {
-                Text(text = weather.now.condition, color = SoftWhite, fontSize = 15.sp)
-                Text(text = weather.city, color = Muted, fontSize = 12.sp, maxLines = 1)
+                Text(text = weather.now.condition, color = SoftWhite, fontSize = 13.sp)
+                Text(text = weather.city, color = Muted, fontSize = 11.sp, maxLines = 1)
             }
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             weather.forecast.take(5).forEach { day ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(text = day.day, color = Muted, fontSize = 11.sp, maxLines = 1)
-                    Text(text = "${day.high}°", color = SoftWhite, fontSize = 14.sp)
+                    Text(text = day.day, color = Muted, fontSize = 10.sp, maxLines = 1)
+                    Text(text = "${day.high}°", color = SoftWhite, fontSize = 13.sp)
                 }
             }
         }
@@ -496,32 +490,32 @@ private fun WeatherCard(weather: Weather, modifier: Modifier = Modifier) {
 @Composable
 private fun AppsRow(apps: List<DeviceApp>, context: Context) {
     if (apps.isEmpty()) return
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         items(apps) { app ->
             var focused by remember { mutableStateOf(false) }
             Column(
                 modifier = Modifier
-                    .width(92.dp)
+                    .width(80.dp)
                     .fillMaxHeight()
-                    .background(CardNavy, RoundedCornerShape(14.dp))
-                    .border(if (focused) 3.dp else 1.dp, if (focused) Gold else Color(0x22FFFFFF), RoundedCornerShape(14.dp))
+                    .background(CardNavy, RoundedCornerShape(12.dp))
+                    .border(if (focused) 3.dp else 1.dp, if (focused) Gold else Color(0x22FFFFFF), RoundedCornerShape(12.dp))
                     .onFocusChanged { focused = it.isFocused }
                     .clickable { AppsRepository.launch(context, app.packageName) }
-                    .padding(8.dp),
+                    .padding(6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 val icon = app.icon
                 if (icon != null) {
-                    Image(bitmap = icon, contentDescription = app.label, modifier = Modifier.size(40.dp))
+                    Image(bitmap = icon, contentDescription = app.label, modifier = Modifier.size(32.dp))
                 } else {
-                    Box(modifier = Modifier.size(40.dp).background(Gold.copy(alpha = 0.2f), CircleShape))
+                    Box(modifier = Modifier.size(32.dp).background(Gold.copy(alpha = 0.2f), CircleShape))
                 }
                 Text(
                     text = app.label,
                     color = SoftWhite,
-                    fontSize = 11.sp,
-                    maxLines = 2,
+                    fontSize = 10.sp,
+                    maxLines = 1,
                     textAlign = TextAlign.Center,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -538,13 +532,13 @@ private fun NewsTicker(news: List<String>) {
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .height(46.dp)
+            .height(40.dp)
             .background(CardNavy, RoundedCornerShape(10.dp))
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = 12.dp),
     ) {
         val density = LocalDensity.current
         val containerWidth = constraints.maxWidth.toFloat()
-        val textWidth = with(density) { (line.length * 8).dp.toPx() }
+        val textWidth = with(density) { (line.length * 7).dp.toPx() }
         val duration = ((textWidth + containerWidth) / 40f).toInt().coerceIn(15000, 90000)
 
         val transition = rememberInfiniteTransition(label = "news")
@@ -562,13 +556,13 @@ private fun NewsTicker(news: List<String>) {
             modifier = Modifier.fillMaxHeight(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = "عاجل", color = AlertRed, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.width(12.dp))
+            Text(text = "عاجل", color = AlertRed, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.width(10.dp))
             Box(modifier = Modifier.weight(1f).fillMaxHeight().clipToBounds(), contentAlignment = Alignment.CenterStart) {
                 Text(
                     text = line,
                     color = SoftWhite,
-                    fontSize = 15.sp,
+                    fontSize = 14.sp,
                     maxLines = 1,
                     softWrap = false,
                     modifier = Modifier.offset { IntOffset(shift.roundToInt(), 0) },
@@ -585,10 +579,10 @@ private fun OfflineBar(lastUpdated: LocalTime) {
         modifier = Modifier
             .fillMaxWidth()
             .background(AlertRed.copy(alpha = 0.9f), RoundedCornerShape(8.dp))
-            .padding(horizontal = 14.dp, vertical = 6.dp),
+            .padding(horizontal = 12.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.Center,
     ) {
-        Text(text = "لا يوجد إنترنت • آخر تحديث $formatted", color = SoftWhite, fontSize = 14.sp)
+        Text(text = "لا يوجد إنترنت • آخر تحديث $formatted", color = SoftWhite, fontSize = 13.sp)
     }
 }
 
@@ -614,7 +608,8 @@ private fun countdownText(match: ClubMatch): String? {
         when {
             minutes <= 0 -> null
             minutes < 60 -> "بعد $minutes دقيقة"
-            else -> "بعد ${minutes / 60} ساعة و${minutes % 60} دقيقة"
+            minutes < 24 * 60 -> "بعد ${minutes / 60} ساعة و${minutes % 60} دقيقة"
+            else -> "بعد ${minutes / (24 * 60)} يوم و${(minutes % (24 * 60)) / 60} ساعة"
         }
     } catch (error: Exception) {
         null
