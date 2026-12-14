@@ -24,7 +24,15 @@ jobs:
 
       - name: Collect matches
         continue-on-error: true
-        run: python scripts/collect_matches.py
+        run: python scripts/collect_matches.py --only matches
+
+      - name: Collect team tables
+        continue-on-error: true
+        run: python scripts/collect_matches.py --only teams
+
+      - name: Collect league scorers
+        continue-on-error: true
+        run: python scripts/collect_matches.py --only scorers
 
       - name: Commit data
         run: |

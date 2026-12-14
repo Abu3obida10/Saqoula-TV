@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
 """طبقة بيانات المباريات — الأهلي وريال مدريد ومانشستر يونايتد.
 
-بتجمع مباريات الأندية التلاتة من مصادر عامة مجانية (من غير تسجيل دخول ومن غير مفتاح):
+بتجمع من مصادر عامة مجانية (من غير تسجيل دخول ومن غير مفتاح):
 
-  1) 365Scores (webws.365scores.com) — المواعيد، الحالة، النتيجة، الدقيقة، والهدافين.
+  1) 365Scores (webws.365scores.com) — المواعيد، الحالة، النتيجة، الدقيقة، الهدافين،
+     ترتيب الدوري، آخر النتائج، المباريات الجاية، وجدول هدافي الدوري.
   2) يلا كورة (yallakora.com) — أسماء الفرق بالعربي والقناة الناقلة لمباريات اليوم.
+  3) ESPN (site.api.espn.com) — بديل لترتيب الدوري لو 365scores وقع (ريال مدريد ويونايتد بس).
+
+الملفات اللي بتتكتب:
+  - docs/data/matches.json — كارت لكل نادي (زي ما هو، نفس العقد القديم).
+  - docs/data/team_<club_id>.json — الترتيب + آخر 5 مباريات خلصت + أقرب 3 مباريات جاية.
+  - docs/data/scorers_<club_id>.json — أول 15 هداف في بطولة النادي.
 
 قواعد:
-  - ممنوع اختراع أي بيانات. القناة أو المعلق لو مش موجودين من مصدر، بيتكتبوا "".
-  - ملف الناتج بيفضل بنفس عقد app/src/main/assets/matches.json (مصفوفة من كائنات،
-    كائن واحد لكل نادي)، وبيتضاف لكل كائن حقلي source و fetched_at.
-  - لو المصدر الأساسي فشل تمامًا، الملف القديم بيفضل زي ما هو (مفيش كتابة).
+  - ممنوع اختراع أي بيانات: اللي مش موجود من المصدر بيتكتب null أو {} أو [].
+  - كل ملف فيه source و fetched_at.
+  - لو المصدر الأساسي فشل تمامًا في وضع matches، الملف القديم بيفضل زي ما هو (مفيش كتابة).
 """
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
 import pathlib
 import re
+import sys
 import urllib.parse
 import urllib.request
 from html import unescape
@@ -30,24 +38,67 @@ except ImportError:  # pragma: no cover - Python 3.9+
 
 TIMEZONE = "Africa/Cairo"
 OUT_PATH = pathlib.Path("docs/data/matches.json")
+DATA_DIR = pathlib.Path("docs/data")
 UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/122.0 Safari/537.36"
 )
 
-# الأندية التلاتة: الاسم العربي زي ما التطبيق بيعرضه، والاسم الإنجليزي زي ما المصدر بيسميه.
+# الأندية التلاتة: الاسم العربي زي ما التطبيق بيعرضه، والاسم الإنجليزي زي ما المصدر بيسميه،
+# ورقم النادي في 365scores (competitor_id) ورقم بطولته (competition_id) — كلهم من الـAPI نفسه.
 CLUBS = [
-    {"club_id": "ahly", "club_name": "الأهلي", "ar_name": "الأهلي", "en_name": "Al Ahly SC"},
-    {"club_id": "madrid", "club_name": "ريال مدريد", "ar_name": "ريال مدريد", "en_name": "Real Madrid"},
-    {"club_id": "united", "club_name": "مانشستر يونايتد", "ar_name": "مانشستر يونايتد", "en_name": "Manchester United"},
+    {
+        "club_id": "ahly",
+        "club_name": "الأهلي",
+        "ar_name": "الأهلي",
+        "en_name": "Al Ahly SC",
+        "competitor_id": 8200,
+        "competition_id": 552,
+        "competition_name_ar": "الدوري المصري",
+        "espn_slug": None,
+    },
+    {
+        "club_id": "madrid",
+        "club_name": "ريال مدريد",
+        "ar_name": "ريال مدريد",
+        "en_name": "Real Madrid",
+        "competitor_id": 131,
+        "competition_id": 11,
+        "competition_name_ar": "الدوري الإسباني",
+        "espn_slug": "esp.1",
+    },
+    {
+        "club_id": "united",
+        "club_name": "مانشستر يونايتد",
+        "ar_name": "مانشستر يونايتد",
+        "en_name": "Manchester United",
+        "competitor_id": 105,
+        "competition_id": 7,
+        "competition_name_ar": "الدوري الإنجليزي",
+        "espn_slug": "eng.1",
+    },
 ]
 
-SCORES_URL = "https://webws.365scores.com/web/games/allscores/"
-SCORES_GAME_URL = "https://webws.365scores.com/web/game/"
+API_ROOT = "https://webws.365scores.com/web"
+SCORES_URL = f"{API_ROOT}/games/allscores/"
+SCORES_GAME_URL = f"{API_ROOT}/game/"
+STANDINGS_URL = f"{API_ROOT}/standings/"
+RESULTS_URL = f"{API_ROOT}/games/results/"
+FIXTURES_URL = f"{API_ROOT}/games/fixtures/"
+STATS_URL = f"{API_ROOT}/stats/"
 YALLA_URL = "https://www.yallakora.com/matches"
+ESPN_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/soccer/{slug}/standings"
 
 SOURCE_SCORES = "365scores.com"
 SOURCE_YALLA = "yallakora.com"
+SOURCE_ESPN = "espn.com"
+
+API_PARAMS = {
+    "appTypeId": 5,
+    "langId": 1,
+    "timezoneName": TIMEZONE,
+    "userCountryId": 63,
+}
 
 
 # ---------------------------------------------------------------- helpers
@@ -85,22 +136,23 @@ def parse_iso(value: str | None) -> dt.datetime | None:
         return None
 
 
-# ---------------------------------------------------------------- 365Scores
+def api_get(path: str, params: dict) -> dict:
+    query = urllib.parse.urlencode({**API_PARAMS, **params})
+    return fetch_json(f"{path}?{query}")
+
+
+# ---------------------------------------------------------------- 365Scores: games
 
 
 def scores_window(start: dt.date, end: dt.date) -> list[dict]:
-    query = urllib.parse.urlencode(
+    payload = api_get(
+        SCORES_URL,
         {
-            "appTypeId": 5,
-            "langId": 1,
-            "timezoneName": TIMEZONE,
-            "userCountryId": 63,
             "sports": 1,
             "startDate": start.strftime("%d/%m/%Y"),
             "endDate": end.strftime("%d/%m/%Y"),
-        }
+        },
     )
-    payload = fetch_json(f"{SCORES_URL}?{query}")
     games = payload.get("games") or []
     print(f"365scores: {len(games)} games asked for {start} .. {end}")
     return games
@@ -207,17 +259,8 @@ def scorers_for(game: dict) -> tuple[list[str], list[str]]:
     game_id = game.get("id")
     if not game_id:
         return [], []
-    query = urllib.parse.urlencode(
-        {
-            "gameId": game_id,
-            "appTypeId": 5,
-            "langId": 1,
-            "timezoneName": TIMEZONE,
-            "userCountryId": 63,
-        }
-    )
     try:
-        detail = fetch_json(f"{SCORES_GAME_URL}?{query}")
+        detail = api_get(SCORES_GAME_URL, {"gameId": game_id})
     except Exception as error:  # noqa: BLE001 - مفيش هدافين أحسن من بيانات غلط
         print(f"365scores events failed for {game_id}: {error}")
         return [], []
@@ -412,6 +455,223 @@ def yalla_for(club: dict, game: dict, blocks: list[dict], now: dt.datetime) -> d
     return candidates[0]
 
 
+# ---------------------------------------------------------------- 365Scores: standings / scorers
+
+
+def competition_standings(competition_id: int) -> dict | None:
+    """جدول الترتيب الحالي لبطولة واحدة (standings[0] زي ما الـAPI بيرجّعه)."""
+    try:
+        payload = api_get(STANDINGS_URL, {"competitions": competition_id})
+    except Exception as error:  # noqa: BLE001
+        print(f"365scores standings failed for competition {competition_id}: {error}")
+        return None
+    tables = payload.get("standings") or []
+    for table in tables:
+        if table.get("competitionId") == competition_id:
+            return table
+    return tables[0] if tables else None
+
+
+def standing_row(table: dict | None, competitor_id: int) -> dict | None:
+    if not table:
+        return None
+    for row in table.get("rows") or []:
+        if (row.get("competitor") or {}).get("id") == competitor_id:
+            return row
+    return None
+
+
+def points_value(value: object) -> float | int | None:
+    if isinstance(value, (int, float)):
+        if isinstance(value, float) and value.is_integer():
+            return int(value)
+        return round(value, 2) if isinstance(value, float) else value
+    return None
+
+
+def standing_card(row: dict | None, table: dict | None) -> dict:
+    """المركز والنقاط والمباريات الملعوبة — كلها من صف الترتيب نفسه."""
+    if row is None or table is None:
+        return {}
+    competitor = row.get("competitor") or {}
+    card = {
+        "competition_id": table.get("competitionId"),
+        "competition_name": (table.get("displayName") or "").strip(),
+        "season": table.get("seasonNum"),
+        "team": (competitor.get("name") or "").strip(),
+        "position": row.get("position"),
+        "points": points_value(row.get("points")),
+        "played": row.get("gamePlayed"),
+        "wins": row.get("gamesWon"),
+        "draws": row.get("gamesEven"),
+        "losses": row.get("gamesLost"),
+        "goals_for": row.get("for"),
+        "goals_against": row.get("against"),
+        "rows_in_table": len(table.get("rows") or []),
+    }
+    return {key: value for key, value in card.items() if value is not None}
+
+
+def espn_standing(club: dict) -> dict | None:
+    """بديل لترتيب الدوري من ESPN (بيغطي الليجا والبريميرليج، مش الدوري المصري)."""
+    slug = club.get("espn_slug")
+    if not slug:
+        return None
+    try:
+        payload = fetch_json(ESPN_STANDINGS_URL.format(slug=slug))
+    except Exception as error:  # noqa: BLE001
+        print(f"espn standings failed for {slug}: {error}")
+        return None
+
+    for child in payload.get("children") or []:
+        entries = (child.get("standings") or {}).get("entries") or []
+        for entry in entries:
+            team = entry.get("team") or {}
+            if (team.get("displayName") or "").strip() != club["en_name"]:
+                continue
+            stats = {
+                (stat.get("name") or ""): stat.get("value")
+                for stat in entry.get("stats") or []
+            }
+            card = {
+                "competition_id": None,
+                "competition_name": (payload.get("name") or "").strip(),
+                "season": (payload.get("season") or {}).get("year"),
+                "team": club["en_name"],
+                "position": int(stats["rank"]) if isinstance(stats.get("rank"), (int, float)) else None,
+                "points": points_value(stats.get("points")),
+                "played": int(stats["gamesPlayed"]) if isinstance(stats.get("gamesPlayed"), (int, float)) else None,
+                "wins": int(stats["wins"]) if isinstance(stats.get("wins"), (int, float)) else None,
+                "draws": int(stats["ties"]) if isinstance(stats.get("ties"), (int, float)) else None,
+                "losses": int(stats["losses"]) if isinstance(stats.get("losses"), (int, float)) else None,
+                "goals_for": int(stats["pointsFor"]) if isinstance(stats.get("pointsFor"), (int, float)) else None,
+                "goals_against": int(stats["pointsAgainst"]) if isinstance(stats.get("pointsAgainst"), (int, float)) else None,
+                "rows_in_table": len(entries),
+                "source": SOURCE_ESPN,
+            }
+            return {key: value for key, value in card.items() if value is not None}
+    return None
+
+
+def club_games(path: str, competitor_id: int, label: str) -> list[dict]:
+    """آخر النتائج أو المباريات الجاية لنادي واحد من 365scores."""
+    try:
+        payload = api_get(path, {"competitors": competitor_id})
+    except Exception as error:  # noqa: BLE001
+        print(f"365scores {label} failed for competitor {competitor_id}: {error}")
+        return []
+    games = payload.get("games") or []
+    print(f"365scores {label}: {len(games)} games for competitor {competitor_id}")
+    return games
+
+
+def match_entry(game: dict) -> dict:
+    """كائن مباراة مصغّر: أسماء، نتيجة، موعد، حالة، بطولة، جولة."""
+    home = competitor_of(game, "home")
+    away = competitor_of(game, "away")
+    status = map_status(game)
+    entry = {
+        "game_id": game.get("id"),
+        "home": (home.get("name") or "").strip(),
+        "away": (away.get("name") or "").strip(),
+        "home_score": score_value(game, "home"),
+        "away_score": score_value(game, "away"),
+        "kickoff": game.get("startTime"),
+        "status": status,
+        "competition": (game.get("competitionDisplayName") or "").strip(),
+        "round": game.get("roundNum"),
+        "stage": (game.get("stageName") or "").strip(),
+    }
+    return entry
+
+
+def last_finished(games: list[dict], limit: int = 5) -> list[dict]:
+    finished = [
+        game
+        for game in games
+        if map_status(game) == "finished" and parse_iso(game.get("startTime")) is not None
+    ]
+    finished.sort(key=lambda game: parse_iso(game.get("startTime")), reverse=True)
+    return [match_entry(game) for game in finished[:limit]]
+
+
+def upcoming(games: list[dict], limit: int = 3) -> list[dict]:
+    live_and_next = [
+        game
+        for game in games
+        if map_status(game) in ("live", "halftime", "scheduled")
+        and parse_iso(game.get("startTime")) is not None
+    ]
+    live_and_next.sort(key=lambda game: parse_iso(game.get("startTime")))
+    return [match_entry(game) for game in live_and_next[:limit]]
+
+
+def recent_from_standing(row: dict | None) -> list[dict]:
+    """بديل لآخر 5 مباريات: detailedRecentForm اللي جوه صف الترتيب (مباريات الدوري بس)."""
+    if not row:
+        return []
+    entries: list[dict] = []
+    for game in row.get("detailedRecentForm") or []:
+        entries.append(match_entry(game))
+    entries.sort(key=lambda entry: entry.get("kickoff") or "", reverse=True)
+    return entries
+
+
+def next_from_standing(row: dict | None) -> list[dict]:
+    if not row:
+        return []
+    game = row.get("nextMatch")
+    return [match_entry(game)] if game else []
+
+
+def league_scorers(competition_id: int) -> list[dict]:
+    """أول 15 هداف في البطولة: الاسم، الفريق، الأهداف، ضربات الجزاء (لو موجودة)."""
+    try:
+        payload = api_get(STATS_URL, {"competitions": competition_id})
+    except Exception as error:  # noqa: BLE001
+        print(f"365scores stats failed for competition {competition_id}: {error}")
+        return []
+
+    stats = payload.get("stats") or {}
+    teams = {
+        competitor.get("id"): (competitor.get("name") or "").strip()
+        for competitor in payload.get("competitors") or []
+    }
+    tables = (stats.get("athletesStats") or {}).get("tables") or []
+    goals_table = next(
+        (table for table in tables if (table.get("name") or "").strip().lower() == "goals"),
+        None,
+    )
+    if goals_table is None:
+        print(f"365scores stats: no goals table for competition {competition_id}")
+        return []
+
+    scorers: list[dict] = []
+    for index, row in enumerate(goals_table.get("rows") or [], start=1):
+        entity = row.get("entity") or {}
+        name = (entity.get("name") or "").strip()
+        if not name:
+            continue
+        values = {
+            stat.get("typeId"): stat.get("value") for stat in row.get("stats") or []
+        }
+        goals = values.get(1)
+        penalties = values.get(10)
+        scorers.append(
+            {
+                "rank": index,
+                "name": name,
+                "team": teams.get(entity.get("competitorId"), ""),
+                "goals": int(goals) if isinstance(goals, (int, float)) or str(goals).isdigit() else None,
+                "penalties": int(penalties)
+                if isinstance(penalties, (int, float)) or str(penalties).isdigit()
+                else None,
+            }
+        )
+    print(f"365scores stats: {len(scorers)} scorers for competition {competition_id}")
+    return scorers[:15]
+
+
 # ---------------------------------------------------------------- build
 
 
@@ -475,17 +735,98 @@ def build_card(club: dict, game: dict | None, blocks: list[dict], now: dt.dateti
     return card
 
 
-def main() -> None:
-    now = now_cairo()
+def write_json(path: pathlib.Path, payload: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"wrote {path}")
+
+
+def build_team_file(club: dict, now: dt.datetime) -> dict:
+    """ترتيب النادي + آخر 5 مباريات خلصت + أقرب 3 مباريات جاية."""
+    sources: list[str] = []
+    table = competition_standings(club["competition_id"])
+    row = standing_row(table, club["competitor_id"])
+    standing = standing_card(row, table)
+    if standing:
+        sources.append(SOURCE_SCORES)
+    else:
+        fallback = espn_standing(club)
+        if fallback:
+            standing = fallback
+            sources.append(SOURCE_ESPN)
+
+    results = club_games(RESULTS_URL, club["competitor_id"], "results")
+    fixtures = club_games(FIXTURES_URL, club["competitor_id"], "fixtures")
+    if results:
+        sources.append(SOURCE_SCORES)
+    if fixtures:
+        sources.append(SOURCE_SCORES)
+
+    last_matches = last_finished(results) or recent_from_standing(row)
+    next_matches = upcoming(fixtures, 3) or next_from_standing(row)
+
+    current = None
+    for entry in next_matches:
+        if entry.get("status") in ("live", "halftime"):
+            current = entry
+            break
+    if current is None and next_matches:
+        current = next_matches[0]
+
+    team = {
+        "club_id": club["club_id"],
+        "club_name": club["club_name"],
+        "competition": {
+            "id": club["competition_id"],
+            "name": (table or {}).get("displayName") or (standing.get("competition_name") if standing else ""),
+            "name_ar": club.get("competition_name_ar", ""),
+            "season": (table or {}).get("seasonNum"),
+        },
+        "standing": standing,
+        "current_or_next": current,
+        "next_matches": next_matches,
+        "last_matches": last_matches,
+        "source": " + ".join(dict.fromkeys(sources)),
+        "fetched_at": now.isoformat(),
+    }
+    position = standing.get("position") if standing else "-"
+    print(
+        f"{club['club_id']}: standing={position} | last={len(last_matches)} | "
+        f"next={len(next_matches)} | current={current.get('game_id') if current else '-'}"
+    )
+    return team
+
+
+def build_scorers_file(club: dict, competition_name: str, season: object, now: dt.datetime) -> dict:
+    scorers = league_scorers(club["competition_id"])
+    payload = {
+        "club_id": club["club_id"],
+        "club_name": club["club_name"],
+        "competition": {
+            "id": club["competition_id"],
+            "name": competition_name,
+            "name_ar": club.get("competition_name_ar", ""),
+            "season": season,
+        },
+        "ranked_by": "goals",
+        "scorers": scorers,
+        "source": SOURCE_SCORES if scorers else "",
+        "fetched_at": now.isoformat(),
+    }
+    return payload
+
+
+def run_matches(now: dt.datetime) -> int:
     today = now.date()
 
-    games: list[dict] = []
     try:
         games = scores_around(today)
     except Exception as error:  # noqa: BLE001
         print(f"365scores failed: {error}")
         print("المصدر الأساسي فشل — الملف القديم بيفضل زي ما هو")
-        raise SystemExit(1)
+        return 1
 
     blocks: list[dict] = []
     try:
@@ -497,18 +838,68 @@ def main() -> None:
     for club in CLUBS:
         game = pick_game(games, club, now)
         if game is not None:
-            start = game.get("startTime")
-            print(f"{club['club_id']}: game {game.get('id')} {game.get('name') or ''} {start}")
+            print(f"{club['club_id']}: game {game.get('id')} {game.get('name') or ''} {game.get('startTime')}")
         else:
             print(f"{club['club_id']}: no game found")
         cards.append(build_card(club, game, blocks, now))
 
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(
-        json.dumps(cards, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    write_json(OUT_PATH, cards)
+    return 0
+
+
+def run_teams(now: dt.datetime) -> int:
+    failures = 0
+    for club in CLUBS:
+        team = build_team_file(club, now)
+        if not team["standing"] and not team["last_matches"] and not team["next_matches"]:
+            failures += 1
+            print(f"{club['club_id']}: كل مصادر الفريق فشلت — مش هيتكتب ملف")
+            continue
+        write_json(DATA_DIR / f"team_{club['club_id']}.json", team)
+    return 1 if failures == len(CLUBS) else 0
+
+
+def run_scorers(now: dt.datetime) -> int:
+    names: dict[int, tuple[str, object]] = {}
+    failures = 0
+    for club in CLUBS:
+        competition_id = club["competition_id"]
+        if competition_id not in names:
+            table = competition_standings(competition_id) or {}
+            names[competition_id] = (
+                (table.get("displayName") or "").strip(),
+                table.get("seasonNum"),
+            )
+        competition_name, season = names[competition_id]
+        payload = build_scorers_file(club, competition_name, season, now)
+        if not payload["scorers"]:
+            failures += 1
+            print(f"{club['club_id']}: مفيش هدافين من المصدر — مش هيتكتب ملف")
+            continue
+        write_json(DATA_DIR / f"scorers_{club['club_id']}.json", payload)
+    return 1 if failures == len(CLUBS) else 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Saqoula TV — طبقة بيانات المباريات")
+    parser.add_argument(
+        "--only",
+        choices=("matches", "teams", "scorers", "all"),
+        default="all",
+        help="ينفّذ جزء واحد بس من التجميع (الافتراضي: كله)",
     )
-    print(f"wrote {OUT_PATH}")
+    args = parser.parse_args()
+
+    now = now_cairo()
+    status = 0
+    if args.only in ("matches", "all"):
+        status = max(status, run_matches(now))
+    if args.only in ("teams", "all"):
+        status = max(status, run_teams(now))
+    if args.only in ("scorers", "all"):
+        status = max(status, run_scorers(now))
+    return status
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
