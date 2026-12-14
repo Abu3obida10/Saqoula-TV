@@ -365,35 +365,12 @@ private fun MatchCard(match: ClubMatch, form: TeamForm?, modifier: Modifier = Mo
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-
-        val results = form?.results.orEmpty()
-        if (results.isNotEmpty()) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
-            ) {
-                Text(text = "آخر 5", color = Muted, fontSize = 12.sp)
-                results.forEach { result ->
-                    val color = when (result) {
-                        "ف" -> Gold
-                        "خ" -> AlertRed
-                        else -> Muted
-                    }
-                    Box(
-                        modifier = Modifier.size(18.dp).background(color.copy(alpha = 0.25f), CircleShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(text = result, color = color, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-        }
     }
 }
 
 @Composable
 private fun TeamBlock(name: String, scorers: List<String>, modifier: Modifier = Modifier) {
-    val shown = scorers.take(4)
+    val shown = scorers.take(2)
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = if (name.isBlank()) "—" else name,
@@ -406,7 +383,7 @@ private fun TeamBlock(name: String, scorers: List<String>, modifier: Modifier = 
         if (shown.isEmpty()) {
             Text(text = "الهدافين: —", color = Muted, fontSize = 11.sp)
         } else {
-            shown.take(2).forEach { scorer ->
+            shown.forEach { scorer ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier.size(14.dp).background(Gold.copy(alpha = 0.25f), CircleShape),
