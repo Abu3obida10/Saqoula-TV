@@ -32,7 +32,9 @@
     "status": "scheduled",
     "competition": "Premier League",
     "round": 16,
-    "stage": ""
+    "stage": "",
+    "home_name_ar": "أرسنال",
+    "away_name_ar": "مانشستر يونايتد"
   },
   "next_matches": [
     {
@@ -45,7 +47,9 @@
       "status": "scheduled",
       "competition": "Premier League",
       "round": 16,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "أرسنال",
+      "away_name_ar": "مانشستر يونايتد"
     },
     {
       "game_id": 4741934,
@@ -57,7 +61,9 @@
       "status": "scheduled",
       "competition": "Premier League",
       "round": 17,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "مانشستر يونايتد",
+      "away_name_ar": "نوتنجهام فورست"
     },
     {
       "game_id": 4741924,
@@ -69,7 +75,9 @@
       "status": "scheduled",
       "competition": "Premier League",
       "round": 18,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "مانشستر يونايتد",
+      "away_name_ar": "سندرلاند"
     }
   ],
   "last_matches": [
@@ -83,7 +91,9 @@
       "status": "finished",
       "competition": "Premier League",
       "round": 15,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "كريستال بالاس",
+      "away_name_ar": "مانشستر يونايتد"
     },
     {
       "game_id": 4828408,
@@ -95,7 +105,9 @@
       "status": "finished",
       "competition": "UEFA Champions League",
       "round": 6,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "مانشستر يونايتد",
+      "away_name_ar": "لايبزيج"
     },
     {
       "game_id": 4741965,
@@ -107,7 +119,9 @@
       "status": "finished",
       "competition": "Premier League",
       "round": 14,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "مانشستر يونايتد",
+      "away_name_ar": "كوفنتري"
     },
     {
       "game_id": 4741973,
@@ -119,7 +133,9 @@
       "status": "finished",
       "competition": "Premier League",
       "round": 13,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "نيوكاسل يونايتد",
+      "away_name_ar": "مانشستر يونايتد"
     },
     {
       "game_id": 4741984,
@@ -131,9 +147,11 @@
       "status": "finished",
       "competition": "Premier League",
       "round": 12,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "مانشستر يونايتد",
+      "away_name_ar": "برينتفورد"
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-14T15:57:04.282831+02:00"
+  "fetched_at": "2026-12-14T20:11:57.661443+02:00"
 }

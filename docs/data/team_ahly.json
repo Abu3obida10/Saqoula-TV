@@ -13,12 +13,12 @@
     "season": 74,
     "team": "Al Ahly SC",
     "position": 2,
-    "points": 23,
-    "played": 10,
-    "wins": 7,
+    "points": 26,
+    "played": 11,
+    "wins": 8,
     "draws": 2,
     "losses": 1,
-    "goals_for": 17,
+    "goals_for": 18,
     "goals_against": 9,
     "rows_in_table": 20
   },
@@ -26,26 +26,30 @@
     "game_id": 4804786,
     "home": "Al Ahly SC",
     "away": "Petrol Asyut",
-    "home_score": null,
-    "away_score": null,
+    "home_score": 1,
+    "away_score": 0,
     "kickoff": "2026-12-14T20:00:00+02:00",
-    "status": "scheduled",
+    "status": "halftime",
     "competition": "Premier League",
     "round": 11,
-    "stage": ""
+    "stage": "",
+    "home_name_ar": "الأهلي",
+    "away_name_ar": "بترول أسيوط"
   },
   "next_matches": [
     {
       "game_id": 4804786,
       "home": "Al Ahly SC",
       "away": "Petrol Asyut",
-      "home_score": null,
-      "away_score": null,
+      "home_score": 1,
+      "away_score": 0,
       "kickoff": "2026-12-14T20:00:00+02:00",
-      "status": "scheduled",
+      "status": "halftime",
       "competition": "Premier League",
       "round": 11,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "الأهلي",
+      "away_name_ar": "بترول أسيوط"
     },
     {
       "game_id": 4886720,
@@ -57,7 +61,9 @@
       "status": "scheduled",
       "competition": "CAF Confederation Cup",
       "round": 3,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "الأهلي",
+      "away_name_ar": "الرجاء البيضاوي"
     },
     {
       "game_id": 4804823,
@@ -69,7 +75,9 @@
       "status": "scheduled",
       "competition": "Premier League",
       "round": 12,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "سيراميكا كليوباترا",
+      "away_name_ar": "الأهلي"
     }
   ],
   "last_matches": [
@@ -83,7 +91,9 @@
       "status": "finished",
       "competition": "Premier League",
       "round": 10,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "غزل المحلة",
+      "away_name_ar": "الأهلي"
     },
     {
       "game_id": 4886728,
@@ -95,7 +105,9 @@
       "status": "finished",
       "competition": "CAF Confederation Cup",
       "round": 2,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "أسكو كارا",
+      "away_name_ar": "الأهلي"
     },
     {
       "game_id": 4886735,
@@ -107,7 +119,9 @@
       "status": "finished",
       "competition": "CAF Confederation Cup",
       "round": 1,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "الأهلي",
+      "away_name_ar": "بريميرو دي أغوستو"
     },
     {
       "game_id": 4804736,
@@ -119,7 +133,9 @@
       "status": "finished",
       "competition": "Premier League",
       "round": 9,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "الأهلي",
+      "away_name_ar": "بيراميدز"
     },
     {
       "game_id": 4885547,
@@ -131,9 +147,11 @@
       "status": "finished",
       "competition": "Egypt Cup - Round of 32",
       "round": null,
-      "stage": "Round of 32"
+      "stage": "Round of 32",
+      "home_name_ar": "الأهلي",
+      "away_name_ar": "السكة الحديد"
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-14T15:57:04.282831+02:00"
+  "fetched_at": "2026-12-14T20:11:57.661443+02:00"
 }

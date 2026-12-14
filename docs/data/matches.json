@@ -5,10 +5,10 @@
     "home": "الأهلي",
     "away": "بترول أسيوط",
     "kickoff": "2026-12-14T20:00:00+02:00",
-    "status": "scheduled",
+    "status": "halftime",
     "minute": null,
-    "home_score": null,
-    "away_score": null,
+    "home_score": 1,
+    "away_score": 0,
     "channels": [
       {
         "platform": "",
@@ -16,10 +16,14 @@
         "commentator": ""
       }
     ],
-    "scorers_home": [],
+    "scorers_home": [
+      "Achraf Bencharki 7'"
+    ],
     "scorers_away": [],
     "source": "365scores.com + yallakora.com",
-    "fetched_at": "2026-12-14T15:57:03.203774+02:00"
+    "fetched_at": "2026-12-14T20:11:56.549816+02:00",
+    "home_name_ar": "الأهلي",
+    "away_name_ar": "بترول أسيوط"
   },
   {
     "club_id": "madrid",
@@ -35,7 +39,9 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-14T15:57:03.203774+02:00"
+    "fetched_at": "2026-12-14T20:11:56.549816+02:00",
+    "home_name_ar": "ريال أفيلا",
+    "away_name_ar": "ريال مدريد"
   },
   {
     "club_id": "united",
@@ -51,6 +57,8 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-14T15:57:03.203774+02:00"
+    "fetched_at": "2026-12-14T20:11:56.549816+02:00",
+    "home_name_ar": "أرسنال",
+    "away_name_ar": "مانشستر يونايتد"
   }
 ]

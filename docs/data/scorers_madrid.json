@@ -14,107 +14,122 @@
       "name": "Raphinha",
       "team": "FC Barcelona",
       "goals": 22,
-      "penalties": 5
+      "penalties": 5,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39789"
     },
     {
       "rank": 2,
       "name": "Kylian Mbappe",
       "team": "Real Madrid",
       "goals": 15,
-      "penalties": 4
+      "penalties": 4,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820"
     },
     {
       "rank": 3,
       "name": "Yassir Zabiri",
       "team": "Racing Santander",
       "goals": 13,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/152287"
     },
     {
       "rank": 4,
       "name": "Lamine Yamal",
       "team": "FC Barcelona",
       "goals": 12,
-      "penalties": 1
+      "penalties": 1,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/131182"
     },
     {
       "rank": 5,
       "name": "Fermín López",
       "team": "FC Barcelona",
       "goals": 10,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/104702"
     },
     {
       "rank": 6,
       "name": "Ante Budimir",
       "team": "Osasuna",
       "goals": 10,
-      "penalties": 5
+      "penalties": 5,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42614"
     },
     {
       "rank": 7,
       "name": "Roberto Fernández",
       "team": "Espanyol",
       "goals": 8,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/101119"
     },
     {
       "rank": 8,
       "name": "Alex Grimaldo",
       "team": "Atletico Madrid",
       "goals": 8,
-      "penalties": 5
+      "penalties": 5,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39937"
     },
     {
       "rank": 9,
       "name": "Adrián Niño",
       "team": "Malaga",
       "goals": 7,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/141992"
     },
     {
       "rank": 10,
       "name": "Álex Baena",
       "team": "Atletico Madrid",
       "goals": 7,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/78052"
     },
     {
       "rank": 11,
       "name": "Pierre Aubameyang",
       "team": "Deportivo A Coruña",
       "goals": 7,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1858"
     },
     {
       "rank": 12,
       "name": "Sergio Camello",
       "team": "Rayo Vallecano",
       "goals": 7,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73623"
     },
     {
       "rank": 13,
       "name": "Lucas Boyé",
       "team": "Alaves",
       "goals": 7,
-      "penalties": 2
+      "penalties": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/10954"
     },
     {
       "rank": 14,
       "name": "Luka Sučić",
       "team": "Real Sociedad",
       "goals": 6,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/80670"
     },
     {
       "rank": 15,
       "name": "Fer Niño",
       "team": "Elche",
       "goals": 6,
-      "penalties": 1
+      "penalties": 1,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73879"
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-14T15:57:05.336892+02:00"
+  "fetched_at": "2026-12-14T20:11:58.410071+02:00"
 }

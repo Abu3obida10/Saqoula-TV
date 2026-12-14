@@ -32,7 +32,9 @@
     "status": "scheduled",
     "competition": "Copa del Rey - 3rd Round",
     "round": null,
-    "stage": "3rd Round"
+    "stage": "3rd Round",
+    "home_name_ar": "ريال أفيلا",
+    "away_name_ar": "ريال مدريد"
   },
   "next_matches": [
     {
@@ -45,7 +47,9 @@
       "status": "scheduled",
       "competition": "Copa del Rey - 3rd Round",
       "round": null,
-      "stage": "3rd Round"
+      "stage": "3rd Round",
+      "home_name_ar": "ريال أفيلا",
+      "away_name_ar": "ريال مدريد"
     },
     {
       "game_id": 4750748,
@@ -57,7 +61,9 @@
       "status": "scheduled",
       "competition": "LaLiga",
       "round": 17,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "ديبورتيفو لاكورونيا",
+      "away_name_ar": "ريال مدريد"
     },
     {
       "game_id": 4750734,
@@ -69,7 +75,9 @@
       "status": "scheduled",
       "competition": "LaLiga",
       "round": 18,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "ريال مدريد",
+      "away_name_ar": "خيتافي"
     }
   ],
   "last_matches": [
@@ -83,7 +91,9 @@
       "status": "finished",
       "competition": "LaLiga",
       "round": 16,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "ريال مدريد",
+      "away_name_ar": "أوساسونا"
     },
     {
       "game_id": 4828397,
@@ -95,7 +105,9 @@
       "status": "finished",
       "competition": "UEFA Champions League",
       "round": 6,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "أرسنال",
+      "away_name_ar": "ريال مدريد"
     },
     {
       "game_id": 4750770,
@@ -107,7 +119,9 @@
       "status": "finished",
       "competition": "LaLiga",
       "round": 15,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "أتلتيك بلباو",
+      "away_name_ar": "ريال مدريد"
     },
     {
       "game_id": 4750685,
@@ -119,7 +133,9 @@
       "status": "finished",
       "competition": "LaLiga",
       "round": 23,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "ريال سوسيداد",
+      "away_name_ar": "ريال مدريد"
     },
     {
       "game_id": 4750774,
@@ -131,9 +147,11 @@
       "status": "finished",
       "competition": "LaLiga",
       "round": 14,
-      "stage": ""
+      "stage": "",
+      "home_name_ar": "ريال مدريد",
+      "away_name_ar": "ألافيس"
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-14T15:57:04.282831+02:00"
+  "fetched_at": "2026-12-14T20:11:57.661443+02:00"
 }

@@ -14,107 +14,122 @@
       "name": "Erling Haaland",
       "team": "Manchester City",
       "goals": 13,
-      "penalties": 1
+      "penalties": 1,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/65760"
     },
     {
       "rank": 2,
       "name": "Nicolas Jackson",
       "team": "Aston Villa",
       "goals": 9,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/82362"
     },
     {
       "rank": 3,
       "name": "Dominic Calvert-Lewin",
       "team": "Leeds United",
       "goals": 8,
-      "penalties": 1
+      "penalties": 1,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/45890"
     },
     {
       "rank": 4,
       "name": "Alexander Isak",
       "team": "Liverpool",
       "goals": 7,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/46509"
     },
     {
       "rank": 5,
       "name": "Thierno Barry",
       "team": "Everton",
       "goals": 7,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/135259"
     },
     {
       "rank": 6,
       "name": "Alysson",
       "team": "Aston Villa",
       "goals": 6,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/172522"
     },
     {
       "rank": 7,
       "name": "Evanilson",
       "team": "Bournemouth",
       "goals": 6,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/71258"
     },
     {
       "rank": 8,
       "name": "Marcus Tavernier",
       "team": "Bournemouth",
       "goals": 6,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51914"
     },
     {
       "rank": 9,
       "name": "Morgan Rogers",
       "team": "Chelsea",
       "goals": 6,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/88459"
     },
     {
       "rank": 10,
       "name": "Harvey Barnes",
       "team": "Newcastle United",
       "goals": 6,
-      "penalties": 1
+      "penalties": 1,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605"
     },
     {
       "rank": 11,
       "name": "Oliver McBurnie",
       "team": "Hull City",
       "goals": 6,
-      "penalties": 2
+      "penalties": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/27709"
     },
     {
       "rank": 12,
       "name": "Bryan Mbeumo",
       "team": "Manchester United",
       "goals": 5,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/56369"
     },
     {
       "rank": 13,
       "name": "Jean Philippe Mateta",
       "team": "Crystal Palace",
       "goals": 5,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/45455"
     },
     {
       "rank": 14,
       "name": "João Pedro",
       "team": "Chelsea",
       "goals": 5,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/67143"
     },
     {
       "rank": 15,
       "name": "Keane Lewis Potter",
       "team": "Brentford",
       "goals": 5,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/72322"
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-14T15:57:05.336892+02:00"
+  "fetched_at": "2026-12-14T20:11:58.410071+02:00"
 }

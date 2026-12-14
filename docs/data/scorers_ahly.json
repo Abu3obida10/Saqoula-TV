@@ -14,107 +14,122 @@
       "name": "Mahmoud Mamdouh",
       "team": "Modern Sport FC",
       "goals": 8,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/122017"
     },
     {
       "rank": 2,
       "name": "Salah Mohsen",
       "team": "Al Masry",
       "goals": 5,
-      "penalties": 4
+      "penalties": 4,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51530"
     },
     {
       "rank": 3,
       "name": "Hossam Hassan",
       "team": "Al Ittehad",
       "goals": 4,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/10675"
     },
     {
       "rank": 4,
       "name": "Idrissa Thiam",
       "team": "Al Mokawloon Al Arab",
       "goals": 4,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/105178"
     },
     {
       "rank": 5,
       "name": "Mawuli Wayo",
       "team": "El Qanah FC",
       "goals": 4,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/244979"
     },
     {
       "rank": 6,
       "name": "Ahmed Sayed Zizo",
       "team": "Al Ahly SC",
       "goals": 4,
-      "penalties": 2
+      "penalties": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4576"
     },
     {
       "rank": 7,
       "name": "Ahmed Yasser Rayan",
       "team": "National Bank Of Egypt",
       "goals": 4,
-      "penalties": 2
+      "penalties": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52852"
     },
     {
       "rank": 8,
       "name": "Ahmed Bahbah",
       "team": "Petrojet",
       "goals": 3,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52905"
     },
     {
       "rank": 9,
       "name": "Chico Banza",
       "team": "Zamalek SC",
       "goals": 3,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/138727"
     },
     {
       "rank": 10,
       "name": "Hossam Ghanem",
       "team": "ENPPI",
       "goals": 3,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/83180"
     },
     {
       "rank": 11,
       "name": "Islam Mohareb",
       "team": "El Geish",
       "goals": 3,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50180"
     },
     {
       "rank": 12,
       "name": "Mohamed Reda Bobo",
       "team": "Ceramica Cleopatra",
       "goals": 3,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51688"
     },
     {
       "rank": 13,
       "name": "Mostafa El Badry",
       "team": "Petrojet",
       "goals": 3,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51787"
     },
     {
       "rank": 14,
       "name": "Mostafa Ziko",
       "team": "Pyramids",
       "goals": 3,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/122016"
     },
     {
       "rank": 15,
       "name": "Salah Bouchama",
       "team": "National Bank Of Egypt",
       "goals": 3,
-      "penalties": 0
+      "penalties": 0,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/161612"
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-14T15:57:05.336892+02:00"
+  "fetched_at": "2026-12-14T20:11:58.410071+02:00"
 }
