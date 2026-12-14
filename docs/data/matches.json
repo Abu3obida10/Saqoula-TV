@@ -2,18 +2,24 @@
   {
     "club_id": "ahly",
     "club_name": "الأهلي",
-    "home": "Al Ahly SC",
-    "away": "Petrol Asyut",
+    "home": "الأهلي",
+    "away": "بترول أسيوط",
     "kickoff": "2026-12-14T20:00:00+02:00",
     "status": "scheduled",
     "minute": null,
     "home_score": null,
     "away_score": null,
-    "channels": [],
+    "channels": [
+      {
+        "platform": "",
+        "name": "ON Sport",
+        "commentator": ""
+      }
+    ],
     "scorers_home": [],
     "scorers_away": [],
-    "source": "365scores.com",
-    "fetched_at": "2026-12-14T15:53:50.992170+02:00"
+    "source": "365scores.com + yallakora.com",
+    "fetched_at": "2026-12-14T15:57:03.203774+02:00"
   },
   {
     "club_id": "madrid",
@@ -29,7 +35,7 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-14T15:53:50.992170+02:00"
+    "fetched_at": "2026-12-14T15:57:03.203774+02:00"
   },
   {
     "club_id": "united",
@@ -45,6 +51,6 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-14T15:53:50.992170+02:00"
+    "fetched_at": "2026-12-14T15:57:03.203774+02:00"
   }
 ]
