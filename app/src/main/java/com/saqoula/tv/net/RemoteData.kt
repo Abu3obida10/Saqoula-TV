@@ -3,6 +3,8 @@ package com.saqoula.tv.net
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.PrayerTimes
 import com.saqoula.tv.data.SeedRepository
+import com.saqoula.tv.data.TeamForm
+import com.saqoula.tv.data.TeamRepository
 import com.saqoula.tv.data.Weather
 import com.saqoula.tv.data.WeatherRepository
 import kotlinx.coroutines.Dispatchers
@@ -18,7 +20,7 @@ object RemoteData {
 
     private const val BASE_URL = "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/data/"
 
-    suspend fun matches(): List<ClubMatch>? = fetch(BASE) { SeedRepository.matchesFrom(it) }
+    suspend fun matches(): List<ClubMatch>? = fetch("matches.json") { SeedRepository.matchesFrom(it) }
 
     suspend fun prayer(): PrayerTimes? = fetch("prayer_times.json") { SeedRepository.prayerFrom(it) }
 
@@ -26,7 +28,7 @@ object RemoteData {
 
     suspend fun weather(): Weather? = fetch("weather.json") { WeatherRepository.parse(it) }
 
-    private val BASE = "matches.json"
+    suspend fun team(clubId: String): TeamForm? = fetch("team_$clubId.json") { TeamRepository.parse(it) }
 
     private suspend fun <T> fetch(file: String, parse: (String) -> T): T? = withContext(Dispatchers.IO) {
         try {
