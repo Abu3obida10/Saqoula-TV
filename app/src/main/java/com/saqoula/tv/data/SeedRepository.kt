@@ -28,6 +28,8 @@ data class ClubMatch(
     val channels: List<Channel>,
     val scorersHome: List<String>,
     val scorersAway: List<String>,
+    val homeNameAr: String? = null,
+    val awayNameAr: String? = null,
 )
 
 data class PrayerTimes(
@@ -72,6 +74,8 @@ object SeedRepository {
                 }.orEmpty(),
                 scorersHome = item.optJSONArray("scorers_home").toStringList(),
                 scorersAway = item.optJSONArray("scorers_away").toStringList(),
+                homeNameAr = item.optString("home_name_ar").trim().ifBlank { null },
+                awayNameAr = item.optString("away_name_ar").trim().ifBlank { null },
             )
         }
     }

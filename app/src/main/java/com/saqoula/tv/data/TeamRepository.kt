@@ -3,7 +3,7 @@ package com.saqoula.tv.data
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** ترتيب النادي في بطولته وآخر نتايجله، من ملفات team_*.json */
+/** ترتيب النادي في بطولته وآخر نتايجه، من ملفات team_*.json */
 data class TeamForm(
     val position: Int?,
     val points: Int?,
@@ -39,6 +39,8 @@ data class TeamMatch(
     val kickoff: String?,
     val status: String,
     val competition: String?,
+    val homeNameAr: String? = null,
+    val awayNameAr: String? = null,
 )
 
 /** صف في جدول هدافي البطولة من scorers_<club>.json. */
@@ -48,6 +50,7 @@ data class ScorerRow(
     val team: String?,
     val goals: Int?,
     val penalties: Int?,
+    val image: String? = null,
 )
 
 data class ScorersTable(
@@ -69,8 +72,8 @@ object TeamRepository {
         for (index in 0 until lastMatches.length()) {
             val match = lastMatches.optJSONObject(index) ?: continue
             val home = match.optString("home")
-            val homeScore = if (match.has("home_score") && !match.isNull("home_score")) match.optInt("home_score") else null
-            val awayScore = if (match.has("away_score") && !match.isNull("away_score")) match.optInt("away_score") else null
+            val homeScore = match.optIntOrNull("home_score")
+            val awayScore = match.optIntOrNull("away_score")
             if (homeScore == null || awayScore == null) continue
             val isHome = home == teamName
             val forGoals = if (isHome) homeScore else awayScore
@@ -83,9 +86,9 @@ object TeamRepository {
         }
 
         return TeamForm(
-            position = standing?.let { if (it.has("position")) it.optInt("position") else null },
-            points = standing?.let { if (it.has("points")) it.optInt("points") else null },
-            played = standing?.let { if (it.has("played")) it.optInt("played") else null },
+            position = standing?.optIntOrNull("position"),
+            points = standing?.optIntOrNull("points"),
+            played = standing?.optIntOrNull("played"),
             competition = competition?.optString("name_ar")?.ifBlank { null }
                 ?: standing?.optString("competition_name")?.ifBlank { null },
             results = results.takeLast(5),
@@ -146,6 +149,8 @@ private fun JSONArray?.toTeamMatches(): List<TeamMatch> {
             kickoff = item.optString("kickoff").ifBlank { null },
             status = item.optString("status", "scheduled"),
             competition = item.optString("competition").ifBlank { null },
+            homeNameAr = item.optString("home_name_ar").trim().ifBlank { null },
+            awayNameAr = item.optString("away_name_ar").trim().ifBlank { null },
         )
     }
     return matches
@@ -163,6 +168,7 @@ private fun JSONArray?.toScorerRows(): List<ScorerRow> {
             team = item.optString("team").ifBlank { null },
             goals = item.optIntOrNull("goals"),
             penalties = item.optIntOrNull("penalties"),
+            image = item.optString("player_image").trim().ifBlank { null },
         )
     }
     return rows

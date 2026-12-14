@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.net.RemoteData
@@ -77,6 +78,12 @@ private fun SaqoulaApp() {
     LaunchedEffect(Unit) {
         val fresh = RemoteData.matches()
         if (!fresh.isNullOrEmpty()) matches = fresh
+    }
+
+    // دليل الأندية (الشعارات والأسماء العربية) بيتحمّل مرة واحدة، والشاشات بتقرأ منه على طول.
+    LaunchedEffect(Unit) {
+        val clubs = RemoteData.clubs()
+        if (!clubs.isNullOrEmpty()) ClubDirectory.load(clubs)
     }
 
     when (val current = screen) {

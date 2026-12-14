@@ -1,5 +1,7 @@
 package com.saqoula.tv.net
 
+import com.saqoula.tv.data.ClubBadge
+import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.PrayerTimes
 import com.saqoula.tv.data.ScorersTable
@@ -37,6 +39,9 @@ object RemoteData {
 
     suspend fun scorers(clubId: String): ScorersTable? =
         fetch("scorers_$clubId.json") { TeamRepository.parseScorers(it) }
+
+    /** شعارات الأندية وأسماؤها العربية من clubs.json. */
+    suspend fun clubs(): List<ClubBadge>? = fetch("clubs.json") { ClubDirectory.parse(it) }
 
     private suspend fun <T> fetch(file: String, parse: (String) -> T): T? = withContext(Dispatchers.IO) {
         try {
