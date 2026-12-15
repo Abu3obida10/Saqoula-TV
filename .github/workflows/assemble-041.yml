@@ -1,0 +1,38 @@
+name: Assemble 041
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Assemble standings screen
+        run: |
+          set -euo pipefail
+          git fetch origin v041-build
+          : > /tmp/ss.b64
+          for i in 1 2 3 4 5 6; do
+            git show origin/v041-build:parts/ss_$i.txt | tr -d '\n\r' >> /tmp/ss.b64
+          done
+          base64 -d /tmp/ss.b64 > app/src/main/java/com/saqoula/tv/ui/StandingsScreen.kt
+          ls -l app/src/main/java/com/saqoula/tv/ui/StandingsScreen.kt
+          echo "blob=$(git hash-object app/src/main/java/com/saqoula/tv/ui/StandingsScreen.kt)"
+          test "$(git hash-object app/src/main/java/com/saqoula/tv/ui/StandingsScreen.kt)" = "0296629bfb7dbffefd2d6bd555342400ef6911dc"
+          git cat-file -p 4c363b79b8ddf58cfd2612b5f26fba66a5418818 > app/build.gradle.kts
+          sed -i 's/versionCode = 40/versionCode = 41/' app/build.gradle.kts
+          sed -i 's/versionName = "0.40.0"/versionName = "0.41.0"/' app/build.gradle.kts
+          grep -n 'versionCode\|versionName' app/build.gradle.kts
+          wc -c app/build.gradle.kts
+          git config user.name "pally"
+          git config user.email "pally@users.noreply.github.com"
+          git add -A
+          git commit -m "0.41.0: standings screen matches the approved render; version bump"
+          git push origin HEAD:main
