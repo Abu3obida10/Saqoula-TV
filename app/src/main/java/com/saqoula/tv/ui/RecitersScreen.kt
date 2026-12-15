@@ -39,7 +39,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
-import com.saqoula.tv.audio.SaqoulaAudio
+import com.saqoula.tv.data.AudioPlayback
+import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.QuranRepository
 import com.saqoula.tv.data.Reciter
 import com.saqoula.tv.data.Surah
@@ -62,6 +63,9 @@ import com.saqoula.tv.ui.theme.SoftWhite
  *
  * أسماء القرّاء في reciters.json بعضها متخزّن مزدوج الترميز، فبتعدي على
  * repairArabicText قبل العرض.
+ *
+ * 0.64.0: كل قارئ بيشغّل في المشغّل المشترك على طول، وقايمة القرّاء كلها بتبقى
+ * قايمة تشغيل (التالي/السابق)، والصوت بيكمل مع التنقل، والتحكم في AudioBar.
  */
 @Composable
 fun RecitersScreen(
@@ -92,10 +96,6 @@ fun RecitersScreen(
         loading = false
     }
 
-    DisposableEffect(Unit) {
-        onDispose { SaqoulaAudio.stop() }
-    }
-
     val riwayat = remember(reciters) {
         reciters.asSequence()
             .flatMap { it.moshafs.asSequence() }
@@ -116,6 +116,21 @@ fun RecitersScreen(
             .filter { reciter -> trimmed.isEmpty() || repairArabicText(reciter.name).contains(trimmed) }
     }
     val surahName = suwar.firstOrNull { it.id == surahId }?.name ?: "الفاتحة"
+
+    // 0.64.0: قايمة القرّاء اللي على الشاشة هي قايمة المشغّل المشترك، وكل قارئ
+    // بيقرأ السورة المختارة — الضغطة على أي صف بتشغّل على طول.
+    val queue = remember(shown, surahId) {
+        shown.map { reciter ->
+            val moshaf = reciter.moshafs.firstOrNull()
+            val url = moshaf?.let { QuranRepository.surahUrl(it, surahId) }.orEmpty()
+            AudioTrack(
+                key = url,
+                title = "سورة $surahName — " + repairArabicText(reciter.name),
+                subtitle = moshaf?.name,
+                url = url,
+            )
+        }
+    }
 
     LaunchedEffect(searchOpen) {
         if (searchOpen) runCatching { searchFocus.requestFocus() }
@@ -188,22 +203,16 @@ fun RecitersScreen(
                         val moshaf = reciter.moshafs.firstOrNull()
                         val url = moshaf?.let { QuranRepository.surahUrl(it, surahId) }
                         val name = repairArabicText(reciter.name)
+                        val playing = url != null && AudioPlayback.isPlaying(url)
                         FaithRow(
                             index = index,
                             badge = name.take(1),
                             title = name,
                             hint = moshaf?.name?.substringBefore(" - ")?.trim(),
-                            trailing = null,
-                            playing = url != null && SaqoulaAudio.isPlaying(url),
+                            trailing = if (playing) "شغال دلوقتي" else null,
+                            playing = playing,
                             onPlay = {
-                                if (url != null && moshaf != null) {
-                                    SaqoulaAudio.toggle(
-                                        key = url,
-                                        title = "سورة $surahName — $name",
-                                        subtitle = moshaf.name,
-                                        url = url,
-                                    )
-                                }
+                                if (url != null) AudioPlayback.playList(queue, index)
                             },
                         )
                     }
@@ -211,7 +220,7 @@ fun RecitersScreen(
             }
 
             Spacer(Modifier.height(SaqoulaSpace.S8))
-            FaithNowPlaying()
+            AudioBar()
             FaithStatus(text = "${shown.size} قارئ • السورة: $surahName • ${suwar.size} سورة")
         }
     }
