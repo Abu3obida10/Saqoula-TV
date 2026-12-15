@@ -24,6 +24,9 @@
     بحد أقصى 40 فريق في التشغيلة، فالتشغيل كل نص ساعة مش بيضرب المصدر.
   - المصدر بيرجع أحيانًا [] بدل الأوبجكت (بيبقى مشغول) — بنعتبرها فشل وبنعيد.
   - لو جداول فريق ما رجعتش، بنكمّل من جداول البطولة (أول 20 في كل إحصائية).
+  - ملف التجاوزات docs/data/scorer_stats_overrides.json بيملا الناقص بس
+    (للاعيبة فرقهم المصدر بيرجع لها [] من GitHub Actions)، وأي رقم من المصدر
+    بيغلبها دايمًا.
   - أي فشل نهائي في فريق واحد مايوقفش السكربت: بنسيب قيمه القديمة/null ونكمل.
 """
 
@@ -40,6 +43,7 @@ import collect_matches as cm  # noqa: E402  — نفس مجلد scripts/
 
 DATA_DIR = pathlib.Path("docs/data")
 CACHE_PATH = DATA_DIR / "player_stats.json"
+OVERRIDES_PATH = DATA_DIR / "scorer_stats_overrides.json"
 CACHE_TTL_HOURS = 24
 MAX_TEAMS_PER_RUN = 40
 FETCH_PAUSE_SEC = 1.2
@@ -152,6 +156,30 @@ def load_cache() -> dict:
     if not isinstance(payload, dict) or not isinstance(payload.get("teams"), dict):
         return {"version": 1, "teams": {}}
     return payload
+
+
+def load_overrides() -> dict[int, dict]:
+    """أرقام يدوية للاعيبة اللي فرقهم المصدر بيرجّع لها [] من GitHub Actions.
+
+    بتتكتب بس لو الحقل ناقص (null) — أي رقم من المصدر بيغلبها دايمًا.
+    """
+    if not OVERRIDES_PATH.exists():
+        return {}
+    try:
+        payload = read_json(OVERRIDES_PATH)
+    except Exception as error:  # noqa: BLE001
+        print(f"ملف التجاوزات مش مقروء ({error}) — بنكمل من غيرها")
+        return {}
+    players = (payload or {}).get("players") if isinstance(payload, dict) else None
+    if not isinstance(players, dict):
+        return {}
+    out: dict[int, dict] = {}
+    for key, value in players.items():
+        try:
+            out[int(key)] = value if isinstance(value, dict) else {}
+        except (TypeError, ValueError):
+            continue
+    return out
 
 
 def is_fresh(entry: dict, now_iso: str) -> bool:
@@ -290,7 +318,7 @@ def scorer_files() -> list[pathlib.Path]:
     return sorted(DATA_DIR.glob("scorers_*.json"))
 
 
-def enrich_file(path: pathlib.Path, cache: dict, now_iso: str, budget: list[int]) -> dict:
+def enrich_file(path: pathlib.Path, cache: dict, now_iso: str, budget: list[int], overrides: dict[int, dict]) -> dict:
     payload = read_json(path)
     if not isinstance(payload, dict):
         return {"players": 0}
@@ -339,9 +367,13 @@ def enrich_file(path: pathlib.Path, cache: dict, now_iso: str, budget: list[int]
         if player_id is not None and competitor_id is not None:
             if competitor_id not in team_players:
                 team_players[competitor_id] = team_stats(cache, competition_id, competitor_id, now_iso, budget)
-            stats.update(
-                {k: v for k, v in (team_players[competitor_id].get(player_id) or {}).items() if v is not None}
-            )
+            stats.update({k: v for k, v in (team_players[competitor_id].get(player_id) or {}).items() if v is not None})
+
+        # تجاوزات يدوية (من نفس المصدر) بتملا الناقص بس، وما تغلبش رقم من المصدر
+        if player_id is not None:
+            for key, value in (overrides.get(player_id) or {}).items():
+                if stats.get(key) is None and value is not None:
+                    stats[key] = value
 
         # القيم اللي المصدر مش بعتها للاعب ده بتتكتب null مش صفر
         scorer["player_id"] = player_id
@@ -369,6 +401,7 @@ def enrich_file(path: pathlib.Path, cache: dict, now_iso: str, budget: list[int]
 def main() -> int:
     now_iso = cm.now_cairo().isoformat()
     cache = load_cache()
+    overrides = load_overrides()
     budget = [MAX_TEAMS_PER_RUN]
     total = {"players": 0, "with_rating": 0, "with_penalties": 0, "with_cards": 0, "with_assists": 0}
     files = scorer_files()
@@ -376,7 +409,7 @@ def main() -> int:
         print("مفيش ملفات هدافين — مفيش حاجة تتعمل")
         return 0
     for path in files:
-        coverage = enrich_file(path, cache, now_iso, budget)
+        coverage = enrich_file(path, cache, now_iso, budget, overrides)
         for key in total:
             total[key] += coverage.get(key, 0)
     write_json(CACHE_PATH, cache)
@@ -392,16 +425,5 @@ def main() -> int:
     return 0
 
 
-def apply_player_names() -> None:
-    """v0.33.0: player_ar / channel_ar / competition_ar on the published json files."""
-    try:
-        import player_names  # noqa: PLC0415 - scripts/player_names.py
-        player_names.apply_all()
-    except Exception as error:  # noqa: BLE001 - names step must never break the run
-        print(f"player_names skipped: {error}")
-
-
 if __name__ == "__main__":
-    exit_code = main()
-    apply_player_names()
-    raise SystemExit(exit_code)
+    raise SystemExit(main())
