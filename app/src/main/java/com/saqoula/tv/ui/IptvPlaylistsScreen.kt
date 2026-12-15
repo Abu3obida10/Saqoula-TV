@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,6 +31,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
@@ -37,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.IptvImportOutcome
+import com.saqoula.tv.data.IptvKind
 import com.saqoula.tv.data.IptvSource
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
@@ -48,9 +51,15 @@ import com.saqoula.tv.ui.theme.SoftWhite
 import com.saqoula.tv.ui.theme.Success
 
 /**
- * شاشة «القوايم»: كارت صغير لكل مصدر (اسم، عدد القنوات، آخر تحديث/باقي الاشتراك،
- * نشطة/متوقفة) مع أزرار فتح/تحديث/إيقاف/حذف للمصدر ده لوحده، وزرارين للإضافة
- * وزرار استيراد من ملف — كلها بالمقاسات الصغيرة الحالية (خط 11–12sp).
+ * شاشة «القوايم» — 0.65.0.
+ *
+ * من فوق: سطر عنوان + زرار **«+ إضافة حساب Xtream»** واضح بالذهبي، وأزرار الإضافة
+ * والاستيراد التانية. وبعدين قسم **«حسابات Xtream»** اللي بيسرد كل حساب بسطر واحد
+ * فيه الاسم والسيرفر واسم المستخدم وعدد القنوات وآخر الاشتراك — ومعاه أزرار
+ * فتح / تعديل / تحديث / اختبار / حذف. اللي عنده قوايم M3U بيرجع هو كارت تحت.
+ *
+ * كل الأزرار عناصر فوكس مستقلة (مفيش فوكس جوه فوكس)، والمقاسات الصغيرة زي الرندر:
+ * خط 10–12sp وأزرار 22dp وصفوف 30dp.
  */
 @Composable
 internal fun IptvPlaylistsPanel(
@@ -64,10 +73,14 @@ internal fun IptvPlaylistsPanel(
     onRefresh: (IptvSource) -> Unit,
     onToggle: (IptvSource) -> Unit,
     onDelete: (IptvSource) -> Unit,
+    onEdit: (IptvSource) -> Unit,
+    onTest: (IptvSource) -> Unit,
     onAddM3u: () -> Unit,
     onAddXtream: () -> Unit,
     onImport: () -> Unit,
 ) {
+    val accounts = sources.filter { it.kind == IptvKind.XTREAM }
+    val lists = sources.filter { it.kind != IptvKind.XTREAM }
     val activeSources = sources.filter { it.active }
     val totalChannels = activeSources.sumOf { it.total }
     val idle = busyId == null
@@ -84,9 +97,10 @@ internal fun IptvPlaylistsPanel(
                 )
                 Text(
                     text = if (sources.isEmpty()) {
-                        "مفيش قوايم مضافة"
+                        "مفيش حسابات ولا قوايم مضافة"
                     } else {
-                        "${sources.size} مصدر • ${iptvCount(totalChannels)} قناة نشطة"
+                        "${accounts.size} حساب Xtream • ${lists.size} قائمة M3U • " +
+                            "${iptvCount(totalChannels)} قناة نشطة"
                     },
                     color = Muted,
                     fontSize = 11.sp,
@@ -96,10 +110,14 @@ internal fun IptvPlaylistsPanel(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (activeSources.isNotEmpty()) {
-                    SmallButton(label = "فتح كل القوايم", enabled = idle, onAction = onOpenAll)
+                    SmallButton(label = "فتح الكل", enabled = idle, onAction = onOpenAll)
                 }
+                GoldButton(
+                    label = "+ إضافة حساب Xtream",
+                    enabled = idle,
+                    onAction = onAddXtream,
+                )
                 SmallButton(label = "إضافة قائمة M3U", enabled = idle, onAction = onAddM3u)
-                SmallButton(label = "إضافة حساب Xtream", enabled = idle, onAction = onAddXtream)
                 SmallButton(label = "استيراد من ملف", enabled = idle, onAction = onImport)
             }
         }
@@ -121,61 +139,167 @@ internal fun IptvPlaylistsPanel(
             )
         }
 
-        // 0.60.0: تلميح IPTV — استيراد حسابات Xtream من ملف.
-        Text(
-            text = "تلميح: «استيراد من ملف» بيقرا ملف .txt فيه حسابات Xtream ويضيف الشغال بس",
-            color = Muted,
-            fontSize = 11.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(5.dp))
 
         if (sources.isEmpty()) {
-            Box(
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = "لسه مفيش قوايم — اضغط «إضافة قائمة M3U» أو «إضافة حساب Xtream» أو «استيراد من ملف»",
-                    color = Muted,
-                    fontSize = 12.sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            EmptyHint()
         } else {
-            val chunks = sources.chunked(2)
             LazyColumn(
                 modifier = Modifier.fillMaxWidth().weight(1f),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                items(items = chunks, key = { chunk -> chunk.first().id }) { chunk ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        chunk.forEach { source ->
-                            SourceCard(
-                                source = source,
-                                busy = busyId == source.id,
-                                modifier = Modifier.weight(1f),
-                                onOpen = { onOpen(source) },
-                                onRefresh = { onRefresh(source) },
-                                onToggle = { onToggle(source) },
-                                onDelete = { onDelete(source) },
-                            )
-                        }
-                        if (chunk.size == 1) Spacer(Modifier.weight(1f))
+                if (accounts.isNotEmpty()) {
+                    item(key = "accounts-title") {
+                        SectionTitle("حسابات Xtream — ${accounts.size}")
                     }
+                    items(items = accounts, key = { source -> "acc:" + source.id }) { source ->
+                        XtreamAccountRow(
+                            source = source,
+                            busy = busyId == source.id,
+                            onOpen = { onOpen(source) },
+                            onEdit = { onEdit(source) },
+                            onRefresh = { onRefresh(source) },
+                            onTest = { onTest(source) },
+                            onDelete = { onDelete(source) },
+                        )
+                    }
+                }
+                if (lists.isNotEmpty()) {
+                    item(key = "lists-title") {
+                        SectionTitle("قوايم M3U — ${lists.size}")
+                    }
+                    val chunks = lists.chunked(2)
+                    items(items = chunks, key = { chunk -> "m3u:" + chunk.first().id }) { chunk ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            chunk.forEach { source ->
+                                SourceCard(
+                                    source = source,
+                                    busy = busyId == source.id,
+                                    modifier = Modifier.weight(1f),
+                                    onOpen = { onOpen(source) },
+                                    onRefresh = { onRefresh(source) },
+                                    onToggle = { onToggle(source) },
+                                    onDelete = { onDelete(source) },
+                                )
+                            }
+                            if (chunk.size == 1) Spacer(Modifier.weight(1f))
+                        }
+                    }
+                }
+                item(key = "tip") {
+                    Text(
+                        text = "تلميح: «استيراد من ملف» بيقرا حسابات get.php أو host,user,pass " +
+                            "أو صيغة host/api/user/pass ويضيف الشغال بس",
+                        color = Muted,
+                        fontSize = 10.sp,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
     }
 }
 
-/** كارت مصدر: 4 أزرار كل واحدة عنصر فوكس مستقل (مفيش فوكس جوه فوكس). */
+@Composable
+private fun SectionTitle(text: String) {
+    Text(
+        text = text,
+        color = Gold,
+        fontSize = 11.sp,
+        fontWeight = FontWeight.Bold,
+        maxLines = 1,
+        modifier = Modifier.padding(top = 2.dp, bottom = 1.dp),
+    )
+}
+
+@Composable
+private fun EmptyHint() {
+    Box(
+        modifier = Modifier.fillMaxWidth().weight(1f, fill = true),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = "لسه مفيش حسابات — اضغط «+ إضافة حساب Xtream» (السيرفر واسم المستخدم " +
+                "وكلمة السر) أو «استيراد من ملف»",
+            color = Muted,
+            fontSize = 12.sp,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/**
+ * سطر حساب Xtream: الاسم والسيرفر واسم المستخدم وعدد القنوات وآخر الاشتراك،
+ * ومعاه خمس أزرار صغيرة (فتح / تعديل / تحديث / اختبار / حذف).
+ */
+@Composable
+private fun XtreamAccountRow(
+    source: IptvSource,
+    busy: Boolean,
+    onOpen: () -> Unit,
+    onEdit: () -> Unit,
+    onRefresh: () -> Unit,
+    onTest: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    val status = iptvStatusLine(source)
+    val host = source.endpoint.removePrefix("http://").removePrefix("https://")
+    val user = source.user.orEmpty().ifBlank { "—" }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(CardNavy, IPTV_PANEL_SHAPE)
+            .border(1.dp, if (source.active) Line else Line.copy(alpha = 0.5f), IPTV_PANEL_SHAPE)
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "#${source.slot}  ${source.name}",
+                    color = Gold,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = "$host • $user • ${iptvCount(source.total)} قناة • " +
+                        "${iptvCount(source.groupCount)} جروب",
+                    color = SoftWhite,
+                    fontSize = 10.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = status.first,
+                    color = if (status.second) Live else Muted,
+                    fontSize = 10.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                SmallButton(
+                    label = if (busy) "بيتم التحديث…" else "فتح",
+                    enabled = !busy,
+                    onAction = onOpen,
+                )
+                SmallButton(label = "تعديل", enabled = !busy, onAction = onEdit)
+                SmallButton(label = "تحديث", enabled = !busy, onAction = onRefresh)
+                SmallButton(label = "اختبار", enabled = !busy, onAction = onTest)
+                SmallButton(label = "حذف", enabled = !busy, onAction = onDelete)
+            }
+        }
+    }
+}
+
+/** كارت قائمة M3U: 4 أزرار كل واحدة عنصر فوكس مستقل (مفيش فوكس جوه فوكس). */
 @Composable
 private fun SourceCard(
     source: IptvSource,
@@ -210,7 +334,8 @@ private fun SourceCard(
             StatusPill(active = source.active)
         }
         Text(
-            text = "${source.kind.label} • ${iptvCount(source.total)} قناة • ${iptvCount(source.groupCount)} جروب",
+            text = "${source.kind.label} • ${iptvCount(source.total)} قناة • " +
+                "${iptvCount(source.groupCount)} جروب",
             color = SoftWhite,
             fontSize = 11.sp,
             maxLines = 1,
@@ -257,6 +382,38 @@ private fun StatusPill(active: Boolean) {
             text = if (active) "نشطة" else "متوقفة",
             color = if (active) Gold else Muted,
             fontSize = 9.sp,
+            maxLines = 1,
+        )
+    }
+}
+
+/** زرار ذهبي بارز للإضافة — 28dp بخط 11sp عشان ما يتوهش وسط الأزرار. */
+@Composable
+private fun GoldButton(
+    label: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    onAction: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+    Box(
+        modifier = modifier
+            .height(IPTV_BAR_HEIGHT)
+            .background(
+                color = if (focused) Gold else Gold.copy(alpha = 0.22f),
+                shape = IPTV_SMALL_RADIUS,
+            )
+            .border(if (focused) 2.dp else 1.dp, Gold, IPTV_SMALL_RADIUS)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { if (enabled) onAction() }
+            .padding(horizontal = 9.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            color = if (!enabled) Muted else if (focused) CardNavy else Gold,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
     }
@@ -345,7 +502,7 @@ internal fun IptvProgressBar(
     }
 }
 
-/** حقل إدخال 30dp بخط 11sp — نفس حقول الشاشة القديمة. */
+/** حقل إدخال 30dp بخط 11sp — بيكتب من ريموت التلفزيون (لوحة المفاتيح على الشاشة). */
 @Composable
 private fun FormField(
     label: String,
@@ -375,6 +532,10 @@ private fun FormField(
                 singleLine = true,
                 textStyle = TextStyle(color = SoftWhite, fontSize = 11.sp),
                 cursorBrush = SolidColor(Gold),
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.None,
+                    autoCorrect = false,
+                ),
                 visualTransformation = if (password) {
                     PasswordVisualTransformation()
                 } else {
@@ -464,19 +625,25 @@ internal fun IptvM3uForm(
     }
 }
 
-/** نموذج Xtream: 3 حقول (السيرفر، اسم المستخدم، كلمة السر) + اختبار. */
+/**
+ * نموذج Xtream: 3 حقول (السيرفر، اسم المستخدم، كلمة السر) + **اختبار الاتصال قبل الحفظ**،
+ * وبعدين حفظ وفهرسة القنوات. نفس النموذج بيستخدم للتعديل كمان ([editing] = true).
+ */
 @Composable
 internal fun IptvXtreamForm(
+    editing: Boolean,
     host: String,
     user: String,
     password: String,
     busy: Boolean,
+    testing: Boolean,
     percent: Int,
     scanned: Int,
     message: String?,
     onHost: (String) -> Unit,
     onUser: (String) -> Unit,
     onPassword: (String) -> Unit,
+    onTest: () -> Unit,
     onSubmit: () -> Unit,
     onCancel: () -> Unit,
 ) {
@@ -491,22 +658,30 @@ internal fun IptvXtreamForm(
         verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         Text(
-            text = "إضافة حساب Xtream",
+            text = if (editing) "تعديل حساب Xtream" else "إضافة حساب Xtream",
             color = Gold,
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
-        FormField(label = "السيرفر", value = host, hint = "http://host:port أو host", onChange = onHost)
+        Text(
+            text = "السيرفر زي ما مزوّد الخدمة باعته: host:port أو http://host:port",
+            color = Muted,
+            fontSize = 11.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        FormField(label = "السيرفر", value = host, hint = "host:port", onChange = onHost)
         FormField(label = "اسم المستخدم", value = user, hint = "username", onChange = onUser)
         FormField(
             label = "كلمة السر",
             value = password,
-            hint = "••••",
+            hint = if (editing) "اكتبها تاني للتعديل" else "••••",
             password = true,
             onChange = onPassword,
         )
         if (busy) IptvProgressBar(percent = percent, scanned = scanned, prefix = "بنسحب القنوات…")
+        if (testing) IptvProgressBar(percent = -1, scanned = 0, prefix = "بنجرب الحساب…")
         val hint = message
         if (hint != null) {
             Text(
@@ -519,17 +694,23 @@ internal fun IptvXtreamForm(
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             SmallButton(
-                label = if (busy) "بنجرب…" else "تسجيل الدخول واختبار",
+                label = if (busy) "بيضيف…" else if (editing) "حفظ التعديل" else "حفظ وإضافة القنوات",
                 modifier = Modifier.focusRequester(submitFocus),
-                enabled = !busy,
+                enabled = !busy && !testing,
                 onAction = onSubmit,
             )
-            SmallButton(label = "رجوع", enabled = !busy, onAction = onCancel)
+            SmallButton(
+                label = if (testing) "بنجرب…" else "اختبار الاتصال",
+                enabled = !busy && !testing,
+                onAction = onTest,
+            )
+            SmallButton(label = "رجوع", enabled = !busy && !testing, onAction = onCancel)
         }
         Text(
-            text = "كلمة السر بتتخزن مشفّرة على الجهاز ومش بتظهر على الشاشة ولا في أي رسالة",
+            text = "اختبار الاتصال بيسأل player_api.php ويقول: الحساب شغال • صلاحية لحد إمتى • " +
+                "عدد القنوات. كلمة السر بتتخزن مشفّرة على الجهاز ومش بتظهر على الشاشة",
             color = Muted,
-            fontSize = 11.sp,
+            fontSize = 10.sp,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
@@ -567,10 +748,11 @@ internal fun IptvImportPanel(
             maxLines = 1,
         )
         Text(
-            text = "ملف .txt فيه لكل حساب: السيرفر، سطر player_api، اسم المستخدم، كلمة السر — والفاصل بينهم زي -----&&&-------",
+            text = "ملف .txt — كل حساب ممكن يبقى سطر get.php?username=X&password=Y أو " +
+                "host:port,user,pass أو البلوك: السيرفر ثم player_api ثم اليوزر ثم الباسورد",
             color = Muted,
             fontSize = 11.sp,
-            maxLines = 2,
+            maxLines = 3,
             overflow = TextOverflow.Ellipsis,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
