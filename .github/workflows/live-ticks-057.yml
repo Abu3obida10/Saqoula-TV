@@ -1,0 +1,47 @@
+# مؤقت — 0.57.0 تيك لحظي كل 20 ثانية (365scores).
+# بياخد الملفات من فرع live-ticks-patch، بيطبّق التعديلات على كروت المباريات
+# وصفحة التفاصيل و«عن التطبيق»، بيرفع رقم النسخة، وبعدين بيمسح نفسه والفرع.
+# الدفع بـGITHUB_TOKEN ما بيشغّلش build.yml، فالبناء بيتبعت بالـworkflow_dispatch بعد كده.
+name: live-ticks-057
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply live ticks patch
+        run: |
+          set -euo pipefail
+          git fetch origin live-ticks-patch
+          git checkout origin/live-ticks-patch -- parts
+          ls -l parts
+          cp parts/LiveTicks.kt app/src/main/java/com/saqoula/tv/data/LiveTicks.kt
+          cp parts/LiveTickState.kt app/src/main/java/com/saqoula/tv/ui/LiveTickState.kt
+          python3 parts/patch.py
+          rm -rf parts
+          echo '--- sanity ---'
+          grep -c 'LiveTicks' app/src/main/java/com/saqoula/tv/data/LiveTicks.kt
+          grep -n 'versionCode =' app/build.gradle.kts | head -2
+          grep -n 'versionName =' app/build.gradle.kts | head -2
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git rm --quiet .github/workflows/live-ticks-057.yml
+          git config user.name 'Pally'
+          git config user.email 'pally@users.noreply.github.com'
+          git add -A
+          git commit -m '0.57.0: تيك لحظي كل 20 ثانية من 365scores — الكارت وصفحة المباراة، كاش على القرص، تباطؤ بعد الفشل، وسجل في عن التطبيق'
+          git push origin HEAD:main
+          git push origin --delete live-ticks-patch || true
+          git --no-pager show --stat --oneline HEAD
