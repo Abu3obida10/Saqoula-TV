@@ -1,8 +1,5 @@
 package com.saqoula.tv.ui
 
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -48,14 +44,17 @@ import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
  * شاشة «الأخبار» — كل أخبار news.json: العنوان، المصدر، الوقت النسبي («من ساعتين»)،
- * وصورة صغيرة 96dp لو الخبر فيه صورة. الضغط على أي خبر بيفتح لينكه في المتصفح.
+ * وصورة صغيرة 96dp لو الخبر فيه صورة.
+ *
+ * من 0.19.0 الضغطة على الخبر مش بتطلع بره التطبيق: بتفتح ArticleScreen جوه التطبيق
+ * (WebView بدون جافاسكريبت)، و«فتح في المتصفح» بقى اختيار جوه شاشة الخبر نفسها.
  *
  * LazyColumn رأسي زي شاشة المباريات: أخف على جهاز 1 جيجا من صف طويل، والريموت
  * بيتحرك فوق وتحت. الصور بتتحمّل على IO واحد واحدة (RemoteImage) — مفيش أي تحميل
  * متزامن على الـmain thread، ولو مفيش صورة أو التحميل فشل بتظهر دايرة بالحرف.
  */
 @Composable
-fun NewsScreen(onBack: () -> Unit) {
+fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
     BackHandler { onBack() }
 
     var items by remember { mutableStateOf<List<NewsItem>>(emptyList()) }
@@ -95,7 +94,7 @@ fun NewsScreen(onBack: () -> Unit) {
                     )
                 }
                 Text(
-                    text = "زر الرجوع في الريموت يرجعك للرئيسية",
+                    text = "اختر خبر يفتح جوه التطبيق، أو ارجع للرئيسية بالريموت",
                     color = Muted,
                     fontSize = SaqoulaType.caption,
                 )
@@ -108,7 +107,12 @@ fun NewsScreen(onBack: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
                     itemsIndexed(items = items) { index, item ->
-                        NewsRow(item = item, index = index, modifier = Modifier.fillMaxWidth())
+                        NewsRow(
+                            item = item,
+                            index = index,
+                            onOpen = { onOpenArticle(item) },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                     }
                 }
 
@@ -129,11 +133,12 @@ fun NewsScreen(onBack: () -> Unit) {
 }
 
 @Composable
-private fun NewsRow(item: NewsItem, index: Int, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
+private fun NewsRow(item: NewsItem, index: Int, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.M)
     val relative = NewsFeed.relativeTime(item.publishedAt)
+    // خبر من غير لينك مش بيكد التركيز على الفاضي: العنصر بيتعرض بس مش قابل للضغط.
+    val canOpen = item.link != null
 
     Row(
         modifier = modifier
@@ -143,7 +148,7 @@ private fun NewsRow(item: NewsItem, index: Int, modifier: Modifier = Modifier) {
             .background(if (focused) CardNavyHigh else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable { item.link?.let { openInBrowser(context, it) } }
+            .clickable(enabled = canOpen) { onOpen() }
             .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S12),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
@@ -181,17 +186,13 @@ private fun NewsRow(item: NewsItem, index: Int, modifier: Modifier = Modifier) {
                 }
             }
         }
-    }
-}
-
-/** اللينك ممكن ييجي من غير https://، ولو مفيش متصفح على التلفزيون مفيش كراش. */
-private fun openInBrowser(context: Context, link: String) {
-    val clean = if (link.startsWith("http://") || link.startsWith("https://")) link else "https://$link"
-    try {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(clean))
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.startActivity(intent)
-    } catch (error: Exception) {
-        // مفيش تطبيق متصفح على الجهاز: الخبر بيفضل معروض والضغطة بتتجاهل.
+        if (focused && canOpen) {
+            Text(
+                text = "اقرأ ‹",
+                color = Gold,
+                fontSize = SaqoulaType.caption,
+                fontWeight = FontWeight.Bold,
+            )
+        }
     }
 }

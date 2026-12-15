@@ -1,5 +1,3 @@
-package com.saqoula.tv
-
 import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
@@ -40,6 +38,7 @@ import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.AllAppsScreen
+import com.saqoula.tv.ui.ArticleScreen
 import com.saqoula.tv.ui.AthkarScreen
 import com.saqoula.tv.ui.FavoritesScreen
 import com.saqoula.tv.ui.HomeScreen
@@ -47,6 +46,7 @@ import com.saqoula.tv.ui.IptvScreen
 import com.saqoula.tv.ui.LocalReducedMotion
 import com.saqoula.tv.ui.MatchDetailsScreen
 import com.saqoula.tv.ui.MatchesScreen
+import com.saqoula.tv.ui.MediaScreen
 import com.saqoula.tv.ui.NewsScreen
 import com.saqoula.tv.ui.NotificationPermissionGate
 import com.saqoula.tv.ui.QuranScreen
@@ -61,7 +61,8 @@ import com.saqoula.tv.update.Updater
 
 /**
  * الشاشة الحالية. الحالة محفوظة بـrememberSaveable عشان لو النظام قتل التطبيق
- * يرجع لنفس المكان، ومعاها مفتاح المباراة عشان صفحة التفاصيل تلاقي بياناتها تاني.
+ * يرجع لنفس المكان، ومعاها مفتاح المباراة عشان صفحة التفاصيل تلاقي بياناتها تاني،
+ * ومعاها رابط الخبر في 0.19.0 عشان لو رجعنا للخبر بعد قتل التطبيق يفتح زي ما هو.
  */
 sealed class Screen {
     data object Home : Screen()
@@ -69,6 +70,8 @@ sealed class Screen {
     data class MatchDetails(val matchKey: String) : Screen()
     data object Favorites : Screen()
     data object News : Screen()
+    data class Article(val title: String, val link: String) : Screen()
+    data object Media : Screen()
     data object Quran : Screen()
     data object Radio : Screen()
     data object Athkar : Screen()
@@ -92,6 +95,8 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.MatchDetails -> listOf("details", screen.matchKey)
             is Screen.Favorites -> listOf("favorites")
             is Screen.News -> listOf("news")
+            is Screen.Article -> listOf("article", screen.title, screen.link)
+            is Screen.Media -> listOf("media")
             is Screen.Quran -> listOf("quran")
             is Screen.Radio -> listOf("radio")
             is Screen.Athkar -> listOf("athkar")
@@ -106,6 +111,11 @@ private val screenSaver = listSaver<Screen, String>(
             "details" -> Screen.MatchDetails(saved.getOrElse(1) { "" })
             "favorites" -> Screen.Favorites
             "news" -> Screen.News
+            "article" -> Screen.Article(
+                title = saved.getOrElse(1) { "الخبر" },
+                link = saved.getOrElse(2) { "" },
+            )
+            "media" -> Screen.Media
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
@@ -223,6 +233,7 @@ private fun SaqoulaApp() {
             "favorites" -> Screen.Favorites
             "matches" -> Screen.Matches
             "news" -> Screen.News
+            "media" -> Screen.Media
             "iptv" -> Screen.Iptv
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
@@ -288,6 +299,20 @@ private fun SaqoulaApp() {
             )
 
             is Screen.News -> NewsScreen(
+                onBack = { screen = Screen.Home },
+                onOpenArticle = { item ->
+                    val link = item.link
+                    if (link != null) screen = Screen.Article(item.title, link)
+                },
+            )
+
+            is Screen.Article -> ArticleScreen(
+                title = current.title,
+                link = current.link,
+                onBack = { screen = Screen.News },
+            )
+
+            is Screen.Media -> MediaScreen(
                 onBack = { screen = Screen.Home },
             )
 
