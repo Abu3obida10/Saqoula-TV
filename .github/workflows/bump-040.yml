@@ -1,0 +1,29 @@
+name: bump-040
+
+# مؤقت: بيرفع رقم النسخة لـ0.40.0 ويمسح نفسه في نفس الكوميت، وبعدها يشغّل Build APK.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sed -i 's/versionCode = 39/versionCode = 40/' app/build.gradle.kts
+          sed -i 's/versionName = "0.39.0"/versionName = "0.40.0"/' app/build.gradle.kts
+          grep -n 'versionCode\|versionName' app/build.gradle.kts
+          git config user.name 'Saqoula Build'
+          git config user.email 'actions@users.noreply.github.com'
+          git rm -q .github/workflows/bump-040.yml
+          git add app/build.gradle.kts
+          git commit -m 'bump version to 0.40.0'
+          git push
+          gh workflow run build.yml --ref main
