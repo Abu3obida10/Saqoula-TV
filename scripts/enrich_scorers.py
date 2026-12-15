@@ -22,7 +22,8 @@
     (موجود في صفحة اللاعب على الموقع بس) → null دايمًا لحد ما يبقى له مصدر.
   - كاش docs/data/player_stats.json: إحصائيات كل فريق بتتجاب مرة كل 24 ساعة
     بحد أقصى 40 فريق في التشغيلة، فالتشغيل كل نص ساعة مش بيضرب المصدر.
-  - أي فشل في فريق واحد مايوقفش السكربت: بنسيب القيم null ونكمل.
+  - كل فريق بيتجرب 3 مرات بفاصل صغير — الطلبات المتتالية السريعة بترجع فشل أحيانًا.
+  - أي فشل نهائي في فريق واحد مايوقفش السكربت: بنسيب قيمه القديمة/null ونكمل.
 """
 
 from __future__ import annotations
@@ -30,6 +31,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
@@ -39,6 +41,8 @@ DATA_DIR = pathlib.Path("docs/data")
 CACHE_PATH = DATA_DIR / "player_stats.json"
 CACHE_TTL_HOURS = 24
 MAX_TEAMS_PER_RUN = 40
+FETCH_PAUSE_SEC = 0.7
+FETCH_TRIES = 3
 
 TYPE_GOALS = 1
 TYPE_ASSISTS = 2
@@ -244,10 +248,22 @@ def team_stats(cache: dict, competition_id: int, competitor_id: int, now_iso: st
         return {}
 
     budget[0] -= 1
-    try:
-        tables = tables_of(competition_id, competitor_id)
-    except Exception as error:  # noqa: BLE001
-        print(f"إحصائيات فريق {competitor_id} في {competition_id} فشلت: {error}")
+    tables: dict[str, list] | None = None
+    for attempt in range(1, FETCH_TRIES + 1):
+        # فاصل صغير بين الطلبات: 35 فريق ورا بعض بيرفع احتمال 429 من المصدر
+        time.sleep(FETCH_PAUSE_SEC)
+        try:
+            tables = tables_of(competition_id, competitor_id)
+            break
+        except Exception as error:  # noqa: BLE001
+            print(
+                f"إحصائيات فريق {competitor_id} في {competition_id} فشلت "
+                f"(محاولة {attempt}/{FETCH_TRIES}): {error}"
+            )
+            time.sleep(2 * attempt)
+
+    if tables is None:
+        # فشل كامل: بنسيب القيم القديمة من الكاش لو موجودة، وما بنكتبش كاش جديد
         if isinstance(entry, dict):
             players = entry.get("players") or {}
             return {int(pid): value for pid, value in players.items() if isinstance(value, dict)}
