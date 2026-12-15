@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import java.io.ByteArrayOutputStream
+import java.net.URLDecoder
 import java.util.Locale
 
 /** حساب من ملف الاستيراد — من غير أي عرض لكلمة السر في أي مكان. */
@@ -20,16 +21,29 @@ data class IptvImportOutcome(
 /**
  * استيراد حسابات Xtream من ملف .txt (أو أكتر) بمحلّل مرن.
  *
- * الصيغة الحقيقية اللي في ملفات المزوّدين:
- *   host
- *   http://host/player_api.php
- *   username
- *   password
- *   -----&&&-------        ← فاصل بين الحسابات
+ * الصيغ المدعومة — كلها بنفس الاستيراد، والملف ممكن يخلط بينها:
  *
- * اللي بنتسامح فيه: سطور فاضية، سطور فواصل (فيها && أو كلها شرطات/نجوم)، الـhost من
- * غير بروتوكول، سطر api كامل بعد الـhost، ? زايدة في آخر الـapi، وشرطة/بورت في
- * الـhost. ترتيب السطرين الأخيرين ثابت: اسم المستخدم وبعده كلمة السر.
+ *  1) البلوك (صيغة مزوّدي الخدمة):
+ *       host
+ *       host [[personal-link-ebxbtv8bhxyu-QV1P]]
+ *       username
+ *       password
+ *       -----&&&-------        ← فاصل بين الحسابات
+ *
+ *  2) سطر واحد بصيغة get.php:
+ *       http://host:port/get.php?username=X&password=Y&type=m3u_plus&output=ts
+ *
+ *  3) سطر واحد بصيغة player_api:
+ *       http://host:port/player_api.php?username=X&password=Y
+ *       أو من غير الهوست:  player_api.php?username=X&password=Y
+ *
+ *  4) سطر واحد بفواصل (CSV):
+ *       host:port,user,pass     أو     http://host:port,user,pass
+ *
+ *  5) سطر واحد بمسافات: host:port user pass
+ *
+ * اللي بنتسامح فيه كمان: سطور فاضية، سطور فواصل (فيها && أو كلها شرطات/نجوم)،
+ * الـhost من غير بروتوكول، ? زايدة في آخر الـapi، وشرطة/بورت في الـhost.
  *
  * ممنوع أي باسورد يتطبع في اللوج، في الشاشة، أو في رسالة خطأ — التسمية في النتيجة
  * باسم السيرفر ورقم الحساب بس.
@@ -67,31 +81,79 @@ object IptvImport {
 
     /** كل الحسابات اللي في النص، بالترتيب ومن غير تكرار. */
     fun parse(text: String): List<XtreamCandidate> {
-        val blocks = ArrayList<MutableList<String>>()
-        var current = ArrayList<String>()
+        var block = ArrayList<String>()
+        val out = ArrayList<XtreamCandidate>()
+        val blockParser: (List<String>) -> Unit = { lines ->
+            if (lines.isNotEmpty()) candidateOf(lines)?.let { put(out, it) }
+        }
         text.lineSequence().forEach { raw ->
             val line = raw.trim()
             if (line.isEmpty()) return@forEach
             if (isSeparator(line)) {
-                if (current.isNotEmpty()) {
-                    blocks.add(current)
-                    current = ArrayList()
-                }
+                blockParser(block)
+                block = ArrayList()
                 return@forEach
             }
             if (line.startsWith("#") || line.startsWith("//")) return@forEach
-            current.add(line)
+            val single = singleLine(line)
+            if (single != null) {
+                blockParser(block)
+                block = ArrayList()
+                put(out, single)
+                return@forEach
+            }
+            block.add(line)
         }
-        if (current.isNotEmpty()) blocks.add(current)
-        val out = ArrayList<XtreamCandidate>()
-        blocks.forEach { block ->
-            candidateOf(block)?.let { candidate ->
-                if (out.none { it.host == candidate.host && it.user == candidate.user }) {
-                    out.add(candidate)
+        blockParser(block)
+        return out
+    }
+
+    private fun put(into: MutableList<XtreamCandidate>, candidate: XtreamCandidate) {
+        if (candidate.host.isBlank() || candidate.user.isBlank() || candidate.password.isBlank()) {
+            return
+        }
+        if (into.none { it.host == candidate.host && it.user == candidate.user }) {
+            into.add(candidate)
+        }
+    }
+
+    /** سطر واحد كامل فيه كل حاجة — لو مش كذلك بيرجع null وبيتعامل كبلوك. */
+    private fun singleLine(line: String): XtreamCandidate? {
+        val lower = line.lowercase(Locale.ROOT)
+        if (lower.contains("get.php") || lower.contains("player_api.php")) {
+            val user = queryParam(line, "username")
+            val pass = queryParam(line, "password")
+            if (!user.isNullOrBlank() && !pass.isNullOrBlank()) {
+                val host = hostFromScript(line)
+                if (host.isNotBlank()) {
+                    return XtreamCandidate(XtreamSource.normalizeHost(host), user, pass)
                 }
             }
+            return null
         }
-        return out
+        if (line.contains(',')) {
+            val parts = line.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+            if (parts.size >= 3) {
+                val host = parts[0]
+                val user = parts[1]
+                val pass = parts[2]
+                if (looksLikeHost(host) && user.none { it.isWhitespace() } &&
+                    pass.none { it.isWhitespace() }
+                ) {
+                    return XtreamCandidate(XtreamSource.normalizeHost(host), user, pass)
+                }
+            }
+            return null
+        }
+        val tokens = line.split(' ', '\t', '|', ';').map { it.trim() }.filter { it.isNotEmpty() }
+        if (tokens.size == 3 && looksLikeHost(tokens[0])) {
+            return XtreamCandidate(
+                host = XtreamSource.normalizeHost(tokens[0]),
+                user = tokens[1],
+                password = tokens[2],
+            )
+        }
+        return null
     }
 
     fun candidateOf(lines: List<String>): XtreamCandidate? {
@@ -100,8 +162,21 @@ object IptvImport {
         var hostTaken = false
         val rest = ArrayList<String>()
         for (line in lines) {
-            if (line.contains("player_api.php", ignoreCase = true)) {
-                if (host.isBlank()) host = hostFromApi(line)
+            val lower = line.lowercase(Locale.ROOT)
+            if (lower.contains("get.php") || lower.contains("player_api.php")) {
+                val user = queryParam(line, "username")
+                val pass = queryParam(line, "password")
+                if (!user.isNullOrBlank() && !pass.isNullOrBlank()) {
+                    val inlineHost = hostFromScript(line)
+                    if (inlineHost.isNotBlank()) {
+                        return XtreamCandidate(
+                            XtreamSource.normalizeHost(inlineHost),
+                            user,
+                            pass,
+                        )
+                    }
+                }
+                if (host.isBlank()) host = hostFromScript(line)
                 hostTaken = true
                 continue
             }
@@ -112,16 +187,34 @@ object IptvImport {
             }
             rest.add(line)
         }
-        if (host.isBlank() || rest.size < 2) return null
-        val user = rest[0].trim()
-        val pass = rest[1].trim()
-        if (user.isEmpty() || pass.isEmpty()) return null
-        return XtreamCandidate(XtreamSource.normalizeHost(host), user, pass)
+        if (host.isBlank()) return null
+        if (rest.size >= 2) {
+            val user = rest[0].trim()
+            val pass = rest[1].trim()
+            if (user.isEmpty() || pass.isEmpty()) return null
+            return XtreamCandidate(XtreamSource.normalizeHost(host), user, pass)
+        }
+        if (rest.size == 1) {
+            val pair = rest[0]
+            val cut = listOf(pair.indexOf(':'), pair.indexOf('|'), pair.indexOf(';'))
+                .filter { it > 0 }
+                .minOrNull()
+            if (cut != null) {
+                val user = pair.substring(0, cut).trim()
+                val pass = pair.substring(cut + 1).trim()
+                if (user.isNotEmpty() && pass.isNotEmpty()) {
+                    return XtreamCandidate(XtreamSource.normalizeHost(host), user, pass)
+                }
+            }
+        }
+        return null
     }
 
     /**
-     * بيختبر كل حساب ويبني فهرسه، ويضيف الشغال بس. اللي فشل بيتشال من السجل
-     * وبيرجع في [IptvImportOutcome.failed] بسبب عربي واضح.
+     * **بيختبر كل حساب الأول** وبعدين يحفظ الشغال بس ويبني فهرسه.
+     * ده اللي بيمنع إن حساب غلط أو موقوف يتسجل في السجل من غير قنوات (وكان بيفضل
+     * ظاهر كأنه مضاف ومفيش وراه حاجة). اللي فشل بيرجع في [IptvImportOutcome.failed]
+     * بسبب عربي واضح، ومفيش أي أثر ليه على الجهاز.
      */
     suspend fun import(
         context: Context,
@@ -135,6 +228,11 @@ object IptvImport {
             index += 1
             val label = labelOf(candidate, index)
             onProgress(index, candidates.size, label)
+            val test = XtreamProbe.test(candidate.host, candidate.user, candidate.password)
+            if (test is XtreamTest.Error) {
+                failed.add(IptvImportFailure(label, test.message))
+                continue
+            }
             val created = IptvSources.addXtream(
                 context = context,
                 name = "",
@@ -182,8 +280,32 @@ object IptvImport {
         return stripped.isEmpty() && line.length >= 3
     }
 
-    private fun hostFromApi(line: String): String {
-        val index = line.indexOf("player_api.php", ignoreCase = true)
+    private fun looksLikeHost(value: String): Boolean {
+        val text = value.trim()
+        if (text.isEmpty() || text.any { it.isWhitespace() }) return false
+        return text.contains("://") || text.contains('.') || text.contains(':')
+    }
+
+    private fun queryParam(line: String, name: String): String? {
+        val query = line.substringAfter('?', "")
+        if (query.isEmpty()) return null
+        for (part in query.split('&')) {
+            val cut = part.indexOf('=')
+            if (cut <= 0) continue
+            val key = part.substring(0, cut).trim()
+            if (!key.equals(name, ignoreCase = true)) continue
+            val raw = part.substring(cut + 1).trim()
+            val decoded = runCatching { URLDecoder.decode(raw, "UTF-8") }.getOrDefault(raw)
+            return decoded.ifBlank { null }
+        }
+        return null
+    }
+
+    private fun hostFromScript(line: String): String {
+        val index = listOf(
+            line.indexOf("get.php", ignoreCase = true),
+            line.indexOf("player_api.php", ignoreCase = true),
+        ).filter { it >= 0 }.minOrNull() ?: -1
         val prefix = if (index > 0) line.substring(0, index) else line
         return hostOnly(prefix)
     }
