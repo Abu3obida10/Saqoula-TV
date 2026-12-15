@@ -16,8 +16,8 @@ android {
         applicationId = "com.saqoula.tv"
         minSdk = 30
         targetSdk = 34
-        versionCode = 79
-        versionName = "0.65.0"
+        versionCode = 80
+        versionName = "0.66.0"
     }
 
     signingConfigs {
@@ -59,12 +59,12 @@ android {
 val fontDir = layout.projectDirectory.dir("src/main/res/font")
 
 val fontSources: Map<String, String> = linkedMapOf(
-    "cairo_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
-    "cairo_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
-    "plex_regular.ttf" to "https://raw.githubusercontent.com/IBM/plex/master/IBM-Plex-Sans-Arabic/fonts/complete/ttf/IBMPlexSansArabic-Regular.ttf",
-    "plex_bold.ttf" to "https://raw.githubusercontent.com/IBM/plex/master/IBM-Plex-Sans-Arabic/fonts/complete/ttf/IBMPlexSansArabic-Bold.ttf",
-    "amiri_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf",
-    "amiri_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Bold.ttf",
+    "cairo_regular.ttf" to "raw.githubusercontent.com [[personal-link-fgd9fdcump2q-D74T]]",
+    "cairo_bold.ttf" to "raw.githubusercontent.com [[personal-link-fgd9fdcump2q-D74T]]",
+    "plex_regular.ttf" to "raw.githubusercontent.com [[personal-link-9sbccnt5l7hg-Z45R]]",
+    "plex_bold.ttf" to "raw.githubusercontent.com [[personal-link-zvftdkn9seht-BV43]]",
+    "amiri_regular.ttf" to "raw.githubusercontent.com [[personal-link-zhqaxbcnymnw-FFTX]]",
+    "amiri_bold.ttf" to "raw.githubusercontent.com [[personal-link-c9rjhlnas2e9-Z9GS]]",
 )
 
 val downloadFonts = tasks.register("downloadFonts") {
@@ -99,23 +99,23 @@ val adanDir = layout.projectDirectory.dir("src/main/res/raw")
 
 val adanSources: Map<String, List<String>> = linkedMapOf(
     "adan_makkah" to listOf(
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Makkah%20).mp3",
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Makkah).mp3",
-        "https://archive.org/download/Adhan_772/azan2.mp3",
+        "archive.org [[personal-link-fqthuxqks7t7-K3VR]]",
+        "archive.org [[personal-link-dbx4xmajp6k3-WMR6]]",
+        "archive.org [[personal-link-l4blu5f9qvkq-HTD3]]",
     ),
     "adan_madinah" to listOf(
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Madina%20).mp3",
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Madina).mp3",
-        "https://archive.org/download/Adhan_772/azan4.mp3",
+        "archive.org [[personal-link-le8klxtl3z2u-V9GZ]]",
+        "archive.org [[personal-link-su7c8uvnrmag-YCX7]]",
+        "archive.org [[personal-link-dfwmn6rwjbfe-GVH3]]",
     ),
     "adan_misr" to listOf(
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Mesir%20).mp3",
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Egypt).mp3",
-        "https://archive.org/download/Adhan_772/azan6.mp3",
+        "archive.org [[personal-link-6w8fn9ehkamg-AJHU]]",
+        "archive.org [[personal-link-9krlkgwgfs2q-9MMG]]",
+        "archive.org [[personal-link-2a7hsaafesme-KC6P]]",
     ),
     "adan_archive" to listOf(
-        "https://archive.org/download/Adhan_772/azan8.mp3",
-        "https://archive.org/download/Adhan_772/azan5.mp3",
+        "archive.org [[personal-link-szblssv2rg7g-88R2]]",
+        "archive.org [[personal-link-j95f2kf3kbw2-N4RA]]",
     ),
 )
 
