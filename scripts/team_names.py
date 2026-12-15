@@ -59,6 +59,21 @@ TEAM_NAMES_AR: dict[str, str] = {
     "Primeiro De Agosto": "بريميرو دي أغوستو",
     "Raja Casablanca": "الرجاء البيضاوي",
     "Kitara Fc": "كيتارا",
+    # --- أندية كأس الكونفدرالية اللي ظهرت في fixtures (0.29.0)
+    # الأسماء من يلا كورة نفسها (كارت المباراة وصفحة البطولة)، مش ترجمة حرفية.
+    "CR Belouizdad": "شباب بلوزداد",
+    "As Maniema Union": "أس مانيما يونيون",
+    "AS Maniema Union": "أس مانيما يونيون",
+    "Red Arrows": "ريد أروس",
+    "Singida Black Stars SC": "سينجيدا بلاك ستارز",
+    "Singida Black Stars": "سينجيدا بلاك ستارز",
+    "Durban City": "ديربان سيتي",
+    "Al Ahli Tripoli": "أهلي طرابلس",
+    "USM Alger": "اتحاد العاصمة",
+    "CS Sfaxien": "الصفاقسي",
+    "AS Real Bamako": "ريال باماكو",
+    "Black Bulls Maputo": "بلاك بولز",
+    "Black Bulls": "بلاك بولز",
     # --- الدوري الإسباني وجدوله
     "Real Madrid": "ريال مدريد",
     "FC Barcelona": "برشلونة",
