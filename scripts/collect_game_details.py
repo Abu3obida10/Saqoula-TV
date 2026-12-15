@@ -19,6 +19,8 @@ scripts/collect_matches.py بيستخدمه في نافذة الأيام):
 قواعد:
   - ممنوع اختراع حقل أو قيمة: اللي المصدر مش بيرجعه بيتكتب null، واللي مش معروف
     الاسم بتاعه بيتكتب null، ومفيش أي ترجمة أو تخمين.
+  - venue_ar: من المصدر لو رجع عربي، وإلا من قاموس اسمه scripts/venue_names.py
+    (ملاعب شهيرة بس)؛ اللي مش في القاموس بيفضل إنجليزي.
   - الصورة بتتحط بس لو الرابط رجع HTTP 200 ومحتواه صورة (نفس فحص الهدافين في
     scripts/enrich_arabic.py)، وإلا null.
   - docs/data/game_details.json كاش التفاصيل: المباراة اللي خلصت تفاصيلها ثابتة
@@ -48,6 +50,7 @@ from collect_matches import (  # noqa: E402
 )
 from enrich_arabic import athlete_photo_url, image_is_live  # noqa: E402
 from team_names import team_name_ar  # noqa: E402
+from venue_names import venue_name_ar  # noqa: E402
 
 DETAILS_PATH = DATA_DIR / "game_details.json"
 FIXTURES_PATH = DATA_DIR / "fixtures.json"
@@ -172,10 +175,12 @@ def fetch_game(game_id: str) -> dict | None:
 
 
 def venue_of(game: dict) -> tuple[str | None, str | None]:
+    """الاستاد: الاسم العربي من المصدر لو رجعه، وإلا من قاموس الملاعب الشهيرة، وإلا null."""
     venue = game.get("venue")
     if not isinstance(venue, dict):
         return None, None
-    return clean(venue.get("name")), arabic_name(venue)
+    name = clean(venue.get("name"))
+    return name, arabic_name(venue) or venue_name_ar(name)
 
 
 def referee_of(game: dict) -> tuple[str | None, str | None]:
@@ -376,6 +381,9 @@ def apply_detail(entry: dict, detail: dict | None) -> bool:
     """بيحط الحقول الستة على عنصر مباراة. بيرجع True لو فيه تفاصيل معروفة."""
     for field in DETAIL_FIELDS:
         entry[field] = detail.get(field) if isinstance(detail, dict) else None
+    # الكاش القديم ممكن يكون اتكتب قبل قاموس الملاعب — بنكمّل العربي هنا كمان
+    if entry.get("venue_ar") is None:
+        entry["venue_ar"] = venue_name_ar(entry.get("venue"))
     if entry.get("goals") is None:
         entry["goals"] = []
     return isinstance(detail, dict)
@@ -443,6 +451,10 @@ def main() -> int:
     cache = load_json(DETAILS_PATH, {})
     cache = cache if isinstance(cache, dict) else {}
     games = cache.get("games") if isinstance(cache.get("games"), dict) else {}
+    # كاش قديم قبل قاموس الملاعب: بنكمّل الاسم العربي من القاموس
+    for detail in games.values():
+        if isinstance(detail, dict) and detail.get("venue_ar") is None:
+            detail["venue_ar"] = venue_name_ar(detail.get("venue"))
     players = cache.get("players") if isinstance(cache.get("players"), dict) else {}
     photo_for = photo_resolver(players)
 
@@ -489,10 +501,19 @@ def main() -> int:
         if goal.get("player_image")
     )
     lineups = sum(1 for entry in entries_all if entry.get("lineups_available") is True)
+    venues_ar = sum(1 for entry in entries_all if entry.get("venue_ar"))
+    stadiums_ar = {
+        detail.get("venue")
+        for detail in games.values()
+        if detail.get("venue") and detail.get("venue_ar")
+    }
+    stadiums = {detail.get("venue") for detail in games.values() if detail.get("venue")}
     total = len(entries_all)
     print(
         f"التفاصيل: اتجابت {fetched} مباراة • من الكاش {reused} • فشلت {failed} | "
-        f"استاد {venues}/{total} • حكم {referees}/{total} • تشكيلات {lineups}/{total} • "
+        f"استاد {venues}/{total} (عربي {venues_ar}/{total}، ملاعب متعربة "
+        f"{len(stadiums_ar)}/{len(stadiums)}) • حكم {referees}/{total} • "
+        f"تشكيلات {lineups}/{total} • "
         f"أهداف {len(goals_entries)} مباراة ({goals_total} هدف، {with_images} بصورة لاعب)"
     )
     for entry in entries_all:
