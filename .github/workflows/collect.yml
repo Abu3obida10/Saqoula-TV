@@ -48,6 +48,16 @@ jobs:
         continue-on-error: true
         run: python scripts/enrich_arabic.py
 
+      # 0.29.0: القناة الناقلة لكل مباراة قادمة (مش مباريات اليوم بس) + تكملة الأسماء العربية
+      - name: Collect match channels
+        continue-on-error: true
+        run: python scripts/collect_channels.py
+
+      # 0.29.0: شعارات دوري أبطال أوروبا الناقصة في clubs.json وstandings.json
+      - name: Fill missing club logos
+        continue-on-error: true
+        run: python scripts/enrich_clubs.py
+
       - name: Commit data
         run: |
           git config user.name "saqoula-data"
