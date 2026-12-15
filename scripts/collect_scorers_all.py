@@ -131,7 +131,7 @@ def as_float(value: object) -> float | None:
 
 
 def penalty_pair(value: object) -> tuple[int | None, int | None]:
-    """من "4/6" → (4 سجل، 2 ضيّع). لو الشكل مش كده → (None, None)."""
+    """من "4/6" ← (4 سجل، 2 ضيّع). لو الشكل مش كده ← (None, None)."""
     text = str(value or "").strip()
     if "/" not in text:
         return None, None
@@ -162,14 +162,28 @@ def stats_payload(competition_id: int) -> dict:
 
 
 def named_tables(payload: dict) -> dict[str, list]:
-    tables = ((payload.get("stats") or {}).get("athletesStats") or {}).get("tables") or []
+    """جداول athletesStats بالاسم الصغير.
+
+    المصدر بيرجع أحيانًا "stats": [] أو athletesStats مش أوبجكت، فبنفحص كل مستوى
+    قبل ما نقرأ منه — أي شكل غريب = مفيش جداول (مش كراش).
+    """
+    stats = payload.get("stats")
+    if not isinstance(stats, dict):
+        return {}
+    athletes = stats.get("athletesStats")
+    if not isinstance(athletes, dict):
+        return {}
+    tables = athletes.get("tables")
+    if not isinstance(tables, list):
+        return {}
     out: dict[str, list] = {}
     for table in tables:
         if not isinstance(table, dict):
             continue
         name = (table.get("name") or "").strip().lower()
-        if name:
-            out[name] = table.get("rows") or []
+        rows = table.get("rows")
+        if name and isinstance(rows, list):
+            out[name] = rows
     return out
 
 
@@ -551,15 +565,23 @@ def main() -> int:
             print(f"{competition_id} {name}: فشل — الملف القديم بيفضل زي ما هو (لو موجود)")
             continue
 
-        tables = named_tables(payload)
-        if "goals" not in tables or not tables["goals"]:
-            entry["status"] = "no_stats"
-            entry["tables"] = sorted(tables.keys())
+        try:
+            tables = named_tables(payload)
+            if "goals" not in tables or not tables["goals"]:
+                entry["status"] = "no_stats"
+                entry["tables"] = sorted(tables.keys())
+                entries.append(entry)
+                print(f"{competition_id} {name}: مفيش جدول أهداف في stats endpoint (جداول: {sorted(tables.keys()) or 'مفيش'})")
+                continue
+
+            scorers = build_scorers(competition, payload, images)
+        except Exception as error:  # noqa: BLE001 - شكل رد غريب من بطولة واحدة مايوقفش الباقي
+            entry["status"] = "error"
+            entry["error"] = f"{type(error).__name__}: {error}"
             entries.append(entry)
-            print(f"{competition_id} {name}: مفيش جدول أهداف في stats endpoint (جداول: {sorted(tables.keys()) or 'مفيش'})")
+            print(f"{competition_id} {name}: رد المصدر مش متوقع — {entry['error']}")
             continue
 
-        scorers = build_scorers(competition, payload, images)
         if not scorers:
             entry["status"] = "no_stats"
             entry["tables"] = sorted(tables.keys())
