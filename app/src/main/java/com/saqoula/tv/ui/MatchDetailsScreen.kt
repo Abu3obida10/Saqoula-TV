@@ -31,9 +31,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
+import com.saqoula.tv.alerts.MatchAlerts
+import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.FavoritesRepository
+import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.ScorerRow
 import com.saqoula.tv.data.ScorersTable
 import com.saqoula.tv.data.TeamMatch
@@ -44,6 +47,7 @@ import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
+import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
@@ -53,7 +57,8 @@ import com.saqoula.tv.ui.theme.SoftWhite
 /**
  * صفحة تفاصيل المباراة: الفريقين والشعارين والنتيجة والقناة والمعلق، وآخر 5 مباريات
  * وترتيب كل فريق من team_<club>.json، وجدول الهدافين بصورهم من scorers_<club>.json،
- * ونجمة «★» لكل فريق لإضافته للمفضلة.
+ * ونجمة «★» لكل فريق لإضافته للمفضلة، ومن 0.16.0 زر «🔔 ذكّرني قبل المباراة»
+ * (15 / 30 / 60 دقيقة) اللي بيجدول تنبيه بـAlarmManager.
  * زر الرجوع في الريموت بيرجع خطوة (للرئيسية).
  */
 @Composable
@@ -172,6 +177,8 @@ fun MatchDetailsScreen(
                 FavoriteChip(teamName = awayName)
             }
 
+            ReminderRow(match = match, homeName = homeName, awayName = awayName)
+
             Row(
                 modifier = Modifier.fillMaxWidth().weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
@@ -194,6 +201,93 @@ fun MatchDetailsScreen(
                     modifier = Modifier.weight(1f),
                 )
             }
+        }
+    }
+}
+
+/**
+ * تنبيه المباراة: زر «🔔 ذكّرني قبل المباراة» بيفتح اختيار 15 / 30 / 60 دقيقة،
+ * ولو فيه تنبيه موجود بيظهر باقي قد إيه وبيكون فيه «إلغاء التنبيه».
+ */
+@Composable
+private fun ReminderRow(match: ClubMatch, homeName: String, awayName: String) {
+    val context = LocalContext.current
+    val masterOn = SaqoulaSettings.state.matchAlertsEnabled
+    val notificationsOn = SaqoulaNotifications.canPost(context)
+    var pickerOpen by remember { mutableStateOf(false) }
+    var version by remember { mutableStateOf(0) }
+    var note by remember { mutableStateOf<String?>(null) }
+    val alert = remember(version, masterOn) { MatchAlerts.find(context, match) }
+
+    Column(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            Text(
+                text = "تنبيه المباراة",
+                color = Gold,
+                fontSize = SaqoulaType.caption,
+                fontWeight = FontWeight.Bold,
+            )
+            ChipButton(
+                label = when {
+                    !masterOn -> "🔔 التنبيهات مقفولة من الإعدادات"
+                    alert != null -> "🔔 قبل ${alert.minutesBefore} دقيقة"
+                    else -> "🔔 ذكّرني قبل المباراة"
+                },
+                selected = alert != null,
+                onAction = {
+                    if (masterOn) {
+                        pickerOpen = !pickerOpen
+                    } else {
+                        note = "افتح «تنبيهات المباريات» من الإعدادات الأول"
+                    }
+                },
+            )
+            if (pickerOpen && masterOn) {
+                listOf(15, 30, 60).forEach { minutes ->
+                    ChipButton(
+                        label = "$minutes دقيقة",
+                        selected = alert?.minutesBefore == minutes,
+                        onAction = {
+                            val error = MatchAlerts.schedule(context, match, homeName, awayName, minutes)
+                            note = if (error != null) {
+                                error
+                            } else {
+                                buildString {
+                                    append("التنبيه اتظبط قبل المباراة بـ$minutes دقيقة")
+                                    if (!notificationsOn) {
+                                        append(" — بس الإشعارات مقفولة من النظام، فعّلها من الإعدادات")
+                                    }
+                                }
+                            }
+                            pickerOpen = false
+                            version++
+                        },
+                    )
+                }
+                if (alert != null) {
+                    ChipButton(
+                        label = "إلغاء التنبيه",
+                        onAction = {
+                            MatchAlerts.cancelForMatch(context, match)
+                            note = "التنبيه اتلغى"
+                            pickerOpen = false
+                            version++
+                        },
+                    )
+                }
+            }
+        }
+        note?.let { message ->
+            Text(
+                text = message,
+                color = if (notificationsOn) Muted else Live,
+                fontSize = SaqoulaType.caption,
+                maxLines = 1,
+            )
         }
     }
 }
