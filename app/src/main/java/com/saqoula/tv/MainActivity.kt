@@ -50,12 +50,14 @@ import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
+import com.saqoula.tv.diagnostics.ErrorLog
 import com.saqoula.tv.image.ImageDiskCache
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.AboutScreen
 import com.saqoula.tv.ui.AllAppsScreen
 import com.saqoula.tv.ui.ArticleScreen
 import com.saqoula.tv.ui.AthkarScreen
+import com.saqoula.tv.ui.DiagnosticsScreen
 import com.saqoula.tv.ui.FavoritesScreen
 import com.saqoula.tv.ui.FixtureDetailsScreen
 import com.saqoula.tv.ui.GoalsAssistsScreen
@@ -92,8 +94,8 @@ import java.time.OffsetDateTime
  * و0.26.0 زوّدت شاشتي «الهدافين» و«الطقس»،
  * و0.27.0 شالت شاشة الترحيب خالص — التطبيق بيفتح على الرئيسية على طول،
  * و0.29.0 زوّدت صفحة تفاصيل لمباريات «كل المباريات» (FixtureDetails)،
- * و0.33.0 زوّدت شاشة «المنصات».
- */
+ * و0.33.0 زوّدت شاشة «المنصات»،
+ * و0.60.0 زوّدت شاشة «فحص النظام». */
 sealed class Screen {
     data object Home : Screen()
     data object Matches : Screen()
@@ -116,6 +118,9 @@ sealed class Screen {
     data object AllApps : Screen()
     data object Iptv : Screen()
     data object Settings : Screen()
+
+    /** 0.60.0: شاشة «فحص النظام» — كل تشييكات التطبيق وسجل الأخطاء. */
+    data object Diagnostics : Screen()
     data object About : Screen()
     /** 0.33.0: منصات البث الرياضي وروابطها الرسمية (assets/platforms.json). */
     data object Platforms : Screen()
@@ -195,6 +200,7 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.AllApps -> listOf("apps")
             is Screen.Iptv -> listOf("iptv")
             is Screen.Settings -> listOf("settings")
+            is Screen.Diagnostics -> listOf("diagnostics")
             is Screen.About -> listOf("about")
             is Screen.Platforms -> listOf("platforms")
         }
@@ -225,6 +231,7 @@ private val screenSaver = listSaver<Screen, String>(
             "apps" -> Screen.AllApps
             "iptv" -> Screen.Iptv
             "settings" -> Screen.Settings
+            "diagnostics" -> Screen.Diagnostics
             "about" -> Screen.About
             "platforms" -> Screen.Platforms
             else -> Screen.Home
@@ -254,6 +261,8 @@ class MainActivity : ComponentActivity() {
         // 0.25.0: كاش البيانات والصور على القرص — بيفتح من غير نت بعد أول تشغيل.
         DataCache.attach(this)
         ImageDiskCache.attach(this)
+        // 0.60.0: سجل الأخطاء — أي كراش أو فشل شبكة/JSON بيتكتب في filesDir/logs/errors.log.
+        ErrorLog.install(this)
         // قنوات الإشعارات بتتعمل بدري، ولو فتحنا التطبيق من ضغطة على إشعار بنحفظ المباراة.
         SaqoulaNotifications.ensureChannels(this)
         readNotificationIntent(intent)
@@ -338,7 +347,7 @@ private fun SaqoulaApp() {
         screen = Screen.TeamDetails(name, arabic.orEmpty())
     }
 
-    // نسخة واحدة من قايمة المباريات بتتقرأ من الشبكة مرة واحدة وبتتشارك بين الشاشات.
+    // نسخة واحدة من قايمة المباريات بتتقرا من الشبكة مرة واحدة وبتتشارك بين الشاشات.
     // 0.25.0: المفتاح فيه RefreshBus.tick عشان زرار «تحديث» يجبر تنزيل جديد للمباريات.
     LaunchedEffect(RefreshBus.tick) {
         val fresh = RemoteData.matches()
@@ -424,6 +433,7 @@ private fun SaqoulaApp() {
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
             "settings" -> Screen.Settings
+            "diagnostics" -> Screen.Diagnostics
             "about" -> Screen.About
             else -> null
         }
@@ -457,6 +467,7 @@ private fun SaqoulaApp() {
             is Screen.AllApps -> Screen.Home
             is Screen.Iptv -> Screen.Home
             is Screen.Settings -> Screen.Home
+            is Screen.Diagnostics -> Screen.Home
             is Screen.About -> Screen.Home
             is Screen.Platforms -> Screen.Home
         }
@@ -612,6 +623,11 @@ private fun SaqoulaApp() {
             )
 
             is Screen.Settings -> SettingsScreen(
+                onBack = { screen = Screen.Home },
+                onOpenDiagnostics = { screen = Screen.Diagnostics },
+            )
+
+            is Screen.Diagnostics -> DiagnosticsScreen(
                 onBack = { screen = Screen.Home },
             )
         }
