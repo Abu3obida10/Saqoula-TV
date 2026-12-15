@@ -7,10 +7,12 @@
 المصدر الأساسي (يلا كورة):
   1) صفحة «مباريات اليوم» (/matches) — كل كارت فيه القناة في
      class="channel icon-channel".
-  2) صفحات نتائج/مباريات كل بطولة (/tour-fixtures/<id>?roundid=…) — الكارت
-     فيها بيوصل لصفحة المباراة نفسها، ومنها القناة في icon-channel.
+  2) صفحات مباريات كل بطولة (/tour-fixtures/<id>?roundid=…) — الكارت فيها
+     بيدي هوية صفحة المباراة، ومنها القناة في icon-channel.
      البطولات: الدوري المصري 160، الإسباني 101، الإنجليزي 93، أبطال أوروبا 105،
      الكونفدرالية الأفريقية 70.
+  3) صفحة المباراة نفسها — بتتفحص لما الكارت ميلاقيش قناة (يلا كورة بتعلن
+     القناة قبل المباراة بيوم أو يومين، مش من أول الموسم).
 
 قواعد:
   - ممنوع اختراع قناة: أي حاجة مش متأكد منها بتفضل null.
@@ -19,8 +21,10 @@
     بالوقت، ولو فضلوا أكتر من واحد بنتجاهله.
   - المباراة اللي الأسماء العربية بتاعتها ناقصة: بناخدها من الكارت بنفس اليوم
     ونفس الدقيقة **لو كان وحيد**، والكارت بيرتب الفريق صاحب الأرض الأول.
-  - docs/data/channels.json كاش: المباراة اللي قناتها اتأكدت وميعادها لسه بعيد
-    مش بنعيد عليها كل نص ساعة، وأي مباراة قربت على 24 ساعة بنتأكد منها تاني.
+  - docs/data/channels.json كاش للفحص نفسه (مش للقناة بس): كل مباراة بتتسجل
+    بتاريخ آخر فحص، والفحص بيتأجل 6 ساعات للمباراة البعيدة وساعتين للقريبة،
+    والمباراة اللي بطولتها مش في يلا كورة ما بتتفحصش تاني خلال اليوم — كده
+    السكربت ما بيضربش الموقع كل نص ساعة.
 """
 
 from __future__ import annotations
@@ -55,8 +59,10 @@ TOURS = {
     "كأس الكونفدرالية الأفريقية": 70,
 }
 
-CACHE_DAYS = 3
-RECHECK_HOURS = 24
+CACHE_DAYS = 3          # أقصى عمر للقناة اللي اتأكدت
+RECHECK_HOURS = 24      # أي مباراة قربت على 24 ساعة بنتأكد منها تاني
+RECHECK_NEAR_HOURS = 2  # كل كام ساعة نعيد فحص المباراة القريبة
+RECHECK_FAR_HOURS = 6   # كل كام ساعة نعيد فحص المباراة البعيدة
 MAX_ROUNDS = 26
 
 MONTHS = {
@@ -129,7 +135,7 @@ def norm_key(value: str | None) -> str:
 
 
 def clean_name(value: str | None) -> str | None:
-    # التطويل (ـ) اللي يلا كورة بتحشره في بعض الأسماء زي «الصفاقســـي» بيتشال
+    # التطويل اللي يلا كورة بتحشره في بعض الأسماء زي «الصفاقســـي» بيتشال
     text = re.sub(r"\u0640+", "", value or "")
     text = re.sub(r"\s+", " ", text).strip().strip("'\"")
     if not text or len(text) > 40:
@@ -158,13 +164,12 @@ def parse_cards(page: str) -> list[dict]:
         plain = text_of(chunk)
         date_match = DATE_RE.search(plain)
         time_match = TIME_RE.search(plain)
+        channel_match = CARD_CHANNEL_RE.search(chunk)
         cards.append(
             {
                 "match_id": int(match_id.group(1)) if match_id else None,
                 "href": href,
-                "channel": clean_channel(text_of(CARD_CHANNEL_RE.search(chunk).group(1)))
-                if CARD_CHANNEL_RE.search(chunk)
-                else None,
+                "channel": clean_channel(text_of(channel_match.group(1))) if channel_match else None,
                 "names": names,
                 "home": names[0] if names else None,
                 "away": names[1] if len(names) > 1 else None,
@@ -203,21 +208,6 @@ def match_page_channel(href: str) -> str | None:
         if channel:
             return channel
     return None
-
-
-def cached_channel(entry: dict | None, kickoff: dt.datetime | None, now: dt.datetime) -> str | None:
-    """القناة من الكاش لو لسه صالحة ولسه المباراة بعيدة."""
-    if not entry:
-        return None
-    channel = entry.get("channel")
-    if not channel:
-        return None
-    if kickoff is not None and kickoff - now < dt.timedelta(hours=RECHECK_HOURS):
-        return None
-    checked = parse_iso(entry.get("checked_at"))
-    if checked is None or now - checked > dt.timedelta(days=CACHE_DAYS):
-        return None
-    return channel
 
 
 def fixture_time(entry: dict, tz) -> tuple[str | None, tuple[int, int] | None]:
@@ -273,6 +263,16 @@ def pick_card(cards: list[dict], entry: dict, tz) -> dict | None:
     return same_slot[0] if len(same_slot) == 1 else None
 
 
+def cache_state(entry: dict, kickoff: dt.datetime | None, now: dt.datetime) -> str:
+    """حالة الكاش لمباراة: missing / stale / fresh."""
+    checked = parse_iso(entry.get("checked_at"))
+    if checked is None or now - checked > dt.timedelta(days=CACHE_DAYS):
+        return "missing"
+    near = kickoff is not None and kickoff - now < dt.timedelta(hours=RECHECK_HOURS)
+    limit = RECHECK_NEAR_HOURS if near else RECHECK_FAR_HOURS
+    return "fresh" if now - checked < dt.timedelta(hours=limit) else "stale"
+
+
 def load_json(path: pathlib.Path) -> object:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -286,6 +286,9 @@ def save_json(path: pathlib.Path, payload: object) -> None:
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(f"wrote {path}")
+
+
+# ---------------------------------------------------------------- main
 
 
 def main() -> int:
@@ -302,42 +305,53 @@ def main() -> int:
 
     stats = {
         "total": len(matches),
+        "named": 0,
         "channel_before": sum(1 for entry in matches if entry.get("channel")),
         "names_before": sum(1 for entry in matches if entry.get("home_ar") and entry.get("away_ar")),
         "from_cache": 0,
         "from_today": 0,
         "from_round": 0,
         "from_match_page": 0,
-        "named": 0,
+        "fresh_skipped": 0,
+        "still_unknown": 0,
     }
 
-    # 1) الكاش
+    # 1) الكاش: القناة المعروفة بتتطبّق، والفحص بيتأجل لو اتفحص قريب
     pending: list[dict] = []
     for entry in matches:
         if entry.get("channel"):
             continue
         kickoff = parse_iso(entry.get("kickoff"))
-        cached = cached_channel(cache.get(str(entry.get("game_id"))), kickoff, now)
-        if cached:
-            entry["channel"] = cached
+        cached = cache.get(str(entry.get("game_id")))
+        cached = cached if isinstance(cached, dict) else {}
+        state = cache_state(cached, kickoff, now)
+        if cached.get("channel"):
+            entry["channel"] = cached["channel"]
             stats["from_cache"] += 1
-        else:
-            pending.append(entry)
+            if state == "fresh":
+                continue
+        elif state == "fresh":
+            stats["fresh_skipped"] += 1
+            continue
+        pending.append(entry)
 
     # 2) صفحة مباريات اليوم (بتغطي النهاردة وبيكون فيها القناة على الكارت)
     today_cards: list[dict] = []
-    try:
-        today_cards = parse_cards(fetch(YALLA_URL))
-        print(f"yallakora today: {len(today_cards)} كارت")
-    except Exception as error:  # noqa: BLE001
-        print(f"yallakora today page failed: {error}")
+    today_ids = {
+        id(entry)
+        for entry in pending
+        if (parse_iso(entry.get("kickoff")) or now).astimezone(tz).date() == now.date()
+    }
+    if today_ids:
+        try:
+            today_cards = parse_cards(fetch(YALLA_URL))
+            print(f"yallakora today: {len(today_cards)} كارت")
+        except Exception as error:  # noqa: BLE001
+            print(f"yallakora today page failed: {error}")
 
-    today_date = now.date()
     still: list[dict] = []
     for entry in pending:
-        kickoff = parse_iso(entry.get("kickoff"))
-        is_today = kickoff is not None and kickoff.astimezone(tz).date() == today_date
-        card = pick_card(today_cards, entry, tz) if (is_today and today_cards) else None
+        card = pick_card(today_cards, entry, tz) if id(entry) in today_ids and today_cards else None
         if card is None:
             still.append(entry)
             continue
@@ -347,28 +361,37 @@ def main() -> int:
         if not entry.get("away_ar") and card["away"]:
             entry["away_ar"] = card["away"]
             stats["named"] += 1
+        cache[str(entry.get("game_id"))] = {
+            "match_id": card["match_id"],
+            "href": card["href"] or None,
+            "channel": card["channel"],
+            "source": "yallakora.com (صفحة مباريات اليوم)" if card["channel"] else None,
+            "checked_at": now.isoformat(),
+        }
         if card["channel"]:
             entry["channel"] = card["channel"]
-            cache[str(entry.get("game_id"))] = {
-                "match_id": card["match_id"],
-                "channel": card["channel"],
-                "source": "yallakora.com (صفحة مباريات اليوم)",
-                "checked_at": now.isoformat(),
-            }
             stats["from_today"] += 1
         else:
-            still.append(entry)
+            stats["still_unknown"] += 1
 
     # 3) صفحات البطولات (الدورات) → كارت → صفحة المباراة → القناة
     by_competition: dict[str, list[dict]] = {}
     for entry in still:
         by_competition.setdefault(entry.get("competition_ar") or "", []).append(entry)
 
-    sources: dict[str, int] = {}
     for competition, entries in by_competition.items():
         tour_id = TOURS.get(competition)
         if tour_id is None:
             print(f"{competition}: مفيش بطولة مطابقة في يلا كورة — {len(entries)} مباراة هتفضل من غير قناة")
+            for entry in entries:
+                cache[str(entry.get("game_id"))] = {
+                    "match_id": None,
+                    "href": None,
+                    "channel": None,
+                    "source": None,
+                    "checked_at": now.isoformat(),
+                }
+                stats["still_unknown"] += 1
             continue
         try:
             page = fetch(f"{BASE}/tour-fixtures/{tour_id}")
@@ -379,7 +402,28 @@ def main() -> int:
         rounds = round_links(page)
         print(f"{competition}: {len(cards)} كارت في الصفحة الأساسية، {len(rounds)} جولة")
 
-        remaining = entries
+        # اللي اتعرف رقم مباراته قبل كده: صفحة المباراة على طول بدل ما ندوّر تاني
+        to_scan: list[dict] = []
+        for entry in entries:
+            cached = cache.get(str(entry.get("game_id")))
+            cached = cached if isinstance(cached, dict) else {}
+            if cached.get("href"):
+                cards.append(
+                    {
+                        "match_id": cached.get("match_id"),
+                        "href": cached["href"],
+                        "channel": None,
+                        "names": [],
+                        "home": entry.get("home_ar"),
+                        "away": entry.get("away_ar"),
+                        "time": fixture_time(entry, tz)[0],
+                        "date": None,
+                    }
+                )
+            else:
+                to_scan.append(entry)
+
+        remaining = to_scan
         for href in rounds[:MAX_ROUNDS]:
             if not remaining:
                 break
@@ -395,6 +439,7 @@ def main() -> int:
         for entry in entries:
             card = pick_card(cards, entry, tz)
             if card is None:
+                stats["still_unknown"] += 1
                 continue
             if not entry.get("home_ar") and card["home"]:
                 entry["home_ar"] = card["home"]
@@ -402,6 +447,7 @@ def main() -> int:
             if not entry.get("away_ar") and card["away"]:
                 entry["away_ar"] = card["away"]
                 stats["named"] += 1
+
             channel = card["channel"]
             source = "yallakora.com (صفحة البطولة)"
             if not channel and card["match_id"]:
@@ -411,29 +457,29 @@ def main() -> int:
                     stats["from_match_page"] += 1
                 else:
                     print(f"  مفيش قناة على صفحة المباراة {card['match_id']} ({card['home']} × {card['away']})")
-                    continue
             elif channel:
                 stats["from_round"] += 1
-            if not channel:
-                continue
-            entry["channel"] = channel
+
             cache[str(entry.get("game_id"))] = {
                 "match_id": card["match_id"],
-                "channel": channel,
-                "source": source,
+                "href": card["href"] or None,
+                "channel": channel or None,
+                "source": source if channel else None,
                 "checked_at": now.isoformat(),
             }
-            sources[source] = sources.get(source, 0) + 1
+            if channel:
+                entry["channel"] = channel
+            else:
+                stats["still_unknown"] += 1
 
-    # 4) الكاش: نشيل اللي مش في النافذة، ونحدّث اللي اتأكد
+    # 4) الكاش: نشيل اللي مش في النافذة
     live_ids = {str(entry.get("game_id")) for entry in matches}
     cache = {key: value for key, value in cache.items() if key in live_ids}
 
     payload["matches"] = matches
-    fixture_sources = [SOURCE_YALLA] if any(entry.get("channel") for entry in matches) else []
-    payload["source"] = " + ".join(
-        dict.fromkeys([part for part in str(payload.get("source", "")).split(" + ") if part] + fixture_sources)
-    )
+    if any(entry.get("channel") for entry in matches):
+        parts = [part for part in str(payload.get("source", "")).split(" + ") if part]
+        payload["source"] = " + ".join(dict.fromkeys(parts + [SOURCE_YALLA]))
     save_json(FIXTURES_PATH, payload)
     save_json(CACHE_PATH, cache)
 
@@ -442,12 +488,16 @@ def main() -> int:
     print(
         f"القنوات: {stats['channel_before']}/{stats['total']} → {channels_after}/{stats['total']} | "
         f"كاش {stats['from_cache']} • مباريات اليوم {stats['from_today']} • كارت البطولة {stats['from_round']} • "
-        f"صفحة المباراة {stats['from_match_page']}"
+        f"صفحة المباراة {stats['from_match_page']} • فحصت ولسه مفيش قناة {stats['still_unknown']} • "
+        f"اتأجل فحصها {stats['fresh_skipped']}"
     )
     print(f"الأسماء العربية: {stats['names_before']}/{stats['total']} → {named_after}/{stats['total']}")
     for entry in matches:
         if not entry.get("channel"):
-            print(f"  من غير قناة: {entry.get('home_ar') or entry.get('home')} × {entry.get('away_ar') or entry.get('away')} ({entry.get('competition_ar')})")
+            print(
+                f"  من غير قناة: {entry.get('home_ar') or entry.get('home')} × "
+                f"{entry.get('away_ar') or entry.get('away')} ({entry.get('competition_ar')})"
+            )
     return 0
 
 
