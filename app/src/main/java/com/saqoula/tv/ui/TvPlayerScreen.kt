@@ -77,6 +77,10 @@ import kotlinx.coroutines.delay
 import java.util.Locale
 
 private const val PLAYER_SEEK_MS = 10_000L
+
+/** 0.53.0: سرعات العرض المتاحة بالدورة (0.75× → 2×). */
+private val PLAYER_SPEEDS = listOf(1f, 1.25f, 1.5f, 2f, 0.75f)
+private val PLAYER_SPEED_LABELS = listOf("1×", "1.25×", "1.5×", "2×", "0.75×")
 private const val PLAYER_CHROME_MS = 3_000L
 private const val AUDIO_UNSUPPORTED_NOTE = "الصوت مش مدعوم على الجهاز — فيديو بس"
 
@@ -87,6 +91,8 @@ private const val AUDIO_UNSUPPORTED_NOTE = "الصوت مش مدعوم على ا
  * - أي استثناء في تجهيز المصدر أو التشغيل بيتلقط ويعرض رسالة على الشاشة.
  * - «معلومات» بقى فيها: القناة، نوع المصدر (M3U/Xtream)، وأول 30 حرف من الرابط
  *   بعد إخفاء اليوزر والباسورد.
+ * 0.53.0 — زرار «السرعة»: 1× / 1.25× / 1.5× / 2× / 0.75× بالدورة، والسرعة المختارة
+ * بتترجع بعد أي إعادة بناء للمشغل (1004 أو ديكودر برمجي) وبتظهر في «معلومات».
  */
 private const val PLACEHOLDER_PASSWORD = "__pally_pwd__"
 private const val MISSING_ACCOUNT_TEXT =
@@ -233,6 +239,8 @@ fun TvPlayerScreen(
         mutableStateOf(if (subtitleUrl.isNullOrBlank()) "بدون" else "عربي")
     }
     var aspectIndex by remember { mutableStateOf(0) }
+    // 0.53.0: سرعة العرض — مطلوبة في جرد الميزات وكانت ناقصة خالص.
+    var speedIndex by remember { mutableStateOf(0) }
     var attempt by remember { mutableStateOf(0) }
 
     val rootFocus = remember { FocusRequester() }
@@ -377,6 +385,17 @@ fun TvPlayerScreen(
         note = "نسبة العرض: ${PLAYER_ASPECTS[aspectIndex]}"
     }
 
+    /** 0.53.0: سرعة العرض بالدورة. */
+    fun applySpeed() {
+        runCatching { exo.setPlaybackSpeed(PLAYER_SPEEDS[speedIndex]) }
+    }
+
+    fun cycleSpeed() {
+        speedIndex = (speedIndex + 1) % PLAYER_SPEEDS.size
+        applySpeed()
+        note = "السرعة: ${PLAYER_SPEED_LABELS[speedIndex]}"
+    }
+
     fun showInfo() {
         val size = runCatching {
             val video = exo.videoSize
@@ -396,6 +415,7 @@ fun TvPlayerScreen(
         if (audioOff) parts.add("الصوت مقفول")
         parts.add("الجودة $qualityChoice")
         parts.add("العرض ${PLAYER_ASPECTS[aspectIndex]}")
+        parts.add("السرعة ${PLAYER_SPEED_LABELS[speedIndex]}")
         if (software) parts.add("ديكودر برمجي")
         val code = errorCode
         if (code != null) parts.add("كود الخطأ $code")
@@ -411,6 +431,7 @@ fun TvPlayerScreen(
             4 -> cycleAudio()
             5 -> cycleSubtitle()
             6 -> cycleAspect()
+            7 -> cycleSpeed()
             else -> showInfo()
         }
         chromeKey += 1
@@ -476,7 +497,7 @@ fun TvPlayerScreen(
             return@LaunchedEffect
         }
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent("SaqoulaTV/0.52")
+            .setUserAgent("SaqoulaTV/0.53")
             .setConnectTimeoutMs(15_000)
             .setReadTimeoutMs(15_000)
             .setAllowCrossProtocolRedirects(true)
@@ -525,6 +546,9 @@ fun TvPlayerScreen(
             ready = true
             return@LaunchedEffect
         }
+
+        // 0.53.0: السرعة المختارة تترجع بعد أي بناء جديد للمشغل (1004 / ديكودر برمجي).
+        applySpeed()
 
         // 0.49.0: لو الصوت مقفول — الفيديو يكمل من غير تراك صوت خالص.
         if (audioOff) {
@@ -968,16 +992,21 @@ fun TvPlayerScreen(
                     onAction = { selectedBar = 6; activate(6) },
                 )
                 PlayerBarButton(
-                    label = "معلومات",
+                    label = "السرعة ${PLAYER_SPEED_LABELS[speedIndex]}",
                     selected = selectedBar == 7,
                     onAction = { selectedBar = 7; activate(7) },
+                )
+                PlayerBarButton(
+                    label = "معلومات",
+                    selected = selectedBar == 8,
+                    onAction = { selectedBar = 8; activate(8) },
                 )
             }
         }
     }
 }
 
-private const val PLAYER_BAR_COUNT = 8
+private const val PLAYER_BAR_COUNT = 9
 
 @Composable
 private fun PlayerBarButton(
