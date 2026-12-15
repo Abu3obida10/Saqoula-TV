@@ -102,6 +102,7 @@ private val menuItems = listOf(
     MenuItem("كل التطبيقات", ready = true, route = "apps"),
     MenuItem("المفضلة", ready = true, route = "favorites"),
     MenuItem("كل المباريات", ready = true, route = "matches"),
+    MenuItem("الترتيب", ready = true, route = "standings"),
     MenuItem("الأخبار", ready = true, route = "news"),
     MenuItem("IPTV", ready = true, route = "iptv"),
     MenuItem("الوسائط", ready = true, route = "media"),
