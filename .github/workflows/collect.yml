@@ -19,5 +19,5 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Probe 2
-        run: python scripts/probe2.py
+      - name: Probe 3
+        run: python scripts/probe3.py
