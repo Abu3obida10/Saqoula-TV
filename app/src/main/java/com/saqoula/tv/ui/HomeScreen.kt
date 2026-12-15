@@ -66,6 +66,7 @@ import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.DeviceApp
+import com.saqoula.tv.data.MatchGoal
 import com.saqoula.tv.data.PrayerTimes
 import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.SaqoulaSettings
@@ -172,6 +173,9 @@ private fun rememberMinuteClock(): LocalDateTime {
  * كروت 120 + تطبيقات 88 + شريط أخبار 44 + مسافات 38) والباقي ≈306dp لكروت الفرق،
  * وهي اللي بتاخد weight(1f) فبتستحمل أي زيادة. درج الأقسام (SideMenu) كان 819dp
  * على شاشة 720dp — يعني «الإعدادات» و«عن التطبيق» كانوا تحت الحافة — وبقى LazyColumn.
+ *
+ * 0.31.0: كارت المباراة اتبنى من جديد على «التصميم 1 — الرئيسية الملكية» (التفاصيل
+ * في [MatchCard])، وثابت الرئيسية ما اتغيرش: الكارت لسه weight(1f) ≈306dp.
  */
 @Composable
 fun HomeScreen(
@@ -257,6 +261,8 @@ fun HomeScreen(
     }
 
     // صور الهدافين: بتتجاب مرة واحدة من جدول هدافي كل نادي، والربط بالاسم.
+    // 0.31.0: الكارت مابقاش بيعرض الهدافين، بس الصور دي بتكمل صورة الهداف لو
+    // goals[].image ناقص في matches.json.
     LaunchedEffect(matches) {
         if (scorerPhotos.isNotEmpty()) return@LaunchedEffect
         val photos = mutableMapOf<String, String>()
@@ -672,6 +678,24 @@ private fun PrayerStrip(prayer: PrayerTimes, index: Int) {
     }
 }
 
+/**
+ * كارت المباراة في الرئيسية — «التصميم 1: الرئيسية الملكية» (0.31.0).
+ *
+ * ستة سطور بالترتيب اللي التصميم طلبه:
+ * 1. اسم النادي بخط ذهبي، وعلى الشمال «المركز X • Y نقطة» بخط صغير خفيف.
+ * 2. شعارين 56dp جنب بعض، تحت كل شعار اسم فريقه، وبينهم النتيجة (أو «×» ذهبي
+ *    كبير لو المباراة لسه ما بدأتش) — الشعار والاسم في النص.
+ * 3. شارة «مباشر» بنبض لو المباراة شغالة، أو العدّاد التنازلي لو قادمة.
+ * 4. الاستاد والحكم كل واحد بأيقونة صغيرة في صف واحد — وبيظهروا بس لو موجودين.
+ * 5. القناة والمعلق في صف واحد.
+ * 6. «الأهداف»: كل هدف بصورة اللاعب الدائرية 24dp واسمه ودقيقته (+شعار فريقه 16dp)،
+ *    ولو مفيش أهداف: «مفيش أهداف».
+ *
+ * الارتفاع على شاشة 720dp: هامش 12 + اسم النادي 28 + المسافات 6 + الشعارين والاسم
+ * 82 + 6 + الحالة 22 + 6 + الاستاد/الحكم 22 + 6 + القناة/المعلق 22 + 6 + سطر الأهداف
+ * 26 + هامش 12 = **256dp**، والكارت بياخد weight(1f) (≈306dp) — يعني ~50dp احتياطي
+ * حتى مع الخط الكبير (18.4sp للـcaption). مفيش سطر بيتقص.
+ */
 @Composable
 private fun MatchCard(
     match: ClubMatch,
@@ -683,7 +707,11 @@ private fun MatchCard(
 ) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.Card)
-    val clubLogo = ClubDirectory.logoFor(match.clubName, match.homeNameAr, match.home)
+    val homeName = matchTeamName(match.home, match.homeNameAr)
+    val awayName = matchTeamName(match.away, match.awayNameAr)
+    val homeLogo = ClubDirectory.logoFor(match.homeNameAr, match.home)
+    val awayLogo = ClubDirectory.logoFor(match.awayNameAr, match.away)
+    val channel = match.channels.firstOrNull()
 
     Column(
         modifier = modifier
@@ -700,72 +728,58 @@ private fun MatchCard(
             .padding(SaqoulaSpace.S12),
         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
     ) {
+        // سطر 1: اسم النادي (ذهبي) + المركز والنقاط (صغير خفيف على الشمال).
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .background(DeepNavy, CircleShape)
-                    .border(1.dp, Gold.copy(alpha = 0.45f), CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                RemoteImage(url = clubLogo, size = 36.dp, letter = match.clubName)
-            }
-            Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = match.clubName,
+                color = Gold,
+                fontSize = SaqoulaType.body,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            if (form?.position != null) {
+                Spacer(Modifier.width(SaqoulaSpace.S8))
                 Text(
-                    text = match.clubName,
-                    color = Gold,
-                    fontSize = SaqoulaType.bodyLarge,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                    text = "المركز ${form.position} • ${form.points ?: 0} نقطة",
+                    color = Muted.copy(alpha = 0.8f),
+                    fontSize = SaqoulaType.caption,
+                    maxLines = 1,
                 )
-                if (form?.position != null) {
-                    Text(
-                        text = "المركز ${form.position} • ${form.points ?: 0} نقطة",
-                        color = Muted,
-                        fontSize = SaqoulaType.caption,
-                    )
-                }
             }
         }
 
+        // سطر 2: الشعارين 56dp والاسم تحت كل واحد، والنتيجة (أو × ذهبي) بينهم.
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TeamBlock(
-                name = match.home,
-                arabic = match.homeNameAr,
-                scorers = match.scorersHome,
-                photos = photos,
-                modifier = Modifier.weight(1f),
-            )
+            TeamBadge(name = homeName, logo = homeLogo, modifier = Modifier.weight(1f))
             Text(
                 text = scoreText(match),
                 color = Gold,
                 fontSize = SaqoulaType.title,
                 fontWeight = FontWeight.Bold,
+                maxLines = 1,
             )
-            TeamBlock(
-                name = match.away,
-                arabic = match.awayNameAr,
-                scorers = match.scorersAway,
-                photos = photos,
-                modifier = Modifier.weight(1f),
-            )
+            TeamBadge(name = awayName, logo = awayLogo, modifier = Modifier.weight(1f))
         }
 
+        // سطر 3: «مباشر» بنبض لو شغالة، أو العدّاد التنازلي لو قادمة.
         Row(
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            horizontalArrangement = Arrangement.Center,
         ) {
             if (isLiveMatch(match)) {
                 LiveBadge()
+                Spacer(Modifier.width(SaqoulaSpace.S8))
                 Text(
                     text = liveMinuteText(match),
                     color = SoftWhite,
@@ -774,22 +788,202 @@ private fun MatchCard(
             } else {
                 Text(
                     text = statusLine(match),
-                    color = SoftWhite,
+                    color = matchStatusColor(match),
                     fontSize = SaqoulaType.caption,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
 
-        val channel = match.channels.firstOrNull()
+        // سطر 4: الاستاد والحكم — كل واحد بأيقونة، وبيظهر بس لو المصدر قاله.
+        val venue = match.venue
+        val referee = match.referee
+        if (venue != null || referee != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            ) {
+                if (venue != null) {
+                    VenueLine(
+                        icon = "🏟",
+                        text = venue,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                }
+                if (referee != null) {
+                    VenueLine(
+                        icon = "⚖",
+                        text = referee,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                }
+            }
+        }
+
+        // سطر 5: القناة والمعلق في صف واحد.
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            Text(
+                text = "القناة: ${channel?.name ?: "لم يُعلن"}",
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = "المعلق: ${channel?.commentator ?: "لم يُعلن"}",
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+        }
+
+        // سطر 6: الأهداف بصور اللاعبين، أو «مفيش أهداف».
+        GoalsRow(
+            goals = match.goals,
+            photos = photos,
+            homeLogo = homeLogo,
+            awayLogo = awayLogo,
+        )
+    }
+}
+
+/** سطر «الاستاد / الحكم»: أيقونة صغيرة + النص، بحد أقصى سطر واحد. */
+@Composable
+private fun VenueLine(icon: String, text: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+    ) {
+        Text(text = icon, color = Gold, fontSize = SaqoulaType.caption)
         Text(
-            text = if (channel?.name == null) "القناة: لم يُعلن بعد" else "القناة: ${channel.name}",
+            text = text,
             color = Muted,
             fontSize = SaqoulaType.caption,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** شعار الفريق 56dp واسمه تحته في النص (سطر 2 في الكارت). */
+@Composable
+private fun TeamBadge(name: String, logo: String?, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+    ) {
+        RemoteImage(url = logo, size = 56.dp, letter = name)
+        Text(
+            text = name,
+            color = SoftWhite,
+            fontSize = SaqoulaType.caption,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/**
+ * سطر «الأهداف» في الكارت (0.31.0): أول 3 أهداف بس في صف أفقي، والباقي بيتلخّص
+ * في «+N» — الزيادة عن كده كانت هتخلي الكارت أطول من المساحة المتاحة.
+ * لو الهدف مالوش صورة في matches.json، بنجيب صورة اللاعب من جدول الهدافين بالاسم
+ * (نفس مفتاح scorerKey اللي كان مستعمل قبل كده).
+ */
+@Composable
+private fun GoalsRow(
+    goals: List<MatchGoal>,
+    photos: Map<String, String>,
+    homeLogo: String?,
+    awayLogo: String?,
+) {
+    val shown = goals.take(3)
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        Text(
+            text = "الأهداف",
+            color = Gold,
+            fontSize = SaqoulaType.caption,
+            fontWeight = FontWeight.Bold,
+        )
+        if (shown.isEmpty()) {
+            Text(text = "مفيش أهداف", color = Muted, fontSize = SaqoulaType.caption)
+        } else {
+            LazyRow(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+            ) {
+                itemsIndexed(
+                    items = shown,
+                    key = { goalIndex, goal -> "goal-$goalIndex-${goal.player}" },
+                ) { _, goal ->
+                    GoalChip(
+                        goal = goal,
+                        photos = photos,
+                        homeLogo = homeLogo,
+                        awayLogo = awayLogo,
+                    )
+                }
+                if (goals.size > shown.size) {
+                    item(key = "goal-more") {
+                        Text(
+                            text = "+${goals.size - shown.size}",
+                            color = Muted,
+                            fontSize = SaqoulaType.caption,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** هدف واحد: شعار الفريق 16dp + صورة اللاعب 24dp + الاسم والدقيقة. */
+@Composable
+private fun GoalChip(
+    goal: MatchGoal,
+    photos: Map<String, String>,
+    homeLogo: String?,
+    awayLogo: String?,
+) {
+    val teamLogo = when (goal.home) {
+        true -> homeLogo
+        false -> awayLogo
+        null -> null
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+    ) {
+        if (teamLogo != null) RemoteImage(url = teamLogo, size = 16.dp, letter = "")
+        RemoteImage(
+            url = goal.image ?: photos[scorerKey(goal.player)],
+            size = 24.dp,
+            letter = goal.player,
         )
         Text(
-            text = if (channel?.commentator == null) "المعلق: لم يُعلن بعد" else "المعلق: ${channel.commentator}",
-            color = Muted,
+            text = if (goal.minute == null) goal.player else "${goal.player} ${goal.minute}'" ,
+            color = SoftWhite,
             fontSize = SaqoulaType.caption,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -818,58 +1012,6 @@ private fun liveMinuteText(match: ClubMatch): String = when {
     match.status == "halftime" -> "بين الشوطين"
     match.minute != null -> "الدقيقة ${match.minute}"
     else -> "شغالة دلوقتي"
-}
-
-@Composable
-private fun TeamBlock(
-    name: String,
-    arabic: String?,
-    scorers: List<String>,
-    photos: Map<String, String>,
-    modifier: Modifier = Modifier,
-) {
-    val shown = scorers.take(2)
-    val display = matchTeamName(name, arabic)
-    val logo = ClubDirectory.logoFor(arabic, name)
-
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-        ) {
-            RemoteImage(url = logo, size = 28.dp, letter = display)
-            Text(
-                text = display,
-                color = SoftWhite,
-                fontSize = SaqoulaType.bodyLarge,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-
-        if (shown.isEmpty()) {
-            Text(text = "الهدافين: —", color = Muted, fontSize = SaqoulaType.caption)
-        } else {
-            shown.forEach { scorer ->
-                key(scorer) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-                    ) {
-                        RemoteImage(url = photos[scorerKey(scorer)], size = 28.dp, letter = scorer)
-                        Text(
-                            text = scorer,
-                            color = SoftWhite,
-                            fontSize = SaqoulaType.caption,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-            }
-        }
-    }
 }
 
 /**
