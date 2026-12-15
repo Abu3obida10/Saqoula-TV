@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -155,7 +156,7 @@ private fun shrinkForLength(base: TextUnit, text: String): TextUnit {
     return if (smaller.value < 10f) 10.sp else smaller
 }
 
-/** سطر واحد دايمًا: بدون ellipsis وبدون لف — والمقاس بينزل لوحده للنص الطويل. */
+/** سطر واحد دايًما: بدون ellipsis وبدون لف — والمقاس بينزل لوحده للنص الطويل. */
 @Composable
 private fun OneLineText(
     text: String,
@@ -179,27 +180,6 @@ private fun OneLineText(
     )
 }
 
-/**
- * 0.38.0 — أرقام الرئيسية على شاشة 1920×1080 / density 1.17 = 1641×923dp:
- *
- *   حافة آمنة (overscan)           12 فوق + 12 تحت = 24
- *   هيدر (اسم 20sp + تاريخ 12sp)   48
- *   فاصل                          12
- *   شريط حالة الصلاة              44
- *   فاصل                          12
- *   صف كروت المباريات (ثابت)      240
- *   فاصل                          12
- *   مواقيت الصلاة + الطقس         90
- *   فاصل                          12
- *   صف التطبيقات (56dp)           56
- *   فاصل                          12
- *   شريط الأخبار                  40
- *   ────────────────────────────────────
- *   مجموع المحتوى ≈ 602dp من 923dp
- *
- * يعني كله بيسع الشاشة من غير قص ولا تراكب، والباقي (≈320dp) بيفضل فاضي تحت.
- * ولو المحتوى زاد (خط أكبر من الإعدادات أو بلوك إضافي) العمود بيسكرول بدل ما يتراكب.
- */
 internal object HomeMetrics {
     /** هامش الأمان من كل ناحية (نفس TvSafe.SAFE_INSET_DP). */
     const val SAFE_INSET_DP = 12
@@ -207,8 +187,8 @@ internal object HomeMetrics {
     /** الفاصل بين البلوكات. */
     const val GAP_DP = 12
 
-    /** صف الكروت ثابت 240dp — مش weight، فمستحيل يتقلص لصفر. */
-    const val CARDS_DP = 240
+    /** ارتفاع كارت المباراة المرجعي (0.48.0) — المرجع للـplaceholder بس. */
+    const val CARDS_DP = 208
 
     /** صف مواقيت الصلاة جوه الكارت: 48dp، بياخد اسم + وقت لكل صلاة. */
     const val PRAYER_TIMES_DP = 48
@@ -262,7 +242,7 @@ private fun rememberMinuteClock(): LocalDateTime {
 /**
  * الرئيسية — 1641×923dp، المساحة الآمنة 1617×899dp بعدoverscan 12dp.
  *
- * من فوق لتحت: هيدر، شريط حالة الصلاة، صف كروت المباريات (240dp ثابت)،
+ * من فوق لتحت: هيدر، شريط حالة الصلاة، صف كروت المباريات (ارتفاع الأطول)،
  * مواقيت الصلاة والطقس، صف التطبيقات، وشريط الأخبار العاجلة.
  *
  * 0.38.0 — الإصلاح الجذري: الجذر Box(fillMaxSize) → Column(fillMaxSize + verticalScroll).
@@ -376,11 +356,12 @@ fun HomeScreen(
 
                 PrayerStrip(prayer = prayer, index = 0)
 
-                // 3) كروت المباريات: ارتفاع 240dp ثابت (مش weight) فبتفضل متساوية.
+                // 3) كروت المباريات (0.48.0): الكارت بقى بارتفاع محتواه (~208dp)،
+                // والتلاتة بياخدوا ارتفاع الأطول منهم — مفيش ارتفاع ثابت ولا فراغ.
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(HomeMetrics.CARDS_DP.dp),
+                        .height(IntrinsicSize.Max),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     if (matches.isEmpty()) {
@@ -388,7 +369,7 @@ fun HomeScreen(
                             key("loading-$slot") {
                                 MatchCardPlaceholder(
                                     index = slot + 1,
-                                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                                    modifier = Modifier.weight(1f).height(RefCardHeight),
                                 )
                             }
                         }
@@ -417,7 +398,7 @@ fun HomeScreen(
 
                 AppsRow(apps = apps, context = context)
 
-                // 6) شريط الأخبار 40dp — بيتعرض دايمًا، حتى لو الأخبار فاضية.
+                // 6) شريط الأخبار 40dp — بيتعرض دايًما، حتى لو الأخبار فاضية.
                 NewsTicker(news = news, onClick = onOpenNews)
 
                 val notice = cacheAge
@@ -712,10 +693,9 @@ private fun PrayerStrip(prayer: PrayerTimes, index: Int) {
 }
 
 /**
- * كارت المباراة — 0.38.0: الكارت 240dp ثابت، والمحتوى جواه ≤ 240dp:
- *   بطولة 12sp (16) + صف الفرق (24 شعار) + العدّاد 13sp (17) + سطرين أهداف (18+18)
- *   + أربع سطور قناة/معلق/ملعب/حكم 12sp (16×4 = 64) = 157dp
- *   + التوزيع SpaceEvenly بيوزّع الـ83dp الباقية كمسافات متساوية (مفيش تراكب).
+ * كارت المباراة في الرئيسية (0.48.0): نفس شكل المرجع بالحرف — الشعارين 36dp
+ * والأسماء 16sp والنتيجة 28sp والأهداف بصور اللاعيبة والاستاد والقناة والمعلّق.
+ * الحقول الناقصة بتتشال سطورها، فالكارت بيقصر لوحده.
  */
 @Composable
 private fun MatchCard(
@@ -725,128 +705,14 @@ private fun MatchCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.Card)
-    val homeName = matchTeamName(match.home, match.homeNameAr)
-    val awayName = matchTeamName(match.away, match.awayNameAr)
-    val homeLogo = ClubDirectory.logoFor(match.homeNameAr, match.home)
-    val awayLogo = ClubDirectory.logoFor(match.awayNameAr, match.away)
-    val channel = match.channels.firstOrNull()
-
-    val homeGoals = match.goals.filter { it.home == true }
-    val awayGoals = match.goals.filter { it.home == false }
-    val noGoals = match.goals.isEmpty() && match.scorersHome.isEmpty() && match.scorersAway.isEmpty()
-    val score = scoreText(match).isolated()
-
-    Column(
-        modifier = modifier
-            .entranceStagger(index)
-            .focusLift(focused, cornerRadius = SaqoulaRadius.Card)
-            .pressBounce()
-            .background(
-                brush = Brush.verticalGradient(listOf(CardNavy, DeepNavy)),
-                shape = shape,
-            )
-            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable { onClick() }
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        verticalArrangement = Arrangement.SpaceEvenly,
-    ) {
-        OneLineText(
-            text = (match.competition ?: match.clubName).isolated(),
-            color = GoldSoft.copy(alpha = 0.9f),
-            size = 12.sp,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            RemoteImage(url = homeLogo, size = 24.dp, letter = homeName)
-            OneLineText(
-                text = homeName,
-                color = SoftWhite,
-                fontWeight = FontWeight.SemiBold,
-                size = 14.sp,
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                text = score,
-                color = Gold,
-                fontSize = if (score == "×") 16.sp else 20.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                softWrap = false,
-            )
-            OneLineText(
-                text = awayName,
-                color = SoftWhite,
-                fontWeight = FontWeight.SemiBold,
-                size = 14.sp,
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.End,
-            )
-            RemoteImage(url = awayLogo, size = 24.dp, letter = awayName)
-        }
-
-        OneLineText(
-            text = cardStatusText(match).isolated(),
-            color = matchStatusColor(match),
-            fontWeight = FontWeight.SemiBold,
-            size = 13.sp,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
-
-        if (noGoals) {
-            OneLineText(
-                text = "مفيش أهداف",
-                color = Muted,
-                size = 12.sp,
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-            )
-        } else {
-            TeamGoalsLine(goals = homeGoals, names = match.scorersHome, photos = photos)
-            TeamGoalsLine(goals = awayGoals, names = match.scorersAway, photos = photos)
-        }
-
-        OneLineText(
-            text = (channel?.name ?: "لم يُعلن").isolated(),
-            color = Muted,
-            size = 12.sp,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
-        OneLineText(
-            text = (channel?.commentator ?: "لم يُعلن").isolated(),
-            color = Muted.copy(alpha = 0.85f),
-            size = 12.sp,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
-        OneLineText(
-            text = "🏟 ${match.venue ?: "لم يُعلن"}",
-            color = Muted,
-            size = 12.sp,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
-        OneLineText(
-            text = "⚖ ${match.referee ?: "لم يُعلن"}",
-            color = Muted.copy(alpha = 0.85f),
-            size = 12.sp,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
-    }
+    RefMatchCard(
+        data = refCardForFollowed(match, photos),
+        modifier = modifier.entranceStagger(index).fillMaxHeight(),
+        onClick = onClick,
+    )
 }
 
-/** كارت تحميل بنفس ارتفاع الصف (240dp) — بيظهر 3 مرات لو المباريات لسه مجاتش. */
+/** كارت تحميل بنفس ارتفاع الكارت المرجعي — بيظهر 3 مرات لو المباريات لسه مجاتش. */
 @Composable
 private fun MatchCardPlaceholder(index: Int, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(SaqoulaRadius.Card)
@@ -1059,14 +925,14 @@ private fun AppsRow(apps: List<DeviceApp>, context: Context) {
 /**
  * شريط الأخبار العاجلة — 0.38.0 (إصلاح اختفاء الشريط):
  *
- * 1) الشريط بيترسم دايمًا (40dp)، ولو الأخبار فاضية بيكتب «مفيش أخبار دلوقتي».
+ * 1) الشريط بيترسم دايًما (40dp)، ولو الأخبار فاضية بيكتب «مفيش أخبار دلوقتي».
  * 2) النص بيتكرر جوه Row واحد مكوّن من نسخ متتالية بعرض النص + فاصل، والـRow
  *    بيتقاس بعرض غير محدود (wrapContentWidth(unbounded = true)) فمفيش نسخة بتتقص.
  * 3) الأبعاد (عرض النص، طول الدورة، عدد النسخ، المدة) بتتحسب مرة واحدة بـremember
  *    على (النص، عرض الحاوية) — مش كل recomposition.
  * 4) الأنيميشن بين 0 و(طول الدورة × عدد الدورات) — رقم مضاعف بالظبط لطول الدورة،
  *    والإزاحة بتتحسب `shift % period`، فآخر الفريم = أول فريم بالظبط: مفيش قفزة
- *    ومفيش فاضي، والشاشة دايمًا فيها نص.
+ *    ومفيش فاضي، والشاشة دايًما فيها نص.
  * 5) لو «تقليل الحركة» مفعّل: سطر ثابت بيتغير كل 5 ثواني، من غير أي أنيميشن.
  */
 @Composable
