@@ -1,0 +1,66 @@
+package com.saqoula.tv.net
+
+import com.saqoula.tv.data.PrayerCity
+import com.saqoula.tv.data.PrayerTimes
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+
+/**
+ * قراءة مواقيت الصلاة لتاريخ معيّن من aladhan (نفس مصدر الرئيسية وطريقة مصر method=5).
+ * بتتنادى من جدولة تنبيهات الأذان لبكرة وبعده، عشان التنبيهات تشتغل حتى لو التطبيق
+ * ما فتحش بكرة. أي فشل بيرجع null والجدولة بتكمل باللي عندها.
+ */
+object PrayerScheduleApi {
+
+    private const val ENDPOINT = "https://api.aladhan.com/v1/timings"
+    private const val TIMEOUT_MS = 8_000
+
+    private val stampFormat = DateTimeFormatter.ofPattern("dd-MM-yyyy")
+
+    private val names = listOf(
+        "Fajr" to "الفجر",
+        "Sunrise" to "الشروق",
+        "Dhuhr" to "الظهر",
+        "Asr" to "العصر",
+        "Maghrib" to "المغرب",
+        "Isha" to "العشاء",
+    )
+
+    suspend fun times(city: PrayerCity, date: LocalDate): PrayerTimes? = withContext(Dispatchers.IO) {
+        try {
+            val link = "$ENDPOINT/${date.format(stampFormat)}" +
+                "?latitude=${city.latitude}&longitude=${city.longitude}&method=5"
+            val connection = (URL(link).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = TIMEOUT_MS
+                readTimeout = TIMEOUT_MS
+                setRequestProperty("User-Agent", "SaqoulaTV")
+            }
+            val body = connection.inputStream.bufferedReader().use { it.readText() }
+            connection.disconnect()
+            parse(city.name, body)
+        } catch (error: Exception) {
+            null
+        }
+    }
+
+    private fun parse(cityName: String, body: String): PrayerTimes? = try {
+        val timings = JSONObject(body).getJSONObject("data").getJSONObject("timings")
+        val times = LinkedHashMap<String, LocalTime>()
+        names.forEach { (key, arabic) ->
+            val raw = timings.optString(key).substringBefore(' ').trim()
+            if (raw.isNotEmpty()) {
+                runCatching { LocalTime.parse(raw) }.getOrNull()?.let { times[arabic] = it }
+            }
+        }
+        if (times.isEmpty()) null else PrayerTimes(city = cityName, times = times)
+    } catch (error: Exception) {
+        null
+    }
+}
