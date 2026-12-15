@@ -45,6 +45,7 @@ import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
+import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
@@ -61,6 +62,9 @@ import com.saqoula.tv.ui.theme.SoftWhite
  * الاسم والفريق في سطرين، الأهداف والجزاء في عمودين. الصف الأول (المتصدّر) عليه
  * إطار ذهبي دائم، وضغظة على أي صف بتفتح بطاقة اللاعب.
  *
+ * 0.59.1: الهيدر بقى باند سطر واحد 62dp زي «كل المباريات» — العنوان والوصف
+ * جنب بعض، وزرار رجوع 28dp على الشمال، والتبويبات 30dp تحته.
+ *
  * البيانات: النسخة اللي في الكاش (أو المضمّنة في التطبيق) بتظهر على طول، وبعدين
  * بتتجدد من الشبكة — فالشاشة عمرها ما بتفضل فاضية من غير نت.
  */
@@ -72,6 +76,10 @@ private val GoalsWidth = 44.dp
 private val PenaltyWidth = 40.dp
 private val PlayerPhotoSize = 22.dp
 private val ScorerRowHeight = 32.dp
+
+// 0.59.1: نفس نمط «كل المباريات» — باند 62dp سطر واحد وزرار رجوع 28dp.
+private val CompactHeaderHeight = 62.dp
+private val CompactBackSize = 28.dp
 
 @Composable
 fun TopScorersScreen(onBack: () -> Unit) {
@@ -110,19 +118,27 @@ fun TopScorersScreen(onBack: () -> Unit) {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
-                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    // 0.59.1: هيدر 62dp سطر واحد — العنوان والوصف جنب بعض، والرجوع 28dp على الشمال.
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(CompactHeaderHeight)
+                        .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
+                        .padding(horizontal = SaqoulaSpace.S8),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
-                    ScorersBackChip(onBack)
-                    Column(modifier = Modifier.weight(1f)) {
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                    ) {
                         Text(
                             text = "الهدافين",
                             color = Gold,
-                            fontSize = SaqoulaType.title,
+                            fontSize = SaqoulaType.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                         )
@@ -133,17 +149,19 @@ fun TopScorersScreen(onBack: () -> Unit) {
                                 "${table.clubName} • ${table.competition ?: "—"} • ${table.rows.size} لاعب"
                             },
                             color = Muted,
-                            fontSize = SaqoulaType.caption,
+                            fontSize = 10.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                     }
                     Text(
                         text = "اضغط على أي لاعب تفتح بطاقته",
                         color = Muted,
-                        fontSize = SaqoulaType.caption,
+                        fontSize = 10.sp,
                         maxLines = 1,
                     )
+                    ScorersBackChip(onBack)
                 }
 
                 if (tables.isNotEmpty()) {
@@ -334,22 +352,22 @@ private fun HeaderCell(text: String, width: Dp) {
 @Composable
 private fun ScorersBackChip(onBack: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    val shape = RoundedCornerShape(SaqoulaRadius.Xs)
     Box(
         modifier = Modifier
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .size(CompactBackSize)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.Xs)
             .pressBounce()
-            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
+            .background(if (focused) Gold.copy(alpha = 0.22f) else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable { onBack() }
-            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+            .clickable { onBack() },
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = "رجوع",
             color = SoftWhite,
-            fontSize = SaqoulaType.caption,
+            fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
