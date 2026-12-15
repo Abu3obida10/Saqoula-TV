@@ -267,6 +267,7 @@ private data class MenuItem(val title: String, val ready: Boolean, val route: St
 
 // 0.21.0: كل الأقسام جاهزة (ready = true)، ومفيش «قريباً» في القائمة الجانبية.
 // 0.23.0: «عن التطبيق» اتضافت آخر القايمة. 0.26.0: «الهدافين». 0.33.0: «المنصات».
+// 0.60.0: «فحص النظام» بعد الإعدادات.
 private val menuItems = listOf(
     MenuItem("كل التطبيقات", ready = true, route = "apps"),
     MenuItem("المفضلة", ready = true, route = "favorites"),
@@ -281,6 +282,7 @@ private val menuItems = listOf(
     MenuItem("الوعظ", ready = true, route = "waaz"),
     MenuItem("الأذكار", ready = true, route = "athkar"),
     MenuItem("الإعدادات", ready = true, route = "settings"),
+    MenuItem("فحص النظام", ready = true, route = "diagnostics"),
     MenuItem("عن التطبيق", ready = true, route = "about"),
 )
 
