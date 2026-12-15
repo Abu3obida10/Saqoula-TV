@@ -36,9 +36,9 @@ import java.time.format.DateTimeFormatter
  */
 object RemoteData {
 
-    private const val BASE_URL = "raw.githubusercontent.com [[personal-link-ukv7x9jdgbxq-8SNZ]]"
+    private const val BASE_URL = "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/data/"
 
-    private const val PRAYER_API = "api.aladhan.com [[personal-link-phrsjn4btgnu-WNZF]]"
+    private const val PRAYER_API = "https://api.aladhan.com/v1/timings/"
 
     private const val TIMEOUT_MS = 8_000
 
