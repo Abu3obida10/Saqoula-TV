@@ -1,42 +1,240 @@
 package com.saqoula.tv.ui.theme
 
+import android.content.Context
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Typography
 import androidx.tv.material3.darkColorScheme
 
-// ألوان الهوية — كحلي وذهبي، والبنفسجي مستبعد بقرار صاحب المشروع (14 ديسمبر 2026)
+// 0.17.0: تلات ثيمات (ذهبي ملكي / أخضر داكن / رمادي فحمي) وتلات خطوط.
+// الثيم بيغيّر الخلفية والأكسنت بس، وكل الشاشات بتقرأ نفس أسماء الألوان القديمة
+// (Gold, CardNavy, Line, ...) فالتغيير بيتطبق عليها كلها من غير ما نلمس أي شاشة.
 
-// كحلي
-val NavyTop = Color(0xFF060A14)
-val DeepNavy = Color(0xFF0B1220)
-val NavyMid = Color(0xFF101A2C)
-val CardNavy = Color(0xFF14233D)
-val CardNavyHigh = Color(0xFF1B2C4F)
-val NavyDeepLine = Color(0xFF22385C)
-val Line = Color(0xFF2A3B57)
-val LineStrong = Color(0xFF4A6EA8)
+/**
+ * لوحة ألوان كاملة: خلفية + كروت + خطوط + أكسنت.
+ * ألوان الحالة (أحمر/أخضر/أصفر) مش جزء من اللوحة — ثابتة في كل الثيمات.
+ */
+data class SaqoulaPalette(
+    val id: String,
+    val label: String,
+    val navyTop: Color,
+    val deepNavy: Color,
+    val navyMid: Color,
+    val cardNavy: Color,
+    val cardNavyHigh: Color,
+    val navyDeepLine: Color,
+    val line: Color,
+    val lineStrong: Color,
+    val accentDeep: Color,
+    val accent: Color,
+    val accentSoft: Color,
+    val muted: Color,
+    val glowAlpha: Float,
+)
 
-// ذهبي
-val GoldDeep = Color(0xFF8A6B1F)
-val Gold = Color(0xFFD4AF37)
-val GoldSoft = Color(0xFFE8CD7A)
+object SaqoulaPalettes {
+
+    /** الافتراضي: كحلي + ذهبي (هوية سقولة من الأول). */
+    val ROYAL_GOLD = SaqoulaPalette(
+        id = "gold",
+        label = "ذهبي ملكي",
+        navyTop = Color(0xFF060A14),
+        deepNavy = Color(0xFF0B1220),
+        navyMid = Color(0xFF101A2C),
+        cardNavy = Color(0xFF14233D),
+        cardNavyHigh = Color(0xFF1B2C4F),
+        navyDeepLine = Color(0xFF22385C),
+        line = Color(0xFF2A3B57),
+        lineStrong = Color(0xFF4A6EA8),
+        accentDeep = Color(0xFF8A6B1F),
+        accent = Color(0xFFD4AF37),
+        accentSoft = Color(0xFFE8CD7A),
+        muted = Color(0xFF9FB0C9),
+        glowAlpha = 0.12f,
+    )
+
+    /** أخضر داكن: خلفية خضراء غامقة وأكسنت أخضر فاتح. */
+    val DARK_GREEN = SaqoulaPalette(
+        id = "green",
+        label = "أخضر داكن",
+        navyTop = Color(0xFF04120C),
+        deepNavy = Color(0xFF071A12),
+        navyMid = Color(0xFF0A2218),
+        cardNavy = Color(0xFF0D2C1E),
+        cardNavyHigh = Color(0xFF123A28),
+        navyDeepLine = Color(0xFF175036),
+        line = Color(0xFF1E5E40),
+        lineStrong = Color(0xFF3E9B6C),
+        accentDeep = Color(0xFF17633F),
+        accent = Color(0xFF38D18A),
+        accentSoft = Color(0xFFA8EDC8),
+        muted = Color(0xFF9EC4AE),
+        glowAlpha = 0.12f,
+    )
+
+    /** رمادي فحمي: خلفية فحم وأكسنت فضي فاتح. */
+    val CHARCOAL = SaqoulaPalette(
+        id = "charcoal",
+        label = "رمادي فحمي",
+        navyTop = Color(0xFF0B0B0C),
+        deepNavy = Color(0xFF121214),
+        navyMid = Color(0xFF17171A),
+        cardNavy = Color(0xFF1E1E22),
+        cardNavyHigh = Color(0xFF292930),
+        navyDeepLine = Color(0xFF33333B),
+        line = Color(0xFF3C3C45),
+        lineStrong = Color(0xFF6E6E7A),
+        accentDeep = Color(0xFF4E4E58),
+        accent = Color(0xFFD8D8DE),
+        accentSoft = Color(0xFFF1F1F4),
+        muted = Color(0xFFA7A7B2),
+        glowAlpha = 0.10f,
+    )
+
+    val all: List<SaqoulaPalette> = listOf(ROYAL_GOLD, DARK_GREEN, CHARCOAL)
+
+    fun byId(id: String?): SaqoulaPalette = all.firstOrNull { it.id == id } ?: ROYAL_GOLD
+}
+
+/**
+ * اختيار الشكل (الثيم والخط) محفوظ في SharedPreferences وبيرسم على طول.
+ * ملاحظة: ده ملف مستقل عن SaqoulaSettings عشان الثيم يتقرأ في كل مكان في التطبيق.
+ */
+object SaqoulaLook {
+
+    private const val PREFS = "saqoula_look"
+    private const val KEY_THEME = "theme_id"
+    private const val KEY_FONT = "font_id"
+
+    var themeId by mutableStateOf(SaqoulaPalettes.ROYAL_GOLD.id)
+        private set
+
+    var fontId by mutableStateOf(SaqoulaFonts.DEFAULT_ID)
+        private set
+
+    fun load(context: Context) {
+        val prefs = prefs(context)
+        themeId = SaqoulaPalettes.byId(prefs.getString(KEY_THEME, null)).id
+        fontId = SaqoulaFonts.byId(prefs.getString(KEY_FONT, null)).id
+    }
+
+    fun setTheme(context: Context, id: String) {
+        val palette = SaqoulaPalettes.byId(id)
+        themeId = palette.id
+        prefs(context).edit().putString(KEY_THEME, palette.id).apply()
+    }
+
+    fun setFont(context: Context, id: String) {
+        val option = SaqoulaFonts.byId(id)
+        fontId = option.id
+        prefs(context).edit().putString(KEY_FONT, option.id).apply()
+    }
+
+    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+}
+
+// ---------------------------------------------------------------------------
+// الخطوط: ملفات TTF بتتحمّل مرة واحدة وقت البناء في app/src/main/res/font
+// (شوف app/build.gradle.kts و docs/FONTS.md). مفيش أي تحميل من النت على الجهاز.
+// ---------------------------------------------------------------------------
+
+data class SaqoulaFontOption(
+    val id: String,
+    val label: String,
+    val regular: String,
+    val bold: String,
+)
+
+object SaqoulaFonts {
+
+    const val DEFAULT_ID = "cairo"
+
+    val options: List<SaqoulaFontOption> = listOf(
+        SaqoulaFontOption("cairo", "Cairo", "cairo_regular", "cairo_bold"),
+        SaqoulaFontOption("plex", "IBM Plex Sans Arabic", "plex_regular", "plex_bold"),
+        SaqoulaFontOption("amiri", "Amiri", "amiri_regular", "amiri_bold"),
+    )
+
+    fun byId(id: String?): SaqoulaFontOption =
+        options.firstOrNull { it.id == id } ?: options.first()
+
+    /**
+     * بيرجع رقم المورد من غير ما نكتب R.font.* — كده لو الخط مش موجود
+     * (البناء ما قدرش يحمّله) التطبيق يبني عادي والخيار يبقى معطّل بدل كراش.
+     */
+    fun resourceId(context: Context, name: String): Int =
+        runCatching { context.resources.getIdentifier(name, "font", context.packageName) }
+            .getOrDefault(0)
+
+    fun isAvailable(context: Context, id: String): Boolean =
+        resourceId(context, byId(id).regular) != 0
+
+    /** الخط الجاهز، أو null يعني نرجع لخط النظام. */
+    fun family(context: Context, id: String): FontFamily? {
+        val option = byId(id)
+        val regular = resourceId(context, option.regular)
+        if (regular == 0) return null
+        val bold = resourceId(context, option.bold)
+        val fonts = ArrayList<Font>(2)
+        fonts.add(Font(regular, FontWeight.Normal))
+        if (bold != 0 && bold != regular) fonts.add(Font(bold, FontWeight.Bold))
+        return FontFamily(*fonts.toTypedArray())
+    }
+
+    @Composable
+    fun rememberFamily(id: String): FontFamily? {
+        val context = LocalContext.current
+        return remember(id) { family(context, id) }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// الألوان — نفس أسماء 0.16 بالظبط، بس بتقرأ اللوحة المختارة
+// ---------------------------------------------------------------------------
+
+private val activePalette: SaqoulaPalette
+    get() = SaqoulaPalettes.byId(SaqoulaLook.themeId)
+
+// كحلي / خلفية
+val NavyTop: Color get() = activePalette.navyTop
+val DeepNavy: Color get() = activePalette.deepNavy
+val NavyMid: Color get() = activePalette.navyMid
+val CardNavy: Color get() = activePalette.cardNavy
+val CardNavyHigh: Color get() = activePalette.cardNavyHigh
+val NavyDeepLine: Color get() = activePalette.navyDeepLine
+val Line: Color get() = activePalette.line
+val LineStrong: Color get() = activePalette.lineStrong
+
+// الأكسنت (كان ذهبي)
+val GoldDeep: Color get() = activePalette.accentDeep
+val Gold: Color get() = activePalette.accent
+val GoldSoft: Color get() = activePalette.accentSoft
 
 // محايد
-val SoftWhite = Color(0xFFF5F1E6)
-val Muted = Color(0xFF9FB0C9)
-val Slate = Color(0xFF6B7C96)
+val SoftWhite: Color get() = Color(0xFFF5F1E6)
+val Muted: Color get() = activePalette.muted
+val Slate: Color get() = Color(0xFF6B7C96)
 
-// دلالي
+// دلالي — ثابت في كل الثيمات
 val Live = Color(0xFFFF5C5C)
 val AlertRed = Color(0xFFB3261E)
 val AlertRedDeep = Color(0xFF3A1414)
@@ -46,31 +244,31 @@ val Warning = Color(0xFFF2B23C)
 val RoyalTeal = Color(0xFF1B8A8F)
 val TealDeep = Color(0xFF0E3A44)
 
-// خلفية الشاشة: تدرج نيفي غامق (مكان الأسود الصريح) + لمعة ذهبية خفيفة في الكورنر
-val BackdropTop = NavyTop
-val BackdropMid = NavyMid
-val BackdropBottom = DeepNavy
+// خلفية الشاشة: تدرج من فوق لتحت + لمعة أكسنت خفيفة في الكورنر
+val BackdropTop: Color get() = activePalette.navyTop
+val BackdropMid: Color get() = activePalette.navyMid
+val BackdropBottom: Color get() = activePalette.deepNavy
 const val BackdropGlowAlpha = 0.12f
 
-private val SaqoulaColors = darkColorScheme(
-    primary = Gold,
-    onPrimary = DeepNavy,
-    primaryContainer = GoldDeep,
-    onPrimaryContainer = GoldSoft,
+private fun saqoulaColorScheme(p: SaqoulaPalette) = darkColorScheme(
+    primary = p.accent,
+    onPrimary = p.deepNavy,
+    primaryContainer = p.accentDeep,
+    onPrimaryContainer = p.accentSoft,
     secondary = RoyalTeal,
-    onSecondary = DeepNavy,
+    onSecondary = p.deepNavy,
     secondaryContainer = TealDeep,
     onSecondaryContainer = SoftWhite,
-    tertiary = GoldSoft,
-    onTertiary = DeepNavy,
-    background = DeepNavy,
+    tertiary = p.accentSoft,
+    onTertiary = p.deepNavy,
+    background = p.deepNavy,
     onBackground = SoftWhite,
-    surface = CardNavy,
+    surface = p.cardNavy,
     onSurface = SoftWhite,
-    surfaceVariant = CardNavyHigh,
-    onSurfaceVariant = Muted,
+    surfaceVariant = p.cardNavyHigh,
+    onSurfaceVariant = p.muted,
     error = Live,
-    onError = DeepNavy,
+    onError = p.deepNavy,
     errorContainer = AlertRedDeep,
     onErrorContainer = AlertRedSoft,
     scrim = Color(0xB3000000),
@@ -160,8 +358,8 @@ object SaqoulaFocus {
 
     val ringWidth = 4.dp
     val ringGap = 2.dp
-    val ringColor = Gold
-    val haloColor = Gold
+    val ringColor: Color get() = Gold
+    val haloColor: Color get() = Gold
     const val haloAlpha = 0.22f
     const val minTargetDp = 72
 }
@@ -189,14 +387,26 @@ object SaqoulaRadius {
     val Pill = 999.dp
 }
 
-/** سقف الذهبي في المساحة الخلفية (باقي الشاشة كحلي). */
+/** سقف الأكسنت في المساحة الخلفية (باقي الشاشة خلفية). */
 const val GOLD_BUDGET = 0.15f
 
+/**
+ * الثيم: بياخد لون الاكسنت/الخلفية من اللوحة المختارة، وبيورّث الخط لكل النصوص
+ * عن طريق LocalTextStyle — كل Text في التطبيق بيرثه من غير أي تعديل في الشاشات.
+ */
 @Composable
-fun SaqoulaTheme(content: @Composable () -> Unit) {
+fun SaqoulaTheme(
+    fontFamily: FontFamily? = null,
+    content: @Composable () -> Unit,
+) {
     MaterialTheme(
-        colorScheme = SaqoulaColors,
+        colorScheme = saqoulaColorScheme(activePalette),
         typography = Typography(),
-        content = content,
-    )
+    ) {
+        val base = LocalTextStyle.current
+        CompositionLocalProvider(
+            LocalTextStyle provides base.copy(fontFamily = fontFamily ?: base.fontFamily),
+            content = content,
+        )
+    }
 }
