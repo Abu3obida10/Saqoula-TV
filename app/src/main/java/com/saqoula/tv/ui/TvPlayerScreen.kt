@@ -736,6 +736,13 @@ fun TvPlayerScreen(
             .onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 if (errorText != null) return@onPreviewKeyEvent false
+                // 0.58.0: الرجوع الأول بيخفي الشرائط، والتاني بيوقف ويعمل release
+                // (onClose بيشيل المشغّل فبيتنفذ onDispose) ويرجع للقنوات.
+                // لازم يتشيك قبل أي consume عام، وإلا الحدث كان بيتبلع.
+                if (event.key == Key.Back) {
+                    if (chromeVisible) chromeVisible = false else onClose()
+                    return@onPreviewKeyEvent true
+                }
                 if (!chromeVisible) {
                     chromeKey += 1
                     return@onPreviewKeyEvent true

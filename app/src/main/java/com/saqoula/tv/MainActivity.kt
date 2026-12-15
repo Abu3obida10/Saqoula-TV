@@ -1,10 +1,14 @@
 package com.saqoula.tv
 
 import android.animation.ValueAnimator
+import android.app.Activity
+import android.view.KeyEvent
+import android.widget.Toast
 import android.view.WindowManager
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -123,6 +127,12 @@ object PendingNavigation {
 }
 
 internal fun matchKeyOf(match: ClubMatch): String = MatchAlerts.matchKey(match)
+
+/** 0.58.0: الضغطة التانية على الرئيسية خلال المدة دي بتقفل التطبيق. */
+private const val EXIT_BACK_WINDOW_MS = 2_000L
+
+/** 0.58.0: رسالة الرجوع على الرئيسية — مفيش خروج فجائي. */
+private const val EXIT_BACK_HINT = "اضغط رجوع تاني للخروج"
 
 /**
  * 0.55.0: مطابقة كارت الرئيسية بمباراة من «كل المباريات»: نفس وقت الانطلاق
@@ -276,6 +286,23 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * 0.58.0: زرار الرجوع على ريموت التلفزيون.
+     * على أجهزة Android TV ومع الشاشة الكاملة (immersive) حدث KEYCODE_BACK
+     * كان بيتبلع أو بيقفل التطبيق على طول. هنا بنمسك الحدث بنفسنا (down وup)
+     * قبل أي حاجة تانية وبنوديه لـOnBackPressedDispatcher، فالشاشة اللي فوق
+     * (BackHandler) بترد عليه زي ما هو مكتوب لها بالظبط.
+     */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_BACK) {
+            if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
+                onBackPressedDispatcher.onBackPressed()
+            }
+            return true
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -404,6 +431,50 @@ private fun SaqoulaApp() {
     }
 
     // انتقال ناعم بين الشاشات: fade + slide 220ms (صفر لما الحركة متقفلة من الإعدادات أو النظام).
+    // 0.58.0: زرار الرجوع — مسار واحد بيغطي كل الشاشات بنفس هدف onBack بتاع كل
+    // واحدة منها (والشاشات اللي عندها BackHandler خاص بيها بتاخد الأولوية وبتشتغل
+    // زي ما هي). على الرئيسية مفيش خروج فجائي: رسالة «اضغط رجوع تاني للخروج»،
+    // والخروج بضغطة تانية خلال ثانيتين.
+    val backStamp = remember { longArrayOf(0L) }
+    BackHandler {
+        val target: Screen? = when (screen) {
+            is Screen.Home -> null
+            is Screen.Matches -> Screen.Home
+            is Screen.MatchDetails -> Screen.Home
+            is Screen.FixtureDetails -> Screen.Matches
+            is Screen.Standings -> Screen.Home
+            is Screen.TopScorers -> Screen.Home
+            is Screen.GoalsAssists -> Screen.Home
+            is Screen.Weather -> Screen.Home
+            is Screen.TeamDetails -> teamReturn
+            is Screen.Favorites -> Screen.Home
+            is Screen.News -> Screen.Home
+            is Screen.Article -> Screen.News
+            is Screen.Media -> Screen.Home
+            is Screen.Quran -> Screen.Home
+            is Screen.Radio -> Screen.Home
+            is Screen.Athkar -> Screen.Home
+            is Screen.AllApps -> Screen.Home
+            is Screen.Iptv -> Screen.Home
+            is Screen.Settings -> Screen.Home
+            is Screen.About -> Screen.Home
+            is Screen.Platforms -> Screen.Home
+        }
+        if (target != null) {
+            backStamp[0] = 0L
+            screen = target
+            return@BackHandler
+        }
+        val now = System.currentTimeMillis()
+        if (now - backStamp[0] in 1..EXIT_BACK_WINDOW_MS) {
+            backStamp[0] = 0L
+            (context as? Activity)?.finish()
+        } else {
+            backStamp[0] = now
+            Toast.makeText(context, EXIT_BACK_HINT, Toast.LENGTH_SHORT).show()
+        }
+    }
+
     AnimatedContent(
         targetState = screen,
         transitionSpec = {

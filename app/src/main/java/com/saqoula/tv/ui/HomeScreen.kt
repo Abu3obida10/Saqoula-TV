@@ -3,6 +3,7 @@ package com.saqoula.tv.ui
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -272,6 +273,9 @@ fun HomeScreen(
 
     var cacheAge by remember { mutableStateOf<String?>(null) }
     var menuOpen by remember { mutableStateOf(false) }
+    // 0.58.0: الرجوع الأول بيقفل الدرج الجانبي لو مفتوح، وبعد كده بيتعامل
+    // معاه المسار العام في MainActivity (رسالة الخروج على الرئيسية).
+    BackHandler(enabled = menuOpen) { menuOpen = false }
 
     val city = SaqoulaSettings.state.city
 
