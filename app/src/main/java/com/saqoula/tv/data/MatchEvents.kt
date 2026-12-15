@@ -1,0 +1,188 @@
+package com.saqoula.tv.data
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * أحداث مباراة واحدة من نفس مصدر 365scores اللي بتقرأ منه سكربتات التجميع
+ * (`webws.365scores.com/web/game/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=1&gameId=`).
+ *
+ * الشكل ده مش تخمين: اتقري فعلًا من رد الـAPI على مباراة منتهية 3-0 في الدوري
+ * المصري (gameId 4804766، 15 ديسمبر 2026) وعلى مباراة تانية (4800930) حقل بحقل:
+ *
+ * ```
+ * game.homeCompetitor = { id, name, score }
+ * game.awayCompetitor = { id, name, score }
+ * game.statusGroup  = 2 (لسه) | 3 (شغالة) | 4 (خلصت/ملغية)
+ * game.statusText   = "Scheduled" | "1st Half" | "Halftime" | "2nd Half" | "Ended"
+ * game.gameTime     = الدقيقة الحالية، أو -1 لو لسه ما بدأتش
+ * game.members[]    = { id, name, shortName }            ← أسماء كل اللاعبين
+ * game.events[]     = {
+ *     order, competitorId, gameTime, addedTime, gameTimeDisplay, num,
+ *     playerId, extraPlayers: [ ids ], isMajor, stageId, statusId,
+ *     eventType: { id, name, subTypeId, subTypeName }
+ * }
+ * ```
+ *
+ * eventType.id: **1** هدف، **2** كارت أصفر، **3** كارت أحمر، **6** ضربة جزاء ضائعة،
+ * **1000** تبديل. وهدف من ضربة جزاء بييجي id=1 مع subTypeName="Penalty".
+ *
+ * معنى الحقول اللي مش واضحة من الاسم (اتأكدت منها من بيانات نفس المباراتين):
+ *  - في الهدف: extraPlayers[0] = اللاعب اللي عمل الأسيست (ومفيش أسيست في ضربة الجزاء).
+ *  - في التبديل: playerId = اللاعب اللي **دخل**، وextraPlayers[0] = اللي **خرج**
+ *    (الاحتياطي في lineups عنده substitution.playerId = اللاعب اللي حل مكانه،
+ *    ونفس الزوج بييجي في الحدث بالعكس).
+ *  - addedTime = الوقت بدل الضايع (4 معناها 45+4).
+ *
+ * أي حقل مش موجود بيتسجل null، وأي حدث المصدر ما قالهوش ما بيتعملش. مفيش بيانات وهمية.
+ */
+enum class MatchEventKind { GOAL, YELLOW_CARD, RED_CARD, SUBSTITUTION, PENALTY_MISS, OTHER }
+
+/** اتجاه الحدث: على صاحب الأرض ولا الضيف. */
+enum class MatchEventSide { HOME, AWAY }
+
+/** حدث واحد على التايملاين. */
+data class MatchEvent(
+    val order: Int,
+    val minute: Int,
+    val addedTime: Int,
+    val kind: MatchEventKind,
+    val penalty: Boolean,
+    val side: MatchEventSide,
+    val player: String?,
+    val partner: String?,
+    val apiName: String?,
+) {
+    /** «67'» أو «45+4'» لو فيه وقت بدل ضايع. */
+    val minuteLabel: String
+        get() = if (addedTime > 0) "$minute+$addedTime'" else "$minute'"
+}
+
+/** كل أحداث مباراة + حالتها وقت القراءة. */
+data class MatchEventsFeed(
+    val gameId: String,
+    val statusGroup: Int,
+    val statusText: String,
+    val minute: Int?,
+    val homeScore: Int?,
+    val awayScore: Int?,
+    val events: List<MatchEvent>,
+) {
+    /** المباراة شغالة دلوقتي (1st Half / 2nd Half / Halftime). */
+    val isLive: Boolean get() = statusGroup == 3
+
+    /** المباراة خلصت أو اتلغت — التحديث التلقائي بيقف. */
+    val hasEnded: Boolean get() = statusGroup == 4
+}
+
+/** قراءة رد الـgame endpoint بحذر: أي شكل غلط بيرجع null من غير كراش. */
+object MatchEventsRepository {
+
+    private const val TYPE_GOAL = 1
+    private const val TYPE_YELLOW = 2
+    private const val TYPE_RED = 3
+    private const val TYPE_PENALTY_MISS = 6
+    private const val TYPE_SUBSTITUTION = 1000
+
+    fun parse(text: String, requestedGameId: String? = null): MatchEventsFeed? {
+        val body = text.trim()
+        if (body.isEmpty()) return null
+        val root = runCatching { JSONObject(body) }.getOrNull() ?: return null
+        val game = root.optJSONObject("game") ?: return null
+        val home = game.optJSONObject("homeCompetitor") ?: return null
+        val away = game.optJSONObject("awayCompetitor") ?: return null
+        val homeId = home.optLong("id", -1L)
+        val awayId = away.optLong("id", -1L)
+        if (homeId <= 0L || awayId <= 0L) return null
+
+        val names = memberNames(game.optJSONArray("members"))
+        val events = mutableListOf<MatchEvent>()
+        val raw = game.optJSONArray("events")
+        if (raw != null) {
+            for (index in 0 until raw.length()) {
+                val item = raw.optJSONObject(index) ?: continue
+                val event = readEvent(item, homeId, awayId, names) ?: continue
+                events += event
+            }
+        }
+
+        return MatchEventsFeed(
+            gameId = game.optString("id").trim().ifBlank { requestedGameId.orEmpty() },
+            statusGroup = game.optInt("statusGroup", 0),
+            statusText = game.optString("statusText").trim(),
+            minute = minuteOf(game),
+            homeScore = scoreOf(home),
+            awayScore = scoreOf(away),
+            events = events.sortedBy { it.order },
+        )
+    }
+
+    private fun minuteOf(game: JSONObject): Int? {
+        val minute = game.optDouble("gameTime", -1.0)
+        return if (minute >= 0.0) minute.toInt() else null
+    }
+
+    private fun scoreOf(competitor: JSONObject): Int? {
+        val score = competitor.optDouble("score", -1.0)
+        return if (score >= 0.0) score.toInt() else null
+    }
+
+    private fun memberNames(members: JSONArray?): Map<Long, String> {
+        if (members == null) return emptyMap()
+        val names = HashMap<Long, String>(members.length())
+        for (index in 0 until members.length()) {
+            val member = members.optJSONObject(index) ?: continue
+            val id = member.optLong("id", -1L)
+            if (id <= 0L) continue
+            val name = member.optString("name").trim()
+                .ifBlank { member.optString("shortName").trim() }
+            if (name.isNotBlank()) names[id] = name
+        }
+        return names
+    }
+
+    private fun readEvent(
+        item: JSONObject,
+        homeId: Long,
+        awayId: Long,
+        names: Map<Long, String>,
+    ): MatchEvent? {
+        val type = item.optJSONObject("eventType")
+        val typeId = type?.optInt("id", -1) ?: -1
+        val typeName = type?.optString("name").orEmpty().trim()
+        val subType = type?.optString("subTypeName").orEmpty().trim()
+        val kind = when (typeId) {
+            TYPE_GOAL -> MatchEventKind.GOAL
+            TYPE_YELLOW -> MatchEventKind.YELLOW_CARD
+            TYPE_RED -> MatchEventKind.RED_CARD
+            TYPE_PENALTY_MISS -> MatchEventKind.PENALTY_MISS
+            TYPE_SUBSTITUTION -> MatchEventKind.SUBSTITUTION
+            else -> MatchEventKind.OTHER
+        }
+
+        val competitorId = item.optLong("competitorId", -1L)
+        val side = when (competitorId) {
+            homeId -> MatchEventSide.HOME
+            awayId -> MatchEventSide.AWAY
+            else -> return null
+        }
+
+        val minute = item.optDouble("gameTime", -1.0)
+        if (minute < 0.0) return null
+
+        val playerId = item.optLong("playerId", -1L)
+        val partnerId = item.optJSONArray("extraPlayers")?.optLong(0, -1L) ?: -1L
+
+        return MatchEvent(
+            order = item.optInt("order", 0),
+            minute = minute.toInt(),
+            addedTime = item.optInt("addedTime", 0).coerceAtLeast(0),
+            kind = kind,
+            penalty = subType.equals("Penalty", ignoreCase = true),
+            side = side,
+            player = names[playerId],
+            partner = if (partnerId > 0L) names[partnerId] else null,
+            apiName = typeName.ifBlank { null },
+        )
+    }
+}
