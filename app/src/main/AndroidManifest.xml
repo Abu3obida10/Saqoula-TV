@@ -56,6 +56,11 @@
             android:name=".alerts.PrayerAlertReceiver"
             android:exported="false" />
 
+        <!-- 0.26.0: ملخص الصباح -->
+        <receiver
+            android:name=".alerts.MorningBriefReceiver"
+            android:exported="false" />
+
         <!-- إعادة الجدولة بعد ريستارت الجهاز / تحديث التطبيق / تغيير الوقت أو المنطقة -->
         <receiver
             android:name=".alerts.SaqoulaBootReceiver"
