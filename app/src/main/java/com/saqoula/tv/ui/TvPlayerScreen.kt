@@ -80,6 +80,23 @@ private const val PLAYER_SEEK_MS = 10_000L
 private const val PLAYER_CHROME_MS = 3_000L
 private const val AUDIO_UNSUPPORTED_NOTE = "الصوت مش مدعوم على الجهاز — فيديو بس"
 
+/**
+ * 0.52.0 — المشغل بقى يشرح بدل ما يطلع من الشاشة:
+ * - رابط فيه `__pally_pwd__` (الباسورد متقريش من الخزنة) أو رابط فاضي: رسالة عربية
+ *   واضحة على الشاشة من غير ما المشغل يحاول أصلًا.
+ * - أي استثناء في تجهيز المصدر أو التشغيل بيتلقط ويعرض رسالة على الشاشة.
+ * - «معلومات» بقى فيها: القناة، نوع المصدر (M3U/Xtream)، وأول 30 حرف من الرابط
+ *   بعد إخفاء اليوزر والباسورد.
+ */
+private const val PLACEHOLDER_PASSWORD = "__pally_pwd__"
+private const val MISSING_ACCOUNT_TEXT =
+    "مش قادر يقرا بيانات الحساب — أعد إدخال الباسورد"
+private const val MISSING_ACCOUNT_HINT =
+    "افتح «القوايم» واحذف الحساب وأضفه تاني بكلمة السر الصح"
+private const val EMPTY_URL_TEXT = "رابط القناة فاضي — حدّث القايمة وجرّب تاني"
+private const val SOURCE_BUILD_TEXT = "مش قادر أجهّز القناة دي — جرّب قناة تانية"
+private const val DEFAULT_ERROR_HINT = "مفيش صورة وصلت من المصدر — جرّب تاني أو اختار"
+
 private data class PlayerOption(val label: String, val group: TrackGroup?, val index: Int)
 
 private val PLAYER_ASPECTS = listOf("تمديد", "ملء", "تكبير", "16:9", "4:3")
@@ -130,6 +147,29 @@ private fun playbackErrorText(error: PlaybackException): String = when (error.er
     else -> "مش قادر يشغّل ده دلوقتي"
 }
 
+/** شوية حاجات بنعرفها من شكل الرابط عشان سطر المعلومات. */
+private fun looksLikeXtream(raw: String): Boolean {
+    val lower = raw.lowercase(Locale.US)
+    return lower.contains("get.php") || lower.contains("/live/") ||
+        lower.contains("/movie/") || lower.contains("/series/") ||
+        lower.contains("player_api") || lower.contains("username=")
+}
+
+private fun sourceKindLabel(raw: String): String =
+    if (looksLikeXtream(raw)) "Xtream" else "M3U"
+
+private val querySecret = Regex("(?i)(username|user|password|pass)=([^&]*)")
+private val pathSecret = Regex("(?i)/(live|movie|series|timeshift)/([^/]+)/([^/]+)/")
+
+/** أول 30 حرف من الرابط بعد إخفاء اليوزر والباسورد. */
+private fun maskedUrl(raw: String): String {
+    var text = querySecret.replace(raw) { match -> match.groupValues[1] + "=***" }
+    text = pathSecret.replace(text) { match ->
+        "/" + match.groupValues[1] + "/***/***/"
+    }
+    return if (text.length > 30) text.substring(0, 30) + "…" else text
+}
+
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
 fun TvPlayerScreen(
@@ -169,6 +209,7 @@ fun TvPlayerScreen(
 
     var surface by remember { mutableStateOf<PlayerView?>(null) }
     var errorText by remember(url) { mutableStateOf<String?>(null) }
+    var errorHint by remember(url) { mutableStateOf(DEFAULT_ERROR_HINT) }
     var errorCode by remember(url) { mutableStateOf<String?>(null) }
     var showCode by remember { mutableStateOf(false) }
     var hasFrame by remember(url) { mutableStateOf(false) }
@@ -343,6 +384,10 @@ fun TvPlayerScreen(
         }.getOrNull()
         val host = runCatching { Uri.parse(url).host.orEmpty() }.getOrDefault("")
         val parts = ArrayList<String>()
+        // 0.52.0: سطر اللوج الثابت — القناة، نوع المصدر، وأول 30 حرف من الرابط مخفي.
+        parts.add("القناة $title")
+        parts.add("المصدر ${sourceKindLabel(url)}")
+        parts.add("الرابط ${maskedUrl(url)}")
         parts.add(if (live) "مباشر" else "مسجّل")
         if (!size.isNullOrBlank()) parts.add("الدقة $size")
         if (host.isNotBlank()) parts.add(host)
@@ -409,19 +454,34 @@ fun TvPlayerScreen(
     LaunchedEffect(exo, url, attempt, audioOff) {
         SaqoulaAudio.stop()
         errorText = null
+        errorHint = DEFAULT_ERROR_HINT
         showCode = false
         if (attempt == 0) {
             hasFrame = false
             retries = 0
         }
         ready = false
+        val clean = url.trim()
+        // 0.52.0: زر التشغيل بقى بيقول السبب بدل ما القناة ترجع للقائمة من غير كلام.
+        if (clean.isEmpty()) {
+            errorHint = EMPTY_URL_TEXT
+            errorText = EMPTY_URL_TEXT
+            ready = true
+            return@LaunchedEffect
+        }
+        if (clean.contains(PLACEHOLDER_PASSWORD)) {
+            errorHint = MISSING_ACCOUNT_HINT
+            errorText = MISSING_ACCOUNT_TEXT
+            ready = true
+            return@LaunchedEffect
+        }
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent("SaqoulaTV/0.49")
+            .setUserAgent("SaqoulaTV/0.52")
             .setConnectTimeoutMs(15_000)
             .setReadTimeoutMs(15_000)
             .setAllowCrossProtocolRedirects(true)
         val sourceFactory = DefaultDataSource.Factory(context, http)
-        val builder = MediaItem.Builder().setUri(url)
+        val builder = MediaItem.Builder().setUri(clean)
         val sub = subtitleUrl?.trim().orEmpty()
         if (sub.isNotEmpty()) {
             val mime = if (sub.contains(".vtt", ignoreCase = true)) {
@@ -440,14 +500,31 @@ fun TvPlayerScreen(
             )
         }
         val item = builder.build()
-        val source = if (url.contains(".m3u8", ignoreCase = true)) {
-            HlsMediaSource.Factory(sourceFactory).createMediaSource(item)
-        } else {
-            ProgressiveMediaSource.Factory(sourceFactory).createMediaSource(item)
+        // 0.52.0: أي استثناء في بناء المصدر أو التشغيل بيتلقط ويتعرض على الشاشة.
+        val source = runCatching {
+            if (clean.contains(".m3u8", ignoreCase = true)) {
+                HlsMediaSource.Factory(sourceFactory).createMediaSource(item)
+            } else {
+                ProgressiveMediaSource.Factory(sourceFactory).createMediaSource(item)
+            }
+        }.getOrNull()
+        if (source == null) {
+            errorText = SOURCE_BUILD_TEXT
+            errorHint = "اتأكد من الرابط أو جرّب قناة تانية"
+            ready = true
+            return@LaunchedEffect
         }
-        exo.setMediaSource(source)
-        exo.playWhenReady = true
-        exo.prepare()
+        val started = runCatching {
+            exo.setMediaSource(source)
+            exo.playWhenReady = true
+            exo.prepare()
+        }.isSuccess
+        if (!started) {
+            errorText = SOURCE_BUILD_TEXT
+            errorHint = "اتأكد من الرابط أو جرّب قناة تانية"
+            ready = true
+            return@LaunchedEffect
+        }
 
         // 0.49.0: لو الصوت مقفول — الفيديو يكمل من غير تراك صوت خالص.
         if (audioOff) {
@@ -469,6 +546,7 @@ fun TvPlayerScreen(
                 attempt += 1
             } else {
                 errorCode = errorCode ?: "NO_FIRST_FRAME_8S"
+                errorHint = DEFAULT_ERROR_HINT
                 errorText = "مفيش صورة ظهرت من القناة دي — يمكن البث واقف دلوقتي"
             }
         }
@@ -536,7 +614,10 @@ fun TvPlayerScreen(
                     return
                 }
 
-                if (overlayAllowed()) errorText = playbackErrorText(error)
+                if (overlayAllowed()) {
+                    errorHint = DEFAULT_ERROR_HINT
+                    errorText = playbackErrorText(error)
+                }
             }
 
             override fun onTracksChanged(tracks: Tracks) {
@@ -706,7 +787,7 @@ fun TvPlayerScreen(
                     textAlign = TextAlign.Center,
                 )
                 Text(
-                    text = "مفيش صورة وصلت من المصدر — جرّب تاني أو اختار $closeLabel",
+                    text = errorHint,
                     color = Muted,
                     fontSize = 13.sp,
                     textAlign = TextAlign.Center,
@@ -835,7 +916,7 @@ fun TvPlayerScreen(
                     color = Gold,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
+                    maxLines = 2,
                 )
             }
         }
