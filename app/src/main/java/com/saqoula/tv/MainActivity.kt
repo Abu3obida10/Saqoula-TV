@@ -56,6 +56,7 @@ import com.saqoula.tv.ui.RadioScreen
 import com.saqoula.tv.ui.SettingsScreen
 import com.saqoula.tv.ui.StandingsScreen
 import com.saqoula.tv.ui.TeamScreen
+import com.saqoula.tv.ui.WelcomeScreen
 import com.saqoula.tv.ui.theme.SaqoulaEase
 import com.saqoula.tv.ui.theme.SaqoulaFonts
 import com.saqoula.tv.ui.theme.SaqoulaLook
@@ -207,6 +208,11 @@ private fun SaqoulaApp() {
     var matches by remember { mutableStateOf(SeedRepository.matches(context)) }
     val reducedMotion = LocalReducedMotion.current
 
+    // 0.21.0: شاشة الترحيب بتظهر أول مرة بس (المفتاح في الإعدادات).
+    // لو صاحب الجهاز طلب «إعادة الترحيب» من الإعدادات بترجع تاني، والزرار «يلا نبدأ»
+    // بيرجّعه للرئيسية بعد ما الاسم يتحفظ.
+    var welcomeShowing by remember { mutableStateOf(!SaqoulaSettings.state.welcomeSeen) }
+
     // صفحة الفريق بترجع للمكان اللي اتفتحت منه (الترتيب أو تفاصيل المباراة).
     var teamReturn by remember { mutableStateOf<Screen>(Screen.Home) }
     val openTeam: (String, String?) -> Unit = { name, arabic ->
@@ -264,6 +270,21 @@ private fun SaqoulaApp() {
             else -> null
         }
         if (target != null) screen = target
+    }
+
+    // شاشة الترحيب: اللي بعدها (الرئيسية وبياناتها) بتفضل محمّلة في الذاكرة من فوق،
+    // فالانتقال بعد «يلا نبدأ» بيبقى على طول.
+    if (welcomeShowing) {
+        WelcomeScreen(
+            defaultName = SaqoulaSettings.state.userName,
+            onStart = { name ->
+                SaqoulaSettings.setUserName(context, name)
+                SaqoulaSettings.setWelcomeSeen(context, true)
+                screen = Screen.Home
+                welcomeShowing = false
+            },
+        )
+        return
     }
 
     // انتقال ناعم بين الشاشات: fade + slide 220ms (صفر لما الحركة متقفلة من الإعدادات أو النظام).
@@ -374,6 +395,10 @@ private fun SaqoulaApp() {
 
             is Screen.Settings -> SettingsScreen(
                 onBack = { screen = Screen.Home },
+                onReplayWelcome = {
+                    SaqoulaSettings.setWelcomeSeen(context, false)
+                    welcomeShowing = true
+                },
             )
         }
     }
