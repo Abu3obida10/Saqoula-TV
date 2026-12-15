@@ -19,12 +19,22 @@ data class PrayerCity(
 /**
  * إعدادات التطبيق: بتتحفظ في SharedPreferences، وبتتطبق على الشاشات على طول
  * من غير إعادة تشغيل (الحالة دي mutableStateOf والواجهة بتقرأ منها).
+ *
+ * من 0.16.0: مفاتيح التنبيهات — مفتاح عام لتنبيهات المباريات، ومفتاح لكل صلاة،
+ * ومفتاح صوت إشعار الأذان.
  */
 data class AppSettings(
     val userName: String = DEFAULT_USER_NAME,
     val cityIndex: Int = PrayerCities.DEFAULT_INDEX,
     val motionEnabled: Boolean = true,
     val largeFont: Boolean = false,
+    val matchAlertsEnabled: Boolean = true,
+    val prayerFajr: Boolean = true,
+    val prayerDhuhr: Boolean = true,
+    val prayerAsr: Boolean = true,
+    val prayerMaghrib: Boolean = true,
+    val prayerIsha: Boolean = true,
+    val prayerSound: Boolean = true,
 ) {
 
     val city: PrayerCity
@@ -32,6 +42,16 @@ data class AppSettings(
 
     /** عادي = 1، كبير = 1.15. بيتطبّق على النصوص بس (fontScale) والمسافات تفضل زي ما هي. */
     val fontScale: Float get() = if (largeFont) 1.15f else 1f
+
+    /** مفتاح تنبيه صلاة باسمها العربي (نفس مفاتيح PrayerTimes). */
+    fun prayerEnabled(name: String): Boolean = when (name) {
+        "الفجر" -> prayerFajr
+        "الظهر" -> prayerDhuhr
+        "العصر" -> prayerAsr
+        "المغرب" -> prayerMaghrib
+        "العشاء" -> prayerIsha
+        else -> false
+    }
 }
 
 /** محافظات مصر بخطوط الطول والعرض. أول واحدة هي مكان الجهاز (سقولة، بني مزار). */
@@ -79,6 +99,13 @@ object SaqoulaSettings {
     private const val KEY_CITY = "city_index"
     private const val KEY_MOTION = "motion_enabled"
     private const val KEY_LARGE_FONT = "large_font"
+    private const val KEY_MATCH_ALERTS = "match_alerts_enabled"
+    private const val KEY_PRAYER_FAJR = "prayer_fajr"
+    private const val KEY_PRAYER_DHUHR = "prayer_dhuhr"
+    private const val KEY_PRAYER_ASR = "prayer_asr"
+    private const val KEY_PRAYER_MAGHRIB = "prayer_maghrib"
+    private const val KEY_PRAYER_ISHA = "prayer_isha"
+    private const val KEY_PRAYER_SOUND = "prayer_sound"
 
     var state by mutableStateOf(AppSettings())
         private set
@@ -92,6 +119,13 @@ object SaqoulaSettings {
             cityIndex = prefs.getInt(KEY_CITY, defaults.cityIndex).coerceIn(0, PrayerCities.list.lastIndex),
             motionEnabled = prefs.getBoolean(KEY_MOTION, true),
             largeFont = prefs.getBoolean(KEY_LARGE_FONT, false),
+            matchAlertsEnabled = prefs.getBoolean(KEY_MATCH_ALERTS, true),
+            prayerFajr = prefs.getBoolean(KEY_PRAYER_FAJR, true),
+            prayerDhuhr = prefs.getBoolean(KEY_PRAYER_DHUHR, true),
+            prayerAsr = prefs.getBoolean(KEY_PRAYER_ASR, true),
+            prayerMaghrib = prefs.getBoolean(KEY_PRAYER_MAGHRIB, true),
+            prayerIsha = prefs.getBoolean(KEY_PRAYER_ISHA, true),
+            prayerSound = prefs.getBoolean(KEY_PRAYER_SOUND, true),
         )
     }
 
@@ -115,6 +149,39 @@ object SaqoulaSettings {
     fun setLargeFont(context: Context, enabled: Boolean) {
         state = state.copy(largeFont = enabled)
         prefs(context).edit().putBoolean(KEY_LARGE_FONT, enabled).apply()
+    }
+
+    /** مفتاح «تنبيهات المباريات» اللي بيوقف/يشغّل الكل. الإلغاء نفسه في SettingsScreen. */
+    fun setMatchAlertsEnabled(context: Context, enabled: Boolean) {
+        state = state.copy(matchAlertsEnabled = enabled)
+        prefs(context).edit().putBoolean(KEY_MATCH_ALERTS, enabled).apply()
+    }
+
+    /** مفتاح صلاة واحدة بالاسم العربي. */
+    fun setPrayerEnabled(context: Context, name: String, enabled: Boolean) {
+        val key = when (name) {
+            "الفجر" -> KEY_PRAYER_FAJR
+            "الظهر" -> KEY_PRAYER_DHUHR
+            "العصر" -> KEY_PRAYER_ASR
+            "المغرب" -> KEY_PRAYER_MAGHRIB
+            "العشاء" -> KEY_PRAYER_ISHA
+            else -> return
+        }
+        state = when (name) {
+            "الفجر" -> state.copy(prayerFajr = enabled)
+            "الظهر" -> state.copy(prayerDhuhr = enabled)
+            "العصر" -> state.copy(prayerAsr = enabled)
+            "المغرب" -> state.copy(prayerMaghrib = enabled)
+            "العشاء" -> state.copy(prayerIsha = enabled)
+            else -> state
+        }
+        prefs(context).edit().putBoolean(key, enabled).apply()
+    }
+
+    /** صوت إشعار الأذان: نغمة الإشعار الافتراضية للنظام بس (مفيش ملفات صوت في التطبيق). */
+    fun setPrayerSound(context: Context, enabled: Boolean) {
+        state = state.copy(prayerSound = enabled)
+        prefs(context).edit().putBoolean(KEY_PRAYER_SOUND, enabled).apply()
     }
 
     private fun prefs(context: Context): SharedPreferences =

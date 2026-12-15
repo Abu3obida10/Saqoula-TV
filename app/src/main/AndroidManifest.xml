@@ -4,6 +4,12 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- 0.16.0: إشعارات المباريات والأذان — إذن الإشعارات (13+)، إعادة الجدولة بعد الريستارت، المنبّهات الدقيقة -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <uses-feature
         android:name="android.software.leanback"
         android:required="false" />
@@ -25,6 +31,7 @@
             android:name=".MainActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode"
             android:exported="true"
+            android:launchMode="singleTop"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -35,6 +42,27 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- تنبيهات المباريات والأذان: برودكاست من AlarmManager، والتطبيق ممكن يكون مقفول -->
+        <receiver
+            android:name=".alerts.MatchAlertReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".alerts.PrayerAlertReceiver"
+            android:exported="false" />
+
+        <!-- إعادة الجدولة بعد ريستارت الجهاز / تحديث التطبيق / تغيير الوقت أو المنطقة -->
+        <receiver
+            android:name=".alerts.SaqoulaBootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>
