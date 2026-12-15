@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -59,6 +60,7 @@ import com.saqoula.tv.ui.theme.SoftWhite
  * وترتيب كل فريق من team_<club>.json، وجدول الهدافين بصورهم من scorers_<club>.json،
  * ونجمة «★» لكل فريق لإضافته للمفضلة، ومن 0.16.0 زر «🔔 ذكّرني قبل المباراة»
  * (15 / 30 / 60 دقيقة) اللي بيجدول تنبيه بـAlarmManager.
+ * من 0.20.0 اسم كل فريق بقى قابل للضغط وبيفتح صفحة الفريق.
  * زر الرجوع في الريموت بيرجع خطوة (للرئيسية).
  */
 @Composable
@@ -66,6 +68,7 @@ fun MatchDetailsScreen(
     match: ClubMatch,
     matches: List<ClubMatch>,
     onBack: () -> Unit,
+    onOpenTeam: (String, String?) -> Unit,
 ) {
     BackHandler { onBack() }
 
@@ -143,7 +146,12 @@ fun MatchDetailsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TeamTitle(name = homeName, logo = homeLogo, modifier = Modifier.weight(1f))
+                TeamTitle(
+                    name = homeName,
+                    logo = homeLogo,
+                    modifier = Modifier.weight(1f),
+                    onClick = { onOpenTeam(match.home, match.homeNameAr) },
+                )
                 Text(
                     text = matchScoreText(match),
                     color = Gold,
@@ -156,6 +164,7 @@ fun MatchDetailsScreen(
                     logo = awayLogo,
                     modifier = Modifier.weight(1f),
                     alignEnd = true,
+                    onClick = { onOpenTeam(match.away, match.awayNameAr) },
                 )
             }
 
@@ -298,9 +307,25 @@ private fun TeamTitle(
     logo: String?,
     modifier: Modifier = Modifier,
     alignEnd: Boolean = false,
+    onClick: (() -> Unit)? = null,
 ) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+
+    val interactive = if (onClick != null) {
+        Modifier
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
+            .border(1.dp, if (focused) Gold else Color.Transparent, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onClick() }
+            .padding(horizontal = SaqoulaSpace.S8, vertical = SaqoulaSpace.S4)
+    } else {
+        Modifier
+    }
+
     Row(
-        modifier = modifier,
+        modifier = modifier.then(interactive),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = if (alignEnd) Arrangement.End else Arrangement.Start,
     ) {
