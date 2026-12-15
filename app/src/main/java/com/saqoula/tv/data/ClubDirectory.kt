@@ -59,6 +59,11 @@ object ClubDirectory {
         .asList()
         .firstNotNullOfOrNull { name -> name?.let { raw -> find(raw)?.nameAr } }
 
+    /** أول اسم بيلاقي له نادي كامل في الدليل (محتاجه في مطابقة أسماء المفضلة). */
+    fun badgeFor(vararg names: String?): ClubBadge? = names
+        .asList()
+        .firstNotNullOfOrNull { name -> name?.let { raw -> find(raw) } }
+
     private fun find(raw: String): ClubBadge? {
         val key = keyOf(raw)
         return if (key.isBlank()) null else index[key]

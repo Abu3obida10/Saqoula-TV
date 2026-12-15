@@ -4,6 +4,13 @@ import android.animation.ValueAnimator
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -21,11 +28,13 @@ import androidx.compose.ui.unit.LayoutDirection
 import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.AllAppsScreen
 import com.saqoula.tv.ui.AthkarScreen
+import com.saqoula.tv.ui.FavoritesScreen
 import com.saqoula.tv.ui.HomeScreen
 import com.saqoula.tv.ui.IptvScreen
 import com.saqoula.tv.ui.LocalReducedMotion
@@ -34,6 +43,8 @@ import com.saqoula.tv.ui.MatchesScreen
 import com.saqoula.tv.ui.QuranScreen
 import com.saqoula.tv.ui.RadioScreen
 import com.saqoula.tv.ui.SettingsScreen
+import com.saqoula.tv.ui.theme.SaqoulaEase
+import com.saqoula.tv.ui.theme.SaqoulaMotion
 import com.saqoula.tv.ui.theme.SaqoulaTheme
 
 /**
@@ -44,6 +55,7 @@ sealed class Screen {
     data object Home : Screen()
     data object Matches : Screen()
     data class MatchDetails(val matchKey: String) : Screen()
+    data object Favorites : Screen()
     data object Quran : Screen()
     data object Radio : Screen()
     data object Athkar : Screen()
@@ -61,6 +73,7 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Home -> listOf("home")
             is Screen.Matches -> listOf("matches")
             is Screen.MatchDetails -> listOf("details", screen.matchKey)
+            is Screen.Favorites -> listOf("favorites")
             is Screen.Quran -> listOf("quran")
             is Screen.Radio -> listOf("radio")
             is Screen.Athkar -> listOf("athkar")
@@ -73,6 +86,7 @@ private val screenSaver = listSaver<Screen, String>(
         when (saved.firstOrNull()) {
             "matches" -> Screen.Matches
             "details" -> Screen.MatchDetails(saved.getOrElse(1) { "" })
+            "favorites" -> Screen.Favorites
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
@@ -88,8 +102,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // الإعدادات المحلية بتتقرأ قبل أول رسم عشان الاسم وحجم الخط والحركة يبقوا جاهزين.
+        // الإعدادات والمفضلة بتتقرأ قبل أول رسم عشان الاسم وحجم الخط والحركة والنجوم يبقوا جاهزين.
         SaqoulaSettings.load(this)
+        FavoritesRepository.load(this)
         setContent {
             val density = LocalDensity.current
             val settings = SaqoulaSettings.state
@@ -121,6 +136,7 @@ private fun SaqoulaApp() {
     val context = LocalContext.current
     var screen by rememberSaveable(stateSaver = screenSaver) { mutableStateOf<Screen>(Screen.Home) }
     var matches by remember { mutableStateOf(SeedRepository.matches(context)) }
+    val reducedMotion = LocalReducedMotion.current
 
     // نسخة واحدة من قايمة المباريات بتتقرأ من الشبكة مرة واحدة وتتشارك بين الشاشات.
     LaunchedEffect(Unit) {
@@ -138,6 +154,7 @@ private fun SaqoulaApp() {
     val openRoute: (String) -> Unit = { route ->
         val target = when (route) {
             "apps" -> Screen.AllApps
+            "favorites" -> Screen.Favorites
             "matches" -> Screen.Matches
             "iptv" -> Screen.Iptv
             "quran" -> Screen.Quran
@@ -149,56 +166,84 @@ private fun SaqoulaApp() {
         if (target != null) screen = target
     }
 
-    when (val current = screen) {
-        is Screen.Home -> HomeScreen(
-            matches = matches,
-            onOpenRoute = openRoute,
-            onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
-        )
+    // انتقال ناعم بين الشاشات: fade + slide 220ms (صفر لما الحركة متقفلة من الإعدادات أو النظام).
+    AnimatedContent(
+        targetState = screen,
+        transitionSpec = {
+            val duration = if (reducedMotion) 0 else SaqoulaMotion.l
+            val enter = fadeIn(
+                animationSpec = tween(durationMillis = duration, easing = SaqoulaEase.standard),
+            ) + slideInHorizontally(
+                animationSpec = tween(durationMillis = duration, easing = SaqoulaEase.standard),
+                initialOffsetX = { width -> width / 12 },
+            )
+            val exit = fadeOut(
+                animationSpec = tween(durationMillis = duration, easing = SaqoulaEase.standard),
+            ) + slideOutHorizontally(
+                animationSpec = tween(durationMillis = duration, easing = SaqoulaEase.standard),
+                targetOffsetX = { width -> -width / 12 },
+            )
+            enter togetherWith exit
+        },
+        label = "screenTransition",
+    ) { current ->
+        when (current) {
+            is Screen.Home -> HomeScreen(
+                matches = matches,
+                onOpenRoute = openRoute,
+                onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
+            )
 
-        is Screen.Matches -> MatchesScreen(
-            matches = matches,
-            onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
-            onBack = { screen = Screen.Home },
-        )
+            is Screen.Matches -> MatchesScreen(
+                matches = matches,
+                onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
+                onBack = { screen = Screen.Home },
+            )
 
-        is Screen.MatchDetails -> {
-            val match = matches.firstOrNull { matchKeyOf(it) == current.matchKey }
-            if (match == null) {
-                LaunchedEffect(current.matchKey) { screen = Screen.Home }
-            } else {
-                MatchDetailsScreen(
-                    match = match,
-                    matches = matches,
-                    onBack = { screen = Screen.Home },
-                )
+            is Screen.MatchDetails -> {
+                val match = matches.firstOrNull { matchKeyOf(it) == current.matchKey }
+                if (match == null) {
+                    LaunchedEffect(current.matchKey) { screen = Screen.Home }
+                } else {
+                    MatchDetailsScreen(
+                        match = match,
+                        matches = matches,
+                        onBack = { screen = Screen.Home },
+                    )
+                }
             }
+
+            is Screen.Favorites -> FavoritesScreen(
+                matches = matches,
+                onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.Quran -> QuranScreen(
+                onBack = { screen = Screen.Home },
+                onOpenRadios = { screen = Screen.Radio },
+            )
+
+            is Screen.Radio -> RadioScreen(
+                onBack = { screen = Screen.Home },
+                onOpenQuran = { screen = Screen.Quran },
+            )
+
+            is Screen.Athkar -> AthkarScreen(
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.AllApps -> AllAppsScreen(
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.Iptv -> IptvScreen(
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.Settings -> SettingsScreen(
+                onBack = { screen = Screen.Home },
+            )
         }
-
-        is Screen.Quran -> QuranScreen(
-            onBack = { screen = Screen.Home },
-            onOpenRadios = { screen = Screen.Radio },
-        )
-
-        is Screen.Radio -> RadioScreen(
-            onBack = { screen = Screen.Home },
-            onOpenQuran = { screen = Screen.Quran },
-        )
-
-        is Screen.Athkar -> AthkarScreen(
-            onBack = { screen = Screen.Home },
-        )
-
-        is Screen.AllApps -> AllAppsScreen(
-            onBack = { screen = Screen.Home },
-        )
-
-        is Screen.Iptv -> IptvScreen(
-            onBack = { screen = Screen.Home },
-        )
-
-        is Screen.Settings -> SettingsScreen(
-            onBack = { screen = Screen.Home },
-        )
     }
 }
