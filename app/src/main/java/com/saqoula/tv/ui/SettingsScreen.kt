@@ -391,3 +391,475 @@ fun SettingsScreen(onBack: () -> Unit, onReplayWelcome: () -> Unit) {
                             }
                         }
                     }
+
+                    // 0.17.0: التحديثات — GitHub releases، تنزيل بـprogress، وتثبيت بـFileProvider.
+                    item {
+                        SettingsCard(title = "التحديثات") {
+                            val scope = rememberCoroutineScope()
+                            val status = Updater.status
+                            var installNote by remember { mutableStateOf<String?>(null) }
+
+                            val lastCheck = Updater.lastCheckLabel()
+                            Text(
+                                text = "النسخة الحالية ${Updater.versionName}" +
+                                    if (lastCheck.isBlank()) "" else " • آخر فحص $lastCheck",
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+
+                            when (status) {
+                                UpdateStatus.Idle -> Text(
+                                    text = "إنت على آخر نسخة",
+                                    color = Muted,
+                                    fontSize = SaqoulaType.body,
+                                )
+
+                                UpdateStatus.Checking -> Text(
+                                    text = "بيدوّر على تحديث…",
+                                    color = Muted,
+                                    fontSize = SaqoulaType.body,
+                                )
+
+                                is UpdateStatus.Available -> Text(
+                                    text = "فيه نسخة جديدة ${status.info.versionName} — تنزيل",
+                                    color = Gold,
+                                    fontSize = SaqoulaType.body,
+                                    fontWeight = FontWeight.Bold,
+                                )
+
+                                is UpdateStatus.Downloading -> Text(
+                                    text = "بينزّل… ${status.percent}%",
+                                    color = Gold,
+                                    fontSize = SaqoulaType.body,
+                                    fontWeight = FontWeight.Bold,
+                                )
+
+                                is UpdateStatus.Ready -> Text(
+                                    text = "النسخة نزلت وجاهزة للتثبيت",
+                                    color = Success,
+                                    fontSize = SaqoulaType.body,
+                                    fontWeight = FontWeight.Bold,
+                                )
+
+                                is UpdateStatus.Failed -> Text(
+                                    text = status.message,
+                                    color = Live,
+                                    fontSize = SaqoulaType.body,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+
+                            Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                                ChipButton(
+                                    label = "تحقق من التحديث",
+                                    onAction = {
+                                        installNote = null
+                                        scope.launch { Updater.check(context) }
+                                    },
+                                )
+
+                                if (status is UpdateStatus.Available) {
+                                    val info = status.info
+                                    ChipButton(
+                                        label = "تنزيل",
+                                        onAction = {
+                                            installNote = null
+                                            scope.launch { Updater.download(context, info) }
+                                        },
+                                    )
+                                }
+
+                                if (status is UpdateStatus.Ready) {
+                                    val file = status.file
+                                    if (!Updater.canInstall(context)) {
+                                        ChipButton(
+                                            label = "اسمح بالتثبيت",
+                                            onAction = { Updater.openInstallPermission(context) },
+                                        )
+                                    }
+                                    ChipButton(
+                                        label = "تثبيت",
+                                        onAction = {
+                                            installNote = Updater.install(context, file)
+                                                ?: "فتحنا المثبّت — كمّل من الشاشة اللي طلعت"
+                                        },
+                                    )
+                                }
+                            }
+
+                            installNote?.let { message ->
+                                Text(
+                                    text = message,
+                                    color = Muted,
+                                    fontSize = SaqoulaType.caption,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+
+                            Text(
+                                text = "الفحص التلقائي بيحصل مرة كل 24 ساعة عند فتح التطبيق، من غير أي إزعاج",
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+
+                    item {
+                        SettingsCard(title = "الإشعارات") {
+                            Text(
+                                text = if (granted) {
+                                    "الإشعارات شغالة — هنبلّغك بالمباريات وبوقت الأذان"
+                                } else {
+                                    "الإشعارات مقفولة من النظام"
+                                },
+                                color = if (granted) Success else Live,
+                                fontSize = SaqoulaType.body,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                text = "الحالة المسجلة: ${AlertStore.savedState(context).ifBlank { "—" }}" +
+                                    if (AlertStore.lastChecked(context).isBlank()) {
+                                        ""
+                                    } else {
+                                        " • آخر فحص ${AlertStore.lastChecked(context)}"
+                                    },
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            if (!granted) {
+                                Text(
+                                    text = "اضغط الزرار اللي تحت وفعّل «السماح بالإشعارات» للتطبيق. " +
+                                        "مفيش حاجة هتتعطل، بس التنبيهات مش هتوصلك لحد ما تفتحها.",
+                                    color = Muted,
+                                    fontSize = SaqoulaType.caption,
+                                )
+                                ChipButton(
+                                    label = "افتح إعدادات الإشعارات",
+                                    onAction = { openNotificationSettings(context) },
+                                )
+                            }
+                            if (!exactOk) {
+                                Text(
+                                    text = "النظام مش سامح بالمنبّهات الدقيقة، فالتنبيه ممكن يتأخر دقايق.",
+                                    color = Muted,
+                                    fontSize = SaqoulaType.caption,
+                                )
+                                ChipButton(
+                                    label = "افتح إعدادات المنبّهات",
+                                    onAction = { openExactAlarmSettings(context) },
+                                )
+                            }
+                        }
+                    }
+
+                    item {
+                        SettingsCard(title = "تنبيهات المباريات") {
+                            Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                                ChipButton(
+                                    label = "تشغيل",
+                                    selected = settings.matchAlertsEnabled,
+                                    onAction = {
+                                        SaqoulaSettings.setMatchAlertsEnabled(context, true)
+                                        scheduled = MatchAlerts.count(context)
+                                        note = "تنبيهات المباريات شغالة"
+                                    },
+                                )
+                                ChipButton(
+                                    label = "إيقاف",
+                                    selected = !settings.matchAlertsEnabled,
+                                    onAction = {
+                                        SaqoulaSettings.setMatchAlertsEnabled(context, false)
+                                        MatchAlerts.clearAll(context)
+                                        scheduled = MatchAlerts.count(context)
+                                        note = "تنبيهات المباريات اتقفلت وكل المجدول اتلغى"
+                                    },
+                                )
+                            }
+                            Text(
+                                text = if (!settings.matchAlertsEnabled) {
+                                    "المفتاح مقفول — مفيش تنبيهات مباريات هتطلع."
+                                } else {
+                                    "$scheduled تنبيه مجدول. بتظبطها من «🔔 ذكّرني قبل المباراة» في صفحة المباراة."
+                                },
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                            )
+                        }
+                    }
+
+                    item {
+                        SettingsCard(title = "تنبيهات الأذان") {
+                            Text(
+                                text = "بتتنبّه عند دخول وقت الصلاة حسب ${settings.city.name}",
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                                PrayerAlerts.PRAYERS.forEach { name ->
+                                    val enabled = settings.prayerEnabled(name)
+                                    ChipButton(
+                                        label = name,
+                                        selected = enabled,
+                                        onAction = {
+                                            SaqoulaSettings.setPrayerEnabled(context, name, !enabled)
+                                            PrayerAlerts.reschedule(context)
+                                            if (!enabled) {
+                                                SaqoulaNotifications.cancel(
+                                                    context,
+                                                    PrayerAlerts.notificationId(name),
+                                                )
+                                            }
+                                            note = if (enabled) "تنبيه $name اتقفل" else "تنبيه $name شغال"
+                                        },
+                                    )
+                                }
+                            }
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                            ) {
+                                Text(
+                                    text = "صوت الإشعار",
+                                    color = SoftWhite,
+                                    fontSize = SaqoulaType.caption,
+                                )
+                                ChipButton(
+                                    label = "صوت",
+                                    selected = settings.prayerSound,
+                                    onAction = {
+                                        SaqoulaSettings.setPrayerSound(context, true)
+                                        note = "إشعار الأذان بصوت"
+                                    },
+                                )
+                                ChipButton(
+                                    label = "صامت",
+                                    selected = !settings.prayerSound,
+                                    onAction = {
+                                        SaqoulaSettings.setPrayerSound(context, false)
+                                        note = "إشعار الأذان بقى صامت"
+                                    },
+                                )
+                            }
+                            Text(
+                                text = if (PrayerAlerts.lastSync(context).isBlank()) {
+                                    "لسه مجدولناش مواقيت — بتنظبط أول ما التطبيق يفتح والنت يبقى شغال."
+                                } else {
+                                    "آخر جدولة: ${PrayerAlerts.lastSync(context)} • بتتجدّد عند كل تشغيل ومنتصف الليل"
+                                },
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                            )
+                        }
+                    }
+
+                    // 0.26.0: ملخص الصباح — إشعار يومي اختياري (8 الصبح في الأصل)
+                    // فيه أقرب مباراة وأول 3 مواقيت صلاة، وبيشتغل من غير نت.
+                    item {
+                        SettingsCard(title = "ملخص الصباح") {
+                            Text(
+                                text = "إشعار كل صباح فيه أقرب مباراة وأول 3 مواقيت صلاة جاية. " +
+                                    "بيطلع من بيانات محفوظة على الجهاز، فبيوصل حتى لو النت قاطع.",
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                                ChipButton(
+                                    label = "تشغيل",
+                                    selected = settings.morningBriefEnabled,
+                                    onAction = {
+                                        SaqoulaSettings.setMorningBriefEnabled(context, true)
+                                        MorningBrief.schedule(context)
+                                        note = "ملخص الصباح شغال — هيوصلك الساعة " +
+                                            "${settings.morningBriefHour}:00"
+                                    },
+                                )
+                                ChipButton(
+                                    label = "إيقاف",
+                                    selected = !settings.morningBriefEnabled,
+                                    onAction = {
+                                        SaqoulaSettings.setMorningBriefEnabled(context, false)
+                                        MorningBrief.schedule(context)
+                                        SaqoulaNotifications.cancel(context, MORNING_BRIEF_ID)
+                                        note = "ملخص الصباح اتقفل"
+                                    },
+                                )
+                            }
+                            Text(
+                                text = "ميعاد الإشعار",
+                                color = SoftWhite,
+                                fontSize = SaqoulaType.caption,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                                listOf(5, 6, 7, 8, 9, 10, 11).forEach { hour ->
+                                    ChipButton(
+                                        label = "$hour ص",
+                                        selected = settings.morningBriefHour == hour,
+                                        onAction = {
+                                            SaqoulaSettings.setMorningBriefHour(context, hour)
+                                            MorningBrief.schedule(context)
+                                            note = "ميعاد ملخص الصباح بقى $hour:00"
+                                        },
+                                    )
+                                }
+                            }
+                            ChipButton(
+                                label = "اعرضه دلوقتي",
+                                onAction = {
+                                    MorningBrief.preview(context)
+                                    note = if (SaqoulaNotifications.canPost(context)) {
+                                        "الإشعار طلع — شوفه في شريط الإشعارات"
+                                    } else {
+                                        "الإشعارات مقفولة من النظام، افتحها من كارت «الإشعارات»"
+                                    }
+                                },
+                            )
+                            Text(
+                                text = if (settings.morningBriefEnabled) {
+                                    "المفتاح شغال — الإشعار الجاي الساعة ${settings.morningBriefHour}:00"
+                                } else {
+                                    "المفتاح مقفول — مفيش إشعار صباحي هيطلع."
+                                },
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }
+
+                SettingsCard(
+                    title = "مدينة مواقيت الصلاة",
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                ) {
+                    Text(
+                        text = "المدينة الحالية: ${settings.city.name}",
+                        color = Gold,
+                        fontSize = SaqoulaType.caption,
+                    )
+                    LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
+                        itemsIndexed(items = PrayerCities.list) { index, city ->
+                            CityRow(
+                                city = city,
+                                selected = index == settings.cityIndex,
+                                onSelect = {
+                                    SaqoulaSettings.setCity(context, index)
+                                    note = "مواقيت الصلاة بقت على ${city.name}"
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** id إشعار «ملخص الصباح» — ثابت عشان الإلغاء يلاقيه. */
+private const val MORNING_BRIEF_ID = 2_900
+
+/** بديل لواجهة الإشعارات: بتفتح إعدادات إشعارات التطبيق نفسها في النظام. */
+private fun openNotificationSettings(context: Context) {
+    val primary = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+        putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    if (runCatching { context.startActivity(primary) }.isFailure) {
+        val fallback = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+            data = Uri.fromParts("package", context.packageName, null)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        runCatching { context.startActivity(fallback) }
+    }
+}
+
+/** إعدادات «المنبّهات والتذكيرات» في أندرويد 12+ (لو النظام مانع الـexact). */
+private fun openExactAlarmSettings(context: Context) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+    val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
+        data = Uri.fromParts("package", context.packageName, null)
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    runCatching { context.startActivity(intent) }
+}
+
+@Composable
+private fun SettingsCard(
+    title: String,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
+            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
+            .padding(SaqoulaSpace.S12),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        Text(
+            text = title,
+            color = Gold,
+            fontSize = SaqoulaType.bodyLarge,
+            fontWeight = FontWeight.Bold,
+        )
+        content()
+    }
+}
+
+@Composable
+private fun CityRow(city: PrayerCity, selected: Boolean, onSelect: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
+            .background(
+                color = when {
+                    selected -> Gold.copy(alpha = 0.16f)
+                    focused -> CardNavyHigh
+                    else -> CardNavy
+                },
+                shape = shape,
+            )
+            .border(1.dp, if (selected || focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onSelect() }
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        Text(
+            text = city.name,
+            color = if (selected) Gold else SoftWhite,
+            fontSize = SaqoulaType.body,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        if (selected) {
+            Text(text = "مختارة", color = Gold, fontSize = SaqoulaType.caption)
+        }
+    }
+}
+
+/** حجم مقروء بالعربي: كيلو بايت أو ميجا (بيتعرض في كارت البيانات المؤقتة). */
+private fun formatBytes(bytes: Long): String = when {
+    bytes <= 0L -> "0 كيلو بايت"
+    bytes < 1024L * 1024L -> "${bytes / 1024L} كيلو بايت"
+    else -> String.format(Locale.US, "%.1f ميجا", bytes / (1024.0 * 1024.0))
+}
