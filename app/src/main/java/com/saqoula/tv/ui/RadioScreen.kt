@@ -48,6 +48,9 @@ import com.saqoula.tv.ui.theme.SoftWhite
  * شاشة «الإذاعات»: الإذاعات القرآنية اللي روابطها اتأكدت إنها بترجع 200 قبل النشر
  * (scripts/collect_quran.py بيختبر كل رابط). ضغطة تشغّل، وضغطة تانية توقف،
  * والخروج من الشاشة بيقفل الصوت.
+ *
+ * 0.22.0: لو القايمة مش واصلة (مفيش نت أول مرة ومفيش نسخة مضمّنة) بتظهر
+ * ErrorPanelState بنفس شكل باقي الشاشات، وزرار «حاول تاني» بيعيد التحميل فعلًا.
  */
 @Composable
 fun RadioScreen(
@@ -59,9 +62,11 @@ fun RadioScreen(
     val context = LocalContext.current
     var radios by remember { mutableStateOf(QuranRepository.radiosFromAsset(context)) }
     var loading by remember { mutableStateOf(radios.isEmpty()) }
+    var attempt by remember { mutableStateOf(0) }
 
-    LaunchedEffect(Unit) {
-        if (radios.isNotEmpty()) return@LaunchedEffect
+    LaunchedEffect(attempt) {
+        if (radios.isNotEmpty() && attempt == 0) return@LaunchedEffect
+        loading = true
         val fresh = RemoteData.radios()
         if (!fresh.isNullOrEmpty()) radios = fresh
         loading = false
@@ -124,10 +129,11 @@ fun RadioScreen(
                         fontSize = SaqoulaType.body,
                     )
 
-                    radios.isEmpty() -> Text(
-                        text = "قايمة الإذاعات محتاجة إنترنت أول مرة، جرّب تاني بعد شوية",
-                        color = Muted,
-                        fontSize = SaqoulaType.body,
+                    radios.isEmpty() -> ErrorPanelState(
+                        title = "قايمة الإذاعات مش واصلة",
+                        message = FriendlyError.noConnection(),
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        onRetry = { attempt += 1 },
                     )
 
                     else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
@@ -195,7 +201,7 @@ private fun RadioRow(
             text = radio.name,
             color = if (playing) Gold else SoftWhite,
             fontSize = SaqoulaType.body,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )

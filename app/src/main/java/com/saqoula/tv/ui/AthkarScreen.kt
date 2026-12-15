@@ -47,13 +47,17 @@ import com.saqoula.tv.ui.theme.Success
  * شاشة «الأذكار»: أذكار الصباح والمساء وأذكار النوم بنصها الكامل.
  * النص منقول كما هو من حصن المسلم (hisnmuslim.com) في assets/athkar.json،
  * وكل ذكر عليه عدّاده: كل ضغطة على الذكر بتنقص واحدة لحد ما تخلص.
+ *
+ * 0.22.0: لو ملف الأذكار مش مقروء بتظهر ErrorPanelState بنفس شكل باقي
+ * الشاشات، وزرار «حاول تاني» بيقرأ الملف تاني.
  */
 @Composable
 fun AthkarScreen(onBack: () -> Unit) {
     BackHandler { onBack() }
 
     val context = LocalContext.current
-    val groups = remember { QuranRepository.athkar(context) }
+    var attempt by remember { mutableStateOf(0) }
+    val groups = remember(attempt) { QuranRepository.athkar(context) }
     var selected by remember { mutableStateOf(0) }
     val counters = remember { mutableStateMapOf<String, Int>() }
     val group: AthkarGroup? = groups.getOrNull(selected) ?: groups.firstOrNull()
@@ -106,30 +110,30 @@ fun AthkarScreen(onBack: () -> Unit) {
             Spacer(Modifier.height(SaqoulaSpace.S12))
 
             if (group == null) {
-                Text(
-                    text = "ملف الأذكار مش موجود في التطبيق",
-                    color = Muted,
-                    fontSize = SaqoulaType.body,
+                ErrorPanelState(
+                    title = "ملف الأذكار مش موجود في التطبيق",
+                    message = "الملف اللي فيه الأذكار مش مقروء دلوقتي. جرّب تحمّل النسخة من الأول، أو افتح الشاشة تاني.",
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    onRetry = { attempt += 1 },
                 )
-                return@Column
-            }
-
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-            ) {
-                itemsIndexed(items = group.lines) { index, line ->
-                    val key = "$selected|$index"
-                    val done = counters[key] ?: 0
-                    AthkarCard(
-                        index = index,
-                        line = line,
-                        count = done,
-                        onTap = {
-                            val next = done + 1
-                            counters[key] = if (next > line.repeat) 0 else next
-                        },
-                    )
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                ) {
+                    itemsIndexed(items = group.lines) { index, line ->
+                        val key = "$selected|$index"
+                        val done = counters[key] ?: 0
+                        AthkarCard(
+                            index = index,
+                            line = line,
+                            count = done,
+                            onTap = {
+                                val next = done + 1
+                                counters[key] = if (next > line.repeat) 0 else next
+                            },
+                        )
+                    }
                 }
             }
         }
