@@ -49,6 +49,7 @@ import com.saqoula.tv.ui.ArticleScreen
 import com.saqoula.tv.ui.AthkarScreen
 import com.saqoula.tv.ui.FavoritesScreen
 import com.saqoula.tv.ui.FixtureDetailsScreen
+import com.saqoula.tv.ui.GoalsAssistsScreen
 import com.saqoula.tv.ui.HomeScreen
 import com.saqoula.tv.ui.IptvScreen
 import com.saqoula.tv.ui.LocalReducedMotion
@@ -89,6 +90,8 @@ sealed class Screen {
     data class FixtureDetails(val fixtureKey: String) : Screen()
     data object Standings : Screen()
     data object TopScorers : Screen()
+    /** 0.32.0: الأهداف والاسيست وضربات الجزاء والتقييم والكروت لكل بطولة. */
+    data object GoalsAssists : Screen()
     data object Weather : Screen()
     data class TeamDetails(val name: String, val nameAr: String) : Screen()
     data object Favorites : Screen()
@@ -120,6 +123,7 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.FixtureDetails -> listOf("fixture", screen.fixtureKey)
             is Screen.Standings -> listOf("standings")
             is Screen.TopScorers -> listOf("scorers")
+            is Screen.GoalsAssists -> listOf("goals")
             is Screen.Weather -> listOf("weather")
             is Screen.TeamDetails -> listOf("team", screen.name, screen.nameAr)
             is Screen.Favorites -> listOf("favorites")
@@ -142,6 +146,7 @@ private val screenSaver = listSaver<Screen, String>(
             "fixture" -> Screen.FixtureDetails(saved.getOrElse(1) { "" })
             "standings" -> Screen.Standings
             "scorers" -> Screen.TopScorers
+            "goals" -> Screen.GoalsAssists
             "weather" -> Screen.Weather
             "team" -> Screen.TeamDetails(
                 name = saved.getOrElse(1) { "" },
@@ -303,6 +308,7 @@ private fun SaqoulaApp() {
             "matches" -> Screen.Matches
             "standings" -> Screen.Standings
             "scorers" -> Screen.TopScorers
+            "goals" -> Screen.GoalsAssists
             "news" -> Screen.News
             "media" -> Screen.Media
             "iptv" -> Screen.Iptv
@@ -380,6 +386,10 @@ private fun SaqoulaApp() {
             )
 
             is Screen.TopScorers -> TopScorersScreen(
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.GoalsAssists -> GoalsAssistsScreen(
                 onBack = { screen = Screen.Home },
             )
 
