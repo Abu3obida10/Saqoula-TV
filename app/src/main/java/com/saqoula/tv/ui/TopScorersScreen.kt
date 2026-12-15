@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -35,6 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.ScorerRow
@@ -55,9 +56,10 @@ import com.saqoula.tv.ui.theme.SoftWhite
 /**
  * شاشة «الهدافين» (0.26.0): تبويب لكل بطولة من ملفات scorers_*.json المنشورة.
  *
- * الصف: المركز، صورة اللاعب 40dp، الاسم، الفريق، عدد الأهداف، وضربات الجزاء في
- * عمود صغير. الصف الأول (متصلّب الهداف) عليه إطار ذهبي دايم، والصف اللي عليه فوكس
- * بيتلوّن ويتحاط بإطار ذهبي برضه، وضغطة عليه بتفتح بطاقة اللاعب بصورة أكبر.
+ * 0.39.0: تبويبات البطولات بقت بشريط [TabStrip] الموحّد (30dp وخط 12sp وLazyRow
+ * بيتزحلق بالريموت)، وصف الهداف بقى 32dp زي باقي الشاشات: المركز، صورة 22dp،
+ * الاسم والفريق في سطرين، الأهداف والجزاء في عمودين. الصف الأول (المتصدّر) عليه
+ * إطار ذهبي دائم، وضغظة على أي صف بتفتح بطاقة اللاعب.
  *
  * البيانات: النسخة اللي في الكاش (أو المضمّنة في التطبيق) بتظهر على طول، وبعدين
  * بتتجدد من الشبكة — فالشاشة عمرها ما بتفضل فاضية من غير نت.
@@ -65,10 +67,11 @@ import com.saqoula.tv.ui.theme.SoftWhite
 
 private val ScorerClubs = listOf("ahly", "madrid", "united")
 
-private val RankWidth = 44.dp
-private val GoalsWidth = 64.dp
-private val PenaltyWidth = 56.dp
-private val PlayerPhotoSize = 40.dp
+private val RankWidth = 26.dp
+private val GoalsWidth = 44.dp
+private val PenaltyWidth = 40.dp
+private val PlayerPhotoSize = 22.dp
+private val ScorerRowHeight = 32.dp
 
 @Composable
 fun TopScorersScreen(onBack: () -> Unit) {
@@ -114,19 +117,20 @@ fun TopScorersScreen(onBack: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
                 ) {
-                    ScorersChip(label = "رجوع", bold = true, onAction = onBack)
+                    ScorersBackChip(onBack)
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "الهدافين",
                             color = Gold,
                             fontSize = SaqoulaType.title,
                             fontWeight = FontWeight.Bold,
+                            maxLines = 1,
                         )
                         Text(
                             text = if (table == null) {
                                 "ترتيب الهدافين بالجول في كل بطولة"
                             } else {
-                                "${table.clubName} • ${table.competition ?: "—"} • ${table.rows.size} لاعب • مرتب بالجول"
+                                "${table.clubName} • ${table.competition ?: "—"} • ${table.rows.size} لاعب"
                             },
                             color = Muted,
                             fontSize = SaqoulaType.caption,
@@ -138,23 +142,24 @@ fun TopScorersScreen(onBack: () -> Unit) {
                         text = "اضغط على أي لاعب تفتح بطاقته",
                         color = Muted,
                         fontSize = SaqoulaType.caption,
+                        maxLines = 1,
                     )
                 }
 
                 if (tables.isNotEmpty()) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-                        tables.forEachIndexed { index, item ->
-                            ScorersChip(
+                    TabStrip(
+                        tabs = tables.map { item ->
+                            TabItem(
                                 label = competitionLabel(item).ifBlank {
-                                    ScorerClubs.getOrElse(index) { "بطولة" }
+                                    ScorerClubs.getOrElse(0) { "بطولة" }
                                 },
-                                selected = index == selected,
                                 count = item.rows.size,
-                                onAction = { selected = index },
                             )
-                        }
-                        ScorersChip(label = "تحديث", bold = true, onAction = { attempt += 1 })
-                    }
+                        },
+                        selectedIndex = selected,
+                        onSelect = { index -> selected = index },
+                        trailing = { TabAction(label = "تحديث", onAction = { attempt += 1 }) },
+                    )
                 }
 
                 when {
@@ -179,9 +184,11 @@ fun TopScorersScreen(onBack: () -> Unit) {
 
                     else -> {
                         ScorersHeaderRow()
-                        // ترتيب بالجول من الأعلى للأقل (الملفات بتيجي مرتبة، وده ضمان).
                         val sorted = table.rows.sortedByDescending { it.goals ?: 0 }
-                        LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxWidth().weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
                             itemsIndexed(items = sorted) { index, row ->
                                 ScorerLine(
                                     row = row,
@@ -202,7 +209,7 @@ fun TopScorersScreen(onBack: () -> Unit) {
     }
 }
 
-/** صف هداف واحد. الصف الأول عليه إطار ذهبي دايم. */
+/** صف هداف واحد — 32dp. الصف الأول عليه إطار ذهبي دايم. */
 @Composable
 private fun ScorerLine(
     row: ScorerRow,
@@ -210,15 +217,15 @@ private fun ScorerLine(
     onOpen: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    val shape = RoundedCornerShape(SaqoulaRadius.Xs)
     val leader = index == 0
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 60.dp)
+            .height(ScorerRowHeight)
             .entranceStagger(index)
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.Xs)
             .pressBounce()
             .background(if (focused) CardNavyHigh else CardNavy, shape)
             .border(
@@ -228,14 +235,15 @@ private fun ScorerLine(
             )
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen() }
-            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+            .padding(horizontal = SaqoulaSpace.S8, vertical = 1.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
         Text(
             text = row.rank?.toString() ?: "${index + 1}",
             color = if (leader) Gold else SoftWhite,
-            fontSize = SaqoulaType.caption,
+            fontSize = 11.sp,
+            lineHeight = 13.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             maxLines = 1,
@@ -251,6 +259,7 @@ private fun ScorerLine(
                 text = row.name,
                 color = SoftWhite,
                 fontSize = SaqoulaType.caption,
+                lineHeight = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -258,7 +267,8 @@ private fun ScorerLine(
             Text(
                 text = row.team ?: "—",
                 color = Muted,
-                fontSize = SaqoulaType.caption,
+                fontSize = 11.sp,
+                lineHeight = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -278,9 +288,9 @@ private fun ScorersHeaderRow() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+            .padding(horizontal = SaqoulaSpace.S8, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
         HeaderCell(text = "#", width = RankWidth)
         Spacer(Modifier.size(PlayerPhotoSize))
@@ -289,6 +299,7 @@ private fun ScorersHeaderRow() {
             color = Muted,
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.Bold,
+            maxLines = 1,
             modifier = Modifier.weight(1f),
         )
         HeaderCell(text = "أهداف", width = GoalsWidth)
@@ -307,6 +318,7 @@ private fun ScoreCell(
         text = text ?: "—",
         color = color,
         fontSize = SaqoulaType.caption,
+        lineHeight = 14.sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         textAlign = TextAlign.Center,
         maxLines = 1,
@@ -319,40 +331,28 @@ private fun HeaderCell(text: String, width: Dp) {
     ScoreCell(text = text, width = width, bold = true, color = Muted)
 }
 
-/** تبويب بطولة / زرار — بيتكبر وبيلمع مع الفوكس. */
 @Composable
-private fun ScorersChip(
-    label: String,
-    selected: Boolean = false,
-    bold: Boolean = false,
-    count: Int? = null,
-    onAction: () -> Unit,
-) {
+private fun ScorersBackChip(onBack: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.Pill)
-    Row(
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    Box(
         modifier = Modifier
-            .focusLift(focused, cornerRadius = SaqoulaRadius.Pill)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .background(if (selected) Gold.copy(alpha = 0.20f) else CardNavy, shape)
-            .border(1.dp, if (selected || focused) Gold else Line, shape)
+            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable { onAction() }
-            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-        verticalAlignment = Alignment.CenterVertically,
+            .clickable { onBack() }
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+        contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = label,
-            color = if (selected) Gold else SoftWhite,
+            text = "رجوع",
+            color = SoftWhite,
             fontSize = SaqoulaType.caption,
-            fontWeight = if (bold || selected) FontWeight.Bold else FontWeight.Normal,
+            fontWeight = FontWeight.Bold,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
-        if (count != null) {
-            Text(text = "$count", color = Muted, fontSize = SaqoulaType.caption)
-        }
     }
 }
 
@@ -368,14 +368,14 @@ private fun PlayerCard(player: ScorerRow, onClose: () -> Unit) {
     ) {
         Column(
             modifier = Modifier
-                .width(460.dp)
+                .width(420.dp)
                 .background(CardNavy, RoundedCornerShape(SaqoulaRadius.Card))
                 .border(2.dp, Gold, RoundedCornerShape(SaqoulaRadius.Card))
-                .padding(SaqoulaSpace.S24),
+                .padding(SaqoulaSpace.S16),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            RemoteImage(url = player.image, size = 128.dp, letter = player.name.take(1))
+            RemoteImage(url = player.image, size = 96.dp, letter = player.name.take(1))
             Text(
                 text = player.name,
                 color = SoftWhite,
@@ -397,8 +397,9 @@ private fun PlayerCard(player: ScorerRow, onClose: () -> Unit) {
                 color = Gold,
                 fontSize = SaqoulaType.caption,
                 fontWeight = FontWeight.Bold,
+                maxLines = 1,
             )
-            ScorersChip(label = "إغلاق", bold = true, onAction = onClose)
+            TabAction(label = "إغلاق", onAction = onClose)
         }
     }
 }
@@ -410,7 +411,7 @@ private fun competitionLabel(table: ScorersTable): String {
     return raw.removePrefix("الدوري ").trim().ifBlank { raw }
 }
 
-/** النسخة المضمّنة من ملفات الهدافين — عشان الشاشة تفتح من غير نت. */
+/** النسخة المضمنة من ملفات الهدافين — عشان الشاشة تفتح من غير نت. */
 private fun loadBundled(context: android.content.Context): List<ScorersTable> {
     val loaded = mutableListOf<ScorersTable>()
     ScorerClubs.forEach { clubId ->
