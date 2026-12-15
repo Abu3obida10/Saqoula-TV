@@ -1,0 +1,976 @@
+name: ui-matches-r3
+on:
+  push:
+    paths:
+      - '.github/workflows/ui-matches-r3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch-build:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Restore signing key
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/saqoula.p12"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/saqoula.p12" >> "$GITHUB_ENV"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Write FixturesRepository
+        run: |
+          cat > app/src/main/java/com/saqoula/tv/data/FixturesRepository.kt <<'KT_FIXTURES'
+          package com.saqoula.tv.data
+
+          import org.json.JSONArray
+          import org.json.JSONObject
+          import java.time.LocalDate
+          import java.time.OffsetDateTime
+          import java.time.ZoneId
+
+          /**
+           * مباراة واحدة من docs/data/fixtures.json: كل مباريات اليوم + الـ7 أيام الجاية
+           * من الدوريات المصرية والإسبانية والإنجليزية والأوروبية والكونفدرالية.
+           *
+           * 0.42.0 — كارت المباراة بقى فيه النتيجة والأهداف وصور اللاعبين، فالموديل بقى
+           * بياخد كمان: الأهداف (اسم عربي + دقيقة + صورة لاعب) وهدافي كل فريق كاحتياط،
+           * والوقت الجاري من المصدر (game_time) ووقت تجميع الملف (fetched_at) اللي
+           * الدقيقة الحية بتتحسب منه، والاستاد والمعلّق لو الملف فيهم.
+           * أي حقل مش موجود بيفضل null أو فاضي — مفيش قيمة بتتألف.
+           */
+          data class Fixture(
+              val gameId: String?,
+              val competition: String?,
+              val competitionAr: String?,
+              val home: String,
+              val away: String,
+              val homeAr: String?,
+              val awayAr: String?,
+              val kickoff: String?,
+              val status: String,
+              val homeScore: Int?,
+              val awayScore: Int?,
+              val channel: String?,
+              val commentator: String? = null,
+              val venue: String? = null,
+              val gameTime: String? = null,
+              val fetchedAt: String? = null,
+              val goals: List<MatchGoal> = emptyList(),
+              val scorersHome: List<String> = emptyList(),
+              val scorersAway: List<String> = emptyList(),
+          )
+
+          /** قراءة fixtures.json اللي بيجمعه scripts/collect_fixtures.py. */
+          object FixturesRepository {
+
+              /** الملف بييجي {matches: [...]} أو مصفوفة مباشرة؛ أي شكل تاني بيرجع فاضي بدل كراش. */
+              fun parse(text: String): List<Fixture> {
+                  val trimmed = text.trim()
+                  if (trimmed.isEmpty()) return emptyList()
+
+                  val array: JSONArray
+                  val stamp: String?
+                  if (trimmed.startsWith("[")) {
+                      array = runCatching { JSONArray(trimmed) }.getOrNull() ?: return emptyList()
+                      stamp = null
+                  } else {
+                      val root = runCatching { JSONObject(trimmed) }.getOrNull() ?: return emptyList()
+                      array = root.optJSONArray("matches") ?: return emptyList()
+                      stamp = root.optString("updated_at").trim().ifBlank { null }
+                  }
+
+                  val fixtures = mutableListOf<Fixture>()
+                  for (index in 0 until array.length()) {
+                      val item = array.optJSONObject(index) ?: continue
+                      val home = item.optString("home").trim()
+                      val away = item.optString("away").trim()
+                      if (home.isBlank() && away.isBlank()) continue
+                      fixtures += Fixture(
+                          gameId = item.optString("game_id").trim().ifBlank { null },
+                          competition = item.optString("competition").trim().ifBlank { null },
+                          competitionAr = item.optString("competition_ar").trim().ifBlank { null },
+                          home = home,
+                          away = away,
+                          homeAr = item.optString("home_ar").trim().ifBlank { null },
+                          awayAr = item.optString("away_ar").trim().ifBlank { null },
+                          kickoff = item.optString("kickoff").trim().ifBlank { null },
+                          status = item.optString("status", "scheduled"),
+                          homeScore = intOrNull(item, "home_score"),
+                          awayScore = intOrNull(item, "away_score"),
+                          channel = item.optString("channel").trim().ifBlank { null },
+                          commentator = textOrNull(item, "commentator_ar", "commentator", "comment"),
+                          venue = textOrNull(item, "venue_ar", "venue", "stadium_ar", "stadium"),
+                          gameTime = textOrNull(item, "game_time", "gameTime", "live_time", "clock", "minute_text")
+                              ?: intOrNull(item, "minute")?.toString(),
+                          fetchedAt = textOrNull(item, "fetched_at", "fetchedAt") ?: stamp,
+                          goals = goalsFrom(item),
+                          scorersHome = namesFrom(item.optJSONArray("scorers_home")),
+                          scorersAway = namesFrom(item.optJSONArray("scorers_away")),
+                      )
+                  }
+                  return fixtures
+              }
+          }
+
+          private fun intOrNull(item: JSONObject, key: String): Int? =
+              if (item.has(key) && !item.isNull(key)) item.optInt(key) else null
+
+          /** أول قيمة نصية مش فاضية من قايمة مفاتيح محتملة — وإلا null. */
+          private fun textOrNull(item: JSONObject, vararg keys: String): String? {
+              keys.forEach { key ->
+                  if (item.has(key) && !item.isNull(key)) {
+                      val value = item.optString(key).trim()
+                      if (value.isNotEmpty()) return value
+                  }
+              }
+              return null
+          }
+
+          /** قايمة أسماء (نصوص أو كائنات فيها player/name) من مصفوفة JSON. */
+          private fun namesFrom(array: JSONArray?): List<String> {
+              if (array == null) return emptyList()
+              val names = mutableListOf<String>()
+              for (index in 0 until array.length()) {
+                  val plain = array.optString(index).trim()
+                  if (plain.isNotBlank()) {
+                      names += plain
+                      continue
+                  }
+                  val entry = array.optJSONObject(index) ?: continue
+                  val name = textOrNull(entry, "player_ar", "name_ar", "player", "name", "scorer")
+                  if (name != null) names += name
+              }
+              return names
+          }
+
+          /**
+           * أهداف المباراة من fixtures.json. بنقبل `goals: [{...}]` و`goals_home` /
+           * `goals_away`، والمفاتيح اللي وكيل البيانات بيكتبها: player_ar / player /
+           * player_image / minute / team. أي هدف من غير اسم بيتشال.
+           */
+          private fun goalsFrom(item: JSONObject): List<MatchGoal> {
+              val goals = mutableListOf<MatchGoal>()
+
+              runCatching { item.optJSONArray("goals") }.getOrNull()?.let { direct ->
+                  for (index in 0 until direct.length()) {
+                      val entry = runCatching { direct.optJSONObject(index) }.getOrNull() ?: continue
+                      goalFrom(entry, null)?.let { goals += it }
+                  }
+              }
+
+              listOf("goals_home" to true, "goals_away" to false).forEach { (key, isHome) ->
+                  val side = runCatching { item.optJSONArray(key) }.getOrNull() ?: return@forEach
+                  for (index in 0 until side.length()) {
+                      val entry = runCatching { side.optJSONObject(index) }.getOrNull() ?: continue
+                      goalFrom(entry, isHome)?.let { goals += it }
+                  }
+              }
+
+              return goals.sortedBy { goal -> goal.minute ?: Int.MAX_VALUE }
+          }
+
+          private fun goalFrom(item: JSONObject, defaultHome: Boolean?): MatchGoal? {
+              val player = textOrNull(item, "player_ar", "name_ar", "player", "player_name", "name", "scorer")
+                  ?: return null
+
+              val minute = intOrNull(item, "minute")
+                  ?: item.optString("time").trim().filter { it.isDigit() }.toIntOrNull()
+
+              val image = textOrNull(item, "player_image", "image", "photo", "player_photo", "image_url")
+
+              val side = textOrNull(item, "team", "side", "home_away", "team_side")?.lowercase()
+              val home = when {
+                  side == null -> if (item.has("home") && item.opt("home") is Boolean) {
+                      item.optBoolean("home")
+                  } else {
+                      defaultHome
+                  }
+                  side == "home" || side == "h" || side == "home_team" -> true
+                  side == "away" || side == "a" || side == "away_team" -> false
+                  else -> defaultHome
+              }
+
+              return MatchGoal(player = player, minute = minute, home = home, image = image)
+          }
+
+          /** وقت انطلاق المباراة كامل، أو null لو النص مش بصيغة صالحة. */
+          fun Fixture.kickoffAt(): OffsetDateTime? =
+              kickoff?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
+
+          /** يوم المباراة بتوقيت القاهرة (0.40.0) — بيتستخدم في تبويبات اليوم/الأمس/بكرة. */
+          fun Fixture.dayIn(zone: ZoneId = ZoneId.of("Africa/Cairo")): LocalDate? =
+              kickoffAt()?.atZoneSameInstant(zone)?.toLocalDate()
+
+          private val digitsRun = Regex("[0-9]{1,3}")
+
+          /**
+           * وقت المباراة الجاري من المصدر ← ثواني من بداية المباراة (0.42.0).
+           * بيقبل «67» و«67:23» و«45+2»؛ ولو مفيش رقم بيرجع null.
+           */
+          fun parseGameTimeSeconds(raw: String?): Int? {
+              val text = raw?.trim().orEmpty()
+              if (text.isEmpty()) return null
+              if (!text.any { it.isDigit() }) return null
+              val pieces = text.split('+')
+              val head = pieces.firstOrNull()?.trim().orEmpty()
+              val minutes = digitsRun.find(head.substringBefore(':'))?.value?.toIntOrNull() ?: return null
+              val seconds = digitsRun.find(head.substringAfter(':', ""))?.value?.toIntOrNull() ?: 0
+              val added = pieces.drop(1).sumOf { piece ->
+                  digitsRun.find(piece)?.value?.toIntOrNull() ?: 0
+              }
+              return minutes * 60 + seconds.coerceIn(0, 59) + added * 60
+          }
+
+          /** وقت تجميع الملف (fetched_at) بالمللي — الأساس اللي الدقيقة الحية بتتحسب منه. */
+          fun fetchedAtMillis(raw: String?): Long? =
+              raw?.trim()?.takeUnless { it.isBlank() }?.let {
+                  runCatching { OffsetDateTime.parse(it).toInstant().toEpochMilli() }.getOrNull()
+              }
+          KT_FIXTURES
+
+      - name: Write MatchRowCard
+        run: |
+          cat > app/src/main/java/com/saqoula/tv/ui/MatchRowCard.kt <<'KT_ROW'
+          package com.saqoula.tv.ui
+
+          import androidx.compose.foundation.background
+          import androidx.compose.foundation.border
+          import androidx.compose.foundation.clickable
+          import androidx.compose.foundation.layout.Arrangement
+          import androidx.compose.foundation.layout.Column
+          import androidx.compose.foundation.layout.Row
+          import androidx.compose.foundation.layout.fillMaxWidth
+          import androidx.compose.foundation.layout.height
+          import androidx.compose.foundation.layout.padding
+          import androidx.compose.foundation.layout.width
+          import androidx.compose.foundation.shape.RoundedCornerShape
+          import androidx.compose.runtime.Composable
+          import androidx.compose.runtime.LaunchedEffect
+          import androidx.compose.runtime.getValue
+          import androidx.compose.runtime.mutableStateOf
+          import androidx.compose.runtime.remember
+          import androidx.compose.runtime.setValue
+          import androidx.compose.ui.Alignment
+          import androidx.compose.ui.Modifier
+          import androidx.compose.ui.focus.onFocusChanged
+          import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.text.font.FontWeight
+          import androidx.compose.ui.text.style.TextAlign
+          import androidx.compose.ui.unit.dp
+          import androidx.compose.ui.unit.sp
+          import androidx.tv.material3.Text
+          import com.saqoula.tv.data.ClubDirectory
+          import com.saqoula.tv.data.ClubMatch
+          import com.saqoula.tv.data.Fixture
+          import com.saqoula.tv.data.GameDetails
+          import com.saqoula.tv.data.MatchGoal
+          import com.saqoula.tv.data.fetchedAtMillis
+          import com.saqoula.tv.data.kickoffAt
+          import com.saqoula.tv.data.parseGameTimeSeconds
+          import com.saqoula.tv.image.RemoteImage
+          import com.saqoula.tv.ui.theme.CardNavyHigh
+          import com.saqoula.tv.ui.theme.Gold
+          import com.saqoula.tv.ui.theme.Line
+          import com.saqoula.tv.ui.theme.Live
+          import com.saqoula.tv.ui.theme.Muted
+          import com.saqoula.tv.ui.theme.SaqoulaRadius
+          import com.saqoula.tv.ui.theme.SaqoulaSpace
+          import com.saqoula.tv.ui.theme.SoftWhite
+          import java.time.LocalDate
+          import java.time.OffsetDateTime
+          import java.time.ZoneId
+          import java.time.format.DateTimeFormatter
+          import kotlinx.coroutines.delay
+
+          /**
+           * 0.42.0 — كارت المباراة زي صورة المرجع: صف عريض 112dp فيه 3 أقسام أفقية
+           * من اليمين للشمال:
+           *
+           *   1) يمين: شعار 28dp + اسم الفريق 14sp، وتحتهم أهدافه: صورة اللاعب 18dp +
+           *      الاسم 10sp + الدقيقة «63’»، 3 لاعيبة كحد أقصى (والباقي «+N» على آخر سطر).
+           *   2) وسط: كلمة خفيفة («النهاية» / «مباشر 67:23’» / العدّاد التنازلي)، ومربع
+           *      النتيجة «0 - 1» بخط 20sp ذهبي، وتحته الفريق التاني وأهدافه بنفس الشكل.
+           *   3) شمال: كارت معلومات بخلفية #141C2E وحدود 1dp وحشو 6dp، 4 أسطر 10sp:
+           *      المعلّق 🎙 · القناة 📺 · الاستاد 🏟 · التوقيت ⏰.
+           *
+           * خلفية الصف #0E1626، والنشط أفتح بإطار ذهبي 2dp، وفاصل 1dp بين الصفوف.
+           * مفيش ellipsis ولا سطر بيتقص: كل سطر maxLines=1، والخط بيصغر لوحده.
+           */
+          internal val MatchRowHeightDp = 112.dp
+
+          private val TeamLogoSize = 28.dp
+          private val TeamLogoSmall = 18.dp
+          private val GoalAvatarSize = 18.dp
+          private val GoalRowHeight = 18.dp
+          private val GoalLineHeight = 18.sp
+          private val InfoCardWidth = 250.dp
+          private val NameSize = 14.sp
+          private val GoalSize = 10.sp
+          private val InfoSize = 10.sp
+          private const val MaxGoalsPerTeam = 3
+          private const val DayMillis = 24L * 60L * 60L * 1000L
+
+          private val RowBackground = Color(0xFF0E1626)
+          private val InfoCardBackground = Color(0xFF141C2E)
+
+          private val rowClockFormat: DateTimeFormatter =
+              DateTimeFormatter.ofPattern("h:mm a", matchLocale)
+          private val rowDayFormat: DateTimeFormatter =
+              DateTimeFormatter.ofPattern("d MMM", matchLocale)
+
+          /** هدف واحد جاهز للعرض: اسم عربي + دقيقة + صورة. */
+          internal data class GoalChip(
+              val name: String,
+              val minute: Int?,
+              val image: String?,
+          )
+
+          /** بيانات الكارت كاملة، محسوبة قبل الرسم (الدقيقة الحية بتتحدث كل ثانية). */
+          internal data class MatchRowData(
+              val homeName: String,
+              val awayName: String,
+              val homeLogo: String?,
+              val awayLogo: String?,
+              val score: String,
+              val status: String,
+              val statusColor: Color,
+              val homeGoals: List<GoalChip>,
+              val awayGoals: List<GoalChip>,
+              val homeExtra: Int,
+              val awayExtra: Int,
+              val commentator: String?,
+              val channel: String?,
+              val stadium: String?,
+              val timeLabel: String,
+          )
+
+          // ------------------------------------------------------------------
+          // الكارت
+          // ------------------------------------------------------------------
+
+          @Composable
+          internal fun MatchRowCard(
+              data: MatchRowData,
+              modifier: Modifier = Modifier,
+              onOpen: () -> Unit,
+          ) {
+              var focused by remember { mutableStateOf(false) }
+              val shape = RoundedCornerShape(SaqoulaRadius.S)
+              Row(
+                  modifier = modifier
+                      .fillMaxWidth()
+                      .height(MatchRowHeightDp)
+                      .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+                      .pressBounce()
+                      .background(if (focused) CardNavyHigh else RowBackground, shape)
+                      .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
+                      .onFocusChanged { focused = it.isFocused }
+                      .clickable { onOpen() }
+                      .padding(horizontal = SaqoulaSpace.S8),
+                  verticalAlignment = Alignment.Top,
+                  horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+              ) {
+                  // ── يمين: الفريق الأول وأهدافه
+                  TeamBlock(
+                      name = data.homeName,
+                      logo = data.homeLogo,
+                      goals = data.homeGoals,
+                      extra = data.homeExtra,
+                      modifier = Modifier.weight(1.15f),
+                  )
+
+                  // ── وسط: الحالة + مربع النتيجة + الفريق التاني وأهدافه
+                  Column(
+                      modifier = Modifier.weight(0.95f),
+                      horizontalAlignment = Alignment.CenterHorizontally,
+                  ) {
+                      Text(
+                          text = data.status,
+                          color = data.statusColor,
+                          fontSize = GoalSize,
+                          lineHeight = 12.sp,
+                          fontWeight = FontWeight.SemiBold,
+                          maxLines = 1,
+                          softWrap = false,
+                      )
+                      Text(
+                          text = data.score,
+                          color = Gold,
+                          fontSize = 20.sp,
+                          lineHeight = 24.sp,
+                          fontWeight = FontWeight.Bold,
+                          maxLines = 1,
+                          softWrap = false,
+                          textAlign = TextAlign.Center,
+                          modifier = Modifier
+                              .background(CardNavyHigh, RoundedCornerShape(SaqoulaRadius.Xs))
+                              .border(1.dp, Gold.copy(alpha = 0.45f), RoundedCornerShape(SaqoulaRadius.Xs))
+                              .padding(horizontal = 16.dp),
+                      )
+                      Row(
+                          modifier = Modifier.padding(top = 2.dp),
+                          verticalAlignment = Alignment.CenterVertically,
+                          horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+                      ) {
+                          RemoteImage(url = data.awayLogo, size = TeamLogoSmall, letter = data.awayName.take(1))
+                          Text(
+                              text = data.awayName,
+                              color = SoftWhite,
+                              fontSize = NameSize,
+                              lineHeight = 18.sp,
+                              fontWeight = FontWeight.SemiBold,
+                              maxLines = 1,
+                              softWrap = false,
+                          )
+                      }
+                      GoalList(goals = data.awayGoals, extra = data.awayExtra)
+                  }
+
+                  // ── شمال: كارت المعلومات
+                  InfoCard(
+                      commentator = data.commentator,
+                      channel = data.channel,
+                      stadium = data.stadium,
+                      time = data.timeLabel,
+                  )
+              }
+          }
+
+          /** بلوك فريق: الشعار والاسم فوق، وأهدافه تحتهم (3 كحد أقصى). */
+          @Composable
+          private fun TeamBlock(
+              name: String,
+              logo: String?,
+              goals: List<GoalChip>,
+              extra: Int,
+              modifier: Modifier = Modifier,
+          ) {
+              Column(modifier = modifier) {
+                  Row(
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                  ) {
+                      RemoteImage(url = logo, size = TeamLogoSize, letter = name.take(1))
+                      Text(
+                          text = name,
+                          color = SoftWhite,
+                          fontSize = NameSize,
+                          lineHeight = 18.sp,
+                          fontWeight = FontWeight.Bold,
+                          maxLines = 1,
+                          softWrap = false,
+                      )
+                  }
+                  GoalList(goals = goals, extra = extra, modifier = Modifier.padding(top = 4.dp))
+              }
+          }
+
+          /** عمود أهداف فريق: صورة 18dp + الاسم 10sp + الدقيقة «63’»، و«+N» على الآخر. */
+          @Composable
+          private fun GoalList(
+              goals: List<GoalChip>,
+              extra: Int,
+              modifier: Modifier = Modifier,
+          ) {
+              if (goals.isEmpty() && extra == 0) return
+              Column(modifier = modifier) {
+                  goals.forEachIndexed { index, chip ->
+                      Row(
+                          modifier = Modifier.height(GoalRowHeight),
+                          verticalAlignment = Alignment.CenterVertically,
+                          horizontalArrangement = Arrangement.spacedBy(4.dp),
+                      ) {
+                          RemoteImage(url = chip.image, size = GoalAvatarSize, letter = chip.name)
+                          val tail = if (index == goals.lastIndex && extra > 0) "  +" + extra else ""
+                          val label = if (chip.minute != null) {
+                              chip.name + " (" + chip.minute + "’)" + tail
+                          } else {
+                              chip.name + tail
+                          }
+                          Text(
+                              text = label,
+                              color = SoftWhite,
+                              fontSize = GoalSize,
+                              lineHeight = GoalLineHeight,
+                              maxLines = 1,
+                              softWrap = false,
+                          )
+                      }
+                  }
+              }
+          }
+
+          /** كارت المعلومات: المعلّق والقناة والاستاد والتوقيت، 4 أسطر 10sp. */
+          @Composable
+          private fun InfoCard(
+              commentator: String?,
+              channel: String?,
+              stadium: String?,
+              time: String,
+          ) {
+              val shape = RoundedCornerShape(SaqoulaRadius.Xs)
+              Column(
+                  modifier = Modifier
+                      .width(InfoCardWidth)
+                      .background(InfoCardBackground, shape)
+                      .border(1.dp, Line, shape)
+                      .padding(6.dp),
+                  verticalArrangement = Arrangement.spacedBy(2.dp),
+              ) {
+                  InfoLine(icon = "🎙", value = commentator)
+                  InfoLine(icon = "📺", value = channel)
+                  InfoLine(icon = "🏟", value = stadium)
+                  InfoLine(icon = "⏰", value = time)
+              }
+          }
+
+          @Composable
+          private fun InfoLine(icon: String, value: String?) {
+              val shown = value?.trim()?.takeUnless { it.isBlank() } ?: "—"
+              Text(
+                  text = icon + " " + shown,
+                  color = Muted,
+                  fontSize = InfoSize,
+                  lineHeight = 15.sp,
+                  maxLines = 1,
+                  softWrap = false,
+              )
+          }
+
+          // ------------------------------------------------------------------
+          // حساب بيانات الكارت
+          // ------------------------------------------------------------------
+
+          @Composable
+          internal fun rememberFixtureRowData(
+              fixture: Fixture,
+              details: GameDetails?,
+              loadedAtMs: Long,
+          ): MatchRowData {
+              val live = fixture.status == "live"
+              val halftime = fixture.status == "halftime"
+              val finished = fixture.status == "finished"
+              val kickoffMs = fixture.kickoffAt()?.toInstant()?.toEpochMilli()
+              val soon = !live && !halftime && !finished &&
+                  kickoffMs != null && kickoffMs > System.currentTimeMillis()
+              val nowMs = rememberNowMillis(
+                  live || soon,
+                  fixture.gameId,
+                  fixture.status,
+                  fixture.gameTime,
+                  fixture.kickoff,
+              )
+
+              val status: String
+              val statusColor: Color
+              when {
+                  halftime -> {
+                      status = "بين الشوطين"
+                      statusColor = Live
+                  }
+
+                  live -> {
+                      val base = parseGameTimeSeconds(fixture.gameTime)
+                      status = if (base == null) {
+                          "مباشر"
+                      } else {
+                          val stamp = fetchedAtMillis(fixture.fetchedAt)
+                              ?.takeIf { it > 0L && it <= nowMs }
+                              ?: loadedAtMs
+                          "مباشر " + formatLiveClock(base + secondsBetween(stamp, nowMs))
+                      }
+                      statusColor = Live
+                  }
+
+                  finished -> {
+                      status = "النهاية"
+                      statusColor = Muted
+                  }
+
+                  else -> {
+                      val left = kickoffMs?.let { it - nowMs }
+                      status = if (left != null && left in 1 until DayMillis) {
+                          "⏰ " + formatCountdown(left)
+                      } else {
+                          kickoffLabel(fixture.kickoff)
+                      }
+                      statusColor = Gold
+                  }
+              }
+
+              val homeGoals = fixtureSideChips(fixture, details, home = true)
+              val awayGoals = fixtureSideChips(fixture, details, home = false)
+
+              return MatchRowData(
+                  homeName = matchTeamName(fixture.home, fixture.homeAr),
+                  awayName = matchTeamName(fixture.away, fixture.awayAr),
+                  homeLogo = ClubDirectory.logoFor(fixture.homeAr, fixture.home),
+                  awayLogo = ClubDirectory.logoFor(fixture.awayAr, fixture.away),
+                  score = scoreLabel(fixture.homeScore, fixture.awayScore),
+                  status = status,
+                  statusColor = statusColor,
+                  homeGoals = homeGoals.take(MaxGoalsPerTeam),
+                  awayGoals = awayGoals.take(MaxGoalsPerTeam),
+                  homeExtra = (homeGoals.size - MaxGoalsPerTeam).coerceAtLeast(0),
+                  awayExtra = (awayGoals.size - MaxGoalsPerTeam).coerceAtLeast(0),
+                  commentator = fixture.commentator,
+                  channel = fixture.channel,
+                  stadium = details?.venueLabel ?: fixture.venue,
+                  timeLabel = kickoffClock(fixture.kickoff),
+              )
+          }
+
+          @Composable
+          internal fun rememberFollowedRowData(match: ClubMatch, loadedAtMs: Long): MatchRowData {
+              val live = isLiveMatch(match)
+              val halftime = match.status == "halftime"
+              val finished = match.status == "finished"
+              val kickoffMs = kickoffMillis(match.kickoff)
+              val soon = !live && !halftime && !finished &&
+                  kickoffMs != null && kickoffMs > System.currentTimeMillis()
+              val nowMs = rememberNowMillis(
+                  live || soon,
+                  match.home,
+                  match.away,
+                  match.status,
+                  match.minute,
+                  match.kickoff,
+              )
+
+              val status: String
+              val statusColor: Color
+              when {
+                  halftime -> {
+                      status = "بين الشوطين"
+                      statusColor = Live
+                  }
+
+                  live -> {
+                      val minute = match.minute
+                      status = if (minute != null) {
+                          "مباشر " + formatLiveClock(minute * 60 + secondsBetween(loadedAtMs, nowMs))
+                      } else {
+                          "مباشر"
+                      }
+                      statusColor = Live
+                  }
+
+                  finished -> {
+                      status = "النهاية"
+                      statusColor = Muted
+                  }
+
+                  else -> {
+                      val left = kickoffMs?.let { it - nowMs }
+                      status = if (left != null && left in 1 until DayMillis) {
+                          "⏰ " + formatCountdown(left)
+                      } else {
+                          kickoffLabel(match.kickoff)
+                      }
+                      statusColor = Gold
+                  }
+              }
+
+              val channel = match.channels.firstOrNull()
+              val homeGoals = sideChips(match.goals, match.scorersHome, home = true)
+              val awayGoals = sideChips(match.goals, match.scorersAway, home = false)
+
+              return MatchRowData(
+                  homeName = matchTeamName(match.home, match.homeNameAr),
+                  awayName = matchTeamName(match.away, match.awayNameAr),
+                  homeLogo = ClubDirectory.logoFor(match.homeNameAr, match.home),
+                  awayLogo = ClubDirectory.logoFor(match.awayNameAr, match.away),
+                  score = scoreLabel(match.homeScore, match.awayScore),
+                  status = status,
+                  statusColor = statusColor,
+                  homeGoals = homeGoals.take(MaxGoalsPerTeam),
+                  awayGoals = awayGoals.take(MaxGoalsPerTeam),
+                  homeExtra = (homeGoals.size - MaxGoalsPerTeam).coerceAtLeast(0),
+                  awayExtra = (awayGoals.size - MaxGoalsPerTeam).coerceAtLeast(0),
+                  commentator = channel?.commentator,
+                  channel = channel?.name,
+                  stadium = match.venue,
+                  timeLabel = kickoffClock(match.kickoff),
+              )
+          }
+
+          /** أهداف فريق من مباراة متابعة: goals الأول، وبعدها أسماء الهدافين. */
+          private fun sideChips(
+              goals: List<MatchGoal>,
+              names: List<String>,
+              home: Boolean,
+          ): List<GoalChip> {
+              val fromGoals = goals
+                  .filter { it.home == home }
+                  .sortedBy { it.minute ?: Int.MAX_VALUE }
+                  .map { GoalChip(it.player, it.minute, it.image) }
+              if (fromGoals.isNotEmpty()) return fromGoals
+              return names.map { it.trim() }.filter { it.isNotBlank() }.map { GoalChip(it, null, null) }
+          }
+
+          /** أهداف فريق من ملف المباريات: game_details الأول (فيه صور اللاعبين)، وبعده fixtures. */
+          private fun fixtureSideChips(
+              fixture: Fixture,
+              details: GameDetails?,
+              home: Boolean,
+          ): List<GoalChip> {
+              val side = if (home) "home" else "away"
+              val fromDetails = details?.goals
+                  .orEmpty()
+                  .filter { it.side.trim().lowercase() == side }
+                  .sortedBy { it.minute ?: Int.MAX_VALUE }
+                  .map { GoalChip(it.displayName, it.minute, it.playerImage) }
+                  .filter { it.name.isNotBlank() && it.name != "—" }
+              if (fromDetails.isNotEmpty()) return fromDetails
+
+              val fromFixture = fixture.goals
+                  .filter { it.home == home }
+                  .sortedBy { it.minute ?: Int.MAX_VALUE }
+                  .map { GoalChip(it.player, it.minute, it.image) }
+              if (fromFixture.isNotEmpty()) return fromFixture
+
+              val names = if (home) fixture.scorersHome else fixture.scorersAway
+              return names.map { it.trim() }.filter { it.isNotBlank() }.map { GoalChip(it, null, null) }
+          }
+
+          private fun scoreLabel(home: Int?, away: Int?): String =
+              if (home != null && away != null) "$home - $away" else "×"
+
+          // ------------------------------------------------------------------
+          // أدوات الوقت (الدقيقة الحية والعدّاد التنازلي)
+          // ------------------------------------------------------------------
+
+          /**
+           * تايمر ثانية واحدة بيتوقف لوحده: للمباريات الجارية أو اللي بتبدأ في أقل من
+           * 24 ساعة بس، وبيتقفل مع الشاشة (LaunchedEffect بيتلغي مع الرسم).
+           */
+          @Composable
+          private fun rememberNowMillis(active: Boolean, vararg keys: Any?): Long {
+              var nowMs by remember(*keys) { mutableStateOf(System.currentTimeMillis()) }
+              LaunchedEffect(active, *keys) {
+                  if (!active) return@LaunchedEffect
+                  while (true) {
+                      nowMs = System.currentTimeMillis()
+                      delay(1_000L)
+                  }
+              }
+              return nowMs
+          }
+
+          private fun secondsBetween(baseMs: Long, nowMs: Long): Int =
+              ((nowMs - baseMs) / 1000L).coerceIn(0L, 86_400L).toInt()
+
+          /** «67:23’» — الدقيقة والثانية. */
+          private fun formatLiveClock(totalSeconds: Int): String {
+              val safe = totalSeconds.coerceIn(0, 130 * 60)
+              val seconds = (safe % 60).toString().padStart(2, '0')
+              return (safe / 60).toString() + ":" + seconds + "’"
+          }
+
+          /** «1:12:44» — العدّاد التنازلي قبل البداية (بس لو أقل من 24 ساعة). */
+          private fun formatCountdown(leftMs: Long): String {
+              val total = (leftMs / 1000L).toInt().coerceAtLeast(0)
+              val hours = total / 3600
+              val minutes = (total % 3600) / 60
+              val seconds = total % 60
+              return hours.toString() + ":" + minutes.toString().padStart(2, '0') + ":" +
+                  seconds.toString().padStart(2, '0')
+          }
+
+          private fun kickoffMillis(raw: String?): Long? =
+              raw?.let { runCatching { OffsetDateTime.parse(it).toInstant().toEpochMilli() }.getOrNull() }
+
+          /** وقت الانطلاق بتوقيت القاهرة («8:00 م»). */
+          private fun kickoffClock(raw: String?): String {
+              val kickoff = raw?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() } ?: return "—"
+              return rowClockFormat.format(kickoff)
+          }
+
+          /** حالة مباراة لسه ما بدأتش: «بكرة 8:00 م» / «17 ديسمبر 8:00 م». */
+          private fun kickoffLabel(raw: String?): String {
+              val kickoff = raw?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
+                  ?: return "الموعد مش معروف"
+              val zone = ZoneId.of("Africa/Cairo")
+              val today = LocalDate.now(zone)
+              val day = kickoff.atZoneSameInstant(zone).toLocalDate()
+              val clock = rowClockFormat.format(kickoff)
+              return when {
+                  day == today -> clock
+                  day == today.plusDays(1) -> "بكرة " + clock
+                  day == today.minusDays(1) -> "امبارح " + clock
+                  else -> rowDayFormat.format(day) + " " + clock
+              }
+          }
+          KT_ROW
+
+      - name: Patch MatchesScreen and bump version
+        run: |
+          python3 - <<'PY_PATCH'
+          import io
+          import re
+
+          UI = 'app/src/main/java/com/saqoula/tv/ui/MatchesScreen.kt'
+          GRADLE = 'app/build.gradle.kts'
+
+
+          def read(path):
+              return io.open(path, encoding='utf-8').read()
+
+
+          def write(path, text):
+              io.open(path, 'w', encoding='utf-8').write(text)
+
+
+          screen = read(UI)
+
+
+          def one(old, new, tag):
+              global screen
+              found = screen.count(old)
+              if found != 1:
+                  raise SystemExit('ANCHOR %s count=%d' % (tag, found))
+              screen = screen.replace(old, new, 1)
+
+
+          def swap(pattern, new, tag):
+              global screen
+              screen, count = re.subn(pattern, new, screen, count=1, flags=re.S)
+              if count != 1:
+                  raise SystemExit('REGEX %s count=%d' % (tag, count))
+
+
+          one('private val MatchRowHeight = 32.dp', 'private val MatchRowHeight = 112.dp', 'rowheight')
+          one('private val BellWidth = 30.dp', 'private val BellWidth = 44.dp', 'bellwidth')
+          one('verticalArrangement = Arrangement.spacedBy(3.dp),', 'verticalArrangement = Arrangement.spacedBy(1.dp),', 'gap')
+
+          start_marker = '/**\n * ' + '\u0635\u0641 \u0648\u0627\u062d\u062f \u0627\u0631\u062a\u0641\u0627\u0639\u0647 32dp'
+          if start_marker not in screen:
+              raise SystemExit('NO OLD ROW DOC')
+          start = screen.index(start_marker)
+          end = screen.index('@Composable\nprivate fun FixtureRow(')
+          screen = screen[:start] + screen[end:]
+
+          i32 = ' ' * 32
+          i36 = ' ' * 36
+          i16 = ' ' * 16
+          i20 = ' ' * 20
+
+          new_followed = ('is MatchListRow.Followed -> MatchRowCard(\n'
+                          + i36 + 'data = rememberFollowedRowData(row.match, matchesLoadedAt),\n'
+                          + i36 + 'onOpen = { onOpenMatch(row.match) },\n'
+                          + i32 + ')')
+          swap(r'is MatchListRow\.Followed -> MatchLineRow\((?:.|\n)*?\n\s*\)',
+               lambda m: new_followed, 'followed')
+
+          new_call = ('MatchRowCard(\n'
+                      + i20 + 'data = rememberFixtureRowData(fixture, details, loadedAtMs),\n'
+                      + i20 + 'onOpen = onOpen,\n'
+                      + i16 + ')')
+          swap(r'MatchLineRow\(\n\s*homeName = homeName,(?:.|\n)*?\n\s*\)',
+               lambda m: new_call, 'fixturecall')
+
+          swap(r'(details: GameDetails\?,\n)(\s*)(meta: String,)',
+               lambda m: m.group(1) + m.group(2) + 'loadedAtMs: Long,\n' + m.group(2) + m.group(3),
+               'fixtureparam')
+
+          swap(r'(details = fixture\.gameId\?\.let \{ details\[it\] \},\n)(\s*)(meta = fixtureMeta)',
+               lambda m: m.group(1) + m.group(2) + 'loadedAtMs = fixturesLoadedAt,\n' + m.group(2) + m.group(3),
+               'fixturecallargs')
+
+          state_anchor = 'var pickerFor by remember { mutableStateOf<String?>(null) }'
+          if screen.count(state_anchor) != 1:
+              raise SystemExit('ANCHOR state')
+          screen = screen.replace(
+              state_anchor,
+              state_anchor + '\n'
+              + '    // 0.42.0: \u0623\u0633\u0627\u0633 \u0627\u0644\u062f\u0642\u064a\u0642\u0629 \u0627\u0644\u062d\u064a\u0629 \u0648\u0627\u0644\u0639\u062f\u0651\u0627\u062f \u0627\u0644\u062a\u0646\u0627\u0632\u0644\u064a \u2014 \u0648\u0642\u062a \u0622\u062e\u0631 \u062a\u062d\u0645\u064a\u0644.\n'
+              + '    var fixturesLoadedAt by remember { mutableStateOf(System.currentTimeMillis()) }\n'
+              + '    val matchesLoadedAt = remember { System.currentTimeMillis() }',
+              1,
+          )
+
+          one('        fixtures = loaded.orEmpty()',
+              '        fixtures = loaded.orEmpty()\n        fixturesLoadedAt = System.currentTimeMillis()',
+              'stamp')
+
+          write(UI, screen)
+
+          gradle = read(GRADLE)
+          match = re.search(r'versionCode = (\d+)', gradle)
+          if not match:
+              raise SystemExit('versionCode not found')
+          code = int(match.group(1)) + 1
+          gradle = re.sub(r'versionCode = \d+', 'versionCode = %d' % code, gradle, count=1)
+          gradle = re.sub(r'versionName = "[^"]*"', 'versionName = "0.%d.0"' % code, gradle, count=1)
+          write(GRADLE, gradle)
+          print('version -> 0.%d.0 (code %d)' % (code, code))
+          print('MatchesScreen patched')
+          PY_PATCH
+
+      - name: Read app version
+        id: appver
+        run: |
+          VERSION_NAME=$(grep -m1 'versionName' app/build.gradle.kts | sed -E 's/.*"(.*)".*/\1/')
+          VERSION_CODE=$(grep -m1 'versionCode' app/build.gradle.kts | sed -E 's/[^0-9]*([0-9]+).*/\1/')
+          echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "version: $VERSION_NAME ($VERSION_CODE)"
+
+      - name: Build APKs
+        run: gradle :app:assembleDebug :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: saqoula-tv-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: saqoula-tv-release
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+      - name: Publish release APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.appver.outputs.name }}-build-${{ github.run_number }}
+          name: Saqoula TV ${{ steps.appver.outputs.name }} (build ${{ github.run_number }})
+          body: |
+            versionName=${{ steps.appver.outputs.name }}
+            versionCode=${{ steps.appver.outputs.code }}
+            run=${{ github.run_number }}
+            كارت المباراة زي المرجع: 3 أقسام، نتيجة 20sp، أهداف بصور اللاعبين، دقيقة حية
+          prerelease: true
+          files: app/build/outputs/apk/release/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit and push
+        run: |
+          git config user.name "Pally"
+          git config user.email "pally@users.noreply.github.com"
+          git rm -q .github/workflows/ui-matches-r1.yml || true
+          git rm -q .github/workflows/ui-matches-r2.yml || true
+          git add -A
+          git commit -m "${{ steps.appver.outputs.name }}: كارت المباراة زي المرجع — 3 أقسام، نتيجة 20sp، أهداف بصور اللاعبين، دقيقة حية"
+          git push
