@@ -4,6 +4,7 @@ import com.saqoula.tv.data.ClubBadge
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.CompetitionTable
+import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.FixturesRepository
 import com.saqoula.tv.data.NewsFeed
@@ -21,18 +22,25 @@ import com.saqoula.tv.data.TeamProfile
 import com.saqoula.tv.data.TeamRepository
 import com.saqoula.tv.data.Weather
 import com.saqoula.tv.data.WeatherRepository
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
 
 /**
- * قراءة ملفات طبقة البيانات المنشورة. كل حاجة بترجع null لو فشلت، والتطبيق بيفضل
- * على آخر بيانات متخزنة بدل ما يعرض شاشة فاضية.
+ * قراءة ملفات طبقة البيانات المنشورة.
+ *
+ * 0.25.0 — يشتغل من غير نت:
+ * - كل ملف JSON بيتحفظ نسخة على القرص (DataCache) بعد أول تحميل ناجح، والقراءة بقت
+ *   بالترتيب: الشبكة، ثم آخر نسخة محفوظة، ثم null والشاشة بتستعمل اللي في assets.
+ * - كل الطلبات بتعدّي على NetGate (3 في نفس الوقت كحد أقصى) عشان جهاز 1 جيجا.
+ * - prefetch() بينزّل كل الملفات الأساسية مرة واحدة في الخلفية بعد أول تشغيل.
  */
 object RemoteData {
 
@@ -41,6 +49,26 @@ object RemoteData {
     private const val PRAYER_API = "https://api.aladhan.com/v1/timings/"
 
     private const val TIMEOUT_MS = 8_000
+
+    /** مدة صلاحية آخر نسخة في الذاكرة — الطلبات المتزامنة ماتكررش نفس التحميل. */
+    private const val RECENT_TTL_MS = 60_000L
+
+    private val dateStamp = DateTimeFormatter.ofPattern("dd-MM-yyyy")
+
+    private val recent = LinkedHashMap<String, Pair<Long, String>>()
+
+    /** الملفات اللي بتتنزّل مرة واحدة بعد أول تشغيل عشان التطبيق يبقى كامل أوفلاين. */
+    private val prefetchFiles = listOf(
+        "matches.json",
+        "prayer_times.json",
+        "weather.json",
+        "news.json",
+        "clubs.json",
+        "fixtures.json",
+        "standings.json",
+        "reciters.json",
+        "radios.json",
+    )
 
     suspend fun matches(): List<ClubMatch>? = fetch("matches.json") { SeedRepository.matchesFrom(it) }
 
@@ -77,26 +105,57 @@ object RemoteData {
     /** الإذاعات القرآنية المتأكدة من radios.json (بس اللي بيرجع 200). */
     suspend fun radios(): List<RadioStation>? = fetch("radios.json") { QuranRepository.radiosFrom(it) }
 
+    /** بينسى النسخ اللي في الذاكرة — بيتنادى من زرار «تحديث» عشان يجبر تحميل جديد. */
+    fun forgetRecent() {
+        synchronized(recent) { recent.clear() }
+    }
+
     /**
-     * مواقيت الصلاة لإحداثيات المدينة المختارة في الإعدادات (طريقة الهيئة المصرية العامة للمساحة).
-     * بترجع null لو مفيش نت أو الرد مش واضح، والشاشة بتفضل على آخر مواقيت عندها.
+     * مواقيت الصلاة لإحداثيات المدينة المختارة في الإعدادات (طريقة الهيئة المصرية العامة
+     * للمساحة). لو مفيش نت بترجع آخر مواقيت محفوظة لنفس المدينة، ولو مفيش خالص null.
      */
-    suspend fun prayerAt(city: PrayerCity): PrayerTimes? = withContext(Dispatchers.IO) {
-        try {
-            val date = LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy"))
-            val link = "$PRAYER_API$date?latitude=${city.latitude}&longitude=${city.longitude}&method=5"
-            val connection = (URL(link).openConnection() as HttpURLConnection).apply {
-                requestMethod = "GET"
-                connectTimeout = TIMEOUT_MS
-                readTimeout = TIMEOUT_MS
-                setRequestProperty("User-Agent", "SaqoulaTV")
-            }
-            val body = connection.inputStream.bufferedReader().use { it.readText() }
-            connection.disconnect()
-            prayerFromTimings(city.name, body)
-        } catch (error: Exception) {
-            null
+    suspend fun prayerAt(city: PrayerCity): PrayerTimes? {
+        val file = "prayer_city_${city.latitude}_${city.longitude}.json"
+        val remembered = recentBody(file)
+        if (remembered != null) {
+            val parsed = prayerFromTimings(city.name, remembered)
+            if (parsed != null) return parsed
         }
+        val date = LocalDate.now().format(dateStamp)
+        val link = "$PRAYER_API$date?latitude=${city.latitude}&longitude=${city.longitude}&method=5"
+        val body = readText(link)
+        if (body != null) {
+            val fresh = prayerFromTimings(city.name, body)
+            if (fresh != null) {
+                withContext(Dispatchers.IO) { DataCache.write(file, body) }
+                rememberBody(file, body)
+                return fresh
+            }
+        }
+        DataCache.markFailed()
+        val saved = withContext(Dispatchers.IO) { DataCache.read(file) } ?: return null
+        return prayerFromTimings(city.name, saved)
+    }
+
+    /**
+     * تنزيل كل الملفات الأساسية مرة واحدة (أول تشغيل، وبعد زرار «تحديث»).
+     * الطلبات بتتوزّع بالتوازي لكن NetGate بيخلي الشغال 3 بس.
+     */
+    suspend fun prefetch() = coroutineScope {
+        prefetchFiles.map { file -> async { fetch(file) { it } } }.forEach { it.await() }
+        val matchesText = withContext(Dispatchers.IO) { DataCache.read("matches.json") }
+            ?: return@coroutineScope
+        val ids = runCatching { SeedRepository.matchesFrom(matchesText) }.getOrNull()
+            ?.map { it.clubId }
+            ?.filter { it.isNotBlank() }
+            ?.distinct()
+            .orEmpty()
+        ids.flatMap { id ->
+            listOf(
+                async { fetch("team_$id.json") { it } },
+                async { fetch("scorers_$id.json") { it } },
+            )
+        }.forEach { it.await() }
     }
 
     /** أسماء المواقيت في aladhan إنجليزي، وهنا بتتحول لنفس مفاتيح prayer_times.json. */
@@ -123,19 +182,71 @@ object RemoteData {
         null
     }
 
-    private suspend fun <T> fetch(file: String, parse: (String) -> T): T? = withContext(Dispatchers.IO) {
-        try {
-            val connection = (URL(BASE_URL + file).openConnection() as HttpURLConnection).apply {
-                requestMethod = "GET"
-                connectTimeout = TIMEOUT_MS
-                readTimeout = TIMEOUT_MS
-                setRequestProperty("Cache-Control", "no-cache")
-            }
-            val body = connection.inputStream.bufferedReader().use { it.readText() }
-            connection.disconnect()
-            parse(body)
-        } catch (error: Exception) {
+    private fun recentBody(file: String): String? = synchronized(recent) {
+        val entry = recent[file] ?: return null
+        if (System.currentTimeMillis() - entry.first > RECENT_TTL_MS) {
+            recent.remove(file)
             null
+        } else {
+            entry.second
+        }
+    }
+
+    private fun rememberBody(file: String, body: String) {
+        synchronized(recent) {
+            recent[file] = System.currentTimeMillis() to body
+            if (recent.size > 24) {
+                val oldest = recent.keys.firstOrNull()
+                if (oldest != null) recent.remove(oldest)
+            }
+        }
+    }
+
+    /**
+     * الشبكة الأول ← الكاش على القرص ← null (والشاشة بترجع للي في assets).
+     * بنكتب في الكاش بس لو التحليل نجح، فملف تالف عمره ما يبوّظ النسخة الحلوة.
+     */
+    private suspend fun <T> fetch(file: String, parse: (String) -> T): T? {
+        val remembered = recentBody(file)
+        if (remembered != null) {
+            val parsed = runCatching { parse(remembered) }.getOrNull()
+            if (parsed != null) return parsed
+        }
+        val body = readText(BASE_URL + file)
+        if (body != null) {
+            val parsed = runCatching { parse(body) }.getOrNull()
+            if (parsed != null) {
+                withContext(Dispatchers.IO) { DataCache.write(file, body) }
+                rememberBody(file, body)
+                return parsed
+            }
+        }
+        DataCache.markFailed()
+        val saved = withContext(Dispatchers.IO) { DataCache.read(file) } ?: return null
+        return runCatching { parse(saved) }.getOrNull()
+    }
+
+    private suspend fun readText(link: String): String? = withContext(Dispatchers.IO) {
+        NetGate.limit {
+            var connection: HttpURLConnection? = null
+            try {
+                connection = (URL(link).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = TIMEOUT_MS
+                    readTimeout = TIMEOUT_MS
+                    setRequestProperty("Cache-Control", "no-cache")
+                    setRequestProperty("User-Agent", "SaqoulaTV")
+                }
+                if (connection.responseCode !in 200..299) {
+                    null
+                } else {
+                    connection.inputStream.bufferedReader().use { it.readText() }
+                }
+            } catch (error: Exception) {
+                null
+            } finally {
+                connection?.disconnect()
+            }
         }
     }
 }
