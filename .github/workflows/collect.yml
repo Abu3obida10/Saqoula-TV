@@ -49,4 +49,6 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add docs/data
           git diff --staged --quiet || git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          # حد ممكن يكون دفع كود في نفس وقت التجميع — الـrebase بيمنع فشل الـpush
+          git pull --rebase --autostash origin main
           git push
