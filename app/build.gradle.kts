@@ -16,8 +16,8 @@ android {
         applicationId = "com.saqoula.tv"
         minSdk = 30
         targetSdk = 34
-        versionCode = 50
-        versionName = "0.50.0"
+        versionCode = 51
+        versionName = "0.51.0"
     }
 
     signingConfigs {
@@ -59,12 +59,12 @@ android {
 val fontDir = layout.projectDirectory.dir("src/main/res/font")
 
 val fontSources: Map<String, String> = linkedMapOf(
-    "cairo_regular.ttf" to "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
-    "cairo_bold.ttf" to "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
-    "plex_regular.ttf" to "https://github.com/google/fonts/raw/main/ofl/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf",
-    "plex_bold.ttf" to "https://github.com/google/fonts/raw/main/ofl/ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf",
-    "amiri_regular.ttf" to "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf",
-    "amiri_bold.ttf" to "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Bold.ttf",
+    "cairo_regular.ttf" to "github.com [[personal-link-vnxudbqs32tj-3SGP]]",
+    "cairo_bold.ttf" to "github.com [[personal-link-vnxudbqs32tj-3SGP]]",
+    "plex_regular.ttf" to "github.com [[personal-link-n8plzxbetpym-5AZS]]",
+    "plex_bold.ttf" to "github.com [[personal-link-dxwzhntmkv5x-2MBX]]",
+    "amiri_regular.ttf" to "github.com [[personal-link-8pdyr5fz8hl6-PUYZ]]",
+    "amiri_bold.ttf" to "github.com [[personal-link-qz63w32rvkmg-8QB4]]",
 )
 
 val downloadFonts = tasks.register("downloadFonts") {
