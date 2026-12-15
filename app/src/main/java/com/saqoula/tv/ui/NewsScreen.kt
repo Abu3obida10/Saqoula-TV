@@ -6,8 +6,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,11 +23,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.NewsFeed
 import com.saqoula.tv.data.NewsItem
@@ -35,25 +35,18 @@ import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
-import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
-import com.saqoula.tv.ui.theme.SaqoulaSpace
-import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * شاشة «الأخبار» — كل أخبار news.json: العنوان، المصدر، الوقت النسبي («من ساعتين»)،
- * وصورة صغيرة 24dp لو الخبر فيه صورة (0.35.0: كانت 96dp والصف سطرين).
+ * شاشة «الأخبار» — كل أخبار news.json في قايمة واحدة.
  *
- * من 0.19.0 الضغطة على الخبر مش بتطلع بره التطبيق: بتفتح ArticleScreen جوه التطبيق
- * (WebView بدون جافاسكريبت)، و«فتح في المتصفح» بقى اختيار جوه شاشة الخبر نفسها.
- *
- * LazyColumn رأسي زي شاشة المباريات: أخف على جهاز 1 جيجا من صف طويل، والريموت
- * بيتحرك فوق وتحت. الصور بتتحمّل على IO واحد واحدة (RemoteImage) — مفيش أي تحميل
- * متزامن على الـmain thread، ولو مفيش صورة أو التحميل فشل بتظهر دايرة بالحرف.
+ * 0.67.0 — من الحافة للحافة: هامش 8dp أفقي وبلا حشو رأسي، الهيدر 44dp،
+ * أول صف ملزوق تحت الهيدر، والقايمة weight(1f) بصفوف 44dp وخط 15sp
+ * وصورة 34dp — تتشاف من بعيد على 55 بوصة.
  */
 @Composable
 fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
@@ -71,24 +64,22 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
             Row(
-                // 0.55.0: هيدر ثابت 46dp بخلفية DeepNavy (بره أي سكرول).
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(HEADER_HEIGHT_DP.dp)
-                    .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
-                    .padding(horizontal = SaqoulaSpace.S8),
+                    .height(FAITH_HEADER_DP.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "الأخبار",
                         color = Gold,
-                        fontSize = SaqoulaType.title,
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
+                        maxLines = 1,
                     )
                     Text(
                         text = if (items.isEmpty()) {
@@ -97,22 +88,19 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                             "${items.size} خبر • الأحدث فوق"
                         },
                         color = Muted,
-                        fontSize = SaqoulaType.caption,
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
-                Text(
-                    text = "اختر خبر يفتح جوه التطبيق، أو ارجع للرئيسية بالريموت",
-                    color = Muted,
-                    fontSize = SaqoulaType.caption,
-                )
+                FaithBackButton(onBack = onBack)
             }
-
-            Spacer(Modifier.height(SaqoulaSpace.S12))
 
             when {
                 items.isNotEmpty() -> LazyColumn(
-                    modifier = Modifier.clipToBounds(),
-                    verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    contentPadding = PaddingValues(vertical = 2.dp),
                 ) {
                     itemsIndexed(items = items) { index, item ->
                         NewsRow(
@@ -127,22 +115,25 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                 loaded -> Text(
                     text = "مفيش أخبار متاحة دلوقتي — جرّب تاني بعد شوية",
                     color = SoftWhite,
-                    fontSize = SaqoulaType.body,
+                    fontSize = 15.sp,
                 )
 
                 else -> Text(
                     text = "بنجهّز الأخبار…",
                     color = Muted,
-                    fontSize = SaqoulaType.body,
+                    fontSize = 15.sp,
                 )
             }
+
+            FaithStatus(
+                text = if (items.isEmpty()) "بنحدّث…" else "${items.size} خبر • الأحدث فوق",
+            )
         }
     }
 }
 
-/** 0.35.0: صف الأخبار 36dp وصورته 24dp (كان ~120dp وصورة 96dp). */
-private val NewsRowHeight = 36.dp
-private val NewsThumb = 24.dp
+private val NewsRowHeight = 44.dp
+private val NewsThumb = 34.dp
 
 @Composable
 private fun NewsRow(item: NewsItem, index: Int, onOpen: () -> Unit, modifier: Modifier = Modifier) {
@@ -152,21 +143,17 @@ private fun NewsRow(item: NewsItem, index: Int, onOpen: () -> Unit, modifier: Mo
     // خبر من غير لينك مش بيكد التركيز على الفاضي: العنصر بيتعرض بس مش قابل للضغط.
     val canOpen = item.link != null
 
-    // 0.35.0: الصف بقى سطر واحد بارتفاع 36dp (كان 96dp صورة + سطرين نص ≈ 120dp):
-    // الصورة 24dp، العنوان سطر واحد 16sp، والمصدر والوقت على نفس السطر في الآخر.
     Row(
         modifier = modifier
             .height(NewsRowHeight)
             .entranceStagger(index)
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
-            .pressBounce()
             .background(if (focused) CardNavyHigh else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
+            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(enabled = canOpen) { onOpen() }
-            .padding(horizontal = SaqoulaSpace.S12),
+            .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item.image?.let { url ->
             RemoteImage(url = url, size = NewsThumb, letter = item.title)
@@ -174,7 +161,7 @@ private fun NewsRow(item: NewsItem, index: Int, onOpen: () -> Unit, modifier: Mo
         Text(
             text = item.title,
             color = SoftWhite,
-            fontSize = SaqoulaType.caption,
+            fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -183,14 +170,14 @@ private fun NewsRow(item: NewsItem, index: Int, onOpen: () -> Unit, modifier: Mo
         Text(
             text = item.source ?: "مصدر غير معروف",
             color = Gold,
-            fontSize = SaqoulaType.caption,
+            fontSize = 12.sp,
             maxLines = 1,
         )
         if (relative != null) {
             Text(
                 text = "• $relative",
                 color = Muted,
-                fontSize = SaqoulaType.caption,
+                fontSize = 12.sp,
                 maxLines = 1,
             )
         }
@@ -198,7 +185,7 @@ private fun NewsRow(item: NewsItem, index: Int, onOpen: () -> Unit, modifier: Mo
             Text(
                 text = "اقرأ ‹",
                 color = Gold,
-                fontSize = SaqoulaType.caption,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
             )
