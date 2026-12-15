@@ -76,7 +76,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/45455",
           "assist": "Darío Osorio",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "جان فيليب ماتيتا",
+          "assist_ar": "داريو أوسوريو"
         },
         {
           "minute": 59,
@@ -86,7 +88,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/45455",
           "assist": "Darío Osorio",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "جان فيليب ماتيتا",
+          "assist_ar": "داريو أوسوريو"
         },
         {
           "minute": 81,
@@ -96,7 +100,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/56369",
           "assist": "Marcus Rashford",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "بريان مبيومو",
+          "assist_ar": "ماركوس راشفورد"
         }
       ],
       "source": "365scores.com",
@@ -121,7 +127,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50077",
           "assist": "Bruno Fernandes",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "ماتيوس كونيا",
+          "assist_ar": "برونو فيرنانديز"
         },
         {
           "minute": 10,
@@ -131,7 +139,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50077",
           "assist": "Bruno Fernandes",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "ماتيوس كونيا",
+          "assist_ar": "برونو فيرنانديز"
         },
         {
           "minute": 30,
@@ -141,7 +151,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/6262",
           "assist": "Diogo Dalot",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "برونو فيرنانديز",
+          "assist_ar": "ديوغو دالوت"
         },
         {
           "minute": 53,
@@ -151,7 +163,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/84926",
           "assist": null,
           "own_goal": false,
-          "penalty": true
+          "penalty": true,
+          "player_ar": "جاك رودوني"
         }
       ],
       "source": "365scores.com",
@@ -176,7 +189,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
           "assist": "Malick Thiaw",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "هارفي بارنز",
+          "assist_ar": "مالك ثياو"
         },
         {
           "minute": 85,
@@ -186,7 +201,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
           "assist": "Anthony Elanga",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "هارفي بارنز",
+          "assist_ar": "أنتوني إيلانجا"
         },
         {
           "minute": 88,
@@ -196,7 +213,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/403",
           "assist": "Bryan Mbeumo",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "لوك شو",
+          "assist_ar": "بريان مبيومو"
         }
       ],
       "source": "365scores.com",
@@ -221,7 +240,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3687",
           "assist": "Dango Ouattara",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كالوم ويلسون",
+          "assist_ar": "دانجو واتارا"
         },
         {
           "minute": 32,
@@ -231,7 +252,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3687",
           "assist": "Dango Ouattara",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كالوم ويلسون",
+          "assist_ar": "دانجو واتارا"
         },
         {
           "minute": 82,
@@ -241,7 +264,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44084",
           "assist": "Dango Ouattara",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كريستوفر آير",
+          "assist_ar": "دانجو واتارا"
         },
         {
           "minute": 90,
@@ -251,7 +276,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/100680",
           "assist": "Michael Kayode",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كيفن شادي",
+          "assist_ar": "مايكل كايودي"
         }
       ],
       "source": "365scores.com",
@@ -276,7 +303,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/66764",
           "assist": "Yan Diomande",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "إدواردو كامافينجا",
+          "assist_ar": "يان ديوماندي"
         },
         {
           "minute": 65,
@@ -286,7 +315,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/5542",
           "assist": "Arda Güler",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أنطونيو روديجر",
+          "assist_ar": "أردا جولر"
         },
         {
           "minute": 71,
@@ -296,7 +327,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/101365",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أردا جولر"
         },
         {
           "minute": 76,
@@ -306,7 +338,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48298",
           "assist": "Arda Güler",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "فينيسيوس جونيور",
+          "assist_ar": "أردا جولر"
         }
       ],
       "source": "365scores.com",
@@ -359,7 +393,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
           "assist": null,
           "own_goal": false,
-          "penalty": true
+          "penalty": true,
+          "player_ar": "كيليان مبابي"
         },
         {
           "minute": 51,
@@ -369,7 +404,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4461",
           "assist": "Arda Güler",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "برناردو سيلفا",
+          "assist_ar": "أردا جولر"
         },
         {
           "minute": 69,
@@ -379,7 +416,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/101365",
           "assist": "Jude Bellingham",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أردا جولر",
+          "assist_ar": "جود بيلينجهام"
         },
         {
           "minute": 77,
@@ -389,7 +428,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48298",
           "assist": "Jude Bellingham",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "فينيسيوس جونيور",
+          "assist_ar": "جود بيلينجهام"
         },
         {
           "minute": 87,
@@ -399,7 +440,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/152810",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كارلوس إسبي"
         }
       ],
       "source": "365scores.com",
@@ -424,7 +466,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/5774",
           "assist": "Álex Berenguer",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "إيميريك لابورت",
+          "assist_ar": "أليكس بيرنجير"
         },
         {
           "minute": 56,
@@ -434,7 +478,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/124224",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "دين هايسن"
         }
       ],
       "source": "365scores.com",
@@ -459,7 +504,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/53790",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "توني مارتينيز"
         },
         {
           "minute": 61,
@@ -469,7 +515,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/196387",
           "assist": "Mariano Díaz",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": "ماريانو دياز"
         },
         {
           "minute": 69,
@@ -479,7 +527,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
           "assist": "Jude Bellingham",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كيليان مبابي",
+          "assist_ar": "جود بيلينجهام"
         }
       ],
       "source": "365scores.com",
@@ -644,7 +694,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1188",
           "assist": null,
           "own_goal": false,
-          "penalty": true
+          "penalty": true,
+          "player_ar": "كريم حافظ"
         },
         {
           "minute": 48,
@@ -654,7 +705,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/46406",
           "assist": "Mostafa Ziko",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "مصطفى فتحي",
+          "assist_ar": "مصطفى زيكو"
         }
       ],
       "source": "365scores.com",
@@ -679,7 +732,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60410",
           "assist": "Rached Arfaoui",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أحمد شوشة",
+          "assist_ar": "رشاد العرفاوي"
         },
         {
           "minute": 15,
@@ -689,7 +744,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/197117",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "علي محمود"
         },
         {
           "minute": 69,
@@ -699,7 +755,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4576",
           "assist": "Ahmed Kouka",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أحمد سيد زيزو",
+          "assist_ar": "أحمد نبيل كوكا"
         }
       ],
       "source": "365scores.com",
@@ -738,7 +796,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52811",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أشرف بن شرقي"
         },
         {
           "minute": 61,
@@ -748,7 +807,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/197117",
           "assist": "Achraf Bencharki",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "علي محمود",
+          "assist_ar": "أشرف بن شرقي"
         },
         {
           "minute": 63,
@@ -758,7 +819,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60463",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "إمام عاشور"
         },
         {
           "minute": 71,
@@ -768,7 +830,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/243419",
           "assist": "Fathy Gamal",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "محمد عيد",
+          "assist_ar": null
         },
         {
           "minute": 75,
@@ -778,7 +842,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51509",
           "assist": "Ahmed Sayed Zizo",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "محمد هاني",
+          "assist_ar": "أحمد سيد زيزو"
         }
       ],
       "source": "365scores.com",
@@ -901,7 +967,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
           "assist": "Yan Diomande",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كيليان مبابي",
+          "assist_ar": "يان ديوماندي"
         },
         {
           "minute": 4,
@@ -911,7 +979,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/201651",
           "assist": "Eduardo Camavinga",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "يان ديوماندي",
+          "assist_ar": "إدواردو كامافينجا"
         },
         {
           "minute": 13,
@@ -921,7 +991,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/11583",
           "assist": "Myles Lewis-Skelly",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "مارتن أوديجارد",
+          "assist_ar": "مايلز لويس سكيلي"
         },
         {
           "minute": 19,
@@ -931,7 +1003,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
           "assist": "Federico Valverde",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كيليان مبابي",
+          "assist_ar": "فيديريكو فالفيردي"
         },
         {
           "minute": 38,
@@ -941,7 +1015,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/64922",
           "assist": "Declan Rice",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "فيكتور جيوكيريش",
+          "assist_ar": "ديكلان رايس"
         },
         {
           "minute": 45,
@@ -951,7 +1027,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73000",
           "assist": "Dean Huijsen",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "جود بيلينجهام",
+          "assist_ar": "دين هايسن"
         }
       ],
       "source": "365scores.com",
@@ -976,7 +1054,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50370",
           "assist": "Joshua Zirkzee",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "ماسون ماونت",
+          "assist_ar": "جوشوا زيركزي"
         },
         {
           "minute": 63,
@@ -986,7 +1066,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/54174",
           "assist": "Brajan Gruda",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "ريدل باكو",
+          "assist_ar": "برايان جرودا"
         }
       ],
       "source": "365scores.com",
@@ -1333,7 +1415,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51645",
           "assist": "Achraf Bencharki",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "ياسر إبراهيم",
+          "assist_ar": "أشرف بن شرقي"
         },
         {
           "minute": 90,
@@ -1343,7 +1427,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/206933",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أقطاي عبد الله"
         }
       ],
       "source": "365scores.com",
@@ -1368,7 +1453,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/200672",
           "assist": "Mohamed Hany",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "محمود صلاح",
+          "assist_ar": "محمد هاني"
         },
         {
           "minute": 32,
@@ -1378,7 +1465,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52811",
           "assist": "Ali Mahmoud",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أشرف بن شرقي",
+          "assist_ar": "علي محمود"
         },
         {
           "minute": 46,
@@ -1388,7 +1477,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52888",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "طاهر محمد طاهر"
         },
         {
           "minute": 84,
@@ -1398,7 +1488,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52888",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "طاهر محمد طاهر"
         }
       ],
       "source": "365scores.com",

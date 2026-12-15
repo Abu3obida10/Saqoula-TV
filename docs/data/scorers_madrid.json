@@ -23,7 +23,8 @@
       "yellow_cards": 1,
       "red_cards": null,
       "assists": 4,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "رافينيا"
     },
     {
       "rank": 2,
@@ -39,7 +40,8 @@
       "yellow_cards": 3,
       "red_cards": null,
       "assists": 3,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "كيليان مبابي"
     },
     {
       "rank": 3,
@@ -55,7 +57,8 @@
       "yellow_cards": 4,
       "red_cards": null,
       "assists": null,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "ياسر الزبيري"
     },
     {
       "rank": 4,
@@ -71,7 +74,8 @@
       "yellow_cards": 4,
       "red_cards": null,
       "assists": 11,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "لامين يامال"
     },
     {
       "rank": 5,
@@ -87,7 +91,8 @@
       "yellow_cards": 4,
       "red_cards": 1,
       "assists": 6,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "فيرمين لوبيز"
     },
     {
       "rank": 6,
@@ -103,7 +108,8 @@
       "yellow_cards": 2,
       "red_cards": null,
       "assists": null,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "أنتي بوديمير"
     },
     {
       "rank": 7,
@@ -119,7 +125,8 @@
       "yellow_cards": 1,
       "red_cards": null,
       "assists": 1,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "روبرتو فيرنانديز"
     },
     {
       "rank": 8,
@@ -135,7 +142,8 @@
       "yellow_cards": 1,
       "red_cards": null,
       "assists": 2,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "أليخاندرو جريمالدو"
     },
     {
       "rank": 9,
@@ -151,7 +159,8 @@
       "yellow_cards": 1,
       "red_cards": null,
       "assists": 1,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "أدريان نينيو"
     },
     {
       "rank": 10,
@@ -167,7 +176,8 @@
       "yellow_cards": 4,
       "red_cards": null,
       "assists": 4,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "أليكس باينا"
     },
     {
       "rank": 11,
@@ -183,7 +193,8 @@
       "yellow_cards": 1,
       "red_cards": null,
       "assists": 2,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "بيير إيمريك أوباميانغ"
     },
     {
       "rank": 12,
@@ -199,7 +210,8 @@
       "yellow_cards": 6,
       "red_cards": null,
       "assists": 2,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "سيرجيو كاميلو"
     },
     {
       "rank": 13,
@@ -214,8 +226,9 @@
       "rating": 7.0,
       "yellow_cards": 2,
       "red_cards": null,
-      "assists": 1,
-      "matches_played": null
+      "assists": null,
+      "matches_played": null,
+      "player_ar": "لوكاس بوييه"
     },
     {
       "rank": 14,
@@ -231,7 +244,8 @@
       "yellow_cards": 4,
       "red_cards": null,
       "assists": null,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "لوكا سوسيتش"
     },
     {
       "rank": 15,
@@ -247,7 +261,8 @@
       "yellow_cards": 2,
       "red_cards": null,
       "assists": null,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "فيرناندو نينو"
     }
   ],
   "source": "365scores.com",
