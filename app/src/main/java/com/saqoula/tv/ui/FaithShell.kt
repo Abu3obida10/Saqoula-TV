@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -41,18 +43,25 @@ import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * 0.60.0 — الهيكل الموحّد لشاشات الدين (الإذاعات / الابتهالات / القرّاء / الوعظ)
- * بمقاسات الرندرات المعتمدة:
- *   هيدر 46dp (عنوان 14sp ذهبي يمين + رجوع 28dp شمال + بحث اختياري)
- *   شريط فلاتر 30dp بخط 11sp ثابت برّه السكرول
- *   صف 34dp: شعار/حرف 22dp + اسم 12sp + تلميح 10sp + زر تشغيل صغير
- *   سطر حالة 11sp تحت بعدد العناصر
- *   الفوكس: إطار ذهبي 2dp وخلفية أفتح، من غير تكبير
+ * 0.67.0 — إعادة بناء هيكل شاشات الدين (الإذاعات / الابتهالات / القرّاء / الوعظ)
+ * على ملاحظات صاحب المشروع على الشاشة نفسها:
+ *
+ *   • الشاشة من الحافة للحافة: الجذر fillMaxSize وبلا حشو رأسي خالص،
+ *     والهامش الأفقي 8dp بس ([FAITH_SIDE_PAD_DP]).
+ *   • التبويبات سطر واحد بس: التنقل بين شاشات الدين والفلاتر بقوا شريط واحد
+ *     ([FaithTabStrip]) بيمشي أفقيًا لو المساحة ما كفتش — مفيش سطرين تبويبات.
+ *   • مفيش فراغ بين الهيدر/التبويبات وأول صف: الشريط ملزوق في القايمة.
+ *   • القايمة weight(1f) بتاخد باقي الشاشة كلها.
+ *   • الخطوط والصفوف أكبر للقراءة من بعيد: صف 44dp، اسم 15sp، تلميح 12sp،
+ *     أيقونة 30dp، عدّاد/حالة 12sp.
  */
-const val FAITH_HEADER_DP = 46
+const val FAITH_HEADER_DP = 44
 const val FAITH_CHIP_DP = 30
-const val FAITH_ROW_DP = 34
-private const val FAITH_BADGE_DP = 22
+const val FAITH_ROW_DP = 44
+const val FAITH_SIDE_PAD_DP = 8
+const val FAITH_STATUS_DP = 22
+private const val FAITH_BADGE_DP = 30
+private const val FAITH_GLYPH_DP = 30
 
 @Composable
 fun FaithBackButton(
@@ -62,7 +71,7 @@ fun FaithBackButton(
     var focused by remember { mutableStateOf(false) }
     Box(
         modifier = Modifier
-            .size(28.dp)
+            .size(30.dp)
             .background(if (focused) Gold.copy(alpha = 0.24f) else Color(0x26000000), CircleShape)
             .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, CircleShape)
             .onFocusChanged { focused = it.isFocused }
@@ -72,7 +81,7 @@ fun FaithBackButton(
         Text(
             text = label,
             color = if (focused) Gold else SoftWhite,
-            fontSize = 13.sp,
+            fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
@@ -80,8 +89,8 @@ fun FaithBackButton(
 }
 
 /**
- * هيدر 46dp. الترتيب في RTL: العنوان يمين (أول عنصر)، وبعده فراغ، وبعدين
- * أزرار الشمال (بحث ثم رجوع) — زي الرندرات بالحرف.
+ * هيدر 44dp. الترتيب في RTL: العنوان يمين (أول عنصر)، وبعده فراغ، وبعدين
+ * أزرار الشمال (بحث ثم رجوع).
  */
 @Composable
 fun FaithHeader(
@@ -95,7 +104,7 @@ fun FaithHeader(
             .fillMaxWidth()
             .height(FAITH_HEADER_DP.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Column(
             horizontalAlignment = Alignment.End,
@@ -104,7 +113,7 @@ fun FaithHeader(
             Text(
                 text = title,
                 color = Gold,
-                fontSize = 14.sp,
+                fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -113,7 +122,7 @@ fun FaithHeader(
                 Text(
                     text = subtitle,
                     color = Muted,
-                    fontSize = 9.sp,
+                    fontSize = 11.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -124,7 +133,7 @@ fun FaithHeader(
     }
 }
 
-/** زرار 28dp صغير في الهيدر (زي البحث في شاشة القرّاء). */
+/** زرار 30dp صغير في الهيدر (زي البحث في شاشة القرّاء). */
 @Composable
 fun FaithHeaderButton(
     label: String,
@@ -134,7 +143,7 @@ fun FaithHeaderButton(
     var focused by remember { mutableStateOf(false) }
     Box(
         modifier = Modifier
-            .size(28.dp)
+            .size(30.dp)
             .background(
                 when {
                     selected -> Gold.copy(alpha = 0.24f)
@@ -151,13 +160,67 @@ fun FaithHeaderButton(
         Text(
             text = label,
             color = if (focused || selected) Gold else SoftWhite,
-            fontSize = 12.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
     }
 }
 
+/** عنصر في شريط التبويبات: إما مسار تنقل بين شاشات الدين أو فلتر جوه الشاشة. */
+private class FaithTab(
+    val label: String,
+    val route: String? = null,
+    val filterIndex: Int = -1,
+)
+
+/**
+ * 0.67.0 — شريط التبويبات الموحّد: سطر واحد 30dp فيه تنقل شاشات الدين وبعده
+ * فلاتر الشاشة، وبيمشي أفقيًا بـD-pad لو المحتوى أعرض من الشاشة.
+ * ده اللي شال سطر التبويبات التاني اللي كان بياخد مساحة من القايمة.
+ */
+@Composable
+fun FaithTabStrip(
+    current: String? = null,
+    onOpen: ((String) -> Unit)? = null,
+    filters: List<String> = emptyList(),
+    selected: Int = 0,
+    onSelect: (Int) -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
+    val tabs = remember(current, filters) {
+        val list = ArrayList<FaithTab>(FAITH_NAV.size + filters.size)
+        if (onOpen != null) {
+            FAITH_NAV.forEach { (route, label) -> list.add(FaithTab(label = label, route = route)) }
+        }
+        filters.forEachIndexed { index, label -> list.add(FaithTab(label = label, filterIndex = index)) }
+        list
+    }
+    LazyRow(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(FAITH_CHIP_DP.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        items(tabs) { tab ->
+            val route = tab.route
+            FaithChip(
+                label = tab.label,
+                selected = if (route != null) route == current else tab.filterIndex == selected,
+                onAction = {
+                    if (route != null) {
+                        if (route != current) onOpen?.invoke(route)
+                    } else {
+                        onSelect(tab.filterIndex)
+                    }
+                },
+            )
+        }
+    }
+}
+
+/** شريط فلاتر بس (لسه موجود لشاشات بتستعمله من غير تنقل). */
 @Composable
 fun FaithChips(
     items: List<String>,
@@ -165,16 +228,16 @@ fun FaithChips(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
+    LazyRow(
         modifier = modifier
             .fillMaxWidth()
             .height(FAITH_CHIP_DP.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.Start),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        items.forEachIndexed { index, label ->
+        items(items.size) { index ->
             FaithChip(
-                label = label,
+                label = items[index],
                 selected = index == selected,
                 onAction = { onSelect(index) },
             )
@@ -204,13 +267,13 @@ fun FaithChip(
             .border(if (selected || focused) 2.dp else 1.dp, if (selected || focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onAction() }
-            .padding(horizontal = 10.dp),
+            .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = label,
             color = if (selected) Gold else SoftWhite,
-            fontSize = 11.sp,
+            fontSize = 13.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -219,8 +282,8 @@ fun FaithChip(
 }
 
 /**
- * صف المحتوى 34dp: الشعار/الحرف يمين، الاسم 12sp، التلميح 10sp، المدة،
- * وزر التشغيل على الشمال — وفوكس بإطار ذهبي 2dp وخلفية أفتح بس (من غير تكبير).
+ * صف المحتوى 44dp: الشعار/الحرف يمين 30dp، الاسم 15sp، التلميح 12sp،
+ * وزر التشغيل على الشمال — وفوكس بإطار ذهبي وخلفية أفتح بس (من غير تكبير).
  */
 @Composable
 fun FaithRow(
@@ -234,7 +297,7 @@ fun FaithRow(
     onOpen: (() -> Unit)? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(6.dp)
+    val shape = RoundedCornerShape(8.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -251,16 +314,16 @@ fun FaithRow(
             .border(if (focused || playing) 2.dp else 1.dp, if (focused || playing) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { if (onOpen != null) onOpen() else onPlay() }
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         RemoteImage(url = null, size = FAITH_BADGE_DP.dp, letter = badge)
         if (title.isNotBlank()) {
             Text(
                 text = title,
                 color = if (playing) Gold else SoftWhite,
-                fontSize = 12.sp,
+                fontSize = 15.sp,
                 fontWeight = if (playing) FontWeight.Bold else FontWeight.Normal,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -273,10 +336,10 @@ fun FaithRow(
             Text(
                 text = hint,
                 color = Muted,
-                fontSize = 10.sp,
+                fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.width(170.dp),
+                modifier = Modifier.width(150.dp),
                 textAlign = TextAlign.End,
             )
         }
@@ -284,7 +347,7 @@ fun FaithRow(
             Text(
                 text = trailing,
                 color = Muted,
-                fontSize = 10.sp,
+                fontSize = 12.sp,
                 maxLines = 1,
             )
         }
@@ -296,7 +359,7 @@ fun FaithRow(
 private fun FaithPlayGlyph(playing: Boolean) {
     Box(
         modifier = Modifier
-            .size(22.dp)
+            .size(FAITH_GLYPH_DP.dp)
             .background(if (playing) Gold else Gold.copy(alpha = 0.16f), CircleShape)
             .border(1.dp, Gold.copy(alpha = 0.45f), CircleShape),
         contentAlignment = Alignment.Center,
@@ -304,27 +367,27 @@ private fun FaithPlayGlyph(playing: Boolean) {
         Text(
             text = if (playing) "❚❚" else "▶",
             color = if (playing) Color(0xFF0B1220) else Gold,
-            fontSize = 8.sp,
+            fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
     }
 }
 
-/** سطر الحالة تحت: 11sp بعدد العناصر. */
+/** سطر الحالة تحت: 12sp بعدد العناصر. */
 @Composable
 fun FaithStatus(text: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(20.dp),
+            .height(FAITH_STATUS_DP.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Start,
     ) {
         Text(
             text = text,
             color = Muted,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -338,18 +401,18 @@ fun FaithNowPlaying(modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(30.dp)
-            .background(Gold.copy(alpha = 0.10f), RoundedCornerShape(6.dp))
-            .border(1.dp, Gold.copy(alpha = 0.55f), RoundedCornerShape(6.dp))
-            .padding(horizontal = 8.dp),
+            .height(34.dp)
+            .background(Gold.copy(alpha = 0.10f), RoundedCornerShape(8.dp))
+            .border(1.dp, Gold.copy(alpha = 0.55f), RoundedCornerShape(8.dp))
+            .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        if (playback.playing) PulseDot(dotSize = 6.dp) else Box(Modifier.size(6.dp))
+        if (playback.playing) PulseDot(dotSize = 8.dp) else Box(Modifier.size(8.dp))
         Text(
             text = "شغال دلوقتي",
             color = Gold,
-            fontSize = 10.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
@@ -360,7 +423,7 @@ fun FaithNowPlaying(modifier: Modifier = Modifier) {
                 if (sub.isNotBlank()) append(" — ").append(sub)
             },
             color = SoftWhite,
-            fontSize = 10.sp,
+            fontSize = 12.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -374,7 +437,7 @@ fun FaithNowPlaying(modifier: Modifier = Modifier) {
         Text(
             text = hint,
             color = if (playback.error != null) Live else Muted,
-            fontSize = 10.sp,
+            fontSize = 12.sp,
             maxLines = 1,
         )
         FaithChip(
@@ -422,10 +485,11 @@ fun repairArabicText(raw: String): String {
 }
 
 /**
- * 0.60.0 — شريط التنقل بين شاشات الدين الخمس، لأن الدرج الجانبي في HomeScreen مش
- * من حق الران ده (وكيل تاني شغال عليه): إذاعات ← ابتهالات ← قرّاء ← وعظ ← قرآن.
+ * شريط التنقل بين شاشات الدين الخمس: إذاعات ← ابتهالات ← قرّاء ← وعظ ← قرآن.
+ * سطر واحد بيمشي أفقيًا — الشاشات بتستعمل FaithTabStrip عشان تدمجه مع فلاتر الشاشة،
+ * وده لسه موجود لأي شاشة عايزة التنقل لوحده.
  */
-private val FAITH_NAV = listOf(
+internal val FAITH_NAV = listOf(
     "radio" to "الإذاعات",
     "ebtihalat" to "الابتهالات",
     "reciters" to "القرّاء",
@@ -438,18 +502,18 @@ fun FaithNavBar(
     current: String,
     onOpen: (String) -> Unit,
 ) {
-    Row(
+    LazyRow(
         modifier = Modifier
             .fillMaxWidth()
             .height(FAITH_CHIP_DP.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.Start),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        FAITH_NAV.forEach { (route, label) ->
+        items(FAITH_NAV) { entry ->
             FaithChip(
-                label = label,
-                selected = route == current,
-                onAction = { if (route != current) onOpen(route) },
+                label = entry.second,
+                selected = entry.first == current,
+                onAction = { if (entry.first != current) onOpen(entry.first) },
             )
         }
     }
