@@ -16,8 +16,8 @@ android {
         applicationId = "com.saqoula.tv"
         minSdk = 30
         targetSdk = 34
-        versionCode = 48
-        versionName = "0.48.0"
+        versionCode = 49
+        versionName = "0.49.0"
     }
 
     signingConfigs {
@@ -48,7 +48,6 @@ android {
 
     kotlinOptions { jvmTarget = "17" }
 
-    // 0.17.0: BuildConfig لازم يبقى مفعّل عشان Updater يقرأ VERSION_NAME / VERSION_CODE.
     buildFeatures {
         compose = true
         buildConfig = true
@@ -56,12 +55,6 @@ android {
 
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
-
-// ---------------------------------------------------------------------------
-// 0.17.0: خطوط عربية مفتوحة المصدر (OFL) بتتحمّل مرة واحدة وقت البناء لـres/font.
-// مفيش أي تحميل من النت على التلفزيون، ولو التحميل فشل البناء بيكمل والتطبيق بيرجع
-// لخط النظام مع إن خيارات الخطوط تبقى معطّلة (شوف docs/FONTS.md).
-// ---------------------------------------------------------------------------
 
 val fontDir = layout.projectDirectory.dir("src/main/res/font")
 
@@ -75,7 +68,7 @@ val fontSources: Map<String, String> = linkedMapOf(
 )
 
 val downloadFonts = tasks.register("downloadFonts") {
-    description = "بينزّф خطوط Cairo و IBM Plex Sans Arabic و Amiri لـapp/src/main/res/font"
+    description = "بينزّل خطوط Cairo و IBM Plex Sans Arabic و Amiri لـapp/src/main/res/font"
     doLast {
         val dir = fontDir.asFile
         dir.mkdirs()
@@ -115,8 +108,6 @@ dependencies {
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
-    // 0.36.0: استثناء مقصود من قاعدة «مفيش مكتبات» — مشغل Media3 ExoPlayer مكان
-    // VideoView عشان الجودة/مسار الصوت/الترجمة/السرعة (شوف docs/PLAYER.md).
     implementation("androidx.media3:media3-exoplayer:1.4.1")
     implementation("androidx.media3:media3-exoplayer-hls:1.4.1")
     implementation("androidx.media3:media3-ui:1.4.1")
