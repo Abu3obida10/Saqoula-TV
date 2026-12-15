@@ -74,6 +74,7 @@ import com.saqoula.tv.data.WeatherRepository
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
+import com.saqoula.tv.ui.theme.CardNavyHigh
 import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
@@ -111,11 +112,13 @@ private data class MenuItem(val title: String, val ready: Boolean, val route: St
 
 // 0.21.0: كل الأقسام جاهزة (ready = true)، ومفيش «قريبًا» في القائمة الجانبية.
 // 0.23.0: «عن التطبيق» اتضافت آخر القايمة.
+// 0.26.0: «الهدافين» اتضافت جنب «الترتيب».
 private val menuItems = listOf(
     MenuItem("كل التطبيقات", ready = true, route = "apps"),
     MenuItem("المفضلة", ready = true, route = "favorites"),
     MenuItem("كل المباريات", ready = true, route = "matches"),
     MenuItem("الترتيب", ready = true, route = "standings"),
+    MenuItem("الهدافين", ready = true, route = "scorers"),
     MenuItem("الأخبار", ready = true, route = "news"),
     MenuItem("IPTV", ready = true, route = "iptv"),
     MenuItem("الوسائط", ready = true, route = "media"),
@@ -160,6 +163,8 @@ private fun rememberMinuteClock(): LocalDateTime {
  *
  * 0.25.0: زرار «تحديث» في الهيدر (بسهم بيلف)، وشريط حالة صغير تحت الأخبار بيقول لو
  * البيانات من الكاش («آخر تحديث قبل X») أو لو مفيش نت خالص.
+ *
+ * 0.26.0: كارت الطقس بقى قابل للفوكس والضغط وبيفتح شاشة تفاصيل الطقس.
  */
 @Composable
 fun HomeScreen(
@@ -167,6 +172,7 @@ fun HomeScreen(
     onOpenRoute: (String) -> Unit,
     onOpenMatch: (ClubMatch) -> Unit,
     onOpenNews: () -> Unit,
+    onOpenWeather: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val latestMatches by rememberUpdatedState(matches)
@@ -214,7 +220,7 @@ fun HomeScreen(
     LaunchedEffect(RefreshBus.tick) {
         var firstPass = true
         while (true) {
-            val freshWeather = RemoteData.weather()
+            val freshWeather = RemoteData.weather(city)
             val freshNews = RemoteData.news()
 
             if (freshWeather != null) weather = freshWeather
@@ -310,7 +316,11 @@ fun HomeScreen(
                         prayer = prayer,
                         modifier = Modifier.weight(1.4f),
                     )
-                    WeatherCard(weather = weather, modifier = Modifier.weight(1f))
+                    WeatherCard(
+                        weather = weather,
+                        onClick = onOpenWeather,
+                        modifier = Modifier.weight(1f),
+                    )
                 }
 
                 Spacer(Modifier.height(SaqoulaSpace.S8))
@@ -892,13 +902,27 @@ private fun PrayerCard(prayer: PrayerTimes, modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * كارت الطقس في الرئيسية (0.26.0): بقى عليه فوكس وضغطة بتفتح شاشة تفاصيل الطقس
+ * (بيحس زي، الرطوبة، الريح، الشروق والغروب، وتوقعات 5 أيام).
+ */
 @Composable
-private fun WeatherCard(weather: Weather, modifier: Modifier = Modifier) {
+private fun WeatherCard(
+    weather: Weather,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
         modifier = modifier
             .fillMaxHeight()
-            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
-            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
+            .focusLift(focused, cornerRadius = SaqoulaRadius.M)
+            .pressBounce()
+            .background(if (focused) CardNavyHigh else CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onClick() }
             .padding(SaqoulaSpace.S12),
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
@@ -912,7 +936,13 @@ private fun WeatherCard(weather: Weather, modifier: Modifier = Modifier) {
             Spacer(Modifier.width(SaqoulaSpace.S8))
             Column {
                 Text(text = weather.now.condition, color = SoftWhite, fontSize = SaqoulaType.caption)
-                Text(text = weather.city, color = Muted, fontSize = SaqoulaType.caption)
+                Text(
+                    text = weather.now.feelsLikeC?.let { "بيحس زي $it°" } ?: weather.city,
+                    color = Muted,
+                    fontSize = SaqoulaType.caption,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
         Row(
