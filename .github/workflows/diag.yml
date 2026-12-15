@@ -20,13 +20,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Compile and print errors only
+      - name: Assemble and print errors only
         run: |
           set +e
-          gradle :app:compileDebugKotlin --no-daemon --console=plain > /tmp/full.log 2>&1
+          gradle :app:assembleDebug :app:assembleRelease --no-daemon --console=plain > /tmp/full.log 2>&1
           code=$?
           echo "gradle-exit=$code"
-          grep -nE "^e: |FAILURE:|What went wrong|Caused by|error:" /tmp/full.log | head -60
+          grep -nE "^e: |> Task .*FAILED" /tmp/full.log | head -40
+          echo "---what-went-wrong---"
+          grep -n -A18 "\* What went wrong:" /tmp/full.log | head -60
           echo "---tail---"
-          tail -25 /tmp/full.log
+          tail -20 /tmp/full.log
           exit $code
