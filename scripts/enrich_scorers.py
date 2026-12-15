@@ -392,5 +392,16 @@ def main() -> int:
     return 0
 
 
+def apply_player_names() -> None:
+    """v0.33.0: player_ar / channel_ar / competition_ar on the published json files."""
+    try:
+        import player_names  # noqa: PLC0415 - scripts/player_names.py
+        player_names.apply_all()
+    except Exception as error:  # noqa: BLE001 - names step must never break the run
+        print(f"player_names skipped: {error}")
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    exit_code = main()
+    apply_player_names()
+    raise SystemExit(exit_code)
