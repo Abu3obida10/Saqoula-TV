@@ -50,6 +50,17 @@ class PrayerAlertReceiver : BroadcastReceiver() {
 }
 
 /**
+ * مستقبل «ملخص الصباح» (0.26.0): بيطلّع الإشعار من المخزون المحلي (من غير نت)
+ * وبعدها بيجدول نفسه لبكرة.
+ */
+class MorningBriefReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        SaqoulaNotifications.ensureChannels(context)
+        MorningBrief.show(context)
+    }
+}
+
+/**
  * بعد ريستارت الجهاز أو تحديث التطبيق أو تغيير الوقت/المنطقة الزمنية:
  * الإعدادات بتتقري من جديد وكل التنبيهات اللي لسه جاية بتتجدول من المخزون.
  */
@@ -59,5 +70,6 @@ class SaqoulaBootReceiver : BroadcastReceiver() {
         SaqoulaNotifications.ensureChannels(context)
         MatchAlerts.reconcile(context, null)
         PrayerAlerts.reschedule(context)
+        MorningBrief.schedule(context)
     }
 }
