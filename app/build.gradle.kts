@@ -16,8 +16,8 @@ android {
         applicationId = "com.saqoula.tv"
         minSdk = 30
         targetSdk = 34
-        versionCode = 78
-        versionName = "0.64.0"
+        versionCode = 79
+        versionName = "0.65.0"
     }
 
     signingConfigs {
@@ -61,8 +61,8 @@ val fontDir = layout.projectDirectory.dir("src/main/res/font")
 val fontSources: Map<String, String> = linkedMapOf(
     "cairo_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
     "cairo_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
-    "plex_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf",
-    "plex_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf",
+    "plex_regular.ttf" to "https://raw.githubusercontent.com/IBM/plex/master/IBM-Plex-Sans-Arabic/fonts/complete/ttf/IBMPlexSansArabic-Regular.ttf",
+    "plex_bold.ttf" to "https://raw.githubusercontent.com/IBM/plex/master/IBM-Plex-Sans-Arabic/fonts/complete/ttf/IBMPlexSansArabic-Bold.ttf",
     "amiri_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf",
     "amiri_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Bold.ttf",
 )
@@ -92,8 +92,78 @@ val downloadFonts = tasks.register("downloadFonts") {
     }
 }
 
-tasks.matching { it.name == "preBuild" || it.name == "mergeDebugResources" || it.name == "mergeReleaseResources" }
-    .configureEach { dependsOn(downloadFonts) }
+// 0.65.0: أصوات الأذان — بتتحمّل وقت البناء في res/raw (نفس طريقة الخطوط)،
+// والقايمة بتتبني من assets/adan/index.json. لو التحميل فشل التطبيق بيكمل
+// بنغمة النظام، وصاحب الجهاز يقدر يحط أي ملف في assets/adan/ ويتقرا لوحده.
+val adanDir = layout.projectDirectory.dir("src/main/res/raw")
+
+val adanSources: Map<String, List<String>> = linkedMapOf(
+    "adan_makkah" to listOf(
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Makkah%20).mp3",
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Makkah).mp3",
+        "https://archive.org/download/Adhan_772/azan2.mp3",
+    ),
+    "adan_madinah" to listOf(
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Madina%20).mp3",
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Madina).mp3",
+        "https://archive.org/download/Adhan_772/azan4.mp3",
+    ),
+    "adan_misr" to listOf(
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Mesir%20).mp3",
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Egypt).mp3",
+        "https://archive.org/download/Adhan_772/azan6.mp3",
+    ),
+    "adan_archive" to listOf(
+        "https://archive.org/download/Adhan_772/azan8.mp3",
+        "https://archive.org/download/Adhan_772/azan5.mp3",
+    ),
+)
+
+val downloadAdan = tasks.register("downloadAdan") {
+    description = "بينزّل أصوات الأذان لـapp/src/main/res/raw (لو الشبكة متاحة)"
+    doLast {
+        val dir = adanDir.asFile
+        dir.mkdirs()
+        adanSources.forEach { (name, urls) ->
+            val target = dir.resolve("$name.mp3")
+            if (target.isFile && target.length() > 50_000L) {
+                logger.lifecycle("adan: $name موجود بالفعل")
+                return@forEach
+            }
+            var saved = false
+            for (url in urls) {
+                if (saved) continue
+                try {
+                    val connection = URI(url).toURL().openConnection()
+                    connection.connectTimeout = 20_000
+                    connection.readTimeout = 90_000
+                    connection.setRequestProperty("User-Agent", "SaqoulaTV-build/1.0")
+                    connection.getInputStream().use { input ->
+                        target.outputStream().use { output -> input.copyTo(output) }
+                    }
+                    if (target.length() > 50_000L) {
+                        saved = true
+                        logger.lifecycle("adan: $name (${target.length()} bytes) من $url")
+                    } else {
+                        target.delete()
+                    }
+                } catch (error: Exception) {
+                    logger.warn("adan: $name مش اتحمّل من $url — `${error.message}`")
+                    if (target.exists()) target.delete()
+                }
+            }
+            if (!saved) logger.warn("adan: $name مش موجود — القايمة هتستخدم نغمة النظام")
+        }
+    }
+}
+
+tasks.matching {
+    it.name == "preBuild" || it.name == "mergeDebugResources" ||
+        it.name == "mergeReleaseResources"
+}.configureEach {
+    dependsOn(downloadFonts)
+    dependsOn(downloadAdan)
+}
 
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
