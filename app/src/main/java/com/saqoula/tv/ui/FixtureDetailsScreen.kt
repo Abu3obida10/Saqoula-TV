@@ -78,6 +78,8 @@ import com.saqoula.tv.data.MatchEventsFeed
 import com.saqoula.tv.data.PlatformCatalog
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
+import com.saqoula.tv.data.findTick
+import com.saqoula.tv.data.overlay
 import com.saqoula.tv.data.StandingRow
 import com.saqoula.tv.data.TeamMatch
 import com.saqoula.tv.data.TeamProfile
@@ -349,9 +351,26 @@ private fun FixtureDetailsBody(
 
 @Composable
 private fun BannerSection(fixture: Fixture, homeName: String, awayName: String) {
-    val score = listOfNotNull(fixture.homeScore, fixture.awayScore)
+
+    // 0.57.0: التيك اللحظي بيغطي النتيجة والحالة والدقيقة:الثانية وقت المباراة.
+    val ticks = rememberLiveTicks()
+    val tick = findTick(
+        ticks,
+        fixture.gameId,
+        fixture.kickoff,
+        listOf(fixture.homeAr, fixture.home),
+        listOf(fixture.awayAr, fixture.away),
+    )
+    val liveNow = rememberLiveSecond(tick?.isLive == true)
+    val overlay = tick?.overlay(fixture.homeScore, fixture.awayScore, liveNow)
+    val baseScore = listOfNotNull(fixture.homeScore, fixture.awayScore)
         .takeIf { it.size == 2 }
         ?.joinToString(" - ")
+    val score = overlay?.let { live ->
+        listOfNotNull(live.homeScore, live.awayScore)
+            .takeIf { it.size == 2 }
+            ?.joinToString(" - ")
+    } ?: baseScore
     val clock = fixture.kickoffAt()?.let { detailsClock.format(it.inCairo()) }
     DetailSection(title = null) {
         Row(
@@ -388,8 +407,9 @@ private fun BannerSection(fixture: Fixture, homeName: String, awayName: String) 
                     maxLines = 1,
                 )
                 Text(
-                    text = fixtureStateLabel(fixture),
-                    color = fixtureStateColor(fixture),
+                    text = liveStateText(fixture, overlay),
+                    color = overlay?.let { if (it.live) Live else Muted }
+                        ?: fixtureStateColor(fixture),
                     fontSize = MetaSize,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
@@ -1592,6 +1612,20 @@ private fun fixtureStateColor(fixture: Fixture): Color = when (fixture.status) {
     "live", "halftime" -> Live
     "finished", "delayed" -> Muted
     else -> Gold
+}
+
+/**
+ * 0.57.0 — حالة المباراة مع الدقيقة:الثانية الحية من التيك لو موجود:
+ * «الشوط الثاني • 67:23» / «بين الشوطين» / «انتهت». من غير تيك بترجع الحالة
+ * اللي من fixtures.json زي ما كانت.
+ */
+private fun liveStateText(
+    fixture: Fixture,
+    overlay: com.saqoula.tv.data.LiveOverlay?,
+): String {
+    val base = overlay?.stateLabel ?: fixtureStateLabel(fixture)
+    val clock = overlay?.clock ?: return base
+    return base + " • " + clock
 }
 
 /** قناة واحدة: العربي لو موجود، والإنجليزي بس لو العربي مش موجود. */

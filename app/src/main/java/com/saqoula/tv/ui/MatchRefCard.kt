@@ -35,6 +35,8 @@ import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.GameDetails
 import com.saqoula.tv.data.MatchGoal
 import com.saqoula.tv.data.fetchedAtMillis
+import com.saqoula.tv.data.findTick
+import com.saqoula.tv.data.overlay
 import com.saqoula.tv.data.parseGameTimeSeconds
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.ui.theme.Gold
@@ -428,16 +430,29 @@ internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCard
     val kickoffMs = refKickoffMillis(fixture.kickoff)
     val soon = !live && !halftime && !finished &&
         kickoffMs != null && kickoffMs > System.currentTimeMillis()
+
+    // 0.57.0: التيك اللحظي لمباراة من fixtures.json (بالـgame_id).
+    val ticks = rememberLiveTicks()
+    val tick = findTick(
+        ticks,
+        fixture.gameId,
+        fixture.kickoff,
+        listOf(fixture.homeAr, fixture.home),
+        listOf(fixture.awayAr, fixture.away),
+    )
     val nowMs = rememberRefNow(
-        live || soon,
+        live || soon || tick?.isLive == true,
         fixture.gameId,
         fixture.status,
         fixture.gameTime,
         fixture.kickoff,
+        tick?.minute,
+        tick?.statusGroup,
     )
+    val overlay = tick?.overlay(fixture.homeScore, fixture.awayScore, nowMs)
 
-    val stateLabel: String
-    val stateColor: Color
+    var stateLabel: String
+    var stateColor: Color
     var clockLine: String? = null
     when {
         halftime -> {
@@ -474,6 +489,15 @@ internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCard
         }
     }
 
+    // 0.57.0: التيك اللحظي (من 365scores كل 20 ثانية) بيغطي الحالة والدقيقة:الثانية
+    // وقت ما يكون موجود؛ ولو مش موجود (نت قطع أو مفيش مباراة في النافذة) الشاشة
+    // بتكمل بالبيانات الأساسية زي ما هي من غير أي رسالة خطأ.
+    overlay?.let { live ->
+        stateLabel = live.stateLabel
+        stateColor = if (live.live) Live else Muted
+        clockLine = live.clock
+    }
+
     val homeName = matchTeamName(fixture.home, fixture.homeAr)
     val awayName = matchTeamName(fixture.away, fixture.awayAr)
 
@@ -486,7 +510,8 @@ internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCard
         awayName = awayName,
         homeLogo = ClubDirectory.logoFor(fixture.homeAr, fixture.home),
         awayLogo = ClubDirectory.logoFor(fixture.awayAr, fixture.away),
-        score = refScore(fixture.homeScore, fixture.awayScore),
+        score = overlay?.let { refScore(it.homeScore, it.awayScore) }
+            ?: refScore(fixture.homeScore, fixture.awayScore),
         clockLine = clockLine,
         homeGoals = refGoalsFromFixture(fixture, details, home = true),
         awayGoals = refGoalsFromFixture(fixture, details, home = false),
@@ -505,17 +530,31 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
     val finished = match.status == "finished"
     val kickoffMs = refKickoffMillis(match.kickoff)
     val soon = !live && !finished && kickoffMs != null && kickoffMs > System.currentTimeMillis()
+
+    // 0.57.0: نفس التيك لمباراة من matches.json (مفيش game_id، فالمطابقة بالوقت
+    // واسمي الفريقين مع بعض عشان ما نعرضش نتيجة مباراة تانية).
+    val ticks = rememberLiveTicks()
+    val tick = findTick(
+        ticks,
+        null,
+        match.kickoff,
+        listOf(match.homeNameAr, match.home),
+        listOf(match.awayNameAr, match.away),
+    )
     val nowMs = rememberRefNow(
-        live || soon,
+        live || soon || tick?.isLive == true,
         match.home,
         match.away,
         match.status,
         match.minute,
         match.kickoff,
+        tick?.minute,
+        tick?.statusGroup,
     )
+    val overlay = tick?.overlay(match.homeScore, match.awayScore, nowMs)
 
-    val stateLabel: String
-    val stateColor: Color
+    var stateLabel: String
+    var stateColor: Color
     var clockLine: String? = null
     when {
         match.status == "halftime" -> {
@@ -546,6 +585,15 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
         }
     }
 
+    // 0.57.0: التيك اللحظي (من 365scores كل 20 ثانية) بيغطي الحالة والدقيقة:الثانية
+    // وقت ما يكون موجود؛ ولو مش موجود (نت قطع أو مفيش مباراة في النافذة) الشاشة
+    // بتكمل بالبيانات الأساسية زي ما هي من غير أي رسالة خطأ.
+    overlay?.let { live ->
+        stateLabel = live.stateLabel
+        stateColor = if (live.live) Live else Muted
+        clockLine = live.clock
+    }
+
     val channel = match.channels.firstOrNull()
 
     return RefCardData(
@@ -557,7 +605,8 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
         awayName = matchTeamName(match.away, match.awayNameAr),
         homeLogo = ClubDirectory.logoFor(match.homeNameAr, match.home),
         awayLogo = ClubDirectory.logoFor(match.awayNameAr, match.away),
-        score = refScore(match.homeScore, match.awayScore),
+        score = overlay?.let { refScore(it.homeScore, it.awayScore) }
+            ?: refScore(match.homeScore, match.awayScore),
         clockLine = clockLine,
         homeGoals = refGoalsFromFollowed(match, photos, home = true),
         awayGoals = refGoalsFromFollowed(match, photos, home = false),
