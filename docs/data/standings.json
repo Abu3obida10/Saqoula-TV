@@ -7,7 +7,7 @@
     "season": 74,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -268,6 +268,22 @@
       },
       {
         "position": 17,
+        "team": "Abo Qir Semad",
+        "team_ar": "أبو قير للأسمدة",
+        "competitor_id": 19480,
+        "played": 11,
+        "wins": 2,
+        "draws": 3,
+        "losses": 6,
+        "goals_for": 4,
+        "goals_against": 12,
+        "goal_diff": -8,
+        "points": 9,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/19480",
+        "form": "LDLDW"
+      },
+      {
+        "position": 18,
         "team": "Petrojet",
         "team_ar": "بتروجت",
         "competitor_id": 8302,
@@ -281,22 +297,6 @@
         "points": 9,
         "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8302",
         "form": "LDLLL"
-      },
-      {
-        "position": 18,
-        "team": "Abo Qir Semad",
-        "team_ar": "أبو قير للأسمدة",
-        "competitor_id": 19480,
-        "played": 10,
-        "wins": 2,
-        "draws": 2,
-        "losses": 6,
-        "goals_for": 4,
-        "goals_against": 12,
-        "goal_diff": -8,
-        "points": 8,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/19480",
-        "form": "LDLDW"
       },
       {
         "position": 19,
@@ -319,14 +319,14 @@
         "team": "El Gounah",
         "team_ar": "الجونة",
         "competitor_id": 8308,
-        "played": 10,
+        "played": 11,
         "wins": 0,
-        "draws": 3,
+        "draws": 4,
         "losses": 7,
         "goals_for": 6,
         "goals_against": 16,
         "goal_diff": -10,
-        "points": 3,
+        "points": 4,
         "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8308",
         "form": "LLDLL"
       }
@@ -340,7 +340,7 @@
     "season": 132,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -673,7 +673,7 @@
     "season": 99,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1006,7 +1006,7 @@
     "season": 125,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1339,7 +1339,7 @@
     "season": 118,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1640,7 +1640,7 @@
     "season": 94,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1941,7 +1941,7 @@
     "season": 68,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1962,6 +1962,22 @@
       },
       {
         "position": 2,
+        "team": "Qadisiya",
+        "team_ar": "القادسية",
+        "competitor_id": 8947,
+        "played": 16,
+        "wins": 12,
+        "draws": 1,
+        "losses": 3,
+        "goals_for": 38,
+        "goals_against": 14,
+        "goal_diff": 24,
+        "points": 37,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8947",
+        "form": "LWWLW"
+      },
+      {
+        "position": 3,
         "team": "Al Nassr FC Riyadh",
         "team_ar": "النصر",
         "competitor_id": 7549,
@@ -1975,22 +1991,6 @@
         "points": 37,
         "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7549",
         "form": "WLWWW"
-      },
-      {
-        "position": 3,
-        "team": "Qadisiya",
-        "team_ar": "القادسية",
-        "competitor_id": 8947,
-        "played": 16,
-        "wins": 11,
-        "draws": 2,
-        "losses": 3,
-        "goals_for": 36,
-        "goals_against": 14,
-        "goal_diff": 22,
-        "points": 35,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8947",
-        "form": "LWWLW"
       },
       {
         "position": 4,
@@ -2138,22 +2138,6 @@
       },
       {
         "position": 13,
-        "team": "Al Hazm",
-        "team_ar": "الحزم",
-        "competitor_id": 14895,
-        "played": 16,
-        "wins": 3,
-        "draws": 5,
-        "losses": 8,
-        "goals_for": 21,
-        "goals_against": 25,
-        "goal_diff": -4,
-        "points": 14,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/14895",
-        "form": "DLLWL"
-      },
-      {
-        "position": 14,
         "team": "Al Faysaly",
         "team_ar": "الفيصلي",
         "competitor_id": 8949,
@@ -2167,6 +2151,22 @@
         "points": 14,
         "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8949",
         "form": "WLDLW"
+      },
+      {
+        "position": 14,
+        "team": "Al Hazm",
+        "team_ar": "الحزم",
+        "competitor_id": 14895,
+        "played": 16,
+        "wins": 3,
+        "draws": 4,
+        "losses": 9,
+        "goals_for": 21,
+        "goals_against": 27,
+        "goal_diff": -6,
+        "points": 13,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/14895",
+        "form": "DLLWL"
       },
       {
         "position": 15,
@@ -2242,7 +2242,7 @@
     "season": 137,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -2415,7 +2415,7 @@
     "season": 74,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -3004,7 +3004,7 @@
     "season": 62,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -3593,7 +3593,7 @@
     "season": 7,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -4182,7 +4182,7 @@
     "season": 5,
     "is_current_season": false,
     "season_note_ar": "آخر نسخة — الموسم انتهى",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -5059,7 +5059,7 @@
     "season": 67,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -6128,7 +6128,7 @@
     "season": 24,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -7053,7 +7053,7 @@
     "season": 12,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -7930,7 +7930,7 @@
     "season": 49,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -8455,7 +8455,7 @@
     "season": 27,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -9028,7 +9028,7 @@
     "season": 20,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -9441,7 +9441,7 @@
     "season": 34,
     "is_current_season": false,
     "season_note_ar": "آخر نسخة — الموسم انتهى",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -9582,7 +9582,7 @@
     "season": 25,
     "is_current_season": false,
     "season_note_ar": "آخر نسخة — الموسم انتهى",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -10363,7 +10363,7 @@
     "season": 23,
     "is_current_season": false,
     "season_note_ar": "آخر نسخة — الموسم انتهى",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -11144,7 +11144,7 @@
     "season": 26,
     "is_current_season": false,
     "season_note_ar": "آخر نسخة — الموسم انتهى",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -11669,7 +11669,7 @@
     "season": 6,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T16:53:06.255414+02:00",
+    "updated_at": "2026-12-15T17:02:43.967265+02:00",
     "source": "365scores.com",
     "rows": [
       {

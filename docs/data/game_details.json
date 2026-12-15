@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T16:54:37.222727+02:00",
+  "updated_at": "2026-12-15T17:03:35.630975+02:00",
   "games": {
     "4732588": {
       "status": "scheduled",
@@ -55,7 +55,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4741958": {
       "status": "finished",
@@ -629,9 +630,33 @@
       "referee": "Shukri Al Hanfosh",
       "referee_ar": null,
       "lineups_available": true,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 4,
+          "team": "away",
+          "player": "Julian Quinones",
+          "player_id": 251296,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44031",
+          "assist": "Mohammed Al Qahtani",
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": null
+        },
+        {
+          "minute": 6,
+          "team": "away",
+          "player": "Mateo Retegui",
+          "player_id": 5992770,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/64506",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null
+        }
+      ],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T16:54:37.222727+02:00",
+      "checked_at": "2026-12-15T17:03:35.630975+02:00",
       "commentator": "ماهر المصطفى",
       "commentator_ar": "ماهر المصطفى"
     },
@@ -766,7 +791,7 @@
       "checked_at": "2026-12-15T11:37:28.623111+02:00"
     },
     "4804785": {
-      "status": "scheduled",
+      "status": "halftime",
       "home": "El Gounah",
       "away": "Abo Qir Semad",
       "kickoff": "2026-12-15T17:00:00+02:00",
@@ -774,10 +799,10 @@
       "venue_ar": "استاد خالد بشارة",
       "referee": "Mohamed El Ghazi",
       "referee_ar": "محمد التابعي الغازي",
-      "lineups_available": null,
+      "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "checked_at": "2026-12-15T17:03:35.630975+02:00",
       "commentator": "محمد محمود عفيفي",
       "commentator_ar": "محمد محمود عفيفي"
     },
@@ -1561,7 +1586,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4904316": {
       "status": "scheduled",
@@ -1589,7 +1615,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4906028": {
       "status": "scheduled",
@@ -1603,7 +1630,10 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0,
+      "commentator": "عصام عبده",
+      "commentator_ar": "عصام عبده"
     },
     "4906029": {
       "status": "scheduled",
@@ -1617,7 +1647,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4906030": {
       "status": "scheduled",
@@ -1633,7 +1664,8 @@
       "source": "365scores.com",
       "checked_at": "2026-12-15T14:47:27.371524+02:00",
       "commentator": "أحمد النفيسة",
-      "commentator_ar": "أحمد النفيسة"
+      "commentator_ar": "أحمد النفيسة",
+      "attendance": 0
     },
     "4906031": {
       "status": "scheduled",
@@ -1647,7 +1679,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4906032": {
       "status": "scheduled",
@@ -1661,7 +1694,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4906033": {
       "status": "scheduled",
@@ -1677,7 +1711,8 @@
       "source": "365scores.com",
       "checked_at": "2026-12-15T14:47:27.371524+02:00",
       "commentator": "عبدالله الشهري",
-      "commentator_ar": "عبدالله الشهري"
+      "commentator_ar": "عبدالله الشهري",
+      "attendance": 0
     },
     "4906034": {
       "status": "scheduled",
@@ -1705,7 +1740,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4906036": {
       "status": "scheduled",
@@ -1719,7 +1755,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4906037": {
       "status": "scheduled",
@@ -1733,7 +1770,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4906038": {
       "status": "scheduled",
@@ -1747,7 +1785,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4906039": {
       "status": "scheduled",
@@ -1763,7 +1802,8 @@
       "source": "365scores.com",
       "checked_at": "2026-12-15T14:47:27.371524+02:00",
       "commentator": "نور الدين آيت علي",
-      "commentator_ar": "نور الدين آيت علي"
+      "commentator_ar": "نور الدين آيت علي",
+      "attendance": 0
     },
     "4906049": {
       "status": "scheduled",
@@ -1777,7 +1817,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4906050": {
       "status": "scheduled",
@@ -1791,7 +1832,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     },
     "4906051": {
       "status": "scheduled",
@@ -1805,7 +1847,8 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "attendance": 0
     }
   },
   "players": {
@@ -1968,6 +2011,14 @@
     "52888": {
       "url": "https://imagecache.365scores.com/image/upload/v8/Athletes/52888",
       "checked_at": "2026-12-15T11:30:07.932317+02:00"
+    },
+    "44031": {
+      "url": "https://imagecache.365scores.com/image/upload/v8/Athletes/44031",
+      "checked_at": "2026-12-15T17:03:35.950593+02:00"
+    },
+    "64506": {
+      "url": "https://imagecache.365scores.com/image/upload/v8/Athletes/64506",
+      "checked_at": "2026-12-15T17:03:36.045867+02:00"
     }
   }
 }

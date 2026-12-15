@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-15T16:53:09.428378+02:00",
-  "duration_sec": 15.8,
+  "generated_at": "2026-12-15T17:02:47.732382+02:00",
+  "duration_sec": 21.0,
   "mode": "auto",
-  "group": 1,
+  "group": 0,
   "stopped_early": false,
   "competitions_total": 23,
   "processed": 23,
-  "written": 18,
-  "players_total": 270,
-  "no_stats_count": 5,
+  "written": 19,
+  "players_total": 285,
+  "no_stats_count": 4,
   "failed_count": 0,
   "competitions": [
     {
@@ -218,10 +218,18 @@
       "name_ar": "دوري أبطال آسيا للنخبة",
       "season": 49,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_623.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 9,
+        "with_penalties": 15,
+        "with_cards": 2,
+        "with_assists": 3,
+        "with_image": 15,
+        "with_name_ar": 0
+      }
     },
     {
       "competition_id": 624,
