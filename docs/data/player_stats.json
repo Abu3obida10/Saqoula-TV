@@ -1,0 +1,4216 @@
+{
+  "version": 1,
+  "teams": {
+    "552:50877": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "122017": {
+          "name": "Mahmoud Mamdouh",
+          "goals": 8,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.5
+        },
+        "51563": {
+          "name": "Ahmed Mostafa",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "245368": {
+          "name": "Mahmoud El Halawani",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.2
+        },
+        "193777": {
+          "name": "Mohamed Sabry",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "116536": {
+          "name": "Mohamed Sharqieh",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.9
+        },
+        "51535": {
+          "name": "Ali Fawzi",
+          "assists": 2,
+          "rating": 6.8,
+          "penalty_goals": 0,
+          "penalty_missed": 1
+        },
+        "188366": {
+          "name": "Mohamed Mosaad",
+          "assists": 2,
+          "rating": 6.8
+        },
+        "241019": {
+          "name": "Mohamed Ghareb Tito",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "245367": {
+          "name": "Kamel Kaboria",
+          "assists": 1,
+          "rating": 6.5
+        },
+        "151740": {
+          "name": "Arnold Eba",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "132765": {
+          "name": "Mostafa Makhlouf",
+          "rating": 7.0
+        },
+        "102034": {
+          "name": "Walid Mostafa",
+          "rating": 6.9,
+          "yellow_cards": 2
+        },
+        "85879": {
+          "name": "Ahmed Youssef",
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "129968": {
+          "name": "Adem Redjem",
+          "rating": 6.8
+        },
+        "81978": {
+          "name": "Abdel Rahman Rizk",
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "104735": {
+          "name": "Ali Zaazaa",
+          "rating": 6.7
+        },
+        "60444": {
+          "name": "Ghanam Mohamed",
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "51969": {
+          "name": "Khaled Reda",
+          "rating": 6.5
+        },
+        "244991": {
+          "name": "Michael Ephson",
+          "rating": 6.4,
+          "yellow_cards": 1
+        }
+      }
+    },
+    "552:8303": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "51530": {
+          "name": "Salah Mohsen",
+          "goals": 5,
+          "penalty_goals": 4,
+          "rating": 7.3,
+          "penalty_missed": 0
+        },
+        "95329": {
+          "name": "Ameed Sawafta",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "73928": {
+          "name": "Hussein Faisal",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.9
+        },
+        "51622": {
+          "name": "Mahmoud Hamada",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.8
+        },
+        "51575": {
+          "name": "Mohamed El Shami",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7
+        },
+        "161703": {
+          "name": "Abdellah Ziani",
+          "assists": 2,
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "108146": {
+          "name": "Abderrahim Deghmoum",
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "61913": {
+          "name": "Mohamed Makhlouf",
+          "rating": 7.0,
+          "yellow_cards": 2
+        },
+        "83197": {
+          "name": "Mohamed Shokry",
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "122771": {
+          "name": "Ahmed El Armouty",
+          "rating": 6.8
+        },
+        "53981": {
+          "name": "Mahmoud Hamdy",
+          "rating": 6.8
+        },
+        "133912": {
+          "name": "Mohamed Seha",
+          "rating": 6.8
+        },
+        "218420": {
+          "name": "Ali Sulieman",
+          "rating": 6.6
+        },
+        "60436": {
+          "name": "Khaled Sobhi",
+          "rating": 6.6
+        },
+        "139652": {
+          "name": "Kheir Eddine Toual",
+          "rating": 6.6
+        },
+        "51581": {
+          "name": "Karim El Eraki",
+          "rating": 6.5,
+          "yellow_cards": 2
+        },
+        "102109": {
+          "name": "Mostafa El Aash",
+          "rating": 6.5,
+          "yellow_cards": 3
+        },
+        "51511": {
+          "name": "Karim Bambo",
+          "rating": 6.5
+        },
+        "51519": {
+          "name": "Baher El Mohamady",
+          "rating": 6.4,
+          "yellow_cards": 1
+        },
+        "60434": {
+          "name": "Amr El Saadawy",
+          "rating": 6.4
+        },
+        "179509": {
+          "name": "Yassin El Mallah",
+          "rating": 6.3,
+          "yellow_cards": 2
+        },
+        "70776": {
+          "name": "Hassan Ali",
+          "yellow_cards": 4
+        },
+        "51525": {
+          "name": "Mohamed Hashem",
+          "yellow_cards": 1
+        },
+        "60511": {
+          "name": "Youssef El Gohary",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "552:8312": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "10675": {
+          "name": "Hossam Hassan",
+          "goals": 4,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "52859": {
+          "name": "Ahmed Hamdi",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "228431": {
+          "name": "Anas Wael",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "87847": {
+          "name": "John Ebuka",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "52953": {
+          "name": "Mohamed Tony",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "151696": {
+          "name": "Nour Alaa",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.7
+        },
+        "204392": {
+          "name": "Saviour Isaac",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "244976": {
+          "name": "Joseph Arumala",
+          "assists": 1,
+          "rating": 6.6
+        },
+        "140052": {
+          "name": "Youssry Wahid",
+          "assists": 1,
+          "rating": 6.8
+        },
+        "85997": {
+          "name": "Sobhi Soliman",
+          "rating": 7.0
+        },
+        "86852": {
+          "name": "Mostafa Ibrahim",
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "241140": {
+          "name": "Khaled Mosaad",
+          "rating": 6.8
+        },
+        "80148": {
+          "name": "Momen Awad",
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "85918": {
+          "name": "Mido Mostafa",
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "56675": {
+          "name": "Mahmoud Emad",
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "79521": {
+          "name": "Mohamed Fakhri",
+          "rating": 6.7
+        },
+        "138739": {
+          "name": "Kenneth Semakula",
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "226975": {
+          "name": "Pascal Phiri",
+          "rating": 6.5
+        }
+      }
+    },
+    "552:8310": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "105178": {
+          "name": "Idrissa Thiam",
+          "goals": 4,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.3,
+          "yellow_cards": 2
+        },
+        "52955": {
+          "name": "Islam Gaber",
+          "goals": 2,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 7.1,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "60459": {
+          "name": "Mostafa Gamal",
+          "goals": 2,
+          "penalty_goals": 2,
+          "rating": 6.5,
+          "yellow_cards": 2,
+          "penalty_missed": 0
+        },
+        "94912": {
+          "name": "Anas Baniowda",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.8
+        },
+        "218064": {
+          "name": "Hassan Hussein",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.2,
+          "yellow_cards": 1
+        },
+        "52877": {
+          "name": "Omar Kamal",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.9
+        },
+        "85743": {
+          "name": "Shady Hussein",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 3
+        },
+        "147962": {
+          "name": "Ahmed Magdy Kahraba",
+          "assists": 3,
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "54762": {
+          "name": "Sherif Reda",
+          "assists": 1
+        },
+        "51529": {
+          "name": "Omar El Wahsh",
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "122009": {
+          "name": "Mohamed Fawzi",
+          "rating": 6.9
+        },
+        "138776": {
+          "name": "Dokou Dodo",
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "46365": {
+          "name": "Joseph Ochaya",
+          "rating": 6.7
+        },
+        "105005": {
+          "name": "Mohamed Hamed",
+          "rating": 6.5,
+          "red_cards": 1
+        },
+        "201164": {
+          "name": "Mohammed Sandouqa",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "72936": {
+          "name": "Khaled Abdelfattah",
+          "rating": 6.4
+        },
+        "231093": {
+          "name": "Mohamed Refat",
+          "rating": 6.4
+        },
+        "187751": {
+          "name": "Nader Hesham",
+          "rating": 6.4
+        },
+        "152218": {
+          "name": "Joackiam Ojera",
+          "rating": 6.3,
+          "yellow_cards": 1
+        },
+        "49902": {
+          "name": "Mido Gaber",
+          "yellow_cards": 1
+        },
+        "124380": {
+          "name": "Mohamed Abdelnasser",
+          "yellow_cards": 1
+        },
+        "79898": {
+          "name": "Mohamed Ammar",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "552:12252": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "244979": {
+          "name": "Mawuli Wayo",
+          "goals": 4,
+          "penalty_goals": 0,
+          "rating": 7.1,
+          "yellow_cards": 2
+        },
+        "188279": {
+          "name": "Hazem Abosena",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.1
+        },
+        "52974": {
+          "name": "Mohamed Hamdi",
+          "goals": 2,
+          "penalty_goals": 2,
+          "rating": 6.7,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "243866": {
+          "name": "Mody Shalata",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "218477": {
+          "name": "Ibrahim Samy",
+          "goals": 1,
+          "penalty_goals": 1,
+          "rating": 6.7,
+          "penalty_missed": 0
+        },
+        "52949": {
+          "name": "Mohamed Sadek",
+          "assists": 1,
+          "rating": 6.7
+        },
+        "60431": {
+          "name": "Mohamed Shaaban",
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "197558": {
+          "name": "Hafiz Ibrahim",
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "243830": {
+          "name": "Momen Mahdy",
+          "rating": 6.7
+        },
+        "125619": {
+          "name": "Hossam Greisha",
+          "rating": 6.7
+        },
+        "60457": {
+          "name": "Mohamed El Shebini",
+          "rating": 6.7
+        },
+        "152219": {
+          "name": "Osama El Nagar",
+          "rating": 6.6
+        },
+        "52002": {
+          "name": "Mohamed Antar",
+          "rating": 6.6
+        },
+        "243836": {
+          "name": "Mahmoud Hersha",
+          "rating": 6.5,
+          "yellow_cards": 3
+        },
+        "192776": {
+          "name": "Mohab Samy",
+          "rating": 6.4,
+          "yellow_cards": 2
+        },
+        "122021": {
+          "name": "Mohamed Diab",
+          "rating": 6.4
+        },
+        "108242": {
+          "name": "Momen Rady",
+          "rating": 6.3,
+          "red_cards": 1
+        },
+        "243833": {
+          "name": "Islam Halima",
+          "yellow_cards": 1
+        },
+        "140353": {
+          "name": "Mohamed El Kout",
+          "yellow_cards": 1
+        },
+        "116858": {
+          "name": "Mohamed Hozian",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "552:22143": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "122016": {
+          "name": "Mostafa Ziko",
+          "goals": 4,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.2
+        },
+        "53016": {
+          "name": "Youssef Ibrahim Obama",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "85495": {
+          "name": "Mahmoud Saber",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 7.0
+        },
+        "52008": {
+          "name": "Mohanad Lasheen",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.3,
+          "yellow_cards": 1
+        },
+        "46406": {
+          "name": "Mostafa Fathi",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "51559": {
+          "name": "Nasser Maher",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.1,
+          "yellow_cards": 2,
+          "penalty_missed": 1
+        },
+        "191372": {
+          "name": "Odeh Fakhouri",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1
+        },
+        "119329": {
+          "name": "Zalaka",
+          "goals": 2,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 2,
+          "penalty_missed": 0
+        },
+        "52948": {
+          "name": "Abdelrahman Magdi",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "51608": {
+          "name": "Ahmed Samy",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.1,
+          "yellow_cards": 3
+        },
+        "52830": {
+          "name": "El Karti",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 3
+        },
+        "147750": {
+          "name": "Nadhir Benbouali",
+          "goals": 1,
+          "penalty_goals": 0,
+          "yellow_cards": 1
+        },
+        "1188": {
+          "name": "Karim Hafez",
+          "goals": 1,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 6.9,
+          "yellow_cards": 2,
+          "penalty_missed": 0
+        },
+        "87904": {
+          "name": "Mohamed Chibi",
+          "assists": 3,
+          "rating": 7.1,
+          "yellow_cards": 1
+        },
+        "49592": {
+          "name": "Ahmed El Shenawy",
+          "rating": 7.0
+        },
+        "70460": {
+          "name": "Mahmoud Marei",
+          "rating": 6.9,
+          "yellow_cards": 3
+        },
+        "85949": {
+          "name": "Ahmed Abdelkader",
+          "rating": 6.6
+        },
+        "122042": {
+          "name": "Ahmed Atef Otta",
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "121803": {
+          "name": "Eyad El Askalany",
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "57492": {
+          "name": "Dodo Elgabas",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "552:8200": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "4576": {
+          "name": "Ahmed Sayed Zizo",
+          "goals": 4,
+          "penalty_goals": 2,
+          "assists": 3,
+          "rating": 7.6,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "52811": {
+          "name": "Achraf Bencharki",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.3,
+          "yellow_cards": 2,
+          "penalty_missed": 1
+        },
+        "197117": {
+          "name": "Ali Mahmoud",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 7.1,
+          "yellow_cards": 1
+        },
+        "124950": {
+          "name": "Omar El Saaiy",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 7.1,
+          "yellow_cards": 2
+        },
+        "72314": {
+          "name": "Achraf Dari",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "60463": {
+          "name": "Emam Ashour",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.9
+        },
+        "51614": {
+          "name": "Hussein El Shahat",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "73232": {
+          "name": "Marwan Ateya",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.0,
+          "yellow_cards": 3
+        },
+        "51509": {
+          "name": "Mohamed Hany",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "51533": {
+          "name": "Mohamed Magdy Afsha",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1
+        },
+        "108306": {
+          "name": "Monsef Bakrar",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.9
+        },
+        "52888": {
+          "name": "Taher Mohamed Taher",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 7.1,
+          "yellow_cards": 1
+        },
+        "51645": {
+          "name": "Yasser Ibrahim",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "105588": {
+          "name": "Soufiane Benjdida",
+          "assists": 2,
+          "rating": 6.8
+        },
+        "84443": {
+          "name": "Ahmed Kouka",
+          "assists": 1,
+          "rating": 6.8
+        },
+        "79873": {
+          "name": "Mostafa Shobeir Oufa",
+          "rating": 6.8
+        },
+        "50181": {
+          "name": "Akram Tawfik",
+          "rating": 6.7
+        },
+        "73011": {
+          "name": "Ahmed Eid",
+          "yellow_cards": 1
+        },
+        "206933": {
+          "name": "Aqtay Abdallah",
+          "yellow_cards": 1
+        },
+        "187887": {
+          "name": "Tawfik Mohamed",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "552:50527": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "52852": {
+          "name": "Ahmed Yasser Rayan",
+          "goals": 4,
+          "penalty_goals": 2,
+          "assists": 1,
+          "rating": 7.0,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "161612": {
+          "name": "Salah Bouchama",
+          "goals": 3,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "79876": {
+          "name": "Osama Faisal",
+          "goals": 2,
+          "penalty_goals": 0
+        },
+        "79526": {
+          "name": "Anderson Ceará",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.9
+        },
+        "204009": {
+          "name": "Karim Hamed",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "188259": {
+          "name": "Khaled Sayed Abdelshafi",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "60483": {
+          "name": "Hesham Salah",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "69101": {
+          "name": "Yaw Annor",
+          "assists": 1,
+          "rating": 6.5
+        },
+        "85765": {
+          "name": "Ali Hamdi",
+          "assists": 1,
+          "rating": 7.0,
+          "yellow_cards": 3
+        },
+        "85882": {
+          "name": "Mostafa Shalaby",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "85794": {
+          "name": "Ahmed Meteb",
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "85913": {
+          "name": "Amir Medhat",
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "188374": {
+          "name": "Mohamed Ashraf Bencharki",
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "196758": {
+          "name": "Dao Cyrille",
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "85741": {
+          "name": "Ahmed Amin Oufa",
+          "rating": 6.5,
+          "yellow_cards": 1,
+          "penalty_goals": 0,
+          "penalty_missed": 1
+        },
+        "60402": {
+          "name": "Mahmoud El Gazar",
+          "rating": 6.5,
+          "yellow_cards": 3
+        },
+        "104286": {
+          "name": "Mody Naser",
+          "rating": 6.4,
+          "yellow_cards": 4
+        },
+        "51540": {
+          "name": "Abdelaziz El Balouty",
+          "rating": 6.4,
+          "yellow_cards": 1
+        },
+        "51742": {
+          "name": "Ahmed Madbouli",
+          "rating": 6.4,
+          "yellow_cards": 1
+        },
+        "187885": {
+          "name": "Rashad El Metwaly",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "552:29732": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "85833": {
+          "name": "Ahmed Atef",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.1
+        },
+        "123849": {
+          "name": "Abdelrahman El Banouby",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "116770": {
+          "name": "Rafaat Khalil",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "129644": {
+          "name": "Abdo Gouda",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "54760": {
+          "name": "Ahmed Adel Messi",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.7
+        },
+        "240258": {
+          "name": "Marwane Hajij",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "218724": {
+          "name": "Mohamed Hussein",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.5
+        },
+        "245181": {
+          "name": "Mousa Mohamed",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "203111": {
+          "name": "Omar Khedr",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "121842": {
+          "name": "Tarek Alaa",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "189341": {
+          "name": "Wajdi Nabhan",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "yellow_cards": 1
+        },
+        "70780": {
+          "name": "Ahmed El-Saghiri",
+          "goals": 1,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 6.8,
+          "penalty_missed": 0
+        },
+        "187694": {
+          "name": "Sameh Ibrahim",
+          "assists": 1,
+          "yellow_cards": 1
+        },
+        "10336": {
+          "name": "Mohamed Ibrahim",
+          "assists": 1,
+          "rating": 6.7
+        },
+        "85744": {
+          "name": "Mostafa Saad Messi",
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "51534": {
+          "name": "Ali Lotfi",
+          "rating": 6.7
+        },
+        "171946": {
+          "name": "Mohamed Ezz",
+          "rating": 6.6
+        },
+        "108652": {
+          "name": "Mohamed Rabia",
+          "rating": 6.6,
+          "yellow_cards": 2,
+          "red_cards": 1
+        },
+        "129641": {
+          "name": "Mahmoud Ouka",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "52979": {
+          "name": "Abdallah Bakri",
+          "rating": 6.5,
+          "yellow_cards": 3
+        }
+      }
+    },
+    "552:8302": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "52905": {
+          "name": "Ahmed Bahbah",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "51787": {
+          "name": "Mostafa El Badry",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "108615": {
+          "name": "Godwin Chika",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "85905": {
+          "name": "Badr Mousa",
+          "goals": 2,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "106822": {
+          "name": "Abubakar Liadi",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.5
+        },
+        "153605": {
+          "name": "Freddy Michael Kouablan",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.3,
+          "yellow_cards": 1
+        },
+        "140352": {
+          "name": "Mohamed Ali Okasha",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.8
+        },
+        "244634": {
+          "name": "Omar Diyaa",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "188266": {
+          "name": "Mohamed Dodo",
+          "assists": 1,
+          "rating": 6.9
+        },
+        "119327": {
+          "name": "Adham Hamed",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "245292": {
+          "name": "Youssef Abdel-Tawab",
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "51676": {
+          "name": "Karim El Deeb",
+          "rating": 6.5
+        },
+        "140543": {
+          "name": "Abdelrahman Ramadan",
+          "rating": 6.5
+        },
+        "178738": {
+          "name": "Islam Abdallah",
+          "rating": 6.4
+        },
+        "121650": {
+          "name": "Barakat Haggag",
+          "rating": 6.3,
+          "yellow_cards": 2
+        },
+        "49590": {
+          "name": "Omar Salah",
+          "rating": 6.2
+        }
+      }
+    },
+    "552:8201": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "138727": {
+          "name": "Chico Banza",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.9,
+          "yellow_cards": 2
+        },
+        "79803": {
+          "name": "Ahmed Sherif",
+          "goals": 3,
+          "penalty_goals": 1,
+          "rating": 6.9,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "79870": {
+          "name": "Hossam Ashraf",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "62293": {
+          "name": "Oday Dabbagh",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.2,
+          "yellow_cards": 1
+        },
+        "129637": {
+          "name": "Ahmed Esho",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.4
+        },
+        "171643": {
+          "name": "Mohamed El Sayed",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1
+        },
+        "225166": {
+          "name": "Mohamed Hamad",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.9
+        },
+        "70989": {
+          "name": "Mohamed Ismail",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 7.0
+        },
+        "115413": {
+          "name": "Mahmoud Bentayg",
+          "assists": 2,
+          "rating": 7.4,
+          "yellow_cards": 1
+        },
+        "44057": {
+          "name": "Omar Gaber",
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "72937": {
+          "name": "Mohamed Shehata",
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "56674": {
+          "name": "Mahdi Soliman",
+          "rating": 7.0
+        },
+        "49596": {
+          "name": "Mahmoud Hamdy",
+          "rating": 6.9,
+          "yellow_cards": 3
+        },
+        "150460": {
+          "name": "Ahmed Rabie",
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "49591": {
+          "name": "Ahmed Fatouh",
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "46409": {
+          "name": "Abdallah Said",
+          "rating": 6.7
+        },
+        "52897": {
+          "name": "Nasser Mansy",
+          "rating": 6.4
+        },
+        "105458": {
+          "name": "Adam Kaied",
+          "yellow_cards": 2
+        },
+        "96328": {
+          "name": "Ahmed Hossam",
+          "yellow_cards": 1
+        },
+        "272489": {
+          "name": "Moaz Ibrahim",
+          "yellow_cards": 1
+        },
+        "71089": {
+          "name": "Mostafa El Zenary",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "552:8300": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "83180": {
+          "name": "Hossam Ghanem",
+          "goals": 3,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "203914": {
+          "name": "Hamed Abdallah",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.2
+        },
+        "106625": {
+          "name": "Emad Mayhoub",
+          "goals": 2,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 7.0,
+          "penalty_missed": 0
+        },
+        "10066": {
+          "name": "Kahraba",
+          "goals": 2,
+          "penalty_goals": 2,
+          "assists": 1,
+          "rating": 6.8,
+          "penalty_missed": 0
+        },
+        "56676": {
+          "name": "Ahmed Kalousha",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "179511": {
+          "name": "Ali Ehab",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "185649": {
+          "name": "Mohamed Essam",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7
+        },
+        "86630": {
+          "name": "Mohamed Sherif",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "110963": {
+          "name": "Mohamed El Nahas",
+          "assists": 1,
+          "rating": 7.1,
+          "yellow_cards": 1
+        },
+        "72951": {
+          "name": "Ziad Kamal",
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 3
+        },
+        "218726": {
+          "name": "Sayed Said",
+          "rating": 6.7
+        },
+        "125698": {
+          "name": "Seif Elkhashab",
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "104440": {
+          "name": "Marwan Daoud",
+          "rating": 6.6
+        },
+        "102982": {
+          "name": "Ahmed Mahmoud",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "218244": {
+          "name": "Mohamed Abdelbasir Sharkia",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "104545": {
+          "name": "Abdelrahman Samir",
+          "rating": 6.3,
+          "yellow_cards": 2
+        },
+        "117582": {
+          "name": "Ahmed Nader Hawash",
+          "rating": 6.2,
+          "yellow_cards": 1
+        },
+        "122472": {
+          "name": "Mohamed Hamdi Ibrahim",
+          "rating": 6.1,
+          "yellow_cards": 3,
+          "penalty_goals": 0,
+          "penalty_missed": 1
+        },
+        "218247": {
+          "name": "Hazem Mohamed Temsah",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "552:8306": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "50180": {
+          "name": "Islam Mohareb",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.0
+        },
+        "52902": {
+          "name": "Ahmed Alaa",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "206833": {
+          "name": "Ahmed Tarek",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "52962": {
+          "name": "Kareem Tarek",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "151672": {
+          "name": "Mohamed Atef",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.0,
+          "yellow_cards": 2,
+          "penalty_missed": 1
+        },
+        "187888": {
+          "name": "Khaled Aboziada",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 4
+        },
+        "39847": {
+          "name": "Amro Tarek",
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "86016": {
+          "name": "Mohamed Camacho",
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "55490": {
+          "name": "Ahmed Zola",
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "189072": {
+          "name": "Hamed Khaled El Gabry",
+          "rating": 6.6
+        },
+        "136921": {
+          "name": "Ismaïl Ouro-Agoro",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "103981": {
+          "name": "Mostafa El Khawaga",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "114563": {
+          "name": "Fares Hatem",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "51629": {
+          "name": "Khaled Sotohi",
+          "rating": 6.5,
+          "yellow_cards": 1,
+          "red_cards": 1
+        },
+        "51811": {
+          "name": "Omar Radwan",
+          "rating": 6.5,
+          "red_cards": 1
+        },
+        "142787": {
+          "name": "Zaghloul Mohamed Desouki",
+          "rating": 6.3,
+          "yellow_cards": 1
+        },
+        "233814": {
+          "name": "Yehia Mostafa",
+          "rating": 6.2,
+          "yellow_cards": 3,
+          "red_cards": 1
+        },
+        "224626": {
+          "name": "Komi Arnaud Komlavi",
+          "rating": 6.2,
+          "yellow_cards": 2
+        },
+        "51632": {
+          "name": "Emad El Sayed",
+          "rating": 5.9
+        },
+        "203113": {
+          "name": "Ahmed Wahid",
+          "red_cards": 1
+        },
+        "85921": {
+          "name": "Mohamed Hany",
+          "red_cards": 1
+        }
+      }
+    },
+    "11:132": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "39789": {
+          "name": "Raphinha",
+          "goals": 22,
+          "penalty_goals": 5,
+          "assists": 4,
+          "rating": 8.1,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "131182": {
+          "name": "Lamine Yamal",
+          "goals": 12,
+          "penalty_goals": 1,
+          "assists": 11,
+          "rating": 8.3,
+          "yellow_cards": 4,
+          "penalty_missed": 1
+        },
+        "104702": {
+          "name": "Fermín López",
+          "goals": 10,
+          "penalty_goals": 0,
+          "assists": 6,
+          "rating": 7.7,
+          "yellow_cards": 4,
+          "red_cards": 1
+        },
+        "14829": {
+          "name": "Gabriel Jesus",
+          "goals": 5,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.3
+        },
+        "72497": {
+          "name": "Anthony Gordon",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 5,
+          "rating": 7.1,
+          "yellow_cards": 1
+        },
+        "71367": {
+          "name": "Karim Adeyemi",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 4,
+          "rating": 7.2,
+          "yellow_cards": 2
+        },
+        "38403": {
+          "name": "Dani Olmo",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 4,
+          "rating": 7.3,
+          "yellow_cards": 1
+        },
+        "62124": {
+          "name": "Eric Garcia",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.9
+        },
+        "98693": {
+          "name": "Gavi",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7
+        },
+        "148962": {
+          "name": "Gerard Martín",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.0,
+          "yellow_cards": 2
+        },
+        "6795": {
+          "name": "João Cancelo",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 6.9,
+          "yellow_cards": 3
+        },
+        "55138": {
+          "name": "Jules Koundé",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.0
+        },
+        "69251": {
+          "name": "Pedri",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 4,
+          "rating": 7.1,
+          "yellow_cards": 1
+        },
+        "39961": {
+          "name": "Rodri Hernández",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "144815": {
+          "name": "Xavi Espart",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "yellow_cards": 1
+        },
+        "144850": {
+          "name": "Marc Bernal",
+          "assists": 2,
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "138032": {
+          "name": "Pau Cubarsí",
+          "assists": 2,
+          "rating": 6.9,
+          "yellow_cards": 2
+        },
+        "98688": {
+          "name": "Alejandro Baldé",
+          "assists": 1,
+          "yellow_cards": 1
+        },
+        "6784": {
+          "name": "Andreas Christensen",
+          "assists": 1,
+          "rating": 6.8
+        },
+        "82341": {
+          "name": "Joan García",
+          "rating": 6.8
+        }
+      }
+    },
+    "11:131": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "39820": {
+          "name": "Kylian Mbappe",
+          "goals": 15,
+          "penalty_goals": 4,
+          "assists": 3,
+          "rating": 7.7,
+          "yellow_cards": 3,
+          "penalty_missed": 2
+        },
+        "101365": {
+          "name": "Arda Güler",
+          "goals": 5,
+          "penalty_goals": 0,
+          "assists": 7,
+          "rating": 8.1,
+          "yellow_cards": 1
+        },
+        "73000": {
+          "name": "Jude Bellingham",
+          "goals": 5,
+          "penalty_goals": 0,
+          "assists": 6,
+          "rating": 7.7,
+          "yellow_cards": 2,
+          "red_cards": 1
+        },
+        "152810": {
+          "name": "Carlos Espí",
+          "goals": 4,
+          "penalty_goals": 0,
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "48298": {
+          "name": "Vinicius Júnior",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.1,
+          "yellow_cards": 2,
+          "red_cards": 1
+        },
+        "201651": {
+          "name": "Yan Diomande",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.0,
+          "yellow_cards": 2
+        },
+        "5542": {
+          "name": "Antonio Rüdiger",
+          "goals": 2,
+          "penalty_goals": 0,
+          "yellow_cards": 1
+        },
+        "104643": {
+          "name": "Alvaro Carreras",
+          "goals": 1,
+          "penalty_goals": 0,
+          "yellow_cards": 2
+        },
+        "4461": {
+          "name": "Bernardo Silva",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "124224": {
+          "name": "Dean Huijsen",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 7.1,
+          "yellow_cards": 2,
+          "red_cards": 1
+        },
+        "66764": {
+          "name": "Eduardo Camavinga",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.9,
+          "yellow_cards": 3
+        },
+        "41053": {
+          "name": "Federico Valverde",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.1
+        },
+        "45861": {
+          "name": "Trent Alexander-Arnold",
+          "assists": 1
+        },
+        "56328": {
+          "name": "Aurélien Tchouaméni",
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 3,
+          "red_cards": 1
+        },
+        "826": {
+          "name": "Thibaut Courtois",
+          "rating": 6.8
+        },
+        "50191": {
+          "name": "Marc Cucurella",
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "48863": {
+          "name": "Ibrahima Konaté",
+          "rating": 6.6,
+          "yellow_cards": 4
+        },
+        "42691": {
+          "name": "Denzel Dumfries",
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "48804": {
+          "name": "Andriy Lunin",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "11:137": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "152287": {
+          "name": "Yassir Zabiri",
+          "goals": 13,
+          "penalty_goals": 0,
+          "rating": 7.1,
+          "yellow_cards": 4
+        },
+        "177316": {
+          "name": "Pablo García",
+          "goals": 3,
+          "penalty_goals": 0,
+          "rating": 6.9
+        },
+        "3640": {
+          "name": "Sergio Canales",
+          "goals": 3,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 7.0,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "144942": {
+          "name": "Iker Luque",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.6,
+          "yellow_cards": 3
+        },
+        "80992": {
+          "name": "Iván Martín",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "109666": {
+          "name": "Jeanuël Belocian",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "134131": {
+          "name": "Maguette Gueye",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "219116": {
+          "name": "Sergio Martínez",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "61305": {
+          "name": "Andrés Martín",
+          "goals": 1,
+          "penalty_goals": 1,
+          "penalty_missed": 1
+        },
+        "69120": {
+          "name": "Iñigo Vicente",
+          "assists": 5,
+          "rating": 7.1,
+          "yellow_cards": 4
+        },
+        "176375": {
+          "name": "Jorge Salinas",
+          "assists": 2,
+          "rating": 6.7,
+          "yellow_cards": 5
+        },
+        "117400": {
+          "name": "Álvaro Mantilla",
+          "assists": 1,
+          "rating": 6.1,
+          "yellow_cards": 3
+        },
+        "46463": {
+          "name": "Asier Villalibre",
+          "assists": 1,
+          "rating": 6.2
+        },
+        "68870": {
+          "name": "André Almeida",
+          "assists": 1,
+          "rating": 6.7,
+          "red_cards": 1
+        },
+        "62002": {
+          "name": "Pablo Ramon",
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 5
+        },
+        "117017": {
+          "name": "Matteo Prati",
+          "rating": 6.7
+        },
+        "100495": {
+          "name": "Julen Agirrezabala",
+          "rating": 6.4,
+          "yellow_cards": 1
+        },
+        "224045": {
+          "name": "Pedro Felipe",
+          "rating": 6.4,
+          "yellow_cards": 2
+        },
+        "44865": {
+          "name": "Aaron Martín",
+          "rating": 6.3
+        },
+        "125426": {
+          "name": "Facundo Gonzalez",
+          "yellow_cards": 2
+        },
+        "133283": {
+          "name": "Giorgi Guliashvili",
+          "yellow_cards": 1
+        },
+        "113069": {
+          "name": "Gustavo Puerta",
+          "yellow_cards": 1
+        },
+        "73867": {
+          "name": "Manu Hernando",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "11:143": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "42614": {
+          "name": "Ante Budimir",
+          "goals": 10,
+          "penalty_goals": 5,
+          "rating": 7.0,
+          "yellow_cards": 2
+        },
+        "78152": {
+          "name": "Aimar Oroz",
+          "goals": 1,
+          "penalty_goals": 0,
+          "yellow_cards": 1
+        },
+        "60530": {
+          "name": "Alejandro Catena",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 3,
+          "red_cards": 1
+        },
+        "155770": {
+          "name": "Asier Osambela",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.3,
+          "yellow_cards": 2
+        },
+        "48476": {
+          "name": "Kike Barja",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.5,
+          "yellow_cards": 4
+        },
+        "70635": {
+          "name": "Raúl García",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "5955": {
+          "name": "Ruben García",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "5814": {
+          "name": "Moi Gomez",
+          "assists": 2,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "83673": {
+          "name": "Raul Moro",
+          "assists": 2,
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "47407": {
+          "name": "Valentin Rosier",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 4
+        },
+        "126644": {
+          "name": "Iker Muñoz",
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "81292": {
+          "name": "Enzo Boyomo",
+          "rating": 6.6
+        },
+        "69692": {
+          "name": "Jon Moncayola",
+          "rating": 6.4,
+          "yellow_cards": 4
+        },
+        "116624": {
+          "name": "Jonathan Dubasin",
+          "rating": 6.4,
+          "yellow_cards": 1
+        },
+        "44731": {
+          "name": "Sergio Herrera",
+          "rating": 6.4,
+          "yellow_cards": 3
+        },
+        "12451": {
+          "name": "Lucas Torró",
+          "rating": 6.3,
+          "yellow_cards": 2
+        },
+        "116962": {
+          "name": "Abel Bretones",
+          "rating": 6.3,
+          "yellow_cards": 3
+        },
+        "153751": {
+          "name": "Íñigo Arguibide",
+          "rating": 6.1
+        },
+        "116244": {
+          "name": "Jorge Herrando",
+          "yellow_cards": 1
+        },
+        "183092": {
+          "name": "Rockson Yeboah",
+          "yellow_cards": 1
+        },
+        "228996": {
+          "name": "Unai Santos",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "11:136": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "101119": {
+          "name": "Roberto Fernández",
+          "goals": 8,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "140643": {
+          "name": "Álex Calatrava",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.6,
+          "yellow_cards": 3
+        },
+        "105282": {
+          "name": "Bryan Zaragoza",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "98900": {
+          "name": "Clemens Riedel",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.9,
+          "yellow_cards": 5
+        },
+        "48452": {
+          "name": "Edu Expósito",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 4
+        },
+        "180080": {
+          "name": "Javi Hernández",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 7,
+          "rating": 6.9,
+          "yellow_cards": 4
+        },
+        "43372": {
+          "name": "Leandro Cabrera",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 2
+        },
+        "176751": {
+          "name": "Marcos Fernández",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "80607": {
+          "name": "Tyrhys Dolan",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.6
+        },
+        "157844": {
+          "name": "Rafel Bauzà",
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "13300": {
+          "name": "Pere Milla",
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "90885": {
+          "name": "Omar El Hilali",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 2,
+          "red_cards": 2
+        },
+        "81880": {
+          "name": "Ángel Fortuño",
+          "rating": 7.1,
+          "yellow_cards": 1
+        },
+        "60609": {
+          "name": "Vanja Drkusic",
+          "rating": 7.1
+        },
+        "50910": {
+          "name": "Unai Núñez",
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "115970": {
+          "name": "Quilindschy Hartman",
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "200113": {
+          "name": "Roger Hinojo",
+          "rating": 6.5,
+          "yellow_cards": 5
+        },
+        "70525": {
+          "name": "Pol Lozano",
+          "rating": 6.5,
+          "yellow_cards": 2
+        },
+        "134284": {
+          "name": "Gabriel Moscardo",
+          "rating": 6.5,
+          "yellow_cards": 2
+        },
+        "80971": {
+          "name": "Urko González",
+          "rating": 6.3,
+          "yellow_cards": 3
+        },
+        "269712": {
+          "name": "Alejandro Santiago",
+          "yellow_cards": 2
+        },
+        "60332": {
+          "name": "Javi Puado",
+          "yellow_cards": 1,
+          "penalty_goals": 0,
+          "penalty_missed": 1
+        }
+      }
+    },
+    "11:134": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "39937": {
+          "name": "Alex Grimaldo",
+          "goals": 8,
+          "penalty_goals": 5,
+          "assists": 2,
+          "rating": 7.3,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "78052": {
+          "name": "Álex Baena",
+          "goals": 7,
+          "penalty_goals": 0,
+          "assists": 4,
+          "rating": 7.3,
+          "yellow_cards": 4
+        },
+        "99450": {
+          "name": "Giuliano Simeone",
+          "goals": 5,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "59838": {
+          "name": "Jonathan David",
+          "goals": 5,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.3,
+          "yellow_cards": 1
+        },
+        "61901": {
+          "name": "Lee Kang-in",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.0,
+          "yellow_cards": 2
+        },
+        "61973": {
+          "name": "Julian Alvarez",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 6,
+          "rating": 7.2
+        },
+        "105670": {
+          "name": "Marc Pubill",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 5
+        },
+        "39670": {
+          "name": "Ademola Lookman",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.5,
+          "yellow_cards": 2
+        },
+        "44331": {
+          "name": "Cristian Romero",
+          "goals": 1,
+          "penalty_goals": 0,
+          "yellow_cards": 2
+        },
+        "73886": {
+          "name": "Johnny Cardoso",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 3
+        },
+        "62054": {
+          "name": "Robin Le Normand",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.6,
+          "yellow_cards": 2,
+          "red_cards": 1
+        },
+        "60211": {
+          "name": "David Hancko",
+          "assists": 2,
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "108252": {
+          "name": "Pablo Barrios",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "12744": {
+          "name": "Marcos Llorente",
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 3
+        },
+        "49615": {
+          "name": "Morten Hjulmand",
+          "rating": 6.8,
+          "yellow_cards": 3
+        },
+        "121": {
+          "name": "Koke",
+          "rating": 6.6
+        },
+        "5739": {
+          "name": "Jan Oblak",
+          "rating": 6.5
+        },
+        "122895": {
+          "name": "Rodrigo Mendoza",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "40609": {
+          "name": "Alexander Sorloth",
+          "yellow_cards": 1
+        },
+        "136943": {
+          "name": "Arnau Ortiz",
+          "yellow_cards": 1
+        },
+        "422": {
+          "name": "Jose Maria Gimenez",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "11:152": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "141992": {
+          "name": "Adrián Niño",
+          "goals": 7,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "102524": {
+          "name": "Carlos Dotor",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 6.6,
+          "yellow_cards": 3
+        },
+        "61627": {
+          "name": "Jens Cajuste",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "73316": {
+          "name": "Pablo Martínez",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "179129": {
+          "name": "Chupe",
+          "goals": 1,
+          "penalty_goals": 1,
+          "rating": 6.4,
+          "yellow_cards": 4,
+          "penalty_missed": 1
+        },
+        "78614": {
+          "name": "Juan Cruz",
+          "assists": 1,
+          "rating": 6.2,
+          "yellow_cards": 1
+        },
+        "204432": {
+          "name": "Rafita Garrido",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "78489": {
+          "name": "Ramón Enríquez",
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 3
+        },
+        "80283": {
+          "name": "David Larrubia",
+          "assists": 1,
+          "rating": 6.3,
+          "yellow_cards": 4
+        },
+        "203973": {
+          "name": "Ángel Recio",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "197744": {
+          "name": "Rafa Rodríguez",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "146154": {
+          "name": "Izan Merino",
+          "rating": 6.4
+        },
+        "42916": {
+          "name": "Einar Galilea",
+          "rating": 6.4,
+          "yellow_cards": 3
+        },
+        "105487": {
+          "name": "Dani Lorenzo",
+          "rating": 6.3,
+          "yellow_cards": 1
+        },
+        "86781": {
+          "name": "José Salinas",
+          "rating": 6.3,
+          "yellow_cards": 1
+        },
+        "62537": {
+          "name": "Joaquín Muñoz",
+          "rating": 6.2,
+          "yellow_cards": 1
+        },
+        "177511": {
+          "name": "Carlos Puga",
+          "rating": 6.1,
+          "yellow_cards": 5
+        },
+        "51018": {
+          "name": "Alfonso Herrero",
+          "rating": 5.8,
+          "yellow_cards": 2
+        },
+        "178759": {
+          "name": "Diego Murillo",
+          "yellow_cards": 2
+        },
+        "144356": {
+          "name": "Adam Aznou",
+          "yellow_cards": 1,
+          "red_cards": 1
+        },
+        "55719": {
+          "name": "Eneko Jauregi",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "11:148": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "1858": {
+          "name": "Pierre Aubameyang",
+          "goals": 7,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.2,
+          "yellow_cards": 1
+        },
+        "225809": {
+          "name": "Bil Nsongo",
+          "goals": 3,
+          "penalty_goals": 0,
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "88153": {
+          "name": "Mario Soriano",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "105566": {
+          "name": "Diego Villares",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "74442": {
+          "name": "Giacomo Quagliata",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.8,
+          "yellow_cards": 4
+        },
+        "105097": {
+          "name": "Luismi Cruz",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.8,
+          "yellow_cards": 3
+        },
+        "100377": {
+          "name": "Zakaria Eddahchouri",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "125385": {
+          "name": "Yeremay Hernández",
+          "goals": 1,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 3,
+          "penalty_missed": 0
+        },
+        "104695": {
+          "name": "Marc Casadó",
+          "assists": 1,
+          "rating": 6.5
+        },
+        "50973": {
+          "name": "Miguel Loureiro",
+          "assists": 1,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "70214": {
+          "name": "Riki Rodríguez",
+          "assists": 1,
+          "rating": 6.5
+        },
+        "124213": {
+          "name": "Lorenzo Amatucci",
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 4,
+          "red_cards": 1
+        },
+        "422": {
+          "name": "Jose Maria Gimenez",
+          "rating": 6.7,
+          "yellow_cards": 4
+        },
+        "159418": {
+          "name": "Jonathan Asp Jensen",
+          "rating": 6.7
+        },
+        "116603": {
+          "name": "Adrià Altimira",
+          "rating": 6.5,
+          "yellow_cards": 1,
+          "red_cards": 1
+        },
+        "81076": {
+          "name": "Leo Román",
+          "rating": 6.4
+        },
+        "12712": {
+          "name": "Adama Traoré",
+          "rating": 6.4,
+          "yellow_cards": 1
+        },
+        "6069": {
+          "name": "Ximo Navarro",
+          "rating": 6.4,
+          "yellow_cards": 3
+        },
+        "174616": {
+          "name": "David Mella",
+          "rating": 6.4,
+          "yellow_cards": 1
+        },
+        "45492": {
+          "name": "Álvaro Fernández",
+          "yellow_cards": 1
+        },
+        "196782": {
+          "name": "Bright Ede",
+          "yellow_cards": 1
+        },
+        "109727": {
+          "name": "Lucas Noubi",
+          "yellow_cards": 1
+        },
+        "27736": {
+          "name": "Angeliño",
+          "red_cards": 1
+        }
+      }
+    },
+    "11:174": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "73623": {
+          "name": "Sergio Camello",
+          "goals": 7,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.1,
+          "yellow_cards": 6
+        },
+        "5892": {
+          "name": "Álvaro García",
+          "goals": 4,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "68280": {
+          "name": "Jorge De Frutos",
+          "goals": 4,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.0,
+          "yellow_cards": 1,
+          "red_cards": 1
+        },
+        "61909": {
+          "name": "Adrià Pedrosa",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "66385": {
+          "name": "Andrei Rațiu",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.6
+        },
+        "5786": {
+          "name": "Unai López",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.3,
+          "yellow_cards": 5
+        },
+        "69147": {
+          "name": "Isi Palazón",
+          "assists": 1,
+          "rating": 6.6
+        },
+        "243994": {
+          "name": "Gnangoro Bouare",
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 3
+        },
+        "54002": {
+          "name": "Pedro Díaz",
+          "rating": 6.7,
+          "yellow_cards": 1,
+          "red_cards": 1
+        },
+        "70316": {
+          "name": "Giorgi Tsitaishvili",
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "38232": {
+          "name": "Óscar Valentín",
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "43340": {
+          "name": "Florian Lejeune",
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "70705": {
+          "name": "Pathé Ciss",
+          "rating": 6.5,
+          "yellow_cards": 6,
+          "penalty_goals": 0,
+          "penalty_missed": 1
+        },
+        "58013": {
+          "name": "Mujaid Sadick",
+          "rating": 6.5
+        },
+        "12642": {
+          "name": "Emil Audero",
+          "rating": 6.4
+        },
+        "73275": {
+          "name": "Alemão",
+          "rating": 6.3,
+          "yellow_cards": 2
+        },
+        "69098": {
+          "name": "Randy Nteka",
+          "rating": 6.3,
+          "yellow_cards": 1
+        },
+        "10623": {
+          "name": "Ivan Balliu",
+          "rating": 6.1,
+          "yellow_cards": 1
+        },
+        "116531": {
+          "name": "Fran Pérez",
+          "rating": 6.1,
+          "yellow_cards": 1,
+          "red_cards": 1
+        }
+      }
+    },
+    "11:154": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "80670": {
+          "name": "Luka Sučić",
+          "goals": 6,
+          "penalty_goals": 0,
+          "rating": 7.2,
+          "yellow_cards": 4
+        },
+        "114922": {
+          "name": "Orri Óskarsson",
+          "goals": 4,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.5,
+          "red_cards": 1
+        },
+        "39775": {
+          "name": "Mikel Oyarzabal",
+          "goals": 4,
+          "penalty_goals": 1,
+          "assists": 5,
+          "rating": 7.0,
+          "yellow_cards": 2,
+          "penalty_missed": 0
+        },
+        "12336": {
+          "name": "Goncalo Guedes",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.7
+        },
+        "66364": {
+          "name": "Ander Barrenetxea",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.7
+        },
+        "41891": {
+          "name": "Carlos Soler",
+          "goals": 2,
+          "penalty_goals": 1,
+          "assists": 3,
+          "rating": 7.1,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "94671": {
+          "name": "Arsen Zakharyan",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.6
+        },
+        "84898": {
+          "name": "Beñat Turrientes",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "219077": {
+          "name": "Job Ochieng",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 6.4
+        },
+        "145519": {
+          "name": "Jon Martín",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.9,
+          "yellow_cards": 3,
+          "red_cards": 1
+        },
+        "67424": {
+          "name": "Takefusa Kubo",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.8
+        },
+        "42341": {
+          "name": "Yangel Herrera",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 4
+        },
+        "144178": {
+          "name": "Héctor Fort",
+          "assists": 1,
+          "rating": 6.3,
+          "yellow_cards": 1
+        },
+        "178787": {
+          "name": "Jon Gorrotxategi",
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "53852": {
+          "name": "Sergio Gómez",
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "124314": {
+          "name": "Mamadou Sarr",
+          "rating": 6.4,
+          "yellow_cards": 4
+        },
+        "74570": {
+          "name": "Jon Aramburu",
+          "rating": 6.3,
+          "yellow_cards": 5
+        },
+        "42107": {
+          "name": "Igor Zubeldía",
+          "rating": 6.3,
+          "yellow_cards": 5
+        },
+        "14832": {
+          "name": "Álex Remiro",
+          "rating": 6.2,
+          "yellow_cards": 1
+        },
+        "62343": {
+          "name": "Aihen Muñoz",
+          "yellow_cards": 1
+        },
+        "191217": {
+          "name": "Luken Beitia",
+          "yellow_cards": 1
+        },
+        "121035": {
+          "name": "Pablo Marín",
+          "red_cards": 1
+        }
+      }
+    },
+    "11:156": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "73879": {
+          "name": "Fer Niño",
+          "goals": 6,
+          "penalty_goals": 1,
+          "rating": 6.7,
+          "yellow_cards": 2,
+          "penalty_missed": 0
+        },
+        "148096": {
+          "name": "Buba Sangaré",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 6.3,
+          "yellow_cards": 1
+        },
+        "82862": {
+          "name": "Germán Valera",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "109687": {
+          "name": "Abiel Osorio",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.4,
+          "yellow_cards": 1
+        },
+        "116602": {
+          "name": "Marc Aguado",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.6,
+          "yellow_cards": 3
+        },
+        "110894": {
+          "name": "Martim Neto",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "101340": {
+          "name": "Roy Revivo",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.0,
+          "yellow_cards": 2
+        },
+        "1916": {
+          "name": "Thomas Lemar",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "106848": {
+          "name": "Facundo Buonanotte",
+          "goals": 1,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 6.3,
+          "yellow_cards": 2,
+          "penalty_missed": 0
+        },
+        "114252": {
+          "name": "Federico Redondo",
+          "goals": 1,
+          "penalty_goals": 1,
+          "rating": 6.3,
+          "yellow_cards": 5,
+          "red_cards": 1,
+          "penalty_missed": 0
+        },
+        "51025": {
+          "name": "Tete Morente",
+          "assists": 3,
+          "rating": 6.5,
+          "yellow_cards": 2
+        },
+        "96597": {
+          "name": "Lucas Cepeda",
+          "assists": 2,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "50185": {
+          "name": "Josán Fernández",
+          "assists": 1,
+          "yellow_cards": 1
+        },
+        "60392": {
+          "name": "Gonzalo Villar",
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 4
+        },
+        "81589": {
+          "name": "Víctor Chust",
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 2
+        },
+        "236726": {
+          "name": "Javi Morcillo",
+          "rating": 6.5,
+          "yellow_cards": 3
+        },
+        "39402": {
+          "name": "Matías Dituro",
+          "rating": 6.3
+        },
+        "148184": {
+          "name": "Ali Houary",
+          "yellow_cards": 1
+        },
+        "5264": {
+          "name": "Ezequiel Ponce",
+          "yellow_cards": 1
+        },
+        "55417": {
+          "name": "Grady Diangana",
+          "yellow_cards": 1
+        },
+        "122047": {
+          "name": "Rubén Sánchez",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "7:110": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "65760": {
+          "name": "Erling Haaland",
+          "goals": 13,
+          "penalty_goals": 1,
+          "rating": 7.5,
+          "penalty_missed": 0
+        },
+        "71578": {
+          "name": "Rayan Cherki",
+          "goals": 5,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.5,
+          "yellow_cards": 2
+        },
+        "74559": {
+          "name": "Enzo Fernandez",
+          "goals": 3,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 2
+        },
+        "65603": {
+          "name": "Antoine Semenyo",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.1
+        },
+        "88054": {
+          "name": "Elliot Anderson",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.2,
+          "yellow_cards": 3
+        },
+        "88064": {
+          "name": "Iliman Ndiaye",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.1,
+          "yellow_cards": 1
+        },
+        "62158": {
+          "name": "Jeremy Doku",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.2
+        },
+        "80805": {
+          "name": "Josko Gvardiol",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 4,
+          "rating": 6.7,
+          "yellow_cards": 3
+        },
+        "70655": {
+          "name": "Marc Guéhi",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "46494": {
+          "name": "Phil Foden",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.9,
+          "yellow_cards": 1,
+          "red_cards": 1
+        },
+        "67": {
+          "name": "Mateo Kovacic",
+          "assists": 1
+        },
+        "142726": {
+          "name": "Ayyoub Bouaddi",
+          "assists": 1,
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "132042": {
+          "name": "Abdukodir Khusanov",
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "41613": {
+          "name": "Ruben Dias",
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "77829": {
+          "name": "Matheus Nunes",
+          "rating": 6.6
+        },
+        "14478": {
+          "name": "Gianluigi Donnarumma",
+          "rating": 6.4,
+          "yellow_cards": 2
+        },
+        "132711": {
+          "name": "Nico O'Reilly",
+          "rating": 6.3,
+          "yellow_cards": 1
+        },
+        "193738": {
+          "name": "Ryan McAidoo",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "7:109": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "82362": {
+          "name": "Nicolas Jackson",
+          "goals": 9,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.2,
+          "yellow_cards": 2
+        },
+        "172522": {
+          "name": "Alysson",
+          "goals": 6,
+          "penalty_goals": 0,
+          "rating": 7.2,
+          "yellow_cards": 3
+        },
+        "179809": {
+          "name": "Johan Manzambi",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 5,
+          "rating": 7.5,
+          "yellow_cards": 2
+        },
+        "200427": {
+          "name": "Brian Madjo",
+          "goals": 2,
+          "penalty_goals": 0,
+          "yellow_cards": 1
+        },
+        "80866": {
+          "name": "João Gomes",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 4,
+          "red_cards": 1
+        },
+        "44992": {
+          "name": "John McGinn",
+          "goals": 2,
+          "penalty_goals": 1,
+          "assists": 5,
+          "rating": 7.2,
+          "yellow_cards": 3,
+          "penalty_missed": 1
+        },
+        "12770": {
+          "name": "Emilliano Buendía",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.8,
+          "yellow_cards": 3
+        },
+        "177975": {
+          "name": "Ibrahim Mbaye",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.0
+        },
+        "5459": {
+          "name": "Leon Goretzka",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "50967": {
+          "name": "Pau Torres",
+          "assists": 1,
+          "rating": 6.4,
+          "yellow_cards": 1
+        },
+        "46510": {
+          "name": "Boubacar Kamara",
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "410": {
+          "name": "Ross Barkley",
+          "rating": 6.8
+        },
+        "66955": {
+          "name": "Zion Suzuki",
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "26661": {
+          "name": "Victor Lindelof",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "72116": {
+          "name": "Ian Maatsen",
+          "rating": 6.5,
+          "yellow_cards": 3
+        },
+        "44328": {
+          "name": "Matty Cash",
+          "rating": 6.4,
+          "yellow_cards": 6
+        },
+        "3804": {
+          "name": "Tyrone Mings",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "7:36": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "45890": {
+          "name": "Dominic Calvert-Lewin",
+          "goals": 8,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 3,
+          "penalty_missed": 0
+        },
+        "55969": {
+          "name": "Noah Okafor",
+          "goals": 4,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "49294": {
+          "name": "Sean Longstaff",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 3
+        },
+        "81232": {
+          "name": "Anton Stach",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.9
+        },
+        "65664": {
+          "name": "Brenden Aaronson",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.6
+        },
+        "68799": {
+          "name": "James Justin",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.9,
+          "yellow_cards": 2
+        },
+        "59892": {
+          "name": "Jayden Bogle",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 5
+        },
+        "68706": {
+          "name": "Gabriel Gudmundsson",
+          "assists": 2,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "54178": {
+          "name": "Lukas Nmecha",
+          "assists": 2,
+          "rating": 6.7
+        },
+        "91699": {
+          "name": "Tarik Muharemovic",
+          "assists": 2,
+          "rating": 7.3,
+          "yellow_cards": 1
+        },
+        "47088": {
+          "name": "Harry Wilson",
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "9666": {
+          "name": "Nico Elvedi",
+          "assists": 1,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "66190": {
+          "name": "Ao Tanaka",
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "51181": {
+          "name": "Ethan Ampadu",
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 4
+        },
+        "83170": {
+          "name": "James Trafford",
+          "rating": 6.8
+        }
+      }
+    },
+    "7:108": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "46509": {
+          "name": "Alexander Isak",
+          "goals": 7,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "76962": {
+          "name": "Florian Wirtz",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 5,
+          "rating": 7.7,
+          "yellow_cards": 1
+        },
+        "138693": {
+          "name": "Víctor Muñoz",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.0,
+          "yellow_cards": 3
+        },
+        "48784": {
+          "name": "Dominik Szoboszlai",
+          "goals": 3,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 7.4,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "51067": {
+          "name": "Alexis Mac Allister",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 5
+        },
+        "102289": {
+          "name": "Bradley Barcola",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 4,
+          "rating": 6.7,
+          "yellow_cards": 4,
+          "red_cards": 1
+        },
+        "55881": {
+          "name": "Cody Gakpo",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.3
+        },
+        "193585": {
+          "name": "Rio Ngumoha",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.8
+        },
+        "71016": {
+          "name": "Ryan Gravenberch",
+          "assists": 1,
+          "red_cards": 1
+        },
+        "9104": {
+          "name": "Virgil van Dijk",
+          "rating": 7.0,
+          "yellow_cards": 3
+        },
+        "131887": {
+          "name": "Jérémy Jacquet",
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "56639": {
+          "name": "Ronald Araujo",
+          "rating": 6.7,
+          "yellow_cards": 4
+        },
+        "10896": {
+          "name": "Alisson",
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "106807": {
+          "name": "Milos Kerkez",
+          "rating": 6.5,
+          "yellow_cards": 3
+        },
+        "150132": {
+          "name": "Trey Nyoni",
+          "rating": 6.5,
+          "yellow_cards": 2
+        },
+        "135154": {
+          "name": "Lewis Koumas",
+          "rating": 6.4
+        },
+        "71567": {
+          "name": "Jeremie Frimpong",
+          "rating": 6.3,
+          "yellow_cards": 2
+        },
+        "4020": {
+          "name": "Joe Gomez",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "7:11": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "27709": {
+          "name": "Oliver McBurnie",
+          "goals": 7,
+          "penalty_goals": 3,
+          "assists": 3,
+          "rating": 7.2,
+          "yellow_cards": 6,
+          "penalty_missed": 0
+        },
+        "135906": {
+          "name": "Mohamed Bachir Belloumi",
+          "goals": 4,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.1,
+          "yellow_cards": 1
+        },
+        "70395": {
+          "name": "Joe Gelhardt",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "65181": {
+          "name": "Liam Millar",
+          "goals": 1,
+          "penalty_goals": 0,
+          "yellow_cards": 1
+        },
+        "79734": {
+          "name": "Lucas Gourna-Douath",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 4
+        },
+        "81529": {
+          "name": "Mohamed-Ali Cho",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.6
+        },
+        "140669": {
+          "name": "Nobel Mendy",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 7.1,
+          "yellow_cards": 4
+        },
+        "84069": {
+          "name": "Regan Slater",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "10917": {
+          "name": "Semi Ajayi",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "88312": {
+          "name": "Sorba Thomas",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "105518": {
+          "name": "Tim Iroegbunam",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "130098": {
+          "name": "Elliot Stroud",
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 3
+        },
+        "64235": {
+          "name": "Ryan Giles",
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 2
+        },
+        "78522": {
+          "name": "Konstantinos Tzolakis",
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "44318": {
+          "name": "John Egan",
+          "rating": 7.0,
+          "yellow_cards": 3
+        },
+        "188267": {
+          "name": "Lucas Herrington",
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "39930": {
+          "name": "Lewie Coyle",
+          "rating": 6.4,
+          "yellow_cards": 2
+        },
+        "113414": {
+          "name": "Brooke Norton-Cuffy",
+          "rating": 6.4,
+          "yellow_cards": 3
+        },
+        "4236": {
+          "name": "Matt Crooks",
+          "rating": 6.4,
+          "yellow_cards": 8
+        }
+      }
+    },
+    "7:50": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "71258": {
+          "name": "Evanilson",
+          "goals": 6,
+          "penalty_goals": 0,
+          "assists": 5,
+          "rating": 7.4,
+          "yellow_cards": 1
+        },
+        "51914": {
+          "name": "Marcus Tavernier",
+          "goals": 6,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.6,
+          "yellow_cards": 4
+        },
+        "46507": {
+          "name": "Justin Kluivert",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.2,
+          "yellow_cards": 1,
+          "red_cards": 1
+        },
+        "90932": {
+          "name": "Alex Scott",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.3,
+          "yellow_cards": 3
+        },
+        "73116": {
+          "name": "Amine Adli",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "84322": {
+          "name": "James Hill",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "127470": {
+          "name": "Rayan",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.9
+        },
+        "130823": {
+          "name": "Eli Kroupi",
+          "assists": 1,
+          "rating": 6.4,
+          "yellow_cards": 1
+        },
+        "4186": {
+          "name": "Lewis Cook",
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 2
+        },
+        "79763": {
+          "name": "Adrien Truffert",
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 4
+        },
+        "110890": {
+          "name": "Antonio Silva",
+          "rating": 6.9,
+          "yellow_cards": 4
+        },
+        "44009": {
+          "name": "Ryan Christie",
+          "rating": 6.7,
+          "yellow_cards": 4
+        },
+        "49211": {
+          "name": "David Brooks",
+          "rating": 6.6,
+          "yellow_cards": 1
+        },
+        "117731": {
+          "name": "Álvaro Rodríguez",
+          "rating": 6.6
+        },
+        "47856": {
+          "name": "Tyler Adams",
+          "rating": 6.5,
+          "yellow_cards": 4
+        },
+        "3677": {
+          "name": "Adam Smith",
+          "rating": 6.4,
+          "yellow_cards": 4
+        },
+        "84332": {
+          "name": "Djordje Petrovic",
+          "rating": 6.3
+        },
+        "109832": {
+          "name": "Ben Doak",
+          "rating": 6.3
+        }
+      }
+    },
+    "7:116": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "50605": {
+          "name": "Harvey Barnes",
+          "goals": 6,
+          "penalty_goals": 1,
+          "assists": 2,
+          "rating": 7.3,
+          "yellow_cards": 1,
+          "penalty_missed": 0
+        },
+        "91025": {
+          "name": "Anthony Elanga",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.0,
+          "yellow_cards": 2
+        },
+        "50421": {
+          "name": "Joe Willock",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.9
+        },
+        "127249": {
+          "name": "Matias Fernandez-Pardo",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 6.7
+        },
+        "146259": {
+          "name": "Bazoumana Toure",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "4102": {
+          "name": "Jacob Murphy",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.0,
+          "yellow_cards": 3
+        },
+        "80785": {
+          "name": "Jacob Ramsey",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.5,
+          "yellow_cards": 3,
+          "red_cards": 1
+        },
+        "104627": {
+          "name": "Lewis Hall",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "75190": {
+          "name": "Malick Thiaw",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.8,
+          "yellow_cards": 1
+        },
+        "68679": {
+          "name": "Sven Botman",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "129925": {
+          "name": "William Osula",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "43328": {
+          "name": "Yoane Wissa",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 4,
+          "penalty_missed": 1
+        },
+        "88635": {
+          "name": "Amar Dedić",
+          "assists": 2,
+          "rating": 6.3,
+          "yellow_cards": 2,
+          "red_cards": 1
+        },
+        "72907": {
+          "name": "Nick Woltemade",
+          "assists": 1
+        },
+        "98922": {
+          "name": "Nico González",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 3
+        },
+        "4045": {
+          "name": "Dan Burn",
+          "rating": 6.9,
+          "yellow_cards": 4
+        },
+        "126493": {
+          "name": "Lewis Miley",
+          "rating": 6.6,
+          "yellow_cards": 3
+        },
+        "159331": {
+          "name": "Sean Steur",
+          "rating": 6.6
+        },
+        "105152": {
+          "name": "Lukas Hornicek",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "484": {
+          "name": "Fabian Schär",
+          "yellow_cards": 3
+        },
+        "3038": {
+          "name": "Joelinton",
+          "yellow_cards": 2
+        },
+        "92026": {
+          "name": "Tino Livramento",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "7:105": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "56369": {
+          "name": "Bryan Mbeumo",
+          "goals": 5,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.1,
+          "yellow_cards": 3
+        },
+        "6262": {
+          "name": "Bruno Fernandes",
+          "goals": 5,
+          "penalty_goals": 2,
+          "assists": 4,
+          "rating": 7.7,
+          "yellow_cards": 3,
+          "penalty_missed": 0
+        },
+        "50077": {
+          "name": "Matheus Cunha",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.1
+        },
+        "88973": {
+          "name": "Benjamin Šeško",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "60050": {
+          "name": "Joshua Zirkzee",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "403": {
+          "name": "Luke Shaw",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "136834": {
+          "name": "Patrick Dorgu",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "4563": {
+          "name": "Youri Tielemans",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.2,
+          "yellow_cards": 1
+        },
+        "39803": {
+          "name": "Marcus Rashford",
+          "assists": 1
+        },
+        "55208": {
+          "name": "Noussair Mazraoui",
+          "assists": 1
+        },
+        "121719": {
+          "name": "Kobbie Mainoo",
+          "assists": 1,
+          "rating": 6.9,
+          "yellow_cards": 1
+        },
+        "56314": {
+          "name": "Diogo Dalot",
+          "assists": 1,
+          "rating": 6.6,
+          "yellow_cards": 2
+        },
+        "50370": {
+          "name": "Mason Mount",
+          "rating": 6.8
+        },
+        "71851": {
+          "name": "Amad Diallo",
+          "rating": 6.8
+        },
+        "4294": {
+          "name": "Harry Maguire",
+          "rating": 6.7,
+          "yellow_cards": 5
+        },
+        "109492": {
+          "name": "Andrey Santos",
+          "rating": 6.7,
+          "yellow_cards": 3
+        },
+        "110736": {
+          "name": "Leny Yoro",
+          "rating": 6.2,
+          "yellow_cards": 1,
+          "red_cards": 1
+        },
+        "144484": {
+          "name": "Ayden Heaven",
+          "rating": 6.2,
+          "yellow_cards": 2
+        },
+        "79893": {
+          "name": "Senne Lammens",
+          "rating": 6.1
+        },
+        "51322": {
+          "name": "Lisandro Martinez",
+          "rating": 6.0,
+          "yellow_cards": 2,
+          "red_cards": 1
+        },
+        "45464": {
+          "name": "Matthijs de Ligt",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "7:10": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "45455": {
+          "name": "Jean Philippe Mateta",
+          "goals": 5,
+          "penalty_goals": 0,
+          "red_cards": 1
+        },
+        "61547": {
+          "name": "Jørgen Strand Larsen",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
+        "82342": {
+          "name": "Yeremy Pino",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 7.1,
+          "yellow_cards": 7
+        },
+        "78521": {
+          "name": "Tyrick Mitchell",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 6.6
+        },
+        "106796": {
+          "name": "Adam Wharton",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 3
+        },
+        "121363": {
+          "name": "Anan Khalaili",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.3,
+          "yellow_cards": 4
+        },
+        "39628": {
+          "name": "Ben Chilwell",
+          "goals": 1,
+          "penalty_goals": 0,
+          "yellow_cards": 2
+        },
+        "49029": {
+          "name": "Daichi Kamada",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 6.7,
+          "yellow_cards": 3
+        },
+        "11366": {
+          "name": "Jefferson Lerma",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.6,
+          "yellow_cards": 3
+        },
+        "53820": {
+          "name": "Eddie Nketiah",
+          "goals": 1,
+          "penalty_goals": 1,
+          "assists": 1,
+          "rating": 6.5,
+          "penalty_missed": 0
+        },
+        "106171": {
+          "name": "Darío Osorio",
+          "assists": 3,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "79996": {
+          "name": "Quinten Timber",
+          "assists": 2,
+          "rating": 6.7
+        },
+        "60112": {
+          "name": "Axel Disasi",
+          "assists": 1,
+          "rating": 6.7,
+          "red_cards": 1
+        },
+        "67069": {
+          "name": "Chris Richards",
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
+        "59335": {
+          "name": "Dwight McNeil",
+          "rating": 6.4
+        },
+        "176824": {
+          "name": "Jaydee Canvot",
+          "rating": 6.4,
+          "yellow_cards": 2
+        },
+        "47626": {
+          "name": "Dean Henderson",
+          "rating": 6.4
+        },
+        "79473": {
+          "name": "Oscar Mingueza",
+          "yellow_cards": 1
+        }
+      }
+    },
+    "7:63": {
+      "fetched_at": "2026-12-15T11:30:08.703248+02:00",
+      "players": {
+        "72322": {
+          "name": "Keane Lewis Potter",
+          "goals": 5,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.2
+        },
+        "100680": {
+          "name": "Kevin Schade",
+          "goals": 4,
+          "penalty_goals": 0,
+          "rating": 6.8,
+          "yellow_cards": 3
+        },
+        "74557": {
+          "name": "Igor Thiago",
+          "goals": 3,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.7,
+          "yellow_cards": 4,
+          "red_cards": 1,
+          "penalty_missed": 1
+        },
+        "48272": {
+          "name": "Vitaly Janelt",
+          "goals": 3,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 4,
+          "red_cards": 1
+        },
+        "3687": {
+          "name": "Callum Wilson",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "100597": {
+          "name": "Dango Ouattara",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 3,
+          "rating": 7.1
+        },
+        "88088": {
+          "name": "Fabio Carvalho",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 1,
+          "yellow_cards": 2
+        },
+        "80907": {
+          "name": "Jaidon Anthony",
+          "goals": 2,
+          "penalty_goals": 0,
+          "assists": 4,
+          "rating": 7.0,
+          "yellow_cards": 1
+        },
+        "44084": {
+          "name": "Kristoffer Ajer",
+          "goals": 2,
+          "penalty_goals": 0,
+          "rating": 7.1,
+          "yellow_cards": 3
+        },
+        "124541": {
+          "name": "Michael  Kayode",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "78348": {
+          "name": "Yegor Yarmolyuk",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 6.5,
+          "yellow_cards": 2,
+          "red_cards": 1
+        },
+        "204239": {
+          "name": "Jannik Schuster",
+          "assists": 1
+        },
+        "49732": {
+          "name": "Mathias Jensen",
+          "assists": 1,
+          "rating": 6.8
+        },
+        "114872": {
+          "name": "Mamadou Sangaré",
+          "assists": 1,
+          "rating": 6.7,
+          "yellow_cards": 2
+        },
+        "55630": {
+          "name": "Sepp Van den Berg",
+          "rating": 7.1
+        },
+        "61951": {
+          "name": "Caoimhin Kelleher",
+          "rating": 6.9
+        },
+        "55934": {
+          "name": "Mikkel Damsgaard",
+          "rating": 6.9
+        },
+        "142899": {
+          "name": "El Hadji Malick Diouf",
+          "rating": 6.7
+        },
+        "68766": {
+          "name": "Aaron Hickey",
+          "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "66386": {
+          "name": "Nathan Collins",
+          "yellow_cards": 1
+        }
+      }
+    }
+  }
+}

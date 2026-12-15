@@ -34,7 +34,13 @@
     "round": 16,
     "stage": "",
     "home_name_ar": "أرسنال",
-    "away_name_ar": "مانشستر يونايتد"
+    "away_name_ar": "مانشستر يونايتد",
+    "venue": "Emirates Stadium",
+    "venue_ar": null,
+    "referee": "Jarred Gillett",
+    "referee_ar": null,
+    "lineups_available": null,
+    "goals": []
   },
   "next_matches": [
     {
@@ -49,7 +55,13 @@
       "round": 16,
       "stage": "",
       "home_name_ar": "أرسنال",
-      "away_name_ar": "مانشستر يونايتد"
+      "away_name_ar": "مانشستر يونايتد",
+      "venue": "Emirates Stadium",
+      "venue_ar": null,
+      "referee": "Jarred Gillett",
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4741934,
@@ -63,7 +75,13 @@
       "round": 17,
       "stage": "",
       "home_name_ar": "مانشستر يونايتد",
-      "away_name_ar": "نوتنجهام فورست"
+      "away_name_ar": "نوتنجهام فورست",
+      "venue": "Old Trafford",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4741924,
@@ -77,7 +95,13 @@
       "round": 18,
       "stage": "",
       "home_name_ar": "مانشستر يونايتد",
-      "away_name_ar": "سندرلاند"
+      "away_name_ar": "سندرلاند",
+      "venue": "Old Trafford",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     }
   ],
   "last_matches": [
@@ -93,7 +117,44 @@
       "round": 15,
       "stage": "",
       "home_name_ar": "كريستال بالاس",
-      "away_name_ar": "مانشستر يونايتد"
+      "away_name_ar": "مانشستر يونايتد",
+      "venue": "Selhurst Park",
+      "venue_ar": null,
+      "referee": "Simon Hooper",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 35,
+          "team": "home",
+          "player": "Jean Philippe Mateta",
+          "player_id": 3157652,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/45455",
+          "assist": "Darío Osorio",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 59,
+          "team": "home",
+          "player": "Jean Philippe Mateta",
+          "player_id": 3157652,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/45455",
+          "assist": "Darío Osorio",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 81,
+          "team": "away",
+          "player": "Bryan Mbeumo",
+          "player_id": 6813762,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/56369",
+          "assist": "Marcus Rashford",
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4828408,
@@ -107,7 +168,34 @@
       "round": 6,
       "stage": "",
       "home_name_ar": "مانشستر يونايتد",
-      "away_name_ar": "لايبزيج"
+      "away_name_ar": "لايبزيج",
+      "venue": "Old Trafford",
+      "venue_ar": null,
+      "referee": "Davide Massa",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 33,
+          "team": "home",
+          "player": "Mason Mount",
+          "player_id": 1404172,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50370",
+          "assist": "Joshua Zirkzee",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 63,
+          "team": "away",
+          "player": "Ridle Baku",
+          "player_id": 4346740,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/54174",
+          "assist": "Brajan Gruda",
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4741965,
@@ -121,7 +209,54 @@
       "round": 14,
       "stage": "",
       "home_name_ar": "مانشستر يونايتد",
-      "away_name_ar": "كوفنتري"
+      "away_name_ar": "كوفنتري",
+      "venue": "Old Trafford",
+      "venue_ar": null,
+      "referee": "Andrew Madley",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 8,
+          "team": "home",
+          "player": "Matheus Cunha",
+          "player_id": 3558647,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50077",
+          "assist": "Bruno Fernandes",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 10,
+          "team": "home",
+          "player": "Matheus Cunha",
+          "player_id": 3558647,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50077",
+          "assist": "Bruno Fernandes",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 30,
+          "team": "home",
+          "player": "Bruno Fernandes",
+          "player_id": 435334,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/6262",
+          "assist": "Diogo Dalot",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 53,
+          "team": "away",
+          "player": "Jack Rudoni",
+          "player_id": 51923671,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/84926",
+          "assist": null,
+          "own_goal": false,
+          "penalty": true
+        }
+      ]
     },
     {
       "game_id": 4741973,
@@ -135,7 +270,44 @@
       "round": 13,
       "stage": "",
       "home_name_ar": "نيوكاسل يونايتد",
-      "away_name_ar": "مانشستر يونايتد"
+      "away_name_ar": "مانشستر يونايتد",
+      "venue": "St. James' Park",
+      "venue_ar": null,
+      "referee": "Darren England",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 30,
+          "team": "home",
+          "player": "Harvey Barnes",
+          "player_id": 3153841,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
+          "assist": "Malick Thiaw",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 85,
+          "team": "home",
+          "player": "Harvey Barnes",
+          "player_id": 3153841,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
+          "assist": "Anthony Elanga",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 88,
+          "team": "away",
+          "player": "Luke Shaw",
+          "player_id": 332253,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/403",
+          "assist": "Bryan Mbeumo",
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4741984,
@@ -149,9 +321,56 @@
       "round": 12,
       "stage": "",
       "home_name_ar": "مانشستر يونايتد",
-      "away_name_ar": "برينتفورد"
+      "away_name_ar": "برينتفورد",
+      "venue": "Old Trafford",
+      "venue_ar": null,
+      "referee": "Robert Jones",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 19,
+          "team": "away",
+          "player": "Callum Wilson",
+          "player_id": 333533,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3687",
+          "assist": "Dango Ouattara",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 32,
+          "team": "away",
+          "player": "Callum Wilson",
+          "player_id": 333533,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3687",
+          "assist": "Dango Ouattara",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 82,
+          "team": "away",
+          "player": "Kristoffer Ajer",
+          "player_id": 557975,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44084",
+          "assist": "Dango Ouattara",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 90,
+          "team": "away",
+          "player": "Kevin Schade",
+          "player_id": 51392565,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/100680",
+          "assist": "Michael Kayode",
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-15T11:26:48.595086+02:00"
+  "fetched_at": "2026-12-15T11:29:28.025530+02:00"
 }

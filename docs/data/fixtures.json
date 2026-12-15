@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T11:26:45.977130+02:00",
+  "updated_at": "2026-12-15T11:29:25.843184+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com",
   "count": 109,
@@ -53,7 +53,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "ثمانية 2"
+      "channel": "ثمانية 2",
+      "venue": "Ar-Rass Stadium (Al Hazm Club Stadium)",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4804785,
@@ -68,7 +74,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "ON Sport"
+      "channel": "ON Sport",
+      "venue": "Khaled Bichara Stadium",
+      "venue_ar": null,
+      "referee": "Mohamed El Ghazy",
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4789401,
@@ -83,7 +95,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "ثمانية 1"
+      "channel": "ثمانية 1",
+      "venue": "King Abdullah Sports City",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4804787,
@@ -98,7 +116,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "ON Sport"
+      "channel": "ON Sport",
+      "venue": "Suez Canal Stadium",
+      "venue_ar": null,
+      "referee": "Hamada Al Qalawi",
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4804789,
@@ -113,7 +137,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "ON Sport MAX"
+      "channel": "ON Sport MAX",
+      "venue": "Al Salam Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906035,
@@ -128,7 +158,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estadio Ruta de la Plata",
+      "venue_ar": null,
+      "referee": "Mateo Busquets",
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906038,
@@ -143,7 +179,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Camp Municipal de Futbol Nou Sardenya",
+      "venue_ar": null,
+      "referee": "Carlos Muñiz",
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4845723,
@@ -158,7 +200,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "‎MBC Action"
+      "channel": "‎MBC Action",
+      "venue": "Stadio Renato Dall'Ara",
+      "venue_ar": null,
+      "referee": "Alberto Ruben Arena",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4886862,
@@ -173,7 +221,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "beIN SPORTS 1"
+      "channel": "beIN SPORTS 1",
+      "venue": "Etihad Stadium",
+      "venue_ar": null,
+      "referee": "Adam Herczeg",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4906030,
@@ -188,7 +242,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "Shahid"
+      "channel": "Shahid",
+      "venue": "Ibercaja Estadio",
+      "venue_ar": null,
+      "referee": "Alejandro Quintero",
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906033,
@@ -203,7 +263,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "Shahid"
+      "channel": "Shahid",
+      "venue": "Estadio Municipal Cartagonova",
+      "venue_ar": null,
+      "referee": "Isidro Díaz de Mera Escuderos",
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906039,
@@ -218,7 +284,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estadio El Maulí",
+      "venue_ar": null,
+      "referee": "José Sánchez",
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4789400,
@@ -233,7 +305,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Maydan Tamweel Aloula",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4789394,
@@ -248,7 +326,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "SHG Arena",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4804806,
@@ -263,7 +347,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Arab Contractors Stadium (Osman Ahmed Osman Stadium)",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4789399,
@@ -278,7 +368,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Al Majma'ah Sports City Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4804799,
@@ -293,7 +389,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Al Salam Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4804805,
@@ -308,7 +410,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Suez Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906029,
@@ -323,7 +431,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estadio Camp Nou Municipal",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906036,
@@ -338,7 +452,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estadi Municipal de Montilivi",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906051,
@@ -353,7 +473,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Nou Estadi Castalia",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4886863,
@@ -368,7 +494,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Selhurst Park",
+      "venue_ar": null,
+      "referee": "Thomas Bramall",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4856829,
@@ -383,7 +515,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Stadio Diego Armando Maradona",
+      "venue_ar": null,
+      "referee": "Gianluca Manganiello",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4886861,
@@ -398,7 +536,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Anfield",
+      "venue_ar": null,
+      "referee": "P. Tierney",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4906027,
@@ -413,7 +557,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estadio A Lomba",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906031,
@@ -428,7 +578,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Miniestadio Cerro del Espino",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906032,
@@ -443,7 +599,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Camp Municipal Narcís Sala",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906034,
@@ -458,7 +620,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estadio Municipal de Anduva",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4789395,
@@ -473,7 +641,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Prince Faisal bin Fahd Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4789397,
@@ -488,7 +662,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Kingdom Arena",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4906049,
@@ -503,7 +683,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estadi Nacional",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906050,
@@ -518,7 +704,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estadio Nuevo Mirandilla",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4828834,
@@ -533,7 +725,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Olympiako Stadio Spyros Louis",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828835,
@@ -548,7 +746,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estádio Municipal de Braga",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828836,
@@ -563,7 +767,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Alphamega Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828837,
@@ -578,7 +788,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Complex Sportiv Craiova",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828838,
@@ -593,7 +809,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Stadion Bâlgarska Armija",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828839,
@@ -608,7 +830,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Planet Group Arena",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828840,
@@ -623,7 +851,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estadi de la FAF d'Encamp",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828841,
@@ -638,7 +872,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "S. Dariaus ir S. Girėno stadionas",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828842,
@@ -653,7 +893,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Stadion Střelnice",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828843,
@@ -668,7 +914,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Stadion Rajko Mitić",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828844,
@@ -683,7 +935,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "De Grolsch Veste",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828845,
@@ -698,7 +956,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Right to Dream Park",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828846,
@@ -713,7 +977,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Gradski Stadion",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828847,
@@ -728,7 +998,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Idraetspark",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828848,
@@ -743,7 +1019,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "AIL Arena",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828849,
@@ -758,7 +1040,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "New Balance Arena",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828850,
@@ -773,7 +1061,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Stade Louis II",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4828851,
@@ -788,7 +1082,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Johan Cruijff Arena",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4887227,
@@ -803,7 +1103,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Highbury Stadium",
+      "venue_ar": null,
+      "referee": "Ruebyn Ricardo",
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906028,
@@ -818,7 +1124,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estadio Municipal Adolfo Suárez",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4906037,
@@ -833,7 +1145,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Estadio Nuevo Los Cármenes",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4789396,
@@ -848,7 +1166,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Prince Mohammed Bin Fahd Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4789393,
@@ -863,7 +1187,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "King Abdullah Sport City Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4886669,
@@ -878,7 +1208,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "30 June Air Defence Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4732588,
@@ -893,7 +1229,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Stadio Benito Stirpe",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4886676,
@@ -908,7 +1250,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Stade Olympique Hammadi Agrebi",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4904316,
@@ -923,7 +1271,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Stade de Nelson Mandela",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4755309,
@@ -938,7 +1292,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Allianz Arena",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": []
     },
     {
       "game_id": 4732586,
@@ -1418,7 +1778,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Cairo International Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4741950,
@@ -1433,7 +1799,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": null,
+      "venue": "Emirates Stadium",
+      "venue_ar": null,
+      "referee": "Jarred Gillett",
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4755302,
@@ -1553,7 +1925,13 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "بى ان سبورت 3 HD"
+      "channel": "بى ان سبورت 3 HD",
+      "venue": "Estadio Abanca-Riazor",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4876161,

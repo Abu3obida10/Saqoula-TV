@@ -13,9 +13,15 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-15T11:26:44.997348+02:00",
+    "fetched_at": "2026-12-15T11:29:24.885727+02:00",
     "home_name_ar": "الأهلي",
-    "away_name_ar": "الرجاء البيضاوي"
+    "away_name_ar": "الرجاء البيضاوي",
+    "venue": null,
+    "venue_ar": null,
+    "referee": null,
+    "referee_ar": null,
+    "lineups_available": null,
+    "goals": []
   },
   {
     "club_id": "madrid",
@@ -31,9 +37,15 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-15T11:26:44.997348+02:00",
+    "fetched_at": "2026-12-15T11:29:24.885727+02:00",
     "home_name_ar": "ريال أفيلا",
-    "away_name_ar": "ريال مدريد"
+    "away_name_ar": "ريال مدريد",
+    "venue": null,
+    "venue_ar": null,
+    "referee": null,
+    "referee_ar": null,
+    "lineups_available": null,
+    "goals": []
   },
   {
     "club_id": "united",
@@ -49,8 +61,14 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-15T11:26:44.997348+02:00",
+    "fetched_at": "2026-12-15T11:29:24.885727+02:00",
     "home_name_ar": "أرسنال",
-    "away_name_ar": "مانشستر يونايتد"
+    "away_name_ar": "مانشستر يونايتد",
+    "venue": null,
+    "venue_ar": null,
+    "referee": null,
+    "referee_ar": null,
+    "lineups_available": null,
+    "goals": []
   }
 ]

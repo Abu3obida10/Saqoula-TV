@@ -34,7 +34,13 @@
     "round": null,
     "stage": "3rd Round",
     "home_name_ar": "ريال أفيلا",
-    "away_name_ar": "ريال مدريد"
+    "away_name_ar": "ريال مدريد",
+    "venue": "Estadio Municipal Adolfo Suárez",
+    "venue_ar": null,
+    "referee": null,
+    "referee_ar": null,
+    "lineups_available": null,
+    "goals": []
   },
   "next_matches": [
     {
@@ -49,7 +55,13 @@
       "round": null,
       "stage": "3rd Round",
       "home_name_ar": "ريال أفيلا",
-      "away_name_ar": "ريال مدريد"
+      "away_name_ar": "ريال مدريد",
+      "venue": "Estadio Municipal Adolfo Suárez",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4750748,
@@ -63,7 +75,13 @@
       "round": 17,
       "stage": "",
       "home_name_ar": "ديبورتيفو لاكورونيا",
-      "away_name_ar": "ريال مدريد"
+      "away_name_ar": "ريال مدريد",
+      "venue": "Estadio Abanca-Riazor",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4750734,
@@ -77,7 +95,13 @@
       "round": 18,
       "stage": "",
       "home_name_ar": "ريال مدريد",
-      "away_name_ar": "خيتافي"
+      "away_name_ar": "خيتافي",
+      "venue": "Estadio Bernabéu",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     }
   ],
   "last_matches": [
@@ -93,7 +117,64 @@
       "round": 16,
       "stage": "",
       "home_name_ar": "ريال مدريد",
-      "away_name_ar": "أوساسونا"
+      "away_name_ar": "أوساسونا",
+      "venue": "Santiago Bernabéu",
+      "venue_ar": null,
+      "referee": "Alejandro Quintero",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 23,
+          "team": "home",
+          "player": "Kylian Mbappe",
+          "player_id": 1589889,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
+          "assist": null,
+          "own_goal": false,
+          "penalty": true
+        },
+        {
+          "minute": 51,
+          "team": "home",
+          "player": "Bernardo Silva",
+          "player_id": 384169,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4461",
+          "assist": "Arda Güler",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 69,
+          "team": "home",
+          "player": "Arda Güler",
+          "player_id": 61736514,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/101365",
+          "assist": "Jude Bellingham",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 77,
+          "team": "home",
+          "player": "Vinicius Júnior",
+          "player_id": 3235657,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48298",
+          "assist": "Jude Bellingham",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 87,
+          "team": "home",
+          "player": "Carlos Espí",
+          "player_id": 71410331,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/152810",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4828397,
@@ -107,7 +188,74 @@
       "round": 6,
       "stage": "",
       "home_name_ar": "أرسنال",
-      "away_name_ar": "ريال مدريد"
+      "away_name_ar": "ريال مدريد",
+      "venue": "Emirates Stadium",
+      "venue_ar": null,
+      "referee": "Sven Jablonski",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 2,
+          "team": "away",
+          "player": "Kylian Mbappe",
+          "player_id": 1589889,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
+          "assist": "Yan Diomande",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 4,
+          "team": "away",
+          "player": "Yan Diomande",
+          "player_id": 77099314,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/201651",
+          "assist": "Eduardo Camavinga",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 13,
+          "team": "home",
+          "player": "Martin Odegaard",
+          "player_id": 513371,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/11583",
+          "assist": "Myles Lewis-Skelly",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 19,
+          "team": "away",
+          "player": "Kylian Mbappe",
+          "player_id": 1589889,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
+          "assist": "Federico Valverde",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 38,
+          "team": "home",
+          "player": "Viktor Gyökeres",
+          "player_id": 3287853,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/64922",
+          "assist": "Declan Rice",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 45,
+          "team": "away",
+          "player": "Jude Bellingham",
+          "player_id": 46440257,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73000",
+          "assist": "Dean Huijsen",
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4750770,
@@ -121,7 +269,34 @@
       "round": 15,
       "stage": "",
       "home_name_ar": "أتلتيك بلباو",
-      "away_name_ar": "ريال مدريد"
+      "away_name_ar": "ريال مدريد",
+      "venue": "Estadio de San Mamés",
+      "venue_ar": null,
+      "referee": "Víctor García",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 51,
+          "team": "home",
+          "player": "Aymeric Laporte",
+          "player_id": 330097,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/5774",
+          "assist": "Álex Berenguer",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 56,
+          "team": "away",
+          "player": "Dean Huijsen",
+          "player_id": 67547634,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/124224",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4750685,
@@ -135,7 +310,54 @@
       "round": 23,
       "stage": "",
       "home_name_ar": "ريال سوسيداد",
-      "away_name_ar": "ريال مدريد"
+      "away_name_ar": "ريال مدريد",
+      "venue": "Estadio Municipal de Anoeta",
+      "venue_ar": null,
+      "referee": "José Sánchez",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 51,
+          "team": "away",
+          "player": "Eduardo Camavinga",
+          "player_id": 16842003,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/66764",
+          "assist": "Yan Diomande",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 65,
+          "team": "away",
+          "player": "Antonio Rüdiger",
+          "player_id": 334865,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/5542",
+          "assist": "Arda Güler",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 71,
+          "team": "away",
+          "player": "Arda Güler",
+          "player_id": 61736514,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/101365",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 76,
+          "team": "away",
+          "player": "Vinicius Júnior",
+          "player_id": 3235657,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48298",
+          "assist": "Arda Güler",
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4750774,
@@ -149,9 +371,46 @@
       "round": 14,
       "stage": "",
       "home_name_ar": "ريال مدريد",
-      "away_name_ar": "ألافيس"
+      "away_name_ar": "ألافيس",
+      "venue": "Santiago Bernabéu",
+      "venue_ar": null,
+      "referee": "César Soto",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 22,
+          "team": "away",
+          "player": "Toni Martinez",
+          "player_id": 3579861,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/53790",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 61,
+          "team": "away",
+          "player": "Ángel Pérez",
+          "player_id": 76964282,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/196387",
+          "assist": "Mariano Díaz",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 69,
+          "team": "home",
+          "player": "Kylian Mbappe",
+          "player_id": 1589889,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
+          "assist": "Jude Bellingham",
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-15T11:26:48.595086+02:00"
+  "fetched_at": "2026-12-15T11:29:28.025530+02:00"
 }

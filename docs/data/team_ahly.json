@@ -34,7 +34,13 @@
     "round": 3,
     "stage": "",
     "home_name_ar": "الأهلي",
-    "away_name_ar": "الرجاء البيضاوي"
+    "away_name_ar": "الرجاء البيضاوي",
+    "venue": "Cairo International Stadium",
+    "venue_ar": null,
+    "referee": null,
+    "referee_ar": null,
+    "lineups_available": null,
+    "goals": []
   },
   "next_matches": [
     {
@@ -49,7 +55,13 @@
       "round": 3,
       "stage": "",
       "home_name_ar": "الأهلي",
-      "away_name_ar": "الرجاء البيضاوي"
+      "away_name_ar": "الرجاء البيضاوي",
+      "venue": "Cairo International Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4804823,
@@ -63,7 +75,13 @@
       "round": 12,
       "stage": "",
       "home_name_ar": "سيراميكا كليوباترا",
-      "away_name_ar": "الأهلي"
+      "away_name_ar": "الأهلي",
+      "venue": "Arab Contractors Stadium (Osman Ahmed Osman Stadium)",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     },
     {
       "game_id": 4804924,
@@ -77,7 +95,13 @@
       "round": 13,
       "stage": "",
       "home_name_ar": "الأهلي",
-      "away_name_ar": "الاتحاد"
+      "away_name_ar": "الاتحاد",
+      "venue": "Cairo International Stadium",
+      "venue_ar": null,
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     }
   ],
   "last_matches": [
@@ -93,7 +117,64 @@
       "round": 11,
       "stage": "",
       "home_name_ar": "الأهلي",
-      "away_name_ar": "بترول أسيوط"
+      "away_name_ar": "بترول أسيوط",
+      "venue": "Al Salam Stadium",
+      "venue_ar": null,
+      "referee": "Ibrahim Ghuloum Mohamed",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 7,
+          "team": "home",
+          "player": "Achraf Bencharki",
+          "player_id": 676996,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52811",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 61,
+          "team": "home",
+          "player": "Ali Mahmoud",
+          "player_id": 77000410,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/197117",
+          "assist": "Achraf Bencharki",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 63,
+          "team": "home",
+          "player": "Emam Ashour",
+          "player_id": 8917756,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60463",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 71,
+          "team": "away",
+          "player": "Mohamed Eid",
+          "player_id": 78409070,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/243419",
+          "assist": "Fathy Gamal",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 75,
+          "team": "home",
+          "player": "Mohamed Hany",
+          "player_id": 741216,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51509",
+          "assist": "Ahmed Sayed Zizo",
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4804775,
@@ -107,7 +188,44 @@
       "round": 10,
       "stage": "",
       "home_name_ar": "غزل المحلة",
-      "away_name_ar": "الأهلي"
+      "away_name_ar": "الأهلي",
+      "venue": "El Mahalla Stadium",
+      "venue_ar": null,
+      "referee": "Tarek Magdy",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 11,
+          "team": "home",
+          "player": "Ahmed Hamed Shousha",
+          "player_id": 9157766,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60410",
+          "assist": "Rached Arfaoui",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 15,
+          "team": "away",
+          "player": "Ali Mahmoud",
+          "player_id": 77000410,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/197117",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 69,
+          "team": "away",
+          "player": "Ahmed Sayed Zizo",
+          "player_id": 538177,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4576",
+          "assist": "Ahmed Kouka",
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4886728,
@@ -121,7 +239,34 @@
       "round": 2,
       "stage": "",
       "home_name_ar": "أسكو كارا",
-      "away_name_ar": "الأهلي"
+      "away_name_ar": "الأهلي",
+      "venue": "Stade de Kégué",
+      "venue_ar": null,
+      "referee": "Hillary Hambaba",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 85,
+          "team": "away",
+          "player": "Yasser Ibrahim",
+          "player_id": 844878,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51645",
+          "assist": "Achraf Bencharki",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 90,
+          "team": "away",
+          "player": "Aqtay Abdallah",
+          "player_id": 77312527,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/206933",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4886735,
@@ -135,7 +280,54 @@
       "round": 1,
       "stage": "",
       "home_name_ar": "الأهلي",
-      "away_name_ar": "بريميرو دي أغوستو"
+      "away_name_ar": "بريميرو دي أغوستو",
+      "venue": "Cairo International Stadium",
+      "venue_ar": null,
+      "referee": "Abdou Abdel Mefire",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 15,
+          "team": "home",
+          "player": "Mahmoud Salah",
+          "player_id": 77075990,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/200672",
+          "assist": "Mohamed Hany",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 32,
+          "team": "home",
+          "player": "Achraf Bencharki",
+          "player_id": 676996,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52811",
+          "assist": "Ali Mahmoud",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 46,
+          "team": "home",
+          "player": "Taher Mohamed Taher",
+          "player_id": 650570,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52888",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 84,
+          "team": "home",
+          "player": "Taher Mohamed Taher",
+          "player_id": 650570,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52888",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4804736,
@@ -149,9 +341,36 @@
       "round": 9,
       "stage": "",
       "home_name_ar": "الأهلي",
-      "away_name_ar": "بيراميدز"
+      "away_name_ar": "بيراميدز",
+      "venue": "Cairo International Stadium",
+      "venue_ar": null,
+      "referee": "I. Barton",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 32,
+          "team": "away",
+          "player": "Karim Hafez",
+          "player_id": 529327,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1188",
+          "assist": null,
+          "own_goal": false,
+          "penalty": true
+        },
+        {
+          "minute": 48,
+          "team": "away",
+          "player": "Mostafa Fathi",
+          "player_id": 520601,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/46406",
+          "assist": "Mostafa Ziko",
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-15T11:26:48.595086+02:00"
+  "fetched_at": "2026-12-15T11:29:28.025530+02:00"
 }

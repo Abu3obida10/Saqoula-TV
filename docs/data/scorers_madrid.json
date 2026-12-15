@@ -15,7 +15,15 @@
       "team": "FC Barcelona",
       "goals": 22,
       "penalties": 5,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39789"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39789",
+      "player_id": 39789,
+      "penalty_goals": 5,
+      "penalty_missed": 0,
+      "rating": 8.1,
+      "yellow_cards": 1,
+      "red_cards": null,
+      "assists": 4,
+      "matches_played": null
     },
     {
       "rank": 2,
@@ -23,7 +31,15 @@
       "team": "Real Madrid",
       "goals": 15,
       "penalties": 4,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
+      "player_id": 39820,
+      "penalty_goals": 4,
+      "penalty_missed": 2,
+      "rating": 7.7,
+      "yellow_cards": 3,
+      "red_cards": null,
+      "assists": 3,
+      "matches_played": null
     },
     {
       "rank": 3,
@@ -31,7 +47,15 @@
       "team": "Racing Santander",
       "goals": 13,
       "penalties": 0,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/152287"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/152287",
+      "player_id": 152287,
+      "penalty_goals": 0,
+      "penalty_missed": null,
+      "rating": 7.1,
+      "yellow_cards": 4,
+      "red_cards": null,
+      "assists": null,
+      "matches_played": null
     },
     {
       "rank": 4,
@@ -39,7 +63,15 @@
       "team": "FC Barcelona",
       "goals": 12,
       "penalties": 1,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/131182"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/131182",
+      "player_id": 131182,
+      "penalty_goals": 1,
+      "penalty_missed": 1,
+      "rating": 8.3,
+      "yellow_cards": 4,
+      "red_cards": null,
+      "assists": 11,
+      "matches_played": null
     },
     {
       "rank": 5,
@@ -47,7 +79,15 @@
       "team": "FC Barcelona",
       "goals": 10,
       "penalties": 0,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/104702"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/104702",
+      "player_id": 104702,
+      "penalty_goals": 0,
+      "penalty_missed": null,
+      "rating": 7.7,
+      "yellow_cards": 4,
+      "red_cards": 1,
+      "assists": 6,
+      "matches_played": null
     },
     {
       "rank": 6,
@@ -55,7 +95,15 @@
       "team": "Osasuna",
       "goals": 10,
       "penalties": 5,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42614"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42614",
+      "player_id": 42614,
+      "penalty_goals": 5,
+      "penalty_missed": null,
+      "rating": 7.0,
+      "yellow_cards": 2,
+      "red_cards": null,
+      "assists": null,
+      "matches_played": null
     },
     {
       "rank": 7,
@@ -63,7 +111,15 @@
       "team": "Espanyol",
       "goals": 8,
       "penalties": 0,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/101119"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/101119",
+      "player_id": 101119,
+      "penalty_goals": 0,
+      "penalty_missed": null,
+      "rating": 6.9,
+      "yellow_cards": 1,
+      "red_cards": null,
+      "assists": 1,
+      "matches_played": null
     },
     {
       "rank": 8,
@@ -71,7 +127,15 @@
       "team": "Atletico Madrid",
       "goals": 8,
       "penalties": 5,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39937"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39937",
+      "player_id": 39937,
+      "penalty_goals": 5,
+      "penalty_missed": 0,
+      "rating": 7.3,
+      "yellow_cards": 1,
+      "red_cards": null,
+      "assists": 2,
+      "matches_played": null
     },
     {
       "rank": 9,
@@ -79,7 +143,15 @@
       "team": "Malaga",
       "goals": 7,
       "penalties": 0,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/141992"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/141992",
+      "player_id": 141992,
+      "penalty_goals": 0,
+      "penalty_missed": null,
+      "rating": 7.0,
+      "yellow_cards": 1,
+      "red_cards": null,
+      "assists": 1,
+      "matches_played": null
     },
     {
       "rank": 10,
@@ -87,7 +159,15 @@
       "team": "Atletico Madrid",
       "goals": 7,
       "penalties": 0,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/78052"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/78052",
+      "player_id": 78052,
+      "penalty_goals": 0,
+      "penalty_missed": null,
+      "rating": 7.3,
+      "yellow_cards": 4,
+      "red_cards": null,
+      "assists": 4,
+      "matches_played": null
     },
     {
       "rank": 11,
@@ -95,7 +175,15 @@
       "team": "Deportivo A Coruña",
       "goals": 7,
       "penalties": 0,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1858"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1858",
+      "player_id": 1858,
+      "penalty_goals": 0,
+      "penalty_missed": null,
+      "rating": 7.2,
+      "yellow_cards": 1,
+      "red_cards": null,
+      "assists": 2,
+      "matches_played": null
     },
     {
       "rank": 12,
@@ -103,7 +191,15 @@
       "team": "Rayo Vallecano",
       "goals": 7,
       "penalties": 0,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73623"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73623",
+      "player_id": 73623,
+      "penalty_goals": 0,
+      "penalty_missed": null,
+      "rating": 7.1,
+      "yellow_cards": 6,
+      "red_cards": null,
+      "assists": 2,
+      "matches_played": null
     },
     {
       "rank": 13,
@@ -111,7 +207,15 @@
       "team": "Alaves",
       "goals": 7,
       "penalties": 2,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/10954"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/10954",
+      "player_id": 10954,
+      "penalty_goals": null,
+      "penalty_missed": null,
+      "rating": null,
+      "yellow_cards": null,
+      "red_cards": null,
+      "assists": null,
+      "matches_played": null
     },
     {
       "rank": 14,
@@ -119,7 +223,15 @@
       "team": "Real Sociedad",
       "goals": 6,
       "penalties": 0,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/80670"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/80670",
+      "player_id": 80670,
+      "penalty_goals": 0,
+      "penalty_missed": null,
+      "rating": 7.2,
+      "yellow_cards": 4,
+      "red_cards": null,
+      "assists": null,
+      "matches_played": null
     },
     {
       "rank": 15,
@@ -127,9 +239,34 @@
       "team": "Elche",
       "goals": 6,
       "penalties": 1,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73879"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73879",
+      "player_id": 73879,
+      "penalty_goals": 1,
+      "penalty_missed": 0,
+      "rating": 6.7,
+      "yellow_cards": 2,
+      "red_cards": null,
+      "assists": null,
+      "matches_played": null
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-15T11:26:49.209852+02:00"
+  "fetched_at": "2026-12-15T11:29:28.676983+02:00",
+  "stats_fields": {
+    "penalty_goals": "ضربات الجزاء اللي سجلها (جدول Penalties Scored)",
+    "penalty_missed": "اللي ضيّعها = سدد ناقص سجل (جدول Penalties Scored)؛ null لو اللاعب مش في الجدول",
+    "rating": "متوسط تقييم 365scores للموسم من 0 لـ10 (جدول 365 Ratings)",
+    "yellow_cards": "إنذارات (جدول Yellow Cards)",
+    "red_cards": "طرد (جدول Red Cards)",
+    "assists": "تمريرات حاسمة (جدول Assists)",
+    "matches_played": "المصدر مش بيبعت عدد المشاركات في stats endpoint — null"
+  },
+  "stats_coverage": {
+    "players": 15,
+    "with_rating": 14,
+    "with_penalties": 14,
+    "with_cards": 14,
+    "with_assists": 10
+  },
+  "stats_updated_at": "2026-12-15T11:30:08.703248+02:00"
 }
