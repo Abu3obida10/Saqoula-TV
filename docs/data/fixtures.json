@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-15T08:33:27.401225+02:00",
+  "updated_at": "2026-12-15T09:21:22.190708+02:00",
   "window_days": 7,
-  "source": "365scores.com",
+  "source": "365scores.com + yallakora.com",
   "count": 34,
   "competitions": [
     "الدوري المصري",
@@ -51,7 +51,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": "ON Sport MAX"
     },
     {
       "game_id": 4804806,
