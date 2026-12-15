@@ -47,6 +47,7 @@ import com.saqoula.tv.ui.IptvScreen
 import com.saqoula.tv.ui.LocalReducedMotion
 import com.saqoula.tv.ui.MatchDetailsScreen
 import com.saqoula.tv.ui.MatchesScreen
+import com.saqoula.tv.ui.NewsScreen
 import com.saqoula.tv.ui.NotificationPermissionGate
 import com.saqoula.tv.ui.QuranScreen
 import com.saqoula.tv.ui.RadioScreen
@@ -67,6 +68,7 @@ sealed class Screen {
     data object Matches : Screen()
     data class MatchDetails(val matchKey: String) : Screen()
     data object Favorites : Screen()
+    data object News : Screen()
     data object Quran : Screen()
     data object Radio : Screen()
     data object Athkar : Screen()
@@ -89,6 +91,7 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Matches -> listOf("matches")
             is Screen.MatchDetails -> listOf("details", screen.matchKey)
             is Screen.Favorites -> listOf("favorites")
+            is Screen.News -> listOf("news")
             is Screen.Quran -> listOf("quran")
             is Screen.Radio -> listOf("radio")
             is Screen.Athkar -> listOf("athkar")
@@ -102,6 +105,7 @@ private val screenSaver = listSaver<Screen, String>(
             "matches" -> Screen.Matches
             "details" -> Screen.MatchDetails(saved.getOrElse(1) { "" })
             "favorites" -> Screen.Favorites
+            "news" -> Screen.News
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
@@ -218,6 +222,7 @@ private fun SaqoulaApp() {
             "apps" -> Screen.AllApps
             "favorites" -> Screen.Favorites
             "matches" -> Screen.Matches
+            "news" -> Screen.News
             "iptv" -> Screen.Iptv
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
@@ -254,6 +259,7 @@ private fun SaqoulaApp() {
                 matches = matches,
                 onOpenRoute = openRoute,
                 onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
+                onOpenNews = { screen = Screen.News },
             )
 
             is Screen.Matches -> MatchesScreen(
@@ -278,6 +284,10 @@ private fun SaqoulaApp() {
             is Screen.Favorites -> FavoritesScreen(
                 matches = matches,
                 onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.News -> NewsScreen(
                 onBack = { screen = Screen.Home },
             )
 
