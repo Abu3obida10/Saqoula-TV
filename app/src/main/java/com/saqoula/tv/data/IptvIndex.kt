@@ -6,13 +6,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * 0.45.0 — فحص وجود فهرس IPTV على القرص قبل قراءة أي صفحة.
+ * فحص وجود فهرس IPTV لمصدر واحد على القرص قبل قراءة أي صفحة.
  *
  * ليه: `IptvRepository.page()` بترجع صفحة فاضية في تلات حالات مختلفة (الفهرس مش
  * موجود / القراءة فشلت / الجروب فاضي فعلًا)، فالشاشة كانت بتعرض نفس الكلام في
  * التلاتة. الفحص ده بيفرّق بين «مفيش قائمة» و«فيه فهرس بس القراءة رجعت فاضية».
  *
- * المسارات هنا نفس مسارات IptvRepository (filesDir/iptv-index) — الفحص قراءة بس،
+ * المسارات هنا نفس مسارات IptvSources (filesDir/iptv-index/<id>) — الفحص قراءة بس،
  * بيشتغل على Dispatchers.IO، ومابيلمسش أي ملف.
  */
 object IptvIndex {
@@ -23,10 +23,13 @@ object IptvIndex {
     private const val GROUP_IDS = "channels.gid"
     private const val META = "meta.json"
 
-    /** true لو كل ملفات الفهرس الأربعة موجودة وملف القنوات مش فاضي. */
-    suspend fun present(context: Context): Boolean = withContext(Dispatchers.IO) {
+    /** true لو كل ملفات فهرس المصدر موجودة وملف القنوات مش فاضي. */
+    suspend fun present(
+        context: Context,
+        sourceId: String = IptvSources.LEGACY_ID,
+    ): Boolean = withContext(Dispatchers.IO) {
         runCatching {
-            val dir = File(context.filesDir, DIR)
+            val dir = File(File(context.filesDir, DIR), sourceId)
             val data = File(dir, DATA)
             val meta = File(dir, META)
             meta.isFile && meta.length() > 0L &&

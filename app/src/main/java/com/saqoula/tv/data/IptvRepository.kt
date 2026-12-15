@@ -57,29 +57,21 @@ data class IptvPage(
 const val IPTV_GENERAL_GROUP = "قنوات عامة"
 
 /**
- * 0.36.0 — فهرس IPTV على القرص بدل تحميل كل القنوات في الذاكرة.
+ * فهرس IPTV على القرص بدل تحميل كل القنوات في الذاكرة.
  *
- * ليه: 800 ألف قناة مستحيل تتحمل في رام 1 جيجا / heap 192 ميجا. فالقايمة بتتقرا
- * **سطر بسطر** من الشبكة وأثناء القراءة بنكتب تلات ملفات على القرص في filesDir/iptv-index:
+ * القايمة بتتقرا **سطر بسطر** من الشبكة وأثناء القراءة بنكتب ملفات الفهرس:
  *
  *  channels.dat  — كل قناة في سطر: الاسم \t الجروب \t اللوجو \t الرابط (UTF-8)
  *  channels.off  — إزاحة كل قناة جوه channels.dat (Long، 8 بايت لكل قناة)
  *  channels.gid  — رقم جروب كل قناة (Short، 2 بايت) — الفلترة بالجروب بتقرا الملف ده بس
  *  meta.json     — الرابط الأصلي، العدد، الجروبات وعدد قنوات كل جروب، وحالة السقف
  *
- * 0.43.0 — إصلاح باج «الملف اتقرأ والشاشة بتقول مفيش قائمة»:
- *  1. meta.json بقى بيتكتب على .tmp وبيتنقل، مش كتابة مباشرة — فمفيش ملف نص نص-مكتوب
- *     يخلي الفهرس كله يتقري كأنه مش موجود.
- *  2. summary() بترجع آخر ملخص ناجح من الذاكرة (memo) لو قراءة القرص فشلت، فأي تحميل
- *     ناجح بيعرض القنوات في نفس الجلسة من غير إعادة تشغيل التطبيق.
- *  3. القايمة القديمة (0.14–0.35) كانت في SharedPreferences «saqoula_iptv» بمفاتيح
- *     playlist_url / playlist_channels / playlist_truncated، والنسخة الجديدة بتقرا
- *     فهرس القرص بس — restoreLegacy() بتقرا القديمة وتبني منها فهرس.
+ * من 0.50.0 كل مصدر (قائمة أو حساب Xtream) ليه مجلد فهرسه الخاص
+ * filesDir/iptv-index/<id>/ — IptvSources هي اللي بتدير السجل والمجلدات — فالصفحات
+ * بتتقري بمصدر محدد، والحذف والتحديث ما بيلمسش باقي القوايم.
  *
  * الصفحة بتتقري بـRandomAccessFile من الإزاحة، فالصفحة الواحدة (200 قناة) بتقرا
- * 200 إزاحة + 200 سطر بس من غير ما تلمس باقي القايمة. الفلترة ممكن تكون على جروب
- * واحد أو مجموعة جروبات (تصنيف)، والبحث بالاسم بيلف على الملف بالتدريج (وبيبطل
- * بعد أول 20 ألف نتيجة). كل العمليات على Dispatchers.IO.
+ * 200 إزاحة + 200 سطر بس. كل العمليات على Dispatchers.IO.
  */
 object IptvRepository {
 
@@ -88,78 +80,90 @@ object IptvRepository {
     const val MAX_SEARCH_HITS = 20_000
     const val ALL_GROUPS = -1
 
+    /** معرّف المصدر القديم (القائمة الواحدة اللي كانت على الجهاز). */
+    const val LEGACY_SOURCE = "legacy"
+
     private const val MAX_GROUPS = 4000
     private const val PREFS = "saqoula_iptv"
-    private const val DIR = "iptv-index"
     private const val DATA = "channels.dat"
     private const val OFFSETS = "channels.off"
     private const val GROUP_IDS = "channels.gid"
     private const val META = "meta.json"
     private const val PROGRESS_STEP_MS = 150L
 
-    // مفاتيح النسخة القديمة (0.14–0.35) — بتتقري في restoreLegacy() بس.
+    // مفاتيح النسخة القديمة (0.14–0.35) — بتتقري في migrateLegacy() بس.
     private const val LEGACY_URL = "playlist_url"
     private const val LEGACY_CHANNELS = "playlist_channels"
     private const val LEGACY_TRUNCATED = "playlist_truncated"
 
-    /** آخر ملخص ناجح في نفس تشغيل التطبيق — بيغطي أي قراءة قرص فاشلة بعد تحميل ناجح. */
-    @Volatile
-    private var memo: IptvSummary? = null
+    /** آخر ملخص ناجح لكل مصدر في نفس تشغيل التطبيق. */
+    private val memo = HashMap<String, IptvSummary>()
 
     fun isSupportedUrl(raw: String): Boolean {
         val value = raw.trim().lowercase(Locale.ROOT)
         return value.startsWith("http://") || value.startsWith("https://")
     }
 
-    /** ملخص الفهرس المحفوظ، أو null لو مفيش قايمة على الجهاز. */
-    fun summary(context: Context): IptvSummary? {
-        val disk = readSummary(context)
+    /** ملخص فهرس مصدر واحد، أو null لو مفيش فهرس على الجهاز. */
+    fun summary(context: Context, sourceId: String): IptvSummary? {
+        val disk = readSummary(context, sourceId)
         if (disk != null) {
-            memo = disk
+            synchronized(memo) { memo[sourceId] = disk }
             return disk
         }
-        val cached = memo ?: return null
-        // الذاكرة بتغطي قراءة فاشلة، بس لازم الملف نفسه يكون موجود.
-        val data = File(indexDir(context), DATA)
+        val cached = synchronized(memo) { memo[sourceId] } ?: return null
+        val data = File(IptvSources.dir(context, sourceId), DATA)
         return if (data.isFile && data.length() > 0L) cached else null
     }
 
-    fun savedUrl(context: Context): String? = summary(context)?.sourceUrl?.takeIf { it.isNotBlank() }
+    /** المصدر الوحيد القديم. */
+    fun summary(context: Context): IptvSummary? = summary(context, LEGACY_SOURCE)
+
+    fun savedUrl(context: Context, sourceId: String): String? =
+        summary(context, sourceId)?.sourceUrl?.takeIf { it.isNotBlank() }
+
+    fun savedUrl(context: Context): String? = savedUrl(context, LEGACY_SOURCE)
 
     /**
-     * 0.43.0: القايمة القديمة من SharedPreferences «saqoula_iptv» بتتحول لفهرس على القرص
-     * أول مرة. بترجع الملخص اللي على القرص لو موجود، وإلا القديم بعد ما اتحول.
+     * القايمة القديمة من SharedPreferences «saqoula_iptv» بتتحول لفهرس على القرص
+     * أول مرة (المصدر [sourceId]). بترجع الملخص اللي على القرص لو موجود.
      */
-    fun restoreLegacy(context: Context): IptvSummary? {
-        summary(context)?.let { return it }
-        return runCatching { migrateLegacy(context) }.getOrNull()
+    fun restoreLegacy(context: Context, sourceId: String): IptvSummary? {
+        summary(context, sourceId)?.let { return it }
+        return runCatching { migrateLegacy(context, sourceId) }.getOrNull()
     }
 
+    fun restoreLegacy(context: Context): IptvSummary? = restoreLegacy(context, LEGACY_SOURCE)
+
+    /** حذف فهرس مصدر واحد بس — باقي القوايم زي ما هي. */
+    fun clearSource(context: Context, sourceId: String) {
+        synchronized(memo) { memo.remove(sourceId) }
+        runCatching {
+            IptvSources.dir(context, sourceId).listFiles()?.forEach { file -> file.delete() }
+        }
+    }
+
+    /** النسخة القديمة: حذف القائمة الوحيدة اللي كانت على الجهاز. */
     fun clear(context: Context) {
-        memo = null
-        runCatching {
-            indexDir(context).listFiles()?.forEach { file -> file.delete() }
-        }
-        // نسخة 0.14–0.35 كانت بتحفظ القنوات في SharedPreferences — بنفضّيها كمان.
-        runCatching {
-            prefs(context).edit().clear().apply()
-        }
+        clearSource(context, LEGACY_SOURCE)
+        runCatching { prefs(context).edit().clear().apply() }
     }
 
     /**
-     * تحميل القايمة من الشبكة وقراءتها سطر بسطر مع كتابة الفهرس على القرص.
-     * [onProgress] بيتبعت من خيط IO: النسبة (أو -1 لو السيرفر مش باعت حجم) وعدد القنوات اللي اتقرأت.
+     * تحميل قايمة M3U وقراءتها سطر بسطر مع كتابة فهرس المصدر [sourceId].
+     * [onProgress] بيتبعت من خيط IO: النسبة (أو -1 لو السيرفر مش باعت حجم) وعدد القنوات.
      */
     suspend fun build(
         context: Context,
         rawUrl: String,
+        sourceId: String = LEGACY_SOURCE,
         onProgress: (percent: Int, channels: Int) -> Unit,
     ): IptvBuildResult = withContext(Dispatchers.IO) {
         val url = rawUrl.trim()
         if (!isSupportedUrl(url)) {
             return@withContext IptvBuildResult.Error("الرابط لازم يبدأ بـ http:// أو https://")
         }
-        val dir = indexDir(context)
+        val dir = IptvSources.dir(context, sourceId)
         val dataTmp = File(dir, "$DATA.tmp")
         val offsetsTmp = File(dir, "$OFFSETS.tmp")
         val groupsTmp = File(dir, "$GROUP_IDS.tmp")
@@ -172,7 +176,7 @@ object IptvRepository {
                 connectTimeout = 20_000
                 readTimeout = 20_000
                 instanceFollowRedirects = true
-                setRequestProperty("User-Agent", "SaqoulaTV/0.43")
+                setRequestProperty("User-Agent", "SaqoulaTV/0.50")
             }
             connection = opened
             val status = opened.responseCode
@@ -185,8 +189,10 @@ object IptvRepository {
             val lines = LineStream(input)
 
             val dataOut = BufferedOutputStream(FileOutputStream(dataTmp), 1 shl 16)
-            val offsetsOut = DataOutputStream(BufferedOutputStream(FileOutputStream(offsetsTmp), 1 shl 16))
-            val groupsOut = DataOutputStream(BufferedOutputStream(FileOutputStream(groupsTmp), 1 shl 16))
+            val offsetsOut =
+                DataOutputStream(BufferedOutputStream(FileOutputStream(offsetsTmp), 1 shl 16))
+            val groupsOut =
+                DataOutputStream(BufferedOutputStream(FileOutputStream(groupsTmp), 1 shl 16))
             val groupIds = LinkedHashMap<String, Int>()
             val groupCounts = ArrayList<Int>()
 
@@ -308,8 +314,7 @@ object IptvRepository {
             val dataFile = File(dir, DATA)
             val offsetsFile = File(dir, OFFSETS)
             val groupsFile = File(dir, GROUP_IDS)
-            // القديم بيتشال الأول عشان renameTo يقدر يستبدله، والملخص القديم يتشال
-            // قبل الملفات عشان أي قراءة نص الطريق ترجع «مفيش قايمة» مش فهرس مقطوع.
+            // القديم بيتشال الأول عشان renameTo يقدر يستبدله.
             metaFile.delete()
             dataFile.delete()
             offsetsFile.delete()
@@ -320,16 +325,15 @@ object IptvRepository {
             if (!moved) {
                 return@withContext IptvBuildResult.Error("مش قادر أكتب الفهرس على الجهاز (مساحة؟)")
             }
-            // meta.json على .tmp وبيتنقل: الكتابة المباشرة كانت ممكن تسيب ملف نص مكتوب.
             metaTmp.delete()
             metaTmp.writeText(meta.toString())
             if (!metaTmp.renameTo(metaFile)) {
                 metaTmp.delete()
                 return@withContext IptvBuildResult.Error("مش قادر أكتب الفهرس على الجهاز (مساحة؟)")
             }
-            val result = readSummary(context)
+            val result = readSummary(context, sourceId)
                 ?: return@withContext IptvBuildResult.Error("الفهرس اتكتب بس مش قادر أقراه تاني")
-            memo = result
+            synchronized(memo) { memo[sourceId] = result }
             IptvBuildResult.Ok(result)
         } catch (error: Exception) {
             dataTmp.delete()
@@ -343,15 +347,17 @@ object IptvRepository {
         }
     }
 
-    /** صفحة جروب واحد (أو [ALL_GROUPS]). */
+    /** صفحة جروب واحد (أو [ALL_GROUPS]) من مصدر واحد. */
     suspend fun page(
         context: Context,
+        sourceId: String,
         groupId: Int,
         query: String,
         start: Int,
         size: Int = PAGE_SIZE,
     ): IptvPage = page(
         context = context,
+        sourceId = sourceId,
         groupIds = if (groupId == ALL_GROUPS) null else setOf(groupId),
         query = query,
         start = start,
@@ -359,11 +365,12 @@ object IptvRepository {
     )
 
     /**
-     * صفحة من الفهرس: [groupIds] فاضي (null) = كل القنوات، أو مجموعة جروبات (تصنيف)،
-     * أو جروب واحد. [query] فاضي = بدون بحث. [start] ترتيب أول قناة في الصفحة.
+     * صفحة من فهرس مصدر واحد: [groupIds] فاضي (null) = كل القنوات، أو مجموعة جروبات.
+     * [query] فاضي = بدون بحث. [start] ترتيب أول قناة في الصفحة.
      */
     suspend fun page(
         context: Context,
+        sourceId: String,
         groupIds: Set<Int>?,
         query: String,
         start: Int,
@@ -371,7 +378,7 @@ object IptvRepository {
     ): IptvPage = withContext(Dispatchers.IO) {
         if (start < 0 || size <= 0) return@withContext IptvPage(emptyList(), false)
         if (groupIds != null && groupIds.isEmpty()) return@withContext IptvPage(emptyList(), false)
-        val dir = indexDir(context)
+        val dir = IptvSources.dir(context, sourceId)
         if (!File(dir, DATA).isFile || !File(dir, OFFSETS).isFile || !File(dir, GROUP_IDS).isFile) {
             return@withContext IptvPage(emptyList(), false)
         }
@@ -384,6 +391,23 @@ object IptvRepository {
             }
         }.getOrElse { IptvPage(emptyList(), false) }
     }
+
+    /** النسخة القديمة — بتقرا المصدر الوحيد اللي كان على الجهاز. */
+    suspend fun page(
+        context: Context,
+        groupId: Int,
+        query: String,
+        start: Int,
+        size: Int = PAGE_SIZE,
+    ): IptvPage = page(context, LEGACY_SOURCE, groupId, query, start, size)
+
+    suspend fun page(
+        context: Context,
+        groupIds: Set<Int>?,
+        query: String,
+        start: Int,
+        size: Int = PAGE_SIZE,
+    ): IptvPage = page(context, LEGACY_SOURCE, groupIds, query, start, size)
 
     private fun pageOfGroups(dir: File, ids: Set<Int>?, start: Int, size: Int): IptvPage {
         val gids = DataInputStream(BufferedInputStream(FileInputStream(File(dir, GROUP_IDS)), 1 shl 16))
@@ -531,15 +555,12 @@ object IptvRepository {
     private fun cleanup(value: String?): String =
         value.orEmpty().replace('\t', ' ').replace('\n', ' ').replace('\r', ' ').trim()
 
-    private fun indexDir(context: Context): File =
-        File(context.filesDir, DIR).apply { if (!isDirectory) mkdirs() }
-
     private fun prefs(context: Context): SharedPreferences =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /** قراءة ملخص الفهرس من القرص — من غير الذاكرة (memo). */
-    private fun readSummary(context: Context): IptvSummary? = runCatching {
-        val dir = indexDir(context)
+    /** قراءة ملخص فهرس مصدر من القرص — من غير الذاكرة (memo). */
+    private fun readSummary(context: Context, sourceId: String): IptvSummary? = runCatching {
+        val dir = IptvSources.dir(context, sourceId)
         val meta = File(dir, META)
         if (!meta.isFile || meta.length() == 0L) return null
         val data = File(dir, DATA)
@@ -576,14 +597,14 @@ object IptvRepository {
      * (سقف 2000 قناة). هنا بنقراها ونبني منها نفس فهرس القرص، فالقايمة اللي اتقرأت
      * قبل الترقية بتظهر على طول من غير ما المستخدم يعيد التحميل.
      */
-    private fun migrateLegacy(context: Context): IptvSummary? {
+    private fun migrateLegacy(context: Context, sourceId: String): IptvSummary? {
         val store = prefs(context)
         val raw = store.getString(LEGACY_CHANNELS, null)
         if (raw.isNullOrBlank()) return null
         val array = runCatching { JSONArray(raw) }.getOrNull() ?: return null
         if (array.length() == 0) return null
 
-        val dir = indexDir(context)
+        val dir = IptvSources.dir(context, sourceId)
         val dataTmp = File(dir, "$DATA.mig")
         val offsetsTmp = File(dir, "$OFFSETS.mig")
         val groupsTmp = File(dir, "$GROUP_IDS.mig")
@@ -596,8 +617,10 @@ object IptvRepository {
 
         try {
             val dataOut = BufferedOutputStream(FileOutputStream(dataTmp), 1 shl 16)
-            val offsetsOut = DataOutputStream(BufferedOutputStream(FileOutputStream(offsetsTmp), 1 shl 16))
-            val groupsOut = DataOutputStream(BufferedOutputStream(FileOutputStream(groupsTmp), 1 shl 16))
+            val offsetsOut =
+                DataOutputStream(BufferedOutputStream(FileOutputStream(offsetsTmp), 1 shl 16))
+            val groupsOut =
+                DataOutputStream(BufferedOutputStream(FileOutputStream(groupsTmp), 1 shl 16))
             try {
                 for (index in 0 until array.length()) {
                     val item = array.optJSONObject(index) ?: continue
@@ -680,8 +703,8 @@ object IptvRepository {
                 metaTmp.delete()
                 return null
             }
-            val result = readSummary(context) ?: return null
-            memo = result
+            val result = readSummary(context, sourceId) ?: return null
+            synchronized(memo) { memo[sourceId] = result }
             return result
         } catch (error: Exception) {
             dataTmp.delete()
