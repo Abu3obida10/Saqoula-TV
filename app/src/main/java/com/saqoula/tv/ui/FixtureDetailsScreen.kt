@@ -6,6 +6,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -51,6 +53,8 @@ import androidx.tv.material3.Text
 import com.saqoula.tv.alerts.MatchAlerts
 import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.data.ClubDirectory
+import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.CompetitionTable
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.GameDetails
 import com.saqoula.tv.data.GameDetailsSource
@@ -62,11 +66,15 @@ import com.saqoula.tv.data.MatchEventSide
 import com.saqoula.tv.data.MatchEventsFeed
 import com.saqoula.tv.data.PlatformCatalog
 import com.saqoula.tv.data.SaqoulaSettings
+import com.saqoula.tv.data.SeedRepository
+import com.saqoula.tv.data.StandingRow
+import com.saqoula.tv.data.TeamProfile
 import com.saqoula.tv.data.kickoffAt
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
+import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Live
@@ -83,33 +91,13 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlinx.coroutines.delay
 
-/**
- * صفحة تفاصيل مباراة من «كل المباريات» (fixtures.json) — 0.29.0 ← 0.39.0.
- *
- * 0.39.0 — بالكثافة اللي في فيديو المرجع:
- *
- *  - بانر علوي: الفريقين + الشعارين + النتيجة/الوقت، وتحتهم سطرين (11sp):
- *    المعلق 🎙 والقناة 📺، وبعدهم المنصة 📱 والاستاد 🏟 والقمر والتردد 📡 —
- *    وأي حقل ناقص بيتشال من السطر خالص. تحته تنبيه المباراة على طول.
- *  - قسم «التشكيل»: لو game_details.json فيه lineups كاملة لـ11 لاعب لكل فريق،
- *    بيترسم ملعب بسيط (Canvas: إطار + خط المنتصف + دايرة المنتصف + منطقتين
- *    الجزاء) و11 دايرة 24dp لكل فريق بخطة 4-3-3 أو 4-4-2 أو أي خطة
- *    صحيحة، واسم اللاعب 10sp تحت الدايرة. لو التشكيل مش موجود: «التشكيل مش متاح
- *    لسه» — مفيش أي لاعب بيتألف من عندنا.
- *  - قسم «أهم اللاعبين»: أول 5 لاعبين من أهداف وأسيست المباراة (player_ar الأول)،
- *    ولو الملف بقى فيه تقييمات بيظهر التقييم: أخضر لو أكبر من أو يساوي 7 وأحمر لو أقل.
- *    الملف المنشور دلوقتي مفيهوش تقييمات، فالكارت بيعرض الأهداف والأسيست ومابيعرضش
- *    رقم تقييم مخترع.
- *  - كارت «أحداث المباراة» زي 0.30 بالطبعة (تحديث كل 30 ثانية للمباريات الجارية).
- *  - مفيش تراكب: الهيدر والبانر ارتفاعهم محسوب واللي بعده كله جوّا TvSafeScroll.
- */
-
 private val fixtureDetailClock: DateTimeFormatter =
     DateTimeFormatter.ofPattern("h:mm a", matchLocale)
 
-/** كل قد إيه الصفحة بتسأل عن أحداث المباراة وهي شغالة. */
 private const val EVENT_REFRESH_MS = 30_000L
 
+private val DetailsHeaderHeight = 48.dp
+private val ChannelIconSize = 24.dp
 private val BannerLogoSize = 32.dp
 private val BannerScoreSize = 24.sp
 private val BannerTeamSize = 16.sp
@@ -131,9 +119,12 @@ fun FixtureDetailsScreen(
 
     var fixture by remember(fixtureKey) { mutableStateOf<Fixture?>(null) }
     var details by remember(fixtureKey) { mutableStateOf<GameDetails?>(null) }
+    var homeSide by remember(fixtureKey) { mutableStateOf<SideTable?>(null) }
+    var awaySide by remember(fixtureKey) { mutableStateOf<SideTable?>(null) }
     var loading by remember(fixtureKey) { mutableStateOf(true) }
     var attempt by remember(fixtureKey) { mutableStateOf(0) }
 
+    val context = LocalContext.current
     LaunchedEffect(fixtureKey, attempt) {
         loading = true
         val loaded = RemoteData.fixtures().orEmpty()
@@ -141,6 +132,23 @@ fun FixtureDetailsScreen(
         fixture = found
         val dict = GameDetailsSource.load()
         details = found?.gameId?.trim()?.takeUnless { it.isBlank() }?.let { id -> dict?.get(id) }
+
+        if (found != null) {
+            val tables = RemoteData.standings().orEmpty()
+            val followed = runCatching { SeedRepository.matches(context) }.getOrDefault(emptyList())
+            homeSide = sideTableFor(
+                teamName = found.home,
+                profile = profileFor(followed, found.home, found.homeAr),
+                standing = standingRowFor(tables, found.home, found.homeAr),
+                venueHint = null,
+            )
+            awaySide = sideTableFor(
+                teamName = found.away,
+                profile = profileFor(followed, found.away, found.awayAr),
+                standing = standingRowFor(tables, found.away, found.awayAr),
+                venueHint = null,
+            )
+        }
         loading = false
     }
 
@@ -154,7 +162,11 @@ fun FixtureDetailsScreen(
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(DetailsHeaderHeight)
+                    .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .padding(horizontal = SaqoulaSpace.S8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
@@ -210,6 +222,8 @@ fun FixtureDetailsScreen(
                 else -> FixtureDetailsBody(
                     fixture = current,
                     details = details,
+                    homeSide = homeSide,
+                    awaySide = awaySide,
                     modifier = Modifier.fillMaxWidth().weight(1f),
                 )
             }
@@ -221,6 +235,8 @@ fun FixtureDetailsScreen(
 private fun FixtureDetailsBody(
     fixture: Fixture,
     details: GameDetails?,
+    homeSide: SideTable?,
+    awaySide: SideTable?,
     modifier: Modifier = Modifier,
 ) {
     val homeName = matchTeamName(fixture.home, fixture.homeAr)
@@ -242,13 +258,18 @@ private fun FixtureDetailsBody(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
-        FixtureBanner(
-            fixture = fixture,
-            homeName = homeName,
-            awayName = awayName,
-            commentator = fixture.commentator,
+        RefMatchCard(
+            data = refCardForFixture(fixture, details),
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        ChannelsBar(
+            channels = listOfNotNull(
+                fixture.channel?.trim()?.takeUnless { it.isBlank() },
+                fixture.channelEn?.trim()?.takeUnless { it.isBlank() }
+                    ?.takeIf { english -> english != fixture.channel?.trim() },
+            ),
             platform = platformName,
-            venue = venueLabel,
             satellite = satelliteLine,
         )
 
@@ -264,6 +285,11 @@ private fun FixtureDetailsBody(
                 lineupsAvailable = details?.lineupsAvailable == true,
                 homeName = homeName,
                 awayName = awayName,
+            )
+
+            SideTablesRow(
+                home = homeSide ?: SideTable("", emptyList(), null, null, null, null),
+                away = awaySide ?: SideTable("", emptyList(), null, null, null, null),
             )
 
             TopPlayersCard(details = details)
@@ -288,22 +314,10 @@ private fun FixtureDetailsBody(
                     satelliteLine?.let { "القمر والتردد: $it" },
                 ),
             )
-
-            Text(
-                text = "آخر 5 مباريات والترتيب والهدافين متاحين لأندية المتابعة التلاتة بس، " +
-                    "والمباراة دي من جدول «كل المباريات» فمفيش ملف بيانات للفريقين.",
-                color = Muted,
-                fontSize = MetaSize,
-                lineHeight = MetaLine,
-            )
         }
     }
 }
 
-/**
- * البانر العلوي: الفريقين والشعارين والنتيجة/الوقت في سطر، وتحته سطرين — الأول
- * المعلق والقناة، والتاني المنصة والاستاد والقمر والتردد — وأي حقل ناقص بيتشال.
- */
 @Composable
 private fun FixtureBanner(
     fixture: Fixture,
@@ -387,7 +401,6 @@ private fun FixtureBanner(
     }
 }
 
-/** سطر معلومات صغير تحت البانر — بيتشال خالص لو مفيش فيه أي بيانات. */
 @Composable
 private fun BannerMetaLine(text: String) {
     if (text.isBlank()) return
@@ -401,7 +414,6 @@ private fun BannerMetaLine(text: String) {
     )
 }
 
-/** قسم «التشكيل»: أرضية ملعب بالتشكيل لو موجود، وإلا سطر صريح إنه مش متاح. */
 @Composable
 private fun LineupCard(
     lineup: GameLineup?,
@@ -409,6 +421,18 @@ private fun LineupCard(
     homeName: String,
     awayName: String,
 ) {
+    if (lineup == null || !lineup.isComplete) {
+        Text(
+            text = "التشكيل مش متاح",
+            color = Muted,
+            fontSize = MetaSize,
+            lineHeight = MetaLine,
+            maxLines = 1,
+            softWrap = false,
+        )
+        return
+    }
+
     val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
         modifier = Modifier
@@ -449,15 +473,7 @@ private fun LineupCard(
             )
         }
 
-        if (lineup != null && lineup.isComplete) {
-            LineupPitch(lineup = lineup, homeName = homeName, awayName = awayName)
-        } else {
-            Text(
-                text = "التشكيل مش متاح لسه",
-                color = SoftWhite,
-                fontSize = SaqoulaType.body,
-            )
-        }
+        LineupPitch(lineup = lineup, homeName = homeName, awayName = awayName)
     }
 }
 
@@ -508,7 +524,6 @@ private fun LineupPitch(lineup: GameLineup, homeName: String, awayName: String) 
             )
         }
 
-        // الضيف فوق وصاحب الأرض تحت — نفس اتجاه أرضية الملعب في المرجع.
         TeamOnPitch(
             players = lineup.away,
             rows = rows,
@@ -588,7 +603,6 @@ private fun BoxScope.TeamOnPitch(
     }
 }
 
-/** «4-3-3» ← [1, 4, 3, 3]؛ أي خطة مش مضمونة بترجع 4-3-3 زي المرجع. */
 private fun formationRows(formation: String?): List<Int> {
     val parts = formation
         ?.split('-', ' ')
@@ -599,7 +613,6 @@ private fun formationRows(formation: String?): List<Int> {
     return if (valid) listOf(1) + parts else listOf(1, 4, 3, 3)
 }
 
-/** أهم 5 لاعبين: أهداف وأسيست (وتقييم لو المصدر بعته). */
 @Composable
 private fun TopPlayersCard(details: GameDetails?) {
     val players = remember(details) { topPlayers(details) }
@@ -710,10 +723,6 @@ private fun topPlayers(details: GameDetails?, limit: Int = 5): List<PlayerStat> 
         .map { PlayerStat(name = it.name, goals = it.goals, assists = it.assists, rating = it.rating) }
 }
 
-/**
- * كارت «أحداث المباراة» — تايملاين رأسي للمباريات الجارية والمنتهية بس، من نفس
- * مصدر 365scores (data/MatchEvents.kt). التحديث كل 30 ثانية وقت المباراة.
- */
 @Composable
 private fun MatchEventsCard(
     fixture: Fixture,
@@ -918,7 +927,6 @@ private fun EventGlyph(kind: MatchEventKind) {
     }
 }
 
-/** كورة صغيرة ذهبية بأضلاع كحلي — أيقونة الهدف. */
 @Composable
 private fun GoalBall() {
     Canvas(modifier = Modifier.size(14.dp)) {
@@ -939,7 +947,6 @@ private fun GoalBall() {
     }
 }
 
-/** كارت أصفر أو أحمر — مستطيل صغير بلون الكارت. */
 @Composable
 private fun CardGlyph(color: Color) {
     Box(
@@ -1148,4 +1155,118 @@ private fun fixtureStateColor(fixture: Fixture): Color = when (fixture.status) {
     "live", "halftime" -> Live
     "finished", "delayed" -> Muted
     else -> Gold
+}
+
+@Composable
+private fun ChannelsBar(
+    channels: List<String>,
+    platform: String?,
+    satellite: String?,
+) {
+    val platformLine = platform?.trim()?.takeUnless { it.isBlank() }
+    val satelliteLine = satellite?.trim()?.takeUnless { it.isBlank() }
+    if (channels.isEmpty() && platformLine == null && satelliteLine == null) return
+
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        if (channels.isNotEmpty()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            ) {
+                channels.forEach { name ->
+                    ChannelChip(name = name)
+                }
+            }
+        }
+        Text(
+            text = listOfNotNull(
+                platformLine?.let { "📱 " + refLtr(it) },
+                satelliteLine?.let { "📡 " + refLtr(it) },
+            ).joinToString(" · "),
+            color = Muted,
+            fontSize = MetaSize,
+            lineHeight = MetaLine,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
+}
+
+@Composable
+private fun ChannelChip(name: String) {
+    val shape = RoundedCornerShape(SaqoulaRadius.Xs)
+    Row(
+        modifier = Modifier
+            .background(CardNavy, shape)
+            .border(1.dp, Line, shape)
+            .padding(horizontal = 6.dp, vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(ChannelIconSize)
+                .background(CardNavyHigh, RoundedCornerShape(4.dp))
+                .border(1.dp, Gold.copy(alpha = 0.35f), RoundedCornerShape(4.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = name.trim().take(1),
+                color = Gold,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                textAlign = TextAlign.Center,
+            )
+        }
+        Text(
+            text = refLtr(name),
+            color = SoftWhite,
+            fontSize = MetaSize,
+            lineHeight = MetaLine,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
+}
+
+private suspend fun profileFor(
+    followed: List<ClubMatch>,
+    name: String,
+    arabic: String?,
+): TeamProfile? {
+    val club = followed.firstOrNull { match ->
+        matchNames(match).any { candidate ->
+            candidate.isNotBlank() &&
+                (candidate.equals(name, ignoreCase = true) ||
+                    (!arabic.isNullOrBlank() && candidate.equals(arabic, ignoreCase = true)))
+        }
+    } ?: return null
+    val clubId = club.clubId.trim()
+    if (clubId.isBlank()) return null
+    return RemoteData.teamProfile(clubId)
+}
+
+private fun matchNames(match: ClubMatch): List<String> = listOfNotNull(
+    match.home,
+    match.away,
+    match.homeNameAr,
+    match.awayNameAr,
+)
+
+private fun standingRowFor(
+    tables: List<CompetitionTable>,
+    name: String,
+    arabic: String?,
+): StandingRow? {
+    tables.forEach { table ->
+        table.rows.firstOrNull { row ->
+            row.team.trim().equals(name.trim(), ignoreCase = true) ||
+                (!arabic.isNullOrBlank() && row.teamAr?.trim()?.equals(arabic.trim(), ignoreCase = true) == true)
+        }?.let { return it }
+    }
+    return null
 }
