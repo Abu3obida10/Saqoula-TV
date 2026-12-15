@@ -75,7 +75,7 @@ val fontSources: Map<String, String> = linkedMapOf(
 )
 
 val downloadFonts = tasks.register("downloadFonts") {
-    description = "بينزّل خطوط Cairo و IBM Plex Sans Arabic و Amiri لـapp/src/main/res/font"
+    description = "بينزّф خطوط Cairo و IBM Plex Sans Arabic و Amiri لـapp/src/main/res/font"
     doLast {
         val dir = fontDir.asFile
         dir.mkdirs()
