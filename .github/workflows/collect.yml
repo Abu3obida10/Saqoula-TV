@@ -1,4 +1,3 @@
-
 name: Collect data
 
 on:
@@ -71,6 +70,25 @@ jobs:
       - name: Collect match details
         continue-on-error: true
         run: python scripts/collect_game_details.py
+
+      # 0.46.0: FotMob — التشكيلات (الأساسي والبدلاء والخطة) والحكم والملعب والحضور
+      # وقنوات مصر وحكام الفيديو لكل مباراة. المصادر: /api/data/matches?date= و
+      # /api/data/matchDetails?matchId= و /api/data/tvlistings?countryCode=EG، والطلب
+      # بيتوقّع بهيدر x-mas اللي بنبنيه من _app-*.js (ولو فشل بيتبعت عادي كمان).
+      # المطابقة بالتاريخ + اسمي الفريقين بس → fixtures.json وgame_details.json
+      # + الكاش docs/data/fotmob_details.json + التقرير docs/data/fotmob_report.json
+      - name: Collect FotMob lineups and TV listings
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python scripts/collect_fotmob.py
+
+      # ESPN احتياطي للبطولات اللي فوتموب مش بيغطيها: scoreboard + standings
+      # + تشكيلات من summary (بيكمّل الناقص بس بعد فوتموب)
+      # → docs/data/espn.json وespn_standings.json + التقرير docs/data/espn_report.json
+      - name: Collect ESPN scoreboard and standings
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/collect_espn.py
 
       # إحصائيات اللاعبين الكاملة في ملفات الهدافين: جزاءات (سجل/ضيّع) وتقييم وكرت وتمريرات
       # → docs/data/scorers_*.json وكاش docs/data/player_stats.json (تحت كل 24 ساعة)
