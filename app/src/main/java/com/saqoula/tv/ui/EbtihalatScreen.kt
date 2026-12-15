@@ -3,6 +3,7 @@ package com.saqoula.tv.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -20,23 +20,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
-import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.Ebtihal
 import com.saqoula.tv.data.EbtihalatRepository
-import com.saqoula.tv.ui.theme.Muted
-import com.saqoula.tv.ui.theme.SaqoulaSpace
-import com.saqoula.tv.ui.theme.SaqoulaType
 
 /**
- * 0.60.0 — شاشة «الابتهالات» (رندر ebtihalat-v1) بنفس الهيكل الموحّد:
- * هيدر 46dp + فلاتر 30dp (المبتهلين) + صفوف 34dp + كارت «شغال دلوقتي».
+ * 0.60.0 — شاشة «الابتهالات» بنفس الهيكل الموحّد.
  *
- * الابتهالات مضمّنة في assets فالشاشة بتشتغل من غير إنترنت أول مرة.
- *
- * 0.64.0: الصفوف بتشغّل في المشغّل المشترك (قايمة الشاشة كلها)، والصوت بيكمل
- * لما تتنقل، والتحكم في AudioBar.
+ * 0.67.0 — من الحافة للحافة (هامش 8dp أفقي وبلا حشو رأسي)، تنقل + فلاتر في سطر
+ * واحد ([FaithTabStrip])، أول صف ملزوق تحت التبويبات، والقايمة weight(1f)
+ * بصفوف 44dp وخط 15sp.
  */
 @Composable
 fun EbtihalatScreen(
@@ -74,7 +68,7 @@ fun EbtihalatScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
             FaithHeader(
                 title = "الابتهالات",
@@ -82,15 +76,13 @@ fun EbtihalatScreen(
                 onBack = onBack,
             )
 
-            FaithNavBar(current = "ebtihalat", onOpen = onOpenRoute)
-
-            FaithChips(
-                items = filters,
+            FaithTabStrip(
+                current = "ebtihalat",
+                onOpen = onOpenRoute,
+                filters = filters,
                 selected = filter.coerceIn(0, (filters.size - 1).coerceAtLeast(0)),
                 onSelect = { filter = it },
             )
-
-            Spacer(Modifier.height(SaqoulaSpace.S8))
 
             if (shown.isEmpty()) {
                 ErrorPanelState(
@@ -101,7 +93,8 @@ fun EbtihalatScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    contentPadding = PaddingValues(top = 2.dp, bottom = 2.dp),
                 ) {
                     itemsIndexed(items = shown) { index, track ->
                         val playing = AudioPlayback.isPlaying(track.url)
@@ -118,7 +111,7 @@ fun EbtihalatScreen(
                 }
             }
 
-            Spacer(Modifier.height(SaqoulaSpace.S8))
+            Spacer(Modifier.height(2.dp))
             AudioBar()
             FaithStatus(text = "${shown.size} ابتهال • أرشيف archive.org")
         }
