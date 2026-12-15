@@ -8,7 +8,7 @@ import java.time.ZoneId
 
 /**
  * مباراة واحدة من docs/data/fixtures.json: كل مباريات اليوم + الـ7 أيام الجاية
- * من الدوري المصري والإسباني والإنجليزي ودوري أبطال أوروبا وكأس الكونفدرالية.
+ * من الدوريات المصرية والإسبانية والإنجليزية والأوروبية والكونفدرالية.
  */
 data class Fixture(
     val gameId: String?,
@@ -67,10 +67,17 @@ object FixturesRepository {
     }
 }
 
-/** وقت انطلاق المباراة كما هو في الملف، أو null لو النص مش وقت صالح. */
+/** وقت انطلاق المباراة كامل، أو null لو النص مش بصيغة صالحة. */
 fun Fixture.kickoffAt(): OffsetDateTime? =
     kickoff?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
 
-/** يوم المباراة بتوقيت الجهاز (القاهرة) — بيتستخدم في تجميع «النهاردة/بكرة». */
-fun Fixture.dayIn(zone: ZoneId = ZoneId.systemDefault()): LocalDate? =
+/**
+ * يوم المباراة بتوقيت القاهرة (0.40.0) — بيتستخدم في تبويبات اليوم/الأمس/بكرة
+ * وفي تجميع «الكل» بعنوان اليوم.
+ *
+ * التوقيت صريح ومش توقيت الجهاز: التلفزيون ممكن يبقى ماشي على UTC، وساعتها مباراة
+ * الساعة 12:30 بالليل بتقع في اليوم اللي قبله. أي حداد بيستدعي dayIn من غير توقيت
+ * بياخد القاهرة، واللي عايز غيرها يبعتها بنفسه.
+ */
+fun Fixture.dayIn(zone: ZoneId = ZoneId.of("Africa/Cairo")): LocalDate? =
     kickoffAt()?.atZoneSameInstant(zone)?.toLocalDate()

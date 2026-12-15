@@ -59,13 +59,14 @@ import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SoftWhite
 import java.time.LocalDate
+import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.chrono.HijrahChronology
 import java.time.chrono.HijrahDate
 import java.time.format.DateTimeFormatter
 
 /**
- * شاشة «كل المباريات» (0.18.0 ← 0.39.0).
+ * شاشة «كل المباريات» (0.18.0 ← 0.40.0).
  *
  * 0.39.0 — إعادة بناء بالكثافة اللي في فيديو المرجع (كوورة):
  *
@@ -75,21 +76,43 @@ import java.time.format.DateTimeFormatter
  *  - شريط تبويبات زي المرجع بالظبط ([TabStrip]): «اليوم» · «الأمس» · «بكرة» · «الكل»
  *    · «الترتيب» · «الأهداف والاسيست» · «رجوع» — ارتفاع 30dp وخط 12sp، التبويب النشط
  *    إطاره ذهبي 2dp وخلفيته أفتح، والشريط LazyRow بيتزحلق بالريموت.
- *  - «اليوم/الأمس/بكرة» بتفلتر القائمة على تاريخ المباراة (بتوقيت الجهاز)، «الكل»
- *    بترجع القائمة كاملة، و«الترتيب» و«الأهداف والاسيست» بيفتحوا شاشاتهم، «رجوع»
- *    بيرجع للرئيسية.
  *  - كل صف مباراة ارتفاع 32dp ثابت: شعار الفريقين 16dp + اسم كل فريق 12sp +
  *    الوقت/النتيجة + القناة + الاستاد لو موجود — كله في سطرين بس (خط تاني 11sp).
  *    الصف نفسه بيتفوكس وبيفتح صفحة التفاصيل، وزرار التنبيه 30dp جنبه مش جواه.
  *  - التجميع بعناوين الدوريات («الدوري المصري»، «دوري روشن السعودي»…) وكل عنوان
  *    بارتفاع 22dp مع عدّاد المباريات.
  *
+ * 0.40.0 — تقسيم المباريات بقى مضبوط (طلب صاحب المشروع):
+ *
+ *  - الشاشة بتفتح على تبويب «اليوم» وتعرض مباريات النهاردة بس؛ مفيش مباريات بكرة
+ *    أو بعده بتظهر تحت في نفس القايمة، وتغيير اليوم بيحصل من التبويبات بس (اليوم /
+ *    الأمس / بكرة / الكل) — السكرول مابيغيّرش التبويب ولا بيخلطه.
+ *  - تبويب «الكل» بس هو اللي بيعرض كل الأيام: عنوان يوم («النهاردة» / «بكرة» / اسم
+ *    اليوم) وتحته مجموعات الدوريات، وكل يوم بعدد مبارياته.
+ *  - كل حسابات التاريخ على ZoneId.of("Africa/Cairo") صريح بدل توقيت الجهاز، عشان
+ *    التلفزيون لو ماشي على UTC المباريات ما تقعش في اليوم الغلط. التحويل بيتعمل قبل
+ *    تقرير يوم المباراة، والتبويبات بتقارن LocalDate بعد التحويل بـLocalDate.now(القاهرة)
+ *    («الأمس» ناقص يوم و«بكرة» زائد يوم).
+ *  - الترتيب: تصاعدي بالوقت جوه كل مجموعة دايماً، والمجموعات بالترتيب الزمني (الأقرب
+ *    الأول) والدوريات اللي فيها مباريات النهاردة الأول.
+ *  - عنوان المجموعة اسم الدوري بالعربي + عدد مبارياته، ومفيش مجموعة فاضية خالص.
+ *  - لو النهاردة مفيش مباريات: «مفيش مباريات النهاردة» + سطر «أقرب مباراة: …» فيه
+ *    الدوري والفريقين والوقت — مفيش قايمة فاضية بدون كلام.
+ *  - مباراة المتابعة بتاخد دوريها من جدول كل المباريات (نفس الفريقين ونفس اليوم) قبل
+ *    دوري النادي، وإلا كانت ماتشات الكأس بتتعرض تحت الدوري المحلي.
+ *  - إزالة التكرار بقت بتشترط نفس اليوم كمان: مفيش مباراة بتتشال لمجرد إن نفس الفريقين
+ *    متقابلين في يوم تاني، ومفيش مباراة بتظهر في مجموعتين (المجموع = عدد الملف).
+ *  - تاريخ الهيدر بصيغة القاهرة: «الثلاثاء 15 ديسمبر» + الهجري.
+ *  - الهيدر وشريط التبويبات ثابتين فوق بارتفاع محتواهم (مفيش weight)، والقايمة بس هي
+ *    اللي بتتحرك (LazyColumn بـweight(1f)) — مفيش حاجة بتتقص تحت التبويبات.
+ *
  * مصدر الصفوف: fixtures.json (كل المباريات) + matches.json (أندية المتابعة) بعد
- * إزالة التكرار بينهم. الملعب بييجي من game_details.json لما يكون متاح.
+ * إزالة التكرار بينهم. الملعب بييجي من game_details.json لو موجود.
  */
 
 private val MatchRowHeight = 32.dp
 private val GroupRowHeight = 22.dp
+private val DayRowHeight = 24.dp
 private val BellWidth = 30.dp
 private val TeamLogoSize = 16.dp
 private val TeamNameSize = 12.sp
@@ -99,12 +122,15 @@ private val MetaLine = 13.sp
 private val ScreenTitleSize = 14.sp
 private val MiddleWidth = 58.dp
 
+/** 0.40.0: توقيت القاهرة صريح لكل حسابات التاريخ — ممنوع ZoneId.systemDefault() هنا. */
+private val CairoZone: ZoneId = ZoneId.of("Africa/Cairo")
+
 private val matchClockFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("h:mm a", matchLocale)
 private val matchDayFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("EEEE d MMM", matchLocale)
 private val gregorianFormat: DateTimeFormatter =
-    DateTimeFormatter.ofPattern("d MMMM yyyy", matchLocale)
+    DateTimeFormatter.ofPattern("EEEE d MMMM", matchLocale)
 private val hijriFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("d MMMM yyyy", matchLocale)
         .withChronology(HijrahChronology.INSTANCE)
@@ -120,12 +146,15 @@ private const val TabIndexGoals = 5
 private const val TabIndexBack = 6
 
 private sealed interface MatchListRow {
+    /** عنوان يوم — في تبويب «الكل» بس. */
+    data class Day(val title: String, val count: Int) : MatchListRow
     data class Group(val title: String, val count: Int) : MatchListRow
     data class Followed(val match: ClubMatch) : MatchListRow
     data class AnyFixture(val fixture: Fixture) : MatchListRow
 }
 
 private fun listRowKey(row: MatchListRow): String = when (row) {
+    is MatchListRow.Day -> "day|${row.title}"
     is MatchListRow.Group -> "group|${row.title}"
     is MatchListRow.Followed -> "match|${MatchAlerts.matchKey(row.match)}"
     is MatchListRow.AnyFixture -> MatchAlerts.fixtureKey(row.fixture)
@@ -142,7 +171,8 @@ fun MatchesScreen(
 ) {
     BackHandler { onBack() }
 
-    var filterIndex by rememberSaveable { mutableStateOf(TabIndexAll) }
+    // 0.40.0: الشاشة بتفتح على «اليوم» — قايمة يوم واحد بس. باقي الأيام من التبويبات.
+    var filterIndex by rememberSaveable { mutableStateOf(TabIndexToday) }
     val ordered = remember(matches) { matches.sortedBy { matchOrder(it) } }
     var competitions by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var fixtures by remember { mutableStateOf<List<Fixture>>(emptyList()) }
@@ -179,8 +209,8 @@ fun MatchesScreen(
         if (!loaded.isNullOrEmpty()) details = loaded
     }
 
-    val zone = remember { ZoneId.systemDefault() }
-    val today = LocalDate.now(zone)
+    val zone = remember { CairoZone }
+    val today = LocalDate.now(CairoZone)
     val rows = remember(filterIndex, ordered, fixtures, competitions, details) {
         buildRows(
             filterIndex = filterIndex,
@@ -192,6 +222,13 @@ fun MatchesScreen(
             today = today,
         )
     }
+    val matchCount = remember(rows) {
+        rows.count { it is MatchListRow.Followed || it is MatchListRow.AnyFixture }
+    }
+    // سطر «أقرب مباراة» لليوم الفاضي — من كل الملف مش من القايمة المعروضة.
+    val nearestLine = remember(fixtures, ordered) {
+        nearestMatchLabel(fixtures, ordered, zone, today)
+    }
 
     GradientBackdrop {
         Column(
@@ -200,126 +237,184 @@ fun MatchesScreen(
                 .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Row(
+            // ── الهيدر الثابت: العنوان والتاريخ وشريط التبويبات. مفيش weight هنا،
+            // فالارتفاع بارتفاع محتواه ومابيتحركش مع السكرول ومابيتقصش.
+            Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             ) {
-                Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column {
+                        Text(
+                            text = "كل المباريات",
+                            color = Gold,
+                            fontSize = ScreenTitleSize,
+                            lineHeight = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                        )
+                        Text(
+                            text = headerDateLine(zone),
+                            color = Muted,
+                            fontSize = MetaSize,
+                            lineHeight = MetaLine,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     Text(
-                        text = "كل المباريات",
-                        color = Gold,
-                        fontSize = ScreenTitleSize,
-                        lineHeight = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                    )
-                    Text(
-                        text = headerDateLine(zone),
+                        text = "$matchCount مباراة",
                         color = Muted,
                         fontSize = MetaSize,
-                        lineHeight = MetaLine,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                     )
                 }
-                Text(
-                    text = "${rows.count { it !is MatchListRow.Group }} مباراة",
-                    color = Muted,
-                    fontSize = MetaSize,
-                    maxLines = 1,
+
+                TabStrip(
+                    tabs = buildList {
+                        add(TabItem("اليوم"))
+                        add(TabItem("الأمس"))
+                        add(TabItem("بكرة"))
+                        add(TabItem("الكل"))
+                        add(TabItem("الترتيب"))
+                        add(TabItem("الأهداف والاسيست"))
+                        add(TabItem("رجوع"))
+                    },
+                    selectedIndex = filterIndex,
+                    onSelect = { index ->
+                        when (index) {
+                            TabIndexToday -> filterIndex = TabIndexToday
+                            TabIndexYesterday -> filterIndex = TabIndexYesterday
+                            TabIndexTomorrow -> filterIndex = TabIndexTomorrow
+                            TabIndexAll -> filterIndex = TabIndexAll
+                            TabIndexStandings -> onOpenStandings()
+                            TabIndexGoals -> onOpenGoals()
+                            TabIndexBack -> onBack()
+                        }
+                    },
                 )
             }
 
-            TabStrip(
-                tabs = buildList {
-                    add(TabItem("اليوم"))
-                    add(TabItem("الأمس"))
-                    add(TabItem("بكرة"))
-                    add(TabItem("الكل"))
-                    add(TabItem("الترتيب"))
-                    add(TabItem("الأهداف والاسيست"))
-                    add(TabItem("رجوع"))
-                },
-                selectedIndex = filterIndex,
-                onSelect = { index ->
-                    when (index) {
-                        TabIndexToday -> filterIndex = TabIndexToday
-                        TabIndexYesterday -> filterIndex = TabIndexYesterday
-                        TabIndexTomorrow -> filterIndex = TabIndexTomorrow
-                        TabIndexAll -> filterIndex = TabIndexAll
-                        TabIndexStandings -> onOpenStandings()
-                        TabIndexGoals -> onOpenGoals()
-                        TabIndexBack -> onBack()
-                    }
-                },
-            )
+            // ── المنطقة اللي بتتحرك لوحدها: كلها weight(1f) ومفيش حاجة فوقها بتسكرول.
+            Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+                when {
+                    loading && fixtures.isEmpty() -> Text(
+                        text = "بنجيب كل المباريات…",
+                        color = Muted,
+                        fontSize = MetaSize,
+                    )
 
-            when {
-                loading && fixtures.isEmpty() -> Text(
-                    text = "بنجيب كل المباريات…",
-                    color = Muted,
-                    fontSize = MetaSize,
-                )
+                    failed && fixtures.isEmpty() -> ErrorPanelState(
+                        title = "كل المباريات مش واصلة",
+                        message = FriendlyError.noConnection(),
+                        modifier = Modifier.fillMaxSize(),
+                        onRetry = { attempt += 1 },
+                    )
 
-                failed && fixtures.isEmpty() -> ErrorPanelState(
-                    title = "كل المباريات مش واصلة",
-                    message = FriendlyError.noConnection(),
-                    modifier = Modifier.fillMaxWidth().weight(1f),
-                    onRetry = { attempt += 1 },
-                )
-
-                rows.isEmpty() -> Text(
-                    text = emptyLabel(filterIndex),
-                    color = SoftWhite,
-                    fontSize = TeamNameSize,
-                )
-
-                else -> LazyColumn(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(3.dp),
-                    contentPadding = PaddingValues(bottom = SaqoulaSpace.S4),
-                ) {
-                    itemsIndexed(
-                        items = rows,
-                        key = { index, row -> "$index|${listRowKey(row)}" },
-                    ) { _, row ->
-                        when (row) {
-                            is MatchListRow.Group -> GroupHeader(row.title, row.count)
-
-                            is MatchListRow.Followed -> MatchLineRow(
-                                homeName = matchTeamName(row.match.home, row.match.homeNameAr),
-                                awayName = matchTeamName(row.match.away, row.match.awayNameAr),
-                                homeLogo = ClubDirectory.logoFor(row.match.homeNameAr, row.match.home),
-                                awayLogo = ClubDirectory.logoFor(row.match.awayNameAr, row.match.away),
-                                middle = matchScoreText(row.match),
-                                middleColor = matchStatusColor(row.match),
-                                meta = matchDateLine(row.match),
-                                badge = if (isLiveMatch(row.match)) "مباشر" else null,
-                                onOpen = { onOpenMatch(row.match) },
+                    rows.isEmpty() -> Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                    ) {
+                        Text(
+                            text = emptyLabel(filterIndex),
+                            color = SoftWhite,
+                            fontSize = TeamNameSize,
+                            maxLines = 1,
+                        )
+                        // 0.40.0: اليوم الفاضي مايفضلش ساكت — بنقول أقرب مباراة إمتى وفين.
+                        if (filterIndex == TabIndexToday && nearestLine != null) {
+                            Text(
+                                text = "أقرب مباراة: $nearestLine",
+                                color = Muted,
+                                fontSize = MetaSize,
+                                lineHeight = MetaLine,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
+                        }
+                    }
 
-                            is MatchListRow.AnyFixture -> {
-                                val fixture = row.fixture
-                                val key = MatchAlerts.fixtureKey(fixture)
-                                FixtureRow(
-                                    fixture = fixture,
-                                    zone = zone,
-                                    today = today,
-                                    details = fixture.gameId?.let { details[it] },
-                                    meta = fixtureMeta(fixture, zone, today, fixture.gameId?.let { details[it] }),
-                                    pickerOpen = pickerFor == key,
-                                    onTogglePicker = {
-                                        pickerFor = if (pickerFor == key) null else key
-                                    },
-                                    onOpen = { onOpenFixture(fixture) },
+                    else -> LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(3.dp),
+                        contentPadding = PaddingValues(bottom = SaqoulaSpace.S4),
+                    ) {
+                        itemsIndexed(
+                            items = rows,
+                            key = { index, row -> "$index|${listRowKey(row)}" },
+                        ) { _, row ->
+                            when (row) {
+                                is MatchListRow.Day -> DayHeader(row.title, row.count)
+
+                                is MatchListRow.Group -> GroupHeader(row.title, row.count)
+
+                                is MatchListRow.Followed -> MatchLineRow(
+                                    homeName = matchTeamName(row.match.home, row.match.homeNameAr),
+                                    awayName = matchTeamName(row.match.away, row.match.awayNameAr),
+                                    homeLogo = ClubDirectory.logoFor(row.match.homeNameAr, row.match.home),
+                                    awayLogo = ClubDirectory.logoFor(row.match.awayNameAr, row.match.away),
+                                    middle = matchScoreText(row.match),
+                                    middleColor = matchStatusColor(row.match),
+                                    meta = matchDateLine(row.match),
+                                    badge = if (isLiveMatch(row.match)) "مباشر" else null,
+                                    onOpen = { onOpenMatch(row.match) },
                                 )
+
+                                is MatchListRow.AnyFixture -> {
+                                    val fixture = row.fixture
+                                    val key = MatchAlerts.fixtureKey(fixture)
+                                    FixtureRow(
+                                        fixture = fixture,
+                                        zone = zone,
+                                        today = today,
+                                        details = fixture.gameId?.let { details[it] },
+                                        meta = fixtureMeta(fixture, zone, today, fixture.gameId?.let { details[it] }),
+                                        pickerOpen = pickerFor == key,
+                                        onTogglePicker = {
+                                            pickerFor = if (pickerFor == key) null else key
+                                        },
+                                        onOpen = { onOpenFixture(fixture) },
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
         }
+    }
+}
+
+/** عنوان اليوم في تبويب «الكل» — أعرض وأفتح من عنوان الدوري. */
+@Composable
+private fun DayHeader(title: String, count: Int) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(DayRowHeight),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+    ) {
+        Text(
+            text = title,
+            color = Gold,
+            fontSize = ScreenTitleSize,
+            lineHeight = 18.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            text = "$count",
+            color = Muted,
+            fontSize = MetaSize,
+            maxLines = 1,
+        )
+        Box(modifier = Modifier.weight(1f).height(1.dp).background(Gold))
     }
 }
 
@@ -599,8 +694,8 @@ private fun BellChip(
 }
 
 // ---------------------------------------------------------------------------
-// بناء الصفوف: فلترة بالتاريخ، إزالة تكرار المتابعة مع كل المباريات، وتجميع
-// بعناوين الدوريات (بالترتيب اللي بيظهر بيه أقرب موعد).
+// بناء الصفوف: فلترة بالتاريخ (بتوقيت القاهرة)، إزالة تكرار المتابعة مع كل المباريات،
+// وتجميع بعناوين الدوريات — و«الكل» بس هو اللي بيتجمع بعنوان اليوم.
 // ---------------------------------------------------------------------------
 
 private fun buildRows(
@@ -619,75 +714,224 @@ private fun buildRows(
         else -> null
     }
 
-    val keptFixtures = fixtures.filter { fixture ->
+    // 0.40.0: مباراة واحدة لكل مباراة حقيقية — التكرار في نفس الملف بيتشال الأول عشان
+    // المجموع اللي على الشاشة يساوي عدد الملف من غير أي مباراة ضايعة.
+    val uniqueFixtures = mutableListOf<Fixture>()
+    val seenGames = mutableSetOf<String>()
+    fixtures.forEach { fixture ->
+        if (seenGames.add(fixtureIdentity(fixture))) uniqueFixtures += fixture
+    }
+
+    val keptFixtures = uniqueFixtures.filter { fixture ->
         target == null || fixture.dayIn(zone) == target
     }
 
-    val dedupeKeys = fixtures.map { fixture ->
+    val dedupeKeys = uniqueFixtures.map { fixture ->
         FixtureNames(
             home = nameKeys(fixture.home, fixture.homeAr),
             away = nameKeys(fixture.away, fixture.awayAr),
+            day = fixture.dayIn(zone),
         )
     }
 
     val keptFollowed = followed.filter { match ->
         val date = matchDate(match, zone)
         val inFilter = target == null || date == target
-        inFilter && !duplicated(match, dedupeKeys)
+        inFilter && !duplicated(match, date, dedupeKeys)
     }
 
     // مفاتيح الترتيب: وقت المباراة بالمللي، والمجهول آخر القائمة.
-    val entries = mutableListOf<Triple<String, Long, MatchListRow>>()
+    val entries = mutableListOf<RowEntry>()
 
     keptFixtures.forEach { fixture ->
-        val title = fixtureCompetition(fixture)
-        entries += Triple(title, fixtureOrder(fixture), MatchListRow.AnyFixture(fixture))
+        entries += RowEntry(
+            title = fixtureCompetition(fixture),
+            order = fixtureOrder(fixture),
+            day = fixture.dayIn(zone),
+            row = MatchListRow.AnyFixture(fixture),
+        )
     }
     keptFollowed.forEach { match ->
-        val title = competitions[match.clubId] ?: "أندية المتابعة"
-        entries += Triple(title, matchOrder(match), MatchListRow.Followed(match))
-    }
-
-    val grouped = LinkedHashMap<String, MutableList<Pair<Long, MatchListRow>>>()
-    entries.forEach { (title, order, row) ->
-        grouped.getOrPut(title) { mutableListOf() } += order to row
+        val date = matchDate(match, zone)
+        val title = match.competition?.trim()?.takeUnless { it.isBlank() }
+            ?: fixtureCompetitionFor(match, date, uniqueFixtures, zone)
+            ?: competitions[match.clubId]
+            ?: "أندية المتابعة"
+        entries += RowEntry(
+            title = title,
+            order = matchOrder(match),
+            day = date,
+            row = MatchListRow.Followed(match),
+        )
     }
 
     val rows = mutableListOf<MatchListRow>()
-    grouped.entries
-        .sortedBy { entry -> entry.value.minOfOrNull { it.first } ?: Long.MAX_VALUE }
-        .forEach { entry ->
-            rows += MatchListRow.Group(entry.key, entry.value.size)
-            entry.value
-                .sortedBy { it.first }
-                .forEach { sorted -> rows += sorted.second }
+
+    // تبويب يوم واحد (اليوم/الأمس/بكرة): عناوين الدوريات بس، واللي فيها مباريات
+    // النهاردة الأول وبعدها الأقرب زمنياً.
+    if (target != null) {
+        groupedByLeague(entries)
+            .entries
+            .sortedWith(
+                compareBy<Map.Entry<String, MutableList<RowEntry>>>(
+                    { entry -> if (entry.value.any { it.day == today }) 0 else 1 },
+                    { entry -> entry.value.minOfOrNull { it.order } ?: Long.MAX_VALUE },
+                ),
+            )
+            .forEach { entry ->
+                val inGroup = entry.value.sortedBy { it.order }
+                rows += MatchListRow.Group(entry.key, inGroup.size)
+                inGroup.forEach { sorted -> rows += sorted.row }
+            }
+        return rows
+    }
+
+    // تبويب «الكل» بس: عنوان يوم (النهاردة / بكرة / اسم اليوم) وتحته مجموعات الدوريات.
+    val byDay = LinkedHashMap<LocalDate?, MutableList<RowEntry>>()
+    entries.forEach { entry ->
+        byDay.getOrPut(entry.day) { mutableListOf() } += entry
+    }
+    byDay.entries
+        .sortedWith(
+            compareBy<Map.Entry<LocalDate?, MutableList<RowEntry>>>(
+                { day -> day.key ?: LocalDate.MAX },
+                { day -> day.value.minOfOrNull { it.order } ?: Long.MAX_VALUE },
+            ),
+        )
+        .forEach { dayEntry ->
+            val inDay = dayEntry.value
+            rows += MatchListRow.Day(dayTitle(dayEntry.key, today), inDay.size)
+            groupedByLeague(inDay)
+                .entries
+                .sortedBy { entry -> entry.value.minOfOrNull { it.order } ?: Long.MAX_VALUE }
+                .forEach { league ->
+                    val inGroup = league.value.sortedBy { it.order }
+                    rows += MatchListRow.Group(league.key, inGroup.size)
+                    inGroup.forEach { sorted -> rows += sorted.row }
+                }
         }
     return rows
 }
 
-private class FixtureNames(val home: Set<String>, val away: Set<String>)
+/** تجميع الصفوف بعنوان الدوري مع الحفاظ على ترتيب أول ظهور. */
+private fun groupedByLeague(entries: List<RowEntry>): LinkedHashMap<String, MutableList<RowEntry>> {
+    val grouped = LinkedHashMap<String, MutableList<RowEntry>>()
+    entries.forEach { entry ->
+        grouped.getOrPut(entry.title) { mutableListOf() } += entry
+    }
+    return grouped
+}
+
+/** عنوان اليوم في «الكل»: النهاردة / بكرة / امبارح / اسم اليوم بالعربي. */
+private fun dayTitle(day: LocalDate?, today: LocalDate): String = when {
+    day == null -> "مواعيد لسه مش معروفة"
+    day == today -> "النهاردة"
+    day == today.plusDays(1) -> "بكرة"
+    day == today.minusDays(1) -> "امبارح"
+    else -> gregorianFormat.format(day)
+}
+
+/** صف واحد قبل التجميع: عنوان الدوري، وقت المباراة، يومها، والسطر اللي هيتعرض. */
+private class RowEntry(
+    val title: String,
+    val order: Long,
+    val day: LocalDate?,
+    val row: MatchListRow,
+)
+
+private class FixtureNames(
+    val home: Set<String>,
+    val away: Set<String>,
+    val day: LocalDate?,
+)
 
 private fun nameKeys(vararg names: String?): Set<String> = names
     .mapNotNull { it?.trim()?.lowercase()?.takeUnless { key -> key.isBlank() } }
     .toSet()
 
-/** مباراة المتابعة بتتشال لو نفس اليوم ونفس الفريقين موجودين في جدول كل المباريات. */
-private fun duplicated(match: ClubMatch, fixtures: List<FixtureNames>): Boolean {
+/** مفتاح هوية المباراة: رقم المباراة لو موجود، وإلا الفريقين والميعاد. */
+private fun fixtureIdentity(fixture: Fixture): String {
+    val gameId = fixture.gameId?.trim().orEmpty()
+    if (gameId.isNotEmpty()) return "id|$gameId"
+    val home = nameKeys(fixture.home, fixture.homeAr).sorted().joinToString(",")
+    val away = nameKeys(fixture.away, fixture.awayAr).sorted().joinToString(",")
+    return "pair|${fixture.kickoff.orEmpty()}|$home|$away"
+}
+
+/** مباراة المتابعة بتتشال لو نفس الفريقين ونفس اليوم موجودين في جدول كل المباريات. */
+private fun duplicated(
+    match: ClubMatch,
+    day: LocalDate?,
+    fixtures: List<FixtureNames>,
+): Boolean {
+    if (day == null) return false
     val home = nameKeys(match.home, match.homeNameAr)
     val away = nameKeys(match.away, match.awayNameAr)
     if (home.isEmpty() || away.isEmpty()) return false
     return fixtures.any { names ->
-        names.home.any { it in home } && names.away.any { it in away }
+        names.day == day && names.home.any { it in home } && names.away.any { it in away }
     }
 }
 
+/** دوري مباراة المتابعة من نفس المباراة في جدول كل المباريات (نفس الفريقين ونفس اليوم). */
+private fun fixtureCompetitionFor(
+    match: ClubMatch,
+    day: LocalDate?,
+    fixtures: List<Fixture>,
+    zone: ZoneId,
+): String? {
+    if (day == null) return null
+    val home = nameKeys(match.home, match.homeNameAr)
+    val away = nameKeys(match.away, match.awayNameAr)
+    if (home.isEmpty() || away.isEmpty()) return null
+    val hit = fixtures.firstOrNull { fixture ->
+        fixture.dayIn(zone) == day &&
+            nameKeys(fixture.home, fixture.homeAr).any { it in home } &&
+            nameKeys(fixture.away, fixture.awayAr).any { it in away }
+    } ?: return null
+    return fixtureCompetition(hit)
+}
+
 private fun matchDate(match: ClubMatch, zone: ZoneId): LocalDate? = match.kickoff?.let { raw ->
-    runCatching { java.time.OffsetDateTime.parse(raw).atZoneSameInstant(zone).toLocalDate() }
+    runCatching { OffsetDateTime.parse(raw).atZoneSameInstant(zone).toLocalDate() }
         .getOrNull()
 }
 
 private fun fixtureOrder(fixture: Fixture): Long =
     fixture.kickoffAt()?.toInstant()?.toEpochMilli() ?: Long.MAX_VALUE
+
+/** سطر «أقرب مباراة» لما اليوم يبقى فاضي: الدوري والفريقين والوقت بتوقيت القاهرة. */
+private fun nearestMatchLabel(
+    fixtures: List<Fixture>,
+    followed: List<ClubMatch>,
+    zone: ZoneId,
+    today: LocalDate,
+): String? {
+    val now = System.currentTimeMillis()
+    val candidates = mutableListOf<Pair<Long, String>>()
+
+    fixtures.forEach { fixture ->
+        val at = fixture.kickoffAt()?.toInstant()?.toEpochMilli() ?: return@forEach
+        val home = matchTeamName(fixture.home, fixture.homeAr)
+        val away = matchTeamName(fixture.away, fixture.awayAr)
+        val whenText = kickoffLabelOf(fixture.kickoff, zone, today)
+        candidates += at to "${fixtureCompetition(fixture)} • $home × $away • $whenText"
+    }
+    followed.forEach { match ->
+        val at = match.kickoff?.let {
+            runCatching { OffsetDateTime.parse(it).toInstant().toEpochMilli() }.getOrNull()
+        } ?: return@forEach
+        val home = matchTeamName(match.home, match.homeNameAr)
+        val away = matchTeamName(match.away, match.awayNameAr)
+        val league = match.competition?.trim()?.takeUnless { it.isBlank() } ?: "نادي متابَع"
+        val whenText = kickoffLabelOf(match.kickoff, zone, today)
+        candidates += at to "$league • $home × $away • $whenText"
+    }
+
+    if (candidates.isEmpty()) return null
+    val upcoming = candidates.filter { it.first >= now }.minByOrNull { it.first }
+    return (upcoming ?: candidates.maxByOrNull { it.first })?.second
+}
 
 private fun emptyLabel(filterIndex: Int): String = when (filterIndex) {
     TabIndexToday -> "مفيش مباريات النهاردة"
@@ -717,8 +961,10 @@ private fun fixtureMiddle(fixture: Fixture): String {
     return "—"
 }
 
-private fun kickoffLabel(fixture: Fixture, zone: ZoneId, today: LocalDate): String {
-    val kickoff = fixture.kickoffAt() ?: return "الموعد مش معروف"
+/** «اليوم 8:00 م» / «بكرة 9:30 م» / «الخميس 17 ديسمبر 8:00 م» — بتوقيت القاهرة. */
+private fun kickoffLabelOf(raw: String?, zone: ZoneId, today: LocalDate): String {
+    val kickoff = raw?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
+        ?: return "الموعد مش معروف"
     val date = kickoff.atZoneSameInstant(zone).toLocalDate()
     val time = matchClockFormat.format(kickoff)
     return when (date) {
@@ -728,6 +974,9 @@ private fun kickoffLabel(fixture: Fixture, zone: ZoneId, today: LocalDate): Stri
         else -> "${matchDayFormat.format(date)} $time"
     }
 }
+
+private fun kickoffLabel(fixture: Fixture, zone: ZoneId, today: LocalDate): String =
+    kickoffLabelOf(fixture.kickoff, zone, today)
 
 /** سطر الصف التاني: الحالة/الوقت • القناة • الاستاد. */
 private fun fixtureMeta(
