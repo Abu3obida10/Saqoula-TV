@@ -55,7 +55,8 @@ import com.saqoula.tv.ui.theme.SoftWhite
 /**
  * شاشة «الترتيب» — 0.41.0: مطابقة حرفية للرندر المعتمد design/standings-v1.png.
  *
- *  - فوق اليمين «الترتيب» 14sp ذهبي، وتحته سطر 11sp خافت «<البطولة> • موسم <n>».
+ *  - فوق اليمين «الترتيب» 14sp ذهبي، وجنبه في نفس السطر وصف 10sp خافت
+ *    «<البطولة> • موسم <n>»، وعلى الشمال «كل البطولات» وزرار رجوع 28dp.
  *  - شريط تبويبات [TabStrip] (30dp / 12sp، حبة بحدود رفيعة، النشط إطاره ذهبي 2dp
  *    وخلفيته أفتح) بترتيب ثابت: المصري · الإسباني · الإنجليزي · السعودي ·
  *    أبطال أوروبا · الإيطالي · الألماني · الفرنسي · «باقي البطولات».
@@ -81,11 +82,15 @@ private val PointsWidth = 44.dp
 private val LogoSize = 16.dp
 
 private val TitleSize = 14.sp
-private val SubtitleSize = 11.sp
+private val SubtitleSize = 10.sp
 private val TeamNameSize = 12.sp
 private val NumberSize = 11.sp
 private val HeaderSize = 11.sp
 private val SeasonNoteSize = 10.sp
+
+// 0.59.1: نفس نمط «كل المباريات» — باند هيدر 62dp سطر واحد وزرار رجوع 28dp.
+private val CompactHeaderHeight = 62.dp
+private val CompactBackHeight = 28.dp
 
 private val StandingRowHeight = 32.dp
 private val StandingHeaderHeight = 24.dp
@@ -142,7 +147,7 @@ fun StandingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S12),
-            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             StandingsHeader(
                 table = table,
@@ -225,16 +230,20 @@ private fun StandingsHeader(
     onBack: () -> Unit,
 ) {
     Row(
-        // 0.55.0: هيدر ثابت 46dp بخلفية DeepNavy (بره أي سكرول).
+        // 0.59.1: هيدر 62dp سطر واحد — العنوان والوصف جنب بعض، وزرار الرجوع 28dp على الشمال.
         modifier = Modifier
             .fillMaxWidth()
-            .height(HEADER_HEIGHT_DP.dp)
+            .height(CompactHeaderHeight)
             .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
             .padding(horizontal = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
             Text(
                 text = "الترتيب",
                 color = Gold,
@@ -242,29 +251,25 @@ private fun StandingsHeader(
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
             )
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
-            ) {
+            Text(
+                text = when {
+                    table != null -> "${table.title} • موسم ${table.season ?: "—"}"
+                    restCount != null -> "$REST_LABEL • $restCount بطولة"
+                    else -> "جداول الترتيب من طبقة البيانات"
+                },
+                color = Muted,
+                fontSize = SubtitleSize,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            if (table != null && table.isCurrentSeason == false) {
                 Text(
-                    text = when {
-                        table != null -> "${table.title} • موسم ${table.season ?: "—"}"
-                        restCount != null -> "$REST_LABEL • $restCount بطولة"
-                        else -> "جداول الترتيب من طبقة البيانات"
-                    },
-                    color = Muted,
-                    fontSize = SubtitleSize,
+                    text = LAST_EDITION,
+                    color = Muted.copy(alpha = 0.75f),
+                    fontSize = SeasonNoteSize,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
-                if (table != null && table.isCurrentSeason == false) {
-                    Text(
-                        text = LAST_EDITION,
-                        color = Muted.copy(alpha = 0.75f),
-                        fontSize = SeasonNoteSize,
-                        maxLines = 1,
-                    )
-                }
             }
         }
         if (showAllTables) SmallChip(label = "كل البطولات", onAction = onAllTables)
@@ -523,7 +528,7 @@ private fun SmallChip(label: String, onAction: () -> Unit) {
     val shape = RoundedCornerShape(SaqoulaRadius.Pill)
     Box(
         modifier = Modifier
-            .height(24.dp)
+            .height(CompactBackHeight)
             .focusLift(focused, cornerRadius = SaqoulaRadius.Pill)
             .pressBounce()
             .background(if (focused) CardNavyHigh else CardNavy, shape)
@@ -549,7 +554,7 @@ private fun StandingsBackChip(onBack: () -> Unit) {
     val shape = RoundedCornerShape(SaqoulaRadius.Pill)
     Box(
         modifier = Modifier
-            .height(24.dp)
+            .height(CompactBackHeight)
             .focusLift(focused, cornerRadius = SaqoulaRadius.Pill)
             .pressBounce()
             .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
