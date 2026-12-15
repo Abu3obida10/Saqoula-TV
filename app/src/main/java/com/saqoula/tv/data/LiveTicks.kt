@@ -299,6 +299,7 @@ object LiveTicks {
                 statusText = game.optString("statusText").trim().ifBlank { null },
                 minute = minuteOf(game),
                 addedTime = intOrNull(game, "addedTime"),
+                clockDisplay = clockDisplayOf(game.optString("gameTimeDisplay")),
                 homeScore = scoreOf(home, group),
                 awayScore = scoreOf(away, group),
                 lastEvent = textOrNull(game, "lastEvent"),
@@ -377,6 +378,7 @@ object LiveTicks {
         .put("status_text", tick.statusText)
         .put("minute", tick.minute)
         .put("added_time", tick.addedTime)
+        .put("clock_display", tick.clockDisplay)
         .put("home_score", tick.homeScore)
         .put("away_score", tick.awayScore)
         .put("home_name", tick.homeName)
@@ -393,6 +395,7 @@ object LiveTicks {
             statusText = item.optString("status_text").trim().ifBlank { null },
             minute = intOrNull(item, "minute"),
             addedTime = intOrNull(item, "added_time"),
+            clockDisplay = item.optString("clock_display").trim().ifBlank { null },
             homeScore = intOrNull(item, "home_score"),
             awayScore = intOrNull(item, "away_score"),
             lastEvent = null,
@@ -417,6 +420,8 @@ data class LiveTick(
     val statusText: String?,
     val minute: Int?,
     val addedTime: Int?,
+    /** نص وقت المصدر زي «90+7'» — بيظهر زي ما هو في الوقت بدل الضايع. */
+    val clockDisplay: String?,
     val homeScore: Int?,
     val awayScore: Int?,
     val lastEvent: String?,
@@ -463,8 +468,10 @@ data class LiveTick(
     fun clockText(nowMs: Long): String? {
         if (!isLive) return null
         val base = minute ?: return null
-        val added = addedTime ?: 0
-        if (added > 0) return "$base+$added'"
+        // الوقت بدل الضايع: gameTime بيبقى شامل الإضافي (97 لدقيقة 90+7) فبنكتب
+        // نص المصدر زي ما هو بدل ما نجمع رقمين.
+        val display = clockDisplay
+        if (display != null && display.contains('+')) return "$display'"
         if (phaseLabel() == "بين الشوطين") return "$base'"
         val elapsed = ((nowMs - fetchedAt) / 1_000L).coerceAtLeast(0L)
         val shown = (base * 60L + elapsed).coerceAtMost((base + 2) * 60L)
@@ -537,6 +544,15 @@ private fun namesMatch(known: String?, candidates: List<String?>): Boolean {
         // «الأهلي» و«أهلي»: بنقارن كمان بعد شيل «ال» من الاتنين.
         long.contains(short) || long.replace("ال", "").contains(short.replace("ال", ""))
     }
+}
+
+
+/** وقت المصدر كما هو («90+7'» ← «90+7») — بيستخدم في الوقت بدل الضايع. */
+private fun clockDisplayOf(raw: String?): String? {
+    val text = raw?.trim().orEmpty()
+    if (text.isEmpty()) return null
+    val clean = text.trimEnd('\'', '\u2019', ' ')
+    return clean.ifBlank { null }
 }
 
 private val nameNoise = Regex("[\\s\\p{P}\\p{S}\\u064B-\\u0652\\u0670]+")
