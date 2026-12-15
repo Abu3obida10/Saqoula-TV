@@ -55,9 +55,11 @@ jobs:
         run: python scripts/enrich_arabic.py
 
       # 0.29.0: القنوات الناقلة لكل مباراة (مش مباريات اليوم بس) + تكملة الأسماء العربية
+      # 0.61.0: الكاش بقى في channels_cache.json (channels.json بقى جدول القنوات الكامل)،
+      # والسكربت الأصلي ما اتلمسش — الغلاف بظبط مسار الكاش بس
       - name: Collect match channels
         continue-on-error: true
-        run: python scripts/collect_channels.py
+        run: python scripts/collect_channels_with_cache.py
 
       # 0.29.0: شعارات دوري أبطال أوروبا الناقصة في clubs.json وstandings.json
       - name: Fill missing club logos
@@ -160,6 +162,18 @@ jobs:
         continue-on-error: true
         timeout-minutes: 12
         run: python scripts/collect_worker.py
+
+      # 0.61.0: جدول القنوات الكامل من الوركر — كل قناة مع أقمارها وتردداتها
+      # (التردد/القطبية/معدل الرمز/FEC/التشفير/معرّف القناة) في docs/data/channels.json،
+      # وخريطة «اسم القناة → أقمارها» في channels_index.json، وكل قنوات كل مباراة
+      # (مش قناة واحدة) مع أقمارها في fixtures.json ← channels[]
+      # الأرقام في docs/data/channels_report.json (كام مباراة ليها قنوات، وكام لسه بدون)
+      - name: Build channels catalog and frequencies
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          python -m py_compile scripts/build_channels_catalog.py scripts/collect_channels_with_cache.py
+          python scripts/build_channels_catalog.py
 
       # تقرير أرقام جودة البيانات من fixtures.json النهائي (بعد كل المصادر):
       # كام مباراة ليها تشكيل كامل وحكم وملعب وقناة وحضور → docs/data/stats_report.json
