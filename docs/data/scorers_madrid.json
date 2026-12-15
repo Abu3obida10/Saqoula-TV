@@ -266,7 +266,7 @@
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-15T11:58:15.732317+02:00",
+  "fetched_at": "2026-12-15T12:10:59.501954+02:00",
   "stats_fields": {
     "penalty_goals": "ضربات الجزاء اللي سجلها (جدول Penalties Scored)",
     "penalty_missed": "اللي ضيّعها = سدد ناقص سجل (جدول Penalties Scored)؛ null لو اللاعب مش في الجدول",
@@ -283,5 +283,5 @@
     "with_cards": 15,
     "with_assists": 11
   },
-  "stats_updated_at": "2026-12-15T11:58:49.069739+02:00"
+  "stats_updated_at": "2026-12-15T12:11:23.209825+02:00"
 }
