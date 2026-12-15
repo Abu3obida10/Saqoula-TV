@@ -487,97 +487,131 @@ fun HomeScreen(
         Box(modifier = Modifier.fillMaxSize()) {
             BackdropWatermark()
 
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = HomeLayout.SIDE_DP.dp)
-                    .padding(
-                        top = HomeLayout.TOP_DP.dp,
-                        bottom = HomeLayout.BOTTOM_DP.dp,
-                    )
-                    .verticalScroll(rememberScrollState()),
-            ) {
-                HeaderBar(
-                    name = SaqoulaSettings.state.userName,
-                    prayer = prayer,
-                    notice = cacheAge,
-                    refreshing = RefreshBus.working,
-                    onRefresh = refresh,
-                    onMenu = { menuOpen = true },
-                )
+            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                // 0.60.1: كل حاجة بتتحسب من مقاس الشاشة — مفيش رقم ثابت على العمود.
+                val screenHeightDp = maxHeight.value
+                val screenWidthDp = maxWidth.value
+                // الهامش الأفقي: 8dp أو 0.5% من العرض، الأصغر (كان 46dp).
+                val sidePadDp = minOf(8f, screenWidthDp * 0.005f)
 
-                // 1) كروت المباريات: 3 كروت في 394dp.
-                Row(
+                Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(HomeLayout.CARDS_DP.dp),
-                    horizontalArrangement = Arrangement.spacedBy(HomeLayout.CARD_GAP_DP.dp),
+                        .fillMaxSize()
+                        .padding(horizontal = sidePadDp.dp),
                 ) {
-                    val shown = matches.take(3)
-                    if (shown.isEmpty()) {
-                        repeat(3) { slot ->
-                            key("loading-$slot") {
-                                MatchCardPlaceholder(index = slot + 1, modifier = Modifier.weight(1f))
-                            }
-                        }
-                    } else {
-                        shown.forEachIndexed { index, match ->
-                            key(match.clubId.ifBlank { match.home + match.away }) {
-                                HomeMatchCard(
-                                    data = refCardForFollowed(match, scorerPhotos),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .fillMaxHeight()
-                                        .entranceStagger(index),
-                                    onClick = { onOpenMatch(match) },
-                                )
+                    // 1) الهيدر — 10% من الشاشة، من أول بكسل فوق.
+                    HomeBand(
+                        weight = HomeBands.HEADER,
+                        refDp = HomeBands.HEADER_REF_DP,
+                        screenHeightDp = screenHeightDp,
+                    ) {
+                        HeaderBar(
+                            name = SaqoulaSettings.state.userName,
+                            prayer = prayer,
+                            notice = cacheAge,
+                            refreshing = RefreshBus.working,
+                            onRefresh = refresh,
+                            onMenu = { menuOpen = true },
+                            onSearch = { searchOpen = true },
+                        )
+                    }
+
+                    // 2) كروت المباريات — 42%: 3 كروت متساوية في العرض والارتفاع.
+                    HomeBand(
+                        weight = HomeBands.CARDS,
+                        refDp = HomeBands.CARDS_REF_DP,
+                        screenHeightDp = screenHeightDp,
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxSize(),
+                            horizontalArrangement = Arrangement.spacedBy(HomeLayout.CARD_GAP_DP.dp),
+                        ) {
+                            val shown = matches.take(3)
+                            if (shown.isEmpty()) {
+                                repeat(3) { slot ->
+                                    key("loading-$slot") {
+                                        MatchCardPlaceholder(
+                                            index = slot + 1,
+                                            modifier = Modifier.weight(1f),
+                                        )
+                                    }
+                                }
+                            } else {
+                                shown.forEachIndexed { index, match ->
+                                    key(match.clubId.ifBlank { match.home + match.away }) {
+                                        HomeMatchCard(
+                                            data = refCardForFollowed(match, scorerPhotos),
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .fillMaxHeight()
+                                                .entranceStagger(index),
+                                            onClick = { onOpenMatch(match) },
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
+                    BandGap(HomeBands.GAP_CARDS_TO_WEATHER)
+
+                    // 3) الطقس (650) والصلاة (904) — 16%.
+                    HomeBand(
+                        weight = HomeBands.WEATHER_PRAYER,
+                        refDp = HomeBands.WEATHER_PRAYER_REF_DP,
+                        screenHeightDp = screenHeightDp,
+                    ) {
+                        Row(modifier = Modifier.fillMaxSize()) {
+                            WeatherCard(
+                                weather = weather,
+                                onClick = onOpenWeather,
+                                modifier = Modifier.weight(HomeLayout.WEATHER_WEIGHT),
+                            )
+                            Spacer(Modifier.width(HomeLayout.WEATHER_PRAYER_GAP_DP.dp))
+                            PrayerCard(
+                                prayer = prayer,
+                                modifier = Modifier.weight(HomeLayout.PRAYER_WEIGHT),
+                            )
+                        }
+                    }
+                    BandGap(HomeBands.GAP_WEATHER_TO_APPS)
+
+                    // 4) صف التطبيقات — 13%: 4 أبواب دين + 9 تطبيقات في صف واحد.
+                    HomeBand(
+                        weight = HomeBands.APPS,
+                        refDp = HomeBands.APPS_REF_DP,
+                        screenHeightDp = screenHeightDp,
+                    ) {
+                        FaithAppsRow(
+                            apps = apps,
+                            context = context,
+                            onOpenRoute = onOpenRoute,
+                        )
+                    }
+                    BandGap(HomeBands.GAP_APPS_TO_VERSE)
+
+                    // 5) شريط الآية — 5%، آية كل ساعة.
+                    HomeBand(
+                        weight = HomeBands.VERSE,
+                        refDp = HomeBands.VERSE_REF_DP,
+                        screenHeightDp = screenHeightDp,
+                    ) {
+                        VerseBar(verse = verse, modifier = Modifier.fillMaxSize())
+                    }
+                    BandGap(HomeBands.GAP_VERSE_TO_NEWS)
+
+                    // 6) شريط الأخبار — 4%، آخر باند لآخر بكسل في الشاشة.
+                    HomeBand(
+                        weight = HomeBands.NEWS,
+                        refDp = HomeBands.NEWS_REF_DP,
+                        screenHeightDp = screenHeightDp,
+                    ) {
+                        NewsTicker(
+                            news = news,
+                            onClick = onOpenNews,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
                 }
-
-                Spacer(Modifier.height(HomeLayout.CARDS_TO_WEATHER_DP.dp))
-
-                // 2) الطقس (650dp) + الصلاة (904dp) في باند 158dp.
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(HomeLayout.WEATHER_PRAYER_DP.dp),
-                ) {
-                    WeatherCard(
-                        weather = weather,
-                        onClick = onOpenWeather,
-                        modifier = Modifier.weight(HomeLayout.WEATHER_WEIGHT),
-                    )
-                    Spacer(Modifier.width(HomeLayout.WEATHER_PRAYER_GAP_DP.dp))
-                    PrayerCard(
-                        prayer = prayer,
-                        modifier = Modifier.weight(HomeLayout.PRAYER_WEIGHT),
-                    )
-                }
-
-                Spacer(Modifier.height(HomeLayout.BAND_TO_APPS_DP.dp))
-
-                // 3) صف التطبيقات: 4 أبواب دين + 9 تطبيقات، 13 خانة في صف واحد.
-                FaithAppsRow(
-                    apps = apps,
-                    context = context,
-                    onOpenRoute = onOpenRoute,
-                )
-
-                Spacer(Modifier.height(HomeLayout.APPS_TO_VERSE_DP.dp))
-
-                // 4) شريط الآية (جديد 0.59.0): 47dp، آية كل ساعة.
-                VerseBar(verse = verse, modifier = Modifier.height(HomeLayout.VERSE_DP.dp))
-
-                Spacer(Modifier.height(HomeLayout.VERSE_TO_NEWS_DP.dp))
-
-                // 5) شريط الأخبار: 33dp.
-                NewsTicker(
-                    news = news,
-                    onClick = onOpenNews,
-                    modifier = Modifier.height(HomeLayout.NEWS_DP.dp),
-                )
             }
 
             if (menuOpen) {
