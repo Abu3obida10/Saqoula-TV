@@ -58,6 +58,11 @@ jobs:
         continue-on-error: true
         run: python scripts/enrich_clubs.py
 
+      # 0.31.0: الاستاد والحكم والتشكيلات وأهداف كل فريق بصور اللعيبة ← docs/data/game_details.json
+      - name: Collect match details
+        continue-on-error: true
+        run: python scripts/collect_game_details.py
+
       - name: Commit data
         run: |
           git config user.name "saqoula-data"
