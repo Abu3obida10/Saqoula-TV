@@ -1,9 +1,11 @@
 package com.saqoula.tv.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,10 +13,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,16 +30,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.alerts.MatchAlerts
 import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.Fixture
+import com.saqoula.tv.data.MatchEvent
+import com.saqoula.tv.data.MatchEventKind
+import com.saqoula.tv.data.MatchEventSide
+import com.saqoula.tv.data.MatchEventsFeed
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.kickoffAt
 import com.saqoula.tv.image.RemoteImage
@@ -49,9 +62,16 @@ import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 import java.time.format.DateTimeFormatter
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlinx.coroutines.delay
 
 private val fixtureDetailClock: DateTimeFormatter =
     DateTimeFormatter.ofPattern("h:mm a", matchLocale)
+
+/** كل قد إيه الصفحة بتسأل عن أحداث المباراة وهي شغالة (0.30.0). */
+private const val EVENT_REFRESH_MS = 30_000L
 
 /**
  * صفحة تفاصيل مباراة من «كل المباريات» (fixtures.json) — 0.29.0.
@@ -61,8 +81,17 @@ private val fixtureDetailClock: DateTimeFormatter =
  * fixtures.json (الفريقين، الموعد، النتيجة/الحالة، البطولة، القناة الناقلة) وبتقول
  * بصراحة إن باقي تفاصيل الفريق مش متاحة للمباراة دي.
  *
+ * 0.30.0: كارت «أحداث المباراة» فوق كروت البيانات — تايملاين رأسي (الدقيقة على
+ * اليمين واللاعب على الشمال) للمباريات الجارية والمنتهية بس، من نفس مصدر 365scores
+ * اللي بتستخدمه سكربتات التجميع (data/MatchEvents.kt). طالما المباراة live الصفحة
+ * بتسأل كل 30 ثانية، والتحديث بيقف لو الشاشة اتقفلت (الـeffect بيتلغي) أو المصدر
+ * قال إن المباراة خلصت. لو المصدر رجع من غير أحداث بيظهر سطر «مفيش أحداث لسه» بس،
+ * ومفيش أي بيانات وهمية.
+ *
  * الارتفاع: ثابت ~248dp (هوامش 24 + هيدر 64 + صف الفريقين 80 + شريط القناة 40 +
  * التنبيه 40) والباقي 352dp لمحتوى TvSafeScroll — تحت سقف TvSafe (700dp).
+ * تايملاين الأحداث جوه الـTvSafeScroll وكل صف فيه قابل للفوكس، فالريموت بيسكرول
+ * لحد آخر حدث وآخر كارت.
  */
 @Composable
 fun FixtureDetailsScreen(
@@ -195,6 +224,11 @@ private fun FixtureDetailsBody(fixture: Fixture, modifier: Modifier = Modifier) 
         )
 
         TvSafeScroll(modifier = Modifier.fillMaxWidth().weight(1f)) {
+            MatchEventsCard(
+                fixture = fixture,
+                homeName = homeName,
+                awayName = awayName,
+            )
             FixtureInfoCard(
                 title = "بيانات المباراة",
                 lines = listOfNotNull(
@@ -213,6 +247,290 @@ private fun FixtureDetailsBody(fixture: Fixture, modifier: Modifier = Modifier) 
             )
         }
     }
+}
+
+/**
+ * كارت «أحداث المباراة» (0.30.0).
+ *
+ * بيظهر للمباريات الجارية (`live`/`halftime`) والمنتهية (`finished`) بس، وما بيظهرش
+ * خالص لمباراة لسه ما بدأتش. المصدر هو نفس نداء 365scores بتاع السكربتات، ونفس
+ * الدالة بترجع null لو المصدر رجع شكل غلط أو مفيش نت، وساعتها السطر الوحيد اللي
+ * بيتعرض هو «مفيش أحداث لسه» — مفيش أي حدث بيتألّف من عندنا.
+ */
+@Composable
+private fun MatchEventsCard(
+    fixture: Fixture,
+    homeName: String,
+    awayName: String,
+) {
+    val gameId = fixture.gameId?.trim().takeUnless { it.isNullOrBlank() } ?: return
+    val liveNow = fixtureIsLive(fixture)
+    val finished = fixture.status == "finished"
+    if (!liveNow && !finished) return
+
+    var feed by remember(gameId) { mutableStateOf<MatchEventsFeed?>(null) }
+    var loading by remember(gameId) { mutableStateOf(true) }
+    var unreachable by remember(gameId) { mutableStateOf(false) }
+
+    // المباراة الجارية: قراءة كل 30 ثانية. اللوب بيخلص لو الشاشة اتقفلت (الـeffect
+    // بيتلغي مع الكومبوزيشن) أو لو الرد نفسه قال إن المباراة خلصت.
+    LaunchedEffect(gameId, liveNow) {
+        while (true) {
+            val loaded = RemoteData.matchEvents(gameId)
+            if (loaded != null) {
+                feed = loaded
+                unreachable = false
+            } else if (feed == null) {
+                unreachable = true
+            }
+            loading = false
+            if (!liveNow) break
+            if (loaded != null && !loaded.isLive) break
+            delay(EVENT_REFRESH_MS)
+        }
+    }
+
+    val current = feed
+    val liveMinute = current?.takeIf { it.isLive }?.minute
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
+            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
+            .padding(SaqoulaSpace.S16),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = "أحداث المباراة",
+                color = Gold,
+                fontSize = SaqoulaType.bodyLarge,
+                fontWeight = FontWeight.Bold,
+            )
+            when {
+                liveMinute != null -> Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                ) {
+                    PulseDot(dotSize = 8.dp)
+                    Text(
+                        text = "مباشر • الدقيقة $liveMinute",
+                        color = Live,
+                        fontSize = SaqoulaType.caption,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+
+                current?.hasEnded == true -> Text(
+                    text = "انتهت",
+                    color = Muted,
+                    fontSize = SaqoulaType.caption,
+                    fontWeight = FontWeight.Bold,
+                )
+
+                loading -> Text(
+                    text = "بنجيب الأحداث…",
+                    color = Muted,
+                    fontSize = SaqoulaType.caption,
+                )
+            }
+        }
+
+        if (liveNow) {
+            Text(
+                text = "بيتحدّث لوحده كل 30 ثانية",
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+            )
+        }
+
+        when {
+            current != null && current.events.isNotEmpty() -> CompositionLocalProvider(
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
+                    current.events.forEach { event ->
+                        MatchEventRow(
+                            event = event,
+                            teamName = if (event.side == MatchEventSide.HOME) homeName else awayName,
+                        )
+                    }
+                }
+            }
+
+            loading -> Text(
+                text = "بنجيب الأحداث…",
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+            )
+
+            unreachable -> Text(
+                text = "مش قادر أجيب أحداث المباراة دلوقتي",
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+            )
+
+            else -> Text(
+                text = "مفيش أحداث لسه",
+                color = SoftWhite,
+                fontSize = SaqoulaType.body,
+            )
+        }
+    }
+}
+
+/**
+ * صف حدث واحد: الدقيقة على اليمين، الأيقونة، اللاعب/الحدث، وبعدها اسم الفريق على
+ * الشمال. الصف نفسه قابل للفوكس (مش جوّه عنصر فوكس) عشان الريموت يوصل لكل حدث
+ * ويسكرول الـTvSafeScroll لو الأحداث كتير.
+ */
+@Composable
+private fun MatchEventRow(event: MatchEvent, teamName: String) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.Xs)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .onFocusChanged { focused = it.isFocused }
+            .focusable()
+            .background(if (focused) CardNavyHigh else Color.Transparent, shape)
+            .border(1.dp, if (focused) Gold else Color.Transparent, shape)
+            .padding(horizontal = SaqoulaSpace.S8, vertical = SaqoulaSpace.S4),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        Text(
+            text = event.minuteLabel,
+            color = Gold,
+            fontSize = SaqoulaType.caption,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.End,
+            modifier = Modifier.width(52.dp),
+        )
+        EventGlyph(kind = event.kind)
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Text(
+                text = eventPrimary(event),
+                color = SoftWhite,
+                fontSize = SaqoulaType.caption,
+                fontWeight = if (event.kind == MatchEventKind.GOAL) {
+                    FontWeight.Bold
+                } else {
+                    FontWeight.Normal
+                },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = eventSecondary(event),
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Text(
+            text = teamName,
+            color = Muted.copy(alpha = 0.85f),
+            fontSize = SaqoulaType.caption,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.End,
+            modifier = Modifier.widthIn(max = 120.dp),
+        )
+    }
+}
+
+@Composable
+private fun EventGlyph(kind: MatchEventKind) {
+    Box(modifier = Modifier.width(22.dp), contentAlignment = Alignment.Center) {
+        when (kind) {
+            MatchEventKind.GOAL -> GoalBall()
+            MatchEventKind.YELLOW_CARD -> CardGlyph(Color(0xFFF2C230))
+            MatchEventKind.RED_CARD -> CardGlyph(Color(0xFFE23B3B))
+            MatchEventKind.SUBSTITUTION -> Text(
+                text = "⇄",
+                color = Gold,
+                fontSize = SaqoulaType.body,
+                fontWeight = FontWeight.Bold,
+            )
+
+            MatchEventKind.PENALTY_MISS -> Text(
+                text = "✕",
+                color = Live,
+                fontSize = SaqoulaType.body,
+                fontWeight = FontWeight.Bold,
+            )
+
+            MatchEventKind.OTHER -> Text(
+                text = "•",
+                color = Muted,
+                fontSize = SaqoulaType.body,
+            )
+        }
+    }
+}
+
+/** كورة صغيرة ذهبية بأضلاع كحلي — أيقونة الهدف. */
+@Composable
+private fun GoalBall() {
+    Canvas(modifier = Modifier.size(16.dp)) {
+        val radius = size.minDimension / 2f
+        drawCircle(color = Gold, radius = radius)
+        val centerX = size.width / 2f
+        val centerY = size.height / 2f
+        val inner = radius * 0.45f
+        val pentagon = Path()
+        for (index in 0 until 5) {
+            val angle = (-90.0 + index * 72.0) * PI / 180.0
+            val x = centerX + (inner * cos(angle)).toFloat()
+            val y = centerY + (inner * sin(angle)).toFloat()
+            if (index == 0) pentagon.moveTo(x, y) else pentagon.lineTo(x, y)
+        }
+        pentagon.close()
+        drawPath(path = pentagon, color = Color(0xFF0B1B2B))
+    }
+}
+
+/** كارت أصفر أو أحمر — مستطيل صغير بلون الكارت. */
+@Composable
+private fun CardGlyph(color: Color) {
+    Box(
+        modifier = Modifier
+            .width(11.dp)
+            .height(15.dp)
+            .background(color, RoundedCornerShape(2.dp)),
+    )
+}
+
+/** السطر الأول في صف الحدث: اللاعب (أو اللي دخل في التبديل). */
+private fun eventPrimary(event: MatchEvent): String = when (event.kind) {
+    MatchEventKind.SUBSTITUTION -> event.player?.let { "دخل: $it" } ?: "تبديل"
+    else -> event.player?.trim().takeUnless { it.isNullOrBlank() }
+        ?: event.apiName?.let { "حدث: $it" }
+        ?: "حدث"
+}
+
+/** السطر التاني: نوع الحدث والأسيست/اللي خرج. */
+private fun eventSecondary(event: MatchEvent): String = when (event.kind) {
+    MatchEventKind.GOAL -> buildString {
+        append(if (event.penalty) "هدف من ضربة جزاء" else "هدف")
+        event.partner?.let { append(" • صناعة: $it") }
+    }
+
+    MatchEventKind.PENALTY_MISS -> "ضربة جزاء ضائعة"
+    MatchEventKind.YELLOW_CARD -> "كارت أصفر"
+    MatchEventKind.RED_CARD -> "كارت أحمر"
+    MatchEventKind.SUBSTITUTION -> event.partner?.let { "خرج: $it" } ?: "تبديل"
+    MatchEventKind.OTHER -> event.apiName ?: "حدث"
 }
 
 /** شريط القناة والمعلق تحت النتيجة — أبرز من سطر رمادي (زي صفحة تفاصيل المتابعة). */
