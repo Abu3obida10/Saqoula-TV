@@ -23,13 +23,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
+import com.saqoula.tv.alerts.MatchAlerts
+import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.dayIn
@@ -62,6 +68,13 @@ private sealed interface MatchListRow {
     data class AnyMatch(val fixture: Fixture) : MatchListRow
 }
 
+/** مفتاح ثابت لكل صف عشان الفوكس ما يتلخبطش لما صف يفتح اختيار التنبيه. */
+private fun rowKey(row: MatchListRow): String = when (row) {
+    is MatchListRow.Day -> "day|${row.label}"
+    is MatchListRow.Followed -> "match|${MatchAlerts.matchKey(row.match)}"
+    is MatchListRow.AnyMatch -> MatchAlerts.fixtureKey(row.fixture)
+}
+
 /**
  * شاشة «كل المباريات» بتبويبين (من 0.18.0):
  *
@@ -72,13 +85,23 @@ private sealed interface MatchListRow {
  * LazyColumn واحد رأسي لكل تبويب — أخف على جهاز 1 جيجا من صف أفقي طويل.
  *
  * 0.24.0: لو fixtures.json ناقص أو مفيش نت، التبويب بيعرض ErrorPanelState بنفس
- * شكل باقي الشاشات وزرار «حاول تاني» اللي بيعيد التحميل فعلًا. وصف المباراة في تبويب
- * «كل المباريات» بقى مش بياخد فوكس وهو مش بيعمل حاجة (نوع من الفوكس الميت).
+ * شكل باقي الشاشات وزرار «حاول تاني» اللي بيعيد التحميل فعلًا.
+ *
+ * 0.29.0: كل صف في تبويب «كل المباريات» بقى فيه:
+ *  - القناة الناقلة كسطر صغير (أو «القناة لم تُعلن» بلون خفيف لو لسه مش معلنة)،
+ *    وشارة «مباشر» بنبض لما الحالة live.
+ *  - زرار «🔔 ذكّرني» بيفتح اختيار 15 / 30 / 60 دقيقة ويستعمل MatchAlerts.
+ *  - الصف نفسه بيتفتح بالريموت على صفحة تفاصيل المباراة (FixtureDetailsScreen)،
+ *    والزرار جواه عنصر فوكس منفصل فالتنقل بيمشي: الصف ← الزرار ← أزرار المدة.
+ *
+ * الارتفاع الثابت للشاشة 141dp (هوامش 24 + هيدر 64 + فاصل 12 + تبويبات 41) والباقي
+ * 579dp للـLazyColumn — التفاصيل في docs/SAFE-HEIGHT.md.
  */
 @Composable
 fun MatchesScreen(
     matches: List<ClubMatch>,
     onOpenMatch: (ClubMatch) -> Unit,
+    onOpenFixture: (Fixture) -> Unit = {},
     onBack: () -> Unit,
 ) {
     BackHandler { onBack() }
@@ -90,6 +113,8 @@ fun MatchesScreen(
     var fixturesLoading by remember { mutableStateOf(false) }
     var fixturesFailed by remember { mutableStateOf(false) }
     var attempt by remember { mutableStateOf(0) }
+    // مفتاح الصف اللي اختيار التنبيه بتاعه مفتوح — صف واحد بس في نفس الوقت.
+    var pickerFor by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(matches) {
         val clubIds = matches.map { it.clubId }.filter { it.isNotBlank() }.distinct()
@@ -144,7 +169,7 @@ fun MatchesScreen(
                     )
                 }
                 Text(
-                    text = "زر الرجوع في الريموت يرجعك للرئيسية",
+                    text = "اضغط على أي مباراة تفتح تفاصيلها، و🔔 في الصف بيظبط تنبيه",
                     color = Muted,
                     fontSize = SaqoulaType.caption,
                 )
@@ -191,7 +216,10 @@ fun MatchesScreen(
 
                 else -> {
                     LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-                        itemsIndexed(items = rows) { index, row ->
+                        itemsIndexed(
+                            items = rows,
+                            key = { index, row -> "$index|${rowKey(row)}" },
+                        ) { index, row ->
                             when (row) {
                                 is MatchListRow.Day -> DayHeader(row.label)
                                 is MatchListRow.Followed -> MatchRow(
@@ -202,11 +230,19 @@ fun MatchesScreen(
                                     modifier = Modifier.fillMaxWidth(),
                                 )
 
-                                is MatchListRow.AnyMatch -> FixtureRow(
-                                    fixture = row.fixture,
-                                    index = index,
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
+                                is MatchListRow.AnyMatch -> {
+                                    val key = MatchAlerts.fixtureKey(row.fixture)
+                                    FixtureRow(
+                                        fixture = row.fixture,
+                                        index = index,
+                                        pickerOpen = pickerFor == key,
+                                        onTogglePicker = {
+                                            pickerFor = if (pickerFor == key) null else key
+                                        },
+                                        onOpen = { onOpenFixture(row.fixture) },
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
                             }
                         }
                     }
@@ -342,8 +378,22 @@ private fun fixtureStatusLabel(fixture: Fixture): String = when (fixture.status)
 private fun isLiveFixture(fixture: Fixture): Boolean =
     fixture.status == "live" || fixture.status == "halftime"
 
+/**
+ * صف مباراة في تبويب «كل المباريات»: الكارت نفسه هو اللي بياخد الفوكس وبيفتح صفحة
+ * التفاصيل، وزرار «🔔 ذكّرني» عنصر فوكس مستقل **جنب** الكارت مش جواه — أي عنصر
+ * فوكس جوه عنصر فوكس تاني مش بيوصله الريموت، فالزرار هنا شقيق للكارت واليمين/الشمال
+ * بينقل بينهم على طول، والدوسة بتفتح اختيار 15 / 30 / 60 دقيقة.
+ */
 @Composable
-private fun FixtureRow(fixture: Fixture, index: Int, modifier: Modifier = Modifier) {
+private fun FixtureRow(
+    fixture: Fixture,
+    index: Int,
+    pickerOpen: Boolean,
+    onTogglePicker: () -> Unit,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
     val shape = RoundedCornerShape(SaqoulaRadius.M)
     val live = isLiveFixture(fixture)
     val statusColor = when {
@@ -351,76 +401,189 @@ private fun FixtureRow(fixture: Fixture, index: Int, modifier: Modifier = Modifi
         fixture.status == "finished" || fixture.status == "delayed" -> Muted
         else -> Gold
     }
+    val alertKey = remember(fixture) { MatchAlerts.fixtureKey(fixture) }
+    val homeName = fixtureTeamName(fixture.home, fixture.homeAr)
+    val awayName = fixtureTeamName(fixture.away, fixture.awayAr)
+    var focused by remember { mutableStateOf(false) }
+    var version by remember(alertKey) { mutableStateOf(0) }
+    var note by remember(alertKey) { mutableStateOf<String?>(null) }
+    val alert = remember(version, alertKey) { MatchAlerts.findByKey(context, alertKey) }
+    val notificationsOn = remember { SaqoulaNotifications.canPost(context) }
+    val chipFocus = remember(alertKey) { FocusRequester() }
+    val firstOption = remember(alertKey) { FocusRequester() }
+    var wasOpen by remember(alertKey) { mutableStateOf(false) }
+
+    // الاختيار يفتح → الفوكس على «15 دقيقة»، ويقفل → الفوكس يرجع لزرار التنبيه.
+    LaunchedEffect(pickerOpen) {
+        if (pickerOpen) {
+            wasOpen = true
+            withFrameNanos { }
+            runCatching { firstOption.requestFocus() }
+        } else if (wasOpen) {
+            wasOpen = false
+            withFrameNanos { }
+            runCatching { chipFocus.requestFocus() }
+        }
+    }
 
     Column(
-        modifier = modifier
-            .entranceStagger(index)
-            .background(CardNavy, shape)
-            .border(1.dp, Line, shape)
-            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S12),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = modifier.entranceStagger(index),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Text(
-                text = fixtureCompetition(fixture),
-                color = Muted,
-                fontSize = SaqoulaType.caption,
-            )
-            Row(
+            Column(
                 modifier = Modifier
-                    .background(statusColor.copy(alpha = 0.18f), RoundedCornerShape(SaqoulaRadius.Xs))
-                    .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+                    .weight(1f)
+                    .focusLift(focused, cornerRadius = SaqoulaRadius.M)
+                    .pressBounce()
+                    .background(if (focused) CardNavyHigh else CardNavy, shape)
+                    .border(1.dp, if (focused) Gold else Line, shape)
+                    .onFocusChanged { focused = it.isFocused }
+                    .clickable { onOpen() }
+                    .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S12),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = fixtureCompetition(fixture),
+                        color = Muted,
+                        fontSize = SaqoulaType.caption,
+                    )
+                    Row(
+                        modifier = Modifier
+                            .background(
+                                statusColor.copy(alpha = 0.18f),
+                                RoundedCornerShape(SaqoulaRadius.Xs),
+                            )
+                            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                    ) {
+                        if (live) PulseDot(dotSize = 8.dp)
+                        Text(
+                            text = fixtureStatusLabel(fixture),
+                            color = statusColor,
+                            fontSize = SaqoulaType.caption,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = homeName,
+                        color = SoftWhite,
+                        fontSize = SaqoulaType.bodyLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f),
+                        textAlign = TextAlign.Start,
+                    )
+                    Text(
+                        text = fixtureMiddle(fixture),
+                        color = Gold,
+                        fontSize = SaqoulaType.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = SaqoulaSpace.S12),
+                    )
+                    Text(
+                        text = awayName,
+                        color = SoftWhite,
+                        fontSize = SaqoulaType.bodyLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f),
+                        textAlign = TextAlign.End,
+                    )
+                }
+
+                Text(
+                    text = fixture.channel ?: "القناة لم تُعلن",
+                    color = if (fixture.channel == null) Muted.copy(alpha = 0.7f) else SoftWhite,
+                    fontSize = SaqoulaType.caption,
+                    maxLines = 1,
+                )
+            }
+
+            ChipButton(
+                label = alert?.let { "🔔 قبل ${it.minutesBefore} دقيقة" } ?: "🔔 ذكّرني",
+                selected = alert != null,
+                modifier = Modifier.focusRequester(chipFocus),
+                onAction = onTogglePicker,
+            )
+        }
+
+        if (pickerOpen) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             ) {
-                if (live) PulseDot(dotSize = 8.dp)
-                Text(
-                    text = fixtureStatusLabel(fixture),
-                    color = statusColor,
-                    fontSize = SaqoulaType.caption,
-                    fontWeight = FontWeight.Bold,
-                )
+                listOf(15, 30, 60).forEachIndexed { option, minutes ->
+                    ChipButton(
+                        label = "$minutes دقيقة",
+                        selected = alert?.minutesBefore == minutes,
+                        modifier = if (option == 0) {
+                            Modifier.focusRequester(firstOption)
+                        } else {
+                            Modifier
+                        },
+                        onAction = {
+                            val error = MatchAlerts.scheduleTarget(
+                                context = context,
+                                key = alertKey,
+                                kickoffRaw = fixture.kickoff,
+                                homeName = homeName,
+                                awayName = awayName,
+                                channelLabel = fixture.channel,
+                                minutesBefore = minutes,
+                            )
+                            note = if (error != null) {
+                                error
+                            } else {
+                                buildString {
+                                    append("التنبيه اتظبط قبل المباراة بـ$minutes دقيقة")
+                                    if (!notificationsOn) {
+                                        append(" — بس الإشعارات مقفولة من النظام")
+                                    }
+                                }
+                            }
+                            version++
+                            onTogglePicker()
+                        },
+                    )
+                }
+                if (alert != null) {
+                    ChipButton(
+                        label = "إلغاء التنبيه",
+                        onAction = {
+                            MatchAlerts.cancelForKey(context, alertKey)
+                            note = "التنبيه اتلغى"
+                            version++
+                            onTogglePicker()
+                        },
+                    )
+                }
             }
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        note?.let { message ->
             Text(
-                text = fixtureTeamName(fixture.home, fixture.homeAr),
-                color = SoftWhite,
-                fontSize = SaqoulaType.bodyLarge,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.Start,
-            )
-            Text(
-                text = fixtureMiddle(fixture),
-                color = Gold,
-                fontSize = SaqoulaType.bodyLarge,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = SaqoulaSpace.S12),
-            )
-            Text(
-                text = fixtureTeamName(fixture.away, fixture.awayAr),
-                color = SoftWhite,
-                fontSize = SaqoulaType.bodyLarge,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.End,
+                text = message,
+                color = if (notificationsOn) Muted else Live,
+                fontSize = SaqoulaType.caption,
+                maxLines = 1,
             )
         }
-
-        Text(
-            text = if (fixture.channel == null) "القناة: مش معلنة" else "القناة: ${fixture.channel}",
-            color = Muted,
-            fontSize = SaqoulaType.caption,
-        )
     }
 }
 
