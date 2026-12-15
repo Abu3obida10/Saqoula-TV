@@ -15,6 +15,24 @@ data class Channel(
     val commentator: String?,
 )
 
+/**
+ * هدف واحد في مباراة المتابعة (0.31.0).
+ *
+ * الحقول الجديدة (`goals[]` و`venue` و`referee`) وكيل البيانات بيضيفها لملفات
+ * matches.json/team_*.json. أي حقل لسه مش موجود بيتقرأ null والشاشة بتعرض
+ * «لم يُعلن» / «مفيش أهداف» — مفيش كراش ولا قيمة وهمية.
+ */
+data class MatchGoal(
+    /** اسم اللاعب زي ما المصدر قاله (بالعربي لو المصدر عرّبه). */
+    val player: String,
+    /** الدقيقة، أو null لو المصدر ما قالهاش. */
+    val minute: Int?,
+    /** true = هدف لصاحب الأرض، false = للضيف، null = المصدر ما حددش الفريق. */
+    val home: Boolean?,
+    /** صورة اللاعب لو موجودة. */
+    val image: String?,
+)
+
 data class ClubMatch(
     val clubId: String,
     val clubName: String,
@@ -30,6 +48,12 @@ data class ClubMatch(
     val scorersAway: List<String>,
     val homeNameAr: String? = null,
     val awayNameAr: String? = null,
+    /** 0.31.0: الاستاد اللي المباراة عليه — null يعني لسه مش معلن. */
+    val venue: String? = null,
+    /** 0.31.0: حكم المباراة — null يعني لسه مش معلن. */
+    val referee: String? = null,
+    /** 0.31.0: أهداف المباراة بالدقيقة وصورة اللاعب. */
+    val goals: List<MatchGoal> = emptyList(),
 )
 
 data class PrayerTimes(
@@ -76,6 +100,11 @@ object SeedRepository {
                 scorersAway = item.optJSONArray("scorers_away").toStringList(),
                 homeNameAr = item.optString("home_name_ar").trim().ifBlank { null },
                 awayNameAr = item.optString("away_name_ar").trim().ifBlank { null },
+                // 0.31.0: الحقول الجديدة كلها runCatching — ملف قديم أو شكل غلط
+                // بيرجّع null/فاضي، مش كراش على التلفزيون.
+                venue = item.firstText("venue", "stadium", "venue_name"),
+                referee = item.firstText("referee", "referee_name"),
+                goals = goalsFrom(item),
             )
         }
     }
@@ -116,4 +145,78 @@ private fun JSONObject.optNullableInt(key: String): Int? =
 private fun JSONArray?.toStringList(): List<String> {
     if (this == null) return emptyList()
     return (0 until length()).map { optString(it) }
+}
+
+/** أول قيمة نصية مش فاضية من قايمة أسماء مفاتيح محتملة — وإلا null. */
+private fun JSONObject.firstText(vararg keys: String): String? {
+    keys.forEach { key ->
+        if (has(key) && !isNull(key)) {
+            val value = optString(key).trim()
+            if (value.isNotEmpty()) return value
+        }
+    }
+    return null
+}
+
+/**
+ * أهداف المباراة (0.31.0). الشكل الأساسي `goals: [{player, minute, team, image}]`،
+ * وبنقبل كمان `goals_home` / `goals_away` (مصفوفتين منفصلتين) لو الوكيل كتبها بالشكل
+ * ده. أي عنصر مش فيه اسم لاعب بيتشال — مفيش هدف متخيَّل.
+ */
+private fun goalsFrom(item: JSONObject): List<MatchGoal> {
+    val goals = mutableListOf<MatchGoal>()
+
+    val direct = runCatching { item.optJSONArray("goals") }.getOrNull()
+    if (direct != null) {
+        for (index in 0 until direct.length()) {
+            val entry = runCatching { direct.optJSONObject(index) }.getOrNull() ?: continue
+            parseGoal(entry, defaultHome = null)?.let { goals += it }
+        }
+    }
+
+    listOf("goals_home" to true, "goals_away" to false).forEach { (key, isHome) ->
+        val side = runCatching { item.optJSONArray(key) }.getOrNull() ?: return@forEach
+        for (index in 0 until side.length()) {
+            val entry = runCatching { side.optJSONObject(index) }.getOrNull() ?: continue
+            parseGoal(entry, defaultHome = isHome)?.let { goals += it }
+        }
+    }
+
+    return goals.sortedBy { goal -> goal.minute ?: Int.MAX_VALUE }
+}
+
+private fun parseGoal(item: JSONObject, defaultHome: Boolean?): MatchGoal? {
+    val player = item.firstText(
+        "player",
+        "player_name",
+        "name",
+        "scorer",
+        "player_ar",
+        "name_ar",
+    ) ?: return null
+
+    val minute = when {
+        item.has("minute") && !item.isNull("minute") ->
+            item.optInt("minute", -1).takeIf { value -> value > 0 }
+        else -> item.optString("time")
+            .trim()
+            .filter { character -> character.isDigit() }
+            .toIntOrNull()
+    }
+
+    val image = item.firstText("image", "player_image", "photo", "player_photo", "image_url")
+
+    val side = item.firstText("team", "side", "home_away", "team_side")?.lowercase()
+    val home = when {
+        side == null -> if (item.has("home") && item.opt("home") is Boolean) {
+            item.optBoolean("home")
+        } else {
+            defaultHome
+        }
+        side == "home" || side == "h" || side == "home_team" || side == "صاحب الأرض" || side == "الأرض" -> true
+        side == "away" || side == "a" || side == "away_team" || side == "الضيف" -> false
+        else -> defaultHome
+    }
+
+    return MatchGoal(player = player, minute = minute, home = home, image = image)
 }
