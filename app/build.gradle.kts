@@ -16,8 +16,8 @@ android {
         applicationId = "com.saqoula.tv"
         minSdk = 30
         targetSdk = 34
-        versionCode = 70
-        versionName = "0.60.1"
+        versionCode = 71
+        versionName = "0.61.0"
     }
 
     signingConfigs {
@@ -85,7 +85,7 @@ val downloadFonts = tasks.register("downloadFonts") {
                 }
                 logger.lifecycle("fonts: $name (${target.length()} bytes)")
             } catch (error: Exception) {
-                logger.warn("fonts: $name مش اتحمّل — ${error.message}")
+                logger.warn("fonts: $name مش اتحمّل — `${error.message}`")
                 if (target.exists()) target.delete()
             }
         }
