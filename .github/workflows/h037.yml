@@ -1,0 +1,297 @@
+name: h037
+on:
+  push:
+    paths:
+      - '.github/workflows/h037.run'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply
+        run: |
+          cat > /tmp/p.py <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          import io, os, re
+
+          UI = 'app/src/main/java/com/saqoula/tv/ui/'
+          p = UI + 'HomeScreen.kt'
+
+
+          def r(x):
+              return io.open(x, encoding='utf-8').read()
+
+
+          def w(x, t):
+              io.open(x, 'w', encoding='utf-8').write(t)
+
+
+          def sub(f, old, new, tag):
+              s = r(f)
+              n = s.count(old)
+              if n != 1:
+                  raise SystemExit('MISS %s (%d)' % (tag, n))
+              w(f, s.replace(old, new))
+
+
+          def drop(f, sig, new):
+              s = r(f)
+              i = s.index(sig)
+              j = s.index('\n}\n', i) + 3
+              w(f, s[:i] + new + s[j:])
+
+
+          sub(p, '''private val arabicLocale = Locale("ar", "EG")
+
+          // 0.21.0: الفورماتير بتتعمل مرة واحدة مع تحميل الكلاس، مش عند كل إعادة رسم.
+          private val clockFormat = DateTimeFormatter.ofPattern("HH:mm", arabicLocale)
+          private val prayerTimeFormat = DateTimeFormatter.ofPattern("h:mm", arabicLocale)
+          private val dateFormat = DateTimeFormatter.ofPattern("EEEE d MMMM", arabicLocale)
+          private val hijriFormat = DateTimeFormatter.ofPattern("d MMMM yyyy", arabicLocale)
+          private val time12Format = DateTimeFormatter.ofPattern("h:mm a", arabicLocale)
+          private const val REFRESH_INTERVAL_MS = 5 * 60 * 1000L
+''', '''private val arabicLocale = Locale("ar", "EG")
+
+// أرقام لاتينية متسقة ومعزولة عن العربي بـLRI/PDI.
+private val clockFormat = DateTimeFormatter.ofPattern("HH:mm", arabicLocale)
+    .withDecimalStyle(DecimalStyle.STANDARD)
+private val prayerTimeFormat = DateTimeFormatter.ofPattern("h:mm", arabicLocale)
+    .withDecimalStyle(DecimalStyle.STANDARD)
+private val dateFormat = DateTimeFormatter.ofPattern("EEEE d MMMM", arabicLocale)
+    .withDecimalStyle(DecimalStyle.STANDARD)
+private val hijriFormat = DateTimeFormatter.ofPattern("d MMMM", arabicLocale)
+    .withDecimalStyle(DecimalStyle.STANDARD)
+private val time12Format = DateTimeFormatter.ofPattern("h:mm a", arabicLocale)
+    .withDecimalStyle(DecimalStyle.STANDARD)
+private const val REFRESH_INTERVAL_MS = 5 * 60 * 1000L
+
+private val digitRun = Regex("[0-9]+")
+
+/** أرقام لاتينية معزولة (U+2066 … U+2069) عشان ترتيبها مايتلخبطش وهيه جنب العربي. */
+internal fun String.isolated(): String = digitRun.replace(this) { "\\u2066${it.value}\\u2069" }
+
+/** 0.37.0: بدل القص بنصغّر الخط: 18 / 16 / 14 / 13sp. */
+internal fun compactFont(text: String): TextUnit {
+    val length = text.trim().length
+    return when {
+        length <= 16 -> 18.sp
+        length <= 28 -> 16.sp
+        length <= 42 -> 14.sp
+        else -> 13.sp
+    }
+}
+
+/** سطر واحد دايمًا: بدون ellipsis وبخط بيتصغر لوحده. */
+@Composable
+private fun OneLineText(
+    text: String,
+    color: Color,
+    modifier: Modifier = Modifier,
+    fontWeight: FontWeight = FontWeight.Normal,
+    size: TextUnit? = null,
+    textAlign: TextAlign? = null,
+) {
+    Text(
+        text = text,
+        color = color,
+        fontSize = size ?: compactFont(text),
+        fontWeight = fontWeight,
+        maxLines = 1,
+        softWrap = false,
+        textAlign = textAlign,
+        modifier = modifier,
+    )
+}
+''', 'fmt')
+
+          sub(p, 'import androidx.compose.ui.unit.IntOffset\n',
+              'import androidx.compose.ui.unit.IntOffset\nimport androidx.compose.ui.unit.TextUnit\n', 'i1')
+          sub(p, 'import java.time.format.DateTimeFormatter\n',
+              'import java.time.format.DateTimeFormatter\nimport java.time.format.DecimalStyle\n', 'i2')
+
+          sub(p, '''private const val HOME_HEADER_DP = 60
+          private const val HOME_PRAYER_STRIP_DP = 52
+          private const val HOME_NEWS_DP = 36
+          private const val HOME_GAPS_DP = 40
+          private const val HOME_CARD_ROW_DP = 330
+          private const val HOME_CARD_ROW_LARGE_DP = 360
+          private const val HOME_APPS_ROW_DP = 72
+          private const val HOME_MIN_PRAYER_ROW_DP = 140
+''', '''// 0.37.0: أوزان من ارتفاع الشاشة. 923 − 24 = 899dp:
+// هيدر 64 + شريط صلاة 48 + كروت 360 + مواقيت/طقس 251 + تطبيقات 136 + أخبار 40 = 899.
+private const val HOME_HEADER_WEIGHT = 64f
+private const val HOME_PRAYER_STRIP_WEIGHT = 48f
+private const val HOME_CARDS_WEIGHT = 360f
+private const val HOME_PRAYER_ROW_WEIGHT = 251f
+private const val HOME_APPS_WEIGHT = 136f
+private const val HOME_NEWS_WEIGHT = 40f
+''', 'c1')
+
+          sub(p, '''    // 0.34.0: الارتفاعات محسوبة من أرقام الشاشة الحقيقية (TvSafe).
+          val largeFont = SaqoulaSettings.state.largeFont
+          val cardRowDp = if (largeFont) HOME_CARD_ROW_LARGE_DP else HOME_CARD_ROW_DP
+          val availableDp = TvSafe.TV_SAFE_HEIGHT_DP - TvSafe.SCREEN_PADDING_DP
+          val fixedDp = HOME_HEADER_DP + HOME_PRAYER_STRIP_DP + HOME_NEWS_DP + HOME_GAPS_DP + cardRowDp
+          val prayerRowDp = (availableDp - fixedDp - HOME_APPS_ROW_DP).coerceAtLeast(HOME_MIN_PRAYER_ROW_DP)
+''', '    // 0.37.0: مفيش أرقام ارتفاع ثابتة — الأوزان تحت هي اللي بتقسم المساحة.\n', 'c2')
+
+          sub(p, '''                HeaderBar(
+                    name = SaqoulaSettings.state.userName,
+                    refreshing = RefreshBus.working,
+                    onRefresh = refresh,
+                    onMenu = { menuOpen = true },
+                )
+
+                Spacer(Modifier.height(8.dp))
+
+                PrayerStrip(prayer = prayer, index = 0)
+
+                Spacer(Modifier.height(8.dp))
+
+                // 0.34.0: ارتفاع ثابت محسوب — مش weight. ولو مفيش بيانات: 3 كروت تحميل.
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(cardRowDp.dp),
+''', '''                Box(modifier = Modifier.fillMaxWidth().weight(HOME_HEADER_WEIGHT)) {
+                    HeaderBar(
+                        name = SaqoulaSettings.state.userName,
+                        refreshing = RefreshBus.working,
+                        onRefresh = refresh,
+                        onMenu = { menuOpen = true },
+                    )
+                }
+
+                Box(modifier = Modifier.fillMaxWidth().weight(HOME_PRAYER_STRIP_WEIGHT)) {
+                    PrayerStrip(prayer = prayer, index = 0)
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth().weight(HOME_CARDS_WEIGHT),
+''', 'l1')
+
+          sub(p, '''                Spacer(Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(prayerRowDp.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {''', '''                Row(
+                    modifier = Modifier.fillMaxWidth().weight(HOME_PRAYER_ROW_WEIGHT),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {''', 'l2')
+
+          sub(p, '''                Spacer(Modifier.height(8.dp))
+
+                Box(modifier = Modifier.fillMaxWidth().height(HOME_APPS_ROW_DP.dp)) {
+                    AppsRow(apps = apps, context = context)
+                }
+
+                Spacer(Modifier.height(8.dp))
+
+                NewsTicker(news, onClick = onOpenNews)''', '''                Box(modifier = Modifier.fillMaxWidth().weight(HOME_APPS_WEIGHT)) {
+                    AppsRow(apps = apps, context = context)
+                }
+
+                Box(modifier = Modifier.fillMaxWidth().weight(HOME_NEWS_WEIGHT)) {
+                    NewsTicker(news, onClick = onOpenNews)
+                }''', 'l3')
+
+          sub(p, '''    val dateLine = remember(today) {
+        val gregorian = dateFormat.format(today)
+        val hijri = hijriFormat.format(HijrahDate.from(today))
+        "$gregorian  •  $hijri هـ"
+    }''', '''    // 0.37.0: الميلادي والهجري في سطر واحد مختصر.
+    val dateLine = remember(today) {
+        val gregorian = dateFormat.format(today)
+        val hijri = hijriFormat.format(HijrahDate.from(today))
+        "$gregorian • $hijri".isolated()
+    }''', 'h0')
+
+          sub(p, '        modifier = Modifier.fillMaxWidth().height(HOME_HEADER_DP.dp),',
+              '        modifier = Modifier.fillMaxWidth(),', 'h1')
+
+          sub(p, '''            Text(
+                text = name,
+                color = Gold,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = dateLine,
+                color = Muted,
+                fontSize = 16.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )''', '''            OneLineText(
+                text = name,
+                color = Gold,
+                fontWeight = FontWeight.Bold,
+                size = 24.sp,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OneLineText(
+                text = dateLine,
+                color = Muted,
+                size = 14.sp,
+                modifier = Modifier.fillMaxWidth(),
+            )''', 'h2')
+
+          sub(p, '''            Text(
+                text = clockFormat.format(now),
+                color = SoftWhite,
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            RefreshButton(refreshing = refreshing, onRefresh = onRefresh)
+            MenuButton(onMenu)''', '''            MenuButton(onMenu)
+            RefreshButton(refreshing = refreshing, onRefresh = onRefresh)
+            OneLineText(
+                text = clockFormat.format(now),
+                color = SoftWhite,
+                fontWeight = FontWeight.Bold,
+                size = 32.sp,
+            )''', 'h3')
+
+          sub(p, '''            Text(
+                text = if (progress == null) {
+                    "مواقيت الصلاة لسه مش متاحة"
+                } else {
+                    "${progress.nextName} بعد ${minutesLeftText(progress.minutesLeft)}"
+                },
+                color = SoftWhite,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = prayer.city,
+                color = Muted,
+                fontSize = 16.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )''', '''            OneLineText(
+                text = if (progress == null) {
+                    "مواقيت الصلاة لسه مش متاحة"
+                } else {
+                    "${progress.nextName} بعد ${minutesLeftText(progress.minutesLeft)}".isolated()
+                },
+                color = SoftWhite,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f),
+            )
+            OneLineText(text = prayer.city, color = Muted, size = 14.sp)''', 's1')
+PYEOF
+          python3 /tmp/p.py
+      - name: Push
+        run: |
+          git config user.name "Pally"
+          git config user.email "pally@users.noreply.github.com"
+          git add -A
+          git commit -m "0.37.0: home layout weights + one-line texts"
+          git push
