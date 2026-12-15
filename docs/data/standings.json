@@ -7,7 +7,7 @@
     "season": 74,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -340,7 +340,7 @@
     "season": 132,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -673,7 +673,7 @@
     "season": 99,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1006,7 +1006,7 @@
     "season": 125,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1166,7 +1166,7 @@
         "goals_against": 16,
         "goal_diff": 4,
         "points": 20,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/234",
         "form": "DWDLD"
       },
       {
@@ -1214,7 +1214,7 @@
         "goals_against": 25,
         "goal_diff": -4,
         "points": 16,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/235",
         "form": "DLLDD"
       },
       {
@@ -1230,7 +1230,7 @@
         "goals_against": 30,
         "goal_diff": -6,
         "points": 16,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/293",
         "form": "LWLWW"
       },
       {
@@ -1246,7 +1246,7 @@
         "goals_against": 28,
         "goal_diff": -14,
         "points": 13,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/246",
         "form": "DLLWL"
       },
       {
@@ -1278,7 +1278,7 @@
         "goals_against": 33,
         "goal_diff": -15,
         "points": 12,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/266",
         "form": "LLDLW"
       },
       {
@@ -1294,7 +1294,7 @@
         "goals_against": 26,
         "goal_diff": -15,
         "points": 11,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/241",
         "form": "LLLLW"
       },
       {
@@ -1310,7 +1310,7 @@
         "goals_against": 26,
         "goal_diff": -16,
         "points": 11,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/308",
         "form": "WLDWD"
       },
       {
@@ -1326,7 +1326,7 @@
         "goals_against": 33,
         "goal_diff": -17,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/229",
         "form": "LDWLL"
       }
     ]
@@ -1339,7 +1339,7 @@
     "season": 118,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1451,7 +1451,7 @@
         "goals_against": 23,
         "goal_diff": 2,
         "points": 19,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/332",
         "form": "LWDLL"
       },
       {
@@ -1467,7 +1467,7 @@
         "goals_against": 27,
         "goal_diff": -1,
         "points": 19,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/418",
         "form": "LLLWW"
       },
       {
@@ -1499,7 +1499,7 @@
         "goals_against": 23,
         "goal_diff": -2,
         "points": 17,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/338",
         "form": "WDDLW"
       },
       {
@@ -1531,7 +1531,7 @@
         "goals_against": 28,
         "goal_diff": -3,
         "points": 16,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/352",
         "form": "LLWWL"
       },
       {
@@ -1579,7 +1579,7 @@
         "goals_against": 21,
         "goal_diff": -4,
         "points": 13,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/366",
         "form": "DLWLL"
       },
       {
@@ -1595,7 +1595,7 @@
         "goals_against": 21,
         "goal_diff": -12,
         "points": 10,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/335",
         "form": "LDLLW"
       },
       {
@@ -1611,7 +1611,7 @@
         "goals_against": 32,
         "goal_diff": -21,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/392",
         "form": "LLLLL"
       },
       {
@@ -1640,7 +1640,7 @@
     "season": 94,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1656,7 +1656,7 @@
         "goals_against": 12,
         "goal_diff": 19,
         "points": 35,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/480",
         "form": "WWWWW"
       },
       {
@@ -1672,7 +1672,7 @@
         "goals_against": 18,
         "goal_diff": 11,
         "points": 27,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/469",
         "form": "WLWWW"
       },
       {
@@ -1688,7 +1688,7 @@
         "goals_against": 13,
         "goal_diff": 8,
         "points": 24,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6075",
         "form": "WWLDL"
       },
       {
@@ -1704,7 +1704,7 @@
         "goals_against": 15,
         "goal_diff": 5,
         "points": 23,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/465",
         "form": "LWLWL"
       },
       {
@@ -1720,7 +1720,7 @@
         "goals_against": 18,
         "goal_diff": 3,
         "points": 23,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/471",
         "form": "DDWWL"
       },
       {
@@ -1736,7 +1736,7 @@
         "goals_against": 30,
         "goal_diff": 2,
         "points": 23,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/477",
         "form": "LDLWW"
       },
       {
@@ -1752,7 +1752,7 @@
         "goals_against": 13,
         "goal_diff": 3,
         "points": 22,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/478",
         "form": "WLLDL"
       },
       {
@@ -1768,7 +1768,7 @@
         "goals_against": 11,
         "goal_diff": 3,
         "points": 22,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/472",
         "form": "WDLWW"
       },
       {
@@ -1800,7 +1800,7 @@
         "goals_against": 20,
         "goal_diff": 5,
         "points": 20,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/481",
         "form": "LDWLW"
       },
       {
@@ -1816,7 +1816,7 @@
         "goals_against": 19,
         "goal_diff": 3,
         "points": 20,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/470",
         "form": "WLWLL"
       },
       {
@@ -1832,7 +1832,7 @@
         "goals_against": 20,
         "goal_diff": 0,
         "points": 18,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/482",
         "form": "WDWLD"
       },
       {
@@ -1848,7 +1848,7 @@
         "goals_against": 24,
         "goal_diff": -7,
         "points": 15,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/468",
         "form": "DWWDL"
       },
       {
@@ -1864,7 +1864,7 @@
         "goals_against": 24,
         "goal_diff": -11,
         "points": 14,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/488",
         "form": "LWLLW"
       },
       {
@@ -1880,7 +1880,7 @@
         "goals_against": 27,
         "goal_diff": -6,
         "points": 13,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/479",
         "form": "LLWLL"
       },
       {
@@ -1941,7 +1941,7 @@
     "season": 68,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1981,15 +1981,15 @@
         "team": "Qadisiya",
         "team_ar": "القادسية",
         "competitor_id": 8947,
-        "played": 15,
+        "played": 16,
         "wins": 11,
-        "draws": 1,
+        "draws": 2,
         "losses": 3,
         "goals_for": 36,
         "goals_against": 14,
         "goal_diff": 22,
-        "points": 34,
-        "logo_url": null,
+        "points": 35,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8947",
         "form": "LWWLW"
       },
       {
@@ -2037,7 +2037,7 @@
         "goals_against": 14,
         "goal_diff": 5,
         "points": 23,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/55793",
         "form": "WWLLD"
       },
       {
@@ -2138,6 +2138,22 @@
       },
       {
         "position": 13,
+        "team": "Al Hazm",
+        "team_ar": "الحزم",
+        "competitor_id": 14895,
+        "played": 16,
+        "wins": 3,
+        "draws": 5,
+        "losses": 8,
+        "goals_for": 21,
+        "goals_against": 25,
+        "goal_diff": -4,
+        "points": 14,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/14895",
+        "form": "DLLWL"
+      },
+      {
+        "position": 14,
         "team": "Al Faysaly",
         "team_ar": "الفيصلي",
         "competitor_id": 8949,
@@ -2151,22 +2167,6 @@
         "points": 14,
         "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8949",
         "form": "WLDLW"
-      },
-      {
-        "position": 14,
-        "team": "Al Hazm",
-        "team_ar": "الحزم",
-        "competitor_id": 14895,
-        "played": 15,
-        "wins": 3,
-        "draws": 4,
-        "losses": 8,
-        "goals_for": 21,
-        "goals_against": 25,
-        "goal_diff": -4,
-        "points": 13,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/14895",
-        "form": "DLLWL"
       },
       {
         "position": 15,
@@ -2242,7 +2242,7 @@
     "season": 137,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -2386,7 +2386,7 @@
         "goals_against": 14,
         "goal_diff": -6,
         "points": 8,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8277",
         "form": "WDDLL"
       },
       {
@@ -2415,7 +2415,7 @@
     "season": 74,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -2463,7 +2463,7 @@
         "goals_against": 8,
         "goal_diff": 15,
         "points": 14,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/480",
         "form": "WWWDD"
       },
       {
@@ -2543,7 +2543,7 @@
         "goals_against": 6,
         "goal_diff": 4,
         "points": 11,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/890",
         "form": "WLWDD"
       },
       {
@@ -2751,7 +2751,7 @@
         "goals_against": 5,
         "goal_diff": 2,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1955",
         "form": "WLLLW"
       },
       {
@@ -2783,7 +2783,7 @@
         "goals_against": 7,
         "goal_diff": 0,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/338",
         "form": "WDLLL"
       },
       {
@@ -2799,7 +2799,7 @@
         "goals_against": 14,
         "goal_diff": -2,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1980",
         "form": "DLWLW"
       },
       {
@@ -2815,7 +2815,7 @@
         "goals_against": 14,
         "goal_diff": -4,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/234",
         "form": "LWLDW"
       },
       {
@@ -2847,7 +2847,7 @@
         "goals_against": 11,
         "goal_diff": -4,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/478",
         "form": "LLDWW"
       },
       {
@@ -2895,7 +2895,7 @@
         "goals_against": 19,
         "goal_diff": -10,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/481",
         "form": "LLLLW"
       },
       {
@@ -2911,7 +2911,7 @@
         "goals_against": 10,
         "goal_diff": -5,
         "points": 5,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/725",
         "form": "LWLLD"
       },
       {
@@ -2927,7 +2927,7 @@
         "goals_against": 13,
         "goal_diff": -3,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1789",
         "form": "LDLLW"
       },
       {
@@ -2975,7 +2975,7 @@
         "goals_against": 18,
         "goal_diff": -11,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/50201",
         "form": "WLLLL"
       },
       {
@@ -2991,7 +2991,7 @@
         "goals_against": 22,
         "goal_diff": -21,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2112",
         "form": "LLLLL"
       }
     ]
@@ -3004,7 +3004,7 @@
     "season": 62,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -3100,7 +3100,7 @@
         "goals_against": 12,
         "goal_diff": 2,
         "points": 13,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/700",
         "form": "DWWWW"
       },
       {
@@ -3116,7 +3116,7 @@
         "goals_against": 6,
         "goal_diff": 8,
         "points": 12,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1204",
         "form": "DWWDD"
       },
       {
@@ -3148,7 +3148,7 @@
         "goals_against": 6,
         "goal_diff": 1,
         "points": 11,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1023",
         "form": "WWDLD"
       },
       {
@@ -3196,7 +3196,7 @@
         "goals_against": 8,
         "goal_diff": -2,
         "points": 10,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1739",
         "form": "LDLWW"
       },
       {
@@ -3260,7 +3260,7 @@
         "goals_against": 9,
         "goal_diff": 1,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1796",
         "form": "LLWWW"
       },
       {
@@ -3276,7 +3276,7 @@
         "goals_against": 7,
         "goal_diff": 0,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/477",
         "form": "WDDLW"
       },
       {
@@ -3292,7 +3292,7 @@
         "goals_against": 9,
         "goal_diff": -1,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/465",
         "form": "WLDDD"
       },
       {
@@ -3340,7 +3340,7 @@
         "goals_against": 7,
         "goal_diff": 0,
         "points": 8,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2277",
         "form": "DWWLD"
       },
       {
@@ -3388,7 +3388,7 @@
         "goals_against": 7,
         "goal_diff": -3,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/469",
         "form": "LLWWD"
       },
       {
@@ -3404,7 +3404,7 @@
         "goals_against": 14,
         "goal_diff": -4,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/921",
         "form": "LLWLL"
       },
       {
@@ -3420,7 +3420,7 @@
         "goals_against": 10,
         "goal_diff": -4,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2345",
         "form": "LDWDD"
       },
       {
@@ -3436,7 +3436,7 @@
         "goals_against": 14,
         "goal_diff": -5,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2262",
         "form": "WLLLL"
       },
       {
@@ -3452,7 +3452,7 @@
         "goals_against": 13,
         "goal_diff": -6,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1032",
         "form": "LLWLL"
       },
       {
@@ -3484,7 +3484,7 @@
         "goals_against": 15,
         "goal_diff": -9,
         "points": 5,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2211",
         "form": "LDLDW"
       },
       {
@@ -3500,7 +3500,7 @@
         "goals_against": 11,
         "goal_diff": -3,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1788",
         "form": "DLLLL"
       },
       {
@@ -3532,7 +3532,7 @@
         "goals_against": 10,
         "goal_diff": -6,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1741",
         "form": "LWLLL"
       },
       {
@@ -3548,7 +3548,7 @@
         "goals_against": 13,
         "goal_diff": -8,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1985",
         "form": "DLLDD"
       },
       {
@@ -3593,7 +3593,7 @@
     "season": 7,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -3609,7 +3609,7 @@
         "goals_against": 5,
         "goal_diff": 7,
         "points": 13,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/471",
         "form": "WWWWD"
       },
       {
@@ -3625,7 +3625,7 @@
         "goals_against": 1,
         "goal_diff": 7,
         "points": 13,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1185",
         "form": "WWDWW"
       },
       {
@@ -3641,7 +3641,7 @@
         "goals_against": 4,
         "goal_diff": 6,
         "points": 12,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/950",
         "form": "WWLWW"
       },
       {
@@ -3769,7 +3769,7 @@
         "goals_against": 8,
         "goal_diff": 4,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1022",
         "form": "WWWLL"
       },
       {
@@ -3785,7 +3785,7 @@
         "goals_against": 5,
         "goal_diff": 4,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/696",
         "form": "WWWLL"
       },
       {
@@ -3897,7 +3897,7 @@
         "goals_against": 4,
         "goal_diff": 2,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/895",
         "form": "LWDWL"
       },
       {
@@ -3913,7 +3913,7 @@
         "goals_against": 3,
         "goal_diff": 2,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1906",
         "form": "WDWLL"
       },
       {
@@ -4057,7 +4057,7 @@
         "goals_against": 9,
         "goal_diff": -5,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2273",
         "form": "LDLLW"
       },
       {
@@ -4121,7 +4121,7 @@
         "goals_against": 11,
         "goal_diff": -7,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/29362",
         "form": "DDDLL"
       },
       {
@@ -4137,7 +4137,7 @@
         "goals_against": 12,
         "goal_diff": -8,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/16037",
         "form": "LLWLL"
       },
       {
@@ -4182,7 +4182,7 @@
     "season": 5,
     "is_current_season": false,
     "season_note_ar": "آخر نسخة — الموسم انتهى",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -4246,7 +4246,7 @@
         "goals_against": 10,
         "goal_diff": 3,
         "points": 15,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5028",
         "form": "WWWLW"
       },
       {
@@ -4262,7 +4262,7 @@
         "goals_against": 1,
         "goal_diff": 14,
         "points": 16,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5032",
         "form": "WWWDW"
       },
       {
@@ -4278,7 +4278,7 @@
         "goals_against": 1,
         "goal_diff": 5,
         "points": 12,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5037",
         "form": "DWDWD"
       },
       {
@@ -4310,7 +4310,7 @@
         "goals_against": 6,
         "goal_diff": 5,
         "points": 14,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2371",
         "form": "WDWWD"
       },
       {
@@ -4342,7 +4342,7 @@
         "goals_against": 6,
         "goal_diff": 7,
         "points": 16,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5063",
         "form": "WWDWW"
       },
       {
@@ -4358,7 +4358,7 @@
         "goals_against": 6,
         "goal_diff": 7,
         "points": 12,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5039",
         "form": "WDWDD"
       },
       {
@@ -4390,7 +4390,7 @@
         "goals_against": 3,
         "goal_diff": 2,
         "points": 8,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5035",
         "form": "WDWD"
       },
       {
@@ -4438,7 +4438,7 @@
         "goals_against": 10,
         "goal_diff": 4,
         "points": 11,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2377",
         "form": "WDWWL"
       },
       {
@@ -4454,7 +4454,7 @@
         "goals_against": 8,
         "goal_diff": 8,
         "points": 15,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5050",
         "form": "WWWWL"
       },
       {
@@ -4470,7 +4470,7 @@
         "goals_against": 11,
         "goal_diff": 1,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2376",
         "form": "LLLWW"
       },
       {
@@ -4486,7 +4486,7 @@
         "goals_against": 3,
         "goal_diff": 5,
         "points": 11,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5041",
         "form": "WLWDW"
       },
       {
@@ -4630,7 +4630,7 @@
         "goals_against": 3,
         "goal_diff": 2,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2312",
         "form": "WDLW"
       },
       {
@@ -4710,7 +4710,7 @@
         "goals_against": 10,
         "goal_diff": -5,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5069",
         "form": "LWLWL"
       },
       {
@@ -4726,7 +4726,7 @@
         "goals_against": 6,
         "goal_diff": -3,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5057",
         "form": "DLLLW"
       },
       {
@@ -4758,7 +4758,7 @@
         "goals_against": 7,
         "goal_diff": 2,
         "points": 5,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5038",
         "form": "LWLLD"
       },
       {
@@ -4806,7 +4806,7 @@
         "goals_against": 10,
         "goal_diff": -5,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5031",
         "form": "DWLWL"
       },
       {
@@ -4854,7 +4854,7 @@
         "goals_against": 5,
         "goal_diff": -4,
         "points": 1,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5046",
         "form": "LDLL"
       },
       {
@@ -4870,7 +4870,7 @@
         "goals_against": 15,
         "goal_diff": -11,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5047",
         "form": "LLLLL"
       },
       {
@@ -4886,7 +4886,7 @@
         "goals_against": 12,
         "goal_diff": -8,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2374",
         "form": "LLLLL"
       },
       {
@@ -4918,7 +4918,7 @@
         "goals_against": 11,
         "goal_diff": -6,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5043",
         "form": "LWLLL"
       },
       {
@@ -4934,7 +4934,7 @@
         "goals_against": 15,
         "goal_diff": -14,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5068",
         "form": "LLLLL"
       },
       {
@@ -4982,7 +4982,7 @@
         "goals_against": 16,
         "goal_diff": -10,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5060",
         "form": "LLLWL"
       },
       {
@@ -4998,7 +4998,7 @@
         "goals_against": 25,
         "goal_diff": -22,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5036",
         "form": "LLLLL"
       },
       {
@@ -5046,7 +5046,7 @@
         "goals_against": 11,
         "goal_diff": -9,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5033",
         "form": "LLLLL"
       }
     ]
@@ -5059,7 +5059,7 @@
     "season": 67,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -5107,7 +5107,7 @@
         "goals_against": 1,
         "goal_diff": 3,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9974",
         "form": "WWWD"
       },
       {
@@ -5139,7 +5139,7 @@
         "goals_against": 1,
         "goal_diff": 1,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/11284",
         "form": "DLWDW"
       },
       {
@@ -5171,7 +5171,7 @@
         "goals_against": 2,
         "goal_diff": 0,
         "points": 2,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5450",
         "form": "WWWDD"
       },
       {
@@ -5219,7 +5219,7 @@
         "goals_against": 1,
         "goal_diff": 0,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8218",
         "form": "WLWWL"
       },
       {
@@ -5235,7 +5235,7 @@
         "goals_against": 2,
         "goal_diff": 0,
         "points": 2,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10464",
         "form": "WWWDD"
       },
       {
@@ -5251,7 +5251,7 @@
         "goals_against": 4,
         "goal_diff": -2,
         "points": 1,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8321",
         "form": "DDWLD"
       },
       {
@@ -5267,7 +5267,7 @@
         "goals_against": 5,
         "goal_diff": -4,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/57656",
         "form": "WDDLL"
       },
       {
@@ -5283,7 +5283,7 @@
         "goals_against": 2,
         "goal_diff": -2,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18957",
         "form": "WWWLL"
       },
       {
@@ -5331,7 +5331,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7277",
         "form": "DD"
       },
       {
@@ -5347,7 +5347,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8170",
         "form": "WWDL"
       },
       {
@@ -5379,7 +5379,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/15877",
         "form": "WWLW"
       },
       {
@@ -5411,7 +5411,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/12172",
         "form": "DD"
       },
       {
@@ -5443,7 +5443,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6994",
         "form": "DD"
       },
       {
@@ -5475,7 +5475,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/46018",
         "form": "DDWL"
       },
       {
@@ -5523,7 +5523,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/76692",
         "form": "LL"
       },
       {
@@ -5539,7 +5539,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8982",
         "form": "LL"
       },
       {
@@ -5571,7 +5571,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/45885",
         "form": "WWLL"
       },
       {
@@ -5635,7 +5635,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/50872",
         "form": "DD"
       },
       {
@@ -5651,7 +5651,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/81552",
         "form": "LD"
       },
       {
@@ -5699,7 +5699,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/56893",
         "form": "LD"
       },
       {
@@ -5715,7 +5715,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/50830",
         "form": null
       },
       {
@@ -5747,7 +5747,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/24685",
         "form": "WL"
       },
       {
@@ -5763,7 +5763,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/57688",
         "form": null
       },
       {
@@ -5795,7 +5795,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/50823",
         "form": "LL"
       },
       {
@@ -5859,7 +5859,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/90292",
         "form": "WWLL"
       },
       {
@@ -5907,7 +5907,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/20105",
         "form": "DWLL"
       },
       {
@@ -5923,7 +5923,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/87577",
         "form": "WDWL"
       },
       {
@@ -5987,7 +5987,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96843",
         "form": "DD"
       },
       {
@@ -6003,7 +6003,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96842",
         "form": "LD"
       },
       {
@@ -6083,7 +6083,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96855",
         "form": "DDLL"
       },
       {
@@ -6128,7 +6128,7 @@
     "season": 24,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -6176,7 +6176,7 @@
         "goals_against": 2,
         "goal_diff": 2,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/82536",
         "form": "WWDLW"
       },
       {
@@ -6256,7 +6256,7 @@
         "goals_against": 2,
         "goal_diff": 2,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8220",
         "form": "WW"
       },
       {
@@ -6368,7 +6368,7 @@
         "goals_against": 4,
         "goal_diff": -3,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/24604",
         "form": "WWLWL"
       },
       {
@@ -6544,7 +6544,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6891",
         "form": "WL"
       },
       {
@@ -6560,7 +6560,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/57052",
         "form": "LL"
       },
       {
@@ -6624,7 +6624,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10663",
         "form": "DWLD"
       },
       {
@@ -6656,7 +6656,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10528",
         "form": "LW"
       },
       {
@@ -6784,7 +6784,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/57048",
         "form": "LL"
       },
       {
@@ -6800,7 +6800,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/11990",
         "form": "DD"
       },
       {
@@ -6816,7 +6816,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18969",
         "form": "DDLD"
       },
       {
@@ -6880,7 +6880,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/52630",
         "form": "LWLL"
       },
       {
@@ -6912,7 +6912,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/76463",
         "form": "LD"
       },
       {
@@ -6928,7 +6928,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96853",
         "form": "LW"
       },
       {
@@ -6960,7 +6960,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96850",
         "form": "LL"
       },
       {
@@ -6976,7 +6976,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96847",
         "form": "LD"
       },
       {
@@ -7024,7 +7024,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96848",
         "form": "L"
       },
       {
@@ -7053,7 +7053,7 @@
     "season": 12,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -7069,7 +7069,7 @@
         "goals_against": 1,
         "goal_diff": 9,
         "points": 12,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5093",
         "form": "WWWW"
       },
       {
@@ -7117,7 +7117,7 @@
         "goals_against": 4,
         "goal_diff": 7,
         "points": 10,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5103",
         "form": "WWDW"
       },
       {
@@ -7181,7 +7181,7 @@
         "goals_against": 3,
         "goal_diff": 1,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5107",
         "form": "DWDD"
       },
       {
@@ -7213,7 +7213,7 @@
         "goals_against": 4,
         "goal_diff": 6,
         "points": 10,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5102",
         "form": "DWWW"
       },
       {
@@ -7229,7 +7229,7 @@
         "goals_against": 3,
         "goal_diff": 6,
         "points": 12,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5097",
         "form": "WWWW"
       },
       {
@@ -7325,7 +7325,7 @@
         "goals_against": 4,
         "goal_diff": 3,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5417",
         "form": "WLDW"
       },
       {
@@ -7373,7 +7373,7 @@
         "goals_against": 4,
         "goal_diff": 1,
         "points": 5,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5908",
         "form": "DLWD"
       },
       {
@@ -7389,7 +7389,7 @@
         "goals_against": 3,
         "goal_diff": 1,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5405",
         "form": "WLLW"
       },
       {
@@ -7405,7 +7405,7 @@
         "goals_against": 3,
         "goal_diff": 3,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5418",
         "form": "DWLW"
       },
       {
@@ -7421,7 +7421,7 @@
         "goals_against": 7,
         "goal_diff": 0,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5408",
         "form": "WWLL"
       },
       {
@@ -7437,7 +7437,7 @@
         "goals_against": 5,
         "goal_diff": 0,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2386",
         "form": "WLWD"
       },
       {
@@ -7453,7 +7453,7 @@
         "goals_against": 7,
         "goal_diff": -4,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5412",
         "form": "WLLLW"
       },
       {
@@ -7469,7 +7469,7 @@
         "goals_against": 9,
         "goal_diff": -6,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7051",
         "form": "WLLD"
       },
       {
@@ -7533,7 +7533,7 @@
         "goals_against": 7,
         "goal_diff": -2,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5599",
         "form": "WLLL"
       },
       {
@@ -7549,7 +7549,7 @@
         "goals_against": 6,
         "goal_diff": -5,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5096",
         "form": "WLLL"
       },
       {
@@ -7581,7 +7581,7 @@
         "goals_against": 5,
         "goal_diff": 0,
         "points": 5,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5101",
         "form": "LWDD"
       },
       {
@@ -7629,7 +7629,7 @@
         "goals_against": 6,
         "goal_diff": -3,
         "points": 2,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5597",
         "form": "LDDL"
       },
       {
@@ -7645,7 +7645,7 @@
         "goals_against": 9,
         "goal_diff": -6,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8443",
         "form": "WLLL"
       },
       {
@@ -7661,7 +7661,7 @@
         "goals_against": 10,
         "goal_diff": -9,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/19417",
         "form": "LLLLL"
       },
       {
@@ -7677,7 +7677,7 @@
         "goals_against": 7,
         "goal_diff": -6,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/27810",
         "form": "DLLLL"
       },
       {
@@ -7709,7 +7709,7 @@
         "goals_against": 8,
         "goal_diff": -4,
         "points": 1,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5603",
         "form": "LLLD"
       },
       {
@@ -7741,7 +7741,7 @@
         "goals_against": 3,
         "goal_diff": -2,
         "points": 2,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5110",
         "form": "LDDL"
       },
       {
@@ -7757,7 +7757,7 @@
         "goals_against": 6,
         "goal_diff": -2,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5104",
         "form": "DDLD"
       },
       {
@@ -7789,7 +7789,7 @@
         "goals_against": 12,
         "goal_diff": -7,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5099",
         "form": "WLLL"
       },
       {
@@ -7805,7 +7805,7 @@
         "goals_against": 8,
         "goal_diff": -3,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5108",
         "form": "LLLW"
       },
       {
@@ -7821,7 +7821,7 @@
         "goals_against": 6,
         "goal_diff": -4,
         "points": 2,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5407",
         "form": "LDLD"
       },
       {
@@ -7853,7 +7853,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5598",
         "form": "DD"
       },
       {
@@ -7869,7 +7869,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5602",
         "form": "DL"
       },
       {
@@ -7917,7 +7917,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9007",
         "form": "LL"
       }
     ]
@@ -7930,7 +7930,7 @@
     "season": 49,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -7946,7 +7946,7 @@
         "goals_against": 6,
         "goal_diff": 11,
         "points": 14,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8947",
         "form": "DDWWW"
       },
       {
@@ -7962,7 +7962,7 @@
         "goals_against": 6,
         "goal_diff": 4,
         "points": 15,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2151",
         "form": "WWWLW"
       },
       {
@@ -8122,7 +8122,7 @@
         "goals_against": 13,
         "goal_diff": 4,
         "points": 10,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10300",
         "form": "DLWWL"
       },
       {
@@ -8170,7 +8170,7 @@
         "goals_against": 12,
         "goal_diff": -6,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8347",
         "form": "WWLLL"
       },
       {
@@ -8266,7 +8266,7 @@
         "goals_against": 10,
         "goal_diff": -2,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/15105",
         "form": "LLDDD"
       },
       {
@@ -8298,7 +8298,7 @@
         "goals_against": 16,
         "goal_diff": -8,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/11283",
         "form": "LWLWL"
       },
       {
@@ -8346,7 +8346,7 @@
         "goals_against": 11,
         "goal_diff": -3,
         "points": 5,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10318",
         "form": "LDLDW"
       },
       {
@@ -8362,7 +8362,7 @@
         "goals_against": 13,
         "goal_diff": -6,
         "points": 5,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10345",
         "form": "DLLLW"
       },
       {
@@ -8378,7 +8378,7 @@
         "goals_against": 17,
         "goal_diff": -7,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7769",
         "form": "LLWLD"
       },
       {
@@ -8394,7 +8394,7 @@
         "goals_against": 13,
         "goal_diff": -7,
         "points": 2,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9353",
         "form": "DLDLL"
       },
       {
@@ -8410,7 +8410,7 @@
         "goals_against": 13,
         "goal_diff": -7,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9822",
         "form": "LLDLW"
       },
       {
@@ -8442,7 +8442,7 @@
         "goals_against": 22,
         "goal_diff": -15,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2203",
         "form": "LLLLL"
       }
     ]
@@ -8455,7 +8455,7 @@
     "season": 27,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -8535,7 +8535,7 @@
         "goals_against": 2,
         "goal_diff": 8,
         "points": 18,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6034",
         "form": "WWWWW"
       },
       {
@@ -8551,7 +8551,7 @@
         "goals_against": 1,
         "goal_diff": 14,
         "points": 16,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/67508",
         "form": "WWWWW"
       },
       {
@@ -8567,7 +8567,7 @@
         "goals_against": 4,
         "goal_diff": 4,
         "points": 15,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9133",
         "form": "WWWLW"
       },
       {
@@ -8695,7 +8695,7 @@
         "goals_against": 5,
         "goal_diff": 6,
         "points": 10,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2179",
         "form": "DLLWW"
       },
       {
@@ -8711,7 +8711,7 @@
         "goals_against": 9,
         "goal_diff": -2,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/46828",
         "form": "WWLLL"
       },
       {
@@ -8727,7 +8727,7 @@
         "goals_against": 7,
         "goal_diff": -1,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8596",
         "form": "LLWWL"
       },
       {
@@ -8743,7 +8743,7 @@
         "goals_against": 12,
         "goal_diff": -6,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/16941",
         "form": "WLLLD"
       },
       {
@@ -8791,7 +8791,7 @@
         "goals_against": 7,
         "goal_diff": 0,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2202",
         "form": "WLLDD"
       },
       {
@@ -8823,7 +8823,7 @@
         "goals_against": 4,
         "goal_diff": 5,
         "points": 10,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/20457",
         "form": "DWWWL"
       },
       {
@@ -8919,7 +8919,7 @@
         "goals_against": 11,
         "goal_diff": -10,
         "points": 2,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/29873",
         "form": "LLLDL"
       },
       {
@@ -8935,7 +8935,7 @@
         "goals_against": 21,
         "goal_diff": -19,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/16976",
         "form": "LLLLL"
       },
       {
@@ -8951,7 +8951,7 @@
         "goals_against": 19,
         "goal_diff": -15,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2369",
         "form": "LLLLL"
       },
       {
@@ -9015,7 +9015,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/86865",
         "form": "L"
       }
     ]
@@ -9028,7 +9028,7 @@
     "season": 20,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -9060,7 +9060,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5087",
         "form": null
       },
       {
@@ -9076,7 +9076,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5085",
         "form": null
       },
       {
@@ -9124,7 +9124,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2383",
         "form": null
       },
       {
@@ -9188,7 +9188,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5090",
         "form": null
       },
       {
@@ -9220,7 +9220,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5089",
         "form": null
       },
       {
@@ -9236,7 +9236,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5079",
         "form": null
       },
       {
@@ -9252,7 +9252,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5081",
         "form": null
       },
       {
@@ -9268,7 +9268,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2384",
         "form": null
       },
       {
@@ -9300,7 +9300,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8581",
         "form": null
       },
       {
@@ -9316,7 +9316,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7497",
         "form": null
       },
       {
@@ -9348,7 +9348,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18361",
         "form": null
       },
       {
@@ -9396,7 +9396,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5086",
         "form": null
       },
       {
@@ -9412,7 +9412,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5462",
         "form": null
       },
       {
@@ -9428,7 +9428,7 @@
         "goals_against": 0,
         "goal_diff": 0,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5082",
         "form": null
       }
     ]
@@ -9441,7 +9441,7 @@
     "season": 34,
     "is_current_season": false,
     "season_note_ar": "آخر نسخة — الموسم انتهى",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -9457,7 +9457,7 @@
         "goals_against": 0,
         "goal_diff": 6,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5087",
         "form": "WWWDW"
       },
       {
@@ -9473,7 +9473,7 @@
         "goals_against": 1,
         "goal_diff": 7,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5089",
         "form": "WWDWL"
       },
       {
@@ -9489,7 +9489,7 @@
         "goals_against": 5,
         "goal_diff": -1,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5081",
         "form": "DLWL"
       },
       {
@@ -9505,7 +9505,7 @@
         "goals_against": 1,
         "goal_diff": 3,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5079",
         "form": "WWDD"
       },
       {
@@ -9537,7 +9537,7 @@
         "goals_against": 7,
         "goal_diff": -2,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7497",
         "form": "LLW"
       },
       {
@@ -9582,7 +9582,7 @@
     "season": 25,
     "is_current_season": false,
     "season_note_ar": "آخر نسخة — الموسم انتهى",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -9598,7 +9598,7 @@
         "goals_against": 0,
         "goal_diff": 6,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5106",
         "form": "WWWWL"
       },
       {
@@ -9614,7 +9614,7 @@
         "goals_against": 3,
         "goal_diff": 4,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5032",
         "form": "WWWDL"
       },
       {
@@ -9646,7 +9646,7 @@
         "goals_against": 4,
         "goal_diff": 4,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2389",
         "form": "WWLWL"
       },
       {
@@ -9678,7 +9678,7 @@
         "goals_against": 4,
         "goal_diff": 6,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2377",
         "form": "DWWD"
       },
       {
@@ -9710,7 +9710,7 @@
         "goals_against": 0,
         "goal_diff": 5,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5050",
         "form": "WWWWW"
       },
       {
@@ -9790,7 +9790,7 @@
         "goals_against": 3,
         "goal_diff": -1,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5103",
         "form": "LDWL"
       },
       {
@@ -9822,7 +9822,7 @@
         "goals_against": 3,
         "goal_diff": 3,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5093",
         "form": "WWDWL"
       },
       {
@@ -9918,7 +9918,7 @@
         "goals_against": 7,
         "goal_diff": 1,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2376",
         "form": "WLWWL"
       },
       {
@@ -9950,7 +9950,7 @@
         "goals_against": 1,
         "goal_diff": 5,
         "points": 5,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5028",
         "form": "DWDWL"
       },
       {
@@ -9982,7 +9982,7 @@
         "goals_against": 3,
         "goal_diff": -1,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2383",
         "form": "WLL"
       },
       {
@@ -10014,7 +10014,7 @@
         "goals_against": 4,
         "goal_diff": -3,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5069",
         "form": "WLL"
       },
       {
@@ -10030,7 +10030,7 @@
         "goals_against": 4,
         "goal_diff": -2,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5070",
         "form": "LWDDL"
       },
       {
@@ -10062,7 +10062,7 @@
         "goals_against": 7,
         "goal_diff": 0,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2371",
         "form": "WLDL"
       },
       {
@@ -10094,7 +10094,7 @@
         "goals_against": 4,
         "goal_diff": -1,
         "points": 2,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5073",
         "form": "DDL"
       },
       {
@@ -10110,7 +10110,7 @@
         "goals_against": 6,
         "goal_diff": 2,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5102",
         "form": "LLWL"
       },
       {
@@ -10190,7 +10190,7 @@
         "goals_against": 10,
         "goal_diff": -8,
         "points": 1,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5079",
         "form": "DLL"
       },
       {
@@ -10222,7 +10222,7 @@
         "goals_against": 5,
         "goal_diff": -2,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5047",
         "form": "LLW"
       },
       {
@@ -10254,7 +10254,7 @@
         "goals_against": 12,
         "goal_diff": -10,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5104",
         "form": "LLL"
       },
       {
@@ -10270,7 +10270,7 @@
         "goals_against": 10,
         "goal_diff": -6,
         "points": 1,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2391",
         "form": "DLL"
       },
       {
@@ -10286,7 +10286,7 @@
         "goals_against": 5,
         "goal_diff": -4,
         "points": 2,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5087",
         "form": "DLD"
       },
       {
@@ -10334,7 +10334,7 @@
         "goals_against": 11,
         "goal_diff": -9,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5085",
         "form": "LLL"
       },
       {
@@ -10350,7 +10350,7 @@
         "goals_against": 4,
         "goal_diff": -4,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5414",
         "form": "LLL"
       }
     ]
@@ -10363,7 +10363,7 @@
     "season": 23,
     "is_current_season": false,
     "season_note_ar": "آخر نسخة — الموسم انتهى",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -10395,7 +10395,7 @@
         "goals_against": 2,
         "goal_diff": 10,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5287",
         "form": "WWWL"
       },
       {
@@ -10475,7 +10475,7 @@
         "goals_against": 1,
         "goal_diff": 6,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2325",
         "form": "WWWWD"
       },
       {
@@ -10491,7 +10491,7 @@
         "goals_against": 0,
         "goal_diff": 22,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5244",
         "form": "WWDDL"
       },
       {
@@ -10539,7 +10539,7 @@
         "goals_against": 0,
         "goal_diff": 5,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2336",
         "form": "WWDL"
       },
       {
@@ -10555,7 +10555,7 @@
         "goals_against": 0,
         "goal_diff": 4,
         "points": 9,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5254",
         "form": "WWWWL"
       },
       {
@@ -10587,7 +10587,7 @@
         "goals_against": 3,
         "goal_diff": 3,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2337",
         "form": "LDWL"
       },
       {
@@ -10603,7 +10603,7 @@
         "goals_against": 4,
         "goal_diff": 3,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/94966",
         "form": "WLDL"
       },
       {
@@ -10619,7 +10619,7 @@
         "goals_against": 6,
         "goal_diff": 1,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5274",
         "form": "WWLD"
       },
       {
@@ -10651,7 +10651,7 @@
         "goals_against": 2,
         "goal_diff": 9,
         "points": 5,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2332",
         "form": "WWDDW"
       },
       {
@@ -10683,7 +10683,7 @@
         "goals_against": 4,
         "goal_diff": 4,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2320",
         "form": "WDLWL"
       },
       {
@@ -10731,7 +10731,7 @@
         "goals_against": 1,
         "goal_diff": 2,
         "points": 7,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5273",
         "form": "WWDWL"
       },
       {
@@ -10763,7 +10763,7 @@
         "goals_against": 6,
         "goal_diff": -3,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/23459",
         "form": "WLL"
       },
       {
@@ -10811,7 +10811,7 @@
         "goals_against": 4,
         "goal_diff": 1,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5293",
         "form": "LWWL"
       },
       {
@@ -10827,7 +10827,7 @@
         "goals_against": 7,
         "goal_diff": 1,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5291",
         "form": "LWLL"
       },
       {
@@ -10843,7 +10843,7 @@
         "goals_against": 8,
         "goal_diff": -2,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/20553",
         "form": "WLDL"
       },
       {
@@ -10859,7 +10859,7 @@
         "goals_against": 8,
         "goal_diff": -3,
         "points": 1,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/87205",
         "form": "LDL"
       },
       {
@@ -10891,7 +10891,7 @@
         "goals_against": 6,
         "goal_diff": -3,
         "points": 1,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/87547",
         "form": "DLL"
       },
       {
@@ -10923,7 +10923,7 @@
         "goals_against": 3,
         "goal_diff": 0,
         "points": 3,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5255",
         "form": "LLW"
       },
       {
@@ -10955,7 +10955,7 @@
         "goals_against": 8,
         "goal_diff": -6,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/11236",
         "form": "LLL"
       },
       {
@@ -10971,7 +10971,7 @@
         "goals_against": 13,
         "goal_diff": -13,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/48897",
         "form": "LLL"
       },
       {
@@ -11051,7 +11051,7 @@
         "goals_against": 12,
         "goal_diff": -9,
         "points": 1,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/11238",
         "form": "LDL"
       },
       {
@@ -11099,7 +11099,7 @@
         "goals_against": 4,
         "goal_diff": -2,
         "points": 1,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5260",
         "form": "DLL"
       },
       {
@@ -11144,7 +11144,7 @@
     "season": 26,
     "is_current_season": false,
     "season_note_ar": "آخر نسخة — الموسم انتهى",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -11160,7 +11160,7 @@
         "goals_against": 2,
         "goal_diff": 2,
         "points": 5,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1222",
         "form": "DWDWL"
       },
       {
@@ -11176,7 +11176,7 @@
         "goals_against": 1,
         "goal_diff": 5,
         "points": 6,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/480",
         "form": "WWWWL"
       },
       {
@@ -11352,7 +11352,7 @@
         "goals_against": 1,
         "goal_diff": 4,
         "points": 5,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1257",
         "form": "DDWL"
       },
       {
@@ -11480,7 +11480,7 @@
         "goals_against": 3,
         "goal_diff": 0,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/868",
         "form": "WDL"
       },
       {
@@ -11496,7 +11496,7 @@
         "goals_against": 4,
         "goal_diff": 0,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7277",
         "form": "WLD"
       },
       {
@@ -11528,7 +11528,7 @@
         "goals_against": 4,
         "goal_diff": -2,
         "points": 4,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1739",
         "form": "WDL"
       },
       {
@@ -11560,7 +11560,7 @@
         "goals_against": 7,
         "goal_diff": -5,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1347",
         "form": "LLL"
       },
       {
@@ -11592,7 +11592,7 @@
         "goals_against": 4,
         "goal_diff": -3,
         "points": 1,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/51178",
         "form": "LLD"
       },
       {
@@ -11608,7 +11608,7 @@
         "goals_against": 9,
         "goal_diff": -7,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2141",
         "form": "LLL"
       },
       {
@@ -11624,7 +11624,7 @@
         "goals_against": 6,
         "goal_diff": -4,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8967",
         "form": "LLL"
       },
       {
@@ -11640,7 +11640,7 @@
         "goals_against": 8,
         "goal_diff": -6,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8326",
         "form": "LLL"
       },
       {
@@ -11656,7 +11656,7 @@
         "goals_against": 7,
         "goal_diff": -5,
         "points": 0,
-        "logo_url": null,
+        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1250",
         "form": "LLL"
       }
     ]
@@ -11669,7 +11669,7 @@
     "season": 6,
     "is_current_season": true,
     "season_note_ar": "الموسم الحالي",
-    "updated_at": "2026-12-15T15:24:20.231325+02:00",
+    "updated_at": "2026-12-15T16:53:06.255414+02:00",
     "source": "365scores.com",
     "rows": [
       {

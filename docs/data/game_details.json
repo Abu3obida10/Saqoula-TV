@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T15:25:19.596292+02:00",
+  "updated_at": "2026-12-15T16:54:37.222727+02:00",
   "games": {
     "4732588": {
       "status": "scheduled",
@@ -620,7 +620,7 @@
       "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4789398": {
-      "status": "scheduled",
+      "status": "halftime",
       "home": "Al Hazm",
       "away": "Qadisiya",
       "kickoff": "2026-12-15T16:50:00+02:00",
@@ -631,7 +631,9 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T16:54:37.222727+02:00",
+      "commentator": "ماهر المصطفى",
+      "commentator_ar": "ماهر المصطفى"
     },
     "4789399": {
       "status": "scheduled",

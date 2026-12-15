@@ -1,0 +1,178 @@
+{
+  "updated_at": "2026-12-15T16:54:52.454373+02:00",
+  "source": "espn.com",
+  "leagues": {
+    "eng.1": {
+      "name_ar": "الدوري الإنجليزي",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    "esp.1": {
+      "name_ar": "الدوري الإسباني",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    "ita.1": {
+      "name_ar": "الدوري الإيطالي",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    "ger.1": {
+      "name_ar": "الدوري الألماني",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    "fra.1": {
+      "name_ar": "الدوري الفرنسي",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    "uefa.champions": {
+      "name_ar": "دوري أبطال أوروبا",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    "uefa.europa": {
+      "name_ar": "الدوري الأوروبي",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    "uefa.europa.conf": {
+      "name_ar": "دوري المؤتمر الأوروبي",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    "ksa.1": {
+      "name_ar": "الدوري السعودي",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    "egy.1": {
+      "name_ar": "الدوري المصري",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    "arg.1": {
+      "name_ar": "الدوري الأرجنتيني",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    "usa.1": {
+      "name_ar": "الدوري الأمريكي",
+      "status": 400,
+      "events": 0,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    }
+  },
+  "http_statuses": [
+    400
+  ],
+  "events_total": 0,
+  "fixtures_total": 109,
+  "matched": 0,
+  "match_rate_pct": 0.0,
+  "summaries": 0,
+  "lineups_any": 0,
+  "lineups_complete": 0,
+  "fixtures_completed": 0,
+  "standings": {},
+  "shape_sample": null,
+  "endpoints": [
+    {
+      "endpoint": "scoreboard:eng.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    {
+      "endpoint": "scoreboard:esp.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    {
+      "endpoint": "scoreboard:ita.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    {
+      "endpoint": "scoreboard:ger.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    {
+      "endpoint": "scoreboard:fra.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    {
+      "endpoint": "scoreboard:uefa.champions",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    {
+      "endpoint": "scoreboard:uefa.europa",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    {
+      "endpoint": "scoreboard:uefa.europa.conf",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    {
+      "endpoint": "scoreboard:ksa.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    {
+      "endpoint": "scoreboard:egy.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/egy.1/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    {
+      "endpoint": "scoreboard:arg.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    },
+    {
+      "endpoint": "scoreboard:usa.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261214-20261222&limit=200",
+      "status": 400,
+      "json": false,
+      "body_head": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�210�Q�M-.NL\u0007��\u00123sRS\u0014J�\u0015�SK\u0014R�R�J�\u0015R�R �3�J��j\u0001\u0000\u0000\u0000��\u0003\u0000�,\u0003�7\u0000\u0000\u0000"
+    }
+  ],
+  "unmatched": []
+}

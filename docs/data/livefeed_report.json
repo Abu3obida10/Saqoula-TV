@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T15:28:31.452127+02:00",
+  "updated_at": "2026-12-15T16:56:50.294944+02:00",
   "page": "https://live-feed.net/tv-guide",
   "page_date": "2026-12-15",
   "server_offset_hours": 3.0,
@@ -16,27 +16,27 @@
     "no_team_match": 2
   },
   "matches_total": 109,
-  "with_commentator_before": 8,
-  "with_commentator_after": 11,
+  "with_commentator_before": 9,
+  "with_commentator_after": 12,
   "with_channel_before": 17,
   "with_channel_after": 20,
   "with_channel_ar": 20,
   "with_platform_after": 7,
   "with_platform_ar": 7,
   "with_satellites_after": 5,
-  "with_commentator_ar": 11,
+  "with_commentator_ar": 12,
   "added_this_run": {
-    "channel": 3,
-    "commentator": 3,
-    "platform": 7,
-    "satellites": 5,
-    "channel_ar": 3,
-    "channel_en": 12,
-    "platform_ar": 7,
-    "commentator_ar": 3
+    "channel": 0,
+    "commentator": 0,
+    "platform": 0,
+    "satellites": 0,
+    "channel_ar": 0,
+    "channel_en": 0,
+    "platform_ar": 0,
+    "commentator_ar": 0
   },
   "cache_entries": 12,
-  "fixtures_filled_from_cache": 0,
+  "fixtures_filled_from_cache": 12,
   "matches_json_cards_linked": 0,
   "ysscore": {
     "url": "https://ysscore.com/matches",
@@ -63,31 +63,22 @@
           "tp": "11919 H 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4789401,
       "match": "Al Ahli Jeddah x Al Ettifaq",
-      "kickoff": "2026-12-15T19:30:00+02:00",
+      "kickoff": "2026-12-15T19:00:00+02:00",
       "livefeed_row": "Al-Ahli x Al-Ettifaq 2026-12-15 19:30",
       "orientation": "same",
-      "minute_gap": 0,
+      "minute_gap": 30,
       "channel": "Thmanyah App",
       "channel_ar": "منصة ثمانية",
       "platform": "Thmanyah App",
       "platform_ar": "منصة ثمانية",
       "commentator": "جعفر الصليح",
       "satellites": [],
-      "written": [
-        "channel_en",
-        "platform",
-        "platform_ar",
-        "commentator",
-        "commentator_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4906038,
@@ -102,15 +93,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "عبدالعزيز السبر",
       "satellites": [],
-      "written": [
-        "channel",
-        "channel_ar",
-        "channel_en",
-        "platform",
-        "platform_ar",
-        "commentator",
-        "commentator_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4906035,
@@ -125,15 +108,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "فهد الدريبي",
       "satellites": [],
-      "written": [
-        "channel",
-        "channel_ar",
-        "channel_en",
-        "platform",
-        "platform_ar",
-        "commentator",
-        "commentator_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4906039,
@@ -148,13 +123,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "نور الدين آيت علي",
       "satellites": [],
-      "written": [
-        "channel",
-        "channel_ar",
-        "channel_en",
-        "platform",
-        "platform_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4906033,
@@ -169,11 +138,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "عبدالله الشهري",
       "satellites": [],
-      "written": [
-        "channel_en",
-        "platform",
-        "platform_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4906030,
@@ -188,11 +153,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "أحمد النفيسة",
       "satellites": [],
-      "written": [
-        "channel_en",
-        "platform",
-        "platform_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4845723,
@@ -207,11 +168,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "محمد أبو كبده",
       "satellites": [],
-      "written": [
-        "channel_en",
-        "platform",
-        "platform_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4886862,
@@ -235,10 +192,7 @@
           "tp": "11013 H 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4804785,
@@ -258,10 +212,7 @@
           "tp": "11862 V 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4804787,
@@ -281,10 +232,7 @@
           "tp": "11862 V 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4804789,
@@ -304,10 +252,7 @@
           "tp": "11977 V 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     }
   ],
   "rejected": [
