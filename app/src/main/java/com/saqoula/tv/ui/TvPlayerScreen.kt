@@ -76,24 +76,10 @@ import com.saqoula.tv.ui.theme.SoftWhite
 import kotlinx.coroutines.delay
 import java.util.Locale
 
-/**
- * 0.47.0 — المشغّل بشريطين رفيعين فوق الفيديو بس.
- *
- * ليه ExoPlayer: VideoView (MediaPlayer) مش بيعرض مسارات الجودة ولا مسارات الصوت
- * ولا التراجم اللي جوه الستريم، ومش بيدعم HLS بجودة متغيرة.
- *
- * الشكل: الفيديو بياخد الشاشة كلها وبيمتد على العرض افتراضيًا (RESIZE_MODE_FILL)،
- * وشريط علوي 36dp (اسم القناة يمين، «مباشر» بنبضة، الجودة شمال بخط 10sp) وشريط
- * تحكم تحت 40dp بأزرار 32dp وخط 11sp. الشرطين بيظهروا 3 ثواني ويختفوا، وأي ضغطة
- * على الريموت بترجّعهم. مفيش أي عنصر تاني فوق الفيديو.
- *
- * الريموت: يمين/شمال بين الأزرار، OK ينفّذ الزر المختار، رجوع يخفي الشريطين
- * وبعدها يقفل الشاشة.
- */
 private const val PLAYER_SEEK_MS = 10_000L
 private const val PLAYER_CHROME_MS = 3_000L
+private const val AUDIO_UNSUPPORTED_NOTE = "الصوت مش مدعوم على الجهاز — فيديو بس"
 
-/** خيار في المشغّل: جودة أو مسار صوت أو ترجمة. group = null يعني «تلقائي/بدون». */
 private data class PlayerOption(val label: String, val group: TrackGroup?, val index: Int)
 
 private val PLAYER_ASPECTS = listOf("تمديد", "ملء", "تكبير", "16:9", "4:3")
@@ -110,7 +96,6 @@ private fun playerClock(ms: Long): String {
     }
 }
 
-/** 0.48.0: الديكودرات البرمجية زي c2.android / OMX.google — بديل لما الهاردوير يفشل. */
 private fun isSoftwareDecoder(name: String): Boolean {
     val lower = name.lowercase(Locale.US)
     return lower.startsWith("c2.android") ||
@@ -118,6 +103,12 @@ private fun isSoftwareDecoder(name: String): Boolean {
         lower.contains("sw.decoder") ||
         lower.contains("software")
 }
+
+/** 0.49.0: أخطاء مفيش دخل للفيديو فيها — أغلبها كوديك صوت مش مدعوم (AC3/EAC3/DTS). */
+private fun isRuntimeOrCodecError(error: PlaybackException): Boolean =
+    error.errorCode == PlaybackException.ERROR_CODE_FAILED_RUNTIME_CHECK ||
+        error.errorCode == PlaybackException.ERROR_CODE_DECODER_INIT_FAILED ||
+        error.errorCode == PlaybackException.ERROR_CODE_DECODING_FAILED
 
 private fun playbackErrorText(error: PlaybackException): String = when (error.errorCode) {
     PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
@@ -155,10 +146,15 @@ fun TvPlayerScreen(
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     val trackSelector = remember { DefaultTrackSelector(context) }
-    // 0.48.0: لو الهاردوير مش قادر يفك التشفير، بنعيد بناء المشغّل بديكودر برمجي
-    // بدل ما نعلن فشل على طول. بيحصل مرة واحدة بس.
     var software by remember(url) { mutableStateOf(false) }
-    val exo = remember(url, software) {
+    // 0.49.0: صوت مقفول وإعادة بناء عشان 1004 (كوديك صوت مش مدعوم).
+    var audioOff by remember(url) { mutableStateOf(false) }
+    var audioRetryTried by remember(url) { mutableStateOf(false) }
+    var audioNote by remember(url) { mutableStateOf<String?>(null) }
+    var videoMime by remember(url) { mutableStateOf<String?>(null) }
+    var audioMime by remember(url) { mutableStateOf<String?>(null) }
+
+    val exo = remember(url, software, audioOff) {
         val renderers = DefaultRenderersFactory(context).setEnableDecoderFallback(true)
         if (software) {
             renderers.setMediaCodecSelector(
@@ -201,13 +197,14 @@ fun TvPlayerScreen(
     val rootFocus = remember { FocusRequester() }
     val listFocus = remember { FocusRequester() }
 
-    // 0.48.0: الرسالة بتظهر بس لو التشغيل ميت فعلًا. طول ما فيه صورة على الشاشة
-    // أو اللاعب شغال/جاهز، مفيش رسالة — بنحاول في الخلفية بدل ما نقفل المتعة.
+    fun videoWidth(): Int = runCatching { exo.videoSize.width }.getOrDefault(0)
+
+    /** الرسالة الكبيرة بتظهر بس لو مفيش صورة خالص على الشاشة. */
     fun overlayAllowed(): Boolean {
-        val width = runCatching { exo.videoSize.width }.getOrDefault(0)
+        if (hasFrame || videoWidth() > 0) return false
         val playing = runCatching { exo.isPlaying }.getOrDefault(false)
         val state = runCatching { exo.playbackState }.getOrDefault(Player.STATE_IDLE)
-        return width <= 0 || (!playing && state != Player.STATE_READY)
+        return !playing || state != Player.STATE_READY
     }
 
     fun errorCodeLine(error: PlaybackException): String =
@@ -244,7 +241,10 @@ fun TvPlayerScreen(
     fun applyAudio(option: PlayerOption) {
         val params = trackSelector.buildUponParameters().clearOverridesOfType(C.TRACK_TYPE_AUDIO)
         val group = option.group
-        if (group != null) params.addOverride(TrackSelectionOverride(group, listOf(option.index)))
+        if (group != null) {
+            params.setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, false)
+            params.addOverride(TrackSelectionOverride(group, listOf(option.index)))
+        }
         trackSelector.setParameters(params.build())
         audioChoice = option.label
     }
@@ -262,7 +262,6 @@ fun TvPlayerScreen(
         subtitleChoice = option.label
     }
 
-    // نسبة العرض: الفيديو بيمتد على الشاشة افتراضيًا، و16:9 و4:3 بيقفلوا النسبة بالقوة.
     fun applyAspect(index: Int) {
         val view = surface ?: return
         val frame = runCatching { view.getChildAt(0) as? AspectRatioFrameLayout }.getOrNull()
@@ -314,6 +313,7 @@ fun TvPlayerScreen(
         val options = listOf(PlayerOption("تلقائي", null, -1)) + audioOptions
         val at = options.indexOfFirst { it.label == audioChoice }.coerceAtLeast(0)
         val next = options[(at + 1) % options.size]
+        audioOff = false
         applyAudio(next)
         note = "الصوت: ${next.label}"
     }
@@ -346,6 +346,9 @@ fun TvPlayerScreen(
         parts.add(if (live) "مباشر" else "مسجّل")
         if (!size.isNullOrBlank()) parts.add("الدقة $size")
         if (host.isNotBlank()) parts.add(host)
+        videoMime?.let { parts.add("فيديو $it") }
+        audioMime?.let { parts.add("صوت $it") }
+        if (audioOff) parts.add("الصوت مقفول")
         parts.add("الجودة $qualityChoice")
         parts.add("العرض ${PLAYER_ASPECTS[aspectIndex]}")
         if (software) parts.add("ديكودر برمجي")
@@ -403,7 +406,7 @@ fun TvPlayerScreen(
         return list
     }
 
-    LaunchedEffect(exo, url, attempt) {
+    LaunchedEffect(exo, url, attempt, audioOff) {
         SaqoulaAudio.stop()
         errorText = null
         showCode = false
@@ -413,7 +416,7 @@ fun TvPlayerScreen(
         }
         ready = false
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent("SaqoulaTV/0.48")
+            .setUserAgent("SaqoulaTV/0.49")
             .setConnectTimeoutMs(15_000)
             .setReadTimeoutMs(15_000)
             .setAllowCrossProtocolRedirects(true)
@@ -446,11 +449,23 @@ fun TvPlayerScreen(
         exo.playWhenReady = true
         exo.prepare()
 
-        // 0.48.0: مفيش أول فريم في 8 ثواني = التشغيل اتعلّق فعلًا (مش مجرد بطء).
+        // 0.49.0: لو الصوت مقفول — الفيديو يكمل من غير تراك صوت خالص.
+        if (audioOff) {
+            trackSelector.setParameters(
+                trackSelector.buildUponParameters()
+                    .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true)
+                    .build(),
+            )
+        }
+
         delay(8_000)
         if (!hasFrame && errorText == null) {
             if (!software) {
                 software = true
+                attempt += 1
+            } else if (!audioOff) {
+                audioOff = true
+                audioNote = AUDIO_UNSUPPORTED_NOTE
                 attempt += 1
             } else {
                 errorCode = errorCode ?: "NO_FIRST_FRAME_8S"
@@ -464,8 +479,15 @@ fun TvPlayerScreen(
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (playbackState == Player.STATE_READY) {
                     ready = true
-                    // رجع يشتغل: الرسالة تتشال لوحدها.
                     if (errorText != null && exo.isPlaying) errorText = null
+                    // 0.49.0: الصورة ماشية — جرّب مسار صوت تاني لو موجود، وشيل السطر لو نجح.
+                    if (audioOff && !audioRetryTried && audioOptions.isNotEmpty()) {
+                        audioRetryTried = true
+                        audioOff = false
+                        attempt += 1
+                    } else if (!audioOff && hasFrame) {
+                        audioNote = null
+                    }
                 }
                 if (playbackState == Player.STATE_ENDED) isPlaying = false
             }
@@ -480,10 +502,18 @@ fun TvPlayerScreen(
 
             override fun onPlayerError(error: PlaybackException) {
                 errorCode = errorCodeLine(error)
-                val picture = hasFrame ||
-                    runCatching { exo.videoSize.width }.getOrDefault(0) > 0
+                val picture = hasFrame || videoWidth() > 0
+                val codec = isRuntimeOrCodecError(error)
+
+                // 1) صوت مش مدعوم (1004) والصورة موجودة: شغّل الفيديو من غير صوت.
+                if (codec && !audioOff) {
+                    audioOff = true
+                    audioNote = AUDIO_UNSUPPORTED_NOTE
+                    attempt += 1
+                    return
+                }
+
                 if (picture) {
-                    // الصورة على الشاشة: ممنوع تطلع رسالة. retry صامت مرة، وبعده ديكودر برمجي.
                     if (retries == 0) {
                         retries = 1
                         attempt += 1
@@ -496,11 +526,16 @@ fun TvPlayerScreen(
                         return
                     }
                 } else if (!software) {
-                    // مفيش صورة خالص: جرّب الديكودر البرمجي مرة قبل ما تعلن فشل.
                     software = true
                     attempt += 1
                     return
+                } else if (!audioOff) {
+                    audioOff = true
+                    audioNote = AUDIO_UNSUPPORTED_NOTE
+                    attempt += 1
+                    return
                 }
+
                 if (overlayAllowed()) errorText = playbackErrorText(error)
             }
 
@@ -508,6 +543,12 @@ fun TvPlayerScreen(
                 quality = optionsOf(tracks, C.TRACK_TYPE_VIDEO)
                 audioOptions = optionsOf(tracks, C.TRACK_TYPE_AUDIO)
                 textOptions = optionsOf(tracks, C.TRACK_TYPE_TEXT)
+                videoMime = tracks.groups.firstOrNull { it.type == C.TRACK_TYPE_VIDEO }
+                    ?.takeIf { it.length > 0 }
+                    ?.getTrackFormat(0)?.sampleMimeType
+                audioMime = tracks.groups.firstOrNull { it.type == C.TRACK_TYPE_AUDIO }
+                    ?.takeIf { it.length > 0 }
+                    ?.getTrackFormat(0)?.sampleMimeType
             }
         }
         exo.addListener(listener)
@@ -517,7 +558,6 @@ fun TvPlayerScreen(
         }
     }
 
-    // مفيش تشغيل في الخلفية: أي خروج من الشاشة (HOME أو شاشة تانية) بيوقف الصوت.
     DisposableEffect(lifecycleOwner, exo) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) exo.pause()
@@ -529,14 +569,13 @@ fun TvPlayerScreen(
     LaunchedEffect(exo, ready) {
         while (true) {
             if (ready) {
-                if (!hasFrame && runCatching { exo.videoSize.width }.getOrDefault(0) > 0) {
+                if (!hasFrame && videoWidth() > 0) {
                     hasFrame = true
                 }
                 positionMs = exo.currentPosition
                 durationMs = runCatching { exo.duration }.getOrDefault(0L)
                 seekable = runCatching { exo.isCurrentMediaItemSeekable }.getOrDefault(false)
                 live = runCatching { exo.isCurrentMediaItemLive }.getOrDefault(isLive)
-                // النسبة المقفولة (16:9 / 4:3) بتترجع لو المصدر غيّر مقاس الفيديو.
                 if (aspectIndex >= 3) applyAspect(aspectIndex)
             }
             delay(500)
@@ -571,7 +610,6 @@ fun TvPlayerScreen(
 
     BackHandler {
         if (errorText != null) {
-            // «رجوع» يقفل الرسالة ويسيب القناة شغالة لو الصورة لسه موجودة.
             if (hasFrame || runCatching { exo.isPlaying }.getOrDefault(false)) {
                 errorText = null
             } else {
@@ -593,7 +631,6 @@ fun TvPlayerScreen(
             .onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 if (errorText != null) return@onPreviewKeyEvent false
-                // أي ضغطة والفيديو لوحده: الشريطين يرجعوا الأول.
                 if (!chromeVisible) {
                     chromeKey += 1
                     return@onPreviewKeyEvent true
@@ -669,11 +706,7 @@ fun TvPlayerScreen(
                     textAlign = TextAlign.Center,
                 )
                 Text(
-                    text = if (hasFrame) {
-                        "الصورة لسه على الشاشة — تقدر تسيبها وتكمل، أو تجرّب من الأول"
-                    } else {
-                        "مفيش صورة وصلت من المصدر — جرّب تاني أو اختار $closeLabel"
-                    },
+                    text = "مفيش صورة وصلت من المصدر — جرّب تاني أو اختار $closeLabel",
                     color = Muted,
                     fontSize = 13.sp,
                     textAlign = TextAlign.Center,
@@ -687,31 +720,15 @@ fun TvPlayerScreen(
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (hasFrame) {
-                        ChipButton(
-                            label = "متابعة",
-                            modifier = Modifier.focusRequester(listFocus),
-                            onAction = { errorText = null },
-                        )
-                        ChipButton(
-                            label = "حاول تاني",
-                            onAction = {
-                                errorText = null
-                                attempt += 1
-                            },
-                        )
-                        ChipButton(label = closeLabel, onAction = onClose)
-                    } else {
-                        ChipButton(
-                            label = "حاول تاني",
-                            modifier = Modifier.focusRequester(listFocus),
-                            onAction = {
-                                errorText = null
-                                attempt += 1
-                            },
-                        )
-                        ChipButton(label = closeLabel, onAction = onClose)
-                    }
+                    ChipButton(
+                        label = "حاول تاني",
+                        modifier = Modifier.focusRequester(listFocus),
+                        onAction = {
+                            errorText = null
+                            attempt += 1
+                        },
+                    )
+                    ChipButton(label = closeLabel, onAction = onClose)
                     ChipButton(label = "معلومات", onAction = { showCode = true })
                 }
             }
@@ -721,7 +738,26 @@ fun TvPlayerScreen(
             }
         }
 
-        // الشريط العلوي: 36dp — الاسم يمين، «مباشر» بنبضة، الجودة شمال 10sp.
+        // 0.49.0: سطر صغير بدل الرسالة الكبيرة لما الصوت بس هو المشكلة.
+        val sound = audioNote
+        if (sound != null && problem == null) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 48.dp)
+                    .background(Color(0xCC000000), RoundedCornerShape(SaqoulaRadius.S))
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    text = sound,
+                    color = Gold,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                )
+            }
+        }
+
         if (chromeVisible) {
             Row(
                 modifier = Modifier
@@ -785,7 +821,6 @@ fun TvPlayerScreen(
             }
         }
 
-        // سطر النتيجة القصير (الجودة/الصوت/الترجمة/المعلومات) فوق شريط التحكم.
         val hint = note
         if (hint != null && chromeVisible) {
             Box(
@@ -805,7 +840,6 @@ fun TvPlayerScreen(
             }
         }
 
-        // شريط التحكم: 40dp — 8 أزرار 32dp بخط 11sp، كلهم بالريموت يمين/شمال.
         if (chromeVisible) {
             Row(
                 modifier = Modifier
@@ -864,7 +898,6 @@ fun TvPlayerScreen(
 
 private const val PLAYER_BAR_COUNT = 8
 
-/** زرار في شريط التحكم: 32dp بخط 11sp، والمختار بإطار ذهبي. */
 @Composable
 private fun PlayerBarButton(
     label: String,
