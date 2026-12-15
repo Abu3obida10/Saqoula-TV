@@ -399,3 +399,325 @@ private fun fixtureStatusLabel(fixture: Fixture): String = when (fixture.status)
 
 private fun isLiveFixture(fixture: Fixture): Boolean =
     fixture.status == "live" || fixture.status == "halftime"
+
+/**
+ * صف مباراة في تبويب «كل المباريات»: الكارت نفسه هو اللي بياخد الفوكس وبيفتح صفحة
+ * التفاصيل، وزرار «🔔 ذكّرني» عنصر فوكس مستقل **جنب** الكارت مش جواه — أي عنصر
+ * فوكس جوه عنصر فوكس تاني مش بيوصله الريموت، فالزرار هنا شريك للكارت واليمين/الشمال
+ * بينقل بينهم على طول، والدوسة بتفتح اختيار 15 / 30 / 60 دقيقة.
+ *
+ * 0.30.0: المسافات جوّا الكارت اتضغطت (8dp هوامش + 4dp بين السطور) وكل سطر
+ * maxLines=1، فسطر القناة مايتقطعش تحت حافة الكارت، والارتفاع الكلي تحـت 120dp.
+ */
+@Composable
+private fun FixtureRow(
+    fixture: Fixture,
+    index: Int,
+    pickerOpen: Boolean,
+    onTogglePicker: () -> Unit,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val shape = RoundedCornerShape(SaqoulaRadius.M)
+    val live = isLiveFixture(fixture)
+    val statusColor = when {
+        live -> Live
+        fixture.status == "finished" || fixture.status == "delayed" -> Muted
+        else -> Gold
+    }
+    val alertKey = remember(fixture) { MatchAlerts.fixtureKey(fixture) }
+    val homeName = fixtureTeamName(fixture.home, fixture.homeAr)
+    val awayName = fixtureTeamName(fixture.away, fixture.awayAr)
+    var focused by remember { mutableStateOf(false) }
+    var version by remember(alertKey) { mutableStateOf(0) }
+    var note by remember(alertKey) { mutableStateOf<String?>(null) }
+    val alert = remember(version, alertKey) { MatchAlerts.findByKey(context, alertKey) }
+    val notificationsOn = remember { SaqoulaNotifications.canPost(context) }
+    val chipFocus = remember(alertKey) { FocusRequester() }
+    val firstOption = remember(alertKey) { FocusRequester() }
+    var wasOpen by remember(alertKey) { mutableStateOf(false) }
+
+    // الاختيار يفتح → الفوكس على «15 دقيقة»، ويقفل → الفوكس يرجع لزرار التنبيه.
+    LaunchedEffect(pickerOpen) {
+        if (pickerOpen) {
+            wasOpen = true
+            withFrameNanos { }
+            runCatching { firstOption.requestFocus() }
+        } else if (wasOpen) {
+            wasOpen = false
+            withFrameNanos { }
+            runCatching { chipFocus.requestFocus() }
+        }
+    }
+
+    Column(
+        modifier = modifier.entranceStagger(index),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .focusLift(focused, cornerRadius = SaqoulaRadius.M)
+                    .pressBounce()
+                    .background(if (focused) CardNavyHigh else CardNavy, shape)
+                    .border(1.dp, if (focused) Gold else Line, shape)
+                    .onFocusChanged { focused = it.isFocused }
+                    .clickable { onOpen() }
+                    .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = fixtureCompetition(fixture),
+                        color = Muted,
+                        fontSize = SaqoulaType.caption,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Row(
+                        modifier = Modifier
+                            .background(
+                                statusColor.copy(alpha = 0.18f),
+                                RoundedCornerShape(SaqoulaRadius.Xs),
+                            )
+                            .padding(horizontal = SaqoulaSpace.S12, vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                    ) {
+                        if (live) PulseDot(dotSize = 8.dp)
+                        Text(
+                            text = fixtureStatusLabel(fixture),
+                            color = statusColor,
+                            fontSize = SaqoulaType.caption,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                        )
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = homeName,
+                        color = SoftWhite,
+                        fontSize = SaqoulaType.bodyLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                        textAlign = TextAlign.Start,
+                    )
+                    Text(
+                        text = fixtureMiddle(fixture),
+                        color = Gold,
+                        fontSize = SaqoulaType.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        modifier = Modifier.padding(horizontal = SaqoulaSpace.S12),
+                    )
+                    Text(
+                        text = awayName,
+                        color = SoftWhite,
+                        fontSize = SaqoulaType.bodyLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                        textAlign = TextAlign.End,
+                    )
+                }
+
+                Text(
+                    text = fixture.channel ?: "القناة لم تُعلن",
+                    color = if (fixture.channel == null) Muted.copy(alpha = 0.7f) else SoftWhite,
+                    fontSize = SaqoulaType.caption,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+
+            ChipButton(
+                label = alert?.let { "🔔 قبل ${it.minutesBefore} دقيقة" } ?: "🔔 ذكّرني",
+                selected = alert != null,
+                modifier = Modifier.focusRequester(chipFocus),
+                onAction = onTogglePicker,
+            )
+        }
+
+        if (pickerOpen) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            ) {
+                listOf(15, 30, 60).forEachIndexed { option, minutes ->
+                    ChipButton(
+                        label = "$minutes دقيقة",
+                        selected = alert?.minutesBefore == minutes,
+                        modifier = if (option == 0) {
+                            Modifier.focusRequester(firstOption)
+                        } else {
+                            Modifier
+                        },
+                        onAction = {
+                            val error = MatchAlerts.scheduleTarget(
+                                context = context,
+                                key = alertKey,
+                                kickoffRaw = fixture.kickoff,
+                                homeName = homeName,
+                                awayName = awayName,
+                                channelLabel = fixture.channel,
+                                minutesBefore = minutes,
+                            )
+                            note = if (error != null) {
+                                error
+                            } else {
+                                buildString {
+                                    append("التنبيه اتظبط قبل المباراة بـ$minutes دقيقة")
+                                    if (!notificationsOn) {
+                                        append(" — بس الإشعارات مقفولة من النظام")
+                                    }
+                                }
+                            }
+                            version++
+                            onTogglePicker()
+                        },
+                    )
+                }
+                if (alert != null) {
+                    ChipButton(
+                        label = "\u0625\u0644\u063A\u0627\u0621 \u0627\u0644\u062A\u0646\u0628\u064A\u0647",
+                        onAction = {
+                            MatchAlerts.cancelForKey(context, alertKey)
+                            note = "التنبيه اتلغى"
+                            version++
+                            onTogglePicker()
+                        },
+                    )
+                }
+            }
+        }
+
+        note?.let { message ->
+            Text(
+                text = message,
+                color = if (notificationsOn) Muted else Live,
+                fontSize = SaqoulaType.caption,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun MatchRow(
+    match: ClubMatch,
+    competition: String?,
+    index: Int,
+    onOpen: (ClubMatch) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.M)
+    val statusColor = matchStatusColor(match)
+
+    Column(
+        modifier = modifier
+            .entranceStagger(index)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.M)
+            .pressBounce()
+            .background(if (focused) CardNavyHigh else CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onOpen(match) }
+            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = competition ?: "البطولة لسه مش معروفة",
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Row(
+                modifier = Modifier
+                    .background(statusColor.copy(alpha = 0.18f), RoundedCornerShape(SaqoulaRadius.Xs))
+                    .padding(horizontal = SaqoulaSpace.S12, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            ) {
+                if (isLiveMatch(match)) PulseDot(dotSize = 8.dp)
+                Text(
+                    text = matchStatusLabel(match),
+                    color = statusColor,
+                    fontSize = SaqoulaType.caption,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = matchTeamName(match.home, match.homeNameAr),
+                color = SoftWhite,
+                fontSize = SaqoulaType.bodyLarge,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+                textAlign = TextAlign.Start,
+            )
+            Text(
+                text = matchScoreText(match),
+                color = Gold,
+                fontSize = SaqoulaType.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                modifier = Modifier.padding(horizontal = SaqoulaSpace.S12),
+            )
+            Text(
+                text = matchTeamName(match.away, match.awayNameAr),
+                color = SoftWhite,
+                fontSize = SaqoulaType.bodyLarge,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+                textAlign = TextAlign.End,
+            )
+        }
+
+        Text(
+            text = matchDateLine(match),
+            color = Muted,
+            fontSize = SaqoulaType.caption,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
