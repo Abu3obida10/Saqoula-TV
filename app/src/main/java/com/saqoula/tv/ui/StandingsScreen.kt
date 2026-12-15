@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -60,16 +59,34 @@ import com.saqoula.tv.ui.theme.SoftWhite
  *
  * 0.23.0: لو الملف مش موجود أو مفيش نت، بتظهر ErrorPanelState بنفس شكل باقي
  * الشاشات وزرار «حاول تاني» اللي بيعيد التحميل فعلًا.
+ *
+ * 0.30.0 — من سكرين شوت التلفزيون:
+ *  - الفراغ الكبير بين تبويبات البطولات وصف العناوين اتشال: الجدول بقى جوه Column
+ *    بـweight(1f)، صف الجدول ارتفاعه 44dp ثابت (كان 56 كحد أدنى وبيتمدد مع اسم
+ *    الفريق في سطرين)، المسافة قبل الجدول 8dp بس، والـLazyColumn خد weight(1f) —
+ *    يعني على 720dp بيبان 10 صفوف مرة واحدة (المطلوب 6 على الأقل).
+ *  - الفارق بيظهر بإشارة معزولة LTR (U+2066 … U+2069) عشان «21+» ما تظهرش معكوسة
+ *    في واجهة عربية.
+ *  - الأعمدة اتفحصت على 720dp عرض: مجموع الأعمدة الثابتة 405dp، والباقي (827dp)
+ *    لاسم الفريق، فمفيش عمود بيتقص. اسم الفريق maxLines = 1 مع ellipsis عشان
+ *    الارتفاع ثابت.
  */
 
-private val PositionWidth = 40.dp
-private val PlayedWidth = 48.dp
-private val ResultWidth = 40.dp
-private val GoalsWidth = 56.dp
-private val DiffWidth = 56.dp
-private val PointsWidth = 60.dp
-private val LogoSize = 32.dp
 private val ChampionsMark = 3.dp
+private val PositionWidth = 36.dp
+private val PlayedWidth = 40.dp
+private val ResultWidth = 32.dp
+private val GoalsWidth = 44.dp
+private val DiffWidth = 52.dp
+private val PointsWidth = 48.dp
+private val LogoSize = 26.dp
+
+/** ارتفاع صف الجدول (ثابت) — 44dp زي اللي طلبه صاحب المشروع. */
+private val StandingRowHeight = 44.dp
+
+/** ارتفاع صف العناوين. */
+private val StandingHeaderHeight = 26.dp
+
 private const val CHAMPIONS_PLACES = 4
 
 @Composable
@@ -122,7 +139,7 @@ fun StandingsScreen(
                         },
                         color = Muted,
                         fontSize = SaqoulaType.caption,
-                        maxLines = 2,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -130,6 +147,7 @@ fun StandingsScreen(
                     text = "اضغط على أي فريق تفتح صفحته",
                     color = Muted,
                     fontSize = SaqoulaType.caption,
+                    maxLines = 1,
                 )
             }
 
@@ -161,9 +179,13 @@ fun StandingsScreen(
                     onRetry = { attempt += 1 },
                 )
 
-                else -> {
+                else -> Column(modifier = Modifier.fillMaxWidth().weight(1f)) {
                     TableHeaderRow()
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
+                    Spacer(Modifier.height(SaqoulaSpace.S8))
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
                         itemsIndexed(items = table.rows) { index, row ->
                             StandingLine(
                                 row = row,
@@ -192,7 +214,7 @@ private fun StandingLine(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
+            .height(StandingRowHeight)
             .entranceStagger(index)
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
@@ -200,14 +222,14 @@ private fun StandingLine(
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen() }
-            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+            .padding(horizontal = SaqoulaSpace.S12, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // خط ذهبي رفيع على الحافة = مركز أبطال (أول 4 مراكز).
         Box(
             modifier = Modifier
                 .width(ChampionsMark)
-                .height(28.dp)
+                .height(24.dp)
                 .background(
                     color = if (champions) Gold else Color.Transparent,
                     shape = RoundedCornerShape(SaqoulaRadius.Pill),
@@ -231,7 +253,7 @@ private fun StandingLine(
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 2,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
@@ -255,7 +277,8 @@ private fun TableHeaderRow() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+            .height(StandingHeaderHeight)
+            .padding(horizontal = SaqoulaSpace.S12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Spacer(Modifier.width(ChampionsMark + SaqoulaSpace.S8))
@@ -267,6 +290,7 @@ private fun TableHeaderRow() {
             color = Muted,
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.Bold,
+            maxLines = 1,
             modifier = Modifier.weight(1f),
         )
         HeaderCell(text = "لعب", width = PlayedWidth)
@@ -329,10 +353,10 @@ private fun CompetitionChip(
             color = if (selected) Gold else SoftWhite,
             fontSize = SaqoulaType.caption,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-            maxLines = 2,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        Text(text = "$count", color = Muted, fontSize = SaqoulaType.caption)
+        Text(text = "$count", color = Muted, fontSize = SaqoulaType.caption, maxLines = 1)
     }
 }
 
@@ -356,6 +380,7 @@ private fun RefreshChip(onRefresh: () -> Unit) {
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.Bold,
+            maxLines = 1,
         )
     }
 }
@@ -380,13 +405,19 @@ private fun StandingsBackChip(onBack: () -> Unit) {
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.Bold,
+            maxLines = 1,
         )
     }
 }
 
-/** الفارق بإشارة: +5 / 0 / -3. */
+/**
+ * الفارق بإشارة في وحدة معزولة LTR (U+2066 LEFT-TO-RIGHT ISOLATE … U+2069 POP
+ * DIRECTIONAL ISOLATE) — في واجهة عربية الـbidi بيقلب مكان الـ«+»، والعزل ده بيخلي
+ * الرقم يتعرض بترتيب LTR الصحيح ويبقى شكل الـ«+21» ثابت في كل الشاشات.
+ */
 private fun diffText(value: Int?): String? = when {
     value == null -> null
-    value > 0 -> "+$value"
-    else -> "$value"
+    value > 0 -> "\u2066+$value\u2069"
+    value < 0 -> "\u2066$value\u2069"
+    else -> "0"
 }
