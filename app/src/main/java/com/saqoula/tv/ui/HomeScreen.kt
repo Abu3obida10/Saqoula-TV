@@ -116,6 +116,7 @@ private data class MenuItem(val title: String, val ready: Boolean, val route: St
 // 0.21.0: كل الأقسام جاهزة (ready = true)، ومفيش «قريبًا» في القائمة الجانبية.
 // 0.23.0: «عن التطبيق» اتضافت آخر القايمة.
 // 0.26.0: «الهدافين» اتضافت جنب «الترتيب».
+// 0.33.0: «المنصات» اتضافت جنب «IPTV».
 private val menuItems = listOf(
     MenuItem("كل التطبيقات", ready = true, route = "apps"),
     MenuItem("المفضلة", ready = true, route = "favorites"),
@@ -124,6 +125,7 @@ private val menuItems = listOf(
     MenuItem("الهدافين", ready = true, route = "scorers"),
     MenuItem("الأخبار", ready = true, route = "news"),
     MenuItem("IPTV", ready = true, route = "iptv"),
+    MenuItem("المنصات", ready = true, route = "platforms"),
     MenuItem("الوسائط", ready = true, route = "media"),
     MenuItem("القرآن والإذاعات", ready = true, route = "quran"),
     MenuItem("الأذكار", ready = true, route = "athkar"),
