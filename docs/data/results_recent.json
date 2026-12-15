@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16T00:28:33.714349+02:00",
+  "updated_at": "2026-12-16T00:42:24.878429+02:00",
   "window_days": 4,
   "window_from": "2026-12-12",
   "window_to": "2026-12-16",
-  "source": "365scores.com + madrid-live worker + 365scores (details)",
-  "count": 67,
+  "source": "365scores.com + madrid-live worker + 365scores (details) + yallakora.com + live-feed.net + madrid-live worker (channels)",
+  "count": 68,
   "competitions": [
     "كأس إيطاليا",
     "كأس الرابطة الإنجليزية",
@@ -65,17 +65,17 @@
       ]
     },
     {
+      "competition_ar": "كأس ملك إسبانيا",
+      "count": 4,
+      "rounds": []
+    },
+    {
       "competition_ar": "الدوري السعودي",
       "count": 4,
       "rounds": [
         15,
         16
       ]
-    },
-    {
-      "competition_ar": "كأس ملك إسبانيا",
-      "count": 3,
-      "rounds": []
     },
     {
       "competition_ar": "الدوري الأردني",
@@ -135,14 +135,33 @@
       "referee": "Alberto Ruben Arena",
       "referee_ar": null,
       "attendance": null,
-      "channel": null,
+      "channel": "MBC Action",
       "channel_ar": null,
-      "channel_en": null,
+      "channel_en": "MBC Action",
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "محمد أبو كبده",
+      "commentator_ar": "محمد أبو كبده",
+      "satellites": [
+        {
+          "satellite": "Arabsat Badr 8",
+          "position": "26.0E",
+          "frequency": 12399,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 11559,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "5/6",
+          "encryption": "clear"
+        }
+      ],
       "goals": [
         {
           "minute": 35,
@@ -378,14 +397,42 @@
       "referee": "Adam Herczeg",
       "referee_ar": null,
       "attendance": null,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 1",
+      "channel_ar": "بي إن سبورت 1",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "حسن العيدروس",
+      "commentator_ar": "حسن العيدروس",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 3,
@@ -814,6 +861,313 @@
       "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
     },
     {
+      "game_id": 4906039,
+      "competition": "Copa del Rey - 3rd Round",
+      "competition_ar": "كأس ملك إسبانيا",
+      "country_ar": "إسبانيا",
+      "round": null,
+      "stage": "3rd Round",
+      "home": "Antequera CF",
+      "away": "Villarreal",
+      "home_ar": null,
+      "away_ar": "فياريال",
+      "home_logo": null,
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/133",
+      "kickoff": "2026-12-15T22:00:00+02:00",
+      "status": "finished",
+      "home_score": 1,
+      "away_score": 1,
+      "venue": "Estadio El Maulí",
+      "venue_ar": "ملعب الماولي",
+      "referee": "José Sánchez",
+      "referee_ar": null,
+      "attendance": null,
+      "channel": null,
+      "channel_ar": null,
+      "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": null,
+      "commentator_ar": null,
+      "satellites": [],
+      "goals": [
+        {
+          "minute": 20,
+          "added_time": 0,
+          "team": "away",
+          "player": "Gerard Moreno",
+          "player_ar": null,
+          "assist": null,
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 61,
+          "added_time": 0,
+          "team": "home",
+          "player": "Adrià Gené",
+          "player_ar": null,
+          "assist": "Luismi Gutiérrez",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 121,
+          "added_time": 0,
+          "team": "home",
+          "player": "Iván Pérez",
+          "player_ar": null,
+          "assist": null,
+          "penalty": true,
+          "own_goal": false
+        },
+        {
+          "minute": 121,
+          "added_time": 0,
+          "team": "away",
+          "player": "Gerard Moreno",
+          "player_ar": null,
+          "assist": null,
+          "penalty": true,
+          "own_goal": false
+        },
+        {
+          "minute": 122,
+          "added_time": 0,
+          "team": "home",
+          "player": "Alberto Quintana",
+          "player_ar": null,
+          "assist": null,
+          "penalty": true,
+          "own_goal": false
+        },
+        {
+          "minute": 122,
+          "added_time": 0,
+          "team": "away",
+          "player": "Georges Mikautadze",
+          "player_ar": null,
+          "assist": null,
+          "penalty": true,
+          "own_goal": false
+        },
+        {
+          "minute": 123,
+          "added_time": 0,
+          "team": "home",
+          "player": "Carlos Mangada",
+          "player_ar": null,
+          "assist": null,
+          "penalty": true,
+          "own_goal": false
+        },
+        {
+          "minute": 124,
+          "added_time": 0,
+          "team": "home",
+          "player": "Raúl Alarcón",
+          "player_ar": null,
+          "assist": null,
+          "penalty": true,
+          "own_goal": false
+        }
+      ],
+      "cards": [
+        {
+          "minute": 10,
+          "added_time": 0,
+          "team": "home",
+          "player": "Rafa Diz",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 49,
+          "added_time": 0,
+          "team": "away",
+          "player": "Sergi Cardona",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 56,
+          "added_time": 0,
+          "team": "home",
+          "player": "Luismi Gutiérrez",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 81,
+          "added_time": 0,
+          "team": "away",
+          "player": "Pau Navarro",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 81,
+          "added_time": 0,
+          "team": "home",
+          "player": "Isra Domínguez",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 115,
+          "added_time": 0,
+          "team": "away",
+          "player": "Santi Comesaña",
+          "player_ar": null,
+          "card": "yellow"
+        }
+      ],
+      "substitutions": [
+        {
+          "minute": 64,
+          "added_time": 0,
+          "team": "away",
+          "player": "Carlos Romero",
+          "player_ar": null,
+          "with": "Sergi Cardona",
+          "direction": null
+        },
+        {
+          "minute": 65,
+          "added_time": 0,
+          "team": "away",
+          "player": "Nicolas Pépé",
+          "player_ar": null,
+          "with": "Ilias Akhomach",
+          "direction": null
+        },
+        {
+          "minute": 65,
+          "added_time": 0,
+          "team": "away",
+          "player": "Alberto Moleiro",
+          "player_ar": null,
+          "with": "Nizar El Jmili",
+          "direction": null
+        },
+        {
+          "minute": 66,
+          "added_time": 0,
+          "team": "home",
+          "player": "Raúl Alarcón",
+          "player_ar": null,
+          "with": "David Cuenca",
+          "direction": null
+        },
+        {
+          "minute": 72,
+          "added_time": 0,
+          "team": "home",
+          "player": "Moisés Parra",
+          "player_ar": null,
+          "with": "Agüero",
+          "direction": null
+        },
+        {
+          "minute": 72,
+          "added_time": 0,
+          "team": "home",
+          "player": "Isra Domínguez",
+          "player_ar": null,
+          "with": "Adrià Gené",
+          "direction": null
+        },
+        {
+          "minute": 78,
+          "added_time": 0,
+          "team": "away",
+          "player": "Georges Mikautadze",
+          "player_ar": null,
+          "with": "Ayoze Pérez",
+          "direction": null
+        },
+        {
+          "minute": 98,
+          "added_time": 0,
+          "team": "home",
+          "player": "Carlos Mangada",
+          "player_ar": null,
+          "with": "Rafa Diz",
+          "direction": null
+        },
+        {
+          "minute": 98,
+          "added_time": 0,
+          "team": "away",
+          "player": "Santi Comesaña",
+          "player_ar": null,
+          "with": "Carlos Maciá",
+          "direction": null
+        },
+        {
+          "minute": 106,
+          "added_time": 0,
+          "team": "away",
+          "player": "Logan Costa",
+          "player_ar": null,
+          "with": "Pau Navarro",
+          "direction": null
+        },
+        {
+          "minute": 114,
+          "added_time": 0,
+          "team": "home",
+          "player": "Pablo Rodríguez",
+          "player_ar": null,
+          "with": "Luismi Gutiérrez",
+          "direction": null
+        },
+        {
+          "minute": 114,
+          "added_time": 0,
+          "team": "home",
+          "player": "Samu Almagro",
+          "player_ar": null,
+          "with": "Destiny",
+          "direction": null
+        }
+      ],
+      "statistics": {
+        "home": {
+          "possession": 38,
+          "expected_goals": 0.78,
+          "shots": 16,
+          "shots_on_target": 5,
+          "big_chances_created": 2,
+          "corners": 6,
+          "offsides": 0,
+          "passes_completed": 331,
+          "red_cards": 0,
+          "fouls": 17,
+          "yellow_cards": 3
+        },
+        "away": {
+          "possession": 62,
+          "expected_goals": 2.53,
+          "shots": 22,
+          "shots_on_target": 6,
+          "big_chances_created": 2,
+          "corners": 5,
+          "offsides": 6,
+          "passes_completed": 649,
+          "red_cards": 0,
+          "fouls": 24,
+          "yellow_cards": 3
+        },
+        "source": "365scores.com",
+        "updated_at": "2026-12-16T00:42:25.914901+02:00"
+      },
+      "lineup": null,
+      "source": "365scores.com",
+      "details_source": "madrid-live worker + 365scores (details)",
+      "details_checked_at": "2026-12-16T00:42:24.878429+02:00"
+    },
+    {
       "game_id": 4804787,
       "competition": "Premier League",
       "competition_ar": "الدوري المصري",
@@ -1039,14 +1393,24 @@
       "referee": "Ahmed Ghandour",
       "referee_ar": null,
       "attendance": null,
-      "channel": null,
+      "channel": "On Sport Max",
       "channel_ar": null,
-      "channel_en": null,
+      "channel_en": "On Sport Max",
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "هشام معمر",
+      "commentator_ar": "هشام معمر",
+      "satellites": [
+        {
+          "satellite": "Nilesat 201",
+          "position": "7.0W",
+          "frequency": 11977,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "5/6",
+          "encryption": "clear"
+        }
+      ],
       "goals": [
         {
           "minute": 56,
@@ -1450,13 +1814,13 @@
       "referee": "Carlos Muñiz",
       "referee_ar": null,
       "attendance": null,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "MBC شاهد",
+      "channel_ar": "MBC شاهد",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
+      "commentator": "عبدالعزيز السبر",
+      "commentator_ar": "عبدالعزيز السبر",
       "satellites": [],
       "goals": [
         {
@@ -1892,14 +2256,24 @@
       "referee": "Mohamed El Ghazi",
       "referee_ar": null,
       "attendance": null,
-      "channel": null,
+      "channel": "ON Sport",
       "channel_ar": null,
-      "channel_en": null,
+      "channel_en": "ON Sport",
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "محمد محمود عفيفي",
+      "commentator_ar": "محمد محمود عفيفي",
+      "satellites": [
+        {
+          "satellite": "Nilesat 201",
+          "position": "7.0W",
+          "frequency": 11977,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "5/6",
+          "encryption": "clear"
+        }
+      ],
       "goals": [
         {
           "minute": 14,
@@ -2596,14 +2970,42 @@
       "referee": "César Soto",
       "referee_ar": null,
       "attendance": 21601,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 2",
+      "channel_ar": "بي إن سبورت 2",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "عامر الخوذيري",
+      "commentator_ar": "عامر الخوذيري",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 16,
@@ -2833,14 +3235,24 @@
       "referee": "Matteo Marchetti",
       "referee_ar": null,
       "attendance": 31185,
-      "channel": null,
+      "channel": "StarzPlay",
       "channel_ar": null,
-      "channel_en": null,
+      "channel_en": "StarzPlay",
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "حازم عبدالسلام",
+      "commentator_ar": "حازم عبدالسلام",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 10796.0,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": null,
+          "encryption": null
+        }
+      ],
       "goals": [
         {
           "minute": 35,
@@ -3056,14 +3468,24 @@
       "referee": "Tarek Magdy",
       "referee_ar": null,
       "attendance": null,
-      "channel": null,
+      "channel": "On Sport Max",
       "channel_ar": null,
-      "channel_en": null,
+      "channel_en": "On Sport Max",
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "محمد الشاذلي",
+      "commentator_ar": "محمد الشاذلي",
+      "satellites": [
+        {
+          "satellite": "Nilesat 201",
+          "position": "7.0W",
+          "frequency": 11977,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "5/6",
+          "encryption": "clear"
+        }
+      ],
       "goals": [
         {
           "minute": 30,
@@ -3510,14 +3932,24 @@
       "referee": "L. Pairetto",
       "referee_ar": null,
       "attendance": 20132,
-      "channel": null,
+      "channel": "StarzPlay",
       "channel_ar": null,
-      "channel_en": null,
+      "channel_en": "StarzPlay",
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "أحمد خير",
+      "commentator_ar": "أحمد خير",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 11843.0,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": null,
+          "encryption": null
+        }
+      ],
       "goals": [
         {
           "minute": 28,
@@ -3717,14 +4149,24 @@
       "referee": "Mohamed Maarouf",
       "referee_ar": null,
       "attendance": null,
-      "channel": null,
+      "channel": "On Sport Plus",
       "channel_ar": null,
-      "channel_en": null,
+      "channel_en": "On Sport Plus",
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "أيمن الكاشف",
+      "commentator_ar": "أيمن الكاشف",
+      "satellites": [
+        {
+          "satellite": "Nilesat 201",
+          "position": "7.0W",
+          "frequency": 11977,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "5/6",
+          "encryption": "clear"
+        }
+      ],
       "goals": [
         {
           "minute": 74,
@@ -4464,14 +4906,42 @@
       "referee": "Alejandro Quintero",
       "referee_ar": null,
       "attendance": 68106,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 2",
+      "channel_ar": "بي إن سبورت 2",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "علي محمد علي",
+      "commentator_ar": "علي محمد علي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 23,
@@ -4707,14 +5177,24 @@
       "referee": "Matteo Marcenaro",
       "referee_ar": null,
       "attendance": 45000,
-      "channel": null,
+      "channel": "StarzPlay",
       "channel_ar": null,
-      "channel_en": null,
+      "channel_en": "StarzPlay",
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "عامر عبدالله",
+      "commentator_ar": "عامر عبدالله",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 11843.0,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": null,
+          "encryption": null
+        }
+      ],
       "goals": [
         {
           "minute": 46,
@@ -4903,14 +5383,33 @@
       "referee": "Clement Turpin",
       "referee_ar": null,
       "attendance": 49554,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 3",
+      "channel_ar": "بي إن سبورت 3",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "جواد بدة",
+      "commentator_ar": "جواد بدة",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 18,
@@ -5066,14 +5565,42 @@
       "referee": "Simon Hooper",
       "referee_ar": null,
       "attendance": null,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 1",
+      "channel_ar": "بي إن سبورت 1",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "خليل البلوشي",
+      "commentator_ar": "خليل البلوشي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 35,
@@ -5263,14 +5790,33 @@
       "referee": "Soren Storks",
       "referee_ar": null,
       "attendance": 40157,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "إم بي سي شاهد رياضة",
+      "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "عبدالله الشهري",
+      "commentator_ar": "عبدالله الشهري",
+      "satellites": [
+        {
+          "satellite": "Arabsat Badr 8",
+          "position": "26.0E",
+          "frequency": 12399,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 11559,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "5/6",
+          "encryption": "clear"
+        }
+      ],
       "goals": [
         {
           "minute": 26,
@@ -5476,14 +6022,42 @@
       "referee": "Lluís Bestard",
       "referee_ar": null,
       "attendance": 27542,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 2",
+      "channel_ar": "بي إن سبورت 2",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "محمد نضال",
+      "commentator_ar": "محمد نضال",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 36,
@@ -5728,14 +6302,24 @@
       "referee": "Davide Massa",
       "referee_ar": null,
       "attendance": 14229,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "إس تي سي تي في",
+      "channel_ar": "إس تي سي تي في",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "حازم عبدالسلام",
+      "commentator_ar": "حازم عبدالسلام",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 10796.0,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": null,
+          "encryption": null
+        }
+      ],
       "goals": [
         {
           "minute": 38,
@@ -5946,14 +6530,42 @@
       "referee": "Jarred Gillett",
       "referee_ar": null,
       "attendance": 31572,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 1",
+      "channel_ar": "بي إن سبورت 1",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "عبدالله الغامدي",
+      "commentator_ar": "عبدالله الغامدي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 13,
@@ -6190,14 +6802,24 @@
       "referee": "Felix Zwayer",
       "referee_ar": null,
       "attendance": 30150,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "إم بي سي شاهد رياضة",
+      "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "فهد عريشي",
+      "commentator_ar": "فهد عريشي",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12673.0,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": null,
+          "encryption": null
+        }
+      ],
       "goals": [
         {
           "minute": 19,
@@ -6406,14 +7028,33 @@
       "referee": "R. Lissorgue",
       "referee_ar": null,
       "attendance": 27167,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 3",
+      "channel_ar": "بي إن سبورت 3",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "أحمد البلوشي",
+      "commentator_ar": "أحمد البلوشي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 25,
@@ -6650,14 +7291,33 @@
       "referee": "Sebastían Zunino",
       "referee_ar": null,
       "attendance": null,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت HD",
+      "channel_ar": "بي إن سبورت HD",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "عامر الخوذيري",
+      "commentator_ar": "عامر الخوذيري",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10850,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "clear"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11054,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "clear"
+        }
+      ],
       "goals": [
         {
           "minute": 2,
@@ -7442,14 +8102,24 @@
       "referee": "Luca Zufferli",
       "referee_ar": null,
       "attendance": 76100,
-      "channel": null,
+      "channel": "StarzPlay",
       "channel_ar": null,
-      "channel_en": null,
+      "channel_en": "StarzPlay",
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "عبدالله السعدي",
+      "commentator_ar": "عبدالله السعدي",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 11843.0,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": null,
+          "encryption": null
+        }
+      ],
       "goals": [
         {
           "minute": 8,
@@ -7686,14 +8356,33 @@
       "referee": "Jeremy Stinat",
       "referee_ar": null,
       "attendance": 15367,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 3",
+      "channel_ar": "بي إن سبورت 3",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "سمير اليعقوبي",
+      "commentator_ar": "سمير اليعقوبي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 84,
@@ -7899,14 +8588,33 @@
       "referee": "Robert Jones",
       "referee_ar": null,
       "attendance": 44858,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 5",
+      "channel_ar": "بي إن سبورت 5",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "نوفل باشي",
+      "commentator_ar": "نوفل باشي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 4,
@@ -8104,14 +8812,33 @@
       "referee": "Darren England",
       "referee_ar": null,
       "attendance": 30943,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 4",
+      "channel_ar": "بي إن سبورت 4",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "محمد المبروكي",
+      "commentator_ar": "محمد المبروكي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 11390,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11054,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 21,
@@ -8326,14 +9053,42 @@
       "referee": "Andrew Madley",
       "referee_ar": null,
       "attendance": 60170,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 1",
+      "channel_ar": "بي إن سبورت 1",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "حفيظ دراجي",
+      "commentator_ar": "حفيظ دراجي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 9,
@@ -8545,14 +9300,42 @@
       "referee": "Isidro Díaz de Mera Escuderos",
       "referee_ar": null,
       "attendance": 64396,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 2",
+      "channel_ar": "بي إن سبورت 2",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "محمد بركات",
+      "commentator_ar": "محمد بركات",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 18,
@@ -8786,14 +9569,33 @@
       "referee": "Calvin Berg",
       "referee_ar": null,
       "attendance": null,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "قنوات الكأس",
+      "channel_ar": "قنوات الكأس",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "سمير اليعقوبي",
+      "commentator_ar": "سمير اليعقوبي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10770,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "encryption": "clear"
+        },
+        {
+          "satellite": "Nilesat 201",
+          "position": "7.0W",
+          "frequency": 11919,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "encryption": "clear"
+        }
+      ],
       "goals": [
         {
           "minute": 50,
@@ -8954,14 +9756,24 @@
       "referee": "F. Maresca",
       "referee_ar": null,
       "attendance": 64000,
-      "channel": null,
+      "channel": "StarzPlay",
       "channel_ar": null,
-      "channel_en": null,
+      "channel_en": "StarzPlay",
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "فارس عوض",
+      "commentator_ar": "فارس عوض",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 11843.0,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": null,
+          "encryption": null
+        }
+      ],
       "goals": [
         {
           "minute": 4,
@@ -9413,14 +10225,24 @@
       "referee": "M. Guida",
       "referee_ar": null,
       "attendance": 10375,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "ستارزبلاي",
+      "channel_ar": "ستارزبلاي",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "محمد الشامسي",
+      "commentator_ar": "محمد الشامسي",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 10796.0,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": null,
+          "encryption": null
+        }
+      ],
       "goals": [
         {
           "minute": 31,
@@ -9636,14 +10458,33 @@
       "referee": "Eric Wattellier",
       "referee_ar": null,
       "attendance": 21050,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 3",
+      "channel_ar": "بي إن سبورت 3",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "محمد بركات",
+      "commentator_ar": "محمد بركات",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 13,
@@ -10037,14 +10878,33 @@
       "referee": "Marc Bollengier",
       "referee_ar": null,
       "attendance": 13201,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 5",
+      "channel_ar": "بي إن سبورت 5",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "محمد نضال",
+      "commentator_ar": "محمد نضال",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 90,
@@ -10237,14 +11097,33 @@
       "referee": "Jérémie Pignard",
       "referee_ar": null,
       "attendance": 12525,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 7",
+      "channel_ar": "بي إن سبورت 7",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "نوفل باشي",
+      "commentator_ar": "نوفل باشي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10850,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 45,
@@ -10438,14 +11317,33 @@
       "referee": "Joseph Odey Ogabor",
       "referee_ar": null,
       "attendance": null,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 8",
+      "channel_ar": "بي إن سبورت 8",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "حفيظ دراجي",
+      "commentator_ar": "حفيظ دراجي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11054,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 24,
@@ -10643,14 +11541,42 @@
       "referee": "Samuel Barrott",
       "referee_ar": null,
       "attendance": 60356,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 1",
+      "channel_ar": "بي إن سبورت 1",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "أحمد البلوشي",
+      "commentator_ar": "أحمد البلوشي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 20,
@@ -10876,14 +11802,33 @@
       "referee": "Miguel Sesma",
       "referee_ar": null,
       "attendance": 29554,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 4",
+      "channel_ar": "بي إن سبورت 4",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "حسن العيدروس",
+      "commentator_ar": "حسن العيدروس",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 11390,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11054,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 15,
@@ -11364,14 +12309,24 @@
       "referee": "Maurizio Mariani",
       "referee_ar": null,
       "attendance": 25267,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "ستارزبلاي",
+      "channel_ar": "ستارزبلاي",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "أحمد خير",
+      "commentator_ar": "أحمد خير",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 11843.0,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": null,
+          "encryption": null
+        }
+      ],
       "goals": [
         {
           "minute": 34,
@@ -12057,14 +13012,33 @@
       "referee": "Javier Alberola",
       "referee_ar": null,
       "attendance": 15872,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 8",
+      "channel_ar": "بي إن سبورت 8",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "عبدالله الغامدي",
+      "commentator_ar": "عبدالله الغامدي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11054,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 18,
@@ -12286,14 +13260,42 @@
       "referee": "Stuart Attwell",
       "referee_ar": null,
       "attendance": 60414,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 1",
+      "channel_ar": "بي إن سبورت 1",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "عصام الشوالي",
+      "commentator_ar": "عصام الشوالي",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [],
       "cards": [
         {
@@ -12664,14 +13666,33 @@
       "referee": "Chris Kavanagh",
       "referee_ar": null,
       "attendance": 27278,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 4",
+      "channel_ar": "بي إن سبورت 4",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "أحمد عبده",
+      "commentator_ar": "أحمد عبده",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 11390,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11054,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 5,
@@ -13120,14 +14141,24 @@
       "referee": "Robert Hartmann",
       "referee_ar": null,
       "attendance": 50000,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "إم بي سي شاهد رياضة",
+      "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "عبد العزيز الزيد",
+      "commentator_ar": "عبد العزيز الزيد",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 10796.0,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": null,
+          "encryption": null
+        }
+      ],
       "goals": [
         {
           "minute": 5,
@@ -14233,14 +15264,33 @@
       "referee": "Mateo Busquets",
       "referee_ar": null,
       "attendance": 17561,
-      "channel": null,
-      "channel_ar": null,
+      "channel": "بي إن سبورت 3",
+      "channel_ar": "بي إن سبورت 3",
       "channel_en": null,
       "platform": null,
       "platform_ar": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
+      "commentator": "أحمد سوكو",
+      "commentator_ar": "أحمد سوكو",
+      "satellites": [
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
+        }
+      ],
       "goals": [
         {
           "minute": 5,

@@ -1,30 +1,32 @@
 {
-  "updated_at": "2026-12-16T00:28:48.801229+02:00",
+  "updated_at": "2026-12-16T00:42:26.137685+02:00",
   "results": {
     "window_days": 4,
     "window_from": "2026-12-12",
     "window_to": "2026-12-16",
-    "matches": 67,
+    "matches": 68,
     "competitions": 14,
-    "with_score": 67,
-    "with_goals": 65,
-    "goals_total": 218,
-    "with_assist": 133,
-    "with_penalty": 24,
-    "with_cards": 66,
-    "cards_total": 291,
-    "with_substitutions": 64,
-    "substitutions_total": 583,
-    "with_statistics": 67,
-    "with_possession": 67,
-    "with_channel": 0,
-    "with_commentator": 0,
-    "with_referee": 67,
-    "with_venue": 67,
+    "with_score": 68,
+    "with_goals": 66,
+    "goals_total": 226,
+    "with_assist": 134,
+    "with_penalty": 30,
+    "with_cards": 67,
+    "cards_total": 297,
+    "with_substitutions": 65,
+    "substitutions_total": 595,
+    "with_statistics": 68,
+    "with_possession": 68,
+    "with_channel": 42,
+    "with_commentator": 42,
+    "with_satellites": 41,
+    "with_referee": 68,
+    "with_referee_ar": 0,
+    "with_venue": 68,
     "with_attendance": 46,
     "with_lineup": 1,
     "with_logos": 61,
-    "complete": 0,
+    "complete": 42,
     "by_competition": [
       {
         "competition_ar": "الدوري الإنجليزي",
@@ -69,17 +71,17 @@
         ]
       },
       {
+        "competition_ar": "كأس ملك إسبانيا",
+        "count": 4,
+        "rounds": []
+      },
+      {
         "competition_ar": "الدوري السعودي",
         "count": 4,
         "rounds": [
           15,
           16
         ]
-      },
-      {
-        "competition_ar": "كأس ملك إسبانيا",
-        "count": 3,
-        "rounds": []
       },
       {
         "competition_ar": "الدوري الأردني",
@@ -123,9 +125,9 @@
     "window_to": "2026-12-23",
     "matches": 72,
     "competitions": 13,
-    "with_channel": 20,
+    "with_channel": 23,
     "with_commentator": 20,
-    "with_satellites": 18,
+    "with_satellites": 21,
     "with_expected_lineups": 55,
     "with_starters": 32,
     "with_venue": 53,
@@ -189,15 +191,16 @@
     ]
   },
   "files": {
-    "results_recent": "docs/data/results_recent.json",
+    "results_recent": "docs/data/results_recent.json (كل التفاصيل)",
     "fixtures_upcoming": "docs/data/fixtures_upcoming.json",
-    "fixtures": "docs/data/fixtures.json (مفتاح results)",
+    "fixtures": "docs/data/fixtures.json (مفتاح results = ملخّص)",
     "details_cache": "docs/data/results_details.json"
   },
   "notes_ar": [
-    "النتايج آخر 4 أيام = آخر 4 جولات في كل بطولة (round في كل مباراة).",
+    "النتايج آخر 4 أيام = آخر جولة كاملة في كل بطولة (round في كل مباراة).",
     "«complete» = نتيجة + أهداف + إحصائيات + حكم + استاد + قناة.",
-    "المصدر بيرجع صفر مباريات في بعض البطولات الصغيرة، وساعتها مفيش صف خالص — مفيش أصفار مصطنعة.",
+    "fixtures.json بياخد ملخّص النتائج بس (من غير الأحداث والإحصائيات) عشان حجم الملف؛ التفاصيل الكاملة في results_recent.json.",
+    "القناة والمعلق للمباريات اللي خلصت من ملفات الوركر ويلا كورة — اللي مش متأكد منه بيتكتب null.",
     "التفاصيل بتتجاب على دفعات (حد أقصى لكل تشغيل) والباقي بيكمّل في التشغيل اللي بعده."
   ]
 }

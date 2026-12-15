@@ -1,17 +1,17 @@
 {
-  "started_at": "2026-12-16T00:27:57.129772+02:00",
+  "started_at": "2026-12-16T00:41:48.968739+02:00",
   "base": "https://madrid-live.mostafahassan1582000.workers.dev",
   "files": {
     "match_center.json": {
       "ok": true,
-      "bytes": 245213,
+      "bytes": 244983,
       "error": null,
       "items": 860,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_center.json"
     },
     "live_ticks.json": {
       "ok": true,
-      "bytes": 3521901,
+      "bytes": 3526895,
       "error": null,
       "items": 415,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/live_ticks.json"
@@ -102,7 +102,7 @@
     },
     "match_stats.json": {
       "ok": true,
-      "bytes": 7354165,
+      "bytes": 7354169,
       "error": null,
       "items": 436,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_stats.json"
@@ -116,7 +116,7 @@
     },
     "match_events.json": {
       "ok": true,
-      "bytes": 7387123,
+      "bytes": 7417718,
       "error": null,
       "items": 398,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_events.json"
@@ -164,8 +164,8 @@
     "live_digest.json": {
       "ok": true,
       "error": null,
-      "bytes": 1670,
-      "items": 2
+      "bytes": 1309,
+      "items": 1
     }
   },
   "files_rejected": [
@@ -190,15 +190,15 @@
     "fixtures": 88
   },
   "live": {
-    "rows": 2,
+    "rows": 1,
     "matched_to_our_game_id": 0,
-    "served_at_utc": "2026-12-15T22:28:07.282Z",
+    "served_at_utc": "2026-12-15T22:41:58.259Z",
     "fixtures_touched": 0
   },
   "fixtures_channels": {
     "fixtures": 88,
     "matched": 77,
-    "channel_filled": 26,
+    "channel_filled": 22,
     "commentator_filled": 20,
     "venue_filled": 0,
     "satellites_filled": 0,
@@ -351,12 +351,12 @@
   },
   "coverage_after": {
     "fixtures": 88,
-    "channel": 28,
+    "channel": 32,
     "commentator": 29,
     "venue_ar": 55,
     "satellites": 0,
     "lineups": 67
   },
-  "finished_at": "2026-12-16T00:28:31.296332+02:00",
-  "seconds": 34.2
+  "finished_at": "2026-12-16T00:42:22.196260+02:00",
+  "seconds": 33.2
 }

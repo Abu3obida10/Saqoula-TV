@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-15T22:28:32Z",
+  "generated_at_utc": "2026-12-15T22:42:23Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -40,31 +40,24 @@
   "satellites_covered": 31,
   "fixtures": {
     "total": 88,
-    "with_channels": 28,
-    "with_satellites": 22,
-    "without_channels": 60,
-    "channel_entries": 28,
+    "with_channels": 32,
+    "with_satellites": 27,
+    "without_channels": 56,
+    "channel_entries": 35,
     "matched_by_worker": {
       "exact": 40,
       "unmatched": 44,
       "fuzzy": 4
     },
     "without_channel_reasons": {
-      "worker_row_without_pairs": 33,
-      "no_worker_row": 27
+      "no_worker_row": 27,
+      "worker_row_without_pairs": 29
     }
   },
   "channels_resolution": {
-    "exact": 28
+    "exact": 35
   },
   "without_channel": [
-    {
-      "home": "المقاولون العرب",
-      "away": "مودرن سبورت",
-      "kickoff": "2026-12-16T17:00:00+02:00",
-      "competition": "الدوري المصري",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
     {
       "home": "Reus FC Reddis",
       "away": "ريال سوسيداد",
@@ -283,13 +276,6 @@
       "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {
-      "home": "بورنموث",
-      "away": "كوفنتري",
-      "kickoff": "2026-12-19T17:00:00+02:00",
-      "competition": "الدوري الإنجليزي",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
-    {
       "home": "فالنسيا",
       "away": "إسبانيول",
       "kickoff": "2026-12-19T17:15:00+02:00",
@@ -346,13 +332,6 @@
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
     },
     {
-      "home": "أوساسونا",
-      "away": "فياريال",
-      "kickoff": "2026-12-19T19:30:00+02:00",
-      "competition": "الدوري الإسباني",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
-    {
       "home": "لايبزيج",
       "away": "بوروسيا دورتموند",
       "kickoff": "2026-12-19T19:30:00+02:00",
@@ -385,13 +364,6 @@
       "away": "يوفنتوس",
       "kickoff": "2026-12-19T21:45:00+02:00",
       "competition": "الدوري الإيطالي",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
-    {
-      "home": "برشلونة",
-      "away": "ريال سوسيداد",
-      "kickoff": "2026-12-19T22:00:00+02:00",
-      "competition": "الدوري الإسباني",
       "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {

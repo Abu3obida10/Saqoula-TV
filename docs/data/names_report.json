@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T00:26:57.752104+02:00",
+  "updated_at": "2026-12-16T00:40:48.708223+02:00",
   "source": "scripts/player_names.py",
   "note": "أسماء اللاعبين من مصادر عربية (filgoal / btolat / youm7 / kooora / 365Scores العربي / koraplus / jadwallive / winwin / goal عربي / الموقع الرسمي للأهلي). أي اسم مش متأكدين منه = null، مفيش ترجمة حرفية.",
   "players": {
@@ -253,10 +253,14 @@
     "assist_entries": 39
   },
   "channels": {
-    "distinct": 2,
-    "arabized": 2,
+    "distinct": 6,
+    "arabized": 6,
     "unknown": [],
     "map": {
+      "MBC Action": "إم بي سي أكشن",
+      "ON Sport": "أون سبورت",
+      "beIN SPORTS 2": "بي إن سبورت 2",
+      "beIN SPORTS 3": "بي إن سبورت 3",
       "بى ان سبورت 1HD": "بي إن سبورت 1 HD",
       "بى ان سبورت 3 HD": "بي إن سبورت 3 HD"
     }

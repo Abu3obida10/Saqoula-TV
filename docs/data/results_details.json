@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T00:28:33.714349+02:00",
-  "count": 67,
+  "updated_at": "2026-12-16T00:42:24.878429+02:00",
+  "count": 68,
   "entries": {
     "4845723": {
       "venue": "Stadio Renato Dall'Ara",
@@ -275,7 +275,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "MBC Action",
+        "commentator": "محمد أبو كبده",
+        "satellites": [
+          {
+            "satellite": "Arabsat Badr 8",
+            "position": "26.0E",
+            "frequency": 12399,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 11559,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "5/6",
+            "encryption": "clear"
+          }
+        ]
+      }
     },
     "4886862": {
       "venue": "Etihad Stadium",
@@ -508,7 +532,40 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 1",
+        "commentator": "حسن العيدروس",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4906030": {
       "venue": "Ibercaja Estadio",
@@ -1241,7 +1298,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "On Sport Max",
+        "commentator": "هشام معمر",
+        "satellites": [
+          {
+            "satellite": "Nilesat 201",
+            "position": "7.0W",
+            "frequency": 11977,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "5/6",
+            "encryption": "clear"
+          }
+        ]
+      }
     },
     "4906035": {
       "venue": "Estadio Ruta de la Plata",
@@ -1723,7 +1795,12 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "MBC شاهد",
+        "commentator": "عبدالعزيز السبر",
+        "satellites": []
+      }
     },
     "4789401": {
       "venue": "King Abdullah Sports City",
@@ -2239,7 +2316,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "ON Sport",
+        "commentator": "محمد محمود عفيفي",
+        "satellites": [
+          {
+            "satellite": "Nilesat 201",
+            "position": "7.0W",
+            "frequency": 11977,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "5/6",
+            "encryption": "clear"
+          }
+        ]
+      }
     },
     "4789398": {
       "venue": "Ar-Rass Stadium (Al Hazm Club Stadium)",
@@ -3051,7 +3143,40 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 2",
+        "commentator": "عامر الخوذيري",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4732596": {
       "venue": "Allianz Stadium",
@@ -3304,7 +3429,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "StarzPlay",
+        "commentator": "حازم عبدالسلام",
+        "satellites": [
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 10796.0,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": null,
+            "encryption": null
+          }
+        ]
+      }
     },
     "4804783": {
       "venue": "30 June Air Defence Stadium",
@@ -3544,7 +3684,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "On Sport Max",
+        "commentator": "محمد الشاذلي",
+        "satellites": [
+          {
+            "satellite": "Nilesat 201",
+            "position": "7.0W",
+            "frequency": 11977,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "5/6",
+            "encryption": "clear"
+          }
+        ]
+      }
     },
     "4804786": {
       "venue": "Al Salam Stadium",
@@ -4099,7 +4254,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "StarzPlay",
+        "commentator": "أحمد خير",
+        "satellites": [
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 11843.0,
+            "polarity": "V",
+            "symbol_rate": 29900,
+            "fec": null,
+            "encryption": null
+          }
+        ]
+      }
     },
     "4804782": {
       "venue": "Borg El Arab Stadium",
@@ -4313,7 +4483,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "On Sport Plus",
+        "commentator": "أيمن الكاشف",
+        "satellites": [
+          {
+            "satellite": "Nilesat 201",
+            "position": "7.0W",
+            "frequency": 11977,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "5/6",
+            "encryption": "clear"
+          }
+        ]
+      }
     },
     "4804784": {
       "venue": "Arab Contractors Stadium (Osman Ahmed Osman Stadium)",
@@ -5303,7 +5488,40 @@
           "player_ar": "كارلوس إسبي"
         }
       ],
-      "details_source": "game_details.json"
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "بي إن سبورت 2",
+        "commentator": "علي محمد علي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4732593": {
       "venue": "Stadio Diego Armando Maradona",
@@ -5519,7 +5737,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "StarzPlay",
+        "commentator": "عامر عبدالله",
+        "satellites": [
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 11843.0,
+            "polarity": "V",
+            "symbol_rate": 29900,
+            "fec": null,
+            "encryption": null
+          }
+        ]
+      }
     },
     "4735173": {
       "venue": "Groupama Stadium",
@@ -5685,7 +5918,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 3",
+        "commentator": "جواد بدة",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4741958": {
       "venue": "Selhurst Park",
@@ -5941,7 +6198,40 @@
           "assist_ar": "ماركوس راشفورد"
         }
       ],
-      "details_source": "game_details.json"
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "بي إن سبورت 1",
+        "commentator": "خليل البلوشي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4755310": {
       "venue": "Weserstadion",
@@ -6181,7 +6471,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "إم بي سي شاهد رياضة",
+        "commentator": "عبدالله الشهري",
+        "satellites": [
+          {
+            "satellite": "Arabsat Badr 8",
+            "position": "26.0E",
+            "frequency": 12399,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 11559,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "5/6",
+            "encryption": "clear"
+          }
+        ]
+      }
     },
     "4750753": {
       "venue": "Estadio Municipal de Anoeta",
@@ -6474,7 +6788,40 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 2",
+        "commentator": "محمد نضال",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4732592": {
       "venue": "Stadio Ennio Tardini",
@@ -6723,7 +7070,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "إس تي سي تي في",
+        "commentator": "حازم عبدالسلام",
+        "satellites": [
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 10796.0,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": null,
+            "encryption": null
+          }
+        ]
+      }
     },
     "4741959": {
       "venue": "Coventry Building Society Arena",
@@ -7000,7 +7362,40 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 1",
+        "commentator": "عبدالله الغامدي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4755315": {
       "venue": "PreZero Arena",
@@ -7242,7 +7637,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "إم بي سي شاهد رياضة",
+        "commentator": "فهد عريشي",
+        "satellites": [
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 12673.0,
+            "polarity": "V",
+            "symbol_rate": 30000,
+            "fec": null,
+            "encryption": null
+          }
+        ]
+      }
     },
     "4735174": {
       "venue": "Roazhon Park (Rennes)",
@@ -7521,7 +7931,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 3",
+        "commentator": "أحمد البلوشي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4918988": {
       "venue": "Ahmad bin Ali Stadium",
@@ -7790,7 +8224,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت HD",
+        "commentator": "عامر الخوذيري",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10850,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "clear"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11054,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "clear"
+          }
+        ]
+      }
     },
     "4750759": {
       "venue": "Estadio Abanca-Riazor",
@@ -8666,7 +9124,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "StarzPlay",
+        "commentator": "عبدالله السعدي",
+        "satellites": [
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 11843.0,
+            "polarity": "V",
+            "symbol_rate": 29900,
+            "fec": null,
+            "encryption": null
+          }
+        ]
+      }
     },
     "4735177": {
       "venue": "Stade du Moustoir - Yves Allainmat",
@@ -8906,7 +9379,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 3",
+        "commentator": "سمير اليعقوبي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4741952": {
       "venue": "Stadium of Light",
@@ -9131,7 +9628,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 5",
+        "commentator": "نوفل باشي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4741960": {
       "venue": "American Express Community Stadium",
@@ -9384,7 +9905,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 4",
+        "commentator": "محمد المبروكي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 11390,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11054,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4741961": {
       "venue": "Emirates Stadium",
@@ -9626,7 +10171,40 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 1",
+        "commentator": "حفيظ دراجي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4750761": {
       "venue": "Riyadh Air Metropolitano",
@@ -9899,7 +10477,40 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 2",
+        "commentator": "محمد بركات",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4918989": {
       "venue": "ASPIRE Academy Pitch 2",
@@ -10080,7 +10691,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "قنوات الكأس",
+        "commentator": "سمير اليعقوبي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10770,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "encryption": "clear"
+          },
+          {
+            "satellite": "Nilesat 201",
+            "position": "7.0W",
+            "frequency": 11919,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "encryption": "clear"
+          }
+        ]
+      }
     },
     "4732595": {
       "venue": "Stadio Olimpico (Rome)",
@@ -10410,7 +11045,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "StarzPlay",
+        "commentator": "فارس عوض",
+        "satellites": [
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 11843.0,
+            "polarity": "V",
+            "symbol_rate": 29900,
+            "fec": null,
+            "encryption": null
+          }
+        ]
+      }
     },
     "4750760": {
       "venue": "Estadio La Cartuja de Sevilla",
@@ -10861,7 +11511,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "ستارزبلاي",
+        "commentator": "محمد الشامسي",
+        "satellites": [
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 10796.0,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": null,
+            "encryption": null
+          }
+        ]
+      }
     },
     "4735176": {
       "venue": "Allianz Riviera",
@@ -11051,7 +11716,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 3",
+        "commentator": "محمد بركات",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4735178": {
       "venue": "Stade Oceane",
@@ -11523,7 +12212,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 5",
+        "commentator": "محمد نضال",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4735181": {
       "venue": "Stade Raymond Kopa",
@@ -11748,7 +12461,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 7",
+        "commentator": "نوفل باشي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10850,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4904317": {
       "venue": "Stade de Nelson Mandela",
@@ -11975,7 +12712,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 8",
+        "commentator": "حفيظ دراجي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11054,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4741953": {
       "venue": "Etihad Stadium",
@@ -12235,7 +12996,40 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 1",
+        "commentator": "أحمد البلوشي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4750755": {
       "venue": "Estadio La Rosaleda",
@@ -12527,7 +13321,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 4",
+        "commentator": "حسن العيدروس",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 11390,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11054,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4755313": {
       "venue": "Borussia",
@@ -13013,7 +13831,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "ستارزبلاي",
+        "commentator": "أحمد خير",
+        "satellites": [
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 11843.0,
+            "polarity": "V",
+            "symbol_rate": 29900,
+            "fec": null,
+            "encryption": null
+          }
+        ]
+      }
     },
     "4735175": {
       "venue": "Parc des Princes",
@@ -13791,7 +14624,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 8",
+        "commentator": "عبدالله الغامدي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11054,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4741954": {
       "venue": "Anfield",
@@ -13931,7 +14788,40 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 1",
+        "commentator": "عصام الشوالي",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4741955": {
       "venue": "Portman Road",
@@ -14444,7 +15334,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 4",
+        "commentator": "أحمد عبده",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 11390,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11054,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4755308": {
       "venue": "Home Deluxe Arena",
@@ -14963,7 +15877,22 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "إم بي سي شاهد رياضة",
+        "commentator": "عبد العزيز الزيد",
+        "satellites": [
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 10796.0,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": null,
+            "encryption": null
+          }
+        ]
+      }
     },
     "4755316": {
       "venue": "MHP Arena",
@@ -16315,7 +17244,31 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "بي إن سبورت 3",
+        "commentator": "أحمد سوكو",
+        "satellites": [
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          },
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "encryption": "encrypted"
+          }
+        ]
+      }
     },
     "4892080": {
       "venue": "King Abdullah International Stadium",
@@ -16385,6 +17338,360 @@
         "updated_at": "2026-12-16T00:28:48.629128+02:00"
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
+      "attempts": 1,
+      "details_source": "madrid-live worker + 365scores (details)"
+    },
+    "4906039": {
+      "venue": "Estadio El Maulí",
+      "venue_ar": "ملعب الماولي",
+      "referee": "José Sánchez",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [
+        {
+          "minute": 10,
+          "added_time": 0,
+          "side": "home",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Rafa Diz",
+          "player_ar": null,
+          "player_id": 80700912,
+          "related": null
+        },
+        {
+          "minute": 20,
+          "added_time": 0,
+          "side": "away",
+          "type": "goal",
+          "detail": "Field Goal",
+          "player": "Gerard Moreno",
+          "player_ar": null,
+          "player_id": 336482,
+          "related": null
+        },
+        {
+          "minute": 49,
+          "added_time": 0,
+          "side": "away",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Sergi Cardona",
+          "player_ar": null,
+          "player_id": 59016023,
+          "related": null
+        },
+        {
+          "minute": 56,
+          "added_time": 0,
+          "side": "home",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Luismi Gutiérrez",
+          "player_ar": null,
+          "player_id": 80152807,
+          "related": null
+        },
+        {
+          "minute": 61,
+          "added_time": 0,
+          "side": "home",
+          "type": "goal",
+          "detail": "Field Goal",
+          "player": "Adrià Gené",
+          "player_ar": null,
+          "player_id": 78924771,
+          "related": [
+            "Luismi Gutiérrez"
+          ]
+        },
+        {
+          "minute": 64,
+          "added_time": 0,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Carlos Romero",
+          "player_ar": null,
+          "player_id": 66261491,
+          "related": [
+            "Sergi Cardona"
+          ]
+        },
+        {
+          "minute": 65,
+          "added_time": 0,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Nicolas Pépé",
+          "player_ar": null,
+          "player_id": 3136442,
+          "related": [
+            "Ilias Akhomach"
+          ]
+        },
+        {
+          "minute": 65,
+          "added_time": 0,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Alberto Moleiro",
+          "player_ar": null,
+          "player_id": 51147730,
+          "related": [
+            "Nizar El Jmili"
+          ]
+        },
+        {
+          "minute": 66,
+          "added_time": 0,
+          "side": "home",
+          "type": "substitution",
+          "detail": null,
+          "player": "Raúl Alarcón",
+          "player_ar": null,
+          "player_id": 78925366,
+          "related": [
+            "David Cuenca"
+          ]
+        },
+        {
+          "minute": 72,
+          "added_time": 0,
+          "side": "home",
+          "type": "substitution",
+          "detail": null,
+          "player": "Moisés Parra",
+          "player_ar": null,
+          "player_id": 66502278,
+          "related": [
+            "Agüero"
+          ]
+        },
+        {
+          "minute": 72,
+          "added_time": 0,
+          "side": "home",
+          "type": "substitution",
+          "detail": null,
+          "player": "Isra Domínguez",
+          "player_ar": null,
+          "player_id": 83776503,
+          "related": [
+            "Adrià Gené"
+          ]
+        },
+        {
+          "minute": 78,
+          "added_time": 0,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Georges Mikautadze",
+          "player_ar": null,
+          "player_id": 43875282,
+          "related": [
+            "Ayoze Pérez"
+          ]
+        },
+        {
+          "minute": 81,
+          "added_time": 0,
+          "side": "away",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Pau Navarro",
+          "player_ar": null,
+          "player_id": 70892079,
+          "related": null
+        },
+        {
+          "minute": 81,
+          "added_time": 0,
+          "side": "home",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Isra Domínguez",
+          "player_ar": null,
+          "player_id": 83779204,
+          "related": null
+        },
+        {
+          "minute": 98,
+          "added_time": 0,
+          "side": "home",
+          "type": "substitution",
+          "detail": null,
+          "player": "Carlos Mangada",
+          "player_ar": null,
+          "player_id": 80700914,
+          "related": [
+            "Rafa Diz"
+          ]
+        },
+        {
+          "minute": 98,
+          "added_time": 0,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Santi Comesaña",
+          "player_ar": null,
+          "player_id": 2793452,
+          "related": [
+            "Carlos Maciá"
+          ]
+        },
+        {
+          "minute": 106,
+          "added_time": 0,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Logan Costa",
+          "player_ar": null,
+          "player_id": 63706522,
+          "related": [
+            "Pau Navarro"
+          ]
+        },
+        {
+          "minute": 114,
+          "added_time": 0,
+          "side": "home",
+          "type": "substitution",
+          "detail": null,
+          "player": "Pablo Rodríguez",
+          "player_ar": null,
+          "player_id": 79921755,
+          "related": [
+            "Luismi Gutiérrez"
+          ]
+        },
+        {
+          "minute": 114,
+          "added_time": 0,
+          "side": "home",
+          "type": "substitution",
+          "detail": null,
+          "player": "Samu Almagro",
+          "player_ar": null,
+          "player_id": 83776502,
+          "related": [
+            "Destiny"
+          ]
+        },
+        {
+          "minute": 115,
+          "added_time": 0,
+          "side": "away",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Santi Comesaña",
+          "player_ar": null,
+          "player_id": 2793452,
+          "related": null
+        },
+        {
+          "minute": 121,
+          "added_time": 0,
+          "side": "home",
+          "type": "penalty",
+          "detail": "Penalty",
+          "player": "Iván Pérez",
+          "player_ar": null,
+          "player_id": 80700915,
+          "related": null
+        },
+        {
+          "minute": 121,
+          "added_time": 0,
+          "side": "away",
+          "type": "penalty",
+          "detail": "Penalty",
+          "player": "Gerard Moreno",
+          "player_ar": null,
+          "player_id": 336482,
+          "related": null
+        },
+        {
+          "minute": 122,
+          "added_time": 0,
+          "side": "home",
+          "type": "penalty",
+          "detail": "Penalty",
+          "player": "Alberto Quintana",
+          "player_ar": null,
+          "player_id": 49539526,
+          "related": null
+        },
+        {
+          "minute": 122,
+          "added_time": 0,
+          "side": "away",
+          "type": "penalty",
+          "detail": "Penalty",
+          "player": "Georges Mikautadze",
+          "player_ar": null,
+          "player_id": 43875282,
+          "related": null
+        },
+        {
+          "minute": 123,
+          "added_time": 0,
+          "side": "home",
+          "type": "penalty",
+          "detail": "Penalty",
+          "player": "Carlos Mangada",
+          "player_ar": null,
+          "player_id": 80700914,
+          "related": null
+        },
+        {
+          "minute": 124,
+          "added_time": 0,
+          "side": "home",
+          "type": "penalty",
+          "detail": "Penalty",
+          "player": "Raúl Alarcón",
+          "player_ar": null,
+          "player_id": 78925366,
+          "related": null
+        }
+      ],
+      "statistics": {
+        "home": {
+          "possession": 38,
+          "expected_goals": 0.78,
+          "shots": 16,
+          "shots_on_target": 5,
+          "big_chances_created": 2,
+          "corners": 6,
+          "offsides": 0,
+          "passes_completed": 331,
+          "red_cards": 0,
+          "fouls": 17,
+          "yellow_cards": 3
+        },
+        "away": {
+          "possession": 62,
+          "expected_goals": 2.53,
+          "shots": 22,
+          "shots_on_target": 6,
+          "big_chances_created": 2,
+          "corners": 5,
+          "offsides": 6,
+          "passes_completed": 649,
+          "red_cards": 0,
+          "fouls": 24,
+          "yellow_cards": 3
+        },
+        "source": "365scores.com",
+        "updated_at": "2026-12-16T00:42:25.914901+02:00"
+      },
+      "checked_at": "2026-12-16T00:42:24.878429+02:00",
       "attempts": 1,
       "details_source": "madrid-live worker + 365scores (details)"
     }

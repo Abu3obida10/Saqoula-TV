@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-16T00:27:30.101895+02:00",
+  "updated_at": "2026-12-16T00:41:20.756668+02:00",
   "matches_total": 88,
   "commentator_before": 0,
   "commentator_after": 9,
-  "referee_before": 33,
+  "referee_before": 35,
   "referee_after": 36,
-  "referee_arabic_before": 0,
+  "referee_arabic_before": 2,
   "referee_arabic_after": 3,
   "venue_before": 69,
   "venue_after": 69,
@@ -13,7 +13,7 @@
   "venue_arabic_after": 55,
   "arabic_names_filled": 0,
   "matches_json_cards_linked": 1,
-  "game_details_fields_filled": 22,
+  "game_details_fields_filled": 0,
   "added_this_run": {
     "commentator_ar": 9,
     "referee_ar": 1,
@@ -83,7 +83,7 @@
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "26 قناة، 461 بوست، 14 فيهم كلمة معلق/حكم، 2 فيهم اسم، 1 اتطبقوا"
+      "note": "26 قناة، 462 بوست، 13 فيهم كلمة معلق/حكم، 2 فيهم اسم، 1 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
@@ -221,12 +221,82 @@
       "status": "error"
     },
     {
+      "name": "mi2040mim",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "mj_aldamkhi",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "TOSPORTHD",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "kuwaity__10",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "euroAS2020",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "Fotball_Today",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "ASK_JEDDAH2018",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "7ASRI_SPORTS",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "MOCODE11",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "eisa_news",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
       "name": "Saad_iQ7",
       "kind": "x",
       "status": "blocked"
     },
     {
+      "name": "Siiros2",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "SfrSport_",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "Khzammm",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
       "name": "Goal_X2",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "ml3b_football",
       "kind": "x",
       "status": "blocked"
     }
