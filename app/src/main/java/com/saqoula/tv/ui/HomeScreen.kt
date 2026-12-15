@@ -69,6 +69,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -620,7 +621,7 @@ fun HomeScreen(
                     }
                     BandGap(HomeBands.GAP_WEATHER_TO_APPS)
 
-                    // 4) صف التطبيقات — 13%: 4 أبواب دين + 9 تطبيقات في صف واحد.
+                    // 4) صف التطبيقات — 15%: 4 أبواب دين + 9 تطبيقات، 13 خانة في صف واحد.
                     HomeBand(
                         weight = HomeBands.APPS,
                         refDp = HomeBands.APPS_REF_DP,
@@ -1262,43 +1263,49 @@ private val faithDoors = listOf(
 /** تطبيق معروف بيظهر في صف الرئيسية حتى لو لسه مش متثبت على الجهاز. */
 private data class KnownApp(val label: String, val glyph: String, val packageName: String)
 
-// 0.62.0: تسع تطبيقات معروفة — الخانة بتظهر بالاسم والأيقونة الافتراضية، وباهتة مع
-// «تثبيت» لو التطبيق مش موجود على الجهاز.
+// 0.63.0: تسع تطبيقات بأسماء عربية كاملة وبنفس الترتيب دايًا — الخانة بتفضل موجودة
+// حتى لو التطبيق مش متثبت، بس بتبقى باهتة ومعاها «تثبيت».
 private val knownApps = listOf(
     KnownApp("يوتيوب", "▶", "com.google.android.youtube.tv"),
     KnownApp("نتفليكس", "🎬", "com.netflix.ninja"),
     KnownApp("شاهد", "🎥", "com.shahid.mbc.androidtv"),
-    KnownApp("STARZPLAY", "★", "com.starzplay.tv"),
-    KnownApp("TOD", "⚽", "com.tod.tv"),
-    KnownApp("beIN SPORTS", "🏆", "com.beinsports.androidtv"),
+    KnownApp("ستارزبلاي", "★", "com.starzplay.tv"),
+    KnownApp("تود", "⚽", "com.tod.tv"),
+    KnownApp("بي إن", "🏆", "com.beinsports.androidtv"),
     KnownApp("ثمانية", "🎙", "com.thmanyah.tv"),
-    KnownApp("SSC", "⚑", "com.ssc.tv"),
-    KnownApp("برايم فيديو", "🎞", "com.amazon.amazonvideo.factory.tv"),
+    KnownApp("إس إس سي", "⚑", "com.ssc.tv"),
+    KnownApp("برايم", "🎞", "com.amazon.amazonvideo.factory.tv"),
 )
 
-/** خانة تطبيق: تطبيق متثبت على الجهاز، أو تطبيق معروف لسه محتاج تثبيت. */
+/** خانة تطبيق: التطبيق المعروف، ولو متثبت على الجهاز بناخد منه الأيقونة. */
 private data class AppSlot(
     val label: String,
     val glyph: String,
+    val packageName: String,
     val installed: DeviceApp?,
 ) {
-    val key: String get() = installed?.packageName ?: "known:$label"
-}
-
-private fun appSlots(installed: List<DeviceApp>): List<AppSlot> {
-    val fromDevice = installed.map { app ->
-        AppSlot(label = app.label, glyph = app.label.trim().take(1), installed = app)
-    }
-    val missing = knownApps
-        .filter { known -> installed.none { it.packageName == known.packageName } }
-        .map { AppSlot(label = it.label, glyph = it.glyph, installed = null) }
-    return (fromDevice + missing).take(HomeLayout.DEVICE_TILES)
+    val key: String get() = "known:$packageName"
 }
 
 /**
- * صف التطبيقات 0.62.0: 13 خانة في صف واحد دايًا — 4 أبواب دين وبعدهم 9 تطبيقات.
- * كل خانة وزن 1، فالصف بيملأ العرض بالظبط على أي مقاس شاشة، والتطبيق اللي مش متثبت
- * بيبان باهت ومعاه «تثبيت» صغير.
+ * 0.63.0: الخانات التسعة هي المعروفة بالاسم والترتيب — التطبيقات اللي على الجهاز
+ * بتدخل بس لو هي واحدة من التسعة دي. قبل كده أي تطبيق متثبت كان بياخد خانة
+ * ويطرد واحد من التسعة، فاللي كان بيظهر مش التسعة المطلوبين.
+ */
+private fun appSlots(installed: List<DeviceApp>): List<AppSlot> = knownApps.map { known ->
+    AppSlot(
+        label = known.label,
+        glyph = known.glyph,
+        packageName = known.packageName,
+        installed = installed.firstOrNull { it.packageName == known.packageName },
+    )
+}
+
+/**
+ * صف التطبيقات 0.63.0: 13 خانة في صف واحد دايًا — 4 أبواب دين وبعدهم 9 تطبيقات.
+ *
+ * كل خانة `weight(1f)` وارتفاعها ارتفاع الباند، ومفيش فواصل بين الخانات: الصف
+ * كله بيتقسم على 13 بالتساوي على أي مقاس شاشة، فمفيش خانة أعرض من التانية ولا فراغ.
  */
 @Composable
 private fun FaithAppsRow(
@@ -1309,21 +1316,22 @@ private fun FaithAppsRow(
     val slots = remember(apps) { appSlots(apps) }
     Row(
         modifier = Modifier.fillMaxSize(),
-        horizontalArrangement = Arrangement.spacedBy(HomeLayout.TILE_GAP_DP.dp, Alignment.Start),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         faithDoors.forEach { door ->
-            FaithTile(
-                door = door,
-                onOpen = { onOpenRoute(door.route) },
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-            )
+            key(door.route) {
+                FaithTile(
+                    door = door,
+                    onOpen = { onOpenRoute(door.route) },
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                )
+            }
         }
         slots.forEach { slot ->
             key(slot.key) {
                 val app = slot.installed
                 AppTile(
-                    label = app?.label ?: slot.label,
+                    label = slot.label,
                     glyph = slot.glyph,
                     icon = app?.icon,
                     installed = app != null,
@@ -1331,7 +1339,7 @@ private fun FaithAppsRow(
                         if (app != null) {
                             AppsRepository.launch(context, app.packageName)
                         } else {
-                            openStore(context, slot.label)
+                            openStore(context, slot.packageName, slot.label)
                         }
                     },
                     modifier = Modifier.weight(1f).fillMaxHeight(),
@@ -1341,47 +1349,63 @@ private fun FaithAppsRow(
     }
 }
 
-/** بيفتح متجر بلاي على نتايج البحث باسم التطبيق. */
-private fun openStore(context: Context, label: String) {
-    val query = Uri.encode(label)
-    try {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=$query")))
-    } catch (error: Exception) {
+/**
+ * بيفتح متجر بلاي على صفحة التطبيق نفسه (وبالاحتياطي على نتايج البحث باسمه)،
+ * ولو المتجر مش متاح خالص رسالة عربية بدل الكراش.
+ */
+private fun openStore(context: Context, packageName: String, label: String) {
+    val search = Uri.encode(label)
+    val attempts = listOf(
+        "market://details?id=$packageName",
+        "https://play.google.com/store/apps/details?id=$packageName",
+        "market://search?q=$search",
+        "https://play.google.com/store/search?q=$search",
+    )
+    for (url in attempts) {
         try {
-            context.startActivity(
-                Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse("https://play.google.com/store/search?q=$query"),
-                ),
-            )
-        } catch (error2: Exception) {
-            Toast.makeText(context, "المتجر مش متاح", Toast.LENGTH_SHORT).show()
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            return
+        } catch (error: Exception) {
+            // بنجرب اللي بعده
         }
     }
+    Toast.makeText(context, "المتجر مش متاح", Toast.LENGTH_SHORT).show()
 }
 
+/**
+ * خانة في صف التطبيقات 0.63.0: خلفية زي باقي كروت الرئيسية بالظبط (CardNavy ونفس
+ * الحواف)، إطار 2dp بيتلوّن ذهبي بالفوكس، والأيقونة 28dp والاسم 12sp في سطر واحد.
+ *
+ * مفيش focusLift هنا: الفوكس ما بيكبّرش الخانة ولا بيزقّ الصف، والإطار هو اللي
+ * بيوضّح الفوكس. الخلفية زيها زي أي كارت، والفرق في التطبيق اللي مش متثبت هو
+ * باهتان الأيقونة وسطر «تثبيت» تحته.
+ */
 @Composable
 private fun FaithTile(door: FaithDoor, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
         modifier = modifier
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .background(if (focused) CardNavyHigh else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
+            .background(CardNavy, shape)
+            .border(2.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen() }
             .padding(horizontal = 4.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(
-            text = door.glyph,
-            fontSize = 26.sp,
-            maxLines = 1,
-            softWrap = false,
-        )
+        Box(
+            modifier = Modifier.size(HomeMetrics.APPS_ICON_DP.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = door.glyph,
+                fontSize = 22.sp,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
         Spacer(Modifier.height(3.dp))
         OneLineText(
             text = door.label,
@@ -1395,8 +1419,9 @@ private fun FaithTile(door: FaithDoor, onOpen: () -> Unit, modifier: Modifier = 
 }
 
 /**
- * خانة تطبيق 0.62.0: أيقونة 28dp والاسم 12sp. التطبيق اللي مش متثبت بيبان باهت
- * ومعاه «تثبيت» صغير، والضغط عليه بيفتح المتجر.
+ * خانة تطبيق 0.63.0: أيقونة 28dp والاسم 12sp في سطر واحد (ellipsis لو طويل).
+ * التطبيق اللي مش متثبت: الخانة زي ما هي، الأيقونة باهتة، الاسم عادي، وتحته
+ * «تثبيت» 9sp — والضغط بيفتح المتجر.
  */
 @Composable
 private fun AppTile(
@@ -1408,57 +1433,59 @@ private fun AppTile(
     modifier: Modifier = Modifier,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
         modifier = modifier
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .background(
-                color = if (focused) CardNavyHigh else CardNavy.copy(alpha = if (installed) 1f else 0.5f),
-                shape = shape,
-            )
-            .border(1.dp, if (focused) Gold else Line, shape)
+            .background(CardNavy, shape)
+            .border(2.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen() }
             .padding(horizontal = 4.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        if (icon != null) {
-            Image(
-                bitmap = icon,
-                contentDescription = label,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .size(HomeMetrics.APPS_ICON_DP.dp)
-                    .alpha(if (installed) 1f else 0.45f),
-            )
-        } else {
-            Text(
-                text = glyph,
-                color = if (installed) Gold else Muted.copy(alpha = 0.6f),
-                fontSize = 22.sp,
-                maxLines = 1,
-                softWrap = false,
-            )
+        Box(
+            modifier = Modifier.size(HomeMetrics.APPS_ICON_DP.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (icon != null) {
+                Image(
+                    bitmap = icon,
+                    contentDescription = label,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .size(HomeMetrics.APPS_ICON_DP.dp)
+                        .alpha(if (installed) 1f else 0.45f),
+                )
+            } else {
+                Text(
+                    text = glyph,
+                    color = if (installed) Gold else Muted.copy(alpha = 0.6f),
+                    fontSize = 22.sp,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
         }
         Spacer(Modifier.height(3.dp))
-        OneLineText(
+        Text(
             text = label,
-            color = when {
-                focused -> Gold
-                installed -> SoftWhite
-                else -> Muted
-            },
-            size = 12.sp,
+            color = if (focused) Gold else SoftWhite,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
         if (!installed) {
-            OneLineText(
+            Text(
                 text = "تثبيت",
-                color = Gold.copy(alpha = 0.7f),
-                size = 10.sp,
+                color = Gold.copy(alpha = 0.75f),
+                fontSize = 9.sp,
+                maxLines = 1,
+                softWrap = false,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
