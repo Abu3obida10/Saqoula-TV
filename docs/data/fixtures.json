@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:14:09.329982+02:00",
+  "updated_at": "2026-12-15T17:25:46.118961+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com",
   "count": 109,
@@ -51,7 +51,7 @@
       "away_ar": "القادسية",
       "kickoff": "2026-12-15T16:50:00+02:00",
       "status": "halftime",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 2,
       "channel": "ثمانية 2",
       "venue": "Ar-Rass Stadium (Al Hazm Club Stadium)",
@@ -82,8 +82,28 @@
           "own_goal": false,
           "penalty": false,
           "player_ar": null
+        },
+        {
+          "minute": 30,
+          "team": "home",
+          "player": "Aboubacar Diakité",
+          "player_id": 76846984,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/193728",
+          "assist": "Abdulaziz Al Dhuwayhi",
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": null
         }
       ],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "5-4-1",
+        "away_formation": "3-5-2",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": "ثمانية 2",
       "commentator_ar": "ماهر المصطفى",
       "commentator": "ماهر المصطفى",
@@ -97,7 +117,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Al-Hazem x Al-Qadsiah — 2026-12-15 16:50 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -111,7 +131,7 @@
       "away_ar": "أبو قير للأسمدة",
       "kickoff": "2026-12-15T17:00:00+02:00",
       "status": "halftime",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 0,
       "channel": "ON Sport",
       "venue": "Khaled Bichara Stadium",
@@ -119,7 +139,27 @@
       "referee": "Mohamed El Ghazi",
       "referee_ar": "محمد التابعي الغازي",
       "lineups_available": true,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 14,
+          "team": "home",
+          "player": "Nour El Sayed",
+          "player_id": 519539,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51709",
+          "assist": null,
+          "own_goal": false,
+          "penalty": true,
+          "player_ar": null
+        }
+      ],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-5-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": "أون سبورت",
       "commentator_ar": "محمد محمود عفيفي",
       "commentator": "محمد محمود عفيفي",
@@ -133,7 +173,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "El Gouna x Abu Qir Fertilizers — 2026-12-15 17:00 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -156,6 +196,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-3-3",
+        "away_formation": "4-4-1-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": "ثمانية 1",
       "channel_en": "Thmanyah App",
       "platform": "Thmanyah App",
@@ -165,7 +213,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Al-Ahli x Al-Ettifaq — 2026-12-15 19:30 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -201,7 +249,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Canal x Al-Ittihad — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -237,7 +285,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Wadi Degla x Cleopatra FC — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -270,7 +318,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Zamora x Real Betis — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -303,7 +351,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Europa x Málaga — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -326,6 +374,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "3-4-3",
+        "away_formation": "4-2-3-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": "شاهد",
       "commentator_ar": "محمد أبوكبدة",
       "commentator": "محمد أبوكبدة",
@@ -335,7 +391,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Bologna x Palermo — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -358,6 +414,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "3-4-2-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": "beIN SPORTS 1",
       "commentator_ar": "حسن العيدروس",
       "commentator": "حسن العيدروس",
@@ -375,7 +439,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Man City x Bradford — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -408,7 +472,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Real Zaragoza x Barcelona — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -441,7 +505,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Cartagena x Sevilla — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -474,7 +538,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Antequera x Villarreal — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:12:01.586534+02:00"
+        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
       }
     },
     {
@@ -497,6 +561,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-4-2",
+        "away_formation": "4-3-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -519,6 +591,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-3-3",
+        "away_formation": "4-4-2",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -563,6 +643,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-4-2",
+        "away_formation": "4-2-3-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -698,6 +786,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "3-4-2-1",
+        "away_formation": "4-3-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -720,6 +816,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-3-3",
+        "away_formation": "4-3-2-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -742,6 +846,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-1-4-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -855,6 +967,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-4-2",
+        "away_formation": "4-2-3-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -877,6 +997,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-4-2",
+        "away_formation": "4-5-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -945,6 +1073,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-4-2",
+        "away_formation": "4-3-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -967,6 +1103,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-3-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -989,6 +1133,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-3-3",
+        "away_formation": "4-4-2",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1011,6 +1163,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "3-4-3",
+        "away_formation": "3-4-2-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1033,6 +1193,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "5-3-2",
+        "away_formation": "4-4-2",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1055,6 +1223,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-3-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1077,6 +1253,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "3-5-2",
+        "away_formation": "5-3-2",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1099,6 +1283,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-1-4-1",
+        "away_formation": "4-2-3-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1121,6 +1313,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-3-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1143,6 +1343,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-3-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1165,6 +1373,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-3-2-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1187,6 +1403,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "3-4-1-2",
+        "away_formation": "4-2-3-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1209,6 +1433,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-3-3",
+        "away_formation": "4-1-4-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1231,6 +1463,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "3-4-3",
+        "away_formation": "4-2-3-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1253,6 +1493,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1275,6 +1523,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "3-4-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1297,6 +1553,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "3-4-2-1",
+        "away_formation": "5-3-2",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1319,6 +1583,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-4-2",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1412,6 +1684,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-4-2",
+        "away_formation": "3-4-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1434,6 +1714,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-3-3",
+        "away_formation": "4-1-4-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -1478,6 +1766,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-3-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {

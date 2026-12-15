@@ -1,11 +1,15 @@
 {
-  "updated_at": "2026-12-15T17:17:30.902609+02:00",
+  "updated_at": "2026-12-15T17:30:54.826693+02:00",
   "fixtures_total": 109,
-  "lineups_complete": 0,
-  "lineups_complete_pct": 0.0,
+  "lineups_complete": 34,
+  "lineups_complete_pct": 31.2,
   "lineups_partial": 0,
   "lineups_available_flag": 35,
-  "lineups_complete_by_source": {},
+  "lineups_complete_by_source": {
+    "365scores.com": 34
+  },
+  "lineups_365_games": 34,
+  "lineups_starters_total": 748,
   "referee": 43,
   "referee_ar": 3,
   "venue": 86,
@@ -20,7 +24,7 @@
   "per_competition": {
     "دوري المؤتمر الأوروبي": {
       "total": 18,
-      "lineups_complete": 0,
+      "lineups_complete": 18,
       "referee": 18,
       "venue": 18,
       "channel": 0
@@ -34,14 +38,14 @@
     },
     "الدوري السعودي": {
       "total": 11,
-      "lineups_complete": 0,
+      "lineups_complete": 9,
       "referee": 2,
       "venue": 9,
       "channel": 2
     },
     "الدوري المصري": {
       "total": 10,
-      "lineups_complete": 0,
+      "lineups_complete": 1,
       "referee": 3,
       "venue": 6,
       "channel": 3
@@ -55,7 +59,7 @@
     },
     "الدوري الإيطالي": {
       "total": 8,
-      "lineups_complete": 0,
+      "lineups_complete": 1,
       "referee": 0,
       "venue": 8,
       "channel": 0
@@ -90,14 +94,14 @@
     },
     "كأس الرابطة الإنجليزية": {
       "total": 4,
-      "lineups_complete": 0,
+      "lineups_complete": 3,
       "referee": 4,
       "venue": 4,
       "channel": 1
     },
     "كأس إيطاليا": {
       "total": 2,
-      "lineups_complete": 0,
+      "lineups_complete": 2,
       "referee": 2,
       "venue": 2,
       "channel": 1

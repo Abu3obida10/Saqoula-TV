@@ -1,17 +1,19 @@
 {
-  "updated_at": "2026-12-15T17:15:51.181469+02:00",
+  "updated_at": "2026-12-15T17:29:29.075369+02:00",
   "source": "scripts/player_names.py",
   "note": "أسماء اللاعبين من مصادر عربية (filgoal / btolat / youm7 / kooora / 365Scores العربي / koraplus / jadwallive / winwin / goal عربي / الموقع الرسمي للأهلي). أي اسم مش متأكدين منه = null، مفيش ترجمة حرفية.",
   "players": {
-    "distinct": 324,
+    "distinct": 327,
     "arabized": 94,
     "unknown": [
       "Abbosbek Fayzullaev",
       "Abdallah Sima",
       "Abdellah Ziani",
       "Abdelrahman Magdi",
+      "Abdulaziz Al Dhuwayhi",
       "Abed Jarwan",
       "Aboubacar Camara",
+      "Aboubacar Diakité",
       "Achraf Hakimi",
       "Adam Hložek",
       "Adam Yusuph",
@@ -194,6 +196,7 @@
       "Nikola Krstovic",
       "Njiva Rakotoharimalala",
       "Noah Holm",
+      "Nour El Sayed",
       "Oday Dabbagh",
       "Ollie Watkins",
       "Omar Marmoush",
@@ -238,8 +241,8 @@
       "Ángel Pérez"
     ],
     "scorer_rows": 360,
-    "goal_entries": 56,
-    "assist_entries": 41
+    "goal_entries": 60,
+    "assist_entries": 43
   },
   "channels": {
     "distinct": 7,
