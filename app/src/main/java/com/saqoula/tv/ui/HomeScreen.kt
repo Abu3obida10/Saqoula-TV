@@ -664,6 +664,8 @@ fun HomeScreen(
                     onOpenRoute = onOpenRoute,
                 )
             }
+
+            SaqoulaIsland(onOpenRoute = onOpenRoute)
         }
     }
 }
