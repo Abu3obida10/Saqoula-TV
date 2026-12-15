@@ -19,20 +19,25 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,12 +60,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Text
 import com.saqoula.tv.R
 import com.saqoula.tv.data.AppsRepository
@@ -87,7 +93,6 @@ import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.NavyDeepLine
 import com.saqoula.tv.ui.theme.SaqoulaRadius
-import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SoftWhite
 import kotlinx.coroutines.delay
 import java.time.Duration
@@ -99,6 +104,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DecimalStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
+import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 private val arabicLocale = Locale("ar", "EG")
@@ -121,18 +127,35 @@ private val digitRun = Regex("[0-9]+")
 /** أرقام لاتينية معزولة (U+2066 … U+2069) عشان ترتيبها مايتلخبطش وهيه جنب العربي. */
 internal fun String.isolated(): String = digitRun.replace(this) { "\u2066${it.value}\u2069" }
 
-/** 0.37.0: بدل القص بنصغّر الخط: 18 / 16 / 14 / 13sp. */
+/** 0.38.0: سلم مصغّر — أي نص من غير مقاس صريح بينزل من هنا: 14 / 13 / 12 / 11sp. */
 internal fun compactFont(text: String): TextUnit {
     val length = text.trim().length
     return when {
-        length <= 16 -> 18.sp
-        length <= 28 -> 16.sp
-        length <= 42 -> 14.sp
-        else -> 13.sp
+        length <= 16 -> 14.sp
+        length <= 26 -> 13.sp
+        length <= 40 -> 12.sp
+        else -> 11.sp
     }
 }
 
-/** سطر واحد دايمًا: بدون ellipsis وبخط بيتصغر لوحده. */
+/**
+ * 0.38.0: لو النص طويل بننزّل المقاس درجة، عشان «مفيش نص مقصوص».
+ * المقاس الصريح هو السقف، والتنزيل بيحصل بس لما عدد الحروف يطلب كده.
+ */
+private fun shrinkForLength(base: TextUnit, text: String): TextUnit {
+    val length = text.trim().length
+    val steps = when {
+        length <= 12 -> 0
+        length <= 20 -> 1
+        length <= 30 -> 2
+        else -> 3
+    }
+    if (steps == 0) return base
+    val smaller = (base.value - steps).sp
+    return if (smaller.value < 10f) 10.sp else smaller
+}
+
+/** سطر واحد دايمًا: بدون ellipsis وبدون لف — والمقاس بينزل لوحده للنص الطويل. */
 @Composable
 private fun OneLineText(
     text: String,
@@ -142,10 +165,12 @@ private fun OneLineText(
     size: TextUnit? = null,
     textAlign: TextAlign? = null,
 ) {
+    val base = size ?: compactFont(text)
+    val fontSize = if (size == null) base else shrinkForLength(base, text)
     Text(
         text = text,
         color = color,
-        fontSize = size ?: compactFont(text),
+        fontSize = fontSize,
         fontWeight = fontWeight,
         maxLines = 1,
         softWrap = false,
@@ -154,33 +179,51 @@ private fun OneLineText(
     )
 }
 
-// ---------------------------------------------------------------------------
-// 0.34.0: أرقام الشاشة الحقيقية للتلفزيون (مش 720dp اللي كنا بنحسب عليها):
-//   1080×1920 بيكسل / density 1.17 → 923dp ارتفاع × 1641dp عرض.
-//   overscan (الحافة المقطوعة) 54dp من كل ناحية → المساحة الآمنة 815dp ارتفاع.
-//   TvSafe هي اللي شايلة الأرقام دي، وهنا بنستهلكها بس.
-//
-// توزيع ارتفاع الرئيسية (815dp):
-//   هوامش آمنة 108 (54 فوق + 54 تحت — الفرق بين 923 و 815)
-//   + هيدر 60 (اسم 24sp = 34dp + تاريخ 16sp = 22dp، والزراير 44dp)
-//   + شريط الصلاة 52 (سطر 18sp = 25 + فاصل 6 + شريط 4 + بادينج 16)
-//   + كروت المباريات 330 (ثابت — مش weight)
-//   + صف (الصلاة + الطقس) 199 (الباقي)
-//   + صف التطبيقات 72 (0.35.0: كان 96)
-//   + شريط الأخبار 36 (كان 40)
-//   + المسافات 40 (8 + 8 + 8 + 8 + 8)
-//   = 815dp بالظبط، يعني مفيش حاجة تحت الحافة.
-//
-// مع الخط الكبير (largeFont) الكروت بقت 360 واللي بيتقلص هو صف الصلاة والطقس (169).
-// ---------------------------------------------------------------------------
-// 0.37.0: أوزان من ارتفاع الشاشة. 923 − 24 = 899dp:
-// هيدر 64 + شريط صلاة 48 + كروت 360 + مواقيت/طقس 251 + تطبيقات 136 + أخبار 40 = 899.
-private const val HOME_HEADER_WEIGHT = 64f
-private const val HOME_PRAYER_STRIP_WEIGHT = 48f
-private const val HOME_CARDS_WEIGHT = 360f
-private const val HOME_PRAYER_ROW_WEIGHT = 251f
-private const val HOME_APPS_WEIGHT = 136f
-private const val HOME_NEWS_WEIGHT = 40f
+/**
+ * 0.38.0 — أرقام الرئيسية على شاشة 1920×1080 / density 1.17 = 1641×923dp:
+ *
+ *   حافة آمنة (overscan)           12 فوق + 12 تحت = 24
+ *   هيدر (اسم 20sp + تاريخ 12sp)   48
+ *   فاصل                          12
+ *   شريط حالة الصلاة              44
+ *   فاصل                          12
+ *   صف كروت المباريات (ثابت)      240
+ *   فاصل                          12
+ *   مواقيت الصلاة + الطقس         90
+ *   فاصل                          12
+ *   صف التطبيقات (56dp)           56
+ *   فاصل                          12
+ *   شريط الأخبار                  40
+ *   ────────────────────────────────────
+ *   مجموع المحتوى ≈ 602dp من 923dp
+ *
+ * يعني كله بيسع الشاشة من غير قص ولا تراكب، والباقي (≈320dp) بيفضل فاضي تحت.
+ * ولو المحتوى زاد (خط أكبر من الإعدادات أو بلوك إضافي) العمود بيسكرول بدل ما يتراكب.
+ */
+internal object HomeMetrics {
+    /** هامش الأمان من كل ناحية (نفس TvSafe.SAFE_INSET_DP). */
+    const val SAFE_INSET_DP = 12
+
+    /** الفاصل بين البلوكات. */
+    const val GAP_DP = 12
+
+    /** صف الكروت ثابت 240dp — مش weight، فمستحيل يتقلص لصفر. */
+    const val CARDS_DP = 240
+
+    /** صف مواقيت الصلاة جوه الكارت: 48dp، بياخد اسم + وقت لكل صلاة. */
+    const val PRAYER_TIMES_DP = 48
+
+    /** مربع التطبيق وأيقونته. */
+    const val APPS_TILE_DP = 56
+    const val APPS_ICON_DP = 24
+
+    /** شريط الأخبار: 40dp ثابت وبيتعرض دايًا. */
+    const val NEWS_DP = 40
+
+    /** الدرج الجانبي. */
+    const val MENU_WIDTH_DP = 240
+    const val MENU_ROW_DP = 32
+}
 
 private data class MenuItem(val title: String, val ready: Boolean, val route: String? = null)
 
@@ -217,14 +260,14 @@ private fun rememberMinuteClock(): LocalDateTime {
 }
 
 /**
- * الرئيسية — 1641×923dp (density 1.17)، المساحة الآمنة 1533×815dp بعد overscan 54dp.
+ * الرئيسية — 1641×923dp، المساحة الآمنة 1617×899dp بعدoverscan 12dp.
  *
- * من فوق لتحت: هيدر، شريط حالة الصلاة، صف كروت المباريات (ارتفاع ثابت)، مواقيت الصلاة
- * والطقس، صف التطبيقات، وشريط الأخبار العاجلة تحت خالص.
+ * من فوق لتحت: هيدر، شريط حالة الصلاة، صف كروت المباريات (240dp ثابت)،
+ * مواقيت الصلاة والطقس، صف التطبيقات، وشريط الأخبار العاجلة.
  *
- * 0.34.0: صف الكروت بقى بارتفاع ثابت محسوب (HOME_CARD_ROW_DP) مش weight(1f) — صف
- * الوزن كان بقى صفر لما البلوكات الثابتة كبرت، فالكروت اختفت من الشاشة. ولما مفيش
- * بيانات خالص بنعرض 3 كروت بحالة تحميل بنفس الارتفاع (مش صفر).
+ * 0.38.0 — الإصلاح الجذري: الجذر Box(fillMaxSize) → Column(fillMaxSize + verticalScroll).
+ * مفيش أي Modifier.weight على العمود ده، وكل بلوك بارتفاع محتواه (wrapContentHeight)،
+ * فمستحيل حاجة تتراكب أو تتقص: لو المحتوى كبر عن الشاشة بيسكرول.
  */
 @Composable
 fun HomeScreen(
@@ -293,10 +336,10 @@ fun HomeScreen(
     }
 
     // صور الهدافين: بتتجاب مرة واحدة من جدول هدافي كل نادي، والربط بالاسم.
-    LaunchedEffect(matches) {
+    LaunchedEffect(latestMatches) {
         if (scorerPhotos.isNotEmpty()) return@LaunchedEffect
         val photos = mutableMapOf<String, String>()
-        val clubIds = matches.map { it.clubId }.filter { it.isNotBlank() }.distinct()
+        val clubIds = latestMatches.map { it.clubId }.filter { it.isNotBlank() }.distinct()
         for (clubId in clubIds) {
             val table = RemoteData.scorers(clubId) ?: continue
             table.rows.forEach { row ->
@@ -307,36 +350,38 @@ fun HomeScreen(
         if (photos.isNotEmpty()) scorerPhotos = photos
     }
 
-    // 0.37.0: مفيش أرقام ارتفاع ثابتة — الأوزان تحت هي اللي بتقسم المساحة.
-
     GradientBackdrop {
         Box(modifier = Modifier.fillMaxSize()) {
             BackdropWatermark()
 
+            // 0.38.0: عمود واحد بسكرول — مفيش weight، مفيش ارتفاع ثابت على البلوكات.
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .windowInsetsPadding(WindowInsets.safeDrawing)
+                    .verticalScroll(rememberScrollState())
                     .padding(
-                        horizontal = TvSafe.SAFE_INSET_DP.dp,
-                        vertical = TvSafe.SAFE_INSET_DP.dp,
+                        horizontal = HomeMetrics.SAFE_INSET_DP.dp,
+                        vertical = HomeMetrics.SAFE_INSET_DP.dp,
                     ),
+                verticalArrangement = Arrangement.spacedBy(HomeMetrics.GAP_DP.dp),
             ) {
-                Box(modifier = Modifier.fillMaxWidth().weight(HOME_HEADER_WEIGHT)) {
-                    HeaderBar(
-                        name = SaqoulaSettings.state.userName,
-                        refreshing = RefreshBus.working,
-                        onRefresh = refresh,
-                        onMenu = { menuOpen = true },
-                    )
-                }
+                // 5) الهيدر أول عنصر وبارتفاعه الكامل — مفيش offset ولا padding سالب.
+                HeaderBar(
+                    name = SaqoulaSettings.state.userName,
+                    refreshing = RefreshBus.working,
+                    onRefresh = refresh,
+                    onMenu = { menuOpen = true },
+                )
 
-                Box(modifier = Modifier.fillMaxWidth().weight(HOME_PRAYER_STRIP_WEIGHT)) {
-                    PrayerStrip(prayer = prayer, index = 0)
-                }
+                PrayerStrip(prayer = prayer, index = 0)
 
+                // 3) كروت المباريات: ارتفاع 240dp ثابت (مش weight) فبتفضل متساوية.
                 Row(
-                    modifier = Modifier.fillMaxWidth().weight(HOME_CARDS_WEIGHT),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(HomeMetrics.CARDS_DP.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     if (matches.isEmpty()) {
                         repeat(3) { slot ->
@@ -363,31 +408,20 @@ fun HomeScreen(
                 }
 
                 Row(
-                    modifier = Modifier.fillMaxWidth().weight(HOME_PRAYER_ROW_WEIGHT),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    PrayerCard(
-                        prayer = prayer,
-                        modifier = Modifier.weight(1.4f),
-                    )
-                    WeatherCard(
-                        weather = weather,
-                        onClick = onOpenWeather,
-                        modifier = Modifier.weight(1f),
-                    )
+                    PrayerCard(prayer = prayer, modifier = Modifier.weight(1.4f))
+                    WeatherCard(weather = weather, onClick = onOpenWeather, modifier = Modifier.weight(1f))
                 }
 
-                Box(modifier = Modifier.fillMaxWidth().weight(HOME_APPS_WEIGHT)) {
-                    AppsRow(apps = apps, context = context)
-                }
+                AppsRow(apps = apps, context = context)
 
-                Box(modifier = Modifier.fillMaxWidth().weight(HOME_NEWS_WEIGHT)) {
-                    NewsTicker(news, onClick = onOpenNews)
-                }
+                // 6) شريط الأخبار 40dp — بيتعرض دايمًا، حتى لو الأخبار فاضية.
+                NewsTicker(news = news, onClick = onOpenNews)
 
                 val notice = cacheAge
                 if (notice != null) {
-                    Spacer(Modifier.height(4.dp))
                     CacheStatusBar(notice)
                 }
             }
@@ -417,7 +451,7 @@ private fun BackdropWatermark() {
     }
 }
 
-/** الهيدر: الاسم 24sp والتاريـخ 16sp والساعة 32sp (0.34.0: كانوا 40/16/40). */
+/** الهيدر: الاسم 20sp، التاريخ 12sp، الساعة 24sp، والأيقونات 28dp (0.38.0). */
 @Composable
 private fun HeaderBar(
     name: String,
@@ -427,7 +461,6 @@ private fun HeaderBar(
 ) {
     val now = rememberMinuteClock()
     val today = now.toLocalDate()
-    // 0.37.0: الميلادي والهجري في سطر واحد مختصر.
     val dateLine = remember(today) {
         val gregorian = dateFormat.format(today)
         val hijri = hijriFormat.format(HijrahDate.from(today))
@@ -444,28 +477,28 @@ private fun HeaderBar(
                 text = name,
                 color = Gold,
                 fontWeight = FontWeight.Bold,
-                size = 24.sp,
+                size = 20.sp,
                 modifier = Modifier.fillMaxWidth(),
             )
             OneLineText(
                 text = dateLine,
                 color = Muted,
-                size = 14.sp,
+                size = 12.sp,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             MenuButton(onMenu)
             RefreshButton(refreshing = refreshing, onRefresh = onRefresh)
             OneLineText(
-                text = clockFormat.format(now),
+                text = clockFormat.format(now).isolated(),
                 color = SoftWhite,
                 fontWeight = FontWeight.Bold,
-                size = 32.sp,
+                size = 24.sp,
             )
         }
     }
@@ -495,7 +528,7 @@ private fun RefreshButton(refreshing: Boolean, onRefresh: () -> Unit) {
         modifier = Modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .size(32.dp)
+            .size(28.dp)
             .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
@@ -505,7 +538,7 @@ private fun RefreshButton(refreshing: Boolean, onRefresh: () -> Unit) {
         Text(
             text = "⟳",
             color = if (refreshing) Gold else SoftWhite,
-            fontSize = 16.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.rotate(angle),
         )
@@ -520,7 +553,7 @@ private fun MenuButton(onMenu: () -> Unit) {
         modifier = Modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .size(32.dp)
+            .size(28.dp)
             .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
@@ -530,12 +563,13 @@ private fun MenuButton(onMenu: () -> Unit) {
         Text(
             text = "≡",
             color = SoftWhite,
-            fontSize = 16.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
         )
     }
 }
 
+/** الدرج: عرض 240dp، صف 32dp، خط 13sp (0.38.0). */
 @Composable
 private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
     val focusRequester = remember { FocusRequester() }
@@ -550,26 +584,25 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
                 .clickable { onClose() },
         )
 
-        // 0.37.0: 260dp، صف 36dp و2dp بينهم: 13×36 + 12×2 + عنوان 38 + حشو 24 = 554dp.
         Column(
             modifier = Modifier
-                .width(260.dp)
+                .width(HomeMetrics.MENU_WIDTH_DP.dp)
                 .fillMaxHeight()
                 .background(DeepNavy)
                 .border(1.dp, Line)
-                .padding(vertical = 12.dp),
+                .padding(vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
                 text = "الأقسام",
                 color = Gold,
-                fontSize = 22.sp,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 softWrap = false,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
             )
             LazyColumn(
                 modifier = Modifier.fillMaxWidth().weight(1f),
@@ -601,9 +634,9 @@ private fun MenuRow(item: MenuItem, modifier: Modifier = Modifier, onOpen: () ->
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(36.dp)
+            .height(HomeMetrics.MENU_ROW_DP.dp)
             .background(if (focused) Gold.copy(alpha = 0.16f) else Color.Transparent, shape)
-            .border(2.dp, if (focused) Gold else Color.Transparent, shape)
+            .border(1.dp, if (focused) Gold else Color.Transparent, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen() }
             .padding(horizontal = 8.dp),
@@ -614,17 +647,18 @@ private fun MenuRow(item: MenuItem, modifier: Modifier = Modifier, onOpen: () ->
             text = item.title,
             color = if (focused) Gold else SoftWhite,
             fontWeight = FontWeight.SemiBold,
+            size = 13.sp,
             modifier = Modifier.weight(1f),
         )
         if (!item.ready) {
-            OneLineText(text = "قريباً", color = Muted.copy(alpha = 0.7f))
+            OneLineText(text = "قريباً", color = Muted.copy(alpha = 0.7f), size = 11.sp)
         }
     }
 }
 
 /**
- * شريط حالة الصلاة: «العشاء بعد 23 دقيقة» + شريط تقدم 4dp بين الصلاة اللي فاتت
- * واللي جاية. ارتفاعه الثابت في حساب الرئيسية = HOME_PRAYER_STRIP_DP (52dp).
+ * شريط حالة الصلاة: «العشاء بعد 23 دقيقة» + شريط تقدم 4dp.
+ * ارتفاعه ≈44dp: حشو 6 + سطر 20 + 4 + شريط 4 + 6.
  */
 @Composable
 private fun PrayerStrip(prayer: PrayerTimes, index: Int) {
@@ -637,8 +671,8 @@ private fun PrayerStrip(prayer: PrayerTimes, index: Int) {
             .entranceStagger(index)
             .background(CardNavy, shape)
             .border(1.dp, Line, shape)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -653,9 +687,10 @@ private fun PrayerStrip(prayer: PrayerTimes, index: Int) {
                 },
                 color = SoftWhite,
                 fontWeight = FontWeight.SemiBold,
+                size = 13.sp,
                 modifier = Modifier.weight(1f),
             )
-            OneLineText(text = prayer.city, color = Muted, size = 14.sp)
+            OneLineText(text = prayer.city, color = Muted, size = 12.sp)
         }
 
         Box(
@@ -677,16 +712,10 @@ private fun PrayerStrip(prayer: PrayerTimes, index: Int) {
 }
 
 /**
- * كارت المباراة — نسخة 0.34.0 على المرجع اللي بعته صاحب المشروع:
- *
- * 1. فوق في النص: اسم البطولة بلون فاتح خفيف (16sp).
- * 2. شعارين 32dp على الطرفين، وتحتهما اسم الفريق بالعربي (16sp) عبر matchTeamName.
- * 3. النتيجة الكبيرة في النص (22sp) وتحتها حالة «النهائية» / «الدقيقة X» (16sp).
- * 4. سطر أهداف لكل فريق: صورة اللاعب 20dp (أو كورة) + الاسم + الدقيقة بين قوسين «(63)».
- * 5. تحت: القناة على اليمين والمعلق تحتها، والاستاد والحكم على الشمال.
- *
- * المحتوى ~199dp والكارت 330dp ثابت، والتوزيع SpaceBetween فالكارت بيمتلى من فوق
- * لتحت من غير أي فراغ ميت ومن غير أي قص.
+ * كارت المباراة — 0.38.0: الكارت 240dp ثابت، والمحتوى جواه ≤ 240dp:
+ *   بطولة 12sp (16) + صف الفرق (24 شعار) + العدّاد 13sp (17) + سطرين أهداف (18+18)
+ *   + أربع سطور قناة/معلق/ملعب/حكم 12sp (16×4 = 64) = 157dp
+ *   + التوزيع SpaceEvenly بيوزّع الـ83dp الباقية كمسافات متساوية (مفيش تراكب).
  */
 @Composable
 private fun MatchCard(
@@ -721,12 +750,13 @@ private fun MatchCard(
             .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onClick() }
-            .padding(8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.SpaceEvenly,
     ) {
         OneLineText(
             text = (match.competition ?: match.clubName).isolated(),
             color = GoldSoft.copy(alpha = 0.9f),
+            size = 12.sp,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )
@@ -741,12 +771,13 @@ private fun MatchCard(
                 text = homeName,
                 color = SoftWhite,
                 fontWeight = FontWeight.SemiBold,
+                size = 14.sp,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = score,
                 color = Gold,
-                fontSize = if (score == "×") 18.sp else 22.sp,
+                fontSize = if (score == "×") 16.sp else 20.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 softWrap = false,
@@ -755,6 +786,7 @@ private fun MatchCard(
                 text = awayName,
                 color = SoftWhite,
                 fontWeight = FontWeight.SemiBold,
+                size = 14.sp,
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.End,
             )
@@ -765,6 +797,7 @@ private fun MatchCard(
             text = cardStatusText(match).isolated(),
             color = matchStatusColor(match),
             fontWeight = FontWeight.SemiBold,
+            size = 13.sp,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )
@@ -773,6 +806,7 @@ private fun MatchCard(
             OneLineText(
                 text = "مفيش أهداف",
                 color = Muted,
+                size = 12.sp,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
             )
@@ -784,31 +818,35 @@ private fun MatchCard(
         OneLineText(
             text = (channel?.name ?: "لم يُعلن").isolated(),
             color = Muted,
+            size = 12.sp,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )
         OneLineText(
             text = (channel?.commentator ?: "لم يُعلن").isolated(),
             color = Muted.copy(alpha = 0.85f),
+            size = 12.sp,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )
         OneLineText(
             text = "🏟 ${match.venue ?: "لم يُعلن"}",
             color = Muted,
+            size = 12.sp,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )
         OneLineText(
             text = "⚖ ${match.referee ?: "لم يُعلن"}",
             color = Muted.copy(alpha = 0.85f),
+            size = 12.sp,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )
     }
 }
 
-/** كارت تحميل بنفس الارتفاع الثابت — بيظهر 3 مرات لو المباريات لسه مجاتش. */
+/** كارت تحميل بنفس ارتفاع الصف (240dp) — بيظهر 3 مرات لو المباريات لسه مجاتش. */
 @Composable
 private fun MatchCardPlaceholder(index: Int, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(SaqoulaRadius.Card)
@@ -817,36 +855,18 @@ private fun MatchCardPlaceholder(index: Int, modifier: Modifier = Modifier) {
             .entranceStagger(index)
             .background(CardNavy.copy(alpha = 0.55f), shape)
             .border(1.dp, Line, shape)
-            .padding(10.dp),
+            .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        PulseDot(dotSize = 10.dp)
-        Spacer(Modifier.height(8.dp))
-        OneLineText(text = "بيتم التحميل…", color = Muted)
-    }
-}
-
-/** شعار الفريق 32dp (كان 40) واسمه بالعربي تحته 16sp (كان 18). */
-@Composable
-private fun TeamBadge(name: String, logo: String?, modifier: Modifier = Modifier) {
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        RemoteImage(url = logo, size = 24.dp, letter = name)
-        OneLineText(
-            text = name,
-            color = SoftWhite,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.weight(1f),
-        )
+        PulseDot(dotSize = 8.dp)
+        Spacer(Modifier.height(6.dp))
+        OneLineText(text = "بيتم التحميل…", color = Muted, size = 12.sp)
     }
 }
 
 /**
- * سطر أهداف فريق واحد: صورة اللاعب 20dp (أو كورة) + الاسم + الدقيقة بين قوسين.
+ * سطر أهداف فريق واحد: صورة اللاعب 16dp (أو كورة) + الاسم + الدقيقة بين قوسين.
  * لو الهدف مالوش صورة، بنجيبها من جدول الهدافين بالاسم. ولو مفيش أهداف مسجلة في
  * goals بنرجع لأسماء الهدافين النصية من matches.json.
  */
@@ -873,69 +893,61 @@ private fun TeamGoalsLine(
         if (first != null) {
             RemoteImage(
                 url = first.image ?: photos[scorerKey(first.player)],
-                size = 20.dp,
+                size = 16.dp,
                 letter = first.player,
             )
         } else {
-            Text(text = "⚽", color = Gold, fontSize = 16.sp, maxLines = 1, softWrap = false)
+            Text(text = "⚽", color = Gold, fontSize = 12.sp, maxLines = 1, softWrap = false)
         }
         OneLineText(text = text.isolated(), color = SoftWhite, modifier = Modifier.weight(1f))
     }
 }
 
-/** شارة «مباشر»: خلفية حمراء خفيفة + نقطة نبض. */
-@Composable
-private fun LiveBadge() {
-    Row(
-        modifier = Modifier
-            .background(Live.copy(alpha = 0.18f), RoundedCornerShape(SaqoulaRadius.Pill))
-            .padding(horizontal = 8.dp, vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        PulseDot(dotSize = 8.dp)
-        Text(
-            text = "مباشر",
-            color = Live,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-        )
-    }
-}
-
-/** كارت مواقيت الصلاة — «الصلاة اللي جاية» بتتحسب من ساعة داخلية. */
+/**
+ * كارت مواقيت الصلاة — 0.38.0:
+ * 4) صف المواقيت Row، وجوه كل صلاة Column (اسم 12sp فوق وقت 14sp)،
+ *    وارتفاع الصف 48dp — عشان الوقت مايتقصش لصفر زي 0.37.
+ */
 @Composable
 private fun PrayerCard(prayer: PrayerTimes, modifier: Modifier = Modifier) {
     val now = rememberMinuteClock()
     val nextName = prayerProgress(prayer.times, now.toLocalTime())?.nextName
     Column(
         modifier = modifier
-            .fillMaxHeight()
             .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
             .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-            .padding(10.dp),
+            .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         OneLineText(
             text = "مواقيت الصلاة • ${prayer.city}",
             color = Gold,
             fontWeight = FontWeight.Bold,
+            size = 13.sp,
         )
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(HomeMetrics.PRAYER_TIMES_DP.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             prayer.times.forEach { (name, time) ->
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
                     OneLineText(
                         text = name,
                         color = if (name == nextName) Gold else Muted,
                         fontWeight = if (name == nextName) FontWeight.Bold else FontWeight.Normal,
+                        size = 12.sp,
                     )
                     OneLineText(
                         text = prayerTimeFormat.format(time).isolated(),
                         color = if (name == nextName) Gold else SoftWhite,
                         fontWeight = FontWeight.SemiBold,
+                        size = 14.sp,
                     )
                 }
             }
@@ -943,7 +955,7 @@ private fun PrayerCard(prayer: PrayerTimes, modifier: Modifier = Modifier) {
     }
 }
 
-/** كارت الطقس في الرئيسية — عليه فوكس وضغطة بتفتح شاشة تفاصيل الطقس. */
+/** كارت الطقس — الحرارة 20sp والباقي 12sp (0.38.0). */
 @Composable
 private fun WeatherCard(
     weather: Weather,
@@ -954,14 +966,13 @@ private fun WeatherCard(
     val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
         modifier = modifier
-            .fillMaxHeight()
             .focusLift(focused, cornerRadius = SaqoulaRadius.M)
             .pressBounce()
             .background(if (focused) CardNavyHigh else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onClick() }
-            .padding(10.dp),
+            .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -970,13 +981,16 @@ private fun WeatherCard(
                 color = Gold,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false,
             )
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(6.dp))
             Column {
-                OneLineText(text = weather.now.condition, color = SoftWhite)
+                OneLineText(text = weather.now.condition, color = SoftWhite, size = 12.sp)
                 OneLineText(
                     text = (weather.now.feelsLikeC?.let { "بيحس زي $it°" } ?: weather.city).isolated(),
                     color = Muted,
+                    size = 12.sp,
                 )
             }
         }
@@ -986,19 +1000,19 @@ private fun WeatherCard(
         ) {
             weather.forecast.take(5).forEach { day ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    OneLineText(text = day.day, color = Muted)
-                    OneLineText(text = "${day.high}°".isolated(), color = SoftWhite)
+                    OneLineText(text = day.day, color = Muted, size = 12.sp)
+                    OneLineText(text = "${day.high}°".isolated(), color = SoftWhite, size = 12.sp)
                 }
             }
         }
     }
 }
 
-/** 0.36.0: صف التطبيقات — مربع 72dp، أيقونة 32dp، اسم 16sp سطر واحد. */
+/** 0.38.0: مربع التطبيق 56dp، الأيقونة 24dp، الاسم 12sp سطر واحد. */
 @Composable
 private fun AppsRow(apps: List<DeviceApp>, context: Context) {
     if (apps.isEmpty()) return
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(items = apps, key = { app -> app.packageName }) { app ->
             var focused by remember { mutableStateOf(false) }
             val shape = RoundedCornerShape(SaqoulaRadius.S)
@@ -1006,29 +1020,34 @@ private fun AppsRow(apps: List<DeviceApp>, context: Context) {
                 modifier = Modifier
                     .focusLift(focused, cornerRadius = SaqoulaRadius.S)
                     .pressBounce()
-                    .width(96.dp)
-                    .fillMaxHeight()
+                    .size(HomeMetrics.APPS_TILE_DP.dp)
                     .background(CardNavy, shape)
                     .border(1.dp, if (focused) Gold else Line, shape)
                     .onFocusChanged { focused = it.isFocused }
                     .clickable { AppsRepository.launch(context, app.packageName) }
-                    .padding(6.dp),
+                    .padding(3.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(2.dp),
+                verticalArrangement = Arrangement.Center,
             ) {
                 val icon = app.icon
                 if (icon != null) {
                     Image(
                         bitmap = icon,
                         contentDescription = app.label,
-                        modifier = Modifier.size(56.dp),
+                        modifier = Modifier.size(HomeMetrics.APPS_ICON_DP.dp),
                     )
                 } else {
-                    Box(modifier = Modifier.size(56.dp).background(Gold.copy(alpha = 0.2f), CircleShape))
+                    Box(
+                        modifier = Modifier
+                            .size(HomeMetrics.APPS_ICON_DP.dp)
+                            .background(Gold.copy(alpha = 0.2f), CircleShape),
+                    )
                 }
+                Spacer(Modifier.height(2.dp))
                 OneLineText(
                     text = app.label,
                     color = SoftWhite,
+                    size = 12.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -1037,17 +1056,32 @@ private fun AppsRow(apps: List<DeviceApp>, context: Context) {
     }
 }
 
-/** شريط الأخبار العاجلة — الإزاحة بتتقري جوه offset { } فمفيش recomposition كل فريم. */
+/**
+ * شريط الأخبار العاجلة — 0.38.0 (إصلاح اختفاء الشريط):
+ *
+ * 1) الشريط بيترسم دايمًا (40dp)، ولو الأخبار فاضية بيكتب «مفيش أخبار دلوقتي».
+ * 2) النص بيتكرر جوه Row واحد مكوّن من نسخ متتالية بعرض النص + فاصل، والـRow
+ *    بيتقاس بعرض غير محدود (wrapContentWidth(unbounded = true)) فمفيش نسخة بتتقص.
+ * 3) الأبعاد (عرض النص، طول الدورة، عدد النسخ، المدة) بتتحسب مرة واحدة بـremember
+ *    على (النص، عرض الحاوية) — مش كل recomposition.
+ * 4) الأنيميشن بين 0 و(طول الدورة × عدد الدورات) — رقم مضاعف بالظبط لطول الدورة،
+ *    والإزاحة بتتحسب `shift % period`، فآخر الفريم = أول فريم بالظبط: مفيش قفزة
+ *    ومفيش فاضي، والشاشة دايمًا فيها نص.
+ * 5) لو «تقليل الحركة» مفعّل: سطر ثابت بيتغير كل 5 ثواني، من غير أي أنيميشن.
+ */
 @Composable
 private fun NewsTicker(news: List<String>, onClick: () -> Unit) {
-    if (news.isEmpty()) return
     var focused by remember { mutableStateOf(false) }
-    val line = news.joinToString("     •     ")
+    val reducedMotion = LocalReducedMotion.current
+    val items = remember(news) {
+        if (news.isEmpty()) listOf("مفيش أخبار دلوقتي") else news
+    }
+    val empty = news.isEmpty()
 
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .fillMaxHeight()
+            .height(HomeMetrics.NEWS_DP.dp)
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
             .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
@@ -1058,47 +1092,132 @@ private fun NewsTicker(news: List<String>, onClick: () -> Unit) {
             )
             .onFocusChanged { focused = it.isFocused }
             .clickable { onClick() }
+            .clipToBounds()
             .padding(horizontal = 10.dp),
     ) {
-        val density = LocalDensity.current
-        val containerWidth = constraints.maxWidth.toFloat()
-        val textWidth = with(density) { (line.length * 8).dp.toPx() }
-        val duration = ((textWidth + containerWidth) / 40f).toInt().coerceIn(15000, 90000)
-
-        val transition = rememberInfiniteTransition(label = "news")
-        val shift by transition.animateFloat(
-            initialValue = containerWidth * 0.95f,
-            targetValue = -textWidth,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = duration, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart,
-            ),
-            label = "newsShift",
-        )
-
         Row(
             modifier = Modifier.fillMaxHeight(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = "عاجل",
-                color = Live,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.width(10.dp))
-            Box(
-                modifier = Modifier.weight(1f).fillMaxHeight().clipToBounds(),
-                contentAlignment = Alignment.CenterStart,
-            ) {
+            if (!empty) {
                 Text(
-                    text = line,
-                    color = SoftWhite,
-                    fontSize = 16.sp,
+                    text = "عاجل",
+                    color = Live,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     softWrap = false,
-                    modifier = Modifier.offset { IntOffset(shift.roundToInt(), 0) },
                 )
+                Spacer(Modifier.width(8.dp))
+            }
+
+            if (reducedMotion) {
+                StaticNewsLine(items = items, empty = empty, modifier = Modifier.weight(1f))
+            } else {
+                MarqueeNewsLine(items = items, modifier = Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/** سطر ثابت بيتغير كل 5 ثواني — بيتستخدم لما «تقليل الحركة» مفعّل. */
+@Composable
+private fun StaticNewsLine(
+    items: List<String>,
+    empty: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    var index by remember(items) { mutableStateOf(0) }
+    LaunchedEffect(items) {
+        if (items.size <= 1) return@LaunchedEffect
+        while (true) {
+            delay(5_000L)
+            index = (index + 1) % items.size
+        }
+    }
+    val text = items[index % items.size]
+    Box(
+        modifier = modifier.fillMaxHeight().clipToBounds(),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(
+            text = if (empty) text else "• $text",
+            color = if (empty) Muted else SoftWhite,
+            fontSize = 12.sp,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
+}
+
+/** سطر متمرر أفقي — نسخ متكررة وإزاحة modulo طول الدورة. */
+@Composable
+private fun MarqueeNewsLine(items: List<String>, modifier: Modifier = Modifier) {
+    val line = items.joinToString("     •     ")
+    val density = LocalDensity.current
+    val measurer = rememberTextMeasurer()
+    val baseStyle = LocalTextStyle.current
+    val marqueeStyle = remember(baseStyle) {
+        baseStyle.copy(fontSize = 12.sp, fontWeight = FontWeight.Normal)
+    }
+
+    BoxWithConstraints(modifier = modifier.fillMaxHeight()) {
+        val containerWidth = constraints.maxWidth.toFloat()
+
+        // 2) الأبعاد بتتحسب مرة واحدة للـ(نص، عرض الحاوية).
+        val textWidth = remember(line, containerWidth, marqueeStyle) {
+            measurer.measure(
+                text = line,
+                style = marqueeStyle,
+                softWrap = false,
+                maxLines = 1,
+            ).size.width.toFloat()
+        }
+        val gapPx = remember(density) { with(density) { 48.dp.toPx() } }
+        val period = remember(textWidth, gapPx) { (textWidth + gapPx).coerceAtLeast(1f) }
+        val copies = remember(period, containerWidth) {
+            (ceil((containerWidth + period) / period).toInt() + 1).coerceIn(2, 8)
+        }
+        val cycles = remember(period, containerWidth, textWidth) {
+            ceil((containerWidth + textWidth) / period).coerceAtLeast(1f)
+        }
+        val totalShift = remember(period, cycles) { period * cycles }
+        val durationMs = remember(totalShift, density) {
+            ((totalShift / (40f * density.density)) * 1000f).toInt().coerceIn(12_000, 90_000)
+        }
+
+        val transition = rememberInfiniteTransition(label = "newsMarquee")
+        val shift by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = totalShift,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = durationMs, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "newsShift",
+        )
+        val offsetX = -(shift % period)
+
+        Box(
+            modifier = Modifier.fillMaxSize().clipToBounds(),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Row(
+                modifier = Modifier
+                    .wrapContentWidth(unbounded = true)
+                    .offset { IntOffset(offsetX.roundToInt(), 0) },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                repeat(copies) { copy ->
+                    if (copy > 0) Spacer(Modifier.width(48.dp))
+                    Text(
+                        text = line,
+                        color = SoftWhite,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
+                }
             }
         }
     }
@@ -1114,7 +1233,7 @@ private fun CacheStatusBar(text: String) {
             .padding(horizontal = 10.dp, vertical = 2.dp),
         horizontalArrangement = Arrangement.Center,
     ) {
-        OneLineText(text = text.isolated(), color = Muted)
+        OneLineText(text = text.isolated(), color = Muted, size = 14.sp)
     }
 }
 
