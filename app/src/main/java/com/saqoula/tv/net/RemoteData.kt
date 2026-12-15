@@ -3,6 +3,7 @@ package com.saqoula.tv.net
 import com.saqoula.tv.data.ClubBadge
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.CompetitionTable
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.FixturesRepository
 import com.saqoula.tv.data.NewsFeed
@@ -14,6 +15,7 @@ import com.saqoula.tv.data.RadioStation
 import com.saqoula.tv.data.Reciter
 import com.saqoula.tv.data.ScorersTable
 import com.saqoula.tv.data.SeedRepository
+import com.saqoula.tv.data.StandingsRepository
 import com.saqoula.tv.data.TeamForm
 import com.saqoula.tv.data.TeamProfile
 import com.saqoula.tv.data.TeamRepository
@@ -34,9 +36,9 @@ import java.time.format.DateTimeFormatter
  */
 object RemoteData {
 
-    private const val BASE_URL = "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/data/"
+    private const val BASE_URL = "raw.githubusercontent.com [[personal-link-ukv7x9jdgbxq-8SNZ]]"
 
-    private const val PRAYER_API = "https://api.aladhan.com/v1/timings/"
+    private const val PRAYER_API = "api.aladhan.com [[personal-link-phrsjn4btgnu-WNZF]]"
 
     private const val TIMEOUT_MS = 8_000
 
@@ -51,6 +53,10 @@ object RemoteData {
 
     /** كل مباريات اليوم + الـ7 أيام الجاية من البطولات المهمة — لتبويب «كل المباريات». */
     suspend fun fixtures(): List<Fixture>? = fetch("fixtures.json") { FixturesRepository.parse(it) }
+
+    /** جداول الترتيب الكاملة للبطولات المهمة (0.20.0) — لشاشة «الترتيب» وصفحة الفريق. */
+    suspend fun standings(): List<CompetitionTable>? =
+        fetch("standings.json") { StandingsRepository.parse(it) }
 
     suspend fun weather(): Weather? = fetch("weather.json") { WeatherRepository.parse(it) }
 
