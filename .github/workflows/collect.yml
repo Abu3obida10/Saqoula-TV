@@ -36,6 +36,14 @@ jobs:
         continue-on-error: true
         run: python scripts/collect_standings.py
 
+      # 0.32.0: ملف هدافين لكل بطولة في standings.json → docs/data/scorers_<competition_id>.json
+      # (goals/assists/penalty_goals/penalty_missed/rating/yellow_cards/red_cards/player_image/player_ar)
+      # أول تشغيلة بتعمل كل البطولات؛ لو التشغيلة اللي فاتت عدّت 5 دقايق بيلف على مجموعتين بالتناوب
+      - name: Collect competition scorers
+        continue-on-error: true
+        timeout-minutes: 9
+        run: python scripts/collect_scorers_all.py
+
       - name: Collect team tables
         continue-on-error: true
         run: python scripts/collect_matches.py --only teams
