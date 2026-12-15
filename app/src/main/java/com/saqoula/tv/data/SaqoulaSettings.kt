@@ -24,6 +24,7 @@ data class PrayerCity(
  * ومفتاح صوت إشعار الأذان.
  * 0.21.0: welcomeSeen — شاشة الترحيب بتظهر مرة واحدة بس، و«إعادة الترحيب»
  * في الإعدادات بترجّعها.
+ * 0.26.0: morningBriefEnabled / morningBriefHour — ملخص الصباح.
  */
 data class AppSettings(
     val userName: String = DEFAULT_USER_NAME,
@@ -38,6 +39,9 @@ data class AppSettings(
     val prayerIsha: Boolean = true,
     val prayerSound: Boolean = true,
     val welcomeSeen: Boolean = false,
+    // 0.26.0: ملخص الصباح — إشعار يومي اختياري بالساعة اللي يختارها المستخدم.
+    val morningBriefEnabled: Boolean = false,
+    val morningBriefHour: Int = 8,
 ) {
 
     val city: PrayerCity
@@ -110,6 +114,8 @@ object SaqoulaSettings {
     private const val KEY_PRAYER_ISHA = "prayer_isha"
     private const val KEY_PRAYER_SOUND = "prayer_sound"
     private const val KEY_WELCOME_SEEN = "welcome_seen"
+    private const val KEY_MORNING_ENABLED = "morning_brief_enabled"
+    private const val KEY_MORNING_HOUR = "morning_brief_hour"
 
     var state by mutableStateOf(AppSettings())
         private set
@@ -131,6 +137,8 @@ object SaqoulaSettings {
             prayerIsha = prefs.getBoolean(KEY_PRAYER_ISHA, true),
             prayerSound = prefs.getBoolean(KEY_PRAYER_SOUND, true),
             welcomeSeen = prefs.getBoolean(KEY_WELCOME_SEEN, false),
+            morningBriefEnabled = prefs.getBoolean(KEY_MORNING_ENABLED, false),
+            morningBriefHour = prefs.getInt(KEY_MORNING_HOUR, 8).coerceIn(0, 23),
         )
     }
 
@@ -193,6 +201,19 @@ object SaqoulaSettings {
     fun setPrayerSound(context: Context, enabled: Boolean) {
         state = state.copy(prayerSound = enabled)
         prefs(context).edit().putBoolean(KEY_PRAYER_SOUND, enabled).apply()
+    }
+
+    /** مفتاح «ملخص الصباح» — الجدولة نفسها في MorningBrief.schedule. */
+    fun setMorningBriefEnabled(context: Context, enabled: Boolean) {
+        state = state.copy(morningBriefEnabled = enabled)
+        prefs(context).edit().putBoolean(KEY_MORNING_ENABLED, enabled).apply()
+    }
+
+    /** ساعة الإشعار (0..23) — بتتحفظ وبتتعاد الجدولة عليها. */
+    fun setMorningBriefHour(context: Context, hour: Int) {
+        val safe = hour.coerceIn(0, 23)
+        state = state.copy(morningBriefHour = safe)
+        prefs(context).edit().putInt(KEY_MORNING_HOUR, safe).apply()
     }
 
     private fun prefs(context: Context): SharedPreferences =
