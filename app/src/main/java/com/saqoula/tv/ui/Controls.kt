@@ -21,6 +21,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.ui.theme.CardNavy
@@ -30,7 +31,6 @@ import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
-import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 
@@ -38,6 +38,8 @@ import com.saqoula.tv.ui.theme.SoftWhite
  * عناصر مشتركة بين شاشات القرآن والإذاعات والأذكار:
  * زرار صغير (رجوع / تبويب / تشغيل) وشريط «بيشتغل دلوقتي» اللي بيقفل الصوت.
  * كل عنصر بياخد فوكس بيكبر ويلمع (focusLift) وبيتضغط بضغطة الريموت (pressBounce).
+ *
+ * 0.38.0: خط التبويبات 14sp والصف ≈ 32dp (حشو 6 فوق وتحت).
  */
 
 @Composable
@@ -64,13 +66,13 @@ fun ChipButton(
             .border(1.dp, if (selected || focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onAction() }
-            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
+            .padding(horizontal = 12.dp, vertical = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = label,
             color = if (selected) Gold else SoftWhite,
-            fontSize = SaqoulaType.caption,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -88,9 +90,9 @@ fun NowPlayingBar(modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .background(CardNavy, shape)
             .border(1.dp, Line, shape)
-            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
+            .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         if (playback.playing) PulseDot(dotSize = 8.dp)
         Column(modifier = Modifier.weight(1f)) {
