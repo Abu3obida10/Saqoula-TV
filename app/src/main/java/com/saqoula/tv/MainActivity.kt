@@ -56,6 +56,7 @@ import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.ScreenZoom
 import com.saqoula.tv.data.SeedRepository
+import com.saqoula.tv.data.XtreamSeed
 import com.saqoula.tv.diagnostics.ErrorLog
 import com.saqoula.tv.image.ImageDiskCache
 import com.saqoula.tv.net.RemoteData
@@ -93,7 +94,11 @@ import com.saqoula.tv.ui.theme.SaqoulaMotion
 import com.saqoula.tv.ui.theme.SaqoulaTheme
 import com.saqoula.tv.update.Updater
 import java.time.OffsetDateTime
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * الشاشة الحالية. الحالة محفوظة بـrememberSaveable عشان لو النظام قتل التطبيق
@@ -305,6 +310,10 @@ class MainActivity : ComponentActivity() {
         SaqoulaNotifications.ensureChannels(this)
         // 0.65.0: جدولة تنبيه قبل الصلاة والأذان والإقامة من الإعدادات المحفوظة.
         PrayerAdhan.start(this)
+        // 0.68.0: زرع حسابات Xtream المبدئية على أول تشغيل بس — في الخلفية، مش بيوقف الفتح.
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            runCatching { XtreamSeed.runIfNeeded(applicationContext) }
+        }
         readNotificationIntent(intent)
         setContent {
             val density = LocalDensity.current
