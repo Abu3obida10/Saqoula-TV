@@ -84,11 +84,12 @@ import kotlinx.coroutines.withContext
  * ومن 0.23.0: تصدير واستيراد الإعدادات،
  * ومن 0.25.0: حجم البيانات المؤقتة على الجهاز وزرار مسحها،
  * ومن 0.26.0: «ملخص الصباح» — مفتاح وميعاد الإشعار ومعاينة،
- * ومن 0.27.0: مفيش «إعادة الترحيب» — الشاشة دي اتشالت خالص.
+ * ومن 0.27.0: مفيش «إعادة الترحيب» — الشاشة دي اتشالت خالص،
+ * ومن 0.60.0: مدخل لشاشة «فحص النظام».
  * كل إعداد بيتحفظ على الجهاز وبيتطبق على طول من غير إعادة تشغيل.
  */
 @Composable
-fun SettingsScreen(onBack: () -> Unit) {
+fun SettingsScreen(onBack: () -> Unit, onOpenDiagnostics: () -> Unit = {}) {
     BackHandler { onBack() }
 
     val context = LocalContext.current
@@ -171,6 +172,20 @@ fun SettingsScreen(onBack: () -> Unit) {
                     modifier = Modifier.weight(1.15f).fillMaxHeight(),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
                 ) {
+                    // 0.60.0: فحص النظام — مدخل سريع لشاشة التشخيص.
+                    item {
+                        SettingsCard(title = "فحص النظام") {
+                            Text(
+                                text = "بيفحص النت وروابط البيانات والتخزين والمشغل وقوائم IPTV والتنبيهات والتحديث، وبعدها بيعرض سجل الأخطاء.",
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            ChipButton(label = "افتح فحص النظام", onAction = onOpenDiagnostics)
+                        }
+                    }
+
                     // 0.25.0: البيانات المؤقتة — حجمها على الجهاز وزرار مسحها.
                     item {
                         SettingsCard(title = "البيانات المؤقتة") {
