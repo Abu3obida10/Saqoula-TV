@@ -1,0 +1,113 @@
+{
+  "updated_at": "2026-12-15T17:12:03.160170+02:00",
+  "fixtures_total": 109,
+  "lineups_complete": 0,
+  "lineups_complete_pct": 0.0,
+  "lineups_partial": 0,
+  "lineups_available_flag": 35,
+  "lineups_complete_by_source": {},
+  "referee": 43,
+  "referee_ar": 3,
+  "venue": 86,
+  "venue_ar": 67,
+  "attendance": 40,
+  "channel": 20,
+  "channels_list": 0,
+  "var_referees": 0,
+  "commentator": 26,
+  "fotmob_id": 0,
+  "espn_id": 0,
+  "per_competition": {
+    "دوري المؤتمر الأوروبي": {
+      "total": 18,
+      "lineups_complete": 0,
+      "referee": 18,
+      "venue": 18,
+      "channel": 0
+    },
+    "كأس ملك إسبانيا": {
+      "total": 16,
+      "lineups_complete": 0,
+      "referee": 12,
+      "venue": 16,
+      "channel": 5
+    },
+    "الدوري السعودي": {
+      "total": 11,
+      "lineups_complete": 0,
+      "referee": 2,
+      "venue": 9,
+      "channel": 2
+    },
+    "الدوري المصري": {
+      "total": 10,
+      "lineups_complete": 0,
+      "referee": 3,
+      "venue": 6,
+      "channel": 3
+    },
+    "الدوري الإنجليزي": {
+      "total": 9,
+      "lineups_complete": 0,
+      "referee": 1,
+      "venue": 7,
+      "channel": 0
+    },
+    "الدوري الإيطالي": {
+      "total": 8,
+      "lineups_complete": 0,
+      "referee": 0,
+      "venue": 8,
+      "channel": 0
+    },
+    "الدوري الألماني": {
+      "total": 8,
+      "lineups_complete": 0,
+      "referee": 0,
+      "venue": 4,
+      "channel": 0
+    },
+    "الدوري الإسباني": {
+      "total": 8,
+      "lineups_complete": 0,
+      "referee": 1,
+      "venue": 8,
+      "channel": 8
+    },
+    "كأس الكونفدرالية الأفريقية": {
+      "total": 7,
+      "lineups_complete": 0,
+      "referee": 0,
+      "venue": 2,
+      "channel": 0
+    },
+    "دوري أبطال أفريقيا": {
+      "total": 6,
+      "lineups_complete": 0,
+      "referee": 0,
+      "venue": 2,
+      "channel": 0
+    },
+    "كأس الرابطة الإنجليزية": {
+      "total": 4,
+      "lineups_complete": 0,
+      "referee": 4,
+      "venue": 4,
+      "channel": 1
+    },
+    "كأس إيطاليا": {
+      "total": 2,
+      "lineups_complete": 0,
+      "referee": 2,
+      "venue": 2,
+      "channel": 1
+    },
+    "كأس السوبر السعودي": {
+      "total": 2,
+      "lineups_complete": 0,
+      "referee": 0,
+      "venue": 0,
+      "channel": 0
+    }
+  }
+}
