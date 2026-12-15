@@ -98,7 +98,7 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42614",
       "player_id": 42614,
       "penalty_goals": 5,
-      "penalty_missed": null,
+      "penalty_missed": 0,
       "rating": 7.0,
       "yellow_cards": 2,
       "red_cards": null,
@@ -209,8 +209,8 @@
       "penalties": 2,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/10954",
       "player_id": 10954,
-      "penalty_goals": null,
-      "penalty_missed": null,
+      "penalty_goals": 2,
+      "penalty_missed": 1,
       "rating": null,
       "yellow_cards": null,
       "red_cards": null,
@@ -251,7 +251,7 @@
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-15T11:35:47.865344+02:00",
+  "fetched_at": "2026-12-15T11:43:44.426156+02:00",
   "stats_fields": {
     "penalty_goals": "ضربات الجزاء اللي سجلها (جدول Penalties Scored)",
     "penalty_missed": "اللي ضيّعها = سدد ناقص سجل (جدول Penalties Scored)؛ null لو اللاعب مش في الجدول",
@@ -264,9 +264,9 @@
   "stats_coverage": {
     "players": 15,
     "with_rating": 14,
-    "with_penalties": 14,
+    "with_penalties": 15,
     "with_cards": 14,
     "with_assists": 10
   },
-  "stats_updated_at": "2026-12-15T11:37:38.869405+02:00"
+  "stats_updated_at": "2026-12-15T11:44:00.357969+02:00"
 }
