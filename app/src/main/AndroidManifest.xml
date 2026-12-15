@@ -4,13 +4,13 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- 0.16.0: إشعارات المباريات والأذان — إذن الإشعارات (13+)، إعادة الجدولة بعد الريستارت، المنبّهات الدقيقة -->
+    <!-- 0.16.0: إشعارات المباريات والأذان -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- 0.17.0: التحديث الذاتي — تنزيل الـAPK من GitHub وتثبيته من جوّه التطبيق -->
+    <!-- 0.17.0: التحديث الذاتي -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <uses-feature
@@ -27,7 +27,7 @@
         android:allowBackup="true"
         android:banner="@drawable/app_banner_v2"
         android:icon="@drawable/ic_saqoula_icon"
-        android:label="<string name="app_name">سقولة TV</string>"
+        android:label="@string/app_name"
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
         android:theme="@style/Theme.SaqoulaTV">
@@ -48,7 +48,7 @@
             </intent-filter>
         </activity>
 
-        <!-- تنبيهات المباريات والأذان: برودكاست من AlarmManager، والتطبيق ممكن يكون مقفول -->
+        <!-- تنبيهات المباريات والأذان -->
         <receiver
             android:name=".alerts.MatchAlertReceiver"
             android:exported="false" />
