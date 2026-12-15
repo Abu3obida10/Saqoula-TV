@@ -125,6 +125,7 @@ object SaqoulaLook {
     private const val KEY_THEME = "theme_id"
     private const val KEY_FONT = "font_id"
     private const val KEY_FONT_RESET_037 = "font_reset_037"
+    private const val KEY_FONT_RESET_059 = "font_reset_059"
 
     var themeId by mutableStateOf(SaqoulaPalettes.ROYAL_GOLD.id)
         private set
@@ -140,6 +141,14 @@ object SaqoulaLook {
             prefs.edit()
                 .putString(KEY_FONT, SaqoulaFonts.DEFAULT_ID)
                 .putBoolean(KEY_FONT_RESET_037, true)
+                .apply()
+        }
+        // 0.59.1: كل النصوص بقت IBM Plex Sans Arabic، وأي جهاز كان محفوظ عليه
+        // Cairo بيتحول له مرة واحدة (ملف Cairo المتغيّر كان بيكسر حرف الواو).
+        if (!prefs.getBoolean(KEY_FONT_RESET_059, false)) {
+            prefs.edit()
+                .putString(KEY_FONT, SaqoulaFonts.DEFAULT_ID)
+                .putBoolean(KEY_FONT_RESET_059, true)
                 .apply()
         }
         fontId = SaqoulaFonts.byId(prefs.getString(KEY_FONT, null)).id
@@ -174,10 +183,11 @@ data class SaqoulaFontOption(
 
 object SaqoulaFonts {
 
-    const val DEFAULT_ID = "cairo"
+    // 0.59.1: الافتراضي بقى IBM Plex Sans Arabic (نسخة static).
+    // Cairo اتشال من الاختيارات لأن الملف المتغيّر بتاعه كان بيطلّع حرف الواو «g».
+    const val DEFAULT_ID = "plex"
 
     val options: List<SaqoulaFontOption> = listOf(
-        SaqoulaFontOption("cairo", "Cairo", "cairo_regular", "cairo_bold"),
         SaqoulaFontOption("plex", "IBM Plex Sans Arabic", "plex_regular", "plex_bold"),
         SaqoulaFontOption("amiri", "Amiri", "amiri_regular", "amiri_bold"),
     )
