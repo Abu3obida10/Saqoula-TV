@@ -398,6 +398,15 @@ def enrich_file(path: pathlib.Path, cache: dict, now_iso: str, budget: list[int]
     return coverage
 
 
+def apply_player_names() -> None:
+    """v0.33.0: player_ar / channel_ar / competition_ar على ملفات docs/data المنشورة."""
+    try:
+        import player_names  # noqa: PLC0415 - scripts/player_names.py
+        player_names.apply_all()
+    except Exception as error:  # noqa: BLE001 - خطوة الأسماء مايوقفش عشانها الـrun
+        print(f"player_names skipped: {error}")
+
+
 def main() -> int:
     now_iso = cm.now_cairo().isoformat()
     cache = load_cache()
@@ -422,6 +431,7 @@ def main() -> int:
             assists=total["with_assists"],
         )
     )
+    apply_player_names()
     return 0
 
 
