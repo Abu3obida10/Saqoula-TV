@@ -175,6 +175,38 @@ jobs:
           python -m py_compile scripts/build_channels_catalog.py scripts/collect_channels_with_cache.py
           python scripts/build_channels_catalog.py
 
+      # ----------------------------------------------------------------
+      # تحت الصيانة (continue-on-error): نتايج آخر 4 جولات + مباريات 7 أيام قدام
+      # طلب صاحب المشروع: «نتايج مباريات، أربع مباريات لورا وسبع أيام قدام — معلومات
+      # وتفاصيل وبيانات». الأوامر التلاتة من سكربت واحد وكلهم قابلين للتخطي.
+      # ----------------------------------------------------------------
+
+      # docs/data/results_recent.json ← كل مباراة خلصت في آخر 4 أيام (آخر 4 جولات في
+      # كل بطولة) بكل حاجة: النتيجة، الهدّافين بالدقيقة وصانع الهدف، البطاقات،
+      # التبديلات، الاستاد، الحكم، الحضور، القناة والمعلق والأقمار، وإحصاءات المباراة.
+      # التفاصيل من 365scores + كاش docs/data/results_details.json (المباراة اللي
+      # خلصت تفاصيلها ثابتة فمش بتتطلب تاني)، وحد أقصى 70 مباراة جديدة كل تشغيل.
+      - name: Collect recent results (last 4 rounds)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python scripts/collect_results_upcoming.py --only results
+
+      # docs/data/fixtures_upcoming.json ← من بكرة ولمدة 7 أيام: نفس الحقول +
+      # العدّاد (countdown_seconds) + التشكيل المتوقع/المعلن لو موجود + القنوات والأقمار
+      # + الشعارات. الأساس fixtures.json نفسه بعد ما كل خطوات القنوات بتخلص.
+      - name: Collect upcoming fixtures (next 7 days)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/collect_results_upcoming.py --only upcoming
+
+      # دمج النتايج في fixtures.json (مفتاح results، من غير ما تتغير matches)
+      # + docs/data/results_index.json: كام مباراة وكام واحدة كاملة البيانات
+      # وكام مباراة جاية في 7 أيام وكام واحدة ليها قناة/تشكيل.
+      - name: Merge results and build results index
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/collect_results_upcoming.py --only index
+
       # تقرير أرقام جودة البيانات من fixtures.json النهائي (بعد كل المصادر):
       # كام مباراة ليها تشكيل كامل وحكم وملعب وقناة وحضور → docs/data/stats_report.json
       - name: Data quality stats
