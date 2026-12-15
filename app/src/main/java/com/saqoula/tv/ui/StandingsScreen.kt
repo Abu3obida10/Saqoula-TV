@@ -81,11 +81,14 @@ private val DiffWidth = 52.dp
 private val PointsWidth = 48.dp
 private val LogoSize = 26.dp
 
-/** ارتفاع صف الجدول (ثابت) — 44dp زي اللي طلبه صاحب المشروع. */
-private val StandingRowHeight = 44.dp
+/** ارتفاع صف الجدول (ثابت) — 36dp في 0.35.0 (كان 44dp). */
+private val StandingRowHeight = 36.dp
 
 /** ارتفاع صف العناوين. */
 private val StandingHeaderHeight = 26.dp
+
+/** 0.35.0: تبويبات البطولات ارتفاعها 36dp (كانت ~38 من البادينج) وخطها 16sp. */
+private val ChipHeight = 36.dp
 
 private const val CHAMPIONS_PLACES = 4
 
@@ -341,10 +344,11 @@ private fun CompetitionChip(
             .focusLift(focused, cornerRadius = SaqoulaRadius.Pill)
             .pressBounce()
             .background(if (selected) Gold.copy(alpha = 0.20f) else CardNavy, shape)
+            .height(ChipHeight)
             .border(1.dp, if (selected || focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onSelect() }
-            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -368,11 +372,12 @@ private fun RefreshChip(onRefresh: () -> Unit) {
         modifier = Modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.Pill)
             .pressBounce()
+            .height(ChipHeight)
             .background(if (focused) CardNavyHigh else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onRefresh() }
-            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
         contentAlignment = Alignment.Center,
     ) {
         Text(

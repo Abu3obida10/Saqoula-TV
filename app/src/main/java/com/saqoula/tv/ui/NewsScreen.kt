@@ -44,7 +44,7 @@ import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
  * شاشة «الأخبار» — كل أخبار news.json: العنوان، المصدر، الوقت النسبي («من ساعتين»)،
- * وصورة صغيرة 96dp لو الخبر فيه صورة.
+ * وصورة صغيرة 24dp لو الخبر فيه صورة (0.35.0: كانت 96dp والصف سطرين).
  *
  * من 0.19.0 الضغطة على الخبر مش بتطلع بره التطبيق: بتفتح ArticleScreen جوه التطبيق
  * (WebView بدون جافاسكريبت)، و«فتح في المتصفح» بقى اختيار جوه شاشة الخبر نفسها.
@@ -132,59 +132,59 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
     }
 }
 
+/** 0.35.0: صف الأخبار 36dp وصورته 24dp (كان ~120dp وصورة 96dp). */
+private val NewsRowHeight = 36.dp
+private val NewsThumb = 24.dp
+
 @Composable
 private fun NewsRow(item: NewsItem, index: Int, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.M)
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
     val relative = NewsFeed.relativeTime(item.publishedAt)
     // خبر من غير لينك مش بيكد التركيز على الفاضي: العنصر بيتعرض بس مش قابل للضغط.
     val canOpen = item.link != null
 
+    // 0.35.0: الصف بقى سطر واحد بارتفاع 36dp (كان 96dp صورة + سطرين نص ≈ 120dp):
+    // الصورة 24dp، العنوان سطر واحد 16sp، والمصدر والوقت على نفس السطر في الآخر.
     Row(
         modifier = modifier
+            .height(NewsRowHeight)
             .entranceStagger(index)
-            .focusLift(focused, cornerRadius = SaqoulaRadius.M)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
             .background(if (focused) CardNavyHigh else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(enabled = canOpen) { onOpen() }
-            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S12),
+            .padding(horizontal = SaqoulaSpace.S12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         item.image?.let { url ->
-            RemoteImage(url = url, size = 96.dp, letter = item.title)
+            RemoteImage(url = url, size = NewsThumb, letter = item.title)
         }
-        Column(
+        Text(
+            text = item.title,
+            color = SoftWhite,
+            fontSize = SaqoulaType.caption,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
-        ) {
+        )
+        Text(
+            text = item.source ?: "مصدر غير معروف",
+            color = Gold,
+            fontSize = SaqoulaType.caption,
+            maxLines = 1,
+        )
+        if (relative != null) {
             Text(
-                text = item.title,
-                color = SoftWhite,
-                fontSize = SaqoulaType.body,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                text = "• $relative",
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+                maxLines = 1,
             )
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-            ) {
-                Text(
-                    text = item.source ?: "مصدر غير معروف",
-                    color = Gold,
-                    fontSize = SaqoulaType.caption,
-                )
-                if (relative != null) {
-                    Text(
-                        text = "• $relative",
-                        color = Muted,
-                        fontSize = SaqoulaType.caption,
-                    )
-                }
-            }
         }
         if (focused && canOpen) {
             Text(
@@ -192,6 +192,7 @@ private fun NewsRow(item: NewsItem, index: Int, onOpen: () -> Unit, modifier: Mo
                 color = Gold,
                 fontSize = SaqoulaType.caption,
                 fontWeight = FontWeight.Bold,
+                maxLines = 1,
             )
         }
     }
