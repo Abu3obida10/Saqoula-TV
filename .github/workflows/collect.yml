@@ -100,6 +100,17 @@ jobs:
         timeout-minutes: 8
         run: python scripts/collect_officials.py
 
+      # 0.45.0: القناة والمنصة والمعلق والأقمار لكل صف من live-feed.net/tv-guide
+      # (الصفحة بتنشر جدول اليوم بتوقيت السيرفر +3 → بنحوّله للقاهرة، والمطابقة
+      #  بالتاريخ + الفريقين عربي/إنجليزي، والكاش docs/data/commentators.json)
+      # → channel / channel_en / channel_ar / platform / platform_ar / commentator
+      #   / commentator_ar / satellites[] في fixtures.json وmatches.json
+      #   + التقرير docs/data/livefeed_report.json
+      - name: Collect live-feed channels and commentators
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/collect_livefeed.py
+
       # أكتر من مجمّع ممكن يدفع في نفس اللحظة: بنحاول 3 مرات، ولو الـrebase اتعارض
       # على ملفات البيانات بناخد نسخة origin/main (نفس السكربتات) بدل ما الـrun يقع
       - name: Commit data
