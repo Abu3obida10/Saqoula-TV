@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -61,8 +62,10 @@ import com.saqoula.tv.R
 import com.saqoula.tv.data.AppsRepository
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.DeviceApp
 import com.saqoula.tv.data.PrayerTimes
+import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.TeamForm
@@ -152,13 +155,11 @@ private fun rememberMinuteClock(): LocalDateTime {
  * رفيع 4dp، كروت الفرق (اللي بتاخد weight(1f))، مواقيت الصلاة والطقس، صف التطبيقات،
  * وشريط الأخبار العاجلة تحت خالص (والضغط عليه بيفتح شاشة الأخبار الكاملة).
  *
- * الخلفية GradientBackdrop وفوقها شعار logo_mark كبير في الركن بشفافية 6% (watermark
- * مرسوم من الـdrawable — مفيش أي صورة من الشبكة في الخلفية).
- *
  * 0.21.0: مفيش `now` في مستوى الشاشة خلاص. الساعة والتاريخ في HeaderBar، والتقدم
- * وحده في PrayerStrip، و«الصلاة اللي جاية» في PrayerCard — كل واحد بساعته، فالنبضة
- * الدقيقة بتعيد رسم حوالي 20 عنصر بدل ما كانت تعيد رسم الشاشة. والمليستات ليها keys
- * فالتحديث كل 5 دقايق مابيبنيش الكروت من الصفر ومابيفقدش الفوكس.
+ * وحده في PrayerStrip، و«الصلاة اللي جاية» في PrayerCard — كل واحد بساعته.
+ *
+ * 0.25.0: زرار «تحديث» في الهيدر (بسهم بيلف)، وشريط حالة صغير تحت الأخبار بيقول لو
+ * البيانات من الكاش («آخر تحديث قبل X») أو لو مفيش نت خالص.
  */
 @Composable
 fun HomeScreen(
@@ -177,15 +178,30 @@ fun HomeScreen(
     var scorerPhotos by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     val apps = remember { AppsRepository.launchableApps(context) }
 
-    var online by remember { mutableStateOf(isOnline(context)) }
-    var lastUpdated by remember { mutableStateOf(LocalTime.now()) }
+    // 0.25.0: بدل «offline أو لا»، بقى فيه نص حالة بيتحسب من الكاش:
+    // «مفيش نت — بيعرض آخر بيانات محفوظة» أو «آخر تحديث قبل X».
+    var cacheAge by remember { mutableStateOf<String?>(null) }
     var menuOpen by remember { mutableStateOf(false) }
 
     val city = SaqoulaSettings.state.city
 
+    // 0.25.0: زرار «تحديث» — بينسى النسخ المؤقتة وبيزوّد عدّاد الشاشات كلها تعيد التحميل.
+    val refresh: () -> Unit = {
+        RemoteData.forgetRecent()
+        RefreshBus.request()
+    }
+
+    // مهلة أمان: لو الشبكة اتعلقت والسهم فضل بيلف، بيتقفل لوحده بعد 15 ثانية.
+    LaunchedEffect(RefreshBus.working) {
+        if (RefreshBus.working) {
+            delay(15_000L)
+            RefreshBus.done()
+        }
+    }
+
     // مواقيت الصلاة بتتطلب بإحداثيات المدينة المختارة في الإعدادات (aladhan.com).
     // لو مفيش نت بيفضل آخر مواقيت معروضة (الملف المضمّن أو آخر طلب ناجح).
-    LaunchedEffect(city.name) {
+    LaunchedEffect(city.name, RefreshBus.tick) {
         while (true) {
             val fresh = RemoteData.prayerAt(city)
             if (fresh != null) prayer = fresh
@@ -193,7 +209,10 @@ fun HomeScreen(
         }
     }
 
-    LaunchedEffect(Unit) {
+    // 0.25.0: المفتاح فيه RefreshBus.tick — أول ما المستخدم يدوس «تحديث» الدورة بتبدأ
+    // من الأول على طول. وأول دورة بتقفل السهم اللي بيلف في الهيدر.
+    LaunchedEffect(RefreshBus.tick) {
+        var firstPass = true
         while (true) {
             val freshWeather = RemoteData.weather()
             val freshNews = RemoteData.news()
@@ -209,9 +228,17 @@ fun HomeScreen(
             }
             if (loadedForms.isNotEmpty()) forms = loadedForms
 
+            val networkUp = isOnline(context)
             val anyFresh = freshWeather != null || freshNews != null
-            online = isOnline(context) && anyFresh
-            if (anyFresh) lastUpdated = LocalTime.now()
+            cacheAge = when {
+                !networkUp -> "مفيش نت — بيعرض آخر بيانات محفوظة"
+                !anyFresh -> cacheAgeText()
+                else -> null
+            }
+            if (firstPass) {
+                firstPass = false
+                RefreshBus.done()
+            }
             delay(REFRESH_INTERVAL_MS)
         }
     }
@@ -242,6 +269,8 @@ fun HomeScreen(
             ) {
                 HeaderBar(
                     name = SaqoulaSettings.state.userName,
+                    refreshing = RefreshBus.working,
+                    onRefresh = refresh,
                     onMenu = { menuOpen = true },
                 )
 
@@ -294,9 +323,10 @@ fun HomeScreen(
 
                 NewsTicker(news, onClick = onOpenNews)
 
-                if (!online) {
-                    Spacer(Modifier.height(6.dp))
-                    OfflineBar(lastUpdated)
+                val notice = cacheAge
+                if (notice != null) {
+                    Spacer(Modifier.height(4.dp))
+                    CacheStatusBar(notice)
                 }
             }
 
@@ -331,9 +361,16 @@ private fun BackdropWatermark() {
  *
  * 0.21.0: الساعة والتاريخ ليهم ساعة داخلية هنا، فالنبضة الدقيقة بتعيد رسم الهيدر بس
  * (حوالي 8 عناصر) مش الرئيسية كلها. والتاريخ بيتحسب مرة كل ما اليوم يتغير.
+ *
+ * 0.25.0: زرار «تحديث» بين الساعة والقائمة.
  */
 @Composable
-private fun HeaderBar(name: String, onMenu: () -> Unit) {
+private fun HeaderBar(
+    name: String,
+    refreshing: Boolean,
+    onRefresh: () -> Unit,
+    onMenu: () -> Unit,
+) {
     val now = rememberMinuteClock()
     val today = now.toLocalDate()
     val dateLine = remember(today) {
@@ -375,8 +412,55 @@ private fun HeaderBar(name: String, onMenu: () -> Unit) {
                 fontSize = SaqoulaType.headline,
                 fontWeight = FontWeight.Bold,
             )
+            RefreshButton(refreshing = refreshing, onRefresh = onRefresh)
             MenuButton(onMenu)
         }
+    }
+}
+
+/**
+ * 0.25.0: زرار «تحديث» في الهيدر: سهم بيلف طول ما الشغل شغال، وضغطة واحدة
+ * بتجبر كل البيانات إنها تتنزّل من الشبكة على طول (بعده بيتقفل لوحده).
+ */
+@Composable
+private fun RefreshButton(refreshing: Boolean, onRefresh: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    // السهم بيلف وقت التحديث بس — مفيش أنيميشن شغال على الفاضي على جهاز 1 جيجا.
+    val angle = if (refreshing) {
+        val transition = rememberInfiniteTransition(label = "refreshSpin")
+        val spin by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 360f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 900, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "refreshAngle",
+        )
+        spin
+    } else {
+        0f
+    }
+
+    Box(
+        modifier = Modifier
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
+            .size(48.dp)
+            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onRefresh() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = "⟳",
+            color = if (refreshing) Gold else SoftWhite,
+            fontSize = SaqoulaType.body,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.rotate(angle),
+        )
     }
 }
 
@@ -964,21 +1048,40 @@ private fun NewsTicker(news: List<String>, onClick: () -> Unit) {
     }
 }
 
+/**
+ * 0.25.0: شريط حالة صغير تحت الأخبار (سطر واحد، بلون هادي، مش واخد مساحة):
+ * «مفيش نت — بيعرض آخر بيانات محفوظة» أو «آخر تحديث قبل X دقيقة/ساعة».
+ * بيفضل مخفي طول ما البيانات جاية من الشبكة في نفس الدورة.
+ */
 @Composable
-private fun OfflineBar(lastUpdated: LocalTime) {
-    val formatted = time12Format.format(lastUpdated)
+private fun CacheStatusBar(text: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Live.copy(alpha = 0.22f), RoundedCornerShape(SaqoulaRadius.Xs))
-            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+            .background(CardNavy.copy(alpha = 0.55f), RoundedCornerShape(SaqoulaRadius.Xs))
+            .padding(horizontal = SaqoulaSpace.S12, vertical = 2.dp),
         horizontalArrangement = Arrangement.Center,
     ) {
         Text(
-            text = "لا يوجد إنترنت • آخر تحديث $formatted",
-            color = SoftWhite,
+            text = text,
+            color = Muted,
             fontSize = SaqoulaType.caption,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
+    }
+}
+
+/** عمر آخر تحديث ناجح في كاش البيانات، بصيغة «آخر تحديث قبل X». */
+private fun cacheAgeText(): String {
+    val stamp = DataCache.latestUpdateAt()
+    if (stamp <= 0L) return "البيانات من آخر نسخة محفوظة على الجهاز"
+    val minutes = ((System.currentTimeMillis() - stamp) / 60_000L).coerceAtLeast(0L)
+    return when {
+        minutes < 1L -> "آخر تحديث دلوقتي"
+        minutes < 60L -> "آخر تحديث قبل $minutes دقيقة"
+        minutes < 24L * 60L -> "آخر تحديث قبل ${minutes / 60L} ساعة"
+        else -> "آخر تحديث قبل ${minutes / (24L * 60L)} يوم"
     }
 }
 
