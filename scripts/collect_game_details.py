@@ -47,6 +47,7 @@ from collect_matches import (  # noqa: E402
     write_json,
 )
 from enrich_arabic import athlete_photo_url, image_is_live  # noqa: E402
+from team_names import team_name_ar  # noqa: E402
 
 DETAILS_PATH = DATA_DIR / "game_details.json"
 FIXTURES_PATH = DATA_DIR / "fixtures.json"
@@ -191,6 +192,10 @@ def referee_of(game: dict) -> tuple[str | None, str | None]:
     return clean(main.get("name")), arabic_name(main)
 
 
+def competitor_name(game: dict, side: str) -> str | None:
+    return (game.get(f"{side}Competitor") or {}).get("name")
+
+
 def lineups_available(game: dict) -> bool | None:
     value = game.get("hasLineups")
     return value if isinstance(value, bool) else None
@@ -255,6 +260,10 @@ def build_detail(game: dict, photo_for, now: dt.datetime) -> dict:
     referee, referee_ar = referee_of(game)
     return {
         "status": map_status(game),
+        # هوية المباراة: كارت matches.json مفيهوش game_id، فبنطابقه بالميعاد والأسماء
+        "home": clean(competitor_name(game, "home")),
+        "away": clean(competitor_name(game, "away")),
+        "kickoff": game.get("startTime"),
         "venue": venue,
         "venue_ar": venue_ar,
         "referee": referee,
@@ -269,6 +278,8 @@ def build_detail(game: dict, photo_for, now: dt.datetime) -> dict:
 def needs_refresh(cached: object, kickoff: dt.datetime | None, now: dt.datetime) -> bool:
     """الكاش كفاية؟ خلصت = ثابتة، جارية = كل تشغيل، قادمة = كل 3 ساعات أو أول ما تبدأ."""
     if not isinstance(cached, dict) or not cached.get("checked_at"):
+        return True
+    if not cached.get("kickoff") or not cached.get("home"):
         return True
     checked = parse_iso(cached.get("checked_at"))
     if checked is None:
@@ -308,6 +319,56 @@ def photo_resolver(players: dict) -> object:
     return photo_for
 
 
+def norm_name(value: object) -> str:
+    return " ".join(str(value or "").split()).lower()
+
+
+def entry_names(entry: dict, side: str) -> set[str]:
+    """أسماء الفريق في العنصر (عربي وإنجليزي) للتطابق مع أسماء المصدر."""
+    names = set()
+    for field in (f"{side}_ar", f"{side}_name_ar", side):
+        value = norm_name(entry.get(field))
+        if value:
+            names.add(value)
+    return names
+
+
+def detail_names(detail: dict, side: str) -> set[str]:
+    names = {norm_name(detail.get(side))}
+    arabic = team_name_ar(detail.get(side))
+    if arabic:
+        names.add(norm_name(arabic))
+    names.discard("")
+    return names
+
+
+def find_detail(entry: dict, details: dict[str, dict]) -> dict | None:
+    """تفاصيل المباراة لعنصر من غير game_id — بنفس الميعاد، وبالأسماء لو مش وحيد."""
+    kickoff = (entry.get("kickoff") or "").strip()
+    if not kickoff:
+        return None
+    home = entry_names(entry, "home")
+    away = entry_names(entry, "away")
+    candidates: list[tuple[int, dict]] = []
+    for detail in details.values():
+        if (detail.get("kickoff") or "").strip() != kickoff:
+            continue
+        hits = (1 if home & detail_names(detail, "home") else 0) + (
+            1 if away & detail_names(detail, "away") else 0
+        )
+        candidates.append((hits, detail))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda item: -item[0])
+    top = candidates[0]
+    if top[0] == 0:
+        return None  # مفيش أي اسم مطابق — ممنوع التخمين
+    if len(candidates) == 1:
+        return top[1]
+    # لو أكتر من مباراة بنفس الميعاد، لازم واحدة بس تكون أسماءها مطابقة
+    return top[1] if top[0] > candidates[1][0] else None
+
+
 # ---------------------------------------------------------------- التطبيق
 
 
@@ -327,7 +388,8 @@ def write_published(
     for card in cards if isinstance(cards, list) else []:
         if isinstance(card, dict):
             key = game_key(card)
-            apply_detail(card, details.get(key) if key else None)
+            detail = details.get(key) if key else find_detail(card, details)
+            apply_detail(card, detail)
     if isinstance(cards, list):
         write_json(DATA_DIR / "matches.json", cards)
     else:
@@ -370,7 +432,7 @@ def main() -> int:
     }
     fixtures = load_json(FIXTURES_PATH, None)
     targets, counts = collect_targets(cards, teams, fixtures)
-    if not targets:
+    if not targets and not (isinstance(cards, list) and cards):
         print("مفيش مباريات في الملفات المنشورة — مفيش حاجة تتعمل")
         return 1
     print(
