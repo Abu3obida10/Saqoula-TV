@@ -46,15 +46,21 @@ jobs:
               print('MainActivity unchanged')
           PY
           python3 - <<'PY'
-          import io, re
+          import io
           p = 'app/build.gradle.kts'
           s = io.open(p, encoding='utf-8').read()
-          cur = int(re.search(r'versionCode (\d+)', s).group(1))
+          marker = 'versionCode '
+          i = s.index(marker)
+          j = s.index('\n', i)
+          cur = int(''.join(ch for ch in s[i + len(marker):j] if ch.isdigit()))
           new = cur + 1
-          s = re.sub(r'versionCode \d+', 'versionCode %d' % new, s)
-          s = re.sub(r'versionName "[^"]*"', 'versionName "0.66.%d"' % max(1, new - 80), s)
+          s = s[:i] + marker + str(new) + s[j:]
+          nm = 'versionName "'
+          k = s.index(nm) + len(nm)
+          k2 = s.index('"', k)
+          s = s[:k] + ('0.66.' + str(max(1, new - 80))) + s[k2:]
           io.open(p, 'w', encoding='utf-8').write(s)
-          print('version', new)
+          print('new versionCode', new)
           PY
           git config user.name "Abu3obida10"
           git config user.email "mostafahassan1582000@gmail.com"
