@@ -37,12 +37,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.tv.material3.Text
-import com.saqoula.tv.ui.theme.AlertRedSoft
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
@@ -51,7 +49,6 @@ import com.saqoula.tv.ui.theme.NavyDeepLine
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SaqoulaType
-import com.saqoula.tv.ui.theme.SoftWhite
 import kotlinx.coroutines.delay
 
 /** ماسك الـWebView عشان يتدمر مرة واحدة لما الشاشة تقفل (مفيش تسريب ذاكرة). */
@@ -60,11 +57,19 @@ private class ArticleHolder {
 }
 
 /**
+ * اللينك ممكن ييجي من غير بروتوكول. الدالة دي بتحط https:// لوحده لو ناقص،
+ * ومابتحطش أي حاجة لو اللينك أصلًا http أو https.
+ */
+internal fun httpUrl(link: String): String =
+    if (link.startsWith("http://") || link.startsWith("https://")) link else "https://" + link
+
+/**
  * شاشة قراءة الخبر جوه التطبيق.
  *
  * WebView بجافاسكريبت مقفول تمامًا وبمحتوى بسيط (مفيش نوافذ ولا تخزين ولا ملفات محلية)،
  * وفوق منه شريط فيه عنوان الخبر و«فتح في المتصفح» و«رجوع». لو التحميل فشل أو عدّى
- * 25 ثانية من غير ما الصفحة تخلص، بتظهر رسالة عربية وزر «فتح في المتصفح» برضه.
+ * 25 ثانية من غير ما الصفحة تخلص، بتظهر لوحة خطأ عربية موحّدة (ErrorPanel) فيها
+ * «حاول تاني» و«فتح في المتصفح» و«رجوع» — مفيش نص تقني ولا كود خطأ.
  *
  * المهم على جهاز 1 جيجا: الـWebView بيتدمر (destroy) في DisposableEffect وقت الخروج،
  * ومعاه بيتشال من الـViewGroup، فمفيش نسخة بتفضل في الرام بعد ما تسيب الخبر.
@@ -72,9 +77,7 @@ private class ArticleHolder {
 @Composable
 fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
     val context = LocalContext.current
-    val safeLink = remember(link) {
-        if (link.startsWith("http://") || link.startsWith("https://")) link else "https://$link"
-    }
+    val safeLink = remember(link) { httpUrl(link) }
     val holder = remember { ArticleHolder() }
 
     var progress by remember(safeLink) { mutableStateOf(0) }
@@ -87,7 +90,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
     LaunchedEffect(safeLink) {
         delay(25_000)
         if (!finished) {
-            failure = "الخبر مش راضي يفتح (النت ممكن يكون ضعيف أو الموقع رافض العرض)"
+            failure = "الخبر مش راضي يفتح"
         }
     }
 
@@ -194,7 +197,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                                 ) {
                                     if (request == null || request.isForMainFrame) {
                                         finished = true
-                                        failure = "الخبر مش راح يفتح جوه التطبيق"
+                                        failure = "الخبر مش راضي يفتح جوه التطبيق"
                                     }
                                 }
                             }
@@ -233,43 +236,23 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                         modifier = Modifier.fillMaxSize().background(Color(0xF00B1220)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth().padding(SaqoulaSpace.S48),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S16),
-                        ) {
-                            Text(
-                                text = problem,
-                                color = AlertRedSoft,
-                                fontSize = SaqoulaType.bodyLarge,
-                                fontWeight = FontWeight.Bold,
-                                textAlign = TextAlign.Center,
-                            )
-                            Text(
-                                text = "افتحه في متصفح الجهاز، أو جرّب تاني",
-                                color = SoftWhite,
-                                fontSize = SaqoulaType.body,
-                                textAlign = TextAlign.Center,
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12)) {
-                                ChipButton(
-                                    label = "إعادة المحاولة",
-                                    onAction = {
-                                        failure = null
-                                        finished = false
-                                        progress = 0
-                                        holder.view?.let { web ->
-                                            runCatching { web.loadUrl(safeLink) }
-                                        }
-                                    },
-                                )
+                        ErrorPanel(
+                            title = problem,
+                            message = "الموقع مش راضي يعرض الخبر جوه التطبيق. جرّب تاني، أو افتحه في متصفح الجهاز.",
+                            onRetry = {
+                                failure = null
+                                finished = false
+                                progress = 0
+                                holder.view?.let { web -> runCatching { web.loadUrl(safeLink) } }
+                            },
+                            onDismiss = onBack,
+                            extraAction = {
                                 ChipButton(
                                     label = "فتح في المتصفح",
                                     onAction = { openInBrowser(context, safeLink) },
                                 )
-                                ChipButton(label = "رجوع", onAction = onBack)
-                            }
-                        }
+                            },
+                        )
                     }
                 }
             }
@@ -277,18 +260,13 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
     }
 }
 
-/** اللينك ممكن ييجي من غير بروتوكول، ولو مفيش متصفح على التلفزيون مفيش كراش. */
+/** لو مفيش متصفح على التلفزيون مفيش كراش — الضغطة بتتجاهل والشاشة بتفضل زي ما هي. */
 internal fun openInBrowser(context: Context, link: String) {
-    val clean = if (link.startsWith("http://") || link.startsWith("https://")) {
-        link
-    } else {
-        "https://$link"
-    }
     try {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(clean))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(httpUrl(link)))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         context.startActivity(intent)
     } catch (error: Exception) {
-        // مفيش تطبيق متصفح على الجهاز: الشاشة بتفضل زي ما هي والضغطة بتتجاهل.
+        Unit
     }
 }
