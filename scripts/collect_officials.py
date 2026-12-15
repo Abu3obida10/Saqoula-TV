@@ -58,10 +58,26 @@ NEAR = dt.timedelta(hours=24)
 PAGE_WINDOW = dt.timedelta(hours=96)        # صفحات يلا كورة للمباريات القريبة بس
 MAX_MATCH_PAGES = 60
 PAGE_BUDGET = dt.timedelta(minutes=5)
-PAGE_PAUSE = 0.25
+PAGE_PAUSE = 0.2
 
 MONTH_ALT = {k.replace("أ", "ا"): v for k, v in MONTHS.items()}
 MONTH_ALT.update(MONTHS)
+
+# أندية إسبانية صغيرة كووورة نفسها بتكتب اسمها بالعربي في جدولها — بنكمّل بيها
+# home_ar/away_ar الناقصة عشان صف الجدول يتربط بالمباراة (مش ترجمة من عندنا)
+AR_EXTRA = {
+    "CE Europa": "أوروبا",
+    "Zamora CF": "زامورا",
+    "Cartagena": "قرطاجنة",
+    "FC Cartagena": "قرطاجنة",
+    "Antequera CF": "أنتقيرة",
+    "Real Zaragoza FC": "ريال سرقسطة",
+    "Real Zaragoza": "ريال سرقسطة",
+    "Malaga": "مالقا",
+    "Sevilla": "إشبيلية",
+    "Villarreal": "فياريال",
+    "Real Betis": "ريال بيتيس",
+}
 
 
 # ---------------------------------------------------------------- أدوات عامة
@@ -247,8 +263,11 @@ def kooora_articles() -> tuple[list[dict], list[dict]]:
 # ---------------------------------------------------------------- يلا كورة
 
 
-class DivScanner(HTMLParser):
-    """كل div: الكلاسات + النص اللي جواه (مع النص اللي في ولاده)."""
+SCAN_TAGS = {"div", "span", "p", "li", "td", "th", "b", "strong", "h3", "h4"}
+
+
+class ElementScanner(HTMLParser):
+    """كل عنصر له class: «tag|class» + النص اللي جواه (مع نص ولاده)."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -256,13 +275,14 @@ class DivScanner(HTMLParser):
         self.found: list[tuple[str, str]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag.lower() != "div":
+        tag = tag.lower()
+        if tag not in SCAN_TAGS:
             return
         classes = ""
         for name, value in attrs:
             if name.lower() == "class" and value:
                 classes = value
-        self.stack.append({"classes": classes, "parts": []})
+        self.stack.append({"key": f"{tag}|{classes}", "parts": []})
 
     def handle_data(self, data: str) -> None:
         if not data.strip():
@@ -271,24 +291,27 @@ class DivScanner(HTMLParser):
             frame["parts"].append(data)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag.lower() != "div" or not self.stack:
+        tag = tag.lower()
+        if tag not in SCAN_TAGS:
+            return
+        if not self.stack:
             return
         frame = self.stack.pop()
         text = re.sub(r"\s+", " ", " ".join(frame["parts"])).strip()
-        if text and len(text) <= 120:
-            self.found.append((frame["classes"], text))
+        if text and len(text) <= 200:
+            self.found.append((frame["key"], text))
 
 
 VENUE_HINTS = ("stadium", "stad", "venue", "estad", "arena", "ملعب", "استاد", "ستاد")
-REFEREE_HINTS = ("refree", "referee", "حكم")
+REFEREE_HINTS = ("refree", "referee", "حكم", "تحكيم")
 COMMENTATOR_HINTS = ("comment", "معلق")
-BAD_TEXT = ("المواجهات", "أخبار الفريقين", "فيديوهات", "logo", ".png")
+BAD_TEXT = ("المواجهات", "أخبار الفريقين", "فيديوهات", "logo", ".png", "http")
 
 
-def pick(scanner: DivScanner, hints: tuple[str, ...], skip: tuple[str, ...]) -> str | None:
+def pick(scanner: ElementScanner, hints: tuple[str, ...], skip: tuple[str, ...]) -> str | None:
     best: str | None = None
-    for classes, text in scanner.found:
-        lowered = classes.lower()
+    for key, text in scanner.found:
+        lowered = key.lower()
         if not any(hint in lowered for hint in hints):
             continue
         if any(hint in lowered for hint in skip):
@@ -302,6 +325,27 @@ def pick(scanner: DivScanner, hints: tuple[str, ...], skip: tuple[str, ...]) -> 
     return clean(best)
 
 
+LINE_BREAK_RE = re.compile(r"<(?:br|/p|/div|/li|/h[1-6]|/tr|/td)\b[^>]*>", re.I)
+
+
+def page_lines(page: str) -> list[str]:
+    """سطور الصفحة بالترتيب — للاحتياطي لما الكلاسات تتغيّر."""
+    text = re.sub(r"<script.*?</script>", " ", page, flags=re.S | re.I)
+    text = re.sub(r"<style.*?</style>", " ", text, flags=re.S | re.I)
+    text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    text = LINE_BREAK_RE.sub("\n", text)
+    text = re.sub(r"<[^>]+>", "\n", text)
+    text = html_lib.unescape(text)
+    return [re.sub(r"\s+", " ", line).strip() for line in text.splitlines()]
+
+
+def channel_from_page(scanner: ElementScanner) -> str | None:
+    for key, text in scanner.found:
+        if "channel" in key.lower() and len(text.split()) <= 5:
+            return clean(text)
+    return None
+
+
 def yalla_officials(url: str) -> tuple[dict, str | None]:
     """الملعب والحكم والمعلق من صفحة المباراة في يلا كورة."""
     result: dict[str, str | None] = {"venue_ar": None, "referee_ar": None, "commentator_ar": None}
@@ -311,7 +355,7 @@ def yalla_officials(url: str) -> tuple[dict, str | None]:
         return result, f"fetch_failed:{type(error).__name__}"
     if not page:
         return result, "empty_page"
-    scanner = DivScanner()
+    scanner = ElementScanner()
     try:
         scanner.feed(page)
     except Exception:  # noqa: BLE001 - صفحات فيها HTML مش نظيف
@@ -319,10 +363,39 @@ def yalla_officials(url: str) -> tuple[dict, str | None]:
     result["venue_ar"] = pick(scanner, VENUE_HINTS, ("channel", "date", "time"))
     result["referee_ar"] = pick(scanner, REFEREE_HINTS, ("channel", "date", "time"))
     result["commentator_ar"] = pick(scanner, COMMENTATOR_HINTS, ("channel", "date", "time"))
+
+    # احتياطي: على صفحة المباراة الترتيب هو القناة ثم الملعب ثم الحكم، والملعب
+    # بيبدأ بـ«ستاد/ملعب/استاد» فمش تخمين. الحكم اللي بعده لازم يبقى اسم شخص.
+    if not result["venue_ar"]:
+        lines = page_lines(page)
+        channel = channel_from_page(scanner)
+        start = 0
+        if channel:
+            for index, line in enumerate(lines):
+                if line == channel:
+                    start = index + 1
+                    break
+        window = [line for line in lines[start:start + 8] if line]
+        for index, line in enumerate(window):
+            if line.startswith(("ستاد", "استاد", "ملعب", "ملعب ")) and len(line) <= 60:
+                result["venue_ar"] = line
+                for follow in window[index + 1:index + 3]:
+                    if is_arabic_name(follow) and not conjure(follow):
+                        result["referee_ar"] = result["referee_ar"] or follow
+                        break
+                break
+
     if not any(result.values()):
-        classes = sorted({classes for classes, _ in scanner.found if classes})[:24]
-        return result, "no_fields:" + "|".join(classes)[:300]
+        keys = sorted({key for key, _ in scanner.found if key.split("|", 1)[1]})[:40]
+        samples = [f"{key}={text[:40]}" for key, text in scanner.found if key.split("|", 1)[1]][:6]
+        note = "no_fields:" + "|".join(keys)[:600] + " ## " + " ;; ".join(samples)[:600]
+        return result, note
     return result, None
+
+
+def conjure(name: str) -> bool:
+    """الاسم مش اسم ملعب أو فريق أو دوري."""
+    return any(word in name for word in ("ملعب", "ستاد", "استاد", "دوري", "كأس", "مباراة", "جولة"))
 
 
 # ---------------------------------------------------------------- تيليجرام
@@ -504,6 +577,19 @@ def main() -> int:
         print("fixtures.json مش موجود — مفيش شغل")
         return 1
     fixtures: list[dict] = payload["matches"]
+
+    # أسماء عربية من عند كووورة نفسها لأندية ناقصة، عشان الربط والتطبيق يشتغلوا
+    extra_names = 0
+    for entry in fixtures:
+        for field_en, field_ar in (("home", "home_ar"), ("away", "away_ar")):
+            if entry.get(field_ar):
+                continue
+            english = entry.get(field_en)
+            arabic = AR_EXTRA.get(english) if isinstance(english, str) else None
+            if arabic:
+                entry[field_ar] = arabic
+                extra_names += 1
+
     matcher = Matcher(fixtures)
 
     cached_payload = load_json(CACHE_PATH, {})
@@ -556,7 +642,8 @@ def main() -> int:
 
     # 2) تيليجرام — المعلق والحكم
     print("- telegram channels")
-    tg_posts = tg_hits = tg_ok = 0
+    tg_posts = tg_flag = tg_named = tg_hits = tg_ok = 0
+    tg_samples: list[dict] = []
     for source in all_sources:
         if source.get("kind") != "telegram" or source.get("status") != "ok":
             continue
@@ -571,12 +658,24 @@ def main() -> int:
             low = strip_diacritics(text)
             if "معلق" not in low and "حكم" not in low:
                 continue
+            tg_flag += 1
             target, _why = matcher.find(text, None)
-            if target is None:
-                continue
             commentator = extract_name(text, COMMENTATOR_RES, NAME_STOPS)
             referee = extract_name(text, REFEREE_RES, REFEREE_STOPS)
-            if not commentator and not referee:
+            if commentator or referee:
+                tg_named += 1
+                if len(tg_samples) < 12:
+                    tg_samples.append(
+                        {
+                            "channel": handle,
+                            "post": proof,
+                            "name": commentator or referee,
+                            "field": "commentator" if commentator else "referee",
+                            "matched": target is not None,
+                            "text": text[:120],
+                        }
+                    )
+            if target is None or (not commentator and not referee):
                 continue
             if commentator:
                 add(target, "commentator_ar", commentator, f"telegram:@{handle}", proof)
@@ -584,11 +683,15 @@ def main() -> int:
                 add(target, "referee_ar", referee, f"telegram:@{handle}", proof)
             hits_here += 1
         tg_hits += hits_here
-        if hits_here:
-            source_log.append(
-                {"name": f"telegram:@{handle}", "kind": "telegram", "status": "ok", "note": f"{len(posts)} بوست، {hits_here} اسم"}
-            )
-    print(f"  {tg_ok} قناة، {tg_posts} بوست، {tg_hits} اسم")
+    source_log.append(
+        {
+            "name": "telegram (27 قناة شغالة)",
+            "kind": "telegram",
+            "status": "ok" if tg_ok else "empty",
+            "note": f"{tg_ok} قناة، {tg_posts} بوست، {tg_flag} فيهم كلمة معلق/حكم، {tg_named} فيهم اسم، {tg_hits} اتطبقوا",
+        }
+    )
+    print(f"  {tg_ok} قناة، {tg_posts} بوست، {tg_flag} باسم معلق/حكم، {tg_hits} اتطبقوا")
 
     # 3) يلا كورة — الملعب والحكم
     print("- yallakora match pages")
@@ -627,7 +730,7 @@ def main() -> int:
                     "name": f"yallakora.com (صفحة المباراة {entry.get('game_id')})",
                     "kind": "site",
                     "status": "error",
-                    "note": failure[:300],
+                    "note": failure[:1200],
                     "url": url,
                 }
             )
@@ -786,11 +889,13 @@ def main() -> int:
         "venue_after": after["venue"],
         "venue_arabic_before": before["venue_ar"],
         "venue_arabic_after": after["venue_ar"],
+        "arabic_names_filled": extra_names,
         "matches_json_cards_linked": card_hits,
         "game_details_fields_filled": detail_hits,
         "added_this_run": applied,
         "conflicts_skipped": conflicts,
         "skipped_unmatched": skipped[:40],
+        "telegram_samples": tg_samples,
         "sources": source_log,
         "evidence": evidence[:120],
         "blocked_sources": [
