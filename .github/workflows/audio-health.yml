@@ -1,0 +1,94 @@
+name: Audio health
+
+# 0.65.0 — فحص صحة كل روابط المحتوى (قراء/إذاعات/ابتهالات/وعظ) + تنضيف الميت،
+# وفلتر القسم الديني (تواشيح وابتهالات بس).
+# بيشتغل كل نص ساعة (:05 و :35) بعد ما collect.yml يكتب waaz.json من الوركر،
+# والفحص الكامل (30 ألف رابط) بيتنفذ كل 6 ساعات بس أو لما تشغّله بإيدك.
+on:
+  schedule:
+    - cron: "5,35 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio-health
+  cancel-in-progress: false
+
+jobs:
+  audio-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Decide whether the full scan is due
+        id: gate
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib
+          from datetime import datetime, timezone
+          force = "${{ github.event_name }}" == "workflow_dispatch"
+          age = 10 ** 9
+          path = pathlib.Path("docs/data/audio_health.json")
+          if path.exists():
+              try:
+                  stamp = json.loads(path.read_text(encoding="utf-8")).get("scanned_at") or ""
+                  when = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                  age = (datetime.now(timezone.utc) - when).total_seconds()
+              except Exception:
+                  age = 10 ** 9
+          print("scan=yes" if (force or age > 6 * 3600) else "scan=no")
+          PY
+
+      # فحص كل رابط محتوى (مهلة 8 ثواني) + تنضيف dead/ad وتأخير slow → audio_health.json
+      - name: Scan content links
+        if: steps.gate.outputs.scan == 'yes'
+        continue-on-error: true
+        timeout-minutes: 95
+        env:
+          SCAN_BUDGET_S: "4800"
+          PYTHONIOENCODING: utf-8
+        run: python scripts/audio_health_scan.py
+
+      # القسم الديني: تواشيح وابتهالات وإنشاد بس + عدّاد اللي اتشال
+      - name: Filter religious content
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/filter_religious.py
+
+      - name: Commit data
+        continue-on-error: true
+        run: |
+          git config user.name "saqooula-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data app/src/main/assets
+          git diff --staged --quiet || git commit -m "data: audio health + religious filter $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+
+      - name: Report
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          path = pathlib.Path("docs/data/audio_health.json")
+          if not path.exists():
+              print("audio_health.json مش موجود")
+              raise SystemExit(0)
+          data = json.loads(path.read_text(encoding="utf-8"))
+          print("scanned_at:", data.get("scanned_at"))
+          for name, stats in (data.get("sources") or {}).items():
+              if isinstance(stats, dict):
+                  print(name, {k: stats.get(k) for k in
+                               ("links_before", "links_after", "ok", "slow", "dead", "ad", "health_pct")})
+          print("totals:", data.get("totals"))
+          print("religious removed:", (data.get("religious_content") or {}).get("removed_total"))
+          PY
