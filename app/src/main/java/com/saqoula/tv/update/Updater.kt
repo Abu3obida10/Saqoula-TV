@@ -72,18 +72,15 @@ object Updater {
         }.getOrDefault("")
     }
 
-    /** فحص صامت مرة كل 24 ساعة عند فتح التطبيق: مفيش إزعاج، النتيجة بتظهر في الإعدادات بس. */
+    /**
+     * فحص صامت مرة كل 24 ساعة عند فتح التطبيق: مفيش إزعاج، النتيجة بتظهر في الإعدادات بس.
+     * لو في نسخة معلّقة من فحص قديم، بنعيد الفحص عشان نجيلها رابط التنزيل.
+     */
     suspend fun autoCheck(context: Context) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         lastCheckAt = prefs.getLong(KEY_LAST_CHECK, 0L)
-        if (System.currentTimeMillis() - lastCheckAt < DAY_MILLIS) {
-            // لسه فاضل: بنعرض آخر نسخة معروفة من غير ما نعمل طلب جديد.
-            val known = prefs.getString(KEY_LAST_VERSION, null).orEmpty()
-            if (known.isNotBlank()) status = UpdateStatus.Available(
-                UpdateInfo(known, "", "", 0L),
-            )
-            return
-        }
+        val pending = prefs.getString(KEY_LAST_VERSION, null).orEmpty()
+        if (pending.isBlank() && System.currentTimeMillis() - lastCheckAt < DAY_MILLIS) return
         check(context)
     }
 
@@ -296,7 +293,8 @@ object Updater {
         is SocketTimeoutException -> "جيتهاب اتأخر في الرد — جرّب تاني بعد شوية"
         is IOException -> {
             val raw = error.message.orEmpty()
-            if (raw.startsWith("HTTP")) "جيتهاب رد بخطأ (${raw})" else "الفحص وقف: ${raw.ifBlank { "خطأ شبكة" }}"
+            if (raw.startsWith("HTTP")) "جيتهاب رد بخطأ (${raw})"
+            else "الفحص وقف: ${raw.ifBlank { "خطأ شبكة" }}"
         }
         else -> "حصل خطأ غير متوقع: ${error.javaClass.simpleName}"
     }
@@ -306,7 +304,8 @@ object Updater {
         is SocketTimeoutException -> "التنزيل وقف: الشبكة بطيئة"
         is IOException -> {
             val raw = error.message.orEmpty()
-            if (raw.startsWith("HTTP")) "جيتهاب رفض التنزيل (${raw})" else "التنزيل وقف: ${raw.ifBlank { "خطأ شبكة" }}"
+            if (raw.startsWith("HTTP")) "جيتهاب رفض التنزيل (${raw})"
+            else "التنزيل وقف: ${raw.ifBlank { "خطأ شبكة" }}"
         }
         else -> "التنزيل وقف: ${error.javaClass.simpleName}"
     }
