@@ -37,8 +37,6 @@ jobs:
         run: python scripts/collect_standings.py
 
       # 0.32.0: ملف هدافين لكل بطولة في standings.json → docs/data/scorers_<competition_id>.json
-      # (goals/assists/penalty_goals/penalty_missed/rating/yellow_cards/red_cards/player_image/player_ar)
-      # أول تشغيلة بتعمل كل البطولات؛ لو التشغيلة اللي فاتت عدّت 5 دقايق بيلف على مجموعتين بالتناوب
       - name: Collect competition scorers
         continue-on-error: true
         timeout-minutes: 9
@@ -82,8 +80,8 @@ jobs:
         timeout-minutes: 12
         run: python scripts/collect_fotmob.py
 
-      # ESPN احتياطي للبطولات اللي فوتموب مش بيغطيها: scoreboard + standings
-      # + تشكيلات من summary (بيكمّل الناقص بس بعد فوتموب)
+      # ESPN احتياطي للبطولات اللي فوتموب مش بيغطيها: scoreboard يوم-بيوم
+      # + summary للحدث (تشكيل/ملعب/حضور) + standings
       # → docs/data/espn.json وespn_standings.json + التقرير docs/data/espn_report.json
       - name: Collect ESPN scoreboard and standings
         continue-on-error: true
@@ -109,7 +107,7 @@ jobs:
         timeout-minutes: 8
         run: python scripts/collect_source_channels.py
 
-      # 0.40.0: المعلق (كووورة + تيليجرام) والحكم والملعب العربي (يلا كورة)
+      # 0.40.0: المعلق (كوورة + تيليجرام) والحكم والملعب العربي (يلا كورة)
       # → commentator / commentator_ar / referee / referee_ar / venue_ar
       #   في fixtures.json وmatches.json وgame_details.json
       #   + كاش docs/data/officials.json + التقرير docs/data/officials_report.json
@@ -119,8 +117,6 @@ jobs:
         run: python scripts/collect_officials.py
 
       # 0.45.0: القناة والمنصة والمعلق والأقمار لكل صف من live-feed.net/tv-guide
-      # (الصفحة بتنشر جدول اليوم بتوقيت السيرفر +3 → بنحوّله للقاهرة، والمطابقة
-      #  بالتاريخ + الفريقين عربي/إنجليزي، والكاش docs/data/commentators.json)
       # → channel / channel_en / channel_ar / platform / platform_ar / commentator
       #   / commentator_ar / satellites[] في fixtures.json وmatches.json
       #   + التقرير docs/data/livefeed_report.json
@@ -128,6 +124,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: python scripts/collect_livefeed.py
+
+      # تقرير أرقام جودة البيانات من fixtures.json النهائي (بعد كل المصادر):
+      # كام مباراة ليها تشكيل كامل وحكم وملعب وقناة وحضور → docs/data/stats_report.json
+      - name: Data quality stats
+        continue-on-error: true
+        run: python scripts/data_stats.py
 
       # أكتر من مجمّع ممكن يدفع في نفس اللحظة: بنحاول 3 مرات، ولو الـrebase اتعارض
       # على ملفات البيانات بناخد نسخة origin/main (نفس السكربتات) بدل ما الـrun يقع
