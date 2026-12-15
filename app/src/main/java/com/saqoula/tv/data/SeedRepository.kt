@@ -54,6 +54,12 @@ data class ClubMatch(
     val referee: String? = null,
     /** 0.31.0: أهداف المباراة بالدقيقة وصورة اللاعب. */
     val goals: List<MatchGoal> = emptyList(),
+    /**
+     * 0.34.0: اسم البطولة اللي المباراة فيها («الدوري المصري» وهكذا) — بيظهر فوق
+     * كارت المباراة في الرئيسية. المصدر (365scores) مش بيبعته لكل مباراة، فلو مش
+     * موجود بنرجع لاسم النادي اللي الكارت بيمثله. مش قيمة وهمية: إما من الملف أو null.
+     */
+    val competition: String? = null,
 )
 
 data class PrayerTimes(
@@ -106,6 +112,15 @@ object SeedRepository {
                 venue = item.firstText("venue_ar", "venue", "stadium_ar", "stadium", "venue_name"),
                 referee = item.firstText("referee_ar", "referee", "referee_name"),
                 goals = goalsFrom(item),
+                // 0.34.0: اسم البطولة لو الملف فيه (العربي الأول).
+                competition = item.firstText(
+                    "competition_ar",
+                    "competition",
+                    "league_ar",
+                    "league",
+                    "tournament_ar",
+                    "tournament",
+                ),
             )
         }
     }
