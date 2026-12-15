@@ -1143,29 +1143,87 @@ fun TvPlayerScreen(
                         textAlign = TextAlign.Center,
                     )
                 }
+                if (tried.isNotEmpty()) {
+                    Text(
+                        text = "المصادر اللي اتجربت:",
+                        color = SoftWhite,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                    )
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        tried.forEach { item ->
+                            Text(
+                                text = item.label + " — " + item.status,
+                                color = Muted,
+                                fontSize = 11.sp,
+                                maxLines = 1,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                    }
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     ChipButton(
                         label = "حاول تاني",
                         modifier = Modifier.focusRequester(listFocus),
                         onAction = {
                             errorText = null
+                            errorCode = null
+                            tried = emptyList()
+                            sourceIndex = 0
+                            activeUrl = plan.firstOrNull()?.url ?: url.trim()
                             attempt += 1
                         },
                     )
                     ChipButton(label = closeLabel, onAction = onClose)
+                    onOpenIptv?.let { open ->
+                        ChipButton(label = "افتح IPTV", onAction = open)
+                    }
                     ChipButton(label = "معلومات", onAction = { showCode = true })
                 }
             }
         } else if (!ready || !hasFrame) {
             // 0.63.0: «بيشتغل…» + سبينر ذهبي صغير + عدّاد ثواني عشان تعرف إنه بيحاول.
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    GoldSpinner(size = 14.dp, stroke = 2.dp)
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        GoldSpinner(size = 14.dp, stroke = 2.dp)
+                        Text(
+                            text = "  بيشتغل… (" + loadSeconds + " ث)",
+                            color = SoftWhite,
+                            fontSize = 16.sp,
+                        )
+                    }
                     Text(
-                        text = "  بيشتغل… " + loadSeconds + " ثانية",
-                        color = SoftWhite,
-                        fontSize = 16.sp,
+                        text = title,
+                        color = Gold,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        textAlign = TextAlign.Center,
                     )
+                    Text(
+                        text = "المصدر " + (plan.getOrNull(sourceIndex)?.label ?: "الأساسي"),
+                        color = Muted,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        textAlign = TextAlign.Center,
+                    )
+                    if (maxTries > 1) {
+                        Text(
+                            text = "محاولة " + (sourceIndex + 1) + " من " + maxTries,
+                            color = Muted,
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                        )
+                    }
                 }
             }
         }
