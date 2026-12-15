@@ -1,7 +1,7 @@
 name: Patch UI 0.36 (one-off)
 
-# سكربت مؤقت، تشغيل يدوي بس (workflow_dispatch) وبيمسح نفسه؟ لا — بينفذ التعديلات الصغيرة
-# على ملفات app/ وبيدفعها. بيتشال من الريبو بعد ما يشتغل.
+# سكربت مؤقت، تشغيل يدوي بس (workflow_dispatch). بينفذ تعديلات صغيرة محددة على
+# ملفات app/ وبيدفعها، وبيتشال من الريبو بعد ما يشتغل.
 on:
   workflow_dispatch:
 
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Patch sizes and media player
+      - name: Patch sizes, player and index fix
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -63,6 +63,13 @@ jobs:
           assert 0 < start < end
           m = m[:start] + m[end:]
           media.write_text(m, encoding='utf-8')
+
+          repo = Path('app/src/main/java/com/saqoula/tv/data/IptvRepository.kt')
+          r = repo.read_text(encoding='utf-8')
+          assert r.count('dataOffset += bytes.length') == 1
+          r = r.replace('dataOffset += bytes.length', 'dataOffset += bytes.size')
+          repo.write_text(r, encoding='utf-8')
+
           print('patched ok')
           PY
 
@@ -71,7 +78,7 @@ jobs:
           git config user.name "Pally"
           git config user.email "pally@users.noreply.github.com"
           git add -A
-          git commit -m "0.36.0: مربع التطبيقات 72dp/32dp في الرئيسية و 88dp/40dp في كل التطبيقات + مشغل الوسائط بقى TvPlayerScreen"
+          git commit -m "0.36.0: مربع التطبيقات 72/32 في الرئيسية و 88/40 في كل التطبيقات + مشغل الوسائط TvPlayerScreen + تصحيح bytes.size"
           for attempt in 1 2 3; do
             if git push; then exit 0; fi
             git pull --rebase --autostash origin main || true
