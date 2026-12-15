@@ -16,8 +16,8 @@ android {
         applicationId = "com.saqoula.tv"
         minSdk = 30
         targetSdk = 34
-        versionCode = 72
-        versionName = "0.61.1"
+        versionCode = 73
+        versionName = "0.62.0"
     }
 
     signingConfigs {

@@ -5,6 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.LinearEasing
@@ -57,6 +59,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -65,6 +70,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -74,6 +80,8 @@ import androidx.tv.material3.Text
 import com.saqoula.tv.R
 import com.saqoula.tv.data.AppsRepository
 import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.HomeFixtureDetail
+import com.saqoula.tv.data.HomeFixtureDetails
 import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.DeviceApp
 import com.saqoula.tv.data.PrayerTimes
@@ -84,7 +92,10 @@ import com.saqoula.tv.data.Verse
 import com.saqoula.tv.data.Verses
 import com.saqoula.tv.data.Weather
 import com.saqoula.tv.data.WeatherRepository
+import com.saqoula.tv.image.ImageCache
+import com.saqoula.tv.image.ImageDiskCache
 import com.saqoula.tv.image.RemoteImage
+import com.saqoula.tv.net.NetGate
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
@@ -97,7 +108,11 @@ import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.NavyDeepLine
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SoftWhite
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import java.net.HttpURLConnection
+import java.net.URL
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -110,8 +125,8 @@ import kotlin.math.roundToInt
 
 private val arabicLocale = Locale("ar", "EG")
 
-// أرقام لاتينية متسقة ومعزولة عن العربي بـ‌LRI/PDI.
-private val clockFormat = DateTimeFormatter.ofPattern("HH:mm", arabicLocale)
+/** 0.62.0: ساعة الهيدر بالثواني «12:22:35». */
+private val clockSecondsFormat = DateTimeFormatter.ofPattern("HH:mm:ss", arabicLocale)
     .withDecimalStyle(DecimalStyle.STANDARD)
 private val prayerTimeFormat = DateTimeFormatter.ofPattern("h:mm", arabicLocale)
     .withDecimalStyle(DecimalStyle.STANDARD)
@@ -193,7 +208,7 @@ internal object HomeMetrics {
 
     /** مربع التطبيق وأيقونته. */
     const val APPS_TILE_DP = 56
-    const val APPS_ICON_DP = 24
+    const val APPS_ICON_DP = 28
 
     /** شريط الأخبار: 40dp ثابت وبيتعرض دايًا. */
     const val NEWS_DP = 40
@@ -248,20 +263,20 @@ internal object HomeLayout {
 
     // جوه كارت المباراة
     const val CARD_PAD_H_DP = 22
-    const val CARD_PAD_TOP_DP = 23
-    const val CARD_COMP_DP = 15
-    const val CARD_COMP_TO_STATUS_DP = 20
+    const val CARD_PAD_TOP_DP = 14
+    const val CARD_COMP_DP = 13
+    const val CARD_COMP_TO_STATUS_DP = 6
     const val CARD_STATUS_ROW_DP = 20
-    const val CARD_STATUS_TO_LOGOS_DP = 9
-    const val CARD_LOGO_DP = 76
+    const val CARD_STATUS_TO_LOGOS_DP = 6
+    const val CARD_LOGO_DP = 64
     const val CARD_LOGO_OFFSET_DP = 127
-    const val CARD_LOGOS_TO_NAMES_DP = 6
-    const val CARD_NAMES_ROW_DP = 38
+    const val CARD_LOGOS_TO_NAMES_DP = 4
+    const val CARD_NAMES_ROW_DP = 26
     const val CARD_NAME_BOX_DP = 205
-    const val CARD_NAMES_TO_SCORE_DP = 19
+    const val CARD_NAMES_TO_SCORE_DP = 6
     const val CARD_SCORE_ROW_DP = 74
     const val CARD_SCORE_SP = 74.6f
-    const val CARD_SCORE_TO_GOALS_DP = 13
+    const val CARD_SCORE_TO_GOALS_DP = 6
     const val CARD_GOAL_ROW_DP = 36
     const val CARD_GOALS_GAP_DP = 2.5f
     const val CARD_GOAL_FACE_DP = 20
@@ -279,25 +294,25 @@ internal object HomeLayout {
  */
 internal object HomeBands {
     const val HEADER = 0.10f
-    const val CARDS = 0.42f
+    const val CARDS = 0.45f
     const val WEATHER_PRAYER = 0.16f
-    const val APPS = 0.13f
-    const val VERSE = 0.05f
+    const val APPS = 0.15f
     const val NEWS = 0.04f
 
-    /** الفواصل: الباقي 0.10 موزّع بنسبة طول كل فاصل الأصلي (11 : 1 : 28 : 13). */
+    /**
+     * 0.62.0: شريط الآية اتشال من الباندات، والفواصل لسه 0.10 من الشاشة موزّعة بنسبة
+     * أطوالها الأصلية (11 : 1 : 41). المجموع: 0.10 + 0.45 + 0.16 + 0.15 + 0.04 + 0.10 = 1.00
+     */
     private const val GAP_TOTAL = 0.10f
     const val GAP_CARDS_TO_WEATHER = GAP_TOTAL * 11f / 53f
     const val GAP_WEATHER_TO_APPS = GAP_TOTAL * 1f / 53f
-    const val GAP_APPS_TO_VERSE = GAP_TOTAL * 28f / 53f
-    const val GAP_VERSE_TO_NEWS = GAP_TOTAL * 13f / 53f
+    const val GAP_APPS_TO_NEWS = GAP_TOTAL * 41f / 53f
 
     /** مرجع ارتفاع محتوى كل باند بالـdp (مقاسات 0.59.0) — عليه بيتحسب معامل التصغير. */
     const val HEADER_REF_DP = 96f
     const val CARDS_REF_DP = 394f
     const val WEATHER_PRAYER_REF_DP = 158f
     const val APPS_REF_DP = 124f
-    const val VERSE_REF_DP = 47f
     const val NEWS_REF_DP = 33f
 }
 
@@ -384,6 +399,20 @@ private fun rememberMinuteClock(): LocalDateTime {
     return now
 }
 
+/** 0.62.0: ساعة الثانية — بتعيد رسم اللي بيقراها بس (ساعة الهيدر). */
+@Composable
+private fun rememberSecondClock(): LocalDateTime {
+    var now by remember { mutableStateOf(LocalDateTime.now()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            now = LocalDateTime.now()
+            val wait = 1_000L - (System.currentTimeMillis() % 1_000L)
+            delay(if (wait < 60L) 60L else wait)
+        }
+    }
+    return now
+}
+
 /**
  * الرئيسية — 1641×923dp، والمقاسات من قياسات صاحب المشروع بالبكسل (0.59.0):
  *
@@ -407,6 +436,12 @@ fun HomeScreen(
     var news by remember { mutableStateOf(SeedRepository.news(context)) }
     var weather by remember { mutableStateOf(WeatherRepository.load(context)) }
     var scorerPhotos by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    // 0.62.0: تفاصيل الكارت (القناة والمعلق والحكم والاستاد والأهداف) من fixtures.json،
+    // بتتملى مرة واحدة وبتتدمج مع بيانات matches.json.
+    var fixtureDetails by remember { mutableStateOf<Map<String, HomeFixtureDetail>>(emptyMap()) }
+    LaunchedEffect(Unit) {
+        fixtureDetails = HomeFixtureDetails.load()
+    }
     val apps = remember { AppsRepository.launchableApps(context) }
 
     var cacheAge by remember { mutableStateOf<String?>(null) }
@@ -495,11 +530,15 @@ fun HomeScreen(
                 // الهامش الأفقي: 8dp أو 0.5% من العرض، الأصغر (كان 46dp).
                 val sidePadDp = minOf(8f, screenWidthDp * 0.005f)
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = sidePadDp.dp),
-                ) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    // 0.62.0: الباندات جوه عمود داخلي (0.96 من الارتفاع)، وشريط الأخبار
+                    // برّه الهامش عشان ياخد العرض الكامل من حافة لحافة.
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(0.96f)
+                            .padding(horizontal = sidePadDp.dp),
+                    ) {
                     // 1) الهيدر — 10% من الشاشة، من أول بكسل فوق.
                     HomeBand(
                         weight = HomeBands.HEADER,
@@ -541,7 +580,11 @@ fun HomeScreen(
                                 shown.forEachIndexed { index, match ->
                                     key(match.clubId.ifBlank { match.home + match.away }) {
                                         HomeMatchCard(
-                                            data = refCardForFollowed(match, scorerPhotos),
+                                            data = withFixtureDetails(
+                                                refCardForFollowed(match, scorerPhotos),
+                                                match,
+                                                fixtureDetails,
+                                            ),
                                             modifier = Modifier
                                                 .weight(1f)
                                                 .fillMaxHeight()
@@ -570,6 +613,7 @@ fun HomeScreen(
                             Spacer(Modifier.width(HomeLayout.WEATHER_PRAYER_GAP_DP.dp))
                             PrayerCard(
                                 prayer = prayer,
+                                verse = verse,
                                 modifier = Modifier.weight(HomeLayout.PRAYER_WEIGHT),
                             )
                         }
@@ -588,19 +632,10 @@ fun HomeScreen(
                             onOpenRoute = onOpenRoute,
                         )
                     }
-                    BandGap(HomeBands.GAP_APPS_TO_VERSE)
-
-                    // 5) شريط الآية — 5%، آية كل ساعة.
-                    HomeBand(
-                        weight = HomeBands.VERSE,
-                        refDp = HomeBands.VERSE_REF_DP,
-                        screenHeightDp = screenHeightDp,
-                    ) {
-                        VerseBar(verse = verse, modifier = Modifier.fillMaxSize())
+                    BandGap(HomeBands.GAP_APPS_TO_NEWS)
                     }
-                    BandGap(HomeBands.GAP_VERSE_TO_NEWS)
 
-                    // 6) شريط الأخبار — 4%، آخر باند لآخر بكسل في الشاشة.
+                    // 5) شريط الأخبار — 4%، العرض الكامل، وآخر باند لآخر بكسل في الشاشة.
                     HomeBand(
                         weight = HomeBands.NEWS,
                         refDp = HomeBands.NEWS_REF_DP,
@@ -663,6 +698,7 @@ private fun HeaderBar(
     onSearch: () -> Unit,
 ) {
     val now = rememberMinuteClock()
+    val tick = rememberSecondClock()
     val today = now.toLocalDate()
     val dateLine = remember(today) {
         val gregorian = dateFormat.format(today)
@@ -679,6 +715,14 @@ private fun HeaderBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
+        // 0.62.0: الساعة على اليمين بالثواني — أول عنصر في الصف (RTL).
+        OneLineText(
+            text = clockSecondsFormat.format(tick).isolated(),
+            color = SoftWhite,
+            fontWeight = FontWeight.Bold,
+            size = 26.sp,
+        )
+        Spacer(Modifier.width(10.dp))
         Column(modifier = Modifier.weight(1f)) {
             OneLineText(
                 text = name,
@@ -710,12 +754,6 @@ private fun HeaderBar(
             SearchButton(onSearch = onSearch)
             PrayerCountdownBar(progress = progress)
             RefreshButton(refreshing = refreshing, onRefresh = onRefresh)
-            OneLineText(
-                text = clockFormat.format(now).isolated(),
-                color = SoftWhite,
-                fontWeight = FontWeight.Bold,
-                size = 40.sp,
-            )
         }
     }
 }
@@ -1073,7 +1111,7 @@ private fun MatchCardPlaceholder(index: Int, modifier: Modifier = Modifier) {
  * والصلاة الجاية بلون ذهبي.
  */
 @Composable
-private fun PrayerCard(prayer: PrayerTimes, modifier: Modifier = Modifier) {
+private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = Modifier) {
     val now = rememberMinuteClock()
     val progress = prayerProgress(prayer.times, now.toLocalTime())
     val nextName = progress?.nextName
@@ -1129,6 +1167,26 @@ private fun PrayerCard(prayer: PrayerTimes, modifier: Modifier = Modifier) {
                         fontWeight = FontWeight.SemiBold,
                         size = 20.sp,
                     )
+                }
+            }
+        }
+
+        // 0.62.0: الآية بقت سطر صغير جوه كارت الصلاة (كانت باند 5% لوحده)، وبتتغير كل ساعة.
+        if (verse != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                OneLineText(
+                    text = "\uFD3F " + verse.text + " \uFD3E",
+                    color = GoldSoft,
+                    fontWeight = FontWeight.SemiBold,
+                    size = 11.sp,
+                )
+                if (verse.surah.isNotBlank()) {
+                    Spacer(Modifier.width(6.dp))
+                    OneLineText(text = "سورة " + verse.surah, color = Muted, size = 10.sp)
                 }
             }
         }
@@ -1201,9 +1259,46 @@ private val faithDoors = listOf(
     FaithDoor("المصحف", "📖", "quran"),
 )
 
+/** تطبيق معروف بيظهر في صف الرئيسية حتى لو لسه مش متثبت على الجهاز. */
+private data class KnownApp(val label: String, val glyph: String, val packageName: String)
+
+// 0.62.0: تسع تطبيقات معروفة — الخانة بتظهر بالاسم والأيقونة الافتراضية، وباهتة مع
+// «تثبيت» لو التطبيق مش موجود على الجهاز.
+private val knownApps = listOf(
+    KnownApp("يوتيوب", "▶", "com.google.android.youtube.tv"),
+    KnownApp("نتفليكس", "🎬", "com.netflix.ninja"),
+    KnownApp("شاهد", "🎥", "com.shahid.mbc.androidtv"),
+    KnownApp("STARZPLAY", "★", "com.starzplay.tv"),
+    KnownApp("TOD", "⚽", "com.tod.tv"),
+    KnownApp("beIN SPORTS", "🏆", "com.beinsports.androidtv"),
+    KnownApp("ثمانية", "🎙", "com.thmanyah.tv"),
+    KnownApp("SSC", "⚑", "com.ssc.tv"),
+    KnownApp("برايم فيديو", "🎞", "com.amazon.amazonvideo.factory.tv"),
+)
+
+/** خانة تطبيق: تطبيق متثبت على الجهاز، أو تطبيق معروف لسه محتاج تثبيت. */
+private data class AppSlot(
+    val label: String,
+    val glyph: String,
+    val installed: DeviceApp?,
+) {
+    val key: String get() = installed?.packageName ?: "known:$label"
+}
+
+private fun appSlots(installed: List<DeviceApp>): List<AppSlot> {
+    val fromDevice = installed.map { app ->
+        AppSlot(label = app.label, glyph = app.label.trim().take(1), installed = app)
+    }
+    val missing = knownApps
+        .filter { known -> installed.none { it.packageName == known.packageName } }
+        .map { AppSlot(label = it.label, glyph = it.glyph, installed = null) }
+    return (fromDevice + missing).take(HomeLayout.DEVICE_TILES)
+}
+
 /**
- * صف التطبيقات 0.59.0: 13 خانة في صف واحد — 4 أبواب دين وبعدها أول 9 تطبيقات
- * على الجهاز. عرض الخانة 104dp والفراغ بينها 16dp.
+ * صف التطبيقات 0.62.0: 13 خانة في صف واحد دايًا — 4 أبواب دين وبعدهم 9 تطبيقات.
+ * كل خانة وزن 1، فالصف بيملأ العرض بالظبط على أي مقاس شاشة، والتطبيق اللي مش متثبت
+ * بيبان باهت ومعاه «تثبيت» صغير.
  */
 @Composable
 private fun FaithAppsRow(
@@ -1211,12 +1306,12 @@ private fun FaithAppsRow(
     context: Context,
     onOpenRoute: (String) -> Unit,
 ) {
+    val slots = remember(apps) { appSlots(apps) }
     Row(
         modifier = Modifier.fillMaxSize(),
         horizontalArrangement = Arrangement.spacedBy(HomeLayout.TILE_GAP_DP.dp, Alignment.Start),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // 0.60.1: كل خانة وزن 1 — الصف بيملأ العرض بالظبط على أي مقاس شاشة.
         faithDoors.forEach { door ->
             FaithTile(
                 door = door,
@@ -1224,14 +1319,43 @@ private fun FaithAppsRow(
                 modifier = Modifier.weight(1f).fillMaxHeight(),
             )
         }
-        apps.take(HomeLayout.DEVICE_TILES).forEach { app ->
-            key(app.packageName) {
+        slots.forEach { slot ->
+            key(slot.key) {
+                val app = slot.installed
                 AppTile(
-                    app = app,
-                    onOpen = { AppsRepository.launch(context, app.packageName) },
+                    label = app?.label ?: slot.label,
+                    glyph = slot.glyph,
+                    icon = app?.icon,
+                    installed = app != null,
+                    onOpen = {
+                        if (app != null) {
+                            AppsRepository.launch(context, app.packageName)
+                        } else {
+                            openStore(context, slot.label)
+                        }
+                    },
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                 )
             }
+        }
+    }
+}
+
+/** بيفتح متجر بلاي على نتايج البحث باسم التطبيق. */
+private fun openStore(context: Context, label: String) {
+    val query = Uri.encode(label)
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=$query")))
+    } catch (error: Exception) {
+        try {
+            context.startActivity(
+                Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/search?q=$query"),
+                ),
+            )
+        } catch (error2: Exception) {
+            Toast.makeText(context, "المتجر مش متاح", Toast.LENGTH_SHORT).show()
         }
     }
 }
@@ -1248,65 +1372,21 @@ private fun FaithTile(door: FaithDoor, onOpen: () -> Unit, modifier: Modifier = 
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen() }
-            .padding(horizontal = 6.dp, vertical = 8.dp),
+            .padding(horizontal = 4.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
             text = door.glyph,
-            fontSize = 34.sp,
+            fontSize = 26.sp,
             maxLines = 1,
             softWrap = false,
         )
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(3.dp))
         OneLineText(
             text = door.label,
             color = if (focused) Gold else SoftWhite,
             fontWeight = FontWeight.SemiBold,
-            size = 13.sp,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-    }
-}
-
-@Composable
-private fun AppTile(app: DeviceApp, onOpen: () -> Unit, modifier: Modifier = Modifier) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.S)
-    Column(
-        modifier = modifier
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
-            .pressBounce()
-            .background(if (focused) CardNavyHigh else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable { onOpen() }
-            .padding(horizontal = 6.dp, vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        val icon = app.icon
-        if (icon != null) {
-            Image(
-                bitmap = icon,
-                contentDescription = app.label,
-                modifier = Modifier.size(44.dp),
-            )
-        } else {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .background(Gold.copy(alpha = 0.2f), CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                OneLineText(text = app.label.take(1), color = Gold, size = 20.sp)
-            }
-        }
-        Spacer(Modifier.height(6.dp))
-        OneLineText(
-            text = app.label,
-            color = if (focused) Gold else SoftWhite,
             size = 12.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -1315,38 +1395,73 @@ private fun AppTile(app: DeviceApp, onOpen: () -> Unit, modifier: Modifier = Mod
 }
 
 /**
- * شريط الآية 0.59.0 — 47dp بعرض الشاشة، خلفية خفيفة، نص قرآني ذهبي 14sp في النص
- * وزخرفة صغيرة على الجنابين، ويتغيّر آية كل ساعة من assets/verses.json.
- * لو الملف مش موجود أو فاضي بيختفي الشريط (بيبقى فراغه من غير نص وهمي).
+ * خانة تطبيق 0.62.0: أيقونة 28dp والاسم 12sp. التطبيق اللي مش متثبت بيبان باهت
+ * ومعاه «تثبيت» صغير، والضغط عليه بيفتح المتجر.
  */
 @Composable
-private fun VerseBar(verse: Verse?, modifier: Modifier = Modifier) {
+private fun AppTile(
+    label: String,
+    glyph: String,
+    icon: ImageBitmap?,
+    installed: Boolean,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.S)
-    Row(
+    Column(
         modifier = modifier
-            .fillMaxWidth()
-            .background(CardNavy.copy(alpha = 0.55f), shape)
-            .border(1.dp, Gold.copy(alpha = 0.22f), shape)
-            .padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
+            .background(
+                color = if (focused) CardNavyHigh else CardNavy.copy(alpha = if (installed) 1f else 0.5f),
+                shape = shape,
+            )
+            .border(1.dp, if (focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onOpen() }
+            .padding(horizontal = 4.dp, vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
     ) {
-        if (verse != null) {
-            Text(text = "﴿", color = Gold, fontSize = 18.sp, maxLines = 1, softWrap = false)
+        if (icon != null) {
+            Image(
+                bitmap = icon,
+                contentDescription = label,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .size(HomeMetrics.APPS_ICON_DP.dp)
+                    .alpha(if (installed) 1f else 0.45f),
+            )
+        } else {
             Text(
-                text = verse.text,
-                color = GoldSoft,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
+                text = glyph,
+                color = if (installed) Gold else Muted.copy(alpha = 0.6f),
+                fontSize = 22.sp,
                 maxLines = 1,
                 softWrap = false,
-                modifier = Modifier.padding(horizontal = 8.dp),
             )
-            Text(text = "﴾", color = Gold, fontSize = 18.sp, maxLines = 1, softWrap = false)
-            if (verse.surah.isNotBlank()) {
-                Spacer(Modifier.width(10.dp))
-                OneLineText(text = "سورة ${verse.surah}", color = Muted, size = 12.sp)
-            }
+        }
+        Spacer(Modifier.height(3.dp))
+        OneLineText(
+            text = label,
+            color = when {
+                focused -> Gold
+                installed -> SoftWhite
+                else -> Muted
+            },
+            size = 12.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        if (!installed) {
+            OneLineText(
+                text = "تثبيت",
+                color = Gold.copy(alpha = 0.7f),
+                size = 10.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }
@@ -1634,7 +1749,10 @@ private fun HomeMatchCard(
                 start = HomeLayout.CARD_PAD_H_DP.dp,
                 end = HomeLayout.CARD_PAD_H_DP.dp,
                 top = HomeLayout.CARD_PAD_TOP_DP.dp,
+                bottom = 8.dp,
             ),
+        // 0.62.0: الفراغ الفاضي تحت النتيجة اتوزّع بالتساوي بدل ما يتكدّس في الآخر.
+        verticalArrangement = Arrangement.SpaceEvenly,
     ) {
         // 1) اسم البطولة 15sp، وبعده فراغ 20dp.
         OneLineText(
@@ -1675,13 +1793,13 @@ private fun HomeMatchCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Spacer(Modifier.width(HomeLayout.CARD_LOGO_OFFSET_DP.dp))
-            RemoteImage(
+            TeamCrest(
                 url = data.homeLogo,
                 size = HomeLayout.CARD_LOGO_DP.dp,
                 letter = data.homeName.take(1),
             )
             Spacer(Modifier.weight(1f))
-            RemoteImage(
+            TeamCrest(
                 url = data.awayLogo,
                 size = HomeLayout.CARD_LOGO_DP.dp,
                 letter = data.awayName.take(1),
@@ -1702,7 +1820,7 @@ private fun HomeMatchCard(
                 text = data.homeName,
                 color = SoftWhite,
                 fontWeight = FontWeight.Bold,
-                size = 20.sp,
+                size = 16.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.width(HomeLayout.CARD_NAME_BOX_DP.dp),
             )
@@ -1710,7 +1828,7 @@ private fun HomeMatchCard(
                 text = data.awayName,
                 color = SoftWhite,
                 fontWeight = FontWeight.Bold,
-                size = 20.sp,
+                size = 16.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.width(HomeLayout.CARD_NAME_BOX_DP.dp),
             )
@@ -1725,7 +1843,62 @@ private fun HomeMatchCard(
         HomeGoalRow(goals = data.homeGoals, onStart = true)
         Spacer(Modifier.height(HomeLayout.CARD_GOALS_GAP_DP.dp))
         HomeGoalRow(goals = data.awayGoals, onStart = false)
+
+        // 7) تفاصيل المباراة 11sp: القناة والمعلق في سطر، والحكم والاستاد في سطر.
+        //    أي حقل مش موجود بيتشال سطره خالص.
+        val topLine = listOfNotNull(
+            data.channel?.takeIf { it.isNotBlank() }?.let { "📺 " + it },
+            data.commentator?.takeIf { it.isNotBlank() }?.let { "🎙 " + it },
+        )
+        val bottomLine = listOfNotNull(
+            data.referee?.takeIf { it.isNotBlank() }?.let { "⚖ " + it },
+            data.stadium?.takeIf { it.isNotBlank() }?.let { "🏟 " + it },
+        )
+        if (topLine.isNotEmpty()) MatchDetailLine(parts = topLine)
+        if (bottomLine.isNotEmpty()) MatchDetailLine(parts = bottomLine)
     }
+}
+
+/** سطر تفاصيل صغير جوه كارت المباراة (11sp) — النص كله في سطر واحد. */
+@Composable
+private fun MatchDetailLine(parts: List<String>) {
+    OneLineText(
+        text = parts.joinToString("  ·  ").isolated(),
+        color = Muted,
+        size = 11.sp,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+/**
+ * 0.62.0: بيكمّل بيانات الكارت من fixtures.json — القناة والمعلق والحكم والاستاد
+ * والأهداف. اللي جاي من matches.json بيفضل زي ما هو، والناقص بس هو اللي بيتملى.
+ */
+private fun withFixtureDetails(
+    data: RefCardData,
+    match: ClubMatch,
+    details: Map<String, HomeFixtureDetail>,
+): RefCardData {
+    val extra = details[HomeFixtureDetails.key(match.home, match.away)] ?: return data
+    val homeGoals = if (data.homeGoals.isEmpty()) {
+        extra.homeGoals.map { RefGoalChip(it.player, it.minute, it.image) }
+    } else {
+        data.homeGoals
+    }
+    val awayGoals = if (data.awayGoals.isEmpty()) {
+        extra.awayGoals.map { RefGoalChip(it.player, it.minute, it.image) }
+    } else {
+        data.awayGoals
+    }
+    return data.copy(
+        channel = data.channel ?: extra.channel,
+        commentator = data.commentator ?: extra.commentator,
+        referee = data.referee ?: extra.referee,
+        stadium = data.stadium ?: extra.venue,
+        homeGoals = homeGoals,
+        awayGoals = awayGoals,
+    )
 }
 
 /** «2 - 1» بخط 74.6sp؛ ولو المباراة لسه ما بدأتش بشرطة خفيفة في النص. */
@@ -1836,3 +2009,91 @@ private fun homeGoalLabel(chip: RefGoalChip): String =
     } else {
         refLtr(chip.name)
     }
+
+/**
+ * 0.62.0: شعار الفريق جوه مربع 64dp — بـContentScale.Fit فمايتقصش أبدًا، ومن غير
+ * دايرة ولا خلفية ولا إطار ولا ظل حواليه. الشعار لوحده على خلفية الكارت.
+ */
+@Composable
+private fun TeamCrest(url: String?, size: Dp, letter: String = "") {
+    val link = url.orEmpty()
+    var image by remember(link) { mutableStateOf(ImageCache.get(link)) }
+    LaunchedEffect(link) {
+        if (link.isBlank() || image != null) return@LaunchedEffect
+        if (ImageCache.hasFailed(link)) return@LaunchedEffect
+        val loaded = loadCrest(link)
+        if (loaded != null) {
+            ImageCache.put(link, loaded)
+            image = loaded
+        } else {
+            ImageCache.markFailed(link)
+        }
+    }
+    Box(modifier = Modifier.size(size), contentAlignment = Alignment.Center) {
+        val bitmap = image
+        if (bitmap != null) {
+            Image(
+                bitmap = bitmap,
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else if (letter.isNotBlank()) {
+            Text(
+                text = letter,
+                color = Muted.copy(alpha = 0.65f),
+                fontSize = 20.sp,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
+    }
+}
+
+private suspend fun loadCrest(link: String): ImageBitmap? {
+    val saved = withContext(Dispatchers.IO) { ImageDiskCache.read(link) }
+    if (saved != null) return saved.asImageBitmap()
+    val bytes = downloadBytes(link) ?: return null
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+    val options = BitmapFactory.Options().apply {
+        inSampleSize = crestSample(bounds.outWidth, bounds.outHeight)
+        inPreferredConfig = Bitmap.Config.ARGB_8888
+    }
+    val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options) ?: return null
+    withContext(Dispatchers.IO) { ImageDiskCache.write(link, bitmap) }
+    return bitmap.asImageBitmap()
+}
+
+/** شعار بالكامل وحجمه اللي جاي من الشبكة، من غير تكبير فوق 256 بكسل. */
+private fun crestSample(width: Int, height: Int): Int {
+    if (width <= 0 || height <= 0) return 1
+    var sample = 1
+    val longest = maxOf(width, height)
+    while (longest / sample > 256) sample *= 2
+    return sample
+}
+
+private suspend fun downloadBytes(link: String): ByteArray? = withContext(Dispatchers.IO) {
+    NetGate.limit {
+        var connection: HttpURLConnection? = null
+        try {
+            connection = (URL(link).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 6_000
+                readTimeout = 6_000
+                instanceFollowRedirects = true
+                setRequestProperty("User-Agent", "SaqoulaTV")
+            }
+            if (connection.responseCode !in 200..299) {
+                null
+            } else {
+                connection.inputStream.use { it.readBytes() }
+            }
+        } catch (error: Exception) {
+            null
+        } finally {
+            connection?.disconnect()
+        }
+    }
+}
