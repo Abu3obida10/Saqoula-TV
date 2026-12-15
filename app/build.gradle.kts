@@ -1,3 +1,5 @@
+import java.net.URI
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -55,7 +57,7 @@ android {
 // 0.17.0: خطوط عربية مفتوحة المصدر (OFL) بتتحمّل مرة واحدة وقت البناء لـres/font.
 // مفيش أي تحميل من النت على التلفزيون، ولو التحميل فشل البناء بيكمل والتطبيق بيرجع
 // لخط النظام مع إن خيارات الخطوط تبقى معطّلة (شوف docs/FONTS.md).
-// -------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
 
 val fontDir = layout.projectDirectory.dir("src/main/res/font")
 
@@ -80,7 +82,8 @@ val downloadFonts = tasks.register("downloadFonts") {
                 return@forEach
             }
             try {
-                java.net.URI(url).toURL().openStream().use { input ->
+                val connection = URI(url).toURL().openConnection()
+                connection.getInputStream().use { input ->
                     target.outputStream().use { output -> input.copyTo(output) }
                 }
                 logger.lifecycle("fonts: $name (${target.length()} bytes)")
