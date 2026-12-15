@@ -5,7 +5,11 @@
 (نفس الـAPI ونفس الـparams) ونفس كاتب الملفات، وبيكمّل عليها الأسماء العربية من
 scripts/team_names.py والشعارات من docs/data/clubs.json.
 
-البطولات: الدوري المصري (552) والإسباني (11) والإنجليزي (7) ودوري أبطال أوروبا (572).
+البطولات: كل اللي في team_names.COMPETITIONS_BY_ID_AR اللي ليها ترتيب (الدوريات
+الكبيرة في مصر وإنجلترا وإسبانيا وإيطاليا وألمانيا وفرنسا والسعودية والأردن،
+والبطولات الأوروبية والأفريقية والآسيوية، وكأس العالم وكأس العالم للأندية).
+البطولة اللي المصدر مالوش فيها ترتيب دلوقتي (كأس مثلاً) بتتخطى وبتتطبع في
+السجل — مفيش صفوف فاضية في الملف.
 
 قواعد:
   - ممنوع اختراع أي بيانات: أي فريق مش في قاموس الأسماء بيتكتب team_ar = null،
@@ -37,18 +41,43 @@ from collect_matches import (  # noqa: E402
     points_value,
     write_json,
 )
-from team_names import competition_name_ar, team_name_ar  # noqa: E402
+from team_names import (  # noqa: E402
+    competition_country_ar,
+    competition_name_ar,
+    team_name_ar,
+)
 
 OUT_PATH = DATA_DIR / "standings.json"
 CLUBS_PATH = DATA_DIR / "clubs.json"
 
 # الـids متأكدة من المصدر نفسه: كل جدول اتأكدنا إن displayName بتاعه
 # هو البطولة المطلوبة (مش بالاسم، لأن «Premier League» بتتكرر).
+# (id, الاسم العربي, الاسم الإنجليزي اللي المصدر بيرجّعه — للتحقق بس)
 COMPETITIONS = (
-    (552, "الدوري المصري"),
-    (11, "الدوري الإسباني"),
-    (7, "الدوري الإنجليزي"),
-    (572, "دوري أبطال أوروبا"),
+    (552, "الدوري المصري", "Premier League"),
+    (7, "الدوري الإنجليزي", "Premier League"),
+    (11, "الدوري الإسباني", "LaLiga"),
+    (17, "الدوري الإيطالي", "Serie A"),
+    (25, "الدوري الألماني", "Bundesliga"),
+    (35, "الدوري الفرنسي", "Ligue 1"),
+    (649, "الدوري السعودي", "Saudi League"),
+    (565, "الدوري الأردني", "Pro League"),
+    (572, "دوري أبطال أوروبا", "UEFA Champions League"),
+    (573, "الدوري الأوروبي", "UEFA Europa League"),
+    (7685, "دوري المؤتمر الأوروبي", "UEFA Conference League"),
+    (7016, "دوري الأمم الأوروبية", "UEFA Nations League"),
+    (624, "دوري أبطال أفريقيا", "CAF Champions League"),
+    (627, "كأس الكونفدرالية الأفريقية", "CAF Confederation Cup"),
+    (588, "تصفيات كأس أمم أفريقيا", "Africa Cup of Nations Qualification"),
+    (623, "دوري أبطال آسيا للنخبة", "AFC Champions League Elite"),
+    (568, "دوري أبطال آسيا 2", "AFC Champions League Two"),
+    (6196, "كأس آسيا", "Asian Cup"),
+    (5452, "كأس الخليج العربي", "Arabian Gulf Cup"),
+    (5930, "كأس العالم", "FIFA World Cup"),
+    (5582, "كأس العالم تحت 17", "U17 World Cup"),
+    (5096, "كأس العالم للأندية", "Club World Cup"),
+    (7808, "كأس أندية مصر", "Egypt League Cup"),
+    (5595, "كأس السوبر المصري", "Super Cup"),
 )
 
 
@@ -180,6 +209,10 @@ def build_table(
 ) -> dict | None:
     if not table:
         return None
+    # التحقق: الجدول لازم يكون لنفس البطولة اللي طلبناها (مش جدول بطولة تانية)
+    if table.get("competitionId") != competition_id:
+        print(f"{name_ar}: الجدول رجع لبطولة تانية ({table.get('competitionId')}) — مش هتتكتب")
+        return None
     entries = [standing_entry(row, logos) for row in table.get("rows") or []]
     entries = [entry for entry in entries if entry]
     if not entries:
@@ -191,6 +224,7 @@ def build_table(
         "competition_id": competition_id,
         "competition": display_name or None,
         "competition_ar": competition_name_ar(competition_id, display_name) or name_ar,
+        "competition_country_ar": competition_country_ar(competition_id),
         "season": int_value(table.get("seasonNum")),
         "updated_at": now.isoformat(),
         "source": SOURCE_SCORES,
@@ -203,18 +237,28 @@ def main() -> int:
     logos = load_logos()
 
     tables: list[dict] = []
-    failures = 0
-    for competition_id, name_ar in COMPETITIONS:
+    missing: list[str] = []
+    for competition_id, name_ar, expected_en in COMPETITIONS:
         try:
             table = competition_standings(competition_id)
         except Exception as error:  # noqa: BLE001 - بطولة وقعت مش بتوقف الباقي
-            print(f"{name_ar}: جدول الترتيب فشل — {error}")
-            failures += 1
+            print(f"{name_ar} ({competition_id}): جدول الترتيب فشل — {error}")
+            missing.append(name_ar)
             continue
+        if not table:
+            print(f"{name_ar} ({competition_id}): مفيش جدول من المصدر — مبارياتها بس")
+            missing.append(name_ar)
+            continue
+        source_name = normalize(table.get("displayName"))
+        if expected_en and source_name.lower() != expected_en.lower():
+            print(
+                f"{name_ar} ({competition_id}): تنبيه — المصدر بيسميها '{source_name}' "
+                f"مش '{expected_en}'"
+            )
         built = build_table(competition_id, name_ar, table, logos, now)
         if built is None:
-            print(f"{name_ar}: مفيش صفوف من المصدر — مش هتتكتب")
-            failures += 1
+            print(f"{name_ar} ({competition_id}): مفيش صفوف من المصدر — مش هتتكتب")
+            missing.append(name_ar)
             continue
         tables.append(built)
         named = sum(1 for entry in built["rows"] if entry["team_ar"])
@@ -224,14 +268,16 @@ def main() -> int:
             f"أسماء عربية {named}/{len(built['rows'])} | شعارات {logos_found}/{len(built['rows'])}"
         )
 
+    print(f"بطولات من غير ترتيب ({len(missing)}): {'، '.join(missing) if missing else 'مفيش'}")
+
     if not tables:
         print("كل البطولات فشلت — standings.json القديم بيفضل زي ما هو")
         return 1
 
     write_json(OUT_PATH, tables)
     total = sum(len(table["rows"]) for table in tables)
-    print(f"standings: {len(tables)} بطولة، {total} صف")
-    return 0 if failures < len(COMPETITIONS) else 1
+    print(f"standings: {len(tables)} بطولة فيها ترتيب، {total} صف")
+    return 0
 
 
 if __name__ == "__main__":
