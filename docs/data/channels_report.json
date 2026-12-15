@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T14:50:26.321701+02:00",
+  "updated_at": "2026-12-15T14:59:42.199396+02:00",
   "sources_total": 52,
   "sources_ok": 30,
   "matches_total": 109,
@@ -8,8 +8,8 @@
   "channels_added": 0,
   "claims_seen": 0,
   "conflicts_skipped": 0,
-  "names_before": 98,
-  "names_after": 98,
+  "names_before": 96,
+  "names_after": 96,
   "names_map_added": 0,
   "names_fields_filled": 0
 }

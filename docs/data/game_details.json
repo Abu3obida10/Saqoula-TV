@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T14:47:27.371524+02:00",
+  "updated_at": "2026-12-15T14:57:00.786519+02:00",
   "games": {
     "4732588": {
       "status": "scheduled",
@@ -771,7 +771,7 @@
       "venue": "Khaled Bichara Stadium",
       "venue_ar": "استاد خالد بشارة",
       "referee": "Mohamed El Ghazi",
-      "referee_ar": null,
+      "referee_ar": "محمد التابعي الغازي",
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
@@ -860,7 +860,7 @@
       "venue": "Suez Canal Stadium",
       "venue_ar": "استاد قناة السويس",
       "referee": "Mohamed Al Kalawy",
-      "referee_ar": null,
+      "referee_ar": "حماده القلاوى",
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
@@ -1673,7 +1673,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "commentator": "عبدالله الشهري",
+      "commentator_ar": "عبدالله الشهري"
     },
     "4906034": {
       "status": "scheduled",
@@ -1757,7 +1759,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T14:47:27.371524+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "commentator": "نور الدين آيت علي",
+      "commentator_ar": "نور الدين آيت علي"
     },
     "4906049": {
       "status": "scheduled",

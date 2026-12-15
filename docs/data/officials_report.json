@@ -1,22 +1,23 @@
 {
-  "updated_at": "2026-12-15T14:50:26.398028+02:00",
+  "updated_at": "2026-12-15T14:59:42.282709+02:00",
   "matches_total": 109,
   "commentator_before": 0,
-  "commentator_after": 6,
+  "commentator_after": 8,
   "referee_before": 42,
   "referee_after": 42,
   "referee_arabic_before": 0,
-  "referee_arabic_after": 0,
+  "referee_arabic_after": 2,
   "venue_before": 63,
   "venue_after": 63,
   "venue_arabic_before": 62,
   "venue_arabic_after": 62,
+  "arabic_names_filled": 3,
   "matches_json_cards_linked": 3,
-  "game_details_fields_filled": 12,
+  "game_details_fields_filled": 6,
   "added_this_run": {
-    "commentator_ar": 6,
-    "referee_ar": 0,
-    "venue_ar": 0
+    "commentator_ar": 8,
+    "referee_ar": 2,
+    "venue_ar": 2
   },
   "conflicts_skipped": [],
   "skipped_unmatched": [
@@ -29,16 +30,16 @@
       "source": "kooora.com",
       "match": "زامورا - ريال بيتيس",
       "reason": "مفيش مباراة مطابقة"
-    },
+    }
+  ],
+  "telegram_samples": [
     {
-      "source": "kooora.com",
-      "match": "قرطاجنة - إشبيلية",
-      "reason": "مفيش مباراة مطابقة"
-    },
-    {
-      "source": "kooora.com",
-      "match": "أنتقيرة - فياريال",
-      "reason": "مفيش مباراة مطابقة"
+      "channel": "magicoo3",
+      "post": "https://t.me/magicoo3/36623",
+      "name": "علي محمد علي",
+      "field": "commentator",
+      "matched": false,
+      "text": "🚨 ⚽️ | بداية المُباراة [الدوري الإنجليزي - الجولة الخامسة عشرة] : • [ ⚽️ ] توتنهام هوتسبير 🆚 هال سيتي [ ⚽️ ] 📺 • القناة "
     }
   ],
   "sources": [
@@ -56,73 +57,65 @@
       "note": "14 مباراة في الجدول، 10 بمعلق، تاريخ (15, 12)"
     },
     {
+      "name": "telegram (27 قناة شغالة)",
+      "kind": "telegram",
+      "status": "ok",
+      "note": "27 قناة، 427 بوست، 4 فيهم كلمة معلق/حكم، 1 فيهم اسم، 0 اتطبقوا"
+    },
+    {
       "name": "yallakora.com (صفحة المباراة 4789398)",
       "kind": "site",
       "status": "error",
-      "note": "no_fields:cntr|cntsPopup|copyright|info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-head",
+      "note": "no_fields:div|cntr|div|cntsPopup|div|copyright|div|info icon-channel|div|item|div|iz-col|div|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|div|iz-row iz-row--space-btwn|div|iz-row iz-row--space-btwn iz-row--mobile-col|div|izooto-optin--content|div|izooto-optin--message mt-5|div|izooto-optin--sticky-header izooto-optin--preview-container|div|izooto-optin--title|div|linksMenuMobileView|div|loaderFullDiv|div|mainMenu|div|matchDetailsDiv|div|matchDtlsContent teamsnews|div|matchResult|div|matchScoreInfo|div|menuLinks|div|midBottom|div|midTop|div|newsFeedTitle|div|n ## div|rightMenu=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|linksMenuMobileView=للإعلان معنا سياسة الخصوصية ;; div|cntr=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|tab=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|title=محلية ;; div|item=محلية دوري ORA المصري كأس السوبر - كرة س",
       "url": "https://www.yallakora.com/ksa-league/3040/match/115188/%d8%a7%d9%84%d8%ad%d8%b2%d9%85-%d8%a7%d9%84%d9%82%d8%a7%d8%af%d8%b3%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4804785)",
-      "kind": "site",
-      "status": "error",
-      "note": "no_fields:cntr|cntsPopup|copyright|info |info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--stick",
-      "url": "https://www.yallakora.com/egyptian-league/3031/match/112126/%d8%a7%d9%84%d8%ac%d9%88%d9%86%d8%a9-%d8%a3%d8%a8%d9%88-%d9%82%d9%8a%d8%b1-%d9%84%d9%84%d8%a7%d8%b3%d9%85%d8%af%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
     },
     {
       "name": "yallakora.com (صفحة المباراة 4789401)",
       "kind": "site",
       "status": "error",
-      "note": "no_fields:cntr|cntsPopup|copyright|info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-head",
+      "note": "no_fields:div|cntr|div|cntsPopup|div|copyright|div|info icon-channel|div|item|div|iz-col|div|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|div|iz-row iz-row--space-btwn|div|iz-row iz-row--space-btwn iz-row--mobile-col|div|izooto-optin--content|div|izooto-optin--message mt-5|div|izooto-optin--sticky-header izooto-optin--preview-container|div|izooto-optin--title|div|linksMenuMobileView|div|loaderFullDiv|div|mainMenu|div|matchDetailsDiv|div|matchDtlsContent teamsnews|div|matchResult|div|matchScoreInfo|div|menuLinks|div|midBottom|div|midTop|div|newsFeedTitle|div|n ## div|rightMenu=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|linksMenuMobileView=للإعلان معنا سياسة الخصوصية ;; div|cntr=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|tab=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|title=محلية ;; div|item=محلية دوري ORA المصري كأس السوبر - كرة س",
       "url": "https://www.yallakora.com/ksa-league/3040/match/115189/%d8%a3%d9%87%d9%84%d9%8a-%d8%ac%d8%af%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d9%81%d9%80%d9%80%d9%80%d9%80%d9%80%d8%a7%d9%82-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4804787)",
-      "kind": "site",
-      "status": "error",
-      "note": "no_fields:cntr|cntsPopup|copyright|info |info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--stick",
-      "url": "https://www.yallakora.com/egyptian-league/3031/match/112130/%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%b3%d9%83%d9%86%d8%af%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
     },
     {
       "name": "yallakora.com (صفحة المباراة 4886862)",
       "kind": "site",
       "status": "error",
-      "note": "no_fields:cntr|cntsPopup|copyright|info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-head",
+      "note": "no_fields:div|cntr|div|cntsPopup|div|copyright|div|info icon-channel|div|item|div|iz-col|div|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|div|iz-row iz-row--space-btwn|div|iz-row iz-row--space-btwn iz-row--mobile-col|div|izooto-optin--content|div|izooto-optin--message mt-5|div|izooto-optin--sticky-header izooto-optin--preview-container|div|izooto-optin--title|div|linksMenuMobileView|div|loaderFullDiv|div|mainMenu|div|matchDetailsDiv|div|matchDtlsContent teamsnews|div|matchResult|div|matchScoreInfo|div|menuLinks|div|midBottom|div|midTop|div|newsFeedTitle|div|n ## div|rightMenu=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|linksMenuMobileView=للإعلان معنا سياسة الخصوصية ;; div|cntr=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|tab=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|title=محلية ;; div|item=محلية دوري ORA المصري كأس السوبر - كرة س",
       "url": "https://www.yallakora.com/carabao-cup/3060/match/114217/%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a8%d8%b1%d8%a7%d8%af%d9%81%d9%88%d8%b1%d8%af-%d8%b3%d9%8a%d8%aa%d9%8a-%d9%83%d8%a3%d8%b3-%d9%83%d8%a7%d8%b1%d8%a7%d8%a8%d8%a7%d9%88"
     },
     {
       "name": "yallakora.com (صفحة المباراة 4906030)",
       "kind": "site",
       "status": "error",
-      "note": "no_fields:cntr|cntsPopup|copyright|info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-head",
+      "note": "no_fields:div|cntr|div|cntsPopup|div|copyright|div|info icon-channel|div|item|div|iz-col|div|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|div|iz-row iz-row--space-btwn|div|iz-row iz-row--space-btwn iz-row--mobile-col|div|izooto-optin--content|div|izooto-optin--message mt-5|div|izooto-optin--sticky-header izooto-optin--preview-container|div|izooto-optin--title|div|linksMenuMobileView|div|loaderFullDiv|div|mainMenu|div|matchDetailsDiv|div|matchDtlsContent teamsnews|div|matchResult|div|matchScoreInfo|div|menuLinks|div|midBottom|div|midTop|div|newsFeedTitle|div|n ## div|rightMenu=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|linksMenuMobileView=للإعلان معنا سياسة الخصوصية ;; div|cntr=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|tab=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|title=محلية ;; div|item=محلية دوري ORA المصري كأس السوبر - كرة س",
       "url": "https://www.yallakora.com/copa-del-rey/3073/match/115155/%d8%b1%d9%8a%d8%a7%d9%84-%d8%b3%d8%b1%d9%82%d8%b3%d8%b7%d8%a9-%d8%a8%d8%b1%d8%b4%d9%84%d9%88%d9%86%d8%a9--%d9%83%d8%a3%d8%b3-%d9%85%d9%84%d9%83-%d8%a3%d8%b3%d8%a8%d8%a7%d9%86%d9%8a%d8%a7"
     },
     {
       "name": "yallakora.com (صفحة المباراة 4906033)",
       "kind": "site",
       "status": "error",
-      "note": "no_fields:cntr|cntsPopup|copyright|info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-head",
+      "note": "no_fields:div|cntr|div|cntsPopup|div|copyright|div|info icon-channel|div|item|div|iz-col|div|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|div|iz-row iz-row--space-btwn|div|iz-row iz-row--space-btwn iz-row--mobile-col|div|izooto-optin--content|div|izooto-optin--message mt-5|div|izooto-optin--sticky-header izooto-optin--preview-container|div|izooto-optin--title|div|linksMenuMobileView|div|loaderFullDiv|div|mainMenu|div|matchDetailsDiv|div|matchDtlsContent teamsnews|div|matchResult|div|matchScoreInfo|div|menuLinks|div|midBottom|div|midTop|div|newsFeedTitle|div|n ## div|rightMenu=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|linksMenuMobileView=للإعلان معنا سياسة الخصوصية ;; div|cntr=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|tab=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|title=محلية ;; div|item=محلية دوري ORA المصري كأس السوبر - كرة س",
       "url": "https://www.yallakora.com/copa-del-rey/3073/match/115154/%d9%83%d8%a7%d8%b1%d8%aa%d8%a7%d8%ae%d9%8a%d9%86%d8%a7-%d8%a7%d8%b4%d8%a8%d9%8a%d9%84%d9%8a%d8%a9--%d9%83%d8%a3%d8%b3-%d9%85%d9%84%d9%83-%d8%a3%d8%b3%d8%a8%d8%a7%d9%86%d9%8a%d8%a7"
     },
     {
       "name": "yallakora.com (صفحة المباراة 4904316)",
       "kind": "site",
       "status": "error",
-      "note": "no_fields:cntr|cntsPopup|copyright|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-header izooto-optin--p",
+      "note": "no_fields:div|cntr|div|cntsPopup|div|copyright|div|item|div|iz-col|div|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|div|iz-row iz-row--space-btwn|div|iz-row iz-row--space-btwn iz-row--mobile-col|div|izooto-optin--content|div|izooto-optin--message mt-5|div|izooto-optin--sticky-header izooto-optin--preview-container|div|izooto-optin--title|div|linksMenuMobileView|div|loaderFullDiv|div|mainMenu|div|matchDetailsDiv|div|matchDtlsContent teamsnews|div|matchResult|div|matchScoreInfo|div|menuLinks|div|midBottom|div|midTop|div|newsFeedTitle|div|noDataNotfi|div|pagecnt ## div|rightMenu=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|linksMenuMobileView=للإعلان معنا سياسة الخصوصية ;; div|cntr=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|tab=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|title=محلية ;; div|item=محلية دوري ORA المصري كأس السوبر - كرة س",
       "url": "https://www.yallakora.com/african-confederation-cup/3051/match/115120/%d8%b4%d8%a8%d8%a7%d8%a8-%d8%a8%d9%84%d9%88%d8%b2%d8%af%d8%a7%d8%af-%d8%a3%d8%b3-%d9%85%d8%a7%d9%86%d9%8a%d9%85%d8%a7-%d9%8a%d9%88%d9%86%d9%8a%d9%88%d9%86-%d8%a7%d9%84%d9%83%d9%88%d9%86%d9%81%d9%8a%d8%af%d8%b1%d8%a7%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a9"
     },
     {
       "name": "yallakora.com (صفحة المباراة 4741949)",
       "kind": "site",
       "status": "error",
-      "note": "no_fields:cntr|cntsPopup|copyright|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-header izooto-optin--p",
+      "note": "no_fields:div|cntr|div|cntsPopup|div|copyright|div|item|div|iz-col|div|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|div|iz-row iz-row--space-btwn|div|iz-row iz-row--space-btwn iz-row--mobile-col|div|izooto-optin--content|div|izooto-optin--message mt-5|div|izooto-optin--sticky-header izooto-optin--preview-container|div|izooto-optin--title|div|linksMenuMobileView|div|loaderFullDiv|div|mainMenu|div|matchDetailsDiv|div|matchDtlsContent teamsnews|div|matchResult|div|matchScoreInfo|div|menuLinks|div|midBottom|div|midTop|div|newsFeedTitle|div|noDataNotfi|div|pagecnt ## div|rightMenu=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|linksMenuMobileView=للإعلان معنا سياسة الخصوصية ;; div|cntr=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|tab=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|title=محلية ;; div|item=محلية دوري ORA المصري كأس السوبر - كرة س",
       "url": "https://www.yallakora.com/epl/3033/match/115069/%d8%a8%d8%b1%d9%8a%d9%86%d8%aa%d9%81%d9%88%d8%b1%d8%af-%d9%86%d9%8a%d9%88%d9%83%d8%a7%d8%b3%d9%84-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
       "kind": "site",
-      "status": "error",
-      "note": "9 صفحة، 0 فيها بيانات، 9 فشلت"
+      "status": "ok",
+      "note": "9 صفحة، 2 فيها بيانات، 7 فشلت"
     }
   ],
   "evidence": [
@@ -145,6 +138,24 @@
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
     },
     {
+      "game_id": 4906033,
+      "match": "Cartagena x Sevilla",
+      "kickoff": "2026-12-15T22:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "عبدالله الشهري",
+      "source": "kooora.com",
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+    },
+    {
+      "game_id": 4906039,
+      "match": "Antequera CF x Villarreal",
+      "kickoff": "2026-12-15T22:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "نور الدين آيت علي",
+      "source": "kooora.com",
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+    },
+    {
       "game_id": 4804785,
       "match": "El Gounah x Abo Qir Semad",
       "kickoff": "2026-12-15T17:00:00+02:00",
@@ -154,6 +165,24 @@
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
     },
     {
+      "game_id": 4804785,
+      "match": "El Gounah x Abo Qir Semad",
+      "kickoff": "2026-12-15T17:00:00+02:00",
+      "field": "venue_ar",
+      "value": "ستاد خالد بشارة بالجونة",
+      "source": "yallakora.com",
+      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112126/%d8%a7%d9%84%d8%ac%d9%88%d9%86%d8%a9-%d8%a3%d8%a8%d9%88-%d9%82%d9%8a%d8%b1-%d9%84%d9%84%d8%a7%d8%b3%d9%85%d8%af%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
+    },
+    {
+      "game_id": 4804785,
+      "match": "El Gounah x Abo Qir Semad",
+      "kickoff": "2026-12-15T17:00:00+02:00",
+      "field": "referee_ar",
+      "value": "محمد التابعي الغازي",
+      "source": "yallakora.com",
+      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112126/%d8%a7%d9%84%d8%ac%d9%88%d9%86%d8%a9-%d8%a3%d8%a8%d9%88-%d9%82%d9%8a%d8%b1-%d9%84%d9%84%d8%a7%d8%b3%d9%85%d8%af%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
+    },
+    {
       "game_id": 4804787,
       "match": "El Qanah FC x Al Ittehad",
       "kickoff": "2026-12-15T20:00:00+02:00",
@@ -161,6 +190,24 @@
       "value": "بلال علام",
       "source": "kooora.com",
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+    },
+    {
+      "game_id": 4804787,
+      "match": "El Qanah FC x Al Ittehad",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "field": "venue_ar",
+      "value": "ستاد هيئة قناة السويس",
+      "source": "yallakora.com",
+      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112130/%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%b3%d9%83%d9%86%d8%af%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
+    },
+    {
+      "game_id": 4804787,
+      "match": "El Qanah FC x Al Ittehad",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "field": "referee_ar",
+      "value": "حماده القلاوى",
+      "source": "yallakora.com",
+      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112130/%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%b3%d9%83%d9%86%d8%af%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
     },
     {
       "game_id": 4804789,

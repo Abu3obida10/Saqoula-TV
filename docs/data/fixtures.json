@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T14:46:22.177575+02:00",
+  "updated_at": "2026-12-15T14:56:03.237522+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com",
   "count": 109,
@@ -79,7 +79,7 @@
       "venue": "Khaled Bichara Stadium",
       "venue_ar": "استاد خالد بشارة",
       "referee": "Mohamed El Ghazi",
-      "referee_ar": null,
+      "referee_ar": "محمد التابعي الغازي",
       "lineups_available": null,
       "goals": [],
       "channel_ar": "أون سبورت",
@@ -125,7 +125,7 @@
       "venue": "Suez Canal Stadium",
       "venue_ar": "استاد قناة السويس",
       "referee": "Mohamed Al Kalawy",
-      "referee_ar": null,
+      "referee_ar": "حماده القلاوى",
       "lineups_available": null,
       "goals": [],
       "channel_ar": "أون سبورت",
@@ -279,7 +279,7 @@
       "country_ar": "إسبانيا",
       "home": "Cartagena",
       "away": "Sevilla",
-      "home_ar": "كارتاخينا",
+      "home_ar": "قرطاجنة",
       "away_ar": "إشبيلية",
       "kickoff": "2026-12-15T22:00:00+02:00",
       "status": "scheduled",
@@ -292,7 +292,9 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": "شاهد"
+      "channel_ar": "شاهد",
+      "commentator_ar": "عبدالله الشهري",
+      "commentator": "عبدالله الشهري"
     },
     {
       "game_id": 4906039,
@@ -301,7 +303,7 @@
       "country_ar": "إسبانيا",
       "home": "Antequera CF",
       "away": "Villarreal",
-      "home_ar": null,
+      "home_ar": "أنتقيرة",
       "away_ar": "فياريال",
       "kickoff": "2026-12-15T22:00:00+02:00",
       "status": "scheduled",
@@ -314,7 +316,9 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null
+      "channel_ar": null,
+      "commentator_ar": "نور الدين آيت علي",
+      "commentator": "نور الدين آيت علي"
     },
     {
       "game_id": 4789400,
