@@ -29,6 +29,7 @@ import com.saqoula.tv.ui.theme.SaqoulaSpace
  * | SideMenu (الدرج)    | 819  | —       | كان بيعدّي الشاشة → بقى LazyColumn |
  * | Matches             | 141  | 579     | LazyColumn |
  * | MatchDetails        | 325  | 395     | أعمدة بمحتوى محدود (5+6 صفوف) |
+ * | MatchDetails (fixtures) | 248 | 352  | TvSafeScroll — 0.29.0 |
  * | Standings           | 177  | 543     | LazyColumn |
  * | TopScorers          | 141  | 579     | LazyColumn |
  * | TeamDetails         | 197  | 523     | LazyColumn |
