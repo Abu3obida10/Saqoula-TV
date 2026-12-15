@@ -127,6 +127,22 @@ TEAM_NAMES_AR: dict[str, str] = {
     "Schalke 04": "شالكه 04",
     "Wrexham": "ريكسهام",
     "Ferencvaros": "فرينتسفاروش",
+    # --- اللي ظهر في جداول ترتيب دوري أبطال أوروبا (0.20.0)
+    "Borussia Dortmund": "بوروسيا دورتموند",
+    "Galatasaray": "جالطة سراي",
+    "FC Porto": "بورتو",
+    "Club Brugge": "كلوب بروج",
+    "Fenerbahçe SK": "فنربخشة",
+    "Shakhtar Donetsk": "شاختار دونيتسك",
+    "Stuttgart": "شتوتغارت",
+    "Viking": "فيكينغ",
+    "Napoli": "نابولي",
+    "Lille": "ليل",
+    "Bodo Glimt": "بودو غليمت",
+    "Lens": "لانس",
+    "Slavia Praha": "سلافيا براغ",
+    "Feyenoord": "فينورد",
+    "Slovan Bratislava": "سلوفان براتيسلافا",
 }
 
 # ---------------------------------------------------------------- البطولات
@@ -136,6 +152,7 @@ COMPETITIONS_BY_ID_AR: dict[int, str] = {
     552: "الدوري المصري",
     11: "الدوري الإسباني",
     7: "الدوري الإنجليزي",
+    572: "دوري أبطال أوروبا",
 }
 
 COMPETITION_NAMES_AR: dict[str, str] = {
