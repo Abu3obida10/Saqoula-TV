@@ -32,6 +32,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
@@ -430,6 +432,11 @@ private fun EditorCard(
     onCancel: () -> Unit,
     onSubmit: () -> Unit,
 ) {
+    // 0.37.0: «تحميل القائمة» تحت الحقل على طول، والفوكس بيبدأ عليه بالريموت.
+    val loadFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        if (!busy) runCatching { loadFocus.requestFocus() }
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -464,22 +471,26 @@ private fun EditorCard(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = if (busy) "استنى لحد ما القراءة تخلص" else "مثال: http://example.com/playlist.m3u",
-            color = Muted,
-            fontSize = 16.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            ChipButton(label = if (busy) "بنقرا…" else "تحميل القائمة", onAction = onSubmit)
+            ChipButton(
+                label = if (busy) "بنقرا…" else "تحميل القائمة",
+                modifier = Modifier.focusRequester(loadFocus),
+                onAction = onSubmit,
+            )
             if (!busy) {
-                ChipButton(label = "لصق رابط", onAction = onPaste)
+                ChipButton(label = "لصق من الحافظة", onAction = onPaste)
+                ChipButton(label = "مسح", onAction = { onInput("") })
                 if (canCancel) ChipButton(label = "إلغاء", onAction = onCancel)
             }
         }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = if (busy) "استنى لحد ما القراءة تخلص" else "بعد التحميل القنوات بتظهر على اليمين",
+            color = Muted,
+            fontSize = 16.sp,
+            maxLines = 1,
+        )
     }
 }
 

@@ -100,3 +100,12 @@
 3. الزرار الأساسي (حفظ / تأكيد / رجوع) في صف ثابت بره منطقة القص، ارتفاعه ≤ 56dp.
 4. اكتب الارتفاع الثابت للشاشة في تعليق أول الملف وفي الجدول ده.
 5. متحطّش عنصر فوكس جوه عنصر فوكس: الريموت بيروح للشقيقه مش لولاده.
+
+
+## 0.37.0 — 12dp insets + full screen + one line per text
+
+- Hessam 12dp (was 54), background extends under the edge, immersive activity.
+- Home: 899dp = 64 + 48 + 360 + 251 + 136 + 40 (weights, no gaps).
+- Every line maxLines=1 without ellipsis, font shrinks to 13sp minimum.
+- Drawer 260dp, rows 36dp + 2dp gap, 13 items fit without scroll (554dp).
+- Latin digits with LRI/PDI isolation, Cairo default font.

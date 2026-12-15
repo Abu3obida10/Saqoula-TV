@@ -124,6 +124,7 @@ object SaqoulaLook {
     private const val PREFS = "saqoula_look"
     private const val KEY_THEME = "theme_id"
     private const val KEY_FONT = "font_id"
+    private const val KEY_FONT_RESET_037 = "font_reset_037"
 
     var themeId by mutableStateOf(SaqoulaPalettes.ROYAL_GOLD.id)
         private set
@@ -134,6 +135,13 @@ object SaqoulaLook {
     fun load(context: Context) {
         val prefs = prefs(context)
         themeId = SaqoulaPalettes.byId(prefs.getString(KEY_THEME, null)).id
+        // 0.37.0: Cairo افتراضي لكل النصوص — مرة واحدة بنصفّر أي Amiri قديم.
+        if (!prefs.getBoolean(KEY_FONT_RESET_037, false)) {
+            prefs.edit()
+                .putString(KEY_FONT, SaqoulaFonts.DEFAULT_ID)
+                .putBoolean(KEY_FONT_RESET_037, true)
+                .apply()
+        }
         fontId = SaqoulaFonts.byId(prefs.getString(KEY_FONT, null)).id
     }
 

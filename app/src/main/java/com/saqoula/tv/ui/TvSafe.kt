@@ -48,7 +48,7 @@ object TvSafe {
     const val TV_SAFE_WIDTH_DP = 1641
 
     /** هامش الأمان من كل ناحية (overscan التلفزيون). */
-    const val SAFE_INSET_DP = 54
+    const val SAFE_INSET_DP = 12
 
     /** الارتفاع الآمن بعد overscan من فوق ومن تحت (815dp). */
     const val SAFE_CONTENT_HEIGHT_DP = TV_SAFE_HEIGHT_DP - 2 * SAFE_INSET_DP
