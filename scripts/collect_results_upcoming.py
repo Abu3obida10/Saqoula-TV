@@ -9,17 +9,21 @@
   - docs/data/results_recent.json     مباريات خلصت في آخر 4 أيام (آخر 4 جولات)
   - docs/data/fixtures_upcoming.json  من بكرة لمدة 7 أيام + العدّاد + التشكيل المتوقع
   - docs/data/results_index.json      أرقام سريعة (كام مباراة وكام واحدة كاملة البيانات)
-  - docs/data/fixtures.json           + مفتاح results (من غير ما تتغير matches)
-  - كاش docs/data/results_details.json (الاستاد/الحكم/الأحداث/الإحصائيات لكل مباراة)
+  - docs/data/fixtures.json           + مفتاح results ملخّص (من غير ما تتغير matches)
+  - كاش docs/data/results_details.json (الاستاد/الحكم/الأحداث/الإحصائيات/القناة لكل مباراة)
 
 المصادر: 365scores للمباريات والتفاصيل والإحصائيات، وملفات المشروع نفسها
 (game_details.json وlineups.json وfixtures.json وclubs.json وchannels_cache.json)
 للقنوات والأقمار والتشكيلات والشعارات — من غير أي طلب زيادة لو المعلومة موجودة.
+وملفات الوركر (match_channels.json) للقناة والمعلق للمباريات اللي خلصت.
 
 قواعد:
   - ممنوع اختراع أي قيمة: اللي المصدر ما بيرجعوش بيتكتب null ومش بيتخمّن.
+  - مطابقة الوركر بأسماء الفريقين + نفس اليوم (± يوم)؛ أكتر من مرشح واحد = null.
   - مباراة خلصت تفاصيلها ثابتة، فبتتقرا من الكاش ومش بتتطلب تاني.
   - لو المصدر فشل تمامًا مفيش كتابة، والملف القديم بيفضل زي ما هو.
+  - fixtures.json بياخد ملخّص النتائج بس (من غير الأحداث والإحصائيات) عشان حجم
+    الملف اللي التطبيق بينزّله كل نص ساعة؛ التفاصيل الكاملة في results_recent.json.
 """
 
 from __future__ import annotations
@@ -54,6 +58,7 @@ from collect_matches import (  # noqa: E402
     scores_window,
     write_json,
 )
+from collect_worker import FILE_BASE, channel_values, fetch, name_set  # noqa: E402
 from team_names import (  # noqa: E402
     COMPETITIONS_BY_ID_AR,
     competition_country_ar,
@@ -79,6 +84,7 @@ UPCOMING_DAYS = 7              # من بكرة لمدة 7 أيام
 MAX_DETAIL_FETCH = 70          # حد أقصى للمباريات اللي بيتجاب تفاصيلها في التشغيل الواحد
 MAX_ATTEMPTS = 2               # مباراة خلصت وبرضه مفيش إحصائيات: محاولة تانية وبعدها خلاص
 WINDOW_CHUNK = 2               # المصدر بيرجّع نافذة أيام محدودة
+WORKER_MATCH_WINDOW_DAYS = 1   # فرق اليوم المسموح في مطابقة الوركر
 
 COMPETITION_IDS = frozenset(COMPETITIONS_BY_ID_AR)
 
@@ -196,6 +202,72 @@ def starter_names(record: dict | None) -> dict[str, set[str]]:
             if isinstance(player, dict) and text(player.get("name")):
                 names[side].add(text(player.get("name")).lower())
     return names
+
+
+# ---------------------------------------------------------------- قنوات الوركر
+
+
+def worker_channel_rows() -> list[dict]:
+    """صفوف match_channels من الوركر: اليوم + أسماء الفريقين (عربي/إنجليزي) + الصف."""
+    payload, error, size = fetch(FILE_BASE + "match_channels.json")
+    if not isinstance(payload, dict):
+        print(f"worker match_channels فشل: {error or 'unknown'} — القنوات هتفضل ناقصة")
+        return []
+    rows: list[dict] = []
+    for row in payload.get("matches") or []:
+        if not isinstance(row, dict):
+            continue
+        kickoff = text(row.get("kickoff_utc"))
+        if not kickoff:
+            continue
+        moment = parse_iso(date_safe(kickoff))
+        if moment is not None and moment.tzinfo is None:
+            moment = moment.replace(tzinfo=dt.timezone.utc)
+        rows.append(
+            {
+                "day": kickoff[:10],
+                "kickoff": moment,
+                "home": name_set(row.get("home"), row.get("home_name_ar"), row.get("home_en")),
+                "away": name_set(row.get("away"), row.get("away_name_ar"), row.get("away_en")),
+                "row": row,
+            }
+        )
+    print(f"worker match_channels: {len(rows)} صف ({size} بايت)")
+    return rows
+
+
+def date_safe(value: str) -> str:
+    """'2026-12-15 19:30' → ISO، لو الوركر كتب التاريخ بمسافة بدل T."""
+    return value.replace(" ", "T", 1) if " " in value[:11] else value
+
+
+def worker_channel_for(rows: list[dict], game: dict, logos: dict[str, str]) -> dict | None:
+    """قناة/معلق/أقمار المباراة من الوركر — بأسماء الفريقين ونفس اليوم، من غير تخمين."""
+    if not rows:
+        return None
+    home_en = text(competitor_of(game, "home").get("name"))
+    away_en = text(competitor_of(game, "away").get("name"))
+    home = name_set(home_en, team_name_ar(home_en))
+    away = name_set(away_en, team_name_ar(away_en))
+    if not home or not away:
+        return None
+    kickoff = parse_iso(game.get("startTime"))
+    if kickoff is None:
+        return None
+    found = [
+        row
+        for row in rows
+        if (home & row["home"])
+        and (away & row["away"])
+        and row["kickoff"] is not None
+        and abs((row["kickoff"] - kickoff).total_seconds()) <= WORKER_MATCH_WINDOW_DAYS * 86400
+    ]
+    if len(found) != 1:
+        return None
+    channel, commentator, satellites = channel_values(found[0]["row"])
+    if not channel and not commentator:
+        return None
+    return {"channel": channel, "commentator": commentator, "satellites": satellites}
 
 
 # ---------------------------------------------------------------- المصدر
@@ -415,6 +487,29 @@ def channel_fields(entry: dict | None, cached: dict | None) -> dict:
     }
 
 
+def merge_channel(base: dict, extra: dict | None) -> dict:
+    """القناة من الوركر بتكمّل الناقص بس — مش بتغطي على قيمة موجودة."""
+    if not isinstance(extra, dict):
+        return base
+    out = dict(base)
+    channel = text(extra.get("channel"))
+    if channel and not out.get("channel"):
+        out["channel"] = channel
+        if is_arabic(channel):
+            out["channel_ar"] = out.get("channel_ar") or channel
+        else:
+            out["channel_en"] = out.get("channel_en") or channel
+    commentator = text(extra.get("commentator"))
+    if commentator and not out.get("commentator"):
+        out["commentator"] = commentator
+        if is_arabic(commentator):
+            out["commentator_ar"] = out.get("commentator_ar") or commentator
+    satellites = extra.get("satellites")
+    if isinstance(satellites, list) and satellites and not out.get("satellites"):
+        out["satellites"] = satellites
+    return out
+
+
 def identity(game: dict, logos: dict[str, str]) -> dict:
     home = competitor_of(game, "home")
     away = competitor_of(game, "away")
@@ -440,6 +535,7 @@ def result_entry(
     fixtures: dict[str, dict],
     channels: dict[str, dict],
     logos: dict[str, str],
+    worker_rows: list[dict],
 ) -> dict:
     key = game_key(game) or ""
     fx = fixtures.get(key)
@@ -447,7 +543,12 @@ def result_entry(
     competition = text(game.get("competitionDisplayName"))
     starters = starter_names(lineups.get(key))
     goals, cards, subs = split_events(record, starters)
+
     channel = channel_fields(fx, channels.get(key))
+    if isinstance(record, dict) and isinstance(record.get("channel_info"), dict):
+        channel = merge_channel(channel, record["channel_info"])
+    if not channel.get("channel"):
+        channel = merge_channel(channel, worker_channel_for(worker_rows, game, logos))
 
     lineup_record = lineups.get(key) if isinstance(lineups.get(key), dict) else None
     summary = None
@@ -511,6 +612,11 @@ def collect_results(now: dt.datetime) -> int:
     channels = channels_index()
     lineups = lineups_games()
     project_details = game_details_games()
+    try:
+        worker_rows = worker_channel_rows()
+    except Exception as error:  # noqa: BLE001 - القناة مش أساسية
+        print(f"worker match_channels فشل: {error}")
+        worker_rows = []
 
     cache = load_json(DETAILS_CACHE, {})
     cache_entries = cache.get("entries") if isinstance(cache.get("entries"), dict) else {}
@@ -553,7 +659,22 @@ def collect_results(now: dt.datetime) -> int:
         f"فشلت {failed} • فاضل للتشغيل الجاي {max(0, len(finished) - fetched - reused - from_project)}"
     )
 
-    entries = [result_entry(game, records.get(game_key(game)), lineups, fixtures, channels, logos) for game in finished]
+    entries = [
+        result_entry(game, records.get(game_key(game)), lineups, fixtures, channels, logos, worker_rows)
+        for game in finished
+    ]
+
+    # القناة بتتحفظ في الكاش: لو الوركر شال الصف بعدين، القناة تفضل معروفة
+    for entry in entries:
+        key = str(entry.get("game_id") or "")
+        record = records.get(key)
+        if not isinstance(record, dict) or not entry.get("channel"):
+            continue
+        record["channel_info"] = {
+            "channel": entry.get("channel"),
+            "commentator": entry.get("commentator"),
+            "satellites": entry.get("satellites") or [],
+        }
 
     # الكاش: بنسيب مباريات النافذة بس (القديم بيتشال عشان الملف ما يكبرش)
     keep = {game_key(game) for game in finished}
@@ -583,7 +704,7 @@ def collect_results(now: dt.datetime) -> int:
         "window_days": PAST_DAYS,
         "window_from": start.isoformat(),
         "window_to": today.isoformat(),
-        "source": f"{SOURCE_SCORES} + {SOURCE_DETAILS}",
+        "source": f"{SOURCE_SCORES} + {SOURCE_DETAILS} + {SOURCE_CHANNELS}",
         "count": len(entries),
         "competitions": [slot["competition_ar"] for slot in by_competition.values()],
         "by_competition": sorted(by_competition.values(), key=lambda slot: -slot["count"]),
@@ -601,8 +722,8 @@ def collect_results(now: dt.datetime) -> int:
         f"بطاقات {sum(1 for entry in entries if entry.get('cards'))} • "
         f"تبديلات {sum(1 for entry in entries if entry.get('substitutions'))} • "
         f"إحصائيات {sum(1 for entry in entries if entry.get('statistics'))} • "
-        f"قناة {counted('channel')} • حكم {counted('referee')} • استاد {counted('venue')} • "
-        f"تشكيل {counted('lineup')}"
+        f"قناة {counted('channel')} • معلق {counted('commentator')} • "
+        f"حكم {counted('referee')} • استاد {counted('venue')} • تشكيل {counted('lineup')}"
     )
     return 0
 
@@ -639,11 +760,7 @@ def upcoming_lineups(entry: dict, lineups: dict[str, dict]) -> dict | None:
     if block:
         for side in ("home", "away"):
             players = block.get(side) or []
-            names = [
-                text(player.get("name"))
-                for player in players
-                if isinstance(player, dict)
-            ]
+            names = [text(player.get("name")) for player in players if isinstance(player, dict)]
             names = [name for name in names if name]
             formation = text(block.get(f"formation_{side}"))
             if names or formation:
@@ -776,6 +893,45 @@ def collect_upcoming(now: dt.datetime) -> int:
 # ---------------------------------------------------------------- الدمج والأرقام
 
 
+def slim_result(entry: dict) -> dict:
+    """ملخّص المباراة لـfixtures.json — من غير الأحداث والإحصائيات (حجم الملف)."""
+    goals = [
+        {
+            "minute": goal.get("minute"),
+            "team": goal.get("team"),
+            "player": goal.get("player"),
+            "player_ar": goal.get("player_ar"),
+        }
+        for goal in entry.get("goals") or []
+        if isinstance(goal, dict)
+    ]
+    return {
+        "game_id": entry.get("game_id"),
+        "competition_ar": entry.get("competition_ar"),
+        "round": entry.get("round"),
+        "home": entry.get("home"),
+        "away": entry.get("away"),
+        "home_ar": entry.get("home_ar"),
+        "away_ar": entry.get("away_ar"),
+        "home_logo": entry.get("home_logo"),
+        "away_logo": entry.get("away_logo"),
+        "kickoff": entry.get("kickoff"),
+        "status": entry.get("status"),
+        "home_score": entry.get("home_score"),
+        "away_score": entry.get("away_score"),
+        "channel": entry.get("channel"),
+        "channel_ar": entry.get("channel_ar"),
+        "commentator": entry.get("commentator"),
+        "goals": goals,
+        "cards_count": len(entry.get("cards") or []),
+        "substitutions_count": len(entry.get("substitutions") or []),
+        "has_statistics": bool(entry.get("statistics")),
+        "venue": entry.get("venue"),
+        "referee": entry.get("referee"),
+        "details_file": "docs/data/results_recent.json",
+    }
+
+
 def build_index(now: dt.datetime) -> int:
     results = load_json(RESULTS_PATH, None)
     upcoming = load_json(UPCOMING_PATH, None)
@@ -837,7 +993,9 @@ def build_index(now: dt.datetime) -> int:
         ),
         "with_channel": sum(1 for entry in result_matches if has(entry, "channel")),
         "with_commentator": sum(1 for entry in result_matches if has(entry, "commentator")),
+        "with_satellites": sum(1 for entry in result_matches if has(entry, "satellites")),
         "with_referee": sum(1 for entry in result_matches if has(entry, "referee")),
+        "with_referee_ar": sum(1 for entry in result_matches if has(entry, "referee_ar")),
         "with_venue": sum(1 for entry in result_matches if has(entry, "venue")),
         "with_attendance": sum(1 for entry in result_matches if has(entry, "attendance")),
         "with_lineup": sum(1 for entry in result_matches if has(entry, "lineup")),
@@ -879,27 +1037,29 @@ def build_index(now: dt.datetime) -> int:
         "results": results_stats,
         "upcoming": upcoming_stats,
         "files": {
-            "results_recent": "docs/data/results_recent.json",
+            "results_recent": "docs/data/results_recent.json (كل التفاصيل)",
             "fixtures_upcoming": "docs/data/fixtures_upcoming.json",
-            "fixtures": "docs/data/fixtures.json (مفتاح results)",
+            "fixtures": "docs/data/fixtures.json (مفتاح results = ملخّص)",
             "details_cache": "docs/data/results_details.json",
         },
         "notes_ar": [
-            "النتايج آخر 4 أيام = آخر 4 جولات في كل بطولة (round في كل مباراة).",
+            "النتايج آخر 4 أيام = آخر جولة كاملة في كل بطولة (round في كل مباراة).",
             "«complete» = نتيجة + أهداف + إحصائيات + حكم + استاد + قناة.",
-            "المصدر بيرجع صفر مباريات في بعض البطولات الصغيرة، وساعتها مفيش صف خالص — مفيش أصفار مصطنعة.",
+            "fixtures.json بياخد ملخّص النتائج بس (من غير الأحداث والإحصائيات) عشان حجم الملف؛ التفاصيل الكاملة في results_recent.json.",
+            "القناة والمعلق للمباريات اللي خلصت من ملفات الوركر ويلا كورة — اللي مش متأكد منه بيتكتب null.",
             "التفاصيل بتتجاب على دفعات (حد أقصى لكل تشغيل) والباقي بيكمّل في التشغيل اللي بعده.",
         ],
     }
     write_json(INDEX_PATH, index)
 
-    # دمج النتائج في fixtures.json من غير ما تتغير matches
+    # دمج ملخّص النتائج في fixtures.json من غير ما تتغير matches
     fixtures = load_json(FIXTURES_PATH, None)
     if isinstance(fixtures, dict):
-        fixtures["results"] = result_matches
+        fixtures["results"] = [slim_result(entry) for entry in result_matches]
         fixtures["results_count"] = len(result_matches)
         fixtures["results_window_days"] = PAST_DAYS
         fixtures["results_updated_at"] = now.isoformat()
+        fixtures["results_full_file"] = "docs/data/results_recent.json"
         fixtures["upcoming_7d_count"] = len(upcoming_matches)
         fixtures["upcoming_7d_from"] = upcoming_stats["window_from"]
         fixtures["upcoming_7d_to"] = upcoming_stats["window_to"]
@@ -909,8 +1069,8 @@ def build_index(now: dt.datetime) -> int:
 
     print(
         f"index: نتايج {results_stats['matches']} مباراة • كاملة {results_stats['complete']} • "
-        f"جاية {upcoming_stats['matches']} مباراة • قناة {upcoming_stats['with_channel']} • "
-        f"تشكيل {upcoming_stats['with_expected_lineups']}"
+        f"قناة {results_stats['with_channel']} • جاية {upcoming_stats['matches']} مباراة • "
+        f"قناة {upcoming_stats['with_channel']} • تشكيل {upcoming_stats['with_expected_lineups']}"
     )
     return 0
 
