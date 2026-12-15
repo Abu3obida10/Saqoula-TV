@@ -419,133 +419,156 @@ private fun StandingLine(
             size = LogoSize,
             letter = row.displayName,
         )
-        Spacer(KÙYšY\‹ÚY
-Ø\[Ý[TÜXÙK”Í
-JBˆ^
-ˆ^H›ÝË™\Ü^S˜[YKˆÛÛÜˆHÛÙÚ]Kˆ›ÛÚ^™HHX[S˜[YTÚ^™Kˆ[™RZYÚHMœÜˆ›ÛÙZYÚH›ÛÙZYÚ”Ù[ZP›ÛˆX^[™\ÈHKˆÝ™\™›ÝÈH^Ý™\™›ÝË‘[\Ú\Ëˆ[ÙYšY\ˆH[ÙYšY\‹ÙZYÚ
-YŠKˆ
-Bˆ[X™\Ù[
-^H›ÝËœ^YYËÔÝš[™Ê
-KÚYH^YYÚY
-Bˆ[X™\Ù[
-^H›ÝËÚ[œÏËÔÝš[™Ê
-KÚYH™\Ý[ÚY
-Bˆ[X™\Ù[
-^H›ÝË™˜]ÜÏËÔÝš[™Ê
-KÚYH™\Ý[ÚY
-Bˆ[X™\Ù[
-^H›ÝË›ÜÜÙ\ÏËÔÝš[™Ê
-KÚYH™\Ý[ÚY
-Bˆ[X™\Ù[
-^H›ÝË™ÛØ[Ñ›ÜËÔÝš[™Ê
-KÚYHÛØ[ÕÚY
-Bˆ[X™\Ù[
-^H›ÝË™ÛØ[ÐYØZ[œÝËÔÝš[™Ê
-KÚYHÛØ[ÕÚY
-Bˆ[X™\Ù[
-ˆ^HY™•^
-›ÝË™ÛØ[Y™ŠKˆÚYHY™•ÚYˆÛÛÜˆHYˆ
+        Spacer(Modifier.width(SaqoulaSpace.S4))
+        Text(
+            text = row.displayName,
+            color = SoftWhite,
+            fontSize = TeamNameSize,
+            lineHeight = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        NumberCell(text = row.played?.toString(), width = PlayedWidth)
+        NumberCell(text = row.wins?.toString(), width = ResultWidth)
+        NumberCell(text = row.draws?.toString(), width = ResultWidth)
+        NumberCell(text = row.losses?.toString(), width = ResultWidth)
+        NumberCell(text = row.goalsFor?.toString(), width = GoalsWidth)
+        NumberCell(text = row.goalsAgainst?.toString(), width = GoalsWidth)
+        NumberCell(
+            text = diffText(row.goalDiff),
+            width = DiffWidth,
+            color = if ((row.goalDiff ?: 0) > 0) Gold else SoftWhite,
+        )
+        NumberCell(text = row.points?.toString(), width = PointsWidth, bold = true, color = Gold)
+    }
+}
 
-›ÝË™ÛØ[Y™ˆÎˆ
-Hˆ
-HÛÛ[ÙHÛÙÚ]Kˆ
-Bˆ[X™\Ù[
-^H›ÝËœÚ[ÏËÔÝš[™Ê
-KÚYHÚ[ÕÚY›ÛHYKÛÛÜˆHÛÛ
-BˆBŸB‚ÛÛ\ÜØX›Bœš]˜]H[ˆX›RXY\”›ÝÊ
-HÂˆ›ÝÊˆ[ÙYšY\ˆH[ÙYšY\‚ˆ™š[X^ÚY
+@Composable
+private fun TableHeaderRow() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(StandingHeaderHeight)
+            .padding(horizontal = SaqoulaSpace.S8),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Spacer(Modifier.width(ChampionsMark + SaqoulaSpace.S4))
+        HeaderCell(text = "#", width = PositionWidth)
+        Spacer(Modifier.width(LogoSize))
+        Spacer(Modifier.width(SaqoulaSpace.S4))
+        Text(
+            text = "Ø§Ù„ÙØ±ÙŠÙ‚",
+            color = Muted,
+            fontSize = HeaderSize,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            modifier = Modifier.weight(1f),
+        )
+        HeaderCell(text = "Ù„Ø¹Ø¨", width = PlayedWidth)
+        HeaderCell(text = "Ù", width = ResultWidth)
+        HeaderCell(text = "Øª", width = ResultWidth)
+        HeaderCell(text = "Ø®", width = ResultWidth)
+        HeaderCell(text = "Ù„Ù‡", width = GoalsWidth)
+        HeaderCell(text = "Ø¹Ù„ÙŠÙ‡", width = GoalsWidth)
+        HeaderCell(text = "Ø§Ù„ÙØ§Ø±Ù‚", width = DiffWidth)
+        HeaderCell(text = "Ù†Ù‚Ø§Ø·", width = PointsWidth)
+    }
+}
 
-BˆšZYÚ
-Ý[™[™ÒXY\’ZYÚ
-BˆœY[™ÊÜš^›Û[HØ\[Ý[TÜXÙK”Î
-Kˆ™\XØ[[YÛ›Y[H[YÛ›Y[Ù[\•™\XØ[Kˆ
-HÂˆÜXÙ\Š[ÙYšY\‹ÚY
-Ú[\[ÛœÓX\šÈ
-ÈØ\[Ý[TÜXÙK”Í
-JBˆXY\Ù[
-^HˆÈ‹ÚYHÜÚ][Û•ÚY
-BˆÜXÙ\Š[ÙYšY\‹ÚY
-ÙÛÔÚ^™JJBˆÜXÙ\Š[ÙYšY\‹ÚY
-Ø\[Ý[TÜXÙK”Í
-JBˆ^
-ˆ^H¶)öa6`v,vb¶`ˆ‹ˆÛÛÜˆH]]Yˆ›ÛÚ^™HHXY\”Ú^™Kˆ›ÛÙZYÚH›ÛÙZYÚ›ÛˆX^[™\ÈHKˆ[ÙYšY\ˆH[ÙYšY\‹ÙZYÚ
-YŠKˆ
-BˆXY\Ù[
-^H¶a6.v*‹ÚYH^YYÚY
-BˆXY\Ù[
-^H¶`H‹ÚYH™\Ý[ÚY
-BˆXY\Ù[
-^H¶*ˆ‹ÚYH™\Ý[ÚY
-BˆXY\Ù[
-^H¶+ˆ‹ÚYH™\Ý[ÚY
-BˆXY\Ù[
-^H¶a6aÈ‹ÚYHÛØ[ÕÚY
-BˆXY\Ù[
-^H¶.va6b¶aÈ‹ÚYHÛØ[ÕÚY
-BˆXY\Ù[
-^H¶)öa6`v)ö,v`ˆ‹ÚYHY™•ÚY
-BˆXY\Ù[
-^H¶a¶`¶)ö-È‹ÚYHÚ[ÕÚY
-BˆBŸB‚ÛÛ\ÜØX›Bœš]˜]H[ˆ[X™\Ù[
-ˆ^ˆÝš[™ÏËˆÚYˆˆ›Ûˆ›ÛÛX[ˆH˜[ÙKˆÛÛÜŽˆÛÛÜˆHÛÙÚ]KŠHÂˆ^
-ˆ^H^Îˆ¸ %‹ˆÛÛÜˆHÛÛÜ‹ˆ›ÛÚ^™HH[X™\”Ú^™Kˆ[™RZYÚHLËœÜˆ›ÛÙZYÚHYˆ
-›Û
-H›ÛÙZYÚ›Û[ÙH›ÛÙZYÚ“›Ü›X[ˆ^[YÛˆH^[YÛ‹Ù[\‹ˆX^[™\ÈHKˆ[ÙYšY\ˆH[ÙYšY\‹ÚY
-ÚY
-Kˆ
-BŸB‚ÛÛ\ÜØX›Bœš]˜]H[ˆXY\Ù[
-^ˆÝš[™ËÚYˆ
-HÂˆ^
-ˆ^H^ˆÛÛÜˆH]]Yˆ›ÛÚ^™HHXY\”Ú^™Kˆ[™RZYÚHLËœÜˆ›ÛÙZYÚH›ÛÙZYÚ›Ûˆ^[YÛˆH^[YÛ‹Ù[\‹ˆX^[™\ÈHKˆ[ÙYšY\ˆH[ÙYšY\‹ÚY
-ÚY
-Kˆ
-BŸB‚ÛÛ\ÜØX›Bœš]˜]H[ˆÛX[Ú\
-X™[ˆÝš[™ËÛXÝ[ÛŽˆ
+@Composable
+private fun NumberCell(
+    text: String?,
+    width: Dp,
+    bold: Boolean = false,
+    color: Color = SoftWhite,
+) {
+    Text(
+        text = text ?: "â€”",
+        color = color,
+        fontSize = NumberSize,
+        lineHeight = 13.sp,
+        fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
+        textAlign = TextAlign.Center,
+        maxLines = 1,
+        modifier = Modifier.width(width),
+    )
+}
 
-HOˆ[š]
-HÂˆ˜\ˆ›ØÝ\ÙYžH™[Y[X™\ˆÈ]]X›TÝ]SÙŠ˜[ÙJHBˆ˜[Ú\HH›Ý[™YÛÜ›™\”Ú\JØ\[Ý[T˜Y]\Ë”[
-Bˆ›Þ
-ˆ[ÙYšY\ˆH[ÙYšY\‚ˆšZYÚ
-™
-Bˆ™›ØÝ\ÓY
-›ØÝ\ÙYÛÜ›™\”˜Y]\ÈHØ\[Ý[T˜Y]\Ë”[
-Bˆœ™\ÜÐ›Ý[˜ÙJ
-Bˆ˜˜XÚÙÜ›Ý[™
-Yˆ
-›ØÝ\ÙY
-HØ\™˜]žRYÚ[ÙHØ\™˜]žKÚ\JBˆ˜›Ü™\ŠK™Yˆ
-›ØÝ\ÙY
-HÛÛ[ÙH[™KÚ\JBˆ›Û‘›ØÝ\ÐÚ[™ÙYÈ›ØÝ\ÙYH]š\Ñ›ØÝ\ÙYBˆ˜ÛXÚØX›HÈÛXÝ[ÛŠ
-HBˆœY[™ÊÜš^›Û[HØ\[Ý[TÜXÙK”Î
-KˆÛÛ[[YÛ›Y[H[YÛ›Y[Ù[\‹ˆ
-HÂˆ^
-ˆ^HX™[ˆÛÛÜˆHYˆ
-›ØÝ\ÙY
-HÛÛ[ÙHÛÙÚ]Kˆ›ÛÚ^™HHÙX\ÛÛ“›ÝTÚ^™Kˆ›ÛÙZYÚH›ÛÙZYÚ›ÛˆX^[™\ÈHKˆ
-BˆBŸB‚ÛÛ\ÜØX›Bœš]˜]H[ˆÝ[™[™ÜÐ˜XÚÐÚ\
-Û˜XÚÎˆ
+@Composable
+private fun HeaderCell(text: String, width: Dp) {
+    Text(
+        text = text,
+        color = Muted,
+        fontSize = HeaderSize,
+        lineHeight = 13.sp,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center,
+        maxLines = 1,
+        modifier = Modifier.width(width),
+    )
+}
 
-HOˆ[š]
-HÂˆ˜\ˆ›ØÝ\ÙYžH™[Y[X™\ˆÈ]]X›TÝ]SÙŠ˜[ÙJHBˆ˜[Ú\HH›Ý[™YÛÜ›™\”Ú\JØ\[Ý[T˜Y]\Ë”[
-Bˆ›Þ
-ˆ[ÙYšY\ˆH[ÙYšY\‚ˆšZYÚ
-™
-Bˆ™›ØÝ\ÓY
-›ØÝ\ÙYÛÜ›™\”˜Y]\ÈHØ\[Ý[T˜Y]\Ë”[
-Bˆœ™\ÜÐ›Ý[˜ÙJ
-Bˆ˜˜XÚÙÜ›Ý[™
-Yˆ
-›ØÝ\ÙY
-HÛÛ˜ÛÜJ[HHŒYŠH[ÙHØ\™˜]žKÚ\JBˆ˜›Ü™\ŠK™Yˆ
-›ØÝ\ÙY
-HÛÛ[ÙH[™KÚ\JBˆ›Û‘›ØÝ\ÐÚ[™ÙYÈ›ØÝ\ÙYH]š\Ñ›ØÝ\ÙYBˆ˜ÛXÚØX›HÈÛ˜XÚÊ
-HBˆœY[™ÊÜš^›Û[HØ\[Ý[TÜXÙK”Î
-KˆÛÛ[[YÛ›Y[H[YÛ›Y[Ù[\‹ˆ
-HÂˆ^
-ˆ^H¶,v+6b6.H‹ˆÛÛÜˆHÛÙÚ]Kˆ›ÛÚ^™HHÙX\ÛÛ“›ÝTÚ^™Kˆ›ÛÙZYÚH›ÛÙZYÚ›ÛˆX^[™\ÈHKˆ
-BˆBŸB‚‹ÊŠ‚ˆ
-ˆ6)öa6`v)ö,v`ˆ6*6)v-6)ö,v*H6`vbˆ6b6+v+ö*H6av.v,¶b6a6*Hˆ
-JÌŒˆ8 )ˆJÌŒŽJH8 %6`vbˆ6b6)ö+6aö*H6.v,v*6b¶*H6)öa6`šYBˆ
-ˆ6*6b¶`¶a6*6av`ö)öaˆ6)öa6`0ªÊð®ö#6b6)öa6.v,¶a6+öaÈ6*6b¶+¶a6bˆ6)öa6,v`¶aH6b¶*¶.v,v-ˆ6*6*¶,v*¶b¶*ˆ6)öa6-v+vb¶+K‚ˆ
-‹Âœš]˜]H[ˆY™•^
-˜[YNˆ[ÊNˆÝš[™ÏÈHÚ[ˆÂˆ˜[YHOH[Oˆ[ˆ˜[YHˆOˆ—LŒŠÉ˜[YWLŒŽH‚ˆ˜[YHOˆ—LŒ‰˜[YWLŒŽH‚ˆ[ÙHOˆŒ‚ŸB
+@Composable
+private fun SmallChip(label: String, onAction: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.Pill)
+    Box(
+        modifier = Modifier
+            .height(24.dp)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.Pill)
+            .pressBounce()
+            .background(if (focused) CardNavyHigh else CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onAction() }
+            .padding(horizontal = SaqoulaSpace.S8),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            color = if (focused) Gold else SoftWhite,
+            fontSize = SeasonNoteSize,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun StandingsBackChip(onBack: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.Pill)
+    Box(
+        modifier = Modifier
+            .height(24.dp)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.Pill)
+            .pressBounce()
+            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onBack() }
+            .padding(horizontal = SaqoulaSpace.S8),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = "Ø±Ø¬ÙˆØ¹",
+            color = SoftWhite,
+            fontSize = SeasonNoteSize,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
+    }
+}
+
+/**
+ * Ø§Ù„ÙØ§Ø±Ù‚ Ø¨Ø¥Ø´Ø§Ø±Ø© ÙÙŠ ÙˆØ­Ø¯Ø© Ù…Ø¹Ø²ÙˆÙ„Ø© LTR (U+2066 â€¦ U+2069) â€” ÙÙŠ ÙˆØ§Ø¬Ù‡Ø© Ø¹Ø±Ø¨ÙŠØ© Ø§Ù„Ù€bidi
+ * Ø¨ÙŠÙ‚Ù„Ø¨ Ù…ÙƒØ§Ù† Ø§Ù„Ù€Â«+Â»ØŒ ÙˆØ§Ù„Ø¹Ø²Ù„ Ø¯Ù‡ Ø¨ÙŠØ®Ù„ÙŠ Ø§Ù„Ø±Ù‚Ù… ÙŠØªØ¹Ø±Ø¶ Ø¨ØªØ±ØªÙŠØ¨ LTR Ø§Ù„ØµØ­ÙŠØ­.
+ */
+private fun diffText(value: Int?): String? = when {
+    value == null -> null
+    value > 0 -> "\u2066+$value\u2069"
+    value < 0 -> "\u2066$value\u2069"
+    else -> "0"
+}
