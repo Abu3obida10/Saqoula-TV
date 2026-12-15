@@ -593,7 +593,7 @@ private fun FixtureRow(
                 }
                 if (alert != null) {
                     ChipButton(
-                        label = "إلغاء التنبيه",
+                        label = "\u0625\u0644\u063A\u0627\u0621 \u0627\u0644\u062A\u0646\u0628\u064A\u0647",
                         onAction = {
                             MatchAlerts.cancelForKey(context, alertKey)
                             note = "التنبيه اتلغى"
