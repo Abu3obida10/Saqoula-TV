@@ -59,7 +59,9 @@ import com.saqoula.tv.data.IptvRows
 import com.saqoula.tv.data.IptvSource
 import com.saqoula.tv.data.IptvSources
 import com.saqoula.tv.data.IptvSummary
+import com.saqoula.tv.data.XtreamProbe
 import com.saqoula.tv.data.XtreamSource
+import com.saqoula.tv.data.XtreamTest
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
@@ -75,25 +77,22 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * شاشة IPTV بقت متعددة المصادر.
+ * شاشة IPTV متعددة المصادر — 0.65.0.
  *
- * 4 أوضاع: «القوايم» (كروت كل مصدر + إضافة + استيراد)، «القنوات» (عرض مدمج لكل
- * القوايم النشطة أو لقائمة واحدة، مع فلتر المصدر وعمود الجروبات لما تختار قائمة)،
- * ونموذجين إضافة (M3U و Xtream)، ولوحة استيراد من ملف.
+ * أوضاع: «القوايم» (كل حساب Xtream في سطره + كروت M3U + إضافة + استيراد)،
+ * «القنوات» (عرض مدمج لكل المصادر النشطة أو لمصدر واحد، بحث، جروبات، صفحات)،
+ * نموذج إضافة/تعديل حساب Xtream (فيه اختبار اتصال قبل الحفظ)، نموذج M3U، ولوحة استيراد.
  *
- * كل مصدر ليه فهرسه على القرص (IptvSources) فالفتح والبحث والحذف والتحديث بيمشوا
- * على القائمة المطلوبة بس، والقنوات بتتدمج بترتيب المصادر مع علامة رقم صغيرة جنب
- * اسم القناة عشان تعرف القناة منين (متعدد المصادر).
- *
- * نفس المقاسات الصغيرة اللي في الرندر (صف 30dp، خط 11–12sp)، وممنوع فوكس جوه
- * فوكس: كل زرار عنصر فوكس مستقل زي ما الشاشة القديمة كانت.
+ * كل مصدر ليه فهرسه على القرص (IptvSources) فالحذف والتحديث والفتح بيمشوا على
+ * المصدر المطلوب بس، والقنوات بتتدمج بترتيب المصادر مع علامة رقم صغيرة جنب الاسم.
+ * ممنوع فوكس جوه فوكس: كل زرار عنصر فوكس مستقل.
  */
 @Composable
 fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    // 0.61.0: شاشة المباراة بتفتح الشاشة دي على اسم القناة جاهز في البحث.
+    // شاشة المباراة بتفتح الشاشة دي على اسم القناة جاهز في البحث.
     val starter = initialQuery?.trim().orEmpty()
 
     var mode by remember {
@@ -102,8 +101,9 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
     var sources by remember { mutableStateOf<List<IptvSource>>(emptyList()) }
     var note by remember { mutableStateOf<String?>(null) }
 
-    // عمليات الشبكة (إضافة / تحديث)
+    // عمليات الشبكة (إضافة / تحديث / اختبار)
     var busyId by remember { mutableStateOf<String?>(null) }
+    var testing by remember { mutableStateOf(false) }
     var percent by remember { mutableStateOf(-1) }
     var scanned by remember { mutableStateOf(0) }
 
@@ -113,6 +113,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
     var xHost by remember { mutableStateOf("") }
     var xUser by remember { mutableStateOf("") }
     var xPass by remember { mutableStateOf("") }
+    var editingId by remember { mutableStateOf<String?>(null) }
 
     // الاستيراد من ملف
     var importBusy by remember { mutableStateOf(false) }
@@ -143,7 +144,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
     val listState = rememberLazyListState()
     val firstChannelFocus = remember { FocusRequester() }
 
-    // أول قراءة: بنتبنّى الفهرس القديم (والقائمة القديمة لو موجودة) وبنقرا السجل.
+    // أول قراءة: الفهرس القديم (والقائمة القديمة لو موجودة) وبعدين السجل.
     LaunchedEffect(Unit) {
         sources = withContext(Dispatchers.IO) { IptvSources.bootstrap(context) }
     }
@@ -167,7 +168,8 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                     val candidates = IptvImport.parse(texts.joinToString("\n"))
                     if (candidates.isEmpty()) {
                         importBusy = false
-                        importError = "مفيش حسابات مفهومة في الملف. كل حساب لازم يبقى: السيرفر، سطر player_api، اسم المستخدم، كلمة السر"
+                        importError = "مفيش حسابات مفهومة في الملف. كل حساب: سطر get.php " +
+                            "أو host,user,pass أو البلوك (السيرفر ثم player_api ثم اليوزر ثم الباسورد)"
                     } else {
                         importTotal = candidates.size
                         val outcome = IptvImport.import(context, candidates) { done, total, label ->
@@ -231,7 +233,9 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                 firstPageTick = 0
                                 reloadToken += 1
                                 mode = IptvMode.Browser
-                                note = "اتضافت «${created.name}» — ${iptvCount(result.summary.total)} قناة في ${iptvCount(result.summary.groups.size)} جروب"
+                                note = "اتضافت «${created.name}» — " +
+                                    "${iptvCount(result.summary.total)} قناة في " +
+                                    "${iptvCount(result.summary.groups.size)} جروب"
                             }
 
                             is IptvBuildResult.Error -> {
@@ -246,10 +250,12 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
         }
     }
 
+    // إضافة حساب جديد أو حفظ تعديل حساب موجود: اختبار الأول، وبعدين حفظ وفهرسة.
     val submitXtream: () -> Unit = {
         val host = XtreamSource.normalizeHost(xHost)
+        val editing = editingId?.let { id -> sources.firstOrNull { it.id == id } }
         when {
-            busyId != null -> Unit
+            busyId != null || testing -> Unit
             host.isBlank() || xUser.isBlank() || xPass.isBlank() -> {
                 note = "كمّل التلات حقول: السيرفر واسم المستخدم وكلمة السر"
             }
@@ -262,49 +268,103 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                 val user = xUser.trim()
                 val pass = xPass
                 scope.launch {
+                    val test = XtreamProbe.test(host, user, pass)
+                    if (test is XtreamTest.Error) {
+                        busyId = null
+                        percent = -1
+                        note = test.message
+                        return@launch
+                    }
                     val created = withContext(Dispatchers.IO) {
                         IptvSources.addXtream(context, "", host, user, pass)
                     }
                     if (created == null) {
                         busyId = null
-                        note = "مش قادر أحفظ الحساب على الجهاز"
-                    } else {
-                        val result = XtreamSource.index(
-                            context = context,
-                            sourceId = created.id,
-                            rawHost = host,
-                            user = user,
-                            password = pass,
-                        ) { value, count ->
-                            percent = value
-                            scanned = count
-                        }
-                        busyId = null
                         percent = -1
-                        when (result) {
-                            is XtreamSource.Result.Ok -> {
-                                xHost = ""
-                                xUser = ""
-                                xPass = ""
-                                sources = withContext(Dispatchers.IO) { IptvSources.list(context) }
-                                selectedId = created.id
-                                groupId = IptvRepository.ALL_GROUPS
-                                query = ""
-                                searchOpen = false
-                                firstPageTick = 0
-                                reloadToken += 1
-                                mode = IptvMode.Browser
-                                note = "اتضاف «${created.name}» — ${iptvCount(result.total)} قناة، ${iptvDaysText(result.expiresAtMs)}"
+                        note = "مش قادر أحفظ الحساب على الجهاز"
+                        return@launch
+                    }
+                    val result = XtreamSource.index(
+                        context = context,
+                        sourceId = created.id,
+                        rawHost = host,
+                        user = user,
+                        password = pass,
+                    ) { value, count ->
+                        percent = value
+                        scanned = count
+                    }
+                    busyId = null
+                    percent = -1
+                    when (result) {
+                        is XtreamSource.Result.Ok -> {
+                            if (editing != null) {
+                                withContext(Dispatchers.IO) { IptvSources.remove(context, editing.id) }
                             }
+                            editingId = null
+                            xHost = ""
+                            xUser = ""
+                            xPass = ""
+                            sources = withContext(Dispatchers.IO) { IptvSources.list(context) }
+                            selectedId = created.id
+                            groupId = IptvRepository.ALL_GROUPS
+                            query = ""
+                            searchOpen = false
+                            firstPageTick = 0
+                            reloadToken += 1
+                            mode = IptvMode.Browser
+                            note = "اتضاف «${created.name}» — ${iptvCount(result.total)} قناة، " +
+                                iptvDaysText(result.expiresAtMs)
+                        }
 
-                            is XtreamSource.Result.Error -> {
-                                withContext(Dispatchers.IO) { IptvSources.remove(context, created.id) }
-                                sources = withContext(Dispatchers.IO) { IptvSources.list(context) }
-                                note = result.message
-                            }
+                        is XtreamSource.Result.Error -> {
+                            withContext(Dispatchers.IO) { IptvSources.remove(context, created.id) }
+                            sources = withContext(Dispatchers.IO) { IptvSources.list(context) }
+                            note = result.message
                         }
                     }
                 }
+            }
+        }
+    }
+
+    // اختبار الحساب من نموذج الإضافة/التعديل — من غير أي حفظ.
+    val testForm: () -> Unit = {
+        val host = XtreamSource.normalizeHost(xHost)
+        if (!testing && busyId == null) {
+            if (host.isBlank() || xUser.isBlank() || xPass.isBlank()) {
+                note = "كمّل التلات حقول الأول وبعدين جرّب"
+            } else {
+                testing = true
+                note = null
+                scope.launch {
+                    note = when (val test = XtreamProbe.test(host, xUser.trim(), xPass)) {
+                        is XtreamTest.Error -> test.message
+                        is XtreamTest.Ok -> XtreamProbe.summary(test)
+                    }
+                    testing = false
+                }
+            }
+        }
+    }
+
+    // اختبار حساب محفوظ: بنفك كلمة السر من الخزنة ومنكتبهاش في أي مكان.
+    val testSaved: (IptvSource) -> Unit = { source ->
+        if (!testing && busyId == null) {
+            testing = true
+            note = null
+            scope.launch {
+                val saved = withContext(Dispatchers.IO) { IptvSources.password(context, source.id) }
+                note = if (saved.isNullOrBlank()) {
+                    "كلمة السر مش محفوظة — احذف الحساب وأضفه تاني"
+                } else {
+                    when (val test =
+                        XtreamProbe.test(source.endpoint, source.user.orEmpty(), saved)) {
+                        is XtreamTest.Error -> "«${source.name}» — ${test.message}"
+                        is XtreamTest.Ok -> "«${source.name}» — ${XtreamProbe.summary(test)}"
+                    }
+                }
+                testing = false
             }
         }
     }
@@ -393,10 +453,22 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
             scope.launch {
                 withContext(Dispatchers.IO) { IptvSources.remove(context, source.id) }
                 if (selectedId == source.id) selectedId = null
+                if (editingId == source.id) editingId = null
                 sources = withContext(Dispatchers.IO) { IptvSources.list(context) }
                 reloadToken += 1
                 note = "اتحذفت «${source.name}»"
             }
+        }
+    }
+
+    val editAccount: (IptvSource) -> Unit = { source ->
+        if (busyId == null) {
+            editingId = source.id
+            xHost = source.endpoint
+            xUser = source.user.orEmpty()
+            xPass = ""
+            note = "عدّل السيرفر أو اسم المستخدم، واكتب كلمة السر تاني، وجرب الاتصال"
+            mode = IptvMode.AddXtream
         }
     }
 
@@ -416,7 +488,6 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
     }
     val visibleKey = visible.joinToString("|") { it.id + ":" + it.total }
 
-    // جروبات المصدر المختار (لعمود الفلترة)
     LaunchedEffect(selectedId, reloadToken) {
         val id = selectedId
         groupSummary = if (id == null) {
@@ -426,7 +497,6 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
         }
     }
 
-    // أول صفحة: أول ما نفتح المتصفح وبعد كل تغيير فلتر أو بحث أو تحديث لمصدر.
     LaunchedEffect(mode, selectedId, groupId, query, reloadToken, visibleKey) {
         if (mode != IptvMode.Browser) return@LaunchedEffect
         generation += 1
@@ -499,7 +569,6 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
         }
     }
 
-    // صفحة كمان لما آخر عنصر ظاهر يقرب من آخر المحمّل.
     LaunchedEffect(listState, rows.size, hasMore, generation) {
         snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1 }
             .collect { last ->
@@ -545,10 +614,11 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
         runCatching { firstChannelFocus.requestFocus() }
     }
 
-    BackHandler(enabled = playing == null && busyId == null && !importBusy) {
+    BackHandler(enabled = playing == null && busyId == null && !importBusy && !testing) {
         if (mode == IptvMode.Playlists) {
             onBack()
         } else {
+            editingId = null
             mode = IptvMode.Playlists
             note = null
         }
@@ -581,11 +651,17 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                         onRefresh = refresh,
                         onToggle = toggle,
                         onDelete = remove,
+                        onEdit = editAccount,
+                        onTest = testSaved,
                         onAddM3u = {
                             note = null
                             mode = IptvMode.AddM3u
                         },
                         onAddXtream = {
+                            editingId = null
+                            xHost = ""
+                            xUser = ""
+                            xPass = ""
                             note = null
                             mode = IptvMode.AddXtream
                         },
@@ -625,18 +701,22 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                     )
 
                     IptvMode.AddXtream -> IptvXtreamForm(
+                        editing = editingId != null,
                         host = xHost,
                         user = xUser,
                         password = xPass,
                         busy = busyId != null,
+                        testing = testing,
                         percent = percent,
                         scanned = scanned,
                         message = note,
                         onHost = { xHost = it },
                         onUser = { xUser = it },
                         onPassword = { xPass = it },
+                        onTest = testForm,
                         onSubmit = submitXtream,
                         onCancel = {
+                            editingId = null
                             note = null
                             mode = IptvMode.Playlists
                         },
@@ -737,7 +817,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                             modifier = Modifier.fillMaxWidth().weight(1f),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            // عمود الفلترة: المصادر + جروبات القائمة المختارة.
+                            // عمود الفلترة: المصادر + جروبات المصدر المختار.
                             Column(
                                 modifier = Modifier
                                     .weight(0.3f)
@@ -828,8 +908,11 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                                 Text(
                                                     text = when {
                                                         loadingFirst -> "بندوّر في الفهرس…"
-                                                        indexMissing -> "مفيش فهرس للقائمة دي — حدثها الأول"
-                                                        readError != null -> readError ?: READ_FAILED_MESSAGE
+                                                        indexMissing -> "مفيش فهرس للمصدر ده — حدثه الأول"
+                                                        readError != null -> {
+                                                            readError ?: READ_FAILED_MESSAGE
+                                                        }
+
                                                         query.isNotBlank() -> "مفيش قناة بالاسم ده"
                                                         else -> "مفيش قنوات في الجروب ده"
                                                     },
@@ -903,7 +986,8 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                 loadingFirst || loadingMore -> "بيتم تحميل القنوات…"
                                 else -> {
                                     val stamp = (current?.builtAtMs ?: groupSummary?.builtAtMs) ?: 0L
-                                    "آخر تحديث ${iptvClock(stamp)} • ${iptvCount(rows.size)} قناة محمّلة"
+                                    "آخر تحديث ${iptvClock(stamp)} • " +
+                                        "${iptvCount(rows.size)} قناة محمّلة"
                                 }
                             },
                             color = Muted,
