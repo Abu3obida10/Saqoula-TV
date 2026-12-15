@@ -12,6 +12,8 @@
 قواعد:
   - ممنوع اختراع أي بيانات: أي اسم مش في القاموس بيتكتب null، وأي قناة مش متأكد
     منها بتتكتب null.
+  - الفلتر بالـid بس: الاسم الإنجليزي بيتكرر بين بلاد مختلفة (King's Cup في
+    السعودية والبحرين، Super Cup في عشرين بلد)، فالاسم مايتقبلش كبديل.
   - الترتيب بالوقت، والحد الأقصى 400 مباراة.
   - لو المصدر فشل تمامًا مفيش كتابة، والملف القديم بيفضل زي ما هو.
 """
@@ -48,7 +50,7 @@ from team_names import (  # noqa: E402
 
 OUT_PATH = DATA_DIR / "fixtures.json"
 
-# البطولات اللي بتهم المستخدم — بالـid الأول (من كتالوج 365scores) والإسم كاحتياط.
+# البطولات اللي بتهم المستخدم — بالـid بس (من كتالوج 365scores).
 COMPETITION_IDS = frozenset(COMPETITIONS_BY_ID_AR)
 
 DAYS_AHEAD = 7
@@ -65,14 +67,9 @@ def base_competition(game: dict) -> str:
 
 
 def is_wanted(game: dict) -> bool:
-    """مطلوبة لو الـid في القائمة، أو لو الاسم الإنجليزي معروف عندنا (احتياط)."""
+    """مطلوبة لو الـcompetitionId بتاعها في قائمتنا — مفيش مطابقة بالأسماء."""
     competition_id = game.get("competitionId")
-    if isinstance(competition_id, int) and competition_id in COMPETITION_IDS:
-        return True
-    name = base_competition(game)
-    if not name:
-        return False
-    return competition_name_ar(None, name) is not None
+    return isinstance(competition_id, int) and competition_id in COMPETITION_IDS
 
 
 def channel_index(blocks: list[dict]) -> dict[tuple[str, str, str], dict]:
