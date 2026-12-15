@@ -19,6 +19,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -62,13 +64,21 @@ import kotlinx.coroutines.delay
  * الخلفية #0E1626، وحدود 1dp رمادية، وحشو 10dp، والارتفاع بيطلع من المحتوى
  * (حوالي 200–210dp لو الحقول كاملة) وبيقصر لوحده لو الحقول ناقصة.
  */
-internal val RefCardHeight = 208.dp
+internal val RefCardHeight = 150.dp
 
 private val RefBackground = Color(0xFF0E1626)
 private val RefBorder = Color(0xFF39415A)
 private val RefChannelColor = Color(0xFFD9A54A)
 private val RefCommentatorColor = Color(0xFF8FE3A8)
-private val RefCorner = 10.dp
+private val RefCorner = 8.dp
+private val RefLogoSize = 28.dp
+private val RefNameSize = 14.sp
+private val RefScoreSize = 22.sp
+private val RefDetailSize = 10.sp
+private val RefGoalSize = 10.sp
+private val RefGoalLatinSize = 9.sp
+private val RefGoalPhotoSize = 14.dp
+private val RefGoalRowHeight = 16.dp
 
 private val refClockFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("h:mm a", matchLocale).withLocale(matchLocale)
@@ -113,38 +123,47 @@ internal fun RefMatchCard(
     val shape = RoundedCornerShape(RefCorner)
     Column(
         modifier = modifier
+            .heightIn(max = RefCardHeight)
+            .clip(shape)
             .focusLift(focused, cornerRadius = RefCorner)
             .pressBounce()
             .background(RefBackground, shape)
             .border(if (focused) 2.dp else 1.dp, if (focused) Gold else RefBorder, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onClick() }
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+            .padding(horizontal = 8.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        // 1) الدوري يمين والحالة شمال.
+        // 1) الدوري في اليمين، وبعده الحالة والعداد. 24dp فاضية في الآخر
+        //    مكان جرس التنبيه اللي بيترسم جوه الكارت.
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().padding(end = 24.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             RefLine(
                 text = data.competition,
                 color = Muted.copy(alpha = 0.9f),
-                size = 12.sp,
+                size = RefDetailSize,
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Start,
             )
             RefLine(
                 text = data.stateLabel,
                 color = data.stateColor,
-                size = 10.sp,
+                size = RefDetailSize,
                 fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.End,
+            )
+            RefLine(
+                text = data.clockLine,
+                color = data.stateColor.copy(alpha = 0.85f),
+                size = RefDetailSize,
                 textAlign = TextAlign.End,
             )
         }
 
-        // 2) الشعارين والأسماء والنتيجة في النص.
+        // 2) الشعارات والأسماء والنتيجة.
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -158,10 +177,10 @@ internal fun RefMatchCard(
             RefLine(
                 text = data.score?.let { refLtr(it) },
                 color = SoftWhite,
-                size = 28.sp,
+                size = RefScoreSize,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.widthIn(min = 66.dp),
+                modifier = Modifier.widthIn(min = 56.dp),
             )
             RefTeamBlock(
                 name = data.awayName,
@@ -170,17 +189,7 @@ internal fun RefMatchCard(
             )
         }
 
-        // العدّاد أو الدقيقة الحية تحت النتيجة.
-        RefLine(
-            text = data.clockLine,
-            color = data.stateColor,
-            size = 12.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
-
-        // 3) أهداف كل فريق في سطر واحد: الأرض يمين والضيف شمال.
+        // 3) أهداف كل فريق في سطر: الأرض يمين والضيف شمال.
         if (data.homeGoals.isNotEmpty()) {
             RefGoalLine(goals = data.homeGoals, onStart = true)
         }
@@ -188,23 +197,20 @@ internal fun RefMatchCard(
             RefGoalLine(goals = data.awayGoals, onStart = false)
         }
 
-        // 4) الاستاد والحكم في النص.
+        // 4) سطر تفصيلي واحد: الحكم والاستاد.
+        val detailLine = listOfNotNull(
+            data.referee?.let { "⚖ " + refLtr(it) },
+            data.stadium?.let { "🏟 " + refLtr(it) },
+        ).joinToString("  ·  ")
         RefLine(
-            text = data.stadium?.let { refLtr(it) },
-            color = Muted,
-            size = 11.sp,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
-        RefLine(
-            text = data.referee?.let { "⚖ " + refLtr(it) },
+            text = detailLine,
             color = Muted.copy(alpha = 0.85f),
-            size = 11.sp,
+            size = RefDetailSize,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )
 
-        // 5) آخر سطر: المعلّق يمين والقناة شمال.
+        // 5) آخر سطر: المعلق يمين والقناة شمال.
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -213,14 +219,14 @@ internal fun RefMatchCard(
             RefLine(
                 text = data.commentator?.let { "🎙 " + refLtr(it) },
                 color = RefCommentatorColor,
-                size = 12.sp,
+                size = RefDetailSize,
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Start,
             )
             RefLine(
                 text = data.channel?.let { refLtr(it) },
                 color = RefChannelColor,
-                size = 12.sp,
+                size = RefDetailSize,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.End,
             )
@@ -228,7 +234,7 @@ internal fun RefMatchCard(
     }
 }
 
-/** شعار 36dp والاسم 16sp عريض تحته — نص الفريق الواحد. */
+/** شعار 28dp والاسم 14sp تحته. */
 @Composable
 private fun RefTeamBlock(name: String, logo: String?, modifier: Modifier = Modifier) {
     Column(
@@ -236,11 +242,11 @@ private fun RefTeamBlock(name: String, logo: String?, modifier: Modifier = Modif
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        RemoteImage(url = logo, size = 36.dp, letter = name.take(1))
+        RemoteImage(url = logo, size = RefLogoSize, letter = name.take(1))
         RefLine(
             text = refLtr(name),
             color = SoftWhite,
-            size = 16.sp,
+            size = RefNameSize,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
@@ -248,11 +254,15 @@ private fun RefTeamBlock(name: String, logo: String?, modifier: Modifier = Modif
     }
 }
 
-/** سطر أهداف فريق: صورة 16dp + الاسم + الدقيقة، وأكتر من هدف بفاصلة. */
+/** الاسم عربي؟ لو لأ بيتكتب 9sp مع isolate LTR. */
+private fun refArabicName(raw: String): Boolean =
+    raw.any { character -> character in '؀'..'ۿ' }
+
+/** سطر أهداف فريق: صورة 14dp + الاسم + الدقيقة. */
 @Composable
 private fun RefGoalLine(goals: List<RefGoalChip>, onStart: Boolean) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().height(RefGoalRowHeight),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = if (onStart) Arrangement.Start else Arrangement.End,
     ) {
@@ -261,17 +271,18 @@ private fun RefGoalLine(goals: List<RefGoalChip>, onStart: Boolean) {
                 Text(
                     text = "،",
                     color = Muted,
-                    fontSize = 11.sp,
+                    fontSize = RefGoalSize,
                     maxLines = 1,
                     softWrap = false,
                 )
             }
-            RemoteImage(url = chip.image, size = 16.dp, letter = chip.name.take(1))
+            RemoteImage(url = chip.image, size = RefGoalPhotoSize, letter = chip.name.take(1))
+            val arabic = refArabicName(chip.name)
             Text(
                 text = " " + refGoalLabel(chip) + " ",
                 color = SoftWhite,
-                fontSize = 11.sp,
-                lineHeight = 15.sp,
+                fontSize = if (arabic) RefGoalSize else RefGoalLatinSize,
+                lineHeight = 13.sp,
                 maxLines = 1,
                 softWrap = false,
             )
@@ -279,7 +290,6 @@ private fun RefGoalLine(goals: List<RefGoalChip>, onStart: Boolean) {
     }
 }
 
-/** «صلاح (59)» */
 private fun refGoalLabel(chip: RefGoalChip): String =
     if (chip.minute != null) {
         refLtr(chip.name) + " (" + chip.minute + ")"
@@ -287,7 +297,7 @@ private fun refGoalLabel(chip: RefGoalChip): String =
         refLtr(chip.name)
     }
 
-/** سطر واحد دائمًا؛ لو الحقل فاضي مش بيتحسب ولا بياخد مساحة. */
+/** سطر واحد دائمًا؛ الحقل الفاضي مش بيتحسب. */
 @Composable
 private fun RefLine(
     text: String?,
@@ -303,7 +313,7 @@ private fun RefLine(
         text = shown,
         color = color,
         fontSize = size,
-        lineHeight = (size.value + 4).sp,
+        lineHeight = (size.value + 3).sp,
         fontWeight = fontWeight,
         maxLines = 1,
         softWrap = false,

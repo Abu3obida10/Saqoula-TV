@@ -22,6 +22,8 @@ data class PlayerStatRow(
     val yellowCards: Int?,
     val redCards: Int?,
     val image: String?,
+    /** رقم القميص لو موجود في الملف. */
+    val number: Int? = null,
 )
 
 /** جدول بطولة واحدة: اسم النادي والبطولة واللاعبين. */
@@ -29,6 +31,11 @@ data class PlayerStatsTable(
     val clubName: String,
     val competition: String?,
     val rows: List<PlayerStatRow>,
+    /**
+     * 0.56.0 — مفتاح ثابت للجدول (رقم البطولة أو اسم النادي).
+     * الدمج بعد التحديث كان بـ clubName اللي فاضي في كل ملفات البطولات.
+     */
+    val key: String = clubName,
 )
 
 /**
@@ -58,6 +65,10 @@ object ScorerStats {
             clubName = root.optString("club_name").trim(),
             competition = competitionName,
             rows = rows(root.optJSONArray("scorers")),
+            key = competition?.optInt("id", -1)?.takeIf { it > 0 }?.toString()
+                ?: root.optString("club_name").trim().ifBlank {
+                    cleanName(competitionName) ?: "table"
+                },
         )
     }
 
@@ -114,12 +125,16 @@ object ScorerStats {
         val rows = mutableListOf<PlayerStatRow>()
         for (position in 0 until array.length()) {
             val item = array.optJSONObject(position) ?: continue
-            val name = item.optString("name").trim()
+            // 0.56.0: العربي الأول (player_ar / team_ar).
+            val name = item.optString("player_ar").trim()
+                .ifBlank { item.optString("name").trim() }
             if (name.isBlank()) continue
             rows += PlayerStatRow(
                 rank = item.intOrNull("rank"),
                 name = name,
-                team = item.optString("team").trim().ifBlank { null },
+                team = item.optString("team_ar").trim().ifBlank {
+                    item.optString("team").trim().ifBlank { null }
+                },
                 goals = item.intOrNull("goals"),
                 assists = item.intOrNull("assists") ?: item.intOrNull("assists_total"),
                 penaltyGoals = item.intOrNull("penalty_goals")
@@ -131,6 +146,7 @@ object ScorerStats {
                 yellowCards = item.intOrNull("yellow_cards") ?: item.intOrNull("yellow"),
                 redCards = item.intOrNull("red_cards") ?: item.intOrNull("red"),
                 image = item.optString("player_image").trim().ifBlank { null },
+                number = item.intOrNull("number"),
             )
         }
         return rows

@@ -30,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -81,6 +82,7 @@ private const val JSON_SUFFIX = ".json"
 private const val CACHE_FOLDER = "data-cache"
 
 private val RankWidth = 34.dp
+private val NumberWidth = 46.dp
 private val PlayerPhotoSize = 40.dp
 private val GoalsWidth = 48.dp
 private val AssistsWidth = 48.dp
@@ -120,7 +122,7 @@ fun GoalsAssistsScreen(onBack: () -> Unit) {
             if (fresh.isNotEmpty()) {
                 val merged = tables.toMutableList()
                 fresh.forEach { table ->
-                    val position = merged.indexOfFirst { it.clubName == table.clubName }
+                    val position = merged.indexOfFirst { it.key == table.key }
                     if (position >= 0) merged[position] = table else merged += table
                 }
                 tables = merged
@@ -219,7 +221,7 @@ fun GoalsAssistsScreen(onBack: () -> Unit) {
                     TableHeader(sort = sort)
                     val sorted = sortRows(table.rows, sort)
                     LazyColumn(
-                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
                     ) {
                         itemsIndexed(items = sorted) { index, row ->
@@ -271,6 +273,7 @@ private fun PlayerRow(row: PlayerStatRow, index: Int, sort: SortColumn) {
             size = PlayerPhotoSize,
             letter = row.name.take(1),
         )
+        NumberCell(text = row.number?.toString(), width = NumberWidth)
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = row.name,
@@ -317,6 +320,7 @@ private fun TableHeader(sort: SortColumn) {
     ) {
         HeadCell(text = "#", width = RankWidth)
         Spacer(Modifier.size(PlayerPhotoSize))
+        HeadCell(text = "رقم", width = NumberWidth)
         Text(
             text = "اللاعب",
             color = Muted,

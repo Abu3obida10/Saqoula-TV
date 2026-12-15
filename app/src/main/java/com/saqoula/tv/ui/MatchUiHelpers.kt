@@ -21,6 +21,14 @@ internal val matchShortFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("d MMM", matchLocale)
 
 /**
+ * 0.56.0 — كل وقت بيطلع في التطبيق بيتحول للقاهرة قبل التنسيق.
+ */
+internal val cairoZone: java.time.ZoneId = java.time.ZoneId.of("Africa/Cairo")
+
+internal fun java.time.OffsetDateTime.inCairo(): java.time.ZonedDateTime =
+    atZoneSameInstant(cairoZone)
+
+/**
  * اسم الفريق بالعربي الأول؛ لو القيمة العربية null بيرجع الاسم الإنجليزي،
  * ولو الاتنين فاضيين بيرجع «لم يُعلن».
  */
@@ -57,7 +65,7 @@ internal fun matchStatusColor(match: ClubMatch): Color = when (match.status) {
 internal fun matchDateLine(match: ClubMatch): String {
     val kickoff = match.kickoff ?: return "الموعد لسه مش معروف"
     return try {
-        matchFullFormat.format(OffsetDateTime.parse(kickoff))
+        matchFullFormat.format(OffsetDateTime.parse(kickoff).inCairo())
     } catch (error: Exception) {
         "الموعد لسه مش معروف"
     }
@@ -72,7 +80,7 @@ internal fun matchOrder(match: ClubMatch): Long = try {
 internal fun shortKickoff(kickoff: String?): String {
     if (kickoff == null) return "—"
     return try {
-        matchShortFormat.format(OffsetDateTime.parse(kickoff))
+        matchShortFormat.format(OffsetDateTime.parse(kickoff).inCairo())
     } catch (error: Exception) {
         "—"
     }
