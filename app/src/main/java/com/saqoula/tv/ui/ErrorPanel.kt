@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -120,5 +121,32 @@ object FriendlyError {
         code == 429 -> "المصدر طلب نستنى شوية قبل ما نطلب تاني. جرّب بعد دقيقة."
         code in 500..599 -> serverProblem()
         else -> unknown()
+    }
+}
+
+/**
+ * النسخة اللي الشاشات بتستعملها من 0.22.0: لوحة الخطأ في وسط المساحة الفاضية،
+ * بنفس الشكل في كل شاشة، وزرار «حاول تاني» بياخد onRetry اللي بيعيد التحميل بجد.
+ */
+@Composable
+fun ErrorPanelState(
+    title: String,
+    message: String,
+    modifier: Modifier = Modifier,
+    onRetry: (() -> Unit)? = null,
+    onDismiss: (() -> Unit)? = null,
+    dismissLabel: String = "رجوع",
+) {
+    Box(
+        modifier = modifier.fillMaxSize().padding(SaqoulaSpace.S16),
+        contentAlignment = Alignment.Center,
+    ) {
+        ErrorPanel(
+            title = title,
+            message = message,
+            onRetry = onRetry,
+            onDismiss = onDismiss,
+            dismissLabel = dismissLabel,
+        )
     }
 }
