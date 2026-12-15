@@ -42,6 +42,7 @@ import com.saqoula.tv.alerts.MorningBrief
 import com.saqoula.tv.alerts.PrayerAlerts
 import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.audio.SaqoulaAudio
+import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.DataCache
@@ -73,10 +74,12 @@ import com.saqoula.tv.ui.NotificationPermissionGate
 import com.saqoula.tv.ui.PlatformsScreen
 import com.saqoula.tv.ui.QuranScreen
 import com.saqoula.tv.ui.RadioScreen
+import com.saqoula.tv.ui.RecitersScreen
 import com.saqoula.tv.ui.SettingsScreen
 import com.saqoula.tv.ui.StandingsScreen
 import com.saqoula.tv.ui.TeamScreen
 import com.saqoula.tv.ui.TopScorersScreen
+import com.saqoula.tv.ui.WaazScreen
 import com.saqoula.tv.ui.WeatherDetailScreen
 import com.saqoula.tv.ui.theme.SaqoulaEase
 import com.saqoula.tv.ui.theme.SaqoulaFonts
@@ -96,7 +99,8 @@ import java.time.OffsetDateTime
  * و0.27.0 شالت شاشة الترحيب خالص — التطبيق بيفتح على الرئيسية على طول،
  * و0.29.0 زوّدت صفحة تفاصيل لمباريات «كل المباريات» (FixtureDetails)،
  * و0.33.0 زوّدت شاشة «المنصات»،
- * و0.60.0 زوّدت شاشة «فحص النظام». */
+ * و0.60.0 زوّدت شاشة «فحص النظام»،
+ * و0.64.0 زوّدت «القرّاء» و«الوعظ» كشاشتين مستقلتين من الدرج. */
 sealed class Screen {
     data object Home : Screen()
     data object Matches : Screen()
@@ -118,6 +122,10 @@ sealed class Screen {
     data object Athkar : Screen()
     /** 0.60.0: شاشة «الابتهالات» المستقلة (assets/ibtihalat.json). */
     data object Ibtihalat : Screen()
+    /** 0.64.0: «القرّاء» — قايمة القرّاء والسورة، على نفس مشغّل الصوت المشترك. */
+    data object Reciters : Screen()
+    /** 0.64.0: «الوعظ» — مدخل الدرج «الوعظ» بقى بيفتح شاشة (كان بيرجع على الرئيسية). */
+    data object Waaz : Screen()
     data object AllApps : Screen()
     data object Iptv : Screen()
     data object Settings : Screen()
@@ -201,6 +209,8 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Radio -> listOf("radio")
             is Screen.Athkar -> listOf("athkar")
             is Screen.Ibtihalat -> listOf("ibtihalat")
+            is Screen.Reciters -> listOf("reciters")
+            is Screen.Waaz -> listOf("waaz")
             is Screen.AllApps -> listOf("apps")
             is Screen.Iptv -> listOf("iptv")
             is Screen.Settings -> listOf("settings")
@@ -233,6 +243,8 @@ private val screenSaver = listSaver<Screen, String>(
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
             "ibtihalat" -> Screen.Ibtihalat
+            "reciters" -> Screen.Reciters
+            "waaz" -> Screen.Waaz
             "apps" -> Screen.AllApps
             "iptv" -> Screen.Iptv
             "settings" -> Screen.Settings
@@ -268,6 +280,8 @@ class MainActivity : ComponentActivity() {
         ImageDiskCache.attach(this)
         // 0.60.0: سجل الأخطاء — أي كراش أو فشل شبكة/JSON بيتكتب في filesDir/logs/errors.log.
         ErrorLog.install(this)
+        // 0.64.0: المشغّل الصوتي المشترك — context مرة واحدة، ومشغّل واحد للتطبيق كله.
+        AudioPlayback.attach(this)
         // قنوات الإشعارات بتتعمل بدري، ولو فتحنا التطبيق من ضغطة على إشعار بنحفظ المباراة.
         SaqoulaNotifications.ensureChannels(this)
         readNotificationIntent(intent)
@@ -438,6 +452,9 @@ private fun SaqoulaApp() {
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
             "ibtihalat" -> Screen.Ibtihalat
+            // 0.64.0: مسارات شاشات الصوت التانية — كانت بترجع null فالضغطة مالهاش أثر.
+            "reciters" -> Screen.Reciters
+            "waaz" -> Screen.Waaz
             "settings" -> Screen.Settings
             "diagnostics" -> Screen.Diagnostics
             "about" -> Screen.About
@@ -471,6 +488,8 @@ private fun SaqoulaApp() {
             is Screen.Radio -> Screen.Home
             is Screen.Athkar -> Screen.Home
             is Screen.Ibtihalat -> Screen.Home
+            is Screen.Reciters -> Screen.Home
+            is Screen.Waaz -> Screen.Home
             is Screen.AllApps -> Screen.Home
             is Screen.Iptv -> Screen.Home
             is Screen.Settings -> Screen.Home
@@ -615,6 +634,18 @@ private fun SaqoulaApp() {
 
             is Screen.Ibtihalat -> IbtihalatScreen(
                 onBack = { screen = Screen.Home },
+            )
+
+            // 0.64.0: شاشات الصوت المستقلة بتفتح على المشغّل المشترك نفسه،
+            // وشريط التنقل بينهم بيعدي على نفس المسارات.
+            is Screen.Reciters -> RecitersScreen(
+                onBack = { screen = Screen.Home },
+                onOpenRoute = openRoute,
+            )
+
+            is Screen.Waaz -> WaazScreen(
+                onBack = { screen = Screen.Home },
+                onOpenRoute = openRoute,
             )
 
             is Screen.AllApps -> AllAppsScreen(
