@@ -16,8 +16,8 @@ android {
         applicationId = "com.saqoula.tv"
         minSdk = 30
         targetSdk = 34
-        versionCode = 35
-        versionName = "0.35.0"
+        versionCode = 36
+        versionName = "0.36.0"
     }
 
     signingConfigs {
@@ -114,4 +114,10 @@ dependencies {
     implementation("androidx.tv:tv-material:1.0.0")
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+
+    // 0.36.0: استثناء مقصود من قاعدة «مفيش مكتبات» — مشغل Media3 ExoPlayer مكان
+    // VideoView عشان الجودة/مسار الصوت/الترجمة/السرعة (شوف docs/PLAYER.md).
+    implementation("androidx.media3:media3-exoplayer:1.4.1")
+    implementation("androidx.media3:media3-exoplayer-hls:1.4.1")
+    implementation("androidx.media3:media3-ui:1.4.1")
 }
