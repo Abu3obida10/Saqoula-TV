@@ -31,7 +31,7 @@ import com.saqoula.tv.ui.theme.SaqoulaSpace
  * وده سبب إننا نزّلنا سلم الخطوط والهوامش في 0.34.0 بدل ما نكبّرها.
  *
  * الارتفاع المتاح للمحتوى في شاشة عادية:
- *   923 − 108 (overscan) − 64 (هيدر) − 12 (فاصل) = 739dp
+ *   923 − 108 (overscan) − 47 (هيدر) − 12 (فاصل) = 756dp
  *
  * القواعد اللي الشاشات بتمشي عليها:
  * 1. أي شاشة محتواها أطول من المتاح لازم يبقى محتواها جوه [TvSafeScroll] أو LazyColumn.
@@ -39,6 +39,13 @@ import com.saqoula.tv.ui.theme.SaqoulaSpace
  *    ≤ [PRIMARY_BUTTON_MAX_DP].
  * 3. أي بلوك بارتفاع ثابت جوه شاشة بتتحسب من [contentHeightDp] مش من رقم في الفراغ.
  */
+/**
+ * 0.53.0 — ارتفاع شريط العنوان الثابت في كل الشاشات: 46dp بالظبط (القاعدة 44–48dp).
+ * الهيدر بيتحط بره أي LazyColumn/verticalScroll وبخلفية معتمة، فمفيش محتوى بيعدي من
+ * تحته ولا بيبان من خلاله.
+ */
+const val HEADER_HEIGHT_DP = 46
+
 object TvSafe {
 
     /** ارتفاع الشاشة الحقيقي بالـdp (1080px على density 1.17). */
@@ -62,13 +69,13 @@ object TvSafe {
     /** حافتين مقطوعتين: 54 فوق + 54 تحت. */
     const val SCREEN_PADDING_DP = 2 * SAFE_INSET_DP
 
-    /** شريط عنوان الشاشة: عنوان 28sp (39dp) + سطر توضيحي 16sp (22dp) ≈ 64dp. */
-    const val SCREEN_HEADER_DP = 64
+    /** شريط عنوان الشاشة: 46dp + خط فاصل 1dp = 47dp (0.53.0، القاعدة 44–48). */
+    const val SCREEN_HEADER_DP = 47
 
     /** الفاصل بين الهيدر والمحتوى. */
     const val CONTENT_GAP_DP = 12
 
-    /** أقصى ارتفاع متاح للمحتوى في أي شاشة عادية = 923 − 108 − 64 − 12 = 739dp. */
+    /** أقصى ارتفاع متاح للمحتوى في أي شاشة عادية = 923 − 108 − 47 − 12 = 756dp. */
     val contentMaxHeight get() = contentHeightDp().dp
 
     /**
