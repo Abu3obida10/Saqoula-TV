@@ -57,8 +57,8 @@ jobs:
           exit 1
 
   full:
-    # مرة كل ساعة: الأخبار والتشكيلات والقنوات والصور
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '9 * * * *')
+    # كل ساعة، ومع أي push عشان أي تعديل في السكربت يتجرب بالكامل
+    if: github.event_name != 'schedule' || github.event.schedule == '9 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
