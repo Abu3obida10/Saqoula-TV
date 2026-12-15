@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T14:56:03.237522+02:00",
+  "updated_at": "2026-12-15T15:24:19.545023+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com",
   "count": 109,
@@ -60,7 +60,19 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
-      "channel_ar": "ثمانية 2"
+      "channel_ar": "ثمانية 2",
+      "channel_en": "Thmanyah 2",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "11919 H 27500"
+        }
+      ],
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Al-Hazem x Al-Qadsiah — 2026-12-15 16:50 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4804785,
@@ -84,7 +96,19 @@
       "goals": [],
       "channel_ar": "أون سبورت",
       "commentator_ar": "محمد محمود عفيفي",
-      "commentator": "محمد محمود عفيفي"
+      "commentator": "محمد محمود عفيفي",
+      "channel_en": "On Sport 1",
+      "satellites": [
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11862 V 27500"
+        }
+      ],
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "El Gouna x Abu Qir Fertilizers — 2026-12-15 17:00 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4789401,
@@ -106,7 +130,17 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
-      "channel_ar": "ثمانية 1"
+      "channel_ar": "ثمانية 1",
+      "channel_en": "Thmanyah App",
+      "platform": "Thmanyah App",
+      "platform_ar": "منصة ثمانية",
+      "commentator": "جعفر الصليح",
+      "commentator_ar": "جعفر الصليح",
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Al-Ahli x Al-Ettifaq — 2026-12-15 19:30 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4804787,
@@ -130,7 +164,19 @@
       "goals": [],
       "channel_ar": "أون سبورت",
       "commentator_ar": "بلال علام",
-      "commentator": "بلال علام"
+      "commentator": "بلال علام",
+      "channel_en": "On Sport 1",
+      "satellites": [
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11862 V 27500"
+        }
+      ],
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Canal x Al-Ittihad — 2026-12-15 20:00 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4804789,
@@ -154,7 +200,19 @@
       "goals": [],
       "channel_ar": "أون سبورت ماكس",
       "commentator_ar": "هشام معمر",
-      "commentator": "هشام معمر"
+      "commentator": "هشام معمر",
+      "channel_en": "On Sport MAX",
+      "satellites": [
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11977 V 27500"
+        }
+      ],
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Wadi Degla x Cleopatra FC — 2026-12-15 20:00 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4906035,
@@ -169,14 +227,24 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null,
+      "channel": "شاهد",
       "venue": "Estadio Ruta de la Plata",
       "venue_ar": "ملعب روتا دي لا بلاتا",
       "referee": "Mateo Busquets",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null
+      "channel_ar": "شاهد",
+      "channel_en": "MBC Shahid",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "فهد الدريبي",
+      "commentator_ar": "فهد الدريبي",
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Zamora x Real Betis — 2026-12-15 20:00 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4906038,
@@ -191,14 +259,24 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null,
+      "channel": "شاهد",
       "venue": "Camp Municipal de Futbol Nou Sardenya",
       "venue_ar": "ملعب نو ساردينيا",
       "referee": "Carlos Muñiz",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null
+      "channel_ar": "شاهد",
+      "channel_en": "MBC Shahid",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "عبدالعزيز السبر",
+      "commentator_ar": "عبدالعزيز السبر",
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Europa x Málaga — 2026-12-15 20:00 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4845723,
@@ -222,7 +300,15 @@
       "goals": [],
       "channel_ar": "إم بي سي أكشن",
       "commentator_ar": "محمد أبوكبدة",
-      "commentator": "محمد أبوكبدة"
+      "commentator": "محمد أبوكبدة",
+      "channel_en": "MBC Shahid",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Bologna x Palermo — 2026-12-15 22:00 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4886862,
@@ -246,7 +332,23 @@
       "goals": [],
       "channel_ar": "بي إن سبورت 1",
       "commentator_ar": "حسن العيدروس",
-      "commentator": "حسن العيدروس"
+      "commentator": "حسن العيدروس",
+      "channel_en": "Bein Sport 1",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10810 H 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11013 H 27500"
+        }
+      ],
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Man City x Bradford — 2026-12-15 22:00 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4906030,
@@ -270,7 +372,15 @@
       "goals": [],
       "channel_ar": "شاهد",
       "commentator_ar": "أحمد النفيسة",
-      "commentator": "أحمد النفيسة"
+      "commentator": "أحمد النفيسة",
+      "channel_en": "MBC Shahid",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Real Zaragoza x Barcelona — 2026-12-15 22:00 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4906033,
@@ -294,7 +404,15 @@
       "goals": [],
       "channel_ar": "شاهد",
       "commentator_ar": "عبدالله الشهري",
-      "commentator": "عبدالله الشهري"
+      "commentator": "عبدالله الشهري",
+      "channel_en": "MBC Shahid",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Cartagena x Sevilla — 2026-12-15 22:00 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4906039,
@@ -309,16 +427,24 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null,
+      "channel": "شاهد",
       "venue": "Estadio El Maulí",
       "venue_ar": "ملعب الماولي",
       "referee": "José Sánchez",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null,
+      "channel_ar": "شاهد",
       "commentator_ar": "نور الدين آيت علي",
-      "commentator": "نور الدين آيت علي"
+      "commentator": "نور الدين آيت علي",
+      "channel_en": "MBC Shahid",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Antequera x Villarreal — 2026-12-15 22:00 القاهرة",
+        "fetched_at": "2026-12-15T15:28:31.452127+02:00"
+      }
     },
     {
       "game_id": 4789400,
@@ -1425,6 +1551,8 @@
       "away_score": null,
       "channel": "بى ان سبورت 1HD",
       "channel_ar": "بي إن سبورت 1 HD",
+      "referee_ar": "90",
+      "referee": "90",
       "venue_ar": null
     },
     {

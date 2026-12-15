@@ -1,0 +1,330 @@
+{
+  "updated_at": "2026-12-15T15:28:31.452127+02:00",
+  "page": "https://live-feed.net/tv-guide",
+  "page_date": "2026-12-15",
+  "server_offset_hours": 3.0,
+  "rows_today": 14,
+  "rows_by_date": [
+    {
+      "server_date": "2026-12-15",
+      "rows": 14
+    }
+  ],
+  "matched_rows": 12,
+  "rejected_rows": 2,
+  "rejected_by_reason": {
+    "no_team_match": 2
+  },
+  "matches_total": 109,
+  "with_commentator_before": 8,
+  "with_commentator_after": 11,
+  "with_channel_before": 17,
+  "with_channel_after": 20,
+  "with_channel_ar": 20,
+  "with_platform_after": 7,
+  "with_platform_ar": 7,
+  "with_satellites_after": 5,
+  "with_commentator_ar": 11,
+  "added_this_run": {
+    "channel": 3,
+    "commentator": 3,
+    "platform": 7,
+    "satellites": 5,
+    "channel_ar": 3,
+    "channel_en": 12,
+    "platform_ar": 7,
+    "commentator_ar": 3
+  },
+  "cache_entries": 12,
+  "fixtures_filled_from_cache": 0,
+  "matches_json_cards_linked": 0,
+  "ysscore": {
+    "url": "https://ysscore.com/matches",
+    "status": "error",
+    "http": null,
+    "note": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  "matched": [
+    {
+      "game_id": 4789398,
+      "match": "Al Hazm x Qadisiya",
+      "kickoff": "2026-12-15T16:50:00+02:00",
+      "livefeed_row": "Al-Hazem x Al-Qadsiah 2026-12-15 16:50",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "Thmanyah 2",
+      "channel_ar": "ثمانية 2",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": null,
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "11919 H 27500"
+        }
+      ],
+      "written": [
+        "channel_en",
+        "satellites"
+      ]
+    },
+    {
+      "game_id": 4789401,
+      "match": "Al Ahli Jeddah x Al Ettifaq",
+      "kickoff": "2026-12-15T19:30:00+02:00",
+      "livefeed_row": "Al-Ahli x Al-Ettifaq 2026-12-15 19:30",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "Thmanyah App",
+      "channel_ar": "منصة ثمانية",
+      "platform": "Thmanyah App",
+      "platform_ar": "منصة ثمانية",
+      "commentator": "جعفر الصليح",
+      "satellites": [],
+      "written": [
+        "channel_en",
+        "platform",
+        "platform_ar",
+        "commentator",
+        "commentator_ar"
+      ]
+    },
+    {
+      "game_id": 4906038,
+      "match": "CE Europa x Malaga",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "livefeed_row": "Europa x Málaga 2026-12-15 20:00",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "عبدالعزيز السبر",
+      "satellites": [],
+      "written": [
+        "channel",
+        "channel_ar",
+        "channel_en",
+        "platform",
+        "platform_ar",
+        "commentator",
+        "commentator_ar"
+      ]
+    },
+    {
+      "game_id": 4906035,
+      "match": "Zamora CF x Real Betis",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "livefeed_row": "Zamora x Real Betis 2026-12-15 20:00",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "فهد الدريبي",
+      "satellites": [],
+      "written": [
+        "channel",
+        "channel_ar",
+        "channel_en",
+        "platform",
+        "platform_ar",
+        "commentator",
+        "commentator_ar"
+      ]
+    },
+    {
+      "game_id": 4906039,
+      "match": "Antequera CF x Villarreal",
+      "kickoff": "2026-12-15T22:00:00+02:00",
+      "livefeed_row": "Antequera x Villarreal 2026-12-15 22:00",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "نور الدين آيت علي",
+      "satellites": [],
+      "written": [
+        "channel",
+        "channel_ar",
+        "channel_en",
+        "platform",
+        "platform_ar"
+      ]
+    },
+    {
+      "game_id": 4906033,
+      "match": "Cartagena x Sevilla",
+      "kickoff": "2026-12-15T22:00:00+02:00",
+      "livefeed_row": "Cartagena x Sevilla 2026-12-15 22:00",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "عبدالله الشهري",
+      "satellites": [],
+      "written": [
+        "channel_en",
+        "platform",
+        "platform_ar"
+      ]
+    },
+    {
+      "game_id": 4906030,
+      "match": "Real Zaragoza x FC Barcelona",
+      "kickoff": "2026-12-15T22:00:00+02:00",
+      "livefeed_row": "Real Zaragoza x Barcelona 2026-12-15 22:00",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "أحمد النفيسة",
+      "satellites": [],
+      "written": [
+        "channel_en",
+        "platform",
+        "platform_ar"
+      ]
+    },
+    {
+      "game_id": 4845723,
+      "match": "Bologna x Palermo",
+      "kickoff": "2026-12-15T22:00:00+02:00",
+      "livefeed_row": "Bologna x Palermo 2026-12-15 22:00",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "محمد أبو كبده",
+      "satellites": [],
+      "written": [
+        "channel_en",
+        "platform",
+        "platform_ar"
+      ]
+    },
+    {
+      "game_id": 4886862,
+      "match": "Manchester City x Bradford",
+      "kickoff": "2026-12-15T22:00:00+02:00",
+      "livefeed_row": "Man City x Bradford 2026-12-15 22:00",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "Bein Sport 1",
+      "channel_ar": "beIN SPORTS 1",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "حسن العيدروس",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10810 H 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11013 H 27500"
+        }
+      ],
+      "written": [
+        "channel_en",
+        "satellites"
+      ]
+    },
+    {
+      "game_id": 4804785,
+      "match": "El Gounah x Abo Qir Semad",
+      "kickoff": "2026-12-15T17:00:00+02:00",
+      "livefeed_row": "El Gouna x Abu Qir Fertilizers 2026-12-15 17:00",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "On Sport 1",
+      "channel_ar": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "محمد محمود عفيفي",
+      "satellites": [
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11862 V 27500"
+        }
+      ],
+      "written": [
+        "channel_en",
+        "satellites"
+      ]
+    },
+    {
+      "game_id": 4804787,
+      "match": "El Qanah FC x Al Ittehad",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "livefeed_row": "Canal x Al-Ittihad 2026-12-15 20:00",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "On Sport 1",
+      "channel_ar": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "بلال علام",
+      "satellites": [
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11862 V 27500"
+        }
+      ],
+      "written": [
+        "channel_en",
+        "satellites"
+      ]
+    },
+    {
+      "game_id": 4804789,
+      "match": "Wadi Degla x Ceramica Cleopatra",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "livefeed_row": "Wadi Degla x Cleopatra FC 2026-12-15 20:00",
+      "orientation": "same",
+      "minute_gap": 0,
+      "channel": "On Sport MAX",
+      "channel_ar": "ON Sport MAX",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "هشام معمر",
+      "satellites": [
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11977 V 27500"
+        }
+      ],
+      "written": [
+        "channel_en",
+        "satellites"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "row": "Al Bukayriyah x Jeddah",
+      "league": "Division 1",
+      "kickoff_cairo": "2026-12-15 14:20",
+      "reason": "no_team_match",
+      "candidates": null
+    },
+    {
+      "row": "Damac x Al Raed",
+      "league": "Division 1",
+      "kickoff_cairo": "2026-12-15 14:30",
+      "reason": "no_team_match",
+      "candidates": null
+    }
+  ],
+  "note": "الصفحة بتنشر جدول اليوم بس — أي مباراة بتاخد بياناتها يومها والكاش بيحفظها بعد كده"
+}

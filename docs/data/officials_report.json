@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-15T14:59:42.282709+02:00",
+  "updated_at": "2026-12-15T15:28:01.529246+02:00",
   "matches_total": 109,
   "commentator_before": 0,
   "commentator_after": 8,
   "referee_before": 42,
-  "referee_after": 42,
-  "referee_arabic_before": 0,
-  "referee_arabic_after": 2,
+  "referee_after": 43,
+  "referee_arabic_before": 2,
+  "referee_arabic_after": 3,
   "venue_before": 63,
   "venue_after": 63,
   "venue_arabic_before": 62,
   "venue_arabic_after": 62,
   "arabic_names_filled": 3,
   "matches_json_cards_linked": 3,
-  "game_details_fields_filled": 6,
+  "game_details_fields_filled": 0,
   "added_this_run": {
     "commentator_ar": 8,
-    "referee_ar": 2,
-    "venue_ar": 2
+    "referee_ar": 1,
+    "venue_ar": 0
   },
   "conflicts_skipped": [],
   "skipped_unmatched": [
@@ -60,7 +60,7 @@
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "27 قناة، 427 بوست، 4 فيهم كلمة معلق/حكم، 1 فيهم اسم، 0 اتطبقوا"
+      "note": "27 قناة، 429 بوست، 4 فيهم كلمة معلق/حكم، 1 فيهم اسم، 0 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة 4789398)",
@@ -112,10 +112,17 @@
       "url": "https://www.yallakora.com/epl/3033/match/115069/%d8%a8%d8%b1%d9%8a%d9%86%d8%aa%d9%81%d9%88%d8%b1%d8%af-%d9%86%d9%8a%d9%88%d9%83%d8%a7%d8%b3%d9%84-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a"
     },
     {
+      "name": "yallakora.com (صفحة المباراة 4886717)",
+      "kind": "site",
+      "status": "error",
+      "note": "no_fields:div|cntr|div|cntsPopup|div|copyright|div|item|div|iz-col|div|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|div|iz-row iz-row--space-btwn|div|iz-row iz-row--space-btwn iz-row--mobile-col|div|izooto-optin--content|div|izooto-optin--message mt-5|div|izooto-optin--sticky-header izooto-optin--preview-container|div|izooto-optin--title|div|linksMenuMobileView|div|loaderFullDiv|div|mainMenu|div|matchDetailsDiv|div|matchDtlsContent teamsnews|div|matchResult|div|matchScoreInfo|div|menuLinks|div|midBottom|div|midTop|div|newsFeedTitle|div|noDataNotfi|div|pagecnt ## div|rightMenu=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|linksMenuMobileView=للإعلان معنا سياسة الخصوصية ;; div|cntr=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|tab=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|title=محلية ;; div|item=محلية دوري ORA المصري كأس السوبر - كرة س",
+      "url": "https://www.yallakora.com/african-confederation-cup/3051/match/114187/%d8%b1%d9%8a%d8%af-%d8%a3%d8%b1%d9%88%d8%b3-%d8%b3%d9%8a%d9%86%d8%ac%d9%8a%d8%af%d8%a7-%d8%a8%d9%84%d8%a7%d9%83-%d8%b3%d8%aa%d8%a7%d8%b1%d8%b2-%d8%a7%d9%84%d9%83%d9%88%d9%86%d9%81%d9%8a%d8%af%d8%b1%d8%a7%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a9"
+    },
+    {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
       "kind": "site",
       "status": "ok",
-      "note": "9 صفحة، 2 فيها بيانات، 7 فشلت"
+      "note": "9 صفحة، 1 فيها بيانات، 8 فشلت"
     }
   ],
   "evidence": [
@@ -165,24 +172,6 @@
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
     },
     {
-      "game_id": 4804785,
-      "match": "El Gounah x Abo Qir Semad",
-      "kickoff": "2026-12-15T17:00:00+02:00",
-      "field": "venue_ar",
-      "value": "ستاد خالد بشارة بالجونة",
-      "source": "yallakora.com",
-      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112126/%d8%a7%d9%84%d8%ac%d9%88%d9%86%d8%a9-%d8%a3%d8%a8%d9%88-%d9%82%d9%8a%d8%b1-%d9%84%d9%84%d8%a7%d8%b3%d9%85%d8%af%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
-    },
-    {
-      "game_id": 4804785,
-      "match": "El Gounah x Abo Qir Semad",
-      "kickoff": "2026-12-15T17:00:00+02:00",
-      "field": "referee_ar",
-      "value": "محمد التابعي الغازي",
-      "source": "yallakora.com",
-      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112126/%d8%a7%d9%84%d8%ac%d9%88%d9%86%d8%a9-%d8%a3%d8%a8%d9%88-%d9%82%d9%8a%d8%b1-%d9%84%d9%84%d8%a7%d8%b3%d9%85%d8%af%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
-    },
-    {
       "game_id": 4804787,
       "match": "El Qanah FC x Al Ittehad",
       "kickoff": "2026-12-15T20:00:00+02:00",
@@ -190,24 +179,6 @@
       "value": "بلال علام",
       "source": "kooora.com",
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
-    },
-    {
-      "game_id": 4804787,
-      "match": "El Qanah FC x Al Ittehad",
-      "kickoff": "2026-12-15T20:00:00+02:00",
-      "field": "venue_ar",
-      "value": "ستاد هيئة قناة السويس",
-      "source": "yallakora.com",
-      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112130/%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%b3%d9%83%d9%86%d8%af%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
-    },
-    {
-      "game_id": 4804787,
-      "match": "El Qanah FC x Al Ittehad",
-      "kickoff": "2026-12-15T20:00:00+02:00",
-      "field": "referee_ar",
-      "value": "حماده القلاوى",
-      "source": "yallakora.com",
-      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112130/%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%b3%d9%83%d9%86%d8%af%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
     },
     {
       "game_id": 4804789,
@@ -226,6 +197,15 @@
       "value": "محمد أبوكبدة",
       "source": "kooora.com",
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+    },
+    {
+      "game_id": 4750743,
+      "match": "Sevilla x Racing Santander",
+      "kickoff": "2026-12-19T15:00:00+02:00",
+      "field": "referee_ar",
+      "value": "90",
+      "source": "yallakora.com",
+      "proof": "https://www.yallakora.com/football/match/111663/"
     }
   ],
   "blocked_sources": [
