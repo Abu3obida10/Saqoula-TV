@@ -40,19 +40,23 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
+import com.saqoula.tv.R
 import com.saqoula.tv.data.AppsRepository
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
@@ -66,16 +70,18 @@ import com.saqoula.tv.data.WeatherRepository
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
+import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
+import com.saqoula.tv.ui.theme.NavyDeepLine
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 import kotlinx.coroutines.delay
-import java.time.LocalDate
+import java.time.Duration
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.OffsetDateTime
@@ -86,13 +92,15 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 private val arabicLocale = Locale("ar", "EG")
+private val clockFormat = DateTimeFormatter.ofPattern("HH:mm", arabicLocale)
+private val prayerTimeFormat = DateTimeFormatter.ofPattern("h:mm", arabicLocale)
 private const val REFRESH_INTERVAL_MS = 5 * 60 * 1000L
 
 private data class MenuItem(val title: String, val ready: Boolean, val route: String? = null)
 
 private val menuItems = listOf(
     MenuItem("كل التطبيقات", ready = true, route = "apps"),
-    MenuItem("المفضلة", ready = false),
+    MenuItem("المفضلة", ready = true, route = "favorites"),
     MenuItem("كل المباريات", ready = true, route = "matches"),
     MenuItem("IPTV", ready = true, route = "iptv"),
     MenuItem("القرآن والإذاعات", ready = true, route = "quran"),
@@ -101,11 +109,15 @@ private val menuItems = listOf(
 )
 
 /**
- * الرئيسية — 1280×720dp
+ * الرئيسية — 1280×720dp، المستوى الأعلى من 0.15.0.
  *
- * حساب الارتفاع: بادنج 24 + هيدر 62 + مسافة 8 + صلاة/طقس 120 + مسافة 8 + تطبيقات 88
- * + مسافة 6 + شريط أخبار 44 = 360dp ثابتة (394 مع شريط الأوفلاين)، والباقي ≈360
- * لكروت الفرق اللي بتاخد weight(1f)، ومحتواها الأقصى ≈275dp فمكانش في قص.
+ * من فوق لتحت: هيدر (اسم المستخدم بخط كبير + التاريخ الميلادي والهجري في سطر + ساعة
+ * رقمية بتتحدث كل دقيقة على الشمال + أيقونة القائمة)، شريط حالة الصلاة بشريط تقدم ذهبي
+ * رفيع 4dp، كروت الفرق (اللي بتاخد weight(1f))، مواقيت الصلاة والطقس، صف التطبيقات،
+ * وشريط الأخبار العاجلة تحت خالص.
+ *
+ * الخلفية GradientBackdrop وفوقها شعار logo_mark كبير في الركن بشفافية 6% (watermark
+ * مرسوم من الـdrawable — مفيش أي صورة من الشبكة في الخلفية).
  */
 @Composable
 fun HomeScreen(
@@ -126,8 +138,18 @@ fun HomeScreen(
     var online by remember { mutableStateOf(isOnline(context)) }
     var lastUpdated by remember { mutableStateOf(LocalTime.now()) }
     var menuOpen by remember { mutableStateOf(false) }
+    var now by remember { mutableStateOf(LocalDateTime.now()) }
 
     val city = SaqoulaSettings.state.city
+
+    // الساعة الرقمية: بتتحدث كل دقيقة بالظبط (بتستنى لبداية الدقيقة الجاية مش تعد كل ثانية)
+    LaunchedEffect(Unit) {
+        while (true) {
+            now = LocalDateTime.now()
+            val wait = 60_000L - (System.currentTimeMillis() % 60_000L)
+            delay(if (wait < 250L) 250L else wait)
+        }
+    }
 
     // مواقيت الصلاة بتتطلب بإحداثيات المدينة المختارة في الإعدادات (aladhan.com).
     // لو مفيش نت بيفضل آخر مواقيت معروضة (الملف المضمّن أو آخر طلب ناجح).
@@ -177,127 +199,144 @@ fun HomeScreen(
         if (photos.isNotEmpty()) scorerPhotos = photos
     }
 
-    val now = LocalDateTime.now()
-    val next = nextPrayer(prayer.times, now.toLocalTime())
+    val today = now.toLocalDate()
+    val gregorian = DateTimeFormatter.ofPattern("EEEE d MMMM", arabicLocale).format(today)
+    val hijri = DateTimeFormatter.ofPattern("d MMMM yyyy", arabicLocale).format(HijrahDate.from(today))
+    val progress = prayerProgress(prayer.times, now.toLocalTime())
 
     GradientBackdrop {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
-        ) {
-            HeaderBar(
-                nextPrayerName = next?.first,
-                minutesLeft = next?.second,
-                onMenu = { menuOpen = true },
-            )
+        Box(modifier = Modifier.fillMaxSize()) {
+            BackdropWatermark()
 
-            Spacer(Modifier.height(SaqoulaSpace.S8))
-
-            Row(
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
             ) {
-                matches.forEachIndexed { index, match ->
-                    MatchCard(
-                        match = match,
-                        form = forms[match.clubId],
-                        photos = scorerPhotos,
-                        index = index,
-                        onClick = { onOpenMatch(match) },
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                HeaderBar(
+                    name = SaqoulaSettings.state.userName,
+                    dateLine = "$gregorian  •  $hijri هـ",
+                    clock = clockFormat.format(now),
+                    onMenu = { menuOpen = true },
+                )
+
+                Spacer(Modifier.height(SaqoulaSpace.S8))
+
+                PrayerStrip(prayer = prayer, progress = progress, index = 0)
+
+                Spacer(Modifier.height(SaqoulaSpace.S8))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+                ) {
+                    matches.forEachIndexed { index, match ->
+                        MatchCard(
+                            match = match,
+                            form = forms[match.clubId],
+                            photos = scorerPhotos,
+                            index = index + 1,
+                            onClick = { onOpenMatch(match) },
+                            modifier = Modifier.weight(1f).fillMaxHeight(),
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(SaqoulaSpace.S8))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(120.dp),
+                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+                ) {
+                    PrayerCard(
+                        prayer = prayer,
+                        nextName = progress?.nextName,
+                        modifier = Modifier.weight(1.4f),
                     )
+                    WeatherCard(weather = weather, modifier = Modifier.weight(1f))
+                }
+
+                Spacer(Modifier.height(SaqoulaSpace.S8))
+
+                Box(modifier = Modifier.fillMaxWidth().height(88.dp)) {
+                    AppsRow(apps = apps, context = context)
+                }
+
+                Spacer(Modifier.height(6.dp))
+
+                NewsTicker(news)
+
+                if (!online) {
+                    Spacer(Modifier.height(6.dp))
+                    OfflineBar(lastUpdated)
                 }
             }
 
-            Spacer(Modifier.height(SaqoulaSpace.S8))
-
-            Row(
-                modifier = Modifier.fillMaxWidth().height(120.dp),
-                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
-            ) {
-                PrayerCard(prayer = prayer, nextName = next?.first, modifier = Modifier.weight(1.4f))
-                WeatherCard(weather = weather, modifier = Modifier.weight(1f))
+            if (menuOpen) {
+                SideMenu(
+                    onClose = { menuOpen = false },
+                    onOpenRoute = onOpenRoute,
+                )
             }
-
-            Spacer(Modifier.height(SaqoulaSpace.S8))
-
-            Box(modifier = Modifier.fillMaxWidth().height(88.dp)) {
-                AppsRow(apps = apps, context = context)
-            }
-
-            Spacer(Modifier.height(6.dp))
-
-            NewsTicker(news)
-
-            if (!online) {
-                Spacer(Modifier.height(6.dp))
-                OfflineBar(lastUpdated)
-            }
-        }
-
-        if (menuOpen) {
-            SideMenu(
-                onClose = { menuOpen = false },
-                onOpenRoute = onOpenRoute,
-            )
         }
     }
 }
 
+/** شعار التطبيق watermark في الركن: 6% شفافية، مرسوم من drawable، مفيش شبكة ولا Blur. */
 @Composable
-private fun HeaderBar(nextPrayerName: String?, minutesLeft: Long?, onMenu: () -> Unit) {
-    val today = LocalDate.now()
-    val hijri = HijrahDate.from(today)
-    val hijriText = DateTimeFormatter.ofPattern("d MMMM yyyy", arabicLocale).format(hijri)
-    val gregorian = DateTimeFormatter.ofPattern("EEEE d MMMM", arabicLocale).format(today)
+private fun BackdropWatermark() {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomEnd) {
+        Image(
+            painter = painterResource(id = R.drawable.logo_mark),
+            contentDescription = null,
+            modifier = Modifier
+                .size(460.dp)
+                .offset(x = 70.dp, y = 50.dp)
+                .alpha(0.06f),
+        )
+    }
+}
 
+/**
+ * الهيدر: الاسم من الإعدادات بخط كبير، تحته التاريخ الميلادي والهجري في سطر واحد خفيف،
+ * وعلى الشمال ساعة رقمية كبيرة بتتحدث كل دقيقة وأيقونة القائمة.
+ */
+@Composable
+private fun HeaderBar(name: String, dateLine: String, clock: String, onMenu: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
-        ) {
-            MenuButton(onMenu)
-            Column {
-                Text(
-                    text = SaqoulaSettings.state.userName,
-                    color = Gold,
-                    fontSize = SaqoulaType.title,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = "$gregorian  •  $hijriText هـ",
-                    color = Muted,
-                    fontSize = SaqoulaType.caption,
-                )
-            }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = name,
+                color = Gold,
+                fontSize = SaqoulaType.headline,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = dateLine,
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
 
-        Column(horizontalAlignment = Alignment.End) {
-            if (nextPrayerName != null && minutesLeft != null) {
-                Text(
-                    text = "الصلاة القادمة: $nextPrayerName",
-                    color = SoftWhite,
-                    fontSize = SaqoulaType.body,
-                )
-                Text(
-                    text = "باقي $minutesLeft دقيقة",
-                    color = Gold,
-                    fontSize = SaqoulaType.caption,
-                )
-            } else {
-                Text(
-                    text = "الصلاة القادمة: —",
-                    color = Muted,
-                    fontSize = SaqoulaType.caption,
-                )
-            }
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S16),
+        ) {
+            Text(
+                text = clock,
+                color = SoftWhite,
+                fontSize = SaqoulaType.headline,
+                fontWeight = FontWeight.Bold,
+            )
+            MenuButton(onMenu)
         }
     }
 }
@@ -417,6 +456,67 @@ private fun MenuRow(
     }
 }
 
+/**
+ * شريط حالة الصلاة: «العشاء بعد 23 دقيقة» + شريط تقدم أفقي رفيع 4dp بيوضح
+ * الوقت اللي عدّى بين الصلاة اللي فاتت واللي جاية (ذهبي على مسار كحلي).
+ */
+@Composable
+private fun PrayerStrip(prayer: PrayerTimes, progress: PrayerProgress?, index: Int) {
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .entranceStagger(index)
+            .background(CardNavy, shape)
+            .border(1.dp, Line, shape)
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = if (progress == null) {
+                    "مواقيت الصلاة لسه مش متاحة"
+                } else {
+                    "${progress.nextName} بعد ${minutesLeftText(progress.minutesLeft)}"
+                },
+                color = SoftWhite,
+                fontSize = SaqoulaType.body,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = prayer.city,
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+                .background(NavyDeepLine, RoundedCornerShape(SaqoulaRadius.Pill)),
+        ) {
+            if (progress != null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(progress.fraction.coerceIn(0.02f, 1f))
+                        .fillMaxHeight()
+                        .background(Gold, RoundedCornerShape(SaqoulaRadius.Pill)),
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun MatchCard(
     match: ClubMatch,
@@ -428,31 +528,45 @@ private fun MatchCard(
 ) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.Card)
-    val clubLogo = ClubDirectory.logoFor(match.clubName)
+    val clubLogo = ClubDirectory.logoFor(match.clubName, match.homeNameAr, match.home)
 
     Column(
         modifier = modifier
             .entranceStagger(index)
             .focusLift(focused, cornerRadius = SaqoulaRadius.Card)
             .pressBounce()
-            .background(CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
+            .background(
+                brush = Brush.verticalGradient(listOf(CardNavy, DeepNavy)),
+                shape = shape,
+            )
+            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onClick() }
             .padding(SaqoulaSpace.S12),
         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
     ) {
         Row(
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
         ) {
-            RemoteImage(url = clubLogo, size = 36.dp, letter = match.clubName)
-            Column {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .background(DeepNavy, CircleShape)
+                    .border(1.dp, Gold.copy(alpha = 0.45f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                RemoteImage(url = clubLogo, size = 36.dp, letter = match.clubName)
+            }
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = match.clubName,
                     color = Gold,
                     fontSize = SaqoulaType.bodyLarge,
                     fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 if (form?.position != null) {
                     Text(
@@ -495,12 +609,20 @@ private fun MatchCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            if (isLiveMatch(match)) PulseDot(dotSize = 8.dp)
-            Text(
-                text = statusLine(match),
-                color = SoftWhite,
-                fontSize = SaqoulaType.caption,
-            )
+            if (isLiveMatch(match)) {
+                LiveBadge()
+                Text(
+                    text = liveMinuteText(match),
+                    color = SoftWhite,
+                    fontSize = SaqoulaType.caption,
+                )
+            } else {
+                Text(
+                    text = statusLine(match),
+                    color = SoftWhite,
+                    fontSize = SaqoulaType.caption,
+                )
+            }
         }
 
         val channel = match.channels.firstOrNull()
@@ -515,6 +637,32 @@ private fun MatchCard(
             fontSize = SaqoulaType.caption,
         )
     }
+}
+
+/** شارة «مباشر»: خلفية حمراء خفيفة + نقطة نبض. */
+@Composable
+private fun LiveBadge() {
+    Row(
+        modifier = Modifier
+            .background(Live.copy(alpha = 0.18f), RoundedCornerShape(SaqoulaRadius.Pill))
+            .padding(horizontal = SaqoulaSpace.S8, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+    ) {
+        PulseDot(dotSize = 8.dp)
+        Text(
+            text = "مباشر",
+            color = Live,
+            fontSize = SaqoulaType.caption,
+            fontWeight = FontWeight.Bold,
+        )
+    }
+}
+
+private fun liveMinuteText(match: ClubMatch): String = when {
+    match.status == "halftime" -> "بين الشوطين"
+    match.minute != null -> "الدقيقة ${match.minute}"
+    else -> "شغالة دلوقتي"
 }
 
 @Composable
@@ -538,8 +686,10 @@ private fun TeamBlock(
             Text(
                 text = display,
                 color = SoftWhite,
-                fontSize = SaqoulaType.caption,
+                fontSize = SaqoulaType.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
 
@@ -556,6 +706,8 @@ private fun TeamBlock(
                         text = scorer,
                         color = SoftWhite,
                         fontSize = SaqoulaType.caption,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -594,7 +746,7 @@ private fun PrayerCard(prayer: PrayerTimes, nextName: String?, modifier: Modifie
                         fontWeight = if (name == nextName) FontWeight.Bold else FontWeight.Normal,
                     )
                     Text(
-                        text = DateTimeFormatter.ofPattern("h:mm", arabicLocale).format(time),
+                        text = prayerTimeFormat.format(time),
                         color = if (name == nextName) Gold else SoftWhite,
                         fontSize = SaqoulaType.caption,
                         fontWeight = FontWeight.SemiBold,
@@ -764,7 +916,7 @@ private fun OfflineBar(lastUpdated: LocalTime) {
 private fun scorerKey(raw: String): String {
     var name = raw.trim().substringBefore("'")
     name = name.substringBefore("’").trimEnd()
-    name = name.dropLastWhile { it.isDigit() || it == '\'' || it == '’' }
+    name = name.dropLastWhile { character -> character.isDigit() || character.code == 39 || character == '’' }
     return name.trim().lowercase(Locale.ROOT)
 }
 
@@ -808,12 +960,56 @@ private fun kickoffText(match: ClubMatch): String {
     }
 }
 
-private fun nextPrayer(times: Map<String, LocalTime>, now: LocalTime): Pair<String, Long>? {
+/** الصلاة اللي فاتت واللي جاية والوقت اللي عدّى بينهم، لحساب شريط التقدم. */
+private data class PrayerProgress(
+    val previousName: String,
+    val nextName: String,
+    val minutesLeft: Long,
+    val fraction: Float,
+)
+
+private fun prayerProgress(times: Map<String, LocalTime>, now: LocalTime): PrayerProgress? {
     if (times.isEmpty()) return null
     val sorted = times.entries.sortedBy { it.value }
-    val next = sorted.firstOrNull { it.value.isAfter(now) } ?: sorted.first()
-    val minutes = ChronoUnit.MINUTES.between(now, next.value)
-    return next.key to if (minutes < 0) minutes + 24 * 60 else minutes
+    if (sorted.isEmpty()) return null
+
+    val found = sorted.indexOfFirst { it.value.isAfter(now) }
+    val nextIndex = if (found < 0) 0 else found
+    val next = sorted[nextIndex]
+    val previous = sorted[(nextIndex - 1 + sorted.size) % sorted.size]
+
+    val periodSeconds = forwardSeconds(previous.value, next.value)
+    val passedSeconds = forwardSeconds(previous.value, now)
+    val fraction = if (periodSeconds <= 0L) {
+        0f
+    } else {
+        (passedSeconds.toFloat() / periodSeconds.toFloat()).coerceIn(0f, 1f)
+    }
+    val remaining = ((periodSeconds - passedSeconds) / 60).coerceAtLeast(0L)
+
+    return PrayerProgress(
+        previousName = previous.key,
+        nextName = next.key,
+        minutesLeft = remaining,
+        fraction = fraction,
+    )
+}
+
+/** ثواني من وقت لوقت في نفس اليوم، ولو الهدف قبل البداية بنعدّي على نص الليل. */
+private fun forwardSeconds(from: LocalTime, to: LocalTime): Long {
+    var seconds = Duration.between(from, to).seconds
+    if (seconds < 0L) seconds += 24L * 60L * 60L
+    return seconds
+}
+
+private fun minutesLeftText(minutes: Long): String = when {
+    minutes <= 0L -> "دلوقتي"
+    minutes < 60L -> "$minutes دقيقة"
+    else -> {
+        val hours = minutes / 60L
+        val rest = minutes % 60L
+        if (rest == 0L) "$hours ساعة" else "$hours ساعة و$rest دقيقة"
+    }
 }
 
 private fun isOnline(context: Context): Boolean {
