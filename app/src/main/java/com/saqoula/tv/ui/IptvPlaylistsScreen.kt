@@ -121,6 +121,15 @@ internal fun IptvPlaylistsPanel(
             )
         }
 
+        // 0.60.0: تلميح IPTV — استيراد حسابات Xtream من ملف.
+        Text(
+            text = "تلميح: «استيراد من ملف» بيقرا ملف .txt فيه حسابات Xtream ويضيف الشغال بس",
+            color = Muted,
+            fontSize = 11.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+
         Spacer(Modifier.height(6.dp))
 
         if (sources.isEmpty()) {

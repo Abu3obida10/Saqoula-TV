@@ -29,10 +29,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
-import com.saqoula.tv.data.MatchExtrasRepository
 import com.saqoula.tv.data.WaazLecture
 import com.saqoula.tv.data.WaazScholar
-import com.saqoula.tv.net.NetGate
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh

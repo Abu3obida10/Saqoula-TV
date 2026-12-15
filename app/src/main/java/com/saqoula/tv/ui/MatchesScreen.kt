@@ -9,12 +9,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,24 +35,20 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.alerts.MatchAlerts
 import com.saqoula.tv.alerts.SaqoulaNotifications
-import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.GameDetails
 import com.saqoula.tv.data.GameDetailsSource
 import com.saqoula.tv.data.dayIn
 import com.saqoula.tv.data.kickoffAt
-import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
-import com.saqoula.tv.ui.theme.CardNavyHigh
 import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
@@ -70,7 +64,6 @@ import java.time.chrono.HijrahChronology
 import java.time.chrono.HijrahDate
 import java.time.format.DateTimeFormatter
 
-private val MatchRowHeight = 112.dp
 private val GroupRowHeight = 22.dp
 private val DayRowHeight = 24.dp
 
@@ -88,7 +81,6 @@ private val TeamNameLine = 15.sp
 private val MetaSize = 11.sp
 private val MetaLine = 13.sp
 private val ScreenTitleSize = 14.sp
-private val MiddleWidth = 58.dp
 
 private val CairoZone: ZoneId = ZoneId.of("Africa/Cairo")
 
@@ -102,7 +94,6 @@ private val hijriFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("d MMMM yyyy", matchLocale)
         .withChronology(HijrahChronology.INSTANCE)
 
-private const val DayFilterCount = 4
 private const val TabIndexToday = 0
 private const val TabIndexYesterday = 1
 private const val TabIndexTomorrow = 2
@@ -840,14 +831,6 @@ private fun fixtureCompetition(fixture: Fixture): String =
         ?: fixture.competition?.trim()?.takeUnless { it.isBlank() }
         ?: "بطولات تانية"
 
-private fun fixtureMiddle(fixture: Fixture): String {
-    val home = fixture.homeScore
-    val away = fixture.awayScore
-    if (home != null && away != null) return "$home - $away"
-    val kickoff = fixture.kickoffAt()
-    if (kickoff != null) return matchClockFormat.format(kickoff.inCairo())
-    return "—"
-}
 
 private fun kickoffLabelOf(raw: String?, zone: ZoneId, today: LocalDate): String {
     val kickoff = raw?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
@@ -865,18 +848,6 @@ private fun kickoffLabelOf(raw: String?, zone: ZoneId, today: LocalDate): String
 private fun kickoffLabel(fixture: Fixture, zone: ZoneId, today: LocalDate): String =
     kickoffLabelOf(fixture.kickoff, zone, today)
 
-private fun fixtureMeta(
-    fixture: Fixture,
-    zone: ZoneId,
-    today: LocalDate,
-    details: GameDetails?,
-): String {
-    val parts = mutableListOf<String>()
-    parts += if (isLiveFixture(fixture)) "مباشر" else kickoffLabel(fixture, zone, today)
-    parts += channelArabicLabel(fixture.channel) ?: "القناة لم تُعلن"
-    details?.venueLabel?.let { parts += it }
-    return parts.joinToString(" • ")
-}
 
 private fun isLiveFixture(fixture: Fixture): Boolean =
     fixture.status == "live" || fixture.status == "halftime"

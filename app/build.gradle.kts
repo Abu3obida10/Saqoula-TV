@@ -16,7 +16,7 @@ android {
         applicationId = "com.saqoula.tv"
         minSdk = 30
         targetSdk = 34
-        versionCode = 65
+        versionCode = 66
         versionName = "0.60.0"
     }
 

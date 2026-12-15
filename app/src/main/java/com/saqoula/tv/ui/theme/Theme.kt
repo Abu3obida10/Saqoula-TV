@@ -233,24 +233,19 @@ private val activePalette: SaqoulaPalette
     get() = SaqoulaPalettes.byId(SaqoulaLook.themeId)
 
 // كحلي / خلفية
-val NavyTop: Color get() = activePalette.navyTop
 val DeepNavy: Color get() = activePalette.deepNavy
-val NavyMid: Color get() = activePalette.navyMid
 val CardNavy: Color get() = activePalette.cardNavy
 val CardNavyHigh: Color get() = activePalette.cardNavyHigh
 val NavyDeepLine: Color get() = activePalette.navyDeepLine
 val Line: Color get() = activePalette.line
-val LineStrong: Color get() = activePalette.lineStrong
 
 // الأكسنت (كان ذهبي)
-val GoldDeep: Color get() = activePalette.accentDeep
 val Gold: Color get() = activePalette.accent
 val GoldSoft: Color get() = activePalette.accentSoft
 
 // محايد
 val SoftWhite: Color get() = Color(0xFFF5F1E6)
 val Muted: Color get() = activePalette.muted
-val Slate: Color get() = Color(0xFF6B7C96)
 
 // دلالي — ثابت في كل الثيمات
 val Live = Color(0xFFFF5C5C)
@@ -454,7 +449,6 @@ object SaqoulaRadius {
 }
 
 /** سقف الأكسنت في المساحة الخلفية (باقي الشاشة خلفية). */
-const val GOLD_BUDGET = 0.15f
 
 /**
  * الثيم: بياخد لون الاكسنت/الخلفية من اللوحة المختارة، وبيورّث الخط لكل النصوص

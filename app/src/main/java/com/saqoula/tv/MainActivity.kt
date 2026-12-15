@@ -62,6 +62,7 @@ import com.saqoula.tv.ui.FavoritesScreen
 import com.saqoula.tv.ui.FixtureDetailsScreen
 import com.saqoula.tv.ui.GoalsAssistsScreen
 import com.saqoula.tv.ui.HomeScreen
+import com.saqoula.tv.ui.IbtihalatScreen
 import com.saqoula.tv.ui.IptvScreen
 import com.saqoula.tv.ui.LocalReducedMotion
 import com.saqoula.tv.ui.MatchDetailsScreen
@@ -115,6 +116,8 @@ sealed class Screen {
     data object Quran : Screen()
     data object Radio : Screen()
     data object Athkar : Screen()
+    /** 0.60.0: شاشة «الابتهالات» المستقلة (assets/ibtihalat.json). */
+    data object Ibtihalat : Screen()
     data object AllApps : Screen()
     data object Iptv : Screen()
     data object Settings : Screen()
@@ -197,6 +200,7 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Quran -> listOf("quran")
             is Screen.Radio -> listOf("radio")
             is Screen.Athkar -> listOf("athkar")
+            is Screen.Ibtihalat -> listOf("ibtihalat")
             is Screen.AllApps -> listOf("apps")
             is Screen.Iptv -> listOf("iptv")
             is Screen.Settings -> listOf("settings")
@@ -228,6 +232,7 @@ private val screenSaver = listSaver<Screen, String>(
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
+            "ibtihalat" -> Screen.Ibtihalat
             "apps" -> Screen.AllApps
             "iptv" -> Screen.Iptv
             "settings" -> Screen.Settings
@@ -432,6 +437,7 @@ private fun SaqoulaApp() {
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
+            "ibtihalat" -> Screen.Ibtihalat
             "settings" -> Screen.Settings
             "diagnostics" -> Screen.Diagnostics
             "about" -> Screen.About
@@ -464,6 +470,7 @@ private fun SaqoulaApp() {
             is Screen.Quran -> Screen.Home
             is Screen.Radio -> Screen.Home
             is Screen.Athkar -> Screen.Home
+            is Screen.Ibtihalat -> Screen.Home
             is Screen.AllApps -> Screen.Home
             is Screen.Iptv -> Screen.Home
             is Screen.Settings -> Screen.Home
@@ -603,6 +610,10 @@ private fun SaqoulaApp() {
             )
 
             is Screen.Athkar -> AthkarScreen(
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.Ibtihalat -> IbtihalatScreen(
                 onBack = { screen = Screen.Home },
             )
 

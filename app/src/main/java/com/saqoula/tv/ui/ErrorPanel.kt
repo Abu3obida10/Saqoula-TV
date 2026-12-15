@@ -19,8 +19,6 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.ui.theme.AlertRedSoft
 import com.saqoula.tv.ui.theme.CardNavy
-import com.saqoula.tv.ui.theme.Gold
-import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace

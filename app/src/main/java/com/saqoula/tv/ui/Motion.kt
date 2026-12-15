@@ -256,57 +256,6 @@ fun Modifier.entranceStagger(
 }
 
 // ---------------------------------------------------------------------------
-// 4) تحميل
-// ---------------------------------------------------------------------------
-
-/**
- * شيمر للعناصر اللي لسه بتحمّل. مقاسه مقاس العنصر اللي بيتحط فيه بس —
- * ممنوع على مساحة كبيرة (إعادة رسم كامل الشاشة كل إطار = تقطيع على 1 جيجا).
- * الشفافية بتتحرك بـ drawBehind، فمفيش Recomposition كل إطار.
- */
-@Composable
-fun ShimmerEffect(
-    modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(SaqoulaRadius.S),
-    baseColor: Color = CardNavyHigh,
-    highlightColor: Color = Gold.copy(alpha = 0.16f),
-    durationMillis: Int = SaqoulaMotion.shimmer,
-) {
-    val reduced = LocalReducedMotion.current
-    val transition = rememberInfiniteTransition(label = "shimmer")
-    val progress = transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(
-                durationMillis = if (reduced) 0 else durationMillis,
-                easing = LinearEasing,
-            ),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "shimmerSweep",
-    )
-
-    Box(
-        modifier = modifier
-            .clip(shape)
-            .background(baseColor)
-            .drawBehind {
-                if (reduced) return@drawBehind
-                val sweep = size.width * 0.8f
-                val head = -sweep + progress.value * (size.width + sweep * 2f)
-                drawRect(
-                    brush = Brush.linearGradient(
-                        colors = listOf(Color.Transparent, highlightColor, Color.Transparent),
-                        start = Offset(head - sweep / 2f, 0f),
-                        end = Offset(head + sweep / 2f, size.height),
-                    ),
-                )
-            },
-    )
-}
-
-// ---------------------------------------------------------------------------
 // 5) الخلفية
 // ---------------------------------------------------------------------------
 

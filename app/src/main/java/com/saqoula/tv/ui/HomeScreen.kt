@@ -921,7 +921,7 @@ private data class FaithDoor(val label: String, val glyph: String, val route: St
 // «الابتهالات» مالها شاشة خاصة لسه، فبتفتح شاشة القرآن والإذاعات زي «المصحف».
 private val faithDoors = listOf(
     FaithDoor("إذاعة القرآن", "📻", "radio"),
-    FaithDoor("الابتهالات", "🤲", "quran"),
+    FaithDoor("الابتهالات", "🤲", "ibtihalat"),
     FaithDoor("حصن المسلم", "📿", "athkar"),
     FaithDoor("المصحف", "📖", "quran"),
 )
