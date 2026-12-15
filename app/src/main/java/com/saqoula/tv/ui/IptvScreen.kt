@@ -45,6 +45,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.data.IptvChannel
@@ -66,16 +69,17 @@ import kotlinx.coroutines.launch
 /** جروب من القنوات زي ما هو في القايمة. */
 private data class GroupEntry(val name: String, val channels: List<IptvChannel>)
 
+/** ماسك مشغل الفيديو عشان يتقفل عند الخروج من الشاشة أو لما التطبيق يروح للخلفية. */
+private class PlayerHolder {
+    var view: VideoView? = null
+}
+
 /**
  * شاشة IPTV: مفيش أي قايمة في الريبو. المستخدم بيلزق رابط M3U، التطبيق بيحمّله
  * في الخلفية (Dispatchers.IO)، بيفك القنوات وبيحفظها محليًا في SharedPreferences،
  * وبيعرضها مجمّعة بالجروب في عمودين. الضغط على قناة بيشغّلها بـVideoView (من غير
  * أي مكتبة جديدة) على الشاشة كلها، والرجوع بيرجع للقايمة.
  */
-private class PlayerHolder {
-    var view: VideoView? = null
-}
-
 @Composable
 fun IptvScreen(onBack: () -> Unit) {
     val context = LocalContext.current
@@ -529,16 +533,27 @@ private fun ChannelRow(index: Int, channel: IptvChannel, onPlay: () -> Unit) {
 @Composable
 private fun PlayerOverlay(channel: IptvChannel, onClose: () -> Unit) {
     var failure by remember(channel.url) { mutableStateOf<String?>(null) }
+    var ready by remember(channel.url) { mutableStateOf(false) }
     val holder = remember { PlayerHolder() }
     val closeFocus = remember { FocusRequester() }
+    val lifecycleOwner = LocalLifecycleOwner.current
 
     LaunchedEffect(channel.url) {
         SaqoulaAudio.stop()
         runCatching { closeFocus.requestFocus() }
     }
 
-    DisposableEffect(channel.url) {
+    // مفيش صوت في الخلفية: لو المستخدم داس HOME الفيديو بيقف، والخروج من الشاشة بيقفله.
+    DisposableEffect(lifecycleOwner, channel.url) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) {
+                val view = holder.view
+                if (view != null) runCatching { view.pause() }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
             val view = holder.view
             holder.view = null
             if (view != null) runCatching { view.stopPlayback() }
@@ -550,7 +565,10 @@ private fun PlayerOverlay(channel: IptvChannel, onClose: () -> Unit) {
             AndroidView(
                 factory = { context ->
                     VideoView(context).apply {
-                        setOnPreparedListener { prepared -> prepared.start() }
+                        setOnPreparedListener { prepared ->
+                            ready = true
+                            prepared.start()
+                        }
                         setOnErrorListener { _, _, _ ->
                             failure = "القناة دي مش شغالة دلوقتي، جرّب قناة تانية"
                             true
@@ -609,6 +627,17 @@ private fun PlayerOverlay(channel: IptvChannel, onClose: () -> Unit) {
                     color = AlertRedSoft,
                     fontSize = SaqoulaType.bodyLarge,
                     textAlign = TextAlign.Center,
+                )
+            }
+        } else if (!ready) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "بنشغّل القناة…",
+                    color = SoftWhite,
+                    fontSize = SaqoulaType.bodyLarge,
                 )
             }
         }
