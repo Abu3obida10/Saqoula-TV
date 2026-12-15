@@ -26,12 +26,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.ScorerRow
 import com.saqoula.tv.data.ScorersTable
 import com.saqoula.tv.data.TeamMatch
@@ -50,7 +52,8 @@ import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
  * صفحة تفاصيل المباراة: الفريقين والشعارين والنتيجة والقناة والمعلق، وآخر 5 مباريات
- * وترتيب كل فريق من team_<club>.json، وجدول الهدافين بصورهم من scorers_<club>.json.
+ * وترتيب كل فريق من team_<club>.json، وجدول الهدافين بصورهم من scorers_<club>.json،
+ * ونجمة «★» لكل فريق لإضافته للمفضلة.
  * زر الرجوع في الريموت بيرجع خطوة (للرئيسية).
  */
 @Composable
@@ -155,6 +158,21 @@ fun MatchDetailsScreen(
             Text(text = commentatorLine(match), color = Muted, fontSize = SaqoulaType.caption)
 
             Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            ) {
+                Text(
+                    text = "★ المفضلة",
+                    color = Gold,
+                    fontSize = SaqoulaType.caption,
+                    fontWeight = FontWeight.Bold,
+                )
+                FavoriteChip(teamName = homeName)
+                FavoriteChip(teamName = awayName)
+            }
+
+            Row(
                 modifier = Modifier.fillMaxWidth().weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
@@ -208,6 +226,21 @@ private fun TeamTitle(
             RemoteImage(url = logo, size = 40.dp, letter = name)
         }
     }
+}
+
+/**
+ * نجمة الفريق في المفضلة: «☆ الفريق» للإضافة و«★ الفريق» للإزالة.
+ * الاسم بيتحفظ في SharedPreferences (saqoula_favorites) عن طريق FavoritesRepository.
+ */
+@Composable
+private fun FavoriteChip(teamName: String) {
+    val context = LocalContext.current
+    val favorite = FavoritesRepository.isFavorite(teamName)
+    ChipButton(
+        label = if (favorite) "★ $teamName" else "☆ $teamName",
+        selected = favorite,
+        onAction = { FavoritesRepository.toggle(context, teamName) },
+    )
 }
 
 @Composable
