@@ -26,7 +26,7 @@
 
 الملفات:
   - docs/data/lineups.json              → الكاش + الناتج الكامل (formation/starters/bench)
-  - docs/data/game_details.json         → lineups (11+11 للقارئ في التطبيق) + lineups_detail
+  - docs/data/game_details.json         → lineups (الأساسيين + البدلاء + الخطة، بشكل قارئ التطبيق)
   - docs/data/fixtures.json             → ملخص صغير lineups_365 (عدد كل فريق + الخطة)
   - docs/data/lineups_report.json       → تقرير التشغيلة
 """
@@ -71,6 +71,12 @@ FINISHED_RECHECK = dt.timedelta(days=7)
 
 STATUS_STARTING = 1
 STATUS_SUBSTITUTE = 2
+
+
+def write_compact(path: pathlib.Path, payload: object) -> None:
+    """نسخة مضغوطة (من غير مسافات) — الملف بيتنزّل على تلفزيون برام 1 جيجا."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def load(path: pathlib.Path, default: object) -> object:
@@ -253,7 +259,8 @@ def targets(fixtures: object, details: object) -> dict[str, dict]:
     for game_id, card in (games or {}).items():
         if not isinstance(card, dict):
             continue
-        if card.get("lineups_available") is True or isinstance(card.get("lineups_detail"), dict):
+        if (card.get("lineups_available") is True or isinstance(card.get("lineups"), dict)
+                or isinstance(card.get("lineups_detail"), dict)):
             add(game_id, card.get("home"), card.get("away"), card.get("kickoff"), card.get("status"), "game_details")
 
     return found
@@ -322,14 +329,7 @@ def apply_to_details(details: object, game_id: str, row: dict, now: dt.datetime)
         "source": SOURCE_SCORES,
         "checked_at": now.isoformat(),
     }
-    card["lineups_detail"] = {
-        "home": {"formation": home.get("formation"), "status": home.get("status"),
-                 "starters": starters_home, "bench": home.get("bench") or []},
-        "away": {"formation": away.get("formation"), "status": away.get("status"),
-                 "starters": starters_away, "bench": away.get("bench") or []},
-        "source": SOURCE_SCORES,
-        "checked_at": now.isoformat(),
-    }
+    card.pop("lineups_detail", None)   # نسخة قديمة مكررة — lineups فيها الأساسيين والبدلاء
     card["lineups_available"] = True
     card["lineup_source"] = SOURCE_SCORES
     return True
@@ -415,20 +415,27 @@ def main() -> int:
 
         english: dict[int, str] = {}
         if has_real:
-            cached_names = names_cache.get(game_id)
-            if cached_names is None:
-                cached_names = {
-                    int(key): value
-                    for key, value in ((cached or {}).get("names_en") or {}).items()
-                    if str(key).isdigit() and isinstance(value, str)
+            english = names_cache.get(game_id)
+            if english is None:
+                # الأسماء الإنجليزية اللي اتجابت قبل كده بتتقرا من الكاش نفسه
+                english = {}
+                for side in ("home", "away"):
+                    for player in ((cached or {}).get(side) or {}).get("starters") or []:
+                        player_id = as_int(player.get("id"))
+                        name_en = clean(player.get("name"))
+                        if player_id is not None and name_en:
+                            english[player_id] = name_en
+                wanted_ids = {
+                    as_int(member.get("id"))
+                    for raw in (home_raw, away_raw)
+                    for member in raw.get("members") or []
+                    if isinstance(member, dict) and as_int(member.get("status")) in (STATUS_STARTING, STATUS_SUBSTITUTE)
                 }
-                english_game = fetch_game(game_id, LANG_EN)
-                endpoints["langId=1"] = endpoints.get("langId=1", 0) + 1
-                fresh = english_names(english_game)
-                if fresh:
-                    cached_names.update(fresh)
-                names_cache[game_id] = cached_names
-            english = cached_names
+                if [pid for pid in wanted_ids if pid is not None and pid not in english]:
+                    english_game = fetch_game(game_id, LANG_EN)
+                    endpoints["langId=1"] = endpoints.get("langId=1", 0) + 1
+                    english.update(english_names(english_game))
+                names_cache[game_id] = english
 
         row = {
             "status": (cached or {}).get("status"),
@@ -436,7 +443,6 @@ def main() -> int:
             "away": side_lineup(away_comp, by_id, english, photo_for),
             "has_lineups": has_real,
             "checked_at": now.isoformat(),
-            "names_en": {str(key): value for key, value in english.items()},
             "endpoint": "webws.365scores.com/web/game/?gameId=%s&langId=27" % game_id,
         }
         # الحالة والقائمة من نفس رد game_details (الأحدث) — بنقراها من الكاش بتاعه
@@ -471,7 +477,7 @@ def main() -> int:
         "games": games,
         "players": players,
     }
-    write_json(LINEUPS_PATH, cache)
+    write_compact(LINEUPS_PATH, cache)
 
     applied_details = applied_fixtures = 0
     for game_id, row in games.items():
