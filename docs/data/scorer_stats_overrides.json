@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "note": "أرقام يدوية من نفس stats endpoint بتاع 365scores، للاعيبة اللي فريقها بيرجع له المصدر [] (رد فاضي) من GitHub Actions: Chelsea وEverton وAlavés وCerámica Cleopatra. السكربت بيكتبها بس لو الحقل null، وأي رقم من المصدر بيغلبها.",
+  "updated_at": "2026-12-15T11:45:00+02:00",
+  "players": {
+    "88459": {
+      "penalty_goals": 0,
+      "rating": 7.3,
+      "yellow_cards": 3,
+      "assists": 2
+    },
+    "67143": {
+      "penalty_goals": 0,
+      "yellow_cards": 1,
+      "assists": 3
+    },
+    "135259": {
+      "penalty_goals": 0,
+      "rating": 6.9,
+      "assists": 2
+    },
+    "10954": {
+      "penalty_goals": 2,
+      "penalty_missed": 1,
+      "rating": 7.0,
+      "yellow_cards": 2,
+      "assists": 1
+    },
+    "51688": {
+      "penalty_goals": 0,
+      "penalty_missed": 1,
+      "rating": 7.2,
+      "yellow_cards": 1,
+      "assists": 2
+    }
+  }
+}
