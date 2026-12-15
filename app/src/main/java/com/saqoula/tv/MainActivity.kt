@@ -58,6 +58,7 @@ import com.saqoula.tv.ui.MatchesScreen
 import com.saqoula.tv.ui.MediaScreen
 import com.saqoula.tv.ui.NewsScreen
 import com.saqoula.tv.ui.NotificationPermissionGate
+import com.saqoula.tv.ui.PlatformsScreen
 import com.saqoula.tv.ui.QuranScreen
 import com.saqoula.tv.ui.RadioScreen
 import com.saqoula.tv.ui.SettingsScreen
@@ -80,7 +81,8 @@ import com.saqoula.tv.update.Updater
  * و0.22.0 زوّدت شاشة «عن التطبيق»،
  * و0.26.0 زوّدت شاشتي «الهدافين» و«الطقس»،
  * و0.27.0 شالت شاشة الترحيب خالص — التطبيق بيفتح على الرئيسية على طول،
- * و0.29.0 زوّدت صفحة تفاصيل لمباريات «كل المباريات» (FixtureDetails).
+ * و0.29.0 زوّدت صفحة تفاصيل لمباريات «كل المباريات» (FixtureDetails)،
+ * و0.33.0 زوّدت شاشة «المنصات».
  */
 sealed class Screen {
     data object Home : Screen()
@@ -105,6 +107,8 @@ sealed class Screen {
     data object Iptv : Screen()
     data object Settings : Screen()
     data object About : Screen()
+    /** 0.33.0: منصات البث الرياضي وروابطها الرسمية (assets/platforms.json). */
+    data object Platforms : Screen()
 }
 
 /** مفتاح مباراة جاي من ضغطة على إشعار — بيتفتح عليه أول ما المباراة تبقى معانا. */
@@ -137,6 +141,7 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Iptv -> listOf("iptv")
             is Screen.Settings -> listOf("settings")
             is Screen.About -> listOf("about")
+            is Screen.Platforms -> listOf("platforms")
         }
     },
     restore = { saved ->
@@ -166,6 +171,7 @@ private val screenSaver = listSaver<Screen, String>(
             "iptv" -> Screen.Iptv
             "settings" -> Screen.Settings
             "about" -> Screen.About
+            "platforms" -> Screen.Platforms
             else -> Screen.Home
         }
     },
@@ -312,6 +318,7 @@ private fun SaqoulaApp() {
             "news" -> Screen.News
             "media" -> Screen.Media
             "iptv" -> Screen.Iptv
+            "platforms" -> Screen.Platforms
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
@@ -450,6 +457,10 @@ private fun SaqoulaApp() {
             )
 
             is Screen.About -> AboutScreen(
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.Platforms -> PlatformsScreen(
                 onBack = { screen = Screen.Home },
             )
 
