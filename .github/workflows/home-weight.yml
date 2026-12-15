@@ -15,14 +15,12 @@ jobs:
           ref: main
 
       - name: Apply patch
-        run: |
-          cat scripts/home_patch_a.py scripts/home_patch_b.py scripts/home_patch_c.py scripts/home_patch_d.py scripts/home_patch_e.py > /tmp/home_patch.py
-          python3 /tmp/home_patch.py
+        run: python3 scripts/home_patch_fix.py
 
       - name: Commit and push
         run: |
           git config user.name "Saqoula Bot"
           git config user.email "bot@saqoula.tv"
           git add app/src/main/java/com/saqoula/tv/ui/HomeScreen.kt app/build.gradle.kts
-          git commit -m "0.60.1: الرئيسية من غير سكرول — باندات بنسب weight، هامش 8dp، أزرار HDMI/بحث وعدّاد الصلاة في الهيدر"
+          git commit -m "0.60.1: الرئيسية بلا سكرول — الجذر بباندات weight وهامش 8dp (versionCode 69)"
           git push origin HEAD:main
