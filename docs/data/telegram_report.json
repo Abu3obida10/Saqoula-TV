@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T01:03:10+02:00",
+  "updated_at": "2026-12-16T01:09:41+02:00",
   "mode": "goals-only",
   "channels_total": 33,
   "channels_ok": 28,
@@ -46,12 +46,12 @@
   "posts_read": 518,
   "classified": {
     "goal": 52,
-    "result": 14,
-    "news": 291,
+    "result": 13,
+    "news": 293,
     "lineup": 13,
     "channel": 14,
     "transfer": 29,
-    "other": 102
+    "other": 101
   },
   "new": {
     "goal_posts": 0,
@@ -295,8 +295,8 @@
       "handle": "YSMSPRZ72",
       "posts": 20,
       "cats": {
-        "result": 2,
-        "news": 11,
+        "result": 1,
+        "news": 12,
         "other": 7
       },
       "added_news": 0,
@@ -495,9 +495,9 @@
       "handle": "RealMadrIdArabic18",
       "posts": 17,
       "cats": {
-        "other": 2,
-        "news": 14,
-        "channel": 1
+        "news": 15,
+        "channel": 1,
+        "other": 1
       },
       "added_news": 0,
       "added_goals": 0,
