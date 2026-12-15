@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-15T17:30:54.826693+02:00",
+  "updated_at": "2026-12-15T17:35:57.111827+02:00",
   "fixtures_total": 109,
-  "lineups_complete": 34,
-  "lineups_complete_pct": 31.2,
+  "lineups_complete": 35,
+  "lineups_complete_pct": 32.1,
   "lineups_partial": 0,
   "lineups_available_flag": 35,
   "lineups_complete_by_source": {
-    "365scores.com": 34
+    "365scores.com": 35
   },
-  "lineups_365_games": 34,
-  "lineups_starters_total": 748,
-  "referee": 43,
-  "referee_ar": 3,
+  "lineups_365_games": 35,
+  "lineups_starters_total": 770,
+  "referee": 44,
+  "referee_ar": 5,
   "venue": 86,
   "venue_ar": 67,
   "attendance": 40,
@@ -66,7 +66,7 @@
     },
     "الدوري الألماني": {
       "total": 8,
-      "lineups_complete": 0,
+      "lineups_complete": 1,
       "referee": 0,
       "venue": 4,
       "channel": 0
@@ -74,7 +74,7 @@
     "الدوري الإسباني": {
       "total": 8,
       "lineups_complete": 0,
-      "referee": 1,
+      "referee": 2,
       "venue": 8,
       "channel": 8
     },

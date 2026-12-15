@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-15T17:29:29.075369+02:00",
+  "updated_at": "2026-12-15T17:34:32.272828+02:00",
   "source": "scripts/player_names.py",
   "note": "أسماء اللاعبين من مصادر عربية (filgoal / btolat / youm7 / kooora / 365Scores العربي / koraplus / jadwallive / winwin / goal عربي / الموقع الرسمي للأهلي). أي اسم مش متأكدين منه = null، مفيش ترجمة حرفية.",
   "players": {
-    "distinct": 327,
+    "distinct": 328,
     "arabized": 94,
     "unknown": [
       "Abbosbek Fayzullaev",
@@ -233,6 +233,7 @@
       "Yahya Al-Bakheet",
       "Yakhouba Barry",
       "Yaseen Al-Bakheet",
+      "Yasir Al Shahrani",
       "Yazan Al-Naimat",
       "Youcef Belaili",
       "Younes Ebnoutalib",
@@ -241,16 +242,19 @@
       "Ángel Pérez"
     ],
     "scorer_rows": 360,
-    "goal_entries": 60,
-    "assist_entries": 43
+    "goal_entries": 62,
+    "assist_entries": 45
   },
   "channels": {
-    "distinct": 7,
-    "arabized": 7,
+    "distinct": 10,
+    "arabized": 10,
     "unknown": [],
     "map": {
+      "MBC Action": "إم بي سي أكشن",
       "ON Sport": "أون سبورت",
+      "ON Sport MAX": "أون سبورت ماكس",
       "Shahid": "شاهد",
+      "beIN SPORTS 1": "بي إن سبورت 1",
       "بى ان سبورت 1HD": "بي إن سبورت 1 HD",
       "بى ان سبورت 3 HD": "بي إن سبورت 3 HD",
       "بى ان سبورت 8 HD": "بي إن سبورت 8 HD",

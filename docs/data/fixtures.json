@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:25:46.118961+02:00",
+  "updated_at": "2026-12-15T17:32:10.143493+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com",
   "count": 109,
@@ -52,12 +52,12 @@
       "kickoff": "2026-12-15T16:50:00+02:00",
       "status": "halftime",
       "home_score": 1,
-      "away_score": 2,
+      "away_score": 3,
       "channel": "ثمانية 2",
       "venue": "Ar-Rass Stadium (Al Hazm Club Stadium)",
       "venue_ar": "استاد الرس",
       "referee": "Shukri Al Hanfosh",
-      "referee_ar": null,
+      "referee_ar": "0",
       "lineups_available": true,
       "goals": [
         {
@@ -94,6 +94,18 @@
           "penalty": false,
           "player_ar": null,
           "assist_ar": null
+        },
+        {
+          "minute": 38,
+          "team": "away",
+          "player": "Julian Quinones",
+          "player_id": 251296,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44031",
+          "assist": "Yasir Al Shahrani",
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": null
         }
       ],
       "lineups_365": {
@@ -117,7 +129,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Al-Hazem x Al-Qadsiah — 2026-12-15 16:50 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -173,7 +185,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "El Gouna x Abu Qir Fertilizers — 2026-12-15 17:00 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -213,7 +225,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Al-Ahli x Al-Ettifaq — 2026-12-15 19:30 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -249,7 +261,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Canal x Al-Ittihad — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -272,7 +284,7 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": "ON Sport MAX",
+      "channel_ar": "أون سبورت ماكس",
       "commentator_ar": "هشام معمر",
       "commentator": "هشام معمر",
       "channel_en": "On Sport MAX",
@@ -285,7 +297,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Wadi Degla x Cleopatra FC — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -318,7 +330,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Zamora x Real Betis — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -351,7 +363,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Europa x Málaga — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -367,7 +379,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "شاهد",
+      "channel": "‎MBC Action",
       "venue": "Stadio Renato Dall'Ara",
       "venue_ar": "ملعب ريناتو دالارا",
       "referee": "Alberto Ruben Arena",
@@ -382,7 +394,7 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": "شاهد",
+      "channel_ar": "إم بي سي أكشن",
       "commentator_ar": "محمد أبوكبدة",
       "commentator": "محمد أبوكبدة",
       "channel_en": "MBC Shahid",
@@ -391,7 +403,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Bologna x Palermo — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -422,7 +434,7 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": "beIN SPORTS 1",
+      "channel_ar": "بي إن سبورت 1",
       "commentator_ar": "حسن العيدروس",
       "commentator": "حسن العيدروس",
       "channel_en": "Bein Sport 1",
@@ -439,7 +451,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Man City x Bradford — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -472,7 +484,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Real Zaragoza x Barcelona — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -505,7 +517,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Cartagena x Sevilla — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -538,7 +550,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Antequera x Villarreal — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:17:29.963040+02:00"
+        "fetched_at": "2026-12-15T17:30:53.948581+02:00"
       }
     },
     {
@@ -1840,6 +1852,14 @@
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null
     },
     {
@@ -2081,6 +2101,8 @@
       "venue": "Mestalla Stadium",
       "attendance": 0,
       "channel_ar": "بي إن سبورت 3 HD",
+      "referee_ar": "90",
+      "referee": "90",
       "venue_ar": null
     },
     {
