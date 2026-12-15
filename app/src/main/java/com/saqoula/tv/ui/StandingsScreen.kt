@@ -27,6 +27,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -290,7 +291,7 @@ private fun StandingsTable(
             TableHeaderRow()
             Spacer(Modifier.height(SaqoulaSpace.S4))
             LazyColumn(
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                 verticalArrangement = Arrangement.spacedBy(RowSpacing),
             ) {
                 itemsIndexed(items = rows) { index, row ->
@@ -314,7 +315,7 @@ private fun RestTablesList(
     onPick: (Int) -> Unit,
 ) {
     LazyColumn(
-        modifier = modifier,
+        modifier = modifier.clipToBounds(),
         verticalArrangement = Arrangement.spacedBy(RowSpacing),
     ) {
         itemsIndexed(items = rest) { index, table ->

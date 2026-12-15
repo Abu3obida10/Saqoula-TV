@@ -41,6 +41,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -277,7 +278,7 @@ private fun FixtureDetailsBody(
     }
     val channel = channelLabel(fixture.channel, fixture.channelEn)
     val satellite = satellitesLabel(fixture.satellites)
-    val commentator = cleanName(fixture.commentator)
+    val commentator = cleanName(fixture.commentator) ?: details?.commentatorLabel
     val referee = details?.refereeLabel
     val venue = details?.venueLabel ?: cleanName(fixture.venue)
     val attendance = details?.attendanceLabel
@@ -300,7 +301,7 @@ private fun FixtureDetailsBody(
     val hasSquad = lineup != null && (lineup.home.isNotEmpty() || lineup.away.isNotEmpty())
 
     LazyColumn(
-        modifier = modifier,
+        modifier = modifier.clipToBounds(),
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         item(key = "banner") {
@@ -351,7 +352,7 @@ private fun BannerSection(fixture: Fixture, homeName: String, awayName: String) 
     val score = listOfNotNull(fixture.homeScore, fixture.awayScore)
         .takeIf { it.size == 2 }
         ?.joinToString(" - ")
-    val clock = fixture.kickoffAt()?.let { detailsClock.format(it) }
+    val clock = fixture.kickoffAt()?.let { detailsClock.format(it.inCairo()) }
     DetailSection(title = null) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -484,7 +485,7 @@ private fun GoalsSection(goals: List<GameGoal>, homeName: String, awayName: Stri
                 minute = goal.minute,
                 image = goal.playerImage,
                 name = name,
-                detail = goalTypeLabel(goal),
+                detail = goalDetailLabel(goal),
                 team = team,
             )
         }
@@ -1573,7 +1574,7 @@ private fun fixtureCompetitionOf(fixture: Fixture): String =
 
 private fun fixtureDateLine(fixture: Fixture): String {
     val kickoff = fixture.kickoffAt() ?: return "الموعد لسه مش معروف"
-    return matchFullFormat.format(kickoff)
+    return matchFullFormat.format(kickoff.inCairo())
 }
 
 private fun fixtureIsLive(fixture: Fixture): Boolean =
@@ -1606,6 +1607,13 @@ private fun channelLabel(channel: String?, channelEn: String?): String? {
         else -> first
     }
 }
+
+/** سطر الهدف: نوع الهدف + صاحب الأسيست. */
+private fun goalDetailLabel(goal: GameGoal): String? =
+    listOfNotNull(
+        goalTypeLabel(goal),
+        goal.assistName?.let { "أسيست: " + refLtr(it) },
+    ).joinToString(" • ").ifBlank { null }
 
 private fun goalTypeLabel(goal: GameGoal): String? {
     if (goal.ownGoal) return "هدف عكسي"

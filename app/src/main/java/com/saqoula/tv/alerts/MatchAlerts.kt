@@ -52,7 +52,7 @@ object MatchAlerts {
     /** أقل مدة لازم تكون فاضلة قبل المباراة عشان نلحق نجدول. */
     private const val MIN_LEAD_MS = 60_000L
 
-    private val clockFormat = DateTimeFormatter.ofPattern("HH:mm", Locale("ar", "EG"))
+    private val clockFormat = DateTimeFormatter.ofPattern("h:mm a", Locale("ar", "EG"))
 
     private val cancelledStatuses = setOf("cancelled", "canceled", "postponed", "abandoned", "suspend")
 

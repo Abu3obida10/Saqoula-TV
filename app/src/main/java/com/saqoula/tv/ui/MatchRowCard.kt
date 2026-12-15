@@ -580,7 +580,7 @@ private fun kickoffMillis(raw: String?): Long? =
 /** وقت الانطلاق بتوقيت القاهرة («8:00 م»). */
 private fun kickoffClock(raw: String?): String {
     val kickoff = raw?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() } ?: return "—"
-    return rowClockFormat.format(kickoff)
+    return rowClockFormat.format(kickoff.inCairo())
 }
 
 /** حالة مباراة لسه ما بدأتش: «بكرة 8:00 م» / «17 ديسمبر 8:00 م». */
@@ -590,7 +590,7 @@ private fun kickoffLabel(raw: String?): String {
     val zone = ZoneId.of("Africa/Cairo")
     val today = LocalDate.now(zone)
     val day = kickoff.atZoneSameInstant(zone).toLocalDate()
-    val clock = rowClockFormat.format(kickoff)
+    val clock = rowClockFormat.format(kickoff.inCairo())
     return when {
         day == today -> clock
         day == today.plusDays(1) -> "بكرة " + clock

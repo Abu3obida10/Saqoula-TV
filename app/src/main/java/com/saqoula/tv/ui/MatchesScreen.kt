@@ -28,6 +28,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.zIndex
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -70,7 +74,8 @@ private val MatchRowHeight = 112.dp
 private val GroupRowHeight = 22.dp
 private val DayRowHeight = 24.dp
 private val MatchHeaderHeight = 48.dp
-private val BellWidth = 44.dp
+private val BellBadgeSize = 20.dp
+private val BellIconSize = 12.sp
 private val TeamLogoSize = 16.dp
 private val TeamNameSize = 12.sp
 private val TeamNameLine = 15.sp
@@ -190,9 +195,11 @@ fun MatchesScreen(
                 .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
+            // 0.56.0: الهيدر والتبويبات فوق المحتوى
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .zIndex(1f)
                     .background(DeepNavy),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
@@ -254,7 +261,13 @@ fun MatchesScreen(
                 )
             }
 
-            Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .clipToBounds()
+                    .background(DeepNavy),
+            ) {
                 when {
                     loading && fixtures.isEmpty() -> Text(
                         text = "بنجيب كل المباريات…",
@@ -292,9 +305,9 @@ fun MatchesScreen(
                     }
 
                     else -> LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.fillMaxSize().clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
-                        contentPadding = PaddingValues(bottom = SaqoulaSpace.S4),
+                        contentPadding = PaddingValues(top = 8.dp, bottom = SaqoulaSpace.S4),
                     ) {
                         itemsIndexed(
                             items = rows,
@@ -428,21 +441,18 @@ private fun FixtureRow(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                RefMatchCard(
-                    data = refCardForFixture(fixture, details),
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = onOpen,
-                )
-            }
-            BellChip(
+        Box(modifier = Modifier.fillMaxWidth()) {
+            RefMatchCard(
+                data = refCardForFixture(fixture, details),
+                modifier = Modifier.fillMaxWidth(),
+                onClick = onOpen,
+            )
+            BellBadge(
                 active = alert != null,
-                modifier = Modifier.focusRequester(chipFocus),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 4.dp, end = 4.dp)
+                    .focusRequester(chipFocus),
                 onAction = onTogglePicker,
             )
         }
@@ -515,7 +525,7 @@ private fun FixtureRow(
 }
 
 @Composable
-private fun BellChip(
+private fun BellBadge(
     active: Boolean,
     modifier: Modifier = Modifier,
     onAction: () -> Unit,
@@ -524,19 +534,19 @@ private fun BellChip(
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
     Box(
         modifier = modifier
-            .width(BellWidth)
-            .height(MatchRowHeight)
-            .focusLift(focused, cornerRadius = SaqoulaRadius.Xs)
-            .pressBounce()
-            .background(if (focused) CardNavyHigh else CardNavy, shape)
-            .border(1.dp, if (active || focused) Gold else Line, shape)
+            .size(BellBadgeSize)
+            .background(
+                if (active) Gold.copy(alpha = 0.18f) else Color.Transparent,
+                shape,
+            )
+            .border(1.dp, if (active || focused) Gold else Color.Transparent, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onAction() },
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = "🔔",
-            fontSize = MetaSize,
+            fontSize = BellIconSize,
             color = if (active) Gold else Muted,
             maxLines = 1,
         )
@@ -789,7 +799,7 @@ private fun fixtureMiddle(fixture: Fixture): String {
     val away = fixture.awayScore
     if (home != null && away != null) return "$home - $away"
     val kickoff = fixture.kickoffAt()
-    if (kickoff != null) return matchClockFormat.format(kickoff)
+    if (kickoff != null) return matchClockFormat.format(kickoff.inCairo())
     return "—"
 }
 
@@ -797,7 +807,7 @@ private fun kickoffLabelOf(raw: String?, zone: ZoneId, today: LocalDate): String
     val kickoff = raw?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
         ?: return "الموعد مش معروف"
     val date = kickoff.atZoneSameInstant(zone).toLocalDate()
-    val time = matchClockFormat.format(kickoff)
+    val time = matchClockFormat.format(kickoff.inCairo())
     return when (date) {
         today -> "اليوم $time"
         today.minusDays(1) -> "امبارح $time"

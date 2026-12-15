@@ -117,6 +117,9 @@ data class GameDetails(
     val cards: List<GameCard> = emptyList(),
     val stats: List<GameStatLine> = emptyList(),
     val attendance: Int? = null,
+    /** 0.56.0: المعلق من game_details. */
+    val commentator: String? = null,
+    val commentatorAr: String? = null,
 ) {
     val venueLabel: String?
         get() = cleanName(venueAr) ?: cleanName(venue)
@@ -128,6 +131,9 @@ data class GameDetails(
 
     val attendanceLabel: Int?
         get() = attendance?.takeIf { it > 0 }
+
+    val commentatorLabel: String?
+        get() = cleanName(commentatorAr) ?: cleanName(commentator)
 }
 
 /** قراءة game_details.json بحذر: أي شكل غلط بيرجع خريطة فاضية بدل كراش. */
@@ -164,6 +170,8 @@ object GameDetailsRepository {
             cards = readCards(item.optJSONArray("cards")),
             stats = readStats(item.optJSONObject("stats")),
             attendance = readInt(item, "attendance"),
+            commentator = cleanName(item.optString("commentator")),
+            commentatorAr = cleanName(item.optString("commentator_ar")),
         )
     }
 
