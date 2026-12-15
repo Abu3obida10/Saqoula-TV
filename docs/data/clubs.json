@@ -387,7 +387,31 @@
     "name": "Real Ávila",
     "name_ar": "ريال أفيلا",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18056",
-    "competition": "كأس الملك"
+    "competition": "كأس ملك إسبانيا"
+  },
+  {
+    "name": "1. FC Köln",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/350",
+    "competition": "الدوري الألماني"
+  },
+  {
+    "name": "15 De Agosto",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/81556",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "AC Leopards de Dolisie",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/13640",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "AC Milan",
+    "name_ar": "ميلان",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/227",
+    "competition": "الدوري الإيطالي"
   },
   {
     "name": "AEK Athens",
@@ -396,16 +420,592 @@
     "competition": "دوري أبطال أوروبا"
   },
   {
+    "name": "AFAD-Plateau",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10478",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "AS Douanes",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/76766",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "AS Far Rabat",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5455",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "AS Nigelec",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18938",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "AS PORT",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/90291",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "AS Real Bamako",
+    "name_ar": "ريال باماكو",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18960",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
     "name": "AS Roma",
     "name_ar": "روما",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/225",
-    "competition": "دوري أبطال أوروبا"
+    "competition": "الدوري الإيطالي"
+  },
+  {
+    "name": "AS Sobemap",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96845",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "AS Zam",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96852",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "ASC Diambars",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18375",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "ASC Kara",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/57634",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "ASEC Mimosas",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/11285",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "ASPAC FC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10673",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "AZ Alkmaar",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/699",
+    "competition": "الدوري الأوروبي"
+  },
+  {
+    "name": "Aarhus",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1831",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "Abha Club",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/14898",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Adelaide United FC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2200",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "African Stars",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18935",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Ahli Wad Madani",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/15875",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Aigle Noir",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/30286",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Aigles du Congo",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/91112",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Aiglons FC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96844",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Ajax",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/690",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "Al Ahli Jeddah",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8946",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Ahli Tripoli",
+    "name_ar": "أهلي طرابلس",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Al Ain",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8353",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Al Arabi",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8282",
+    "competition": "الدوري الأردني"
+  },
+  {
+    "name": "Al Arabi Kuwait",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10297",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Al Buqa'a",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8279",
+    "competition": "الدوري الأردني"
+  },
+  {
+    "name": "Al Ettifaq",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8943",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Faisaly",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8276",
+    "competition": "الدوري الأردني"
+  },
+  {
+    "name": "Al Fateh",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8942",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Faysaly",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8949",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Feiha",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/20733",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Gharafa",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6993",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Al Hazm",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/14895",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Hilal Omdurman",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/12778",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Al Hilal Riyadh",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5457",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Hussein",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8285",
+    "competition": "الدوري الأردني"
+  },
+  {
+    "name": "Al Jazeera",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8283",
+    "competition": "الدوري الأردني"
+  },
+  {
+    "name": "Al Khaleej Club",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/12138",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Khalidiyah",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/68794",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Al Nahda",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/12184",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Al Nassr FC Riyadh",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7549",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Ramtha",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8281",
+    "competition": "الدوري الأردني"
+  },
+  {
+    "name": "Al Rayyan",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7077",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Al Riyadh SC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/12135",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Sadd",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6992",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Al Salt",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/15387",
+    "competition": "الدوري الأردني"
+  },
+  {
+    "name": "Al Seeb SC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/12181",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Al Shabab Riyadh",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8945",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Shamal",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7081",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Al Shorta Baghdad",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8246",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Al Swehly SC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8267",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Al Taawoun",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8941",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al Wasl",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8346",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Al Wehdat",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8275",
+    "competition": "الدوري الأردني"
+  },
+  {
+    "name": "Al-Ghazal",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/23831",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Al-Kholood",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/55800",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Al-Wahda",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8350",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Albania",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5029",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Algeria",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5109",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Algeria U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2340",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Anderlecht",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1173",
+    "competition": "الدوري الأوروبي"
+  },
+  {
+    "name": "Andorra",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5052",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Angers",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/493",
+    "competition": "الدوري الفرنسي"
+  },
+  {
+    "name": "Angola",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5105",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Argentina",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2378",
+    "competition": "كأس العالم"
+  },
+  {
+    "name": "Argentina U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5270",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Arkadag",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/74158",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Armenia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5049",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Armée Patriotique Rwandaise FC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10462",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "As Maniema Union",
+    "name_ar": "أس مانيما يونيون",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/50818",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "As Port-Louis 2000",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/46988",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "As Psi",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/81558",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Asas Djibouti Télécom",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/46551",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Atalanta",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/232",
+    "competition": "الدوري الإيطالي"
+  },
+  {
+    "name": "Atomic Ngome",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96851",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Auckland City",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8884",
+    "competition": "كأس العالم للأندية"
+  },
+  {
+    "name": "Australia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2380",
+    "competition": "كأس آسيا"
+  },
+  {
+    "name": "Australia U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5279",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Austria",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5059",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Auxerre",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/476",
+    "competition": "الدوري الفرنسي"
+  },
+  {
+    "name": "Azam FC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10537",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Azerbaijan",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5042",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "BG Pathum United",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7767",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Bahrain",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5080",
+    "competition": "كأس آسيا"
+  },
+  {
+    "name": "Bayer Leverkusen",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/333",
+    "competition": "الدوري الألماني"
   },
   {
     "name": "Bayern Munich",
     "name_ar": "بايرن ميونخ",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/331",
-    "competition": "دوري أبطال أوروبا"
+    "competition": "الدوري الألماني"
+  },
+  {
+    "name": "Beijing Guoan",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2182",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Belarus",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5053",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Belgium",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2373",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Belgium U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5243",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Benfica",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/888",
+    "competition": "الدوري الأوروبي"
+  },
+  {
+    "name": "Benin",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5098",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Besiktas",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/947",
+    "competition": "الدوري الأوروبي"
+  },
+  {
+    "name": "Black Bulls Maputo",
+    "name_ar": "بلاك بولز",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/71330",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Boca Juniors",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/866",
+    "competition": "كأس العالم للأندية"
   },
   {
     "name": "Bodo Glimt",
@@ -414,10 +1014,202 @@
     "competition": "دوري أبطال أوروبا"
   },
   {
+    "name": "Bologna",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/245",
+    "competition": "الدوري الإيطالي"
+  },
+  {
+    "name": "Borac Banjaluka",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7528",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
     "name": "Borussia Dortmund",
     "name_ar": "بوروسيا دورتموند",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/341",
-    "competition": "دوري أبطال أوروبا"
+    "competition": "الدوري الألماني"
+  },
+  {
+    "name": "Borussia Mönchengladbach",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/349",
+    "competition": "الدوري الألماني"
+  },
+  {
+    "name": "Bosnia & Herzegovina",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5048",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Botafogo",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1211",
+    "competition": "كأس العالم للأندية"
+  },
+  {
+    "name": "Botswana",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5406",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Brann",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1982",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "Brazil",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2379",
+    "competition": "كأس العالم"
+  },
+  {
+    "name": "Brazil U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5271",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Brest",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/534",
+    "competition": "الدوري الفرنسي"
+  },
+  {
+    "name": "Bulgaria",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5062",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Buriram United",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7747",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Burkina Faso",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5420",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Burundi",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5600",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "CO Korhogo",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/30450",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "CR Belouizdad",
+    "name_ar": "شباب بلوزداد",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8225",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "CS Sfaxien",
+    "name_ar": "الصفاقسي",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8232",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "CS Universitatea Craiova",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2048",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "CSKA Sofia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2276",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "Cagliari",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/243",
+    "competition": "الدوري الإيطالي"
+  },
+  {
+    "name": "Cameroon",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2387",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Cameroon U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2328",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Canada",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2388",
+    "competition": "كأس العالم"
+  },
+  {
+    "name": "Cape Verde",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5411",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Celtic",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/754",
+    "competition": "الدوري الأوروبي"
+  },
+  {
+    "name": "Central African Republic",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/11226",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Cffa",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/71981",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Chad",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5615",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Chile U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5275",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "China",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2381",
+    "competition": "كأس آسيا"
+  },
+  {
+    "name": "China U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5280",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Club Africain Tunis",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8239",
+    "competition": "دوري أبطال أفريقيا"
   },
   {
     "name": "Club Brugge",
@@ -426,10 +1218,328 @@
     "competition": "دوري أبطال أوروبا"
   },
   {
+    "name": "Colombe",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/46995",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Colombia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5071",
+    "competition": "كأس العالم"
+  },
+  {
+    "name": "Colombia U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5272",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
     "name": "Como",
     "name_ar": "كومو",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6117",
-    "competition": "دوري أبطال أوروبا"
+    "competition": "الدوري الإيطالي"
+  },
+  {
+    "name": "Comoros",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8445",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Costa Rica U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6146",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Croatia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5055",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Croatia U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5249",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Cuba U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/47539",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Curacao",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/24397",
+    "competition": "كأس العالم"
+  },
+  {
+    "name": "Cyprus",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5065",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Czechia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5040",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Công An Hà Nội",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/72909",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "DC Virunga",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96849",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "DR Congo",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/14650",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Daejeon Hana Citizen",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9816",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Denmark",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5027",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Denmark U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5217",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Desportivo Huila",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18404",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Diarra",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/85633",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Dinamo Zagreb",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2245",
+    "competition": "الدوري الأوروبي"
+  },
+  {
+    "name": "Diriyah",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/13801",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Djibouti",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5596",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Djoliba Ac",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/19392",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Dominican Republic U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/56580",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Doqarah",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/76783",
+    "competition": "الدوري الأردني"
+  },
+  {
+    "name": "Durban City",
+    "name_ar": "ديربان سيتي",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/82528",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "East Bengal",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/15458",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "East End Lions",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/69225",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Ecuador",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5075",
+    "competition": "كأس العالم"
+  },
+  {
+    "name": "Ecuador U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5276",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Egypt",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5100",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Egypt U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2330",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Eintracht Frankfurt",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/337",
+    "competition": "الدوري الألماني"
+  },
+  {
+    "name": "El Kanemi Warriors",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10839",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "England",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5054",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Enugu Rangers",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6883",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Equatorial Guinea",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5419",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Eritrea",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/19850",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Esperance ST",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8235",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Esperance Zarzis",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8236",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Esteghlal FC Tehran",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9358",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Estonia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5051",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Eswatini",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5605",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Ethiopia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5413",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "FC Ararat-Armenia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/48879",
+    "competition": "الدوري الأوروبي"
+  },
+  {
+    "name": "FC Augsburg",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/358",
+    "competition": "الدوري الألماني"
+  },
+  {
+    "name": "FC Canchungo",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96857",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "FC Copenhagen",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1824",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "FC Iberia 1999",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/14390",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "FC Lugano",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1155",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "FC Midtjylland",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1823",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "FC Nordsjælland",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1827",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "FC Nouadhibou",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18964",
+    "competition": "دوري أبطال أفريقيا"
   },
   {
     "name": "FC Porto",
@@ -438,10 +1548,52 @@
     "competition": "دوري أبطال أوروبا"
   },
   {
+    "name": "FC Rouge",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96854",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "FC Seoul",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9820",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "FC Thun",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1147",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "FK Crvena zvezda",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8957",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "FK Jablonec",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1800",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "Faroe Islands",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5058",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
     "name": "Fenerbahçe SK",
     "name_ar": "فنربخشة",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/946",
     "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Ferencvaros",
+    "name_ar": "فرينتسفاروش",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6020",
+    "competition": "الدوري الأوروبي"
   },
   {
     "name": "Feyenoord",
@@ -450,16 +1602,556 @@
     "competition": "دوري أبطال أوروبا"
   },
   {
+    "name": "Fiji U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/88860",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Finland",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5045",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Fiorentina",
+    "name_ar": "فيورنتينا",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/228",
+    "competition": "الدوري الإيطالي"
+  },
+  {
+    "name": "Flamengo",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1215",
+    "competition": "كأس العالم للأندية"
+  },
+  {
+    "name": "Fluminense",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1216",
+    "competition": "كأس العالم للأندية"
+  },
+  {
+    "name": "Fomboni",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/23967",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Foresters",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/81554",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Foullah Edifice",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18958",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "France",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5061",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "France U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5256",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Freiburg",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/354",
+    "competition": "الدوري الألماني"
+  },
+  {
+    "name": "Frosinone",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/254",
+    "competition": "الدوري الإيطالي"
+  },
+  {
+    "name": "Gabon",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5409",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Gaborone United",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10409",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
     "name": "Galatasaray",
     "name_ar": "جالطة سراي",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/945",
     "competition": "دوري أبطال أوروبا"
   },
   {
+    "name": "Gamba Osaka",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2150",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Gambia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5601",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Gangwon FC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/9825",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Genoa",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/231",
+    "competition": "الدوري الإيطالي"
+  },
+  {
+    "name": "Georgia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5066",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Germany",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2372",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Ghana",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5094",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Gibraltar",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/12775",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Goa",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/21985",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Gol Gohar",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/16533",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Gor Mahia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10404",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Greece",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5030",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Greece U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5221",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Green Mamba",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/56896",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Guinea",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5095",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Guinea-Bissau",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8444",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "HCB Songo",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/13724",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "HNK Hajduk Split",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2249",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "Hafia FC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/51233",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Haiti",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5422",
+    "competition": "كأس العالم"
+  },
+  {
+    "name": "Haiti U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/48112",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Hamburger SV",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/334",
+    "competition": "الدوري الألماني"
+  },
+  {
+    "name": "Hapoel Beer Sheva",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/579",
+    "competition": "الدوري الأوروبي"
+  },
+  {
+    "name": "Hearts",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/759",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "Heegan",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96856",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Hilal Alsahil Sc Port Sudan",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/67686",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Hoffenheim",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/351",
+    "competition": "الدوري الألماني"
+  },
+  {
+    "name": "Honduras U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/15464",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Horoya AC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10476",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Hungary",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5026",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Iceland",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5067",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Indonesia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6499",
+    "competition": "كأس آسيا"
+  },
+  {
+    "name": "Inter Escaldes",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6913",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "Inter Miami",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/54729",
+    "competition": "كأس العالم للأندية"
+  },
+  {
     "name": "Inter Milan",
     "name_ar": "إنتر ميلان",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/224",
-    "competition": "دوري أبطال أوروبا"
+    "competition": "الدوري الإيطالي"
+  },
+  {
+    "name": "Iran",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5091",
+    "competition": "كأس آسيا"
+  },
+  {
+    "name": "Iraq",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5078",
+    "competition": "كأس آسيا"
+  },
+  {
+    "name": "Ireland",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5064",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Ireland U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5261",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Israel",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5034",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Italy",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2375",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Italy U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5259",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Ittihad Jeddah",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8593",
+    "competition": "الدوري السعودي"
+  },
+  {
+    "name": "Ivory Coast",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2385",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Ivory Coast U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2324",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "JS Saoura",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10213",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "Jagiellonia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2220",
+    "competition": "الدوري الأوروبي"
+  },
+  {
+    "name": "Jamaica U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/11240",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Japan",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2382",
+    "competition": "كأس آسيا"
+  },
+  {
+    "name": "Japan U17",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5284",
+    "competition": "كأس العالم تحت 17"
+  },
+  {
+    "name": "Jazira Abu Dhabi",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8344",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Jeonbuk Hyundai Motors",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8592",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Johor Darul Ta’zim",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10080",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Jordan",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5083",
+    "competition": "كأس آسيا"
+  },
+  {
+    "name": "Juventus",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/226",
+    "competition": "الدوري الإيطالي"
+  },
+  {
+    "name": "Jwaneng Galaxy FC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/50813",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "KAA Gent",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1174",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "KF Egnatia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/49773",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "KMKM",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18967",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "KVZ",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/46990",
+    "competition": "دوري أبطال أفريقيا"
+  },
+  {
+    "name": "KabuSCorp SC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18410",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Kairat Almaty",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10564",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "Kaizer Chiefs",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5451",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Kashima Antlers",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2146",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Kashiwa Reysol",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2145",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Kauno Zalgiris",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/29716",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "Kazakhstan",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5056",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "Kenya",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5410",
+    "competition": "تصفيات كأس أمم أفريقيا"
+  },
+  {
+    "name": "Kitara Fc",
+    "name_ar": "كيتارا",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/67967",
+    "competition": "كأس الكونفدرالية الأفريقية"
+  },
+  {
+    "name": "Kitchee",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8521",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Kosovo",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/19414",
+    "competition": "دوري الأمم الأوروبية"
+  },
+  {
+    "name": "KuPS",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1935",
+    "competition": "دوري المؤتمر الأوروبي"
+  },
+  {
+    "name": "Kuching City FC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/51307",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Kuwait",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/5092",
+    "competition": "كأس آسيا"
+  },
+  {
+    "name": "Kuwait SC",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10290",
+    "competition": "دوري أبطال آسيا 2"
+  },
+  {
+    "name": "Kyoto",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2154",
+    "competition": "دوري أبطال آسيا للنخبة"
+  },
+  {
+    "name": "Kyrgyzstan",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/11295",
+    "competition": "كأس آسيا"
   },
   {
     "name": "LASK Linz",
@@ -468,75 +2160,27 @@
     "competition": "دوري أبطال أوروبا"
   },
   {
-    "name": "Lens",
-    "name_ar": "لانس",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/481",
-    "competition": "دوري أبطال أوروبا"
+    "name": "La Cure Waves",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/96841",
+    "competition": "دوري أبطال أفريقيا"
   },
   {
-    "name": "Lille",
-    "name_ar": "ليل",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/478",
-    "competition": "دوري أبطال أوروبا"
+    "name": "Latvia",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2300",
+    "competition": "دوري الأمم الأوروبية"
   },
   {
-    "name": "Napoli",
-    "name_ar": "نابولي",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/234",
-    "competition": "دوري أبطال أوروبا"
+    "name": "Lazio",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/236",
+    "competition": "الدوري الإيطالي"
   },
   {
-    "name": "PSG",
-    "name_ar": "باريس سان جيرمان",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/480",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "PSV Eindhoven",
-    "name_ar": "آيندهوفن",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/725",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Sabah",
-    "name_ar": "صباح",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/50201",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Shakhtar Donetsk",
-    "name_ar": "شاختار دونيتسك",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1955",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Slavia Praha",
-    "name_ar": "سلافيا براغ",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1789",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Slovan Bratislava",
-    "name_ar": "سلوفان براتيسلافا",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2112",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Sporting CP",
-    "name_ar": "سبورتينج لشبونة",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/890",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Stuttgart",
-    "name_ar": "شتوتغارت",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/338",
-    "competition": "دوري أبطال أوروبا"
-  },
-  {
-    "name": "Viking",
-    "name_ar": "فيكينغ",
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1980",
-    "competition": "دوري أبطال أوروبا"
+    "name": "Le Havre",
+    "name_ar": null,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/485",
+    "competition": "الدوري الفرنسي"
   }
 ]
