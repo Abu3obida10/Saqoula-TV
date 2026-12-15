@@ -49,16 +49,17 @@ jobs:
           import io
           p = 'app/build.gradle.kts'
           s = io.open(p, encoding='utf-8').read()
-          marker = 'versionCode '
+          marker = 'versionCode = '
           i = s.index(marker)
           j = s.index('\n', i)
           cur = int(''.join(ch for ch in s[i + len(marker):j] if ch.isdigit()))
           new = cur + 1
           s = s[:i] + marker + str(new) + s[j:]
-          nm = 'versionName "'
-          k = s.index(nm) + len(nm)
-          k2 = s.index('"', k)
-          s = s[:k] + ('0.66.' + str(max(1, new - 80))) + s[k2:]
+          nm = 'versionName'
+          i2 = s.index(nm)
+          q1 = s.index('"', i2)
+          q2 = s.index('"', q1 + 1)
+          s = s[:q1 + 1] + ('0.66.' + str(max(1, new - 80))) + s[q2:]
           io.open(p, 'w', encoding='utf-8').write(s)
           print('new versionCode', new)
           PY
