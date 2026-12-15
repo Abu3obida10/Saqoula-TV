@@ -1,0 +1,69 @@
+name: island65b
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply island 0.66.x
+        run: |
+          set -e
+          echo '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' | base64 -d | gunzip > /tmp/p2.diff
+          git apply -p1 --whitespace=nowarn /tmp/p2.diff
+          python3 - <<'PY'
+          import io
+          p = 'app/src/main/java/com/saqoula/tv/MainActivity.kt'
+          s = io.open(p, encoding='utf-8').read()
+          before = s
+          if 'import androidx.compose.ui.zIndex' not in s:
+              s = s.replace('import androidx.compose.ui.Modifier\n',
+                            'import androidx.compose.ui.Modifier\nimport androidx.compose.ui.zIndex\n', 1)
+          if 'import com.saqoula.tv.ui.SaqoulaIsland' not in s:
+              s = s.replace('import com.saqoula.tv.ui.HomeScreen\n',
+                            'import com.saqoula.tv.ui.HomeScreen\nimport com.saqoula.tv.ui.SaqoulaIsland\n', 1)
+          if 'LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS' not in s:
+              anchor = '            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,\n        )\n'
+              add = '        window.attributes = window.attributes.apply {\n            layoutInDisplayCutoutMode =\n                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS\n        }\n'
+              assert anchor in s, 'cutout anchor missing'
+              s = s.replace(anchor, anchor + add, 1)
+          if 'SaqoulaIsland(' not in s:
+              first = '    AnimatedContent(\n        targetState = screen,'
+              assert first in s, 'animated content anchor missing'
+              s = s.replace(first, '    Box(modifier = Modifier.fillMaxSize()) {\n' + first, 1)
+              tail = '    }\n}\n'
+              assert s.endswith(tail), 'tail mismatch'
+              s = s[:-len(tail)] + '    }\n        SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))\n    }\n}\n'
+          if s != before:
+              io.open(p, 'w', encoding='utf-8').write(s)
+              print('MainActivity updated')
+          else:
+              print('MainActivity unchanged')
+          PY
+          python3 - <<'PY'
+          import io, re
+          p = 'app/build.gradle.kts'
+          s = io.open(p, encoding='utf-8').read()
+          cur = int(re.search(r'versionCode (\d+)', s).group(1))
+          new = cur + 1
+          s = re.sub(r'versionCode \d+', 'versionCode %d' % new, s)
+          s = re.sub(r'versionName "[^"]*"', 'versionName "0.66.%d"' % max(1, new - 80), s)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('version', new)
+          PY
+          git config user.name "Abu3obida10"
+          git config user.email "mostafahassan1582000@gmail.com"
+          git rm -q .github/workflows/island65.yml .github/workflows/island65b.yml
+          git add -A
+          git commit -m "0.66.x: الجزيرة بيل صغير 560x48 بيظهر 6 ثواني وبعدها يختفي + overlay فوق كل الشاشات + عدّاد الصلاة أول اليمين + خطوط أكبر"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+          done
+          exit 1
