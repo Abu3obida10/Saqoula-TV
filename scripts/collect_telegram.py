@@ -75,7 +75,7 @@ MAX_CLIPS_JSON_BYTES = 2_000_000
 MAX_MEDIA_CLIPS = 120
 MAX_NEWS_ITEMS = 400
 MAX_DOWNLOADS_PER_RUN = 90
-MAX_EMBED_LOOKUPS = 50
+MAX_EMBED_LOOKUPS = 90
 
 # ------------------------------------------------------------------ القنوات
 
@@ -767,8 +767,7 @@ def main(argv: list[str] | None = None) -> int:
     def channel_stats(handle: str) -> dict:
         return per_channel.setdefault(
             handle,
-            {"channel": handle, "posts": 0, "goal": 0, "result": 0, "news": 0, "lineup": 0,
-             "channel": 0, "transfer": 0, "other": 0, "added_news": 0, "added_goals": 0,
+            {"handle": handle, "posts": 0, "cats": {}, "added_news": 0, "added_goals": 0,
              "added_lineups": 0, "images": 0, "videos": 0, "status": "ok"},
         )
 
@@ -784,7 +783,7 @@ def main(argv: list[str] | None = None) -> int:
             if not text and not (post.get("video") or post.get("photo")):
                 continue
             category = classify(text) if text else "other"
-            stats[category] = stats.get(category, 0) + 1
+            stats["cats"][category] = stats["cats"].get(category, 0) + 1
             published = parse_iso(post.get("published_at"))
 
             if args.goals_only and category not in ("goal", "result"):
@@ -848,6 +847,7 @@ def main(argv: list[str] | None = None) -> int:
                     "channel": handle,
                     "channels": [handle],
                     "sources_count": 1,
+                    "alt_posts": [post["url"]],
                     "published_at": post.get("published_at"),
                     "date": date,
                     "media_url": None,
@@ -871,6 +871,10 @@ def main(argv: list[str] | None = None) -> int:
                         channels.append(handle)
                     existing["channels"] = channels
                     existing["sources_count"] = len([c for c in channels if c])
+                    alts = list(existing.get("alt_posts") or [existing.get("post_url")])
+                    if post["url"] not in alts:
+                        alts.append(post["url"])
+                    existing["alt_posts"] = alts[:8]
                     for field in ("assist_ar", "player_ar", "score_home", "score_away", "goal_no", "published_at"):
                         if existing.get(field) in (None, "") and candidate.get(field) not in (None, ""):
                             existing[field] = candidate[field]
@@ -879,7 +883,7 @@ def main(argv: list[str] | None = None) -> int:
                     if quality(candidate) > quality(existing):
                         for field, value in candidate.items():
                             if field in ("channels", "sources_count", "merge_base", "id", "media_local",
-                                         "media_url", "media_status", "media_size"):
+                                         "media_url", "media_status", "media_size", "alt_posts"):
                                 continue
                             if value not in (None, ""):
                                 existing[field] = value
@@ -1036,14 +1040,26 @@ def main(argv: list[str] | None = None) -> int:
             break
         if clip.get("media_local"):
             continue
-        handle = clip.get("channel") or ""
         number = (clip.get("post_url") or "").rstrip("/").split("/")[-1]
         url = clip.get("media_cdn")
-        if not url and embed_lookups < MAX_EMBED_LOOKUPS:
-            url = resolve_video(handle, number)
-            embed_lookups += 1
-            if url:
-                clip["media_cdn"] = url
+        if not url:
+            # نفس الهدف ممكن يكون على قناة تانية بفيديو مكشوف — بنجرب نسخها
+            candidates = [u for u in (clip.get("alt_posts") or []) if u]
+            if clip.get("post_url") and clip["post_url"] not in candidates:
+                candidates.insert(0, clip["post_url"])
+            tries = 0
+            for candidate_url in candidates:
+                if tries >= 4 or embed_lookups >= MAX_EMBED_LOOKUPS:
+                    break
+                bits = candidate_url.rstrip("/").split("/")
+                if len(bits) < 2:
+                    continue
+                url = resolve_video(bits[-2], bits[-1])
+                embed_lookups += 1
+                tries += 1
+                if url:
+                    clip["media_cdn"] = url
+                    break
         if url:
             date_key = clip.get("match_id") or clip.get("date") or "unknown"
             dest = GOAL_DIR / str(date_key) / f"{number}.mp4"
@@ -1070,6 +1086,7 @@ def main(argv: list[str] | None = None) -> int:
                     clip["media_status"] = f"cdn_{reason}"
         else:
             clip["media_status"] = "thumb_only" if clip.get("thumb") else "no_video"
+        clip["media_kind"] = "video" if url else ("thumb" if clip.get("thumb_local") else "none")
         if clip.get("thumb") and not clip.get("thumb_local") and downloads < MAX_DOWNLOADS_PER_RUN:
             date_key = clip.get("match_id") or clip.get("date") or "unknown"
             thumb_dest = GOAL_DIR / str(date_key) / f"{number}.jpg"
@@ -1080,11 +1097,14 @@ def main(argv: list[str] | None = None) -> int:
                 downloads += 1
                 if ok:
                     clip["thumb_local"] = str(thumb_dest.relative_to(ROOT))
+                    downloaded_images += 1
 
     for clip in ordered:
         if clip.get("media_local") and not clip.get("media_url"):
             clip["media_url"] = clip["media_local"]
             clip["media_status"] = "local"
+        if clip.get("media_url") and not clip.get("media_kind"):
+            clip["media_kind"] = "video"
 
     # ---------------------------------------------------------- الاحتفاظ
     window_start = now - dt.timedelta(hours=GOAL_WINDOW_HOURS)
@@ -1184,7 +1204,7 @@ def main(argv: list[str] | None = None) -> int:
         ],
         "posts_read": sum(r["posts"] for r in results),
         "classified": {
-            key: sum(s.get(key, 0) for s in per_channel.values())
+            key: sum(s["cats"].get(key, 0) for s in per_channel.values())
             for key in ("goal", "result", "news", "lineup", "channel", "transfer", "other")
         },
         "new": {
