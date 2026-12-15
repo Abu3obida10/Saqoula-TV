@@ -209,7 +209,7 @@ internal object HomeMetrics {
 
     /** مربع التطبيق وأيقونته. */
     const val APPS_TILE_DP = 56
-    const val APPS_ICON_DP = 28
+    const val APPS_ICON_DP = 34
 
     /** شريط الأخبار: 40dp ثابت وبيتعرض دايًا. */
     const val NEWS_DP = 40
@@ -265,11 +265,11 @@ internal object HomeLayout {
     // جوه كارت المباراة
     const val CARD_PAD_H_DP = 22
     const val CARD_PAD_TOP_DP = 14
-    const val CARD_COMP_DP = 13
+    const val CARD_COMP_DP = 14
     const val CARD_COMP_TO_STATUS_DP = 6
     const val CARD_STATUS_ROW_DP = 20
     const val CARD_STATUS_TO_LOGOS_DP = 6
-    const val CARD_LOGO_DP = 64
+    const val CARD_LOGO_DP = 72
     const val CARD_LOGO_OFFSET_DP = 127
     const val CARD_LOGOS_TO_NAMES_DP = 4
     const val CARD_NAMES_ROW_DP = 26
@@ -665,7 +665,6 @@ fun HomeScreen(
                 )
             }
 
-            SaqoulaIsland(onOpenRoute = onOpenRoute)
         }
     }
 }
@@ -718,7 +717,9 @@ private fun HeaderBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        // 0.62.0: الساعة على اليمين بالثواني — أول عنصر في الصف (RTL).
+        // 0.65.0: عدّاد الصلاة أول حاجة من اليمين، وبعده الساعة.
+        PrayerCountdownBar(progress = progress)
+        Spacer(Modifier.width(10.dp))
         OneLineText(
             text = clockSecondsFormat.format(tick).isolated(),
             color = SoftWhite,
@@ -755,7 +756,6 @@ private fun HeaderBar(
             HdmiButton(input = "1")
             HdmiButton(input = "2")
             SearchButton(onSearch = onSearch)
-            PrayerCountdownBar(progress = progress)
             RefreshButton(refreshing = refreshing, onRefresh = onRefresh)
         }
     }
@@ -1185,7 +1185,7 @@ private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = 
                     text = "\uFD3F " + verse.text + " \uFD3E",
                     color = GoldSoft,
                     fontWeight = FontWeight.SemiBold,
-                    size = 11.sp,
+                    size = 12.sp,
                 )
                 if (verse.surah.isNotBlank()) {
                     Spacer(Modifier.width(6.dp))
@@ -1413,7 +1413,7 @@ private fun FaithTile(door: FaithDoor, onOpen: () -> Unit, modifier: Modifier = 
             text = door.label,
             color = if (focused) Gold else SoftWhite,
             fontWeight = FontWeight.SemiBold,
-            size = 12.sp,
+            size = 13.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -1474,7 +1474,7 @@ private fun AppTile(
         Text(
             text = label,
             color = if (focused) Gold else SoftWhite,
-            fontSize = 12.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1809,7 +1809,7 @@ private fun HomeMatchCard(
             OneLineText(
                 text = data.clockLine.orEmpty(),
                 color = data.stateColor.copy(alpha = 0.85f),
-                size = 14.sp,
+                size = 15.sp,
             )
         }
         Spacer(Modifier.height(HomeLayout.CARD_STATUS_TO_LOGOS_DP.dp))
@@ -1849,7 +1849,7 @@ private fun HomeMatchCard(
                 text = data.homeName,
                 color = SoftWhite,
                 fontWeight = FontWeight.Bold,
-                size = 16.sp,
+                size = 18.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.width(HomeLayout.CARD_NAME_BOX_DP.dp),
             )
@@ -1857,7 +1857,7 @@ private fun HomeMatchCard(
                 text = data.awayName,
                 color = SoftWhite,
                 fontWeight = FontWeight.Bold,
-                size = 16.sp,
+                size = 18.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.width(HomeLayout.CARD_NAME_BOX_DP.dp),
             )
@@ -1894,7 +1894,7 @@ private fun MatchDetailLine(parts: List<String>) {
     OneLineText(
         text = parts.joinToString("  ·  ").isolated(),
         color = Muted,
-        size = 11.sp,
+        size = 12.sp,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )

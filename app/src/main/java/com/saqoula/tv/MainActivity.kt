@@ -32,6 +32,7 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -69,6 +70,7 @@ import com.saqoula.tv.ui.FavoritesScreen
 import com.saqoula.tv.ui.FixtureDetailsScreen
 import com.saqoula.tv.ui.GoalsAssistsScreen
 import com.saqoula.tv.ui.HomeScreen
+import com.saqoula.tv.ui.SaqoulaIsland
 import com.saqoula.tv.ui.IbtihalatScreen
 import com.saqoula.tv.ui.IptvScreen
 import com.saqoula.tv.ui.LocalReducedMotion
@@ -573,6 +575,7 @@ private fun SaqoulaApp() {
         }
     }
 
+    Box(modifier = Modifier.fillMaxSize()) {
     AnimatedContent(
         targetState = screen,
         transitionSpec = {
@@ -736,5 +739,7 @@ private fun SaqoulaApp() {
                 onBack = { screen = Screen.Home },
             )
         }
+    }
+        SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))
     }
 }

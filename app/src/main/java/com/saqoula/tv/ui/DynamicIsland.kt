@@ -2,7 +2,7 @@ package com.saqoula.tv.ui
 
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -13,15 +13,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -46,6 +43,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.IslandAlert
@@ -61,7 +59,6 @@ import com.saqoula.tv.data.WeatherRepository
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.Gold
-import com.saqoula.tv.ui.theme.Muted
 import java.time.LocalDateTime
 import kotlinx.coroutines.delay
 
@@ -69,25 +66,48 @@ import kotlinx.coroutines.delay
 private val IslandNavy = Color(0xFF0E1626)
 private val IslandInk = Color(0xFFF5F1E6)
 
-/** عرض الجزيرة 620dp وارتفاعها 56dp، وبتتمدّد لـ72dp لما يبقى فيه حدث. */
-private val IslandWidth = 620.dp
-private val IslandHeight = 56.dp
-private val IslandHeightTall = 72.dp
+/**
+ * 0.65.0: الجزيرة بقت بيل صغير في وسط أعلى الشاشة (زي Dynamic Island في iOS):
+ * أقصى عرض 560dp أو 34% من عرض الشاشة أيهما أصغر، وارتفاع 48dp (58dp لحدث لايف)،
+ * والحواف الدائرية = نصف الارتفاع، ونص واحد 14sp بسطر واحد وellipsis.
+ *
+ * بتظهر 6 ثواني لما ييجي حدث جديد وبعدها تختفي (انزلاق لأعلى + fade 300ms)،
+ * وبترجع تاني لما ييجي حدث جديد. لو المستخدم وقّف عليها بالريموت بتفضل مفتوحة
+ * لحد ما يسيبها. ولما مفيش حالة مفيش أي أثر ليها ولا مساحة محجوزة.
+ */
+private val IslandMaxWidth = 560.dp
+private val IslandWidthFraction = 0.34f
+private val IslandHeightSmall = 48.dp
+private val IslandHeightLive = 58.dp
+private val IslandTopGap = 6.dp
+private val IslandLogoSize = 20.dp
+private val IslandMarkSize = 18.dp
 
-/** باند الهيدر في الرئيسية 10% من الـ96% اللي فوق شريط الأخبار. */
-private const val HEADER_FRACTION = 0.096f
+/** طبقة الجزيرة فوق كل حاجة في أي شاشة (overlay مش بياخد مساحة). */
+const val ISLAND_Z_INDEX = 60f
 
-private const val ROTATE_MS = 6_000L
+/** مدة ظهور الحدث: 6 ثواني افتراضيًا، وبتتقرا من إعدادات «الجزيرة الديناميكية». */
+private const val SHOW_DEFAULT_SECONDS = 6
+private const val ISLAND_PREFS = "saqoula_island"
+private const val ISLAND_SECONDS_KEY = "seconds"
+
+private fun showMillis(context: Context): Long {
+    val seconds = runCatching {
+        context.getSharedPreferences(ISLAND_PREFS, Context.MODE_PRIVATE)
+            .getInt(ISLAND_SECONDS_KEY, SHOW_DEFAULT_SECONDS)
+    }.getOrDefault(SHOW_DEFAULT_SECONDS)
+    return seconds.coerceIn(3, 30).toLong() * 1_000L
+}
 private const val TICK_MS = 10_000L
 private const val FIXTURES_REFRESH_MS = 5 * 60_000L
 private const val EVENTS_REFRESH_MS = 45_000L
 private const val PRAYER_REFRESH_MS = 30 * 60_000L
 
 /**
- * الجزيرة الديناميكية: بيل عائم في وسط أعلى الرئيسية تحت الهيدر مباشرة.
+ * الجزيرة الديناميكية: بيل عائم صغير في وسط أعلى الشاشة فوق أي شاشة.
  *
- * بتتحسب كل 10 ثواني من IslandEngine، وبتختفي خالص لو مفيش أي تنبيه.
- * الفوكس عليها + OK بيفتح صفحة المباراة/التشكيل/الأذان/تفاصيل الطقس حسب الحالة.
+ * بتتحسب كل 10 ثواني من IslandEngine، وبتظهر 6 ثواني على كل تنبيه جديد وبس.
+ * الفوكس عليها بيفتح صفحة المباراة/التشكيل/الأذان/تفاصيل الطقس حسب الحالة.
  */
 @Composable
 fun SaqoulaIsland(
@@ -96,21 +116,57 @@ fun SaqoulaIsland(
 ) {
     val context = LocalContext.current
     val alerts = rememberIslandAlerts(context)
+    val newest = alerts.firstOrNull()
+
+    var shown by remember { mutableStateOf<IslandAlert?>(null) }
+    var visible by remember { mutableStateOf(false) }
+    var focused by remember { mutableStateOf(false) }
+
+    // تنبيه جديد = ظهور واحد 6 ثواني. لو مفيش تنبيهات، مفيش أي حاجة على الشاشة.
+    LaunchedEffect(newest?.id) {
+        if (newest == null) {
+            visible = false
+            shown = null
+            return@LaunchedEffect
+        }
+        shown = newest
+        visible = true
+        delay(showMillis(context.applicationContext))
+        if (!focused) visible = false
+    }
+
+    // الفوكس على الجزيرة بيخليها مفتوحة لحد ما يسيبها.
+    LaunchedEffect(focused) {
+        if (focused && shown != null) visible = true
+    }
 
     BoxWithConstraints(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .zIndex(ISLAND_Z_INDEX),
         contentAlignment = Alignment.TopCenter,
     ) {
-        val topPadding: Dp = maxHeight * HEADER_FRACTION
+        val width: Dp = run {
+            val fraction = maxWidth * IslandWidthFraction
+            if (fraction < IslandMaxWidth) fraction else IslandMaxWidth
+        }
+        val current = shown
         AnimatedVisibility(
-            visible = alerts.isNotEmpty(),
-            enter = fadeIn() + slideInVertically { height -> -height },
-            exit = fadeOut() + slideOutVertically { height -> -height },
+            visible = visible && current != null,
+            enter = fadeIn(tween(180)) + slideInVertically(tween(220)) { height -> -height },
+            exit = fadeOut(tween(300)) + slideOutVertically(tween(300)) { height -> -height },
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .padding(top = topPadding),
+                .padding(top = IslandTopGap),
         ) {
-            IslandBody(alerts = alerts, onOpenRoute = onOpenRoute)
+            if (current != null) {
+                IslandPill(
+                    alert = current,
+                    width = width,
+                    onFocusChange = { focused = it },
+                    onOpen = { current.route?.let(onOpenRoute) },
+                )
+            }
         }
     }
 }
@@ -192,61 +248,29 @@ private fun rememberIslandAlerts(context: Context): List<IslandAlert> {
     return alerts
 }
 
-/** التنبيه الحالي: بيتنقل بين التنبيهات كل 6 ثواني، والحدث اللايف بيثبت 45 ثانية. */
+/** البيل الصغير: خلفية داكنة، إطار ذهبي، وسطر واحد بس. */
 @Composable
-private fun IslandBody(alerts: List<IslandAlert>, onOpenRoute: (String) -> Unit) {
-    var index by remember { mutableStateOf(0) }
-    val stamp = alerts.joinToString("|") { it.id }
-
-    LaunchedEffect(stamp) {
-        index = 0
-        if (alerts.size <= 1) return@LaunchedEffect
-        while (true) {
-            delay(ROTATE_MS)
-            val pinned = alerts.indexOfFirst { it.holdUntil > System.currentTimeMillis() }
-            if (pinned >= 0) {
-                index = pinned
-                continue
-            }
-            index = (index + 1) % alerts.size
-        }
-    }
-
-    if (alerts.isEmpty()) return
-    val safe = index.coerceIn(0, alerts.size - 1)
-    val current = alerts[safe]
-
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        IslandPill(
-            alert = current,
-            onOpen = { current.route?.let(onOpenRoute) },
-        )
-        if (alerts.size > 1) {
-            Spacer(modifier = Modifier.height(4.dp))
-            IslandDots(count = alerts.size, active = safe)
-        }
-    }
-}
-
-/** البيل نفسه: خلفية داكنة، إطار ذهبي، ووهج خفيف حواليه. */
-@Composable
-private fun IslandPill(alert: IslandAlert, onOpen: () -> Unit) {
+private fun IslandPill(
+    alert: IslandAlert,
+    width: Dp,
+    onFocusChange: (Boolean) -> Unit,
+    onOpen: () -> Unit,
+) {
     var focused by remember { mutableStateOf(false) }
-    val height by animateDpAsState(
-        targetValue = if (alert.tall) IslandHeightTall else IslandHeight,
-        label = "islandHeight",
-    )
-    val shape = RoundedCornerShape(28.dp)
-    val glow = if (focused) Gold.copy(alpha = 0.65f) else Gold.copy(alpha = 0.18f)
-    val borderColor = if (focused) Gold else Gold.copy(alpha = 0.55f)
+    val live = alert.kind == IslandKind.GOAL || alert.kind == IslandKind.SUBSTITUTION
+    val height = if (live) IslandHeightLive else IslandHeightSmall
+    val shape = RoundedCornerShape(height / 2)
+    val glow = if (focused) Gold.copy(alpha = 0.55f) else Gold.copy(alpha = 0.16f)
+    val borderColor = if (focused) Gold else Gold.copy(alpha = 0.5f)
+    val line = listOfNotNull(alert.title, alert.detail).joinToString(" · ")
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Row(
             modifier = Modifier
-                .width(IslandWidth)
+                .width(width)
                 .height(height)
                 .shadow(
-                    elevation = if (focused) 24.dp else 14.dp,
+                    elevation = if (focused) 18.dp else 10.dp,
                     shape = shape,
                     clip = false,
                     ambientColor = glow,
@@ -255,33 +279,26 @@ private fun IslandPill(alert: IslandAlert, onOpen: () -> Unit) {
                 .clip(shape)
                 .background(IslandNavy)
                 .border(width = if (focused) 2.dp else 1.dp, color = borderColor, shape = shape)
-                .onFocusChanged { state -> focused = state.isFocused }
+                .onFocusChanged {
+                    focused = it.isFocused
+                    onFocusChange(it.isFocused)
+                }
                 .clickable(onClick = onOpen)
-                .padding(horizontal = 14.dp),
+                .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             IslandMark(alert)
 
-            Column(modifier = Modifier.weight(1f)) {
+            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 Text(
-                    text = alert.title,
+                    text = line,
                     color = IslandInk,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val detail = alert.detail
-                if (detail != null) {
-                    Text(
-                        text = detail,
-                        color = Muted,
-                        fontSize = if (alert.tall) 12.sp else 11.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
             }
 
             val score = alert.score
@@ -289,54 +306,22 @@ private fun IslandPill(alert: IslandAlert, onOpen: () -> Unit) {
                 Text(
                     text = score,
                     color = Gold,
-                    fontSize = 18.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
                 )
-            }
-
-            if (alert.homeLogo != null || alert.awayLogo != null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    RemoteImage(
-                        url = alert.homeLogo,
-                        size = 24.dp,
-                        letter = alert.title.take(1),
-                    )
-                    RemoteImage(
-                        url = alert.awayLogo,
-                        size = 24.dp,
-                        letter = alert.title.take(1),
-                    )
-                }
-            }
-
-            val button = alert.button
-            if (button != null) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(Gold.copy(alpha = 0.16f))
-                        .border(1.dp, Gold.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                ) {
-                    Text(
-                        text = button,
-                        color = Gold,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                    )
-                }
             }
         }
     }
 }
 
-/** الأيقونة على اليمين: صور اللاعبين للهدف والتبديل، وإلا أيقونة الحالة. */
+/** الأيقونة على اليمين: شعارين 20dp، أو صور اللاعبين، وإلا أيقونة الحالة 18dp. */
 @Composable
 private fun IslandMark(alert: IslandAlert) {
     val people = alert.kind == IslandKind.GOAL || alert.kind == IslandKind.SUBSTITUTION
     if (people && (alert.player != null || alert.partner != null)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             Avatar(photo = alert.playerPhoto, letter = alert.player.orEmpty())
             val partner = alert.partner
             if (partner != null) {
@@ -345,31 +330,34 @@ private fun IslandMark(alert: IslandAlert) {
         }
         return
     }
+    if (alert.homeLogo != null || alert.awayLogo != null) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            RemoteImage(url = alert.homeLogo, size = IslandLogoSize, letter = alert.title.take(1))
+            RemoteImage(url = alert.awayLogo, size = IslandLogoSize, letter = alert.title.take(1))
+        }
+        return
+    }
     Box(
-        modifier = Modifier
-            .size(30.dp)
-            .clip(CircleShape)
-            .background(Gold.copy(alpha = 0.16f))
-            .border(1.dp, Gold.copy(alpha = 0.45f), CircleShape),
+        modifier = Modifier.size(IslandMarkSize),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = alert.player?.take(1) ?: markOf(alert),
             color = Gold,
-            fontSize = 14.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            softWrap = false,
         )
     }
 }
 
 @Composable
 private fun Avatar(photo: String?, letter: String) {
-    RemoteImage(
-        url = photo,
-        size = 28.dp,
-        letter = letter,
-        modifier = Modifier.border(1.dp, Gold.copy(alpha = 0.35f), CircleShape),
-    )
+    RemoteImage(url = photo, size = IslandLogoSize, letter = letter)
 }
 
 private fun markOf(alert: IslandAlert): String = alert.icon ?: when (alert.kind) {
@@ -383,19 +371,4 @@ private fun markOf(alert: IslandAlert): String = alert.icon ?: when (alert.kind)
     IslandKind.FAVORITE_MATCH -> "⭐"
     IslandKind.PRAYER -> "🕌"
     IslandKind.WEATHER -> "🌤"
-}
-
-/** نقط صغيرة تحت الجزيرة بتوري فيها كام تنبيه وفين إحنا. */
-@Composable
-private fun IslandDots(count: Int, active: Int) {
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        repeat(count.coerceAtMost(6)) { dot ->
-            Box(
-                modifier = Modifier
-                    .size(4.dp)
-                    .clip(CircleShape)
-                    .background(if (dot == active % 6) Gold else Gold.copy(alpha = 0.28f)),
-            )
-        }
-    }
 }

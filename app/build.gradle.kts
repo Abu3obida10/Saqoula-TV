@@ -19,8 +19,8 @@ android {
         // 0.67.0: مسح شامل لكل الشاشات — مساحة كاملة (هامش 8dp أفقي وصفر فوق/تحت)،
         // سطر تبويبات واحد، صفوف 44dp وخطوط أكبر.
         // 0.68.0: زرع 6 حسابات Xtream تلقائيًا على أول تشغيل (assets/xtream_seed.json).
-        versionCode = 82
-        versionName = "0.68.0"
+        versionCode = 83
+        versionName = "0.66.3"
     }
 
     signingConfigs {
