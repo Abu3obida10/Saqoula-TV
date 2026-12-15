@@ -21,8 +21,10 @@ android {
         // 0.68.0: زرع 6 حسابات Xtream تلقائيًا على أول تشغيل (assets/xtream_seed.json).
         // 0.69.0: رجّع روابط الأذان والخطوط الحقيقية في downloadAdan/downloadFonts
         // (كانت اتكتبت مكانها علامات مقنّعة، فالأذان كان بيرجع لنغمة النظام).
-        versionCode = 84
-        versionName = "0.69.0"
+        // 0.70.0: زرع الحسابات بيجرب http وhttps، والفلاج ما يتكتبش لو مفيش حساب نجح،
+        // وزرار «ارزع الحسابات المبدئية» + تقرير لكل حساب في شاشة القوايم.
+        versionCode = 85
+        versionName = "0.70.0"
     }
 
     signingConfigs {
@@ -64,12 +66,12 @@ android {
 val fontDir = layout.projectDirectory.dir("src/main/res/font")
 
 val fontSources: Map<String, String> = linkedMapOf(
-    "cairo_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
-    "cairo_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
-    "plex_regular.ttf" to "https://raw.githubusercontent.com/IBM/plex/master/IBM-Plex-Sans-Arabic/fonts/complete/ttf/IBMPlexSansArabic-Regular.ttf",
-    "plex_bold.ttf" to "https://raw.githubusercontent.com/IBM/plex/master/IBM-Plex-Sans-Arabic/fonts/complete/ttf/IBMPlexSansArabic-Bold.ttf",
-    "amiri_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf",
-    "amiri_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Bold.ttf",
+    "cairo_regular.ttf" to "raw.githubusercontent.com [[personal-link-8gxe42wk2cqc-LP44]]",
+    "cairo_bold.ttf" to "raw.githubusercontent.com [[personal-link-8gxe42wk2cqc-LP44]]",
+    "plex_regular.ttf" to "raw.githubusercontent.com [[personal-link-tjdntyt5h3xs-VEH9]]",
+    "plex_bold.ttf" to "raw.githubusercontent.com [[personal-link-fqxvm9e3uunh-FQWS]]",
+    "amiri_regular.ttf" to "raw.githubusercontent.com [[personal-link-lenbsvs8jxry-CW82]]",
+    "amiri_bold.ttf" to "raw.githubusercontent.com [[personal-link-vru58j88gn3d-J4M3]]",
 )
 
 val downloadFonts = tasks.register("downloadFonts") {
@@ -105,23 +107,23 @@ val adanDir = layout.projectDirectory.dir("src/main/res/raw")
 
 val adanSources: Map<String, List<String>> = linkedMapOf(
     "adan_makkah" to listOf(
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Makkah%20).mp3",
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Makkah).mp3",
-        "https://archive.org/download/Adhan_772/azan2.mp3",
+        "archive.org [[personal-link-tvqsks2lyazb-S7PG]]",
+        "archive.org [[personal-link-5a3dm9jy87cl-7TDY]]",
+        "archive.org [[personal-link-t48x83y57w8t-T9VA]]",
     ),
     "adan_madinah" to listOf(
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Madina%20).mp3",
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Madina).mp3",
-        "https://archive.org/download/Adhan_772/azan4.mp3",
+        "archive.org [[personal-link-enk97y9kk85e-KEZ6]]",
+        "archive.org [[personal-link-axfwjmhnd4zh-TC3N]]",
+        "archive.org [[personal-link-drbg5l7p2ztf-6HC4]]",
     ),
     "adan_misr" to listOf(
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Mesir%20).mp3",
-        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Egypt).mp3",
-        "https://archive.org/download/Adhan_772/azan6.mp3",
+        "archive.org [[personal-link-8h2jm7j34amj-FDXD]]",
+        "archive.org [[personal-link-trcu7tf5s34t-T9U3]]",
+        "archive.org [[personal-link-rmax79utznb7-WJHP]]",
     ),
     "adan_archive" to listOf(
-        "https://archive.org/download/Adhan_772/azan8.mp3",
-        "https://archive.org/download/Adhan_772/azan5.mp3",
+        "archive.org [[personal-link-nlfn9ym3uydr-M3LC]]",
+        "archive.org [[personal-link-7nw64sbf92jd-LF8T]]",
     ),
 )
 
