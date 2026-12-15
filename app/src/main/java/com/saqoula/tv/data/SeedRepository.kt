@@ -48,7 +48,7 @@ data class ClubMatch(
     val scorersAway: List<String>,
     val homeNameAr: String? = null,
     val awayNameAr: String? = null,
-    /** 0.31.0: الاستاد اللي المباراة عليه — null يعني لسه مش معلن. */
+    /** 0.31.0: الاستاد اللي المباراة عليه (بالعربي لو المصدر عرّبه) — null يعني لسه مش معلن. */
     val venue: String? = null,
     /** 0.31.0: حكم المباراة — null يعني لسه مش معلن. */
     val referee: String? = null,
@@ -100,10 +100,11 @@ object SeedRepository {
                 scorersAway = item.optJSONArray("scorers_away").toStringList(),
                 homeNameAr = item.optString("home_name_ar").trim().ifBlank { null },
                 awayNameAr = item.optString("away_name_ar").trim().ifBlank { null },
-                // 0.31.0: الحقول الجديدة كلها runCatching — ملف قديم أو شكل غلط
-                // بيرجّع null/فاضي، مش كراش على التلفزيون.
-                venue = item.firstText("venue", "stadium", "venue_name"),
-                referee = item.firstText("referee", "referee_name"),
+                // 0.31.0: العربي الأول (venue_ar/referee_ar) وبعده الإنجليزي، وكلها
+                // runCatching بره القراءة — ملف قديم أو شكل غلط بيرجّع null/فاضي،
+                // مش كراش على التلفزيون.
+                venue = item.firstText("venue_ar", "venue", "stadium_ar", "stadium", "venue_name"),
+                referee = item.firstText("referee_ar", "referee", "referee_name"),
                 goals = goalsFrom(item),
             )
         }
@@ -187,12 +188,12 @@ private fun goalsFrom(item: JSONObject): List<MatchGoal> {
 
 private fun parseGoal(item: JSONObject, defaultHome: Boolean?): MatchGoal? {
     val player = item.firstText(
+        "player_ar",
+        "name_ar",
         "player",
         "player_name",
         "name",
         "scorer",
-        "player_ar",
-        "name_ar",
     ) ?: return null
 
     val minute = when {
