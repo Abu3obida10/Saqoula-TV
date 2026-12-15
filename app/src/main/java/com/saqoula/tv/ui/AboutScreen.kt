@@ -77,7 +77,7 @@ fun AboutScreen(onBack: () -> Unit) {
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        text = "ساقولة TV • النسخة ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                        text = "ريال TV • النسخة ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
                         color = Muted,
                         fontSize = SaqoulaType.caption,
                     )
@@ -180,11 +180,11 @@ fun AboutScreen(onBack: () -> Unit) {
 
 /** سجل مختصر: رقم النسخة + أهم حاجة فيها. آخر 5 نسخ بس. */
 private val changelog: List<Pair<String, String>> = listOf(
-    "0.22.0" to "لوحة خطأ موحّدة في كل الشاشات، فحص شامل للأحجام والتركيز، نسخة احتياطية للإعدادات، وشاشة «عن التطبيق»",
-    "0.21.0" to "شاشة ترحيب أول مرة، أيقونة وبانر جداد، وتحسينات أداء للرئيسية على الأجهزة الضعيفة",
-    "0.20.0" to "جداول الترتيب للمصري والإسباني والإنجليزي وأبطال أوروبا، وصفحة لكل فريق",
-    "0.19.0" to "شاشة الأخبار وصفحة الخبر جوه التطبيق",
-    "0.17.0" to "التحديث الذاتي من GitHub وخطوط عربية مفتوحة المصدر",
+    "0.27.0" to "اسم التطبيق بقى «ريال TV»، وشاشة الترحيب اتشالت — بيفتح على الرئيسية على طول",
+    "0.26.0" to "شاشة الهدافين وشاشة الطقس بالتفاصيل، وملخص الصباح في الإعدادات",
+    "0.25.0" to "يشتغل من غير نت: كاش للبيانات والصور على الجهاز، وحد لطلبات الشبكة",
+    "0.23.0" to "نسخة احتياطية للإعدادات (تصدير واستيراد) ولوحة خطأ موحّدة في كل الشاشات",
+    "0.22.0" to "فحص شامل للأحجام والتركيز، وترتيب الـcommits، وشاشة «عن التطبيق»",
 )
 
 /** مصادر البيانات المعلنة. */
@@ -225,7 +225,7 @@ private fun copyLink(context: Context, link: String): Boolean = try {
     if (manager == null) {
         false
     } else {
-        manager.setPrimaryClip(ClipData.newPlainText("Saqoula TV", link))
+        manager.setPrimaryClip(ClipData.newPlainText("Real TV", link))
         true
     }
 } catch (error: Exception) {

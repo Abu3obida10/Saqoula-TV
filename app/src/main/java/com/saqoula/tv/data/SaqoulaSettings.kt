@@ -22,9 +22,8 @@ data class PrayerCity(
  *
  * 0.16.0: مفاتيح التنبيهات — مفتاح عام لتنبيهات المباريات، ومفتاح لكل صلاة،
  * ومفتاح صوت إشعار الأذان.
- * 0.21.0: welcomeSeen — شاشة الترحيب بتظهر مرة واحدة بس، و«إعادة الترحيب»
- * في الإعدادات بترجّعها.
  * 0.26.0: morningBriefEnabled / morningBriefHour — ملخص الصباح.
+ * 0.27.0: اتشال welcomeSeen مع شاشة الترحيب خالص.
  */
 data class AppSettings(
     val userName: String = DEFAULT_USER_NAME,
@@ -38,7 +37,6 @@ data class AppSettings(
     val prayerMaghrib: Boolean = true,
     val prayerIsha: Boolean = true,
     val prayerSound: Boolean = true,
-    val welcomeSeen: Boolean = false,
     // 0.26.0: ملخص الصباح — إشعار يومي اختياري بالساعة اللي يختارها المستخدم.
     val morningBriefEnabled: Boolean = false,
     val morningBriefHour: Int = 8,
@@ -113,7 +111,6 @@ object SaqoulaSettings {
     private const val KEY_PRAYER_MAGHRIB = "prayer_maghrib"
     private const val KEY_PRAYER_ISHA = "prayer_isha"
     private const val KEY_PRAYER_SOUND = "prayer_sound"
-    private const val KEY_WELCOME_SEEN = "welcome_seen"
     private const val KEY_MORNING_ENABLED = "morning_brief_enabled"
     private const val KEY_MORNING_HOUR = "morning_brief_hour"
 
@@ -136,7 +133,6 @@ object SaqoulaSettings {
             prayerMaghrib = prefs.getBoolean(KEY_PRAYER_MAGHRIB, true),
             prayerIsha = prefs.getBoolean(KEY_PRAYER_ISHA, true),
             prayerSound = prefs.getBoolean(KEY_PRAYER_SOUND, true),
-            welcomeSeen = prefs.getBoolean(KEY_WELCOME_SEEN, false),
             morningBriefEnabled = prefs.getBoolean(KEY_MORNING_ENABLED, false),
             morningBriefHour = prefs.getInt(KEY_MORNING_HOUR, 8).coerceIn(0, 23),
         )
@@ -146,12 +142,6 @@ object SaqoulaSettings {
         val name = value.trim().ifBlank { DEFAULT_USER_NAME }.take(24)
         state = state.copy(userName = name)
         prefs(context).edit().putString(KEY_USER_NAME, name).apply()
-    }
-
-    /** شاشة الترحيب بتظهر أول مرة بس؛ «إعادة الترحيب» بتصفّر المفتاح ده. */
-    fun setWelcomeSeen(context: Context, seen: Boolean) {
-        state = state.copy(welcomeSeen = seen)
-        prefs(context).edit().putBoolean(KEY_WELCOME_SEEN, seen).apply()
     }
 
     fun setCity(context: Context, index: Int) {
