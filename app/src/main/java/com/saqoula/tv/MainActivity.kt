@@ -1,5 +1,3 @@
-package com.saqoula.tv
-
 import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
@@ -54,6 +52,8 @@ import com.saqoula.tv.ui.NotificationPermissionGate
 import com.saqoula.tv.ui.QuranScreen
 import com.saqoula.tv.ui.RadioScreen
 import com.saqoula.tv.ui.SettingsScreen
+import com.saqoula.tv.ui.StandingsScreen
+import com.saqoula.tv.ui.TeamScreen
 import com.saqoula.tv.ui.theme.SaqoulaEase
 import com.saqoula.tv.ui.theme.SaqoulaFonts
 import com.saqoula.tv.ui.theme.SaqoulaLook
@@ -64,12 +64,15 @@ import com.saqoula.tv.update.Updater
 /**
  * الشاشة الحالية. الحالة محفوظة بـrememberSaveable عشان لو النظام قتل التطبيق
  * يرجع لنفس المكان، ومعاها مفتاح المباراة عشان صفحة التفاصيل تلاقي بياناتها تاني،
- * ومعاها رابط الخبر في 0.19.0 عشان لو رجعنا للخبر بعد قتل التطبيق يفتح زي ما هو.
+ * ومعاها رابط الخبر في 0.19.0 عشان لو رجعنا للخبر بعد قتل التطبيق يفتح زي ما هو،
+ * وصفحة الفريق في 0.20.0 بتحفظ اسم الفريق عشان ترجع زي ما هي.
  */
 sealed class Screen {
     data object Home : Screen()
     data object Matches : Screen()
     data class MatchDetails(val matchKey: String) : Screen()
+    data object Standings : Screen()
+    data class TeamDetails(val name: String, val nameAr: String) : Screen()
     data object Favorites : Screen()
     data object News : Screen()
     data class Article(val title: String, val link: String) : Screen()
@@ -95,6 +98,8 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Home -> listOf("home")
             is Screen.Matches -> listOf("matches")
             is Screen.MatchDetails -> listOf("details", screen.matchKey)
+            is Screen.Standings -> listOf("standings")
+            is Screen.TeamDetails -> listOf("team", screen.name, screen.nameAr)
             is Screen.Favorites -> listOf("favorites")
             is Screen.News -> listOf("news")
             is Screen.Article -> listOf("article", screen.title, screen.link)
@@ -111,6 +116,11 @@ private val screenSaver = listSaver<Screen, String>(
         when (saved.firstOrNull()) {
             "matches" -> Screen.Matches
             "details" -> Screen.MatchDetails(saved.getOrElse(1) { "" })
+            "standings" -> Screen.Standings
+            "team" -> Screen.TeamDetails(
+                name = saved.getOrElse(1) { "" },
+                nameAr = saved.getOrElse(2) { "" },
+            )
             "favorites" -> Screen.Favorites
             "news" -> Screen.News
             "article" -> Screen.Article(
@@ -195,6 +205,13 @@ private fun SaqoulaApp() {
     var matches by remember { mutableStateOf(SeedRepository.matches(context)) }
     val reducedMotion = LocalReducedMotion.current
 
+    // صفحة الفريق بترجع للمكان اللي اتفتحت منه (الترتيب أو تفاصيل المباراة).
+    var teamReturn by remember { mutableStateOf<Screen>(Screen.Home) }
+    val openTeam: (String, String?) -> Unit = { name, arabic ->
+        teamReturn = screen
+        screen = Screen.TeamDetails(name, arabic.orEmpty())
+    }
+
     // نسخة واحدة من قايمة المباريات بتتقرأ من الشبكة مرة واحدة وتتشارك بين الشاشات.
     LaunchedEffect(Unit) {
         val fresh = RemoteData.matches()
@@ -234,6 +251,7 @@ private fun SaqoulaApp() {
             "apps" -> Screen.AllApps
             "favorites" -> Screen.Favorites
             "matches" -> Screen.Matches
+            "standings" -> Screen.Standings
             "news" -> Screen.News
             "media" -> Screen.Media
             "iptv" -> Screen.Iptv
@@ -290,9 +308,21 @@ private fun SaqoulaApp() {
                         match = match,
                         matches = matches,
                         onBack = { screen = Screen.Home },
+                        onOpenTeam = openTeam,
                     )
                 }
             }
+
+            is Screen.Standings -> StandingsScreen(
+                onOpenTeam = openTeam,
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.TeamDetails -> TeamScreen(
+                teamName = current.name,
+                teamNameAr = current.nameAr.ifBlank { null },
+                onBack = { screen = teamReturn },
+            )
 
             is Screen.Favorites -> FavoritesScreen(
                 matches = matches,
