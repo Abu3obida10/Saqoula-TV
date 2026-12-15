@@ -1,0 +1,6 @@
+[
+  { "id": "makkah", "label": "أذان الحرم المكي", "raw": "adan_makkah" },
+  { "id": "madinah", "label": "أذان المسجد النبوي", "raw": "adan_madinah" },
+  { "id": "misr", "label": "أذان مصري", "raw": "adan_misr" },
+  { "id": "archive", "label": "أذان (تسجيل أرشيف)", "raw": "adan_archive" }
+]
