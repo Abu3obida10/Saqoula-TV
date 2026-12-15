@@ -288,5 +288,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "Sardar Azmoun",
+      "player_ar": null,
+      "player_id": 626,
+      "team": "Iran",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 2,
+      "name": "Akram Afif",
+      "player_ar": null,
+      "player_id": 44951,
+      "team": "Qatar",
+      "team_ar": "قطر",
+      "assists": 3,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44951"
+    },
+    {
+      "rank": 3,
+      "name": "Ali Jasim",
+      "player_ar": null,
+      "player_id": 82681,
+      "team": "Iraq",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 4,
+      "name": "Mus'ab Al-Batat",
+      "player_ar": null,
+      "player_id": 12945,
+      "team": "Palestine",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 5,
+      "name": "Saman Ghoddos",
+      "player_ar": null,
+      "player_id": 46852,
+      "team": "Iran",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 6,
+      "name": "Almoez Ali",
+      "player_ar": null,
+      "player_id": 54228,
+      "team": "Qatar",
+      "team_ar": "قطر",
+      "assists": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/54228"
+    },
+    {
+      "rank": 7,
+      "name": "Ali Saleh",
+      "player_ar": null,
+      "player_id": 55237,
+      "team": "UAE",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Jaloliddin Masharipov",
+      "player_ar": null,
+      "player_id": 55475,
+      "team": "Uzbekistan",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 9,
+      "name": "Yazan Al-Naimat",
+      "player_ar": null,
+      "player_id": 90414,
+      "team": "Jordan",
+      "team_ar": "الأردن",
+      "assists": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/90414"
+    },
+    {
+      "rank": 10,
+      "name": "Gethin Jones",
+      "player_ar": null,
+      "player_id": 41401,
+      "team": "Australia",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 11,
+      "name": "Milad Mohammadi",
+      "player_ar": null,
+      "player_id": 41585,
+      "team": "Iran",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Craig Goodwin",
+      "player_ar": null,
+      "player_id": 42384,
+      "team": "Australia",
+      "team_ar": "أستراليا",
+      "assists": 1,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42384"
+    },
+    {
+      "rank": 13,
+      "name": "Ali Lajami",
+      "player_ar": null,
+      "player_id": 45651,
+      "team": "Saudi Arabia",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Mukhtar Ali",
+      "player_ar": null,
+      "player_id": 47438,
+      "team": "Saudi Arabia",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "Đỗ Hùng Dũng",
+      "player_ar": null,
+      "player_id": 62435,
+      "team": "Vietnam",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:07.147839+02:00"
 }

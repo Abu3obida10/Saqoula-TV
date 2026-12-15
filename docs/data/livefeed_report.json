@@ -1,20 +1,18 @@
 {
-  "updated_at": "2026-12-15T17:45:43.535560+02:00",
+  "updated_at": "2026-12-15T20:14:56.909075+02:00",
   "page": "https://live-feed.net/tv-guide",
   "page_date": "2026-12-15",
   "server_offset_hours": 3.0,
-  "rows_today": 14,
+  "rows_today": 12,
   "rows_by_date": [
     {
       "server_date": "2026-12-15",
-      "rows": 14
+      "rows": 12
     }
   ],
   "matched_rows": 12,
-  "rejected_rows": 2,
-  "rejected_by_reason": {
-    "no_team_match": 2
-  },
+  "rejected_rows": 0,
+  "rejected_by_reason": {},
   "matches_total": 109,
   "with_commentator_before": 10,
   "with_commentator_after": 13,
@@ -255,21 +253,6 @@
       "written": []
     }
   ],
-  "rejected": [
-    {
-      "row": "Al Bukayriyah x Jeddah",
-      "league": "Division 1",
-      "kickoff_cairo": "2026-12-15 14:20",
-      "reason": "no_team_match",
-      "candidates": null
-    },
-    {
-      "row": "Damac x Al Raed",
-      "league": "Division 1",
-      "kickoff_cairo": "2026-12-15 14:30",
-      "reason": "no_team_match",
-      "candidates": null
-    }
-  ],
+  "rejected": [],
   "note": "الصفحة بتنشر جدول اليوم بس — أي مباراة بتاخد بياناتها يومها والكاش بيحفظها بعد كده"
 }

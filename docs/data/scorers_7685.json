@@ -288,5 +288,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "Mohamed Salah",
+      "player_ar": null,
+      "player_id": 1439,
+      "team": "Trabzonspor",
+      "team_ar": "طرابزون سبور",
+      "assists": 4,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1439"
+    },
+    {
+      "rank": 2,
+      "name": "Stefano Sensi",
+      "player_ar": null,
+      "player_id": 41442,
+      "team": "CSKA Sofia",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 3,
+      "name": "Alexandru Cicaldau",
+      "player_ar": null,
+      "player_id": 57340,
+      "team": "CS Universitatea Craiova",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 4,
+      "name": "Ibrahim Adel",
+      "player_ar": null,
+      "player_id": 70341,
+      "team": "FC Nordsjælland",
+      "team_ar": "نوردشيلاند",
+      "assists": 3,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/70341"
+    },
+    {
+      "rank": 5,
+      "name": "Charles de Ketelaere",
+      "player_ar": null,
+      "player_id": 71637,
+      "team": "Atalanta",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 6,
+      "name": "Carlos Mora",
+      "player_ar": null,
+      "player_id": 77970,
+      "team": "CS Universitatea Craiova",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 7,
+      "name": "Pau Victor",
+      "player_ar": null,
+      "player_id": 81565,
+      "team": "SC Braga",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Ibrahim Osman",
+      "player_ar": null,
+      "player_id": 130012,
+      "team": "Brighton",
+      "team_ar": "برايتون",
+      "assists": 3,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/130012"
+    },
+    {
+      "rank": 9,
+      "name": "Georginio Rutter",
+      "player_ar": null,
+      "player_id": 72122,
+      "team": "Brighton",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 10,
+      "name": "Tolu Arokodare",
+      "player_ar": null,
+      "player_id": 81278,
+      "team": "Ajax",
+      "team_ar": "أياكس",
+      "assists": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/81278"
+    },
+    {
+      "rank": 11,
+      "name": "Jiří Sláma",
+      "player_ar": null,
+      "player_id": 82847,
+      "team": "FK Jablonec",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Daniel Dos Santos",
+      "player_ar": null,
+      "player_id": 95135,
+      "team": "FC Lugano",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 13,
+      "name": "Oscar Gloukh",
+      "player_ar": null,
+      "player_id": 109229,
+      "team": "Ajax",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Luka juricic",
+      "player_ar": null,
+      "player_id": 115393,
+      "team": "Borac Banjaluka",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "Vladimir Lučić",
+      "player_ar": null,
+      "player_id": 135860,
+      "team": "FK Crvena zvezda",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:07.267112+02:00"
 }

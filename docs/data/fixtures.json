@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:42:06.934574+02:00",
+  "updated_at": "2026-12-15T20:08:22.657203+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com",
   "count": 109,
@@ -50,9 +50,9 @@
       "home_ar": "الحزم",
       "away_ar": "القادسية",
       "kickoff": "2026-12-15T16:50:00+02:00",
-      "status": "halftime",
+      "status": "finished",
       "home_score": 1,
-      "away_score": 3,
+      "away_score": 6,
       "channel": "ثمانية 2",
       "venue": "Ar-Rass Stadium (Al Hazm Club Stadium)",
       "venue_ar": "استاد الرس",
@@ -106,6 +106,39 @@
           "penalty": false,
           "player_ar": null,
           "assist_ar": null
+        },
+        {
+          "minute": 64,
+          "team": "away",
+          "player": "Julian Quinones",
+          "player_id": 251296,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44031",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null
+        },
+        {
+          "minute": 73,
+          "team": "away",
+          "player": "Nacho Fernández",
+          "player_id": 329562,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3432",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null
+        },
+        {
+          "minute": 76,
+          "team": "away",
+          "player": "Abdullah Al Salem",
+          "player_id": 538390,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4738",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null
         }
       ],
       "lineups_365": {
@@ -129,8 +162,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Al-Hazem x Al-Qadsiah — 2026-12-15 16:50 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T14:50:00Z",
+      "kickoff_cairo": "2026-12-15T16:50"
     },
     {
       "game_id": 4804785,
@@ -142,9 +177,9 @@
       "home_ar": "الجونة",
       "away_ar": "أبو قير للأسمدة",
       "kickoff": "2026-12-15T17:00:00+02:00",
-      "status": "halftime",
+      "status": "finished",
       "home_score": 1,
-      "away_score": 0,
+      "away_score": 1,
       "channel": "ON Sport",
       "venue": "Khaled Bichara Stadium",
       "venue_ar": "استاد خالد بشارة",
@@ -161,6 +196,17 @@
           "assist": null,
           "own_goal": false,
           "penalty": true,
+          "player_ar": null
+        },
+        {
+          "minute": 90,
+          "team": "away",
+          "player": "Ziad Farag",
+          "player_id": 53864854,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/85761",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false,
           "player_ar": null
         }
       ],
@@ -185,8 +231,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "El Gouna x Abu Qir Fertilizers — 2026-12-15 17:00 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T15:00:00Z",
+      "kickoff_cairo": "2026-12-15T17:00"
     },
     {
       "game_id": 4789401,
@@ -198,21 +246,56 @@
       "home_ar": "أهلي جدة",
       "away_ar": "الاتفاق",
       "kickoff": "2026-12-15T19:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
+      "status": "halftime",
+      "home_score": 2,
+      "away_score": 1,
       "channel": "ثمانية 1",
       "venue": "King Abdullah Sports City",
       "venue_ar": "مدينة الملك عبدالله الرياضية",
       "referee": "Ali Al Qahtani",
-      "referee_ar": null,
+      "referee_ar": "0",
       "lineups_available": true,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 19,
+          "team": "home",
+          "player": "Matheus Gonçalves",
+          "player_id": 67052230,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/122160",
+          "assist": "Zakaria Hawsawi",
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": null
+        },
+        {
+          "minute": 41,
+          "team": "home",
+          "player": "Wenderson Galeno",
+          "player_id": 3139801,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52776",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null
+        },
+        {
+          "minute": 45,
+          "team": "away",
+          "player": "Jack Hendry",
+          "player_id": 939165,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44449",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null
+        }
+      ],
       "lineups_365": {
         "home": 11,
         "away": 11,
-        "home_formation": "4-3-3",
-        "away_formation": "4-4-1-1",
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
@@ -225,8 +308,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Al-Ahli x Al-Ettifaq — 2026-12-15 19:30 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T17:00:00Z",
+      "kickoff_cairo": "2026-12-15T19:00"
     },
     {
       "game_id": 4804787,
@@ -238,16 +323,24 @@
       "home_ar": "القناة",
       "away_ar": "الاتحاد",
       "kickoff": "2026-12-15T20:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
+      "status": "halftime",
+      "home_score": 0,
+      "away_score": 0,
       "channel": "ON Sport",
       "venue": "Suez Canal Stadium",
       "venue_ar": "استاد قناة السويس",
       "referee": "Mohamed Al Kalawy",
       "referee_ar": "حماده القلاوى",
-      "lineups_available": null,
+      "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-4-2",
+        "away_formation": "4-2-3-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": "أون سبورت",
       "commentator_ar": "بلال علام",
       "commentator": "بلال علام",
@@ -261,8 +354,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Canal x Al-Ittihad — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T18:00:00Z",
+      "kickoff_cairo": "2026-12-15T20:00"
     },
     {
       "game_id": 4804789,
@@ -274,16 +369,24 @@
       "home_ar": "وادي دجلة",
       "away_ar": "سيراميكا كليوباترا",
       "kickoff": "2026-12-15T20:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
+      "status": "halftime",
+      "home_score": 0,
+      "away_score": 0,
       "channel": "ON Sport MAX",
       "venue": "Al Salam Stadium",
       "venue_ar": "استاد السلام",
       "referee": "Ahmed Ghandour",
       "referee_ar": null,
-      "lineups_available": null,
+      "lineups_available": true,
       "goals": [],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-3-3",
+        "away_formation": "4-3-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": "أون سبورت ماكس",
       "commentator_ar": "هشام معمر",
       "commentator": "هشام معمر",
@@ -297,8 +400,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Wadi Degla x Cleopatra FC — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T18:00:00Z",
+      "kickoff_cairo": "2026-12-15T20:00"
     },
     {
       "game_id": 4906035,
@@ -310,17 +415,416 @@
       "home_ar": "سامورا",
       "away_ar": "ريال بيتيس",
       "kickoff": "2026-12-15T20:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
+      "status": "halftime",
+      "home_score": 0,
+      "away_score": 0,
       "channel": "شاهد",
       "venue": "Estadio Ruta de la Plata",
       "venue_ar": "ملعب روتا دي لا بلاتا",
       "referee": "Mateo Busquets",
       "referee_ar": null,
-      "lineups_available": null,
+      "lineups_available": true,
       "goals": [],
+      "lineups": {
+        "home": [
+          {
+            "player_id": "371563",
+            "name": "Fran Arbol",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "304182",
+            "name": "Unai Dufur",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "CD",
+            "grid": "5"
+          },
+          {
+            "player_id": "333325",
+            "name": "Luis Luengo",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "CD-L",
+            "grid": "4"
+          },
+          {
+            "player_id": "333119",
+            "name": "Aleix Gorjón",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "CD-R",
+            "grid": "6"
+          },
+          {
+            "player_id": "375803",
+            "name": "Juanje",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "197274",
+            "name": "Carlos Ramos Blanco",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "CM-R",
+            "grid": "7"
+          },
+          {
+            "player_id": "300269",
+            "name": "Eudald Vergés",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "LM",
+            "grid": "3"
+          },
+          {
+            "player_id": "338152",
+            "name": "Guillem Rodríguez",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "RM",
+            "grid": "2"
+          },
+          {
+            "player_id": "376162",
+            "name": "Pau Mascaró",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "396481",
+            "name": "Izan Yurrieta",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "CF-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "375441",
+            "name": "Fabián Urzain",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "390091",
+            "name": "Manu González",
+            "name_ar": null,
+            "image": null,
+            "number": "31",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "181530",
+            "name": "Diego Llorente",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "145078",
+            "name": "Marc Bartra",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "213050",
+            "name": "Fran García",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "178978",
+            "name": "Héctor Bellerín",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "322908",
+            "name": "Nelson Deossa",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "283827",
+            "name": "Álvaro Fidalgo",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "359912",
+            "name": "Facundo Bernal",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "279790",
+            "name": "Troy Parrott",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "268601",
+            "name": "Aitor Ruibal",
+            "name_ar": null,
+            "image": null,
+            "number": "24",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "411284",
+            "name": "José Morante",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "formation_home": "3-4-3",
+        "formation_away": "4-2-3-1",
+        "subs_home": [
+          {
+            "player_id": "3133019",
+            "name": "Álvaro Alonso Hernando",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "356771",
+            "name": "Diego Moreno",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "389346",
+            "name": "José Albert",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "158259",
+            "name": "José Campaña",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "76142",
+            "name": "Álex Hidalgo",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "336584",
+            "name": "Isaiah Navarro",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "397864",
+            "name": "Mauro Costa",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "373774",
+            "name": "Eric Gómez",
+            "name_ar": null,
+            "image": null,
+            "number": "24",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "354464",
+            "name": "Javier Carbonell",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "319433",
+            "name": "Iker Piedra",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "395941",
+            "name": "Ángel Ortiz",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "292222",
+            "name": "Iker Losada",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "242008",
+            "name": "Marc Roca",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "300912",
+            "name": "Abde Ezzalzouli",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "70224",
+            "name": "Rodrigo Riquelme",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "283892",
+            "name": "Álvaro Valles",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "143564",
+            "name": "Isco",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "301526",
+            "name": "Natan",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "279660",
+            "name": "Diego Conde",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "336809",
+            "name": "Cucho Hernández",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/336809.png",
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "365scores.com",
+      "espn_id": "401938071",
       "attendance": 0,
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "3-4-3",
+        "away_formation": "4-2-3-1",
+        "source": "365scores.com"
+      },
       "channel_ar": "شاهد",
       "channel_en": "MBC Shahid",
       "platform": "MBC Shahid",
@@ -330,8 +834,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Zamora x Real Betis — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T18:00:00Z",
+      "kickoff_cairo": "2026-12-15T20:00"
     },
     {
       "game_id": 4906038,
@@ -343,17 +849,443 @@
       "home_ar": "أوروبا",
       "away_ar": "مالقا",
       "kickoff": "2026-12-15T20:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
+      "status": "halftime",
+      "home_score": 0,
+      "away_score": 0,
       "channel": "شاهد",
       "venue": "Camp Municipal de Futbol Nou Sardenya",
       "venue_ar": "ملعب نو ساردينيا",
       "referee": "Carlos Muñiz",
       "referee_ar": null,
-      "lineups_available": null,
+      "lineups_available": true,
       "goals": [],
+      "lineups": {
+        "home": [
+          {
+            "player_id": "394460",
+            "name": "Lucas García",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "328254",
+            "name": "Marcel Sgró",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "331374",
+            "name": "Alex Cano",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "331371",
+            "name": "Arnau Campeny",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "3113854",
+            "name": "Adrià López Padillo",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "376161",
+            "name": "Víctor Morales",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "CM",
+            "grid": "4"
+          },
+          {
+            "player_id": "3109216",
+            "name": "Joan Mascaró Amer",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "LM",
+            "grid": "8"
+          },
+          {
+            "player_id": "375913",
+            "name": "Guillem Cardelus",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "353692",
+            "name": "Khalid Noureddine",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "300309",
+            "name": "Youssef Zayzoun",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "LF",
+            "grid": "11"
+          },
+          {
+            "player_id": "332257",
+            "name": "Teto",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "RF",
+            "grid": "10"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "355503",
+            "name": "Carlos López",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "192430",
+            "name": "Einar Galilea",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "261199",
+            "name": "Fernando Calero",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "184488",
+            "name": "José Salinas",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "310869",
+            "name": "Álex Pastor",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "371564",
+            "name": "Izan Merino",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "274971",
+            "name": "Jens Cajuste",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "CM-R",
+            "grid": "4"
+          },
+          {
+            "player_id": "379032",
+            "name": "Adam Aznou",
+            "name_ar": null,
+            "image": null,
+            "number": "39",
+            "position": "LM",
+            "grid": "11"
+          },
+          {
+            "player_id": "3110513",
+            "name": "Juani",
+            "name_ar": null,
+            "image": null,
+            "number": "32",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "270610",
+            "name": "Eneko Jauregui",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "CF-L",
+            "grid": "9"
+          },
+          {
+            "player_id": "312338",
+            "name": "Haitam Abaida",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "formation_home": "4-3-3",
+        "formation_away": "4-4-2",
+        "subs_home": [
+          {
+            "player_id": "3113855",
+            "name": "Adrián Expósito López",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3103782",
+            "name": "Joel Cadenas Fernández",
+            "name_ar": null,
+            "image": null,
+            "number": "30",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "412177",
+            "name": "Víctor Edo",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "330008",
+            "name": "Enol Coto",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "5333315",
+            "name": "Pablo García Villalba",
+            "name_ar": null,
+            "image": null,
+            "number": "26",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3133540",
+            "name": "Santi Pallares Palau Ribes",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3113762",
+            "name": "Pedro José Cavaco Cancelo",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "412260",
+            "name": "Albert Tolosa",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "395135",
+            "name": "Marc Angles",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3132917",
+            "name": "Pol Caramés Pou",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3100037",
+            "name": "Nil Ruiz Pascual",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3113856",
+            "name": "Flavio André Ribeiro Guimaraes",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "271151",
+            "name": "Pablo Martínez",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "292225",
+            "name": "Ramón Enríquez",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "145565",
+            "name": "Juan Cruz",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "262061",
+            "name": "Juan Berrocal",
+            "name_ar": null,
+            "image": null,
+            "number": "25",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "388602",
+            "name": "Chupete",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "375796",
+            "name": "Óscar González",
+            "name_ar": null,
+            "image": null,
+            "number": "26",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "180444",
+            "name": "Joaquín Muñoz",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "373542",
+            "name": "Adrián Niño",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "319783",
+            "name": "Ángel Recio",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "388600",
+            "name": "Andres Cespedes",
+            "name_ar": null,
+            "image": null,
+            "number": "30",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "357858",
+            "name": "Rafa Rodríguez",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "365scores.com",
+      "espn_id": "401938086",
       "attendance": 0,
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-3-3",
+        "away_formation": "4-4-2",
+        "source": "365scores.com"
+      },
       "channel_ar": "شاهد",
       "channel_en": "MBC Shahid",
       "platform": "MBC Shahid",
@@ -363,8 +1295,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Europa x Málaga — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T18:00:00Z",
+      "kickoff_cairo": "2026-12-15T20:00"
     },
     {
       "game_id": 4845723,
@@ -403,8 +1337,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Bologna x Palermo — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T20:00:00Z",
+      "kickoff_cairo": "2026-12-15T22:00"
     },
     {
       "game_id": 4886862,
@@ -451,8 +1387,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Man City x Bradford — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T20:00:00Z",
+      "kickoff_cairo": "2026-12-15T22:00"
     },
     {
       "game_id": 4906030,
@@ -472,9 +1410,16 @@
       "venue_ar": "ملعب إيبيركاخا",
       "referee": "Alejandro Quintero",
       "referee_ar": null,
-      "lineups_available": null,
+      "lineups_available": true,
       "goals": [],
-      "attendance": 0,
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-3-3",
+        "away_formation": "4-3-3",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": "شاهد",
       "commentator_ar": "أحمد النفيسة",
       "commentator": "أحمد النفيسة",
@@ -484,8 +1429,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Real Zaragoza x Barcelona — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T20:00:00Z",
+      "kickoff_cairo": "2026-12-15T22:00"
     },
     {
       "game_id": 4906033,
@@ -494,7 +1441,7 @@
       "country_ar": "إسبانيا",
       "home": "Cartagena",
       "away": "Sevilla",
-      "home_ar": "قرطاجنة",
+      "home_ar": "كارتاخينا",
       "away_ar": "إشبيلية",
       "kickoff": "2026-12-15T22:00:00+02:00",
       "status": "scheduled",
@@ -517,8 +1464,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Cartagena x Sevilla — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T20:00:00Z",
+      "kickoff_cairo": "2026-12-15T22:00"
     },
     {
       "game_id": 4906039,
@@ -550,8 +1499,10 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Antequera x Villarreal — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T17:40:45.828963+02:00"
-      }
+        "fetched_at": "2026-12-15T17:45:43.535560+02:00"
+      },
+      "kickoff_utc": "2026-12-15T20:00:00Z",
+      "kickoff_cairo": "2026-12-15T22:00"
     },
     {
       "game_id": 4789400,
@@ -581,7 +1532,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T14:30:00Z",
+      "kickoff_cairo": "2026-12-16T16:30"
     },
     {
       "game_id": 4789394,
@@ -611,7 +1564,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T14:45:00Z",
+      "kickoff_cairo": "2026-12-16T16:45"
     },
     {
       "game_id": 4804806,
@@ -633,7 +1588,9 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T15:00:00Z",
+      "kickoff_cairo": "2026-12-16T17:00"
     },
     {
       "game_id": 4789399,
@@ -663,7 +1620,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T16:00:00Z",
+      "kickoff_cairo": "2026-12-16T18:00"
     },
     {
       "game_id": 4804799,
@@ -685,7 +1644,9 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T18:00:00Z",
+      "kickoff_cairo": "2026-12-16T20:00"
     },
     {
       "game_id": 4804805,
@@ -707,7 +1668,9 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T18:00:00Z",
+      "kickoff_cairo": "2026-12-16T20:00"
     },
     {
       "game_id": 4906029,
@@ -730,7 +1693,9 @@
       "lineups_available": null,
       "goals": [],
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T18:00:00Z",
+      "kickoff_cairo": "2026-12-16T20:00"
     },
     {
       "game_id": 4906036,
@@ -753,7 +1718,9 @@
       "lineups_available": null,
       "goals": [],
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T18:00:00Z",
+      "kickoff_cairo": "2026-12-16T20:00"
     },
     {
       "game_id": 4906051,
@@ -776,7 +1743,9 @@
       "lineups_available": null,
       "goals": [],
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T18:00:00Z",
+      "kickoff_cairo": "2026-12-16T20:00"
     },
     {
       "game_id": 4886863,
@@ -806,7 +1775,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T19:30:00Z",
+      "kickoff_cairo": "2026-12-16T21:30"
     },
     {
       "game_id": 4856829,
@@ -836,7 +1807,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T20:00:00Z",
+      "kickoff_cairo": "2026-12-16T22:00"
     },
     {
       "game_id": 4886861,
@@ -866,7 +1839,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T20:00:00Z",
+      "kickoff_cairo": "2026-12-16T22:00"
     },
     {
       "game_id": 4906027,
@@ -886,10 +1861,19 @@
       "venue_ar": "ملعب ألومبا",
       "referee": "Miguel Sesma",
       "referee_ar": null,
-      "lineups_available": null,
+      "lineups_available": true,
       "goals": [],
-      "attendance": 0,
-      "channel_ar": null
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-2-1-3",
+        "away_formation": "4-4-2",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T20:00:00Z",
+      "kickoff_cairo": "2026-12-16T22:00"
     },
     {
       "game_id": 4906031,
@@ -912,7 +1896,9 @@
       "lineups_available": null,
       "goals": [],
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T20:00:00Z",
+      "kickoff_cairo": "2026-12-16T22:00"
     },
     {
       "game_id": 4906032,
@@ -935,7 +1921,9 @@
       "lineups_available": null,
       "goals": [],
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T20:00:00Z",
+      "kickoff_cairo": "2026-12-16T22:00"
     },
     {
       "game_id": 4906034,
@@ -957,7 +1945,9 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-16T20:00:00Z",
+      "kickoff_cairo": "2026-12-16T22:00"
     },
     {
       "game_id": 4789395,
@@ -987,7 +1977,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T14:45:00Z",
+      "kickoff_cairo": "2026-12-17T16:45"
     },
     {
       "game_id": 4789397,
@@ -1003,8 +1995,8 @@
       "home_score": null,
       "away_score": null,
       "channel": null,
-      "venue": "King Fahd International Stadium",
-      "venue_ar": "استاد الملك فهد الدولي",
+      "venue": "Kingdom Arena",
+      "venue_ar": "كينغدم أرينا",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
@@ -1017,7 +2009,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T16:00:00Z",
+      "kickoff_cairo": "2026-12-17T18:00"
     },
     {
       "game_id": 4906049,
@@ -1040,7 +2034,9 @@
       "lineups_available": null,
       "goals": [],
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T18:00:00Z",
+      "kickoff_cairo": "2026-12-17T20:00"
     },
     {
       "game_id": 4906050,
@@ -1063,7 +2059,9 @@
       "lineups_available": null,
       "goals": [],
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T18:00:00Z",
+      "kickoff_cairo": "2026-12-17T20:00"
     },
     {
       "game_id": 4828834,
@@ -1093,7 +2091,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828835,
@@ -1123,7 +2123,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828836,
@@ -1153,7 +2155,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828837,
@@ -1183,7 +2187,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828838,
@@ -1213,7 +2219,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828839,
@@ -1243,7 +2251,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828840,
@@ -1273,7 +2283,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828841,
@@ -1303,7 +2315,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828842,
@@ -1333,7 +2347,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828843,
@@ -1363,7 +2379,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828844,
@@ -1393,7 +2411,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828845,
@@ -1423,7 +2443,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828846,
@@ -1453,7 +2475,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828847,
@@ -1483,7 +2507,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828848,
@@ -1513,7 +2539,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828849,
@@ -1543,7 +2571,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828850,
@@ -1573,7 +2603,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4828851,
@@ -1603,7 +2635,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4887227,
@@ -1626,7 +2660,9 @@
       "lineups_available": null,
       "goals": [],
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4906028,
@@ -1646,12 +2682,21 @@
       "venue_ar": "ملعب أدولفو سواريث البلدي",
       "referee": null,
       "referee_ar": null,
-      "lineups_available": null,
+      "lineups_available": true,
       "goals": [],
-      "attendance": 0,
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": null,
+        "away_formation": null,
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
       "channel_ar": null,
       "commentator_ar": "عصام عبده",
-      "commentator": "عصام عبده"
+      "commentator": "عصام عبده",
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4906037,
@@ -1674,7 +2719,9 @@
       "lineups_available": null,
       "goals": [],
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-17T20:00:00Z",
+      "kickoff_cairo": "2026-12-17T22:00"
     },
     {
       "game_id": 4789396,
@@ -1704,7 +2751,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-18T13:00:00Z",
+      "kickoff_cairo": "2026-12-18T15:00"
     },
     {
       "game_id": 4789393,
@@ -1734,7 +2783,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-18T14:45:00Z",
+      "kickoff_cairo": "2026-12-18T16:45"
     },
     {
       "game_id": 4886669,
@@ -1756,7 +2807,9 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-18T16:00:00Z",
+      "kickoff_cairo": "2026-12-18T18:00"
     },
     {
       "game_id": 4732588,
@@ -1786,7 +2839,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-18T17:30:00Z",
+      "kickoff_cairo": "2026-12-18T19:30"
     },
     {
       "game_id": 4886676,
@@ -1808,7 +2863,9 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-18T19:00:00Z",
+      "kickoff_cairo": "2026-12-18T21:00"
     },
     {
       "game_id": 4904316,
@@ -1830,7 +2887,9 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-18T19:00:00Z",
+      "kickoff_cairo": "2026-12-18T21:00"
     },
     {
       "game_id": 4755309,
@@ -1860,7 +2919,9 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-18T19:30:00Z",
+      "kickoff_cairo": "2026-12-18T21:30"
     },
     {
       "game_id": 4732586,
@@ -1879,7 +2940,9 @@
       "venue": "Via Del Mare",
       "attendance": 0,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-18T19:45:00Z",
+      "kickoff_cairo": "2026-12-18T21:45"
     },
     {
       "game_id": 4741949,
@@ -1898,7 +2961,9 @@
       "venue": "Gtech Community Stadium",
       "venue_ar": "جيتك كوميونيتي ستاديوم",
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "kickoff_cairo": "2026-12-19T14:30"
     },
     {
       "game_id": 4750743,
@@ -1919,7 +2984,9 @@
       "channel_ar": "بي إن سبورت 1 HD",
       "referee_ar": "90",
       "referee": "90",
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T13:00:00Z",
+      "kickoff_cairo": "2026-12-19T15:00"
     },
     {
       "game_id": 4886717,
@@ -1936,7 +3003,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T13:00:00Z",
+      "kickoff_cairo": "2026-12-19T15:00"
     },
     {
       "game_id": 4732583,
@@ -1955,7 +3024,9 @@
       "venue": "Mapei Stadium",
       "attendance": 0,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "kickoff_cairo": "2026-12-19T16:00"
     },
     {
       "game_id": 4755300,
@@ -1972,7 +3043,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "kickoff_cairo": "2026-12-19T16:30"
     },
     {
       "game_id": 4755303,
@@ -1989,7 +3062,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "kickoff_cairo": "2026-12-19T16:30"
     },
     {
       "game_id": 4755304,
@@ -2008,7 +3083,9 @@
       "venue": "WWK Arena",
       "attendance": 0,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "kickoff_cairo": "2026-12-19T16:30"
     },
     {
       "game_id": 4755306,
@@ -2027,7 +3104,9 @@
       "venue": "BayArena",
       "attendance": 0,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "kickoff_cairo": "2026-12-19T16:30"
     },
     {
       "game_id": 4741944,
@@ -2046,7 +3125,9 @@
       "venue": "Etihad Stadium",
       "venue_ar": "ملعب الاتحاد",
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "kickoff_cairo": "2026-12-19T17:00"
     },
     {
       "game_id": 4741946,
@@ -2065,7 +3146,9 @@
       "venue": "Elland Road",
       "venue_ar": "إيلاند رود",
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "kickoff_cairo": "2026-12-19T17:00"
     },
     {
       "game_id": 4741951,
@@ -2082,7 +3165,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "kickoff_cairo": "2026-12-19T17:00"
     },
     {
       "game_id": 4750742,
@@ -2103,7 +3188,9 @@
       "channel_ar": "بي إن سبورت 3 HD",
       "referee_ar": "90",
       "referee": "90",
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T15:15:00Z",
+      "kickoff_cairo": "2026-12-19T17:15"
     },
     {
       "game_id": 4876356,
@@ -2120,7 +3207,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T16:00:00Z",
+      "kickoff_cairo": "2026-12-19T18:00"
     },
     {
       "game_id": 4886674,
@@ -2137,7 +3226,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T16:00:00Z",
+      "kickoff_cairo": "2026-12-19T18:00"
     },
     {
       "game_id": 4886675,
@@ -2154,7 +3245,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T16:00:00Z",
+      "kickoff_cairo": "2026-12-19T18:00"
     },
     {
       "game_id": 4886719,
@@ -2171,7 +3264,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T16:00:00Z",
+      "kickoff_cairo": "2026-12-19T18:00"
     },
     {
       "game_id": 4886721,
@@ -2188,7 +3283,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-19T16:00:00Z",
+      "kickoff_cairo": "2026-12-19T18:00"
     },
     {
       "game_id": 4732589,
@@ -2207,7 +3304,9 @@
       "venue": "Stadio Artemio Franchi",
       "attendance": 0,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T11:30:00Z",
+      "kickoff_cairo": "2026-12-20T13:30"
     },
     {
       "game_id": 4750744,
@@ -2226,7 +3325,9 @@
       "venue": "Estadio de Vallecas",
       "attendance": 0,
       "channel_ar": "بي إن سبورت 3 HD",
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T13:00:00Z",
+      "kickoff_cairo": "2026-12-20T15:00"
     },
     {
       "game_id": 4732581,
@@ -2245,7 +3346,9 @@
       "venue": "Stadio Pier Luigi Penzo",
       "attendance": 0,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "kickoff_cairo": "2026-12-20T16:00"
     },
     {
       "game_id": 4732582,
@@ -2264,7 +3367,9 @@
       "venue": "Stadio Olimpico Grande Torino",
       "attendance": 0,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "kickoff_cairo": "2026-12-20T16:00"
     },
     {
       "game_id": 4741942,
@@ -2283,7 +3388,9 @@
       "venue": "Stadium of Light",
       "attendance": 0,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "kickoff_cairo": "2026-12-20T16:00"
     },
     {
       "game_id": 4741943,
@@ -2302,7 +3409,9 @@
       "venue": "The City Ground",
       "attendance": 0,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "kickoff_cairo": "2026-12-20T16:00"
     },
     {
       "game_id": 4741948,
@@ -2319,7 +3428,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "kickoff_cairo": "2026-12-20T16:00"
     },
     {
       "game_id": 4755305,
@@ -2336,7 +3447,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T14:30:00Z",
+      "kickoff_cairo": "2026-12-20T16:30"
     },
     {
       "game_id": 4750749,
@@ -2355,7 +3468,9 @@
       "venue": "Balaidos",
       "attendance": 0,
       "channel_ar": "بي إن سبورت 8 HD",
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T15:15:00Z",
+      "kickoff_cairo": "2026-12-20T17:15"
     },
     {
       "game_id": 4876357,
@@ -2372,7 +3487,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T16:00:00Z",
+      "kickoff_cairo": "2026-12-20T18:00"
     },
     {
       "game_id": 4886673,
@@ -2389,7 +3506,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T16:00:00Z",
+      "kickoff_cairo": "2026-12-20T18:00"
     },
     {
       "game_id": 4886677,
@@ -2406,7 +3525,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T16:00:00Z",
+      "kickoff_cairo": "2026-12-20T18:00"
     },
     {
       "game_id": 4886716,
@@ -2423,7 +3544,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T16:00:00Z",
+      "kickoff_cairo": "2026-12-20T18:00"
     },
     {
       "game_id": 4886720,
@@ -2445,7 +3568,9 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-20T16:00:00Z",
+      "kickoff_cairo": "2026-12-20T18:00"
     },
     {
       "game_id": 4741950,
@@ -2468,7 +3593,9 @@
       "lineups_available": null,
       "goals": [],
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "kickoff_cairo": "2026-12-20T18:30"
     },
     {
       "game_id": 4755302,
@@ -2485,7 +3612,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "kickoff_cairo": "2026-12-20T18:30"
     },
     {
       "game_id": 4732587,
@@ -2504,7 +3633,9 @@
       "venue": "Stadio Luigi Ferraris",
       "attendance": 0,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T17:00:00Z",
+      "kickoff_cairo": "2026-12-20T19:00"
     },
     {
       "game_id": 4750746,
@@ -2523,7 +3654,9 @@
       "venue": "Estadio Coliseum",
       "attendance": 0,
       "channel_ar": "بي إن سبورت 3 HD",
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "kickoff_cairo": "2026-12-20T19:30"
     },
     {
       "game_id": 4750752,
@@ -2542,7 +3675,9 @@
       "venue": "Mendizorrotza",
       "attendance": 0,
       "channel_ar": "بي إن سبورت 3 HD",
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "kickoff_cairo": "2026-12-20T19:30"
     },
     {
       "game_id": 4755301,
@@ -2561,7 +3696,9 @@
       "venue": "Veltins Arena",
       "attendance": 0,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T18:30:00Z",
+      "kickoff_cairo": "2026-12-20T20:30"
     },
     {
       "game_id": 4886715,
@@ -2578,7 +3715,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-20T19:00:00Z",
+      "kickoff_cairo": "2026-12-20T21:00"
     },
     {
       "game_id": 4732590,
@@ -2597,7 +3736,9 @@
       "venue": "New Balance Arena",
       "venue_ar": "نيو بالانس أرينا",
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-20T19:45:00Z",
+      "kickoff_cairo": "2026-12-20T21:45"
     },
     {
       "game_id": 4750748,
@@ -2619,7 +3760,9 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": "بي إن سبورت 3 HD"
+      "channel_ar": "بي إن سبورت 3 HD",
+      "kickoff_utc": "2026-12-20T20:00:00Z",
+      "kickoff_cairo": "2026-12-20T22:00"
     },
     {
       "game_id": 4876161,
@@ -2636,7 +3779,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-21T14:55:00Z",
+      "kickoff_cairo": "2026-12-21T16:55"
     },
     {
       "game_id": 4876160,
@@ -2653,7 +3798,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-21T17:30:00Z",
+      "kickoff_cairo": "2026-12-21T19:30"
     },
     {
       "game_id": 4741947,
@@ -2672,7 +3819,9 @@
       "venue": "Stamford Bridge",
       "venue_ar": "ستامفورد بريدج",
       "attendance": 0,
-      "channel_ar": null
+      "channel_ar": null,
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "kickoff_cairo": "2026-12-21T22:00"
     },
     {
       "game_id": 4750750,
@@ -2691,7 +3840,9 @@
       "venue": "San Mamés",
       "attendance": 0,
       "channel_ar": "بي إن سبورت 3 HD",
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "kickoff_cairo": "2026-12-21T22:00"
     },
     {
       "game_id": 4804814,
@@ -2708,7 +3859,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-22T15:00:00Z",
+      "kickoff_cairo": "2026-12-22T17:00"
     },
     {
       "game_id": 4804815,
@@ -2725,7 +3878,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-22T15:00:00Z",
+      "kickoff_cairo": "2026-12-22T17:00"
     },
     {
       "game_id": 4804816,
@@ -2742,7 +3897,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-22T18:00:00Z",
+      "kickoff_cairo": "2026-12-22T20:00"
     },
     {
       "game_id": 4804817,
@@ -2759,7 +3916,9 @@
       "away_score": null,
       "channel": null,
       "channel_ar": null,
-      "venue_ar": null
+      "venue_ar": null,
+      "kickoff_utc": "2026-12-22T18:00:00Z",
+      "kickoff_cairo": "2026-12-22T20:00"
     }
   ]
 }

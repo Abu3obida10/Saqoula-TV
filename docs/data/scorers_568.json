@@ -288,5 +288,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "João Carlos Teixeira",
+      "player_ar": null,
+      "player_id": 6623,
+      "team": "Shanghai Shenhua",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 2,
+      "name": "Bart Ramselaar",
+      "player_ar": null,
+      "player_id": 14583,
+      "team": "Lion City",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 3,
+      "name": "Craig Goodwin",
+      "player_ar": null,
+      "player_id": 42384,
+      "team": "Adelaide United FC",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 4,
+      "name": "Adam Čerin",
+      "player_ar": null,
+      "player_id": 65755,
+      "team": "Al-Wahda",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 5,
+      "name": "Felicio Milson",
+      "player_ar": null,
+      "player_id": 78723,
+      "team": "Jazira Abu Dhabi",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 6,
+      "name": "Tianyi Gao",
+      "player_ar": null,
+      "player_id": 79387,
+      "team": "Shanghai Shenhua",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 7,
+      "name": "Ahmed Yahya",
+      "player_ar": null,
+      "player_id": 88116,
+      "team": "Al Shorta Baghdad",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Everton Camargo",
+      "player_ar": null,
+      "player_id": 150170,
+      "team": null,
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 9,
+      "name": "Cristian Barco",
+      "player_ar": null,
+      "player_id": 201510,
+      "team": "Al Shorta Baghdad",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 10,
+      "name": "Younes El Bahraoui",
+      "player_ar": null,
+      "player_id": 219499,
+      "team": "Al Taawoun",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 11,
+      "name": "Arzuvguly Sapargulyev",
+      "player_ar": null,
+      "player_id": 221826,
+      "team": "Arkadag",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Otavio",
+      "player_ar": null,
+      "player_id": 2961,
+      "team": "Al Rayyan",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 13,
+      "name": "Chanathip Songkrasin",
+      "player_ar": null,
+      "player_id": 48096,
+      "team": "BG Pathum United",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Anderson Oliveira",
+      "player_ar": null,
+      "player_id": 58134,
+      "team": "FC Seoul",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "Ahmed Al-Ersan",
+      "player_ar": null,
+      "player_id": 62189,
+      "team": "Al Faisaly",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:06.810385+02:00"
 }

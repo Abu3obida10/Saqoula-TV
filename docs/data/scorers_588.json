@@ -288,5 +288,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "Oswin Appollis",
+      "player_ar": null,
+      "player_id": 67357,
+      "team": "South Africa",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 2,
+      "name": "Guelor Kanga",
+      "player_ar": null,
+      "player_id": 2577,
+      "team": "Gabon",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 3,
+      "name": "Ryan Mendes",
+      "player_ar": null,
+      "player_id": 2825,
+      "team": "Cape Verde",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 4,
+      "name": "Amadou Haidara",
+      "player_ar": null,
+      "player_id": 51379,
+      "team": "Mali",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 5,
+      "name": "Brahim Diaz",
+      "player_ar": null,
+      "player_id": 53800,
+      "team": "Morocco",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 6,
+      "name": "Bryan Mbeumo",
+      "player_ar": "بريان مبيومو",
+      "player_id": 56369,
+      "team": "Cameroon",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 7,
+      "name": "Lyle Foster",
+      "player_ar": null,
+      "player_id": 67113,
+      "team": "South Africa",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Ibrahima Fofana",
+      "player_ar": null,
+      "player_id": 88224,
+      "team": "Guinea",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 9,
+      "name": "Lassine Sinayoko",
+      "player_ar": null,
+      "player_id": 90958,
+      "team": "Mali",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 10,
+      "name": "Daouda Guindo",
+      "player_ar": null,
+      "player_id": 99159,
+      "team": "Mali",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 11,
+      "name": "Mohamed Amoura",
+      "player_ar": null,
+      "player_id": 102622,
+      "team": "Algeria",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Kamory Doumbia",
+      "player_ar": null,
+      "player_id": 105893,
+      "team": "Mali",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 13,
+      "name": "Pedro Bondo",
+      "player_ar": null,
+      "player_id": 126519,
+      "team": "Angola",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Gilbert Baruti",
+      "player_ar": null,
+      "player_id": 144786,
+      "team": "Botswana",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "Tawanda Chirewa",
+      "player_ar": null,
+      "player_id": 147777,
+      "team": "Zimbabwe",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:06.901031+02:00"
 }

@@ -1,26 +1,26 @@
 {
-  "updated_at": "2026-12-15T17:45:44.627649+02:00",
+  "updated_at": "2026-12-15T20:15:06.682732+02:00",
   "fixtures_total": 109,
-  "lineups_complete": 35,
-  "lineups_complete_pct": 32.1,
+  "lineups_complete": 42,
+  "lineups_complete_pct": 38.5,
   "lineups_partial": 0,
-  "lineups_available_flag": 35,
+  "lineups_available_flag": 42,
   "lineups_complete_by_source": {
-    "365scores.com": 35
+    "365scores.com": 42
   },
-  "lineups_365_games": 35,
-  "lineups_starters_total": 770,
+  "lineups_365_games": 42,
+  "lineups_starters_total": 924,
   "referee": 44,
-  "referee_ar": 5,
+  "referee_ar": 6,
   "venue": 86,
   "venue_ar": 67,
-  "attendance": 40,
+  "attendance": 37,
   "channel": 20,
   "channels_list": 0,
   "var_referees": 0,
   "commentator": 26,
   "fotmob_id": 0,
-  "espn_id": 0,
+  "espn_id": 2,
   "per_competition": {
     "دوري المؤتمر الأوروبي": {
       "total": 18,
@@ -31,7 +31,7 @@
     },
     "كأس ملك إسبانيا": {
       "total": 16,
-      "lineups_complete": 0,
+      "lineups_complete": 5,
       "referee": 12,
       "venue": 16,
       "channel": 5
@@ -45,7 +45,7 @@
     },
     "الدوري المصري": {
       "total": 10,
-      "lineups_complete": 1,
+      "lineups_complete": 3,
       "referee": 3,
       "venue": 6,
       "channel": 3

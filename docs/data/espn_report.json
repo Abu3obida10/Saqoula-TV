@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-15T17:43:09.663753+02:00",
+  "updated_at": "2026-12-15T20:09:40.187401+02:00",
   "source": "espn.com",
-  "targets": 65,
-  "groups": 22,
+  "targets": 58,
+  "groups": 21,
   "http_statuses": [
     200,
     400
   ],
   "events_total": 57,
   "fixtures_total": 109,
-  "matched": 40,
-  "match_rate_pct": 36.7,
-  "summaries": 40,
+  "matched": 35,
+  "match_rate_pct": 32.1,
+  "summaries": 35,
   "lineups_any": 0,
   "lineups_complete": 0,
-  "fixtures_completed": 40,
+  "fixtures_completed": 35,
   "standings": {
     "eng.1": 20,
     "esp.1": 20,
@@ -26,7 +26,6 @@
     "uefa.europa.conf": 36
   },
   "day_status": {
-    "egy.1:20261215": 400,
     "egy.1:20261216": 400,
     "egy.1:20261222": 400,
     "eng.1:20261219": 200,
@@ -64,6 +63,7 @@
       "odds",
       "pickcenter",
       "rosters",
+      "seasonseries",
       "standings",
       "wallclockAvailable"
     ],
@@ -73,13 +73,6 @@
     "home_roster_first": []
   },
   "endpoints": [
-    {
-      "endpoint": "scoreboard:egy.1:20261215",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/egy.1/scoreboard?dates=20261215",
-      "status": 400,
-      "json": true,
-      "body_head": "{\"code\":400,\"message\":\"Failed to get events endpoint.\"}"
-    },
     {
       "endpoint": "scoreboard:egy.1:20261216",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/egy.1/scoreboard?dates=20261216",
@@ -228,27 +221,6 @@
       "body_head": "{\"leagues\":[{\"id\":\"775\",\"uid\":\"s:600~l:775\",\"name\":\"UEFA Champions League\",\"abbreviation\":\"UEFA Champions League\",\"midsizeName\":\"UEFA.CHAMPIONS\",\"slug\":\"uefa.champions\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 UEFA Champions League\",\""
     },
     {
-      "endpoint": "summary:esp.copa_del_rey:401938071",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938071",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"17565\",\"uid\":\"s:600~t:17565\",\"slug\":\"esp.zamora_cf\",\"location\":\"Zamora CF\",\"name\":\"Zamora CF\",\"abbreviation\":\"ZAM\",\"displayName\":\"Zamora CF\",\"shortDisplayName\":\"Zamora CF\",\"color\":\"000000\",\"alternateColor\":\"000000\"},\"statistics\":[{\"name\":\"goalDifference\",\"display"
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938086",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938086",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"21290\",\"uid\":\"s:600~t:21290\",\"slug\":\"ce_europa\",\"location\":\"CE Europa\",\"name\":\"CE Europa\",\"abbreviation\":\"CEE\",\"displayName\":\"CE Europa\",\"shortDisplayName\":\"Europa\",\"color\":\"000000\",\"alternateColor\":\"C60000\"},\"statistics\":[{\"name\":\"goalDifference\",\"displayValue\":"
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938080",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938080",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"91\",\"uid\":\"s:600~t:91\",\"slug\":\"esp.real_zaragoza\",\"location\":\"Real Zaragoza\",\"name\":\"Real Zaragoza\",\"abbreviation\":\"ZAR\",\"displayName\":\"Real Zaragoza\",\"shortDisplayName\":\"Real Zaragoza\",\"color\":\"000099\",\"alternateColor\":\"1a1a1a\",\"logo\":\"https://a.espncdn.com/i/te"
-    },
-    {
       "endpoint": "summary:esp.copa_del_rey:401938072",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938072",
       "status": 200,
@@ -284,13 +256,6 @@
       "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"4438\",\"uid\":\"s:600~t:4438\",\"slug\":\"esp.castellon\",\"location\":\"Castellón\",\"name\":\"Castellón\",\"abbreviation\":\"CAS\",\"displayName\":\"Castellón\",\"shortDisplayName\":\"Castellón\",\"color\":\"000000\",\"alternateColor\":\"000000\",\"logo\":\"https://a.espncdn.com/i/teamlogos/socc"
     },
     {
-      "endpoint": "summary:esp.copa_del_rey:401938081",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938081",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"22080\",\"uid\":\"s:600~t:22080\",\"slug\":\"arosa\",\"location\":\"Arosa\",\"name\":\"Arosa\",\"abbreviation\":\"ARO\",\"displayName\":\"Arosa\",\"shortDisplayName\":\"Arosa\",\"color\":\"000000\",\"alternateColor\":\"C60000\"},\"statistics\":[{\"name\":\"goalDifference\",\"displayValue\":\"3\",\"label\":\"Goal"
-    },
-    {
       "endpoint": "summary:esp.copa_del_rey:401938067",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938067",
       "status": 200,
@@ -324,13 +289,6 @@
       "status": 200,
       "json": true,
       "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"3891\",\"uid\":\"s:600~t:3891\",\"slug\":\"team.fleetwood_town.betbrain\",\"location\":\"Fleetwood Town\",\"name\":\"Fleetwood Town\",\"abbreviation\":\"FLE\",\"displayName\":\"Fleetwood Town\",\"shortDisplayName\":\"Fleetwood Town\",\"color\":\"C8142F\",\"alternateColor\":\"ffff00\",\"logo\":\"https:/"
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938083",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938083",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"22439\",\"uid\":\"s:600~t:22439\",\"slug\":\"real_avila\",\"location\":\"Real Ávila\",\"name\":\"Real Ávila\",\"abbreviation\":\"AVI\",\"displayName\":\"Real Ávila\",\"shortDisplayName\":\"Real Ávila\",\"color\":\"000000\",\"alternateColor\":\"C60000\"},\"statistics\":[{\"name\":\"goalDifference\",\"di"
     },
     {
       "endpoint": "summary:esp.copa_del_rey:401938070",
@@ -566,18 +524,6 @@
   ],
   "unmatched": [
     {
-      "home": "El Qanah FC",
-      "away": "Al Ittehad",
-      "competition": "Premier League",
-      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 400)"
-    },
-    {
-      "home": "Wadi Degla",
-      "away": "Ceramica Cleopatra",
-      "competition": "Premier League",
-      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 400)"
-    },
-    {
       "home": "Al Mokawloon Al Arab",
       "away": "Modern Sport FC",
       "competition": "Premier League",
@@ -716,5 +662,5 @@
       "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 200)"
     }
   ],
-  "unmatched_count": 25
+  "unmatched_count": 23
 }

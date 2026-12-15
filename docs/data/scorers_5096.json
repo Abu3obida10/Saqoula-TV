@@ -288,5 +288,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "Enzo Fernandez",
+      "player_ar": null,
+      "player_id": 74559,
+      "team": "Chelsea",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 2,
+      "name": "Kingsley Coman",
+      "player_ar": null,
+      "player_id": 2226,
+      "team": "Bayern Munich",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 3,
+      "name": "Jorginho",
+      "player_ar": null,
+      "player_id": 6118,
+      "team": "Flamengo",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 4,
+      "name": "Oliver Torres",
+      "player_ar": null,
+      "player_id": 7708,
+      "team": "Monterrey",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 5,
+      "name": "Ruben Neves",
+      "player_ar": null,
+      "player_id": 7715,
+      "team": "Al Hilal Riyadh",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 6,
+      "name": "Marcos Acuña",
+      "player_ar": null,
+      "player_id": 8268,
+      "team": "River Plate",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 7,
+      "name": "Achraf Hakimi",
+      "player_ar": null,
+      "player_id": 47349,
+      "team": "PSG",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Orkun Kökçü",
+      "player_ar": null,
+      "player_id": 57671,
+      "team": "Benfica",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 9,
+      "name": "Gonzalo Plata",
+      "player_ar": null,
+      "player_id": 61732,
+      "team": "Flamengo",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 10,
+      "name": "Michael Olise",
+      "player_ar": null,
+      "player_id": 65785,
+      "team": "Bayern Munich",
+      "team_ar": "بايرن ميونخ",
+      "assists": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/65785"
+    },
+    {
+      "rank": 11,
+      "name": "Khvicha Kvaratskhelia",
+      "player_ar": null,
+      "player_id": 65803,
+      "team": "PSG",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Khéphren Thuram",
+      "player_ar": null,
+      "player_id": 68807,
+      "team": "Juventus",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 13,
+      "name": "Karim Adeyemi",
+      "player_ar": null,
+      "player_id": 71367,
+      "team": "Borussia Dortmund",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Richard Rios",
+      "player_ar": null,
+      "player_id": 73584,
+      "team": "Palmeiras",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "Cole Palmer",
+      "player_ar": null,
+      "player_id": 78535,
+      "team": "Manchester City",
+      "team_ar": "مانشستر سيتي",
+      "assists": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/78535"
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:07.040921+02:00"
 }

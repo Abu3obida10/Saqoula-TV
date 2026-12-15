@@ -288,5 +288,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "Mattia Zaccagni",
+      "player_ar": null,
+      "player_id": 38259,
+      "team": "Lazio",
+      "team_ar": null,
+      "assists": 7,
+      "player_image": null
+    },
+    {
+      "rank": 2,
+      "name": "Nicola Zalewski",
+      "player_ar": null,
+      "player_id": 67164,
+      "team": "Atalanta",
+      "team_ar": null,
+      "assists": 7,
+      "player_image": null
+    },
+    {
+      "rank": 3,
+      "name": "Adrien Rabiot",
+      "player_ar": null,
+      "player_id": 2221,
+      "team": "AC Milan",
+      "team_ar": "ميلان",
+      "assists": 6,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/2221"
+    },
+    {
+      "rank": 4,
+      "name": "Juan Miranda",
+      "player_ar": null,
+      "player_id": 51013,
+      "team": "Bologna",
+      "team_ar": null,
+      "assists": 6,
+      "player_image": null
+    },
+    {
+      "rank": 5,
+      "name": "Andy Diouf",
+      "player_ar": null,
+      "player_id": 100480,
+      "team": "Inter Milan",
+      "team_ar": null,
+      "assists": 5,
+      "player_image": null
+    },
+    {
+      "rank": 6,
+      "name": "Tijanni Noslin",
+      "player_ar": null,
+      "player_id": 102106,
+      "team": "Lazio",
+      "team_ar": "لاتسيو",
+      "assists": 5,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/102106"
+    },
+    {
+      "rank": 7,
+      "name": "Wesley",
+      "player_ar": null,
+      "player_id": 105423,
+      "team": "AS Roma",
+      "team_ar": null,
+      "assists": 5,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Nico Paz",
+      "player_ar": null,
+      "player_id": 113234,
+      "team": "Como",
+      "team_ar": null,
+      "assists": 5,
+      "player_image": null
+    },
+    {
+      "rank": 9,
+      "name": "Gvidas Gineitis",
+      "player_ar": null,
+      "player_id": 124444,
+      "team": "Torino",
+      "team_ar": null,
+      "assists": 5,
+      "player_image": null
+    },
+    {
+      "rank": 10,
+      "name": "Farès Ghedjemis",
+      "player_ar": null,
+      "player_id": 150075,
+      "team": "Frosinone",
+      "team_ar": null,
+      "assists": 5,
+      "player_image": null
+    },
+    {
+      "rank": 11,
+      "name": "Paulo Dybala",
+      "player_ar": null,
+      "player_id": 6455,
+      "team": "AS Roma",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Romano Schmid",
+      "player_ar": null,
+      "player_id": 56073,
+      "team": "Frosinone",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 13,
+      "name": "Yan Couto",
+      "player_ar": null,
+      "player_id": 72058,
+      "team": "Como",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Alessio Zerbin",
+      "player_ar": null,
+      "player_id": 101098,
+      "team": "Frosinone",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "Diego Moreira",
+      "player_ar": null,
+      "player_id": 110895,
+      "team": "AC Milan",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:06.595488+02:00"
 }
