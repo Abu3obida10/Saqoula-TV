@@ -51,13 +51,25 @@ import com.saqoula.tv.ui.theme.SoftWhite
  *
  * 0.22.0: لو القايمة مش واصلة (مفيش نت أول مرة ومفيش نسخة مضمّنة) بتظهر
  * ErrorPanelState بنفس شكل باقي الشاشات، وزرار «حاول تاني» بيعيد التحميل فعلًا.
+ *
+ * 0.58.0: زرار «الوعظ» جوّا نفس القسم — بيفتح WaazContent (كشك/الحويني/حسان)
+ * بنفس شكل الشاشة، وزرار الرجوع بيرجع للإذاعات الأول وبعدين للمسار اللي جوّا.
  */
 @Composable
 fun RadioScreen(
     onBack: () -> Unit,
     onOpenQuran: () -> Unit,
 ) {
-    BackHandler { onBack() }
+    var showWaaz by remember { mutableStateOf(false) }
+
+    BackHandler {
+        if (showWaaz) showWaaz = false else onBack()
+    }
+
+    if (showWaaz) {
+        WaazContent(onBack = { showWaaz = false })
+        return
+    }
 
     val context = LocalContext.current
     var radios by remember { mutableStateOf(QuranRepository.radiosFromAsset(context)) }
@@ -109,6 +121,7 @@ fun RadioScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
                     ChipButton(label = "القرآن", onAction = onOpenQuran)
                     ChipButton(label = "الإذاعات", selected = true, onAction = {})
+                    ChipButton(label = "الوعظ", onAction = { showWaaz = true })
                 }
             }
 

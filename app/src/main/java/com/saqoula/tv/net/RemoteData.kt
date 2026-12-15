@@ -9,6 +9,7 @@ import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.FixturesRepository
 import com.saqoula.tv.data.MatchEventsFeed
 import com.saqoula.tv.data.MatchEventsRepository
+import com.saqoula.tv.data.MatchExtrasRepository
 import com.saqoula.tv.data.NewsFeed
 import com.saqoula.tv.data.NewsItem
 import com.saqoula.tv.data.PrayerCity
@@ -23,6 +24,7 @@ import com.saqoula.tv.data.StandingsRepository
 import com.saqoula.tv.data.TeamForm
 import com.saqoula.tv.data.TeamProfile
 import com.saqoula.tv.data.TeamRepository
+import com.saqoula.tv.data.WaazScholar
 import com.saqoula.tv.data.Weather
 import com.saqoula.tv.data.WeatherRepository
 import java.net.HttpURLConnection
@@ -51,6 +53,8 @@ import org.json.JSONObject
  * 0.30.0: matchEvents(gameId) بيكلم نفس مصدر 365scores اللي بيتستخدم في السكربتات
  * (game endpoint) عشان تايملاين أحداث المباراة الجارية. مش ملف منشور، فمابيدخلش في
  * prefetch، وبيتحفظ بكاش خاص بيه icon (match_events_<id>.json) وبينضف بـprune.
+ *
+ * 0.58.0: waaz() — محاضرات الوعظ (كشك/الحويني/حسان) من waaz.json لشاشة «الوعظ».
  */
 object RemoteData {
 
@@ -199,6 +203,10 @@ object RemoteData {
 
     /** الإذاعات القرآنية المتأكدة من radios.json (بس اللي بيرجع 200). */
     suspend fun radios(): List<RadioStation>? = fetch("radios.json") { QuranRepository.radiosFrom(it) }
+
+    /** 0.58.0: محاضرات الوعظ لـ3 شيوخ من waaz.json — لشاشة «الوعظ». */
+    suspend fun waaz(): List<WaazScholar>? =
+        fetch("waaz.json") { MatchExtrasRepository.waazFrom(it) }
 
     /** بينسى النسخ اللي في الذاكرة — بيتنادى من زرار «تحديث» عشان يجبر تحميل جديد. */
     fun forgetRecent() {
