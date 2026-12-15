@@ -593,7 +593,7 @@ private fun FixtureRow(
                 }
                 if (alert != null) {
                     ChipButton(
-                        label = "Ø¥Ù„ØºØ§Ø¡ Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡",
+                        label = "إلغاء التنبيه",
                         onAction = {
                             MatchAlerts.cancelForKey(context, alertKey)
                             note = "التنبيه اتلغى"
