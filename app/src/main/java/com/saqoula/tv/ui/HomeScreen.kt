@@ -104,6 +104,7 @@ private val menuItems = listOf(
     MenuItem("كل المباريات", ready = true, route = "matches"),
     MenuItem("الأخبار", ready = true, route = "news"),
     MenuItem("IPTV", ready = true, route = "iptv"),
+    MenuItem("الوسائط", ready = true, route = "media"),
     MenuItem("القرآن والإذاعات", ready = true, route = "quran"),
     MenuItem("الأذكار", ready = true, route = "athkar"),
     MenuItem("الإعدادات", ready = true, route = "settings"),
