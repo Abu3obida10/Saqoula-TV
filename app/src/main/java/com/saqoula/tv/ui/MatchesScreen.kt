@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,6 +33,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.alerts.MatchAlerts
@@ -93,6 +95,14 @@ private fun rowKey(row: MatchListRow): String = when (row) {
  *  - زرار «🔔 ذكّرني» بيفتح اختيار 15 / 30 / 60 دقيقة ويستعمل MatchAlerts.
  *  - الصف نفسه بيتفتح بالريموت على صفحة تفاصيل المباراة (FixtureDetailsScreen)،
  *    والزرار جواه عنصر فوكس منفصل فالتنقل بيمشي: الصف ← الزرار ← أزرار المدة.
+ *
+ * 0.30.0 — بوري «الخط بيتقطع تحت حافة الكارت» من السكرين شوت:
+ *  - الصف بقى مضغوط ومحسوب: هوامش رأسية 8dp + مسافة 4dp بين السطور، وارتفاع
+ *    الكارت الكلي ≈ 93dp على الخط العادي و≈107dp مع fontScale 1.15 — تحت سقف
+ *    120dp اللي طلبه، فالاسمين والقناة والتاريخ كاملين على 720dp من غير قص.
+ *  - كل سطر في الكارت maxLines = 1 مع ellipsis (الاسمين والقناة والبطولة)،
+ *    فمهما طول الاسم مفيش سطر بيتنزل تحت الحافة.
+ *  - contentPadding سفلي 8dp للـLazyColumn عشان آخر كارت ما يلزقش في حافة الشاشة.
  *
  * الارتفاع الثابت للشاشة 141dp (هوامش 24 + هيدر 64 + فاصل 12 + تبويبات 41) والباقي
  * 579dp للـLazyColumn — التفاصيل في docs/SAFE-HEIGHT.md.
@@ -215,7 +225,11 @@ fun MatchesScreen(
                 )
 
                 else -> {
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                        contentPadding = PaddingValues(bottom = SaqoulaSpace.S8),
+                    ) {
                         itemsIndexed(
                             items = rows,
                             key = { index, row -> "$index|${rowKey(row)}" },
@@ -273,8 +287,9 @@ private fun TabButton(title: String, count: Int, selected: Boolean, onSelect: ()
             color = if (selected) Gold else SoftWhite,
             fontSize = SaqoulaType.body,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            maxLines = 1,
         )
-        Text(text = "$count", color = Muted, fontSize = SaqoulaType.caption)
+        Text(text = "$count", color = Muted, fontSize = SaqoulaType.caption, maxLines = 1)
     }
 }
 
@@ -283,7 +298,7 @@ private fun DayHeader(label: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = SaqoulaSpace.S12, bottom = SaqoulaSpace.S4),
+            .padding(top = SaqoulaSpace.S8, bottom = SaqoulaSpace.S4),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
@@ -292,6 +307,7 @@ private fun DayHeader(label: String) {
             color = Gold,
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.Bold,
+            maxLines = 1,
         )
         Box(modifier = Modifier.weight(1f).height(1.dp).background(Line))
     }
@@ -381,8 +397,11 @@ private fun isLiveFixture(fixture: Fixture): Boolean =
 /**
  * صف مباراة في تبويب «كل المباريات»: الكارت نفسه هو اللي بياخد الفوكس وبيفتح صفحة
  * التفاصيل، وزرار «🔔 ذكّرني» عنصر فوكس مستقل **جنب** الكارت مش جواه — أي عنصر
- * فوكس جوه عنصر فوكس تاني مش بيوصله الريموت، فالزرار هنا شقيق للكارت واليمين/الشمال
+ * فوكس جوه عنصر فوكس تاني مش بيوصله الريموت، فالزرار هنا شريك للكارت واليمين/الشمال
  * بينقل بينهم على طول، والدوسة بتفتح اختيار 15 / 30 / 60 دقيقة.
+ *
+ * 0.30.0: المسافات جوّا الكارت اتضغطت (8dp هوامش + 4dp بين السطور) وكل سطر
+ * maxLines=1، فسطر القناة مايتقطعش تحت حافة الكارت، والارتفاع الكلي تحـت 120dp.
  */
 @Composable
 private fun FixtureRow(
@@ -444,8 +463,8 @@ private fun FixtureRow(
                     .border(1.dp, if (focused) Gold else Line, shape)
                     .onFocusChanged { focused = it.isFocused }
                     .clickable { onOpen() }
-                    .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S12),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                    .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -456,6 +475,9 @@ private fun FixtureRow(
                         text = fixtureCompetition(fixture),
                         color = Muted,
                         fontSize = SaqoulaType.caption,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
                     )
                     Row(
                         modifier = Modifier
@@ -463,7 +485,7 @@ private fun FixtureRow(
                                 statusColor.copy(alpha = 0.18f),
                                 RoundedCornerShape(SaqoulaRadius.Xs),
                             )
-                            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+                            .padding(horizontal = SaqoulaSpace.S12, vertical = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                     ) {
@@ -473,6 +495,7 @@ private fun FixtureRow(
                             color = statusColor,
                             fontSize = SaqoulaType.caption,
                             fontWeight = FontWeight.Bold,
+                            maxLines = 1,
                         )
                     }
                 }
@@ -486,6 +509,8 @@ private fun FixtureRow(
                         color = SoftWhite,
                         fontSize = SaqoulaType.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                         textAlign = TextAlign.Start,
                     )
@@ -494,6 +519,7 @@ private fun FixtureRow(
                         color = Gold,
                         fontSize = SaqoulaType.bodyLarge,
                         fontWeight = FontWeight.Bold,
+                        maxLines = 1,
                         modifier = Modifier.padding(horizontal = SaqoulaSpace.S12),
                     )
                     Text(
@@ -501,6 +527,8 @@ private fun FixtureRow(
                         color = SoftWhite,
                         fontSize = SaqoulaType.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                         textAlign = TextAlign.End,
                     )
@@ -511,6 +539,7 @@ private fun FixtureRow(
                     color = if (fixture.channel == null) Muted.copy(alpha = 0.7f) else SoftWhite,
                     fontSize = SaqoulaType.caption,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
 
@@ -564,7 +593,7 @@ private fun FixtureRow(
                 }
                 if (alert != null) {
                     ChipButton(
-                        label = "إلغاء التنبيه",
+                        label = "Ø¥Ù„ØºØ§Ø¡ Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡",
                         onAction = {
                             MatchAlerts.cancelForKey(context, alertKey)
                             note = "التنبيه اتلغى"
@@ -582,6 +611,7 @@ private fun FixtureRow(
                 color = if (notificationsOn) Muted else Live,
                 fontSize = SaqoulaType.caption,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -608,8 +638,8 @@ private fun MatchRow(
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen(match) }
-            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S12),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -620,11 +650,14 @@ private fun MatchRow(
                 text = competition ?: "البطولة لسه مش معروفة",
                 color = Muted,
                 fontSize = SaqoulaType.caption,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
             )
             Row(
                 modifier = Modifier
                     .background(statusColor.copy(alpha = 0.18f), RoundedCornerShape(SaqoulaRadius.Xs))
-                    .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+                    .padding(horizontal = SaqoulaSpace.S12, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             ) {
@@ -634,6 +667,7 @@ private fun MatchRow(
                     color = statusColor,
                     fontSize = SaqoulaType.caption,
                     fontWeight = FontWeight.Bold,
+                    maxLines = 1,
                 )
             }
         }
@@ -647,6 +681,8 @@ private fun MatchRow(
                 color = SoftWhite,
                 fontSize = SaqoulaType.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Start,
             )
@@ -655,6 +691,7 @@ private fun MatchRow(
                 color = Gold,
                 fontSize = SaqoulaType.bodyLarge,
                 fontWeight = FontWeight.Bold,
+                maxLines = 1,
                 modifier = Modifier.padding(horizontal = SaqoulaSpace.S12),
             )
             Text(
@@ -662,11 +699,19 @@ private fun MatchRow(
                 color = SoftWhite,
                 fontSize = SaqoulaType.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.End,
             )
         }
 
-        Text(text = matchDateLine(match), color = Muted, fontSize = SaqoulaType.caption)
+        Text(
+            text = matchDateLine(match),
+            color = Muted,
+            fontSize = SaqoulaType.caption,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
