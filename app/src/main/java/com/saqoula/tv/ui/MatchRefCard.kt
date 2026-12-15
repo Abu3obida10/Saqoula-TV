@@ -109,6 +109,9 @@ internal data class RefCardData(
     val referee: String?,
     val channel: String?,
     val commentator: String?,
+    /** 0.61.0: الاسم الإنجليزي للقناة (للمطابقة في قوايم IPTV) وقمرها/ترددها. */
+    val channelEn: String? = null,
+    val satellite: String? = null,
 )
 
 // ------------------------------------------------------------------
@@ -225,12 +228,11 @@ internal fun RefMatchCard(
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Start,
             )
-            RefLine(
-                text = data.channel?.let { refLtr(it) },
-                color = RefChannelColor,
-                size = RefDetailSize,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.End,
+            // 0.61.0: القناة + قمرها/ترددها + زر «شاهد» (عنصر فوكس مستقل).
+            ChannelCardWatch(
+                name = data.channel,
+                nameEn = data.channelEn,
+                satellite = data.satellite,
             )
         }
     }
@@ -520,6 +522,8 @@ internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCard
         referee = details?.refereeLabel?.trim()?.takeUnless { it.isBlank() },
         channel = fixture.channel?.trim()?.takeUnless { it.isBlank() },
         commentator = fixture.commentator?.trim()?.takeUnless { it.isBlank() },
+        channelEn = fixture.channelEn?.trim()?.takeUnless { it.isBlank() },
+        satellite = satellitesCompact(fixture.satellites),
     )
 }
 
@@ -585,9 +589,8 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
         }
     }
 
-    // 0.57.0: التيك اللحظي (من 365scores كل 20 ثانية) بيغطي الحالة والدقيقة:الثانية
-    // وقت ما يكون موجود؛ ولو مش موجود (نت قطع أو مفيش مباراة في النافذة) الشاشة
-    // بتكمل بالبيانات الأساسية زي ما هي من غير أي رسالة خطأ.
+    // 0.57.0: التيك اللحظي بيغطي الحالة والدقيقة:الثانية وقت المباراة؛ ولو مش موجود
+    // (نت قطع أو مفيش مباراة في النافذة) الشاشة بتكمل بالبيانات الأساسية.
     overlay?.let { live ->
         stateLabel = live.stateLabel
         stateColor = if (live.live) Live else Muted
