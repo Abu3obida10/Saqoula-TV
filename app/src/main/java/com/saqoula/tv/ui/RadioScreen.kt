@@ -3,6 +3,7 @@ package com.saqoula.tv.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,29 +21,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
-import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.QuranRepository
 import com.saqoula.tv.data.RadioStation
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.Muted
-import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SaqoulaType
 
 /**
- * 0.60.0 — شاشة «الإذاعات» بالتصميم الموحّد (رندر radio-v1):
- * هيدر 46dp + شريط فلاتر 30dp + صفوف 34dp + كارت «شغال دلوقتي» + سطر حالة 11sp.
+ * 0.60.0 — شاشة «الإذاعات» بالتصميم الموحّد (رندر radio-v1).
  *
- * القايمة بتيجي من assets الأول وبتتحدّث من radios.json على الشبكة، والفلاتر
- * بتقسّمها «كل الإذاعات» / «إذاعات» / «قرّاء».
- *
- * 0.60.0: الشاشات التلاتة التانية (الابتهالات / القرّاء / الوعظ) بتتفتح من هنا عن
- * طريق شريط التنقل — نفس الشكل الموحّد — وكده مفيش أي لمسة على MainActivity
- * (وكيل تاني شغال عليه). التوقيع القديم (onBack, onOpenQuran) زي ما هو.
- *
- * 0.64.0: كل صف بيشغّل في المشغّل المشترك مع قايمة الشاشة، والصوت بيكمل لما
- * تتنقل (مفيش stop في onDispose)، وبشريط التشغيل السفلي AudioBar.
+ * 0.67.0 — على ملاحظات صاحب المشروع على الشاشة نفسها:
+ *   • الجذر fillMaxSize وبلا حشو رأسي، والهامش الأفقي 8dp بس (كان 24dp).
+ *   • التنقل والفلاتر في سطر واحد ([FaithTabStrip]) — مفيش سطر تبويبات تاني.
+ *   • أول صف ملزوق في التبويبات (مفيش Spacer قبل القايمة).
+ *   • القايمة weight(1f) = باقي الشاشة كلها، والصفوف 44dp بخط 15sp.
  */
 @Composable
 fun RadioScreen(
@@ -113,7 +106,7 @@ fun RadioScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
             FaithHeader(
                 title = "الإذاعات",
@@ -121,15 +114,14 @@ fun RadioScreen(
                 onBack = onBack,
             )
 
-            FaithNavBar(current = "radio", onOpen = navigate)
-
-            FaithChips(
-                items = filters,
+            // 0.67.0: التنقل بين شاشات الدين + فلاتر الشاشة في سطر واحد بس.
+            FaithTabStrip(
+                current = "radio",
+                onOpen = navigate,
+                filters = filters,
                 selected = filter,
                 onSelect = { filter = it },
             )
-
-            Spacer(Modifier.height(SaqoulaSpace.S8))
 
             when {
                 loading && radios.isEmpty() -> Text(
@@ -147,7 +139,8 @@ fun RadioScreen(
 
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    contentPadding = PaddingValues(top = 2.dp, bottom = 2.dp),
                 ) {
                     itemsIndexed(items = shown) { index, radio ->
                         val playing = AudioPlayback.isPlaying(radio.url)
@@ -164,7 +157,7 @@ fun RadioScreen(
                 }
             }
 
-            Spacer(Modifier.height(SaqoulaSpace.S8))
+            Spacer(Modifier.height(2.dp))
             AudioBar()
             FaithStatus(
                 text = buildString {
