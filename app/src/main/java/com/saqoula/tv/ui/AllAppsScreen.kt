@@ -96,10 +96,10 @@ fun AllAppsScreen(onBack: () -> Unit) {
                 }
             } else {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(6),
+                    columns = GridCells.Fixed(10),
                     modifier = Modifier.fillMaxSize(),
-                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
-                    verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                    verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
                     items(items = apps, key = { app -> app.packageName }) { app ->
                         AppTile(
@@ -113,6 +113,10 @@ fun AllAppsScreen(onBack: () -> Unit) {
     }
 }
 
+/** 0.35.0: مربع التطبيق 72dp والأيقونة جواه 32dp (كان 56dp أيقونة في مربع متغير). */
+private val TileHeight = 72.dp
+private val TileIcon = 32.dp
+
 @Composable
 private fun AppTile(app: DeviceApp, onOpen: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
@@ -120,31 +124,32 @@ private fun AppTile(app: DeviceApp, onOpen: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .height(TileHeight)
             .focusLift(focused, cornerRadius = SaqoulaRadius.M)
             .pressBounce()
             .background(if (focused) CardNavyHigh else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen() }
-            .padding(SaqoulaSpace.S12),
+            .padding(horizontal = SaqoulaSpace.S4, vertical = SaqoulaSpace.S8),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
         val icon = app.icon
         if (icon != null) {
             Image(
                 bitmap = icon,
                 contentDescription = app.label,
-                modifier = Modifier.size(56.dp),
+                modifier = Modifier.size(TileIcon),
             )
         } else {
-            Box(modifier = Modifier.size(56.dp).background(Gold.copy(alpha = 0.2f), CircleShape))
+            Box(modifier = Modifier.size(TileIcon).background(Gold.copy(alpha = 0.2f), CircleShape))
         }
         Text(
             text = app.label,
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
-            maxLines = 2,
+            maxLines = 1,
             textAlign = TextAlign.Center,
             overflow = TextOverflow.Ellipsis,
         )
