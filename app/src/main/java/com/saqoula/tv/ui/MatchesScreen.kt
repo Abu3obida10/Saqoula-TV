@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.Fixture
-import com.saqoula.tv.data.RemoteDataUnused
 import com.saqoula.tv.data.dayIn
 import com.saqoula.tv.data.kickoffAt
 import com.saqoula.tv.net.RemoteData
@@ -281,18 +280,15 @@ private fun fixtureRows(
     val rows = mutableListOf<MatchListRow>()
     var current: LocalDate? = null
     var first = true
-    var known = false
     ordered.forEach { fixture ->
         val date = fixture.dayIn(zone)
         if (first || date != current) {
             rows += MatchListRow.Day(dayLabel(date, today))
             current = date
             first = false
-            if (date != null) known = true
         }
         rows += MatchListRow.AnyMatch(fixture)
     }
-    if (!known) return rows
     return rows
 }
 
