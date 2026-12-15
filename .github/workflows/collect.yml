@@ -36,11 +36,18 @@ jobs:
         continue-on-error: true
         run: python scripts/collect_standings.py
 
+      # 0.56.0: مجموعات الترتيب (أبطال أفريقيا/آسيا/أمم أوروبا/كأس العالم) + شيل
+      # صفوف المصدر البديلة → standings.json فيها group/groups + تقرير
+      - name: Standings groups
+        continue-on-error: true
+        run: python scripts/standings_groups.py
+
       # 0.32.0: ملف هدافين لكل بطولة في standings.json → docs/data/scorers_<competition_id>.json
+      # (الغلاف ده بيعالج شكل athletesStats اللي بييجي list في البريميرليج وكأس الخليج)
       - name: Collect competition scorers
         continue-on-error: true
         timeout-minutes: 9
-        run: python scripts/collect_scorers_all.py
+        run: python scripts/collect_competition_scorers.py
 
       - name: Collect team tables
         continue-on-error: true
@@ -70,51 +77,41 @@ jobs:
         run: python scripts/collect_game_details.py
 
       # 0.46.0: FotMob — التشكيلات والحكم والملعب والحضور وقنوات مصر وحكام الفيديو
-      # المصادر: /api/data/matches?date= و /api/data/matchDetails?matchId= و
-      # /api/data/tvlistings?countryCode=EG، والطلب بيتوقّع بهيدر x-mas اللي بنبنيه
-      # من _app-*.js (ولو فشل بيتبعت عادي كمان). كل محاولة بتتسجل بكود الرد بالحرف
-      # في docs/data/fotmob_report.json (403 TURNSTILE_SILENT معناها كلادفلير بيسأل
-      # عن متصفح حقيقي). المطابقة بالتاريخ + اسمي الفريقين → fixtures.json و
-      # game_details.json + الكاش docs/data/fotmob_details.json
       - name: Collect FotMob lineups and TV listings
         continue-on-error: true
         timeout-minutes: 12
         run: python scripts/collect_fotmob.py
 
       # ESPN احتياطي: scoreboard يوم-بيوم + summary للحدث + standings
-      # → docs/data/espn.json وespn_standings.json + التقرير docs/data/espn_report.json
       - name: Collect ESPN scoreboard and standings
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/collect_espn.py
 
-      # تشكيلات ESPN الفعلية: ESPN بيرجع rosters بس لما التشكيلة تتعلن (ساعة قبل
-      # المباراة)، فالخطوة دي بتشتغل على نافذة 6 ساعات قبل / 4 ساعات بعد الانطلاق بس
-      # → lineups في fixtures.json وgame_details.json + docs/data/espn_lineups_report.json
+      # تشكيلات ESPN الفعلية (ساعة قبل المباراة)
       - name: Collect ESPN lineups near kickoff
         continue-on-error: true
         timeout-minutes: 8
         run: python scripts/collect_espn_lineups.py
 
-      # التشكيلات من 365scores (نفس مصدر التطبيق): الأساسي 11 + البدلاء + الخطة +
-      # أرقام القمصان + المراكز + صور اللاعبين. المصدر بيرجّعها في
-      # /web/game/?gameId=&langId=27 تحت homeCompetitor/awayCompetitor.lineups
-      # (/web/game/lineups/ مش موجود = 404). خطوة بعد ESPN عشان 365 تكسب لو الاتنين موجودين.
-      # → docs/data/lineups.json (الكامل) + lineups في game_details.json
-      #   + ملخص lineups_365 في fixtures.json + التقرير docs/data/lineups_report.json
+      # التشكيلات من 365scores (الأساسي 11 + البدلاء + الخطة + الصور)
       - name: Collect 365scores lineups
         continue-on-error: true
         timeout-minutes: 12
         run: python scripts/collect_lineups.py
 
       # إحصائيات اللاعبين الكاملة في ملفات الهدافين: جزاءات (سجل/ضيّع) وتقييم وكرت وتمريرات
-      # → docs/data/scorers_*.json وكاش docs/data/player_stats.json (تحت كل 24 ساعة)
       - name: Enrich scorer statistics
         continue-on-error: true
         run: python scripts/enrich_scorers.py
 
-      # 0.32.0: فحص كل مصادر القنوات اللي بعتها صاحب المشروع (تيليجرام/مواقع/X)
-      # → docs/data/sources.json (ok / blocked / empty / error + أول 3 عناصر فعلية)
+      # 0.56.0: ترتيب الأسيست + تمريرات كل هداف من جدول Assists اللي عند المصدر
+      # → assists_ranking وassists في scorers_*.json + assists_report.json
+      - name: Enrich scorer assists
+        continue-on-error: true
+        run: python scripts/enrich_scorers_assists.py
+
+      # 0.32.0: فحص كل مصادر القنوات اللي بعتها صاحب المشروع
       - name: Probe sources
         continue-on-error: true
         timeout-minutes: 6
@@ -126,29 +123,35 @@ jobs:
         timeout-minutes: 8
         run: python scripts/collect_source_channels.py
 
-      # 0.40.0: المعلق (كووورة + تيليجرام) والحكم والملعب العربي (يلا كورة)
-      # → commentator / commentator_ar / referee / referee_ar / venue_ar
-      #   في fixtures.json وmatches.json وgame_details.json
-      #   + كاش docs/data/officials.json + التقرير docs/data/officials_report.json
+      # 0.40.0: المعلق والحكم والملعب العربي
       - name: Collect commentators and officials
         continue-on-error: true
         timeout-minutes: 8
         run: python scripts/collect_officials.py
 
-      # 0.45.0: القناة والمنصة والمعلق والأقمار لكل صف من live-feed.net/tv-guide
-      # → channel / channel_en / channel_ar / platform / platform_ar / commentator
-      #   / commentator_ar / satellites[] في fixtures.json وmatches.json
-      #   + التقرير docs/data/livefeed_report.json
+      # 0.45.0: القناة والمنصة والمعلق والأقمار من live-feed.net/tv-guide
       - name: Collect live-feed channels and commentators
         continue-on-error: true
         timeout-minutes: 6
         run: python scripts/collect_livefeed.py
 
-      # تقرير أرقام جودة البيانات من fixtures.json النهائي (بعد كل المصادر):
-      # كام مباراة ليها تشكيل كامل وحكم وملعب وقناة وحضور → docs/data/stats_report.json
+      # 0.56.0: إحصائيات كل مباراة (استحواذ/تسديدات/على المرمى/ركنيات/أخطاء/تسلل/كروت)
+      # + أحداث الكروت + الحضور من 365scores → game_details.json وfixtures.json
+      - name: Collect match statistics and events
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/collect_match_stats.py
+
+      # تقرير أرقام جودة البيانات من fixtures.json النهائي (بعد كل المصادر)
       - name: Data quality stats
         continue-on-error: true
         run: python scripts/data_stats.py
+
+      # 0.56.0: تقارير الأرقام: أوقات الانطلاق (+kickoff_utc) ومطابقة live-feed،
+      # ترتيب البطولات، الهدافين والأسيست، وتفاصيل المباريات
+      - name: Data audit reports
+        continue-on-error: true
+        run: python scripts/audit_data.py
 
       # أكتر من مجمّع ممكن يدفع في نفس اللحظة: بنحاول 3 مرات، ولو الـrebase اتعارض
       # على ملفات البيانات بناخد نسخة origin/main (نفس السكربتات) بدل ما الـrun يقع
