@@ -34,6 +34,17 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      # 0.17.0: إصدار التطبيق بيقرأ من build.gradle.kts عشان يتحط في الـrelease
+      # اللي التطبيق نفسه بيقارن نفسه بيه (versionCode / versionName).
+      - name: Read app version
+        id: appver
+        run: |
+          VERSION_NAME=$(grep -m1 'versionName' app/build.gradle.kts | sed -E 's/.*"(.*)".*/\1/')
+          VERSION_CODE=$(grep -m1 'versionCode' app/build.gradle.kts | sed -E 's/[^0-9]*([0-9]+).*/\1/')
+          echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "النسخة: $VERSION_NAME ($VERSION_CODE)"
+
       - name: Build APKs
         run: gradle :app:assembleDebug :app:assembleRelease --no-daemon --stacktrace
 
@@ -54,8 +65,12 @@ jobs:
       - name: Publish release APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number }}
-          name: Saqoula TV build ${{ github.run_number }}
+          tag_name: v${{ steps.appver.outputs.name }}-build-${{ github.run_number }}
+          name: Saqoula TV ${{ steps.appver.outputs.name }} (build ${{ github.run_number }})
+          body: |
+            versionName=${{ steps.appver.outputs.name }}
+            versionCode=${{ steps.appver.outputs.code }}
+            run=${{ github.run_number }}
           prerelease: true
           files: app/build/outputs/apk/release/*.apk
         env:

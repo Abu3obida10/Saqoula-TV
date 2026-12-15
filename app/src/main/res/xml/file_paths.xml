@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- مسارات الـFileProvider: الـAPK اللي بينزل في getExternalFilesDir/updates -->
+<paths>
+    <external-files-path
+        name="updates"
+        path="updates/" />
+</paths>

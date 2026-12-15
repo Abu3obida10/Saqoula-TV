@@ -14,8 +14,8 @@ android {
         applicationId = "com.saqoula.tv"
         minSdk = 30
         targetSdk = 34
-        versionCode = 16
-        versionName = "0.16.0"
+        versionCode = 17
+        versionName = "0.17.0"
     }
 
     signingConfigs {
@@ -50,6 +50,50 @@ android {
 
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
+
+// ---------------------------------------------------------------------------
+// 0.17.0: خطوط عربية مفتوحة المصدر (OFL) بتتحمّل مرة واحدة وقت البناء لـres/font.
+// مفيش أي تحميل من النت على التلفزيون، ولو التحميل فشل البناء بيكمل والتطبيق بيرجع
+// لخط النظام مع إن خيارات الخطوط تبقى معطّلة (شوف docs/FONTS.md).
+// -------------------------------------------------------------------------
+
+val fontDir = layout.projectDirectory.dir("src/main/res/font")
+
+val fontSources: Map<String, String> = linkedMapOf(
+    "cairo_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
+    "cairo_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
+    "plex_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf",
+    "plex_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf",
+    "amiri_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf",
+    "amiri_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Bold.ttf",
+)
+
+val downloadFonts = tasks.register("downloadFonts") {
+    description = "بينزّل خطوط Cairo و IBM Plex Sans Arabic و Amiri لـapp/src/main/res/font"
+    doLast {
+        val dir = fontDir.asFile
+        dir.mkdirs()
+        fontSources.forEach { (name, url) ->
+            val target = dir.resolve(name)
+            if (target.isFile && target.length() > 10_000L) {
+                logger.lifecycle("fonts: $name موجود بالفعل")
+                return@forEach
+            }
+            try {
+                java.net.URI(url).toURL().openStream().use { input ->
+                    target.outputStream().use { output -> input.copyTo(output) }
+                }
+                logger.lifecycle("fonts: $name (${target.length()} bytes)")
+            } catch (error: Exception) {
+                logger.warn("fonts: $name مش اتحمّل — ${error.message}")
+                if (target.exists()) target.delete()
+            }
+        }
+    }
+}
+
+tasks.matching { it.name == "preBuild" || it.name == "mergeDebugResources" || it.name == "mergeReleaseResources" }
+    .configureEach { dependsOn(downloadFonts) }
 
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
