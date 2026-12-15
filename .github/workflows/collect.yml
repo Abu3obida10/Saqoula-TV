@@ -1,3 +1,4 @@
+
 name: Collect data
 
 on:
@@ -89,6 +90,15 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: python scripts/collect_source_channels.py
+
+      # 0.40.0: المعلق (كووورة + تيليجرام) والحكم والملعب العربي (يلا كورة)
+      # → commentator / commentator_ar / referee / referee_ar / venue_ar
+      #   في fixtures.json وmatches.json وgame_details.json
+      #   + كاش docs/data/officials.json + التقرير docs/data/officials_report.json
+      - name: Collect commentators and officials
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/collect_officials.py
 
       # أكتر من مجمّع ممكن يدفع في نفس اللحظة: بنحاول 3 مرات، ولو الـrebase اتعارض
       # على ملفات البيانات بناخد نسخة origin/main (نفس السكربتات) بدل ما الـrun يقع
