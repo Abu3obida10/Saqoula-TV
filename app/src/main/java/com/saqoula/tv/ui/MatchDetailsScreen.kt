@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.alerts.MatchAlerts
@@ -61,6 +62,8 @@ import com.saqoula.tv.ui.theme.SoftWhite
  * ونجمة «★» لكل فريق لإضافته للمفضلة، ومن 0.16.0 زر «🔔 ذكّرني قبل المباراة»
  * (15 / 30 / 60 دقيقة) اللي بيجدول تنبيه بـAlarmManager.
  * من 0.20.0 اسم كل فريق بقى قابل للضغط وبيفتح صفحة الفريق.
+ * من 0.29.0 القناة والمعلق بقوا في شريط بارز تحت النتيجة (BroadcastBar) بدل سطرين
+ * رماديين — نفس الشكل اللي صفحة مباريات «كل المباريات» بتستخدمه.
  * زر الرجوع في الريموت بيرجع خطوة (للرئيسية).
  */
 @Composable
@@ -168,8 +171,10 @@ fun MatchDetailsScreen(
                 )
             }
 
-            Text(text = channelLine(match), color = SoftWhite, fontSize = SaqoulaType.caption)
-            Text(text = commentatorLine(match), color = Muted, fontSize = SaqoulaType.caption)
+            BroadcastBar(
+                channel = channelName(match),
+                commentator = commentatorName(match),
+            )
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -523,14 +528,63 @@ private fun scorerLine(row: ScorerRow): String {
     return "$rank${row.name}  $goals"
 }
 
-private fun channelLine(match: ClubMatch): String {
+private fun channelName(match: ClubMatch): String {
     val names = match.channels.mapNotNull { it.name?.trim()?.ifBlank { null } }.distinct()
-    return if (names.isEmpty()) "القناة: لم يُعلن بعد" else "القناة: ${names.joinToString(" • ")}"
+    return if (names.isEmpty()) "لم يُعلن بعد" else names.joinToString(" • ")
 }
 
-private fun commentatorLine(match: ClubMatch): String {
+private fun commentatorName(match: ClubMatch): String {
     val names = match.channels.mapNotNull { it.commentator?.trim()?.ifBlank { null } }.distinct()
-    return if (names.isEmpty()) "المعلق: لم يُعلن بعد" else "المعلق: ${names.joinToString(" • ")}"
+    return if (names.isEmpty()) "لم يُعلن بعد" else names.joinToString(" • ")
+}
+
+/**
+ * شريط القناة والمعلق تحت النتيجة (0.29.0): خلفية وإطار ذهبي خفيف وخط أكبر من
+ * السطر الرمادي القديم، عشان أهم معلومة قبل ما تتفرج تبقى واضحة من بعيد.
+ * ارتفاعه ~40dp، فمش بيزوّد ثابت الشاشة (325dp) عن سقف TvSafe.
+ */
+@Composable
+private fun BroadcastBar(channel: String, commentator: String) {
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(CardNavy, shape)
+            .border(1.dp, Gold.copy(alpha = 0.35f), shape)
+            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+    ) {
+        Text(
+            text = "القناة",
+            color = Muted,
+            fontSize = SaqoulaType.caption,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            text = channel,
+            color = Gold,
+            fontSize = SaqoulaType.body,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = "المعلق",
+            color = Muted,
+            fontSize = SaqoulaType.caption,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            text = commentator,
+            color = SoftWhite,
+            fontSize = SaqoulaType.body,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+    }
 }
 
 /** بيربط اسم الفريق في matches.json بملف team_<club>.json بتاعه (بالعربي أو الإنجليزي). */
