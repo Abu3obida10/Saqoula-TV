@@ -60,7 +60,7 @@ LANG_AR = 27
 LANG_EN = 1
 
 MAX_FETCH = 34                 # أقصى عدد مباريات تتسأل في التشغيلة الواحدة
-MAX_IMAGE_CHECKS = 260         # حد فحص صور اللاعبين في التشغيلة (الباقي التشغيلة اللي بعدها)
+MAX_IMAGE_CHECKS = 700         # حد فحص صور اللاعبين في التشغيلة (الباقي التشغيلة اللي بعدها)
 IMAGE_RECHECK = dt.timedelta(days=10)
 
 LIVE_REFRESH = dt.timedelta(minutes=10)
@@ -452,6 +452,24 @@ def main() -> int:
         row["away"]["team"] = row["away"]["team"] or clean(card.get("away"))
         games[game_id] = row
 
+    # تعبئة صور اللاعبين الناقصة في الكاش من غير أي نداء للمصدر — بميزانية كل تشغيلة
+    images_filled = 0
+    for row in games.values():
+        if budget[0] <= 0:
+            break
+        for side in ("home", "away"):
+            block = row.get(side) or {}
+            for bucket in ("starters", "bench"):
+                for player in block.get(bucket) or []:
+                    if budget[0] <= 0:
+                        break
+                    if player.get("image"):
+                        continue
+                    photo = photo_for(player.get("athlete_id"))
+                    if photo:
+                        player["image"] = photo
+                        images_filled += 1
+
     # الكاش: مباريات النافذة بس، وصور اللاعبين اللي لسه مستخدمة
     games = {key: value for key, value in games.items() if key in wanted}
     used = {
@@ -507,6 +525,13 @@ def main() -> int:
         for row in games.values()
         for side in ("home", "away")
     )
+    missing_images = sum(
+        1
+        for row in games.values()
+        for side in ("home", "away")
+        for player in ((row.get(side) or {}).get("starters") or []) + ((row.get(side) or {}).get("bench") or [])
+        if not player.get("image")
+    )
     fixtures_total = len([entry for entry in (fixtures.get("matches") or []) if isinstance(entry, dict)])
     complete_in_fixtures = 0
     for entry in fixtures.get("matches") or []:
@@ -534,13 +559,16 @@ def main() -> int:
         "applied_to_game_details": applied_details,
         "applied_to_fixtures": applied_fixtures,
         "fixtures_complete_after": complete_in_fixtures,
+        "images_filled_this_run": images_filled,
+        "players_without_image": missing_images,
         "image_budget_left": budget[0],
     }
     write_json(REPORT_PATH, report)
     print(
         f"التشكيلات: اتجابت {fetched} • من الكاش {reused} • فشلت {failed} | "
         f"كامل 11+11: {len(complete_games)} مباراة • جزئي: {len(partial)} • "
-        f"لاعبين أساسيين: {players_total} | game_details {applied_details} • fixtures {applied_fixtures} • "
+        f"لاعبين أساسيين: {players_total} | صور اتكمّلت {images_filled} (ناقص {missing_images}) | "
+        f"game_details {applied_details} • fixtures {applied_fixtures} • "
         f"كامل في fixtures: {complete_in_fixtures}/{fixtures_total}"
     )
     return 0
