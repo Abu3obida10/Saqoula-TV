@@ -41,9 +41,11 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
+import android.content.Context
 import android.view.WindowManager
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.ChannelHit
+import com.saqoula.tv.data.PlayerSource
 import com.saqoula.tv.data.ChannelIptvBridge
 import com.saqoula.tv.data.ChannelMatch
 import com.saqoula.tv.data.IptvChannel
@@ -77,7 +79,10 @@ import kotlinx.coroutines.launch
 private sealed class WatchState {
     data class Picker(val label: String, val hits: List<ChannelHit>) : WatchState()
     data class Missing(val label: String, val hits: List<ChannelHit>) : WatchState()
-    data class Playing(val hit: ChannelHit) : WatchState()
+    data class Playing(
+        val hit: ChannelHit,
+        val siblings: List<ChannelHit> = emptyList(),
+    ) : WatchState()
     data class Browsing(val query: String) : WatchState()
 }
 
@@ -198,7 +203,7 @@ private fun WatchScaffold(
                 state = when (found) {
                     is ChannelMatch.Found ->
                         if (found.hits.size == 1) {
-                            WatchState.Playing(found.hits.first())
+                            WatchState.Playing(found.hits.first(), found.hits)
                         } else {
                             WatchState.Picker(label, found.hits)
                         }
@@ -217,24 +222,27 @@ private fun WatchScaffold(
 
         is WatchState.Playing -> FullScreenOverlay(onClose = { state = null }) {
             val hit = current.hit
+            val siblings = current.siblings
             TvPlayerScreen(
                 title = channelArabicLabel(hit.name) ?: hit.name,
                 subtitle = hitSubtitle(hit),
                 url = IptvSources.playUrl(context, rowOf(hit)),
                 isLive = true,
                 onClose = { state = null },
+                sources = sourcesOf(context, hit, siblings),
+                onOpenIptv = { state = WatchState.Browsing(label) },
             )
         }
 
         is WatchState.Picker -> PickerDialog(
             state = current,
-            onPick = { hit -> state = WatchState.Playing(hit) },
+            onPick = { hit -> state = WatchState.Playing(hit, current.hits) },
             onClose = { state = null },
         )
 
         is WatchState.Missing -> MissingDialog(
             state = current,
-            onPick = { hit -> state = WatchState.Playing(hit) },
+            onPick = { hit -> state = WatchState.Playing(hit, emptyList()) },
             onOpenIptv = { state = WatchState.Browsing(current.label) },
             onClose = { state = null },
         )
@@ -243,6 +251,24 @@ private fun WatchScaffold(
             IptvScreen(onBack = { state = null }, initialQuery = current.query)
         }
     }
+}
+
+private fun sourcesOf(
+    context: Context,
+    hit: ChannelHit,
+    siblings: List<ChannelHit>,
+): List<PlayerSource> {
+    val list = ArrayList<PlayerSource>()
+    val all = if (siblings.isEmpty()) listOf(hit) else siblings
+    all.forEach { item ->
+        val url = runCatching { IptvSources.playUrl(context, rowOf(item)) }.getOrNull()
+        if (!url.isNullOrBlank() && list.none { it.url == url }) {
+            val quality = item.quality.label
+            val head = if (quality.isBlank()) "" else quality + " - "
+            list.add(PlayerSource(head + "#" + item.sourceSlot + " " + item.sourceName, url))
+        }
+    }
+    return list
 }
 
 private fun rowOf(hit: ChannelHit): IptvRow = IptvRow(

@@ -59,6 +59,7 @@ import com.saqoula.tv.data.PrayerCity
 import com.saqoula.tv.data.PrayerSettings
 import com.saqoula.tv.data.PrayerSounds
 import com.saqoula.tv.data.SaqoulaSettings
+import com.saqoula.tv.data.ScreenZoom
 import com.saqoula.tv.data.SettingsBackup
 import com.saqoula.tv.image.ImageCache
 import com.saqoula.tv.image.ImageDiskCache
@@ -441,6 +442,29 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
                 },
             )
         }
+    }
+
+    SettingsCard(title = "ضبط الحواف") {
+        Text(
+            text = "لو فيه شريط أسود حوالين الشاشة كبّر النسبة لحد ما الصورة تملأ التلفزيون. الحالية " +
+                ScreenZoom.percent + "%.",
+            color = Muted,
+            fontSize = 10.sp,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+            ChipButton(label = "تصغير", onAction = { ScreenZoom.step(context, -ScreenZoom.STEP) })
+            listOf(95, 97, 100, 103, 105).forEach { value ->
+                ChipButton(
+                    label = value.toString() + "%",
+                    selected = ScreenZoom.percent == value,
+                    onAction = { ScreenZoom.set(context, value) },
+                )
+            }
+            ChipButton(label = "تكبير", onAction = { ScreenZoom.step(context, ScreenZoom.STEP) })
+        }
+        ChipButton(label = "رجّع 100%", onAction = { ScreenZoom.set(context, 100) })
     }
 
     SettingsCard(title = "الثيم") {
