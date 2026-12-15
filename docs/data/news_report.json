@@ -1,0 +1,134 @@
+{
+ "updated_at": "2026-12-16T01:55:07+02:00",
+ "window_hours": 72,
+ "raw_in_window": 103,
+ "after_dedupe": 103,
+ "selected": 103,
+ "with_full_text": 103,
+ "teams_with_news": 30,
+ "per_source": {
+  "ESPN": 46,
+  "كووورة": 20,
+  "Sky Sports": 20,
+  "بي بي سي عربي": 12,
+  "الجزيرة نت": 5
+ },
+ "per_category": {
+  "خبر": 66,
+  "تصريح": 15,
+  "مباراة": 10,
+  "ميركاتو": 7,
+  "تحليل": 3,
+  "إصابة": 2
+ },
+ "source_status": [
+  {
+   "source": "كووورة",
+   "url": "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick",
+   "status": "ok",
+   "items": 20,
+   "error": null,
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "يلا كورة",
+   "url": "https://www.yallakora.com/rss/1.0/news.aspx",
+   "status": "failed",
+   "items": 0,
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "في الجول",
+   "url": "https://www.filgoal.com/rss/news",
+   "status": "failed",
+   "items": 0,
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "اليوم السابع",
+   "url": "https://youm7.com/rss/SectionRss?SectionID=298",
+   "status": "failed",
+   "items": 0,
+   "error": "ParseError: junk after document element: line 30, column 6",
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "الجزيرة نت",
+   "url": "https://www.aljazeera.net/rss",
+   "status": "ok",
+   "items": 5,
+   "error": null,
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "بي بي سي عربي",
+   "url": "https://feeds.bbci.co.uk/arabic/sport/rss.xml",
+   "status": "ok",
+   "items": 12,
+   "error": null,
+   "skipped_old": 14,
+   "skipped_undated": 0
+  },
+  {
+   "source": "سكاي سبورت عربي",
+   "url": "https://www.skysportsarabic.com/feed/",
+   "status": "failed",
+   "items": 0,
+   "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "Marca",
+   "url": "https://e00-marca.uecdn.es/rss/portada.xml",
+   "status": "ok",
+   "items": 0,
+   "error": null,
+   "skipped_old": 76,
+   "skipped_undated": 0
+  },
+  {
+   "source": "AS",
+   "url": "https://feeds.as.com/as/portada",
+   "status": "failed",
+   "items": 0,
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "ESPN",
+   "url": "https://www.espn.com/espn/rss/news",
+   "status": "ok",
+   "items": 46,
+   "error": null,
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "Sky Sports",
+   "url": "https://www.skysports.com/rss/12040",
+   "status": "ok",
+   "items": 20,
+   "error": null,
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "Fabrizio Romano",
+   "url": "https://nitter.net/FabrizioRomano/rss",
+   "status": "failed",
+   "items": 0,
+   "error": "HTTPError: HTTP Error 410: Gone",
+   "skipped_old": 0,
+   "skipped_undated": 0
+  }
+ ]
+}
