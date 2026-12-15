@@ -66,7 +66,9 @@ import kotlinx.coroutines.delay
  * الخلفية #0E1626، وحدود 1dp رمادية، وحشو 10dp، والارتفاع بيطلع من المحتوى
  * (حوالي 200–210dp لو الحقول كاملة) وبيقصر لوحده لو الحقول ناقصة.
  */
-internal val RefCardHeight = 150.dp
+// 0.61.2: الأهداف اتنين في السطر بدل ما السطر كله يتكوّم، فالارتفاع الأقصى
+// اتوسّع شوية عشان آخر سطر (القناة والمعلق) ما يتقصّش لما فريق يكون له أكتر من هدفين.
+internal val RefCardHeight = 180.dp
 
 private val RefBackground = Color(0xFF0E1626)
 private val RefBorder = Color(0xFF39415A)
@@ -194,7 +196,7 @@ internal fun RefMatchCard(
             )
         }
 
-        // 3) أهداف كل فريق في سطر: الأرض يمين والضيف شمال.
+        // 3) أهداف كل فريق في سطور: الأرض يمين والضيف شمال، وهدفين في السطر.
         if (data.homeGoals.isNotEmpty()) {
             RefGoalLine(goals = data.homeGoals, onStart = true)
         }
@@ -262,34 +264,39 @@ private fun RefTeamBlock(name: String, logo: String?, modifier: Modifier = Modif
 private fun refArabicName(raw: String): Boolean =
     raw.any { character -> character in '؀'..'ۿ' }
 
-/** سطر أهداف فريق: صورة 14dp + الاسم + الدقيقة. */
+/**
+ * سطور أهداف فريق: صورة 14dp + الاسم + الدقيقة.
+ * 0.61.2: هدفين في السطر بالظبط (مش السطر كله مكوّم) — والباقي سطر جديد.
+ */
 @Composable
 private fun RefGoalLine(goals: List<RefGoalChip>, onStart: Boolean) {
-    Row(
-        modifier = Modifier.fillMaxWidth().height(RefGoalRowHeight),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = if (onStart) Arrangement.Start else Arrangement.End,
-    ) {
-        goals.forEachIndexed { index, chip ->
-            if (index > 0) {
+    goals.chunked(2).forEach { line ->
+        Row(
+            modifier = Modifier.fillMaxWidth().height(RefGoalRowHeight),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = if (onStart) Arrangement.Start else Arrangement.End,
+        ) {
+            line.forEachIndexed { index, chip ->
+                if (index > 0) {
+                    Text(
+                        text = "،",
+                        color = Muted,
+                        fontSize = RefGoalSize,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
+                }
+                RemoteImage(url = chip.image, size = RefGoalPhotoSize, letter = chip.name.take(1))
+                val arabic = refArabicName(chip.name)
                 Text(
-                    text = "،",
-                    color = Muted,
-                    fontSize = RefGoalSize,
+                    text = " " + refGoalLabel(chip) + " ",
+                    color = SoftWhite,
+                    fontSize = if (arabic) RefGoalSize else RefGoalLatinSize,
+                    lineHeight = 13.sp,
                     maxLines = 1,
                     softWrap = false,
                 )
             }
-            RemoteImage(url = chip.image, size = RefGoalPhotoSize, letter = chip.name.take(1))
-            val arabic = refArabicName(chip.name)
-            Text(
-                text = " " + refGoalLabel(chip) + " ",
-                color = SoftWhite,
-                fontSize = if (arabic) RefGoalSize else RefGoalLatinSize,
-                lineHeight = 13.sp,
-                maxLines = 1,
-                softWrap = false,
-            )
         }
     }
 }
