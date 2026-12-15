@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-15T22:05:52.121776+02:00",
-  "duration_sec": 16.3,
+  "generated_at": "2026-12-16T00:20:04.982309+02:00",
+  "duration_sec": 16.8,
   "mode": "auto",
-  "group": 1,
+  "group": 0,
   "stopped_early": false,
   "competitions_total": 23,
   "processed": 23,
-  "written": 18,
-  "players_total": 270,
-  "no_stats_count": 5,
+  "written": 19,
+  "players_total": 285,
+  "no_stats_count": 4,
   "failed_count": 0,
   "competitions": [
     {
@@ -266,7 +266,7 @@
         "players": 15,
         "with_rating": 8,
         "with_penalties": 15,
-        "with_cards": 0,
+        "with_cards": 1,
         "with_assists": 4,
         "with_image": 15,
         "with_name_ar": 0
@@ -297,10 +297,18 @@
       "name_ar": "كأس الخليج العربي",
       "season": 34,
       "is_current_season": false,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_5452.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 9,
+        "with_penalties": 15,
+        "with_cards": 2,
+        "with_assists": 1,
+        "with_image": 14,
+        "with_name_ar": 0
+      }
     },
     {
       "competition_id": 5582,

@@ -1,17 +1,17 @@
 {
-  "started_at": "2026-12-15T22:12:40.024599+02:00",
+  "started_at": "2026-12-16T00:27:57.129772+02:00",
   "base": "https://madrid-live.mostafahassan1582000.workers.dev",
   "files": {
     "match_center.json": {
       "ok": true,
-      "bytes": 247212,
+      "bytes": 245213,
       "error": null,
       "items": 860,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_center.json"
     },
     "live_ticks.json": {
       "ok": true,
-      "bytes": 3388541,
+      "bytes": 3521901,
       "error": null,
       "items": 415,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/live_ticks.json"
@@ -102,7 +102,7 @@
     },
     "match_stats.json": {
       "ok": true,
-      "bytes": 7346181,
+      "bytes": 7354165,
       "error": null,
       "items": 436,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_stats.json"
@@ -116,9 +116,9 @@
     },
     "match_events.json": {
       "ok": true,
-      "bytes": 7150336,
+      "bytes": 7387123,
       "error": null,
-      "items": 391,
+      "items": 398,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_events.json"
     },
     "news.json": {
@@ -164,8 +164,8 @@
     "live_digest.json": {
       "ok": true,
       "error": null,
-      "bytes": 2337,
-      "items": 6
+      "bytes": 1670,
+      "items": 2
     }
   },
   "files_rejected": [
@@ -187,23 +187,23 @@
   "join": {
     "by_365_id": 527,
     "channel_rows": 30,
-    "fixtures": 109
+    "fixtures": 88
   },
   "live": {
-    "rows": 6,
-    "matched_to_our_game_id": 5,
-    "served_at_utc": "2026-12-15T20:12:59.139Z",
-    "fixtures_touched": 5
+    "rows": 2,
+    "matched_to_our_game_id": 0,
+    "served_at_utc": "2026-12-15T22:28:07.282Z",
+    "fixtures_touched": 0
   },
   "fixtures_channels": {
-    "fixtures": 109,
-    "matched": 103,
-    "channel_filled": 25,
-    "commentator_filled": 26,
+    "fixtures": 88,
+    "matched": 77,
+    "channel_filled": 26,
+    "commentator_filled": 20,
     "venue_filled": 0,
-    "satellites_filled": 21,
-    "satellites_kept_separate": 4,
-    "unmatched": 6
+    "satellites_filled": 0,
+    "satellites_kept_separate": 20,
+    "unmatched": 11
   },
   "standings": {
     "tables": 23,
@@ -227,17 +227,17 @@
   "lineups": {
     "candidates": 134,
     "with_xi": 115,
-    "written": 89,
-    "name_ar_added": 198,
+    "written": 69,
+    "name_ar_added": 126,
     "unmapped": 1,
     "skipped_existing": 0,
-    "not_ours": 25
+    "not_ours": 45
   },
   "match_details": {
-    "queued": 109,
+    "queued": 88,
     "fetched": 0,
     "from_cache": 0,
-    "failed": 103,
+    "failed": 77,
     "budget": 120,
     "venue": 0,
     "referee": 0,
@@ -247,18 +247,6 @@
     "table": 0,
     "fixture_venue": 0,
     "errors": {
-      "2026-12-15|20:00|ys:9857|ys:8540": "http_404",
-      "2026-12-15|20:00|ys:8456|ys:8484": "http_404",
-      "2026-12-15|20:00|ys:8394|ys:8634": "http_404",
-      "2026-12-15|20:00|ys:8554|ys:8302": "http_404",
-      "2026-12-15|20:00|ys:161849|ys:10205": "http_404",
-      "2026-12-15|18:00|ys:316488|ys:101766": "http_404",
-      "2026-12-15|18:00|ys:205190|ys:608449": "http_404",
-      "2026-12-15|18:00|ys:4031|ys:8603": "http_404",
-      "2026-12-15|18:00|ys:189639|ys:9864": "http_404",
-      "2026-12-15|17:30|ys:2530|ys:101915": "http_404",
-      "2026-12-15|15:00|ys:178268|ys:316504": "http_404",
-      "2026-12-15|14:50|ys:101911|ys:101919": "http_404",
       "2026-12-16|14:30|ys:177356|ys:1523706": "http_404",
       "2026-12-16|14:45|ys:101916|ys:1699505": "http_404",
       "2026-12-16|15:00|ys:101757|ys:797212": "http_404",
@@ -323,29 +311,15 @@
       "2026-12-19|16:00|ys:102102|ys:6353": "http_404",
       "2026-12-19|16:00|ys:149599|ys:102199": "http_404",
       "2026-12-19|16:00|ys:101667|ys:165110": "http_404",
-      "2026-12-20|11:30|ys:8535|ys:9857": "http_404",
-      "2026-12-20|13:00|ys:8370|ys:9864": "http_404",
-      "2026-12-20|14:00|ys:7881|ys:6504": "http_404",
-      "2026-12-20|14:00|ys:9804|ys:8529": "http_404",
-      "2026-12-20|14:00|ys:8472|ys:9826": "http_404",
-      "2026-12-20|14:00|ys:10203|ys:8668": "http_404",
-      "2026-12-20|14:00|ys:10204|ys:9902": "http_404",
-      "2026-12-20|14:30|ys:8358|ys:10269": "http_404",
-      "2026-12-20|15:15|ys:9910|ys:9906": "http_404",
-      "2026-12-20|17:00|ys:101918|ys:1523706": "http_404",
-      "2026-12-20|16:00|ys:822400|ys:7866": "http_404",
-      "2026-12-20|16:00|ys:1799393|ys:1111245": "http_404",
-      "2026-12-20|16:00|ys:1426272|ys:1379116": "http_404",
-      "2026-12-20|16:00|ys:102049|ys:101745": "http_404",
-      "2026-12-20|16:30|ys:9825|ys:10260": "http_404",
-      "2026-12-20|16:30|ys:8149|ys:8226": "http_404",
-      "2026-12-20|17:00|ys:10233|ys:8600": "http_404",
-      "2026-12-20|17:30|ys:8305|ys:8581": "http_404",
-      "2026-12-20|17:30|ys:9866|ys:10268": "http_404",
-      "2026-12-20|18:30|ys:10189|ys:9788": "http_404",
-      "2026-12-20|19:00|ys:101628|ys:102106": "http_404",
-      "2026-12-20|19:45|ys:8524|ys:9875": "http_404",
-      "2026-12-20|20:00|ys:9783|ys:8633": "http_404",
+      "2026-12-19|17:00|ys:8564|ys:10171": "http_404",
+      "2026-12-19|17:30|ys:8650|ys:8586": "http_404",
+      "2026-12-19|17:30|ys:8371|ys:10205": "http_404",
+      "2026-12-19|17:30|ys:178475|ys:9789": "http_404",
+      "2026-12-19|19:00|ys:102043|ys:164919": "http_404",
+      "2026-12-19|19:00|ys:316652|ys:165086": "http_404",
+      "2026-12-19|19:00|ys:102035|ys:165091": "http_404",
+      "2026-12-19|19:45|ys:8686|ys:9885": "http_404",
+      "2026-12-19|20:00|ys:8634|ys:8560": "http_404",
       "2026-12-21|14:45|ys:582739|ys:2529": "http_404",
       "2026-12-21|17:30|ys:8577|ys:101916": "http_404",
       "2026-12-21|20:00|ys:8455|ys:10252": "http_404",
@@ -360,7 +334,7 @@
   },
   "team_blocks": {
     "indexed": 410,
-    "wanted": 146,
+    "wanted": 116,
     "fetched": 0,
     "cached": 0,
     "failed": 40,
@@ -376,13 +350,13 @@
     "to": "2027-06-11"
   },
   "coverage_after": {
-    "fixtures": 109,
-    "channel": 45,
-    "commentator": 39,
-    "venue_ar": 67,
-    "satellites": 26,
-    "lineups": 92
+    "fixtures": 88,
+    "channel": 28,
+    "commentator": 29,
+    "venue_ar": 55,
+    "satellites": 0,
+    "lineups": 67
   },
-  "finished_at": "2026-12-15T22:13:50.882842+02:00",
-  "seconds": 70.9
+  "finished_at": "2026-12-16T00:28:31.296332+02:00",
+  "seconds": 34.2
 }

@@ -1,95 +1,14 @@
 {
-  "updated_at": "2026-12-15T22:07:08.908318+02:00",
+  "updated_at": "2026-12-16T00:20:55.149412+02:00",
   "window_hours": {
     "before": 6.0,
     "after": 4.0
   },
-  "candidates": 12,
-  "matched": 6,
-  "summaries": 6,
-  "filled": 6,
-  "complete": 6,
-  "http_statuses": [
-    200,
-    400
-  ],
-  "endpoints": [
-    {
-      "endpoint": "scoreboard:egy.1:20261215",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/egy.1/scoreboard?dates=20261215",
-      "status": 400,
-      "json": true,
-      "body_head": "{\"code\":400,\"message\":\"Failed to get events endpoint.\"}"
-    },
-    {
-      "endpoint": "scoreboard:eng.league_cup:20261215",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard?dates=20261215",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"3920\",\"uid\":\"s:600~l:3920\",\"name\":\"English Carabao Cup\",\"abbreviation\":\"Carabao Cup\",\"midsizeName\":\"ENG.LEAGUE_CUP\",\"slug\":\"eng.league_cup\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 English Carabao Cup\",\"type\":{\"id\":"
-    },
-    {
-      "endpoint": "scoreboard:esp.copa_del_rey:20261215",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261215",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"3951\",\"uid\":\"s:600~l:3951\",\"name\":\"Spanish Copa del Rey\",\"abbreviation\":\"Copa del Rey\",\"midsizeName\":\"ESP.COPA_DEL_REY\",\"slug\":\"esp.copa_del_rey\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Spanish Copa del Rey\",\"type\""
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938071",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938071",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"17565\",\"uid\":\"s:600~t:17565\",\"slug\":\"esp.zamora_cf\",\"location\":\"Zamora CF\",\"name\":\"Zamora CF\",\"abbreviation\":\"ZAM\",\"displayName\":\"Zamora CF\",\"shortDisplayName\":\"Zamora CF\",\"color\":\"000000\",\"alternateColor\":\"000000\",\"uniform\":{\"type\":\"home\",\"color\":\"ffffff\",\"alter"
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938086",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938086",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"21290\",\"uid\":\"s:600~t:21290\",\"slug\":\"ce_europa\",\"location\":\"CE Europa\",\"name\":\"CE Europa\",\"abbreviation\":\"CEE\",\"displayName\":\"CE Europa\",\"shortDisplayName\":\"Europa\",\"color\":\"000000\",\"alternateColor\":\"C60000\",\"uniform\":{\"type\":\"home\",\"color\":\"ffffff\",\"alternateCol"
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938080",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938080",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"91\",\"uid\":\"s:600~t:91\",\"slug\":\"esp.real_zaragoza\",\"location\":\"Real Zaragoza\",\"name\":\"Real Zaragoza\",\"abbreviation\":\"ZAR\",\"displayName\":\"Real Zaragoza\",\"shortDisplayName\":\"Real Zaragoza\",\"color\":\"000099\",\"alternateColor\":\"1a1a1a\",\"logo\":\"https://a.espncdn.com/i/te"
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938072",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938072",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"5419\",\"uid\":\"s:600~t:5419\",\"slug\":\"esp.fc_cartagena\",\"location\":\"FC Cartagena\",\"name\":\"FC Cartagena\",\"abbreviation\":\"CAR\",\"displayName\":\"FC Cartagena\",\"shortDisplayName\":\"FC Cartagena\",\"color\":\"000000\",\"alternateColor\":\"000000\",\"logo\":\"https://a.espncdn.com/i/tea"
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938087",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938087",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"9449\",\"uid\":\"s:600~t:9449\",\"slug\":\"betbrain.antequera_cf\",\"location\":\"Antequera CF\",\"name\":\"Antequera CF\",\"abbreviation\":\"ANT\",\"displayName\":\"Antequera CF\",\"shortDisplayName\":\"Antequera CF\",\"color\":\"000000\",\"alternateColor\":\"C60000\"},\"statistics\":[{\"name\":\"foulsC"
-    },
-    {
-      "endpoint": "scoreboard:ita.coppa_italia:20261215",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/scoreboard?dates=20261215",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"3956\",\"uid\":\"s:600~l:3956\",\"name\":\"Coppa Italia\",\"abbreviation\":\"Coppa Italia\",\"midsizeName\":\"ITA.COPPA_ITALIA\",\"slug\":\"ita.coppa_italia\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Coppa Italia\",\"type\":{\"id\":\"4\",\"type"
-    },
-    {
-      "endpoint": "summary:ita.coppa_italia:401912258",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/summary?event=401912258",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"107\",\"uid\":\"s:600~t:107\",\"slug\":\"ita.bologna\",\"location\":\"Bologna\",\"name\":\"Bologna\",\"abbreviation\":\"BOL\",\"displayName\":\"Bologna\",\"shortDisplayName\":\"Bologna\",\"color\":\"04043d\",\"alternateColor\":\"ffffff\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/107.png\","
-    },
-    {
-      "endpoint": "scoreboard:ksa.1:20261215",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261215",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"21231\",\"uid\":\"s:600~l:21231\",\"name\":\"Saudi Pro League\",\"abbreviation\":\"Saudi Pro League\",\"midsizeName\":\"KSA.1\",\"slug\":\"ksa.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Saudi Pro League\",\"type\":{\"id\":\"1\",\"type\":14436,"
-    }
-  ]
+  "candidates": 0,
+  "matched": 0,
+  "summaries": 0,
+  "filled": 0,
+  "complete": 0,
+  "http_statuses": [],
+  "endpoints": []
 }

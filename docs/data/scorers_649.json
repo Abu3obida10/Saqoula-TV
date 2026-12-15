@@ -19,12 +19,12 @@
       "player_id": 38192,
       "team": "Al Ahli Jeddah",
       "team_ar": "أهلي جدة",
-      "goals": 19,
+      "goals": 20,
       "assists": 4,
-      "penalty_goals": 10,
+      "penalty_goals": 11,
       "penalty_missed": 1,
       "rating": 8.1,
-      "yellow_cards": null,
+      "yellow_cards": 4,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/38192",
       "matches_played": null,
@@ -122,6 +122,42 @@
     },
     {
       "rank": 7,
+      "name": "Julian Quinones",
+      "player_ar": "جوليان كينيونيس",
+      "player_id": 44031,
+      "team": "Qadisiya",
+      "team_ar": "القادسية",
+      "goals": 9,
+      "assists": 5,
+      "penalty_goals": 1,
+      "penalty_missed": 0,
+      "rating": 7.5,
+      "yellow_cards": null,
+      "red_cards": null,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44031",
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
+    },
+    {
+      "rank": 8,
+      "name": "Mateo Retegui",
+      "player_ar": "ماتيو ريتيجي",
+      "player_id": 64506,
+      "team": "Qadisiya",
+      "team_ar": "القادسية",
+      "goals": 9,
+      "assists": null,
+      "penalty_goals": 2,
+      "penalty_missed": 1,
+      "rating": null,
+      "yellow_cards": null,
+      "red_cards": null,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/64506",
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
+    },
+    {
+      "rank": 9,
       "name": "Gabriel Martinelli",
       "player_ar": "غابرييل مارتينلي",
       "player_id": 65748,
@@ -139,7 +175,7 @@
       "player_ar_source": "worker:player_names_ar"
     },
     {
-      "rank": 8,
+      "rank": 10,
       "name": "Tijjani Reijnders",
       "player_ar": "تيجاني ريندرز",
       "player_id": 50904,
@@ -157,25 +193,7 @@
       "player_ar_source": "worker:player_names_ar"
     },
     {
-      "rank": 9,
-      "name": "Mateo Retegui",
-      "player_ar": "ماتيو ريتيجي",
-      "player_id": 64506,
-      "team": "Qadisiya",
-      "team_ar": "القادسية",
-      "goals": 8,
-      "assists": null,
-      "penalty_goals": 2,
-      "penalty_missed": 1,
-      "rating": null,
-      "yellow_cards": null,
-      "red_cards": null,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/64506",
-      "matches_played": null,
-      "player_ar_source": "worker:player_names_ar"
-    },
-    {
-      "rank": 10,
+      "rank": 11,
       "name": "Alexandre Lacazette",
       "player_ar": "الكسندر لاكازيت",
       "player_id": 2191,
@@ -193,7 +211,7 @@
       "player_ar_source": "worker:player_names_ar"
     },
     {
-      "rank": 11,
+      "rank": 12,
       "name": "Francisco Trincão",
       "player_ar": null,
       "player_id": 59999,
@@ -210,7 +228,7 @@
       "matches_played": null
     },
     {
-      "rank": 12,
+      "rank": 13,
       "name": "George Ilenikhena",
       "player_ar": "جورج إيلينيكنا",
       "player_id": 128972,
@@ -228,7 +246,7 @@
       "player_ar_source": "worker:player_names_ar"
     },
     {
-      "rank": 13,
+      "rank": 14,
       "name": "Iker Kortajarena",
       "player_ar": "إيكر كورتاجارينا",
       "player_id": 100959,
@@ -246,7 +264,7 @@
       "player_ar_source": "worker:player_names_ar"
     },
     {
-      "rank": 14,
+      "rank": 15,
       "name": "Sergej Milinković-Savić",
       "player_ar": null,
       "player_id": 1299,
@@ -261,24 +279,6 @@
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1299",
       "matches_played": null
-    },
-    {
-      "rank": 15,
-      "name": "Julian Quinones",
-      "player_ar": "جوليان كينيونيس",
-      "player_id": 44031,
-      "team": "Qadisiya",
-      "team_ar": "القادسية",
-      "goals": 6,
-      "assists": 5,
-      "penalty_goals": 1,
-      "penalty_missed": 0,
-      "rating": 7.4,
-      "yellow_cards": null,
-      "red_cards": null,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44031",
-      "matches_played": null,
-      "player_ar_source": "worker:player_names_ar"
     }
   ],
   "stats_fields": {
@@ -294,12 +294,12 @@
     "players": 15,
     "with_rating": 8,
     "with_penalties": 15,
-    "with_cards": 0,
+    "with_cards": 1,
     "with_assists": 4,
     "with_image": 15,
     "with_name_ar": 0
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T22:05:52.121776+02:00"
+  "fetched_at": "2026-12-16T00:20:04.982309+02:00"
 }

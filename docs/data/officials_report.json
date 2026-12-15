@@ -1,119 +1,68 @@
 {
-  "updated_at": "2026-12-15T22:12:17.428173+02:00",
-  "matches_total": 109,
+  "updated_at": "2026-12-16T00:27:30.101895+02:00",
+  "matches_total": 88,
   "commentator_before": 0,
-  "commentator_after": 10,
-  "referee_before": 42,
-  "referee_after": 44,
-  "referee_arabic_before": 3,
-  "referee_arabic_after": 6,
-  "venue_before": 86,
-  "venue_after": 86,
-  "venue_arabic_before": 67,
-  "venue_arabic_after": 67,
-  "arabic_names_filled": 3,
-  "matches_json_cards_linked": 3,
-  "game_details_fields_filled": 13,
+  "commentator_after": 9,
+  "referee_before": 33,
+  "referee_after": 36,
+  "referee_arabic_before": 0,
+  "referee_arabic_after": 3,
+  "venue_before": 69,
+  "venue_after": 69,
+  "venue_arabic_before": 55,
+  "venue_arabic_after": 55,
+  "arabic_names_filled": 0,
+  "matches_json_cards_linked": 1,
+  "game_details_fields_filled": 22,
   "added_this_run": {
-    "commentator_ar": 7,
-    "referee_ar": 0,
+    "commentator_ar": 9,
+    "referee_ar": 1,
     "venue_ar": 0
   },
-  "conflicts_skipped": [
-    {
-      "game_id": 4804787,
-      "match": "El Qanah FC x Al Ittehad",
-      "field": "commentator_ar",
-      "reason": "تعادل بين مصدرين",
-      "candidates": [
-        "بلال علام",
-        "حسن العيدروس استاد الاتحاد"
-      ]
-    }
-  ],
+  "conflicts_skipped": [],
   "skipped_unmatched": [
     {
       "source": "kooora.com",
-      "match": "أوروبا - مالاجا",
+      "match": "باريس سان جيرمان - صن داونز",
       "reason": "مفيش مباراة مطابقة"
     },
     {
       "source": "kooora.com",
-      "match": "زامورا - ريال بيتيس",
+      "match": "ريوس ريديس - ريال سوسيداد",
       "reason": "مفيش مباراة مطابقة"
     },
     {
       "source": "kooora.com",
-      "match": "الأهلي - الاتفاق",
+      "match": "أروسا - أتلتيكو مدريد",
       "reason": "مفيش مباراة مطابقة"
     },
     {
       "source": "kooora.com",
-      "match": "البكرية - جدة",
+      "match": "سانت أندرو - فالنسيا",
       "reason": "مفيش مباراة مطابقة"
     },
     {
       "source": "kooora.com",
-      "match": "ضمك - الرائد",
+      "match": "ماخاداهوندا - أوساسونا",
       "reason": "مفيش مباراة مطابقة"
     }
   ],
   "telegram_samples": [
     {
-      "channel": "magicoo3",
-      "post": "https://t.me/magicoo3/36623",
-      "name": "علي محمد علي",
-      "field": "commentator",
+      "channel": "sport_news_6",
+      "post": "https://t.me/sport_news_6/553126",
+      "name": "البس نظاره",
+      "field": "referee",
       "matched": false,
-      "text": "🚨 ⚽️ | بداية المُباراة [الدوري الإنجليزي - الجولة الخامسة عشرة] : • [ ⚽️ ] توتنهام هوتسبير 🆚 هال سيتي [ ⚽️ ] 📺 • القناة "
+      "text": "كانسيلو قال للحكم: البس نظاره ثم الحكم طرده."
     },
     {
-      "channel": "magicoo3",
-      "post": "https://t.me/magicoo3/36636",
-      "name": "حسن العيدروس ملعب الاتحاد",
-      "field": "commentator",
-      "matched": false,
-      "text": "🚨 🏴󠁧󠁢󠁥󠁮󠁧󠁿 | بداية المُباراة [كأس الرابطة الإنجليزية - ربع النهائي]: • [ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 ] مانشستر سيتي 🆚 برادفورد سيتي [ 🏴󠁧󠁢󠁥󠁮󠁧󠁿"
-    },
-    {
-      "channel": "magicoo3",
-      "post": "https://t.me/magicoo3/36637",
-      "name": "أحمد النفيسة ملعب إيبيركاخا",
+      "channel": "RealMadridWorldHD",
+      "post": "https://t.me/RealMadridWorldHD/74589",
+      "name": "عصام عبده",
       "field": "commentator",
       "matched": true,
-      "text": "🚨 ⚽️ | بداية المُباراة [كأس ملك إسبانيا - دور الـ32]: • [ 🇪🇸 ] ريال سرقسطة 🆚 برشلونة [ 🇪🇸 ] 📺 - القناة: منقولة عبر منصة "
-    },
-    {
-      "channel": "Offsideahdaff",
-      "post": "https://t.me/Offsideahdaff/396934",
-      "name": "أحمد النفيسة ملعب إيبيركاخا",
-      "field": "commentator",
-      "matched": true,
-      "text": "🚨 ⚽️ | بداية المُباراة [كأس ملك إسبانيا - دور الـ32]: • [ 🇪🇸 ] ريال سرقسطة 🆚 برشلونة [ 🇪🇸 ] 📺 - القناة: منقولة عبر منصة "
-    },
-    {
-      "channel": "Offsideahdaff",
-      "post": "https://t.me/Offsideahdaff/396935",
-      "name": "حسن العيدروس ملعب الاتحاد",
-      "field": "commentator",
-      "matched": false,
-      "text": "🚨 🏴󠁧󠁢󠁥󠁮󠁧󠁿 | بداية المُباراة [كأس الرابطة الإنجليزية - ربع النهائي]: • [ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 ] مانشستر سيتي 🆚 برادفورد سيتي [ 🏴󠁧󠁢󠁥󠁮󠁧󠁿"
-    },
-    {
-      "channel": "mercato077",
-      "post": "https://t.me/mercato077/166677",
-      "name": "أحمد النفيسة استاد إيبيركايا",
-      "field": "commentator",
-      "matched": true,
-      "text": "​ 🚨 ⚽️ | بداية المُباراة [كأس ملك إسبانيا - دور الـ 32]: ​• [ ⚽️ ] برشلونة 🆚 ريال سرقسطة [ 🇪🇦 ] ​ 📺 - القناة: MBC شاهد |"
-    },
-    {
-      "channel": "mercato077",
-      "post": "https://t.me/mercato077/166678",
-      "name": "حسن العيدروس استاد الاتحاد",
-      "field": "commentator",
-      "matched": true,
-      "text": "​ 🚨 🏆 | بداية المُباراة [كأس الرابطة الإنجليزية - ربع نهائي]: ​• [ ⚽️ ] مان سيتي 🆚 برادفورد سيتي [ 🟡 ] ​ 📺 - القناة: بي "
+      "text": "📆   #الــمــباراة_الــقــادمــة | #NEXT_MATCH [ ⚽️ ] ريال مدريد 🆚 ريال افيلا [ 🇪🇸 ].                      • 🇪🇸 #كــاس_ال"
     }
   ],
   "sources": [
@@ -124,17 +73,17 @@
       "note": "1 مقالة"
     },
     {
-      "name": "kooora.com: القنوات الناقلة جدول مباريات اليوم الثلاثاء 15 ديسمبر 2026 .. القنوات الناقلة وا",
+      "name": "kooora.com: القنوات الناقلة جدول مباريات اليوم الأربعاء 16 ديسمبر 2026 .. القنوات الناقلة وا",
       "kind": "site",
       "status": "ok",
-      "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba",
-      "note": "14 مباراة في الجدول، 14 بمعلق، تاريخ (15, 12)"
+      "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D9%94%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-16-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt2ecd278bbab51f10",
+      "note": "22 مباراة في الجدول، 13 بمعلق، تاريخ (16, 12)"
     },
     {
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "26 قناة، 453 بوست، 11 فيهم كلمة معلق/حكم، 7 فيهم اسم، 4 اتطبقوا"
+      "note": "26 قناة، 461 بوست، 14 فيهم كلمة معلق/حكم، 2 فيهم اسم، 1 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
@@ -145,67 +94,94 @@
   ],
   "evidence": [
     {
-      "game_id": 4886862,
-      "match": "Manchester City x Bradford",
-      "kickoff": "2026-12-15T22:00:00+02:00",
+      "game_id": 4886863,
+      "match": "Crystal Palace x Sunderland",
+      "kickoff": "2026-12-16T21:30:00+02:00",
       "field": "commentator_ar",
-      "value": "حسن العيدروس",
+      "value": "محمد المبروكي",
       "source": "kooora.com",
-      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D9%94%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-16-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt2ecd278bbab51f10"
     },
     {
-      "game_id": 4906033,
-      "match": "Cartagena x Sevilla",
-      "kickoff": "2026-12-15T22:00:00+02:00",
+      "game_id": 4886861,
+      "match": "Liverpool x Bournemouth",
+      "kickoff": "2026-12-16T22:00:00+02:00",
       "field": "commentator_ar",
-      "value": "عبدالله الشهري",
+      "value": "عبد الله الغامدي",
       "source": "kooora.com",
-      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D9%94%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-16-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt2ecd278bbab51f10"
     },
     {
-      "game_id": 4906039,
-      "match": "Antequera CF x Villarreal",
-      "kickoff": "2026-12-15T22:00:00+02:00",
+      "game_id": 4906036,
+      "match": "Girona x Alaves",
+      "kickoff": "2026-12-16T20:00:00+02:00",
       "field": "commentator_ar",
-      "value": "نور الدين آيت علي",
+      "value": "عبد العزيز السبر",
       "source": "kooora.com",
-      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D9%94%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-16-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt2ecd278bbab51f10"
     },
     {
-      "game_id": 4789398,
-      "match": "Al Hazm x Qadisiya",
-      "kickoff": "2026-12-15T16:50:00+02:00",
+      "game_id": 4906051,
+      "match": "Castellon x Albacete",
+      "kickoff": "2026-12-16T20:00:00+02:00",
       "field": "commentator_ar",
-      "value": "ماهر المصطفى",
+      "value": "أحمد إبراهيم",
       "source": "kooora.com",
-      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D9%94%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-16-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt2ecd278bbab51f10"
     },
     {
-      "game_id": 4804785,
-      "match": "El Gounah x Abo Qir Semad",
-      "kickoff": "2026-12-15T17:00:00+02:00",
+      "game_id": 4906034,
+      "match": "Mirandes x Deportivo A Coruña",
+      "kickoff": "2026-12-16T22:00:00+02:00",
       "field": "commentator_ar",
-      "value": "محمد محمود عفيفي",
+      "value": "محمد الخامسي",
       "source": "kooora.com",
-      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D9%94%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-16-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt2ecd278bbab51f10"
     },
     {
-      "game_id": 4804789,
-      "match": "Wadi Degla x Ceramica Cleopatra",
-      "kickoff": "2026-12-15T20:00:00+02:00",
+      "game_id": 4804806,
+      "match": "Al Mokawloon Al Arab x Modern Sport FC",
+      "kickoff": "2026-12-16T17:00:00+02:00",
       "field": "commentator_ar",
-      "value": "هشام معمر",
+      "value": "طارق الأدور",
       "source": "kooora.com",
-      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D9%94%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-16-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt2ecd278bbab51f10"
     },
     {
-      "game_id": 4845723,
-      "match": "Bologna x Palermo",
-      "kickoff": "2026-12-15T22:00:00+02:00",
+      "game_id": 4804805,
+      "match": "Al Masry x Ghazl El-Mehalla",
+      "kickoff": "2026-12-16T20:00:00+02:00",
       "field": "commentator_ar",
-      "value": "محمد أبوكبدة",
+      "value": "محمد عفيفي",
       "source": "kooora.com",
-      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D9%94%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-16-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt2ecd278bbab51f10"
+    },
+    {
+      "game_id": 4804799,
+      "match": "ENPPI x El Geish",
+      "kickoff": "2026-12-16T20:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "محمد الغياتي",
+      "source": "kooora.com",
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D9%94%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-16-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt2ecd278bbab51f10"
+    },
+    {
+      "game_id": 4906028,
+      "match": "Real Ávila x Real Madrid",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "عصام عبده",
+      "source": "telegram:@RealMadridWorldHD",
+      "proof": "https://t.me/RealMadridWorldHD/74589"
+    },
+    {
+      "game_id": 4906028,
+      "match": "Real Ávila x Real Madrid",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "field": "referee_ar",
+      "value": "مانويل خيسوس أوريانا سيدير",
+      "source": "telegram:@RealMadridWorldHD",
+      "proof": "https://t.me/RealMadridWorldHD/74589"
     }
   ],
   "blocked_sources": [
@@ -245,82 +221,12 @@
       "status": "error"
     },
     {
-      "name": "mi2040mim",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "mj_aldamkhi",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "TOSPORTHD",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "kuwaity__10",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "euroAS2020",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "Fotball_Today",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "ASK_JEDDAH2018",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "7ASRI_SPORTS",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "MOCODE11",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "eisa_news",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
       "name": "Saad_iQ7",
       "kind": "x",
       "status": "blocked"
     },
     {
-      "name": "Siiros2",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "SfrSport_",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "Khzammm",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
       "name": "Goal_X2",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "ml3b_football",
       "kind": "x",
       "status": "blocked"
     }

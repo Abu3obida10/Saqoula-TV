@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T22:06:59.203263+02:00",
+  "updated_at": "2026-12-16T00:20:47.474386+02:00",
   "source": "espn.com",
   "leagues": {
     "egy.1": {
@@ -10,40 +10,10 @@
       "name_ar": "الدوري الإنجليزي",
       "fixtures_matched": [
         {
-          "event": "401879203",
-          "home": "Brentford",
-          "away": "Newcastle United",
-          "fixture": "Brentford × Newcastle United"
-        },
-        {
-          "event": "401879199",
-          "home": "Manchester City",
-          "away": "Hull City",
-          "fixture": "Manchester City × Hull City"
-        },
-        {
-          "event": "401879201",
-          "home": "Leeds United",
-          "away": "Fulham",
-          "fixture": "Leeds United × Fulham"
-        },
-        {
-          "event": "401878738",
-          "home": "Sunderland",
-          "away": "Crystal Palace",
-          "fixture": "Sunderland × Crystal Palace"
-        },
-        {
-          "event": "401879198",
-          "home": "Nottingham Forest",
-          "away": "Everton",
-          "fixture": "Nottingham Forest × Everton"
-        },
-        {
-          "event": "401879204",
-          "home": "Arsenal",
-          "away": "Manchester United",
-          "fixture": "Arsenal × Manchester United"
+          "event": "401879200",
+          "home": "Liverpool",
+          "away": "Tottenham Hotspur",
+          "fixture": "Liverpool × Tottenham"
         },
         {
           "event": "401879202",
@@ -68,40 +38,22 @@
       "name_ar": "الدوري الإسباني",
       "fixtures_matched": [
         {
-          "event": "401882758",
-          "home": "Sevilla",
-          "away": "Racing Santander",
-          "fixture": "Sevilla × Racing Santander"
-        },
-        {
           "event": "401882757",
           "home": "Valencia",
           "away": "Espanyol",
           "fixture": "Valencia × Espanyol"
         },
         {
-          "event": "401882759",
-          "home": "Rayo Vallecano",
-          "away": "Málaga",
-          "fixture": "Rayo Vallecano × Malaga"
+          "event": "401882760",
+          "home": "Osasuna",
+          "away": "Villarreal",
+          "fixture": "Osasuna × Villarreal"
         },
         {
-          "event": "401882764",
-          "home": "Celta Vigo",
-          "away": "Atlético Madrid",
-          "fixture": "Celta Vigo × Atletico Madrid"
-        },
-        {
-          "event": "401882761",
-          "home": "Getafe",
-          "away": "Levante",
-          "fixture": "Getafe × Levante"
-        },
-        {
-          "event": "401882766",
-          "home": "Alavés",
-          "away": "Elche",
-          "fixture": "Alaves × Elche"
+          "event": "401882762",
+          "home": "Barcelona",
+          "away": "Real Sociedad",
+          "fixture": "FC Barcelona × Real Sociedad"
         },
         {
           "event": "401882765",
@@ -168,22 +120,10 @@
       "name_ar": "الدوري الألماني",
       "fixtures_matched": [
         {
-          "event": "401884696",
-          "home": "FC Augsburg",
-          "away": "SC Paderborn 07",
-          "fixture": "FC Augsburg × SC Paderborn 07"
-        },
-        {
-          "event": "401884698",
-          "home": "Bayer Leverkusen",
-          "away": "Eintracht Frankfurt",
-          "fixture": "Bayer Leverkusen × Eintracht Frankfurt"
-        },
-        {
-          "event": "401884693",
-          "home": "Schalke 04",
-          "away": "Borussia Mönchengladbach",
-          "fixture": "Schalke 04 × Borussia Mönchengladbach"
+          "event": "401884699",
+          "home": "RB Leipzig",
+          "away": "Borussia Dortmund",
+          "fixture": "RB Leipzig × Borussia Dortmund"
         }
       ]
     },
@@ -191,46 +131,16 @@
       "name_ar": "الدوري الإيطالي",
       "fixtures_matched": [
         {
-          "event": "401874996",
-          "home": "Lecce",
-          "away": "Internazionale",
-          "fixture": "Lecce × Inter Milan"
+          "event": "401875044",
+          "home": "AC Milan",
+          "away": "Como",
+          "fixture": "AC Milan × Como"
         },
         {
-          "event": "401874973",
-          "home": "Sassuolo",
-          "away": "Parma",
-          "fixture": "Sassuolo × Parma"
-        },
-        {
-          "event": "401874836",
-          "home": "Fiorentina",
-          "away": "Bologna",
-          "fixture": "Fiorentina × Bologna"
-        },
-        {
-          "event": "401875118",
-          "home": "Venezia",
-          "away": "Monza",
-          "fixture": "Venezia × Monza"
-        },
-        {
-          "event": "401874785",
-          "home": "Torino",
-          "away": "Cagliari",
-          "fixture": "Torino × Cagliari"
-        },
-        {
-          "event": "401875045",
-          "home": "Genoa",
-          "away": "Udinese",
-          "fixture": "Genoa × Udinese"
-        },
-        {
-          "event": "401874777",
-          "home": "Atalanta",
-          "away": "Napoli",
-          "fixture": "Atalanta × Napoli"
+          "event": "401874813",
+          "home": "AS Roma",
+          "away": "Juventus",
+          "fixture": "AS Roma × Juventus"
         }
       ]
     },
