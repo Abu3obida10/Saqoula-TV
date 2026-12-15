@@ -1,12 +1,9 @@
 package com.saqoula.tv.audio
 
-import android.media.AudioAttributes
-import android.media.MediaPlayer
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
+import com.saqoula.tv.data.AudioPlayback
+import com.saqoula.tv.data.AudioTrack
 
-/** حالة التشغيل الحالية: أصل واحد وصوت واحد في التطبيق كله. */
+/** حالة التشغيل بصيغة الشاشات القديمة — مصدر واحد للصوت في التطبيق كله. */
 data class Playback(
     val key: String,
     val title: String,
@@ -18,87 +15,41 @@ data class Playback(
 )
 
 /**
- * مشغّل الصوت — MediaPlayer بس، مفيش مكتبات جديدة.
+ * 0.64.0 — واجهة متوافقة فوق المشغّل الموحّد [AudioPlayback] (data/AudioPlayback.kt).
  *
- * - مشغّل واحد في التطبيق كله، فأي تشغيل جديد بيقفل اللي قبله (مهم على جهاز 1 جيجا).
- * - الشاشات بتنده stop() في DisposableEffect، والمشغّل بيتقفل لما التطبيق يروح للخلفية،
- *   فمفيش تشغيل في الخلفية ولا Service ولا إذن إضافي.
- * - كل الأعطال بتتحول لرسالة قصيرة في الحالة بدل ما التطبيق يقع.
+ * الشاشات القديمة (القرآن / الوسائط / المشغّل) لسه بتنادي نفس الأسماء، والنداءات
+ * كلها بتروح للمشغّل المشترك نفسه، فمفيش صوتين شغالين في نفس الوقت.
+ *
+ * التشغيل بقى بيكمل وانت بتتنقل بين الشاشات، وبيتوقف لما التطبيق يخرج (MainActivity).
  */
 object SaqoulaAudio {
 
-    var state by mutableStateOf<Playback?>(null)
-        private set
+    val state: Playback?
+        get() = AudioPlayback.state?.let { current ->
+            Playback(
+                key = current.track.key,
+                title = current.track.title,
+                subtitle = current.track.subtitle,
+                url = current.track.url,
+                playing = current.playing,
+                loading = current.loading,
+                error = current.error,
+            )
+        }
 
-    private var player: MediaPlayer? = null
+    fun isCurrent(key: String): Boolean = AudioPlayback.isCurrent(key)
 
-    fun isCurrent(key: String): Boolean = state?.key == key
-
-    fun isPlaying(key: String): Boolean = state?.let { it.key == key && it.playing } ?: false
+    fun isPlaying(key: String): Boolean = AudioPlayback.isPlaying(key)
 
     /** زرار واحد: أول ضغطة تشغّل، والتانية توقف مؤقت، والتالتة تكمّل من نفس المكان. */
     fun toggle(key: String, title: String, subtitle: String?, url: String) {
-        val current = state
-        if (current != null && current.key == key && current.error == null) {
-            val media = player
-            if (media != null) {
-                if (current.playing) {
-                    runCatching { media.pause() }
-                    state = current.copy(playing = false, loading = false)
-                } else {
-                    runCatching { media.start() }
-                    state = current.copy(playing = true, loading = false)
-                }
-                return
-            }
-        }
-        play(key, title, subtitle, url)
+        AudioPlayback.playList(
+            listOf(AudioTrack(key = key, title = title, subtitle = subtitle, url = url)),
+            0,
+        )
     }
 
     fun stop() {
-        release()
-        state = null
-    }
-
-    private fun play(key: String, title: String, subtitle: String?, url: String) {
-        release()
-        state = Playback(key = key, title = title, subtitle = subtitle, url = url)
-        try {
-            val media = MediaPlayer()
-            player = media
-            media.setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build(),
-            )
-            media.setDataSource(url)
-            media.setOnPreparedListener { prepared ->
-                prepared.start()
-                state = state?.copy(playing = true, loading = false, error = null)
-            }
-            media.setOnCompletionListener { stop() }
-            media.setOnErrorListener { _, _, _ ->
-                fail()
-                true
-            }
-            media.prepareAsync()
-        } catch (error: Exception) {
-            fail()
-        }
-    }
-
-    private fun fail() {
-        val current = state
-        release()
-        state = current?.copy(playing = false, loading = false, error = "الرابط مش شغال دلوقتي")
-    }
-
-    private fun release() {
-        val media = player
-        player = null
-        if (media == null) return
-        runCatching { media.reset() }
-        runCatching { media.release() }
+        AudioPlayback.stop()
     }
 }
