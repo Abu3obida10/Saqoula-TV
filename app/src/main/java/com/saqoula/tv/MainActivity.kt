@@ -381,6 +381,8 @@ private fun SaqoulaApp() {
                     screen = Screen.FixtureDetails(MatchAlerts.fixtureKey(fixture))
                 },
                 onBack = { screen = Screen.Home },
+                onOpenStandings = { screen = Screen.Standings },
+                onOpenGoals = { screen = Screen.GoalsAssists },
             )
 
             is Screen.MatchDetails -> {
