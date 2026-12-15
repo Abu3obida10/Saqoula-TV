@@ -281,6 +281,7 @@ private fun FixtureDetailsBody(
             )?.let { "منصة " + it.nameAr }
     }
     val channel = channelLabel(fixture.channel, fixture.channelEn)
+    val channelEn = cleanName(fixture.channelEn)
     val satellite = satellitesLabel(fixture.satellites)
     val commentator = cleanName(fixture.commentator) ?: details?.commentatorLabel
     val referee = details?.refereeLabel
@@ -320,7 +321,12 @@ private fun FixtureDetailsBody(
         }
         if (channel != null) {
             item(key = "channels") {
-                ChannelsSection(channel = channel, platform = platform, satellite = satellite)
+                ChannelsSection(
+                    channel = channel,
+                    channelEn = channelEn,
+                    platform = platform,
+                    satellite = satellite,
+                )
             }
         }
         item(key = "reminder") { FixtureReminder(fixture, homeName, awayName) }
@@ -474,18 +480,21 @@ private fun MetaSection(channel: String?, rows: List<String>) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ChannelsSection(channel: String, platform: String?, satellite: String?) {
-    DetailSection(title = "القنوات الناقلة") {
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            ChannelChip(name = channel, logo = null)
-        }
+private fun ChannelsSection(
+    channel: String,
+    channelEn: String?,
+    platform: String?,
+    satellite: String?,
+) {
+    // 0.61.0: القسم مش عنصر فوكس — الفوكس جوه على القناة وزر «شاهد» (عنصرين منفصلين).
+    DetailSection(title = "القنوات الناقلة", focusable = false) {
+        ChannelWatchRow(
+            name = channel,
+            nameEn = channelEn,
+            satellite = satellite,
+        )
         val extra = listOfNotNull(
             platform?.let { "المنصة: " + refLtr(it) },
-            satellite?.let { "القمر: " + refLtr(it) },
         ).joinToString("  •  ")
         if (extra.isNotBlank()) {
             Text(
@@ -1004,16 +1013,25 @@ private fun Modifier.focusScroller(): Modifier {
 private fun DetailSection(
     title: String?,
     modifier: Modifier = Modifier,
+    focusable: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.M)
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
+    // 0.61.0: قسم فيه عناصر فوكس جواه (زي زر «شاهد») بيمشي بـfocusable = false
+    // عشان مايبقاش فوكس جوه فوكس.
+    val trap = if (focusable) {
+        Modifier
             .focusScroller()
             .onFocusChanged { focused = it.isFocused }
             .focusable()
+    } else {
+        Modifier
+    }
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(trap)
             .background(if (focused) CardNavyHigh else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .padding(horizontal = SaqoulaSpace.S8, vertical = SaqoulaSpace.S4),
