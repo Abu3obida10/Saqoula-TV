@@ -26,6 +26,11 @@ jobs:
         continue-on-error: true
         run: python scripts/collect_matches.py --only matches
 
+      # 0.18.0: كل مباريات اليوم + الـ7 أيام الجاية من 5 بطولات ← docs/data/fixtures.json
+      - name: Collect all fixtures
+        continue-on-error: true
+        run: python scripts/collect_fixtures.py
+
       - name: Collect team tables
         continue-on-error: true
         run: python scripts/collect_matches.py --only teams
