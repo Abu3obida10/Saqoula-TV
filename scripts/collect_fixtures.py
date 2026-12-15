@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""كل مباريات اليوم + الـ7 أيام الجاية من الدوريات المهمة ← docs/data/fixtures.json.
+"""كل مباريات اليوم + الـ7 أيام الجاية من البطولات المهمة ← docs/data/fixtures.json.
 
 بيشتغل مع scripts/collect_matches.py: بياخد منه نفس دوال 365scores (نفس الـAPI ونفس
 نافذة الأيام ونفس تحويل الحالة والنتيجة) ونفس كاتب الملفات، وبيكمّل عليه الأسماء
 العربية من scripts/team_names.py والقناة الناقلة من صفحة «مباريات اليوم» في يلا كورة.
 
-البطولات: الدوري المصري (552) والإسباني (11) والإنجليزي (7) ودوري أبطال أوروبا
-وكأس الكونفدرالية الأفريقية (بالإسم لأن الـAPI بيرجّع الاسم مع كل مباراة).
+البطولات: كل اللي في team_names.COMPETITIONS_BY_ID_AR — الدوريات الكبيرة في مصر
+وإنجلترا وإسبانيا وإيطاليا وألمانيا وفرنسا والسعودية والأردن، والبطولات الأوروبية
+والأفريقية والآسيوية والكؤوس وكأس العالم والوديات الدولية.
 
 قواعد:
   - ممنوع اختراع أي بيانات: أي اسم مش في القاموس بيتكتب null، وأي قناة مش متأكد
     منها بتتكتب null.
-  - الترتيب بالوقت، والحد الأقصى 200 مباراة.
+  - الترتيب بالوقت، والحد الأقصى 400 مباراة.
   - لو المصدر فشل تمامًا مفيش كتابة، والملف القديم بيفضل زي ما هو.
 """
 
@@ -38,30 +39,40 @@ from collect_matches import (  # noqa: E402
     write_json,
     yallakora_matches,
 )
-from team_names import competition_name_ar, team_name_ar  # noqa: E402
+from team_names import (  # noqa: E402
+    COMPETITIONS_BY_ID_AR,
+    competition_country_ar,
+    competition_name_ar,
+    team_name_ar,
+)
 
 OUT_PATH = DATA_DIR / "fixtures.json"
 
-# الدوريات اللي بتهم المستخدم — بالـid الأول وبالإسم كاحتياط.
-COMPETITION_IDS = {552, 11, 7}
-COMPETITION_NAMES = {"UEFA Champions League", "CAF Confederation Cup"}
+# البطولات اللي بتهم المستخدم — بالـid الأول (من كتالوج 365scores) والإسم كاحتياط.
+COMPETITION_IDS = frozenset(COMPETITIONS_BY_ID_AR)
 
 DAYS_AHEAD = 7
-MAX_FIXTURES = 200
+MAX_FIXTURES = 400
 
 
 def competition_of(game: dict) -> str:
     return (game.get("competitionDisplayName") or "").strip()
 
 
+def base_competition(game: dict) -> str:
+    """اسم البطولة من غير المرحلة: «Copa del Rey - 3rd Round» → «Copa del Rey»."""
+    return competition_of(game).split(" - ")[0].strip()
+
+
 def is_wanted(game: dict) -> bool:
+    """مطلوبة لو الـid في القائمة، أو لو الاسم الإنجليزي معروف عندنا (احتياط)."""
     competition_id = game.get("competitionId")
     if isinstance(competition_id, int) and competition_id in COMPETITION_IDS:
         return True
-    name = competition_of(game)
+    name = base_competition(game)
     if not name:
         return False
-    return name.split(" - ")[0].strip() in COMPETITION_NAMES
+    return competition_name_ar(None, name) is not None
 
 
 def channel_index(blocks: list[dict]) -> dict[tuple[str, str, str], dict]:
@@ -108,6 +119,7 @@ def fixture_entry(game: dict, index: dict, tz, today: dt.date) -> dict:
         "game_id": game.get("id"),
         "competition": competition or None,
         "competition_ar": competition_name_ar(game.get("competitionId"), competition),
+        "country_ar": competition_country_ar(game.get("competitionId")),
         "home": home_en or None,
         "away": away_en or None,
         "home_ar": home_ar,
@@ -140,6 +152,12 @@ def main() -> int:
 
     picked = [game for game in games if is_wanted(game)]
     print(f"fixtures: {len(picked)} games from the wanted competitions ({len(games)} in window)")
+    per_competition: dict[tuple[object, str], int] = {}
+    for game in picked:
+        key = (game.get("competitionId"), base_competition(game))
+        per_competition[key] = per_competition.get(key, 0) + 1
+    for (competition_id, name), count in sorted(per_competition.items(), key=lambda item: -item[1]):
+        print(f"  {competition_id} | {name} | {count}")
 
     blocks: list[dict] = []
     try:
@@ -166,13 +184,7 @@ def main() -> int:
         "window_days": DAYS_AHEAD,
         "source": " + ".join(sources),
         "count": len(entries),
-        "competitions": [
-            "الدوري المصري",
-            "الدوري الإسباني",
-            "الدوري الإنجليزي",
-            "دوري أبطال أوروبا",
-            "كأس الكونفدرالية الأفريقية",
-        ],
+        "competitions": list(COMPETITIONS_BY_ID_AR.values()),
         "matches": entries,
     }
     write_json(OUT_PATH, payload)
