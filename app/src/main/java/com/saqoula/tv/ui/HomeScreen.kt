@@ -1161,7 +1161,7 @@ private fun countdownText(match: ClubMatch): String? {
     return try {
         val minutes = ChronoUnit.MINUTES.between(OffsetDateTime.now(), OffsetDateTime.parse(kickoff))
         when {
-            minutes >= 0L -> null
+            minutes <= 0L -> null
             minutes < 60 -> "بعد $minutes دقيقة"
             minutes < 24 * 60 -> "بعد ${minutes / 60} ساعة و${minutes % 60} دقيقة"
             else -> "بعد ${minutes / (24 * 60)} يوم و${(minutes % (24 * 60)) / 60} ساعة"

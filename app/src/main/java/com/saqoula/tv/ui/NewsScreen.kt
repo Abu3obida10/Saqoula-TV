@@ -34,6 +34,7 @@ import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
+import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
@@ -72,7 +73,12 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                 .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                // 0.55.0: هيدر ثابت 46dp بخلفية DeepNavy (بره أي سكرول).
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(HEADER_HEIGHT_DP.dp)
+                    .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .padding(horizontal = SaqoulaSpace.S8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {

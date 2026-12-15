@@ -42,6 +42,7 @@ import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.FavoritesRepository
+import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
@@ -76,6 +77,7 @@ import com.saqoula.tv.ui.theme.SaqoulaLook
 import com.saqoula.tv.ui.theme.SaqoulaMotion
 import com.saqoula.tv.ui.theme.SaqoulaTheme
 import com.saqoula.tv.update.Updater
+import java.time.OffsetDateTime
 
 /**
  * الشاشة الحالية. الحالة محفوظة بـrememberSaveable عشان لو النظام قتل التطبيق
@@ -121,6 +123,45 @@ object PendingNavigation {
 }
 
 internal fun matchKeyOf(match: ClubMatch): String = MatchAlerts.matchKey(match)
+
+/**
+ * 0.55.0: مطابقة كارت الرئيسية بمباراة من «كل المباريات»: نفس وقت الانطلاق
+ * واسمي الفريقين (عربي أو إنجليزي، واحد يكفي لكل جهة). مقارنة الوقت بالـinstant
+ * عشان لو الصيغة اختلفت بين matches.json وfixtures.json ما تفرقش.
+ */
+private fun matchingFixture(fixtures: List<Fixture>, match: ClubMatch): Fixture? {
+    val kickoff = match.kickoff?.trim().orEmpty()
+    if (kickoff.isEmpty() || fixtures.isEmpty()) return null
+    val instant = runCatching { OffsetDateTime.parse(kickoff).toInstant() }.getOrNull()
+    return fixtures.firstOrNull { fixture ->
+        val fixtureKickoff = fixture.kickoff?.trim().orEmpty()
+        val sameTime = if (instant != null) {
+            runCatching { OffsetDateTime.parse(fixtureKickoff).toInstant() }.getOrNull() == instant
+        } else {
+            fixtureKickoff == kickoff
+        }
+        sameTime &&
+            sameTeamName(fixture.home, fixture.homeAr, match.home, match.homeNameAr) &&
+            sameTeamName(fixture.away, fixture.awayAr, match.away, match.awayNameAr)
+    }
+}
+
+private fun sameTeamName(
+    firstEnglish: String?,
+    firstArabic: String?,
+    secondEnglish: String?,
+    secondArabic: String?,
+): Boolean = teamNameMatches(firstEnglish, secondEnglish) ||
+    teamNameMatches(firstEnglish, secondArabic) ||
+    teamNameMatches(firstArabic, secondEnglish) ||
+    teamNameMatches(firstArabic, secondArabic)
+
+private fun teamNameMatches(first: String?, second: String?): Boolean {
+    val left = first?.trim()?.lowercase().orEmpty()
+    val right = second?.trim()?.lowercase().orEmpty()
+    if (left.isEmpty() || right.isEmpty()) return false
+    return left == right || left.contains(right) || right.contains(left)
+}
 
 private val screenSaver = listSaver<Screen, String>(
     save = { screen ->
@@ -259,6 +300,8 @@ private fun SaqoulaApp() {
     val context = LocalContext.current
     var screen by rememberSaveable(stateSaver = screenSaver) { mutableStateOf<Screen>(Screen.Home) }
     var matches by remember { mutableStateOf(SeedRepository.matches(context)) }
+    // 0.55.0: قايمة «كل المباريات» — كارت الرئيسية بيفتح منها الصفحة الكاملة لو لقى مباراة مطابقة.
+    var fixtures by remember { mutableStateOf<List<Fixture>>(emptyList()) }
     val reducedMotion = LocalReducedMotion.current
 
     // صفحة الفريق بترجع للمكان اللي اتفدحت منه (الترتيب أو تفاصيل المباراة).
@@ -279,6 +322,12 @@ private fun SaqoulaApp() {
         } else {
             MatchAlerts.reconcile(context, null)
         }
+    }
+
+    // 0.55.0: نفس قايمة fixtures.json اللي صفحة FixtureDetails بتقرا منها.
+    LaunchedEffect(RefreshBus.tick) {
+        val freshFixtures = RemoteData.fixtures()
+        if (!freshFixtures.isNullOrEmpty()) fixtures = freshFixtures
     }
 
     // دليل الأندية (الشعارات والأسماء العربية) بيتحمّل مرة واحدة، والشاشات بتقرأ منه على طول.
@@ -318,6 +367,16 @@ private fun SaqoulaApp() {
             // 0.29.0: ضغطة على إشعار مباراة من «كل المباريات» بتفتح صفحتها هي.
             screen = Screen.FixtureDetails(pendingMatch)
             PendingNavigation.matchKey = null
+        }
+    }
+
+    // 0.55.0: كارت المباراة من الرئيسية بيفتح الصفحة الغنية لو فيه مباراة مطابقة في «كل المباريات».
+    val openMatch: (ClubMatch) -> Unit = { match ->
+        val twin = matchingFixture(fixtures, match)
+        screen = if (twin != null) {
+            Screen.FixtureDetails(MatchAlerts.fixtureKey(twin))
+        } else {
+            Screen.MatchDetails(matchKeyOf(match))
         }
     }
 
@@ -369,7 +428,7 @@ private fun SaqoulaApp() {
             is Screen.Home -> HomeScreen(
                 matches = matches,
                 onOpenRoute = openRoute,
-                onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
+                onOpenMatch = openMatch,
                 onOpenNews = { screen = Screen.News },
                 onOpenWeather = { screen = Screen.Weather },
             )
