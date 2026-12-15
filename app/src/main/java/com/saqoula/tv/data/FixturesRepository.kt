@@ -15,6 +15,9 @@ import java.time.ZoneId
  * والوقت الجاري من المصدر (game_time) ووقت تجميع الملف (fetched_at) اللي
  * الدقيقة الحية بتتحسب منه، والاستاد والمعلّق لو الملف فيهم.
  * أي حقل مش موجود بيفضل null أو فاضي — مفيش قيمة بتتألف.
+ *
+ * 0.46.0 — زاد `channel_en` و`platform` / `platform_ar` (زي «منصة شاهد»)
+ * و`satellites` (قمر + تردد) زي ما وكيل البيانات بيكتبهم في fixtures.json.
  */
 data class Fixture(
     val gameId: String?,
@@ -29,6 +32,10 @@ data class Fixture(
     val homeScore: Int?,
     val awayScore: Int?,
     val channel: String?,
+    val channelEn: String? = null,
+    val platform: String? = null,
+    val platformAr: String? = null,
+    val satellites: List<FixtureSatellite> = emptyList(),
     val commentator: String? = null,
     val venue: String? = null,
     val gameTime: String? = null,
@@ -36,6 +43,15 @@ data class Fixture(
     val goals: List<MatchGoal> = emptyList(),
     val scorersHome: List<String> = emptyList(),
     val scorersAway: List<String> = emptyList(),
+)
+
+/**
+ * قمر وتردد واحد من fixtures.json: `{"sat": "Nilesat 7.0W", "tp": "11862 V 27500"}`.
+ * القيم نصية زي ما المصدر بيبعتها — التعريب والتنسيق المضغوط في واجهة العرض بس.
+ */
+data class FixtureSatellite(
+    val sat: String?,
+    val tp: String?,
 )
 
 /** قراءة fixtures.json اللي بيجمعه scripts/collect_fixtures.py. */
@@ -75,7 +91,11 @@ object FixturesRepository {
                 status = item.optString("status", "scheduled"),
                 homeScore = intOrNull(item, "home_score"),
                 awayScore = intOrNull(item, "away_score"),
-                channel = item.optString("channel").trim().ifBlank { null },
+                channel = textOrNull(item, "channel", "channel_ar", "channel_en"),
+                channelEn = textOrNull(item, "channel_en"),
+                platform = textOrNull(item, "platform"),
+                platformAr = textOrNull(item, "platform_ar"),
+                satellites = satellitesFrom(item),
                 commentator = textOrNull(item, "commentator_ar", "commentator", "comment"),
                 venue = textOrNull(item, "venue_ar", "venue", "stadium_ar", "stadium"),
                 gameTime = textOrNull(item, "game_time", "gameTime", "live_time", "clock", "minute_text")
@@ -119,6 +139,29 @@ private fun namesFrom(array: JSONArray?): List<String> {
         if (name != null) names += name
     }
     return names
+}
+
+/**
+ * أقمار وترددات المباراة من `satellites: [{sat, tp}]`. بنقبل كمان القايمة النصية
+ * (`["Nilesat 7.0W"]`) لو وكيل البيانات كتبها بالشكل ده، وأي عنصر من غير قمر
+ * ومن غير تردد بيتشال.
+ */
+private fun satellitesFrom(item: JSONObject): List<FixtureSatellite> {
+    val array = runCatching { item.optJSONArray("satellites") }.getOrNull() ?: return emptyList()
+    val result = mutableListOf<FixtureSatellite>()
+    for (index in 0 until array.length()) {
+        val raw = runCatching { array.get(index) }.getOrNull()
+        if (raw is String) {
+            val text = raw.trim()
+            if (text.isNotEmpty()) result += FixtureSatellite(sat = text, tp = null)
+            continue
+        }
+        val entry = array.optJSONObject(index) ?: continue
+        val sat = textOrNull(entry, "sat", "satellite", "name")
+        val tp = textOrNull(entry, "tp", "transponder", "freq", "frequency")
+        if (sat != null || tp != null) result += FixtureSatellite(sat = sat, tp = tp)
+    }
+    return result
 }
 
 /**
