@@ -1,0 +1,35 @@
+name: Patch 055
+
+on:
+  push:
+    branches: [ fix/055 ]
+    paths: [ 'tools/patch055.py' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: fix/055
+          fetch-depth: 0
+
+      - name: Apply patch
+        run: python3 tools/patch055.py
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "Saqoula TV Bot"
+          git config user.email "bot@saqoula.tv"
+          git add -A
+          git diff --cached --stat
+          git commit -m "0.55.0: header 46dp in every screen + home card opens fixture details + countdown fix"
+          git push origin HEAD:fix/055
