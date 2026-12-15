@@ -48,6 +48,7 @@ import com.saqoula.tv.ui.AllAppsScreen
 import com.saqoula.tv.ui.ArticleScreen
 import com.saqoula.tv.ui.AthkarScreen
 import com.saqoula.tv.ui.FavoritesScreen
+import com.saqoula.tv.ui.FixtureDetailsScreen
 import com.saqoula.tv.ui.HomeScreen
 import com.saqoula.tv.ui.IptvScreen
 import com.saqoula.tv.ui.LocalReducedMotion
@@ -77,12 +78,15 @@ import com.saqoula.tv.update.Updater
  * وصفحة الفريق في 0.20.0 بتحفظ اسم الفريق عشان ترجع زي ما هي،
  * و0.22.0 زوّدت شاشة «عن التطبيق»،
  * و0.26.0 زوّدت شاشتي «الهدافين» و«الطقس»،
- * و0.27.0 شالت شاشة الترحيب خالص — التطبيق بيفتح على الرئيسية على طول.
+ * و0.27.0 شالت شاشة الترحيب خالص — التطبيق بيفتح على الرئيسية على طول،
+ * و0.29.0 زوّدت صفحة تفاصيل لمباريات «كل المباريات» (FixtureDetails).
  */
 sealed class Screen {
     data object Home : Screen()
     data object Matches : Screen()
     data class MatchDetails(val matchKey: String) : Screen()
+    /** مباراة من «كل المباريات» (fixtures.json) — مالهاش ملف team_*.json. */
+    data class FixtureDetails(val fixtureKey: String) : Screen()
     data object Standings : Screen()
     data object TopScorers : Screen()
     data object Weather : Screen()
@@ -113,6 +117,7 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Home -> listOf("home")
             is Screen.Matches -> listOf("matches")
             is Screen.MatchDetails -> listOf("details", screen.matchKey)
+            is Screen.FixtureDetails -> listOf("fixture", screen.fixtureKey)
             is Screen.Standings -> listOf("standings")
             is Screen.TopScorers -> listOf("scorers")
             is Screen.Weather -> listOf("weather")
@@ -134,6 +139,7 @@ private val screenSaver = listSaver<Screen, String>(
         when (saved.firstOrNull()) {
             "matches" -> Screen.Matches
             "details" -> Screen.MatchDetails(saved.getOrElse(1) { "" })
+            "fixture" -> Screen.FixtureDetails(saved.getOrElse(1) { "" })
             "standings" -> Screen.Standings
             "scorers" -> Screen.TopScorers
             "weather" -> Screen.Weather
@@ -278,8 +284,13 @@ private fun SaqoulaApp() {
     // ضغطة على إشعار مباراة: بنفتح صفحة التفاصيل أول ما المباراة تبقى في القايمة.
     val pendingMatch = PendingNavigation.matchKey
     LaunchedEffect(pendingMatch, matches) {
-        if (pendingMatch != null && matches.any { matchKeyOf(it) == pendingMatch }) {
+        if (pendingMatch == null) return@LaunchedEffect
+        if (matches.any { matchKeyOf(it) == pendingMatch }) {
             screen = Screen.MatchDetails(pendingMatch)
+            PendingNavigation.matchKey = null
+        } else if (MatchAlerts.isFixtureKey(pendingMatch)) {
+            // 0.29.0: ضغطة على إشعار مباراة من «كل المباريات» بتفتح صفحتها هي.
+            screen = Screen.FixtureDetails(pendingMatch)
             PendingNavigation.matchKey = null
         }
     }
@@ -338,6 +349,9 @@ private fun SaqoulaApp() {
             is Screen.Matches -> MatchesScreen(
                 matches = matches,
                 onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
+                onOpenFixture = { fixture ->
+                    screen = Screen.FixtureDetails(MatchAlerts.fixtureKey(fixture))
+                },
                 onBack = { screen = Screen.Home },
             )
 
@@ -354,6 +368,11 @@ private fun SaqoulaApp() {
                     )
                 }
             }
+
+            is Screen.FixtureDetails -> FixtureDetailsScreen(
+                fixtureKey = current.fixtureKey,
+                onBack = { screen = Screen.Matches },
+            )
 
             is Screen.Standings -> StandingsScreen(
                 onOpenTeam = openTeam,
