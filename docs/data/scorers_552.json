@@ -288,5 +288,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "Ahmed Sayed Zizo",
+      "player_ar": "أحمد سيد زيزو",
+      "player_id": 4576,
+      "team": "Al Ahly SC",
+      "team_ar": "الأهلي",
+      "assists": 3,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4576"
+    },
+    {
+      "rank": 2,
+      "name": "Mohanad Lasheen",
+      "player_ar": null,
+      "player_id": 52008,
+      "team": "Pyramids",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 3,
+      "name": "Oday Dabbagh",
+      "player_ar": null,
+      "player_id": 62293,
+      "team": "Zamalek SC",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 4,
+      "name": "Ahmed Atef",
+      "player_ar": "أحمد عاطف",
+      "player_id": 85833,
+      "team": "Zed FC",
+      "team_ar": "زد",
+      "assists": 3,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/85833"
+    },
+    {
+      "rank": 5,
+      "name": "Mohamed Chibi",
+      "player_ar": null,
+      "player_id": 87904,
+      "team": "Pyramids",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 6,
+      "name": "Ahmed Belhadji",
+      "player_ar": null,
+      "player_id": 121492,
+      "team": "Ceramica Cleopatra",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 7,
+      "name": "Ahmed Magdy Kahraba",
+      "player_ar": null,
+      "player_id": 147962,
+      "team": "Al Mokawloon Al Arab",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Mohamed Atef",
+      "player_ar": null,
+      "player_id": 151672,
+      "team": "El Geish",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 9,
+      "name": "Khaled Ahmed",
+      "player_ar": null,
+      "player_id": 177824,
+      "team": "El Gounah",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 10,
+      "name": "Ahmed Ramadan",
+      "player_ar": null,
+      "player_id": 49900,
+      "team": "Ceramica Cleopatra",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 11,
+      "name": "Mohamed Hany",
+      "player_ar": "محمد هاني",
+      "player_id": 51509,
+      "team": "Al Ahly SC",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Ali Fawzi",
+      "player_ar": null,
+      "player_id": 51535,
+      "team": "Modern Sport FC",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 13,
+      "name": "Ahmed Samy",
+      "player_ar": null,
+      "player_id": 51608,
+      "team": "Pyramids",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Mostafa El Badry",
+      "player_ar": null,
+      "player_id": 51787,
+      "team": "Petrojet",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "Fares Nechat Djabri",
+      "player_ar": null,
+      "player_id": 96382,
+      "team": "Ghazl El-Mehalla",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:06.714181+02:00"
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T20:14:49.219666+02:00",
+  "updated_at": "2026-12-15T20:10:22.697105+02:00",
   "source": "365scores.com",
   "endpoint_used": "webws.365scores.com/web/game/?gameId=<id>&langId=27 (الأسماء الإنجليزية من langId=1)",
   "endpoint_missing": "webws.365scores.com/web/game/lineups/?gameId= → 404 (مش موجود في المصدر)",

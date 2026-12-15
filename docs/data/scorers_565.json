@@ -288,5 +288,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "Faisal Abu Shanab",
+      "player_ar": null,
+      "player_id": 157443,
+      "team": "Al Salt",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 2,
+      "name": "Cláudio Maradona",
+      "player_ar": null,
+      "player_id": 57470,
+      "team": "Al Faisaly",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 3,
+      "name": "Anas Al-Awadat",
+      "player_ar": null,
+      "player_id": 83890,
+      "team": "Al Faisaly",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 4,
+      "name": "Rashid Shawahna",
+      "player_ar": null,
+      "player_id": 217921,
+      "team": "Al Jazeera",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 5,
+      "name": "Yaseen Al-Bakheet",
+      "player_ar": null,
+      "player_id": 5148,
+      "team": "Al Jazeera",
+      "team_ar": "الجزيرة",
+      "assists": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/5148"
+    },
+    {
+      "rank": 6,
+      "name": "Mohammad Bani Atieh",
+      "player_ar": null,
+      "player_id": 70135,
+      "team": "Doqarah",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 7,
+      "name": "Zaid Abu Abed",
+      "player_ar": null,
+      "player_id": 95227,
+      "team": "Al Buqa'a",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Aref Al-Haj",
+      "player_ar": null,
+      "player_id": 140241,
+      "team": "Al Hussein",
+      "team_ar": "الحسين إربد",
+      "assists": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/140241"
+    },
+    {
+      "rank": 9,
+      "name": "Seif Darwish",
+      "player_ar": null,
+      "player_id": 157450,
+      "team": "Al Ramtha",
+      "team_ar": "الرمثا",
+      "assists": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/157450"
+    },
+    {
+      "rank": 10,
+      "name": "Ali Hajabi",
+      "player_ar": null,
+      "player_id": 186000,
+      "team": "Al Hussein",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 11,
+      "name": "Jean Charles Ahoua",
+      "player_ar": null,
+      "player_id": 190779,
+      "team": "Al Faisaly",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Mohammed Al Mawaly",
+      "player_ar": null,
+      "player_id": 192073,
+      "team": "Al Wehdat",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 13,
+      "name": "Karam Abu Shaban",
+      "player_ar": null,
+      "player_id": 197574,
+      "team": "Al Jazeera",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Hamza Al-Saifi",
+      "player_ar": null,
+      "player_id": 201169,
+      "team": "Doqarah",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "Bassam Daldoom",
+      "player_ar": null,
+      "player_id": 217910,
+      "team": "Doqarah",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:06.752375+02:00"
 }

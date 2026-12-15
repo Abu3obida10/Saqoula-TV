@@ -301,5 +301,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "Florian Thauvin",
+      "player_ar": null,
+      "player_id": 2205,
+      "team": "Lens",
+      "team_ar": "لانس",
+      "assists": 9,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/2205"
+    },
+    {
+      "rank": 2,
+      "name": "Cristian Cásseres",
+      "player_ar": null,
+      "player_id": 61696,
+      "team": "Toulouse",
+      "team_ar": null,
+      "assists": 6,
+      "player_image": null
+    },
+    {
+      "rank": 3,
+      "name": "Lassine Sinayoko",
+      "player_ar": null,
+      "player_id": 90958,
+      "team": "Paris FC",
+      "team_ar": "باريس إف سي",
+      "assists": 5,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/90958"
+    },
+    {
+      "rank": 4,
+      "name": "Mahamadou Nagida",
+      "player_ar": null,
+      "player_id": 144161,
+      "team": "Rennes",
+      "team_ar": null,
+      "assists": 5,
+      "player_image": null
+    },
+    {
+      "rank": 5,
+      "name": "Corentin Tolisso",
+      "player_ar": null,
+      "player_id": 2185,
+      "team": "Lyon",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 6,
+      "name": "Amine Gouiri",
+      "player_ar": null,
+      "player_id": 53791,
+      "team": "Olympique de Marseille",
+      "team_ar": "مارسيليا",
+      "assists": 4,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/53791"
+    },
+    {
+      "rank": 7,
+      "name": "Jonathan Clauss",
+      "player_ar": null,
+      "player_id": 61006,
+      "team": "OGC Nice",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Gessime Yassine",
+      "player_ar": null,
+      "player_id": 150363,
+      "team": "Strasbourg",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 9,
+      "name": "Emerson Palmieri",
+      "player_ar": null,
+      "player_id": 6903,
+      "team": "Olympique de Marseille",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 10,
+      "name": "Aleksandr Golovin",
+      "player_ar": null,
+      "player_id": 15633,
+      "team": "Monaco",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 11,
+      "name": "Ousmane Dembélé",
+      "player_ar": null,
+      "player_id": 39779,
+      "team": "PSG",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Achraf Hakimi",
+      "player_ar": null,
+      "player_id": 47349,
+      "team": "PSG",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 13,
+      "name": "Sofiane Diop",
+      "player_ar": null,
+      "player_id": 60591,
+      "team": "OGC Nice",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Romain Faivre",
+      "player_ar": null,
+      "player_id": 62143,
+      "team": "Auxerre",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "Pavel Šulc",
+      "player_ar": null,
+      "player_id": 76007,
+      "team": "Lyon",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:06.693027+02:00"
 }

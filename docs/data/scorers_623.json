@@ -299,5 +299,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "Ryoya Yamashita",
+      "player_ar": null,
+      "player_id": 158930,
+      "team": "Gamba Osaka",
+      "team_ar": null,
+      "assists": 7,
+      "player_image": null
+    },
+    {
+      "rank": 2,
+      "name": "Riyad Mahrez",
+      "player_ar": null,
+      "player_id": 764,
+      "team": "Al Shamal",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 3,
+      "name": "Nicolas Gimenez",
+      "player_ar": null,
+      "player_id": 15447,
+      "team": "Al Wasl",
+      "team_ar": "الوصل",
+      "assists": 4,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/15447"
+    },
+    {
+      "rank": 4,
+      "name": "Musab Al-Juwayr",
+      "player_ar": null,
+      "player_id": 100810,
+      "team": "Qadisiya",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 5,
+      "name": "Christopher Bonsu Baah",
+      "player_ar": null,
+      "player_id": 130462,
+      "team": "Qadisiya",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 6,
+      "name": "Alejandro Romero",
+      "player_ar": null,
+      "player_id": 13557,
+      "team": "Al Ain",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 7,
+      "name": "Zhang Xizhe",
+      "player_ar": null,
+      "player_id": 15758,
+      "team": "Beijing Guoan",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Ivan Toney",
+      "player_ar": null,
+      "player_id": 38192,
+      "team": "Al Ahli Jeddah",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 9,
+      "name": "Mehdi Taremi",
+      "player_ar": null,
+      "player_id": 55829,
+      "team": "Al Wasl",
+      "team_ar": "الوصل",
+      "assists": 3,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/55829"
+    },
+    {
+      "rank": 10,
+      "name": "Leonardo",
+      "player_ar": null,
+      "player_id": 78716,
+      "team": "Shanghai Port",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 11,
+      "name": "Haruki Arai",
+      "player_ar": null,
+      "player_id": 113206,
+      "team": "Kyoto",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Yuya Osako",
+      "player_ar": null,
+      "player_id": 243,
+      "team": "Vissel Kobe",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 13,
+      "name": "Léo Artur",
+      "player_ar": null,
+      "player_id": 40067,
+      "team": "Công An Hà Nội",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Koffi Kouao",
+      "player_ar": null,
+      "player_id": 50395,
+      "team": "Neftchi Fargona",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "João Félix",
+      "player_ar": null,
+      "player_id": 60596,
+      "team": "Al Nassr FC Riyadh",
+      "team_ar": "النصر",
+      "assists": 2,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60596"
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:06.921431+02:00"
 }

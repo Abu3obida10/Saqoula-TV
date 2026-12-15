@@ -13,7 +13,7 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-15T20:13:26.927286+02:00",
+    "fetched_at": "2026-12-15T20:08:21.319370+02:00",
     "home_name_ar": "الأهلي",
     "away_name_ar": "الرجاء البيضاوي",
     "venue": "Cairo International Stadium",
@@ -21,7 +21,9 @@
     "referee": null,
     "referee_ar": null,
     "lineups_available": null,
-    "goals": []
+    "goals": [],
+    "kickoff_utc": "2026-12-20T16:00:00Z",
+    "kickoff_cairo": "2026-12-20T18:00"
   },
   {
     "club_id": "madrid",
@@ -37,7 +39,7 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-15T20:13:26.927286+02:00",
+    "fetched_at": "2026-12-15T20:08:21.319370+02:00",
     "home_name_ar": "ريال أفيلا",
     "away_name_ar": "ريال مدريد",
     "venue": "Estadio Municipal Adolfo Suárez",
@@ -47,7 +49,9 @@
     "lineups_available": true,
     "goals": [],
     "commentator": "عصام عبده",
-    "commentator_ar": "عصام عبده"
+    "commentator_ar": "عصام عبده",
+    "kickoff_utc": "2026-12-17T20:00:00Z",
+    "kickoff_cairo": "2026-12-17T22:00"
   },
   {
     "club_id": "united",
@@ -63,7 +67,7 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-15T20:13:26.927286+02:00",
+    "fetched_at": "2026-12-15T20:08:21.319370+02:00",
     "home_name_ar": "أرسنال",
     "away_name_ar": "مانشستر يونايتد",
     "venue": "Emirates Stadium",
@@ -71,6 +75,8 @@
     "referee": "Jarred Gillett",
     "referee_ar": null,
     "lineups_available": null,
-    "goals": []
+    "goals": [],
+    "kickoff_utc": "2026-12-20T16:30:00Z",
+    "kickoff_cairo": "2026-12-20T18:30"
   }
 ]

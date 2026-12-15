@@ -297,5 +297,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "Jude Bellingham",
+      "player_ar": "جود بيلينجهام",
+      "player_id": 73000,
+      "team": "England",
+      "team_ar": null,
+      "assists": 6,
+      "player_image": null
+    },
+    {
+      "rank": 2,
+      "name": "Martin Odegaard",
+      "player_ar": "مارتن أوديجارد",
+      "player_id": 11583,
+      "team": "Norway",
+      "team_ar": null,
+      "assists": 5,
+      "player_image": null
+    },
+    {
+      "rank": 3,
+      "name": "Charles de Ketelaere",
+      "player_ar": null,
+      "player_id": 71637,
+      "team": "Belgium",
+      "team_ar": null,
+      "assists": 4,
+      "player_image": null
+    },
+    {
+      "rank": 4,
+      "name": "Dani Olmo",
+      "player_ar": null,
+      "player_id": 38403,
+      "team": "Spain",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 5,
+      "name": "Kirill Pechenin",
+      "player_ar": null,
+      "player_id": 70084,
+      "team": "Belarus",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 6,
+      "name": "Nikola Krstovic",
+      "player_ar": null,
+      "player_id": 70313,
+      "team": "Montenegro",
+      "team_ar": "الجبل الأسود",
+      "assists": 3,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/70313"
+    },
+    {
+      "rank": 7,
+      "name": "Rayan Cherki",
+      "player_ar": null,
+      "player_id": 71578,
+      "team": "France",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Dan Ndoye",
+      "player_ar": null,
+      "player_id": 78103,
+      "team": "Switzerland",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 9,
+      "name": "Hakon Haraldsson",
+      "player_ar": null,
+      "player_id": 96985,
+      "team": "Iceland",
+      "team_ar": null,
+      "assists": 3,
+      "player_image": null
+    },
+    {
+      "rank": 10,
+      "name": "Orri Óskarsson",
+      "player_ar": null,
+      "player_id": 114922,
+      "team": "Iceland",
+      "team_ar": "أيسلندا",
+      "assists": 3,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/114922"
+    },
+    {
+      "rank": 11,
+      "name": "Bauyrzhan Islamkhan",
+      "player_ar": null,
+      "player_id": 9515,
+      "team": "Kazakhstan",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Joshua Kimmich",
+      "player_ar": null,
+      "player_id": 26735,
+      "team": "Germany",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 13,
+      "name": "Donyell Malen",
+      "player_ar": null,
+      "player_id": 55429,
+      "team": "Netherlands",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Patrick Wimmer",
+      "player_ar": null,
+      "player_id": 72863,
+      "team": "Austria",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "Nuno Mendes",
+      "player_ar": null,
+      "player_id": 77441,
+      "team": "Portugal",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:07.207087+02:00"
 }

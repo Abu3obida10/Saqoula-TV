@@ -1,0 +1,233 @@
+{
+  "updated_at": "2026-12-15T20:13:07.316593+02:00",
+  "source": "365scores.com",
+  "endpoint": "https://webws.365scores.com/web/stats/?competitions=<competition_id>",
+  "type_id": 2,
+  "competitions_total": 22,
+  "players_total": 330,
+  "players_with_assists": 52,
+  "assists_ranking_entries": 330,
+  "competitions_without_assists_table": [],
+  "competitions": [
+    {
+      "competition_id": 7,
+      "name_ar": "الدوري الإنجليزي",
+      "file": "scorers_7.json",
+      "players": 15,
+      "assists_filled": 2,
+      "assists_ranking": 15,
+      "top_assists": 6,
+      "status": "تم"
+    },
+    {
+      "competition_id": 11,
+      "name_ar": "الدوري الإسباني",
+      "file": "scorers_11.json",
+      "players": 15,
+      "assists_filled": 4,
+      "assists_ranking": 15,
+      "top_assists": 11,
+      "status": "تم"
+    },
+    {
+      "competition_id": 17,
+      "name_ar": "الدوري الإيطالي",
+      "file": "scorers_17.json",
+      "players": 15,
+      "assists_filled": 3,
+      "assists_ranking": 15,
+      "top_assists": 7,
+      "status": "تم"
+    },
+    {
+      "competition_id": 25,
+      "name_ar": "الدوري الألماني",
+      "file": "scorers_25.json",
+      "players": 15,
+      "assists_filled": 1,
+      "assists_ranking": 15,
+      "top_assists": 8,
+      "status": "تم"
+    },
+    {
+      "competition_id": 35,
+      "name_ar": "الدوري الفرنسي",
+      "file": "scorers_35.json",
+      "players": 15,
+      "assists_filled": 3,
+      "assists_ranking": 15,
+      "top_assists": 9,
+      "status": "تم"
+    },
+    {
+      "competition_id": 552,
+      "name_ar": "الدوري المصري",
+      "file": "scorers_552.json",
+      "players": 15,
+      "assists_filled": 3,
+      "assists_ranking": 15,
+      "top_assists": 3,
+      "status": "تم"
+    },
+    {
+      "competition_id": 565,
+      "name_ar": "الدوري الأردني",
+      "file": "scorers_565.json",
+      "players": 15,
+      "assists_filled": 3,
+      "assists_ranking": 15,
+      "top_assists": 4,
+      "status": "تم"
+    },
+    {
+      "competition_id": 568,
+      "name_ar": "دوري أبطال آسيا 2",
+      "file": "scorers_568.json",
+      "players": 15,
+      "assists_filled": 0,
+      "assists_ranking": 15,
+      "top_assists": 3,
+      "status": "تم"
+    },
+    {
+      "competition_id": 572,
+      "name_ar": "دوري أبطال أوروبا",
+      "file": "scorers_572.json",
+      "players": 15,
+      "assists_filled": 2,
+      "assists_ranking": 15,
+      "top_assists": 5,
+      "status": "تم"
+    },
+    {
+      "competition_id": 573,
+      "name_ar": "الدوري الأوروبي",
+      "file": "scorers_573.json",
+      "players": 15,
+      "assists_filled": 1,
+      "assists_ranking": 15,
+      "top_assists": 4,
+      "status": "تم"
+    },
+    {
+      "competition_id": 588,
+      "name_ar": "تصفيات كأس أمم أفريقيا",
+      "file": "scorers_588.json",
+      "players": 15,
+      "assists_filled": 0,
+      "assists_ranking": 15,
+      "top_assists": 3,
+      "status": "تم"
+    },
+    {
+      "competition_id": 623,
+      "name_ar": "دوري أبطال آسيا للنخبة",
+      "file": "scorers_623.json",
+      "players": 15,
+      "assists_filled": 3,
+      "assists_ranking": 15,
+      "top_assists": 7,
+      "status": "تم"
+    },
+    {
+      "competition_id": 624,
+      "name_ar": "دوري أبطال أفريقيا",
+      "file": "scorers_624.json",
+      "players": 15,
+      "assists_filled": 1,
+      "assists_ranking": 15,
+      "top_assists": 2,
+      "status": "تم"
+    },
+    {
+      "competition_id": 627,
+      "name_ar": "كأس الكونفدرالية الأفريقية",
+      "file": "scorers_627.json",
+      "players": 15,
+      "assists_filled": 3,
+      "assists_ranking": 15,
+      "top_assists": 2,
+      "status": "تم"
+    },
+    {
+      "competition_id": 649,
+      "name_ar": "الدوري السعودي",
+      "file": "scorers_649.json",
+      "players": 15,
+      "assists_filled": 4,
+      "assists_ranking": 15,
+      "top_assists": 9,
+      "status": "تم"
+    },
+    {
+      "competition_id": 5096,
+      "name_ar": "كأس العالم للأندية",
+      "file": "scorers_5096.json",
+      "players": 15,
+      "assists_filled": 2,
+      "assists_ranking": 15,
+      "top_assists": 3,
+      "status": "تم"
+    },
+    {
+      "competition_id": 5452,
+      "name_ar": "كأس الخليج العربي",
+      "file": "scorers_5452.json",
+      "players": 15,
+      "assists_filled": 1,
+      "assists_ranking": 15,
+      "top_assists": 2,
+      "status": "تم"
+    },
+    {
+      "competition_id": 5930,
+      "name_ar": "كأس العالم",
+      "file": "scorers_5930.json",
+      "players": 15,
+      "assists_filled": 3,
+      "assists_ranking": 15,
+      "top_assists": 7,
+      "status": "تم"
+    },
+    {
+      "competition_id": 6196,
+      "name_ar": "كأس آسيا",
+      "file": "scorers_6196.json",
+      "players": 15,
+      "assists_filled": 4,
+      "assists_ranking": 15,
+      "top_assists": 3,
+      "status": "تم"
+    },
+    {
+      "competition_id": 7016,
+      "name_ar": "دوري الأمم الأوروبية",
+      "file": "scorers_7016.json",
+      "players": 15,
+      "assists_filled": 3,
+      "assists_ranking": 15,
+      "top_assists": 6,
+      "status": "تم"
+    },
+    {
+      "competition_id": 7685,
+      "name_ar": "دوري المؤتمر الأوروبي",
+      "file": "scorers_7685.json",
+      "players": 15,
+      "assists_filled": 4,
+      "assists_ranking": 15,
+      "top_assists": 4,
+      "status": "تم"
+    },
+    {
+      "competition_id": 7808,
+      "name_ar": "كأس أندية مصر",
+      "file": "scorers_7808.json",
+      "players": 15,
+      "assists_filled": 2,
+      "assists_ranking": 15,
+      "top_assists": 2,
+      "status": "تم"
+    }
+  ]
+}

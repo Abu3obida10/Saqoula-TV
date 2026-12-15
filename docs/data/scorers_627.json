@@ -298,5 +298,159 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
+  "fetched_at": "2026-12-15T20:08:28.296112+02:00",
+  "assists_ranking": [
+    {
+      "rank": 1,
+      "name": "Muaid Ellafi",
+      "player_ar": null,
+      "player_id": 55069,
+      "team": "Al Ahli Tripoli",
+      "team_ar": null,
+      "assists": 2,
+      "player_image": null
+    },
+    {
+      "rank": 2,
+      "name": "Ali Maaloul",
+      "player_ar": null,
+      "player_id": 13061,
+      "team": "CS Sfaxien",
+      "team_ar": "الصفاقسي",
+      "assists": 1,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/13061"
+    },
+    {
+      "rank": 3,
+      "name": "Hamza Mathlouthi",
+      "player_ar": null,
+      "player_id": 13062,
+      "team": "CS Sfaxien",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 4,
+      "name": "Farid Boulaya",
+      "player_ar": null,
+      "player_id": 47721,
+      "team": "USM Alger",
+      "team_ar": "اتحاد العاصمة",
+      "assists": 1,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/47721"
+    },
+    {
+      "rank": 5,
+      "name": "Merveil Ndockyt",
+      "player_ar": null,
+      "player_id": 52109,
+      "team": "AS Far Rabat",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 6,
+      "name": "Achraf Bencharki",
+      "player_ar": "أشرف بن شرقي",
+      "player_id": 52811,
+      "team": "Al Ahly SC",
+      "team_ar": "الأهلي",
+      "assists": 1,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52811"
+    },
+    {
+      "rank": 7,
+      "name": "Feisal Salum",
+      "player_ar": null,
+      "player_id": 67854,
+      "team": "Azam FC",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 8,
+      "name": "Abdelraouf Benguit",
+      "player_ar": null,
+      "player_id": 72435,
+      "team": "USM Alger",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 9,
+      "name": "Adam Ennaffati",
+      "player_ar": null,
+      "player_id": 88951,
+      "team": "Raja Casablanca",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 10,
+      "name": "Mehdi Boudjemaa",
+      "player_ar": null,
+      "player_id": 100820,
+      "team": "CR Belouizdad",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 11,
+      "name": "Jean Claude Girumugisha",
+      "player_ar": null,
+      "player_id": 146637,
+      "team": "Al Ahli Tripoli",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 12,
+      "name": "Benjamin Tanimu",
+      "player_ar": null,
+      "player_id": 156178,
+      "team": "Singida Black Stars SC",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 13,
+      "name": "Khadre Guèye",
+      "player_ar": null,
+      "player_id": 190509,
+      "team": "Black Bulls Maputo",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 14,
+      "name": "Kyle Jurgens",
+      "player_ar": null,
+      "player_id": 192121,
+      "team": "Durban City",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    },
+    {
+      "rank": 15,
+      "name": "Ali Mahmoud",
+      "player_ar": "علي محمود",
+      "player_id": 197117,
+      "team": "Al Ahly SC",
+      "team_ar": null,
+      "assists": 1,
+      "player_image": null
+    }
+  ],
+  "assists_source": "365scores.com",
+  "assists_updated_at": "2026-12-15T20:13:06.976879+02:00"
 }

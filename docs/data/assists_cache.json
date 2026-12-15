@@ -1,0 +1,3070 @@
+{
+  "7": {
+    "checked_at": "2026-12-15T20:13:06.525944+02:00",
+    "assists": {
+      "46718": 6,
+      "179809": 5,
+      "71258": 5,
+      "76962": 5,
+      "44992": 5,
+      "48680": 5,
+      "102289": 4,
+      "4295": 4,
+      "6262": 4,
+      "80907": 4,
+      "46888": 4,
+      "110342": 4,
+      "88064": 4,
+      "80805": 4,
+      "27029": 4,
+      "67143": 3,
+      "106171": 3,
+      "44434": 3,
+      "55881": 3,
+      "65603": 3
+    },
+    "players": {
+      "46718": {
+        "name": "Declan Rice",
+        "competitor_id": 104
+      },
+      "179809": {
+        "name": "Johan Manzambi",
+        "competitor_id": 109
+      },
+      "71258": {
+        "name": "Evanilson",
+        "competitor_id": 50
+      },
+      "76962": {
+        "name": "Florian Wirtz",
+        "competitor_id": 108
+      },
+      "44992": {
+        "name": "John McGinn",
+        "competitor_id": 109
+      },
+      "48680": {
+        "name": "Pedro Neto",
+        "competitor_id": 106
+      },
+      "102289": {
+        "name": "Bradley Barcola",
+        "competitor_id": 108
+      },
+      "4295": {
+        "name": "Andrew Robertson",
+        "competitor_id": 114
+      },
+      "6262": {
+        "name": "Bruno Fernandes",
+        "competitor_id": 105
+      },
+      "80907": {
+        "name": "Jaidon Anthony",
+        "competitor_id": 63
+      },
+      "46888": {
+        "name": "Morgan Gibbs-White",
+        "competitor_id": 29
+      },
+      "110342": {
+        "name": "Diego Gomez",
+        "competitor_id": 38
+      },
+      "88064": {
+        "name": "Iliman Ndiaye",
+        "competitor_id": 110
+      },
+      "80805": {
+        "name": "Josko Gvardiol",
+        "competitor_id": 110
+      },
+      "27029": {
+        "name": "Pascal Gross",
+        "competitor_id": 38
+      },
+      "67143": {
+        "name": "João Pedro",
+        "competitor_id": 106
+      },
+      "106171": {
+        "name": "Darío Osorio",
+        "competitor_id": 10
+      },
+      "44434": {
+        "name": "Ben White",
+        "competitor_id": 104
+      },
+      "55881": {
+        "name": "Cody Gakpo",
+        "competitor_id": 108
+      },
+      "65603": {
+        "name": "Antoine Semenyo",
+        "competitor_id": 110
+      }
+    },
+    "teams": {
+      "110": "Manchester City",
+      "109": "Aston Villa",
+      "36": "Leeds United",
+      "108": "Liverpool",
+      "107": "Everton",
+      "11": "Hull City",
+      "50": "Bournemouth",
+      "106": "Chelsea",
+      "116": "Newcastle United",
+      "105": "Manchester United",
+      "10": "Crystal Palace",
+      "63": "Brentford",
+      "104": "Arsenal",
+      "38": "Brighton",
+      "29": "Nottingham Forest",
+      "120": "Fulham",
+      "24": "Coventry",
+      "117": "Sunderland",
+      "114": "Tottenham",
+      "9": "Ipswich"
+    }
+  },
+  "11": {
+    "checked_at": "2026-12-15T20:13:06.563156+02:00",
+    "assists": {
+      "131182": 11,
+      "80882": 7,
+      "180080": 7,
+      "101365": 7,
+      "61973": 6,
+      "104702": 6,
+      "73000": 6,
+      "196387": 5,
+      "42880": 5,
+      "72497": 5,
+      "69120": 5,
+      "106303": 5,
+      "41886": 5,
+      "39775": 5,
+      "38403": 4,
+      "78052": 4,
+      "12749": 4,
+      "69251": 4,
+      "39789": 4,
+      "71367": 4
+    },
+    "players": {
+      "131182": {
+        "name": "Lamine Yamal",
+        "competitor_id": 132
+      },
+      "80882": {
+        "name": "Alberto Moleiro",
+        "competitor_id": 133
+      },
+      "180080": {
+        "name": "Javi Hernández",
+        "competitor_id": 136
+      },
+      "101365": {
+        "name": "Arda Güler",
+        "competitor_id": 131
+      },
+      "61973": {
+        "name": "Julian Alvarez",
+        "competitor_id": 134
+      },
+      "104702": {
+        "name": "Fermín López",
+        "competitor_id": 132
+      },
+      "73000": {
+        "name": "Jude Bellingham",
+        "competitor_id": 131
+      },
+      "196387": {
+        "name": "Ángel Pérez",
+        "competitor_id": 168
+      },
+      "42880": {
+        "name": "Álex Berenguer",
+        "competitor_id": 144
+      },
+      "72497": {
+        "name": "Anthony Gordon",
+        "competitor_id": 132
+      },
+      "69120": {
+        "name": "Iñigo Vicente",
+        "competitor_id": 137
+      },
+      "106303": {
+        "name": "Javi Guerra",
+        "competitor_id": 139
+      },
+      "41886": {
+        "name": "Mariano Díaz",
+        "competitor_id": 168
+      },
+      "39775": {
+        "name": "Mikel Oyarzabal",
+        "competitor_id": 154
+      },
+      "38403": {
+        "name": "Dani Olmo",
+        "competitor_id": 132
+      },
+      "78052": {
+        "name": "Álex Baena",
+        "competitor_id": 134
+      },
+      "12749": {
+        "name": "Iñaki Williams",
+        "competitor_id": 144
+      },
+      "69251": {
+        "name": "Pedri",
+        "competitor_id": 132
+      },
+      "39789": {
+        "name": "Raphinha",
+        "competitor_id": 132
+      },
+      "71367": {
+        "name": "Karim Adeyemi",
+        "competitor_id": 132
+      }
+    },
+    "teams": {
+      "132": "FC Barcelona",
+      "131": "Real Madrid",
+      "137": "Racing Santander",
+      "143": "Osasuna",
+      "136": "Espanyol",
+      "134": "Atletico Madrid",
+      "152": "Malaga",
+      "148": "Deportivo A Coruña",
+      "174": "Rayo Vallecano",
+      "168": "Alaves",
+      "154": "Real Sociedad",
+      "156": "Elche",
+      "144": "Athletic Bilbao",
+      "133": "Villarreal",
+      "146": "Real Betis",
+      "135": "Sevilla",
+      "150": "Levante",
+      "158": "Celta Vigo",
+      "139": "Valencia",
+      "140": "Getafe"
+    }
+  },
+  "17": {
+    "checked_at": "2026-12-15T20:13:06.595373+02:00",
+    "assists": {
+      "38259": 7,
+      "67164": 7,
+      "2221": 6,
+      "51013": 6,
+      "100480": 5,
+      "150075": 5,
+      "105423": 5,
+      "124444": 5,
+      "113234": 5,
+      "102106": 5,
+      "6455": 4,
+      "110895": 4,
+      "101098": 4,
+      "136509": 4,
+      "72058": 4,
+      "56073": 4,
+      "38667": 3,
+      "50267": 3,
+      "135456": 3,
+      "52649": 3
+    },
+    "players": {
+      "38259": {
+        "name": "Mattia Zaccagni",
+        "competitor_id": 236
+      },
+      "67164": {
+        "name": "Nicola Zalewski",
+        "competitor_id": 232
+      },
+      "2221": {
+        "name": "Adrien Rabiot",
+        "competitor_id": 227
+      },
+      "51013": {
+        "name": "Juan Miranda",
+        "competitor_id": 245
+      },
+      "100480": {
+        "name": "Andy Diouf",
+        "competitor_id": 224
+      },
+      "150075": {
+        "name": "Farès Ghedjemis",
+        "competitor_id": 254
+      },
+      "105423": {
+        "name": "Wesley",
+        "competitor_id": 225
+      },
+      "124444": {
+        "name": "Gvidas Gineitis",
+        "competitor_id": 235
+      },
+      "113234": {
+        "name": "Nico Paz",
+        "competitor_id": 6117
+      },
+      "102106": {
+        "name": "Tijanni Noslin",
+        "competitor_id": 236
+      },
+      "6455": {
+        "name": "Paulo Dybala",
+        "competitor_id": 225
+      },
+      "110895": {
+        "name": "Diego Moreira",
+        "competitor_id": 227
+      },
+      "101098": {
+        "name": "Alessio Zerbin",
+        "competitor_id": 254
+      },
+      "136509": {
+        "name": "Giorgi Kvernadze",
+        "competitor_id": 254
+      },
+      "72058": {
+        "name": "Yan Couto",
+        "competitor_id": 6117
+      },
+      "56073": {
+        "name": "Romano Schmid",
+        "competitor_id": 254
+      },
+      "38667": {
+        "name": "Lautaro Martinez",
+        "competitor_id": 224
+      },
+      "50267": {
+        "name": "Edon Zhegrova",
+        "competitor_id": 226
+      },
+      "135456": {
+        "name": "Rafik Belghali",
+        "competitor_id": 235
+      },
+      "52649": {
+        "name": "Dany Mota",
+        "competitor_id": 293
+      }
+    },
+    "teams": {
+      "225": "AS Roma",
+      "293": "Monza",
+      "232": "Atalanta",
+      "224": "Inter Milan",
+      "254": "Frosinone",
+      "6117": "Como",
+      "236": "Lazio",
+      "227": "AC Milan",
+      "235": "Torino",
+      "228": "Fiorentina",
+      "231": "Genoa",
+      "243": "Cagliari",
+      "234": "Napoli",
+      "226": "Juventus",
+      "308": "Venezia",
+      "245": "Bologna",
+      "241": "Parma",
+      "246": "Lecce",
+      "266": "Sassuolo",
+      "229": "Udinese"
+    }
+  },
+  "25": {
+    "checked_at": "2026-12-15T20:13:06.622397+02:00",
+    "assists": {
+      "1669": 8,
+      "81257": 7,
+      "94812": 7,
+      "82617": 6,
+      "125281": 5,
+      "78254": 5,
+      "116338": 4,
+      "129921": 4,
+      "27496": 4,
+      "84429": 4,
+      "74590": 4,
+      "78825": 4,
+      "13111": 4,
+      "137981": 4,
+      "151414": 3,
+      "38392": 3,
+      "26735": 3,
+      "151788": 3,
+      "27702": 3,
+      "105038": 3
+    },
+    "players": {
+      "1669": {
+        "name": "Harry Kane",
+        "competitor_id": 331
+      },
+      "81257": {
+        "name": "Marco Grüll",
+        "competitor_id": 332
+      },
+      "94812": {
+        "name": "Antonio Nusa",
+        "competitor_id": 7171
+      },
+      "82617": {
+        "name": "Fabian Rieder",
+        "competitor_id": 358
+      },
+      "125281": {
+        "name": "Brajan Gruda",
+        "competitor_id": 7171
+      },
+      "78254": {
+        "name": "Albert Grönbaek",
+        "competitor_id": 334
+      },
+      "116338": {
+        "name": "Derry Scherhant",
+        "competitor_id": 354
+      },
+      "129921": {
+        "name": "Ibrahim Maza",
+        "competitor_id": 333
+      },
+      "27496": {
+        "name": "Aleix Garcia",
+        "competitor_id": 333
+      },
+      "84429": {
+        "name": "Lukas Petkov",
+        "competitor_id": 418
+      },
+      "74590": {
+        "name": "Maximilian Beier",
+        "competitor_id": 341
+      },
+      "78825": {
+        "name": "Miguel Gutiérrez",
+        "competitor_id": 333
+      },
+      "13111": {
+        "name": "Sheraldo Becker",
+        "competitor_id": 352
+      },
+      "137981": {
+        "name": "Tidiam Gomis",
+        "competitor_id": 7171
+      },
+      "151414": {
+        "name": "Konstantinos Karetsas",
+        "competitor_id": 341
+      },
+      "38392": {
+        "name": "Borna Sosa",
+        "competitor_id": 350
+      },
+      "26735": {
+        "name": "Joshua Kimmich",
+        "competitor_id": 331
+      },
+      "151788": {
+        "name": "Noel Futkeu",
+        "competitor_id": 418
+      },
+      "27702": {
+        "name": "Christopher Nkunku",
+        "competitor_id": 7171
+      },
+      "105038": {
+        "name": "Fisnik Asllani",
+        "competitor_id": 351
+      }
+    },
+    "teams": {
+      "333": "Bayer Leverkusen",
+      "332": "Werder Bremen",
+      "354": "Freiburg",
+      "352": "Mainz 05",
+      "337": "Eintracht Frankfurt",
+      "341": "Borussia Dortmund",
+      "331": "Bayern Munich",
+      "358": "FC Augsburg",
+      "7171": "RB Leipzig",
+      "350": "1. FC Köln",
+      "338": "Stuttgart",
+      "418": "SV 07 Elversberg",
+      "366": "SC Paderborn 07",
+      "349": "Borussia Mönchengladbach",
+      "351": "Hoffenheim",
+      "334": "Hamburger SV",
+      "335": "Schalke 04",
+      "392": "Union Berlin"
+    }
+  },
+  "35": {
+    "checked_at": "2026-12-15T20:13:06.692910+02:00",
+    "assists": {
+      "2205": 9,
+      "61696": 6,
+      "90958": 5,
+      "144161": 5,
+      "53791": 4,
+      "2185": 4,
+      "150363": 4,
+      "61006": 4,
+      "137133": 3,
+      "76007": 3,
+      "218598": 3,
+      "6903": 3,
+      "39779": 3,
+      "15633": 3,
+      "47349": 3,
+      "100987": 3,
+      "78408": 3,
+      "102622": 3,
+      "62143": 3,
+      "60591": 3
+    },
+    "players": {
+      "2205": {
+        "name": "Florian Thauvin",
+        "competitor_id": 481
+      },
+      "61696": {
+        "name": "Cristian Cásseres",
+        "competitor_id": 482
+      },
+      "90958": {
+        "name": "Lassine Sinayoko",
+        "competitor_id": 6075
+      },
+      "144161": {
+        "name": "Mahamadou Nagida",
+        "competitor_id": 477
+      },
+      "53791": {
+        "name": "Amine Gouiri",
+        "competitor_id": 469
+      },
+      "2185": {
+        "name": "Corentin Tolisso",
+        "competitor_id": 465
+      },
+      "150363": {
+        "name": "Gessime Yassine",
+        "competitor_id": 479
+      },
+      "61006": {
+        "name": "Jonathan Clauss",
+        "competitor_id": 470
+      },
+      "137133": {
+        "name": "Panos Katseris",
+        "competitor_id": 472
+      },
+      "76007": {
+        "name": "Pavel Šulc",
+        "competitor_id": 465
+      },
+      "218598": {
+        "name": "Anis Ouzenadji",
+        "competitor_id": 488
+      },
+      "6903": {
+        "name": "Emerson Palmieri",
+        "competitor_id": 469
+      },
+      "39779": {
+        "name": "Ousmane Dembélé",
+        "competitor_id": 480
+      },
+      "15633": {
+        "name": "Aleksandr Golovin",
+        "competitor_id": 471
+      },
+      "47349": {
+        "name": "Achraf Hakimi",
+        "competitor_id": 480
+      },
+      "100987": {
+        "name": "Kaito Mizuta",
+        "competitor_id": 485
+      },
+      "78408": {
+        "name": "Sebastian Nanasi",
+        "competitor_id": 479
+      },
+      "102622": {
+        "name": "Mohamed Amoura",
+        "competitor_id": 470
+      },
+      "62143": {
+        "name": "Romain Faivre",
+        "competitor_id": 476
+      },
+      "60591": {
+        "name": "Sofiane Diop",
+        "competitor_id": 470
+      }
+    },
+    "teams": {
+      "477": "Rennes",
+      "469": "Olympique de Marseille",
+      "470": "OGC Nice",
+      "6075": "Paris FC",
+      "476": "Auxerre",
+      "481": "Lens",
+      "480": "PSG",
+      "485": "Le Havre",
+      "468": "Le Mans",
+      "534": "Brest",
+      "482": "Toulouse",
+      "493": "Angers",
+      "465": "Lyon",
+      "471": "Monaco",
+      "479": "Strasbourg",
+      "478": "Lille",
+      "472": "Lorient",
+      "488": "Troyes"
+    }
+  },
+  "552": {
+    "checked_at": "2026-12-15T20:13:06.714072+02:00",
+    "assists": {
+      "177824": 3,
+      "85833": 3,
+      "147962": 3,
+      "121492": 3,
+      "151672": 3,
+      "52008": 3,
+      "62293": 3,
+      "4576": 3,
+      "87904": 3,
+      "49900": 2,
+      "218409": 2,
+      "122016": 2,
+      "161703": 2,
+      "51535": 2,
+      "115413": 2,
+      "51509": 2,
+      "188366": 2,
+      "51787": 2,
+      "51608": 2,
+      "96382": 2
+    },
+    "players": {
+      "177824": {
+        "name": "Khaled Ahmed",
+        "competitor_id": 8308
+      },
+      "85833": {
+        "name": "Ahmed Atef",
+        "competitor_id": 29732
+      },
+      "147962": {
+        "name": "Ahmed Magdy Kahraba",
+        "competitor_id": 8310
+      },
+      "121492": {
+        "name": "Ahmed Belhadji",
+        "competitor_id": 50882
+      },
+      "151672": {
+        "name": "Mohamed Atef",
+        "competitor_id": 8306
+      },
+      "52008": {
+        "name": "Mohanad Lasheen",
+        "competitor_id": 22143
+      },
+      "62293": {
+        "name": "Oday Dabbagh",
+        "competitor_id": 8201
+      },
+      "4576": {
+        "name": "Ahmed Sayed Zizo",
+        "competitor_id": 8200
+      },
+      "87904": {
+        "name": "Mohamed Chibi",
+        "competitor_id": 22143
+      },
+      "49900": {
+        "name": "Ahmed Ramadan",
+        "competitor_id": 50882
+      },
+      "218409": {
+        "name": "Hamza Hassan",
+        "competitor_id": 8311
+      },
+      "122016": {
+        "name": "Mostafa Ziko",
+        "competitor_id": 22143
+      },
+      "161703": {
+        "name": "Abdellah Ziani",
+        "competitor_id": 8303
+      },
+      "51535": {
+        "name": "Ali Fawzi",
+        "competitor_id": 50877
+      },
+      "115413": {
+        "name": "Mahmoud Bentayg",
+        "competitor_id": 8201
+      },
+      "51509": {
+        "name": "Mohamed Hany",
+        "competitor_id": 8200
+      },
+      "188366": {
+        "name": "Mohamed Mosaad",
+        "competitor_id": 50877
+      },
+      "51787": {
+        "name": "Mostafa El Badry",
+        "competitor_id": 8302
+      },
+      "51608": {
+        "name": "Ahmed Samy",
+        "competitor_id": 22143
+      },
+      "96382": {
+        "name": "Fares Nechat Djabri",
+        "competitor_id": 8610
+      }
+    },
+    "teams": {
+      "50877": "Modern Sport FC",
+      "8303": "Al Masry",
+      "8312": "Al Ittehad",
+      "8310": "Al Mokawloon Al Arab",
+      "12252": "El Qanah FC",
+      "22143": "Pyramids",
+      "8200": "Al Ahly SC",
+      "50527": "National Bank Of Egypt",
+      "29732": "Zed FC",
+      "8302": "Petrojet",
+      "8201": "Zamalek SC",
+      "8300": "ENPPI",
+      "8306": "El Geish",
+      "50882": "Ceramica Cleopatra",
+      "19480": "Abo Qir Semad",
+      "8610": "Ghazl El-Mehalla",
+      "12254": "Petrol Asyut",
+      "8309": "Smouha",
+      "8311": "Wadi Degla",
+      "8308": "El Gounah"
+    }
+  },
+  "565": {
+    "checked_at": "2026-12-15T20:13:06.752265+02:00",
+    "assists": {
+      "157443": 4,
+      "57470": 3,
+      "83890": 3,
+      "217921": 3,
+      "70135": 2,
+      "190779": 2,
+      "95227": 2,
+      "217910": 2,
+      "186000": 2,
+      "197574": 2,
+      "192073": 2,
+      "5148": 2,
+      "140241": 2,
+      "201169": 2,
+      "157450": 2,
+      "139151": 1,
+      "191371": 1,
+      "134987": 1,
+      "246153": 1,
+      "232017": 1
+    },
+    "players": {
+      "157443": {
+        "name": "Faisal Abu Shanab",
+        "competitor_id": 15387
+      },
+      "57470": {
+        "name": "Cláudio Maradona",
+        "competitor_id": 8276
+      },
+      "83890": {
+        "name": "Anas Al-Awadat",
+        "competitor_id": 8276
+      },
+      "217921": {
+        "name": "Rashid Shawahna",
+        "competitor_id": 8283
+      },
+      "70135": {
+        "name": "Mohammad Bani Atieh",
+        "competitor_id": 76783
+      },
+      "190779": {
+        "name": "Jean Charles Ahoua",
+        "competitor_id": 8276
+      },
+      "95227": {
+        "name": "Zaid Abu Abed",
+        "competitor_id": 8279
+      },
+      "217910": {
+        "name": "Bassam Daldoom",
+        "competitor_id": 76783
+      },
+      "186000": {
+        "name": "Ali Hajabi",
+        "competitor_id": 8285
+      },
+      "197574": {
+        "name": "Karam Abu Shaban",
+        "competitor_id": 8283
+      },
+      "192073": {
+        "name": "Mohammed Al Mawaly",
+        "competitor_id": 8275
+      },
+      "5148": {
+        "name": "Yaseen Al-Bakheet",
+        "competitor_id": 8283
+      },
+      "140241": {
+        "name": "Aref Al-Haj",
+        "competitor_id": 8285
+      },
+      "201169": {
+        "name": "Hamza Al-Saifi",
+        "competitor_id": 76783
+      },
+      "157450": {
+        "name": "Seif Darwish",
+        "competitor_id": 8281
+      },
+      "139151": {
+        "name": "Qusai Al-Battat",
+        "competitor_id": 8285
+      },
+      "191371": {
+        "name": "Obieda Al-Namarneh",
+        "competitor_id": 8285
+      },
+      "134987": {
+        "name": "Ahmed Bani",
+        "competitor_id": 8285
+      },
+      "246153": {
+        "name": "Mohammad Bashar Babi Yaseen",
+        "competitor_id": 8282
+      },
+      "232017": {
+        "name": "Majd Al-Zoubi",
+        "competitor_id": 8281
+      }
+    },
+    "teams": {
+      "8276": "Al Faisaly",
+      "8283": "Al Jazeera",
+      "8285": "Al Hussein",
+      "8281": "Al Ramtha",
+      "8277": "Shabab Al Urdon",
+      "8279": "Al Buqa'a",
+      "8282": "Al Arabi",
+      "15387": "Al Salt",
+      "76783": "Doqarah",
+      "8275": "Al Wehdat"
+    }
+  },
+  "568": {
+    "checked_at": "2026-12-15T20:13:06.810273+02:00",
+    "assists": {
+      "42384": 3,
+      "65755": 3,
+      "88116": 3,
+      "221826": 3,
+      "14583": 3,
+      "201510": 3,
+      "150170": 3,
+      "78723": 3,
+      "6623": 3,
+      "79387": 3,
+      "219499": 3,
+      "90588": 2,
+      "73339": 2,
+      "75929": 2,
+      "248951": 2,
+      "70474": 2,
+      "58134": 2,
+      "2961": 2,
+      "62189": 2,
+      "48096": 2
+    },
+    "players": {
+      "42384": {
+        "name": "Craig Goodwin",
+        "competitor_id": 2200
+      },
+      "65755": {
+        "name": "Adam Čerin",
+        "competitor_id": 8350
+      },
+      "88116": {
+        "name": "Ahmed Yahya",
+        "competitor_id": 8246
+      },
+      "221826": {
+        "name": "Arzuvguly Sapargulyev",
+        "competitor_id": 74158
+      },
+      "14583": {
+        "name": "Bart Ramselaar",
+        "competitor_id": 67508
+      },
+      "201510": {
+        "name": "Cristian Barco",
+        "competitor_id": 8246
+      },
+      "150170": {
+        "name": "Everton Camargo",
+        "competitor_id": -1
+      },
+      "78723": {
+        "name": "Felicio Milson",
+        "competitor_id": 8344
+      },
+      "6623": {
+        "name": "João Carlos Teixeira",
+        "competitor_id": 2179
+      },
+      "79387": {
+        "name": "Tianyi Gao",
+        "competitor_id": 2179
+      },
+      "219499": {
+        "name": "Younes El Bahraoui",
+        "competitor_id": 8941
+      },
+      "90588": {
+        "name": "Hrvoje Babec",
+        "competitor_id": 9820
+      },
+      "73339": {
+        "name": "Kim Dae-Won",
+        "competitor_id": 9825
+      },
+      "75929": {
+        "name": "Oscar Dorley",
+        "competitor_id": 8941
+      },
+      "248951": {
+        "name": "Sam Mark",
+        "competitor_id": 8350
+      },
+      "70474": {
+        "name": "Amoory",
+        "competitor_id": 10290
+      },
+      "58134": {
+        "name": "Anderson Oliveira",
+        "competitor_id": 9820
+      },
+      "2961": {
+        "name": "Otavio",
+        "competitor_id": 7077
+      },
+      "62189": {
+        "name": "Ahmed Al-Ersan",
+        "competitor_id": 8276
+      },
+      "48096": {
+        "name": "Chanathip Songkrasin",
+        "competitor_id": 7767
+      }
+    },
+    "teams": {
+      "7767": "BG Pathum United",
+      "67508": "Lion City",
+      "8285": "Al Hussein",
+      "2200": "Adelaide United FC",
+      "8350": "Al-Wahda",
+      "20457": "Svay Rieng",
+      "8596": "Nasaf Qarshi",
+      "8344": "Jazira Abu Dhabi",
+      "9825": "Gangwon FC",
+      "15458": "East Bengal",
+      "68794": "Al Khalidiyah",
+      "8246": "Al Shorta Baghdad",
+      "74158": "Arkadag",
+      "8941": "Al Taawoun",
+      "2179": "Shanghai Shenhua",
+      "46828": "Phnom Penh Crown",
+      "16941": "Muharraq SC",
+      "8276": "Al Faisaly",
+      "7077": "Al Rayyan",
+      "9820": "FC Seoul",
+      "2202": "Melbourne Victory",
+      "12184": "Al Nahda",
+      "9133": "Machida Zelvia",
+      "10290": "Kuwait SC",
+      "12181": "Al Seeb SC",
+      "16533": "Gol Gohar",
+      "8521": "Kitchee",
+      "51307": "Kuching City FC",
+      "29873": "Viettel",
+      "6034": "Persib Bandung",
+      "2369": "Tampines Rovers",
+      "16976": "Tai Po FC",
+      "10297": "Al Arabi Kuwait",
+      "21985": "Goa",
+      "86865": "Manila Digger"
+    }
+  },
+  "572": {
+    "checked_at": "2026-12-15T20:13:06.838193+02:00",
+    "assists": {
+      "113234": 5,
+      "101365": 4,
+      "53800": 4,
+      "131182": 4,
+      "43073": 4,
+      "102116": 3,
+      "1669": 3,
+      "4339": 3,
+      "88064": 3,
+      "38346": 3,
+      "100017": 3,
+      "39779": 3,
+      "117319": 3,
+      "124145": 3,
+      "27702": 3,
+      "69904": 3,
+      "2205": 3,
+      "104249": 3,
+      "193585": 3,
+      "201651": 3
+    },
+    "players": {
+      "113234": {
+        "name": "Nico Paz",
+        "competitor_id": 6117
+      },
+      "101365": {
+        "name": "Arda Güler",
+        "competitor_id": 131
+      },
+      "53800": {
+        "name": "Brahim Diaz",
+        "competitor_id": 131
+      },
+      "131182": {
+        "name": "Lamine Yamal",
+        "competitor_id": 132
+      },
+      "43073": {
+        "name": "Zlatko Tripić",
+        "competitor_id": 1980
+      },
+      "102116": {
+        "name": "David Jurasek",
+        "competitor_id": 1789
+      },
+      "1669": {
+        "name": "Harry Kane",
+        "competitor_id": 331
+      },
+      "4339": {
+        "name": "Ayoze Pérez",
+        "competitor_id": 133
+      },
+      "88064": {
+        "name": "Iliman Ndiaye",
+        "competitor_id": 110
+      },
+      "38346": {
+        "name": "Konstantinos Tsimikas",
+        "competitor_id": 108
+      },
+      "100017": {
+        "name": "Matías Soulé",
+        "competitor_id": 225
+      },
+      "39779": {
+        "name": "Ousmane Dembélé",
+        "competitor_id": 480
+      },
+      "117319": {
+        "name": "Yvan Dibango",
+        "competitor_id": 1743
+      },
+      "124145": {
+        "name": "Carlos Forbs",
+        "competitor_id": 1169
+      },
+      "27702": {
+        "name": "Christopher Nkunku",
+        "competitor_id": 7171
+      },
+      "69904": {
+        "name": "Fábio Silva",
+        "competitor_id": 341
+      },
+      "2205": {
+        "name": "Florian Thauvin",
+        "competitor_id": 481
+      },
+      "104249": {
+        "name": "Maghnes Akliouche",
+        "competitor_id": 480
+      },
+      "193585": {
+        "name": "Rio Ngumoha",
+        "competitor_id": 108
+      },
+      "201651": {
+        "name": "Yan Diomande",
+        "competitor_id": 131
+      }
+    },
+    "teams": {
+      "131": "Real Madrid",
+      "6117": "Como",
+      "110": "Manchester City",
+      "1169": "Club Brugge",
+      "890": "Sporting CP",
+      "132": "FC Barcelona",
+      "341": "Borussia Dortmund",
+      "225": "AS Roma",
+      "945": "Galatasaray",
+      "338": "Stuttgart",
+      "480": "PSG",
+      "105": "Manchester United",
+      "331": "Bayern Munich",
+      "108": "Liverpool",
+      "7171": "RB Leipzig",
+      "478": "Lille",
+      "146": "Real Betis",
+      "481": "Lens",
+      "133": "Villarreal",
+      "224": "Inter Milan",
+      "946": "Fenerbahçe SK",
+      "109": "Aston Villa",
+      "1980": "Viking",
+      "234": "Napoli",
+      "104": "Arsenal",
+      "1789": "Slavia Praha",
+      "1743": "LASK Linz",
+      "1955": "Shakhtar Donetsk",
+      "1978": "Bodo Glimt",
+      "50201": "Sabah",
+      "725": "PSV Eindhoven",
+      "887": "FC Porto",
+      "134": "Atletico Madrid",
+      "1024": "AEK Athens",
+      "2112": "Slovan Bratislava",
+      "691": "Feyenoord"
+    }
+  },
+  "573": {
+    "checked_at": "2026-12-15T20:13:06.877127+02:00",
+    "assists": {
+      "9130": 4,
+      "39775": 4,
+      "106041": 4,
+      "112905": 3,
+      "52141": 3,
+      "111051": 3,
+      "39279": 3,
+      "61536": 3,
+      "88675": 3,
+      "115531": 3,
+      "51110": 3,
+      "78040": 3,
+      "179043": 2,
+      "173739": 2,
+      "91049": 2,
+      "78140": 2,
+      "87408": 2,
+      "106796": 2,
+      "99164": 2,
+      "82523": 2
+    },
+    "players": {
+      "9130": {
+        "name": "Andrej Kramaric",
+        "competitor_id": 351
+      },
+      "39775": {
+        "name": "Mikel Oyarzabal",
+        "competitor_id": 154
+      },
+      "106041": {
+        "name": "Omari Hutchinson",
+        "competitor_id": 227
+      },
+      "112905": {
+        "name": "Gianluca Prestianni",
+        "competitor_id": 888
+      },
+      "52141": {
+        "name": "Javi Vazquez",
+        "competitor_id": 921
+      },
+      "111051": {
+        "name": "Junior Olaitan",
+        "competitor_id": 947
+      },
+      "39279": {
+        "name": "Kieran Tierney",
+        "competitor_id": 754
+      },
+      "61536": {
+        "name": "Kristoffer Zachariassen",
+        "competitor_id": 6020
+      },
+      "88675": {
+        "name": "Louis Patris",
+        "competitor_id": 1204
+      },
+      "115531": {
+        "name": "Noé Lebreton",
+        "competitor_id": 700
+      },
+      "51110": {
+        "name": "Randal Kolo Muani",
+        "competitor_id": 226
+      },
+      "78040": {
+        "name": "Tim Lemperle",
+        "competitor_id": 351
+      },
+      "179043": {
+        "name": "Jeff Ekhator",
+        "competitor_id": 226
+      },
+      "173739": {
+        "name": "Soumaïla Diabaté",
+        "competitor_id": 1739
+      },
+      "91049": {
+        "name": "Veljko Birmančević",
+        "competitor_id": 6020
+      },
+      "78140": {
+        "name": "Bamidele Yusuf",
+        "competitor_id": 6020
+      },
+      "87408": {
+        "name": "Francisco Conceição",
+        "competitor_id": 226
+      },
+      "106796": {
+        "name": "Adam Wharton",
+        "competitor_id": 10
+      },
+      "99164": {
+        "name": "Alexander Prass",
+        "competitor_id": 351
+      },
+      "82523": {
+        "name": "Andrea Cambiaso",
+        "competitor_id": 226
+      }
+    },
+    "teams": {
+      "700": "N.E.C. Nijmegen",
+      "754": "Celtic",
+      "226": "Juventus",
+      "227": "AC Milan",
+      "1796": "Viktoria Plzen",
+      "351": "Hoffenheim",
+      "1741": "Sturm Graz",
+      "50": "Bournemouth",
+      "2245": "Dinamo Zagreb",
+      "1032": "OFI Crete",
+      "465": "Lyon",
+      "1204": "Union St. Gilloise",
+      "333": "Bayer Leverkusen",
+      "947": "Besiktas",
+      "6020": "Ferencvaros",
+      "154": "Real Sociedad",
+      "1985": "Lillestrom",
+      "888": "Benfica",
+      "10": "Crystal Palace",
+      "699": "AZ Alkmaar",
+      "477": "Rennes",
+      "469": "Olympique de Marseille",
+      "1173": "Anderlecht",
+      "1023": "Olympiacos",
+      "921": "Torreense",
+      "1739": "Red Bull Salzburg",
+      "48879": "FC Ararat-Armenia",
+      "2220": "Jagiellonia",
+      "1788": "Sparta Praha",
+      "2345": "NK Celje",
+      "579": "Hapoel Beer Sheva",
+      "2211": "Lech Poznan",
+      "117": "Sunderland",
+      "2262": "Omonia Nicosia",
+      "2277": "Levski Sofia",
+      "158": "Celta Vigo"
+    }
+  },
+  "588": {
+    "checked_at": "2026-12-15T20:13:06.900917+02:00",
+    "assists": {
+      "67357": 3,
+      "144786": 2,
+      "67113": 2,
+      "51379": 2,
+      "53800": 2,
+      "126519": 2,
+      "153752": 2,
+      "56369": 2,
+      "99159": 2,
+      "2577": 2,
+      "88224": 2,
+      "105893": 2,
+      "90958": 2,
+      "102622": 2,
+      "2825": 2,
+      "147777": 2,
+      "47208": 1,
+      "56855": 1,
+      "46710": 1,
+      "82140": 1
+    },
+    "players": {
+      "67357": {
+        "name": "Oswin Appollis",
+        "competitor_id": 5103
+      },
+      "144786": {
+        "name": "Gilbert Baruti",
+        "competitor_id": 5406
+      },
+      "67113": {
+        "name": "Lyle Foster",
+        "competitor_id": 5103
+      },
+      "51379": {
+        "name": "Amadou Haidara",
+        "competitor_id": 5097
+      },
+      "53800": {
+        "name": "Brahim Diaz",
+        "competitor_id": 5093
+      },
+      "126519": {
+        "name": "Pedro Bondo",
+        "competitor_id": 5105
+      },
+      "153752": {
+        "name": "Tamble Monteiro",
+        "competitor_id": 8444
+      },
+      "56369": {
+        "name": "Bryan Mbeumo",
+        "competitor_id": 2387
+      },
+      "99159": {
+        "name": "Daouda Guindo",
+        "competitor_id": 5097
+      },
+      "2577": {
+        "name": "Guelor Kanga",
+        "competitor_id": 5409
+      },
+      "88224": {
+        "name": "Ibrahima Fofana",
+        "competitor_id": 5095
+      },
+      "105893": {
+        "name": "Kamory Doumbia",
+        "competitor_id": 5097
+      },
+      "90958": {
+        "name": "Lassine Sinayoko",
+        "competitor_id": 5097
+      },
+      "102622": {
+        "name": "Mohamed Amoura",
+        "competitor_id": 5109
+      },
+      "2825": {
+        "name": "Ryan Mendes",
+        "competitor_id": 5411
+      },
+      "147777": {
+        "name": "Tawanda Chirewa",
+        "competitor_id": 5417
+      },
+      "47208": {
+        "name": "Hennos Asmelash",
+        "competitor_id": 19850
+      },
+      "56855": {
+        "name": "Oumar Solet",
+        "competitor_id": 2385
+      },
+      "46710": {
+        "name": "Aaron Wan-Bissaka",
+        "competitor_id": 14650
+      },
+      "82140": {
+        "name": "Abdallah Sima",
+        "competitor_id": 5102
+      }
+    },
+    "teams": {
+      "5103": "South Africa",
+      "8444": "Guinea-Bissau",
+      "5417": "Zimbabwe",
+      "5105": "Angola",
+      "5102": "Senegal",
+      "5100": "Egypt",
+      "5095": "Guinea",
+      "5098": "Benin",
+      "5409": "Gabon",
+      "5601": "Gambia",
+      "5420": "Burkina Faso",
+      "5093": "Morocco",
+      "5603": "Sierra Leone",
+      "5418": "Mozambique",
+      "5097": "Mali",
+      "5094": "Ghana",
+      "5104": "Tunisia",
+      "5600": "Burundi",
+      "14650": "DR Congo",
+      "2385": "Ivory Coast",
+      "5410": "Kenya",
+      "2387": "Cameroon",
+      "5405": "Togo",
+      "2386": "Nigeria",
+      "5406": "Botswana",
+      "5599": "Mauritania",
+      "5908": "Libya",
+      "5109": "Algeria",
+      "5411": "Cape Verde",
+      "19850": "Eritrea",
+      "5407": "Tanzania",
+      "8445": "Comoros",
+      "5101": "Zambia",
+      "5096": "Namibia",
+      "5107": "Uganda",
+      "5408": "Rwanda",
+      "8443": "Niger",
+      "5099": "Sudan",
+      "11226": "Central African Republic",
+      "5419": "Equatorial Guinea",
+      "19417": "South Sudan",
+      "5412": "Lesotho",
+      "5110": "Republic of the Congo",
+      "5597": "Madagascar",
+      "5108": "Liberia",
+      "7051": "Malawi",
+      "5413": "Ethiopia",
+      "27810": "Somalia",
+      "5596": "Djibouti",
+      "5605": "Eswatini",
+      "5602": "Seychelles",
+      "5615": "Chad",
+      "5598": "Mauritius",
+      "9007": "Sao Tome"
+    }
+  },
+  "623": {
+    "checked_at": "2026-12-15T20:13:06.921315+02:00",
+    "assists": {
+      "158930": 7,
+      "130462": 4,
+      "764": 4,
+      "15447": 4,
+      "100810": 4,
+      "55829": 3,
+      "13557": 3,
+      "113206": 3,
+      "38192": 3,
+      "78716": 3,
+      "15758": 3,
+      "138979": 2,
+      "72311": 2,
+      "110261": 2,
+      "40067": 2,
+      "243": 2,
+      "82773": 2,
+      "248537": 2,
+      "60596": 2,
+      "50395": 2
+    },
+    "players": {
+      "158930": {
+        "name": "Ryoya Yamashita",
+        "competitor_id": 2150
+      },
+      "130462": {
+        "name": "Christopher Bonsu Baah",
+        "competitor_id": 8947
+      },
+      "764": {
+        "name": "Riyad Mahrez",
+        "competitor_id": 7081
+      },
+      "15447": {
+        "name": "Nicolas Gimenez",
+        "competitor_id": 8346
+      },
+      "100810": {
+        "name": "Musab Al-Juwayr",
+        "competitor_id": 8947
+      },
+      "55829": {
+        "name": "Mehdi Taremi",
+        "competitor_id": 8346
+      },
+      "13557": {
+        "name": "Alejandro Romero",
+        "competitor_id": 8353
+      },
+      "113206": {
+        "name": "Haruki Arai",
+        "competitor_id": 2154
+      },
+      "38192": {
+        "name": "Ivan Toney",
+        "competitor_id": 8946
+      },
+      "78716": {
+        "name": "Leonardo",
+        "competitor_id": 10300
+      },
+      "15758": {
+        "name": "Zhang Xizhe",
+        "competitor_id": 2182
+      },
+      "138979": {
+        "name": "Bordin Phala",
+        "competitor_id": 7769
+      },
+      "72311": {
+        "name": "Soufiane Rahimi",
+        "competitor_id": 8353
+      },
+      "110261": {
+        "name": "Eli Adams",
+        "competitor_id": 2150
+      },
+      "40067": {
+        "name": "Léo Artur",
+        "competitor_id": 72909
+      },
+      "243": {
+        "name": "Yuya Osako",
+        "competitor_id": 2151
+      },
+      "82773": {
+        "name": "Ângelo",
+        "competitor_id": 7549
+      },
+      "248537": {
+        "name": "Chaiyaphon Otton",
+        "competitor_id": 7769
+      },
+      "60596": {
+        "name": "João Félix",
+        "competitor_id": 7549
+      },
+      "50395": {
+        "name": "Koffi Kouao",
+        "competitor_id": 15105
+      }
+    },
+    "teams": {
+      "10300": "Shanghai Port",
+      "8947": "Qadisiya",
+      "72909": "Công An Hà Nội",
+      "8353": "Al Ain",
+      "5457": "Al Hilal Riyadh",
+      "2146": "Kashima Antlers",
+      "7081": "Al Shamal",
+      "8946": "Al Ahli Jeddah",
+      "9358": "Esteghlal FC Tehran",
+      "7549": "Al Nassr FC Riyadh",
+      "10080": "Johor Darul Ta’zim",
+      "8346": "Al Wasl",
+      "10318": "Ratchaburi FC",
+      "10345": "Pakhtakor",
+      "2203": "Newcastle Jets FC",
+      "7769": "Thai Port FC",
+      "8592": "Jeonbuk Hyundai Motors",
+      "2182": "Beijing Guoan",
+      "8593": "Ittihad Jeddah",
+      "2150": "Gamba Osaka",
+      "11283": "Quwa Al Jawiya",
+      "2145": "Kashiwa Reysol",
+      "2154": "Kyoto",
+      "2151": "Vissel Kobe",
+      "15105": "Neftchi Fargona",
+      "9353": "Tractor FC",
+      "9822": "Pohang Steelers",
+      "6992": "Al Sadd",
+      "8347": "Shabab Al Ahly",
+      "9816": "Daejeon Hana Citizen",
+      "7747": "Buriram United",
+      "6993": "Al Gharafa",
+      "8344": "Jazira Abu Dhabi",
+      "2200": "Adelaide United FC",
+      "8285": "Al Hussein",
+      "9825": "Gangwon FC"
+    }
+  },
+  "624": {
+    "checked_at": "2026-12-15T20:13:06.953627+02:00",
+    "assists": {
+      "102714": 2,
+      "85949": 1,
+      "131481": 1,
+      "138726": 1,
+      "101884": 1,
+      "72235": 1,
+      "51286": 1,
+      "68219": 1,
+      "180792": 1,
+      "87904": 1,
+      "55412": 1,
+      "67357": 1,
+      "136258": 1,
+      "79573": 1,
+      "271332": 1,
+      "42531": 1,
+      "106357": 1,
+      "119329": 1
+    },
+    "players": {
+      "102714": {
+        "name": "Hadj Mahmoud",
+        "competitor_id": 8235
+      },
+      "85949": {
+        "name": "Ahmed Abdelkader",
+        "competitor_id": 22143
+      },
+      "131481": {
+        "name": "Anicet Oura",
+        "competitor_id": 10464
+      },
+      "138726": {
+        "name": "Antonio Hossi",
+        "competitor_id": 11284
+      },
+      "101884": {
+        "name": "Hamza Afsal",
+        "competitor_id": 8321
+      },
+      "72235": {
+        "name": "Hamza Rafia",
+        "competitor_id": 8235
+      },
+      "51286": {
+        "name": "Imad Faraj",
+        "competitor_id": 8235
+      },
+      "68219": {
+        "name": "Mabululu",
+        "competitor_id": 57656
+      },
+      "180792": {
+        "name": "Marouane Ouhrou",
+        "competitor_id": 8321
+      },
+      "87904": {
+        "name": "Mohamed Chibi",
+        "competitor_id": 22143
+      },
+      "55412": {
+        "name": "Mohamed Dräger",
+        "competitor_id": 8235
+      },
+      "67357": {
+        "name": "Oswin Appollis",
+        "competitor_id": 5450
+      },
+      "136258": {
+        "name": "Pedro Aparício",
+        "competitor_id": 11284
+      },
+      "79573": {
+        "name": "Reda Halaimia",
+        "competitor_id": -1
+      },
+      "271332": {
+        "name": "Simphiwe Masilela",
+        "competitor_id": 5450
+      },
+      "42531": {
+        "name": "Youssef Ait Bennasser",
+        "competitor_id": 9974
+      },
+      "106357": {
+        "name": "Youssef Mehri",
+        "competitor_id": 9974
+      },
+      "119329": {
+        "name": "Zalaka",
+        "competitor_id": 22143
+      }
+    },
+    "teams": {
+      "9974": "RSB Berkane",
+      "22143": "Pyramids",
+      "8235": "Esperance ST",
+      "12778": "Al Hilal Omdurman",
+      "11284": "Petro Luanda",
+      "8321": "Maghreb Fès",
+      "10464": "Simba SC",
+      "8201": "Zamalek SC",
+      "5450": "Orlando Pirates",
+      "8218": "MC Alger",
+      "57656": "Wiliete Sc",
+      "18964": "FC Nouadhibou",
+      "8239": "Club Africain Tunis",
+      "18957": "Young Africans",
+      "10476": "Horoya AC",
+      "46995": "Colombe",
+      "19392": "Djoliba Ac",
+      "81556": "15 De Agosto",
+      "24685": "Mangasport",
+      "6994": "Rivers United",
+      "8267": "Al Swehly SC",
+      "11285": "ASEC Mimosas",
+      "46018": "San Pédro",
+      "8170": "TP Mazembe",
+      "71981": "Cffa",
+      "6883": "Enugu Rangers",
+      "90292": "Merriekh bentiu",
+      "96845": "AS Sobemap",
+      "57634": "ASC Kara",
+      "10409": "Gaborone United",
+      "13724": "HCB Songo",
+      "10213": "JS Saoura",
+      "18935": "African Stars",
+      "10462": "Armée Patriotique Rwandaise FC",
+      "15877": "Merreikh Al Sudan",
+      "87577": "Scottland F.C.",
+      "20105": "Sidama Bunna",
+      "45885": "Teungueth",
+      "91112": "Aigles du Congo",
+      "90291": "AS PORT",
+      "10404": "Gor Mahia",
+      "96841": "La Cure Waves",
+      "96842": "Lijabatho",
+      "7277": "Mamelodi Sundowns",
+      "8982": "Medeama SC",
+      "96843": "Medina United",
+      "50823": "Mighty Wanderers Be Forward Fc",
+      "56893": "Rahimo",
+      "50872": "Vipers",
+      "96855": "Star Sport Academy",
+      "30286": "Aigle Noir",
+      "96844": "Aiglons FC",
+      "18938": "AS Nigelec",
+      "96857": "FC Canchungo",
+      "23967": "Fomboni",
+      "81554": "Foresters",
+      "96856": "Heegan",
+      "46990": "KVZ",
+      "81552": "Nsingizini Hotspurs",
+      "76692": "Power Dynamos",
+      "12172": "Stade Malien"
+    }
+  },
+  "627": {
+    "checked_at": "2026-12-15T20:13:06.976756+02:00",
+    "assists": {
+      "55069": 2,
+      "220542": 1,
+      "72435": 1,
+      "52811": 1,
+      "88951": 1,
+      "13061": 1,
+      "197117": 1,
+      "156178": 1,
+      "272065": 1,
+      "248643": 1,
+      "47721": 1,
+      "67854": 1,
+      "248810": 1,
+      "13062": 1,
+      "273473": 1,
+      "146637": 1,
+      "190509": 1,
+      "192121": 1,
+      "100820": 1,
+      "52109": 1
+    },
+    "players": {
+      "55069": {
+        "name": "Muaid Ellafi",
+        "competitor_id": 8259
+      },
+      "220542": {
+        "name": "Abdelmalek Kelaleche",
+        "competitor_id": 8225
+      },
+      "72435": {
+        "name": "Abdelraouf Benguit",
+        "competitor_id": 8220
+      },
+      "52811": {
+        "name": "Achraf Bencharki",
+        "competitor_id": 8200
+      },
+      "88951": {
+        "name": "Adam Ennaffati",
+        "competitor_id": 8204
+      },
+      "13061": {
+        "name": "Ali Maaloul",
+        "competitor_id": 8232
+      },
+      "197117": {
+        "name": "Ali Mahmoud",
+        "competitor_id": 8200
+      },
+      "156178": {
+        "name": "Benjamin Tanimu",
+        "competitor_id": 82536
+      },
+      "272065": {
+        "name": "Boubacar Junior Traoré",
+        "competitor_id": 18960
+      },
+      "248643": {
+        "name": "Candinho",
+        "competitor_id": 71330
+      },
+      "47721": {
+        "name": "Farid Boulaya",
+        "competitor_id": 8220
+      },
+      "67854": {
+        "name": "Feisal Salum",
+        "competitor_id": 10537
+      },
+      "248810": {
+        "name": "Fernandinho",
+        "competitor_id": 18408
+      },
+      "13062": {
+        "name": "Hamza Mathlouthi",
+        "competitor_id": 8232
+      },
+      "273473": {
+        "name": "Henry David",
+        "competitor_id": 82536
+      },
+      "146637": {
+        "name": "Jean Claude Girumugisha",
+        "competitor_id": 8259
+      },
+      "190509": {
+        "name": "Khadre Guèye",
+        "competitor_id": 71330
+      },
+      "192121": {
+        "name": "Kyle Jurgens",
+        "competitor_id": 82528
+      },
+      "100820": {
+        "name": "Mehdi Boudjemaa",
+        "competitor_id": 8225
+      },
+      "52109": {
+        "name": "Merveil Ndockyt",
+        "competitor_id": 5455
+      }
+    },
+    "teams": {
+      "8220": "USM Alger",
+      "5455": "AS Far Rabat",
+      "82536": "Singida Black Stars SC",
+      "8200": "Al Ahly SC",
+      "8232": "CS Sfaxien",
+      "82528": "Durban City",
+      "50818": "As Maniema Union",
+      "18408": "Primeiro De Agosto",
+      "8225": "CR Belouizdad",
+      "8259": "Al Ahli Tripoli",
+      "10537": "Azam FC",
+      "71330": "Black Bulls Maputo",
+      "8204": "Raja Casablanca",
+      "24604": "Red Arrows",
+      "18960": "AS Real Bamako",
+      "10778": "ASKO Kara",
+      "10673": "ASPAC FC",
+      "18410": "KabuSCorp SC",
+      "8236": "Esperance Zarzis",
+      "29732": "Zed FC",
+      "69225": "East End Lions",
+      "67686": "Hilal Alsahil Sc Port Sudan",
+      "30450": "CO Korhogo",
+      "85633": "Diarra",
+      "10839": "El Kanemi Warriors",
+      "67967": "Kitara Fc",
+      "10528": "The Panthers",
+      "10478": "AFAD-Plateau",
+      "10663": "Tusker FC",
+      "52630": "Welwalo Adigrat Uni",
+      "15875": "Ahli Wad Madani",
+      "81558": "As Psi",
+      "18375": "ASC Diambars",
+      "51233": "Hafia FC",
+      "46988": "As Port-Louis 2000",
+      "18969": "Rayon Sports",
+      "96849": "DC Virunga",
+      "76766": "AS Douanes",
+      "23831": "Al-Ghazal",
+      "46551": "Asas Djibouti Télécom",
+      "50813": "Jwaneng Galaxy FC",
+      "5451": "Kaizer Chiefs",
+      "57052": "Mogadishu City",
+      "76463": "Nations FC",
+      "57048": "Rukinzo FC",
+      "6891": "Shooting Stars",
+      "96853": "UDIB",
+      "96850": "UNAM",
+      "96847": "Vitesse FC",
+      "96852": "AS Zam",
+      "96851": "Atomic Ngome",
+      "96854": "FC Rouge",
+      "56896": "Green Mamba",
+      "18967": "KMKM",
+      "96848": "P. Bazar Brothers",
+      "11990": "Panthere"
+    }
+  },
+  "649": {
+    "checked_at": "2026-12-15T20:13:07.016860+02:00",
+    "assists": {
+      "60596": 9,
+      "50365": 6,
+      "100810": 6,
+      "44031": 5,
+      "54099": 5,
+      "7914": 5,
+      "50905": 4,
+      "14232": 4,
+      "128972": 4,
+      "50351": 4,
+      "38192": 4,
+      "7715": 4,
+      "81099": 4,
+      "94676": 4,
+      "4933": 4,
+      "54089": 4,
+      "4481": 3,
+      "4830": 3,
+      "183096": 3,
+      "11983": 3
+    },
+    "players": {
+      "60596": {
+        "name": "João Félix",
+        "competitor_id": 7549
+      },
+      "50365": {
+        "name": "Ollie Watkins",
+        "competitor_id": 5457
+      },
+      "100810": {
+        "name": "Musab Al-Juwayr",
+        "competitor_id": 8947
+      },
+      "44031": {
+        "name": "Julian Quinones",
+        "competitor_id": 8947
+      },
+      "54099": {
+        "name": "Mourad Batna",
+        "competitor_id": 8942
+      },
+      "7914": {
+        "name": "Sadio Mané",
+        "competitor_id": 7549
+      },
+      "50905": {
+        "name": "Angelo Fulgini",
+        "competitor_id": 12138
+      },
+      "14232": {
+        "name": "Jason Remeseiro",
+        "competitor_id": 20733
+      },
+      "128972": {
+        "name": "George Ilenikhena",
+        "competitor_id": 8593
+      },
+      "50351": {
+        "name": "Óscar Rodríguez",
+        "competitor_id": 13801
+      },
+      "38192": {
+        "name": "Ivan Toney",
+        "competitor_id": 8946
+      },
+      "7715": {
+        "name": "Ruben Neves",
+        "competitor_id": 5457
+      },
+      "81099": {
+        "name": "Eduard Spertsyan",
+        "competitor_id": 8946
+      },
+      "94676": {
+        "name": "Mohammed Abu Al-Shamat",
+        "competitor_id": 8947
+      },
+      "4933": {
+        "name": "Sultan Mandash",
+        "competitor_id": 5457
+      },
+      "54089": {
+        "name": "Yacine Adli",
+        "competitor_id": 8945
+      },
+      "4481": {
+        "name": "Said Benrahma",
+        "competitor_id": 55793
+      },
+      "4830": {
+        "name": "Abdulaziz Al-Bishi",
+        "competitor_id": 8949
+      },
+      "183096": {
+        "name": "Saud Al-Rashid",
+        "competitor_id": 14895
+      },
+      "11983": {
+        "name": "Álvaro Medrán",
+        "competitor_id": 8943
+      }
+    },
+    "teams": {
+      "8946": "Al Ahli Jeddah",
+      "7549": "Al Nassr FC Riyadh",
+      "55800": "Al-Kholood",
+      "5457": "Al Hilal Riyadh",
+      "8593": "Ittihad Jeddah",
+      "8949": "Al Faysaly",
+      "8947": "Qadisiya",
+      "55793": "NEOM SC",
+      "12138": "Al Khaleej Club",
+      "8945": "Al Shabab Riyadh",
+      "20733": "Al Feiha",
+      "8941": "Al Taawoun",
+      "14895": "Al Hazm",
+      "8943": "Al Ettifaq",
+      "13801": "Diriyah",
+      "8942": "Al Fateh",
+      "14898": "Abha Club",
+      "12135": "Al Riyadh SC"
+    }
+  },
+  "5096": {
+    "checked_at": "2026-12-15T20:13:07.040807+02:00",
+    "assists": {
+      "74559": 3,
+      "61732": 2,
+      "8268": 2,
+      "7708": 2,
+      "151457": 2,
+      "6118": 2,
+      "68807": 2,
+      "2226": 2,
+      "57671": 2,
+      "71367": 2,
+      "65785": 2,
+      "73584": 2,
+      "7715": 2,
+      "101365": 2,
+      "102289": 2,
+      "78535": 2,
+      "47349": 2,
+      "65803": 2,
+      "39100": 1,
+      "52811": 1
+    },
+    "players": {
+      "74559": {
+        "name": "Enzo Fernandez",
+        "competitor_id": 106
+      },
+      "61732": {
+        "name": "Gonzalo Plata",
+        "competitor_id": 1215
+      },
+      "8268": {
+        "name": "Marcos Acuña",
+        "competitor_id": 868
+      },
+      "7708": {
+        "name": "Oliver Torres",
+        "competitor_id": 1257
+      },
+      "151457": {
+        "name": "Alberto Costa",
+        "competitor_id": 226
+      },
+      "6118": {
+        "name": "Jorginho",
+        "competitor_id": 1215
+      },
+      "68807": {
+        "name": "Khéphren Thuram",
+        "competitor_id": 226
+      },
+      "2226": {
+        "name": "Kingsley Coman",
+        "competitor_id": 331
+      },
+      "57671": {
+        "name": "Orkun Kökçü",
+        "competitor_id": 888
+      },
+      "71367": {
+        "name": "Karim Adeyemi",
+        "competitor_id": 341
+      },
+      "65785": {
+        "name": "Michael Olise",
+        "competitor_id": 331
+      },
+      "73584": {
+        "name": "Richard Rios",
+        "competitor_id": 1222
+      },
+      "7715": {
+        "name": "Ruben Neves",
+        "competitor_id": 5457
+      },
+      "101365": {
+        "name": "Arda Güler",
+        "competitor_id": 131
+      },
+      "102289": {
+        "name": "Bradley Barcola",
+        "competitor_id": 480
+      },
+      "78535": {
+        "name": "Cole Palmer",
+        "competitor_id": 110
+      },
+      "47349": {
+        "name": "Achraf Hakimi",
+        "competitor_id": 480
+      },
+      "65803": {
+        "name": "Khvicha Kvaratskhelia",
+        "competitor_id": 480
+      },
+      "39100": {
+        "name": "Javier López",
+        "competitor_id": 1250
+      },
+      "52811": {
+        "name": "Achraf Bencharki",
+        "competitor_id": 8200
+      }
+    },
+    "teams": {
+      "131": "Real Madrid",
+      "5457": "Al Hilal Riyadh",
+      "341": "Borussia Dortmund",
+      "888": "Benfica",
+      "110": "Manchester City",
+      "480": "PSG",
+      "1257": "Monterrey",
+      "331": "Bayern Munich",
+      "106": "Chelsea",
+      "226": "Juventus",
+      "8200": "Al Ahly SC",
+      "1216": "Fluminense",
+      "1211": "Botafogo",
+      "7277": "Mamelodi Sundowns",
+      "224": "Inter Milan",
+      "134": "Atletico Madrid",
+      "1222": "Palmeiras",
+      "1215": "Flamengo",
+      "887": "FC Porto",
+      "51178": "Los Angeles FC",
+      "8353": "Al Ain",
+      "868": "River Plate",
+      "1250": "Pachuca",
+      "8967": "Ulsan HD",
+      "8326": "Wydad AC",
+      "54729": "Inter Miami",
+      "1347": "Seattle Sounders",
+      "2141": "Urawa Red Diamonds",
+      "1739": "Red Bull Salzburg",
+      "866": "Boca Juniors",
+      "8235": "Esperance ST",
+      "8884": "Auckland City"
+    }
+  },
+  "5452": {
+    "checked_at": "2026-12-15T20:13:07.104672+02:00",
+    "assists": {
+      "204824": 2,
+      "88116": 2,
+      "70680": 2,
+      "54173": 2,
+      "151617": 2,
+      "72281": 2,
+      "44951": 1,
+      "124484": 1,
+      "193764": 1,
+      "73266": 1,
+      "82681": 1,
+      "51222": 1,
+      "27483": 1,
+      "83669": 1,
+      "62244": 1,
+      "135435": 1,
+      "227593": 1,
+      "4933": 1,
+      "72421": 1,
+      "73854": 1
+    },
+    "players": {
+      "204824": {
+        "name": "Adel Abbas Qasem",
+        "competitor_id": 7497
+      },
+      "88116": {
+        "name": "Ahmed Yahya",
+        "competitor_id": 5078
+      },
+      "70680": {
+        "name": "Marcus Meloni",
+        "competitor_id": 5089
+      },
+      "54173": {
+        "name": "Nasser Al-Dawsari",
+        "competitor_id": 5087
+      },
+      "151617": {
+        "name": "Saleh Abu Al-Shamat",
+        "competitor_id": 5087
+      },
+      "72281": {
+        "name": "Bruno de Oliveira",
+        "competitor_id": 5089
+      },
+      "44951": {
+        "name": "Akram Afif",
+        "competitor_id": 5079
+      },
+      "124484": {
+        "name": "Anes Al-Maari",
+        "competitor_id": 7497
+      },
+      "193764": {
+        "name": "Osamah Anbar",
+        "competitor_id": 7497
+      },
+      "73266": {
+        "name": "Yuri César",
+        "competitor_id": 5089
+      },
+      "82681": {
+        "name": "Ali Jasim",
+        "competitor_id": 5078
+      },
+      "51222": {
+        "name": "Aymen Hussein",
+        "competitor_id": 5078
+      },
+      "27483": {
+        "name": "Edmilson Junior",
+        "competitor_id": 5079
+      },
+      "83669": {
+        "name": "Jassem Gaber",
+        "competitor_id": 5079
+      },
+      "62244": {
+        "name": "Mohamed Marhoon",
+        "competitor_id": 5080
+      },
+      "135435": {
+        "name": "Mohammad Daham",
+        "competitor_id": 5092
+      },
+      "227593": {
+        "name": "Nawaf Abdullah",
+        "competitor_id": 7497
+      },
+      "4933": {
+        "name": "Sultan Mandash",
+        "competitor_id": 5087
+      },
+      "72421": {
+        "name": "Ahmed Al Kaabi",
+        "competitor_id": 5081
+      },
+      "73854": {
+        "name": "Ala Zhir",
+        "competitor_id": 5089
+      }
+    },
+    "teams": {
+      "5087": "Saudi Arabia",
+      "5081": "Oman",
+      "5089": "UAE",
+      "7497": "Yemen",
+      "5092": "Kuwait",
+      "5080": "Bahrain",
+      "5079": "Qatar",
+      "5078": "Iraq"
+    }
+  },
+  "5930": {
+    "checked_at": "2026-12-15T20:13:07.126959+02:00",
+    "assists": {
+      "65785": 7,
+      "48762": 4,
+      "11583": 4,
+      "53800": 4,
+      "39820": 4,
+      "874": 4,
+      "46509": 3,
+      "76962": 3,
+      "47381": 3,
+      "87931": 3,
+      "72497": 3,
+      "62088": 3,
+      "4321": 2,
+      "94905": 2,
+      "45475": 2,
+      "88064": 2,
+      "127364": 2,
+      "70599": 2,
+      "97612": 2,
+      "42691": 2
+    },
+    "players": {
+      "65785": {
+        "name": "Michael Olise",
+        "competitor_id": 5061
+      },
+      "48762": {
+        "name": "Bruno Guimarães",
+        "competitor_id": 2379
+      },
+      "11583": {
+        "name": "Martin Odegaard",
+        "competitor_id": 2376
+      },
+      "53800": {
+        "name": "Brahim Diaz",
+        "competitor_id": 5093
+      },
+      "39820": {
+        "name": "Kylian Mbappe",
+        "competitor_id": 5061
+      },
+      "874": {
+        "name": "Lionel Messi",
+        "competitor_id": 2378
+      },
+      "46509": {
+        "name": "Alexander Isak",
+        "competitor_id": 2371
+      },
+      "76962": {
+        "name": "Florian Wirtz",
+        "competitor_id": 2372
+      },
+      "47381": {
+        "name": "Roberto Alvarado",
+        "competitor_id": 5106
+      },
+      "87931": {
+        "name": "Andreas Schjelderup",
+        "competitor_id": 2376
+      },
+      "72497": {
+        "name": "Anthony Gordon",
+        "competitor_id": 5054
+      },
+      "62088": {
+        "name": "Bukayo Saka",
+        "competitor_id": 5054
+      },
+      "4321": {
+        "name": "Chris Wood",
+        "competitor_id": 2391
+      },
+      "94905": {
+        "name": "Hannibal Mejbri",
+        "competitor_id": 5104
+      },
+      "45475": {
+        "name": "Houssem Aouar",
+        "competitor_id": 5109
+      },
+      "88064": {
+        "name": "Iliman Ndiaye",
+        "competitor_id": 5102
+      },
+      "127364": {
+        "name": "Nathan-Dylan Saliba",
+        "competitor_id": 2388
+      },
+      "70599": {
+        "name": "Crysencio Summerville",
+        "competitor_id": 2377
+      },
+      "97612": {
+        "name": "Deniz Undav",
+        "competitor_id": 2372
+      },
+      "42691": {
+        "name": "Denzel Dumfries",
+        "competitor_id": 2377
+      }
+    },
+    "teams": {
+      "5061": "France",
+      "2378": "Argentina",
+      "2376": "Norway",
+      "5054": "England",
+      "5050": "Spain",
+      "5102": "Senegal",
+      "5106": "Mexico",
+      "2379": "Brazil",
+      "2377": "Netherlands",
+      "2373": "Belgium",
+      "2372": "Germany",
+      "2391": "New Zealand",
+      "2389": "USA",
+      "5093": "Morocco",
+      "5032": "Switzerland",
+      "2388": "Canada",
+      "5028": "Portugal",
+      "14650": "DR Congo",
+      "2371": "Sweden",
+      "5104": "Tunisia",
+      "5109": "Algeria",
+      "5070": "Paraguay",
+      "5100": "Egypt",
+      "5075": "Ecuador",
+      "2385": "Ivory Coast",
+      "5071": "Colombia",
+      "5091": "Iran",
+      "5073": "Uruguay",
+      "5059": "Austria",
+      "5103": "South Africa",
+      "5094": "Ghana",
+      "5078": "Iraq",
+      "5083": "Jordan",
+      "24397": "Curacao",
+      "5411": "Cape Verde",
+      "5048": "Bosnia & Herzegovina",
+      "5085": "Uzbekistan",
+      "5079": "Qatar",
+      "5422": "Haiti",
+      "5047": "Turkiye",
+      "5040": "Czechia",
+      "5055": "Croatia",
+      "2380": "Australia",
+      "5069": "Scotland",
+      "5087": "Saudi Arabia",
+      "2382": "Japan",
+      "2383": "South Korea",
+      "5414": "Panama"
+    }
+  },
+  "6196": {
+    "checked_at": "2026-12-15T20:13:07.147727+02:00",
+    "assists": {
+      "82681": 3,
+      "626": 3,
+      "44951": 3,
+      "55237": 2,
+      "12945": 2,
+      "55475": 2,
+      "54228": 2,
+      "46852": 2,
+      "90414": 2,
+      "91637": 1,
+      "88116": 1,
+      "62435": 1,
+      "104866": 1,
+      "45651": 1,
+      "42384": 1,
+      "150170": 1,
+      "41401": 1,
+      "94942": 1,
+      "41585": 1,
+      "47438": 1
+    },
+    "players": {
+      "82681": {
+        "name": "Ali Jasim",
+        "competitor_id": 5078
+      },
+      "626": {
+        "name": "Sardar Azmoun",
+        "competitor_id": 5091
+      },
+      "44951": {
+        "name": "Akram Afif",
+        "competitor_id": 5079
+      },
+      "55237": {
+        "name": "Ali Saleh",
+        "competitor_id": 5089
+      },
+      "12945": {
+        "name": "Mus'ab Al-Batat",
+        "competitor_id": 18361
+      },
+      "55475": {
+        "name": "Jaloliddin Masharipov",
+        "competitor_id": 5085
+      },
+      "54228": {
+        "name": "Almoez Ali",
+        "competitor_id": 5079
+      },
+      "46852": {
+        "name": "Saman Ghoddos",
+        "competitor_id": 5091
+      },
+      "90414": {
+        "name": "Yazan Al-Naimat",
+        "competitor_id": 5083
+      },
+      "91637": {
+        "name": "Diyor Kholmatov",
+        "competitor_id": 5085
+      },
+      "88116": {
+        "name": "Ahmed Yahya",
+        "competitor_id": 5078
+      },
+      "62435": {
+        "name": "Đỗ Hùng Dũng",
+        "competitor_id": 5462
+      },
+      "104866": {
+        "name": "Lê Văn Xuân",
+        "competitor_id": 5462
+      },
+      "45651": {
+        "name": "Ali Lajami",
+        "competitor_id": 5087
+      },
+      "42384": {
+        "name": "Craig Goodwin",
+        "competitor_id": 2380
+      },
+      "150170": {
+        "name": "Everton Camargo",
+        "competitor_id": 5490
+      },
+      "41401": {
+        "name": "Gethin Jones",
+        "competitor_id": 2380
+      },
+      "94942": {
+        "name": "Hasan Srour",
+        "competitor_id": 5088
+      },
+      "41585": {
+        "name": "Milad Mohammadi",
+        "competitor_id": 5091
+      },
+      "47438": {
+        "name": "Mukhtar Ali",
+        "competitor_id": 5087
+      }
+    },
+    "teams": {
+      "5079": "Qatar",
+      "5078": "Iraq",
+      "5083": "Jordan",
+      "2382": "Japan",
+      "2383": "South Korea",
+      "18361": "Palestine",
+      "5091": "Iran",
+      "5085": "Uzbekistan",
+      "2380": "Australia",
+      "5082": "Thailand",
+      "5090": "Syria",
+      "5089": "UAE",
+      "5490": "Hong Kong",
+      "2381": "China",
+      "6499": "Indonesia",
+      "5462": "Vietnam",
+      "5087": "Saudi Arabia",
+      "5088": "Lebanon",
+      "5470": "Malaysia",
+      "5080": "Bahrain",
+      "8581": "Tajikistan",
+      "5491": "India",
+      "5081": "Oman",
+      "11295": "Kyrgyzstan"
+    }
+  },
+  "7016": {
+    "checked_at": "2026-12-15T20:13:07.206962+02:00",
+    "assists": {
+      "73000": 6,
+      "11583": 5,
+      "71637": 4,
+      "38403": 3,
+      "78103": 3,
+      "96985": 3,
+      "70084": 3,
+      "70313": 3,
+      "114922": 3,
+      "71578": 3,
+      "125281": 2,
+      "55429": 2,
+      "102198": 2,
+      "127511": 2,
+      "9515": 2,
+      "80181": 2,
+      "26735": 2,
+      "77441": 2,
+      "72863": 2,
+      "206841": 2
+    },
+    "players": {
+      "73000": {
+        "name": "Jude Bellingham",
+        "competitor_id": 5054
+      },
+      "11583": {
+        "name": "Martin Odegaard",
+        "competitor_id": 2376
+      },
+      "71637": {
+        "name": "Charles de Ketelaere",
+        "competitor_id": 2373
+      },
+      "38403": {
+        "name": "Dani Olmo",
+        "competitor_id": 5050
+      },
+      "78103": {
+        "name": "Dan Ndoye",
+        "competitor_id": 5032
+      },
+      "96985": {
+        "name": "Hakon Haraldsson",
+        "competitor_id": 5067
+      },
+      "70084": {
+        "name": "Kirill Pechenin",
+        "competitor_id": 5053
+      },
+      "70313": {
+        "name": "Nikola Krstovic",
+        "competitor_id": 5063
+      },
+      "114922": {
+        "name": "Orri Óskarsson",
+        "competitor_id": 5067
+      },
+      "71578": {
+        "name": "Rayan Cherki",
+        "competitor_id": 5061
+      },
+      "125281": {
+        "name": "Brajan Gruda",
+        "competitor_id": 2372
+      },
+      "55429": {
+        "name": "Donyell Malen",
+        "competitor_id": 2377
+      },
+      "102198": {
+        "name": "Rocco Shein",
+        "competitor_id": 5051
+      },
+      "127511": {
+        "name": "Nick Tsaroulla",
+        "competitor_id": 5065
+      },
+      "9515": {
+        "name": "Bauyrzhan Islamkhan",
+        "competitor_id": 5056
+      },
+      "80181": {
+        "name": "Ilyas Chouaref",
+        "competitor_id": 5035
+      },
+      "26735": {
+        "name": "Joshua Kimmich",
+        "competitor_id": 2372
+      },
+      "77441": {
+        "name": "Nuno Mendes",
+        "competitor_id": 5028
+      },
+      "72863": {
+        "name": "Patrick Wimmer",
+        "competitor_id": 5059
+      },
+      "206841": {
+        "name": "Adrian Svanbäck",
+        "competitor_id": 5045
+      }
+    },
+    "teams": {
+      "5054": "England",
+      "5027": "Denmark",
+      "5067": "Iceland",
+      "2376": "Norway",
+      "2371": "Sweden",
+      "5064": "Ireland",
+      "5045": "Finland",
+      "5061": "France",
+      "5063": "Montenegro",
+      "2375": "Italy",
+      "2372": "Germany",
+      "5050": "Spain",
+      "5029": "Albania",
+      "2377": "Netherlands",
+      "5032": "Switzerland",
+      "5058": "Faroe Islands",
+      "5053": "Belarus",
+      "5041": "Slovenia",
+      "5028": "Portugal",
+      "2373": "Belgium",
+      "5031": "Moldova",
+      "5059": "Austria",
+      "5038": "Poland",
+      "5069": "Scotland",
+      "5036": "San Marino",
+      "5042": "Azerbaijan",
+      "5051": "Estonia",
+      "5065": "Cyprus",
+      "5056": "Kazakhstan",
+      "5035": "Malta",
+      "5055": "Croatia",
+      "5048": "Bosnia & Herzegovina",
+      "5040": "Czechia",
+      "5030": "Greece",
+      "5026": "Hungary",
+      "5043": "Wales",
+      "5047": "Turkiye",
+      "5039": "Slovakia",
+      "2312": "Lithuania",
+      "19414": "Kosovo",
+      "5057": "Ukraine",
+      "2374": "Serbia",
+      "5046": "Liechtenstein",
+      "2300": "Latvia",
+      "5062": "Bulgaria",
+      "5037": "Northern Ireland",
+      "5060": "Romania",
+      "5068": "North Macedonia",
+      "5033": "Luxembourg",
+      "12775": "Gibraltar",
+      "5066": "Georgia",
+      "5034": "Israel",
+      "5049": "Armenia",
+      "5052": "Andorra"
+    }
+  },
+  "7685": {
+    "checked_at": "2026-12-15T20:13:07.266993+02:00",
+    "assists": {
+      "1439": 4,
+      "77970": 3,
+      "57340": 3,
+      "71637": 3,
+      "70341": 3,
+      "130012": 3,
+      "81565": 3,
+      "41442": 3,
+      "140435": 2,
+      "72122": 2,
+      "109229": 2,
+      "81278": 2,
+      "218466": 2,
+      "137629": 2,
+      "95135": 2,
+      "138486": 2,
+      "82847": 2,
+      "115393": 2,
+      "173049": 2,
+      "135860": 2
+    },
+    "players": {
+      "1439": {
+        "name": "Mohamed Salah",
+        "competitor_id": 950
+      },
+      "77970": {
+        "name": "Carlos Mora",
+        "competitor_id": 2048
+      },
+      "57340": {
+        "name": "Alexandru Cicaldau",
+        "competitor_id": 2048
+      },
+      "71637": {
+        "name": "Charles de Ketelaere",
+        "competitor_id": 232
+      },
+      "70341": {
+        "name": "Ibrahim Adel",
+        "competitor_id": 1827
+      },
+      "130012": {
+        "name": "Ibrahim Osman",
+        "competitor_id": 38
+      },
+      "81565": {
+        "name": "Pau Victor",
+        "competitor_id": 895
+      },
+      "41442": {
+        "name": "Stefano Sensi",
+        "competitor_id": 2276
+      },
+      "140435": {
+        "name": "Adriano Jagusic",
+        "competitor_id": 1022
+      },
+      "72122": {
+        "name": "Georginio Rutter",
+        "competitor_id": 38
+      },
+      "109229": {
+        "name": "Oscar Gloukh",
+        "competitor_id": 690
+      },
+      "81278": {
+        "name": "Tolu Arokodare",
+        "competitor_id": 690
+      },
+      "218466": {
+        "name": "Abdellah Ouazane",
+        "competitor_id": 690
+      },
+      "137629": {
+        "name": "Andrews Tetteh",
+        "competitor_id": 1022
+      },
+      "95135": {
+        "name": "Daniel Dos Santos",
+        "competitor_id": 1155
+      },
+      "138486": {
+        "name": "Daouda Weidmann",
+        "competitor_id": 696
+      },
+      "82847": {
+        "name": "Jiří Sláma",
+        "competitor_id": 1800
+      },
+      "115393": {
+        "name": "Luka juricic",
+        "competitor_id": 7528
+      },
+      "173049": {
+        "name": "Pablo Molina",
+        "competitor_id": 6913
+      },
+      "135860": {
+        "name": "Vladimir Lučić",
+        "competitor_id": 8957
+      }
+    },
+    "teams": {
+      "1982": "Brann",
+      "1155": "FC Lugano",
+      "1824": "FC Copenhagen",
+      "471": "Monaco",
+      "1022": "Panathinaikos",
+      "950": "Trabzonspor",
+      "38": "Brighton",
+      "2276": "CSKA Sofia",
+      "1185": "STVV",
+      "690": "Ajax",
+      "1827": "FC Nordsjælland",
+      "2048": "CS Universitatea Craiova",
+      "6913": "Inter Escaldes",
+      "696": "Twente",
+      "1823": "FC Midtjylland",
+      "2273": "Pafos FC",
+      "49773": "KF Egnatia",
+      "1906": "Mjällby AIF",
+      "232": "Atalanta",
+      "7528": "Borac Banjaluka",
+      "1147": "FC Thun",
+      "140": "Getafe",
+      "1174": "KAA Gent",
+      "8957": "FK Crvena zvezda",
+      "29716": "Kauno Zalgiris",
+      "10564": "Kairat Almaty",
+      "895": "SC Braga",
+      "1800": "FK Jablonec",
+      "1831": "Aarhus",
+      "759": "Hearts",
+      "354": "Freiburg",
+      "16037": "Lincoln Red Imps",
+      "29362": "Riga",
+      "14390": "FC Iberia 1999",
+      "1935": "KuPS",
+      "2249": "HNK Hajduk Split"
+    }
+  },
+  "7808": {
+    "checked_at": "2026-12-15T20:13:07.313783+02:00",
+    "assists": {
+      "52888": 2,
+      "197576": 1,
+      "203914": 1,
+      "51614": 1,
+      "73928": 1,
+      "56679": 1,
+      "192776": 1,
+      "122472": 1,
+      "51509": 1,
+      "85882": 1,
+      "245181": 1,
+      "54163": 1,
+      "102034": 1,
+      "242593": 1,
+      "60444": 1,
+      "46365": 1,
+      "244979": 1,
+      "124380": 1,
+      "122016": 1,
+      "187751": 1
+    },
+    "players": {
+      "52888": {
+        "name": "Taher Mohamed Taher",
+        "competitor_id": 8200
+      },
+      "197576": {
+        "name": "Ahmed Ali",
+        "competitor_id": 12252
+      },
+      "203914": {
+        "name": "Hamed Abdallah",
+        "competitor_id": 8300
+      },
+      "51614": {
+        "name": "Hussein El Shahat",
+        "competitor_id": 8200
+      },
+      "73928": {
+        "name": "Hussein Faisal",
+        "competitor_id": 8303
+      },
+      "56679": {
+        "name": "Khaled El Ghandour",
+        "competitor_id": 8309
+      },
+      "192776": {
+        "name": "Mohab Samy",
+        "competitor_id": 12252
+      },
+      "122472": {
+        "name": "Mohamed Hamdi Ibrahim",
+        "competitor_id": 8300
+      },
+      "51509": {
+        "name": "Mohamed Hany",
+        "competitor_id": 8200
+      },
+      "85882": {
+        "name": "Mostafa Shalaby",
+        "competitor_id": 50527
+      },
+      "245181": {
+        "name": "Mousa Mohamed",
+        "competitor_id": 29732
+      },
+      "54163": {
+        "name": "Shokry Naguib",
+        "competitor_id": 8310
+      },
+      "102034": {
+        "name": "Walid Mostafa",
+        "competitor_id": 50877
+      },
+      "242593": {
+        "name": "Ayman El Gazar",
+        "competitor_id": 19480
+      },
+      "60444": {
+        "name": "Ghanam Mohamed",
+        "competitor_id": 50877
+      },
+      "46365": {
+        "name": "Joseph Ochaya",
+        "competitor_id": 8310
+      },
+      "244979": {
+        "name": "Mawuli Wayo",
+        "competitor_id": 12252
+      },
+      "124380": {
+        "name": "Mohamed Abdelnasser",
+        "competitor_id": 8310
+      },
+      "122016": {
+        "name": "Mostafa Ziko",
+        "competitor_id": 22143
+      },
+      "187751": {
+        "name": "Nader Hesham",
+        "competitor_id": 8310
+      }
+    },
+    "teams": {
+      "29732": "Zed FC",
+      "8200": "Al Ahly SC",
+      "50877": "Modern Sport FC",
+      "8310": "Al Mokawloon Al Arab",
+      "22143": "Pyramids",
+      "8303": "Al Masry",
+      "8311": "Wadi Degla",
+      "8300": "ENPPI",
+      "8306": "El Geish",
+      "19480": "Abo Qir Semad",
+      "50527": "National Bank Of Egypt",
+      "8309": "Smouha",
+      "12252": "El Qanah FC",
+      "8312": "Al Ittehad",
+      "50882": "Ceramica Cleopatra",
+      "8610": "Ghazl El-Mehalla",
+      "8308": "El Gounah",
+      "12254": "Petrol Asyut",
+      "8302": "Petrojet",
+      "8201": "Zamalek SC"
+    }
+  }
+}

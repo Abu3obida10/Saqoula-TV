@@ -1,0 +1,4164 @@
+{
+  "4732588": {
+    "checked_at": "2026-12-15T20:14:58.948710+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4741924": {
+    "checked_at": "2026-12-15T20:14:59.103019+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4741934": {
+    "checked_at": "2026-12-15T20:14:59.269125+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4741950": {
+    "checked_at": "2026-12-15T20:14:59.462872+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4741958": {
+    "checked_at": "2026-12-15T20:14:59.618730+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 36,
+        "expected_goals": 1.86,
+        "shots": 9,
+        "shots_on_target": 4,
+        "big_chances_created": 4,
+        "corners": 0,
+        "offsides": 3,
+        "passes_completed": 292,
+        "red_cards": 0,
+        "fouls": 10,
+        "yellow_cards": 2
+      },
+      "away": {
+        "possession": 64,
+        "expected_goals": 2.78,
+        "shots": 25,
+        "shots_on_target": 8,
+        "big_chances_created": 2,
+        "corners": 10,
+        "offsides": 1,
+        "passes_completed": 562,
+        "red_cards": 0,
+        "fouls": 11,
+        "yellow_cards": 1
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:14:59.870127+02:00"
+    },
+    "events": [
+      {
+        "minute": 14,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Yeremy Pino",
+        "player_ar": null,
+        "player_id": 52342774,
+        "related": null
+      },
+      {
+        "minute": 35,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Jean Philippe Mateta",
+        "player_ar": "جان فيليب ماتيتا",
+        "player_id": 3157652,
+        "related": [
+          "Darío Osorio"
+        ]
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Marcus Rashford",
+        "player_ar": "ماركوس راشفورد",
+        "player_id": 1463017,
+        "related": [
+          "Joshua Zirkzee"
+        ]
+      },
+      {
+        "minute": 59,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Jean Philippe Mateta",
+        "player_ar": "جان فيليب ماتيتا",
+        "player_id": 3157652,
+        "related": [
+          "Darío Osorio"
+        ]
+      },
+      {
+        "minute": 61,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Bryan Mbeumo",
+        "player_ar": "بريان مبيومو",
+        "player_id": 6813762,
+        "related": null
+      },
+      {
+        "minute": 63,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Kobbie Mainoo",
+        "player_ar": null,
+        "player_id": 67023583,
+        "related": [
+          "Youri Tielemans"
+        ]
+      },
+      {
+        "minute": 63,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Patrick Dorgu",
+        "player_ar": null,
+        "player_id": 68067621,
+        "related": [
+          "Ayden Heaven"
+        ]
+      },
+      {
+        "minute": 72,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Anan Khalaili",
+        "player_ar": null,
+        "player_id": 66683658,
+        "related": [
+          "Oscar Mingueza"
+        ]
+      },
+      {
+        "minute": 72,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Shea Lacey",
+        "player_ar": null,
+        "player_id": 70953551,
+        "related": [
+          "Andrey Santos"
+        ]
+      },
+      {
+        "minute": 77,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Jefferson Lerma",
+        "player_ar": null,
+        "player_id": 560632,
+        "related": [
+          "Darío Osorio"
+        ]
+      },
+      {
+        "minute": 81,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Bryan Mbeumo",
+        "player_ar": "بريان مبيومو",
+        "player_id": 6813762,
+        "related": [
+          "Marcus Rashford"
+        ]
+      },
+      {
+        "minute": 86,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Dwight McNeil",
+        "player_ar": null,
+        "player_id": 8186925,
+        "related": [
+          "Yeremy Pino"
+        ]
+      },
+      {
+        "minute": 87,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Amad Diallo",
+        "player_ar": null,
+        "player_id": 40765000,
+        "related": [
+          "Diogo Dalot"
+        ]
+      },
+      {
+        "minute": 90,
+        "added_time": 6,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Daichi Kamada",
+        "player_ar": null,
+        "player_id": 834589,
+        "related": null
+      }
+    ],
+    "attendance": null
+  },
+  "4741965": {
+    "checked_at": "2026-12-15T20:14:59.870145+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 57,
+        "expected_goals": 2.21,
+        "shots": 24,
+        "shots_on_target": 10,
+        "big_chances_created": 5,
+        "corners": 4,
+        "offsides": 2,
+        "passes_completed": 452,
+        "red_cards": 0,
+        "fouls": 14,
+        "yellow_cards": 1
+      },
+      "away": {
+        "possession": 43,
+        "expected_goals": 1.18,
+        "shots": 10,
+        "shots_on_target": 6,
+        "big_chances_created": 1,
+        "corners": 5,
+        "offsides": 1,
+        "passes_completed": 309,
+        "red_cards": 0,
+        "fouls": 10,
+        "yellow_cards": 2
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:14:59.997068+02:00"
+    },
+    "events": [
+      {
+        "minute": 4,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Matthijs de Ligt",
+        "player_ar": null,
+        "player_id": 669066,
+        "related": [
+          "Leny Yoro"
+        ]
+      },
+      {
+        "minute": 8,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Matheus Cunha",
+        "player_ar": "ماتيوس كونيا",
+        "player_id": 3558647,
+        "related": [
+          "Bruno Fernandes"
+        ]
+      },
+      {
+        "minute": 10,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Matheus Cunha",
+        "player_ar": "ماتيوس كونيا",
+        "player_id": 3558647,
+        "related": [
+          "Bruno Fernandes"
+        ]
+      },
+      {
+        "minute": 30,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Bruno Fernandes",
+        "player_ar": "برونو فيرنانديز",
+        "player_id": 435334,
+        "related": [
+          "Diogo Dalot"
+        ]
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Ayden Heaven",
+        "player_ar": null,
+        "player_id": 70953412,
+        "related": [
+          "Luke Shaw"
+        ]
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Jay Dasilva",
+        "player_ar": null,
+        "player_id": 3457622,
+        "related": [
+          "Yann Gboho"
+        ]
+      },
+      {
+        "minute": 53,
+        "added_time": 0,
+        "side": "away",
+        "type": "penalty",
+        "detail": "Penalty",
+        "player": "Jack Rudoni",
+        "player_ar": "جاك رودوني",
+        "player_id": 51923671,
+        "related": null
+      },
+      {
+        "minute": 62,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Gustavo Hamer",
+        "player_ar": null,
+        "player_id": 3093913,
+        "related": [
+          "Matt Grimes"
+        ]
+      },
+      {
+        "minute": 62,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Ephron Mason-Clark",
+        "player_ar": null,
+        "player_id": 66627123,
+        "related": [
+          "Milan van Ewijk"
+        ]
+      },
+      {
+        "minute": 67,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Ethan Pinnock",
+        "player_ar": null,
+        "player_id": 3249227,
+        "related": null
+      },
+      {
+        "minute": 69,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Patrick Dorgu",
+        "player_ar": null,
+        "player_id": 68067621,
+        "related": [
+          "Matheus Cunha"
+        ]
+      },
+      {
+        "minute": 76,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Noussair Mazraoui",
+        "player_ar": null,
+        "player_id": 5786329,
+        "related": [
+          "Harry Maguire"
+        ]
+      },
+      {
+        "minute": 76,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Joshua Zirkzee",
+        "player_ar": "جوشوا زيركزي",
+        "player_id": 8765890,
+        "related": [
+          "Bryan Mbeumo"
+        ]
+      },
+      {
+        "minute": 78,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Mauricio Pochettino",
+        "player_ar": null,
+        "player_id": 3194282,
+        "related": null
+      },
+      {
+        "minute": 79,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Sidiki Cherif",
+        "player_ar": null,
+        "player_id": 70781510,
+        "related": [
+          "Brandon Thomas-Asante"
+        ]
+      },
+      {
+        "minute": 90,
+        "added_time": 2,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Gustavo Hamer",
+        "player_ar": null,
+        "player_id": 3093913,
+        "related": null
+      },
+      {
+        "minute": 90,
+        "added_time": 5,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Patrick Dorgu",
+        "player_ar": null,
+        "player_id": 68067621,
+        "related": null
+      }
+    ],
+    "attendance": 74111
+  },
+  "4741973": {
+    "checked_at": "2026-12-15T20:14:59.997086+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 40,
+        "expected_goals": 1.97,
+        "shots": 12,
+        "shots_on_target": 5,
+        "big_chances_created": 4,
+        "corners": 4,
+        "offsides": 3,
+        "passes_completed": 235,
+        "red_cards": 0,
+        "fouls": 15,
+        "yellow_cards": 3
+      },
+      "away": {
+        "possession": 60,
+        "expected_goals": 1.4,
+        "shots": 13,
+        "shots_on_target": 3,
+        "big_chances_created": 2,
+        "corners": 3,
+        "offsides": 0,
+        "passes_completed": 396,
+        "red_cards": 0,
+        "fouls": 11,
+        "yellow_cards": 3
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:00.266468+02:00"
+    },
+    "events": [
+      {
+        "minute": 30,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Harvey Barnes",
+        "player_ar": "هارفي بارنز",
+        "player_id": 3153841,
+        "related": [
+          "Malick Thiaw"
+        ]
+      },
+      {
+        "minute": 37,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "William Osula",
+        "player_ar": null,
+        "player_id": 67900851,
+        "related": null
+      },
+      {
+        "minute": 40,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Jacob Ramsey",
+        "player_ar": null,
+        "player_id": 51262445,
+        "related": null
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Bryan Mbeumo",
+        "player_ar": "بريان مبيومو",
+        "player_id": 6813762,
+        "related": [
+          "Patrick Dorgu"
+        ]
+      },
+      {
+        "minute": 47,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Matthijs de Ligt",
+        "player_ar": null,
+        "player_id": 669066,
+        "related": null
+      },
+      {
+        "minute": 55,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Lewis Hall",
+        "player_ar": null,
+        "player_id": 63092591,
+        "related": null
+      },
+      {
+        "minute": 61,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Matheus Cunha",
+        "player_ar": "ماتيوس كونيا",
+        "player_id": 3558647,
+        "related": [
+          "Amad Diallo"
+        ]
+      },
+      {
+        "minute": 63,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Bruno Fernandes",
+        "player_ar": "برونو فيرنانديز",
+        "player_id": 435334,
+        "related": null
+      },
+      {
+        "minute": 65,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Nico González",
+        "player_ar": null,
+        "player_id": 60982502,
+        "related": [
+          "Jacob Ramsey"
+        ]
+      },
+      {
+        "minute": 66,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Jacob Murphy",
+        "player_ar": null,
+        "player_id": 402279,
+        "related": [
+          "Joe Willock"
+        ]
+      },
+      {
+        "minute": 66,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Yoane Wissa",
+        "player_ar": null,
+        "player_id": 906906,
+        "related": [
+          "William Osula"
+        ]
+      },
+      {
+        "minute": 75,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Diogo Dalot",
+        "player_ar": "ديوغو دالوت",
+        "player_id": 6835961,
+        "related": [
+          "Lisandro Martinez"
+        ]
+      },
+      {
+        "minute": 75,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Andrey Santos",
+        "player_ar": null,
+        "player_id": 65131542,
+        "related": [
+          "Youri Tielemans"
+        ]
+      },
+      {
+        "minute": 81,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Ayden Heaven",
+        "player_ar": null,
+        "player_id": 70953412,
+        "related": [
+          "Matthijs de Ligt"
+        ]
+      },
+      {
+        "minute": 82,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Andrey Santos",
+        "player_ar": null,
+        "player_id": 65131542,
+        "related": null
+      },
+      {
+        "minute": 85,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Harvey Barnes",
+        "player_ar": "هارفي بارنز",
+        "player_id": 3153841,
+        "related": [
+          "Anthony Elanga"
+        ]
+      },
+      {
+        "minute": 88,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Luke Shaw",
+        "player_ar": "لوك شو",
+        "player_id": 332253,
+        "related": [
+          "Bryan Mbeumo"
+        ]
+      },
+      {
+        "minute": 90,
+        "added_time": 2,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Tino Livramento",
+        "player_ar": null,
+        "player_id": 54119174,
+        "related": [
+          "Lewis Hall"
+        ]
+      },
+      {
+        "minute": 90,
+        "added_time": 4,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Aladji Bamba",
+        "player_ar": null,
+        "player_id": 75535506,
+        "related": [
+          "Anthony Elanga"
+        ]
+      }
+    ],
+    "attendance": 52627
+  },
+  "4741984": {
+    "checked_at": "2026-12-15T20:15:00.266487+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 59,
+        "expected_goals": 2.39,
+        "shots": 25,
+        "shots_on_target": 8,
+        "big_chances_created": 2,
+        "corners": 5,
+        "offsides": 2,
+        "passes_completed": 443,
+        "red_cards": 0,
+        "fouls": 9,
+        "yellow_cards": 3
+      },
+      "away": {
+        "possession": 41,
+        "expected_goals": 2.43,
+        "shots": 12,
+        "shots_on_target": 4,
+        "big_chances_created": 4,
+        "corners": 5,
+        "offsides": 1,
+        "passes_completed": 263,
+        "red_cards": 0,
+        "fouls": 17,
+        "yellow_cards": 1
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:00.522265+02:00"
+    },
+    "events": [
+      {
+        "minute": 19,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Callum Wilson",
+        "player_ar": "كالوم ويلسون",
+        "player_id": 333533,
+        "related": [
+          "Dango Ouattara"
+        ]
+      },
+      {
+        "minute": 32,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Callum Wilson",
+        "player_ar": "كالوم ويلسون",
+        "player_id": 333533,
+        "related": [
+          "Dango Ouattara"
+        ]
+      },
+      {
+        "minute": 35,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Lisandro Martinez",
+        "player_ar": null,
+        "player_id": 4201425,
+        "related": null
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Luke Shaw",
+        "player_ar": "لوك شو",
+        "player_id": 332253,
+        "related": [
+          "Lisandro Martinez"
+        ]
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Bryan Mbeumo",
+        "player_ar": "بريان مبيومو",
+        "player_id": 6813762,
+        "related": [
+          "Amad Diallo"
+        ]
+      },
+      {
+        "minute": 49,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Leny Yoro",
+        "player_ar": null,
+        "player_id": 65521968,
+        "related": null
+      },
+      {
+        "minute": 53,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Kevin Schade",
+        "player_ar": "كيفن شادي",
+        "player_id": 51392565,
+        "related": [
+          "Callum Wilson"
+        ]
+      },
+      {
+        "minute": 63,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Matheus Cunha",
+        "player_ar": "ماتيوس كونيا",
+        "player_id": 3558647,
+        "related": [
+          "Joshua Zirkzee"
+        ]
+      },
+      {
+        "minute": 70,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Shea Lacey",
+        "player_ar": null,
+        "player_id": 70953551,
+        "related": [
+          "Patrick Dorgu"
+        ]
+      },
+      {
+        "minute": 70,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mathias Jensen",
+        "player_ar": null,
+        "player_id": 3517523,
+        "related": [
+          "Mikkel Damsgaard"
+        ]
+      },
+      {
+        "minute": 82,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Kristoffer Ajer",
+        "player_ar": "كريستوفر آير",
+        "player_id": 557975,
+        "related": [
+          "Dango Ouattara"
+        ]
+      },
+      {
+        "minute": 83,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mason Mount",
+        "player_ar": "ماسون ماونت",
+        "player_id": 1404172,
+        "related": [
+          "Youri Tielemans"
+        ]
+      },
+      {
+        "minute": 86,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Harry Maguire",
+        "player_ar": null,
+        "player_id": 332598,
+        "related": null
+      },
+      {
+        "minute": 87,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Fabio Carvalho",
+        "player_ar": null,
+        "player_id": 54711561,
+        "related": [
+          "Dango Ouattara"
+        ]
+      },
+      {
+        "minute": 87,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "El Hadji Malick Diouf",
+        "player_ar": null,
+        "player_id": 71010985,
+        "related": [
+          "Jaidon Anthony"
+        ]
+      },
+      {
+        "minute": 90,
+        "added_time": 1,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Kevin Schade",
+        "player_ar": "كيفن شادي",
+        "player_id": 51392565,
+        "related": [
+          "Michael  Kayode"
+        ]
+      },
+      {
+        "minute": 90,
+        "added_time": 3,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Fabio Carvalho",
+        "player_ar": null,
+        "player_id": 54711561,
+        "related": null
+      }
+    ],
+    "attendance": 74026
+  },
+  "4750685": {
+    "checked_at": "2026-12-15T20:15:00.522283+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 44,
+        "expected_goals": 0.25,
+        "shots": 8,
+        "shots_on_target": 3,
+        "big_chances_created": 0,
+        "corners": 4,
+        "offsides": 2,
+        "passes_completed": 383,
+        "red_cards": 0,
+        "fouls": 10,
+        "yellow_cards": 3
+      },
+      "away": {
+        "possession": 56,
+        "expected_goals": 1.61,
+        "shots": 16,
+        "shots_on_target": 9,
+        "big_chances_created": 2,
+        "corners": 12,
+        "offsides": 4,
+        "passes_completed": 503,
+        "red_cards": 0,
+        "fouls": 9,
+        "yellow_cards": 1
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:00.818006+02:00"
+    },
+    "events": [
+      {
+        "minute": 36,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Héctor Fort",
+        "player_ar": null,
+        "player_id": 70994144,
+        "related": null
+      },
+      {
+        "minute": 51,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Eduardo Camavinga",
+        "player_ar": "إدواردو كامافينجا",
+        "player_id": 16842003,
+        "related": [
+          "Yan Diomande"
+        ]
+      },
+      {
+        "minute": 59,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Goncalo Guedes",
+        "player_ar": null,
+        "player_id": 541991,
+        "related": [
+          "Pablo Marín"
+        ]
+      },
+      {
+        "minute": 59,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Sergio Gómez",
+        "player_ar": null,
+        "player_id": 571305,
+        "related": [
+          "Aihen Muñoz"
+        ]
+      },
+      {
+        "minute": 59,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Igor Zubeldía",
+        "player_ar": null,
+        "player_id": 3059791,
+        "related": [
+          "Héctor Fort"
+        ]
+      },
+      {
+        "minute": 59,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Igor Zubeldía",
+        "player_ar": null,
+        "player_id": 3059791,
+        "related": null
+      },
+      {
+        "minute": 65,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Antonio Rüdiger",
+        "player_ar": "أنطونيو روديجر",
+        "player_id": 334865,
+        "related": [
+          "Arda Güler"
+        ]
+      },
+      {
+        "minute": 68,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Jon Martín",
+        "player_ar": null,
+        "player_id": 70953097,
+        "related": null
+      },
+      {
+        "minute": 71,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Arda Güler",
+        "player_ar": "أردا جولر",
+        "player_id": 61736514,
+        "related": null
+      },
+      {
+        "minute": 76,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Vinicius Júnior",
+        "player_ar": "فينيسيوس جونيور",
+        "player_id": 3235657,
+        "related": [
+          "Arda Güler"
+        ]
+      },
+      {
+        "minute": 80,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Arsen Zakharyan",
+        "player_ar": null,
+        "player_id": 59016046,
+        "related": [
+          "Mikel Oyarzabal"
+        ]
+      },
+      {
+        "minute": 80,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Alex Lebarbier",
+        "player_ar": null,
+        "player_id": 70953080,
+        "related": [
+          "Beñat Turrientes"
+        ]
+      },
+      {
+        "minute": 80,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Bernardo Silva",
+        "player_ar": "برناردو سيلفا",
+        "player_id": 384169,
+        "related": [
+          "Arda Güler"
+        ]
+      },
+      {
+        "minute": 80,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Denzel Dumfries",
+        "player_ar": null,
+        "player_id": 3083456,
+        "related": [
+          "Yan Diomande"
+        ]
+      },
+      {
+        "minute": 82,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Éder Militão",
+        "player_ar": null,
+        "player_id": 3353264,
+        "related": [
+          "Dean Huijsen"
+        ]
+      },
+      {
+        "minute": 82,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Alvaro Carreras",
+        "player_ar": null,
+        "player_id": 63093096,
+        "related": [
+          "Marc Cucurella"
+        ]
+      },
+      {
+        "minute": 83,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Carlos Espí",
+        "player_ar": "كارلوس إسبي",
+        "player_id": 71410331,
+        "related": [
+          "Kylian Mbappe"
+        ]
+      },
+      {
+        "minute": 90,
+        "added_time": 3,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Aurélien Tchouaméni",
+        "player_ar": null,
+        "player_id": 5052341,
+        "related": null
+      }
+    ],
+    "attendance": 35381
+  },
+  "4750734": {
+    "checked_at": "2026-12-15T20:15:00.818024+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4750748": {
+    "checked_at": "2026-12-15T20:15:00.938279+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4750754": {
+    "checked_at": "2026-12-15T20:15:01.135802+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 64,
+        "expected_goals": 3.96,
+        "shots": 30,
+        "shots_on_target": 10,
+        "big_chances_created": 5,
+        "corners": 10,
+        "offsides": 3,
+        "passes_completed": 514,
+        "red_cards": 0,
+        "fouls": 13,
+        "yellow_cards": 1
+      },
+      "away": {
+        "possession": 36,
+        "expected_goals": 0.93,
+        "shots": 7,
+        "shots_on_target": 0,
+        "big_chances_created": 2,
+        "corners": 0,
+        "offsides": 2,
+        "passes_completed": 257,
+        "red_cards": 0,
+        "fouls": 17,
+        "yellow_cards": 2
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:01.421294+02:00"
+    },
+    "events": [
+      {
+        "minute": 20,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Raul Moro",
+        "player_ar": null,
+        "player_id": 50275388,
+        "related": null
+      },
+      {
+        "minute": 23,
+        "added_time": 0,
+        "side": "home",
+        "type": "penalty",
+        "detail": "Penalty",
+        "player": "Kylian Mbappe",
+        "player_ar": "كيليان مبابي",
+        "player_id": 1589889,
+        "related": null
+      },
+      {
+        "minute": 27,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Valentin Rosier",
+        "player_ar": null,
+        "player_id": 3224261,
+        "related": null
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Íñigo Arguibide",
+        "player_ar": null,
+        "player_id": 71542182,
+        "related": [
+          "Valentin Rosier"
+        ]
+      },
+      {
+        "minute": 51,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Bernardo Silva",
+        "player_ar": "برناردو سيلفا",
+        "player_id": 384169,
+        "related": [
+          "Arda Güler"
+        ]
+      },
+      {
+        "minute": 58,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Romain Del Castillo",
+        "player_ar": null,
+        "player_id": 1404166,
+        "related": [
+          "Jon Moncayola"
+        ]
+      },
+      {
+        "minute": 65,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Jagoba Arrasate",
+        "player_ar": null,
+        "player_id": 3194492,
+        "related": null
+      },
+      {
+        "minute": 69,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Arda Güler",
+        "player_ar": "أردا جولر",
+        "player_id": 61736514,
+        "related": [
+          "Jude Bellingham"
+        ]
+      },
+      {
+        "minute": 73,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Raúl García",
+        "player_ar": null,
+        "player_id": 38876493,
+        "related": [
+          "Ante Budimir"
+        ]
+      },
+      {
+        "minute": 73,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Rockson Yeboah",
+        "player_ar": null,
+        "player_id": 70897700,
+        "related": [
+          "Enzo Boyomo"
+        ]
+      },
+      {
+        "minute": 73,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Alvaro Carreras",
+        "player_ar": null,
+        "player_id": 63093096,
+        "related": null
+      },
+      {
+        "minute": 77,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Vinicius Júnior",
+        "player_ar": "فينيسيوس جونيور",
+        "player_id": 3235657,
+        "related": [
+          "Jude Bellingham"
+        ]
+      },
+      {
+        "minute": 78,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Brahim Diaz",
+        "player_ar": null,
+        "player_id": 1759210,
+        "related": [
+          "Kylian Mbappe"
+        ]
+      },
+      {
+        "minute": 79,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Endrick",
+        "player_ar": null,
+        "player_id": 58949561,
+        "related": [
+          "Arda Güler"
+        ]
+      },
+      {
+        "minute": 79,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Carlos Espí",
+        "player_ar": "كارلوس إسبي",
+        "player_id": 71410331,
+        "related": [
+          "Jude Bellingham"
+        ]
+      },
+      {
+        "minute": 80,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Thiago Pitarch",
+        "player_ar": null,
+        "player_id": 77382871,
+        "related": [
+          "Bernardo Silva"
+        ]
+      },
+      {
+        "minute": 82,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Ferland Mendy",
+        "player_ar": null,
+        "player_id": 631606,
+        "related": [
+          "Alvaro Carreras"
+        ]
+      },
+      {
+        "minute": 82,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Jonathan Dubasin",
+        "player_ar": null,
+        "player_id": 66318204,
+        "related": [
+          "Raul Moro"
+        ]
+      },
+      {
+        "minute": 87,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Carlos Espí",
+        "player_ar": "كارلوس إسبي",
+        "player_id": 71410331,
+        "related": null
+      }
+    ],
+    "attendance": 68106
+  },
+  "4750770": {
+    "checked_at": "2026-12-15T20:15:01.421312+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 60,
+        "expected_goals": 1.01,
+        "shots": 18,
+        "shots_on_target": 5,
+        "big_chances_created": 1,
+        "corners": 8,
+        "offsides": 1,
+        "passes_completed": 454,
+        "red_cards": 0,
+        "fouls": 27,
+        "yellow_cards": 6
+      },
+      "away": {
+        "possession": 40,
+        "expected_goals": 0.76,
+        "shots": 9,
+        "shots_on_target": 3,
+        "big_chances_created": 3,
+        "corners": 4,
+        "offsides": 3,
+        "passes_completed": 284,
+        "red_cards": 1,
+        "fouls": 8,
+        "yellow_cards": 2
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:01.688537+02:00"
+    },
+    "events": [
+      {
+        "minute": 20,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Eduardo Camavinga",
+        "player_ar": "إدواردو كامافينجا",
+        "player_id": 16842003,
+        "related": null
+      },
+      {
+        "minute": 27,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Nico Williams",
+        "player_ar": null,
+        "player_id": 54368445,
+        "related": null
+      },
+      {
+        "minute": 33,
+        "added_time": 0,
+        "side": "away",
+        "type": "red_card",
+        "detail": null,
+        "player": "Aurélien Tchouaméni",
+        "player_ar": null,
+        "player_id": 5052341,
+        "related": null
+      },
+      {
+        "minute": 39,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Oihan Sancet",
+        "player_ar": null,
+        "player_id": 31274644,
+        "related": null
+      },
+      {
+        "minute": 42,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "José Mourinho",
+        "player_ar": null,
+        "player_id": 3194276,
+        "related": null
+      },
+      {
+        "minute": 45,
+        "added_time": 1,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Beñat Gerenabarrena",
+        "player_ar": null,
+        "player_id": 77382984,
+        "related": null
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Beñat Prados",
+        "player_ar": null,
+        "player_id": 55407870,
+        "related": [
+          "Beñat Gerenabarrena"
+        ]
+      },
+      {
+        "minute": 51,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Aymeric Laporte",
+        "player_ar": "إيميريك لابورت",
+        "player_id": 330097,
+        "related": [
+          "Álex Berenguer"
+        ]
+      },
+      {
+        "minute": 56,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Dean Huijsen",
+        "player_ar": "دين هايسن",
+        "player_id": 67547634,
+        "related": null
+      },
+      {
+        "minute": 57,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Beñat Prados",
+        "player_ar": null,
+        "player_id": 55407870,
+        "related": null
+      },
+      {
+        "minute": 70,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Robert Navarro",
+        "player_ar": null,
+        "player_id": 51188683,
+        "related": [
+          "Oihan Sancet"
+        ]
+      },
+      {
+        "minute": 71,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Kylian Mbappe",
+        "player_ar": "كيليان مبابي",
+        "player_id": 1589889,
+        "related": [
+          "Vinicius Júnior"
+        ]
+      },
+      {
+        "minute": 71,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Denzel Dumfries",
+        "player_ar": null,
+        "player_id": 3083456,
+        "related": [
+          "Arda Güler"
+        ]
+      },
+      {
+        "minute": 74,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Hugo Rincón",
+        "player_ar": null,
+        "player_id": 65561822,
+        "related": null
+      },
+      {
+        "minute": 76,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Jesús Areso",
+        "player_ar": null,
+        "player_id": 60872903,
+        "related": [
+          "Hugo Rincón"
+        ]
+      },
+      {
+        "minute": 86,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Txus Vizcay",
+        "player_ar": null,
+        "player_id": 78372784,
+        "related": [
+          "Álex Berenguer"
+        ]
+      },
+      {
+        "minute": 88,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Carlos Espí",
+        "player_ar": "كارلوس إسبي",
+        "player_id": 71410331,
+        "related": [
+          "Yan Diomande"
+        ]
+      },
+      {
+        "minute": 90,
+        "added_time": 3,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Denzel Dumfries",
+        "player_ar": null,
+        "player_id": 3083456,
+        "related": null
+      },
+      {
+        "minute": 90,
+        "added_time": 4,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Aitor Paredes",
+        "player_ar": null,
+        "player_id": 50832850,
+        "related": null
+      }
+    ],
+    "attendance": 51575
+  },
+  "4750774": {
+    "checked_at": "2026-12-15T20:15:01.688553+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 74,
+        "expected_goals": 1.93,
+        "shots": 24,
+        "shots_on_target": 7,
+        "big_chances_created": 4,
+        "corners": 13,
+        "offsides": 4,
+        "passes_completed": 589,
+        "red_cards": 1,
+        "fouls": 9,
+        "yellow_cards": 3
+      },
+      "away": {
+        "possession": 26,
+        "expected_goals": 1.26,
+        "shots": 8,
+        "shots_on_target": 2,
+        "big_chances_created": 2,
+        "corners": 1,
+        "offsides": 1,
+        "passes_completed": 159,
+        "red_cards": 0,
+        "fouls": 11,
+        "yellow_cards": 3
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:01.968905+02:00"
+    },
+    "events": [
+      {
+        "minute": 22,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Toni Martinez",
+        "player_ar": "توني مارتينيز",
+        "player_id": 3579861,
+        "related": null
+      },
+      {
+        "minute": 45,
+        "added_time": 1,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "José Mourinho",
+        "player_ar": null,
+        "player_id": 3194276,
+        "related": null
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Bernardo Silva",
+        "player_ar": "برناردو سيلفا",
+        "player_id": 384169,
+        "related": [
+          "Aurélien Tchouaméni"
+        ]
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Yan Diomande",
+        "player_ar": "يان ديوماندي",
+        "player_id": 77099314,
+        "related": [
+          "Brahim Diaz"
+        ]
+      },
+      {
+        "minute": 59,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Ander Guevara",
+        "player_ar": null,
+        "player_id": 661200,
+        "related": [
+          "Denis Suarez"
+        ]
+      },
+      {
+        "minute": 60,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Carlos Espí",
+        "player_ar": "كارلوس إسبي",
+        "player_id": 71410331,
+        "related": [
+          "Arda Güler"
+        ]
+      },
+      {
+        "minute": 61,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Ángel Pérez",
+        "player_ar": null,
+        "player_id": 76964282,
+        "related": [
+          "Mariano Díaz"
+        ]
+      },
+      {
+        "minute": 64,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Nicolás Valentini",
+        "player_ar": null,
+        "player_id": 58257558,
+        "related": [
+          "Pablo Ibañez"
+        ]
+      },
+      {
+        "minute": 64,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Selu Diallo",
+        "player_ar": null,
+        "player_id": 70865615,
+        "related": [
+          "Abde Rebbach"
+        ]
+      },
+      {
+        "minute": 69,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Kylian Mbappe",
+        "player_ar": "كيليان مبابي",
+        "player_id": 1589889,
+        "related": [
+          "Jude Bellingham"
+        ]
+      },
+      {
+        "minute": 74,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Ibrahima Konaté",
+        "player_ar": null,
+        "player_id": 3216883,
+        "related": null
+      },
+      {
+        "minute": 74,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Jude Bellingham",
+        "player_ar": "جود بيلينجهام",
+        "player_id": 46440257,
+        "related": null
+      },
+      {
+        "minute": 74,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Antonio Sivera",
+        "player_ar": null,
+        "player_id": 475853,
+        "related": null
+      },
+      {
+        "minute": 75,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Selu Diallo",
+        "player_ar": null,
+        "player_id": 70865615,
+        "related": null
+      },
+      {
+        "minute": 77,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Aitor Mañas",
+        "player_ar": null,
+        "player_id": 70947171,
+        "related": [
+          "Mariano Díaz"
+        ]
+      },
+      {
+        "minute": 77,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Youssef Enríquez",
+        "player_ar": null,
+        "player_id": 70991943,
+        "related": [
+          "Ángel Pérez"
+        ]
+      },
+      {
+        "minute": 78,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Jonny Otto",
+        "player_ar": null,
+        "player_id": 444306,
+        "related": null
+      },
+      {
+        "minute": 88,
+        "added_time": 0,
+        "side": "home",
+        "type": "red_card",
+        "detail": "Second Yellow Card",
+        "player": "Jude Bellingham",
+        "player_ar": "جود بيلينجهام",
+        "player_id": 46440257,
+        "related": null
+      },
+      {
+        "minute": 90,
+        "added_time": 6,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Bernardo Silva",
+        "player_ar": "برناردو سيلفا",
+        "player_id": 384169,
+        "related": null
+      }
+    ],
+    "attendance": 69053
+  },
+  "4755309": {
+    "checked_at": "2026-12-15T20:15:01.968924+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4789393": {
+    "checked_at": "2026-12-15T20:15:02.119127+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4789394": {
+    "checked_at": "2026-12-15T20:15:02.234469+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4789395": {
+    "checked_at": "2026-12-15T20:15:02.366603+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4789396": {
+    "checked_at": "2026-12-15T20:15:02.540342+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4789397": {
+    "checked_at": "2026-12-15T20:15:02.671051+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4789398": {
+    "checked_at": "2026-12-15T20:15:02.829898+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 36,
+        "expected_goals": 1.19,
+        "shots": 5,
+        "shots_on_target": 2,
+        "big_chances_created": 2,
+        "corners": 3,
+        "offsides": 4,
+        "passes_completed": 312,
+        "red_cards": 0,
+        "fouls": 10,
+        "yellow_cards": 0
+      },
+      "away": {
+        "possession": 64,
+        "expected_goals": 3.84,
+        "shots": 16,
+        "shots_on_target": 11,
+        "big_chances_created": 10,
+        "corners": 7,
+        "offsides": 3,
+        "passes_completed": 597,
+        "red_cards": 0,
+        "fouls": 7,
+        "yellow_cards": 1
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:02.968460+02:00"
+    },
+    "events": [
+      {
+        "minute": 4,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Julian Quinones",
+        "player_ar": null,
+        "player_id": 251296,
+        "related": [
+          "Mohammed Al Qahtani"
+        ]
+      },
+      {
+        "minute": 6,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Mateo Retegui",
+        "player_ar": null,
+        "player_id": 5992770,
+        "related": null
+      },
+      {
+        "minute": 24,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Mohammed Al Qahtani",
+        "player_ar": null,
+        "player_id": 64187293,
+        "related": null
+      },
+      {
+        "minute": 30,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Aboubacar Diakité",
+        "player_ar": null,
+        "player_id": 76846984,
+        "related": [
+          "Abdulaziz Al Dhuwayhi"
+        ]
+      },
+      {
+        "minute": 38,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Julian Quinones",
+        "player_ar": null,
+        "player_id": 251296,
+        "related": [
+          "Yasir Al Shahrani"
+        ]
+      },
+      {
+        "minute": 64,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Julian Quinones",
+        "player_ar": null,
+        "player_id": 251296,
+        "related": null
+      },
+      {
+        "minute": 70,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Afimico Pululu",
+        "player_ar": null,
+        "player_id": 3563936,
+        "related": [
+          "Abdulaziz Al Dhuwayhi"
+        ]
+      },
+      {
+        "minute": 70,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mohammed Al-Hamdani",
+        "player_ar": null,
+        "player_id": 77456466,
+        "related": [
+          "Ahmed Al-Nakhli"
+        ]
+      },
+      {
+        "minute": 70,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Turki Al-Ammar",
+        "player_ar": null,
+        "player_id": 5770449,
+        "related": [
+          "Suleman Sani"
+        ]
+      },
+      {
+        "minute": 70,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Abdulmalik Al-Jaber",
+        "player_ar": null,
+        "player_id": 77062546,
+        "related": [
+          "Eyad Housa"
+        ]
+      },
+      {
+        "minute": 73,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Nacho Fernández",
+        "player_ar": null,
+        "player_id": 329562,
+        "related": null
+      },
+      {
+        "minute": 75,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Abdullah Al Salem",
+        "player_ar": null,
+        "player_id": 538390,
+        "related": [
+          "Mateo Retegui"
+        ]
+      },
+      {
+        "minute": 75,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mahamadou Sangaré",
+        "player_ar": null,
+        "player_id": 75532587,
+        "related": [
+          "Julian Quinones"
+        ]
+      },
+      {
+        "minute": 76,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Abdullah Al Salem",
+        "player_ar": null,
+        "player_id": 538390,
+        "related": null
+      },
+      {
+        "minute": 78,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mory Konaté",
+        "player_ar": null,
+        "player_id": 3648648,
+        "related": [
+          "Aboubacar Bah"
+        ]
+      },
+      {
+        "minute": 78,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Jaser Ateeq",
+        "player_ar": null,
+        "player_id": 79050753,
+        "related": [
+          "Amir Sayoud"
+        ]
+      },
+      {
+        "minute": 78,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Abdulaziz Al-Aliwa",
+        "player_ar": null,
+        "player_id": 65647982,
+        "related": [
+          "Julian Weigl"
+        ]
+      },
+      {
+        "minute": 82,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Khalid Abduljawad",
+        "player_ar": null,
+        "player_id": 78860545,
+        "related": [
+          "Bonheur Mugisha"
+        ]
+      }
+    ],
+    "attendance": null
+  },
+  "4789399": {
+    "checked_at": "2026-12-15T20:15:02.968476+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4789400": {
+    "checked_at": "2026-12-15T20:15:03.172338+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4789401": {
+    "checked_at": "2026-12-15T20:15:03.285989+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 47,
+        "expected_goals": 2.5,
+        "shots": 17,
+        "shots_on_target": 8,
+        "big_chances_created": 3,
+        "corners": 4,
+        "offsides": 1,
+        "passes_completed": 221,
+        "red_cards": 0,
+        "fouls": 9,
+        "yellow_cards": 1
+      },
+      "away": {
+        "possession": 53,
+        "expected_goals": 0.59,
+        "shots": 3,
+        "shots_on_target": 3,
+        "big_chances_created": 1,
+        "corners": 0,
+        "offsides": 3,
+        "passes_completed": 261,
+        "red_cards": 0,
+        "fouls": 1,
+        "yellow_cards": 0
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:03.557223+02:00"
+    },
+    "events": [
+      {
+        "minute": 19,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Matheus Gonçalves",
+        "player_ar": null,
+        "player_id": 67052230,
+        "related": [
+          "Zakaria Hawsawi"
+        ]
+      },
+      {
+        "minute": 41,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Wenderson Galeno",
+        "player_ar": null,
+        "player_id": 3139801,
+        "related": null
+      },
+      {
+        "minute": 43,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Naif Masoud",
+        "player_ar": null,
+        "player_id": 67607699,
+        "related": null
+      },
+      {
+        "minute": 45,
+        "added_time": 1,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Jack Hendry",
+        "player_ar": null,
+        "player_id": 939165,
+        "related": null
+      }
+    ],
+    "attendance": null
+  },
+  "4804736": {
+    "checked_at": "2026-12-15T20:15:03.557241+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 43,
+        "expected_goals": 1.04,
+        "shots": 12,
+        "shots_on_target": 3,
+        "big_chances_created": 0,
+        "corners": 5,
+        "offsides": 0,
+        "passes_completed": 267,
+        "red_cards": 0,
+        "fouls": 14,
+        "yellow_cards": 4
+      },
+      "away": {
+        "possession": 57,
+        "expected_goals": 1.19,
+        "shots": 7,
+        "shots_on_target": 2,
+        "big_chances_created": 1,
+        "corners": 5,
+        "offsides": 1,
+        "passes_completed": 385,
+        "red_cards": 0,
+        "fouls": 27,
+        "yellow_cards": 3
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:03.762402+02:00"
+    },
+    "events": [
+      {
+        "minute": 23,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Marwan Ateya",
+        "player_ar": null,
+        "player_id": 46439463,
+        "related": null
+      },
+      {
+        "minute": 32,
+        "added_time": 0,
+        "side": "away",
+        "type": "penalty",
+        "detail": "Penalty",
+        "player": "Karim Hafez",
+        "player_ar": "كريم حافظ",
+        "player_id": 529327,
+        "related": null
+      },
+      {
+        "minute": 45,
+        "added_time": 3,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Achraf Bencharki",
+        "player_ar": "أشرف بن شرقي",
+        "player_id": 676996,
+        "related": null
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Taher Mohamed Taher",
+        "player_ar": "طاهر محمد طاهر",
+        "player_id": 650570,
+        "related": [
+          "Achraf Bencharki"
+        ]
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Emam Ashour",
+        "player_ar": "إمام عاشور",
+        "player_id": 8917756,
+        "related": [
+          "Marwan Ateya"
+        ]
+      },
+      {
+        "minute": 48,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Mostafa Fathi",
+        "player_ar": "مصطفى فتحي",
+        "player_id": 520601,
+        "related": [
+          "Mostafa Ziko"
+        ]
+      },
+      {
+        "minute": 55,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "El Karti",
+        "player_ar": null,
+        "player_id": 710926,
+        "related": null
+      },
+      {
+        "minute": 62,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Hussein El Shahat",
+        "player_ar": null,
+        "player_id": 604244,
+        "related": [
+          "Ahmed Sayed Zizo"
+        ]
+      },
+      {
+        "minute": 62,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Monsef Bakrar",
+        "player_ar": null,
+        "player_id": 65059680,
+        "related": [
+          "Soufiane Benjdida"
+        ]
+      },
+      {
+        "minute": 65,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Youssef Ibrahim Obama",
+        "player_ar": null,
+        "player_id": 3071014,
+        "related": [
+          "Mostafa Fathi"
+        ]
+      },
+      {
+        "minute": 65,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mahmoud Saber",
+        "player_ar": null,
+        "player_id": 53757352,
+        "related": [
+          "Abdelrahman Magdi"
+        ]
+      },
+      {
+        "minute": 77,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Zalaka",
+        "player_ar": null,
+        "player_id": 66750909,
+        "related": [
+          "Nasser Maher"
+        ]
+      },
+      {
+        "minute": 77,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Ahmed Atef Otta",
+        "player_ar": null,
+        "player_id": 67115302,
+        "related": [
+          "Mostafa Ziko"
+        ]
+      },
+      {
+        "minute": 86,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Eyad El Askalany",
+        "player_ar": null,
+        "player_id": 67101470,
+        "related": [
+          "El Karti"
+        ]
+      },
+      {
+        "minute": 88,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Omar El Saaiy",
+        "player_ar": null,
+        "player_id": 67635813,
+        "related": null
+      },
+      {
+        "minute": 89,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Mahmoud Marei",
+        "player_ar": null,
+        "player_id": 38802302,
+        "related": null
+      },
+      {
+        "minute": 90,
+        "added_time": 1,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Tawfik Mohamed",
+        "player_ar": null,
+        "player_id": 76700858,
+        "related": null
+      },
+      {
+        "minute": 90,
+        "added_time": 4,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Ahmed Atef Otta",
+        "player_ar": null,
+        "player_id": 67115302,
+        "related": null
+      }
+    ],
+    "attendance": null
+  },
+  "4804775": {
+    "checked_at": "2026-12-15T20:15:03.762419+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 42,
+        "expected_goals": 0.39,
+        "shots": 6,
+        "shots_on_target": 3,
+        "big_chances_created": 0,
+        "corners": 7,
+        "offsides": 0,
+        "passes_completed": 199,
+        "red_cards": 0,
+        "fouls": 14,
+        "yellow_cards": 4
+      },
+      "away": {
+        "possession": 58,
+        "expected_goals": 1.12,
+        "shots": 20,
+        "shots_on_target": 8,
+        "big_chances_created": 1,
+        "corners": 6,
+        "offsides": 4,
+        "passes_completed": 309,
+        "red_cards": 0,
+        "fouls": 7,
+        "yellow_cards": 2
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:04.028117+02:00"
+    },
+    "events": [
+      {
+        "minute": 11,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Ahmed Hamed Shousha",
+        "player_ar": "أحمد شوشة",
+        "player_id": 9157766,
+        "related": [
+          "Rached Arfaoui"
+        ]
+      },
+      {
+        "minute": 15,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Ali Mahmoud",
+        "player_ar": "علي محمود",
+        "player_id": 77000410,
+        "related": null
+      },
+      {
+        "minute": 34,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Ahmed Etman",
+        "player_ar": null,
+        "player_id": 70952455,
+        "related": [
+          "Abdo Yehia"
+        ]
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Abdelrahman Emad",
+        "player_ar": null,
+        "player_id": 44443075,
+        "related": [
+          "Ahmed Yasser"
+        ]
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Ahmed Sayed Zizo",
+        "player_ar": "أحمد سيد زيزو",
+        "player_id": 538177,
+        "related": [
+          "Mahmoud Salah"
+        ]
+      },
+      {
+        "minute": 57,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Zakaria",
+        "player_ar": null,
+        "player_id": 52702549,
+        "related": null
+      },
+      {
+        "minute": 60,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Ahmed Kouka",
+        "player_ar": "أحمد نبيل كوكا",
+        "player_id": 53280914,
+        "related": [
+          "Karim Fouad"
+        ]
+      },
+      {
+        "minute": 62,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Kibou Saïdi",
+        "player_ar": null,
+        "player_id": 77379649,
+        "related": [
+          "Mohamed Salem Ekbad"
+        ]
+      },
+      {
+        "minute": 69,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Ahmed Sayed Zizo",
+        "player_ar": "أحمد سيد زيزو",
+        "player_id": 538177,
+        "related": [
+          "Ahmed Kouka"
+        ]
+      },
+      {
+        "minute": 80,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Emam Ashour",
+        "player_ar": "إمام عاشور",
+        "player_id": 8917756,
+        "related": [
+          "Ali Mahmoud"
+        ]
+      },
+      {
+        "minute": 80,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Aqtay Abdallah",
+        "player_ar": "أقطاي عبد الله",
+        "player_id": 77312527,
+        "related": [
+          "Hussein El Shahat"
+        ]
+      },
+      {
+        "minute": 81,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Bassam Walid",
+        "player_ar": null,
+        "player_id": 3408266,
+        "related": [
+          "Rached Arfaoui"
+        ]
+      },
+      {
+        "minute": 81,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mohamed Islam Armoosha",
+        "player_ar": null,
+        "player_id": 77329124,
+        "related": [
+          "Mory Touré"
+        ]
+      },
+      {
+        "minute": 83,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Aqtay Abdallah",
+        "player_ar": "أقطاي عبد الله",
+        "player_id": 77312527,
+        "related": null
+      },
+      {
+        "minute": 90,
+        "added_time": 1,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Achraf Bencharki",
+        "player_ar": "أشرف بن شرقي",
+        "player_id": 676996,
+        "related": null
+      },
+      {
+        "minute": 90,
+        "added_time": 2,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Abdelrahman Shika",
+        "player_ar": null,
+        "player_id": 50575877,
+        "related": null
+      },
+      {
+        "minute": 90,
+        "added_time": 4,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Ahmed Hamed Shousha",
+        "player_ar": "أحمد شوشة",
+        "player_id": 9157766,
+        "related": null
+      },
+      {
+        "minute": 90,
+        "added_time": 5,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mohamed Raafat",
+        "player_ar": null,
+        "player_id": 75431649,
+        "related": [
+          "Achraf Bencharki"
+        ]
+      }
+    ],
+    "attendance": null
+  },
+  "4804785": {
+    "checked_at": "2026-12-15T20:15:04.028134+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 31,
+        "expected_goals": 1.44,
+        "shots": 9,
+        "shots_on_target": 5,
+        "big_chances_created": 2,
+        "corners": 2,
+        "offsides": 0,
+        "passes_completed": 116,
+        "red_cards": 0,
+        "fouls": 20,
+        "yellow_cards": 2
+      },
+      "away": {
+        "possession": 69,
+        "expected_goals": 2,
+        "shots": 22,
+        "shots_on_target": 3,
+        "big_chances_created": 1,
+        "corners": 4,
+        "offsides": 1,
+        "passes_completed": 374,
+        "red_cards": 0,
+        "fouls": 10,
+        "yellow_cards": 4
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:04.175555+02:00"
+    },
+    "events": [
+      {
+        "minute": 13,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Mohamed Alaa",
+        "player_ar": null,
+        "player_id": 78214728,
+        "related": null
+      },
+      {
+        "minute": 14,
+        "added_time": 0,
+        "side": "home",
+        "type": "penalty",
+        "detail": "Penalty",
+        "player": "Nour El Sayed",
+        "player_ar": null,
+        "player_id": 519539,
+        "related": null
+      },
+      {
+        "minute": 23,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Michael Egbemba",
+        "player_ar": null,
+        "player_id": 78464766,
+        "related": null
+      },
+      {
+        "minute": 45,
+        "added_time": 2,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Ahmed Dahesh",
+        "player_ar": null,
+        "player_id": 64112077,
+        "related": null
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mahmoud Hassouna",
+        "player_ar": null,
+        "player_id": 70951347,
+        "related": [
+          "Belal El Sayed"
+        ]
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Ziad Farag",
+        "player_ar": null,
+        "player_id": 53864854,
+        "related": [
+          "Ramez Milad"
+        ]
+      },
+      {
+        "minute": 55,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Abdelgawad Taalab",
+        "player_ar": null,
+        "player_id": 72858495,
+        "related": [
+          "Islam Hesham"
+        ]
+      },
+      {
+        "minute": 56,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Tolulope Samuel Ojo",
+        "player_ar": null,
+        "player_id": 67886192,
+        "related": [
+          "Mohamed Reda Attia"
+        ]
+      },
+      {
+        "minute": 65,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Alpha Turay",
+        "player_ar": null,
+        "player_id": 68081219,
+        "related": null
+      },
+      {
+        "minute": 69,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Ahmed Awad",
+        "player_ar": null,
+        "player_id": 49599856,
+        "related": null
+      },
+      {
+        "minute": 70,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Haitham Shaaban",
+        "player_ar": null,
+        "player_id": 53862352,
+        "related": null
+      },
+      {
+        "minute": 74,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Islam Abou-Salima",
+        "player_ar": null,
+        "player_id": 4231860,
+        "related": [
+          "Nour El Sayed"
+        ]
+      },
+      {
+        "minute": 74,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mohamed Dabash",
+        "player_ar": null,
+        "player_id": 3403490,
+        "related": [
+          "Ahmed Dahesh"
+        ]
+      },
+      {
+        "minute": 84,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Seif Shika",
+        "player_ar": null,
+        "player_id": 71531441,
+        "related": [
+          "Ahmed Khaled"
+        ]
+      },
+      {
+        "minute": 88,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Salah Zayed",
+        "player_ar": null,
+        "player_id": 67157668,
+        "related": [
+          "Ahmed Gamal"
+        ]
+      },
+      {
+        "minute": 88,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mohamed Magdy",
+        "player_ar": null,
+        "player_id": 78214735,
+        "related": [
+          "Prince Tweneboah"
+        ]
+      },
+      {
+        "minute": 90,
+        "added_time": 8,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Ziad Farag",
+        "player_ar": null,
+        "player_id": 53864854,
+        "related": null
+      },
+      {
+        "minute": 90,
+        "added_time": 9,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Ziad Farag",
+        "player_ar": null,
+        "player_id": 53864854,
+        "related": null
+      }
+    ],
+    "attendance": null
+  },
+  "4804786": {
+    "checked_at": "2026-12-15T20:15:04.175572+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 68,
+        "expected_goals": 2.14,
+        "shots": 16,
+        "shots_on_target": 8,
+        "big_chances_created": 4,
+        "corners": 6,
+        "offsides": 5,
+        "passes_completed": 408,
+        "red_cards": 0,
+        "fouls": 13,
+        "yellow_cards": 0
+      },
+      "away": {
+        "possession": 32,
+        "expected_goals": 0.59,
+        "shots": 10,
+        "shots_on_target": 4,
+        "big_chances_created": 1,
+        "corners": 5,
+        "offsides": 0,
+        "passes_completed": 150,
+        "red_cards": 0,
+        "fouls": 17,
+        "yellow_cards": 3
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:04.425014+02:00"
+    },
+    "events": [
+      {
+        "minute": 5,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Zeyad Tarek",
+        "player_ar": null,
+        "player_id": 70814759,
+        "related": null
+      },
+      {
+        "minute": 7,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Achraf Bencharki",
+        "player_ar": "أشرف بن شرقي",
+        "player_id": 676996,
+        "related": null
+      },
+      {
+        "minute": 9,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Joshua Egaji",
+        "player_ar": null,
+        "player_id": 78409074,
+        "related": null
+      },
+      {
+        "minute": 15,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Ahmed Shokry",
+        "player_ar": null,
+        "player_id": 78409060,
+        "related": null
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Aqtay Abdallah",
+        "player_ar": "أقطاي عبد الله",
+        "player_id": 77312527,
+        "related": [
+          "Hussein El Shahat"
+        ]
+      },
+      {
+        "minute": 61,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Ali Mahmoud",
+        "player_ar": "علي محمود",
+        "player_id": 77000410,
+        "related": [
+          "Achraf Bencharki"
+        ]
+      },
+      {
+        "minute": 63,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Emam Ashour",
+        "player_ar": "إمام عاشور",
+        "player_id": 8917756,
+        "related": null
+      },
+      {
+        "minute": 66,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Akram Tawfik",
+        "player_ar": null,
+        "player_id": 3394700,
+        "related": [
+          "Ali Mahmoud"
+        ]
+      },
+      {
+        "minute": 66,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Omar El Saaiy",
+        "player_ar": null,
+        "player_id": 67635813,
+        "related": [
+          "Emam Ashour"
+        ]
+      },
+      {
+        "minute": 68,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mohamed Tayeb Hesha",
+        "player_ar": null,
+        "player_id": 78409069,
+        "related": [
+          "Che Corines Bodne"
+        ]
+      },
+      {
+        "minute": 69,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mohamed Eid",
+        "player_ar": "محمد عيد",
+        "player_id": 78409070,
+        "related": [
+          "Alabi Folarin Salam"
+        ]
+      },
+      {
+        "minute": 69,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Fathy Gamal",
+        "player_ar": null,
+        "player_id": 78921904,
+        "related": [
+          "Joshua Egaji"
+        ]
+      },
+      {
+        "minute": 71,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Mohamed Eid",
+        "player_ar": "محمد عيد",
+        "player_id": 78409070,
+        "related": [
+          "Fathy Gamal"
+        ]
+      },
+      {
+        "minute": 72,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Soufiane Benjdida",
+        "player_ar": null,
+        "player_id": 61124229,
+        "related": [
+          "Achraf Bencharki"
+        ]
+      },
+      {
+        "minute": 75,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Mohamed Hany",
+        "player_ar": "محمد هاني",
+        "player_id": 741216,
+        "related": [
+          "Ahmed Sayed Zizo"
+        ]
+      },
+      {
+        "minute": 78,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Omar Moawad",
+        "player_ar": null,
+        "player_id": 77481388,
+        "related": [
+          "Ahmed Sayed Zizo"
+        ]
+      },
+      {
+        "minute": 81,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mahmoud Okal",
+        "player_ar": null,
+        "player_id": 78409061,
+        "related": [
+          "Ibrahim Abbas"
+        ]
+      },
+      {
+        "minute": 84,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Moamen Eid",
+        "player_ar": null,
+        "player_id": 79023968,
+        "related": [
+          "Ahmed Magdy"
+        ]
+      }
+    ],
+    "attendance": null
+  },
+  "4804787": {
+    "checked_at": "2026-12-15T20:15:04.425030+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 34,
+        "expected_goals": 0.12,
+        "shots": 1,
+        "shots_on_target": 1,
+        "big_chances_created": 0,
+        "corners": 1,
+        "offsides": 0,
+        "passes_completed": 20,
+        "red_cards": 0,
+        "fouls": 4,
+        "yellow_cards": 0
+      },
+      "away": {
+        "possession": 66,
+        "expected_goals": 0.23,
+        "shots": 1,
+        "shots_on_target": 1,
+        "big_chances_created": 1,
+        "corners": 0,
+        "offsides": 1,
+        "passes_completed": 57,
+        "red_cards": 0,
+        "fouls": 1,
+        "yellow_cards": 0
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:04.684834+02:00"
+    },
+    "events": [
+      {
+        "minute": 10,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Nour Alaa",
+        "player_ar": null,
+        "player_id": 71387431,
+        "related": [
+          "Youssry Wahid"
+        ]
+      }
+    ],
+    "attendance": null
+  },
+  "4804789": {
+    "checked_at": "2026-12-15T20:15:04.684851+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 35,
+        "shots": 0,
+        "shots_on_target": 0,
+        "big_chances_created": 0,
+        "corners": 0,
+        "offsides": 1,
+        "passes_completed": 39,
+        "red_cards": 0,
+        "fouls": 1,
+        "yellow_cards": 1
+      },
+      "away": {
+        "possession": 65,
+        "shots": 0,
+        "shots_on_target": 0,
+        "big_chances_created": 0,
+        "corners": 2,
+        "offsides": 0,
+        "passes_completed": 87,
+        "red_cards": 0,
+        "fouls": 0,
+        "yellow_cards": 0
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:04.935129+02:00"
+    },
+    "events": [
+      {
+        "minute": 9,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Ibrahim El Bahnasi",
+        "player_ar": null,
+        "player_id": 77355143,
+        "related": null
+      }
+    ],
+    "attendance": null
+  },
+  "4804799": {
+    "checked_at": "2026-12-15T20:15:04.935148+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4804805": {
+    "checked_at": "2026-12-15T20:15:05.089747+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4804806": {
+    "checked_at": "2026-12-15T20:15:05.245111+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4804823": {
+    "checked_at": "2026-12-15T20:15:05.400074+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4804924": {
+    "checked_at": "2026-12-15T20:15:05.542017+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4828397": {
+    "checked_at": "2026-12-15T20:15:05.699772+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 50,
+        "expected_goals": 1.32,
+        "shots": 17,
+        "shots_on_target": 3,
+        "big_chances_created": 4,
+        "corners": 9,
+        "offsides": 1,
+        "passes_completed": 435,
+        "red_cards": 0,
+        "fouls": 14,
+        "yellow_cards": 3
+      },
+      "away": {
+        "possession": 50,
+        "expected_goals": 2.1,
+        "shots": 11,
+        "shots_on_target": 6,
+        "big_chances_created": 6,
+        "corners": 4,
+        "offsides": 2,
+        "passes_completed": 441,
+        "red_cards": 0,
+        "fouls": 4,
+        "yellow_cards": 2
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:05.936409+02:00"
+    },
+    "events": [
+      {
+        "minute": 2,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Kylian Mbappe",
+        "player_ar": "كيليان مبابي",
+        "player_id": 1589889,
+        "related": [
+          "Yan Diomande"
+        ]
+      },
+      {
+        "minute": 4,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Yan Diomande",
+        "player_ar": "يان ديوماندي",
+        "player_id": 77099314,
+        "related": [
+          "Eduardo Camavinga"
+        ]
+      },
+      {
+        "minute": 13,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Martin Odegaard",
+        "player_ar": "مارتن أوديجارد",
+        "player_id": 513371,
+        "related": [
+          "Myles Lewis-Skelly"
+        ]
+      },
+      {
+        "minute": 19,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Kylian Mbappe",
+        "player_ar": "كيليان مبابي",
+        "player_id": 1589889,
+        "related": [
+          "Federico Valverde"
+        ]
+      },
+      {
+        "minute": 25,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Myles Lewis-Skelly",
+        "player_ar": "مايلز لويس سكيلي",
+        "player_id": 67102513,
+        "related": null
+      },
+      {
+        "minute": 38,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Viktor Gyökeres",
+        "player_ar": "فيكتور جيوكيريش",
+        "player_id": 3287853,
+        "related": [
+          "Declan Rice"
+        ]
+      },
+      {
+        "minute": 41,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Aurélien Tchouaméni",
+        "player_ar": null,
+        "player_id": 5052341,
+        "related": null
+      },
+      {
+        "minute": 45,
+        "added_time": 3,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Jude Bellingham",
+        "player_ar": "جود بيلينجهام",
+        "player_id": 46440257,
+        "related": [
+          "Dean Huijsen"
+        ]
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Bruno Guimarães",
+        "player_ar": null,
+        "player_id": 3373029,
+        "related": [
+          "Myles Lewis-Skelly"
+        ]
+      },
+      {
+        "minute": 46,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "William Saliba",
+        "player_ar": null,
+        "player_id": 9076833,
+        "related": [
+          "Ezri Konsa"
+        ]
+      },
+      {
+        "minute": 60,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Bruno Guimarães",
+        "player_ar": null,
+        "player_id": 3373029,
+        "related": null
+      },
+      {
+        "minute": 64,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Martin Odegaard",
+        "player_ar": "مارتن أوديجارد",
+        "player_id": 513371,
+        "related": null
+      },
+      {
+        "minute": 66,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Mikel Merino",
+        "player_ar": null,
+        "player_id": 562084,
+        "related": [
+          "Martin Odegaard"
+        ]
+      },
+      {
+        "minute": 66,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Riccardo Calafiori",
+        "player_ar": null,
+        "player_id": 50424606,
+        "related": [
+          "Piero Hincapie"
+        ]
+      },
+      {
+        "minute": 75,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Max Dowman",
+        "player_ar": null,
+        "player_id": 77342710,
+        "related": [
+          "Noni Madueke"
+        ]
+      },
+      {
+        "minute": 86,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Denzel Dumfries",
+        "player_ar": null,
+        "player_id": 3083456,
+        "related": [
+          "Federico Valverde"
+        ]
+      },
+      {
+        "minute": 90,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Trent Alexander-Arnold",
+        "player_ar": null,
+        "player_id": 670092,
+        "related": [
+          "Arda Güler"
+        ]
+      },
+      {
+        "minute": 90,
+        "added_time": 1,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Denzel Dumfries",
+        "player_ar": null,
+        "player_id": 3083456,
+        "related": null
+      }
+    ],
+    "attendance": 58226
+  },
+  "4828408": {
+    "checked_at": "2026-12-15T20:15:05.936426+02:00",
+    "ok": true,
+    "statistics": {
+      "home": {
+        "possession": 52,
+        "expected_goals": 1.26,
+        "shots": 8,
+        "shots_on_target": 5,
+        "big_chances_created": 3,
+        "corners": 2,
+        "offsides": 4,
+        "passes_completed": 402,
+        "red_cards": 0,
+        "fouls": 17,
+        "yellow_cards": 2
+      },
+      "away": {
+        "possession": 48,
+        "expected_goals": 2.32,
+        "shots": 28,
+        "shots_on_target": 7,
+        "big_chances_created": 2,
+        "corners": 5,
+        "offsides": 2,
+        "passes_completed": 385,
+        "red_cards": 0,
+        "fouls": 16,
+        "yellow_cards": 3
+      },
+      "source": "365scores.com",
+      "updated_at": "2026-12-15T20:15:06.157258+02:00"
+    },
+    "events": [
+      {
+        "minute": 33,
+        "added_time": 0,
+        "side": "home",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Mason Mount",
+        "player_ar": "ماسون ماونت",
+        "player_id": 1404172,
+        "related": [
+          "Joshua Zirkzee"
+        ]
+      },
+      {
+        "minute": 52,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Luke Shaw",
+        "player_ar": "لوك شو",
+        "player_id": 332253,
+        "related": null
+      },
+      {
+        "minute": 53,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Diogo Dalot",
+        "player_ar": "ديوغو دالوت",
+        "player_id": 6835961,
+        "related": [
+          "Luke Shaw"
+        ]
+      },
+      {
+        "minute": 53,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Patrick Dorgu",
+        "player_ar": null,
+        "player_id": 68067621,
+        "related": [
+          "Joshua Zirkzee"
+        ]
+      },
+      {
+        "minute": 56,
+        "added_time": 0,
+        "side": "home",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Noussair Mazraoui",
+        "player_ar": null,
+        "player_id": 5786329,
+        "related": null
+      },
+      {
+        "minute": 63,
+        "added_time": 0,
+        "side": "away",
+        "type": "goal",
+        "detail": "Field Goal",
+        "player": "Ridle Baku",
+        "player_ar": "ريدل باكو",
+        "player_id": 4346740,
+        "related": [
+          "Brajan Gruda"
+        ]
+      },
+      {
+        "minute": 64,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Ezechiel Banzuzi",
+        "player_ar": null,
+        "player_id": 64157972,
+        "related": null
+      },
+      {
+        "minute": 67,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Tidiam Gomis",
+        "player_ar": null,
+        "player_id": 70859051,
+        "related": [
+          "Rômulo"
+        ]
+      },
+      {
+        "minute": 75,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Harry Maguire",
+        "player_ar": null,
+        "player_id": 332598,
+        "related": [
+          "Noussair Mazraoui"
+        ]
+      },
+      {
+        "minute": 75,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Tyler Fletcher",
+        "player_ar": null,
+        "player_id": 77397891,
+        "related": [
+          "Matheus Cunha"
+        ]
+      },
+      {
+        "minute": 79,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "Christoph Baumgartner",
+        "player_ar": null,
+        "player_id": 13860928,
+        "related": null
+      },
+      {
+        "minute": 81,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Christopher Nkunku",
+        "player_ar": null,
+        "player_id": 889605,
+        "related": [
+          "Ezechiel Banzuzi"
+        ]
+      },
+      {
+        "minute": 81,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Rocco Reitz",
+        "player_ar": null,
+        "player_id": 51131240,
+        "related": [
+          "Christoph Baumgartner"
+        ]
+      },
+      {
+        "minute": 86,
+        "added_time": 0,
+        "side": "away",
+        "type": "yellow_card",
+        "detail": null,
+        "player": "David Raum",
+        "player_ar": null,
+        "player_id": 3180934,
+        "related": null
+      },
+      {
+        "minute": 87,
+        "added_time": 0,
+        "side": "home",
+        "type": "substitution",
+        "detail": null,
+        "player": "Shea Lacey",
+        "player_ar": null,
+        "player_id": 70953551,
+        "related": [
+          "Mason Mount"
+        ]
+      },
+      {
+        "minute": 87,
+        "added_time": 0,
+        "side": "away",
+        "type": "substitution",
+        "detail": null,
+        "player": "Benjamin Henrichs",
+        "player_ar": null,
+        "player_id": 943400,
+        "related": [
+          "Ridle Baku"
+        ]
+      }
+    ],
+    "attendance": 73357
+  },
+  "4828834": {
+    "checked_at": "2026-12-15T20:15:06.157275+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4828835": {
+    "checked_at": "2026-12-15T20:15:06.278474+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  },
+  "4828836": {
+    "checked_at": "2026-12-15T20:15:06.408993+02:00",
+    "ok": false,
+    "statistics": null,
+    "events": [],
+    "attendance": null
+  }
+}

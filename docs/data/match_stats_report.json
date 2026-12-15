@@ -1,0 +1,17 @@
+{
+  "updated_at": "2026-12-15T20:15:06.603959+02:00",
+  "source": "365scores.com",
+  "endpoints": {
+    "statistics": "https://webws.365scores.com/web/game/stats/?games=<gameId>",
+    "events": "https://webws.365scores.com/web/game/?gameId=<gameId>"
+  },
+  "games_total": 83,
+  "games_fetched_this_run": 40,
+  "games_with_statistics": 18,
+  "games_with_events": 18,
+  "games_with_attendance": 9,
+  "games_written_this_run": 18,
+  "fixtures_attendance_updated": 0,
+  "failures": [],
+  "note_ar": "أي مباراة المصدر ما بيرجّعش لها إحصائيات بتفضل من غير الحقل — مش أصفار."
+}

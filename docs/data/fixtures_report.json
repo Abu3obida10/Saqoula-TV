@@ -1,0 +1,64 @@
+{
+  "updated_at": "2026-12-15T20:15:06.793978+02:00",
+  "verdict": "كل الأوقات مكتوبة ISO بمنطقة صريحة (UTC+02:00) ومفيش ولا وقت محلي بدون منطقة، فالتطبيق بيحوّلها للقاهرة صح. اتضاف kickoff_utc (UTC مع Z) لكل مباراة عشان ما يبقاش فيه اعتماد على شكل المصدر.",
+  "files": [
+    {
+      "file": "fixtures.json",
+      "entries": 109,
+      "aware_iso": 109,
+      "naive_local_fixed": 0,
+      "unparsable": 0,
+      "offset_mismatch": 0,
+      "offsets": {
+        "UTC2:00:00": 109
+      },
+      "samples": []
+    },
+    {
+      "file": "matches.json",
+      "entries": 3,
+      "aware_iso": 3,
+      "naive_local_fixed": 0,
+      "unparsable": 0,
+      "offset_mismatch": 0,
+      "offsets": {
+        "UTC2:00:00": 3
+      },
+      "samples": []
+    },
+    {
+      "file": "game_details.json",
+      "entries": 83,
+      "aware_iso": 83,
+      "naive_local_fixed": 0,
+      "unparsable": 0,
+      "offset_mismatch": 0,
+      "offsets": {
+        "UTC2:00:00": 83
+      },
+      "samples": []
+    }
+  ],
+  "totals": {
+    "entries": 195,
+    "aware_iso": 195,
+    "naive_local_fixed": 0,
+    "unparsable": 0,
+    "offset_mismatch": 0
+  },
+  "livefeed_crosscheck": {
+    "source": "live-feed.net/tv-guide (proof المخزّن في fixtures.json)",
+    "compared": 12,
+    "matched": 11,
+    "mismatches": [
+      {
+        "game_id": 4789401,
+        "match": "أهلي جدة × الاتفاق",
+        "our_kickoff_cairo": "2026-12-15 19:00",
+        "livefeed_kickoff_cairo": "2026-12-15 19:30",
+        "difference_minutes": -30,
+        "note": "365scores أحدث: رابطة الدوري السعودي قدّمت المباراة 30 دقيقة (20:00 بدل 20:30 مكة = 19:00 القاهرة)، وlive-feed لسه بالوقت القديم"
+      }
+    ]
+  }
+}
