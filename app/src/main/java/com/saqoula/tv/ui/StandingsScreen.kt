@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.CompetitionTable
@@ -51,11 +52,6 @@ import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
  * شاشة «الترتيب» (0.20.0): تبويب لكل بطولة وجدول كامل من docs/data/standings.json.
- *
- * كل صف: المركز، شعار الفريق، الاسم العربي، لعب/ف/ت/خ، له/عليه، الفارق، النقاط.
- * أول 4 مراكز عليهم خط ذهبي رفيع على الحافة (مراكز الأبطال)، والصف اللي عليه
- * فوكس بيتلوّن ويتحاط بإطار ذهبي. الريموت بيمشي على الصفوف وLazyColumn بيعمل
- * scroll لوحده، وضغطة على أي فريق بتفتح صفحته (TeamScreen).
  *
  * 0.39.0: تبويبات البطولات بقت بشريط [TabStrip] الموحّد (30dp وخط 12sp، إطار
  * ذهبي 2dp على النشط، وLazyRow بيتزحلق بالريموت)، وارتفاع صف الجدول بقى 32dp
