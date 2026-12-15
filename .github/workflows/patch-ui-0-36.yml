@@ -1,0 +1,79 @@
+name: Patch UI 0.36 (one-off)
+
+# سكربت مؤقت، تشغيل يدوي بس (workflow_dispatch) وبيمسح نفسه؟ لا — بينفذ التعديلات الصغيرة
+# على ملفات app/ وبيدفعها. بيتشال من الريبو بعد ما يشتغل.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Patch sizes and media player
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          home = Path('app/src/main/java/com/saqoula/tv/ui/HomeScreen.kt')
+          s = home.read_text(encoding='utf-8')
+          assert s.count('.width(64.dp)') == 1, s.count('.width(64.dp)')
+          s = s.replace('.width(64.dp)', '.width(72.dp)')
+          assert s.count('.size(24.dp)') == 2, s.count('.size(24.dp)')
+          s = s.replace('.size(24.dp)', '.size(32.dp)')
+          old_doc = '/** صف التطبيقات (0.35.0): مربع 64dp، أيقونة 24dp، اسم 16sp سطر واحد (كان 88/32/سطرين). */'
+          new_doc = '/** 0.36.0: صف التطبيقات — مربع 72dp، أيقونة 32dp، اسم 16sp سطر واحد. */'
+          assert old_doc in s
+          s = s.replace(old_doc, new_doc)
+          home.write_text(s, encoding='utf-8')
+
+          allapps = Path('app/src/main/java/com/saqoula/tv/ui/AllAppsScreen.kt')
+          a = allapps.read_text(encoding='utf-8')
+          assert 'private val TileHeight = 72.dp' in a
+          a = a.replace('private val TileHeight = 72.dp', 'private val TileHeight = 88.dp')
+          assert 'private val TileIcon = 32.dp' in a
+          a = a.replace('private val TileIcon = 32.dp', 'private val TileIcon = 40.dp')
+          old_note = '/** 0.35.0: مربع التطبيق 72dp والأيقونة جواه 32dp (كان 56dp أيقونة في مربع متغير). */'
+          new_note = '/** 0.36.0: مربع التطبيق 88dp والأيقونة جواه 40dp (كان 72/32 في 0.35). */'
+          assert old_note in a
+          a = a.replace(old_note, new_note)
+          allapps.write_text(a, encoding='utf-8')
+
+          media = Path('app/src/main/java/com/saqoula/tv/ui/MediaScreen.kt')
+          m = media.read_text(encoding='utf-8')
+          old_call = 'MediaPlayerOverlay(file = file, onClose = { playing = null })'
+          new_call = (
+              'TvPlayerScreen(\n'
+              '                title = file.name,\n'
+              '                subtitle = sizeText(file.sizeBytes),\n'
+              '                url = file.uri.toString(),\n'
+              '                isLive = false,\n'
+              '                onClose = { playing = null },\n'
+              '                closeLabel = "ملف تاني",\n'
+              '            )'
+          )
+          assert m.count(old_call) == 1, m.count(old_call)
+          m = m.replace(old_call, new_call)
+          start = m.index('/**\n * المشغل: الشاشة كلها سطح واحد')
+          end = m.index('/** 83:05 لدقيقة وثانية. */')
+          assert 0 < start < end
+          m = m[:start] + m[end:]
+          media.write_text(m, encoding='utf-8')
+          print('patched ok')
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "Pally"
+          git config user.email "pally@users.noreply.github.com"
+          git add -A
+          git commit -m "0.36.0: مربع التطبيقات 72dp/32dp في الرئيسية و 88dp/40dp في كل التطبيقات + مشغل الوسائط بقى TvPlayerScreen"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin main || true
+          done
+          exit 1
