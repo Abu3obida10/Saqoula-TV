@@ -73,7 +73,13 @@ import java.time.format.DateTimeFormatter
 private val MatchRowHeight = 112.dp
 private val GroupRowHeight = 22.dp
 private val DayRowHeight = 24.dp
-private val MatchHeaderHeight = 48.dp
+
+// 0.59.1: الهيدر بقى باند واحد 62dp سطر واحد (العنوان والتاريخ جنب بعض، والعدد
+// والرجوع على الشمال)، وشريط التبويبات 30dp تحته مباشرة = 92dp بالظبط.
+private val MatchHeaderHeight = 62.dp
+private val HeaderBackSize = 28.dp
+private val HeaderDateSize = 10.sp
+private val HeaderCountSize = 10.sp
 private val BellBadgeSize = 20.dp
 private val BellIconSize = 12.sp
 private val TeamLogoSize = 16.dp
@@ -103,7 +109,6 @@ private const val TabIndexTomorrow = 2
 private const val TabIndexAll = 3
 private const val TabIndexStandings = 4
 private const val TabIndexGoals = 5
-private const val TabIndexBack = 6
 
 private sealed interface MatchListRow {
     data class Day(val title: String, val count: Int) : MatchListRow
@@ -193,15 +198,14 @@ fun MatchesScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
-            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            // 0.56.0: الهيدر والتبويبات فوق المحتوى
+            // 0.59.1: هيدر 62dp سطر واحد + شريط تبويبات 30dp كباند مستقل = 92dp
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .zIndex(1f)
                     .background(DeepNavy),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Row(
                     modifier = Modifier
@@ -210,7 +214,12 @@ fun MatchesScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Column {
+                    // يمين: «كل المباريات» والتاريخ في سطر واحد (مش تحته)
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                    ) {
                         Text(
                             text = "كل المباريات",
                             color = Gold,
@@ -222,18 +231,26 @@ fun MatchesScreen(
                         Text(
                             text = headerDateLine(zone),
                             color = Muted,
-                            fontSize = MetaSize,
+                            fontSize = HeaderDateSize,
                             lineHeight = MetaLine,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                     }
-                    Text(
-                        text = "$matchCount مباراة",
-                        color = Muted,
-                        fontSize = MetaSize,
-                        maxLines = 1,
-                    )
+                    // شمال: عدد المباريات وزر الرجوع 28dp
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                    ) {
+                        Text(
+                            text = "$matchCount مباراة",
+                            color = Muted,
+                            fontSize = HeaderCountSize,
+                            maxLines = 1,
+                        )
+                        HeaderBackButton(onBack = onBack)
+                    }
                 }
 
                 TabStrip(
@@ -244,7 +261,6 @@ fun MatchesScreen(
                         add(TabItem("الكل"))
                         add(TabItem("الترتيب"))
                         add(TabItem("الأهداف والاسيست"))
-                        add(TabItem("رجوع"))
                     },
                     selectedIndex = filterIndex,
                     onSelect = { index ->
@@ -255,7 +271,6 @@ fun MatchesScreen(
                             TabIndexAll -> filterIndex = TabIndexAll
                             TabIndexStandings -> onOpenStandings()
                             TabIndexGoals -> onOpenGoals()
-                            TabIndexBack -> onBack()
                         }
                     },
                 )
@@ -307,7 +322,8 @@ fun MatchesScreen(
                     else -> LazyColumn(
                         modifier = Modifier.fillMaxSize().clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
-                        contentPadding = PaddingValues(top = 8.dp, bottom = SaqoulaSpace.S4),
+                        // 0.59.1: 6dp من فوق عشان أول كارت يبان كامل تحت الهيدر
+                        contentPadding = PaddingValues(top = 6.dp, bottom = SaqoulaSpace.S4),
                     ) {
                         itemsIndexed(
                             items = rows,
@@ -319,7 +335,9 @@ fun MatchesScreen(
                                 is MatchListRow.Group -> GroupHeader(row.title, row.count)
 
                                 is MatchListRow.Followed -> RefMatchCard(
-                                    data = refCardForFollowed(row.match, emptyMap()),
+                                    data = refCardForFollowed(row.match, emptyMap()).let { card ->
+                                        card.copy(channel = channelArabicLabel(card.channel))
+                                    },
                                     modifier = Modifier.fillMaxWidth(),
                                     onClick = { onOpenMatch(row.match) },
                                 )
@@ -346,6 +364,32 @@ fun MatchesScreen(
                 }
             }
         }
+    }
+}
+
+/** زرار «رجوع» مربّع 28dp في الهيدر — نفس لغة زرار الرجوع في الشاشات التانية. */
+@Composable
+private fun HeaderBackButton(onBack: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.Xs)
+    Box(
+        modifier = Modifier
+            .size(HeaderBackSize)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.Xs)
+            .pressBounce()
+            .background(if (focused) Gold.copy(alpha = 0.22f) else CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onBack() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = "رجوع",
+            color = SoftWhite,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
     }
 }
 
@@ -443,7 +487,9 @@ private fun FixtureRow(
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Box(modifier = Modifier.fillMaxWidth()) {
             RefMatchCard(
-                data = refCardForFixture(fixture, details),
+                data = refCardForFixture(fixture, details).let { card ->
+                    card.copy(channel = channelArabicLabel(card.channel))
+                },
                 modifier = Modifier.fillMaxWidth(),
                 onClick = onOpen,
             )
@@ -479,7 +525,7 @@ private fun FixtureRow(
                                 kickoffRaw = fixture.kickoff,
                                 homeName = homeName,
                                 awayName = awayName,
-                                channelLabel = fixture.channel,
+                                channelLabel = channelArabicLabel(fixture.channel) ?: "",
                                 minutesBefore = minutes,
                             )
                             note = if (error != null) {
@@ -827,7 +873,7 @@ private fun fixtureMeta(
 ): String {
     val parts = mutableListOf<String>()
     parts += if (isLiveFixture(fixture)) "مباشر" else kickoffLabel(fixture, zone, today)
-    parts += fixture.channel?.trim()?.takeUnless { it.isBlank() } ?: "القناة لم تُعلن"
+    parts += channelArabicLabel(fixture.channel) ?: "القناة لم تُعلن"
     details?.venueLabel?.let { parts += it }
     return parts.joinToString(" • ")
 }
