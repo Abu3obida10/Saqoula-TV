@@ -47,6 +47,7 @@ import com.saqoula.tv.data.MatchEvent
 import com.saqoula.tv.data.MatchEventKind
 import com.saqoula.tv.data.MatchEventSide
 import com.saqoula.tv.data.MatchEventsFeed
+import com.saqoula.tv.data.PlatformCatalog
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.kickoffAt
 import com.saqoula.tv.image.RemoteImage
@@ -88,10 +89,14 @@ private const val EVENT_REFRESH_MS = 30_000L
  * قال إن المباراة خلصت. لو المصدر رجع من غير أحداث بيظهر سطر «مفيش أحداث لسه» بس،
  * ومفيش أي بيانات وهمية.
  *
- * الارتفاع: ثابت ~248dp (هوامش 24 + هيدر 64 + صف الفريقين 80 + شريط القناة 40 +
- * التنبيه 40) والباقي 352dp لمحتوى TvSafeScroll — تحت سقف TvSafe (700dp).
- * تايملاين الأحداث جوه الـTvSafeScroll وكل صف فيه قابل للفوكس، فالريموت بيسكرول
- * لحد آخر حدث وآخر كارت.
+ * 0.33.0: سطر «المنصة: …» تحت شريط القناة لو اسم القناة معروف ومتطابق مع واحدة من
+ * منصات assets/platforms.json (beIN، شاهد، ثمانية، SSC…). الخريطة كلمات مفتاحية،
+ * وأي قناة مالهاش تطابق واضح مابتظهرش إطلاقًا — ما بنخمّنش.
+ *
+ * الارتفاع: ثابت ~270dp (هوامش 24 + هيدر 64 + صف الفريقين 80 + شريط القناة 40 +
+ * سطر المنصة 22 + التنبيه 40) والباقي 330dp لمحتوى TvSafeScroll — تحت سقف TvSafe
+ * (700dp). تايملاين الأحداث جوه الـTvSafeScroll وكل صف فيه قابل للفوكس، فالريموت
+ * بيسكرول لحد آخر حدث وآخر كارت.
  */
 @Composable
 fun FixtureDetailsScreen(
@@ -183,6 +188,15 @@ private fun FixtureDetailsBody(fixture: Fixture, modifier: Modifier = Modifier) 
     val homeName = matchTeamName(fixture.home, fixture.homeAr)
     val awayName = matchTeamName(fixture.away, fixture.awayAr)
 
+    // 0.33.0: المنصة اللي بتذيع القناة دي، لو الاسم متطابق مع platforms.json.
+    val context = LocalContext.current
+    val platformName = remember(fixture.channel) {
+        PlatformCatalog.platformForChannel(
+            platforms = PlatformCatalog.load(context),
+            channel = fixture.channel,
+        )?.nameAr
+    }
+
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
@@ -215,6 +229,7 @@ private fun FixtureDetailsBody(fixture: Fixture, modifier: Modifier = Modifier) 
         FixtureBroadcastBar(
             channel = fixture.channel?.trim()?.takeUnless { it.isNullOrBlank() } ?: "لم يُعلن بعد",
             commentator = "لم يُعلن بعد",
+            platform = platformName,
         )
 
         FixtureReminder(
@@ -236,6 +251,7 @@ private fun FixtureDetailsBody(fixture: Fixture, modifier: Modifier = Modifier) 
                     "الموعد: ${fixtureDateLine(fixture)}",
                     "الحالة: ${fixtureStateLabel(fixture)}",
                     "القناة: " + (fixture.channel ?: "لم تُعلن"),
+                    platformName?.let { "المنصة: $it" },
                 ),
             )
             FixtureInfoCard(
@@ -533,48 +549,70 @@ private fun eventSecondary(event: MatchEvent): String = when (event.kind) {
     MatchEventKind.OTHER -> event.apiName ?: "حدث"
 }
 
-/** شريط القناة والمعلق تحت النتيجة — أبرز من سطر رمادي (زي صفحة تفاصيل المتابعة). */
+/**
+ * شريط القناة والمعلق تحت النتيجة — أبرز من سطر رمادي (زي صفحة تفاصيل المتابعة).
+ * 0.33.0: لو القناة معروفة في platforms.json بيظهر سطر صغير تحتهم: «المنصة: …».
+ */
 @Composable
-private fun FixtureBroadcastBar(channel: String, commentator: String) {
+private fun FixtureBroadcastBar(
+    channel: String,
+    commentator: String,
+    platform: String? = null,
+) {
     val shape = RoundedCornerShape(SaqoulaRadius.S)
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(CardNavy, shape)
             .border(1.dp, Gold.copy(alpha = 0.35f), shape)
             .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        Text(
-            text = "القناة",
-            color = Muted,
-            fontSize = SaqoulaType.caption,
-            fontWeight = FontWeight.Bold,
-        )
-        Text(
-            text = channel,
-            color = Gold,
-            fontSize = SaqoulaType.body,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            text = "المعلق",
-            color = Muted,
-            fontSize = SaqoulaType.caption,
-            fontWeight = FontWeight.Bold,
-        )
-        Text(
-            text = commentator,
-            color = SoftWhite,
-            fontSize = SaqoulaType.body,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        ) {
+            Text(
+                text = "القناة",
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = channel,
+                color = Gold,
+                fontSize = SaqoulaType.body,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = "المعلق",
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = commentator,
+                color = SoftWhite,
+                fontSize = SaqoulaType.body,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        if (platform != null) {
+            Text(
+                text = "المنصة: $platform",
+                color = Gold.copy(alpha = 0.9f),
+                fontSize = SaqoulaType.caption,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
