@@ -9,6 +9,12 @@ import java.time.ZoneId
 /**
  * مباراة واحدة من docs/data/fixtures.json: كل مباريات اليوم + الـ7 أيام الجاية
  * من الدوريات المصرية والإسبانية والإنجليزية والأوروبية والكونفدرالية.
+ *
+ * 0.42.0 — كارت المباراة بقى فيه النتيجة والأهداف وصور اللاعبين، فالموديل بقى
+ * بياخد كمان: الأهداف (اسم عربي + دقيقة + صورة لاعب) وهدافي كل فريق كاحتياط،
+ * والوقت الجاري من المصدر (game_time) ووقت تجميع الملف (fetched_at) اللي
+ * الدقيقة الحية بتتحسب منه، والاستاد والمعلّق لو الملف فيهم.
+ * أي حقل مش موجود بيفضل null أو فاضي — مفيش قيمة بتتألف.
  */
 data class Fixture(
     val gameId: String?,
@@ -23,23 +29,32 @@ data class Fixture(
     val homeScore: Int?,
     val awayScore: Int?,
     val channel: String?,
+    val commentator: String? = null,
+    val venue: String? = null,
+    val gameTime: String? = null,
+    val fetchedAt: String? = null,
+    val goals: List<MatchGoal> = emptyList(),
+    val scorersHome: List<String> = emptyList(),
+    val scorersAway: List<String> = emptyList(),
 )
 
 /** قراءة fixtures.json اللي بيجمعه scripts/collect_fixtures.py. */
 object FixturesRepository {
 
-    private fun readInt(item: JSONObject, key: String): Int? =
-        if (item.has(key) && !item.isNull(key)) item.optInt(key) else null
-
     /** الملف بييجي {matches: [...]} أو مصفوفة مباشرة؛ أي شكل تاني بيرجع فاضي بدل كراش. */
     fun parse(text: String): List<Fixture> {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return emptyList()
-        val array: JSONArray = if (trimmed.startsWith("[")) {
-            runCatching { JSONArray(trimmed) }.getOrNull() ?: return emptyList()
+
+        val array: JSONArray
+        val stamp: String?
+        if (trimmed.startsWith("[")) {
+            array = runCatching { JSONArray(trimmed) }.getOrNull() ?: return emptyList()
+            stamp = null
         } else {
             val root = runCatching { JSONObject(trimmed) }.getOrNull() ?: return emptyList()
-            root.optJSONArray("matches") ?: return emptyList()
+            array = root.optJSONArray("matches") ?: return emptyList()
+            stamp = root.optString("updated_at").trim().ifBlank { null }
         }
 
         val fixtures = mutableListOf<Fixture>()
@@ -58,26 +73,134 @@ object FixturesRepository {
                 awayAr = item.optString("away_ar").trim().ifBlank { null },
                 kickoff = item.optString("kickoff").trim().ifBlank { null },
                 status = item.optString("status", "scheduled"),
-                homeScore = readInt(item, "home_score"),
-                awayScore = readInt(item, "away_score"),
+                homeScore = intOrNull(item, "home_score"),
+                awayScore = intOrNull(item, "away_score"),
                 channel = item.optString("channel").trim().ifBlank { null },
+                commentator = textOrNull(item, "commentator_ar", "commentator", "comment"),
+                venue = textOrNull(item, "venue_ar", "venue", "stadium_ar", "stadium"),
+                gameTime = textOrNull(item, "game_time", "gameTime", "live_time", "clock", "minute_text")
+                    ?: intOrNull(item, "minute")?.toString(),
+                fetchedAt = textOrNull(item, "fetched_at", "fetchedAt") ?: stamp,
+                goals = goalsFrom(item),
+                scorersHome = namesFrom(item.optJSONArray("scorers_home")),
+                scorersAway = namesFrom(item.optJSONArray("scorers_away")),
             )
         }
         return fixtures
     }
 }
 
+private fun intOrNull(item: JSONObject, key: String): Int? =
+    if (item.has(key) && !item.isNull(key)) item.optInt(key) else null
+
+/** أول قيمة نصية مش فاضية من قايمة مفاتيح محتملة — وإلا null. */
+private fun textOrNull(item: JSONObject, vararg keys: String): String? {
+    keys.forEach { key ->
+        if (item.has(key) && !item.isNull(key)) {
+            val value = item.optString(key).trim()
+            if (value.isNotEmpty()) return value
+        }
+    }
+    return null
+}
+
+/** قايمة أسماء (نصوص أو كائنات فيها player/name) من مصفوفة JSON. */
+private fun namesFrom(array: JSONArray?): List<String> {
+    if (array == null) return emptyList()
+    val names = mutableListOf<String>()
+    for (index in 0 until array.length()) {
+        val plain = array.optString(index).trim()
+        if (plain.isNotBlank()) {
+            names += plain
+            continue
+        }
+        val entry = array.optJSONObject(index) ?: continue
+        val name = textOrNull(entry, "player_ar", "name_ar", "player", "name", "scorer")
+        if (name != null) names += name
+    }
+    return names
+}
+
+/**
+ * أهداف المباراة من fixtures.json. بنقبل `goals: [{...}]` و`goals_home` /
+ * `goals_away`، والمفاتيح اللي وكيل البيانات بيكتبها: player_ar / player /
+ * player_image / minute / team. أي هدف من غير اسم بيتشال.
+ */
+private fun goalsFrom(item: JSONObject): List<MatchGoal> {
+    val goals = mutableListOf<MatchGoal>()
+
+    runCatching { item.optJSONArray("goals") }.getOrNull()?.let { direct ->
+        for (index in 0 until direct.length()) {
+            val entry = runCatching { direct.optJSONObject(index) }.getOrNull() ?: continue
+            goalFrom(entry, null)?.let { goals += it }
+        }
+    }
+
+    listOf("goals_home" to true, "goals_away" to false).forEach { (key, isHome) ->
+        val side = runCatching { item.optJSONArray(key) }.getOrNull() ?: return@forEach
+        for (index in 0 until side.length()) {
+            val entry = runCatching { side.optJSONObject(index) }.getOrNull() ?: continue
+            goalFrom(entry, isHome)?.let { goals += it }
+        }
+    }
+
+    return goals.sortedBy { goal -> goal.minute ?: Int.MAX_VALUE }
+}
+
+private fun goalFrom(item: JSONObject, defaultHome: Boolean?): MatchGoal? {
+    val player = textOrNull(item, "player_ar", "name_ar", "player", "player_name", "name", "scorer")
+        ?: return null
+
+    val minute = intOrNull(item, "minute")
+        ?: item.optString("time").trim().filter { it.isDigit() }.toIntOrNull()
+
+    val image = textOrNull(item, "player_image", "image", "photo", "player_photo", "image_url")
+
+    val side = textOrNull(item, "team", "side", "home_away", "team_side")?.lowercase()
+    val home = when {
+        side == null -> if (item.has("home") && item.opt("home") is Boolean) {
+            item.optBoolean("home")
+        } else {
+            defaultHome
+        }
+        side == "home" || side == "h" || side == "home_team" -> true
+        side == "away" || side == "a" || side == "away_team" -> false
+        else -> defaultHome
+    }
+
+    return MatchGoal(player = player, minute = minute, home = home, image = image)
+}
+
 /** وقت انطلاق المباراة كامل، أو null لو النص مش بصيغة صالحة. */
 fun Fixture.kickoffAt(): OffsetDateTime? =
     kickoff?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
 
-/**
- * يوم المباراة بتوقيت القاهرة (0.40.0) — بيتستخدم في تبويبات اليوم/الأمس/بكرة
- * وفي تجميع «الكل» بعنوان اليوم.
- *
- * التوقيت صريح ومش توقيت الجهاز: التلفزيون ممكن يبقى ماشي على UTC، وساعتها مباراة
- * الساعة 12:30 بالليل بتقع في اليوم اللي قبله. أي حداد بيستدعي dayIn من غير توقيت
- * بياخد القاهرة، واللي عايز غيرها يبعتها بنفسه.
- */
+/** يوم المباراة بتوقيت القاهرة (0.40.0) — بيتستخدم في تبويبات اليوم/الأمس/بكرة. */
 fun Fixture.dayIn(zone: ZoneId = ZoneId.of("Africa/Cairo")): LocalDate? =
     kickoffAt()?.atZoneSameInstant(zone)?.toLocalDate()
+
+private val digitsRun = Regex("[0-9]{1,3}")
+
+/**
+ * وقت المباراة الجاري من المصدر ← ثواني من بداية المباراة (0.42.0).
+ * بيقبل «67» و«67:23» و«45+2»؛ ولو مفيش رقم بيرجع null.
+ */
+fun parseGameTimeSeconds(raw: String?): Int? {
+    val text = raw?.trim().orEmpty()
+    if (text.isEmpty()) return null
+    if (!text.any { it.isDigit() }) return null
+    val pieces = text.split('+')
+    val head = pieces.firstOrNull()?.trim().orEmpty()
+    val minutes = digitsRun.find(head.substringBefore(':'))?.value?.toIntOrNull() ?: return null
+    val seconds = digitsRun.find(head.substringAfter(':', ""))?.value?.toIntOrNull() ?: 0
+    val added = pieces.drop(1).sumOf { piece ->
+        digitsRun.find(piece)?.value?.toIntOrNull() ?: 0
+    }
+    return minutes * 60 + seconds.coerceIn(0, 59) + added * 60
+}
+
+/** وقت تجميع الملف (fetched_at) بالمللي — الأساس اللي الدقيقة الحية بتتحسب منه. */
+fun fetchedAtMillis(raw: String?): Long? =
+    raw?.trim()?.takeUnless { it.isBlank() }?.let {
+        runCatching { OffsetDateTime.parse(it).toInstant().toEpochMilli() }.getOrNull()
+    }

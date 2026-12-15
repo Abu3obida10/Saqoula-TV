@@ -1,0 +1,46 @@
+[
+  {
+    "club_id": "ahly",
+    "club_name": "الأهلي",
+    "home": "الأهلي",
+    "away": "الزمالك",
+    "kickoff": "2026-12-14T20:00:00+02:00",
+    "status": "scheduled",
+    "minute": null,
+    "home_score": null,
+    "away_score": null,
+    "channels": [
+      { "platform": "", "name": "", "commentator": "" }
+    ],
+    "scorers_home": [],
+    "scorers_away": []
+  },
+  {
+    "club_id": "madrid",
+    "club_name": "ريال مدريد",
+    "home": "ريال مدريد",
+    "away": "",
+    "kickoff": null,
+    "status": "unknown",
+    "minute": null,
+    "home_score": null,
+    "away_score": null,
+    "channels": [],
+    "scorers_home": [],
+    "scorers_away": []
+  },
+  {
+    "club_id": "united",
+    "club_name": "مانشستر يونايتد",
+    "home": "مانشستر يونايتد",
+    "away": "",
+    "kickoff": null,
+    "status": "unknown",
+    "minute": null,
+    "home_score": null,
+    "away_score": null,
+    "channels": [],
+    "scorers_home": [],
+    "scorers_away": []
+  }
+]

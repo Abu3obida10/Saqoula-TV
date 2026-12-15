@@ -110,10 +110,10 @@ import java.time.format.DateTimeFormatter
  * إزالة التكرار بينهم. الملعب بييجي من game_details.json لو موجود.
  */
 
-private val MatchRowHeight = 32.dp
+private val MatchRowHeight = 112.dp
 private val GroupRowHeight = 22.dp
 private val DayRowHeight = 24.dp
-private val BellWidth = 30.dp
+private val BellWidth = 44.dp
 private val TeamLogoSize = 16.dp
 private val TeamNameSize = 12.sp
 private val TeamNameLine = 15.sp
@@ -182,6 +182,9 @@ fun MatchesScreen(
     var details by remember { mutableStateOf<Map<String, GameDetails>>(emptyMap()) }
     // مفتاح الصف اللي اختيار التنبيه بتاعه مفتوح — صف واحد بس في نفس الوقت.
     var pickerFor by remember { mutableStateOf<String?>(null) }
+    // 0.42.0: أساس الدقيقة الحية والعدّاد التنازلي — وقت آخر تحميل.
+    var fixturesLoadedAt by remember { mutableStateOf(System.currentTimeMillis()) }
+    val matchesLoadedAt = remember { System.currentTimeMillis() }
 
     LaunchedEffect(matches) {
         val clubIds = matches.map { it.clubId }.filter { it.isNotBlank() }.distinct()
@@ -199,6 +202,7 @@ fun MatchesScreen(
         failed = false
         val loaded = RemoteData.fixtures()
         fixtures = loaded.orEmpty()
+        fixturesLoadedAt = System.currentTimeMillis()
         failed = loaded.isNullOrEmpty()
         loading = false
     }
@@ -340,7 +344,7 @@ fun MatchesScreen(
 
                     else -> LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.spacedBy(3.dp),
+                        verticalArrangement = Arrangement.spacedBy(1.dp),
                         contentPadding = PaddingValues(bottom = SaqoulaSpace.S4),
                     ) {
                         itemsIndexed(
@@ -352,15 +356,8 @@ fun MatchesScreen(
 
                                 is MatchListRow.Group -> GroupHeader(row.title, row.count)
 
-                                is MatchListRow.Followed -> MatchLineRow(
-                                    homeName = matchTeamName(row.match.home, row.match.homeNameAr),
-                                    awayName = matchTeamName(row.match.away, row.match.awayNameAr),
-                                    homeLogo = ClubDirectory.logoFor(row.match.homeNameAr, row.match.home),
-                                    awayLogo = ClubDirectory.logoFor(row.match.awayNameAr, row.match.away),
-                                    middle = matchScoreText(row.match),
-                                    middleColor = matchStatusColor(row.match),
-                                    meta = matchDateLine(row.match),
-                                    badge = if (isLiveMatch(row.match)) "مباشر" else null,
+                                is MatchListRow.Followed -> MatchRowCard(
+                                    data = rememberFollowedRowData(row.match, matchesLoadedAt),
                                     onOpen = { onOpenMatch(row.match) },
                                 )
 
@@ -372,6 +369,7 @@ fun MatchesScreen(
                                         zone = zone,
                                         today = today,
                                         details = fixture.gameId?.let { details[it] },
+                                        loadedAtMs = fixturesLoadedAt,
                                         meta = fixtureMeta(fixture, zone, today, fixture.gameId?.let { details[it] }),
                                         pickerOpen = pickerFor == key,
                                         onTogglePicker = {
@@ -446,91 +444,13 @@ private fun GroupHeader(title: String, count: Int) {
     }
 }
 
-/**
- * صف واحد ارتفاعه 32dp بس: سطر أول فيه الشعارات والأسماء والنتيجة/الوقت، وسطر تاني
- * 11sp فيه اليوم والقناة والاستاد. محتوى الصف 28dp فاضل 4dp تنفّس، فمفيش أي تراكب.
- */
-@Composable
-private fun MatchLineRow(
-    homeName: String,
-    awayName: String,
-    homeLogo: String?,
-    awayLogo: String?,
-    middle: String,
-    middleColor: androidx.compose.ui.graphics.Color,
-    meta: String,
-    badge: String? = null,
-    onOpen: () -> Unit,
-) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.Xs)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(MatchRowHeight)
-            .focusLift(focused, cornerRadius = SaqoulaRadius.Xs)
-            .pressBounce()
-            .background(if (focused) CardNavyHigh else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable { onOpen() }
-            .padding(horizontal = SaqoulaSpace.S8, vertical = 1.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
-    ) {
-        RemoteImage(url = homeLogo, size = TeamLogoSize, letter = homeName.take(1))
-        Text(
-            text = homeName,
-            color = SoftWhite,
-            fontSize = TeamNameSize,
-            lineHeight = TeamNameLine,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.End,
-            modifier = Modifier.weight(1f, fill = false),
-        )
-        Text(
-            text = middle,
-            color = middleColor,
-            fontSize = TeamNameSize,
-            lineHeight = TeamNameLine,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.width(MiddleWidth),
-        )
-        Text(
-            text = awayName,
-            color = SoftWhite,
-            fontSize = TeamNameSize,
-            lineHeight = TeamNameLine,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Start,
-            modifier = Modifier.weight(1f, fill = false),
-        )
-        RemoteImage(url = awayLogo, size = TeamLogoSize, letter = awayName.take(1))
-        if (badge != null) {
-            Text(
-                text = badge,
-                color = Live,
-                fontSize = MetaSize,
-                lineHeight = MetaLine,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-            )
-        }
-    }
-}
-
 @Composable
 private fun FixtureRow(
     fixture: Fixture,
     zone: ZoneId,
     today: LocalDate,
     details: GameDetails?,
+    loadedAtMs: Long,
     meta: String,
     pickerOpen: Boolean,
     onTogglePicker: () -> Unit,
@@ -573,14 +493,8 @@ private fun FixtureRow(
                     .height(MatchRowHeight)
                     .focusLift(false, cornerRadius = SaqoulaRadius.Xs),
             ) {
-                MatchLineRow(
-                    homeName = homeName,
-                    awayName = awayName,
-                    homeLogo = ClubDirectory.logoFor(fixture.homeAr, fixture.home),
-                    awayLogo = ClubDirectory.logoFor(fixture.awayAr, fixture.away),
-                    middle = fixtureMiddle(fixture),
-                    middleColor = if (isLiveFixture(fixture)) Live else Gold,
-                    meta = meta,
+                MatchRowCard(
+                    data = rememberFixtureRowData(fixture, details, loadedAtMs),
                     onOpen = onOpen,
                 )
             }

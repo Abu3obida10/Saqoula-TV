@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="512dp"
+    android:height="512dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 0.21.0: أيقونة بدقة أعلى — كحلي بشقين خفيفين، حلقة ذهبية رفيعة،
+         حرف S ذهبي بسماكة مدروسة، ونقطة عاجية في وسط الحرف. -->
+    <path
+        android:fillColor="#0B1220"
+        android:pathData="M0,0h108v108h-108z" />
+    <path
+        android:fillColor="#101A2C"
+        android:pathData="M0,0h108v54h-108z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22385C"
+        android:strokeWidth="1.2"
+        android:pathData="M54,4a50,50 0 1,1 -0.1,0" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="2.2"
+        android:pathData="M54,12a42,42 0 1,1 -0.1,0" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:pathData="M69,41c-5,-6 -11,-8 -17,-7c-7,1 -11,5 -11,10c0,11 26,7 26,19c0,6 -6,10 -13,10c-6,0 -11,-3 -14,-7" />
+    <path
+        android:fillColor="#F5F1E6"
+        android:pathData="M54,52m-3,0a3,3 0 1,1 6,0a3,3 0 1,1 -6,0" />
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M38,90h32v1.6h-32z" />
+</vector>

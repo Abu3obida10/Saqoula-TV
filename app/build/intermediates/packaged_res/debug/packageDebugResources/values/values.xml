@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="saqoula_gold">#FFD4AF37</color>
+    <color name="saqoula_navy_700">#FF14233D</color>
+    <color name="saqoula_navy_800">#FF101A2C</color>
+    <color name="saqoula_navy_900">#FF0B1220</color>
+    <color name="saqoula_navy_top">#FF060A14</color>
+    <string name="app_name">ريال TV</string>
+    <style name="Theme.SaqoulaTV" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        
+        <item name="android:windowBackground">@color/saqoula_navy_900</item>
+        <item name="android:colorBackground">@color/saqoula_navy_900</item>
+        
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/saqoula_navy_900</item>
+        
+        <item name="android:colorAccent">@color/saqoula_gold</item>
+    </style>
+</resources>
