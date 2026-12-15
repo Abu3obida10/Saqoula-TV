@@ -3,6 +3,7 @@ package com.saqoula.tv.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,26 +20,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
-import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.WaazLecture
 import com.saqoula.tv.data.WaazScholar
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.Muted
-import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SaqoulaType
 import java.util.Locale
 
 /**
- * 0.60.0 — شاشة «الوعظ» بقت شاشة مستقلة بالتصميم الموحّد (رندر waaz-v1):
- * هيدر 46dp + شريط اختيار الشيخ 30dp + محاضرات في صفوف 34dp + كارت «شغال دلوقتي».
+ * 0.60.0 — شاشة «الوعظ» بقت شاشة مستقلة بالتصميم الموحّد (رندر waaz-v1).
  *
- * المصدر waaz.json من وركر صاحب المشروع (3 شيوخ وحوالي 1605 محاضرة)، والتحميل
- * بيحصل أول ما الشاشة تفتح؛ الفلاتر هي أسماء الشيوخ نفسها.
- *
- * 0.64.0: كل محاضرة بتشغّل في المشغّل المشترك مع قايمة الشاشة، والصوت بيكمل
- * لما تتنقل، والتحكم (تشغيل/إيقاف • التالي • السرعة) في AudioBar تحت.
+ * 0.67.0 — نفس قاعدة الشاشات: من الحافة للحافة (هامش افقي 8dp وبلا حشو رأسي)،
+ * تنقل + فلاتر في سطر واحد ([FaithTabStrip])، وأول صف ملزوق تحت التبويبات،
+ * والقايمة weight(1f) بصفوف 44dp وخط 15sp.
  */
 @Composable
 fun WaazScreen(
@@ -94,7 +89,7 @@ fun WaazScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
             FaithHeader(
                 title = "الوعظ",
@@ -102,15 +97,13 @@ fun WaazScreen(
                 onBack = onBack,
             )
 
-            FaithNavBar(current = "waaz", onOpen = onOpenRoute)
-
-            FaithChips(
-                items = filters,
+            FaithTabStrip(
+                current = "waaz",
+                onOpen = onOpenRoute,
+                filters = filters,
                 selected = filter.coerceIn(0, (filters.size - 1).coerceAtLeast(0)),
                 onSelect = { filter = it },
             )
-
-            Spacer(Modifier.height(SaqoulaSpace.S8))
 
             when {
                 loading && shown.isEmpty() -> Text(
@@ -128,7 +121,8 @@ fun WaazScreen(
 
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    contentPadding = PaddingValues(top = 2.dp, bottom = 2.dp),
                 ) {
                     itemsIndexed(items = shown) { index, lecture ->
                         val playing = AudioPlayback.isPlaying(lecture.url)
@@ -145,7 +139,7 @@ fun WaazScreen(
                 }
             }
 
-            Spacer(Modifier.height(SaqoulaSpace.S8))
+            Spacer(Modifier.height(2.dp))
             AudioBar()
             FaithStatus(
                 text = buildString {
