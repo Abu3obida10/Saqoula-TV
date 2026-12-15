@@ -14,6 +14,7 @@ import com.saqoula.tv.data.PrayerTimes
 import com.saqoula.tv.data.QuranRepository
 import com.saqoula.tv.data.RadioStation
 import com.saqoula.tv.data.Reciter
+import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.ScorersTable
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.StandingsRepository
@@ -41,12 +42,20 @@ import org.json.JSONObject
  *   بالترتيب: الشبكة، ثم آخر نسخة محفوظة، ثم null والشاشة بتستعمل اللي في assets.
  * - كل الطلبات بتعدّي على NetGate (3 في نفس الوقت كحد أقصى) عشان جهاز 1 جيجا.
  * - prefetch() بينزّل كل الملفات الأساسية مرة واحدة في الخلفية بعد أول تشغيل.
+ *
+ * 0.26.0: الطقس بقى بيجي من open-meteo مباشرة بكل تفاصيله (بيحس زي، الرطوبة،
+ * الريح، الشروق والغروب) وبيتحفظ في الكاش، ولو فشل بيرجع للملف المنشور.
  */
 object RemoteData {
 
     private const val BASE_URL = "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/data/"
 
     private const val PRAYER_API = "https://api.aladhan.com/v1/timings/"
+
+    /** 0.26.0: الطقس بالتفاصيل من open-meteo مباشرة (نفس مصدر weather.json المنشور). */
+    private const val WEATHER_API = "https://api.open-meteo.com/v1/forecast"
+
+    private const val WEATHER_CACHE = "weather_full.json"
 
     private const val TIMEOUT_MS = 8_000
 
@@ -86,7 +95,49 @@ object RemoteData {
     suspend fun standings(): List<CompetitionTable>? =
         fetch("standings.json") { StandingsRepository.parse(it) }
 
-    suspend fun weather(): Weather? = fetch("weather.json") { WeatherRepository.parse(it) }
+    /** الطقس لمدينة الإعدادات الحالية (النسخة القديمة من النداء لسه شغالة). */
+    suspend fun weather(): Weather? = weather(SaqoulaSettings.state.city)
+
+    /**
+     * الطقس بالتفاصيل (0.26.0): بنسأل open-meteo مباشرة عن حرارة «بيحس زي» والرطوبة
+     * والريح باتجاهها والشروق والغروب وحالة كل يوم من 5 أيام.
+     * لو الشبكة فشلت: آخر نسخة محفوظة في الكاش، وبعدها weather.json المنشور
+     * (اللي هو برضه محفوظ في الكاش)، وأخيرًا الشاشة بتستعمل اللي في assets.
+     */
+    suspend fun weather(city: PrayerCity): Weather? {
+        val remembered = recentBody(WEATHER_CACHE)
+        if (remembered != null) {
+            val parsed = runCatching { WeatherRepository.parseOpenMeteo(remembered, city.name) }.getOrNull()
+            if (parsed != null) return parsed
+        }
+
+        val link = buildString {
+            append(WEATHER_API)
+            append("?latitude=").append(city.latitude)
+            append("&longitude=").append(city.longitude)
+            append("&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code")
+            append(",wind_speed_10m,wind_direction_10m")
+            append("&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset")
+            append("&forecast_days=5&timezone=auto")
+        }
+        val body = readText(link)
+        if (body != null) {
+            val parsed = runCatching { WeatherRepository.parseOpenMeteo(body, city.name) }.getOrNull()
+            if (parsed != null) {
+                withContext(Dispatchers.IO) { DataCache.write(WEATHER_CACHE, body) }
+                rememberBody(WEATHER_CACHE, body)
+                return parsed
+            }
+        }
+
+        DataCache.markFailed()
+        val saved = withContext(Dispatchers.IO) { DataCache.read(WEATHER_CACHE) }
+        saved?.let { cached ->
+            val parsed = runCatching { WeatherRepository.parseOpenMeteo(cached, city.name) }.getOrNull()
+            if (parsed != null) return parsed
+        }
+        return fetch("weather.json") { WeatherRepository.parse(it) }
+    }
 
     suspend fun team(clubId: String): TeamForm? = fetch("team_$clubId.json") { TeamRepository.parse(it) }
 
