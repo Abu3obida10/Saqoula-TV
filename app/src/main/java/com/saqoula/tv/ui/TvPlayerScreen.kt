@@ -2,6 +2,13 @@ package com.saqoula.tv.ui
 
 import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -26,9 +33,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -67,19 +81,29 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
+import com.saqoula.tv.data.PlayerResume
 import com.saqoula.tv.ui.theme.AlertRedSoft
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
+import com.saqoula.tv.ui.theme.SaqoulaEase
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SoftWhite
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-private const val PLAYER_SEEK_MS = 10_000L
+/** 0.60.0: خطوات التقديم/التأخير اللي بتتختار من قايمة «±ثواني» (10 / 30 / 60). */
+private val PLAYER_SEEK_STEPS = listOf(10, 30, 60)
+
+/** 0.60.0: خيارات مؤقت النوم بالدقايق. */
+private val PLAYER_SLEEP_MINUTES = listOf(15, 30, 45, 60, 90)
+
+/** 0.60.0: مدة حركة الشرايط واختفاء الإشعار الصغير. */
+private const val PLAYER_CHROME_ANIM_MS = 200
+private const val PLAYER_TOAST_MS = 2_000L
 
 /** 0.53.0: سرعات العرض المتاحة بالدورة (0.75× → 2×). */
 private val PLAYER_SPEEDS = listOf(1f, 1.25f, 1.5f, 2f, 0.75f)
@@ -96,6 +120,9 @@ private const val AUDIO_UNSUPPORTED_NOTE = "الصوت مش مدعوم على ا
  *   بعد إخفاء اليوزر والباسورد.
  * 0.53.0 — زرار «السرعة»: 1× / 1.25× / 1.5× / 2× / 0.75× بالدورة، والسرعة المختارة
  * بتترجع بعد أي إعادة بناء للمشغل (1004 أو ديكودر برمجي) وبتظهر في «معلومات».
+ * 0.60.0 — أربع إضافات: مؤقت نوم (15/30/45/60/90 وإيقاف)، خطوة تقديم بتتختار
+ * (10/30/60)، استكمال من المكان المحفوظ لكل قناة، وحركات (slide+fade 200ms
+ * للشرايط، فوكس 1.06 + هالة ذهبية 120ms، وإشعار داخلي ثانيتين).
  */
 private const val PLACEHOLDER_PASSWORD = "__pally_pwd__"
 private const val MISSING_ACCOUNT_TEXT =
@@ -245,6 +272,14 @@ fun TvPlayerScreen(
     // 0.53.0: سرعة العرض — مطلوبة في جرد الميزات وكانت ناقصة خالص.
     var speedIndex by remember { mutableStateOf(0) }
     var attempt by remember { mutableStateOf(0) }
+    // 0.60.0: خطوة التقديم، مؤقت النوم، وقايمة/سؤال «تكمل من مكانك؟».
+    var seekStepSeconds by remember { mutableStateOf(PLAYER_SEEK_STEPS.first()) }
+    var seekMenuOpen by remember { mutableStateOf(false) }
+    var timerMenuOpen by remember { mutableStateOf(false) }
+    var sleepEndsAt by remember { mutableStateOf(0L) }
+    var sleepRemainingMs by remember { mutableStateOf(0L) }
+    var resumeAskMs by remember { mutableStateOf(0L) }
+    var resumeAsked by remember(url) { mutableStateOf(false) }
     // 0.58.3: الترجمة الخارجية من وركر صاحب المشروع (بحث ← تنزيل SRT ← ربط بالميديا).
     var subsOpen by remember { mutableStateOf(false) }
     var subsLoading by remember { mutableStateOf(false) }
@@ -255,6 +290,7 @@ fun TvPlayerScreen(
 
     val rootFocus = remember { FocusRequester() }
     val listFocus = remember { FocusRequester() }
+    val menuFocus = remember { FocusRequester() }
 
     fun videoWidth(): Int = runCatching { exo.videoSize.width }.getOrDefault(0)
 
@@ -286,7 +322,9 @@ fun TvPlayerScreen(
         val max = if (durationMs > 0L) durationMs else Long.MAX_VALUE
         exo.seekTo((exo.currentPosition + delta).coerceIn(0L, max))
         positionMs = exo.currentPosition
-        note = if (delta > 0L) "+10 ثانية" else "-10 ثانية"
+        // 0.60.0: الإشعار بيعرض الخطوة الحقيقية (10/30/60) مش رقم ثابت.
+        val step = kotlin.math.abs(delta) / 1000L
+        note = if (delta > 0L) "+$step ثانية" else "-$step ثانية"
     }
 
     fun applyQuality(option: PlayerOption) {
@@ -460,6 +498,27 @@ fun TvPlayerScreen(
         note = "السرعة: ${PLAYER_SPEED_LABELS[speedIndex]}"
     }
 
+    /** 0.60.0: مؤقت النوم — من قايمة 15/30/45/60/90 أو «إيقاف المؤقت». */
+    fun setSleepTimer(minutes: Int) {
+        timerMenuOpen = false
+        if (minutes <= 0) {
+            sleepEndsAt = 0L
+            sleepRemainingMs = 0L
+            note = "المؤقت اتقفّل"
+            return
+        }
+        sleepEndsAt = System.currentTimeMillis() + minutes * 60_000L
+        sleepRemainingMs = minutes * 60_000L
+        note = "المؤقت: $minutes دقيقة"
+    }
+
+    /** 0.60.0: خطوة التقديم/التأخير من قايمة 10/30/60. */
+    fun setSeekStep(seconds: Int) {
+        seekStepSeconds = seconds
+        seekMenuOpen = false
+        note = "التقديم بقى ±$seconds ثانية"
+    }
+
     fun showInfo() {
         val size = runCatching {
             val video = exo.videoSize
@@ -480,6 +539,8 @@ fun TvPlayerScreen(
         parts.add("الجودة $qualityChoice")
         parts.add("العرض ${PLAYER_ASPECTS[aspectIndex]}")
         parts.add("السرعة ${PLAYER_SPEED_LABELS[speedIndex]}")
+        parts.add("التقديم ±$seekStepSeconds ثانية")
+        if (sleepEndsAt > 0L) parts.add("المؤقت ${playerClock(sleepRemainingMs)}")
         if (software) parts.add("ديكودر برمجي")
         val code = errorCode
         if (code != null) parts.add("كود الخطأ $code")
@@ -489,13 +550,15 @@ fun TvPlayerScreen(
     fun activate(index: Int) {
         when (index) {
             0 -> togglePlay()
-            1 -> seekBy(-PLAYER_SEEK_MS)
-            2 -> seekBy(PLAYER_SEEK_MS)
-            3 -> cycleQuality()
-            4 -> cycleAudio()
-            5 -> subsOpen = true
-            6 -> cycleAspect()
-            7 -> cycleSpeed()
+            1 -> seekBy(-seekStepSeconds * 1000L)
+            2 -> seekBy(seekStepSeconds * 1000L)
+            3 -> seekMenuOpen = true
+            4 -> timerMenuOpen = true
+            5 -> cycleQuality()
+            6 -> cycleAudio()
+            7 -> subsOpen = true
+            8 -> cycleAspect()
+            9 -> cycleSpeed()
             else -> showInfo()
         }
         chromeKey += 1
@@ -561,7 +624,7 @@ fun TvPlayerScreen(
             return@LaunchedEffect
         }
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent("SaqoulaTV/0.53")
+            .setUserAgent("SaqoulaTV/0.60")
             .setConnectTimeoutMs(15_000)
             .setReadTimeoutMs(15_000)
             .setAllowCrossProtocolRedirects(true)
@@ -735,6 +798,40 @@ fun TvPlayerScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    // 0.60.0: استكمال من مكانه — أول ما الملف يبقى قابل للتنقل بنسأل لو فيه موضع محفوظ.
+    LaunchedEffect(exo, ready, seekable, url) {
+        if (!ready || resumeAsked) return@LaunchedEffect
+        if (!seekable || live) return@LaunchedEffect
+        val saved = PlayerResume.position(context, url)
+        resumeAsked = true
+        if (saved <= 0L) return@LaunchedEffect
+        if (durationMs > 0L && saved >= durationMs - 10_000L) {
+            PlayerResume.clear(context, url)
+            return@LaunchedEffect
+        }
+        resumeAskMs = saved
+        runCatching { exo.pause() }
+    }
+
+    // 0.60.0: مؤقت النوم — عدّاد كل نص ثانية، ولما يخلص بيوقف ويقفل برسالة صغيرة.
+    LaunchedEffect(sleepEndsAt) {
+        if (sleepEndsAt <= 0L) {
+            sleepRemainingMs = 0L
+            return@LaunchedEffect
+        }
+        while (true) {
+            val left = sleepEndsAt - System.currentTimeMillis()
+            sleepRemainingMs = if (left > 0L) left else 0L
+            if (left <= 0L) break
+            delay(500)
+        }
+        sleepEndsAt = 0L
+        runCatching { exo.pause() }
+        note = "المؤقت خلص — وقفت التشغيل"
+        delay(1_500)
+        onClose()
+    }
+
     LaunchedEffect(exo, ready) {
         while (true) {
             if (ready) {
@@ -743,6 +840,9 @@ fun TvPlayerScreen(
                 }
                 positionMs = exo.currentPosition
                 durationMs = runCatching { exo.duration }.getOrDefault(0L)
+                if (seekable && !live) {
+                    PlayerResume.save(context, url, positionMs, durationMs)
+                }
                 seekable = runCatching { exo.isCurrentMediaItemSeekable }.getOrDefault(false)
                 live = runCatching { exo.isCurrentMediaItemLive }.getOrDefault(isLive)
                 if (aspectIndex >= 3) applyAspect(aspectIndex)
@@ -753,8 +853,16 @@ fun TvPlayerScreen(
 
     LaunchedEffect(note) {
         if (note != null) {
-            delay(1_800)
+            delay(PLAYER_TOAST_MS)
             note = null
+        }
+    }
+
+    // 0.60.0: أول خيار في القايمة المفتوحة بياخد الفوكس عشان الريموت يشتغل على طول.
+    LaunchedEffect(timerMenuOpen, seekMenuOpen, resumeAskMs) {
+        if (timerMenuOpen || seekMenuOpen || resumeAskMs > 0L) {
+            delay(60)
+            runCatching { menuFocus.requestFocus() }
         }
     }
 
@@ -789,7 +897,13 @@ fun TvPlayerScreen(
     }
 
     BackHandler {
-        if (subsOpen) {
+        if (timerMenuOpen) {
+            timerMenuOpen = false
+        } else if (seekMenuOpen) {
+            seekMenuOpen = false
+        } else if (resumeAskMs > 0L) {
+            resumeAskMs = 0L
+        } else if (subsOpen) {
             subsOpen = false
         } else if (errorText != null) {
             if (hasFrame || runCatching { exo.isPlaying }.getOrDefault(false)) {
@@ -815,9 +929,14 @@ fun TvPlayerScreen(
                 if (errorText != null) return@onPreviewKeyEvent false
                 // 0.58.0: الرجوع الأول بيخفي الشرائط، والتاني بيوقف ويعمل release
                 // (onClose بيشيل المشغّل فبيتنفذ onDispose) ويرجع للقنوات.
-                // لازم يتشيك قبل أي consume عام، وإلا الحدث كان بيتبلع.
                 if (event.key == Key.Back) {
-                    if (subsOpen) {
+                    if (timerMenuOpen) {
+                        timerMenuOpen = false
+                    } else if (seekMenuOpen) {
+                        seekMenuOpen = false
+                    } else if (resumeAskMs > 0L) {
+                        resumeAskMs = 0L
+                    } else if (subsOpen) {
                         subsOpen = false
                     } else if (chromeVisible) {
                         chromeVisible = false
@@ -825,6 +944,11 @@ fun TvPlayerScreen(
                         onClose()
                     }
                     return@onPreviewKeyEvent true
+                }
+                // 0.60.0: القوايم المفتوحة (المؤقت/الثواني/الاستكمال) بتاخد الريموت
+                // بفوكس عادي على أزرارها، فسايبين الأسهم تعدي.
+                if (timerMenuOpen || seekMenuOpen || resumeAskMs > 0L) {
+                    return@onPreviewKeyEvent false
                 }
                 if (subsOpen) {
                     val total = subtitleRowCount(subsHits, textOptions.isNotEmpty())
@@ -963,10 +1087,17 @@ fun TvPlayerScreen(
             }
         }
 
-        if (chromeVisible) {
+        // 0.60.0: الشرايط بتظهر وتختفي بـslide + fade في 200ms.
+        AnimatedVisibility(
+            visible = chromeVisible,
+            modifier = Modifier.align(Alignment.TopCenter),
+            enter = fadeIn(tween(PLAYER_CHROME_ANIM_MS, easing = SaqoulaEase.standard)) +
+                slideInVertically(tween(PLAYER_CHROME_ANIM_MS, easing = SaqoulaEase.standard)) { -it },
+            exit = fadeOut(tween(PLAYER_CHROME_ANIM_MS, easing = SaqoulaEase.standard)) +
+                slideOutVertically(tween(PLAYER_CHROME_ANIM_MS, easing = SaqoulaEase.standard)) { -it },
+        ) {
             Row(
                 modifier = Modifier
-                    .align(Alignment.TopCenter)
                     .fillMaxWidth()
                     .height(36.dp)
                     .background(Color(0xD9000000))
@@ -1016,6 +1147,16 @@ fun TvPlayerScreen(
                         maxLines = 1,
                     )
                 }
+                if (sleepRemainingMs > 0L) {
+                    Text(
+                        text = "⏱ " + playerClock(sleepRemainingMs),
+                        color = Gold,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(start = 8.dp),
+                        maxLines = 1,
+                    )
+                }
                 Text(
                     text = qualityChoice,
                     color = Gold,
@@ -1026,17 +1167,24 @@ fun TvPlayerScreen(
             }
         }
 
+        // 0.60.0: إشعار داخلي لأي تغيير (سرعة/مؤقت/جودة/تقديم) — بيختفي بعد ثانيتين
+        // وبيبان حتى لو الشرايط مخفية.
         val hint = note
-        if (hint != null && chromeVisible) {
+        AnimatedVisibility(
+            visible = hint != null,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 44.dp),
+            enter = fadeIn(tween(PLAYER_CHROME_ANIM_MS, easing = SaqoulaEase.standard)),
+            exit = fadeOut(tween(PLAYER_CHROME_ANIM_MS, easing = SaqoulaEase.standard)),
+        ) {
             Box(
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = 44.dp)
                     .background(Color(0xCC000000), RoundedCornerShape(SaqoulaRadius.S))
                     .padding(horizontal = 12.dp, vertical = 4.dp),
             ) {
                 Text(
-                    text = hint,
+                    text = hint.orEmpty(),
                     color = Gold,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
@@ -1045,10 +1193,16 @@ fun TvPlayerScreen(
             }
         }
 
-        if (chromeVisible) {
+        AnimatedVisibility(
+            visible = chromeVisible,
+            modifier = Modifier.align(Alignment.BottomCenter),
+            enter = fadeIn(tween(PLAYER_CHROME_ANIM_MS, easing = SaqoulaEase.standard)) +
+                slideInVertically(tween(PLAYER_CHROME_ANIM_MS, easing = SaqoulaEase.standard)) { it },
+            exit = fadeOut(tween(PLAYER_CHROME_ANIM_MS, easing = SaqoulaEase.standard)) +
+                slideOutVertically(tween(PLAYER_CHROME_ANIM_MS, easing = SaqoulaEase.standard)) { it },
+        ) {
             Row(
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
                     .fillMaxWidth()
                     .height(40.dp)
                     .background(Color(0xD9000000))
@@ -1062,46 +1216,108 @@ fun TvPlayerScreen(
                     onAction = { selectedBar = 0; activate(0) },
                 )
                 PlayerBarButton(
-                    label = "−10ث",
+                    label = "−${seekStepSeconds}ث",
                     selected = selectedBar == 1,
                     onAction = { selectedBar = 1; activate(1) },
                 )
                 PlayerBarButton(
-                    label = "+10ث",
+                    label = "+${seekStepSeconds}ث",
                     selected = selectedBar == 2,
                     onAction = { selectedBar = 2; activate(2) },
                 )
                 PlayerBarButton(
-                    label = "الجودة",
-                    selected = selectedBar == 3,
+                    label = "±ثواني",
+                    selected = selectedBar == 3 || seekMenuOpen,
                     onAction = { selectedBar = 3; activate(3) },
                 )
                 PlayerBarButton(
-                    label = "الصوت",
-                    selected = selectedBar == 4,
+                    label = if (sleepEndsAt > 0L) "المؤقت " + playerClock(sleepRemainingMs) else "المؤقت",
+                    selected = selectedBar == 4 || timerMenuOpen,
                     onAction = { selectedBar = 4; activate(4) },
                 )
                 PlayerBarButton(
-                    label = "الترجمة",
+                    label = "الجودة",
                     selected = selectedBar == 5,
                     onAction = { selectedBar = 5; activate(5) },
                 )
                 PlayerBarButton(
-                    label = "نسبة العرض: ${PLAYER_ASPECTS[aspectIndex]}",
+                    label = "الصوت",
                     selected = selectedBar == 6,
                     onAction = { selectedBar = 6; activate(6) },
                 )
                 PlayerBarButton(
-                    label = "السرعة ${PLAYER_SPEED_LABELS[speedIndex]}",
+                    label = "الترجمة",
                     selected = selectedBar == 7,
                     onAction = { selectedBar = 7; activate(7) },
                 )
                 PlayerBarButton(
-                    label = "معلومات",
+                    label = "نسبة العرض: ${PLAYER_ASPECTS[aspectIndex]}",
                     selected = selectedBar == 8,
                     onAction = { selectedBar = 8; activate(8) },
                 )
+                PlayerBarButton(
+                    label = "السرعة ${PLAYER_SPEED_LABELS[speedIndex]}",
+                    selected = selectedBar == 9,
+                    onAction = { selectedBar = 9; activate(9) },
+                )
+                PlayerBarButton(
+                    label = "معلومات",
+                    selected = selectedBar == 10,
+                    onAction = { selectedBar = 10; activate(10) },
+                )
             }
+        }
+
+        // 0.60.0: قايمة المؤقت، وقايمة خطوة التقديم، وسؤال «تكمل من مكانك؟».
+        if (timerMenuOpen) {
+            PlayerMenuOverlay(
+                title = "مؤقت النوم",
+                options = PLAYER_SLEEP_MINUTES.map { "$it دقيقة" } + "إيقاف المؤقت",
+                selected = -1,
+                firstFocus = menuFocus,
+                onPick = { index ->
+                    if (index < PLAYER_SLEEP_MINUTES.size) {
+                        setSleepTimer(PLAYER_SLEEP_MINUTES[index])
+                    } else {
+                        setSleepTimer(0)
+                    }
+                },
+                onClose = { timerMenuOpen = false },
+            )
+        }
+
+        if (seekMenuOpen) {
+            PlayerMenuOverlay(
+                title = "خطوة التقديم/التأخير",
+                options = PLAYER_SEEK_STEPS.map { "±$it ثانية" },
+                selected = PLAYER_SEEK_STEPS.indexOf(seekStepSeconds),
+                firstFocus = menuFocus,
+                onPick = { index -> setSeekStep(PLAYER_SEEK_STEPS[index]) },
+                onClose = { seekMenuOpen = false },
+            )
+        }
+
+        if (resumeAskMs > 0L) {
+            PlayerMenuOverlay(
+                title = "تكمل من " + playerClock(resumeAskMs) + "؟",
+                options = listOf("نعم، كمّل", "من الأول"),
+                selected = 0,
+                firstFocus = menuFocus,
+                onPick = { index ->
+                    val target = if (index == 0) resumeAskMs else 0L
+                    if (index != 0) PlayerResume.clear(context, url)
+                    runCatching {
+                        exo.seekTo(target)
+                        exo.play()
+                    }
+                    resumeAskMs = 0L
+                    note = if (index == 0) "بنكمّل من " + playerClock(target) else "من الأول"
+                },
+                onClose = {
+                    resumeAskMs = 0L
+                    runCatching { exo.play() }
+                },
+            )
         }
 
         if (subsOpen) {
@@ -1120,30 +1336,148 @@ fun TvPlayerScreen(
     }
 }
 
-private const val PLAYER_BAR_COUNT = 9
+private const val PLAYER_BAR_COUNT = 11
 
+/**
+ * 0.60.0: زرار الشريط السفلي — فوكس بتكبير 1.06 وهالة ذهبية في 120ms (زي ما التصميم
+ * بيطلب)، والاختيار الحالي بإطار ذهبي ثابت.
+ */
 @Composable
 private fun PlayerBarButton(
     label: String,
     selected: Boolean,
     onAction: () -> Unit,
 ) {
+    var focused by remember { mutableStateOf(false) }
+    val reduced = LocalReducedMotion.current
+    val duration = if (reduced) 0 else 120
+    val scale by animateFloatAsState(
+        targetValue = if (focused && !reduced) 1.06f else 1f,
+        animationSpec = tween(durationMillis = duration, easing = SaqoulaEase.standard),
+        label = "playerBarScale",
+    )
+    val halo by animateFloatAsState(
+        targetValue = if (focused) 1f else 0f,
+        animationSpec = tween(durationMillis = duration, easing = SaqoulaEase.standard),
+        label = "playerBarHalo",
+    )
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     Box(
         modifier = Modifier
             .height(32.dp)
-            .background(if (selected) Gold.copy(alpha = 0.22f) else Color(0x33FFFFFF), shape)
-            .border(if (selected) 2.dp else 1.dp, if (selected) Gold else Line, shape)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .drawBehind {
+                if (halo > 0.01f) {
+                    val out = 3.dp.toPx() * halo
+                    drawRoundRect(
+                        color = Gold.copy(alpha = 0.45f * halo),
+                        topLeft = Offset(-out, -out),
+                        size = Size(size.width + out * 2f, size.height + out * 2f),
+                        cornerRadius = CornerRadius(6.dp.toPx() + out, 6.dp.toPx() + out),
+                        style = Stroke(width = 2.dp.toPx()),
+                    )
+                }
+            }
+            .background(
+                if (selected) Gold.copy(alpha = 0.22f) else Color(0x33FFFFFF),
+                shape,
+            )
+            .border(if (selected || focused) 2.dp else 1.dp, if (selected || focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
             .clickable { onAction() }
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = label,
-            color = if (selected) Gold else SoftWhite,
+            color = if (selected || focused) Gold else SoftWhite,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
+    }
+}
+
+/**
+ * 0.60.0: قايمة صغيرة وسط الشاشة (مؤقت النوم / خطوة التقديم / الاستكمال).
+ * أول خيار بياخد الفوكس، والأسهم بتنقل عادي، و«قفل» أو زر الرجوع بيقفلها.
+ */
+@Composable
+private fun PlayerMenuOverlay(
+    title: String,
+    options: List<String>,
+    selected: Int,
+    firstFocus: FocusRequester,
+    onPick: (Int) -> Unit,
+    onClose: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0x99000000)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier
+                .widthIn(min = 260.dp, max = 420.dp)
+                .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
+                .border(1.dp, Gold.copy(alpha = 0.5f), RoundedCornerShape(SaqoulaRadius.M))
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = title,
+                    color = Gold,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                PlayerBarButton(label = "قفل", selected = false, onAction = onClose)
+            }
+            options.forEachIndexed { index, option ->
+                var focused by remember { mutableStateOf(false) }
+                val shape = RoundedCornerShape(SaqoulaRadius.S)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(30.dp)
+                        .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
+                        .background(
+                            when {
+                                focused -> Gold.copy(alpha = 0.18f)
+                                index == selected -> Gold.copy(alpha = 0.10f)
+                                else -> Color(0x1AFFFFFF)
+                            },
+                            shape,
+                        )
+                        .border(
+                            if (focused) 2.dp else 1.dp,
+                            if (focused || index == selected) Gold else Line,
+                            shape,
+                        )
+                        .onFocusChanged { focused = it.isFocused }
+                        .clickable { onPick(index) }
+                        .padding(horizontal = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = option,
+                        color = if (focused || index == selected) Gold else SoftWhite,
+                        fontSize = 11.sp,
+                        fontWeight = if (focused || index == selected) FontWeight.Bold else FontWeight.Normal,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
     }
 }
