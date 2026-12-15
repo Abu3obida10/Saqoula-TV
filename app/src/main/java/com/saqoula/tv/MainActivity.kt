@@ -1,6 +1,7 @@
 package com.saqoula.tv
 
 import android.animation.ValueAnimator
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,6 +12,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -20,11 +23,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import com.saqoula.tv.alerts.MatchAlerts
+import com.saqoula.tv.alerts.PrayerAlerts
+import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
@@ -40,6 +47,7 @@ import com.saqoula.tv.ui.IptvScreen
 import com.saqoula.tv.ui.LocalReducedMotion
 import com.saqoula.tv.ui.MatchDetailsScreen
 import com.saqoula.tv.ui.MatchesScreen
+import com.saqoula.tv.ui.NotificationPermissionGate
 import com.saqoula.tv.ui.QuranScreen
 import com.saqoula.tv.ui.RadioScreen
 import com.saqoula.tv.ui.SettingsScreen
@@ -64,8 +72,12 @@ sealed class Screen {
     data object Settings : Screen()
 }
 
-internal fun matchKeyOf(match: ClubMatch): String =
-    "${match.clubId}|${match.kickoff.orEmpty()}|${match.home}|${match.away}"
+/** مفتاح مباراة جاي من ضغطة على إشعار — بيتفتح عليه أول ما المباراة تبقى معانا. */
+object PendingNavigation {
+    var matchKey by mutableStateOf<String?>(null)
+}
+
+internal fun matchKeyOf(match: ClubMatch): String = MatchAlerts.matchKey(match)
 
 private val screenSaver = listSaver<Screen, String>(
     save = { screen ->
@@ -105,6 +117,9 @@ class MainActivity : ComponentActivity() {
         // الإعدادات والمفضلة بتتقرأ قبل أول رسم عشان الاسم وحجم الخط والحركة والنجوم يبقوا جاهزين.
         SaqoulaSettings.load(this)
         FavoritesRepository.load(this)
+        // قنوات الإشعارات بتتعمل بدري، ولو فتحنا التطبيق من ضغطة على إشعار بنحفظ المباراة.
+        SaqoulaNotifications.ensureChannels(this)
+        readNotificationIntent(intent)
         setContent {
             val density = LocalDensity.current
             val settings = SaqoulaSettings.state
@@ -118,10 +133,26 @@ class MainActivity : ComponentActivity() {
                         fontScale = density.fontScale * settings.fontScale,
                     ),
                 ) {
-                    SaqoulaApp()
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        SaqoulaApp()
+                        // شاشة صغيرة مرة واحدة بس تشرح ليه محتاجين إذن الإشعارات (أندرويد 13+).
+                        NotificationPermissionGate()
+                    }
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        readNotificationIntent(intent)
+    }
+
+    /** لو التطبيق اتفتح من إشعار مباراة، بنسجّل مفتاحها وبنتنقل لصفحة التفاصيل. */
+    private fun readNotificationIntent(intent: Intent?) {
+        val key = intent?.getStringExtra(SaqoulaNotifications.EXTRA_MATCH_KEY)
+        if (!key.isNullOrBlank()) PendingNavigation.matchKey = key
     }
 
     // الصوت بيتقفل لما التطبيق يخرج من الشاشة: مفيش تشغيل في الخلفية ولا Service.
@@ -141,13 +172,34 @@ private fun SaqoulaApp() {
     // نسخة واحدة من قايمة المباريات بتتقرأ من الشبكة مرة واحدة وتتشارك بين الشاشات.
     LaunchedEffect(Unit) {
         val fresh = RemoteData.matches()
-        if (!fresh.isNullOrEmpty()) matches = fresh
+        if (!fresh.isNullOrEmpty()) {
+            matches = fresh
+            // تنضيف تنبيهات المباريات: اللي فات أو اتلغى بيتشال، واللي جاي بيتجدول تاني.
+            MatchAlerts.reconcile(context, fresh)
+        } else {
+            MatchAlerts.reconcile(context, null)
+        }
     }
 
     // دليل الأندية (الشعارات والأسماء العربية) بيتحمّل مرة واحدة، والشاشات بتقرأ منه على طول.
     LaunchedEffect(Unit) {
         val clubs = RemoteData.clubs()
         if (!clubs.isNullOrEmpty()) ClubDirectory.load(clubs)
+    }
+
+    // تنبيهات الأذان: بنجيب مواقيت النهارده وبكرة وبعده (المدينة من الإعدادات) ونجدولهم.
+    // بتتنادى كمان لما المدينة تتغير. منبّه منتصف الليل بيكمّل الجدولة من المخزون.
+    LaunchedEffect(SaqoulaSettings.state.cityIndex) {
+        PrayerAlerts.syncFromNetwork(context, SaqoulaSettings.state.city)
+    }
+
+    // ضغطة على إشعار مباراة: بنفتح صفحة التفاصيل أول ما المباراة تبقى في القايمة.
+    val pendingMatch = PendingNavigation.matchKey
+    LaunchedEffect(pendingMatch, matches) {
+        if (pendingMatch != null && matches.any { matchKeyOf(it) == pendingMatch }) {
+            screen = Screen.MatchDetails(pendingMatch)
+            PendingNavigation.matchKey = null
+        }
     }
 
     // مسارات القائمة الجانبية: مفتاح واحد لكل شاشة.
