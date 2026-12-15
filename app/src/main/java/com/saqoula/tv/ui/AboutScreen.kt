@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -47,6 +48,10 @@ import com.saqoula.tv.ui.theme.SoftWhite
  *
  * لينك الريبو بيتنسخ للـclipboard بدل ما نفتح متصفح خارجي، لأن قواعد المشروع
  * بتمنع فتح متصفح أو مشغل خارجي من التطبيق (بند 7 في README).
+ *
+ * 0.28.0: الارتفاع الثابت للشاشة 97dp (هوامش 24 + هيدر 61 + فاصل 12) والباقي
+ * 623dp للمحتوى. الكارتين بقى محتواهم جوه TvSafeScroll عشان سجل النسخ والمصادر
+ * بيكبروا مع كل نسخة، وعلى الخط الكبير كانوا بيعدّوا المساحة والزرار بيتقص.
  */
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
@@ -95,7 +100,11 @@ fun AboutScreen(onBack: () -> Unit) {
             }
 
             Row(
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                // 0.28.0: سقف الارتفاع جاي من قاعدة الأبعاد المركزية مش من رقم في الفراغ.
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .heightIn(max = TvSafe.contentMaxHeight),
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
                 AboutCard(
@@ -180,11 +189,11 @@ fun AboutScreen(onBack: () -> Unit) {
 
 /** سجل مختصر: رقم النسخة + أهم حاجة فيها. آخر 5 نسخ بس. */
 private val changelog: List<Pair<String, String>> = listOf(
+    "0.28.0" to "قاعدة أمان أبعاد الشاشة: درج الأقسام و«عن التطبيق» بقوا بيسكرولوا، ومفيش زرار يقع تحت",
     "0.27.0" to "اسم التطبيق بقى «ريال TV»، وشاشة الترحيب اتشالت — بيفتح على الرئيسية على طول",
     "0.26.0" to "شاشة الهدافين وشاشة الطقس بالتفاصيل، وملخص الصباح في الإعدادات",
     "0.25.0" to "يشتغل من غير نت: كاش للبيانات والصور على الجهاز، وحد لطلبات الشبكة",
     "0.23.0" to "نسخة احتياطية للإعدادات (تصدير واستيراد) ولوحة خطأ موحّدة في كل الشاشات",
-    "0.22.0" to "فحص شامل للأحجام والتركيز، وترتيب الـcommits، وشاشة «عن التطبيق»",
 )
 
 /** مصادر البيانات المعلنة. */
@@ -216,7 +225,11 @@ private fun AboutCard(
             fontSize = SaqoulaType.bodyLarge,
             fontWeight = FontWeight.Bold,
         )
-        content()
+        // 0.28.0: المحتوى بيسكرول جوه الكارت بدل ما يتقص عند الحافة السفلية.
+        // آخر عنصر (زرار «انسخ لينك الريبو») بيوصله الفوكس بالريموت.
+        TvSafeScroll(modifier = Modifier.fillMaxWidth().weight(1f)) {
+            content()
+        }
     }
 }
 
