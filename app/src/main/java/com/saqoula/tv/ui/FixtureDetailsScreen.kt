@@ -11,9 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,10 +37,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
@@ -114,11 +110,11 @@ import kotlinx.coroutines.launch
  *   كل ثانية + البطولة + حالة المباراة.
  * - شريط أرقام سريعة 6 خانات: الوقت · الملعب · الحكم · المعلق · القناة · الحضور.
  * - 3 أعمدة بعرض الشاشة تحت البانر: معلومات المباراة (يمين) · القنوات الناقلة
- *   بالقمر والتردد وزر «شاهد» (وسط) · التشكيل الأساسي + البدلاء، أو آخر 5
+ *   بالقمر والتردد وزر «شاهد» (وسط) · التشكيل الأساسي بالنص العربي، أو آخر 5
  *   مباريات لو التشكيل مش نازل (شمال).
- * - الأحداث (أهداف · بطاقات · تبديلات) من game_details.json وresults_details.json
- *   ومن بث 365scores للمباريات الجارية، والإحصائيات بالشرايط، والمواجهات،
- *   وحالة الفريقين، وآخر 5 مباريات، وترتيب الفريقين بنقاطهم وأرقامهم.
+ * - الأهداف والبطاقات والبدلاء، ثم أحداث المباراة (أهداف وتبديلات) من
+ *   results_details.json أو بث 365scores، ثم الإحصائيات بالشرايط، والمواجهات
+ *   وحالة الفريقين، ثم ترتيب الفريقين بأرقامهم، وآخر 5 مباريات.
  * - أي قسم مفيش له بيانات بيتشال خالص — مفيش كارت فاضي ولا صف «—».
  * - الاستاد بالعربي: venue_ar الأول، وبعده خريطة الاستادات المعروفة، وبعدها
  *   الإنجليزي 8sp LTR صغير (مش وسط الكلام).
@@ -135,8 +131,9 @@ private val MetaLine = 15.sp
 private val LabelSize = 10.sp
 private val BannerLogoSize = 56.dp
 private val CountdownSize = 36.sp
+private val GridHeight = 310.dp
 
-/** أسماء الاستادات اللي بتيجي إنجليزي من 365scores — عربي معروف ومظبوط. */
+/** أسماء الاستادات اللي بتيجي إنجليزي من 365scores — عربي معروف ومنسق. */
 private val venueArabicNames: Map<String, String> = mapOf(
     "maydan tamweel aloula" to "ملعب تمويل الأولى",
     "stadio renato dall'ara" to "ملعب ريناتو دالارا",
@@ -382,41 +379,31 @@ private fun FixtureDetailsBody(
 
         item(key = "reminder") { FixtureReminderCard(fixture, homeName, awayName) }
 
-        if (goals.isNotEmpty() || cards.isNotEmpty()) {
-            item(key = "goalCards") {
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-                ) {
-                    if (goals.isNotEmpty()) {
-                        DetailSection(
-                            title = "الأهداف",
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        ) {
-                            goals.forEach { goal ->
-                                val team = if (goal.side.trim().startsWith("a", ignoreCase = true)) {
-                                    awayName
-                                } else {
-                                    homeName
-                                }
-                                GoalRow(
-                                    minute = goal.minute,
-                                    image = goal.playerImage,
-                                    name = goal.displayName.ifBlank { team },
-                                    detail = goalDetailLabel(goal),
-                                    team = team,
-                                )
-                            }
+        if (goals.isNotEmpty()) {
+            item(key = "goals") {
+                DetailSection(title = "الأهداف") {
+                    goals.forEach { goal ->
+                        val team = if (goal.side.trim().startsWith("a", ignoreCase = true)) {
+                            awayName
+                        } else {
+                            homeName
                         }
+                        GoalRow(
+                            minute = goal.minute,
+                            image = goal.playerImage,
+                            name = goal.displayName.ifBlank { team },
+                            detail = goalDetailLabel(goal),
+                            team = team,
+                        )
                     }
-                    if (cards.isNotEmpty()) {
-                        DetailSection(
-                            title = "البطاقات",
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        ) {
-                            cards.forEach { card -> CardRow(card, homeName, awayName) }
-                        }
-                    }
+                }
+            }
+        }
+
+        if (cards.isNotEmpty()) {
+            item(key = "cards") {
+                DetailSection(title = "البطاقات") {
+                    cards.forEach { card -> CardRow(card, homeName, awayName) }
                 }
             }
         }
@@ -443,48 +430,6 @@ private fun FixtureDetailsBody(
             }
         }
 
-        if (stats.isNotEmpty()) {
-            item(key = "stats") { StatsSection(stats, homeName, awayName) }
-        }
-
-        matchExtrasItems(extras = extras, homeName = homeName, awayName = awayName)
-
-        if (homeStanding != null || awayStanding != null || hasLastFive) {
-            item(key = "records") {
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-                ) {
-                    if (homeStanding != null || awayStanding != null) {
-                        DetailSection(
-                            title = "ترتيب الفريقين",
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        ) {
-                            StandingDetailLine(homeName, homeStanding, Gold)
-                            StandingDetailLine(awayName, awayStanding, Muted)
-                        }
-                    }
-                    if (hasLastFive) {
-                        DetailSection(
-                            title = "آخر 5 مباريات",
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        ) {
-                            LastFiveColumn(
-                                teamName = homeName,
-                                matches = homeProfile?.lastMatches.orEmpty(),
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                            LastFiveColumn(
-                                teamName = awayName,
-                                matches = awayProfile?.lastMatches.orEmpty(),
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
         if (resultEvents.isNotEmpty() && goals.isEmpty() && cards.isEmpty()) {
             item(key = "resultEvents") {
                 ResultEventsSection(resultEvents, homeName, awayName)
@@ -493,6 +438,43 @@ private fun FixtureDetailsBody(
 
         if (fixtureIsLive(fixture) || fixture.status == "finished") {
             item(key = "live") { MatchEventsCard(fixture, homeName, awayName) }
+        }
+
+        if (stats.isNotEmpty()) {
+            item(key = "stats") { StatsSection(stats, homeName, awayName) }
+        }
+
+        matchExtrasItems(extras = extras, homeName = homeName, awayName = awayName)
+
+        if (hasLastFive) {
+            item(key = "last5") {
+                DetailSection(title = "آخر 5 مباريات") {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+                    ) {
+                        LastFiveColumn(
+                            teamName = homeName,
+                            matches = homeProfile?.lastMatches.orEmpty(),
+                            modifier = Modifier.weight(1f),
+                        )
+                        LastFiveColumn(
+                            teamName = awayName,
+                            matches = awayProfile?.lastMatches.orEmpty(),
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            }
+        }
+
+        if (homeStanding != null || awayStanding != null) {
+            item(key = "standings") {
+                DetailSection(title = "ترتيب الفريقين") {
+                    StandingDetailLine(homeName, homeStanding, Gold)
+                    StandingDetailLine(awayName, awayStanding, Muted)
+                }
+            }
         }
     }
 }
@@ -643,7 +625,7 @@ private fun ScoreOrCountdown(
     }
     val state = liveStateText(fixture, overlay)
     Column(
-        modifier = Modifier.widthIn(min = 132.dp),
+        modifier = Modifier.widthIn(min = 136.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -691,7 +673,7 @@ private fun QuickFactsStrip(facts: List<Pair<String, String>>) {
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
-        facts.take(6).forEach { (label, value) ->
+        facts.take(6).forEach { fact ->
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -702,14 +684,14 @@ private fun QuickFactsStrip(facts: List<Pair<String, String>>) {
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    text = label,
+                    text = fact.first,
                     color = Muted,
                     fontSize = LabelSize,
                     lineHeight = 11.sp,
                     maxLines = 1,
                 )
                 Text(
-                    text = value,
+                    text = fact.second,
                     color = SoftWhite,
                     fontSize = MetaSize,
                     lineHeight = 14.sp,
@@ -761,14 +743,14 @@ private fun DetailsGrid(
     val awayLast = awayProfile?.lastMatches.orEmpty()
 
     Row(
-        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+        modifier = Modifier.fillMaxWidth().height(GridHeight),
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         DetailSection(
             title = "معلومات المباراة",
             modifier = Modifier.weight(1f).fillMaxHeight(),
         ) {
-            infoRows.forEach { (label, value) -> InfoRow(label, value) }
+            infoRows.forEach { row -> InfoRow(row.first, row.second) }
             if (venueEn != null) {
                 Text(
                     text = refLtr(venueEn),
@@ -788,7 +770,11 @@ private fun DetailsGrid(
             focusable = false,
         ) {
             if (channel != null) {
-                ChannelWatchRow(name = channel, nameEn = channelEn, satellite = satLines.firstOrNull())
+                ChannelWatchRow(
+                    name = channel,
+                    nameEn = channelEn,
+                    satellite = satLines.firstOrNull(),
+                )
             }
             satLines.forEach { line ->
                 Text(
@@ -1134,7 +1120,10 @@ private fun ResultEventsSection(events: List<ResultEvent>, homeName: String, awa
                         )
                     }
                 }
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(0.dp),
+                ) {
                     Text(
                         text = refLtr(name),
                         color = SoftWhite,
@@ -1145,7 +1134,8 @@ private fun ResultEventsSection(events: List<ResultEvent>, homeName: String, awa
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = eventSecondary2(event),\n                        color = Muted,
+                        text = resultEventDetail(event),
+                        color = Muted,
                         fontSize = LabelSize,
                         lineHeight = 12.sp,
                         maxLines = 1,
@@ -1165,11 +1155,16 @@ private fun ResultEventsSection(events: List<ResultEvent>, homeName: String, awa
     }
 }
 
-private fun eventSecondary2(event: ResultEvent): String {
+private fun resultEventDetail(event: ResultEvent): String {
     val partner = PlayerNames.arabic(event.partner) ?: event.partner
     return when {
         event.isSubstitution -> partner?.let { "خرج: " + refLtr(it) } ?: "تبديل"
-        event.isGoal -> if (partner != null) event.kindLabel + " • صناعة: " + refLtr(partner) else event.kindLabel
+        event.isGoal -> if (partner != null) {
+            event.kindLabel + " • صناعة: " + refLtr(partner)
+        } else {
+            event.kindLabel
+        }
+
         else -> event.kindLabel
     }
 }
@@ -1280,7 +1275,6 @@ private fun LastFiveColumn(teamName: String, matches: List<TeamMatch>, modifier:
             fontSize = MetaSize,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
-            modifier = Modifier.padding(top = 2.dp),
         )
         if (matches.isEmpty()) {
             Text(text = "مفيش نتائج محفوظة", color = Muted, fontSize = LabelSize, maxLines = 1)
@@ -1333,7 +1327,7 @@ private fun StandingDetailLine(teamName: String, row: StandingRow?, color: Color
     ).joinToString("  ")
     Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(24.dp),
+            modifier = Modifier.fillMaxWidth().height(26.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
@@ -1364,7 +1358,7 @@ private fun StandingDetailLine(teamName: String, row: StandingRow?, color: Color
                 fontSize = LabelSize,
                 lineHeight = 12.sp,
                 maxLines = 1,
-                modifier = Modifier.padding(bottom = 2.dp),
+                modifier = Modifier.padding(bottom = 3.dp),
             )
         }
     }
@@ -1394,7 +1388,7 @@ private fun FixtureReminderCard(fixture: Fixture, homeName: String, awayName: St
             ChipButton(
                 label = when {
                     !masterOn -> "التنبيهات مقفولة من الإعدادات"
-                    alert != null -> "قبل ${alert.minutesBefore} دقيقة"
+                    alert != null -> "قبل " + alert.minutesBefore + " دقيقة"
                     else -> "ذكّرني قبل المباراة"
                 },
                 selected = alert != null,
@@ -1409,7 +1403,7 @@ private fun FixtureReminderCard(fixture: Fixture, homeName: String, awayName: St
             if (pickerOpen && masterOn) {
                 listOf(15, 30, 60).forEach { minutes ->
                     ChipButton(
-                        label = "$minutes دقيقة",
+                        label = minutes.toString() + " دقيقة",
                         selected = alert?.minutesBefore == minutes,
                         onAction = {
                             val error = MatchAlerts.scheduleTarget(
@@ -1426,7 +1420,7 @@ private fun FixtureReminderCard(fixture: Fixture, homeName: String, awayName: St
                             } else if (!notificationsOn) {
                                 "التنبيه اتظبط — بس الإشعارات مقفولة من النظام"
                             } else {
-                                "التنبيه اتظبط قبل المباراة بـ$minutes دقيقة"
+                                "التنبيه اتظبط قبل المباراة بـ" + minutes + " دقيقة"
                             }
                             pickerOpen = false
                             version++
@@ -1500,7 +1494,7 @@ private fun MatchEventsCard(fixture: Fixture, homeName: String, awayName: String
         ) {
             Text(
                 text = when {
-                    liveMinute != null -> "مباشر • الدقيقة $liveMinute"
+                    liveMinute != null -> "مباشر • الدقيقة " + liveMinute
                     currentFeed?.hasEnded == true -> "انتهت"
                     loading -> "بنجيب الأحداث…"
                     else -> ""
@@ -1658,20 +1652,21 @@ private fun CardGlyph(color: Color) {
 }
 
 private fun eventPrimary(event: MatchEvent): String = when (event.kind) {
-    MatchEventKind.SUBSTITUTION -> cleanName(event.player)?.let { "دخل: $it" } ?: "تبديل"
+    MatchEventKind.SUBSTITUTION -> cleanName(event.player)?.let { "دخل: " + it } ?: "تبديل"
     else -> cleanName(event.player) ?: "حدث"
 }
 
 private fun eventSecondary(event: MatchEvent): String = when (event.kind) {
-    MatchEventKind.GOAL -> buildString {
-        append(if (event.penalty) "هدف من ضربة جزاء" else "هدف")
-        cleanName(event.partner)?.let { append(" • صناعة: $it") }
+    MatchEventKind.GOAL -> {
+        val base = if (event.penalty) "هدف من ضربة جزاء" else "هدف"
+        val partner = cleanName(event.partner)
+        if (partner != null) base + " • صناعة: " + partner else base
     }
 
     MatchEventKind.PENALTY_MISS -> "ضربة جزاء ضائعة"
     MatchEventKind.YELLOW_CARD -> "كارت أصفر"
     MatchEventKind.RED_CARD -> "كارت أحمر"
-    MatchEventKind.SUBSTITUTION -> cleanName(event.partner)?.let { "خرج: $it" } ?: "تبديل"
+    MatchEventKind.SUBSTITUTION -> cleanName(event.partner)?.let { "خرج: " + it } ?: "تبديل"
     MatchEventKind.OTHER -> cleanName(event.apiName) ?: "حدث"
 }
 
@@ -1774,7 +1769,7 @@ private fun satelliteLines(satellites: List<FixtureSatellite>): List<String> =
         }
     }.distinct()
 
-/** الاستاد بالعربي: العري الأول، وبعده خريطة الاستادات المعروفة، وبعده null. */
+/** الاستاد بالعربي: العربي الأول، وبعده خريطة الاستادات المعروفة، وبعده null. */
 private fun venueArabicName(raw: String?): String? {
     val text = cleanName(raw) ?: return null
     if (hasArabicLetters(text)) return text
