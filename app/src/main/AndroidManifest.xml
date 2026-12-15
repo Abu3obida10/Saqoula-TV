@@ -56,6 +56,24 @@
             android:name=".alerts.PrayerAlertReceiver"
             android:exported="false" />
 
+        <!-- 0.65.0: تنبيه قبل الصلاة والأذان والإقامة وتكرار الفجر (جدولة دقيقة) -->
+        <receiver
+            android:name=".alerts.PrayerAdhanReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.saqoula.tv.action.PRAYER_PRE" />
+                <action android:name="com.saqoula.tv.action.PRAYER_ADHAN" />
+                <action android:name="com.saqoula.tv.action.PRAYER_IQAMA" />
+                <action android:name="com.saqoula.tv.action.PRAYER_FAJR_REPEAT" />
+                <action android:name="com.saqoula.tv.action.PRAYER_FAJR_STOP" />
+                <action android:name="com.saqoula.tv.action.PRAYER_ADHAN_BOOT" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
         <!-- 0.26.0: ملخص الصباح -->
         <receiver
             android:name=".alerts.MorningBriefReceiver"
