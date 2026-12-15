@@ -51,6 +51,7 @@ import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
+import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Live
@@ -65,54 +66,10 @@ import java.time.chrono.HijrahChronology
 import java.time.chrono.HijrahDate
 import java.time.format.DateTimeFormatter
 
-/**
- * شاشة «كل المباريات» (0.18.0 ← 0.40.0).
- *
- * 0.39.0 — إعادة بناء بالكثافة اللي في فيديو المرجع (كوورة):
- *
- *  - فوق على اليمين: عنوان «كل المباريات» 14sp، وتحته التاريخ الميلادي والهجري 11sp
- *    (التاريخ الهجري من java.time.chrono.HijrahDate، ولو الجهاز ما قدرش يحسبه
- *    بيفضل الميلادي بس من غير أي رسالة خطأ).
- *  - شريط تبويبات زي المرجع بالظبط ([TabStrip]): «اليوم» · «الأمس» · «بكرة» · «الكل»
- *    · «الترتيب» · «الأهداف والاسيست» · «رجوع» — ارتفاع 30dp وخط 12sp، التبويب النشط
- *    إطاره ذهبي 2dp وخلفيته أفتح، والشريط LazyRow بيتزحلق بالريموت.
- *  - كل صف مباراة ارتفاع 32dp ثابت: شعار الفريقين 16dp + اسم كل فريق 12sp +
- *    الوقت/النتيجة + القناة + الاستاد لو موجود — كله في سطرين بس (خط تاني 11sp).
- *    الصف نفسه بيتفوكس وبيفتح صفحة التفاصيل، وزرار التنبيه 30dp جنبه مش جواه.
- *  - التجميع بعناوين الدوريات («الدوري المصري»، «دوري روشن السعودي»…) وكل عنوان
- *    بارتفاع 22dp مع عدّاد المباريات.
- *
- * 0.40.0 — تقسيم المباريات بقى مضبوط (طلب صاحب المشروع):
- *
- *  - الشاشة بتفتح على تبويب «اليوم» وتعرض مباريات النهاردة بس؛ مفيش مباريات بكرة
- *    أو بعده بتظهر تحت في نفس القايمة، وتغيير اليوم بيحصل من التبويبات بس (اليوم /
- *    الأمس / بكرة / الكل) — السكرول مابيغيّرش التبويب ولا بيخلطه.
- *  - تبويب «الكل» بس هو اللي بيعرض كل الأيام: عنوان يوم («النهاردة» / «بكرة» / اسم
- *    اليوم) وتحته مجموعات الدوريات، وكل يوم بعدد مبارياته.
- *  - كل حسابات التاريخ على ZoneId.of("Africa/Cairo") صريح بدل توقيت الجهاز، عشان
- *    التلفزيون لو ماشي على UTC المباريات ما تقعش في اليوم الغلط. التحويل بيتعمل قبل
- *    تقرير يوم المباراة، والتبويبات بتقارن LocalDate بعد التحويل بـLocalDate.now(القاهرة)
- *    («الأمس» ناقص يوم و«بكرة» زائد يوم).
- *  - الترتيب: تصاعدي بالوقت جوه كل مجموعة دايماً، والمجموعات بالترتيب الزمني (الأقرب
- *    الأول) والدوريات اللي فيها مباريات النهاردة الأول.
- *  - عنوان المجموعة اسم الدوري بالعربي + عدد مبارياته، ومفيش مجموعة فاضية خالص.
- *  - لو النهاردة مفيش مباريات: «مفيش مباريات النهاردة» + سطر «أقرب مباراة: …» فيه
- *    الدوري والفريقين والوقت — مفيش قايمة فاضية بدون كلام.
- *  - مباراة المتابعة بتاخد دوريها من جدول كل المباريات (نفس الفريقين ونفس اليوم) قبل
- *    دوري النادي، وإلا كانت ماتشات الكأس بتتعرض تحت الدوري المحلي.
- *  - إزالة التكرار بقت بتشترط نفس اليوم كمان: مفيش مباراة بتتشال لمجرد إن نفس الفريقين
- *    متقابلين في يوم تاني، ومفيش مباراة بتظهر في مجموعتين (المجموع = عدد الملف).
- *  - تاريخ الهيدر بصيغة القاهرة: «الثلاثاء 15 ديسمبر» + الهجري.
- *  - الهيدر وشريط التبويبات ثابتين فوق بارتفاع محتواهم (مفيش weight)، والقايمة بس هي
- *    اللي بتتحرك (LazyColumn بـweight(1f)) — مفيش حاجة بتتقص تحت التبويبات.
- *
- * مصدر الصفوف: fixtures.json (كل المباريات) + matches.json (أندية المتابعة) بعد
- * إزالة التكرار بينهم. الملعب بييجي من game_details.json لو موجود.
- */
-
 private val MatchRowHeight = 112.dp
 private val GroupRowHeight = 22.dp
 private val DayRowHeight = 24.dp
+private val MatchHeaderHeight = 48.dp
 private val BellWidth = 44.dp
 private val TeamLogoSize = 16.dp
 private val TeamNameSize = 12.sp
@@ -122,7 +79,6 @@ private val MetaLine = 13.sp
 private val ScreenTitleSize = 14.sp
 private val MiddleWidth = 58.dp
 
-/** 0.40.0: توقيت القاهرة صريح لكل حسابات التاريخ — ممنوع ZoneId.systemDefault() هنا. */
 private val CairoZone: ZoneId = ZoneId.of("Africa/Cairo")
 
 private val matchClockFormat: DateTimeFormatter =
@@ -135,7 +91,6 @@ private val hijriFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("d MMMM yyyy", matchLocale)
         .withChronology(HijrahChronology.INSTANCE)
 
-/** تبويبات الفلترة الأربعة الأولى؛ الباقي أفعال (شاشة/رجوع). */
 private const val DayFilterCount = 4
 private const val TabIndexToday = 0
 private const val TabIndexYesterday = 1
@@ -146,7 +101,6 @@ private const val TabIndexGoals = 5
 private const val TabIndexBack = 6
 
 private sealed interface MatchListRow {
-    /** عنوان يوم — في تبويب «الكل» بس. */
     data class Day(val title: String, val count: Int) : MatchListRow
     data class Group(val title: String, val count: Int) : MatchListRow
     data class Followed(val match: ClubMatch) : MatchListRow
@@ -171,7 +125,6 @@ fun MatchesScreen(
 ) {
     BackHandler { onBack() }
 
-    // 0.40.0: الشاشة بتفتح على «اليوم» — قايمة يوم واحد بس. باقي الأيام من التبويبات.
     var filterIndex by rememberSaveable { mutableStateOf(TabIndexToday) }
     val ordered = remember(matches) { matches.sortedBy { matchOrder(it) } }
     var competitions by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
@@ -180,9 +133,7 @@ fun MatchesScreen(
     var failed by remember { mutableStateOf(false) }
     var attempt by remember { mutableStateOf(0) }
     var details by remember { mutableStateOf<Map<String, GameDetails>>(emptyMap()) }
-    // مفتاح الصف اللي اختيار التنبيه بتاعه مفتوح — صف واحد بس في نفس الوقت.
     var pickerFor by remember { mutableStateOf<String?>(null) }
-    // 0.42.0: أساس الدقيقة الحية والعدّاد التنازلي — وقت آخر تحميل.
     var fixturesLoadedAt by remember { mutableStateOf(System.currentTimeMillis()) }
     val matchesLoadedAt = remember { System.currentTimeMillis() }
 
@@ -207,7 +158,6 @@ fun MatchesScreen(
         loading = false
     }
 
-    // الملعب في الصف بييجي من game_details.json — قراءة واحدة عند فتح الشاشة.
     LaunchedEffect(Unit) {
         val loaded = GameDetailsSource.load()
         if (!loaded.isNullOrEmpty()) details = loaded
@@ -229,7 +179,6 @@ fun MatchesScreen(
     val matchCount = remember(rows) {
         rows.count { it is MatchListRow.Followed || it is MatchListRow.AnyFixture }
     }
-    // سطر «أقرب مباراة» لليوم الفاضي — من كل الملف مش من القايمة المعروضة.
     val nearestLine = remember(fixtures, ordered) {
         nearestMatchLabel(fixtures, ordered, zone, today)
     }
@@ -241,14 +190,16 @@ fun MatchesScreen(
                 .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            // ── الهيدر الثابت: العنوان والتاريخ وشريط التبويبات. مفيش weight هنا،
-            // فالارتفاع بارتفاع محتواه ومابيتحركش مع السكرول ومابيتقصش.
             Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(DeepNavy),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(MatchHeaderHeight),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
@@ -303,7 +254,6 @@ fun MatchesScreen(
                 )
             }
 
-            // ── المنطقة اللي بتتحرك لوحدها: كلها weight(1f) ومفيش حاجة فوقها بتسكرول.
             Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
                 when {
                     loading && fixtures.isEmpty() -> Text(
@@ -329,7 +279,6 @@ fun MatchesScreen(
                             fontSize = TeamNameSize,
                             maxLines = 1,
                         )
-                        // 0.40.0: اليوم الفاضي مايفضلش ساكت — بنقول أقرب مباراة إمتى وفين.
                         if (filterIndex == TabIndexToday && nearestLine != null) {
                             Text(
                                 text = "أقرب مباراة: $nearestLine",
@@ -344,7 +293,7 @@ fun MatchesScreen(
 
                     else -> LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.spacedBy(1.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
                         contentPadding = PaddingValues(bottom = SaqoulaSpace.S4),
                     ) {
                         itemsIndexed(
@@ -356,9 +305,10 @@ fun MatchesScreen(
 
                                 is MatchListRow.Group -> GroupHeader(row.title, row.count)
 
-                                is MatchListRow.Followed -> MatchRowCard(
-                                    data = rememberFollowedRowData(row.match, matchesLoadedAt),
-                                    onOpen = { onOpenMatch(row.match) },
+                                is MatchListRow.Followed -> RefMatchCard(
+                                    data = refCardForFollowed(row.match, emptyMap()),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    onClick = { onOpenMatch(row.match) },
                                 )
 
                                 is MatchListRow.AnyFixture -> {
@@ -369,8 +319,7 @@ fun MatchesScreen(
                                         zone = zone,
                                         today = today,
                                         details = fixture.gameId?.let { details[it] },
-                                        loadedAtMs = fixturesLoadedAt,
-                                        meta = fixtureMeta(fixture, zone, today, fixture.gameId?.let { details[it] }),
+                                        meta = "",
                                         pickerOpen = pickerFor == key,
                                         onTogglePicker = {
                                             pickerFor = if (pickerFor == key) null else key
@@ -387,7 +336,6 @@ fun MatchesScreen(
     }
 }
 
-/** عنوان اليوم في تبويب «الكل» — أعرض وأفتح من عنوان الدوري. */
 @Composable
 private fun DayHeader(title: String, count: Int) {
     Row(
@@ -450,7 +398,6 @@ private fun FixtureRow(
     zone: ZoneId,
     today: LocalDate,
     details: GameDetails?,
-    loadedAtMs: Long,
     meta: String,
     pickerOpen: Boolean,
     onTogglePicker: () -> Unit,
@@ -468,7 +415,6 @@ private fun FixtureRow(
     val firstOption = remember(alertKey) { FocusRequester() }
     var wasOpen by remember(alertKey) { mutableStateOf(false) }
 
-    // الاختيار يفتح ← الفوكس على «15 دقيقة»، ويقفل ← الفوكس يرجع لزرار التنبيه.
     LaunchedEffect(pickerOpen) {
         if (pickerOpen) {
             wasOpen = true
@@ -483,19 +429,15 @@ private fun FixtureRow(
 
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(MatchRowHeight),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
         ) {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(MatchRowHeight)
-                    .focusLift(false, cornerRadius = SaqoulaRadius.Xs),
-            ) {
-                MatchRowCard(
-                    data = rememberFixtureRowData(fixture, details, loadedAtMs),
-                    onOpen = onOpen,
+            Column(modifier = Modifier.weight(1f)) {
+                RefMatchCard(
+                    data = refCardForFixture(fixture, details),
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = onOpen,
                 )
             }
             BellChip(
@@ -569,12 +511,6 @@ private fun FixtureRow(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-
-        // الاستاد لو موجود — بيظهر في سطر الصف التاني (fixtureMeta)، والسطر ده
-        // للتوضيح بس لما مفيش استاد مسجل للمباراة.
-        if (details == null) {
-            Spacer(Modifier.height(0.dp))
-        }
     }
 }
 
@@ -607,11 +543,6 @@ private fun BellChip(
     }
 }
 
-// ---------------------------------------------------------------------------
-// بناء الصفوف: فلترة بالتاريخ (بتوقيت القاهرة)، إزالة تكرار المتابعة مع كل المباريات،
-// وتجميع بعناوين الدوريات — و«الكل» بس هو اللي بيتجمع بعنوان اليوم.
-// ---------------------------------------------------------------------------
-
 private fun buildRows(
     filterIndex: Int,
     followed: List<ClubMatch>,
@@ -628,8 +559,6 @@ private fun buildRows(
         else -> null
     }
 
-    // 0.40.0: مباراة واحدة لكل مباراة حقيقية — التكرار في نفس الملف بيتشال الأول عشان
-    // المجموع اللي على الشاشة يساوي عدد الملف من غير أي مباراة ضايعة.
     val uniqueFixtures = mutableListOf<Fixture>()
     val seenGames = mutableSetOf<String>()
     fixtures.forEach { fixture ->
@@ -654,7 +583,6 @@ private fun buildRows(
         inFilter && !duplicated(match, date, dedupeKeys)
     }
 
-    // مفاتيح الترتيب: وقت المباراة بالمللي، والمجهول آخر القائمة.
     val entries = mutableListOf<RowEntry>()
 
     keptFixtures.forEach { fixture ->
@@ -681,8 +609,6 @@ private fun buildRows(
 
     val rows = mutableListOf<MatchListRow>()
 
-    // تبويب يوم واحد (اليوم/الأمس/بكرة): عناوين الدوريات بس، واللي فيها مباريات
-    // النهاردة الأول وبعدها الأقرب زمنياً.
     if (target != null) {
         groupedByLeague(entries)
             .entries
@@ -700,7 +626,6 @@ private fun buildRows(
         return rows
     }
 
-    // تبويب «الكل» بس: عنوان يوم (النهاردة / بكرة / اسم اليوم) وتحته مجموعات الدوريات.
     val byDay = LinkedHashMap<LocalDate?, MutableList<RowEntry>>()
     entries.forEach { entry ->
         byDay.getOrPut(entry.day) { mutableListOf() } += entry
@@ -727,7 +652,6 @@ private fun buildRows(
     return rows
 }
 
-/** تجميع الصفوف بعنوان الدوري مع الحفاظ على ترتيب أول ظهور. */
 private fun groupedByLeague(entries: List<RowEntry>): LinkedHashMap<String, MutableList<RowEntry>> {
     val grouped = LinkedHashMap<String, MutableList<RowEntry>>()
     entries.forEach { entry ->
@@ -736,7 +660,6 @@ private fun groupedByLeague(entries: List<RowEntry>): LinkedHashMap<String, Muta
     return grouped
 }
 
-/** عنوان اليوم في «الكل»: النهاردة / بكرة / امبارح / اسم اليوم بالعربي. */
 private fun dayTitle(day: LocalDate?, today: LocalDate): String = when {
     day == null -> "مواعيد لسه مش معروفة"
     day == today -> "النهاردة"
@@ -745,7 +668,6 @@ private fun dayTitle(day: LocalDate?, today: LocalDate): String = when {
     else -> gregorianFormat.format(day)
 }
 
-/** صف واحد قبل التجميع: عنوان الدوري، وقت المباراة، يومها، والسطر اللي هيتعرض. */
 private class RowEntry(
     val title: String,
     val order: Long,
@@ -763,7 +685,6 @@ private fun nameKeys(vararg names: String?): Set<String> = names
     .mapNotNull { it?.trim()?.lowercase()?.takeUnless { key -> key.isBlank() } }
     .toSet()
 
-/** مفتاح هوية المباراة: رقم المباراة لو موجود، وإلا الفريقين والميعاد. */
 private fun fixtureIdentity(fixture: Fixture): String {
     val gameId = fixture.gameId?.trim().orEmpty()
     if (gameId.isNotEmpty()) return "id|$gameId"
@@ -772,7 +693,6 @@ private fun fixtureIdentity(fixture: Fixture): String {
     return "pair|${fixture.kickoff.orEmpty()}|$home|$away"
 }
 
-/** مباراة المتابعة بتتشال لو نفس الفريقين ونفس اليوم موجودين في جدول كل المباريات. */
 private fun duplicated(
     match: ClubMatch,
     day: LocalDate?,
@@ -787,7 +707,6 @@ private fun duplicated(
     }
 }
 
-/** دوري مباراة المتابعة من نفس المباراة في جدول كل المباريات (نفس الفريقين ونفس اليوم). */
 private fun fixtureCompetitionFor(
     match: ClubMatch,
     day: LocalDate?,
@@ -814,7 +733,6 @@ private fun matchDate(match: ClubMatch, zone: ZoneId): LocalDate? = match.kickof
 private fun fixtureOrder(fixture: Fixture): Long =
     fixture.kickoffAt()?.toInstant()?.toEpochMilli() ?: Long.MAX_VALUE
 
-/** سطر «أقرب مباراة» لما اليوم يبقى فاضي: الدوري والفريقين والوقت بتوقيت القاهرة. */
 private fun nearestMatchLabel(
     fixtures: List<Fixture>,
     followed: List<ClubMatch>,
@@ -875,7 +793,6 @@ private fun fixtureMiddle(fixture: Fixture): String {
     return "—"
 }
 
-/** «اليوم 8:00 م» / «بكرة 9:30 م» / «الخميس 17 ديسمبر 8:00 م» — بتوقيت القاهرة. */
 private fun kickoffLabelOf(raw: String?, zone: ZoneId, today: LocalDate): String {
     val kickoff = raw?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
         ?: return "الموعد مش معروف"
@@ -892,7 +809,6 @@ private fun kickoffLabelOf(raw: String?, zone: ZoneId, today: LocalDate): String
 private fun kickoffLabel(fixture: Fixture, zone: ZoneId, today: LocalDate): String =
     kickoffLabelOf(fixture.kickoff, zone, today)
 
-/** سطر الصف التاني: الحالة/الوقت • القناة • الاستاد. */
 private fun fixtureMeta(
     fixture: Fixture,
     zone: ZoneId,
