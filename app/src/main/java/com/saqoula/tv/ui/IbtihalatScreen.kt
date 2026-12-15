@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -27,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.AudioTrack
@@ -38,22 +41,14 @@ import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
-import com.saqoula.tv.ui.theme.SaqoulaSpace
-import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * 0.60.0 — شاشة «الابتهالات» المستقلة: زرار في صف التطبيقات في الرئيسية بيفتحها.
+ * 0.60.0 — شاشة «الابتهالات» المستقلة.
  *
- * نفس شكل «الإذاعات» بالحرف (هيدر + شرائح للمنشدين + قايمة بتسكرول + شريط اللي
- * بيشتغل دلوقتي).
- *
- * 0.64.0: بقت على المشغّل المشترك AudioPlayback (نفس مشغّل القرّاء والإذاعات
- * والوعظ) مع قايمة المنشد اللي على الشاشة، والصوت بيكمل مع التنقل، والتحكم في
- * شريط التشغيل السفلي AudioBar. مفيش مشغل جديد ولا مكتبة جديدة.
- *
- * البيانات من assets/ibtihalat.json (IbtihalatRepository) — قراءة آمنة، ولو الملف
- * مش موجود بتظهر لوحة خطأ عربية بدل شاشة فاضية.
+ * 0.67.0 — من الحافة للحافة: هامش أفقي 8dp وبلا حشو رأسي، والهيدر والمنشدين
+ * في سطر واحد (المنشدين بيمشوا أفقيًا)، والقايمة weight(1f) بصفوف 44dp
+ * وخط 15sp ووصف 12sp.
  */
 @Composable
 fun IbtihalatScreen(onBack: () -> Unit) {
@@ -63,66 +58,72 @@ fun IbtihalatScreen(onBack: () -> Unit) {
     val sheikhs = remember { IbtihalatRepository.sheikhs(context) }
     var activeIndex by remember { mutableStateOf(0) }
     val total = remember(sheikhs) { sheikhs.sumOf { it.tracks.size } }
+    val active = sheikhs.getOrNull(activeIndex)
 
     GradientBackdrop {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(FAITH_HEADER_DP.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
-                ) {
-                    ChipButton(label = "رجوع", onAction = onBack)
-                    Column {
-                        Text(
-                            text = "الابتهالات",
-                            color = Gold,
-                            fontSize = SaqoulaType.title,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            text = if (total == 0) {
-                                "مفيش ابتهالات محفوظة"
-                            } else {
-                                "$total ابتهال • ${sheikhs.size} منشدين"
-                            },
-                            color = Muted,
-                            fontSize = SaqoulaType.caption,
-                        )
-                    }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "الابتهالات",
+                        color = Gold,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                    )
+                    Text(
+                        text = if (total == 0) {
+                            "مفيش ابتهالات محفوظة"
+                        } else {
+                            "$total ابتهال • ${sheikhs.size} منشدين"
+                        },
+                        color = Muted,
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
-                if (sheikhs.isNotEmpty()) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-                        sheikhs.forEachIndexed { index, sheikh ->
-                            ChipButton(
-                                label = sheikh.name,
-                                selected = index == activeIndex,
-                                onAction = { activeIndex = index },
-                            )
-                        }
+                FaithBackButton(onBack = onBack)
+            }
+
+            // المنشدين في سطر واحد بيمشي أفقيًا — مفيش سطر تبويبات تاني.
+            if (sheikhs.isNotEmpty()) {
+                LazyRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(FAITH_CHIP_DP.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    itemsIndexed(items = sheikhs) { index, sheikh ->
+                        FaithChip(
+                            label = sheikh.name,
+                            selected = index == activeIndex,
+                            onAction = { activeIndex = index },
+                        )
                     }
                 }
             }
-
-            Spacer(Modifier.height(SaqoulaSpace.S12))
 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
-                    .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-                    .padding(SaqoulaSpace.S12),
+                    .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.S))
+                    .padding(6.dp),
             ) {
-                val sheikh = sheikhs.getOrNull(activeIndex)
-                if (sheikh == null) {
+                if (active == null) {
                     ErrorPanelState(
                         title = "الابتهالات مش متاحة",
                         message = "ملف الابتهالات مش موجود في النسخة دي — جرّب تحديث التطبيق.",
@@ -130,18 +131,22 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                     )
                 } else {
                     // 0.64.0: قايمة المنشد كلها في المشغّل المشترك.
-                    val queue = remember(sheikh) {
-                        sheikh.tracks.map { track ->
+                    val queue = remember(active) {
+                        active.tracks.map { track ->
                             AudioTrack(
                                 key = track.url,
                                 title = track.title,
-                                subtitle = sheikh.name,
+                                subtitle = active.name,
                                 url = track.url,
                             )
                         }
                     }
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
-                        itemsIndexed(items = sheikh.tracks) { index, track ->
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        contentPadding = PaddingValues(vertical = 2.dp),
+                    ) {
+                        itemsIndexed(items = active.tracks) { index, track ->
                             IbtihalRow(
                                 index = index,
                                 track = track,
@@ -152,8 +157,9 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                 }
             }
 
-            Spacer(Modifier.height(SaqoulaSpace.S8))
+            Spacer(Modifier.height(2.dp))
             AudioBar()
+            FaithStatus(text = "${active?.name ?: "—"} • ${active?.tracks?.size ?: 0} ابتهال")
         }
     }
 }
@@ -170,9 +176,8 @@ private fun IbtihalRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .height(FAITH_ROW_DP.dp)
             .entranceStagger(index.coerceAtMost(6))
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
-            .pressBounce()
             .background(
                 color = when {
                     playing -> Gold.copy(alpha = 0.14f)
@@ -181,39 +186,40 @@ private fun IbtihalRow(
                 },
                 shape = shape,
             )
-            .border(1.dp, if (playing || focused) Gold else Line, shape)
+            .border(if (playing || focused) 2.dp else 1.dp, if (playing || focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onToggle() }
-            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
+            .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         if (playing) {
             PulseDot(dotSize = 8.dp)
         }
-        Column(modifier = Modifier.weight(1f)) {
+        Text(
+            text = track.title,
+            color = if (playing) Gold else SoftWhite,
+            fontSize = 15.sp,
+            fontWeight = if (playing) FontWeight.Bold else FontWeight.Normal,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        val line = track.note ?: trackLength(track.durationSeconds)
+        if (line != null) {
             Text(
-                text = track.title,
-                color = if (playing) Gold else SoftWhite,
-                fontSize = SaqoulaType.body,
+                text = line,
+                color = Muted,
+                fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            val line = track.note ?: trackLength(track.durationSeconds)
-            if (line != null) {
-                Text(
-                    text = line,
-                    color = Muted,
-                    fontSize = SaqoulaType.caption,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
         }
         Text(
-            text = if (playing) "شغال دلوقتي" else "اضغط للتشغيل",
+            text = if (playing) "شغال دلوقتي" else "▶",
             color = if (playing) Gold else Muted,
-            fontSize = SaqoulaType.caption,
+            fontSize = 12.sp,
+            maxLines = 1,
         )
     }
 }
