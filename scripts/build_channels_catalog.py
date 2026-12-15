@@ -9,7 +9,7 @@
                                  القطبية، معدل الرمز، FEC، معرّف القناة)
   docs/data/channels_index.json  خريطة «اسم القناة → أقمارها وتردداتها»
   docs/data/fixtures.json        channels[] لكل مباراة (كل القنوات مش واحدة) + satellites[]
-  docs/data/channels_report.json الأرقام وسبب كل مباراة لسه من غير قناة
+  docs/data/channels_catalog_report.json  الأرقام وسبب كل مباراة لسه من غير قناة
 
 قواعد ثابتة:
   - ممنوع اختراع قيمة: كل قمر وتردد ومعدل رمز جاي من المصدر بنصه، والناقص بيفضل null.
@@ -35,7 +35,7 @@ DATA_DIR = pathlib.Path(__file__).resolve().parent.parent / "docs" / "data"
 FIXTURES_PATH = DATA_DIR / "fixtures.json"
 CHANNELS_PATH = DATA_DIR / "channels.json"
 INDEX_PATH = DATA_DIR / "channels_index.json"
-REPORT_PATH = DATA_DIR / "channels_report.json"
+REPORT_PATH = DATA_DIR / "channels_catalog_report.json"
 
 WORKER = os.environ.get(
     "MADRID_WORKER_BASE", "https://madrid-live.mostafahassan1582000.workers.dev"
@@ -54,6 +54,7 @@ CLEAN_NULLS = {"unknown", "n/a", "na", "-", "none", "null"}
 DIACRITICS_RE = re.compile(r"[\u064B-\u0652\u0670]")
 HD_RE = re.compile(r"(?<![a-z])(uhd|hd|4k|fhd)(?![a-z])")
 NON_WORD_RE = re.compile(r"[^0-9a-z\u0600-\u06FF]+")
+PLATFORM_PREFIX_RE = re.compile(r"^(?:منصة|منصه|mbc|شاهد)\s+", re.I)
 
 
 # ------------------------------------------------------------------ helpers
@@ -83,6 +84,15 @@ def nkey(value: object) -> str:
         text_value = text_value.replace(old, new)
     text_value = HD_RE.sub(" ", text_value)
     return NON_WORD_RE.sub("", text_value)
+
+
+def alias_keys(name: str) -> list[str]:
+    """مفاتيح تجريب للاسم: نفسه، وبعد شيل بادئة المنصة (منصة شاهد / MBC شاهد)."""
+    keys = [nkey(name)]
+    stripped = PLATFORM_PREFIX_RE.sub("", str(name or "").strip())
+    if stripped and stripped != name:
+        keys.append(nkey(stripped))
+    return [key for key in dict.fromkeys(keys) if key]
 
 
 def num(value: object, digits: int = 1) -> float | None:
@@ -316,17 +326,17 @@ def build_catalog(cf: dict | None, csm: dict | None, tps: dict | None) -> tuple[
 
 
 def resolve_channel(name: str, name_to_id: dict) -> tuple[str | None, str]:
-    key = nkey(name)
-    if not key:
-        return None, "empty"
-    channel_id = name_to_id.get(key)
-    if channel_id:
-        return channel_id, "exact"
-    matches = difflib.get_close_matches(key, list(name_to_id), n=5, cutoff=0.9)
-    candidates = {name_to_id[match] for match in matches}
-    if len(candidates) == 1:
-        return candidates.pop(), "fuzzy"
-    return None, ("ambiguous" if candidates else "none")
+    for key in alias_keys(name):
+        channel_id = name_to_id.get(key)
+        if channel_id:
+            return channel_id, "exact"
+        matches = difflib.get_close_matches(key, list(name_to_id), n=5, cutoff=0.9)
+        candidates = {name_to_id[match] for match in matches}
+        if len(candidates) == 1:
+            return candidates.pop(), "fuzzy"
+        if candidates:
+            return None, "ambiguous"
+    return None, "none"
 
 
 # ------------------------------------------------------------------ matches
@@ -582,7 +592,7 @@ def main() -> int:
         "satellites_covered": len([s for s in satellite_rows.values() if s.get("channels")]),
         "fixtures": {},
         "channels_resolution": {},
-        "unmatched_fixtures": [],
+        "without_channel": [],
         "unresolved_channel_names": [],
     }
 
@@ -597,13 +607,12 @@ def main() -> int:
         resolution = collections.Counter()
         unresolved = collections.Counter()
         matched_by = collections.Counter()
+        silence = collections.Counter()
 
         for entry in matches:
             row, how = find_match(entry, by_key)
             sat_row: dict | None = None
-            if isinstance(row, dict) and row.get("pairs") is not None:
-                pass
-            elif isinstance(row, dict):
+            if isinstance(row, dict) and row.get("pairs") is None:
                 sat_row, row = row, None
             if row is None:
                 found, how_sat = find_match(entry, sat_by_key)
@@ -699,6 +708,27 @@ def main() -> int:
                     entry["satellites"] = flat
             entry["channels_updated_at"] = generated
 
+            if not channels_out:
+                worker_pairs = len((row or {}).get("pairs") or [])
+                if row is None:
+                    silence["no_worker_row"] += 1
+                    why = "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+                elif worker_pairs:
+                    silence["worker_pairs_without_channel"] += 1
+                    why = "الوركر عنده صف بس كل pairs من غير اسم قناة"
+                else:
+                    silence["worker_row_without_pairs"] += 1
+                    why = "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
+                report["without_channel"].append(
+                    {
+                        "home": entry.get("home_ar") or entry.get("home"),
+                        "away": entry.get("away_ar") or entry.get("away"),
+                        "kickoff": entry.get("kickoff") or entry.get("kickoff_utc"),
+                        "competition": entry.get("competition_ar") or entry.get("competition"),
+                        "why": why,
+                    }
+                )
+
         fixtures_source = str(fixtures.get("source") or "")
         if "madrid-live" not in fixtures_source:
             fixtures["source"] = (fixtures_source + " + " if fixtures_source else "") + "madrid-live worker (channels + satellites)"
@@ -712,27 +742,15 @@ def main() -> int:
             "with_satellites": len(with_satellites),
             "without_channels": len(matches) - len(with_channels),
             "channel_entries": sum(len(m["channels"]) for m in with_channels),
-            "matched_by": dict(matched_by),
+            "matched_by_worker": dict(matched_by),
+            "without_channel_reasons": dict(silence),
         }
         report["channels_resolution"] = dict(resolution)
         report["unresolved_channel_names"] = [name for name, _ in unresolved.most_common(20)]
-        for entry in matches:
-            if entry.get("channels"):
-                continue
-            if len(report["unmatched_fixtures"]) >= 15:
-                break
-            report["unmatched_fixtures"].append(
-                {
-                    "home": entry.get("home_ar") or entry.get("home"),
-                    "away": entry.get("away_ar") or entry.get("away"),
-                    "kickoff": entry.get("kickoff") or entry.get("kickoff_utc"),
-                    "competition": entry.get("competition_ar") or entry.get("competition"),
-                    "why": "مفيش صف مطابق في match_channels ولا match_satellite",
-                }
-            )
 
     CHANNELS_PATH.write_text(json.dumps(channels_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     INDEX_PATH.write_text(json.dumps(index_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(
