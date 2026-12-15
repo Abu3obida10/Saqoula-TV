@@ -1,8 +1,10 @@
 package com.saqoula.tv.ui
 
 import android.content.Context
+import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -13,11 +15,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -25,17 +29,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -52,12 +56,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -260,6 +266,83 @@ internal object HomeLayout {
     const val CARD_GOAL_FACE_DP = 20
 }
 
+
+/**
+ * 0.60.1 — الرئيسية بلا سكرول: كل باند وزنه من ارتفاع الشاشة، ومجموع الأوزان = 1.
+ *
+ *   هيدر 0.10 | كروت 0.42 | طقس وصلاة 0.16 | تطبيقات 0.13 | آية 0.05 | أخبار 0.04
+ *   + فواصل 0.10 (11، 1، 28، 13 من 53)  =  1.00
+ *
+ * مفيش رقم ثابت بالـdp على العمود: 720p و4K بياخدوا نفس التوزيع بالظبط، وكل باند
+ * بيحسب معامل تصغير لمحتواه من نسبته، فلو الشاشة صغّرت المحتوى صغّر معاها.
+ */
+internal object HomeBands {
+    const val HEADER = 0.10f
+    const val CARDS = 0.42f
+    const val WEATHER_PRAYER = 0.16f
+    const val APPS = 0.13f
+    const val VERSE = 0.05f
+    const val NEWS = 0.04f
+
+    /** الفواصل: الباقي 0.10 موزّع بنسبة طول كل فاصل الأصلي (11 : 1 : 28 : 13). */
+    private const val GAP_TOTAL = 0.10f
+    const val GAP_CARDS_TO_WEATHER = GAP_TOTAL * 11f / 53f
+    const val GAP_WEATHER_TO_APPS = GAP_TOTAL * 1f / 53f
+    const val GAP_APPS_TO_VERSE = GAP_TOTAL * 28f / 53f
+    const val GAP_VERSE_TO_NEWS = GAP_TOTAL * 13f / 53f
+
+    /** مرجع ارتفاع محتوى كل باند بالـdp (مقاسات 0.59.0) — عليه بيتحسب معامل التصغير. */
+    const val HEADER_REF_DP = 96f
+    const val CARDS_REF_DP = 394f
+    const val WEATHER_PRAYER_REF_DP = 158f
+    const val APPS_REF_DP = 124f
+    const val VERSE_REF_DP = 47f
+    const val NEWS_REF_DP = 33f
+}
+
+/**
+ * باند في الرئيسية: ارتفاعه وزنه من الشاشة، ومحتواه بيترسم بكثافة معدّلة =
+ * (وزن الباند × ارتفاع الشاشة) ÷ ارتفاع مرجعه، فكل dp وsp جواه بيتمدد أو يتصغّر
+ * بنفس النسبة. clipToBounds بيمنع أي عنصر يعدّي على الباند اللي تحته.
+ */
+@Composable
+private fun ColumnScope.HomeBand(
+    weight: Float,
+    refDp: Float,
+    screenHeightDp: Float,
+    content: @Composable () -> Unit,
+) {
+    val scale = (weight * screenHeightDp / refDp).coerceIn(0.2f, 4f)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .weight(weight)
+            .clipToBounds(),
+    ) {
+        ScaledDensity(scale = scale, content = content)
+    }
+}
+
+/** فاصل بين باندين — وزنه من الشاشة زي الباندات، مش رقم ثابت. */
+@Composable
+private fun ColumnScope.BandGap(weight: Float) {
+    Spacer(
+        modifier = Modifier
+            .fillMaxWidth()
+            .weight(weight),
+    )
+}
+
+/** بيعيد تعريف الكثافة، فكل dp وsp جوه الباند بيتحجّم بنفس النسبة. */
+@Composable
+private fun ScaledDensity(scale: Float, content: @Composable () -> Unit) {
+    val base = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(base.density * scale, base.fontScale),
+        content = content,
+    )
+}
+
 /** سرعة تمرير شريط الأخبار العاجلة: 40dp في الثانية. */
 private const val NEWS_SPEED_DP_PER_SECOND = 40f
 
@@ -327,9 +410,12 @@ fun HomeScreen(
 
     var cacheAge by remember { mutableStateOf<String?>(null) }
     var menuOpen by remember { mutableStateOf(false) }
+    // 0.60.1: لوحة البحث من زرار البحث في الهيدر.
+    var searchOpen by remember { mutableStateOf(false) }
     // 0.58.0: الرجوع الأول بيقفل الدرج الجانبي لو مفتوح، وبعد كده بيتعامل
     // معاه المسار العام في MainActivity (رسالة الخروج على الرئيسية).
     BackHandler(enabled = menuOpen) { menuOpen = false }
+    BackHandler(enabled = searchOpen) { searchOpen = false }
 
     val city = SaqoulaSettings.state.city
 
@@ -500,6 +586,13 @@ fun HomeScreen(
                     onOpenRoute = onOpenRoute,
                 )
             }
+
+            if (searchOpen) {
+                SearchOverlay(
+                    onClose = { searchOpen = false },
+                    onOpenRoute = onOpenRoute,
+                )
+            }
         }
     }
 }
@@ -520,9 +613,9 @@ private fun BackdropWatermark() {
 }
 
 /**
- * الهيدر 96dp (0.59.0): الاسم والتاريخ الهجري وشريط حالة الصلاة على اليمين،
- * والساعة وأزرار القائمة والتحديث على الشمال. شريط حالة الصلاة كان باند لوحده
- * (44dp) قبل 0.59.0 — دلوقتي جوه باند الهيدر عشان العمود يطلع 923dp بالظبط.
+ * الهيدر 0.60.1 — باند واحد بارتفاعه النسبي: الاسم والتاريخ على اليمين، وعلى
+ * الشمال من القائمة: قائمة، HDMI 1، HDMI 2، بحث، عدّاد الصلاة، تحديث، الساعة.
+ * شريط حالة الصلاة القديم (سطر + شريط بعرض الشاشة) اتشال، ومكانه العدّاد الصغير.
  */
 @Composable
 private fun HeaderBar(
@@ -532,6 +625,7 @@ private fun HeaderBar(
     refreshing: Boolean,
     onRefresh: () -> Unit,
     onMenu: () -> Unit,
+    onSearch: () -> Unit,
 ) {
     val now = rememberMinuteClock()
     val today = now.toLocalDate()
@@ -544,10 +638,9 @@ private fun HeaderBar(
 
     Row(
         modifier = Modifier
-            .fillMaxWidth()
-            .height(HomeLayout.HEADER_DP.dp)
+            .fillMaxSize()
             .background(DeepNavy)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -559,65 +652,212 @@ private fun HeaderBar(
                 size = 24.sp,
                 modifier = Modifier.fillMaxWidth(),
             )
-            OneLineText(
-                text = dateLine,
-                color = Muted,
-                size = 12.sp,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Spacer(Modifier.height(4.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OneLineText(
-                    text = if (progress == null) {
-                        "مواقيت الصلاة لسه مش متاحة"
-                    } else {
-                        "${progress.nextName} بعد ${minutesLeftText(progress.minutesLeft)} • ${prayer.city}"
-                            .isolated()
-                    },
-                    color = SoftWhite,
-                    fontWeight = FontWeight.SemiBold,
-                    size = 13.sp,
-                    modifier = Modifier.weight(1f),
-                )
+                OneLineText(text = dateLine, color = Muted, size = 12.sp)
                 if (notice != null) {
                     OneLineText(text = notice.isolated(), color = Live, size = 11.sp)
-                }
-            }
-            Spacer(Modifier.height(4.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(4.dp)
-                    .background(NavyDeepLine, RoundedCornerShape(SaqoulaRadius.Pill)),
-            ) {
-                if (progress != null) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(progress.fraction.coerceIn(0.02f, 1f))
-                            .fillMaxHeight()
-                            .background(Gold, RoundedCornerShape(SaqoulaRadius.Pill)),
-                    )
                 }
             }
         }
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier.padding(start = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(start = 10.dp),
         ) {
             MenuButton(onMenu)
+            HdmiButton(input = "1")
+            HdmiButton(input = "2")
+            SearchButton(onSearch = onSearch)
+            PrayerCountdownBar(progress = progress)
             RefreshButton(refreshing = refreshing, onRefresh = onRefresh)
             OneLineText(
                 text = clockFormat.format(now).isolated(),
                 color = SoftWhite,
                 fontWeight = FontWeight.Bold,
-                size = 44.sp,
+                size = 40.sp,
             )
+        }
+    }
+}
+
+/**
+ * زر مدخل HDMI — ACTION_VIEW على tvinput://hdmi/1 و 2. لو الجهاز مش عنده مدخل
+ * أو مش بيدعم النيّة، رسالة «المدخل مش متاح» بدل الكراش.
+ */
+@Composable
+private fun HdmiButton(input: String) {
+    val context = LocalContext.current
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    Box(
+        modifier = Modifier
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
+            .size(width = 46.dp, height = 32.dp)
+            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { openHdmiInput(context, input) },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = "HDMI $input",
+            color = if (focused) Gold else SoftWhite,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
+}
+
+private fun openHdmiInput(context: Context, input: String) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("tvinput://hdmi/$input"))
+    try {
+        context.startActivity(intent)
+    } catch (error: Exception) {
+        Toast.makeText(context, "المدخل مش متاح", Toast.LENGTH_SHORT).show()
+    }
+}
+
+/** زر البحث — بيفتح لوحة البحث على أقسام الرئيسية. */
+@Composable
+private fun SearchButton(onSearch: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    Box(
+        modifier = Modifier
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
+            .size(32.dp)
+            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onSearch() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = "🔍",
+            color = SoftWhite,
+            fontSize = 14.sp,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
+}
+
+/**
+ * عدّاد الصلاة 0.60.1 — 180dp عرض و8dp ارتفاع: الشريط الذهبي بيتقلّص مع الوقت
+ * المتبقي، وفوقه سطر 10sp «العشاء بعد 1:19». بيتحدّث مع ساعة الدقيقة.
+ */
+@Composable
+private fun PrayerCountdownBar(progress: PrayerProgress?) {
+    Column(
+        modifier = Modifier.width(180.dp),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        OneLineText(
+            text = if (progress == null) {
+                "المواقيت لسه مش متاحة"
+            } else {
+                "${progress.nextName} بعد ${countdownText(progress.minutesLeft)}".isolated()
+            },
+            color = SoftWhite,
+            fontWeight = FontWeight.SemiBold,
+            size = 10.sp,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(Modifier.height(3.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(8.dp)
+                .background(NavyDeepLine, RoundedCornerShape(SaqoulaRadius.Pill)),
+        ) {
+            if (progress != null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth((1f - progress.fraction).coerceIn(0.02f, 1f))
+                        .fillMaxHeight()
+                        .background(Gold, RoundedCornerShape(SaqoulaRadius.Pill)),
+                )
+            }
+        }
+    }
+}
+
+/** «1:19» أو «19 د» — الوقت المتبقي على الصلاة بصيغة قصيرة. */
+private fun countdownText(minutes: Long): String {
+    if (minutes <= 0L) return "دلوقتي"
+    val hours = minutes / 60L
+    val rest = minutes % 60L
+    return if (hours > 0L) "$hours:${rest.toString().padStart(2, '0')}" else "$rest د"
+}
+
+/** لوحة البحث: خانة كتابة وقايمة أقسام بتتفلتر وهي بتتكتب. */
+@Composable
+private fun SearchOverlay(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
+    var query by remember { mutableStateOf("") }
+    val focusRequester = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+    val results = remember(query) {
+        val words = query.trim()
+        if (words.isBlank()) menuItems else menuItems.filter { it.title.contains(words) }
+    }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xE6000000))
+            .clickable { onClose() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth(0.45f)
+                .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.M))
+                .border(1.dp, Gold.copy(alpha = 0.4f), RoundedCornerShape(SaqoulaRadius.M))
+                .padding(14.dp)
+                .clickable { },
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(text = "🔍", fontSize = 16.sp, maxLines = 1, softWrap = false)
+                Spacer(Modifier.width(8.dp))
+                BasicTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    singleLine = true,
+                    textStyle = LocalTextStyle.current.copy(color = SoftWhite, fontSize = 14.sp),
+                    cursorBrush = SolidColor(Gold),
+                    modifier = Modifier
+                        .weight(1f)
+                        .focusRequester(focusRequester),
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 300.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                items(items = results) { item ->
+                    MenuRow(
+                        item = item,
+                        onOpen = {
+                            onClose()
+                            item.route?.let(onOpenRoute)
+                        },
+                    )
+                }
+            }
         }
     }
 }
@@ -937,33 +1177,38 @@ private fun FaithAppsRow(
     onOpenRoute: (String) -> Unit,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(HomeLayout.APPS_DP.dp),
+        modifier = Modifier.fillMaxSize(),
         horizontalArrangement = Arrangement.spacedBy(HomeLayout.TILE_GAP_DP.dp, Alignment.Start),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // 0.60.1: كل خانة وزن 1 — الصف بيملأ العرض بالظبط على أي مقاس شاشة.
         faithDoors.forEach { door ->
-            FaithTile(door = door, onOpen = { onOpenRoute(door.route) })
+            FaithTile(
+                door = door,
+                onOpen = { onOpenRoute(door.route) },
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+            )
         }
         apps.take(HomeLayout.DEVICE_TILES).forEach { app ->
             key(app.packageName) {
-                AppTile(app = app, onOpen = { AppsRepository.launch(context, app.packageName) })
+                AppTile(
+                    app = app,
+                    onOpen = { AppsRepository.launch(context, app.packageName) },
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                )
             }
         }
     }
 }
 
 @Composable
-private fun FaithTile(door: FaithDoor, onOpen: () -> Unit) {
+private fun FaithTile(door: FaithDoor, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     Column(
-        modifier = Modifier
+        modifier = modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .width(HomeLayout.TILE_WIDTH_DP.dp)
-            .fillMaxHeight()
             .background(if (focused) CardNavyHigh else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
@@ -991,15 +1236,13 @@ private fun FaithTile(door: FaithDoor, onOpen: () -> Unit) {
 }
 
 @Composable
-private fun AppTile(app: DeviceApp, onOpen: () -> Unit) {
+private fun AppTile(app: DeviceApp, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     Column(
-        modifier = Modifier
+        modifier = modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .width(HomeLayout.TILE_WIDTH_DP.dp)
-            .fillMaxHeight()
             .background(if (focused) CardNavyHigh else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
@@ -1504,6 +1747,9 @@ private fun HomeScoreDigit(value: String) {
 /** سطر أهداف فريق: وجه الهدف 20dp + الاسم + الدقيقة، في ارتفاع 36dp. */
 @Composable
 private fun HomeGoalRow(goals: List<RefGoalChip>, onStart: Boolean) {
+    // 0.60.1: أول هدفين وبعدهم «+N» — عشان السطر ما يطولش ويفضل في ارتفاعه.
+    val shown = goals.take(2)
+    val extra = goals.size - shown.size
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1511,7 +1757,7 @@ private fun HomeGoalRow(goals: List<RefGoalChip>, onStart: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = if (onStart) Arrangement.Start else Arrangement.End,
     ) {
-        goals.take(6).forEachIndexed { index, chip ->
+        shown.forEachIndexed { index, chip ->
             if (index > 0) {
                 Text(
                     text = "،",
@@ -1532,6 +1778,16 @@ private fun HomeGoalRow(goals: List<RefGoalChip>, onStart: Boolean) {
                 color = SoftWhite,
                 fontSize = if (arabic) 13.sp else 12.sp,
                 lineHeight = 17.sp,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
+        if (extra > 0) {
+            Text(
+                text = " +$extra ",
+                color = Gold.copy(alpha = 0.9f),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 softWrap = false,
             )
