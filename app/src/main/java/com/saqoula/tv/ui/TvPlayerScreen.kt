@@ -82,6 +82,7 @@ import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
@@ -94,6 +95,9 @@ import androidx.media3.ui.PlayerView
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.data.PlayerResume
+import com.saqoula.tv.data.PlayerSource
+import com.saqoula.tv.data.SourceAttempt
+import com.saqoula.tv.data.StreamHealth
 import com.saqoula.tv.ui.theme.AlertRedSoft
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.Gold
@@ -146,6 +150,8 @@ private const val SOURCE_BUILD_TEXT = "مش قادر أجهّز القناة د�
 private const val DEFAULT_ERROR_HINT = "مفيش صورة وصلت من المصدر — جرّب تاني أو اختار"
 
 /** 0.63.0: رسالة مهلة التحميل — 15 ثانية من غير أول فريم. */
+private const val ATTEMPT_SECONDS = 10
+private const val MAX_ATTEMPTS = 6
 private const val SLOW_SOURCE_TEXT = "القناة مش بترد (المصدر بطيء)"
 
 private data class PlayerOption(val label: String, val group: TrackGroup?, val index: Int)
@@ -231,6 +237,8 @@ fun TvPlayerScreen(
     onClose: () -> Unit,
     closeLabel: String = "قناة تانية",
     subtitleUrl: String? = null,
+    sources: List<PlayerSource> = emptyList(),
+    onOpenIptv: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -293,6 +301,22 @@ fun TvPlayerScreen(
     // 0.53.0: سرعة العرض — مطلوبة في جرد الميزات وكانت ناقصة خالص.
     var speedIndex by remember { mutableStateOf(0) }
     var attempt by remember { mutableStateOf(0) }
+    val plan = remember(url, sources, attempt) {
+        val base = if (sources.isEmpty()) {
+            listOf(PlayerSource("المصدر الأساسي", url.trim()))
+        } else {
+            sources.filter { it.url.isNotBlank() }
+        }
+        StreamHealth.rank(context, base.distinctBy { it.url })
+    }
+    val maxTries = remember(plan) {
+        kotlin.math.min(plan.size, MAX_ATTEMPTS).coerceAtLeast(1)
+    }
+    var sourceIndex by remember(url) { mutableStateOf(0) }
+    var tried by remember(url) { mutableStateOf<List<SourceAttempt>>(emptyList()) }
+    var activeUrl by remember(url) { mutableStateOf(url.trim()) }
+    var firstFrameMs by remember(url) { mutableStateOf(0L) }
+    val openedAt = remember(url) { System.currentTimeMillis() }
     // 0.63.0: عدّاد التحميل بالثواني (15 ثانية رسالة، 30 ثانية رجوع تلقائي).
     var loadSeconds by remember(url) { mutableStateOf(0) }
     // 0.60.0: خطوة التقديم، مؤقت النوم، وقايمة/سؤال «تكمل من مكانك؟».
@@ -567,7 +591,11 @@ fun TvPlayerScreen(
         // 0.52.0: سطر اللوج الثابت — القناة، نوع المصدر، وأول 30 حرف من الرابط مخفي.
         parts.add("القناة $title")
         parts.add("المصدر ${sourceKindLabel(url)}")
-        parts.add("الرابط ${maskedUrl(url)}")
+        parts.add("الرابط ${maskedUrl(activeUrl)}")
+        parts.add("الصيغة " + if (activeUrl.lowercase(Locale.US).contains(".m3u8")) "HLS" else "TS")
+        parts.add(if (firstFrameMs > 0L) "أول فريم وصل" else "أول فريم لسه")
+        parts.add("من البدء " + playerClock(System.currentTimeMillis() - openedAt))
+        parts.add("المحاولة " + (sourceIndex + 1) + " من " + maxTries)
         parts.add(if (live) "مباشر" else "مسجّل")
         if (!size.isNullOrBlank()) parts.add("الدقة $size")
         if (host.isNotBlank()) parts.add(host)
@@ -583,6 +611,27 @@ fun TvPlayerScreen(
         val code = errorCode
         if (code != null) parts.add("كود الخطأ $code")
         note = parts.joinToString(" • ")
+    }
+
+    fun failedSource(status: String) {
+        val index = sourceIndex
+        val source = plan.getOrNull(index) ?: plan.firstOrNull()
+        val target = source?.url ?: activeUrl
+        val label = source?.label ?: ("المصدر " + (index + 1))
+        StreamHealth.markFailed(context, target)
+        tried = tried + SourceAttempt(label, status)
+        val next = index + 1
+        if (next < plan.size && next < maxTries) {
+            sourceIndex = next
+            errorText = null
+            errorCode = null
+            note = "محاولة " + (next + 1) + " من " + maxTries
+            activeUrl = plan[next].url
+        } else {
+            errorCode = status
+            errorText = "القناة دي مش شغالة في قوايمك (جربت " + tried.size + " مصدر)"
+            errorHint = "اتجرب كل المصادر والجودات اللي عندك"
+        }
     }
 
     fun activate(index: Int) {
@@ -637,14 +686,14 @@ fun TvPlayerScreen(
         return list
     }
 
-    LaunchedEffect(exo, url, attempt) {
+    LaunchedEffect(exo, activeUrl, attempt) {
         SaqoulaAudio.stop()
         errorText = null
         errorHint = DEFAULT_ERROR_HINT
         showCode = false
         hasFrame = false
         ready = false
-        val clean = url.trim()
+        val clean = activeUrl
         if (clean.isEmpty()) {
             errorHint = EMPTY_URL_TEXT
             errorText = EMPTY_URL_TEXT
@@ -735,15 +784,14 @@ fun TvPlayerScreen(
         loadSeconds = 0
         while (true) {
             delay(1_000)
-            if (hasFrame || videoWidth() > 0) break
-            loadSeconds += 1
-            if (loadSeconds == 15 && errorText == null) {
-                errorCode = errorCode ?: "NO_FIRST_FRAME_15S"
-                errorHint = "المصدر بطيء — جرّب تاني أو اختار قناة تانية"
-                errorText = SLOW_SOURCE_TEXT
+            if (hasFrame || videoWidth() > 0) {
+                if (firstFrameMs == 0L) firstFrameMs = System.currentTimeMillis()
+                StreamHealth.markOk(context, activeUrl)
+                break
             }
-            if (loadSeconds >= 30) {
-                onClose()
+            loadSeconds += 1
+            if (loadSeconds >= ATTEMPT_SECONDS) {
+                failedSource(errorCode ?: ("مفيش فريم في " + ATTEMPT_SECONDS + " ثواني"))
                 break
             }
         }
@@ -770,7 +818,8 @@ fun TvPlayerScreen(
             }
 
             override fun onPlayerError(error: PlaybackException) {
-                errorCode = errorCodeLine(error)
+                val httpStatus = httpStatusOf(error)
+                errorCode = if (httpStatus != null) "HTTP " + httpStatus else errorCodeLine(error)
                 val picture = hasFrame || videoWidth() > 0
                 val codec = isRuntimeOrCodecError(error)
 
@@ -1556,6 +1605,17 @@ private fun PlayerMenuOverlay(
             }
         }
     }
+}
+
+private fun httpStatusOf(error: Throwable?): Int? {
+    var cause: Throwable? = error
+    var guard = 0
+    while (cause != null && guard < 6) {
+        if (cause is HttpDataSource.InvalidResponseCodeException) return cause.responseCode
+        cause = cause.cause
+        guard += 1
+    }
+    return null
 }
 
 /**
