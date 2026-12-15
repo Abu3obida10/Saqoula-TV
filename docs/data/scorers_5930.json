@@ -83,7 +83,7 @@
     {
       "rank": 5,
       "name": "Ousmane Dembélé",
-      "player_ar": null,
+      "player_ar": "عثمان ديمبيلي",
       "player_id": 39779,
       "team": "France",
       "team_ar": "فرنسا",
@@ -95,12 +95,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39779",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 6,
       "name": "Harry Kane",
-      "player_ar": null,
+      "player_ar": "هاري كين",
       "player_id": 1669,
       "team": "England",
       "team_ar": "إنجلترا",
@@ -112,12 +113,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1669",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 7,
       "name": "Mikel Oyarzabal",
-      "player_ar": null,
+      "player_ar": "ميكيل اويارزابال",
       "player_id": 39775,
       "team": "Spain",
       "team_ar": "إسبانيا",
@@ -129,7 +131,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39775",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
@@ -151,7 +154,7 @@
     {
       "rank": 9,
       "name": "Julian Quinones",
-      "player_ar": null,
+      "player_ar": "جوليان كينيونيس",
       "player_id": 44031,
       "team": "Mexico",
       "team_ar": "المكسيك",
@@ -163,7 +166,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44031",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 10,
@@ -185,7 +189,7 @@
     {
       "rank": 11,
       "name": "Bradley Barcola",
-      "player_ar": null,
+      "player_ar": "برادلي باركولا",
       "player_id": 102289,
       "team": "France",
       "team_ar": "فرنسا",
@@ -197,12 +201,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/102289",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 12,
       "name": "Brian Brobbey",
-      "player_ar": null,
+      "player_ar": "بريان بروبي",
       "player_id": 82864,
       "team": "Netherlands",
       "team_ar": "هولندا",
@@ -214,7 +219,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/82864",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
@@ -236,7 +242,7 @@
     {
       "rank": 14,
       "name": "Cody Gakpo",
-      "player_ar": null,
+      "player_ar": "كودي جاكبو",
       "player_id": 55881,
       "team": "Netherlands",
       "team_ar": "هولندا",
@@ -248,12 +254,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/55881",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 15,
       "name": "Deniz Undav",
-      "player_ar": null,
+      "player_ar": "دينيز أونداف",
       "player_id": 97612,
       "team": "Germany",
       "team_ar": "ألمانيا",
@@ -265,7 +272,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/97612",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     }
   ],
   "stats_fields": {
@@ -288,5 +296,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

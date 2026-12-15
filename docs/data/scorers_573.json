@@ -15,7 +15,7 @@
     {
       "rank": 1,
       "name": "Bryan Linssen",
-      "player_ar": null,
+      "player_ar": "بريان لينسين",
       "player_id": 7448,
       "team": "N.E.C. Nijmegen",
       "team_ar": "نيميخن",
@@ -27,7 +27,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/7448",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 2,
@@ -49,7 +50,7 @@
     {
       "rank": 3,
       "name": "Randal Kolo Muani",
-      "player_ar": null,
+      "player_ar": "راندال كولو مواني",
       "player_id": 51110,
       "team": "Juventus",
       "team_ar": "يوفنتوس",
@@ -61,7 +62,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51110",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 4,
@@ -100,7 +102,7 @@
     {
       "rank": 6,
       "name": "Fisnik Asllani",
-      "player_ar": null,
+      "player_ar": "فيسنيك أصلاني",
       "player_id": 105038,
       "team": "Hoffenheim",
       "team_ar": "هوفنهايم",
@@ -112,12 +114,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/105038",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 7,
       "name": "Oumar Diakité",
-      "player_ar": null,
+      "player_ar": "عمر دياكيتي",
       "player_id": 110915,
       "team": "Sturm Graz",
       "team_ar": "شتورم غراتس",
@@ -129,12 +132,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/110915",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
       "name": "Rayan",
-      "player_ar": null,
+      "player_ar": "ريان فيتور",
       "player_id": 127470,
       "team": "Bournemouth",
       "team_ar": "بورنموث",
@@ -146,7 +150,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/127470",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 9,
@@ -185,7 +190,7 @@
     {
       "rank": 11,
       "name": "Adam Hložek",
-      "player_ar": null,
+      "player_ar": "ادم هلوتشيك",
       "player_id": 76037,
       "team": "Hoffenheim",
       "team_ar": "هوفنهايم",
@@ -197,12 +202,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/76037",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 12,
       "name": "Clement Bischoff",
-      "player_ar": null,
+      "player_ar": "كليمنت بيشوف",
       "player_id": 141198,
       "team": "N.E.C. Nijmegen",
       "team_ar": "نيميخن",
@@ -214,12 +220,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/141198",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
       "name": "Corentin Tolisso",
-      "player_ar": null,
+      "player_ar": "كورينتين توليسو",
       "player_id": 2185,
       "team": "Lyon",
       "team_ar": "ليون",
@@ -231,7 +238,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/2185",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 14,
@@ -253,7 +261,7 @@
     {
       "rank": 15,
       "name": "Jarell Quansah",
-      "player_ar": null,
+      "player_ar": "جاريل كوانساه",
       "player_id": 105644,
       "team": "Bayer Leverkusen",
       "team_ar": "باير ليفركوزن",
@@ -265,7 +273,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/105644",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     }
   ],
   "stats_fields": {
@@ -288,5 +297,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

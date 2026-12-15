@@ -15,7 +15,7 @@
     {
       "rank": 1,
       "name": "Marin Jurina",
-      "player_ar": null,
+      "player_ar": "مارين جورينا",
       "player_id": 76670,
       "team": "BG Pathum United",
       "team_ar": "باثوم يونايتد",
@@ -27,7 +27,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/76670",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 2,
@@ -100,7 +101,7 @@
     {
       "rank": 6,
       "name": "Tiago Alves",
-      "player_ar": null,
+      "player_ar": "تياجو ألفيس",
       "player_id": 76157,
       "team": "Svay Rieng",
       "team_ar": "سيفاي رينج",
@@ -112,7 +113,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/76157",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 7,
@@ -162,7 +164,7 @@
       "rating": null,
       "yellow_cards": null,
       "red_cards": null,
-      "player_image": null,
+      "player_image": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Athletes/113130",
       "matches_played": null
     },
     {
@@ -253,7 +255,7 @@
     {
       "rank": 15,
       "name": "Parfait Guiagon",
-      "player_ar": null,
+      "player_ar": "بارفيه غياغون",
       "player_id": 77746,
       "team": "Al Taawoun",
       "team_ar": "التعاون",
@@ -265,7 +267,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/77746",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     }
   ],
   "stats_fields": {
@@ -288,5 +291,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

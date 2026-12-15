@@ -32,7 +32,7 @@
     {
       "rank": 2,
       "name": "Albian Ajeti",
-      "player_ar": null,
+      "player_ar": "ألبيان أجيتي",
       "player_id": 26448,
       "team": "FC Lugano",
       "team_ar": "لوجانو",
@@ -44,7 +44,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/26448",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 3,
@@ -66,7 +67,7 @@
     {
       "rank": 4,
       "name": "Edan Diop",
-      "player_ar": null,
+      "player_ar": "إيدان ديوب",
       "player_id": 127392,
       "team": "Monaco",
       "team_ar": "موناكو",
@@ -78,7 +79,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/127392",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 5,
@@ -117,7 +119,7 @@
     {
       "rank": 7,
       "name": "Ibrahim Osman",
-      "player_ar": null,
+      "player_ar": "إبراهيم عثمان",
       "player_id": 130012,
       "team": "Brighton",
       "team_ar": "برايتون",
@@ -129,7 +131,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/130012",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
@@ -151,7 +154,7 @@
     {
       "rank": 9,
       "name": "Mohamed Salah",
-      "player_ar": null,
+      "player_ar": "محمد صلاح",
       "player_id": 1439,
       "team": "Trabzonspor",
       "team_ar": "طرابزون سبور",
@@ -163,7 +166,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1439",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 10,
@@ -202,7 +206,7 @@
     {
       "rank": 12,
       "name": "Tolu Arokodare",
-      "player_ar": null,
+      "player_ar": "تولو أروكوداري",
       "player_id": 81278,
       "team": "Ajax",
       "team_ar": "أياكس",
@@ -214,12 +218,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/81278",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
       "name": "Ibrahim Adel",
-      "player_ar": null,
+      "player_ar": "إبراهيم عادل",
       "player_id": 70341,
       "team": "FC Nordsjælland",
       "team_ar": "نوردشيلاند",
@@ -231,7 +236,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/70341",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 14,
@@ -288,5 +294,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-15T17:45:04.060237+02:00",
+  "updated_at": "2026-12-15T20:17:43.123548+02:00",
   "matches_total": 109,
   "commentator_before": 0,
   "commentator_after": 10,
   "referee_before": 42,
   "referee_after": 44,
-  "referee_arabic_before": 1,
-  "referee_arabic_after": 5,
+  "referee_arabic_before": 0,
+  "referee_arabic_after": 6,
   "venue_before": 86,
   "venue_after": 86,
   "venue_arabic_before": 67,
   "venue_arabic_after": 67,
-  "arabic_names_filled": 3,
+  "arabic_names_filled": 1,
   "matches_json_cards_linked": 3,
-  "game_details_fields_filled": 6,
+  "game_details_fields_filled": 24,
   "added_this_run": {
-    "commentator_ar": 10,
-    "referee_ar": 0,
-    "venue_ar": 0
+    "commentator_ar": 8,
+    "referee_ar": 3,
+    "venue_ar": 2
   },
   "conflicts_skipped": [],
   "skipped_unmatched": [
@@ -29,6 +29,11 @@
     {
       "source": "kooora.com",
       "match": "زامورا - ريال بيتيس",
+      "reason": "مفيش مباراة مطابقة"
+    },
+    {
+      "source": "kooora.com",
+      "match": "قرطاجنة - إشبيلية",
       "reason": "مفيش مباراة مطابقة"
     },
     {
@@ -55,14 +60,6 @@
       "field": "commentator",
       "matched": false,
       "text": "🚨 ⚽️ | بداية المُباراة [الدوري الإنجليزي - الجولة الخامسة عشرة] : • [ ⚽️ ] توتنهام هوتسبير 🆚 هال سيتي [ ⚽️ ] 📺 • القناة "
-    },
-    {
-      "channel": "RealMadrIdArabic18",
-      "post": "https://t.me/RealMadrIdArabic18/386259",
-      "name": "عصام عبده",
-      "field": "commentator",
-      "matched": true,
-      "text": "📆 #الــمــبـــاراة_الــقــادمـــة : #𝐍𝐄𝐗𝐓𝐌𝐀𝐓𝐂𝐇 🔥 ⚪️ 🟣 ريـال مـدريـد 𝐕𝐒 ريـال أفـيـلا 🔵 🔴 • 🏆 #الــبــطــولــة : - كـاس م"
     }
   ],
   "sources": [
@@ -83,14 +80,7 @@
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "27 قناة، 438 بوست، 6 فيهم كلمة معلق/حكم، 2 فيهم اسم، 1 اتطبقوا"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4789401)",
-      "kind": "site",
-      "status": "error",
-      "note": "no_fields:div|cntr|div|cntsPopup|div|copyright|div|info icon-channel|div|item|div|iz-col|div|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|div|iz-row iz-row--space-btwn|div|iz-row iz-row--space-btwn iz-row--mobile-col|div|izooto-optin--content|div|izooto-optin--message mt-5|div|izooto-optin--sticky-header izooto-optin--preview-container|div|izooto-optin--title|div|linksMenuMobileView|div|loaderFullDiv|div|mainMenu|div|matchDetailsDiv|div|matchDtlsContent teamsnews|div|matchResult|div|matchScoreInfo|div|menuLinks|div|midBottom|div|midTop|div|newsFeedTitle|div|n ## div|rightMenu=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|linksMenuMobileView=للإعلان معنا سياسة الخصوصية ;; div|cntr=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|tab=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|title=محلية ;; div|item=محلية دوري ORA المصري كأس السوبر - كرة س",
-      "url": "https://www.yallakora.com/ksa-league/3040/match/115189/%d8%a3%d9%87%d9%84%d9%8a-%d8%ac%d8%af%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d9%81%d9%80%d9%80%d9%80%d9%80%d9%80%d8%a7%d9%82-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a"
+      "note": "26 قناة، 451 بوست، 5 فيهم كلمة معلق/حكم، 1 فيهم اسم، 0 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة 4906030)",
@@ -142,10 +132,17 @@
       "url": "https://www.yallakora.com/epl/3033/match/115070/%d9%84%d9%8a%d8%af%d8%b2-%d9%8a%d9%88%d9%86%d8%a7%d9%8a%d8%aa%d8%af-%d9%81%d9%88%d9%84%d9%87%d8%a7%d9%85-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a"
     },
     {
-      "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
+      "name": "yallakora.com (صفحة المباراة 4886719)",
       "kind": "site",
       "status": "error",
-      "note": "8 صفحة، 0 فيها بيانات، 8 فشلت"
+      "note": "no_fields:div|cntr|div|cntsPopup|div|copyright|div|item|div|iz-col|div|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|div|iz-row iz-row--space-btwn|div|iz-row iz-row--space-btwn iz-row--mobile-col|div|izooto-optin--content|div|izooto-optin--message mt-5|div|izooto-optin--sticky-header izooto-optin--preview-container|div|izooto-optin--title|div|linksMenuMobileView|div|loaderFullDiv|div|mainMenu|div|matchDetailsDiv|div|matchDtlsContent teamsnews|div|matchResult|div|matchScoreInfo|div|menuLinks|div|midBottom|div|midTop|div|newsFeedTitle|div|noDataNotfi|div|pagecnt ## div|rightMenu=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|linksMenuMobileView=للإعلان معنا سياسة الخصوصية ;; div|cntr=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|tab=المباريات الأخبار دوريات وبطولات مالتيمي ;; div|title=محلية ;; div|item=محلية دوري ORA المصري كأس السوبر - كرة س",
+      "url": "https://www.yallakora.com/african-confederation-cup/3051/match/114189/%d8%af%d9%8a%d8%b1%d8%a8%d8%a7%d9%86-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a3%d9%87%d9%84%d9%8a-%d8%b7%d8%b1%d8%a7%d8%a8%d9%84%d8%b3-%d8%a7%d9%84%d9%83%d9%88%d9%86%d9%81%d9%8a%d8%af%d8%b1%d8%a7%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a9"
+    },
+    {
+      "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
+      "kind": "site",
+      "status": "ok",
+      "note": "11 صفحة، 3 فيها بيانات، 8 فشلت"
     }
   ],
   "evidence": [
@@ -164,15 +161,6 @@
       "kickoff": "2026-12-15T22:00:00+02:00",
       "field": "commentator_ar",
       "value": "أحمد النفيسة",
-      "source": "kooora.com",
-      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
-    },
-    {
-      "game_id": 4906033,
-      "match": "Cartagena x Sevilla",
-      "kickoff": "2026-12-15T22:00:00+02:00",
-      "field": "commentator_ar",
-      "value": "عبدالله الشهري",
       "source": "kooora.com",
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
     },
@@ -204,6 +192,24 @@
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
     },
     {
+      "game_id": 4804785,
+      "match": "El Gounah x Abo Qir Semad",
+      "kickoff": "2026-12-15T17:00:00+02:00",
+      "field": "venue_ar",
+      "value": "ستاد خالد بشارة بالجونة",
+      "source": "yallakora.com",
+      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112126/%d8%a7%d9%84%d8%ac%d9%88%d9%86%d8%a9-%d8%a3%d8%a8%d9%88-%d9%82%d9%8a%d8%b1-%d9%84%d9%84%d8%a7%d8%b3%d9%85%d8%af%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
+    },
+    {
+      "game_id": 4804785,
+      "match": "El Gounah x Abo Qir Semad",
+      "kickoff": "2026-12-15T17:00:00+02:00",
+      "field": "referee_ar",
+      "value": "محمد التابعي الغازي",
+      "source": "yallakora.com",
+      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112126/%d8%a7%d9%84%d8%ac%d9%88%d9%86%d8%a9-%d8%a3%d8%a8%d9%88-%d9%82%d9%8a%d8%b1-%d9%84%d9%84%d8%a7%d8%b3%d9%85%d8%af%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
+    },
+    {
       "game_id": 4804787,
       "match": "El Qanah FC x Al Ittehad",
       "kickoff": "2026-12-15T20:00:00+02:00",
@@ -211,6 +217,24 @@
       "value": "بلال علام",
       "source": "kooora.com",
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+    },
+    {
+      "game_id": 4804787,
+      "match": "El Qanah FC x Al Ittehad",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "field": "venue_ar",
+      "value": "ستاد هيئة قناة السويس",
+      "source": "yallakora.com",
+      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112130/%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%b3%d9%83%d9%86%d8%af%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
+    },
+    {
+      "game_id": 4804787,
+      "match": "El Qanah FC x Al Ittehad",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "field": "referee_ar",
+      "value": "حماده القلاوى",
+      "source": "yallakora.com",
+      "proof": "https://www.yallakora.com/egyptian-league/3031/match/112130/%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%b3%d9%83%d9%86%d8%af%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
     },
     {
       "game_id": 4804789,
@@ -231,13 +255,13 @@
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
     },
     {
-      "game_id": 4906028,
-      "match": "Real Ávila x Real Madrid",
-      "kickoff": "2026-12-17T22:00:00+02:00",
-      "field": "commentator_ar",
-      "value": "عصام عبده",
-      "source": "telegram:@RealMadrIdArabic18",
-      "proof": "https://t.me/RealMadrIdArabic18/386259"
+      "game_id": 4789401,
+      "match": "Al Ahli Jeddah x Al Ettifaq",
+      "kickoff": "2026-12-15T19:00:00+02:00",
+      "field": "referee_ar",
+      "value": "0",
+      "source": "yallakora.com",
+      "proof": "https://www.yallakora.com/ksa-league/3040/match/115189/%d8%a3%d9%87%d9%84%d9%8a-%d8%ac%d8%af%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d9%81%d9%80%d9%80%d9%80%d9%80%d9%80%d8%a7%d9%82-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a"
     }
   ],
   "blocked_sources": [
@@ -258,6 +282,11 @@
     },
     {
       "name": "alnaassrr",
+      "kind": "telegram",
+      "status": "empty"
+    },
+    {
+      "name": "ml3bcom1",
       "kind": "telegram",
       "status": "empty"
     },

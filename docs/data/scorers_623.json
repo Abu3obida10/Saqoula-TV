@@ -15,7 +15,7 @@
     {
       "rank": 1,
       "name": "Prince Ampem",
-      "player_ar": null,
+      "player_ar": "برينس أمبيم",
       "player_id": 97367,
       "team": "Shanghai Port",
       "team_ar": "شنغهاي بورت",
@@ -27,12 +27,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/97367",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 2,
       "name": "Julian Quinones",
-      "player_ar": null,
+      "player_ar": "جوليان كينيونيس",
       "player_id": 44031,
       "team": "Qadisiya",
       "team_ar": "القادسية",
@@ -44,12 +45,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44031",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 3,
       "name": "Brayan Perea",
-      "player_ar": null,
+      "player_ar": "برايان بيريا",
       "player_id": 6232,
       "team": "Công An Hà Nội",
       "team_ar": "كاونج آن هانوي",
@@ -61,12 +63,13 @@
       "yellow_cards": 2,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/6232",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 4,
       "name": "Houssine Rahimi",
-      "player_ar": null,
+      "player_ar": "الحسين رحيمي",
       "player_id": 102030,
       "team": "Al Ain",
       "team_ar": "العين",
@@ -78,12 +81,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/102030",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 5,
       "name": "Ollie Watkins",
-      "player_ar": null,
+      "player_ar": "أولي واتكينز",
       "player_id": 50365,
       "team": "Al Hilal Riyadh",
       "team_ar": "الهلال",
@@ -95,7 +99,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50365",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 6,
@@ -117,7 +122,7 @@
     {
       "rank": 7,
       "name": "Baghdad Bounedjah",
-      "player_ar": null,
+      "player_ar": "بغداد بونجاح",
       "player_id": 46390,
       "team": "Al Shamal",
       "team_ar": "الشمال",
@@ -129,7 +134,8 @@
       "yellow_cards": 2,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/46390",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
@@ -168,7 +174,7 @@
     {
       "rank": 10,
       "name": "João Félix",
-      "player_ar": null,
+      "player_ar": "جواو فيليكس",
       "player_id": 60596,
       "team": "Al Nassr FC Riyadh",
       "team_ar": "النصر",
@@ -180,12 +186,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60596",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 11,
       "name": "Marcos Guilherme",
-      "player_ar": null,
+      "player_ar": "ماركوس غوليرمي",
       "player_id": 3142,
       "team": "Johor Darul Ta’zim",
       "team_ar": "جوهور دار التعظيم",
@@ -197,12 +204,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3142",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 12,
       "name": "Mehdi Taremi",
-      "player_ar": null,
+      "player_ar": "مهدي طارمي",
       "player_id": 55829,
       "team": "Al Wasl",
       "team_ar": "الوصل",
@@ -214,12 +222,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/55829",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
       "name": "Njiva Rakotoharimalala",
-      "player_ar": null,
+      "player_ar": "نيجيفا راكوتووهاريمالالا",
       "player_id": 67841,
       "team": "Ratchaburi FC",
       "team_ar": "راتشابوري",
@@ -231,7 +240,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/67841",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 14,
@@ -253,7 +263,7 @@
     {
       "rank": 15,
       "name": "Nicolas Gimenez",
-      "player_ar": null,
+      "player_ar": "نيكولاس خيمينيز",
       "player_id": 15447,
       "team": "Al Wasl",
       "team_ar": "الوصل",
@@ -265,7 +275,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/15447",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     }
   ],
   "stats_fields": {
@@ -288,5 +299,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

@@ -15,7 +15,7 @@
     {
       "rank": 1,
       "name": "Ahmed Khaldi",
-      "player_ar": null,
+      "player_ar": "أحمد خالدي",
       "player_id": 158955,
       "team": "USM Alger",
       "team_ar": "اتحاد العاصمة",
@@ -27,12 +27,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/158955",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 2,
       "name": "Ahmed Hammoudan",
-      "player_ar": null,
+      "player_ar": "أحمد حمودان",
       "player_id": 58881,
       "team": "AS Far Rabat",
       "team_ar": "الجيش الملكي",
@@ -44,12 +45,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/58881",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 3,
       "name": "Jonathan Sowah",
-      "player_ar": null,
+      "player_ar": "جوناثان سواه",
       "player_id": 138633,
       "team": "Singida Black Stars SC",
       "team_ar": "سينجيدا بلاك ستارز",
@@ -61,7 +63,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/138633",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 4,
@@ -83,7 +86,7 @@
     {
       "rank": 5,
       "name": "Ali Maaloul",
-      "player_ar": null,
+      "player_ar": "علي معلول",
       "player_id": 13061,
       "team": "CS Sfaxien",
       "team_ar": "الصفاقسي",
@@ -95,7 +98,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/13061",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 6,
@@ -117,7 +121,7 @@
     {
       "rank": 7,
       "name": "Adam Yusuph",
-      "player_ar": null,
+      "player_ar": "آدم يوسف",
       "player_id": 232143,
       "team": "Singida Black Stars SC",
       "team_ar": "سينجيدا بلاك ستارز",
@@ -129,12 +133,13 @@
       "yellow_cards": 1,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/232143",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
       "name": "Alou Doumbia",
-      "player_ar": null,
+      "player_ar": "ألو دومبيا",
       "player_id": 190395,
       "team": "Durban City",
       "team_ar": "ديربان سيتي",
@@ -146,7 +151,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/190395",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 9,
@@ -168,7 +174,7 @@
     {
       "rank": 10,
       "name": "Beni Namboka",
-      "player_ar": null,
+      "player_ar": "بني نامبوكا",
       "player_id": 189954,
       "team": "As Maniema Union",
       "team_ar": "أس مانيما يونيون",
@@ -180,12 +186,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/189954",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 11,
       "name": "Bouara Diarra",
-      "player_ar": null,
+      "player_ar": "بوارا ديارا",
       "player_id": 246228,
       "team": "CS Sfaxien",
       "team_ar": "الصفاقسي",
@@ -197,12 +204,13 @@
       "yellow_cards": 1,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/246228",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 12,
       "name": "Dago Tshibamba",
-      "player_ar": null,
+      "player_ar": "داغو تشيبامبا",
       "player_id": 184313,
       "team": "Primeiro De Agosto",
       "team_ar": "بريميرو دي أغوستو",
@@ -214,7 +222,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/184313",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
@@ -236,7 +245,7 @@
     {
       "rank": 14,
       "name": "Farid Boulaya",
-      "player_ar": null,
+      "player_ar": "فريد بولاية",
       "player_id": 47721,
       "team": "USM Alger",
       "team_ar": "اتحاد العاصمة",
@@ -248,7 +257,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/47721",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 15,
@@ -288,5 +298,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

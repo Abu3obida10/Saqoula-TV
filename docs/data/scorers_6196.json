@@ -66,7 +66,7 @@
     {
       "rank": 4,
       "name": "Ayase Ueda",
-      "player_ar": null,
+      "player_ar": "اياسي أويدا",
       "player_id": 67428,
       "team": "Japan",
       "team_ar": "اليابان",
@@ -78,7 +78,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/67428",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 5,
@@ -117,7 +118,7 @@
     {
       "rank": 7,
       "name": "Oday Dabbagh",
-      "player_ar": null,
+      "player_ar": "عدي الدباغ",
       "player_id": 62293,
       "team": "Palestine",
       "team_ar": "فلسطين",
@@ -129,12 +130,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/62293",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
       "name": "Mehdi Taremi",
-      "player_ar": null,
+      "player_ar": "مهدي طارمي",
       "player_id": 55829,
       "team": "Iran",
       "team_ar": "إيران",
@@ -146,7 +148,8 @@
       "yellow_cards": null,
       "red_cards": 1,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/55829",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 9,
@@ -168,7 +171,7 @@
     {
       "rank": 10,
       "name": "Heung-Min Son",
-      "player_ar": null,
+      "player_ar": "هيونج مين سون",
       "player_id": 792,
       "team": "South Korea",
       "team_ar": "كوريا الجنوبية",
@@ -180,7 +183,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/792",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 11,
@@ -288,5 +292,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

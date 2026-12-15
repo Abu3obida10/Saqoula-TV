@@ -15,7 +15,7 @@
     {
       "rank": 1,
       "name": "Donyell Malen",
-      "player_ar": null,
+      "player_ar": "دونيل مالين",
       "player_id": 55429,
       "team": "AS Roma",
       "team_ar": "روما",
@@ -27,12 +27,13 @@
       "yellow_cards": null,
       "red_cards": 1,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/55429",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 2,
       "name": "Gustavo Varela",
-      "player_ar": null,
+      "player_ar": "غوستافو فاريلا",
       "player_id": 157499,
       "team": "Monza",
       "team_ar": "مونزا",
@@ -44,12 +45,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/157499",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 3,
       "name": "Nikola Krstovic",
-      "player_ar": null,
+      "player_ar": "نيكولا كرستوفيتش",
       "player_id": 70313,
       "team": "Atalanta",
       "team_ar": "أتالانتا",
@@ -61,12 +63,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/70313",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 4,
       "name": "Marcus Thuram",
-      "player_ar": null,
+      "player_ar": "ماركوس تورام",
       "player_id": 50383,
       "team": "Inter Milan",
       "team_ar": "إنتر ميلان",
@@ -78,12 +81,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50383",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 5,
       "name": "Antonio Raimondo",
-      "player_ar": null,
+      "player_ar": "أنطونيو ريموندو",
       "player_id": 112947,
       "team": "Frosinone",
       "team_ar": "فروزينوني",
@@ -95,12 +99,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/112947",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 6,
       "name": "Pio Esposito",
-      "player_ar": null,
+      "player_ar": "فرانشيسكو بيو إسبوزيتو",
       "player_id": 132144,
       "team": "Inter Milan",
       "team_ar": "إنتر ميلان",
@@ -112,12 +117,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/132144",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 7,
       "name": "Anastasios Douvikas",
-      "player_ar": null,
+      "player_ar": "أناستاسيوس دوفيكاس",
       "player_id": 78176,
       "team": "Como",
       "team_ar": "كومو",
@@ -129,7 +135,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/78176",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
@@ -168,7 +175,7 @@
     {
       "rank": 10,
       "name": "Adrien Rabiot",
-      "player_ar": null,
+      "player_ar": "ادريان رابيو",
       "player_id": 2221,
       "team": "AC Milan",
       "team_ar": "ميلان",
@@ -180,7 +187,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/2221",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 11,
@@ -219,7 +227,7 @@
     {
       "rank": 13,
       "name": "Christian Pulisic",
-      "player_ar": null,
+      "player_ar": "كريستيان بوليسيتش",
       "player_id": 40643,
       "team": "AC Milan",
       "team_ar": "ميلان",
@@ -231,12 +239,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/40643",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 14,
       "name": "Mateo Pellegrino",
-      "player_ar": null,
+      "player_ar": "ماتيو بيليجرينو",
       "player_id": 88570,
       "team": "Fiorentina",
       "team_ar": "فيورنتينا",
@@ -248,7 +257,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/88570",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 15,
@@ -288,5 +298,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

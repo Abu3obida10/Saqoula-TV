@@ -32,7 +32,7 @@
     {
       "rank": 2,
       "name": "Anastasios Douvikas",
-      "player_ar": null,
+      "player_ar": "أناستاسيوس دوفيكاس",
       "player_id": 78176,
       "team": "Como",
       "team_ar": "كومو",
@@ -44,7 +44,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/78176",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 3,
@@ -117,7 +118,7 @@
     {
       "rank": 7,
       "name": "Serhou Guirassy",
-      "player_ar": null,
+      "player_ar": "سيرو جيراسي",
       "player_id": 38053,
       "team": "Borussia Dortmund",
       "team_ar": "بوروسيا دورتموند",
@@ -129,12 +130,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/38053",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
       "name": "Donyell Malen",
-      "player_ar": null,
+      "player_ar": "دونيل مالين",
       "player_id": 55429,
       "team": "AS Roma",
       "team_ar": "روما",
@@ -146,12 +148,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/55429",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 9,
       "name": "Aleksey Batrakov",
-      "player_ar": null,
+      "player_ar": "ألكسي بارتراكوف",
       "player_id": 154556,
       "team": "Galatasaray",
       "team_ar": "جالطة سراي",
@@ -163,7 +166,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/154556",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 10,
@@ -185,7 +189,7 @@
     {
       "rank": 11,
       "name": "Fabián Ruiz",
-      "player_ar": null,
+      "player_ar": "فبيان رويز",
       "player_id": 27109,
       "team": "PSG",
       "team_ar": "باريس سان جيرمان",
@@ -197,12 +201,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/27109",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 12,
       "name": "Ousmane Dembélé",
-      "player_ar": null,
+      "player_ar": "عثمان ديمبيلي",
       "player_id": 39779,
       "team": "PSG",
       "team_ar": "باريس سان جيرمان",
@@ -214,7 +219,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39779",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
@@ -236,7 +242,7 @@
     {
       "rank": 14,
       "name": "Harry Kane",
-      "player_ar": null,
+      "player_ar": "هاري كين",
       "player_id": 1669,
       "team": "Bayern Munich",
       "team_ar": "بايرن ميونخ",
@@ -248,7 +254,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1669",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 15,
@@ -288,5 +295,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

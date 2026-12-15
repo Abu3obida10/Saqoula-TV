@@ -15,7 +15,7 @@
     {
       "rank": 1,
       "name": "Esteban Lepaul",
-      "player_ar": null,
+      "player_ar": "استيبان ليبول",
       "player_id": 151512,
       "team": "Rennes",
       "team_ar": "رين",
@@ -27,7 +27,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/151512",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 2,
@@ -49,7 +50,7 @@
     {
       "rank": 3,
       "name": "Elye Wahi",
-      "player_ar": null,
+      "player_ar": "سيب إيلي واهي",
       "player_id": 86597,
       "team": "OGC Nice",
       "team_ar": "نيس",
@@ -61,12 +62,13 @@
       "yellow_cards": 4,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/86597",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 4,
       "name": "Lassine Sinayoko",
-      "player_ar": null,
+      "player_ar": "لاسين سينايكو",
       "player_id": 90958,
       "team": "Paris FC",
       "team_ar": "باريس إف سي",
@@ -78,12 +80,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/90958",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 5,
       "name": "Cameron Archer",
-      "player_ar": null,
+      "player_ar": "كاميرون آرتشر",
       "player_id": 101407,
       "team": "Auxerre",
       "team_ar": "أوكسير",
@@ -95,12 +98,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/101407",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 6,
       "name": "Boulaye Dia",
-      "player_ar": null,
+      "player_ar": "بولاي ديا",
       "player_id": 61925,
       "team": "Rennes",
       "team_ar": "رين",
@@ -112,12 +116,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/61925",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 7,
       "name": "Abdallah Sima",
-      "player_ar": null,
+      "player_ar": "عبد الله ديبو سيما",
       "player_id": 82140,
       "team": "Lens",
       "team_ar": "لانس",
@@ -129,7 +134,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/82140",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
@@ -151,7 +157,7 @@
     {
       "rank": 9,
       "name": "Josh Maja",
-      "player_ar": null,
+      "player_ar": "جوش ماجا",
       "player_id": 46661,
       "team": "Le Havre",
       "team_ar": "لوهافر",
@@ -163,12 +169,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/46661",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 10,
       "name": "Louis Mafouta",
-      "player_ar": null,
+      "player_ar": "لويس مافوتا",
       "player_id": 106382,
       "team": "Le Mans",
       "team_ar": "لو مان",
@@ -180,12 +187,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/106382",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 11,
       "name": "Ludovic Ajorque",
-      "player_ar": null,
+      "player_ar": "لودوفيتش أجورك",
       "player_id": 60318,
       "team": "Brest",
       "team_ar": "بريست",
@@ -197,12 +205,13 @@
       "yellow_cards": 5,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60318",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 12,
       "name": "Casper Tengstedt",
-      "player_ar": null,
+      "player_ar": "جاسبير تينجستيدت",
       "player_id": 81034,
       "team": "Toulouse",
       "team_ar": "تولوز",
@@ -214,12 +223,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/81034",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
       "name": "Amine El Ouazzani",
-      "player_ar": null,
+      "player_ar": "أمين الوزاني",
       "player_id": 124620,
       "team": "Angers",
       "team_ar": "أنجيه",
@@ -231,12 +241,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/124620",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 14,
       "name": "Florian Thauvin",
-      "player_ar": null,
+      "player_ar": "فلوران توفين",
       "player_id": 2205,
       "team": "Lens",
       "team_ar": "لانس",
@@ -248,12 +259,13 @@
       "yellow_cards": 5,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/2205",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 15,
       "name": "Ernest Nuamah",
-      "player_ar": null,
+      "player_ar": "إرنست نوواما",
       "player_id": 115749,
       "team": "Lyon",
       "team_ar": "ليون",
@@ -265,7 +277,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/115749",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     }
   ],
   "stats_fields": {
@@ -288,5 +301,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

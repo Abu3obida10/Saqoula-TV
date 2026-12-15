@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-15T17:44:17.196280+02:00",
+  "updated_at": "2026-12-15T20:16:39.260508+02:00",
   "source": "scripts/player_names.py",
   "note": "أسماء اللاعبين من مصادر عربية (filgoal / btolat / youm7 / kooora / 365Scores العربي / koraplus / jadwallive / winwin / goal عربي / الموقع الرسمي للأهلي). أي اسم مش متأكدين منه = null، مفيش ترجمة حرفية.",
   "players": {
-    "distinct": 328,
+    "distinct": 337,
     "arabized": 94,
     "unknown": [
       "Abbosbek Fayzullaev",
@@ -11,6 +11,7 @@
       "Abdellah Ziani",
       "Abdelrahman Magdi",
       "Abdulaziz Al Dhuwayhi",
+      "Abdullah Al Salem",
       "Abed Jarwan",
       "Aboubacar Camara",
       "Aboubacar Diakité",
@@ -140,6 +141,7 @@
       "Ismaila Sarr",
       "Ivan Jordan Nana",
       "Ivan Toney",
+      "Jack Hendry",
       "Jackson Irvine",
       "Jamal Musiala",
       "Jarell Quansah",
@@ -176,6 +178,7 @@
       "Masoud Juma",
       "Mateo Pellegrino",
       "Mateo Retegui",
+      "Matheus Gonçalves",
       "Matthias Phaeton",
       "Maurice Krattenmacher",
       "Mehdi Taremi",
@@ -189,6 +192,7 @@
       "Mohamed Salah",
       "Mohammed Al Qahtani",
       "Musa Al-Taamari",
+      "Nacho Fernández",
       "Niclas Füllkrug",
       "Nicolas Gimenez",
       "Nicolò Tresoldi",
@@ -196,6 +200,7 @@
       "Nikola Krstovic",
       "Njiva Rakotoharimalala",
       "Noah Holm",
+      "Nour Alaa",
       "Nour El Sayed",
       "Oday Dabbagh",
       "Ollie Watkins",
@@ -230,6 +235,7 @@
       "Tijjani Reijnders",
       "Tolu Arokodare",
       "Troy Parrott",
+      "Wenderson Galeno",
       "Yahya Al-Bakheet",
       "Yakhouba Barry",
       "Yaseen Al-Bakheet",
@@ -238,12 +244,15 @@
       "Youcef Belaili",
       "Younes Ebnoutalib",
       "Youssef En-Nesyri",
+      "Youssry Wahid",
       "Yuito Suzuki",
+      "Zakaria Hawsawi",
+      "Ziad Farag",
       "Ángel Pérez"
     ],
     "scorer_rows": 360,
-    "goal_entries": 62,
-    "assist_entries": 45
+    "goal_entries": 78,
+    "assist_entries": 49
   },
   "channels": {
     "distinct": 10,

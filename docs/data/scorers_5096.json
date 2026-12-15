@@ -15,7 +15,7 @@
     {
       "rank": 1,
       "name": "Gonzalo García",
-      "player_ar": null,
+      "player_ar": "جونزالو جارسيا",
       "player_id": 138469,
       "team": "Real Madrid",
       "team_ar": "ريال مدريد",
@@ -27,12 +27,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/138469",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 2,
       "name": "Marcos Leonardo",
-      "player_ar": null,
+      "player_ar": "ماركوس ليوناردو",
       "player_id": 79525,
       "team": "Al Hilal Riyadh",
       "team_ar": "الهلال",
@@ -44,12 +45,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/79525",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 3,
       "name": "Serhou Guirassy",
-      "player_ar": null,
+      "player_ar": "سيرو جيراسي",
       "player_id": 38053,
       "team": "Borussia Dortmund",
       "team_ar": "بوروسيا دورتموند",
@@ -61,7 +63,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/38053",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 4,
@@ -83,7 +86,7 @@
     {
       "rank": 5,
       "name": "Cole Palmer",
-      "player_ar": null,
+      "player_ar": "كول بالمر",
       "player_id": 78535,
       "team": "Manchester City",
       "team_ar": "مانشستر سيتي",
@@ -95,12 +98,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/78535",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 6,
       "name": "Fabián Ruiz",
-      "player_ar": null,
+      "player_ar": "فبيان رويز",
       "player_id": 27109,
       "team": "PSG",
       "team_ar": "باريس سان جيرمان",
@@ -112,7 +116,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/27109",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 7,
@@ -134,7 +139,7 @@
     {
       "rank": 8,
       "name": "Harry Kane",
-      "player_ar": null,
+      "player_ar": "هاري كين",
       "player_id": 1669,
       "team": "Bayern Munich",
       "team_ar": "بايرن ميونخ",
@@ -146,7 +151,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1669",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 9,
@@ -168,7 +174,7 @@
     {
       "rank": 10,
       "name": "Kenan Yıldız",
-      "player_ar": null,
+      "player_ar": "كينان يلدز",
       "player_id": 136674,
       "team": "Juventus",
       "team_ar": "يوفنتوس",
@@ -180,12 +186,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/136674",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 11,
       "name": "Michael Olise",
-      "player_ar": null,
+      "player_ar": "مايكل أوليز",
       "player_id": 65785,
       "team": "Bayern Munich",
       "team_ar": "بايرن ميونخ",
@@ -197,12 +204,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/65785",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 12,
       "name": "Pedro Neto",
-      "player_ar": null,
+      "player_ar": "بيدرو نيتو",
       "player_id": 48680,
       "team": "Chelsea",
       "team_ar": "تشيلسي",
@@ -214,12 +222,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48680",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
       "name": "Phil Foden",
-      "player_ar": null,
+      "player_ar": "فيل فودين",
       "player_id": 46494,
       "team": "Manchester City",
       "team_ar": "مانشستر سيتي",
@@ -231,7 +240,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/46494",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 14,
@@ -253,7 +263,7 @@
     {
       "rank": 15,
       "name": "Jamal Musiala",
-      "player_ar": null,
+      "player_ar": "جمال موسيالا",
       "player_id": 78061,
       "team": "Bayern Munich",
       "team_ar": "بايرن ميونخ",
@@ -265,7 +275,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/78061",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     }
   ],
   "stats_fields": {
@@ -288,5 +299,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

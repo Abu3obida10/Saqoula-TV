@@ -15,7 +15,7 @@
     {
       "rank": 1,
       "name": "Patrik Schick",
-      "player_ar": null,
+      "player_ar": "باتريك شيك",
       "player_id": 12123,
       "team": "Bayer Leverkusen",
       "team_ar": "باير ليفركوزن",
@@ -27,12 +27,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/12123",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 2,
       "name": "Niclas Füllkrug",
-      "player_ar": null,
+      "player_ar": "نيكلاس فولكروج",
       "player_id": 43063,
       "team": "Werder Bremen",
       "team_ar": "فيردر بريمن",
@@ -44,7 +45,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/43063",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 3,
@@ -66,7 +68,7 @@
     {
       "rank": 4,
       "name": "Phillip Tietz",
-      "player_ar": null,
+      "player_ar": "فيليب تيتز",
       "player_id": 43291,
       "team": "Mainz 05",
       "team_ar": "ماينز 05",
@@ -78,12 +80,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/43291",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 5,
       "name": "Younes Ebnoutalib",
-      "player_ar": null,
+      "player_ar": "يونس بن طالب",
       "player_id": 195937,
       "team": "Eintracht Frankfurt",
       "team_ar": "آينتراخت فرانكفورت",
@@ -95,12 +98,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/195937",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 6,
       "name": "Felix Nmecha",
-      "player_ar": null,
+      "player_ar": "فيليكس نميشا",
       "player_id": 81207,
       "team": "Borussia Dortmund",
       "team_ar": "بوروسيا دورتموند",
@@ -112,12 +116,13 @@
       "yellow_cards": 5,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/81207",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 7,
       "name": "Michael Olise",
-      "player_ar": null,
+      "player_ar": "مايكل أوليز",
       "player_id": 65785,
       "team": "Bayern Munich",
       "team_ar": "بايرن ميونخ",
@@ -129,12 +134,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/65785",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
       "name": "Michael Gregoritsch",
-      "player_ar": null,
+      "player_ar": "ميكائيل جريجوريتش",
       "player_id": 38052,
       "team": "FC Augsburg",
       "team_ar": "أوجسبورج",
@@ -146,12 +152,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/38052",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 9,
       "name": "Jonathan Burkardt",
-      "player_ar": null,
+      "player_ar": "جوناثان بوركاردت",
       "player_id": 61469,
       "team": "Eintracht Frankfurt",
       "team_ar": "آينتراخت فرانكفورت",
@@ -163,12 +170,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/61469",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 10,
       "name": "Rômulo",
-      "player_ar": null,
+      "player_ar": "رومولو",
       "player_id": 105501,
       "team": "RB Leipzig",
       "team_ar": "لايبزيج",
@@ -180,12 +188,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/105501",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 11,
       "name": "Yuito Suzuki",
-      "player_ar": null,
+      "player_ar": "يويتو سوزوكي",
       "player_id": 83481,
       "team": "Freiburg",
       "team_ar": "فرايبورج",
@@ -197,12 +206,13 @@
       "yellow_cards": null,
       "red_cards": 1,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/83481",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 12,
       "name": "Christopher Nkunku",
-      "player_ar": null,
+      "player_ar": "كريستوفر نكونكو",
       "player_id": 27702,
       "team": "RB Leipzig",
       "team_ar": "لايبزيج",
@@ -214,7 +224,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/27702",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
@@ -253,7 +264,7 @@
     {
       "rank": 15,
       "name": "Maurice Krattenmacher",
-      "player_ar": null,
+      "player_ar": "موريس كراتينماخر",
       "player_id": 177252,
       "team": "SV 07 Elversberg",
       "team_ar": "إلفرسبيرج",
@@ -265,7 +276,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/177252",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     }
   ],
   "stats_fields": {
@@ -288,5 +300,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

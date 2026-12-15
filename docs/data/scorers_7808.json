@@ -32,7 +32,7 @@
     {
       "rank": 2,
       "name": "Hussein El Shahat",
-      "player_ar": null,
+      "player_ar": "حسين الشحات",
       "player_id": 51614,
       "team": "Al Ahly SC",
       "team_ar": "الأهلي",
@@ -44,12 +44,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51614",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 3,
       "name": "Mahmoud El Halawani",
-      "player_ar": null,
+      "player_ar": "محمود الحلواني",
       "player_id": 245368,
       "team": "Modern Sport FC",
       "team_ar": "مودرن سبورت",
@@ -61,12 +62,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/245368",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 4,
       "name": "Shady Hussein",
-      "player_ar": null,
+      "player_ar": "شادي حسين",
       "player_id": 85743,
       "team": "Al Mokawloon Al Arab",
       "team_ar": "المقاولون العرب",
@@ -78,12 +80,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/85743",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 5,
       "name": "Ahmed Abdelkader",
-      "player_ar": null,
+      "player_ar": "أحمد عبدالقادر",
       "player_id": 85949,
       "team": "Pyramids",
       "team_ar": "بيراميدز",
@@ -95,12 +98,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/85949",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 6,
       "name": "Ghanam Mohamed",
-      "player_ar": null,
+      "player_ar": "غنام محمد",
       "player_id": 60444,
       "team": "Modern Sport FC",
       "team_ar": "مودرن سبورت",
@@ -112,7 +116,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60444",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 7,
@@ -134,7 +139,7 @@
     {
       "rank": 8,
       "name": "Abdelrahman Magdi",
-      "player_ar": null,
+      "player_ar": "عبد الرحمن مجدي",
       "player_id": 52948,
       "team": "Pyramids",
       "team_ar": "بيراميدز",
@@ -146,7 +151,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52948",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 9,
@@ -168,7 +174,7 @@
     {
       "rank": 10,
       "name": "Ahmed Abdin",
-      "player_ar": null,
+      "player_ar": "أحمد عابدين",
       "player_id": 176706,
       "team": "Wadi Degla",
       "team_ar": "وادي دجلة",
@@ -180,7 +186,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/176706",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 11,
@@ -236,7 +243,7 @@
     {
       "rank": 14,
       "name": "Ahmed Refaat",
-      "player_ar": null,
+      "player_ar": "أحمد رفعت",
       "player_id": 217832,
       "team": "Wadi Degla",
       "team_ar": "وادي دجلة",
@@ -248,12 +255,13 @@
       "yellow_cards": 1,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/217832",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 15,
       "name": "Ahmed Tarek",
-      "player_ar": null,
+      "player_ar": "أحمد طارق",
       "player_id": 206833,
       "team": "El Geish",
       "team_ar": "طلائع الجيش",
@@ -265,7 +273,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/206833",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     }
   ],
   "stats_fields": {
@@ -288,5 +297,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

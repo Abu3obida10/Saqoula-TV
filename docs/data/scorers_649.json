@@ -15,7 +15,7 @@
     {
       "rank": 1,
       "name": "Ivan Toney",
-      "player_ar": null,
+      "player_ar": "ايفان توني",
       "player_id": 38192,
       "team": "Al Ahli Jeddah",
       "team_ar": "أهلي جدة",
@@ -27,12 +27,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/38192",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 2,
       "name": "Cristiano Ronaldo",
-      "player_ar": null,
+      "player_ar": "كريستيانو رونالدو",
       "player_id": 817,
       "team": "Al Nassr FC Riyadh",
       "team_ar": "النصر",
@@ -44,12 +45,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/817",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 3,
       "name": "Julien Domingues",
-      "player_ar": null,
+      "player_ar": "جوليان دومينغيز",
       "player_id": 201858,
       "team": "Al-Kholood",
       "team_ar": "الخلود",
@@ -61,12 +63,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/201858",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 4,
       "name": "Ollie Watkins",
-      "player_ar": null,
+      "player_ar": "أولي واتكينز",
       "player_id": 50365,
       "team": "Al Hilal Riyadh",
       "team_ar": "الهلال",
@@ -78,12 +81,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50365",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 5,
       "name": "Youssef En-Nesyri",
-      "player_ar": null,
+      "player_ar": "يوسف النصيري",
       "player_id": 44866,
       "team": "Ittihad Jeddah",
       "team_ar": "الاتحاد",
@@ -95,12 +99,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44866",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 6,
       "name": "Alexandre Mendy",
-      "player_ar": null,
+      "player_ar": "ألكسندر نويل ميندي",
       "player_id": 37852,
       "team": "Al Faysaly",
       "team_ar": "الفيصلي",
@@ -112,12 +117,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/37852",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 7,
       "name": "Gabriel Martinelli",
-      "player_ar": null,
+      "player_ar": "غابرييل مارتينلي",
       "player_id": 65748,
       "team": "Al Hilal Riyadh",
       "team_ar": "الهلال",
@@ -129,12 +135,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/65748",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
       "name": "Tijjani Reijnders",
-      "player_ar": null,
+      "player_ar": "تيجاني ريندرز",
       "player_id": 50904,
       "team": "Qadisiya",
       "team_ar": "القادسية",
@@ -146,12 +153,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50904",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 9,
       "name": "Mateo Retegui",
-      "player_ar": null,
+      "player_ar": "ماتيو ريتيجي",
       "player_id": 64506,
       "team": "Qadisiya",
       "team_ar": "القادسية",
@@ -163,12 +171,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/64506",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 10,
       "name": "Alexandre Lacazette",
-      "player_ar": null,
+      "player_ar": "الكسندر لاكازيت",
       "player_id": 2191,
       "team": "NEOM SC",
       "team_ar": "نيوم",
@@ -180,7 +189,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/2191",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 11,
@@ -202,7 +212,7 @@
     {
       "rank": 12,
       "name": "George Ilenikhena",
-      "player_ar": null,
+      "player_ar": "جورج إيلينيكنا",
       "player_id": 128972,
       "team": "Ittihad Jeddah",
       "team_ar": "الاتحاد",
@@ -214,12 +224,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/128972",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
       "name": "Iker Kortajarena",
-      "player_ar": null,
+      "player_ar": "إيكر كورتاجارينا",
       "player_id": 100959,
       "team": "Al-Kholood",
       "team_ar": "الخلود",
@@ -231,7 +242,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/100959",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 14,
@@ -253,7 +265,7 @@
     {
       "rank": 15,
       "name": "Julian Quinones",
-      "player_ar": null,
+      "player_ar": "جوليان كينيونيس",
       "player_id": 44031,
       "team": "Qadisiya",
       "team_ar": "القادسية",
@@ -265,7 +277,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44031",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     }
   ],
   "stats_fields": {
@@ -288,5 +301,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-15T17:42:10.150337+02:00"
+  "fetched_at": "2026-12-15T20:13:29.345753+02:00"
 }

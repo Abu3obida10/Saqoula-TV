@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:43:09.663753+02:00",
+  "updated_at": "2026-12-15T20:14:34.747401+02:00",
   "source": "espn.com",
   "leagues": {
     "egy.1": {
@@ -115,24 +115,6 @@
       "name_ar": "esp.copa_del_rey",
       "fixtures_matched": [
         {
-          "event": "401938071",
-          "home": "Zamora CF",
-          "away": "Real Betis",
-          "fixture": "Zamora CF × Real Betis"
-        },
-        {
-          "event": "401938086",
-          "home": "CE Europa",
-          "away": "Málaga",
-          "fixture": "CE Europa × Malaga"
-        },
-        {
-          "event": "401938080",
-          "home": "Real Zaragoza",
-          "away": "Barcelona",
-          "fixture": "Real Zaragoza × FC Barcelona"
-        },
-        {
           "event": "401938072",
           "home": "FC Cartagena",
           "away": "Sevilla",
@@ -163,12 +145,6 @@
           "fixture": "Castellon × Albacete"
         },
         {
-          "event": "401938081",
-          "home": "Arosa",
-          "away": "Atlético Madrid",
-          "fixture": "Arosa SC × Atletico Madrid"
-        },
-        {
           "event": "401938067",
           "home": "Rayo Majadahonda",
           "away": "Osasuna",
@@ -191,12 +167,6 @@
           "home": "Cádiz",
           "away": "Sporting Gijón",
           "fixture": "Cadiz CF × Sporting Gijon"
-        },
-        {
-          "event": "401938083",
-          "home": "Real Ávila",
-          "away": "Real Madrid",
-          "fixture": "Real Ávila × Real Madrid"
         },
         {
           "event": "401938070",
