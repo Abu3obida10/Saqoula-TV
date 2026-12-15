@@ -1,6 +1,8 @@
 name: Collect data
 
 on:
+  schedule:
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -9,8 +11,6 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    env:
-      PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
 
@@ -19,5 +19,161 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Probe 3
-        run: python scripts/probe3.py
+      - name: Collect
+        run: python scripts/collect.py
+
+      - name: Collect matches
+        continue-on-error: true
+        run: python scripts/collect_matches.py --only matches
+
+      # 0.18.0: كل مباريات اليوم + الـ7 أيام الجاية من 5 بطولات → docs/data/fixtures.json
+      - name: Collect all fixtures
+        continue-on-error: true
+        run: python scripts/collect_fixtures.py
+
+      # 0.20.0: جدول الترتيب الكامل للبطولات المهمة → docs/data/standings.json
+      - name: Collect standings
+        continue-on-error: true
+        run: python scripts/collect_standings.py
+
+      # 0.56.0: مجموعات الترتيب (أبطال أفريقيا/آسيا/أمم أوروبا/كأس العالم) + شيل
+      # صفوف المصدر البديلة → standings.json فيها group/groups + تقرير
+      - name: Standings groups
+        continue-on-error: true
+        run: python scripts/standings_groups.py
+
+      # 0.32.0: ملف هدافين لكل بطولة في standings.json → docs/data/scorers_<competition_id>.json
+      # (الغلاف ده بيعالج شكل athletesStats اللي بييجي list في البريميرليج وكأس الخليج)
+      - name: Collect competition scorers
+        continue-on-error: true
+        timeout-minutes: 9
+        run: python scripts/collect_competition_scorers.py
+
+      - name: Collect team tables
+        continue-on-error: true
+        run: python scripts/collect_matches.py --only teams
+
+      - name: Collect league scorers
+        continue-on-error: true
+        run: python scripts/collect_matches.py --only scorers
+
+      - name: Enrich arabic names and logos
+        continue-on-error: true
+        run: python scripts/enrich_arabic.py
+
+      # 0.29.0: القنوات الناقلة لكل مباراة (مش مباريات اليوم بس) + تكملة الأسماء العربية
+      - name: Collect match channels
+        continue-on-error: true
+        run: python scripts/collect_channels.py
+
+      # 0.29.0: شعارات دوري أبطال أوروبا الناقصة في clubs.json وstandings.json
+      - name: Fill missing club logos
+        continue-on-error: true
+        run: python scripts/enrich_clubs.py
+
+      # 0.31.0: الاستاد والحكم والتشكيلات وأهداف كل فريق بصور اللاعبين → docs/data/game_details.json
+      - name: Collect match details
+        continue-on-error: true
+        run: python scripts/collect_game_details.py
+
+      # 0.46.0: FotMob — التشكيلات والحكم والملعب والحضور وقنوات مصر وحكام الفيديو
+      - name: Collect FotMob lineups and TV listings
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python scripts/collect_fotmob.py
+
+      # ESPN احتياطي: scoreboard يوم-بيوم + summary للحدث + standings
+      - name: Collect ESPN scoreboard and standings
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/collect_espn.py
+
+      # تشكيلات ESPN الفعلية (ساعة قبل المباراة)
+      - name: Collect ESPN lineups near kickoff
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/collect_espn_lineups.py
+
+      # التشكيلات من 365scores (الأساسي 11 + البدلاء + الخطة + الصور)
+      - name: Collect 365scores lineups
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python scripts/collect_lineups.py
+
+      # إحصائيات اللاعبين الكاملة في ملفات الهدافين: جزاءات (سجل/ضيّع) وتقييم وكرت وتمريرات
+      - name: Enrich scorer statistics
+        continue-on-error: true
+        run: python scripts/enrich_scorers.py
+
+      # 0.56.0: ترتيب الأسيست + تمريرات كل هداف من جدول Assists اللي عند المصدر
+      # → assists_ranking وassists في scorers_*.json + assists_report.json
+      - name: Enrich scorer assists
+        continue-on-error: true
+        run: python scripts/enrich_scorers_assists.py
+
+      # 0.32.0: فحص كل مصادر القنوات اللي بعتها صاحب المشروع
+      - name: Probe sources
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/probe_sources.py
+
+      # 0.32.0: القنوات من المصادر الشغالة بس + أسماء أندية عربية إضافية → fixtures.json
+      - name: Channels from sources
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/collect_source_channels.py
+
+      # 0.40.0: المعلق والحكم والملعب العربي
+      - name: Collect commentators and officials
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/collect_officials.py
+
+      # 0.45.0: القناة والمنصة والمعلق والأقمار من live-feed.net/tv-guide
+      - name: Collect live-feed channels and commentators
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/collect_livefeed.py
+
+      # 0.56.0: إحصائيات كل مباراة (استحواذ/تسديدات/على المرمى/ركنيات/أخطاء/تسلل/كروت)
+      # + أحداث الكروت + الحضور من 365scores → game_details.json وfixtures.json
+      - name: Collect match statistics and events
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/collect_match_stats.py
+
+      # تقرير أرقام جودة البيانات من fixtures.json النهائي (بعد كل المصادر)
+      - name: Data quality stats
+        continue-on-error: true
+        run: python scripts/data_stats.py
+
+      # 0.56.0: تقارير الأرقام: أوقات الانطلاق (+kickoff_utc) ومطابقة live-feed،
+      # ترتيب البطولات، الهدافين والأسيست، وتفاصيل المباريات
+      - name: Data audit reports
+        continue-on-error: true
+        run: python scripts/audit_data.py
+
+      # أكتر من مجمّع ممكن يدفع في نفس اللحظة: بنحاول 3 مرات، ولو الـrebase اتعارض
+      # على ملفات البيانات بناخد نسخة origin/main (نفس السكربتات) بدل ما الـrun يقع
+      - name: Commit data
+        run: |
+          git config user.name "saqoula-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          git diff --staged --quiet || git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main; then
+              if git push; then exit 0; fi
+            else
+              git rebase --abort || true
+              git fetch origin main
+              if git merge --no-edit -X theirs origin/main; then
+                if git push; then exit 0; fi
+              else
+                git merge --abort || true
+              fi
+            fi
+            sleep 15
+          done
+          echo "تعذر الدفع بعد 3 محاولات"
+          exit 1
