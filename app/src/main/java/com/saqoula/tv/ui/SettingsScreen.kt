@@ -69,11 +69,12 @@ import kotlinx.coroutines.launch
 /**
  * شاشة «الإعدادات»: الاسم في الهيدر، مدينة مواقيت الصلاة، الحركة، حجم الخط،
  * حالة الإشعارات ومفاتيح التنبيهات (مباريات + أذان) من 0.16.0،
- * ومن 0.17.0: التحديث الذاتي من GitHub، واختيار الثيم والخط.
+ * ومن 0.17.0: التحديث الذاتي من GitHub، واختيار الثيم والخط،
+ * ومن 0.21.0: «إعادة الترحيب».
  * كل إعداد بيتحفظ على الجهاز وبيتطبق على طول من غير إعادة تشغيل.
  */
 @Composable
-fun SettingsScreen(onBack: () -> Unit) {
+fun SettingsScreen(onBack: () -> Unit, onReplayWelcome: () -> Unit) {
     BackHandler { onBack() }
 
     val context = LocalContext.current
@@ -175,6 +176,23 @@ fun SettingsScreen(onBack: () -> Unit) {
                                     },
                                 )
                             }
+                        }
+                    }
+
+                    // 0.21.0: إعادة الترحيب — نفس الشاشة اللي بتظهر أول مرة، بتتنادى من هنا.
+                    item {
+                        SettingsCard(title = "شاشة الترحيب") {
+                            Text(
+                                text = "شاشة البداية بتظهر أول مرة بس. لو عايز تشوفها تاني (وتغيّر الاسم منها) اضغط هنا.",
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            ChipButton(
+                                label = "إعادة الترحيب",
+                                onAction = onReplayWelcome,
+                            )
                         }
                     }
 
