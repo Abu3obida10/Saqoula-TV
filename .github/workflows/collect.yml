@@ -63,6 +63,12 @@ jobs:
         continue-on-error: true
         run: python scripts/collect_game_details.py
 
+      # إحصائيات اللاعبين الكاملة في ملفات الهدافين: جزاءات (سجل/ضيّع) وتقييم وكروت وتمريرات
+      # ← docs/data/scorers_*.json وكاش docs/data/player_stats.json (تحديث كل 24 ساعة)
+      - name: Enrich scorer statistics
+        continue-on-error: true
+        run: python scripts/enrich_scorers.py
+
       - name: Commit data
         run: |
           git config user.name "saqoula-data"

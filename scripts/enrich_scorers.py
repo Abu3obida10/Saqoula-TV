@@ -1,0 +1,367 @@
+#!/usr/bin/env python3
+"""إحصائيات اللاعبين الكاملة في ملفات الهدافين (scorers_*.json).
+
+بيشتغل بعد التجميع والتعريب، وبيكمّل لكل لاعب في كل ملف هدافين:
+    penalty_goals, penalty_missed, rating, yellow_cards, red_cards, assists, matches_played
+
+المصدر: نفس stats endpoint بتاع 365scores اللي collect_matches.py بيستخدمه
+(webws.365scores.com/web/stats/) — بس بفلتر الفريق (competitors=<id>) عشان
+الجداول ترجع لكل الفريق مش أول 20 في البطولة كلها.
+
+أسماء الحقول الفعلية اللي اتأكدنا منها على موسم كامل (أرقام typeId):
+    Goals            → 1 = أهداف، 10 = أهداف من ضربات الجزاء (عدد)
+    Assists          → 2 = تمريرات حاسمة
+    365 Ratings      → 36 = تقييم 365scores (متوسط موسم، من 0 لـ10)
+    Yellow Cards     → 3 = إنذارات
+    Red Cards        → 4 = طرد
+    Penalties Scored → 10 = "سجّل/سدّد" (مثال "4/6" = سجل 4 من 6)
+
+قواعد:
+  - ممنوع اختراع قيمة: اللي المصدر مش بيبعته للاعب = null مش صفر.
+  - عدد المشاركات (matches_played) مش موجود في إحصائيات البطولة من المصدر ده
+    (موجود في صفحة اللاعب على الموقع بس) → null دايمًا لحد ما يبقى له مصدر.
+  - كاش docs/data/player_stats.json: إحصائيات كل فريق بتتجاب مرة كل 24 ساعة
+    بحد أقصى 40 فريق في التشغيلة، فالتشغيل كل نص ساعة مش بيضرب المصدر.
+  - أي فشل في فريق واحد مايوقفش السكربت: بنسيب القيم null ونكمل.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+import collect_matches as cm  # noqa: E402  — نفس مجلد scripts/
+
+DATA_DIR = pathlib.Path("docs/data")
+CACHE_PATH = DATA_DIR / "player_stats.json"
+CACHE_TTL_HOURS = 24
+MAX_TEAMS_PER_RUN = 40
+
+TYPE_GOALS = 1
+TYPE_ASSISTS = 2
+TYPE_YELLOW = 3
+TYPE_RED = 4
+TYPE_PENALTIES = 10
+TYPE_RATING = 36
+
+FIELD_NOTES = {
+    "penalty_goals": "ضربات الجزاء اللي سجلها (جدول Penalties Scored)",
+    "penalty_missed": "اللي ضيّعها = سدد ناقص سجل (جدول Penalties Scored)؛ null لو اللاعب مش في الجدول",
+    "rating": "متوسط تقييم 365scores للموسم من 0 لـ10 (جدول 365 Ratings)",
+    "yellow_cards": "إنذارات (جدول Yellow Cards)",
+    "red_cards": "طرد (جدول Red Cards)",
+    "assists": "تمريرات حاسمة (جدول Assists)",
+    "matches_played": "المصدر مش بيبعت عدد المشاركات في stats endpoint — null",
+}
+
+
+# ---------------------------------------------------------------- أدوات
+
+
+def read_json(path: pathlib.Path) -> object:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: pathlib.Path, payload: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"wrote {path}")
+
+
+def as_int(value: object) -> int | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return value
+    text = str(value).strip()
+    if not text:
+        return None
+    try:
+        return int(float(text))
+    except ValueError:
+        return None
+
+
+def as_float(value: object) -> float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        return round(float(str(value).strip()), 1)
+    except ValueError:
+        return None
+
+
+def penalty_pair(value: object) -> tuple[int | None, int | None]:
+    """من "4/6" → (4 سجل، 2 ضيّع). لو الشكل مش كده → (None, None)."""
+    text = str(value or "").strip()
+    if "/" not in text:
+        return None, None
+    scored_text, taken_text = text.split("/", 1)
+    scored, taken = as_int(scored_text), as_int(taken_text)
+    if scored is None or taken is None:
+        return None, None
+    missed = taken - scored
+    return scored, (missed if missed >= 0 else None)
+
+
+def tables_of(competition_id: int, competitor_id: int | None = None) -> dict[str, list]:
+    """جداول إحصائيات البطولة (أو الفريق لو competitor_id اتحدد) بالاسم الصغير."""
+    params: dict[str, object] = {"competitions": competition_id}
+    if competitor_id is not None:
+        params["competitors"] = competitor_id
+    payload = cm.api_get(cm.STATS_URL, params)
+    tables = ((payload.get("stats") or {}).get("athletesStats") or {}).get("tables") or []
+    return {
+        (table.get("name") or "").strip().lower(): table.get("rows") or []
+        for table in tables
+        if isinstance(table, dict)
+    }
+
+
+def stat_of(row: dict, type_id: int) -> object:
+    for stat in row.get("stats") or []:
+        if isinstance(stat, dict) and stat.get("typeId") == type_id:
+            return stat.get("value")
+    return None
+
+
+# ---------------------------------------------------------------- كاش
+
+
+def load_cache() -> dict:
+    if not CACHE_PATH.exists():
+        return {"version": 1, "teams": {}}
+    try:
+        payload = read_json(CACHE_PATH)
+    except Exception as error:  # noqa: BLE001
+        print(f"كاش إحصائيات اللاعبين مش مقروء ({error}) — هنبدأ من الأول")
+        return {"version": 1, "teams": {}}
+    if not isinstance(payload, dict) or not isinstance(payload.get("teams"), dict):
+        return {"version": 1, "teams": {}}
+    return payload
+
+
+def is_fresh(entry: dict, now_iso: str) -> bool:
+    stamp = (entry.get("fetched_at") or "")[:19]
+    if not stamp:
+        return False
+    try:
+        age = cm.parse_iso(now_iso) - cm.parse_iso(stamp)
+    except Exception:  # noqa: BLE001
+        return False
+    return age.total_seconds() < CACHE_TTL_HOURS * 3600
+
+
+# ---------------------------------------------------------------- استخراج
+
+
+def players_from_tables(tables: dict[str, list]) -> dict[int, dict]:
+    """{player_id: {الحقول اللي المصدر بيبعتها بجد}} من جداول فريق واحد."""
+    players: dict[int, dict] = {}
+
+    def slot(row: dict) -> dict | None:
+        entity = row.get("entity") or {}
+        player_id = entity.get("id")
+        if not isinstance(player_id, int) or isinstance(player_id, bool):
+            return None
+        entry = players.setdefault(player_id, {})
+        entry["name"] = (entity.get("name") or "").strip() or entry.get("name")
+        return entry
+
+    for row in tables.get("goals") or []:
+        entry = slot(row)
+        if entry is None:
+            continue
+        goals = as_int(stat_of(row, TYPE_GOALS))
+        if goals is not None:
+            entry["goals"] = goals
+        penalties = as_int(stat_of(row, TYPE_PENALTIES))
+        if penalties is not None:
+            entry["penalty_goals"] = penalties
+
+    for row in tables.get("assists") or []:
+        entry = slot(row)
+        if entry is None:
+            continue
+        assists = as_int(stat_of(row, TYPE_ASSISTS))
+        if assists is not None:
+            entry["assists"] = assists
+
+    for row in tables.get("365 ratings") or []:
+        entry = slot(row)
+        if entry is None:
+            continue
+        rating = as_float(stat_of(row, TYPE_RATING))
+        if rating is not None:
+            entry["rating"] = rating
+
+    for row in tables.get("yellow cards") or []:
+        entry = slot(row)
+        if entry is None:
+            continue
+        cards = as_int(stat_of(row, TYPE_YELLOW))
+        if cards is not None:
+            entry["yellow_cards"] = cards
+
+    for row in tables.get("red cards") or []:
+        entry = slot(row)
+        if entry is None:
+            continue
+        cards = as_int(stat_of(row, TYPE_RED))
+        if cards is not None:
+            entry["red_cards"] = cards
+
+    for row in tables.get("penalties scored") or []:
+        entry = slot(row)
+        if entry is None:
+            continue
+        scored, missed = penalty_pair(stat_of(row, TYPE_PENALTIES))
+        if scored is not None:
+            entry["penalty_goals"] = scored
+        if missed is not None:
+            entry["penalty_missed"] = missed
+
+    return players
+
+
+def team_stats(cache: dict, competition_id: int, competitor_id: int, now_iso: str, budget: list[int]) -> dict[int, dict]:
+    """إحصائيات لاعيبة فريق واحد: من الكاش لو طازة، وإلا من المصدر (بحد أقصى)."""
+    key = f"{competition_id}:{competitor_id}"
+    entry = cache["teams"].get(key)
+    if isinstance(entry, dict) and is_fresh(entry, now_iso):
+        players = entry.get("players") or {}
+        return {int(pid): value for pid, value in players.items() if isinstance(value, dict)}
+
+    if budget[0] <= 0:
+        if isinstance(entry, dict):
+            players = entry.get("players") or {}
+            return {int(pid): value for pid, value in players.items() if isinstance(value, dict)}
+        return {}
+
+    budget[0] -= 1
+    try:
+        tables = tables_of(competition_id, competitor_id)
+    except Exception as error:  # noqa: BLE001
+        print(f"إحصائيات فريق {competitor_id} في {competition_id} فشلت: {error}")
+        if isinstance(entry, dict):
+            players = entry.get("players") or {}
+            return {int(pid): value for pid, value in players.items() if isinstance(value, dict)}
+        return {}
+
+    players = players_from_tables(tables)
+    cache["teams"][key] = {
+        "fetched_at": now_iso,
+        "players": {str(pid): value for pid, value in players.items()},
+    }
+    print(f"إحصائيات فريق {competitor_id} في {competition_id}: {len(players)} لاعب")
+    return players
+
+
+# ---------------------------------------------------------------- الملفات
+
+
+def scorer_files() -> list[pathlib.Path]:
+    """كل ملف هدافين موجود — أي بطولة جديدة بتتاخد لوحدها."""
+    return sorted(DATA_DIR.glob("scorers_*.json"))
+
+
+def enrich_file(path: pathlib.Path, cache: dict, now_iso: str, budget: list[int]) -> dict:
+    payload = read_json(path)
+    if not isinstance(payload, dict):
+        return {"players": 0}
+
+    competition = payload.get("competition") or {}
+    competition_id = competition.get("id")
+    scorers = [entry for entry in payload.get("scorers") or [] if isinstance(entry, dict)]
+    if not isinstance(competition_id, int) or not scorers:
+        print(f"{path.name}: مفيش بطولة أو مفيش هدافين — تخطي")
+        return {"players": 0}
+
+    # اسم اللاعب → id ورقم فريقه، من جدول هدافين البطولة نفسه (نفس المصدر)
+    by_name: dict[str, tuple[int, int | None]] = {}
+    try:
+        for row in tables_of(competition_id).get("goals") or []:
+            entity = row.get("entity") or {}
+            name = (entity.get("name") or "").strip()
+            player_id = entity.get("id")
+            if name and isinstance(player_id, int):
+                competitor = entity.get("competitorId")
+                by_name[name] = (player_id, competitor if isinstance(competitor, int) else None)
+    except Exception as error:  # noqa: BLE001
+        print(f"{path.name}: جدول هدافين البطولة مش متاح ({error}) — بنكمل بالكاش")
+
+    team_players: dict[int, dict[int, dict]] = {}
+    coverage = {
+        "players": len(scorers),
+        "with_rating": 0,
+        "with_penalties": 0,
+        "with_cards": 0,
+        "with_assists": 0,
+    }
+    for scorer in scorers:
+        name = (scorer.get("name") or "").strip()
+        player_id, competitor_id = by_name.get(name, (None, None))
+        if player_id is None:
+            player_id = scorer.get("player_id") if isinstance(scorer.get("player_id"), int) else None
+        stats: dict = {}
+        if player_id is not None and competitor_id is not None:
+            if competitor_id not in team_players:
+                team_players[competitor_id] = team_stats(cache, competition_id, competitor_id, now_iso, budget)
+            stats = team_players[competitor_id].get(player_id) or {}
+
+        # القيم اللي المصدر مش بعتها للاعب ده بتتكتب null مش صفر
+        scorer["player_id"] = player_id
+        for field in ("penalty_goals", "penalty_missed", "rating", "yellow_cards", "red_cards", "assists"):
+            value = stats.get(field)
+            scorer[field] = value if value is not None else None
+        scorer["matches_played"] = None
+
+        if scorer["rating"] is not None:
+            coverage["with_rating"] += 1
+        if scorer["penalty_goals"] is not None or scorer["penalty_missed"] is not None:
+            coverage["with_penalties"] += 1
+        if scorer["yellow_cards"] is not None or scorer["red_cards"] is not None:
+            coverage["with_cards"] += 1
+        if scorer["assists"] is not None:
+            coverage["with_assists"] += 1
+
+    payload["stats_fields"] = FIELD_NOTES
+    payload["stats_coverage"] = coverage
+    payload["stats_updated_at"] = now_iso
+    write_json(path, payload)
+    return coverage
+
+
+def main() -> int:
+    now_iso = cm.now_cairo().isoformat()
+    cache = load_cache()
+    budget = [MAX_TEAMS_PER_RUN]
+    total = {"players": 0, "with_rating": 0, "with_penalties": 0, "with_cards": 0, "with_assists": 0}
+    files = scorer_files()
+    if not files:
+        print("مفيش ملفات هدافين — مفيش حاجة تتعمل")
+        return 0
+    for path in files:
+        coverage = enrich_file(path, cache, now_iso, budget)
+        for key in total:
+            total[key] += coverage.get(key, 0)
+    write_json(CACHE_PATH, cache)
+    print(
+        "إحصائيات الهدافين: {players} لاعب | تقييم {rating} | جزاءات {penalties} | كروت {cards} | تمريرات {assists}".format(
+            players=total["players"],
+            rating=total["with_rating"],
+            penalties=total["with_penalties"],
+            cards=total["with_cards"],
+            assists=total["with_assists"],
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
