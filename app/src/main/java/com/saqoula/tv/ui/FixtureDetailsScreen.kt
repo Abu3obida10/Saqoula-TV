@@ -97,8 +97,8 @@ import kotlinx.coroutines.delay
  *    صحيحة، واسم اللاعب 10sp تحت الدايرة. لو التشكيل مش موجود: «التشكيل مش متاح
  *    لسه» — مفيش أي لاعب بيتألف من عندنا.
  *  - قسم «أهم اللاعبين»: أول 5 لاعبين من أهداف وأسيست المباراة (player_ar الأول)،
- *    ولو الملف بقى فيه تقييمات بيظهر التقييم: أخضر لو ≥7 وأحمر لو أقل. الملف
- *    المنشور دلوقتي مفيهوش تقييمات، فالكارت بيعرض الأهداف والأسيست ومابيعرضش
+ *    ولو الملف بقى فيه تقييمات بيظهر التقييم: أخضر لو أكبر من أو يساوي 7 وأحمر لو أقل.
+ *    الملف المنشور دلوقتي مفيهوش تقييمات، فالكارت بيعرض الأهداف والأسيست ومابيعرضش
  *    رقم تقييم مخترع.
  *  - كارت «أحداث المباراة» زي 0.30 بالطبعة (تحديث كل 30 ثانية للمباريات الجارية).
  *  - مفيش تراكب: الهيدر والبانر ارتفاعهم محسوب واللي بعده كله جوّا TvSafeScroll.
@@ -277,15 +277,15 @@ private fun FixtureDetailsBody(
             FixtureInfoCard(
                 title = "بيانات المباراة",
                 lines = listOfNotNull(
-                    "البطولة: ${'$'}{fixtureCompetitionOf(fixture)}",
-                    "الموعد: ${'$'}{fixtureDateLine(fixture)}",
-                    "الحالة: ${'$'}{fixtureStateLabel(fixture)}",
-                    fixture.channel?.trim()?.takeUnless { it.isBlank() }?.let { "القناة: ${'$'}it" },
-                    fixture.channelEn?.trim()?.takeUnless { it.isBlank() }?.let { "القناة بالإنجليزي: ${'$'}it" },
-                    platformName?.let { "المنصة: ${'$'}it" },
-                    venueLabel?.let { "الملعب: ${'$'}it" },
-                    details?.refereeLabel?.let { "الحكم: ${'$'}it" },
-                    satelliteLine?.let { "القمر والتردد: ${'$'}it" },
+                    "البطولة: ${fixtureCompetitionOf(fixture)}",
+                    "الموعد: ${fixtureDateLine(fixture)}",
+                    "الحالة: ${fixtureStateLabel(fixture)}",
+                    fixture.channel?.trim()?.takeUnless { it.isBlank() }?.let { "القناة: $it" },
+                    fixture.channelEn?.trim()?.takeUnless { it.isBlank() }?.let { "القناة بالإنجليزي: $it" },
+                    platformName?.let { "المنصة: $it" },
+                    venueLabel?.let { "الملعب: $it" },
+                    details?.refereeLabel?.let { "الحكم: $it" },
+                    satelliteLine?.let { "القمر والتردد: $it" },
                 ),
             )
 
@@ -652,7 +652,7 @@ private fun TopPlayerLine(player: PlayerStat) {
             modifier = Modifier.weight(1f),
         )
         Text(
-            text = "${'$'}{player.goals} هدف • ${'$'}{player.assists} أسيست",
+            text = "${player.goals} هدف • ${player.assists} أسيست",
             color = Muted,
             fontSize = MetaSize,
             maxLines = 1,
@@ -774,7 +774,7 @@ private fun MatchEventsCard(
                 ) {
                     PulseDot(dotSize = 8.dp)
                     Text(
-                        text = "مباشر • الدقيقة ${'$'}liveMinute",
+                        text = "مباشر • الدقيقة $liveMinute",
                         color = Live,
                         fontSize = MetaSize,
                         fontWeight = FontWeight.Bold,
@@ -951,22 +951,22 @@ private fun CardGlyph(color: Color) {
 }
 
 private fun eventPrimary(event: MatchEvent): String = when (event.kind) {
-    MatchEventKind.SUBSTITUTION -> event.player?.let { "دخل: ${'$'}it" } ?: "تبديل"
+    MatchEventKind.SUBSTITUTION -> event.player?.let { "دخل: $it" } ?: "تبديل"
     else -> event.player?.trim().takeUnless { it.isNullOrBlank() }
-        ?: event.apiName?.let { "حدث: ${'$'}it" }
+        ?: event.apiName?.let { "حدث: $it" }
         ?: "حدث"
 }
 
 private fun eventSecondary(event: MatchEvent): String = when (event.kind) {
     MatchEventKind.GOAL -> buildString {
         append(if (event.penalty) "هدف من ضربة جزاء" else "هدف")
-        event.partner?.let { append(" • صناعة: ${'$'}it") }
+        event.partner?.let { append(" • صناعة: $it") }
     }
 
     MatchEventKind.PENALTY_MISS -> "ضربة جزاء ضائعة"
     MatchEventKind.YELLOW_CARD -> "كارت أصفر"
     MatchEventKind.RED_CARD -> "كارت أحمر"
-    MatchEventKind.SUBSTITUTION -> event.partner?.let { "خرج: ${'$'}it" } ?: "تبديل"
+    MatchEventKind.SUBSTITUTION -> event.partner?.let { "خرج: $it" } ?: "تبديل"
     MatchEventKind.OTHER -> event.apiName ?: "حدث"
 }
 
@@ -996,7 +996,7 @@ private fun FixtureReminder(fixture: Fixture, homeName: String, awayName: String
             ChipButton(
                 label = when {
                     !masterOn -> "🔔 التنبيهات مقفولة من الإعدادات"
-                    alert != null -> "🔔 قبل ${'$'}{alert.minutesBefore} دقيقة"
+                    alert != null -> "🔔 قبل ${alert.minutesBefore} دقيقة"
                     else -> "🔔 ذكّرني قبل المباراة"
                 },
                 selected = alert != null,
@@ -1011,7 +1011,7 @@ private fun FixtureReminder(fixture: Fixture, homeName: String, awayName: String
             if (pickerOpen && masterOn) {
                 listOf(15, 30, 60).forEach { minutes ->
                     ChipButton(
-                        label = "${'$'}minutes دقيقة",
+                        label = "$minutes دقيقة",
                         selected = alert?.minutesBefore == minutes,
                         onAction = {
                             val error = MatchAlerts.scheduleTarget(
@@ -1027,7 +1027,7 @@ private fun FixtureReminder(fixture: Fixture, homeName: String, awayName: String
                                 error
                             } else {
                                 buildString {
-                                    append("التنبيه اتظبط قبل المباراة بـ${'$'}minutes دقيقة")
+                                    append("التنبيه اتظبط قبل المباراة بـ$minutes دقيقة")
                                     if (!notificationsOn) {
                                         append(" — بس الإشعارات مقفولة من النظام")
                                     }
@@ -1128,7 +1128,7 @@ private fun fixtureDateLine(fixture: Fixture): String {
 private fun fixtureScoreOrTime(fixture: Fixture): String {
     val home = fixture.homeScore
     val away = fixture.awayScore
-    if (home != null && away != null) return "${'$'}home - ${'$'}away"
+    if (home != null && away != null) return "$home - $away"
     val kickoff = fixture.kickoffAt() ?: return "—"
     return fixtureDetailClock.format(kickoff)
 }
