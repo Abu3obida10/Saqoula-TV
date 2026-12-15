@@ -20,8 +20,10 @@ data class PrayerCity(
  * إعدادات التطبيق: بتتحفظ في SharedPreferences، وبتتطبق على الشاشات على طول
  * من غير إعادة تشغيل (الحالة دي mutableStateOf والواجهة بتقرأ منها).
  *
- * من 0.16.0: مفاتيح التنبيهات — مفتاح عام لتنبيهات المباريات، ومفتاح لكل صلاة،
+ * 0.16.0: مفاتيح التنبيهات — مفتاح عام لتنبيهات المباريات، ومفتاح لكل صلاة،
  * ومفتاح صوت إشعار الأذان.
+ * 0.21.0: welcomeSeen — شاشة الترحيب بتظهر مرة واحدة بس، و«إعادة الترحيب»
+ * في الإعدادات بترجّعها.
  */
 data class AppSettings(
     val userName: String = DEFAULT_USER_NAME,
@@ -35,6 +37,7 @@ data class AppSettings(
     val prayerMaghrib: Boolean = true,
     val prayerIsha: Boolean = true,
     val prayerSound: Boolean = true,
+    val welcomeSeen: Boolean = false,
 ) {
 
     val city: PrayerCity
@@ -106,6 +109,7 @@ object SaqoulaSettings {
     private const val KEY_PRAYER_MAGHRIB = "prayer_maghrib"
     private const val KEY_PRAYER_ISHA = "prayer_isha"
     private const val KEY_PRAYER_SOUND = "prayer_sound"
+    private const val KEY_WELCOME_SEEN = "welcome_seen"
 
     var state by mutableStateOf(AppSettings())
         private set
@@ -126,6 +130,7 @@ object SaqoulaSettings {
             prayerMaghrib = prefs.getBoolean(KEY_PRAYER_MAGHRIB, true),
             prayerIsha = prefs.getBoolean(KEY_PRAYER_ISHA, true),
             prayerSound = prefs.getBoolean(KEY_PRAYER_SOUND, true),
+            welcomeSeen = prefs.getBoolean(KEY_WELCOME_SEEN, false),
         )
     }
 
@@ -133,6 +138,12 @@ object SaqoulaSettings {
         val name = value.trim().ifBlank { DEFAULT_USER_NAME }.take(24)
         state = state.copy(userName = name)
         prefs(context).edit().putString(KEY_USER_NAME, name).apply()
+    }
+
+    /** شاشة الترحيب بتظهر أول مرة بس؛ «إعادة الترحيب» بتصفّر المفتاح ده. */
+    fun setWelcomeSeen(context: Context, seen: Boolean) {
+        state = state.copy(welcomeSeen = seen)
+        prefs(context).edit().putBoolean(KEY_WELCOME_SEEN, seen).apply()
     }
 
     fun setCity(context: Context, index: Int) {
