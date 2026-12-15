@@ -6,14 +6,15 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -27,7 +28,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.AthkarGroup
 import com.saqoula.tv.data.AthkarLine
@@ -39,17 +42,15 @@ import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
-import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 import com.saqoula.tv.ui.theme.Success
 
 /**
  * شاشة «الأذكار»: أذكار الصباح والمساء وأذكار النوم بنصها الكامل.
- * النص منقول كما هو من حصن المسلم (hisnmuslim.com) في assets/athkar.json،
- * وكل ذكر عليه عدّاده: كل ضغطة على الذكر بتنقص واحدة لحد ما تخلص.
  *
- * 0.22.0: لو ملف الأذكار مش مقروء بتظهر ErrorPanelState بنفس شكل باقي
- * الشاشات، وزرار «حاول تاني» بيقرأ الملف تاني.
+ * 0.67.0 — من الحافة للحافة (هامش 8dp أفقي وبلا حشو رأسي)، والتبويبات
+ * (المجموعات + تصفير العدادات) في سطر واحد بيمشي أفقيًا، والقايمة weight(1f)
+ * بنص 15sp وعدّاد 12sp.
  */
 @Composable
 fun AthkarScreen(onBack: () -> Unit) {
@@ -66,48 +67,57 @@ fun AthkarScreen(onBack: () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(FAITH_HEADER_DP.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
-                ) {
-                    ChipButton(label = "رجوع", onAction = onBack)
-                    Column {
-                        Text(
-                            text = "الأذكار",
-                            color = Gold,
-                            fontSize = SaqoulaType.title,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            text = "حصن المسلم • ${group?.lines?.size ?: 0} ذكر",
-                            color = Muted,
-                            fontSize = SaqoulaType.caption,
-                        )
-                    }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "الأذكار",
+                        color = Gold,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                    )
+                    Text(
+                        text = "حصن المسلم • ${group?.lines?.size ?: 0} ذكر",
+                        color = Muted,
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-                    groups.forEachIndexed { index, item ->
-                        ChipButton(
-                            label = item.title,
-                            selected = index == selected,
-                            onAction = { selected = index },
-                        )
-                    }
-                    ChipButton(
+                FaithBackButton(onBack = onBack)
+            }
+
+            // 0.67.0: المجموعات + تصفير العدادات في سطر واحد بس.
+            LazyRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(FAITH_CHIP_DP.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                itemsIndexed(items = groups) { index, item ->
+                    FaithChip(
+                        label = item.title,
+                        selected = index == selected,
+                        onAction = { selected = index },
+                    )
+                }
+                item {
+                    FaithChip(
                         label = "تصفير العدادات",
+                        selected = false,
                         onAction = { counters.clear() },
                     )
                 }
             }
-
-            Spacer(Modifier.height(SaqoulaSpace.S12))
 
             if (group == null) {
                 ErrorPanelState(
@@ -119,7 +129,8 @@ fun AthkarScreen(onBack: () -> Unit) {
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    contentPadding = PaddingValues(vertical = 2.dp),
                 ) {
                     itemsIndexed(items = group.lines) { index, line ->
                         val key = "$selected|$index"
@@ -148,14 +159,12 @@ private fun AthkarCard(
     onTap: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.M)
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
     val finished = count >= line.repeat
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .entranceStagger(index.coerceAtMost(6))
-            .focusLift(focused, cornerRadius = SaqoulaRadius.M)
-            .pressBounce()
             .background(
                 color = when {
                     finished -> CardNavy.copy(alpha = 0.55f)
@@ -164,21 +173,21 @@ private fun AthkarCard(
                 },
                 shape = shape,
             )
-            .border(1.dp, if (focused) Gold else Line, shape)
+            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onTap() }
-            .padding(SaqoulaSpace.S16),
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
     ) {
         Column(
-            modifier = Modifier.width(64.dp),
+            modifier = Modifier.width(72.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
                 text = "${index + 1}",
                 color = Gold,
-                fontSize = SaqoulaType.body,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
             )
             Text(
@@ -188,14 +197,16 @@ private fun AthkarCard(
                     else -> "×1"
                 },
                 color = if (finished) Success else Muted,
-                fontSize = SaqoulaType.caption,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
             )
         }
         Text(
             text = line.text,
             color = if (finished) Muted else SoftWhite,
-            fontSize = SaqoulaType.body,
+            fontSize = 15.sp,
+            lineHeight = 22.sp,
+            modifier = Modifier.weight(1f),
         )
     }
 }
