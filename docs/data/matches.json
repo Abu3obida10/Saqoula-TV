@@ -2,28 +2,20 @@
   {
     "club_id": "ahly",
     "club_name": "الأهلي",
-    "home": "الأهلي",
-    "away": "بترول أسيوط",
-    "kickoff": "2026-12-14T20:00:00+02:00",
-    "status": "halftime",
+    "home": "Al Ahly SC",
+    "away": "Raja Casablanca",
+    "kickoff": "2026-12-20T18:00:00+02:00",
+    "status": "scheduled",
     "minute": null,
-    "home_score": 1,
-    "away_score": 0,
-    "channels": [
-      {
-        "platform": "",
-        "name": "ON Sport",
-        "commentator": ""
-      }
-    ],
-    "scorers_home": [
-      "Achraf Bencharki 7'"
-    ],
+    "home_score": null,
+    "away_score": null,
+    "channels": [],
+    "scorers_home": [],
     "scorers_away": [],
-    "source": "365scores.com + yallakora.com",
-    "fetched_at": "2026-12-14T20:14:02.407886+02:00",
+    "source": "365scores.com",
+    "fetched_at": "2026-12-15T04:56:48.298390+02:00",
     "home_name_ar": "الأهلي",
-    "away_name_ar": "بترول أسيوط"
+    "away_name_ar": "الرجاء البيضاوي"
   },
   {
     "club_id": "madrid",
@@ -39,7 +31,7 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-14T20:14:02.407886+02:00",
+    "fetched_at": "2026-12-15T04:56:48.298390+02:00",
     "home_name_ar": "ريال أفيلا",
     "away_name_ar": "ريال مدريد"
   },
@@ -57,7 +49,7 @@
     "scorers_home": [],
     "scorers_away": [],
     "source": "365scores.com",
-    "fetched_at": "2026-12-14T20:14:02.407886+02:00",
+    "fetched_at": "2026-12-15T04:56:48.298390+02:00",
     "home_name_ar": "أرسنال",
     "away_name_ar": "مانشستر يونايتد"
   }

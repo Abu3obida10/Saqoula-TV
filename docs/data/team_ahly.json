@@ -18,39 +18,25 @@
     "wins": 8,
     "draws": 2,
     "losses": 1,
-    "goals_for": 18,
-    "goals_against": 9,
+    "goals_for": 21,
+    "goals_against": 10,
     "rows_in_table": 20
   },
   "current_or_next": {
-    "game_id": 4804786,
+    "game_id": 4886720,
     "home": "Al Ahly SC",
-    "away": "Petrol Asyut",
-    "home_score": 1,
-    "away_score": 0,
-    "kickoff": "2026-12-14T20:00:00+02:00",
-    "status": "halftime",
-    "competition": "Premier League",
-    "round": 11,
+    "away": "Raja Casablanca",
+    "home_score": null,
+    "away_score": null,
+    "kickoff": "2026-12-20T18:00:00+02:00",
+    "status": "scheduled",
+    "competition": "CAF Confederation Cup",
+    "round": 3,
     "stage": "",
     "home_name_ar": "الأهلي",
-    "away_name_ar": "بترول أسيوط"
+    "away_name_ar": "الرجاء البيضاوي"
   },
   "next_matches": [
-    {
-      "game_id": 4804786,
-      "home": "Al Ahly SC",
-      "away": "Petrol Asyut",
-      "home_score": 1,
-      "away_score": 0,
-      "kickoff": "2026-12-14T20:00:00+02:00",
-      "status": "halftime",
-      "competition": "Premier League",
-      "round": 11,
-      "stage": "",
-      "home_name_ar": "الأهلي",
-      "away_name_ar": "بترول أسيوط"
-    },
     {
       "game_id": 4886720,
       "home": "Al Ahly SC",
@@ -78,9 +64,37 @@
       "stage": "",
       "home_name_ar": "سيراميكا كليوباترا",
       "away_name_ar": "الأهلي"
+    },
+    {
+      "game_id": 4804924,
+      "home": "Al Ahly SC",
+      "away": "Al Ittehad",
+      "home_score": null,
+      "away_score": null,
+      "kickoff": "2026-12-29T17:00:00+02:00",
+      "status": "scheduled",
+      "competition": "Premier League",
+      "round": 13,
+      "stage": "",
+      "home_name_ar": "الأهلي",
+      "away_name_ar": "الاتحاد"
     }
   ],
   "last_matches": [
+    {
+      "game_id": 4804786,
+      "home": "Al Ahly SC",
+      "away": "Petrol Asyut",
+      "home_score": 4,
+      "away_score": 1,
+      "kickoff": "2026-12-14T20:00:00+02:00",
+      "status": "finished",
+      "competition": "Premier League",
+      "round": 11,
+      "stage": "",
+      "home_name_ar": "الأهلي",
+      "away_name_ar": "بترول أسيوط"
+    },
     {
       "game_id": 4804775,
       "home": "Ghazl El-Mehalla",
@@ -136,22 +150,8 @@
       "stage": "",
       "home_name_ar": "الأهلي",
       "away_name_ar": "بيراميدز"
-    },
-    {
-      "game_id": 4885547,
-      "home": "Al Ahly SC",
-      "away": "El Sekka El Hadid",
-      "home_score": 3,
-      "away_score": 0,
-      "kickoff": "2026-11-07T20:00:00+02:00",
-      "status": "finished",
-      "competition": "Egypt Cup - Round of 32",
-      "round": null,
-      "stage": "Round of 32",
-      "home_name_ar": "الأهلي",
-      "away_name_ar": "السكة الحديد"
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-14T20:14:03.123147+02:00"
+  "fetched_at": "2026-12-15T04:56:49.551561+02:00"
 }
