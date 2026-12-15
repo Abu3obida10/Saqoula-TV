@@ -39,15 +39,18 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.saqoula.tv.alerts.MatchAlerts
 import com.saqoula.tv.alerts.MorningBrief
+import com.saqoula.tv.alerts.PrayerAdhan
 import com.saqoula.tv.alerts.PrayerAlerts
 import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.audio.SaqoulaAudio
+import com.saqoula.tv.data.AppPrefs
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.Fixture
+import com.saqoula.tv.data.PrayerSettings
 import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
@@ -88,6 +91,7 @@ import com.saqoula.tv.ui.theme.SaqoulaMotion
 import com.saqoula.tv.ui.theme.SaqoulaTheme
 import com.saqoula.tv.update.Updater
 import java.time.OffsetDateTime
+import kotlinx.coroutines.delay
 
 /**
  * الشاشة الحالية. الحالة محفوظة بـrememberSaveable عشان لو النظام قتل التطبيق
@@ -100,7 +104,9 @@ import java.time.OffsetDateTime
  * و0.29.0 زوّدت صفحة تفاصيل لمباريات «كل المباريات» (FixtureDetails)،
  * و0.33.0 زوّدت شاشة «المنصات»،
  * و0.60.0 زوّدت شاشة «فحص النظام»،
- * و0.64.0 زوّدت «القرّاء» و«الوعظ» كشاشتين مستقلتين من الدرج. */
+ * و0.64.0 زوّدت «القرّاء» و«الوعظ» كشاشتين مستقلتين من الدرج.
+ * 0.65.0: الإعدادات بقت تسعة أقسام + جدولة الأذان (PrayerAdhan) + حجم خط بثلاث درجات.
+ */
 sealed class Screen {
     data object Home : Screen()
     data object Matches : Screen()
@@ -275,6 +281,10 @@ class MainActivity : ComponentActivity() {
         SaqoulaSettings.load(this)
         SaqoulaLook.load(this)
         FavoritesRepository.load(this)
+        // 0.65.0: تفضيلات الشاشة والبيانات (حجم الخط، الساعة، التحديث، الإشعارات).
+        AppPrefs.load(this)
+        // 0.65.0: إعدادات الصلوات من SharedPreferences (saqoula_prayer_settings).
+        PrayerSettings.load(this)
         // 0.25.0: كاش البيانات والصور على القرص — بيفتح من غير نت بعد أول تشغيل.
         DataCache.attach(this)
         ImageDiskCache.attach(this)
@@ -284,10 +294,13 @@ class MainActivity : ComponentActivity() {
         AudioPlayback.attach(this)
         // قنوات الإشعارات بتتعمل بدري، ولو فتحنا التطبيق من ضغطة على إشعار بنحفظ المباراة.
         SaqoulaNotifications.ensureChannels(this)
+        // 0.65.0: جدولة تنبيه قبل الصلاة والأذان والإقامة من الإعدادات المحفوظة.
+        PrayerAdhan.start(this)
         readNotificationIntent(intent)
         setContent {
             val density = LocalDensity.current
             val settings = SaqoulaSettings.state
+            val uiPrefs = AppPrefs.state
             val fontId = SaqoulaLook.fontId
             val fontFamily = SaqoulaFonts.rememberFamily(fontId)
             val systemReduced = remember { !ValueAnimator.areAnimatorsEnabled() }
@@ -301,7 +314,8 @@ class MainActivity : ComponentActivity() {
                     LocalReducedMotion provides (!settings.motionEnabled || systemReduced),
                     LocalDensity provides Density(
                         density = density.density,
-                        fontScale = density.fontScale * settings.fontScale,
+                        // 0.65.0: ثلاث درجات لحجم الخط (صغير/عادي/كبير) من الإعدادات.
+                        fontScale = density.fontScale * uiPrefs.fontScale,
                     ),
                 ) {
                     Box(modifier = Modifier.fillMaxSize()) {
@@ -409,6 +423,27 @@ private fun SaqoulaApp() {
     // بتتنادى كمان لما المدينة تتغير. منبّه منتصف الليل بيكمّل الجدولة من المخزون.
     LaunchedEffect(SaqoulaSettings.state.cityIndex) {
         PrayerAlerts.syncFromNetwork(context, SaqoulaSettings.state.city)
+        PrayerAdhan.schedule(context)
+    }
+
+    // 0.65.0: أي تغيير في إعدادات الصلوات بيعيد جدولة التنبيهات على طول.
+    LaunchedEffect(PrayerSettings.state) {
+        PrayerAdhan.schedule(context)
+    }
+
+    // 0.65.0: دورة تحديث البيانات (15/30/60 دقيقة) والتحديث اللحظي (كل 20/30/60 ثانية).
+    LaunchedEffect(
+        AppPrefs.state.refreshMinutes,
+        AppPrefs.state.liveEnabled,
+        AppPrefs.state.liveSeconds,
+    ) {
+        val live = AppPrefs.state.liveEnabled
+        val seconds = AppPrefs.state.liveSeconds
+        val minutes = AppPrefs.state.refreshMinutes
+        while (true) {
+            delay(if (live) seconds * 1_000L else minutes * 60_000L)
+            RefreshBus.request()
+        }
     }
 
     // ضغطة على إشعار مباراة: بنفتح صفحة التفاصيل أول ما المباراة تبقى في القايمة.
@@ -667,6 +702,8 @@ private fun SaqoulaApp() {
             is Screen.Settings -> SettingsScreen(
                 onBack = { screen = Screen.Home },
                 onOpenDiagnostics = { screen = Screen.Diagnostics },
+                onOpenIptv = { screen = Screen.Iptv },
+                onOpenAbout = { screen = Screen.About },
             )
 
             is Screen.Diagnostics -> DiagnosticsScreen(
