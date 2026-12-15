@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
+import com.saqoula.tv.data.AudioPlayback
+import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.WaazLecture
 import com.saqoula.tv.data.WaazScholar
 import com.saqoula.tv.net.RemoteData
@@ -35,6 +37,9 @@ import java.util.Locale
  *
  * المصدر waaz.json من وركر صاحب المشروع (3 شيوخ وحوالي 1605 محاضرة)، والتحميل
  * بيحصل أول ما الشاشة تفتح؛ الفلاتر هي أسماء الشيوخ نفسها.
+ *
+ * 0.64.0: كل محاضرة بتشغّل في المشغّل المشترك مع قايمة الشاشة، والصوت بيكمل
+ * لما تتنقل، والتحكم (تشغيل/إيقاف • التالي • السرعة) في AudioBar تحت.
  */
 @Composable
 fun WaazScreen(
@@ -58,10 +63,6 @@ fun WaazScreen(
         loading = false
     }
 
-    DisposableEffect(Unit) {
-        onDispose { SaqoulaAudio.stop() }
-    }
-
     val total = scholars.sumOf { it.lectures.size }
     val filters = remember(scholars) {
         listOf("الكل") + scholars.map { shortScholarName(it.name) }
@@ -75,6 +76,18 @@ fun WaazScreen(
             scholar.lectures.forEach { lecture -> map[lecture.url] = scholar.name }
         }
         map
+    }
+
+    // 0.64.0: قايمة المحاضرات اللي على الشاشة هي قايمة المشغّل المشترك.
+    val queue = remember(shown, ownerOf) {
+        shown.map { lecture ->
+            AudioTrack(
+                key = lecture.url,
+                title = lecture.title,
+                subtitle = ownerOf[lecture.url],
+                url = lecture.url,
+            )
+        }
     }
 
     GradientBackdrop {
@@ -118,28 +131,22 @@ fun WaazScreen(
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     itemsIndexed(items = shown) { index, lecture ->
+                        val playing = AudioPlayback.isPlaying(lecture.url)
                         FaithRow(
                             index = index,
                             badge = shortScholarName(ownerOf[lecture.url].orEmpty()).take(1),
                             title = lecture.title,
                             hint = ownerOf[lecture.url],
-                            trailing = lecture.durationLabel,
-                            playing = SaqoulaAudio.isPlaying(lecture.url),
-                            onPlay = {
-                                SaqoulaAudio.toggle(
-                                    key = lecture.url,
-                                    title = lecture.title,
-                                    subtitle = ownerOf[lecture.url],
-                                    url = lecture.url,
-                                )
-                            },
+                            trailing = if (playing) "شغال دلوقتي" else lecture.durationLabel,
+                            playing = playing,
+                            onPlay = { AudioPlayback.playList(queue, index) },
                         )
                     }
                 }
             }
 
             Spacer(Modifier.height(SaqoulaSpace.S8))
-            FaithNowPlaying()
+            AudioBar()
             FaithStatus(
                 text = buildString {
                     append(String.format(Locale.US, "%,d", shown.size))

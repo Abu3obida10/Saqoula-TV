@@ -16,7 +16,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,7 +28,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
-import com.saqoula.tv.audio.SaqoulaAudio
+import com.saqoula.tv.data.AudioPlayback
+import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.IbtihalTrack
 import com.saqoula.tv.data.IbtihalatRepository
 import com.saqoula.tv.ui.theme.CardNavy
@@ -46,8 +46,11 @@ import com.saqoula.tv.ui.theme.SoftWhite
  * 0.60.0 — شاشة «الابتهالات» المستقلة: زرار في صف التطبيقات في الرئيسية بيفتحها.
  *
  * نفس شكل «الإذاعات» بالحرف (هيدر + شرائح للمنشدين + قايمة بتسكرول + شريط اللي
- * بيشتغل دلوقتي)، وبتستخدم المشغّل الموجود SaqoulaAudio — مفيش مشغل جديد ولا
- * مكتبة جديدة، ومفيش تشغيل في الخلفية (الشاشة بتوقف الصوت لما تتقفل).
+ * بيشتغل دلوقتي).
+ *
+ * 0.64.0: بقت على المشغّل المشترك AudioPlayback (نفس مشغّل القرّاء والإذاعات
+ * والوعظ) مع قايمة المنشد اللي على الشاشة، والصوت بيكمل مع التنقل، والتحكم في
+ * شريط التشغيل السفلي AudioBar. مفيش مشغل جديد ولا مكتبة جديدة.
  *
  * البيانات من assets/ibtihalat.json (IbtihalatRepository) — قراءة آمنة، ولو الملف
  * مش موجود بتظهر لوحة خطأ عربية بدل شاشة فاضية.
@@ -60,10 +63,6 @@ fun IbtihalatScreen(onBack: () -> Unit) {
     val sheikhs = remember { IbtihalatRepository.sheikhs(context) }
     var activeIndex by remember { mutableStateOf(0) }
     val total = remember(sheikhs) { sheikhs.sumOf { it.tracks.size } }
-
-    DisposableEffect(Unit) {
-        onDispose { SaqoulaAudio.stop() }
-    }
 
     GradientBackdrop {
         Column(
@@ -130,29 +129,31 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                         modifier = Modifier.fillMaxWidth().weight(1f),
                     )
                 } else {
+                    // 0.64.0: قايمة المنشد كلها في المشغّل المشترك.
+                    val queue = remember(sheikh) {
+                        sheikh.tracks.map { track ->
+                            AudioTrack(
+                                key = track.url,
+                                title = track.title,
+                                subtitle = sheikh.name,
+                                url = track.url,
+                            )
+                        }
+                    }
                     LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
                         itemsIndexed(items = sheikh.tracks) { index, track ->
                             IbtihalRow(
                                 index = index,
                                 track = track,
-                                onToggle = {
-                                    SaqoulaAudio.toggle(
-                                        key = track.url,
-                                        title = track.title,
-                                        subtitle = sheikh.name,
-                                        url = track.url,
-                                    )
-                                },
+                                onToggle = { AudioPlayback.playList(queue, index) },
                             )
                         }
                     }
                 }
             }
 
-            if (SaqoulaAudio.state != null) {
-                Spacer(Modifier.height(SaqoulaSpace.S8))
-                NowPlayingBar()
-            }
+            Spacer(Modifier.height(SaqoulaSpace.S8))
+            AudioBar()
         }
     }
 }
@@ -164,7 +165,7 @@ private fun IbtihalRow(
     onToggle: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val playing = SaqoulaAudio.isPlaying(track.url)
+    val playing = AudioPlayback.isPlaying(track.url)
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     Row(
         modifier = Modifier
@@ -210,7 +211,7 @@ private fun IbtihalRow(
             }
         }
         Text(
-            text = if (playing) "بيشتغل • اضغط للإيقاف" else "اضغط للتشغيل",
+            text = if (playing) "شغال دلوقتي" else "اضغط للتشغيل",
             color = if (playing) Gold else Muted,
             fontSize = SaqoulaType.caption,
         )
