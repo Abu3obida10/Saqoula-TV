@@ -22,7 +22,8 @@
     (موجود في صفحة اللاعب على الموقع بس) → null دايمًا لحد ما يبقى له مصدر.
   - كاش docs/data/player_stats.json: إحصائيات كل فريق بتتجاب مرة كل 24 ساعة
     بحد أقصى 40 فريق في التشغيلة، فالتشغيل كل نص ساعة مش بيضرب المصدر.
-  - كل فريق بيتجرب 3 مرات بفاصل صغير — الطلبات المتتالية السريعة بترجع فشل أحيانًا.
+  - المصدر بيرجع أحيانًا [] بدل الأوبجكت (بيبقى مشغول) — بنعتبرها فشل وبنعيد.
+  - لو جداول فريق ما رجعتش، بنكمّل من جداول البطولة (أول 20 في كل إحصائية).
   - أي فشل نهائي في فريق واحد مايوقفش السكربت: بنسيب قيمه القديمة/null ونكمل.
 """
 
@@ -41,7 +42,7 @@ DATA_DIR = pathlib.Path("docs/data")
 CACHE_PATH = DATA_DIR / "player_stats.json"
 CACHE_TTL_HOURS = 24
 MAX_TEAMS_PER_RUN = 40
-FETCH_PAUSE_SEC = 0.7
+FETCH_PAUSE_SEC = 1.2
 FETCH_TRIES = 3
 
 TYPE_GOALS = 1
@@ -119,6 +120,9 @@ def tables_of(competition_id: int, competitor_id: int | None = None) -> dict[str
     if competitor_id is not None:
         params["competitors"] = competitor_id
     payload = cm.api_get(cm.STATS_URL, params)
+    # المصدر بيرجع [] ساعات (بدل الأوبجكت) لما يبقى مشغول أو بيعمل rate limit
+    if not isinstance(payload, dict):
+        raise ValueError("رد المصدر مالوش stats (list) — بنعيد المحاولة")
     tables = ((payload.get("stats") or {}).get("athletesStats") or {}).get("tables") or []
     return {
         (table.get("name") or "").strip().lower(): table.get("rows") or []
@@ -250,7 +254,7 @@ def team_stats(cache: dict, competition_id: int, competitor_id: int, now_iso: st
     budget[0] -= 1
     tables: dict[str, list] | None = None
     for attempt in range(1, FETCH_TRIES + 1):
-        # فاصل صغير بين الطلبات: 35 فريق ورا بعض بيرفع احتمال 429 من المصدر
+        # فاصل صغير بين الطلبات: 35 فريق ورا بعض بيرفع احتمال إن المصدر يرد []
         time.sleep(FETCH_PAUSE_SEC)
         try:
             tables = tables_of(competition_id, competitor_id)
@@ -260,7 +264,7 @@ def team_stats(cache: dict, competition_id: int, competitor_id: int, now_iso: st
                 f"إحصائيات فريق {competitor_id} في {competition_id} فشلت "
                 f"(محاولة {attempt}/{FETCH_TRIES}): {error}"
             )
-            time.sleep(2 * attempt)
+            time.sleep(3 * attempt)
 
     if tables is None:
         # فشل كامل: بنسيب القيم القديمة من الكاش لو موجودة، وما بنكتبش كاش جديد
@@ -298,10 +302,14 @@ def enrich_file(path: pathlib.Path, cache: dict, now_iso: str, budget: list[int]
         print(f"{path.name}: مفيش بطولة أو مفيش هدافين — تخطي")
         return {"players": 0}
 
-    # اسم اللاعب → id ورقم فريقه، من جدول هدافين البطولة نفسه (نفس المصدر)
+    # اسم اللاعب → id ورقم فريقه، من جدول هدافين البطولة نفسه (نفس المصدر).
+    # نفس الجداول بتستخدم كخطة بديلة لو جدول فريق معيّن ما رجعش.
     by_name: dict[str, tuple[int, int | None]] = {}
+    league_players: dict[int, dict] = {}
     try:
-        for row in tables_of(competition_id).get("goals") or []:
+        league_tables = tables_of(competition_id)
+        league_players = players_from_tables(league_tables)
+        for row in league_tables.get("goals") or []:
             entity = row.get("entity") or {}
             name = (entity.get("name") or "").strip()
             player_id = entity.get("id")
@@ -324,11 +332,16 @@ def enrich_file(path: pathlib.Path, cache: dict, now_iso: str, budget: list[int]
         player_id, competitor_id = by_name.get(name, (None, None))
         if player_id is None:
             player_id = scorer.get("player_id") if isinstance(scorer.get("player_id"), int) else None
-        stats: dict = {}
+
+        # الأول من جداول البطولة (أول 20 في كل إحصائية)، وبعدين جداول الفريق
+        # بتغلب لو موجودة — عشان تغطي اللي بره قايمة البطولة (كروت مثلًا).
+        stats: dict = dict(league_players.get(player_id) or {}) if player_id is not None else {}
         if player_id is not None and competitor_id is not None:
             if competitor_id not in team_players:
                 team_players[competitor_id] = team_stats(cache, competition_id, competitor_id, now_iso, budget)
-            stats = team_players[competitor_id].get(player_id) or {}
+            stats.update(
+                {k: v for k, v in (team_players[competitor_id].get(player_id) or {}).items() if v is not None}
+            )
 
         # القيم اللي المصدر مش بعتها للاعب ده بتتكتب null مش صفر
         scorer["player_id"] = player_id
