@@ -88,8 +88,9 @@ import kotlinx.coroutines.delay
  *
  * 0.39.0 — بالكثافة اللي في فيديو المرجع:
  *
- *  - بانر علوي: الفريقين + الشعارين + النتيجة/الوقت + القناة والمعلق في سطر واحد
- *    تحتهم (11sp)، تحته تنبيه المباراة على طول.
+ *  - بانر علوي: الفريقين + الشعارين + النتيجة/الوقت، وتحتهم سطرين (11sp):
+ *    المعلق 🎙 والقناة 📺، وبعدهم المنصة 📱 والاستاد 🏟 والقمر والتردد 📡 —
+ *    وأي حقل ناقص بيتشال من السطر خالص. تحته تنبيه المباراة على طول.
  *  - قسم «التشكيل»: لو game_details.json فيه lineups كاملة لـ11 لاعب لكل فريق،
  *    بيترسم ملعب بسيط (Canvas: إطار + خط المنتصف + دايرة المنتصف + منطقتين
  *    الجزاء) و11 دايرة 24dp لكل فريق بخطة 4-3-3 أو 4-4-2 أو أي خطة
@@ -226,12 +227,16 @@ private fun FixtureDetailsBody(
     val awayName = matchTeamName(fixture.away, fixture.awayAr)
 
     val context = LocalContext.current
-    val platformName = remember(fixture.channel) {
-        PlatformCatalog.platformForChannel(
-            platforms = PlatformCatalog.load(context),
-            channel = fixture.channel,
-        )?.nameAr
+    val platformName = remember(fixture.channel, fixture.platformAr) {
+        fixture.platformAr?.trim()?.takeUnless { it.isBlank() }
+            ?: PlatformCatalog.platformForChannel(
+                platforms = PlatformCatalog.load(context),
+                channel = fixture.channel,
+            )?.let { "منصة " + it.nameAr }
     }
+    val venueLabel = details?.venueLabel?.trim()?.takeUnless { it.isBlank() }
+        ?: fixture.venue?.trim()?.takeUnless { it.isBlank() }
+    val satelliteLine = satellitesLabel(fixture.satellites)
 
     Column(
         modifier = modifier,
@@ -241,7 +246,10 @@ private fun FixtureDetailsBody(
             fixture = fixture,
             homeName = homeName,
             awayName = awayName,
-            commentator = "مش معلن",
+            commentator = fixture.commentator,
+            platform = platformName,
+            venue = venueLabel,
+            satellite = satelliteLine,
         )
 
         FixtureReminder(
@@ -269,13 +277,15 @@ private fun FixtureDetailsBody(
             FixtureInfoCard(
                 title = "بيانات المباراة",
                 lines = listOfNotNull(
-                    "البطولة: ${fixtureCompetitionOf(fixture)}",
-                    "الموعد: ${fixtureDateLine(fixture)}",
-                    "الحالة: ${fixtureStateLabel(fixture)}",
-                    "القناة: " + (fixture.channel?.trim()?.takeUnless { it.isBlank() } ?: "لم تُعلن"),
-                    platformName?.let { "المنصة: $it" },
-                    details?.venueLabel?.let { "الملعب: $it" },
-                    details?.refereeLabel?.let { "الحكم: $it" },
+                    "البطولة: ${'$'}{fixtureCompetitionOf(fixture)}",
+                    "الموعد: ${'$'}{fixtureDateLine(fixture)}",
+                    "الحالة: ${'$'}{fixtureStateLabel(fixture)}",
+                    fixture.channel?.trim()?.takeUnless { it.isBlank() }?.let { "القناة: ${'$'}it" },
+                    fixture.channelEn?.trim()?.takeUnless { it.isBlank() }?.let { "القناة بالإنجليزي: ${'$'}it" },
+                    platformName?.let { "المنصة: ${'$'}it" },
+                    venueLabel?.let { "الملعب: ${'$'}it" },
+                    details?.refereeLabel?.let { "الحكم: ${'$'}it" },
+                    satelliteLine?.let { "القمر والتردد: ${'$'}it" },
                 ),
             )
 
@@ -291,17 +301,30 @@ private fun FixtureDetailsBody(
 }
 
 /**
- * البانر العلوي: الفريقين والشعارين والنتيجة/الوقت في سطر، والقناة والمعلق في
- * سطر واحد تحتهم — كل البيانات في سطرين بس زي المرجع.
+ * البانر العلوي: الفريقين والشعارين والنتيجة/الوقت في سطر، وتحته سطرين — الأول
+ * المعلق والقناة، والتاني المنصة والاستاد والقمر والتردد — وأي حقل ناقص بيتشال.
  */
 @Composable
 private fun FixtureBanner(
     fixture: Fixture,
     homeName: String,
     awayName: String,
-    commentator: String,
+    commentator: String?,
+    platform: String?,
+    venue: String?,
+    satellite: String?,
 ) {
     val shape = RoundedCornerShape(SaqoulaRadius.S)
+    val channel = fixture.channel?.trim()?.takeUnless { it.isBlank() }
+    val firstLine = listOfNotNull(
+        commentator?.trim()?.takeUnless { it.isBlank() }?.let { "🎙 " + it },
+        channel?.let { "📺 " + it },
+    ).joinToString(" · ")
+    val secondLine = listOfNotNull(
+        platform?.trim()?.takeUnless { it.isBlank() }?.let { "📱 " + it },
+        venue?.trim()?.takeUnless { it.isBlank() }?.let { "🏟 " + it },
+        satellite?.trim()?.takeUnless { it.isBlank() }?.let { "📡 " + it },
+    ).joinToString(" · ")
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -359,17 +382,23 @@ private fun FixtureBanner(
             )
         }
 
-        Text(
-            text = "القناة: " +
-                (fixture.channel?.trim()?.takeUnless { it.isBlank() } ?: "لم تُعلن") +
-                " • المعلق: " + commentator,
-            color = Muted,
-            fontSize = MetaSize,
-            lineHeight = MetaLine,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        BannerMetaLine(firstLine)
+        BannerMetaLine(secondLine)
     }
+}
+
+/** سطر معلومات صغير تحت البانر — بيتشال خالص لو مفيش فيه أي بيانات. */
+@Composable
+private fun BannerMetaLine(text: String) {
+    if (text.isBlank()) return
+    Text(
+        text = text,
+        color = Muted,
+        fontSize = MetaSize,
+        lineHeight = MetaLine,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 /** قسم «التشكيل»: أرضية ملعب بالتشكيل لو موجود، وإلا سطر صريح إنه مش متاح. */
@@ -623,7 +652,7 @@ private fun TopPlayerLine(player: PlayerStat) {
             modifier = Modifier.weight(1f),
         )
         Text(
-            text = "${player.goals} هدف • ${player.assists} أسيست",
+            text = "${'$'}{player.goals} هدف • ${'$'}{player.assists} أسيست",
             color = Muted,
             fontSize = MetaSize,
             maxLines = 1,
@@ -745,7 +774,7 @@ private fun MatchEventsCard(
                 ) {
                     PulseDot(dotSize = 8.dp)
                     Text(
-                        text = "مباشر • الدقيقة $liveMinute",
+                        text = "مباشر • الدقيقة ${'$'}liveMinute",
                         color = Live,
                         fontSize = MetaSize,
                         fontWeight = FontWeight.Bold,
@@ -922,22 +951,22 @@ private fun CardGlyph(color: Color) {
 }
 
 private fun eventPrimary(event: MatchEvent): String = when (event.kind) {
-    MatchEventKind.SUBSTITUTION -> event.player?.let { "دخل: $it" } ?: "تبديل"
+    MatchEventKind.SUBSTITUTION -> event.player?.let { "دخل: ${'$'}it" } ?: "تبديل"
     else -> event.player?.trim().takeUnless { it.isNullOrBlank() }
-        ?: event.apiName?.let { "حدث: $it" }
+        ?: event.apiName?.let { "حدث: ${'$'}it" }
         ?: "حدث"
 }
 
 private fun eventSecondary(event: MatchEvent): String = when (event.kind) {
     MatchEventKind.GOAL -> buildString {
         append(if (event.penalty) "هدف من ضربة جزاء" else "هدف")
-        event.partner?.let { append(" • صناعة: $it") }
+        event.partner?.let { append(" • صناعة: ${'$'}it") }
     }
 
     MatchEventKind.PENALTY_MISS -> "ضربة جزاء ضائعة"
     MatchEventKind.YELLOW_CARD -> "كارت أصفر"
     MatchEventKind.RED_CARD -> "كارت أحمر"
-    MatchEventKind.SUBSTITUTION -> event.partner?.let { "خرج: $it" } ?: "تبديل"
+    MatchEventKind.SUBSTITUTION -> event.partner?.let { "خرج: ${'$'}it" } ?: "تبديل"
     MatchEventKind.OTHER -> event.apiName ?: "حدث"
 }
 
@@ -967,7 +996,7 @@ private fun FixtureReminder(fixture: Fixture, homeName: String, awayName: String
             ChipButton(
                 label = when {
                     !masterOn -> "🔔 التنبيهات مقفولة من الإعدادات"
-                    alert != null -> "🔔 قبل ${alert.minutesBefore} دقيقة"
+                    alert != null -> "🔔 قبل ${'$'}{alert.minutesBefore} دقيقة"
                     else -> "🔔 ذكّرني قبل المباراة"
                 },
                 selected = alert != null,
@@ -982,7 +1011,7 @@ private fun FixtureReminder(fixture: Fixture, homeName: String, awayName: String
             if (pickerOpen && masterOn) {
                 listOf(15, 30, 60).forEach { minutes ->
                     ChipButton(
-                        label = "$minutes دقيقة",
+                        label = "${'$'}minutes دقيقة",
                         selected = alert?.minutesBefore == minutes,
                         onAction = {
                             val error = MatchAlerts.scheduleTarget(
@@ -998,7 +1027,7 @@ private fun FixtureReminder(fixture: Fixture, homeName: String, awayName: String
                                 error
                             } else {
                                 buildString {
-                                    append("التنبيه اتظبط قبل المباراة بـ$minutes دقيقة")
+                                    append("التنبيه اتظبط قبل المباراة بـ${'$'}minutes دقيقة")
                                     if (!notificationsOn) {
                                         append(" — بس الإشعارات مقفولة من النظام")
                                     }
@@ -1099,7 +1128,7 @@ private fun fixtureDateLine(fixture: Fixture): String {
 private fun fixtureScoreOrTime(fixture: Fixture): String {
     val home = fixture.homeScore
     val away = fixture.awayScore
-    if (home != null && away != null) return "$home - $away"
+    if (home != null && away != null) return "${'$'}home - ${'$'}away"
     val kickoff = fixture.kickoffAt() ?: return "—"
     return fixtureDetailClock.format(kickoff)
 }
