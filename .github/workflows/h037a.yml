@@ -1,0 +1,22 @@
+name: h037a
+on:
+  push:
+    paths:
+      - '.github/workflows/ta.run'
+
+permissions:
+  contents: write
+
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/workflows/p037a.py
+      - name: Push
+        run: |
+          git config user.name "Pally"
+          git config user.email "pally@users.noreply.github.com"
+          git add -A
+          git commit -m "0.37.0: home screen weights + one-line texts"
+          git push
