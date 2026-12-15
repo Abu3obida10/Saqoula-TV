@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -31,6 +32,7 @@ import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.GameDetails
 import com.saqoula.tv.data.MatchGoal
+import com.saqoula.tv.data.PlatformCatalog
 import com.saqoula.tv.data.fetchedAtMillis
 import com.saqoula.tv.data.kickoffAt
 import com.saqoula.tv.data.parseGameTimeSeconds
@@ -57,8 +59,9 @@ import kotlinx.coroutines.delay
  *      الاسم 10sp + الدقيقة «63’»، 3 لاعيبة كحد أقصى (والباقي «+N» على آخر سطر).
  *   2) وسط: كلمة خفيفة («النهاية» / «مباشر 67:23’» / العدّاد التنازلي)، ومربع
  *      النتيجة «0 - 1» بخط 20sp ذهبي، وتحته الفريق التاني وأهدافه بنفس الشكل.
- *   3) شمال: كارت معلومات بخلفية #141C2E وحدود 1dp وحشو 6dp، 4 أسطر 10sp:
- *      المعلّق 🎙 · القناة 📺 · الاستاد 🏟 · التوقيت ⏰.
+ *   3) شمال: كارت معلومات بخلفية #141C2E وحدود 1dp وحشو 6dp، 5 أسطر 10sp
+ *      بالترتيب: المعلّق 🎙 · القناة 📺 · المنصة 📱 · الاستاد 🏟 · القمر والتردد 📡.
+ *      أي حقل ناقص بيتشال خالص (مفيش «—» ولا «غير معروف»)، وحجم الصف ما بيتغيرش.
  *
  * خلفية الصف #0E1626، والنشط أفتح بإطار ذهبي 2dp، وفاصل 1dp بين الصفوف.
  * مفيش ellipsis ولا سطر بيتقص: كل سطر maxLines=1، والخط بيصغر لوحده.
@@ -107,7 +110,9 @@ internal data class MatchRowData(
     val awayExtra: Int,
     val commentator: String?,
     val channel: String?,
+    val platform: String?,
     val stadium: String?,
+    val satellite: String?,
     val timeLabel: String,
 )
 
@@ -197,8 +202,9 @@ internal fun MatchRowCard(
         InfoCard(
             commentator = data.commentator,
             channel = data.channel,
+            platform = data.platform,
             stadium = data.stadium,
-            time = data.timeLabel,
+            satellite = data.satellite,
         )
     }
 }
@@ -267,13 +273,14 @@ private fun GoalList(
     }
 }
 
-/** كارت المعلومات: المعلّق والقناة والاستاد والتوقيت، 4 أسطر 10sp. */
+/** كارت المعلومات: المعلّق والقناة والمنصة والاستاد والقمر/التردد — 10sp. */
 @Composable
 private fun InfoCard(
     commentator: String?,
     channel: String?,
+    platform: String?,
     stadium: String?,
-    time: String,
+    satellite: String?,
 ) {
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
     Column(
@@ -286,14 +293,17 @@ private fun InfoCard(
     ) {
         InfoLine(icon = "🎙", value = commentator)
         InfoLine(icon = "📺", value = channel)
+        InfoLine(icon = "📱", value = platform)
         InfoLine(icon = "🏟", value = stadium)
-        InfoLine(icon = "⏰", value = time)
+        InfoLine(icon = "📡", value = satellite)
     }
 }
 
+/** سطر واحد مضغوط 10sp؛ الحقل الناقص بيتشال خالص من الكارت. */
 @Composable
 private fun InfoLine(icon: String, value: String?) {
-    val shown = value?.trim()?.takeUnless { it.isBlank() } ?: "—"
+    val shown = value?.trim().orEmpty()
+    if (shown.isBlank()) return
     Text(
         text = icon + " " + shown,
         color = Muted,
@@ -365,6 +375,15 @@ internal fun rememberFixtureRowData(
         }
     }
 
+    val context = LocalContext.current
+    val platformLabel = remember(fixture.channel, fixture.platformAr) {
+        fixture.platformAr?.trim()?.takeUnless { it.isBlank() }
+            ?: PlatformCatalog.platformForChannel(
+                platforms = PlatformCatalog.load(context),
+                channel = fixture.channel,
+            )?.let { "منصة " + it.nameAr }
+    }
+
     val homeGoals = fixtureSideChips(fixture, details, home = true)
     val awayGoals = fixtureSideChips(fixture, details, home = false)
 
@@ -382,7 +401,9 @@ internal fun rememberFixtureRowData(
         awayExtra = (awayGoals.size - MaxGoalsPerTeam).coerceAtLeast(0),
         commentator = fixture.commentator,
         channel = fixture.channel,
+        platform = platformLabel,
         stadium = details?.venueLabel ?: fixture.venue,
+        satellite = satellitesCompact(fixture.satellites),
         timeLabel = kickoffClock(fixture.kickoff),
     )
 }
@@ -439,6 +460,13 @@ internal fun rememberFollowedRowData(match: ClubMatch, loadedAtMs: Long): MatchR
     }
 
     val channel = match.channels.firstOrNull()
+    val context = LocalContext.current
+    val platformLabel = remember(channel?.name) {
+        PlatformCatalog.platformForChannel(
+            platforms = PlatformCatalog.load(context),
+            channel = channel?.name,
+        )?.let { "منصة " + it.nameAr }
+    }
     val homeGoals = sideChips(match.goals, match.scorersHome, home = true)
     val awayGoals = sideChips(match.goals, match.scorersAway, home = false)
 
@@ -456,7 +484,9 @@ internal fun rememberFollowedRowData(match: ClubMatch, loadedAtMs: Long): MatchR
         awayExtra = (awayGoals.size - MaxGoalsPerTeam).coerceAtLeast(0),
         commentator = channel?.commentator,
         channel = channel?.name,
+        platform = platformLabel,
         stadium = match.venue,
+        satellite = null,
         timeLabel = kickoffClock(match.kickoff),
     )
 }
