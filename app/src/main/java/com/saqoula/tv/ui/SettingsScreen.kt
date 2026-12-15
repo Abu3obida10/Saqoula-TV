@@ -27,6 +27,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,17 +53,24 @@ import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
+import com.saqoula.tv.ui.theme.SaqoulaFonts
+import com.saqoula.tv.ui.theme.SaqoulaLook
+import com.saqoula.tv.ui.theme.SaqoulaPalettes
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 import com.saqoula.tv.ui.theme.Success
+import com.saqoula.tv.update.UpdateStatus
+import com.saqoula.tv.update.Updater
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * شاشة «الإعدادات»: الاسم في الهيدر، مدينة مواقيت الصلاة، الحركة، حجم الخط،
- * وحالة الإشعارات ومفاتيح التنبيهات (مباريات + أذان) من 0.16.0.
- * كل إعداد بيتحفظ في SharedPreferences وبيتطبق على طول من غير إعادة تشغيل.
+ * حالة الإشعارات ومفاتيح التنبيهات (مباريات + أذان) من 0.16.0،
+ * ومن 0.17.0: التحديث الذاتي من GitHub، واختيار الثيم والخط.
+ * كل إعداد بيتحفظ على الجهاز وبيتطبق على طول من غير إعادة تشغيل.
  */
 @Composable
 fun SettingsScreen(onBack: () -> Unit) {
@@ -201,6 +209,172 @@ fun SettingsScreen(onBack: () -> Unit) {
                                     onAction = { SaqoulaSettings.setMotionEnabled(context, false) },
                                 )
                             }
+                        }
+                    }
+
+                    // 0.17.0: الثيم — بيغيّر الخلفية والأكسنت بس، وبيتطبق على طول.
+                    item {
+                        SettingsCard(title = "الثيم") {
+                            Text(
+                                text = "بيغيّر الخلفية والأكسنت بس، وبيتطبق على كل الشاشات على طول",
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                                SaqoulaPalettes.all.forEach { palette ->
+                                    ChipButton(
+                                        label = palette.label,
+                                        selected = SaqoulaLook.themeId == palette.id,
+                                        onAction = {
+                                            SaqoulaLook.setTheme(context, palette.id)
+                                            note = "الثيم بقى ${palette.label}"
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // 0.17.0: الخط — الملفات بتبقى جوّه التطبيق، والخيار اللي ملفه مش موجود يبقى معطّل.
+                    item {
+                        SettingsCard(title = "الخط") {
+                            Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                                SaqoulaFonts.options.forEach { option ->
+                                    val available = SaqoulaFonts.isAvailable(context, option.id)
+                                    ChipButton(
+                                        label = if (available) option.label else "${option.label} (مش متاح)",
+                                        selected = SaqoulaLook.fontId == option.id,
+                                        onAction = {
+                                            if (available) {
+                                                SaqoulaLook.setFont(context, option.id)
+                                                note = "الخط بقى ${option.label}"
+                                            } else {
+                                                note = "خط ${option.label} مش موجود في النسخة دي"
+                                            }
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // 0.17.0: التحديثات — GitHub releases، تنزيل بـprogress، وتثبيت بـFileProvider.
+                    item {
+                        SettingsCard(title = "التحديثات") {
+                            val scope = rememberCoroutineScope()
+                            val status = Updater.status
+                            var installNote by remember { mutableStateOf<String?>(null) }
+
+                            val lastCheck = Updater.lastCheckLabel()
+                            Text(
+                                text = "النسخة الحالية ${Updater.versionName}" +
+                                    if (lastCheck.isBlank()) "" else " • آخر فحص $lastCheck",
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+
+                            when (status) {
+                                UpdateStatus.Idle -> Text(
+                                    text = "إنت على آخر نسخة",
+                                    color = Muted,
+                                    fontSize = SaqoulaType.body,
+                                )
+
+                                UpdateStatus.Checking -> Text(
+                                    text = "بيدوّر على تحديث…",
+                                    color = Muted,
+                                    fontSize = SaqoulaType.body,
+                                )
+
+                                is UpdateStatus.Available -> Text(
+                                    text = "فيه نسخة جديدة ${status.info.versionName} — تنزيل",
+                                    color = Gold,
+                                    fontSize = SaqoulaType.body,
+                                    fontWeight = FontWeight.Bold,
+                                )
+
+                                is UpdateStatus.Downloading -> Text(
+                                    text = "بينزّل… ${status.percent}%",
+                                    color = Gold,
+                                    fontSize = SaqoulaType.body,
+                                    fontWeight = FontWeight.Bold,
+                                )
+
+                                is UpdateStatus.Ready -> Text(
+                                    text = "النسخة نزلت وجاهزة للتثبيت",
+                                    color = Success,
+                                    fontSize = SaqoulaType.body,
+                                    fontWeight = FontWeight.Bold,
+                                )
+
+                                is UpdateStatus.Failed -> Text(
+                                    text = status.message,
+                                    color = Live,
+                                    fontSize = SaqoulaType.body,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+
+                            Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                                ChipButton(
+                                    label = "تحقق من التحديث",
+                                    onAction = {
+                                        installNote = null
+                                        scope.launch { Updater.check(context) }
+                                    },
+                                )
+
+                                if (status is UpdateStatus.Available) {
+                                    val info = status.info
+                                    ChipButton(
+                                        label = "تنزيل",
+                                        onAction = {
+                                            installNote = null
+                                            scope.launch { Updater.download(context, info) }
+                                        },
+                                    )
+                                }
+
+                                if (status is UpdateStatus.Ready) {
+                                    val file = status.file
+                                    if (!Updater.canInstall(context)) {
+                                        ChipButton(
+                                            label = "اسمح بالتثبيت",
+                                            onAction = { Updater.openInstallPermission(context) },
+                                        )
+                                    }
+                                    ChipButton(
+                                        label = "تثبيت",
+                                        onAction = {
+                                            installNote = Updater.install(context, file)
+                                                ?: "فتحنا المثبّت — كمّل من الشاشة اللي طلعت"
+                                        },
+                                    )
+                                }
+                            }
+
+                            installNote?.let { message ->
+                                Text(
+                                    text = message,
+                                    color = Muted,
+                                    fontSize = SaqoulaType.caption,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+
+                            Text(
+                                text = "الفحص التلقائي بيحصل مرة كل 24 ساعة عند فتح التطبيق، من غير أي إزعاج",
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     }
 
