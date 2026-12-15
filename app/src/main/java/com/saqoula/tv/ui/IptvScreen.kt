@@ -16,8 +16,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -35,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -56,50 +60,30 @@ import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SoftWhite
+import java.util.Calendar
+import java.util.Locale
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.util.Locale
-
-private const val PAGE_LOOKAHEAD = 12
-
-/** ترجمة أسماء الجروبات الشائعة؛ أي جروب مش في القايمة بيتعرض زي ما هو. */
-private val groupNames: Map<String, String> = mapOf(
-    "general" to "عام",
-    "sports" to "رياضة",
-    "news" to "أخبار",
-    "movies" to "أفلام",
-    "kids" to "أطفال",
-    "music" to "موسيقى",
-    "documentary" to "وثائقي",
-    "education" to "تعليم",
-    "business" to "أعمال",
-    "religious" to "ديني",
-    "entertainment" to "ترفيه",
-)
-
-private fun groupLabel(raw: String): String {
-    val cleaned = raw.trim().substringBefore(";").trim()
-    if (cleaned.isEmpty()) return "عام"
-    return groupNames[cleaned.lowercase(Locale.ROOT)] ?: cleaned
-}
-
-private fun bytesText(bytes: Long): String {
-    val mega = bytes / (1024.0 * 1024.0)
-    return when {
-        mega >= 10.0 -> String.format(Locale.US, "%.0f ميجا", mega)
-        mega >= 1.0 -> String.format(Locale.US, "%.1f ميجا", mega)
-        else -> String.format(Locale.US, "%.0f كيلو", bytes / 1024.0)
-    }
-}
+import kotlinx.coroutines.withContext
 
 /**
- * 0.36.0 — شاشة IPTV على فهرس القرص.
+ * 0.43.0 — شاشة IPTV بمقاسات الرندر design/iptv-v1.png بالظبط.
  *
- * قبل كده كانت بتحمّل كل القايمة نص واحد في الذاكرة وتقف عند 2000 قناة. دلوقتي:
- * القايمة بتتقرا سطر سطر على IO والفهرس بيتكتب على القرص (IptvRepository)، والشاشة
- * بتعرض 200 قناة في الصفحة (LazyColumn + paging) وبتقرا الصفحة الجديدة لما الفوكس
- * يقرب من آخر المحمّل، والبحث بالاسم بيلف على الفهرس من غير ما يحمّل حاجة.
- * السقف بقى 800,000 قناة، وفيه شريط تقدم بيقول «بيتم قراءة القائمة… 40%».
+ * كل عنصر هنا صغير بالقصد (صاحب المشروع: «مش أفتح البرنامج ألاقيه كبير وعبيط»):
+ *   شريط علوي     : «القنوات» 14sp ذهبي + سطر «N قناة • قائمة محفوظة» 11sp،
+ *                   وزرارين 28dp بخط 11sp (تحديث / حذف القائمة)
+ *   شريط الفلاتر  : LazyRow ارتفاع 28dp بخط 11sp — الكل + 8 تصنيفات + الجروبات الموجودة
+ *   عمود الجروبات : 30% — صف 28dp، خط 12sp، العدد على الشمال، والنشط خط ذهبي على الحافة
+ *   عمود القنوات  : 70% — صف 30dp: شعار 20dp + اسم 12sp سطر واحد + «تشغيل» 24dp
+ *   سطر الحالة    : «آخر تحديث: 2:31 م» 11sp تحت خالص
+ *
+ * الفوكس: إطار ذهبي 2dp وخلفية أفتح، ومن غير أي تكبير (focusLift بيكبّر 4% فمش مستخدم هنا).
+ *
+ * التحميل زي 0.36: الفهرس على القرص والقراءة سطر سطر (IptvRepository) والصفحة 200 قناة
+ * بتتقري من الإزاحات. الجديد: بعد أي تحميل ناجح الشاشة بتعيد القراءة على طول
+ * (reloadToken) من غير إعادة تشغيل، ولو الفهرس الجديد مش موجود بتقرا القايمة القديمة
+ * المحفوظة في تخزين 0.14–0.35 وتعمل منها فهرس.
  */
 @Composable
 fun IptvScreen(onBack: () -> Unit) {
@@ -113,18 +97,36 @@ fun IptvScreen(onBack: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var percent by remember { mutableStateOf(-1) }
     var scanned by remember { mutableStateOf(0) }
+    var category by remember { mutableStateOf<String?>(null) }
     var groupId by remember { mutableStateOf(IptvRepository.ALL_GROUPS) }
     var query by remember { mutableStateOf("") }
+    var searchOpen by remember { mutableStateOf(false) }
     var items by remember { mutableStateOf<List<IptvChannel>>(emptyList()) }
     var hasMore by remember { mutableStateOf(false) }
     var searchCapped by remember { mutableStateOf(false) }
     var loading by remember { mutableStateOf(false) }
     var generation by remember { mutableStateOf(0) }
+    var reloadToken by remember { mutableStateOf(0) }
     var playing by remember { mutableStateOf<IptvChannel?>(null) }
 
     val listState = rememberLazyListState()
 
     BackHandler(enabled = playing == null) { onBack() }
+
+    // القايمة القديمة (0.14–0.35) كانت في SharedPreferences «saqoula_iptv» بمفاتيح
+    // playlist_url / playlist_channels، والفهرس الجديد على القرص — لو مفيش فهرس
+    // بنقرا القديمة ونبني منها فهرس عشان القنوات تظهر من غير إعادة تحميل.
+    LaunchedEffect(Unit) {
+        if (summary != null) return@LaunchedEffect
+        val restored = withContext(Dispatchers.IO) { IptvRepository.restoreLegacy(context) }
+        if (restored != null) {
+            summary = restored
+            input = restored.sourceUrl
+            editing = false
+            note = "لقيت قايمة محفوظة من نسخة قديمة (${restored.total} قناة) وقريتها"
+            reloadToken += 1
+        }
+    }
 
     val submit: (String) -> Unit = { raw ->
         val target = raw.trim()
@@ -151,13 +153,17 @@ fun IptvScreen(onBack: () -> Unit) {
                             summary = result.summary
                             input = result.summary.sourceUrl
                             editing = false
+                            category = null
                             groupId = IptvRepository.ALL_GROUPS
                             query = ""
+                            searchOpen = false
                             note = if (result.summary.capped) {
                                 "القايمة أطول من 800 ألف قناة — اتحمّل أول 800 ألف"
                             } else {
                                 "اتقرأت ${result.summary.total} قناة في ${result.summary.groups.size} جروب"
                             }
+                            // الشاشة تعرض القنوات فورًا: قراءة جديدة من غير إعادة تشغيل.
+                            reloadToken += 1
                         }
 
                         is IptvBuildResult.Error -> note = result.message
@@ -178,9 +184,28 @@ fun IptvScreen(onBack: () -> Unit) {
         }
     }
 
-    // أول صفحة (أو صفحة جديدة بعد تغيير الجروب أو البحث). البحث فيه تأخير 350ms
+    val groups: List<IptvGroup> = summary?.groups ?: emptyList()
+    val categoryIds: Map<String, Set<Int>> = remember(groups) {
+        val map = LinkedHashMap<String, Set<Int>>()
+        iptvCategories.forEach { entry ->
+            map[entry.key] = groups
+                .filter { group -> matchesCategory(group.name, entry.words) }
+                .map { group -> group.id }
+                .toSet()
+        }
+        map
+    }
+    val chosenGroup = groupId
+    val chosenCategory = category
+    val activeIds: Set<Int>? = when {
+        chosenGroup != IptvRepository.ALL_GROUPS -> setOf(chosenGroup)
+        chosenCategory == null -> null
+        else -> categoryIds[chosenCategory].orEmpty()
+    }
+
+    // أول صفحة (أو صفحة جديدة بعد تغيير الفلتر أو البحث). البحث فيه تأخير 350ms
     // عشان كل حرف ما يشغّلش لفّة كاملة على الفهرس.
-    LaunchedEffect(groupId, query, summary?.builtAtMs) {
+    LaunchedEffect(activeIds, query, summary?.builtAtMs, reloadToken) {
         val info = summary
         if (info == null) {
             items = emptyList()
@@ -195,7 +220,7 @@ fun IptvScreen(onBack: () -> Unit) {
         hasMore = false
         searchCapped = false
         runCatching { listState.scrollToItem(0) }
-        val page = IptvRepository.page(context, groupId, query, 0, IptvRepository.PAGE_SIZE)
+        val page = IptvRepository.page(context, activeIds, query, 0, IptvRepository.PAGE_SIZE)
         if (mine != generation) return@LaunchedEffect
         items = page.channels
         hasMore = page.hasMore
@@ -212,8 +237,10 @@ fun IptvScreen(onBack: () -> Unit) {
                 if (last < items.size - PAGE_LOOKAHEAD) return@collect
                 val mine = generation
                 val from = items.size
+                val moreIds = activeIds
+                val moreQuery = query
                 loading = true
-                val page = IptvRepository.page(context, groupId, query, from, IptvRepository.PAGE_SIZE)
+                val page = IptvRepository.page(context, moreIds, moreQuery, from, IptvRepository.PAGE_SIZE)
                 if (mine == generation) {
                     items = items + page.channels
                     hasMore = page.hasMore
@@ -229,72 +256,64 @@ fun IptvScreen(onBack: () -> Unit) {
                     .fillMaxSize()
                     .padding(TvSafe.SAFE_INSET_DP.dp),
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        ChipButton(label = "رجوع", onAction = onBack)
-                        Column {
-                            Text(
-                                text = "IPTV",
-                                color = Gold,
-                                fontSize = 28.sp,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            val info = summary
-                            Text(
-                                text = if (info == null) {
-                                    "مفيش قائمة مضافة"
-                                } else {
-                                    "${info.total} قناة • ${info.groups.size} جروب • فهرس ${bytesText(info.indexBytes)}"
-                                },
-                                color = Muted,
-                                fontSize = 16.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TopBar(
+                    summary = summary,
+                    busy = busy,
+                    onRefresh = {
                         val info = summary
-                        if (info != null && !busy) {
-                            ChipButton(label = "تحديث", onAction = { submit(info.sourceUrl) })
-                            ChipButton(
-                                label = "إضافة قائمة",
-                                onAction = {
-                                    editing = true
-                                    note = null
-                                },
-                            )
-                            ChipButton(
-                                label = "حذف القائمة",
-                                onAction = {
-                                    IptvRepository.clear(context)
-                                    summary = null
-                                    input = ""
-                                    items = emptyList()
-                                    hasMore = false
-                                    generation += 1
-                                    editing = true
-                                    groupId = IptvRepository.ALL_GROUPS
-                                    query = ""
-                                    note = "القائمة والفهرس اتحذفوا من الجهاز"
-                                },
-                            )
-                        }
-                    }
-                }
+                        if (info != null) submit(info.sourceUrl)
+                    },
+                    onDelete = {
+                        IptvRepository.clear(context)
+                        summary = null
+                        input = ""
+                        items = emptyList()
+                        hasMore = false
+                        generation += 1
+                        reloadToken += 1
+                        editing = true
+                        category = null
+                        groupId = IptvRepository.ALL_GROUPS
+                        query = ""
+                        searchOpen = false
+                        note = "القائمة والفهرس اتحذفوا من الجهاز"
+                    },
+                )
 
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(4.dp))
+
+                val info = summary
+                if (info != null && !busy) {
+                    FilterRow(
+                        groups = info.groups,
+                        category = category,
+                        groupId = groupId,
+                        searchOpen = searchOpen,
+                        query = query,
+                        onAll = {
+                            category = null
+                            groupId = IptvRepository.ALL_GROUPS
+                        },
+                        onCategory = { key ->
+                            category = key
+                            groupId = IptvRepository.ALL_GROUPS
+                        },
+                        onGroup = { id ->
+                            groupId = id
+                            category = null
+                        },
+                        onToggleSearch = {
+                            searchOpen = !searchOpen
+                            if (!searchOpen) query = ""
+                        },
+                        onQuery = { query = it },
+                    )
+                    Spacer(Modifier.height(4.dp))
+                }
 
                 if (busy) {
                     BuildProgress(percent = percent, scanned = scanned)
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(4.dp))
                 }
 
                 val hint = note
@@ -302,20 +321,30 @@ fun IptvScreen(onBack: () -> Unit) {
                     Text(
                         text = hint,
                         color = Gold,
-                        fontSize = 16.sp,
-                        maxLines = 2,
+                        fontSize = 11.sp,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(4.dp))
                 }
 
                 Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
-                    val info = summary
-                    when {
-                        editing -> EditorCard(
+                    val current = summary
+                    if (current == null) {
+                        AddListCard(
                             input = input,
                             busy = busy,
-                            canCancel = info != null && !busy,
+                            canCancel = false,
+                            onInput = { input = it },
+                            onPaste = paste,
+                            onCancel = { },
+                            onSubmit = { submit(input) },
+                        )
+                    } else if (editing) {
+                        AddListCard(
+                            input = input,
+                            busy = busy,
+                            canCancel = !busy,
                             onInput = { input = it },
                             onPaste = paste,
                             onCancel = {
@@ -324,24 +353,28 @@ fun IptvScreen(onBack: () -> Unit) {
                             },
                             onSubmit = { submit(input) },
                         )
-
-                        info == null -> EmptyCard(onAdd = { editing = true }, onPaste = paste)
-
-                        else -> BrowserView(
-                            summary = info,
+                    } else {
+                        BrowserView(
+                            summary = current,
                             groupId = groupId,
-                            onGroup = { groupId = it },
-                            query = query,
-                            onQuery = { query = it },
                             items = items,
                             hasMore = hasMore,
                             loading = loading,
                             searchCapped = searchCapped,
+                            query = query,
                             listState = listState,
+                            onGroup = { id ->
+                                groupId = id
+                                category = null
+                            },
                             onPlay = { playing = it },
                         )
                     }
                 }
+
+                Spacer(Modifier.height(4.dp))
+
+                StatusLine(summary = summary, loading = loading)
             }
         }
 
@@ -358,197 +391,314 @@ fun IptvScreen(onBack: () -> Unit) {
     }
 }
 
-/** شريط تقدم القراءة: «بيتم قراءة القائمة… 40% • 320,000 قناة». */
-@Composable
-private fun BuildProgress(percent: Int, scanned: Int) {
-    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            text = buildString {
-                append("بيتم قراءة القائمة… ")
-                append(if (percent >= 0) "$percent%" else "—")
-                append(" • ")
-                append(String.format(Locale.US, "%,d", scanned))
-                append(" قناة")
-            },
-            color = Gold,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(6.dp)
-                .background(Line, RoundedCornerShape(3.dp)),
-        ) {
-            val fraction = if (percent > 0) (percent.toFloat() / 100f).coerceIn(0.02f, 1f) else 0.02f
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(fraction)
-                    .fillMaxHeight()
-                    .background(Gold, RoundedCornerShape(3.dp)),
-            )
-        }
-    }
+// ---------------------------------------------------------------------------
+// المقاسات: كل الأرقام من الرندر (design/iptv-v1.png) — مفيش عنصر أكبر من كده.
+// ---------------------------------------------------------------------------
+
+private const val PAGE_LOOKAHEAD = 12
+
+private val BAR_HEIGHT = 28.dp
+private val GROUP_ROW_HEIGHT = 28.dp
+private val CHANNEL_ROW_HEIGHT = 30.dp
+private val PLAY_BUTTON_HEIGHT = 24.dp
+private val LOGO_SIZE = 20.dp
+private val SMALL_RADIUS = RoundedCornerShape(6.dp)
+private val PANEL_SHAPE = RoundedCornerShape(SaqoulaRadius.M)
+
+/** تصنيفات شريط الفلاتر: الكلمة بتتقارن مع اسم الجروب اللي في القايمة. */
+private data class IptvCategory(val key: String, val label: String, val words: List<String>)
+
+private val iptvCategories: List<IptvCategory> = listOf(
+    IptvCategory("sports", "رياضة", listOf("رياض", "sport", "bein", "كورة", "foot")),
+    IptvCategory("news", "أخبار", listOf("أخبار", "اخبار", "news", "خبر")),
+    IptvCategory(
+        "movies",
+        "أفلام",
+        listOf("أفلام", "افلام", "فيلم", "movie", "film", "cinema", "سينما", "vod"),
+    ),
+    IptvCategory("kids", "أطفال", listOf("أطفال", "اطفال", "طفل", "kid", "cartoon", "كرتون")),
+    IptvCategory("music", "موسيقى", listOf("موسيق", "music", "أغاني", "اغاني", "طرب")),
+    IptvCategory(
+        "religious",
+        "ديني",
+        listOf("دين", "اسلام", "إسلام", "islam", "relig", "قرآن", "قران", "quran", "دعاء"),
+    ),
+    IptvCategory(
+        "documentary",
+        "وثائقي",
+        listOf("وثائق", "documentar", "ناشيونال", "national", "discovery", "تاريخ"),
+    ),
+)
+
+/** أسماء الجروبات الشائعة بالعربي؛ أي جروب مش في القايمة بيتعرض زي ما هو. */
+private val groupNames: Map<String, String> = mapOf(
+    "general" to "عام",
+    "sports" to "رياضة",
+    "news" to "أخبار",
+    "movies" to "أفلام",
+    "kids" to "أطفال",
+    "music" to "موسيقى",
+    "documentary" to "وثائقي",
+    "education" to "تعليم",
+    "business" to "أعمال",
+    "religious" to "ديني",
+    "entertainment" to "ترفيه",
+)
+
+private fun groupLabel(raw: String): String {
+    val cleaned = raw.trim().substringBefore(";").trim()
+    if (cleaned.isEmpty()) return "عام"
+    return groupNames[cleaned.lowercase(Locale.ROOT)] ?: cleaned
 }
 
-@Composable
-private fun EmptyCard(onAdd: () -> Unit, onPaste: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
-            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Text(
-            text = "مفيش قائمة مضافة",
-            color = Gold,
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = "حتاج رابط قائمة M3U عشان القنوات تظهر هنا",
-            color = Muted,
-            fontSize = 18.sp,
-        )
-        Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            ChipButton(label = "إضافة قائمة", onAction = onAdd)
-            ChipButton(label = "لصق رابط", onAction = onPaste)
-        }
-    }
+private fun matchesCategory(name: String, words: List<String>): Boolean {
+    val lowered = name.lowercase(Locale.ROOT)
+    return words.any { word -> lowered.contains(word) }
 }
 
+/** «2:31 م» — نفس شكل الرندر. */
+private fun clockText(millis: Long): String {
+    if (millis <= 0L) return "—"
+    val calendar = Calendar.getInstance().apply { timeInMillis = millis }
+    val hour24 = calendar.get(Calendar.HOUR_OF_DAY)
+    val hour = when {
+        hour24 == 0 -> 12
+        hour24 > 12 -> hour24 - 12
+        else -> hour24
+    }
+    val suffix = if (hour24 < 12) "ص" else "م"
+    return String.format(Locale.US, "%d:%02d %s", hour, calendar.get(Calendar.MINUTE), suffix)
+}
+
+private fun countText(count: Int): String = String.format(Locale.US, "%,d", count)
+
+// ---------------------------------------------------------------------------
+// الشريط العلوي
+// ---------------------------------------------------------------------------
+
 @Composable
-private fun EditorCard(
-    input: String,
+private fun TopBar(
+    summary: IptvSummary?,
     busy: Boolean,
-    canCancel: Boolean,
-    onInput: (String) -> Unit,
-    onPaste: () -> Unit,
-    onCancel: () -> Unit,
-    onSubmit: () -> Unit,
+    onRefresh: () -> Unit,
+    onDelete: () -> Unit,
 ) {
-    // 0.37.0: «تحميل القائمة» تحت الحقل على طول، والفوكس بيبدأ عليه بالريموت.
-    val loadFocus = remember { FocusRequester() }
-    LaunchedEffect(Unit) {
-        if (!busy) runCatching { loadFocus.requestFocus() }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = "القنوات",
+                color = Gold,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = if (summary == null) {
+                    "مفيش قائمة محفوظة"
+                } else {
+                    "${countText(summary.total)} قناة • قائمة محفوظة"
+                },
+                color = Muted,
+                fontSize = 11.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (summary != null && !busy) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                BarButton(label = "تحديث", onAction = onRefresh)
+                BarButton(label = "حذف القائمة", onAction = onDelete)
+            }
+        }
     }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
-            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-            .padding(16.dp),
-        verticalArrangement = Arrangement.Center,
+}
+
+/** زرار صغير: ارتفاع 28dp وخط 11sp (نفس مقاس أزرار الرندر). */
+@Composable
+private fun BarButton(
+    label: String,
+    modifier: Modifier = Modifier,
+    onAction: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+    Box(
+        modifier = modifier
+            .height(BAR_HEIGHT)
+            .background(if (focused) CardNavyHigh else CardNavy, SMALL_RADIUS)
+            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, SMALL_RADIUS)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onAction() }
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = "رابط قائمة M3U",
-            color = Gold,
-            fontSize = 20.sp,
+            text = label,
+            color = if (focused) Gold else SoftWhite,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-        )
-        Spacer(Modifier.height(8.dp))
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(CardNavyHigh, RoundedCornerShape(SaqoulaRadius.S))
-                .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.S))
-                .padding(horizontal = 10.dp, vertical = 10.dp),
-        ) {
-            if (input.isBlank()) {
-                Text(text = "الصق الرابط هنا (http أو https)", color = Muted, fontSize = 18.sp)
-            }
-            BasicTextField(
-                value = input,
-                onValueChange = onInput,
-                singleLine = true,
-                textStyle = TextStyle(color = SoftWhite, fontSize = 18.sp),
-                cursorBrush = SolidColor(Gold),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            ChipButton(
-                label = if (busy) "بنقرا…" else "تحميل القائمة",
-                modifier = Modifier.focusRequester(loadFocus),
-                onAction = onSubmit,
-            )
-            if (!busy) {
-                ChipButton(label = "لصق من الحافظة", onAction = onPaste)
-                ChipButton(label = "مسح", onAction = { onInput("") })
-                if (canCancel) ChipButton(label = "إلغاء", onAction = onCancel)
-            }
-        }
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = if (busy) "استنى لحد ما القراءة تخلص" else "بعد التحميل القنوات بتظهر على اليمين",
-            color = Muted,
-            fontSize = 16.sp,
             maxLines = 1,
         )
     }
 }
 
+// ---------------------------------------------------------------------------
+// شريط الفلاتر (28dp / 11sp)
+// ---------------------------------------------------------------------------
+
+@Composable
+private fun FilterRow(
+    groups: List<IptvGroup>,
+    category: String?,
+    groupId: Int,
+    searchOpen: Boolean,
+    query: String,
+    onAll: () -> Unit,
+    onCategory: (String) -> Unit,
+    onGroup: (Int) -> Unit,
+    onToggleSearch: () -> Unit,
+    onQuery: (String) -> Unit,
+) {
+    LazyRow(
+        modifier = Modifier.fillMaxWidth().height(BAR_HEIGHT),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        item(key = "chip:all") {
+            FilterChip(
+                label = "الكل",
+                selected = category == null && groupId == IptvRepository.ALL_GROUPS,
+                onAction = onAll,
+            )
+        }
+        items(items = iptvCategories, key = { entry -> "cat:${entry.key}" }) { entry ->
+            FilterChip(
+                label = entry.label,
+                selected = category == entry.key && groupId == IptvRepository.ALL_GROUPS,
+                onAction = { onCategory(entry.key) },
+            )
+        }
+        items(items = groups, key = { group -> "grp:${group.id}" }) { group ->
+            FilterChip(
+                label = groupLabel(group.name),
+                selected = groupId == group.id,
+                onAction = { onGroup(group.id) },
+            )
+        }
+        item(key = "chip:search") {
+            if (searchOpen) {
+                SearchFieldBar(query = query, onQuery = onQuery)
+            } else {
+                FilterChip(label = "بحث", selected = false, onAction = onToggleSearch)
+            }
+        }
+    }
+}
+
+@Composable
+private fun FilterChip(label: String, selected: Boolean, onAction: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .height(BAR_HEIGHT)
+            .background(
+                color = when {
+                    selected -> Gold.copy(alpha = 0.16f)
+                    focused -> CardNavyHigh
+                    else -> CardNavy
+                },
+                shape = SMALL_RADIUS,
+            )
+            .border(
+                if (focused || selected) 2.dp else 1.dp,
+                if (focused || selected) Gold else Line,
+                SMALL_RADIUS,
+            )
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onAction() }
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            color = if (focused || selected) Gold else SoftWhite,
+            fontSize = 11.sp,
+            maxLines = 1,
+        )
+    }
+}
+
+/** حقل البحث بنفس ارتفاع الشريط (28dp) وخط 11sp — عشان الشكل ما يتغيّرش. */
+@Composable
+private fun SearchFieldBar(query: String, onQuery: (String) -> Unit) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+    Box(
+        modifier = Modifier
+            .width(220.dp)
+            .height(BAR_HEIGHT)
+            .background(CardNavyHigh, SMALL_RADIUS)
+            .border(2.dp, Gold, SMALL_RADIUS)
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        if (query.isBlank()) {
+            Text(text = "اسم القناة…", color = Muted, fontSize = 11.sp, maxLines = 1)
+        }
+        BasicTextField(
+            value = query,
+            onValueChange = onQuery,
+            singleLine = true,
+            textStyle = TextStyle(color = SoftWhite, fontSize = 11.sp),
+            cursorBrush = SolidColor(Gold),
+            modifier = Modifier.fillMaxWidth().focusRequester(focus),
+        )
+    }
+}
+
+// ---------------------------------------------------------------------------
+// العمودين: جروبات 30% وقنوات 70%
+// ---------------------------------------------------------------------------
+
 @Composable
 private fun BrowserView(
     summary: IptvSummary,
     groupId: Int,
-    onGroup: (Int) -> Unit,
-    query: String,
-    onQuery: (String) -> Unit,
     items: List<IptvChannel>,
     hasMore: Boolean,
     loading: Boolean,
     searchCapped: Boolean,
+    query: String,
     listState: LazyListState,
+    onGroup: (Int) -> Unit,
     onPlay: (IptvChannel) -> Unit,
 ) {
-    val groups: List<IptvGroup> = summary.groups
-    val currentGroup = if (groupId == IptvRepository.ALL_GROUPS) {
-        null
-    } else {
-        groups.firstOrNull { it.id == groupId }
-    }
     Row(
         modifier = Modifier.fillMaxSize(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Column(
             modifier = Modifier
                 .weight(0.3f)
                 .fillMaxHeight()
-                .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
-                .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-                .padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+                .background(CardNavy, PANEL_SHAPE)
+                .border(1.dp, Line, PANEL_SHAPE)
+                .padding(4.dp),
         ) {
-            Text(
-                text = "الجروبات",
-                color = Gold,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-            )
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                item {
+            LazyColumn(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
+                item(key = "group:all") {
                     GroupRow(
-                        index = 0,
-                        name = "كل القنوات",
+                        name = "الكل",
                         count = summary.total,
                         selected = groupId == IptvRepository.ALL_GROUPS,
                         onSelect = { onGroup(IptvRepository.ALL_GROUPS) },
                     )
                 }
-                itemsIndexed(items = groups, key = { _, group -> group.id }) { index, group ->
+                items(items = summary.groups, key = { group -> "g:${group.id}" }) { group ->
                     GroupRow(
-                        index = index + 1,
                         name = groupLabel(group.name),
                         count = group.count,
                         selected = group.id == groupId,
@@ -562,193 +712,312 @@ private fun BrowserView(
             modifier = Modifier
                 .weight(0.7f)
                 .fillMaxHeight()
-                .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
-                .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-                .padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+                .background(CardNavy, PANEL_SHAPE)
+                .border(1.dp, Line, PANEL_SHAPE)
+                .padding(4.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = when {
-                        query.isNotBlank() -> "نتائج البحث"
-                        currentGroup != null -> groupLabel(currentGroup.name)
-                        else -> "كل القنوات"
-                    },
-                    color = Gold,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    text = buildString {
-                        append(String.format(Locale.US, "%,d", items.size))
-                        if (hasMore) append("+")
-                        append(" قناة")
-                    },
-                    color = Muted,
-                    fontSize = 16.sp,
-                )
-            }
-
-            SearchField(query = query, onQuery = onQuery)
-
-            if (summary.capped) {
-                Text(
-                    text = "القايمة أطول من 800 ألف قناة — بنعرض أول 800 ألف",
-                    color = Muted,
-                    fontSize = 16.sp,
-                )
-            }
-            if (searchCapped) {
-                Text(
-                    text = "ظهر أول 20 ألف نتيجة — اكتب كلمة أدق",
-                    color = Gold,
-                    fontSize = 16.sp,
-                )
-            }
-
             if (items.isEmpty()) {
-                Box(modifier = Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    contentAlignment = Alignment.Center,
+                ) {
                     Text(
                         text = when {
                             loading -> "بندوّر…"
-                            query.isNotBlank() -> "مفيش قناة بالاسم ده في الجروب ده"
-                            else -> "الجروب ده فاضي"
+                            query.isNotBlank() -> "مفيش قناة بالاسم ده"
+                            else -> "مفيش قنوات في التصنيف ده"
                         },
                         color = Muted,
-                        fontSize = 18.sp,
+                        fontSize = 11.sp,
                     )
                 }
             } else {
                 LazyColumn(
                     state = listState,
                     modifier = Modifier.fillMaxWidth().weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    itemsIndexed(items = items) { index, channel ->
-                        ChannelRow(index = index, channel = channel, onPlay = { onPlay(channel) })
+                    itemsIndexed(items = items) { _, channel ->
+                        ChannelRow(channel = channel, onPlay = { onPlay(channel) })
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(1.dp)
+                                .background(Line.copy(alpha = 0.55f)),
+                        )
                     }
                 }
             }
 
             if (loading && items.isNotEmpty()) {
-                Text(text = "بنحمّل صفحة كمان…", color = Muted, fontSize = 16.sp)
+                Text(text = "بنحمّل صفحة كمان…", color = Muted, fontSize = 11.sp, maxLines = 1)
+            }
+            if (searchCapped) {
+                Text(
+                    text = "ظهر أول 20 ألف نتيجة — اكتب كلمة أدق",
+                    color = Gold,
+                    fontSize = 11.sp,
+                    maxLines = 1,
+                )
+            }
+            if (hasMore && !loading && items.isNotEmpty()) {
+                Text(text = "فيه قنوات أكتر تحت", color = Muted, fontSize = 11.sp, maxLines = 1)
             }
         }
     }
 }
 
-@Composable
-private fun SearchField(query: String, onQuery: (String) -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.S)
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(CardNavyHigh, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .padding(horizontal = 10.dp, vertical = 8.dp),
-    ) {
-        if (query.isBlank()) {
-            Text(text = "ابحث باسم القناة (OK للكتابة)", color = Muted, fontSize = 16.sp)
-        }
-        BasicTextField(
-            value = query,
-            onValueChange = onQuery,
-            singleLine = true,
-            textStyle = TextStyle(color = SoftWhite, fontSize = 18.sp),
-            cursorBrush = SolidColor(Gold),
-            modifier = Modifier.fillMaxWidth(),
-        )
-    }
-}
-
+/** صف جروب: 28dp، خط 12sp، العدد على الشمال، والنشط خط ذهبي على الحافة. */
 @Composable
 private fun GroupRow(
-    index: Int,
     name: String,
     count: Int,
     selected: Boolean,
     onSelect: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.S)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(40.dp)
-            .entranceStagger(index.coerceAtMost(6))
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
-            .pressBounce()
+            .height(GROUP_ROW_HEIGHT)
+            .padding(vertical = 1.dp)
             .background(
                 color = when {
-                    selected -> Gold.copy(alpha = 0.16f)
+                    selected -> Gold.copy(alpha = 0.12f)
                     focused -> CardNavyHigh
                     else -> CardNavy
                 },
-                shape = shape,
+                shape = SMALL_RADIUS,
             )
-            .border(1.dp, if (selected || focused) Gold else Line, shape)
+            .border(
+                if (focused) 2.dp else 0.dp,
+                if (focused) Gold else Color.Transparent,
+                SMALL_RADIUS,
+            )
             .onFocusChanged { focused = it.isFocused }
             .clickable { onSelect() }
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        // الحافة اليمين في RTL هي أول عنصر في الصف: خط ذهبي للنشط.
+        Box(
+            modifier = Modifier
+                .width(2.dp)
+                .fillMaxHeight()
+                .background(if (selected) Gold else Color.Transparent),
+        )
+        Spacer(Modifier.width(4.dp))
         Text(
             text = name,
             color = if (selected) Gold else SoftWhite,
-            fontSize = 16.sp,
+            fontSize = 12.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        Text(text = count.toString(), color = Muted, fontSize = 16.sp)
+        Text(text = countText(count), color = Muted, fontSize = 11.sp, maxLines = 1)
     }
 }
 
+/** صف قناة: 30dp — شعار 20dp + اسم 12sp سطر واحد + «تشغيل» 24dp على الشمال. */
 @Composable
-private fun ChannelRow(index: Int, channel: IptvChannel, onPlay: () -> Unit) {
+private fun ChannelRow(channel: IptvChannel, onPlay: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.S)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(64.dp)
-            .entranceStagger(index.coerceAtMost(6))
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
-            .pressBounce()
-            .background(if (focused) CardNavyHigh else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
+            .height(CHANNEL_ROW_HEIGHT)
+            .background(if (focused) CardNavyHigh else Color.Transparent, SMALL_RADIUS)
+            .border(
+                if (focused) 2.dp else 0.dp,
+                if (focused) Gold else Color.Transparent,
+                SMALL_RADIUS,
+            )
             .onFocusChanged { focused = it.isFocused }
             .clickable { onPlay() }
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        RemoteImage(url = channel.logo, size = 40.dp, letter = channel.name)
+        RemoteImage(url = channel.logo, size = LOGO_SIZE, letter = channel.name)
         Text(
             text = channel.name,
             color = SoftWhite,
-            fontSize = 16.sp,
-            maxLines = 2,
+            fontSize = 12.sp,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
+        Box(
+            modifier = Modifier
+                .height(PLAY_BUTTON_HEIGHT)
+                .background(if (focused) Gold.copy(alpha = 0.16f) else CardNavy, SMALL_RADIUS)
+                .border(1.dp, if (focused) Gold else Line, SMALL_RADIUS)
+                .padding(horizontal = 6.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = "تشغيل",
+                color = if (focused) Gold else Muted,
+                fontSize = 11.sp,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// سطر الحالة تحت، وشاشة الإضافة، وشريط التقدم
+// ---------------------------------------------------------------------------
+
+@Composable
+private fun StatusLine(summary: IptvSummary?, loading: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
         Text(
-            text = "تشغيل",
-            color = if (focused) Gold else Muted,
-            fontSize = 16.sp,
-            fontWeight = if (focused) FontWeight.Bold else FontWeight.Normal,
+            text = if (loading) {
+                "بيقرا الفهرس…"
+            } else {
+                "آخر تحديث: ${clockText(summary?.builtAtMs ?: 0L)}"
+            },
+            color = Muted,
+            fontSize = 11.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        val info = summary
+        if (info != null) {
+            Text(
+                text = "${countText(info.total)} قناة • ${info.groups.size} جروب",
+                color = Muted,
+                fontSize = 11.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+/** شاشة الإضافة: حقل الرابط + «تحميل القائمة» ظاهر، كله بالمقاسات الصغيرة. */
+@Composable
+private fun AddListCard(
+    input: String,
+    busy: Boolean,
+    canCancel: Boolean,
+    onInput: (String) -> Unit,
+    onPaste: () -> Unit,
+    onCancel: () -> Unit,
+    onSubmit: () -> Unit,
+) {
+    val loadFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        if (!busy) runCatching { loadFocus.requestFocus() }
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(CardNavy, PANEL_SHAPE)
+            .border(1.dp, Line, PANEL_SHAPE)
+            .padding(10.dp),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(
+            text = "مفيش قائمة مضافة",
+            color = Gold,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            text = "الصق رابط M3U واضغط تحميل القائمة",
+            color = Muted,
+            fontSize = 11.sp,
+            maxLines = 1,
+        )
+        Spacer(Modifier.height(6.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(BAR_HEIGHT)
+                .background(CardNavyHigh, SMALL_RADIUS)
+                .border(1.dp, Line, SMALL_RADIUS)
+                .padding(horizontal = 8.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            if (input.isBlank()) {
+                Text(text = "http:// أو https://", color = Muted, fontSize = 11.sp, maxLines = 1)
+            }
+            BasicTextField(
+                value = input,
+                onValueChange = onInput,
+                singleLine = true,
+                textStyle = TextStyle(color = SoftWhite, fontSize = 11.sp),
+                cursorBrush = SolidColor(Gold),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            BarButton(
+                label = if (busy) "بنقرا…" else "تحميل القائمة",
+                modifier = Modifier.focusRequester(loadFocus),
+                onAction = onSubmit,
+            )
+            if (!busy) {
+                BarButton(label = "لصق من الحافظة", onAction = onPaste)
+                BarButton(label = "مسح", onAction = { onInput("") })
+                if (canCancel) BarButton(label = "إلغاء", onAction = onCancel)
+            }
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = if (busy) {
+                "استنى لحد ما القراءة تخلص"
+            } else {
+                "بعد التحميل القنوات بتظهر على الشمال على طول"
+            },
+            color = Muted,
+            fontSize = 11.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** شريط تقدم القراءة: سطر 11sp + شريط رفيع 4dp. */
+@Composable
+private fun BuildProgress(percent: Int, scanned: Int) {
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+            text = buildString {
+                append("بيتم قراءة القائمة… ")
+                append(if (percent >= 0) "$percent%" else "—")
+                append(" • ")
+                append(countText(scanned))
+                append(" قناة")
+            },
+            color = Gold,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp)
+                .background(Line, RoundedCornerShape(2.dp)),
+        ) {
+            val fraction = if (percent > 0) (percent.toFloat() / 100f).coerceIn(0.02f, 1f) else 0.02f
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(fraction)
+                    .fillMaxHeight()
+                    .background(Gold, RoundedCornerShape(2.dp)),
+            )
+        }
     }
 }
 
@@ -757,5 +1026,5 @@ private fun clipboardText(context: Context): String? {
         ?: return null
     val clip = manager.primaryClip ?: return null
     if (clip.itemCount == 0) return null
-    return clip.getItemAt(0).coerceToText(context)?.toString()
+    return clip.getItemAt(0).coerceToText(context).toString()
 }
