@@ -12,6 +12,8 @@ import java.io.File
  * كده التطبيق بيفتح ويعرض بيانات كاملة بعد أول تشغيل حتى لو النت قطع.
  *
  * الحجم صغير بطبيعته (ملفات JSON نصية)، والمساحة الكلية بتتحسب وتتعرض في الإعدادات.
+ * استثناء: رد أحداث المباراة من 365scores كبير (~125 كيلو للمباراة)، فبيتنضف
+ * بـ[prune] وبنسيب آخر 6 مباريات بس (0.30.0).
  */
 object DataCache {
 
@@ -94,6 +96,22 @@ object DataCache {
         val dir = folder() ?: return 0
         val files = dir.listFiles() ?: return 0
         return files.count { it.isFile }
+    }
+
+    /**
+     * 0.30.0 — بينضف ملفات نوع واحد وبيسيب أحدث [keep] ملف بس.
+     *
+     * السبب: رد أحداث المباراة من 365scores ~125 كيلو للمباراة، ولو خزنا كل مباراة
+     * تفتحها على جهاز 8 جيجا الكاش بيكبر بلا داعي. أحدث 6 مباريات كفاية للرجوع
+     * لمباراة جارية أو خلصت قريب من غير نت.
+     */
+    fun prune(prefix: String, keep: Int) {
+        val dir = folder() ?: return
+        val files = dir.listFiles() ?: return
+        val matching = files
+            .filter { it.isFile && it.name.startsWith(prefix) && it.name.endsWith(JSON_SUFFIX) }
+            .sortedByDescending { it.lastModified() }
+        matching.drop(keep).forEach { file -> runCatching { file.delete() } }
     }
 
     /** بيمسح الكاش كله وبيرجع المساحة اللي اتفرغت بالبايت. */
