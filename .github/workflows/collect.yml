@@ -82,12 +82,27 @@ jobs:
         timeout-minutes: 8
         run: python scripts/collect_source_channels.py
 
+      # أكتر من مجمّع ممكن يدفع في نفس اللحظة: بنحاول 3 مرات، ولو الـrebase اتعارض
+      # على ملفات البيانات بناخد نسخة origin/main (نفس السكربتات) بدل ما الـrun يقع
       - name: Commit data
         run: |
           git config user.name "saqoula-data"
           git config user.email "actions@users.noreply.github.com"
           git add docs/data
           git diff --staged --quiet || git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
-          # حد ممكن يكون دفع كود في نفس وقت التجديد — الـrebase بيمنع فشل الـpush
-          git pull --rebase --autostash origin main
-          git push
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main; then
+              if git push; then exit 0; fi
+            else
+              git rebase --abort || true
+              git fetch origin main
+              if git merge --no-edit -X theirs origin/main; then
+                if git push; then exit 0; fi
+              else
+                git merge --abort || true
+              fi
+            fi
+            sleep 15
+          done
+          echo "تعذر الدفع بعد 3 محاولات"
+          exit 1
