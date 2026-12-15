@@ -1,0 +1,233 @@
+package com.saqoula.tv.ui
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Text
+import com.saqoula.tv.BuildConfig
+import com.saqoula.tv.ui.theme.CardNavy
+import com.saqoula.tv.ui.theme.Gold
+import com.saqoula.tv.ui.theme.Line
+import com.saqoula.tv.ui.theme.Muted
+import com.saqoula.tv.ui.theme.SaqoulaRadius
+import com.saqoula.tv.ui.theme.SaqoulaSpace
+import com.saqoula.tv.ui.theme.SaqoulaType
+import com.saqoula.tv.ui.theme.SoftWhite
+
+/**
+ * شاشة «عن التطبيق» — 0.22.0
+ *
+ * الاسم والنسخة الحالية (من BuildConfig يعني نفس اللي في build.gradle.kts)،
+ * وسجل مختصر لآخر 5 نسخ، ومصادر البيانات المعلنة، وترخيص الخطوط، ولينك الريبو.
+ *
+ * لينك الريبو بيتنسخ للـclipboard بدل ما نفتح متصفح خارجي، لأن قواعد المشروع
+ * بتمنع فتح متصفح أو مشغل خارجي من التطبيق (بند 7 في README).
+ */
+@Composable
+fun AboutScreen(onBack: () -> Unit) {
+    BackHandler { onBack() }
+
+    val context = LocalContext.current
+    var note by remember { mutableStateOf<String?>(null) }
+    val repo = "https://github.com/Abu3obida10/Saqoula-TV"
+
+    GradientBackdrop {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+            ) {
+                ChipButton(label = "رجوع", onAction = onBack)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "عن التطبيق",
+                        color = Gold,
+                        fontSize = SaqoulaType.title,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = "ساقولة TV • النسخة ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                        color = Muted,
+                        fontSize = SaqoulaType.caption,
+                    )
+                }
+                val line = note
+                if (line != null) {
+                    Text(
+                        text = line,
+                        color = Gold,
+                        fontSize = SaqoulaType.caption,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+            ) {
+                AboutCard(
+                    title = "الجديد في النسخة",
+                    modifier = Modifier.weight(1.15f).fillMaxHeight(),
+                ) {
+                    changelog.forEach { row ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                        ) {
+                            Text(
+                                text = row.first,
+                                color = Gold,
+                                fontSize = SaqoulaType.caption,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.width(84.dp),
+                            )
+                            Text(
+                                text = row.second,
+                                color = SoftWhite,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }
+
+                AboutCard(
+                    title = "مصادر البيانات",
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                ) {
+                    sources.forEach { row ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                        ) {
+                            Text(
+                                text = row.first,
+                                color = Gold,
+                                fontSize = SaqoulaType.caption,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                text = row.second,
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                            )
+                        }
+                    }
+                    Text(
+                        text = "الخطوط: Cairo و IBM Plex Sans Arabic و Amiri — كلها SIL Open Font License (OFL)",
+                        color = Muted,
+                        fontSize = SaqoulaType.caption,
+                    )
+                    Spacer(Modifier.height(SaqoulaSpace.S4))
+                    Text(
+                        text = repo,
+                        color = SoftWhite,
+                        fontSize = SaqoulaType.caption,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    ChipButton(
+                        label = "انسخ لينك الريبو",
+                        onAction = {
+                            note = if (copyLink(context, repo)) {
+                                "لينك الريبو اتنسخ"
+                            } else {
+                                "النسخ مش راضي يشتغل على الجهاز"
+                            }
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** سجل مختصر: رقم النسخة + أهم حاجة فيها. آخر 5 نسخ بس. */
+private val changelog: List<Pair<String, String>> = listOf(
+    "0.22.0" to "لوحة خطأ موحّدة في كل الشاشات، فحص شامل للأحجام والتركيز، نسخة احتياطية للإعدادات، وشاشة «عن التطبيق»",
+    "0.21.0" to "شاشة ترحيب أول مرة، أيقونة وبانر جداد، وتحسينات أداء للرئيسية على الأجهزة الضعيفة",
+    "0.20.0" to "جداول الترتيب للمصري والإسباني والإنجليزي وأبطال أوروبا، وصفحة لكل فريق",
+    "0.19.0" to "شاشة الأخبار وصفحة الخبر جوه التطبيق",
+    "0.17.0" to "التحديث الذاتي من GitHub وخطوط عربية مفتوحة المصدر",
+)
+
+/** مصادر البيانات المعلنة. */
+private val sources: List<Pair<String, String>> = listOf(
+    "365scores" to "المباريات والترتيب والهدافين",
+    "يلا كورة" to "أخبار الكورة",
+    "mp3quran" to "القرّاء والسور والإذاعات القرآنية",
+    "Aladhan" to "مواقيت الصلاة",
+    "Open-Meteo" to "الطقس",
+    "حصن المسلم" to "الأذكار",
+)
+
+@Composable
+private fun AboutCard(
+    title: String,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
+            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
+            .padding(SaqoulaSpace.S16),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        Text(
+            text = title,
+            color = Gold,
+            fontSize = SaqoulaType.bodyLarge,
+            fontWeight = FontWeight.Bold,
+        )
+        content()
+    }
+}
+
+private fun copyLink(context: Context, link: String): Boolean = try {
+    val manager = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+    if (manager == null) {
+        false
+    } else {
+        manager.setPrimaryClip(ClipData.newPlainText("Saqoula TV", link))
+        true
+    }
+} catch (error: Exception) {
+    false
+}

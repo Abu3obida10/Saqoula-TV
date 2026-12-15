@@ -39,6 +39,7 @@ import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.net.RemoteData
+import com.saqoula.tv.ui.AboutScreen
 import com.saqoula.tv.ui.AllAppsScreen
 import com.saqoula.tv.ui.ArticleScreen
 import com.saqoula.tv.ui.AthkarScreen
@@ -68,7 +69,8 @@ import com.saqoula.tv.update.Updater
  * الشاشة الحالية. الحالة محفوظة بـrememberSaveable عشان لو النظام قتل التطبيق
  * يرجع لنفس المكان، ومعاها مفتاح المباراة عشان صفحة التفاصيل تلاقي بياناتها تاني،
  * ومعاها رابط الخبر في 0.19.0 عشان لو رجعنا للخبر بعد قتل التطبيق يفتح زي ما هو،
- * وصفحة الفريق في 0.20.0 بتحفظ اسم الفريق عشان ترجع زي ما هي.
+ * وصفحة الفريق في 0.20.0 بتحفظ اسم الفريق عشان ترجع زي ما هي،
+ * و0.22.0 زوّدت شاشة «عن التطبيق».
  */
 sealed class Screen {
     data object Home : Screen()
@@ -86,6 +88,7 @@ sealed class Screen {
     data object AllApps : Screen()
     data object Iptv : Screen()
     data object Settings : Screen()
+    data object About : Screen()
 }
 
 /** مفتاح مباراة جاي من ضغطة على إشعار — بيتفتح عليه أول ما المباراة تبقى معانا. */
@@ -113,6 +116,7 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.AllApps -> listOf("apps")
             is Screen.Iptv -> listOf("iptv")
             is Screen.Settings -> listOf("settings")
+            is Screen.About -> listOf("about")
         }
     },
     restore = { saved ->
@@ -137,6 +141,7 @@ private val screenSaver = listSaver<Screen, String>(
             "apps" -> Screen.AllApps
             "iptv" -> Screen.Iptv
             "settings" -> Screen.Settings
+            "about" -> Screen.About
             else -> Screen.Home
         }
     },
@@ -267,6 +272,7 @@ private fun SaqoulaApp() {
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
             "settings" -> Screen.Settings
+            "about" -> Screen.About
             else -> null
         }
         if (target != null) screen = target
@@ -390,6 +396,10 @@ private fun SaqoulaApp() {
             )
 
             is Screen.Iptv -> IptvScreen(
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.About -> AboutScreen(
                 onBack = { screen = Screen.Home },
             )
 
