@@ -29,6 +29,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -41,6 +42,7 @@ import androidx.tv.material3.Text
 import com.saqoula.tv.data.IptvImportOutcome
 import com.saqoula.tv.data.IptvKind
 import com.saqoula.tv.data.IptvSource
+import com.saqoula.tv.data.XtreamSeed
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
 import com.saqoula.tv.ui.theme.Gold
@@ -49,6 +51,7 @@ import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SoftWhite
 import com.saqoula.tv.ui.theme.Success
+import kotlinx.coroutines.delay
 
 /**
  * شاشة «القوايم» — 0.65.0.
@@ -57,6 +60,9 @@ import com.saqoula.tv.ui.theme.Success
  * والاستيراد التانية. وبعدين قسم **«حسابات Xtream»** اللي بيسرد كل حساب بسطر فيه
  * الاسم والسيرفر واسم المستخدم وعدد القنوات وآخر الاشتراك — ومعاه أزرار
  * فتح / تعديل / تحديث / اختبار / حذف. وقوايم M3U بترجع كروت تحت.
+ *
+ * 0.68.0: تحت العنوان في سطر صغير نتيجة زرع الحسابات المبدئية على أول تشغيل
+ * («6 حسابات اترست تلقائيًا · N شغال») — بيتقرا من [XtreamSeed].
  *
  * كل الأزرار عناصر فوكس مستقلة (مفيش فوكس جوه فوكس)، والمقاسات الصغيرة زي الرندر:
  * خط 10–12sp وأزرار 22dp وصفوف 30dp.
@@ -84,6 +90,18 @@ internal fun IptvPlaylistsPanel(
     val activeSources = sources.filter { it.active }
     val totalChannels = activeSources.sumOf { it.total }
     val idle = busyId == null
+
+    // 0.68.0: زرع الحسابات المبدئية شغال في الخلفية — بنستنى سطره بدل ما نعلن «مفيش».
+    val seedContext = LocalContext.current
+    var seedLine by remember { mutableStateOf(XtreamSeed.line(seedContext)) }
+    LaunchedEffect(Unit) {
+        var waited = 0
+        while (XtreamSeed.line(seedContext) == null && XtreamSeed.running && waited < 36) {
+            delay(5_000)
+            waited += 1
+        }
+        seedLine = XtreamSeed.line(seedContext)
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -120,6 +138,17 @@ internal fun IptvPlaylistsPanel(
                 SmallButton(label = "إضافة قائمة M3U", enabled = idle, onAction = onAddM3u)
                 SmallButton(label = "استيراد من ملف", enabled = idle, onAction = onImport)
             }
+        }
+
+        val seeded = seedLine
+        if (seeded != null) {
+            Text(
+                text = seeded,
+                color = Muted,
+                fontSize = 10.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
 
         if (busyId != null) {
@@ -666,7 +695,7 @@ internal fun IptvXtreamForm(
             maxLines = 1,
         )
         Text(
-            text = "السيرفر زي ما مزوّد الخدمة باعته: host:port أو http://host:port",
+            text = "السيرفر زي ما مزوّد الخدمة باعته: host:port أو رابط player_api كامل",
             color = Muted,
             fontSize = 11.sp,
             maxLines = 1,
