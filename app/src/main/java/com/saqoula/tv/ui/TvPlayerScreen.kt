@@ -10,15 +10,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -31,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -39,9 +33,11 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -52,7 +48,6 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
-import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.common.TrackGroup
 import androidx.media3.common.TrackSelectionOverride
@@ -80,35 +75,26 @@ import kotlinx.coroutines.delay
 import java.util.Locale
 
 /**
- * 0.36.0 — المشغّل الاحترافي: Media3 ExoPlayer بدل VideoView.
+ * 0.47.0 — المشغّل بشريطين رفيعين فوق الفيديو بس.
  *
  * ليه ExoPlayer: VideoView (MediaPlayer) مش بيعرض مسارات الجودة ولا مسارات الصوت
- * ولا التراجم اللي جوه الستريم، ومش بيدعم HLS بجودة متغيرة. ExoPlayer بيعرض كل
- * التراكس في currentTracks، فبنقدر نعمل اختيار الجودة والصوت والترجمة بنفس الكود
- * للقنوات الحية وملفات الفلاشة.
+ * ولا التراجم اللي جوه الستريم، ومش بيدعم HLS بجودة متغيرة.
  *
- * المقاسات: كل الكروم (الشريط العلوي واللوحة) جوه هامش 54dp (TvSafe.SAFE_INSET_DP)
- * وأصغر خط 16sp، والفيديو نفسه بياخد الشاشة كلها.
+ * الشكل: الفيديو بياخد الشاشة كلها وبيمتد على العرض افتراضيًا (RESIZE_MODE_FILL)،
+ * وشريط علوي 36dp (اسم القناة يمين، «مباشر» بنبضة، الجودة شمال بخط 10sp) وشريط
+ * تحكم تحت 40dp بأزرار 32dp وخط 11sp. الشرطين بيظهروا 3 ثواني ويختفوا، وأي ضغطة
+ * على الريموت بترجّعهم. مفيش أي عنصر تاني فوق الفيديو.
  *
- * الريموت: OK تشغيل/إيقاف، يمين/شمال ±10 ثواني، فوق/تحت يفتح لوحة التحكم،
- * رجوع يقفل اللوحة الأول وبعدين الشاشة.
+ * الريموت: يمين/شمال بين الأزرار، OK ينفّذ الزر المختار، رجوع يخفي الشريطين
+ * وبعدها يقفل الشاشة.
  */
 private const val PLAYER_SEEK_MS = 10_000L
+private const val PLAYER_CHROME_MS = 3_000L
 
-/** خيار في لوحة التحكم: جودة أو مسار صوت أو ترجمة. group = null يعني «تلقائي/بدون». */
+/** خيار في المشغّل: جودة أو مسار صوت أو ترجمة. group = null يعني «تلقائي/بدون». */
 private data class PlayerOption(val label: String, val group: TrackGroup?, val index: Int)
 
-private enum class PlayerPanel { Main, Quality, Audio, Subtitle, Aspect, Speed }
-
-private val PLAYER_SPEEDS = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f)
-
-private val PLAYER_ASPECTS = listOf("ملء الشاشة", "تمديد", "تكبير")
-
-private val PLAYER_ASPECT_MODES = listOf(
-    AspectRatioFrameLayout.RESIZE_MODE_FIT,
-    AspectRatioFrameLayout.RESIZE_MODE_FILL,
-    AspectRatioFrameLayout.RESIZE_MODE_ZOOM,
-)
+private val PLAYER_ASPECTS = listOf("تمديد", "ملء", "تكبير", "16:9", "4:3")
 
 private fun playerClock(ms: Long): String {
     val total = (ms / 1000L).coerceAtLeast(0L)
@@ -120,13 +106,6 @@ private fun playerClock(ms: Long): String {
     } else {
         String.format(Locale.US, "%d:%02d", minutes, seconds)
     }
-}
-
-private fun playerSpeedLabel(value: Float): String {
-    val fixed = value * 100f
-    val whole = fixed.toInt() / 100
-    val rest = fixed.toInt() % 100
-    return if (rest == 0) "$whole×" else String.format(Locale.US, "%d.%02d×", whole, rest)
 }
 
 private fun playbackErrorText(error: PlaybackException): String = when (error.errorCode) {
@@ -162,6 +141,7 @@ fun TvPlayerScreen(
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     val trackSelector = remember { DefaultTrackSelector(context) }
     val exo = remember(url) { ExoPlayer.Builder(context).setTrackSelector(trackSelector).build() }
@@ -174,9 +154,9 @@ fun TvPlayerScreen(
     var positionMs by remember(url) { mutableStateOf(0L) }
     var durationMs by remember(url) { mutableStateOf(0L) }
     var seekable by remember(url) { mutableStateOf(false) }
-    var panel by remember { mutableStateOf<PlayerPanel?>(null) }
     var chromeVisible by remember { mutableStateOf(true) }
     var chromeKey by remember { mutableStateOf(0) }
+    var selectedBar by remember { mutableStateOf(0) }
     var note by remember { mutableStateOf<String?>(null) }
     var quality by remember { mutableStateOf<List<PlayerOption>>(emptyList()) }
     var audioOptions by remember { mutableStateOf<List<PlayerOption>>(emptyList()) }
@@ -187,11 +167,9 @@ fun TvPlayerScreen(
         mutableStateOf(if (subtitleUrl.isNullOrBlank()) "بدون" else "عربي")
     }
     var aspectIndex by remember { mutableStateOf(0) }
-    var speed by remember { mutableStateOf(1f) }
     var attempt by remember { mutableStateOf(0) }
 
     val rootFocus = remember { FocusRequester() }
-    val mainFocus = remember { FocusRequester() }
     val listFocus = remember { FocusRequester() }
 
     fun togglePlay() {
@@ -201,41 +179,36 @@ fun TvPlayerScreen(
             if (exo.playbackState == Player.STATE_ENDED) exo.seekTo(0)
             exo.play()
         }
-        chromeKey += 1
     }
 
     fun seekBy(delta: Long) {
         if (!seekable) {
             note = "القناة دي مباشرة — مفيش تقديم/تأخير"
-            chromeKey += 1
             return
         }
         val max = if (durationMs > 0L) durationMs else Long.MAX_VALUE
         exo.seekTo((exo.currentPosition + delta).coerceIn(0L, max))
         positionMs = exo.currentPosition
         note = if (delta > 0L) "+10 ثانية" else "-10 ثانية"
-        chromeKey += 1
     }
 
-    fun chooseQuality(option: PlayerOption) {
+    fun applyQuality(option: PlayerOption) {
         val params = trackSelector.buildUponParameters().clearOverridesOfType(C.TRACK_TYPE_VIDEO)
         val group = option.group
         if (group != null) params.addOverride(TrackSelectionOverride(group, listOf(option.index)))
         trackSelector.setParameters(params.build())
         qualityChoice = option.label
-        chromeKey += 1
     }
 
-    fun chooseAudio(option: PlayerOption) {
+    fun applyAudio(option: PlayerOption) {
         val params = trackSelector.buildUponParameters().clearOverridesOfType(C.TRACK_TYPE_AUDIO)
         val group = option.group
         if (group != null) params.addOverride(TrackSelectionOverride(group, listOf(option.index)))
         trackSelector.setParameters(params.build())
         audioChoice = option.label
-        chromeKey += 1
     }
 
-    fun chooseSubtitle(option: PlayerOption) {
+    fun applySubtitle(option: PlayerOption) {
         val params = trackSelector.buildUponParameters().clearOverridesOfType(C.TRACK_TYPE_TEXT)
         val group = option.group
         if (group == null) {
@@ -246,18 +219,108 @@ fun TvPlayerScreen(
         }
         trackSelector.setParameters(params.build())
         subtitleChoice = option.label
-        chromeKey += 1
     }
 
-    fun chooseAspect(index: Int) {
-        aspectIndex = index
-        surface?.resizeMode = PLAYER_ASPECT_MODES[index]
-        chromeKey += 1
+    // نسبة العرض: الفيديو بيمتد على الشاشة افتراضيًا، و16:9 و4:3 بيقفلوا النسبة بالقوة.
+    fun applyAspect(index: Int) {
+        val view = surface ?: return
+        val frame = runCatching { view.getChildAt(0) as? AspectRatioFrameLayout }.getOrNull()
+        when (index) {
+            1 -> {
+                view.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+                frame?.setAspectRatio(0f)
+            }
+
+            2 -> {
+                view.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+                frame?.setAspectRatio(0f)
+            }
+
+            3 -> {
+                view.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+                frame?.setAspectRatio(16f / 9f)
+            }
+
+            4 -> {
+                view.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+                frame?.setAspectRatio(4f / 3f)
+            }
+
+            else -> {
+                view.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FILL
+                frame?.setAspectRatio(0f)
+            }
+        }
     }
 
-    fun chooseSpeed(value: Float) {
-        speed = value
-        exo.playbackParameters = PlaybackParameters(value)
+    fun cycleQuality() {
+        if (quality.isEmpty()) {
+            note = "المصدر مش بيوفر جودات مختلفة"
+            return
+        }
+        val options = listOf(PlayerOption("تلقائي", null, -1)) + quality
+        val at = options.indexOfFirst { it.label == qualityChoice }.coerceAtLeast(0)
+        val next = options[(at + 1) % options.size]
+        applyQuality(next)
+        note = "الجودة: ${next.label}"
+    }
+
+    fun cycleAudio() {
+        if (audioOptions.isEmpty()) {
+            note = "المصدر مش بيوفر مسارات صوت مختلفة"
+            return
+        }
+        val options = listOf(PlayerOption("تلقائي", null, -1)) + audioOptions
+        val at = options.indexOfFirst { it.label == audioChoice }.coerceAtLeast(0)
+        val next = options[(at + 1) % options.size]
+        applyAudio(next)
+        note = "الصوت: ${next.label}"
+    }
+
+    fun cycleSubtitle() {
+        if (textOptions.isEmpty()) {
+            note = "المصدر مش بيوفر ترجمات"
+            return
+        }
+        val options = listOf(PlayerOption("بدون", null, -1)) + textOptions
+        val at = options.indexOfFirst { it.label == subtitleChoice }.coerceAtLeast(0)
+        val next = options[(at + 1) % options.size]
+        applySubtitle(next)
+        note = "الترجمة: ${next.label}"
+    }
+
+    fun cycleAspect() {
+        aspectIndex = (aspectIndex + 1) % PLAYER_ASPECTS.size
+        applyAspect(aspectIndex)
+        note = "نسبة العرض: ${PLAYER_ASPECTS[aspectIndex]}"
+    }
+
+    fun showInfo() {
+        val size = runCatching {
+            val video = exo.videoSize
+            if (video.width > 0 && video.height > 0) "${video.width}×${video.height}" else null
+        }.getOrNull()
+        val host = runCatching { Uri.parse(url).host.orEmpty() }.getOrDefault("")
+        val parts = ArrayList<String>()
+        parts.add(if (live) "مباشر" else "مسجّل")
+        if (!size.isNullOrBlank()) parts.add("الدقة $size")
+        if (host.isNotBlank()) parts.add(host)
+        parts.add("الجودة $qualityChoice")
+        parts.add("العرض ${PLAYER_ASPECTS[aspectIndex]}")
+        note = parts.joinToString(" • ")
+    }
+
+    fun activate(index: Int) {
+        when (index) {
+            0 -> togglePlay()
+            1 -> seekBy(-PLAYER_SEEK_MS)
+            2 -> seekBy(PLAYER_SEEK_MS)
+            3 -> cycleQuality()
+            4 -> cycleAudio()
+            5 -> cycleSubtitle()
+            6 -> cycleAspect()
+            else -> showInfo()
+        }
         chromeKey += 1
     }
 
@@ -301,7 +364,7 @@ fun TvPlayerScreen(
         errorText = null
         ready = false
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent("SaqoulaTV/0.36")
+            .setUserAgent("SaqoulaTV/0.47")
             .setConnectTimeoutMs(15_000)
             .setReadTimeoutMs(15_000)
             .setAllowCrossProtocolRedirects(true)
@@ -379,6 +442,8 @@ fun TvPlayerScreen(
                 durationMs = runCatching { exo.duration }.getOrDefault(0L)
                 seekable = runCatching { exo.isCurrentMediaItemSeekable }.getOrDefault(false)
                 live = runCatching { exo.isCurrentMediaItemLive }.getOrDefault(isLive)
+                // النسبة المقفولة (16:9 / 4:3) بتترجع لو المصدر غيّر مقاس الفيديو.
+                if (aspectIndex >= 3) applyAspect(aspectIndex)
             }
             delay(500)
         }
@@ -386,34 +451,37 @@ fun TvPlayerScreen(
 
     LaunchedEffect(note) {
         if (note != null) {
-            delay(1100)
+            delay(1_800)
             note = null
         }
     }
 
-    LaunchedEffect(chromeKey, panel, ready) {
-        if (panel != null || !ready) {
-            chromeVisible = true
-            return@LaunchedEffect
-        }
+    LaunchedEffect(chromeKey) {
         chromeVisible = true
-        delay(6000)
+        if (errorText != null) return@LaunchedEffect
+        delay(PLAYER_CHROME_MS)
         chromeVisible = false
     }
 
-    LaunchedEffect(panel) {
-        delay(90)
-        runCatching {
-            when (panel) {
-                null -> rootFocus.requestFocus()
-                PlayerPanel.Main -> mainFocus.requestFocus()
-                else -> listFocus.requestFocus()
-            }
+    LaunchedEffect(Unit) {
+        delay(120)
+        runCatching { rootFocus.requestFocus() }
+    }
+
+    LaunchedEffect(errorText) {
+        if (errorText != null) {
+            delay(120)
+            runCatching { listFocus.requestFocus() }
         }
     }
 
-    BackHandler(enabled = panel != null) { panel = null }
-    BackHandler(enabled = panel == null) { onClose() }
+    BackHandler {
+        if (chromeVisible) {
+            chromeVisible = false
+        } else {
+            onClose()
+        }
+    }
 
     Box(
         modifier = Modifier
@@ -423,25 +491,40 @@ fun TvPlayerScreen(
             .focusable()
             .onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                if (panel != null) return@onPreviewKeyEvent false
+                if (errorText != null) return@onPreviewKeyEvent false
+                // أي ضغطة والفيديو لوحده: الشريطين يرجعوا الأول.
+                if (!chromeVisible) {
+                    chromeKey += 1
+                    return@onPreviewKeyEvent true
+                }
                 when (event.key) {
-                    Key.DirectionCenter, Key.Enter, Key.MediaPlayPause -> {
-                        togglePlay()
-                        true
-                    }
-
                     Key.DirectionLeft -> {
-                        seekBy(-PLAYER_SEEK_MS)
+                        selectedBar = if (rtl) {
+                            (selectedBar + 1) % PLAYER_BAR_COUNT
+                        } else {
+                            (selectedBar - 1 + PLAYER_BAR_COUNT) % PLAYER_BAR_COUNT
+                        }
+                        chromeKey += 1
                         true
                     }
 
                     Key.DirectionRight -> {
-                        seekBy(PLAYER_SEEK_MS)
+                        selectedBar = if (rtl) {
+                            (selectedBar - 1 + PLAYER_BAR_COUNT) % PLAYER_BAR_COUNT
+                        } else {
+                            (selectedBar + 1) % PLAYER_BAR_COUNT
+                        }
+                        chromeKey += 1
+                        true
+                    }
+
+                    Key.DirectionCenter, Key.Enter, Key.MediaPlayPause -> {
+                        activate(selectedBar)
                         true
                     }
 
                     Key.DirectionUp, Key.DirectionDown -> {
-                        panel = PlayerPanel.Main
+                        chromeKey += 1
                         true
                     }
 
@@ -455,7 +538,7 @@ fun TvPlayerScreen(
                     useController = false
                     setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING)
                     setKeepContentOnPlayerReset(true)
-                    resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+                    resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FILL
                     player = exo
                     surface = this
                 }
@@ -480,14 +563,14 @@ fun TvPlayerScreen(
                 Text(
                     text = problem,
                     color = AlertRedSoft,
-                    fontSize = 20.sp,
+                    fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                 )
                 Text(
                     text = "جرّب تاني، ولو نفس الحكاية اختار $closeLabel",
                     color = Muted,
-                    fontSize = 16.sp,
+                    fontSize = 13.sp,
                     textAlign = TextAlign.Center,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -504,251 +587,176 @@ fun TvPlayerScreen(
             }
         } else if (!ready) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "بنشغّل…", color = SoftWhite, fontSize = 20.sp)
+                Text(text = "بنشغّل…", color = SoftWhite, fontSize = 16.sp)
             }
         }
 
-        if (chromeVisible || panel != null) {
-            Column(
+        // الشريط العلوي: 36dp — الاسم يمين، «مباشر» بنبضة، الجودة شمال 10sp.
+        if (chromeVisible) {
+            Row(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .fillMaxWidth()
-                    .background(Color(0xCC000000))
-                    .padding(horizontal = TvSafe.SAFE_INSET_DP.dp, vertical = 10.dp),
+                    .height(36.dp)
+                    .background(Color(0xD9000000))
+                    .padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        color = SoftWhite,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    val second = subtitle.orEmpty()
+                    if (second.isNotBlank()) {
                         Text(
-                            text = title,
-                            color = SoftWhite,
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
+                            text = second,
+                            color = Muted,
+                            fontSize = 10.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        val second = subtitle.orEmpty()
-                        if (second.isNotBlank()) {
-                            Text(
-                                text = second,
-                                color = Muted,
-                                fontSize = 16.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                    if (live) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            PulseDot(dotSize = 8.dp)
-                            Text(
-                                text = "مباشر",
-                                color = Live,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                            )
-                        }
-                    } else {
-                        Text(
-                            text = "${playerClock(positionMs)} / ${playerClock(durationMs)}",
-                            color = Gold,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    }
-                    Text(
-                        text = if (isPlaying) "بيشتغل" else "متوقف",
-                        color = Muted,
-                        fontSize = 16.sp,
-                    )
-                }
-                if (!live && durationMs > 0L) {
-                    Spacer(Modifier.height(6.dp))
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(4.dp)
-                            .background(Color(0x55FFFFFF)),
-                    ) {
-                        val fraction = (positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f)
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth(fraction)
-                                .fillMaxHeight()
-                                .background(Gold),
-                        )
                     }
                 }
-            }
-        }
-
-        note?.let { hint ->
-            Box(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .background(Color(0xCC000000), RoundedCornerShape(SaqoulaRadius.S))
-                    .padding(horizontal = 18.dp, vertical = 10.dp),
-            ) {
-                Text(text = hint, color = Gold, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            }
-        }
-
-        val current = panel
-        if (current != null) {
-            Column(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .background(Color(0xE6000000))
-                    .padding(horizontal = TvSafe.SAFE_INSET_DP.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                when (current) {
-                    PlayerPanel.Main -> Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                if (live) {
+                    Row(
                         verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
-                        ChipButton(
-                            label = if (isPlaying) "إيقاف" else "تشغيل",
-                            modifier = Modifier.focusRequester(mainFocus),
-                            onAction = { togglePlay() },
+                        PulseDot(dotSize = 6.dp)
+                        Text(
+                            text = "مباشر",
+                            color = Live,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
                         )
-                        ChipButton(label = "-10 ثانية", onAction = { seekBy(-PLAYER_SEEK_MS) })
-                        ChipButton(label = "+10 ثانية", onAction = { seekBy(PLAYER_SEEK_MS) })
-                        if (quality.size > 1) {
-                            ChipButton(
-                                label = "الجودة: $qualityChoice",
-                                onAction = { panel = PlayerPanel.Quality },
-                            )
-                        }
-                        if (audioOptions.size > 1) {
-                            ChipButton(
-                                label = "الصوت: $audioChoice",
-                                onAction = { panel = PlayerPanel.Audio },
-                            )
-                        }
-                        if (textOptions.isNotEmpty()) {
-                            ChipButton(
-                                label = "الترجمة: $subtitleChoice",
-                                onAction = { panel = PlayerPanel.Subtitle },
-                            )
-                        }
-                        ChipButton(
-                            label = "العرض: ${PLAYER_ASPECTS[aspectIndex]}",
-                            onAction = { panel = PlayerPanel.Aspect },
-                        )
-                        if (!live) {
-                            ChipButton(
-                                label = "السرعة: ${playerSpeedLabel(speed)}",
-                                onAction = { panel = PlayerPanel.Speed },
-                            )
-                        }
-                        ChipButton(label = "إغلاق", onAction = onClose)
                     }
-
-                    PlayerPanel.Quality -> OptionPanel(
-                        title = "الجودة",
-                        options = listOf(PlayerOption("تلقائي", null, -1)) + quality,
-                        selected = qualityChoice,
-                        focus = listFocus,
-                        onPick = { option ->
-                            chooseQuality(option)
-                            panel = PlayerPanel.Main
-                        },
-                    )
-
-                    PlayerPanel.Audio -> OptionPanel(
-                        title = "مسار الصوت",
-                        options = listOf(PlayerOption("تلقائي", null, -1)) + audioOptions,
-                        selected = audioChoice,
-                        focus = listFocus,
-                        onPick = { option ->
-                            chooseAudio(option)
-                            panel = PlayerPanel.Main
-                        },
-                    )
-
-                    PlayerPanel.Subtitle -> OptionPanel(
-                        title = "الترجمة",
-                        options = listOf(PlayerOption("بدون", null, -1)) + textOptions,
-                        selected = subtitleChoice,
-                        focus = listFocus,
-                        onPick = { option ->
-                            chooseSubtitle(option)
-                            panel = PlayerPanel.Main
-                        },
-                    )
-
-                    PlayerPanel.Aspect -> OptionPanel(
-                        title = "نسبة العرض",
-                        options = PLAYER_ASPECTS.mapIndexed { index, label ->
-                            PlayerOption(label, null, index)
-                        },
-                        selected = PLAYER_ASPECTS[aspectIndex],
-                        focus = listFocus,
-                        onPick = { option ->
-                            chooseAspect(option.index.coerceIn(0, PLAYER_ASPECTS.lastIndex))
-                            panel = PlayerPanel.Main
-                        },
-                    )
-
-                    PlayerPanel.Speed -> OptionPanel(
-                        title = "سرعة التشغيل",
-                        options = PLAYER_SPEEDS.map { PlayerOption(playerSpeedLabel(it), null, -1) },
-                        selected = playerSpeedLabel(speed),
-                        focus = listFocus,
-                        onPick = { option ->
-                            val match = PLAYER_SPEEDS.firstOrNull {
-                                playerSpeedLabel(it) == option.label
-                            }
-                            if (match != null) chooseSpeed(match)
-                            panel = PlayerPanel.Main
-                        },
+                } else {
+                    Text(
+                        text = "${playerClock(positionMs)} / ${playerClock(durationMs)}",
+                        color = Gold,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
                     )
                 }
                 Text(
-                    text = "يمين/شمال ±10 ثواني • فوق/تحت اللوحة • رجوع يقفل",
-                    color = Muted,
-                    fontSize = 16.sp,
+                    text = qualityChoice,
+                    color = Gold,
+                    fontSize = 10.sp,
+                    modifier = Modifier.padding(start = 8.dp),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+
+        // سطر النتيجة القصير (الجودة/الصوت/الترجمة/المعلومات) فوق شريط التحكم.
+        val hint = note
+        if (hint != null && chromeVisible) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 44.dp)
+                    .background(Color(0xCC000000), RoundedCornerShape(SaqoulaRadius.S))
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    text = hint,
+                    color = Gold,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                )
+            }
+        }
+
+        // شريط التحكم: 40dp — 8 أزرار 32dp بخط 11sp، كلهم بالريموت يمين/شمال.
+        if (chromeVisible) {
+            Row(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(40.dp)
+                    .background(Color(0xD9000000))
+                    .padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                PlayerBarButton(
+                    label = if (isPlaying) "إيقاف" else "تشغيل",
+                    selected = selectedBar == 0,
+                    onAction = { selectedBar = 0; activate(0) },
+                )
+                PlayerBarButton(
+                    label = "−10ث",
+                    selected = selectedBar == 1,
+                    onAction = { selectedBar = 1; activate(1) },
+                )
+                PlayerBarButton(
+                    label = "+10ث",
+                    selected = selectedBar == 2,
+                    onAction = { selectedBar = 2; activate(2) },
+                )
+                PlayerBarButton(
+                    label = "الجودة",
+                    selected = selectedBar == 3,
+                    onAction = { selectedBar = 3; activate(3) },
+                )
+                PlayerBarButton(
+                    label = "الصوت",
+                    selected = selectedBar == 4,
+                    onAction = { selectedBar = 4; activate(4) },
+                )
+                PlayerBarButton(
+                    label = "الترجمة",
+                    selected = selectedBar == 5,
+                    onAction = { selectedBar = 5; activate(5) },
+                )
+                PlayerBarButton(
+                    label = "نسبة العرض: ${PLAYER_ASPECTS[aspectIndex]}",
+                    selected = selectedBar == 6,
+                    onAction = { selectedBar = 6; activate(6) },
+                )
+                PlayerBarButton(
+                    label = "معلومات",
+                    selected = selectedBar == 7,
+                    onAction = { selectedBar = 7; activate(7) },
                 )
             }
         }
     }
 }
 
-/** سطر خيارات في اللوحة (جودة/صوت/ترجمة/عرض/سرعة) بيتحرك بالريموت مع الفوكس. */
+private const val PLAYER_BAR_COUNT = 8
+
+/** زرار في شريط التحكم: 32dp بخط 11sp، والمختار بإطار ذهبي. */
 @Composable
-private fun OptionPanel(
-    title: String,
-    options: List<PlayerOption>,
-    selected: String,
-    focus: FocusRequester,
-    onPick: (PlayerOption) -> Unit,
+private fun PlayerBarButton(
+    label: String,
+    selected: Boolean,
+    onAction: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    Box(
+        modifier = Modifier
+            .height(32.dp)
+            .background(if (selected) Gold.copy(alpha = 0.22f) else Color(0x33FFFFFF), shape)
+            .border(if (selected) 2.dp else 1.dp, if (selected) Gold else Line, shape)
+            .clickable { onAction() }
+            .padding(horizontal = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
         Text(
-            text = title,
-            color = Gold,
-            fontSize = 16.sp,
+            text = label,
+            color = if (selected) Gold else SoftWhite,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
+            maxLines = 1,
         )
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            itemsIndexed(items = options) { index, option ->
-                ChipButton(
-                    label = option.label,
-                    selected = option.label == selected,
-                    modifier = if (index == 0) Modifier.focusRequester(focus) else Modifier,
-                    onAction = { onPick(option) },
-                )
-            }
-        }
     }
 }
