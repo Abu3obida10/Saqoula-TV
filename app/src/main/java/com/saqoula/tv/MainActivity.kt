@@ -64,6 +64,7 @@ import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.AboutScreen
 import com.saqoula.tv.ui.AllAppsScreen
 import com.saqoula.tv.ui.ArticleScreen
+import com.saqoula.tv.ui.ChannelsScreen
 import com.saqoula.tv.ui.AthkarScreen
 import com.saqoula.tv.ui.DiagnosticsScreen
 import com.saqoula.tv.ui.FavoritesScreen
@@ -150,6 +151,9 @@ sealed class Screen {
     data object About : Screen()
     /** 0.33.0: منصات البث الرياضي وروابطها الرسمية (assets/platforms.json). */
     data object Platforms : Screen()
+
+    /** 0.73.0: «القنوات» — كل قنوات الأقمار بتردداتها + «شاهد الآن». */
+    data class Channels(val matchChannel: String) : Screen()
 }
 
 /** مفتاح مباراة جاي من ضغطة على إشعار — بيتفتح عليه أول ما المباراة تبقى معانا. */
@@ -232,6 +236,7 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Diagnostics -> listOf("diagnostics")
             is Screen.About -> listOf("about")
             is Screen.Platforms -> listOf("platforms")
+            is Screen.Channels -> listOf("channels", screen.matchChannel)
         }
     },
     restore = { saved ->
@@ -266,6 +271,7 @@ private val screenSaver = listSaver<Screen, String>(
             "diagnostics" -> Screen.Diagnostics
             "about" -> Screen.About
             "platforms" -> Screen.Platforms
+            "channels" -> Screen.Channels(saved.getOrElse(1) { "" })
             else -> Screen.Home
         }
     },
@@ -511,6 +517,7 @@ private fun SaqoulaApp() {
             "media" -> Screen.Media
             "iptv" -> Screen.Iptv
             "platforms" -> Screen.Platforms
+            "channels" -> Screen.Channels("")
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
@@ -559,6 +566,7 @@ private fun SaqoulaApp() {
             is Screen.Diagnostics -> Screen.Home
             is Screen.About -> Screen.Home
             is Screen.Platforms -> Screen.Home
+            is Screen.Channels -> Screen.Home
         }
         if (target != null) {
             backStamp[0] = 0L
@@ -633,6 +641,7 @@ private fun SaqoulaApp() {
             is Screen.FixtureDetails -> FixtureDetailsScreen(
                 fixtureKey = current.fixtureKey,
                 onBack = { screen = Screen.Matches },
+                onOpenChannels = { name -> screen = Screen.Channels(name.orEmpty()) },
             )
 
             is Screen.Standings -> StandingsScreen(
@@ -725,6 +734,11 @@ private fun SaqoulaApp() {
             )
 
             is Screen.Platforms -> PlatformsScreen(
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.Channels -> ChannelsScreen(
+                initialFilter = current.matchChannel,
                 onBack = { screen = Screen.Home },
             )
 

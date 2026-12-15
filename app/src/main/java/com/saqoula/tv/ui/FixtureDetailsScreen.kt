@@ -145,6 +145,7 @@ private val PitchLine = Color(0x66FFFFFF)
 fun FixtureDetailsScreen(
     fixtureKey: String,
     onBack: () -> Unit,
+    onOpenChannels: (String?) -> Unit = {},
 ) {
     BackHandler { onBack() }
 
@@ -248,6 +249,7 @@ fun FixtureDetailsScreen(
                 else -> FixtureDetailsBody(
                     fixture = current,
                     details = details,
+                    onOpenChannels = onOpenChannels,
                     homeProfile = homeProfile,
                     awayProfile = awayProfile,
                     homeStanding = homeStanding,
@@ -267,6 +269,7 @@ private fun FixtureDetailsBody(
     awayProfile: TeamProfile?,
     homeStanding: StandingRow?,
     awayStanding: StandingRow?,
+    onOpenChannels: (String?) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val homeName = matchTeamName(fixture.home, fixture.homeAr)
@@ -288,12 +291,20 @@ private fun FixtureDetailsBody(
     val venue = details?.venueLabel ?: cleanName(fixture.venue)
     val attendance = details?.attendanceLabel
 
+    // 0.73.0: الحكم والاستاد والقناة والمعلق في سطر واحد دايماً — الحقول
+    // الناقصة بتتخطى، والسطر كله بيتحذف لو مفيش ولا حقل.
+    val crewLine = listOfNotNull(
+        referee?.let { "الحكم: " + refLtr(it) },
+        venue?.let { "الاستاد: " + refLtr(it) },
+        channel?.let { "القناة: " + refLtr(it) },
+        commentator?.let { "المعلق: " + refLtr(it) },
+    ).joinToString("  •  ")
+
+    // 0.73.0: المعلق والحكم والاستاد والقناة اتشالوا من هنا وبيتعرضوا في سطر
+    // «الحكم والاستاد» تحت (سطر واحد واضح دايماً).
     val metaRows = listOfNotNull(
         platform?.let { "المنصة: " + refLtr(it) },
         satellite?.let { "القمر والتردد: " + refLtr(it) },
-        commentator?.let { "المعلق: " + refLtr(it) },
-        referee?.let { "الحكم: " + refLtr(it) },
-        venue?.let { "الاستاد: " + refLtr(it) },
         attendance?.let { "الحضور: " + refLtr(it.toString()) },
     )
 
@@ -316,8 +327,15 @@ private fun FixtureDetailsBody(
         item(key = "banner") {
             BannerSection(fixture = fixture, homeName = homeName, awayName = awayName)
         }
+        // 0.73.0: زر «قنوات» الكبير — لوحة بعرض السطر، وتحتها «الترددات والأقمار».
+        item(key = "channelsPanel") {
+            ChannelsPanelButton(onOpen = { onOpenChannels(channel) })
+        }
         if (channel != null || metaRows.isNotEmpty()) {
             item(key = "meta") { MetaSection(channel = channel, rows = metaRows) }
+        }
+        if (crewLine.isNotBlank()) {
+            item(key = "crew") { CrewSection(crewLine) }
         }
         if (channel != null) {
             item(key = "channels") {
@@ -506,6 +524,68 @@ private fun ChannelsSection(
                 overflow = TextOverflow.Ellipsis,
             )
         }
+    }
+}
+
+/**
+ * 0.73.0: زر «قنوات» الكبير في صفحة المباراة — لوحة كاملة العرض، وخط واضح
+ * تحتها «الترددات والأقمار»، وبيفتح شاشة القنوات (مفلترة على قناة الماتش لو موجودة).
+ */
+@Composable
+private fun ChannelsPanelButton(onOpen: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.M)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(48.dp)
+            .background(if (focused) CardNavyHigh else CardNavy, shape)
+            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .focusable()
+            .clickable { onOpen() }
+            .padding(horizontal = SaqoulaSpace.S12),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = "قنوات",
+                color = Gold,
+                fontSize = 15.sp,
+                lineHeight = 17.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+            )
+            Text(
+                text = "الترددات والأقمار",
+                color = Muted,
+                fontSize = 10.sp,
+                lineHeight = 12.sp,
+                maxLines = 1,
+            )
+        }
+        Text(
+            text = "افتح",
+            color = if (focused) Gold else SoftWhite,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
+    }
+}
+
+/** الحكم والاستاد والقناة والمعلق في سطر واحد. */
+@Composable
+private fun CrewSection(line: String) {
+    DetailSection(title = "الحكم والاستاد") {
+        Text(
+            text = line,
+            color = SoftWhite,
+            fontSize = 10.sp,
+            lineHeight = 12.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
