@@ -2,21 +2,22 @@
 """ESPN احتياطي: scoreboard + standings + تشكيلات للبطولات اللي فوتموب مش مغطيها.
 
 المصادر:
-  https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard?dates=YYYYMMDD-YYYYMMDD
+  https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard?dates=YYYYMMDD
   https://site.api.espn.com/apis/v2/sports/soccer/{league}/standings
   https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/summary?event={id}
 
 الشغل هنا:
-  1) scoreboard لكل بطولة في المدى → docs/data/espn.json (كل الأحداث + مين قابل
-     يتطابق مع fixtures.json).
-  2) summary للأحداث المطابقة بس → التشكيل (الأساسي والبدلاء والخطة) والحكم
-     والملعب والحضور.
-  3) standings كل بطولة → docs/data/espn_standings.json.
+  1) بنجيب المباريات اللي لسه مفيهاش تشكيل من fixtures.json وليها بطولة ESPN
+     بيغطيها، ونسأل scoreboard عن يومها هي بس (ESPN بيرفض النطاق
+     "dates=YYYYMMDD-YYYYMMDD" بـ400، ويوم واحد هو اللي بيشتغل).
+  2) summary للأحداث المطابقة → التشكيل (الأساسي والبدلاء والخطة) والملعب والحضور.
+  3) standings لكل بطولة في LEAGUES → docs/data/espn_standings.json.
   4) بيكمّل الناقص في fixtures.json (بس اللي فاضي — فوتموب الأولوية) وبيحدّث
      game_details.json لو فيه مدخل للمباراة.
 
 قواعد:
   - ممنوع التخمين: المطابقة بالتاريخ (القاهرة) + اسمي الفريقين + مرشح واحد بس.
+  - ESPN بيرجّع 400 للأيام اللي مفيهاش مباريات في البطولة — ده بيتسجل، مش خطأ.
   - اللي ESPN مش بيرجعه بيتكتب null، ومفيش كتابة على fixtures.json لو مفيش
     مطابقة خالص.
   - كل نداء بيتسجل في docs/data/espn_report.json بالـHTTP status وأول 300 حرف.
@@ -25,6 +26,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import json
 import pathlib
 import sys
@@ -52,7 +54,7 @@ BASE = "https://site.api.espn.com/apis"
 SITE = f"{BASE}/site/v2/sports/soccer"
 CORE = f"{BASE}/v2/sports/soccer"
 
-# البطولات اللي بنسأل ESPN عنها. slug → الاسم العربي (زي ما fixtures.json بيكتبه)
+# البطولات اللي بنجيب ترتيبها
 LEAGUES = {
     "eng.1": "الدوري الإنجليزي",
     "esp.1": "الدوري الإسباني",
@@ -62,11 +64,36 @@ LEAGUES = {
     "uefa.champions": "دوري أبطال أوروبا",
     "uefa.europa": "الدوري الأوروبي",
     "uefa.europa.conf": "دوري المؤتمر الأوروبي",
-    "ksa.1": "الدوري السعودي",
-    "egy.1": "الدوري المصري",
-    "arg.1": "الدوري الأرجنتيني",
-    "usa.1": "الدوري الأمريكي",
 }
+
+# بطولة fixtures.json → slug ESPN. الدوري المصري مش عند ESPN (بيتحاول وبيرجع 404).
+COMPETITION_SLUGS = {
+    "الدوري الإنجليزي": "eng.1",
+    "الدوري الإسباني": "esp.1",
+    "الدوري الإيطالي": "ita.1",
+    "الدوري الألماني": "ger.1",
+    "الدوري الفرنسي": "fra.1",
+    "دوري أبطال أوروبا": "uefa.champions",
+    "الدوري الأوروبي": "uefa.europa",
+    "دوري المؤتمر الأوروبي": "uefa.europa.conf",
+    "الدوري السعودي": "ksa.1",
+    "الدوري الأرجنتيني": "arg.1",
+    "الدوري الأمريكي": "usa.1",
+    "الدوري المصري": "egy.1",
+}
+
+# المسمّى الإنجليزي للبطولة لو العربي مش موجود (الكؤوس بتتكتب بالمرحلة)
+COMPETITION_WORDS = (
+    ("copa del rey", "esp.copa_del_rey"),
+    ("coppa italia", "ita.coppa_italia"),
+    ("efl cup", "eng.league_cup"),
+    ("carabao", "eng.league_cup"),
+    ("fa cup", "eng.fa"),
+    ("champions league", "uefa.champions"),
+    ("europa league", "uefa.europa"),
+    ("conference league", "uefa.europa.conf"),
+    ("copa libertadores", "conmebol.libertadores"),
+)
 
 DAYS_BACK = 1
 DAYS_AHEAD = 7
@@ -96,15 +123,27 @@ def http_get(url: str, timeout: int = 30) -> dict:
 
 
 def body_head(result: dict, limit: int = 300) -> str:
-    text = (result.get("body") or b"")[:limit].decode("utf-8", "replace")
+    raw = result.get("body") or b""
+    if raw[:2] == b"\x1f\x8b":  # ESPN بيرد مضغوط gzip حتى لو مش طلبناه
+        try:
+            raw = gzip.decompress(raw)
+        except Exception:  # noqa: BLE001
+            return f"gzip body ({len(raw)} bytes)"
+    text = raw[:limit].decode("utf-8", "replace")
     return " ".join(text.split())
 
 
 def get_json(url: str, log: list[dict], label: str) -> object:
     result = http_get(url)
+    raw = result.get("body") or b""
+    if raw[:2] == b"\x1f\x8b":
+        try:
+            raw = gzip.decompress(raw)
+        except Exception:  # noqa: BLE001
+            raw = b""
     payload = None
     try:
-        payload = json.loads((result.get("body") or b"").decode("utf-8", "replace"))
+        payload = json.loads(raw.decode("utf-8", "replace")) if raw else None
     except Exception:  # noqa: BLE001
         payload = None
     log.append(
@@ -142,6 +181,18 @@ def clean(value: object) -> str | None:
     return None
 
 
+def slug_for(entry: dict) -> str | None:
+    """بطولة ESPN المطابقة لمباراة في fixtures.json (أو None)."""
+    arabic = (entry.get("competition_ar") or "").strip()
+    if arabic in COMPETITION_SLUGS:
+        return COMPETITION_SLUGS[arabic]
+    english = (entry.get("competition") or "").lower()
+    for word, slug in COMPETITION_WORDS:
+        if word in english:
+            return slug
+    return None
+
+
 # ---------------------------------------------------------------- scoreboard
 
 
@@ -169,15 +220,14 @@ def scoreboard_events(payload: object) -> list[dict]:
         if not home or not away:
             continue
         kickoff = parse_iso(event.get("date")) or parse_iso(competition.get("date"))
+        status = competition.get("status") if isinstance(competition.get("status"), dict) else {}
         events.append(
             {
                 "id": str(event.get("id")),
                 "home": home,
                 "away": away,
                 "kickoff": kickoff.isoformat() if kickoff else None,
-                "status": ((competition.get("status") or {}).get("type") or {}).get("name")
-                if isinstance(competition.get("status"), dict)
-                else None,
+                "status": (status.get("type") or {}).get("name") if isinstance(status.get("type"), dict) else None,
                 "venue": clean((competition.get("venue") or {}).get("fullName"))
                 if isinstance(competition.get("venue"), dict)
                 else None,
@@ -192,14 +242,21 @@ def scoreboard_events(payload: object) -> list[dict]:
 # ---------------------------------------------------------------- summary
 
 
+def roster_entries(side: dict) -> list[dict]:
+    """مصطفى اللاعبين — ESPN بيرجع "roster" قائمة أحيانًا وقاموس entries أحيانًا."""
+    roster = side.get("roster")
+    if isinstance(roster, list):
+        return [entry for entry in roster if isinstance(entry, dict)]
+    if isinstance(roster, dict):
+        return [entry for entry in roster.get("entries") or [] if isinstance(entry, dict)]
+    return []
+
+
 def roster_side(node: object) -> tuple[list[dict], list[dict], str | None]:
     side = node if isinstance(node, dict) else {}
-    roster = side.get("roster") if isinstance(side.get("roster"), dict) else {}
     starters: list[dict] = []
     subs: list[dict] = []
-    for entry in roster.get("entries") or []:
-        if not isinstance(entry, dict):
-            continue
+    for entry in roster_entries(side):
         athlete = entry.get("athlete") if isinstance(entry.get("athlete"), dict) else {}
         name = clean(athlete.get("displayName")) or clean(athlete.get("fullName"))
         if not name:
@@ -213,7 +270,9 @@ def roster_side(node: object) -> tuple[list[dict], list[dict], str | None]:
             "image": clean(headshot.get("href")),
             "number": entry.get("jersey") if isinstance(entry.get("jersey"), (int, str)) else None,
             "position": clean(position.get("abbreviation")) or clean(position.get("name")),
-            "grid": None,
+            "grid": clean(entry.get("formationPlace"))
+            if isinstance(entry.get("formationPlace"), str)
+            else None,
         }
         if entry.get("starter") is True:
             starters.append(player)
@@ -253,10 +312,6 @@ def summary_detail(payload: object, event: dict) -> dict:
             if "referee" in role_name and "assistant" not in role_name and "var" not in role_name:
                 referee = clean(official.get("displayName")) or clean(official.get("fullName"))
                 break
-        if referee is None and officials:
-            first = officials[0]
-            if isinstance(first, dict):
-                referee = clean(first.get("displayName")) or clean(first.get("fullName"))
 
     attendance = game_info.get("attendance")
     if not isinstance(attendance, int):
@@ -279,9 +334,9 @@ def summary_detail(payload: object, event: dict) -> dict:
         "shape": {
             "top": sorted(k for k in data.keys() if isinstance(k, str))[:20],
             "gameInfo": sorted(k for k in game_info.keys() if isinstance(k, str))[:20],
-            "roster": sorted(k for k in (home or {}).keys() if isinstance(k, str))[:12]
-            if isinstance(home, dict)
-            else [],
+            "home_roster_first": sorted(
+                (roster_entries(home)[0].keys() if roster_entries(home) else [])
+            )[:12],
         },
     }
 
@@ -377,10 +432,6 @@ def merge_game_details(games: dict, game_id: object, detail: dict, event: dict) 
 def main() -> int:
     now = now_cairo()
     tz = now.tzinfo
-    today = now.date()
-    start = today - dt.timedelta(days=DAYS_BACK)
-    end = today + dt.timedelta(days=DAYS_AHEAD)
-    window = f"{start.strftime('%Y%m%d')}-{end.strftime('%Y%m%d')}"
 
     fixtures = load_json(FIXTURES_PATH, None)
     if not isinstance(fixtures, dict) or not isinstance(fixtures.get("matches"), list):
@@ -388,57 +439,65 @@ def main() -> int:
         return 1
     entries: list[dict] = [entry for entry in fixtures["matches"] if isinstance(entry, dict)]
 
+    # 1) اللي محتاج تشكيل وليه بطولة عند ESPN
+    targets: list[tuple[int, dict, str, str]] = []
+    for index, entry in enumerate(entries):
+        if entry.get("lineups_available"):
+            continue
+        slug = slug_for(entry)
+        kickoff = parse_iso(entry.get("kickoff"))
+        if slug is None or kickoff is None:
+            continue
+        day = (in_cairo(kickoff, tz) or kickoff).date().strftime("%Y%m%d")
+        targets.append((index, entry, slug, day))
+    print(f"هدف ESPN: {len(targets)} مباراة من {len(entries)} (الباقي مفيهاش ESPN أو عندها تشكيل)")
+
     log: list[dict] = []
-    events_by_league: dict[str, list[dict]] = {}
-    league_status: dict[str, dict] = {}
-
-    for slug, name_ar in LEAGUES.items():
-        url = f"{SITE}/{slug}/scoreboard?dates={window}&limit=200"
-        payload = get_json(url, log, f"scoreboard:{slug}")
-        events = scoreboard_events(payload) if payload is not None else []
-        events_by_league[slug] = events
-        league_status[slug] = {
-            "name_ar": name_ar,
-            "status": log[-1]["status"] if log else None,
-            "events": len(events),
-            "body_head": log[-1]["body_head"] if log and not events else None,
-        }
-        print(f"  {slug}: {len(events)} حدث (HTTP {league_status[slug]['status']})")
-
-    # المطابقة: نفس اليوم في القاهرة + اسمي الفريقين
-    by_day: dict[str, list[dict]] = {}
-    for slug, events in events_by_league.items():
-        for event in events:
-            kickoff = parse_iso(event.get("kickoff"))
-            if kickoff is None:
-                continue
-            event["league"] = slug
-            by_day.setdefault((in_cairo(kickoff, tz) or kickoff).date().isoformat(), []).append(event)
+    groups: dict[tuple[str, str], list[tuple[int, dict]]] = {}
+    for index, entry, slug, day in targets:
+        groups.setdefault((slug, day), []).append((index, entry))
+    print(f"نداءات scoreboard: {len(groups)} (بطولة × يوم)")
 
     matched: list[tuple[int, dict]] = []
     unmatched: list[dict] = []
-    for index, entry in enumerate(entries):
-        kickoff = parse_iso(entry.get("kickoff"))
-        if kickoff is None:
-            continue
-        candidates = by_day.get((in_cairo(kickoff, tz) or kickoff).date().isoformat(), [])
-        hit, reason = find_match(entry, candidates, "home", "away", "home", "away")
-        if hit is None:
-            if candidates:
+    day_status: dict[str, int | None] = {}
+    events_total = 0
+    for (slug, day), wanted in sorted(groups.items()):
+        url = f"{SITE}/{slug}/scoreboard?dates={day}"
+        payload = get_json(url, log, f"scoreboard:{slug}:{day}")
+        status = log[-1]["status"]
+        day_status[f"{slug}:{day}"] = status
+        events = scoreboard_events(payload) if payload is not None else []
+        events_total += len(events)
+        if not events:
+            for _, entry in wanted:
                 unmatched.append(
                     {
                         "home": entry.get("home"),
                         "away": entry.get("away"),
-                        "competition": entry.get("competition_ar"),
-                        "reason": reason,
+                        "competition": entry.get("competition"),
+                        "reason": f"مفيش أحداث من ESPN في اليوم ده (HTTP {status})",
                     }
                 )
             continue
-        matched.append((index, hit))
+        for index, entry in wanted:
+            hit, reason = find_match(entry, events, "home", "away", "home", "away")
+            if hit is None:
+                unmatched.append(
+                    {
+                        "home": entry.get("home"),
+                        "away": entry.get("away"),
+                        "competition": entry.get("competition"),
+                        "reason": reason,
+                    }
+                )
+                continue
+            hit["league"] = slug
+            matched.append((index, hit))
 
-    print(f"المطابقة: {len(matched)} من {len(entries)}")
+    print(f"المطابقة: {len(matched)} مباراة من ESPN")
 
-    # summary للأحداث المطابقة (بحد أقصى)
+    # 2) summary للأحداث المطابقة (بحد أقصى)
     details: dict[str, dict] = {}
     summaries = 0
     ordered = sorted(matched, key=lambda item: parse_iso(entries[item[0]].get("kickoff")) or now)
@@ -470,11 +529,9 @@ def main() -> int:
             write_json(GAME_DETAILS_PATH, game_details)
         print(f"fixtures.json: اتكمّل {applied} مباراة من ESPN")
 
-    # standings
+    # 3) standings
     standings: dict[str, dict] = {}
     for slug, name_ar in LEAGUES.items():
-        if league_status[slug]["status"] and league_status[slug]["status"] >= 400:
-            continue
         payload = get_json(f"{CORE}/{slug}/standings", log, f"standings:{slug}")
         if payload is None:
             continue
@@ -495,14 +552,13 @@ def main() -> int:
             {"updated_at": now.isoformat(), "source": "espn.com", "competitions": standings},
         )
 
+    # 4) الملفات والتقرير
     scoreboard_payload = {
         "updated_at": now.isoformat(),
         "source": "espn.com",
-        "window": {"from": start.isoformat(), "to": end.isoformat()},
         "leagues": {
             slug: {
-                "name_ar": LEAGUES[slug],
-                "events": events_by_league.get(slug, []),
+                "name_ar": LEAGUES.get(slug, slug),
                 "fixtures_matched": [
                     {
                         "event": event.get("id"),
@@ -514,7 +570,7 @@ def main() -> int:
                     if event.get("league") == slug
                 ],
             }
-            for slug in LEAGUES
+            for slug in sorted({slug for _, _, slug, _ in targets})
         },
     }
     write_json(OUT_PATH, scoreboard_payload)
@@ -528,9 +584,10 @@ def main() -> int:
     report = {
         "updated_at": now.isoformat(),
         "source": "espn.com",
-        "leagues": league_status,
+        "targets": len(targets),
+        "groups": len(groups),
         "http_statuses": sorted({row["status"] for row in log}),
-        "events_total": sum(len(events) for events in events_by_league.values()),
+        "events_total": events_total,
         "fixtures_total": len(entries),
         "matched": len(matched),
         "match_rate_pct": round(len(matched) / max(len(entries), 1) * 100, 1),
@@ -539,16 +596,18 @@ def main() -> int:
         "lineups_complete": complete,
         "fixtures_completed": applied,
         "standings": {slug: len(value["rows"]) for slug, value in standings.items()},
+        "day_status": day_status,
         "shape_sample": next(
             (detail.get("shape") for detail in details.values() if detail.get("shape")), None
         ),
         "endpoints": log,
         "unmatched": unmatched[:40],
+        "unmatched_count": len(unmatched),
     }
     write_json(REPORT_PATH, report)
 
     print(
-        f"ESPN: أحداث {report['events_total']} • مطابقة {len(matched)}/{len(entries)} • "
+        f"ESPN: أحداث {events_total} • مطابقة {len(matched)}/{len(entries)} • "
         f"ملخصات {summaries} • تشكيل كامل {complete} • اتحقن {applied} • "
         f"ترتيب {len(standings)} بطولة"
     )
