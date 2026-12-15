@@ -55,8 +55,10 @@ import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.hls.HlsMediaSource
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.ui.AspectRatioFrameLayout
@@ -108,6 +110,15 @@ private fun playerClock(ms: Long): String {
     }
 }
 
+/** 0.48.0: الديكودرات البرمجية زي c2.android / OMX.google — بديل لما الهاردوير يفشل. */
+private fun isSoftwareDecoder(name: String): Boolean {
+    val lower = name.lowercase(Locale.US)
+    return lower.startsWith("c2.android") ||
+        lower.startsWith("omx.google") ||
+        lower.contains("sw.decoder") ||
+        lower.contains("software")
+}
+
 private fun playbackErrorText(error: PlaybackException): String = when (error.errorCode) {
     PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
     PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
@@ -144,10 +155,28 @@ fun TvPlayerScreen(
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     val trackSelector = remember { DefaultTrackSelector(context) }
-    val exo = remember(url) { ExoPlayer.Builder(context).setTrackSelector(trackSelector).build() }
+    // 0.48.0: لو الهاردوير مش قادر يفك التشفير، بنعيد بناء المشغّل بديكودر برمجي
+    // بدل ما نعلن فشل على طول. بيحصل مرة واحدة بس.
+    var software by remember(url) { mutableStateOf(false) }
+    val exo = remember(url, software) {
+        val renderers = DefaultRenderersFactory(context).setEnableDecoderFallback(true)
+        if (software) {
+            renderers.setMediaCodecSelector(
+                MediaCodecSelector { mimeType, secure, tunneling ->
+                    MediaCodecSelector.DEFAULT.getDecoderInfos(mimeType, secure, tunneling)
+                        .sortedBy { info -> if (isSoftwareDecoder(info.name)) 0 else 1 }
+                },
+            )
+        }
+        ExoPlayer.Builder(context, renderers).setTrackSelector(trackSelector).build()
+    }
 
     var surface by remember { mutableStateOf<PlayerView?>(null) }
     var errorText by remember(url) { mutableStateOf<String?>(null) }
+    var errorCode by remember(url) { mutableStateOf<String?>(null) }
+    var showCode by remember { mutableStateOf(false) }
+    var hasFrame by remember(url) { mutableStateOf(false) }
+    var retries by remember(url) { mutableStateOf(0) }
     var isPlaying by remember(url) { mutableStateOf(false) }
     var ready by remember(url) { mutableStateOf(false) }
     var live by remember(url) { mutableStateOf(isLive) }
@@ -171,6 +200,18 @@ fun TvPlayerScreen(
 
     val rootFocus = remember { FocusRequester() }
     val listFocus = remember { FocusRequester() }
+
+    // 0.48.0: الرسالة بتظهر بس لو التشغيل ميت فعلًا. طول ما فيه صورة على الشاشة
+    // أو اللاعب شغال/جاهز، مفيش رسالة — بنحاول في الخلفية بدل ما نقفل المتعة.
+    fun overlayAllowed(): Boolean {
+        val width = runCatching { exo.videoSize.width }.getOrDefault(0)
+        val playing = runCatching { exo.isPlaying }.getOrDefault(false)
+        val state = runCatching { exo.playbackState }.getOrDefault(Player.STATE_IDLE)
+        return width <= 0 || (!playing && state != Player.STATE_READY)
+    }
+
+    fun errorCodeLine(error: PlaybackException): String =
+        error.errorCodeName + " (" + error.errorCode + ")"
 
     fun togglePlay() {
         if (exo.isPlaying) {
@@ -307,6 +348,9 @@ fun TvPlayerScreen(
         if (host.isNotBlank()) parts.add(host)
         parts.add("الجودة $qualityChoice")
         parts.add("العرض ${PLAYER_ASPECTS[aspectIndex]}")
+        if (software) parts.add("ديكودر برمجي")
+        val code = errorCode
+        if (code != null) parts.add("كود الخطأ $code")
         note = parts.joinToString(" • ")
     }
 
@@ -362,9 +406,14 @@ fun TvPlayerScreen(
     LaunchedEffect(exo, url, attempt) {
         SaqoulaAudio.stop()
         errorText = null
+        showCode = false
+        if (attempt == 0) {
+            hasFrame = false
+            retries = 0
+        }
         ready = false
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent("SaqoulaTV/0.47")
+            .setUserAgent("SaqoulaTV/0.48")
             .setConnectTimeoutMs(15_000)
             .setReadTimeoutMs(15_000)
             .setAllowCrossProtocolRedirects(true)
@@ -396,13 +445,33 @@ fun TvPlayerScreen(
         exo.setMediaSource(source)
         exo.playWhenReady = true
         exo.prepare()
+
+        // 0.48.0: مفيش أول فريم في 8 ثواني = التشغيل اتعلّق فعلًا (مش مجرد بطء).
+        delay(8_000)
+        if (!hasFrame && errorText == null) {
+            if (!software) {
+                software = true
+                attempt += 1
+            } else {
+                errorCode = errorCode ?: "NO_FIRST_FRAME_8S"
+                errorText = "مفيش صورة ظهرت من القناة دي — يمكن البث واقف دلوقتي"
+            }
+        }
     }
 
     DisposableEffect(exo) {
         val listener = object : Player.Listener {
             override fun onPlaybackStateChanged(playbackState: Int) {
-                if (playbackState == Player.STATE_READY) ready = true
+                if (playbackState == Player.STATE_READY) {
+                    ready = true
+                    // رجع يشتغل: الرسالة تتشال لوحدها.
+                    if (errorText != null && exo.isPlaying) errorText = null
+                }
                 if (playbackState == Player.STATE_ENDED) isPlaying = false
+            }
+
+            override fun onRenderedFirstFrame() {
+                hasFrame = true
             }
 
             override fun onIsPlayingChanged(playing: Boolean) {
@@ -410,7 +479,29 @@ fun TvPlayerScreen(
             }
 
             override fun onPlayerError(error: PlaybackException) {
-                errorText = playbackErrorText(error)
+                errorCode = errorCodeLine(error)
+                val picture = hasFrame ||
+                    runCatching { exo.videoSize.width }.getOrDefault(0) > 0
+                if (picture) {
+                    // الصورة على الشاشة: ممنوع تطلع رسالة. retry صامت مرة، وبعده ديكودر برمجي.
+                    if (retries == 0) {
+                        retries = 1
+                        attempt += 1
+                        return
+                    }
+                    if (retries < 2 && !software) {
+                        retries = 2
+                        software = true
+                        attempt += 1
+                        return
+                    }
+                } else if (!software) {
+                    // مفيش صورة خالص: جرّب الديكودر البرمجي مرة قبل ما تعلن فشل.
+                    software = true
+                    attempt += 1
+                    return
+                }
+                if (overlayAllowed()) errorText = playbackErrorText(error)
             }
 
             override fun onTracksChanged(tracks: Tracks) {
@@ -438,6 +529,9 @@ fun TvPlayerScreen(
     LaunchedEffect(exo, ready) {
         while (true) {
             if (ready) {
+                if (!hasFrame && runCatching { exo.videoSize.width }.getOrDefault(0) > 0) {
+                    hasFrame = true
+                }
                 positionMs = exo.currentPosition
                 durationMs = runCatching { exo.duration }.getOrDefault(0L)
                 seekable = runCatching { exo.isCurrentMediaItemSeekable }.getOrDefault(false)
@@ -476,7 +570,14 @@ fun TvPlayerScreen(
     }
 
     BackHandler {
-        if (chromeVisible) {
+        if (errorText != null) {
+            // «رجوع» يقفل الرسالة ويسيب القناة شغالة لو الصورة لسه موجودة.
+            if (hasFrame || runCatching { exo.isPlaying }.getOrDefault(false)) {
+                errorText = null
+            } else {
+                onClose()
+            }
+        } else if (chromeVisible) {
             chromeVisible = false
         } else {
             onClose()
@@ -568,21 +669,50 @@ fun TvPlayerScreen(
                     textAlign = TextAlign.Center,
                 )
                 Text(
-                    text = "جرّب تاني، ولو نفس الحكاية اختار $closeLabel",
+                    text = if (hasFrame) {
+                        "الصورة لسه على الشاشة — تقدر تسيبها وتكمل، أو تجرّب من الأول"
+                    } else {
+                        "مفيش صورة وصلت من المصدر — جرّب تاني أو اختار $closeLabel"
+                    },
                     color = Muted,
                     fontSize = 13.sp,
                     textAlign = TextAlign.Center,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    ChipButton(
-                        label = "حاول تاني",
-                        modifier = Modifier.focusRequester(listFocus),
-                        onAction = {
-                            errorText = null
-                            attempt += 1
-                        },
+                if (showCode) {
+                    Text(
+                        text = "كود الخطأ: " + (errorCode ?: "غير معروف"),
+                        color = Gold,
+                        fontSize = 12.sp,
+                        textAlign = TextAlign.Center,
                     )
-                    ChipButton(label = closeLabel, onAction = onClose)
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (hasFrame) {
+                        ChipButton(
+                            label = "متابعة",
+                            modifier = Modifier.focusRequester(listFocus),
+                            onAction = { errorText = null },
+                        )
+                        ChipButton(
+                            label = "حاول تاني",
+                            onAction = {
+                                errorText = null
+                                attempt += 1
+                            },
+                        )
+                        ChipButton(label = closeLabel, onAction = onClose)
+                    } else {
+                        ChipButton(
+                            label = "حاول تاني",
+                            modifier = Modifier.focusRequester(listFocus),
+                            onAction = {
+                                errorText = null
+                                attempt += 1
+                            },
+                        )
+                        ChipButton(label = closeLabel, onAction = onClose)
+                    }
+                    ChipButton(label = "معلومات", onAction = { showCode = true })
                 }
             }
         } else if (!ready) {
