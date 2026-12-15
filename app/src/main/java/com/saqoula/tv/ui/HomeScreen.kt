@@ -205,6 +205,9 @@ internal object HomeMetrics {
     const val MENU_ROW_DP = 32
 }
 
+/** سرعة تمرير شريط الأخبار العاجلة: 40dp في الثانية. */
+private const val NEWS_SPEED_DP_PER_SECOND = 40f
+
 private data class MenuItem(val title: String, val ready: Boolean, val route: String? = null)
 
 // 0.21.0: كل الأقسام جاهزة (ready = true)، ومفيش «قريباً» في القائمة الجانبية.
@@ -245,9 +248,10 @@ private fun rememberMinuteClock(): LocalDateTime {
  * من فوق لتحت: هيدر، شريط حالة الصلاة، صف كروت المباريات (ارتفاع الأطول)،
  * مواقيت الصلاة والطقس، صف التطبيقات، وشريط الأخبار العاجلة.
  *
- * 0.38.0 — الإصلاح الجذري: الجذر Box(fillMaxSize) → Column(fillMaxSize + verticalScroll).
- * مفيش أي Modifier.weight على العمود ده، وكل بلوك بارتفاع محتواه (wrapContentHeight)،
- * فمستحيل حاجة تتراكب أو تتقص: لو المحتوى كبر عن الشاشة بيسكرول.
+ * 0.38.0 — الإصلاح الجذري: الجذر Box(fillMaxSize) → Column(fillMaxSize)، وكل بلوك
+ * بارتفاع محتواه (wrapContentHeight)، فمستحيل حاجة تتراكب أو تتقص.
+ * 0.53.0 — الهيدر بقى بره السكرول: عمود ثابت 46dp فوق، وتحته العمود اللي بيسكرول،
+ * فالشريط العلوي مايتحركش مع الريل ومافيش محتوى بيعدي من تحته.
  */
 @Composable
 fun HomeScreen(
@@ -334,19 +338,17 @@ fun HomeScreen(
         Box(modifier = Modifier.fillMaxSize()) {
             BackdropWatermark()
 
-            // 0.38.0: عمود واحد بسكرول — مفيش weight، مفيش ارتفاع ثابت على البلوكات.
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .verticalScroll(rememberScrollState())
                     .padding(
                         horizontal = HomeMetrics.SAFE_INSET_DP.dp,
                         vertical = HomeMetrics.SAFE_INSET_DP.dp,
                     ),
                 verticalArrangement = Arrangement.spacedBy(HomeMetrics.GAP_DP.dp),
             ) {
-                // 5) الهيدر أول عنصر وبارتفاعه الكامل — مفيش offset ولا padding سالب.
+                // 0.53.0: الهيدر ثابت 46dp بخلفية معتمة وبره السكرول — الباقي هو اللي بيتحرك.
                 HeaderBar(
                     name = SaqoulaSettings.state.userName,
                     refreshing = RefreshBus.working,
@@ -354,56 +356,64 @@ fun HomeScreen(
                     onMenu = { menuOpen = true },
                 )
 
-                PrayerStrip(prayer = prayer, index = 0)
-
-                // 3) كروت المباريات (0.48.0): الكارت بقى بارتفاع محتواه (~208dp)،
-                // والتلاتة بياخدوا ارتفاع الأطول منهم — مفيش ارتفاع ثابت ولا فراغ.
-                Row(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(IntrinsicSize.Max),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(HomeMetrics.GAP_DP.dp),
                 ) {
-                    if (matches.isEmpty()) {
-                        repeat(3) { slot ->
-                            key("loading-$slot") {
-                                MatchCardPlaceholder(
-                                    index = slot + 1,
-                                    modifier = Modifier.weight(1f).height(RefCardHeight),
-                                )
+                    PrayerStrip(prayer = prayer, index = 0)
+
+                    // 3) كروت المباريات (0.48.0): الكارت بقى بارتفاع محتواه (~208dp)،
+                    // والتلاتة بياخدوا ارتفاع الأطول منهم — مفيش ارتفاع ثابت ولا فراغ.
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Max),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        if (matches.isEmpty()) {
+                            repeat(3) { slot ->
+                                key("loading-$slot") {
+                                    MatchCardPlaceholder(
+                                        index = slot + 1,
+                                        modifier = Modifier.weight(1f).height(RefCardHeight),
+                                    )
+                                }
                             }
-                        }
-                    } else {
-                        matches.forEachIndexed { index, match ->
-                            key(match.clubId.ifBlank { match.home + match.away }) {
-                                MatchCard(
-                                    match = match,
-                                    photos = scorerPhotos,
-                                    index = index + 1,
-                                    onClick = { onOpenMatch(match) },
-                                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                                )
+                        } else {
+                            matches.forEachIndexed { index, match ->
+                                key(match.clubId.ifBlank { match.home + match.away }) {
+                                    MatchCard(
+                                        match = match,
+                                        photos = scorerPhotos,
+                                        index = index + 1,
+                                        onClick = { onOpenMatch(match) },
+                                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                                    )
+                                }
                             }
                         }
                     }
-                }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    PrayerCard(prayer = prayer, modifier = Modifier.weight(1.4f))
-                    WeatherCard(weather = weather, onClick = onOpenWeather, modifier = Modifier.weight(1f))
-                }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        PrayerCard(prayer = prayer, modifier = Modifier.weight(1.4f))
+                        WeatherCard(weather = weather, onClick = onOpenWeather, modifier = Modifier.weight(1f))
+                    }
 
-                AppsRow(apps = apps, context = context)
+                    AppsRow(apps = apps, context = context)
 
-                // 6) شريط الأخبار 40dp — بيتعرض دايًما، حتى لو الأخبار فاضية.
-                NewsTicker(news = news, onClick = onOpenNews)
+                    // 6) شريط الأخبار 40dp — بيتعرض دايًما، حتى لو الأخبار فاضية.
+                    NewsTicker(news = news, onClick = onOpenNews)
 
-                val notice = cacheAge
-                if (notice != null) {
-                    CacheStatusBar(notice)
+                    val notice = cacheAge
+                    if (notice != null) {
+                        CacheStatusBar(notice)
+                    }
                 }
             }
 
@@ -432,7 +442,7 @@ private fun BackdropWatermark() {
     }
 }
 
-/** الهيدر: الاسم 20sp، التاريخ 12sp، الساعة 24sp، والأيقونات 28dp (0.38.0). */
+/** الهيدر: الاسم 18sp، التاريخ 11sp، الساعة 24sp، والأيقونات 28dp — جوّه شريط 46dp. */
 @Composable
 private fun HeaderBar(
     name: String,
@@ -449,7 +459,11 @@ private fun HeaderBar(
     }
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(HEADER_HEIGHT_DP.dp)
+            .background(DeepNavy)
+            .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -458,13 +472,13 @@ private fun HeaderBar(
                 text = name,
                 color = Gold,
                 fontWeight = FontWeight.Bold,
-                size = 20.sp,
+                size = 18.sp,
                 modifier = Modifier.fillMaxWidth(),
             )
             OneLineText(
                 text = dateLine,
                 color = Muted,
-                size = 12.sp,
+                size = 11.sp,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -930,9 +944,8 @@ private fun AppsRow(apps: List<DeviceApp>, context: Context) {
  *    بيتقاس بعرض غير محدود (wrapContentWidth(unbounded = true)) فمفيش نسخة بتتقص.
  * 3) الأبعاد (عرض النص، طول الدورة، عدد النسخ، المدة) بتتحسب مرة واحدة بـremember
  *    على (النص، عرض الحاوية) — مش كل recomposition.
- * 4) الأنيميشن بين 0 و(طول الدورة × عدد الدورات) — رقم مضاعف بالظبط لطول الدورة،
- *    والإزاحة بتتحسب `shift % period`، فآخر الفريم = أول فريم بالظبط: مفيش قفزة
- *    ومفيش فاضي، والشاشة دايًما فيها نص.
+ * 4) 0.53.0: المدة = طول دورة واحدة ÷ 40dp/ث، والإزاحة `shift % period`، فآخر الفريم =
+ *    أول فريم بالظبط: مفيش قفزة ومفيش فاضي، والشاشة دايًما فيها نص.
  * 5) لو «تقليل الحركة» مفعّل: سطر ثابت بيتغير كل 5 ثواني، من غير أي أنيميشن.
  */
 @Composable
@@ -1042,20 +1055,23 @@ private fun MarqueeNewsLine(items: List<String>, modifier: Modifier = Modifier) 
         val gapPx = remember(density) { with(density) { 48.dp.toPx() } }
         val period = remember(textWidth, gapPx) { (textWidth + gapPx).coerceAtLeast(1f) }
         val copies = remember(period, containerWidth) {
-            (ceil((containerWidth + period) / period).toInt() + 1).coerceIn(2, 8)
+            (ceil((containerWidth + period) / period).toInt() + 1).coerceIn(2, 12)
         }
-        val cycles = remember(period, containerWidth, textWidth) {
-            ceil((containerWidth + textWidth) / period).coerceAtLeast(1f)
+        // 0.53.0: سرعة ثابتة 40dp في الثانية بالظبط. قبل كده المدة كانت بتتحسب لعدد
+        // دورات كامل وبعدين تتقصّ على 90 ثانية كحد أقصى — فأي شريط طويل (24 خبر في سطر
+        // واحد) كان بيجري أسرع من 40dp/ث بخمس مرات. دلوقتي المدة = دورة واحدة ÷ 40dp/ث،
+        // مفيش أي قص، والإزاحة modulo طول الدورة فالحلقة مقفولة بدون قفزات.
+        val speedPx = remember(density) {
+            with(density) { NEWS_SPEED_DP_PER_SECOND.dp.toPx() }
         }
-        val totalShift = remember(period, cycles) { period * cycles }
-        val durationMs = remember(totalShift, density) {
-            ((totalShift / (40f * density.density)) * 1000f).toInt().coerceIn(12_000, 90_000)
+        val durationMs = remember(period, speedPx) {
+            ((period / speedPx) * 1000f).toInt().coerceAtLeast(1_000)
         }
 
         val transition = rememberInfiniteTransition(label = "newsMarquee")
         val shift by transition.animateFloat(
             initialValue = 0f,
-            targetValue = totalShift,
+            targetValue = period,
             animationSpec = infiniteRepeatable(
                 animation = tween(durationMillis = durationMs, easing = LinearEasing),
                 repeatMode = RepeatMode.Restart,
@@ -1145,7 +1161,7 @@ private fun countdownText(match: ClubMatch): String? {
     return try {
         val minutes = ChronoUnit.MINUTES.between(OffsetDateTime.now(), OffsetDateTime.parse(kickoff))
         when {
-            minutes <= 0 -> null
+            minutes >= 0L -> null
             minutes < 60 -> "بعد $minutes دقيقة"
             minutes < 24 * 60 -> "بعد ${minutes / 60} ساعة و${minutes % 60} دقيقة"
             else -> "بعد ${minutes / (24 * 60)} يوم و${(minutes % (24 * 60)) / 60} ساعة"
