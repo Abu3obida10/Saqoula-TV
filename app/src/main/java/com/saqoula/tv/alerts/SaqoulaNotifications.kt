@@ -17,18 +17,24 @@ import com.saqoula.tv.R
 /**
  * قنوات الإشعارات ونشرها.
  *
- * قناتين بس، بأسامي عربية وأهمية مناسبة:
+ * تلات قنوات بأسامي عربية وأهمية مناسبة:
  * - «تنبيهات المباريات» (IMPORTANCE_HIGH): تنبيه قبل المباراة بدقايق.
  * - «تنبيهات الأذان» (IMPORTANCE_DEFAULT): تنبيه عند دخول وقت الصلاة، وبيبقى صامت
  *   لو مفتاح «صوت الإشعار» مقفول (بنستخدم النغمة الافتراضية للنظام، مفيش ملفات صوت).
+ * - «ملخص الصباح» (0.26.0، IMPORTANCE_DEFAULT): إشعار يومي فيه أقرب مباراة
+ *   وأول 3 مواقيت صلاة.
  *
- * كل إشعار ليه id ثابت (تنبيه مباراة واحد لكل مباراة، وإشعار واحد لكل صلاة)،
- * فمفيش إشعار بيتكرر أو بيفضل معلق: autoCancel + id واحد + إلغاء صريح لما المفتاح يتقفل.
+ * كل إشعار ليه id ثابت (تنبيه مباراة واحد لكل مباراة، وإشعار واحد لكل صلاة،
+ * وإشعار واحد للصباح)، فمفيش إشعار بيتكرر أو بيفضل معلق: autoCancel + id واحد +
+ * إلغاء صريح لما المفتاح يتقفل.
  */
 object SaqoulaNotifications {
 
     const val CHANNEL_MATCH = "saqoula_match_alerts"
     const val CHANNEL_PRAYER = "saqoula_prayer_alerts"
+
+    /** 0.26.0: ملخص الصباح — إشعار يومي فيه أقرب مباراة ومواقيت الصلاة الجاية. */
+    const val CHANNEL_MORNING = "saqoula_morning_brief"
 
     const val EXTRA_MATCH_KEY = "saqoula_extra_match_key"
 
@@ -39,10 +45,13 @@ object SaqoulaNotifications {
 
     fun prayerNotificationId(index: Int): Int = ID_PRAYER_BASE + index
 
-    fun channelLabel(channel: String): String =
-        if (channel == CHANNEL_PRAYER) "تنبيهات الأذان" else "تنبيهات المباريات"
+    fun channelLabel(channel: String): String = when (channel) {
+        CHANNEL_PRAYER -> "تنبيهات الأذان"
+        CHANNEL_MORNING -> "ملخص الصباح"
+        else -> "تنبيهات المباريات"
+    }
 
-    /** بينشئ القناتين لو مش موجودين (آمن يتنادى كل مرة). */
+    /** بينشئ القنوات لو مش موجودة (آمن يتنادى كل مرة). */
     fun ensureChannels(context: Context) {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         val matchChannel = NotificationChannel(
@@ -62,7 +71,15 @@ object SaqoulaNotifications {
             description = "تنبيه عند دخول وقت كل صلاة من المواقيت المحسوبة للمدينة المختارة"
             setShowBadge(true)
         }
-        manager.createNotificationChannels(listOf(matchChannel, prayerChannel))
+        val morningChannel = NotificationChannel(
+            CHANNEL_MORNING,
+            "ملخص الصباح",
+            NotificationManager.IMPORTANCE_DEFAULT,
+        ).apply {
+            description = "إشعار كل صباح فيه أقرب مباراة النهاردة ومواقيت الصلاة الجاية"
+            setShowBadge(true)
+        }
+        manager.createNotificationChannels(listOf(matchChannel, prayerChannel, morningChannel))
     }
 
     /** إذن POST_NOTIFICATIONS (أندرويد 13+) ممنوح؟ قبل 13 مفيش إذن أصلاً. */
