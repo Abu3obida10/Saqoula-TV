@@ -283,15 +283,63 @@ private fun saqoulaColorScheme(p: SaqoulaPalette) = darkColorScheme(
 )
 
 /**
- * سلم الخط العربي: أصغر حاجة 16sp للتعليقات، والأساسي 20sp.
+ * 0.38.0 — المقياس المركزي الواحد لكل الشاشات (صاحب المشروع طلب تصغير شامل).
+ *
+ * أي عنصر في أي شاشة بياخد مقاسه من هنا بدل أرقام مبعثرة:
+ *   عنوان الشاشة 20sp، عنوان فرعي 14sp، نص عادي 13sp، تفاصيل 12sp،
+ *   صف جدول/قائمة 32dp، تبويب 36dp بخط 14sp، أيقونة 28dp، شعار فريق 24dp.
+ *
+ * وسمّي كمان المقاسات القديمة (SaqoulaType) على المقياس ده، عشان أي كود قديم
+ * بيكتب SaqoulaType.body أو .caption يصغر تلقائي من غير ما نلمس الشاشة.
+ */
+object SaqoulaScale {
+
+    /** عنوان الشاشة. */
+    val TITLE: TextUnit = 20.sp
+
+    /** عنوان فرعي / عنوان قسم أو بلوك. */
+    val SUBTITLE: TextUnit = 14.sp
+
+    /** النص العادي / أسماء الفرق واللاعبين. */
+    val BODY: TextUnit = 13.sp
+
+    /** تفاصيل صغيرة: قناة، استاد، حكم، ملاحظة. */
+    val DETAIL: TextUnit = 12.sp
+
+    /** أصغر مقاس مسموح (تلميح أو عدّاد صغير). */
+    val MICRO: TextUnit = 11.sp
+
+    /** رقم كبير (نتيجة/حرارة/ساعة). */
+    val NUMBER: TextUnit = 24.sp
+
+    /** صف جدول أو قائمة. */
+    const val ROW_DP = 32
+
+    /** تبويب (Chip) — 36dp بخط 14sp. */
+    const val TAB_DP = 36
+
+    /** أيقونة زرار أو أيقونة قائمة. */
+    const val ICON_DP = 28
+
+    /** شعار فريق/نادي. */
+    const val LOGO_DP = 24
+
+    /** الارتفاع الآمن اللي محتوى أي شاشة لازم يسع فيه (923 − 2×12). */
+    const val CONTENT_HEIGHT_DP = 899
+}
+
+/**
+ * سلم الخط العربي — كل مدخلاته من [SaqoulaScale] عشان مايبقاش فيه رقمين متعارضين.
+ * الأسماء القديمة (caption / body / bodyLarge / title / headline / score) لسه موجودة
+ * لأن كل الشاشات بتستخدمها.
  */
 object SaqoulaType {
-    val caption: TextUnit = 16.sp
-    val body: TextUnit = 20.sp
-    val bodyLarge: TextUnit = 22.sp
-    val title: TextUnit = 28.sp
-    val headline: TextUnit = 40.sp
-    val score: TextUnit = 44.sp
+    val caption: TextUnit = SaqoulaScale.DETAIL
+    val body: TextUnit = SaqoulaScale.BODY
+    val bodyLarge: TextUnit = SaqoulaScale.SUBTITLE
+    val title: TextUnit = SaqoulaScale.TITLE
+    val headline: TextUnit = SaqoulaScale.NUMBER
+    val score: TextUnit = 28.sp
 }
 
 /**
@@ -401,6 +449,9 @@ const val GOLD_BUDGET = 0.15f
 /**
  * الثيم: بياخد لون الاكسنت/الخلفية من اللوحة المختارة، وبيورّث الخط لكل النصوص
  * عن طريق LocalTextStyle — كل Text في التطبيق بيرثه من غير أي تعديل في الشاشات.
+ *
+ * 0.38.0: النص الافتراضي بقى 13sp (SaqoulaScale.BODY) بدل 20sp القديمة، وكده
+ * أي Text في أي شاشة مالوش مقاس صريح بيصغر تلقائي مع التصغير الشامل.
  */
 @Composable
 fun SaqoulaTheme(
@@ -413,7 +464,10 @@ fun SaqoulaTheme(
     ) {
         val base = LocalTextStyle.current
         CompositionLocalProvider(
-            LocalTextStyle provides base.copy(fontFamily = fontFamily ?: base.fontFamily),
+            LocalTextStyle provides base.copy(
+                fontFamily = fontFamily ?: base.fontFamily,
+                fontSize = SaqoulaScale.BODY,
+            ),
             content = content,
         )
     }
