@@ -67,12 +67,16 @@ import java.time.format.DateTimeFormatter
 private val GroupRowHeight = 22.dp
 private val DayRowHeight = 24.dp
 
-// 0.59.1: الهيدر بقى باند واحد 62dp سطر واحد (العنوان والتاريخ جنب بعض، والعدد
-// والرجوع على الشمال)، وشريط التبويبات 30dp تحته مباشرة = 92dp بالظبط.
-private val MatchHeaderHeight = 62.dp
+// 0.61.2: هيدر سطر واحد 40dp ملزوق في أول الشاشة (مفيش أي فراغ فوقه):
+// يمين «كل المباريات» + التاريخ، والنص أسهم تبديل الأيام + اسم اليوم،
+// وشمال «N مباراة» + الرجوع. وتحته شريط التبويبات 30dp (الكل · الترتيب · الأهداف).
+private val MatchHeaderHeight = 40.dp
 private val HeaderBackSize = 28.dp
 private val HeaderDateSize = 10.sp
 private val HeaderCountSize = 10.sp
+private val DayArrowSize = 24.dp
+private val DayArrowFont = 9.sp
+private val DayLabelSize = 11.sp
 private val BellBadgeSize = 20.dp
 private val BellIconSize = 12.sp
 private val TeamLogoSize = 16.dp
@@ -126,7 +130,16 @@ fun MatchesScreen(
 ) {
     BackHandler { onBack() }
 
-    var filterIndex by rememberSaveable { mutableStateOf(TabIndexToday) }
+    // 0.61.2: الأيام بتتقلب بالأسهم اللي في نص الهيدر، والتبويبات بقت
+    // (الكل · الترتيب · الأهداف والاسيست) بس — اليوم والأمس وبكرة مش تبويبات.
+    var dayOffset by rememberSaveable { mutableStateOf(0) }
+    var allDays by rememberSaveable { mutableStateOf(false) }
+    val filterIndex = when {
+        allDays -> TabIndexAll
+        dayOffset < 0 -> TabIndexYesterday
+        dayOffset > 0 -> TabIndexTomorrow
+        else -> TabIndexToday
+    }
     val ordered = remember(matches) { matches.sortedBy { matchOrder(it) } }
     var competitions by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var fixtures by remember { mutableStateOf<List<Fixture>>(emptyList()) }
@@ -185,13 +198,10 @@ fun MatchesScreen(
     }
 
     GradientBackdrop {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            // 0.59.1: هيدر 62dp سطر واحد + شريط تبويبات 30dp كباند مستقل = 92dp
+        // 0.61.2: مفيش أي فراغ فوق الهيدر ولا على الجنبين غير 8dp، والهيدر
+        // والتبويبات باند صلب فوق القايمة (zIndex 1f) والقايمة نفسها مقصوصة
+        // (clipToBounds)، فمفيش كارت بيعدي من تحتهم.
+        Column(modifier = Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -201,9 +211,10 @@ fun MatchesScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(MatchHeaderHeight),
+                        .height(MatchHeaderHeight)
+                        .padding(horizontal = SaqoulaSpace.S8),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
                     // يمين: «كل المباريات» والتاريخ في سطر واحد (مش تحته)
                     Row(
@@ -229,6 +240,21 @@ fun MatchesScreen(
                             modifier = Modifier.weight(1f, fill = false),
                         )
                     }
+                    // النص: سهم يمين (اليوم اللي قبله) + اسم اليوم + سهم شمال (اللي بعده)
+                    DaySwitcher(
+                        label = daySwitchLabel(zone, dayOffset),
+                        canPrev = dayOffset > -1,
+                        canNext = dayOffset < 1,
+                        onPrev = {
+                            dayOffset = (dayOffset - 1).coerceAtLeast(-1)
+                            allDays = false
+                        },
+                        onNext = {
+                            dayOffset = (dayOffset + 1).coerceAtMost(1)
+                            allDays = false
+                        },
+                    )
+
                     // شمال: عدد المباريات وزر الرجوع 28dp
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -244,27 +270,28 @@ fun MatchesScreen(
                     }
                 }
 
-                TabStrip(
-                    tabs = buildList {
-                        add(TabItem("اليوم"))
-                        add(TabItem("الأمس"))
-                        add(TabItem("بكرة"))
-                        add(TabItem("الكل"))
-                        add(TabItem("الترتيب"))
-                        add(TabItem("الأهداف والاسيست"))
-                    },
-                    selectedIndex = filterIndex,
-                    onSelect = { index ->
-                        when (index) {
-                            TabIndexToday -> filterIndex = TabIndexToday
-                            TabIndexYesterday -> filterIndex = TabIndexYesterday
-                            TabIndexTomorrow -> filterIndex = TabIndexTomorrow
-                            TabIndexAll -> filterIndex = TabIndexAll
-                            TabIndexStandings -> onOpenStandings()
-                            TabIndexGoals -> onOpenGoals()
-                        }
-                    },
-                )
+                // التبويبات في سطر واحد تحت: الكل · الترتيب · الأهداف والاسيست
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = SaqoulaSpace.S8, vertical = SaqoulaSpace.S4),
+                ) {
+                    TabStrip(
+                        tabs = listOf(
+                            TabItem("الكل"),
+                            TabItem("الترتيب"),
+                            TabItem("الأهداف والاسيست"),
+                        ),
+                        selectedIndex = if (allDays) 0 else -1,
+                        onSelect = { index ->
+                            when (index) {
+                                0 -> allDays = true
+                                1 -> onOpenStandings()
+                                2 -> onOpenGoals()
+                            }
+                        },
+                    )
+                }
             }
 
             Box(
@@ -272,7 +299,8 @@ fun MatchesScreen(
                     .fillMaxWidth()
                     .weight(1f)
                     .clipToBounds()
-                    .background(DeepNavy),
+                    .background(DeepNavy)
+                    .padding(horizontal = SaqoulaSpace.S8),
             ) {
                 when {
                     loading && fixtures.isEmpty() -> Text(
@@ -313,8 +341,8 @@ fun MatchesScreen(
                     else -> LazyColumn(
                         modifier = Modifier.fillMaxSize().clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
-                        // 0.59.1: 6dp من فوق عشان أول كارت يبان كامل تحت الهيدر
-                        contentPadding = PaddingValues(top = 6.dp, bottom = SaqoulaSpace.S4),
+                        // 0.61.2: 4dp بس من فوق، والقايمة مقصوصة تحت الهيدر
+                        contentPadding = PaddingValues(top = 4.dp, bottom = SaqoulaSpace.S4),
                     ) {
                         itemsIndexed(
                             items = rows,
@@ -326,9 +354,11 @@ fun MatchesScreen(
                                 is MatchListRow.Group -> GroupHeader(row.title, row.count)
 
                                 is MatchListRow.Followed -> RefMatchCard(
-                                    data = refCardForFollowed(row.match, emptyMap()).let { card ->
-                                        card.copy(channel = channelArabicLabel(card.channel))
-                                    },
+                                    data = withArabicGoals(
+                                        refCardForFollowed(row.match, emptyMap()).let { card ->
+                                            card.copy(channel = channelArabicLabel(card.channel))
+                                        },
+                                    ),
                                     modifier = Modifier.fillMaxWidth(),
                                     onClick = { onOpenMatch(row.match) },
                                 )
@@ -356,6 +386,90 @@ fun MatchesScreen(
             }
         }
     }
+}
+
+/** سهم صغير 24dp لتبديل اليوم في نص الهيدر. */
+@Composable
+private fun DayArrow(glyph: String, enabled: Boolean, onAction: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.Xs)
+    Box(
+        modifier = Modifier
+            .size(DayArrowSize)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.Xs)
+            .pressBounce()
+            .background(if (focused) Gold.copy(alpha = 0.22f) else CardNavy, shape)
+            .border(1.dp, if (focused) Gold else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable(enabled = enabled) { onAction() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = glyph,
+            color = if (enabled) SoftWhite else Muted.copy(alpha = 0.55f),
+            fontSize = DayArrowFont,
+            maxLines = 1,
+        )
+    }
+}
+
+/**
+ * 0.61.2 — تبديل الأيام من نص الهيدر: سهم يمين (امبارح) + «اليوم · الثلاثاء 15 ديسمبر»
+ * + سهم شمال (بكرة). الاسم بيفضل ظاهر حتى لو التبويب المختار «الكل».
+ */
+@Composable
+private fun DaySwitcher(
+    label: String,
+    canPrev: Boolean,
+    canNext: Boolean,
+    onPrev: () -> Unit,
+    onNext: () -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+    ) {
+        DayArrow(glyph = "\u25B6", enabled = canPrev, onAction = onPrev)
+        Text(
+            text = label,
+            color = Gold,
+            fontSize = DayLabelSize,
+            lineHeight = MetaLine,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        DayArrow(glyph = "\u25C0", enabled = canNext, onAction = onNext)
+    }
+}
+
+private fun daySwitchLabel(zone: ZoneId, offset: Int): String {
+    val day = LocalDate.now(zone).plusDays(offset.toLong())
+    val prefix = when {
+        offset == 0 -> "اليوم"
+        offset < 0 -> "الأمس"
+        else -> "بكرة"
+    }
+    return prefix + " · " + gregorianFormat.format(day)
+}
+
+/**
+ * 0.61.2 — أسماء الهدافين بالعربي: البيانات نفسها لو فيها player_ar، وإلا من ملف
+ * أسماء اللاعبين اللي في الأصول، وإلا الاسم الإنجليزي زي ما هو (9sp بـisolate LTR
+ * في الكارت). أسماء المواسم اللي فيها عربي أصلًا مش بتتلمس.
+ */
+@Composable
+private fun withArabicGoals(data: RefCardData): RefCardData {
+    val context = LocalContext.current
+    remember(context) {
+        PlayerNames.ensureLoaded(context)
+        true
+    }
+    if (data.homeGoals.isEmpty() && data.awayGoals.isEmpty()) return data
+    return data.copy(
+        homeGoals = data.homeGoals.map { chip -> chip.copy(name = PlayerNames.arabic(chip.name) ?: chip.name) },
+        awayGoals = data.awayGoals.map { chip -> chip.copy(name = PlayerNames.arabic(chip.name) ?: chip.name) },
+    )
 }
 
 /** زرار «رجوع» مربّع 28dp في الهيدر — نفس لغة زرار الرجوع في الشاشات التانية. */
@@ -478,9 +592,11 @@ private fun FixtureRow(
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Box(modifier = Modifier.fillMaxWidth()) {
             RefMatchCard(
-                data = refCardForFixture(fixture, details).let { card ->
-                    card.copy(channel = channelArabicLabel(card.channel))
-                },
+                data = withArabicGoals(
+                    refCardForFixture(fixture, details).let { card ->
+                        card.copy(channel = channelArabicLabel(card.channel))
+                    },
+                ),
                 modifier = Modifier.fillMaxWidth(),
                 onClick = onOpen,
             )
