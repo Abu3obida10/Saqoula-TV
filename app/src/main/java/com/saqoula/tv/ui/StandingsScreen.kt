@@ -57,38 +57,25 @@ import com.saqoula.tv.ui.theme.SoftWhite
  * فوكس بيتلوّن ويتحاط بإطار ذهبي. الريموت بيمشي على الصفوف وLazyColumn بيعمل
  * scroll لوحده، وضغطة على أي فريق بتفتح صفحته (TeamScreen).
  *
- * 0.23.0: لو الملف مش موجود أو مفيش نت، بتظهر ErrorPanelState بنفس شكل باقي
- * الشاشات وزرار «حاول تاني» اللي بيعيد التحميل فعلًا.
- *
- * 0.30.0 — من سكرين شوت التلفزيون:
- *  - الفراغ الكبير بين تبويبات البطولات وصف العناوين اتشال: الجدول بقى جوه Column
- *    بـweight(1f)، صف الجدول ارتفاعه 44dp ثابت (كان 56 كحد أدنى وبيتمدد مع اسم
- *    الفريق في سطرين)، المسافة قبل الجدول 8dp بس، والـLazyColumn خد weight(1f) —
- *    يعني على 720dp بيبان 10 صفوف مرة واحدة (المطلوب 6 على الأقل).
- *  - الفارق بيظهر بإشارة معزولة LTR (U+2066 … U+2069) عشان «21+» ما تظهرش معكوسة
- *    في واجهة عربية.
- *  - الأعمدة اتفحصت على 720dp عرض: مجموع الأعمدة الثابتة 405dp، والباقي (827dp)
- *    لاسم الفريق، فمفيش عمود بيتقص. اسم الفريق maxLines = 1 مع ellipsis عشان
- *    الارتفاع ثابت.
+ * 0.39.0: تبويبات البطولات بقت بشريط [TabStrip] الموحّد (30dp وخط 12sp، إطار
+ * ذهبي 2dp على النشط، وLazyRow بيتزحلق بالريموت)، وارتفاع صف الجدول بقى 32dp
+ * زي باقي الشاشات.
  */
 
 private val ChampionsMark = 3.dp
-private val PositionWidth = 36.dp
-private val PlayedWidth = 40.dp
-private val ResultWidth = 32.dp
-private val GoalsWidth = 44.dp
-private val DiffWidth = 52.dp
-private val PointsWidth = 48.dp
-private val LogoSize = 26.dp
+private val PositionWidth = 34.dp
+private val PlayedWidth = 36.dp
+private val ResultWidth = 30.dp
+private val GoalsWidth = 40.dp
+private val DiffWidth = 48.dp
+private val PointsWidth = 44.dp
+private val LogoSize = 22.dp
 
-/** ارتفاع صف الجدول (ثابت) — 36dp في 0.35.0 (كان 44dp). */
-private val StandingRowHeight = 36.dp
+/** ارتفاع صف الجدول (ثابت) — 32dp في 0.39.0. */
+private val StandingRowHeight = 32.dp
 
 /** ارتفاع صف العناوين. */
-private val StandingHeaderHeight = 26.dp
-
-/** 0.35.0: تبويبات البطولات ارتفاعها 36dp (كانت ~38 من البادينج) وخطها 16sp. */
-private val ChipHeight = 36.dp
+private val StandingHeaderHeight = 24.dp
 
 private const val CHAMPIONS_PLACES = 4
 
@@ -133,6 +120,7 @@ fun StandingsScreen(
                         color = Gold,
                         fontSize = SaqoulaType.title,
                         fontWeight = FontWeight.Bold,
+                        maxLines = 1,
                     )
                     Text(
                         text = if (table == null) {
@@ -155,17 +143,12 @@ fun StandingsScreen(
             }
 
             if (tables.isNotEmpty()) {
-                Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-                    tables.forEachIndexed { index, item ->
-                        CompetitionChip(
-                            title = item.title,
-                            count = item.rows.size,
-                            selected = index == selected,
-                            onSelect = { selected = index },
-                        )
-                    }
-                    RefreshChip(onRefresh = { attempt++ })
-                }
+                TabStrip(
+                    tabs = tables.map { item -> TabItem(label = item.title, count = item.rows.size) },
+                    selectedIndex = selected,
+                    onSelect = { index -> selected = index },
+                    trailing = { TabAction(label = "تحديث", onAction = { attempt += 1 }) },
+                )
             }
 
             when {
@@ -184,10 +167,10 @@ fun StandingsScreen(
 
                 else -> Column(modifier = Modifier.fillMaxWidth().weight(1f)) {
                     TableHeaderRow()
-                    Spacer(Modifier.height(SaqoulaSpace.S8))
+                    Spacer(Modifier.height(SaqoulaSpace.S4))
                     LazyColumn(
                         modifier = Modifier.fillMaxWidth().weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         itemsIndexed(items = table.rows) { index, row ->
                             StandingLine(
@@ -212,33 +195,33 @@ private fun StandingLine(
     onOpen: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    val shape = RoundedCornerShape(SaqoulaRadius.Xs)
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .height(StandingRowHeight)
             .entranceStagger(index)
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.Xs)
             .pressBounce()
             .background(if (focused) CardNavyHigh else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen() }
-            .padding(horizontal = SaqoulaSpace.S12, vertical = 2.dp),
+            .padding(horizontal = SaqoulaSpace.S8, vertical = 1.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // خط ذهبي رفيع على الحافة = مركز أبطال (أول 4 مراكز).
         Box(
             modifier = Modifier
                 .width(ChampionsMark)
-                .height(24.dp)
+                .height(20.dp)
                 .background(
                     color = if (champions) Gold else Color.Transparent,
                     shape = RoundedCornerShape(SaqoulaRadius.Pill),
                 ),
         )
-        Spacer(Modifier.width(SaqoulaSpace.S8))
+        Spacer(Modifier.width(SaqoulaSpace.S4))
         NumberCell(
             text = row.position?.toString(),
             width = PositionWidth,
@@ -250,11 +233,12 @@ private fun StandingLine(
             size = LogoSize,
             letter = row.displayName,
         )
-        Spacer(Modifier.width(SaqoulaSpace.S8))
+        Spacer(Modifier.width(SaqoulaSpace.S4))
         Text(
             text = row.displayName,
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
+            lineHeight = 14.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -281,13 +265,13 @@ private fun TableHeaderRow() {
         modifier = Modifier
             .fillMaxWidth()
             .height(StandingHeaderHeight)
-            .padding(horizontal = SaqoulaSpace.S12),
+            .padding(horizontal = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Spacer(Modifier.width(ChampionsMark + SaqoulaSpace.S8))
+        Spacer(Modifier.width(ChampionsMark + SaqoulaSpace.S4))
         HeaderCell(text = "#", width = PositionWidth)
         Spacer(Modifier.width(LogoSize))
-        Spacer(Modifier.width(SaqoulaSpace.S8))
+        Spacer(Modifier.width(SaqoulaSpace.S4))
         Text(
             text = "الفريق",
             color = Muted,
@@ -318,6 +302,7 @@ private fun NumberCell(
         text = text ?: "—",
         color = color,
         fontSize = SaqoulaType.caption,
+        lineHeight = 14.sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         textAlign = TextAlign.Center,
         maxLines = 1,
@@ -328,66 +313,6 @@ private fun NumberCell(
 @Composable
 private fun HeaderCell(text: String, width: Dp) {
     NumberCell(text = text, width = width, bold = true, color = Muted)
-}
-
-@Composable
-private fun CompetitionChip(
-    title: String,
-    count: Int,
-    selected: Boolean,
-    onSelect: () -> Unit,
-) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.Pill)
-    Row(
-        modifier = Modifier
-            .focusLift(focused, cornerRadius = SaqoulaRadius.Pill)
-            .pressBounce()
-            .background(if (selected) Gold.copy(alpha = 0.20f) else CardNavy, shape)
-            .height(ChipHeight)
-            .border(1.dp, if (selected || focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable { onSelect() }
-            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = title,
-            color = if (selected) Gold else SoftWhite,
-            fontSize = SaqoulaType.caption,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Text(text = "$count", color = Muted, fontSize = SaqoulaType.caption, maxLines = 1)
-    }
-}
-
-@Composable
-private fun RefreshChip(onRefresh: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.Pill)
-    Box(
-        modifier = Modifier
-            .focusLift(focused, cornerRadius = SaqoulaRadius.Pill)
-            .pressBounce()
-            .height(ChipHeight)
-            .background(if (focused) CardNavyHigh else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable { onRefresh() }
-            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = "تحديث",
-            color = SoftWhite,
-            fontSize = SaqoulaType.caption,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-        )
-    }
 }
 
 @Composable
@@ -402,7 +327,7 @@ private fun StandingsBackChip(onBack: () -> Unit) {
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onBack() }
-            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -416,9 +341,8 @@ private fun StandingsBackChip(onBack: () -> Unit) {
 }
 
 /**
- * الفارق بإشارة في وحدة معزولة LTR (U+2066 LEFT-TO-RIGHT ISOLATE … U+2069 POP
- * DIRECTIONAL ISOLATE) — في واجهة عربية الـbidi بيقلب مكان الـ«+»، والعزل ده بيخلي
- * الرقم يتعرض بترتيب LTR الصحيح ويبقى شكل الـ«+21» ثابت في كل الشاشات.
+ * الفارق بإشارة في وحدة معزولة LTR (U+2066 … U+2069) — في واجهة عربية الـbidi
+ * بيقلب مكان الـ«+»، والعزل ده بيخلي الرقم يتعرض بترتيب LTR الصحيح.
  */
 private fun diffText(value: Int?): String? = when {
     value == null -> null
