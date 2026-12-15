@@ -113,9 +113,9 @@ fun AllAppsScreen(onBack: () -> Unit) {
     }
 }
 
-/** 0.35.0: مربع التطبيق 72dp والأيقونة جواه 32dp (كان 56dp أيقونة في مربع متغير). */
-private val TileHeight = 72.dp
-private val TileIcon = 32.dp
+/** 0.36.0: مربع التطبيق 88dp والأيقونة جواه 40dp (كان 72/32 في 0.35). */
+private val TileHeight = 88.dp
+private val TileIcon = 40.dp
 
 @Composable
 private fun AppTile(app: DeviceApp, onOpen: () -> Unit) {

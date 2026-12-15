@@ -1007,7 +1007,7 @@ private fun WeatherCard(
     }
 }
 
-/** صف التطبيقات (0.35.0): مربع 64dp، أيقونة 24dp، اسم 16sp سطر واحد (كان 88/32/سطرين). */
+/** 0.36.0: صف التطبيقات — مربع 72dp، أيقونة 32dp، اسم 16sp سطر واحد. */
 @Composable
 private fun AppsRow(apps: List<DeviceApp>, context: Context) {
     if (apps.isEmpty()) return
@@ -1019,7 +1019,7 @@ private fun AppsRow(apps: List<DeviceApp>, context: Context) {
                 modifier = Modifier
                     .focusLift(focused, cornerRadius = SaqoulaRadius.S)
                     .pressBounce()
-                    .width(64.dp)
+                    .width(72.dp)
                     .fillMaxHeight()
                     .background(CardNavy, shape)
                     .border(1.dp, if (focused) Gold else Line, shape)
@@ -1034,10 +1034,10 @@ private fun AppsRow(apps: List<DeviceApp>, context: Context) {
                     Image(
                         bitmap = icon,
                         contentDescription = app.label,
-                        modifier = Modifier.size(24.dp),
+                        modifier = Modifier.size(32.dp),
                     )
                 } else {
-                    Box(modifier = Modifier.size(24.dp).background(Gold.copy(alpha = 0.2f), CircleShape))
+                    Box(modifier = Modifier.size(32.dp).background(Gold.copy(alpha = 0.2f), CircleShape))
                 }
                 Text(
                     text = app.label,

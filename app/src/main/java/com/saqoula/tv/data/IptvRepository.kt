@@ -242,7 +242,7 @@ object IptvRepository {
                     offsetsOut.writeLong(dataOffset)
                     groupsOut.writeShort(gid)
                     dataOut.write(bytes)
-                    dataOffset += bytes.length
+                    dataOffset += bytes.size
                     recordCount++
 
                     pendingName = null
