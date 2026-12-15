@@ -11,6 +11,8 @@ scripts/team_names.py والشعارات من docs/data/clubs.json.
   - ممنوع اختراع أي بيانات: أي فريق مش في قاموس الأسماء بيتكتب team_ar = null،
     وأي شعار مش في clubs.json بيتكتب logo_url = null.
   - الفارق (goal_diff) والفورمة (form) بيتحسبوا من أرقام المصدر نفسه، مش مخترعين.
+  - competitor_id بيتكتب زي ما المصدر رجّعه — عليه بيتجاب شعار النادي من CDN
+    (scripts/enrich_clubs.py)، فممنوع يتشال أو يتغيّر اسمه.
   - أي بطولة ترجع فاضية أو تفشل مش بتتكتب، والباقي بيكمل.
   - لو كل البطولات فشلت مفيش كتابة، والملف القديم بيفضل زي ما هو.
 """
@@ -154,6 +156,8 @@ def standing_entry(row: dict, logos: dict[str, str]) -> dict | None:
         "position": int_value(row.get("position")),
         "team": team,
         "team_ar": team_name_ar(team),
+        # رقم النادي عند المصدر: عليه بيتجاب الشعار في scripts/enrich_clubs.py
+        "competitor_id": int_value(competitor.get("id")),
         "played": int_value(row.get("gamePlayed")),
         "wins": int_value(row.get("gamesWon")),
         "draws": int_value(row.get("gamesEven")),
