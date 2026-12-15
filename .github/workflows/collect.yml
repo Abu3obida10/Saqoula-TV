@@ -1,8 +1,6 @@
 name: Collect data
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -11,6 +9,8 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    env:
+      PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
 
@@ -19,158 +19,5 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Collect
-        run: python scripts/collect.py
-
-      - name: Collect matches
-        continue-on-error: true
-        run: python scripts/collect_matches.py --only matches
-
-      # 0.18.0: كل مباريات اليوم + الـ7 أيام الجاية من 5 بطولات → docs/data/fixtures.json
-      - name: Collect all fixtures
-        continue-on-error: true
-        run: python scripts/collect_fixtures.py
-
-      # 0.20.0: جدول الترتيب الكامل للبطولات المهمة → docs/data/standings.json
-      - name: Collect standings
-        continue-on-error: true
-        run: python scripts/collect_standings.py
-
-      # 0.32.0: ملف هدافين لكل بطولة في standings.json → docs/data/scorers_<competition_id>.json
-      - name: Collect competition scorers
-        continue-on-error: true
-        timeout-minutes: 9
-        run: python scripts/collect_scorers_all.py
-
-      - name: Collect team tables
-        continue-on-error: true
-        run: python scripts/collect_matches.py --only teams
-
-      - name: Collect league scorers
-        continue-on-error: true
-        run: python scripts/collect_matches.py --only scorers
-
-      - name: Enrich arabic names and logos
-        continue-on-error: true
-        run: python scripts/enrich_arabic.py
-
-      # 0.29.0: القنوات الناقلة لكل مباراة (مش مباريات اليوم بس) + تكملة الأسماء العربية
-      - name: Collect match channels
-        continue-on-error: true
-        run: python scripts/collect_channels.py
-
-      # 0.29.0: شعارات دوري أبطال أوروبا الناقصة في clubs.json وstandings.json
-      - name: Fill missing club logos
-        continue-on-error: true
-        run: python scripts/enrich_clubs.py
-
-      # 0.31.0: الاستاد والحكم والتشكيلات وأهداف كل فريق بصور اللاعبين → docs/data/game_details.json
-      - name: Collect match details
-        continue-on-error: true
-        run: python scripts/collect_game_details.py
-
-      # 0.46.0: FotMob — التشكيلات والحكم والملعب والحضور وقنوات مصر وحكام الفيديو
-      # المصادر: /api/data/matches?date= و /api/data/matchDetails?matchId= و
-      # /api/data/tvlistings?countryCode=EG، والطلب بيتوقّع بهيدر x-mas اللي بنبنيه
-      # من _app-*.js (ولو فشل بيتبعت عادي كمان). كل محاولة بتتسجل بكود الرد بالحرف
-      # في docs/data/fotmob_report.json (403 TURNSTILE_SILENT معناها كلادفلير بيسأل
-      # عن متصفح حقيقي). المطابقة بالتاريخ + اسمي الفريقين → fixtures.json و
-      # game_details.json + الكاش docs/data/fotmob_details.json
-      - name: Collect FotMob lineups and TV listings
-        continue-on-error: true
-        timeout-minutes: 12
-        run: python scripts/collect_fotmob.py
-
-      # ESPN احتياطي: scoreboard يوم-بيوم + summary للحدث + standings
-      # → docs/data/espn.json وespn_standings.json + التقرير docs/data/espn_report.json
-      - name: Collect ESPN scoreboard and standings
-        continue-on-error: true
-        timeout-minutes: 10
-        run: python scripts/collect_espn.py
-
-      # تشكيلات ESPN الفعلية: ESPN بيرجع rosters بس لما التشكيلة تتعلن (ساعة قبل
-      # المباراة)، فالخطوة دي بتشتغل على نافذة 6 ساعات قبل / 4 ساعات بعد الانطلاق بس
-      # → lineups في fixtures.json وgame_details.json + docs/data/espn_lineups_report.json
-      - name: Collect ESPN lineups near kickoff
-        continue-on-error: true
-        timeout-minutes: 8
-        run: python scripts/collect_espn_lineups.py
-
-      # التشكيلات من 365scores (نفس مصدر التطبيق): الأساسي 11 + البدلاء + الخطة +
-      # أرقام القمصان + المراكز + صور اللاعبين. المصدر بيرجّعها في
-      # /web/game/?gameId=&langId=27 تحت homeCompetitor/awayCompetitor.lineups
-      # (/web/game/lineups/ مش موجود = 404). خطوة بعد ESPN عشان 365 تكسب لو الاتنين موجودين.
-      # → docs/data/lineups.json (الكامل) + lineups في game_details.json
-      #   + ملخص lineups_365 في fixtures.json + التقرير docs/data/lineups_report.json
-      - name: Collect 365scores lineups
-        continue-on-error: true
-        timeout-minutes: 12
-        run: python scripts/collect_lineups.py
-
-      # إحصائيات اللاعبين الكاملة في ملفات الهدافين: جزاءات (سجل/ضيّع) وتقييم وكرت وتمريرات
-      # → docs/data/scorers_*.json وكاش docs/data/player_stats.json (تحت كل 24 ساعة)
-      - name: Enrich scorer statistics
-        continue-on-error: true
-        run: python scripts/enrich_scorers.py
-
-      # 0.32.0: فحص كل مصادر القنوات اللي بعتها صاحب المشروع (تيليجرام/مواقع/X)
-      # → docs/data/sources.json (ok / blocked / empty / error + أول 3 عناصر فعلية)
-      - name: Probe sources
-        continue-on-error: true
-        timeout-minutes: 6
-        run: python scripts/probe_sources.py
-
-      # 0.32.0: القنوات من المصادر الشغالة بس + أسماء أندية عربية إضافية → fixtures.json
-      - name: Channels from sources
-        continue-on-error: true
-        timeout-minutes: 8
-        run: python scripts/collect_source_channels.py
-
-      # 0.40.0: المعلق (كووورة + تيليجرام) والحكم والملعب العربي (يلا كورة)
-      # → commentator / commentator_ar / referee / referee_ar / venue_ar
-      #   في fixtures.json وmatches.json وgame_details.json
-      #   + كاش docs/data/officials.json + التقرير docs/data/officials_report.json
-      - name: Collect commentators and officials
-        continue-on-error: true
-        timeout-minutes: 8
-        run: python scripts/collect_officials.py
-
-      # 0.45.0: القناة والمنصة والمعلق والأقمار لكل صف من live-feed.net/tv-guide
-      # → channel / channel_en / channel_ar / platform / platform_ar / commentator
-      #   / commentator_ar / satellites[] في fixtures.json وmatches.json
-      #   + التقرير docs/data/livefeed_report.json
-      - name: Collect live-feed channels and commentators
-        continue-on-error: true
-        timeout-minutes: 6
-        run: python scripts/collect_livefeed.py
-
-      # تقرير أرقام جودة البيانات من fixtures.json النهائي (بعد كل المصادر):
-      # كام مباراة ليها تشكيل كامل وحكم وملعب وقناة وحضور → docs/data/stats_report.json
-      - name: Data quality stats
-        continue-on-error: true
-        run: python scripts/data_stats.py
-
-      # أكتر من مجمّع ممكن يدفع في نفس اللحظة: بنحاول 3 مرات، ولو الـrebase اتعارض
-      # على ملفات البيانات بناخد نسخة origin/main (نفس السكربتات) بدل ما الـrun يقع
-      - name: Commit data
-        run: |
-          git config user.name "saqoula-data"
-          git config user.email "actions@users.noreply.github.com"
-          git add docs/data
-          git diff --staged --quiet || git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
-          for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin main; then
-              if git push; then exit 0; fi
-            else
-              git rebase --abort || true
-              git fetch origin main
-              if git merge --no-edit -X theirs origin/main; then
-                if git push; then exit 0; fi
-              else
-                git merge --abort || true
-              fi
-            fi
-            sleep 15
-          done
-          echo "تعذر الدفع بعد 3 محاولات"
-          exit 1
+      - name: Probe API shapes
+        run: python scripts/probe_shapes.py
