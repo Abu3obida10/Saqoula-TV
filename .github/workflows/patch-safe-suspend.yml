@@ -1,6 +1,8 @@
 name: patch-safe-suspend
 
 on:
+  push:
+    branches: [ fix/safe-suspend ]
   workflow_dispatch:
 
 permissions:
