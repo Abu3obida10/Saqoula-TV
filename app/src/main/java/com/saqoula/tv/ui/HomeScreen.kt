@@ -107,6 +107,7 @@ private const val REFRESH_INTERVAL_MS = 5 * 60 * 1000L
 private data class MenuItem(val title: String, val ready: Boolean, val route: String? = null)
 
 // 0.21.0: كل الأقسام جاهزة (ready = true)، ومفيش «قريبًا» في القائمة الجانبية.
+// 0.23.0: «عن التطبيق» اتضافت آخر القايمة.
 private val menuItems = listOf(
     MenuItem("كل التطبيقات", ready = true, route = "apps"),
     MenuItem("المفضلة", ready = true, route = "favorites"),
@@ -118,6 +119,7 @@ private val menuItems = listOf(
     MenuItem("القرآن والإذاعات", ready = true, route = "quran"),
     MenuItem("الأذكار", ready = true, route = "athkar"),
     MenuItem("الإعدادات", ready = true, route = "settings"),
+    MenuItem("عن التطبيق", ready = true, route = "about"),
 )
 
 /**
@@ -351,7 +353,7 @@ private fun HeaderBar(name: String, onMenu: () -> Unit) {
                 color = Gold,
                 fontSize = SaqoulaType.headline,
                 fontWeight = FontWeight.Bold,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
@@ -606,7 +608,7 @@ private fun MatchCard(
                     color = Gold,
                     fontSize = SaqoulaType.bodyLarge,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (form?.position != null) {
@@ -729,7 +731,7 @@ private fun TeamBlock(
                 color = SoftWhite,
                 fontSize = SaqoulaType.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -748,7 +750,7 @@ private fun TeamBlock(
                             text = scorer,
                             color = SoftWhite,
                             fontSize = SaqoulaType.caption,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -880,7 +882,7 @@ private fun AppsRow(apps: List<DeviceApp>, context: Context) {
                     text = app.label,
                     color = SoftWhite,
                     fontSize = SaqoulaType.caption,
-                    maxLines = 1,
+                    maxLines = 2,
                     textAlign = TextAlign.Center,
                     overflow = TextOverflow.Ellipsis,
                 )
