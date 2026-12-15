@@ -17,6 +17,9 @@ scripts/team_names.py والشعارات من docs/data/clubs.json.
   - الفارق (goal_diff) والفورمة (form) بيتحسبوا من أرقام المصدر نفسه، مش مخترعين.
   - competitor_id بيتكتب زي ما المصدر رجّعه — عليه بيتجاب شعار النادي من CDN
     (scripts/enrich_clubs.py)، فممنوع يتشال أو يتغيّر اسمه.
+  - is_current_season و season_note_ar من isCurrentStage بتاع المصدر: البطولة اللي
+    موسمها خلص بيفضل جدولها (آخر نسخة) ومكتوب عليه إن الموسم انتهى، عشان الشاشة
+    تقدر تميزه.
   - أي بطولة ترجع فاضية أو تفشل مش بتتكتب، والباقي بيكمل.
   - لو كل البطولات فشلت مفيش كتابة، والملف القديم بيفضل زي ما هو.
 """
@@ -49,6 +52,9 @@ from team_names import (  # noqa: E402
 
 OUT_PATH = DATA_DIR / "standings.json"
 CLUBS_PATH = DATA_DIR / "clubs.json"
+
+SEASON_CURRENT_NOTE = "الموسم الحالي"
+SEASON_FINISHED_NOTE = "آخر نسخة — الموسم انتهى"
 
 # الـids متأكدة من المصدر نفسه: كل جدول اتأكدنا إن displayName بتاعه
 # هو البطولة المطلوبة (مش بالاسم، لأن «Premier League» بتتكرر).
@@ -200,6 +206,16 @@ def standing_entry(row: dict, logos: dict[str, str]) -> dict | None:
     }
 
 
+def season_flags(table: dict) -> tuple[bool | None, str | None]:
+    """(is_current_season, season_note_ar) من isCurrentStage اللي في المصدر."""
+    current = table.get("isCurrentStage")
+    if current is True:
+        return True, SEASON_CURRENT_NOTE
+    if current is False:
+        return False, SEASON_FINISHED_NOTE
+    return None, None
+
+
 def build_table(
     competition_id: int,
     name_ar: str,
@@ -220,12 +236,15 @@ def build_table(
     entries.sort(key=lambda entry: (entry["position"] is None, entry["position"] or 0))
 
     display_name = normalize(table.get("displayName"))
+    is_current, season_note = season_flags(table)
     return {
         "competition_id": competition_id,
         "competition": display_name or None,
         "competition_ar": competition_name_ar(competition_id, display_name) or name_ar,
         "competition_country_ar": competition_country_ar(competition_id),
         "season": int_value(table.get("seasonNum")),
+        "is_current_season": is_current,
+        "season_note_ar": season_note,
         "updated_at": now.isoformat(),
         "source": SOURCE_SCORES,
         "rows": entries,
@@ -265,7 +284,8 @@ def main() -> int:
         logos_found = sum(1 for entry in built["rows"] if entry["logo_url"])
         print(
             f"{name_ar} ({competition_id}): {len(built['rows'])} صف | "
-            f"أسماء عربية {named}/{len(built['rows'])} | شعارات {logos_found}/{len(built['rows'])}"
+            f"أسماء عربية {named}/{len(built['rows'])} | شعارات {logos_found}/{len(built['rows'])} | "
+            f"{built['season_note_ar'] or 'موسم غير معروف'}"
         )
 
     print(f"بطولات من غير ترتيب ({len(missing)}): {'، '.join(missing) if missing else 'مفيش'}")
@@ -276,7 +296,9 @@ def main() -> int:
 
     write_json(OUT_PATH, tables)
     total = sum(len(table["rows"]) for table in tables)
+    finished = [table["competition_ar"] for table in tables if table["is_current_season"] is False]
     print(f"standings: {len(tables)} بطولة فيها ترتيب، {total} صف")
+    print(f"مواسم خلصت ({len(finished)}): {'، '.join(finished) if finished else 'مفيش'}")
     return 0
 
 
