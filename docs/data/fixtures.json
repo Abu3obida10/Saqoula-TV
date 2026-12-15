@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T09:21:22.190708+02:00",
+  "updated_at": "2026-12-15T10:45:36.266690+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com",
   "count": 34,
@@ -23,7 +23,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": "ON Sport"
     },
     {
       "game_id": 4804787,
@@ -37,7 +37,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": "ON Sport"
     },
     {
       "game_id": 4804789,
@@ -101,8 +101,8 @@
       "competition_ar": "كأس الكونفدرالية الأفريقية",
       "home": "CR Belouizdad",
       "away": "As Maniema Union",
-      "home_ar": null,
-      "away_ar": null,
+      "home_ar": "شباب بلوزداد",
+      "away_ar": "أس مانيما يونيون",
       "kickoff": "2026-12-18T21:00:00+02:00",
       "status": "scheduled",
       "home_score": null,
@@ -135,7 +135,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": "بى ان سبورت 1HD"
     },
     {
       "game_id": 4886717,
@@ -143,8 +143,8 @@
       "competition_ar": "كأس الكونفدرالية الأفريقية",
       "home": "Red Arrows",
       "away": "Singida Black Stars SC",
-      "home_ar": null,
-      "away_ar": null,
+      "home_ar": "ريد أروس",
+      "away_ar": "سينجيدا بلاك ستارز",
       "kickoff": "2026-12-19T15:00:00+02:00",
       "status": "scheduled",
       "home_score": null,
@@ -213,8 +213,8 @@
       "competition_ar": "كأس الكونفدرالية الأفريقية",
       "home": "Durban City",
       "away": "Al Ahli Tripoli",
-      "home_ar": null,
-      "away_ar": null,
+      "home_ar": "ديربان سيتي",
+      "away_ar": "أهلي طرابلس",
       "kickoff": "2026-12-19T18:00:00+02:00",
       "status": "scheduled",
       "home_score": null,
@@ -247,7 +247,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": "بى ان سبورت 3 HD"
     },
     {
       "game_id": 4741942,
@@ -303,7 +303,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": "بى ان سبورت 8 HD"
     },
     {
       "game_id": 4886716,
@@ -311,8 +311,8 @@
       "competition_ar": "كأس الكونفدرالية الأفريقية",
       "home": "AS Real Bamako",
       "away": "Black Bulls Maputo",
-      "home_ar": null,
-      "away_ar": null,
+      "home_ar": "ريال باماكو",
+      "away_ar": "بلاك بولز",
       "kickoff": "2026-12-20T18:00:00+02:00",
       "status": "scheduled",
       "home_score": null,
@@ -359,7 +359,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": "بى ان سبورت 3 HD"
     },
     {
       "game_id": 4750752,
@@ -373,7 +373,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": "بى ان سبورت 3 HD"
     },
     {
       "game_id": 4886715,
@@ -381,8 +381,8 @@
       "competition_ar": "كأس الكونفدرالية الأفريقية",
       "home": "USM Alger",
       "away": "CS Sfaxien",
-      "home_ar": null,
-      "away_ar": null,
+      "home_ar": "اتحاد العاصمة",
+      "away_ar": "الصفاقسي",
       "kickoff": "2026-12-20T21:00:00+02:00",
       "status": "scheduled",
       "home_score": null,
@@ -401,7 +401,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": "بى ان سبورت 3 HD"
     },
     {
       "game_id": 4741947,
@@ -429,7 +429,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null
+      "channel": "بى ان سبورت 3 HD"
     },
     {
       "game_id": 4804814,

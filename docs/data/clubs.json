@@ -388,5 +388,155 @@
     "name_ar": "ريال أفيلا",
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/18056",
     "competition": "كأس الملك"
+  },
+  {
+    "name": "AEK Athens",
+    "name_ar": "أيك أثينا",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1024",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "AS Roma",
+    "name_ar": "روما",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/225",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Bayern Munich",
+    "name_ar": "بايرن ميونخ",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/331",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Bodo Glimt",
+    "name_ar": "بودو غليمت",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1978",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Borussia Dortmund",
+    "name_ar": "بوروسيا دورتموند",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/341",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Club Brugge",
+    "name_ar": "كلوب بروج",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1169",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Como",
+    "name_ar": "كومو",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6117",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "FC Porto",
+    "name_ar": "بورتو",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/887",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Fenerbahçe SK",
+    "name_ar": "فنربخشة",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/946",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Feyenoord",
+    "name_ar": "فينورد",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/691",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Galatasaray",
+    "name_ar": "جالطة سراي",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/945",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Inter Milan",
+    "name_ar": "إنتر ميلان",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/224",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "LASK Linz",
+    "name_ar": "لاسك لينز",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1743",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Lens",
+    "name_ar": "لانس",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/481",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Lille",
+    "name_ar": "ليل",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/478",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Napoli",
+    "name_ar": "نابولي",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/234",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "PSG",
+    "name_ar": "باريس سان جيرمان",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/480",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "PSV Eindhoven",
+    "name_ar": "آيندهوفن",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/725",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Sabah",
+    "name_ar": "صباح",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/50201",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Shakhtar Donetsk",
+    "name_ar": "شاختار دونيتسك",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1955",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Slavia Praha",
+    "name_ar": "سلافيا براغ",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1789",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Slovan Bratislava",
+    "name_ar": "سلوفان براتيسلافا",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2112",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Sporting CP",
+    "name_ar": "سبورتينج لشبونة",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/890",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Stuttgart",
+    "name_ar": "شتوتغارت",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/338",
+    "competition": "دوري أبطال أوروبا"
+  },
+  {
+    "name": "Viking",
+    "name_ar": "فيكينغ",
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1980",
+    "competition": "دوري أبطال أوروبا"
   }
 ]
