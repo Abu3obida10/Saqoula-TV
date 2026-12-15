@@ -6,6 +6,8 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -47,6 +49,7 @@ import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.data.PrayerCities
 import com.saqoula.tv.data.PrayerCity
 import com.saqoula.tv.data.SaqoulaSettings
+import com.saqoula.tv.data.SettingsBackup
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
 import com.saqoula.tv.ui.theme.Gold
@@ -63,6 +66,7 @@ import com.saqoula.tv.ui.theme.SoftWhite
 import com.saqoula.tv.ui.theme.Success
 import com.saqoula.tv.update.UpdateStatus
 import com.saqoula.tv.update.Updater
+import java.io.File
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -70,7 +74,7 @@ import kotlinx.coroutines.launch
  * شاشة «الإعدادات»: الاسم في الهيدر، مدينة مواقيت الصلاة، الحركة، حجم الخط،
  * حالة الإشعارات ومفاتيح التنبيهات (مباريات + أذان) من 0.16.0،
  * ومن 0.17.0: التحديث الذاتي من GitHub، واختيار الثيم والخط،
- * ومن 0.21.0: «إعادة الترحيب».
+ * ومن 0.21.0: «إعادة الترحيب»، ومن 0.23.0: تصدير واستيراد الإعدادات.
  * كل إعداد بيتحفظ على الجهاز وبيتطبق على طول من غير إعادة تشغيل.
  */
 @Composable
@@ -81,6 +85,14 @@ fun SettingsScreen(onBack: () -> Unit, onReplayWelcome: () -> Unit) {
     val settings = SaqoulaSettings.state
     var draftName by remember { mutableStateOf(settings.userName) }
     var note by remember { mutableStateOf<String?>(null) }
+    var backupPath by remember { mutableStateOf<String?>(null) }
+
+    // 0.23.0: استيراد الإعدادات من ملف اختاره المستخدم (ACTION_OPEN_DOCUMENT).
+    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            note = SettingsBackup.import(context, uri).message
+        }
+    }
 
     // حالة الإشعارات وعدد التنبيهات بتتحدث كل شويبة عشان تفضل مطابقة للنظام.
     var granted by remember { mutableStateOf(SaqoulaNotifications.canPost(context)) }
@@ -137,6 +149,51 @@ fun SettingsScreen(onBack: () -> Unit, onReplayWelcome: () -> Unit) {
                     modifier = Modifier.weight(1.15f).fillMaxHeight(),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
                 ) {
+                    // 0.23.0: نسخة احتياطية للإعدادات — ملف JSON واحد للتصدير والمشاركة والاستيراد.
+                    item {
+                        SettingsCard(title = "نسخة احتياطية للإعدادات") {
+                            Text(
+                                text = "بنكتب ملف JSON فيه الاسم والمدينة والثيم والخط ومفاتيح التنبيهات والمفضلة، وتقدر ترجّعه على أي جهاز من الملف نفسه.",
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                                ChipButton(
+                                    label = "تصدير الإعدادات",
+                                    onAction = {
+                                        val outcome = SettingsBackup.export(context)
+                                        backupPath = outcome.path
+                                        note = outcome.message
+                                        if (outcome.ok) {
+                                            SettingsBackup.share(context, File(outcome.path))
+                                        }
+                                    },
+                                )
+                                ChipButton(
+                                    label = "استيراد",
+                                    onAction = {
+                                        note = null
+                                        importer.launch(arrayOf("application/json", "text/plain", "*/*"))
+                                    },
+                                )
+                            }
+                            val path = backupPath
+                            Text(
+                                text = if (path == null) {
+                                    "الملف بيتحفظ في مجلد exports جوه مساحة التطبيق على التخزين الخارجي."
+                                } else {
+                                    "المسار: $path"
+                                },
+                                color = if (path == null) Muted else Gold,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+
                     item {
                         SettingsCard(title = "الاسم في الهيدر") {
                             Row(
@@ -653,7 +710,7 @@ private fun CityRow(city: PrayerCity, selected: Boolean, onSelect: () -> Unit) {
             text = city.name,
             color = if (selected) Gold else SoftWhite,
             fontSize = SaqoulaType.body,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
