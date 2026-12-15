@@ -1,6 +1,9 @@
 package com.saqoula.tv.ui
 
 import android.net.Uri
+import android.content.Context
+import android.view.View
+import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -50,6 +53,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -221,6 +225,17 @@ fun TvPlayerScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
+    // 0.61.1: كل ما المشغّل يفتح، بنخلي النافذة اللي شايلاه (الأكتيفيتي أو حوار المشغّل اللي
+    // جاي من صف القناة) ملء الشاشة من غير أي insets — ده اللي كان بيخلي الفيديو بأطر سودا
+    // وواجهة التطبيق (شريط الأخبار وسطر الأهداف) بتبان حوالينه.
+    val hostView = LocalView.current
+    DisposableEffect(hostView) {
+        makePlayerWindowFullscreen(hostView)
+        val retry = Runnable { makePlayerWindowFullscreen(hostView) }
+        hostView.postDelayed(retry, 300L)
+        onDispose { hostView.removeCallbacks(retry) }
+    }
+
     val trackSelector = remember { DefaultTrackSelector(context) }
     var software by remember(url) { mutableStateOf(false) }
     // 0.49.0: صوت مقفول وإعادة بناء عشان 1004 (كوديك صوت مش مدعوم).
@@ -387,6 +402,16 @@ fun TvPlayerScreen(
                 view.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FILL
                 frame?.setAspectRatio(0f)
             }
+        }
+    }
+
+    // 0.61.1: «تمديد» بيتأكد كل نص ثانية في أول 3 ثواني — المصدر/الديكودر بيسيب مقاس الفيديو
+    // يتغيّر بعد البدء، وده كان بيرجّع الصورة «ملء» بأطر سودا فوق وتحت وعلى الجنبين.
+    LaunchedEffect(aspectIndex, surface, ready) {
+        if (aspectIndex != 0) return@LaunchedEffect
+        repeat(7) {
+            applyAspect(0)
+            delay(500L)
         }
     }
 
@@ -1013,6 +1038,10 @@ fun TvPlayerScreen(
             modifier = Modifier.fillMaxSize(),
             update = { view ->
                 if (view.player !== exo) view.player = exo
+                // 0.61.1: الوضع الافتراضي «تمديد» بيتفرض تاني لو أي حاجة رجّعته «ملء».
+                if (aspectIndex == 0 && view.resizeMode != AspectRatioFrameLayout.RESIZE_MODE_FILL) {
+                    view.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FILL
+                }
             },
         )
 
@@ -1479,5 +1508,40 @@ private fun PlayerMenuOverlay(
                 }
             }
         }
+    }
+}
+
+/**
+ * 0.61.1: بيخلي نافذة المشغّل ملء الشاشة من الحافة للحافة.
+ *
+ * المشغّل بيتفتح من صف القناة جوّه حوار (Dialog)، والحوار بيتقعد جوّه «منطقة الأشرطة
+ * الآمنة» — يعني نافذته أصغر من الشاشة، فالفيديو بيطلع بأطر سودا فوق وتحت وعلى الجنبين
+ * وواجهة الرئيسية (شريط الأخبار وسطر الأهداف) بتبان حوالينه. بنجيب الجذر الحقيقي للعرض
+ * (decorView بتاع النافذة، أكتيفيتي أو حوار) وبنخليه MATCH_PARENT بـFLAG_LAYOUT_NO_LIMITS
+ * وFLAG_LAYOUT_IN_SCREEN، بنصفّر أي padding/insets عليه، وبنحط أعلام immersive-sticky.
+ */
+@Suppress("DEPRECATION")
+private fun makePlayerWindowFullscreen(view: View) {
+    val root = runCatching { view.rootView }.getOrNull() ?: return
+    runCatching {
+        if (root is android.view.ViewGroup) {
+            root.setPadding(0, 0, 0, 0)
+            root.fitsSystemWindows = false
+        }
+        root.systemUiVisibility =
+            View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+        val manager = view.context.getSystemService(Context.WINDOW_SERVICE) as? WindowManager ?: return
+        val params = root.layoutParams as? WindowManager.LayoutParams ?: return
+        params.width = WindowManager.LayoutParams.MATCH_PARENT
+        params.height = WindowManager.LayoutParams.MATCH_PARENT
+        params.flags = params.flags or
+            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+        manager.updateViewLayout(root, params)
     }
 }
