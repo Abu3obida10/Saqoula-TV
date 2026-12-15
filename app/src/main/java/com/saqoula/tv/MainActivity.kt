@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.saqoula.tv.alerts.MatchAlerts
+import com.saqoula.tv.alerts.MorningBrief
 import com.saqoula.tv.alerts.PrayerAlerts
 import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.audio.SaqoulaAudio
@@ -60,6 +61,8 @@ import com.saqoula.tv.ui.RadioScreen
 import com.saqoula.tv.ui.SettingsScreen
 import com.saqoula.tv.ui.StandingsScreen
 import com.saqoula.tv.ui.TeamScreen
+import com.saqoula.tv.ui.TopScorersScreen
+import com.saqoula.tv.ui.WeatherDetailScreen
 import com.saqoula.tv.ui.WelcomeScreen
 import com.saqoula.tv.ui.theme.SaqoulaEase
 import com.saqoula.tv.ui.theme.SaqoulaFonts
@@ -73,13 +76,16 @@ import com.saqoula.tv.update.Updater
  * يرجع لنفس المكان، ومعاها مفتاح المباراة عشان صفحة التفاصيل تلاقي بياناتها تاني،
  * ومعاها رابط الخبر في 0.19.0 عشان لو رجعنا للخبر بعد قتل التطبيق يفتح زي ما هو،
  * وصفحة الفريق في 0.20.0 بتحفظ اسم الفريق عشان ترجع زي ما هي،
- * و0.22.0 زوّدت شاشة «عن التطبيق».
+ * و0.22.0 زوّدت شاشة «عن التطبيق»،
+ * و0.26.0 زوّدت شاشتي «الهدافين» و«الطقس».
  */
 sealed class Screen {
     data object Home : Screen()
     data object Matches : Screen()
     data class MatchDetails(val matchKey: String) : Screen()
     data object Standings : Screen()
+    data object TopScorers : Screen()
+    data object Weather : Screen()
     data class TeamDetails(val name: String, val nameAr: String) : Screen()
     data object Favorites : Screen()
     data object News : Screen()
@@ -108,6 +114,8 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Matches -> listOf("matches")
             is Screen.MatchDetails -> listOf("details", screen.matchKey)
             is Screen.Standings -> listOf("standings")
+            is Screen.TopScorers -> listOf("scorers")
+            is Screen.Weather -> listOf("weather")
             is Screen.TeamDetails -> listOf("team", screen.name, screen.nameAr)
             is Screen.Favorites -> listOf("favorites")
             is Screen.News -> listOf("news")
@@ -127,6 +135,8 @@ private val screenSaver = listSaver<Screen, String>(
             "matches" -> Screen.Matches
             "details" -> Screen.MatchDetails(saved.getOrElse(1) { "" })
             "standings" -> Screen.Standings
+            "scorers" -> Screen.TopScorers
+            "weather" -> Screen.Weather
             "team" -> Screen.TeamDetails(
                 name = saved.getOrElse(1) { "" },
                 nameAr = saved.getOrElse(2) { "" },
@@ -256,6 +266,14 @@ private fun SaqoulaApp() {
         RemoteData.prefetch()
     }
 
+    // 0.26.0: ملخص الصباح — بيجدول نفسه (أو بيتلغى) مع كل تغيير للمفتاح أو الساعة.
+    LaunchedEffect(
+        SaqoulaSettings.state.morningBriefEnabled,
+        SaqoulaSettings.state.morningBriefHour,
+    ) {
+        MorningBrief.schedule(context)
+    }
+
     // تنبيهات الأذان: بنجيب مواقيت النهارده وبكرة وبعده (المدينة من الإعدادات) ونجدولهم.
     // بتتنادى كمان لما المدينة تتغير. منبّه منتصف الليل بيكمّل الجدولة من المخزون.
     LaunchedEffect(SaqoulaSettings.state.cityIndex) {
@@ -278,6 +296,7 @@ private fun SaqoulaApp() {
             "favorites" -> Screen.Favorites
             "matches" -> Screen.Matches
             "standings" -> Screen.Standings
+            "scorers" -> Screen.TopScorers
             "news" -> Screen.News
             "media" -> Screen.Media
             "iptv" -> Screen.Iptv
@@ -333,6 +352,7 @@ private fun SaqoulaApp() {
                 onOpenRoute = openRoute,
                 onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
                 onOpenNews = { screen = Screen.News },
+                onOpenWeather = { screen = Screen.Weather },
             )
 
             is Screen.Matches -> MatchesScreen(
@@ -357,6 +377,14 @@ private fun SaqoulaApp() {
 
             is Screen.Standings -> StandingsScreen(
                 onOpenTeam = openTeam,
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.TopScorers -> TopScorersScreen(
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.Weather -> WeatherDetailScreen(
                 onBack = { screen = Screen.Home },
             )
 
