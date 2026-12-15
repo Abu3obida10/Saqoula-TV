@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:36:08.351864+02:00",
+  "updated_at": "2026-12-15T17:35:16.654332+02:00",
   "note": "أسماء المعلقين والحكام والملاعب من مصادر نصية — مفيش تخمين",
   "entries": {
     "4886862": {
@@ -76,12 +76,31 @@
     "4789398": {
       "commentator_ar": "ماهر المصطفى",
       "commentator_ar_source": "kooora.com",
-      "commentator_ar_proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+      "commentator_ar_proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba",
+      "venue_ar": null,
+      "referee_ar": "0",
+      "referee_source": "yallakora.com",
+      "venue_source": "yallakora.com",
+      "checked_at": "2026-12-15T17:35:16.654332+02:00",
+      "page_url": "https://www.yallakora.com/ksa-league/3040/match/115188/%d8%a7%d9%84%d8%ad%d8%b2%d9%85-%d8%a7%d9%84%d9%82%d8%a7%d8%af%d8%b3%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a",
+      "referee_ar_source": "yallakora.com",
+      "referee_ar_proof": "https://www.yallakora.com/ksa-league/3040/match/115188/%d8%a7%d9%84%d8%ad%d8%b2%d9%85-%d8%a7%d9%84%d9%82%d8%a7%d8%af%d8%b3%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a"
     },
     "4906028": {
       "commentator_ar": "عصام عبده",
       "commentator_ar_source": "telegram:@RealMadrIdArabic18",
       "commentator_ar_proof": "https://t.me/RealMadrIdArabic18/386259"
+    },
+    "4750742": {
+      "venue_ar": null,
+      "referee_ar": "90",
+      "commentator_ar": null,
+      "referee_source": "yallakora.com",
+      "venue_source": "yallakora.com",
+      "checked_at": "2026-12-15T17:35:16.654332+02:00",
+      "page_url": "https://www.yallakora.com/la-liga/3034/match/111669/%d9%81%d8%a7%d9%84%d9%86%d8%b3%d9%8a%d8%a7--%d8%b1%d9%8a%d8%a7%d9%84-%d8%a8%d9%8a%d8%aa%d9%8a%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a",
+      "referee_ar_source": "yallakora.com",
+      "referee_ar_proof": "https://www.yallakora.com/la-liga/3034/match/111669/%d9%81%d8%a7%d9%84%d9%86%d8%b3%d9%8a%d8%a7--%d8%b1%d9%8a%d8%a7%d9%84-%d8%a8%d9%8a%d8%aa%d9%8a%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a"
     }
   }
 }

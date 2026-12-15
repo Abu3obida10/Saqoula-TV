@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:33:31.925564+02:00",
+  "updated_at": "2026-12-15T17:32:10.143493+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com",
   "count": 109,
@@ -57,7 +57,7 @@
       "venue": "Ar-Rass Stadium (Al Hazm Club Stadium)",
       "venue_ar": "استاد الرس",
       "referee": "Shukri Al Hanfosh",
-      "referee_ar": null,
+      "referee_ar": "0",
       "lineups_available": true,
       "goals": [
         {
@@ -284,7 +284,7 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": "ON Sport MAX",
+      "channel_ar": "أون سبورت ماكس",
       "commentator_ar": "هشام معمر",
       "commentator": "هشام معمر",
       "channel_en": "On Sport MAX",
@@ -379,7 +379,7 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": "شاهد",
+      "channel": "‎MBC Action",
       "venue": "Stadio Renato Dall'Ara",
       "venue_ar": "ملعب ريناتو دالارا",
       "referee": "Alberto Ruben Arena",
@@ -394,7 +394,7 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": "شاهد",
+      "channel_ar": "إم بي سي أكشن",
       "commentator_ar": "محمد أبوكبدة",
       "commentator": "محمد أبوكبدة",
       "channel_en": "MBC Shahid",
@@ -434,7 +434,7 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": "beIN SPORTS 1",
+      "channel_ar": "بي إن سبورت 1",
       "commentator_ar": "حسن العيدروس",
       "commentator": "حسن العيدروس",
       "channel_en": "Bein Sport 1",
@@ -2101,6 +2101,8 @@
       "venue": "Mestalla Stadium",
       "attendance": 0,
       "channel_ar": "بي إن سبورت 3 HD",
+      "referee_ar": "90",
+      "referee": "90",
       "venue_ar": null
     },
     {

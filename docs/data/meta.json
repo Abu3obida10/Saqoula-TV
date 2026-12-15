@@ -1,7 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:33:30.835516+02:00",
-  "failed": [
-    "weather"
-  ],
-  "status": "partial"
+  "updated_at": "2026-12-15T17:32:08.223459+02:00",
+  "failed": [],
+  "status": "ok"
 }
