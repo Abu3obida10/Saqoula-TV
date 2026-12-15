@@ -73,6 +73,7 @@ import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
+import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 import com.saqoula.tv.ui.theme.Success
 import java.time.format.DateTimeFormatter
@@ -423,11 +424,7 @@ private fun LineupCard(
             LineupPitch(lineup = lineup, homeName = homeName, awayName = awayName)
         } else {
             Text(
-                text = if (lineupsAvailable) {
-                    "التشكيل مش متاح لسه"
-                } else {
-                    "التشكيل مش متاح لسه"
-                },
+                text = "التشكيل مش متاح لسه",
                 color = SoftWhite,
                 fontSize = SaqoulaType.body,
             )
