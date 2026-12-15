@@ -39,6 +39,10 @@ import kotlinx.coroutines.withContext
  * مفيش مكتبات جديدة: HttpURLConnection + BitmapFactory بس. كل تحميل بيحصل على
  * Dispatchers.IO، والـ main thread عمره ما بيستنى شبكة. لو التحميل فشل بترجع
  * الدايرة الذهبية بالحرف زي الأول، فالشاشة عمرها ما بتفضل فاضية.
+ *
+ * 0.21.0: كمان الرابط اللي فشل بيتسجل في مجموعة failedLinks، فمش بيتعاود عليه
+ * طلب شبكة كل recomposition (كان ممكن يبقى طلب جديد بمهلة 6 ثواني مع كل إعادة
+ * رسم لكل شعار مش موجود). الصور نفسها بتتحمل مرة واحدة وبعدها بتتقري من الكاش.
  */
 
 private const val TIMEOUT_MS = 6_000
@@ -56,13 +60,35 @@ object ImageCache {
             size > MAX_CACHE
     }
 
+    /** روابط فشلت مرة — مش بنعاود نطلبها تاني في نفس تشغيل التطبيق (0.21.0). */
+    private val failed = HashSet<String>()
+
     fun get(url: String): ImageBitmap? = synchronized(entries) { entries[url] }
 
     fun put(url: String, image: ImageBitmap) {
-        synchronized(entries) { entries[url] = image }
+        synchronized(entries) {
+            entries[url] = image
+            failed.remove(url)
+        }
     }
 
+    fun markFailed(url: String) {
+        synchronized(entries) { failed.add(url) }
+    }
+
+    fun hasFailed(url: String): Boolean = synchronized(entries) { failed.contains(url) }
+
     fun count(): Int = synchronized(entries) { entries.size }
+
+    fun failedCount(): Int = synchronized(entries) { failed.size }
+
+    /** بيمسح الذاكرة والروابط الفاشلة — بيتنادى لو المستخدم طلب «إعادة تحميل» في أي شاشة. */
+    fun clear() {
+        synchronized(entries) {
+            entries.clear()
+            failed.clear()
+        }
+    }
 }
 
 /**
@@ -87,10 +113,13 @@ fun RemoteImage(
     LaunchedEffect(link) {
         if (link.isBlank()) return@LaunchedEffect
         if (image != null) return@LaunchedEffect
+        if (ImageCache.hasFailed(link)) return@LaunchedEffect
         val loaded = withContext(Dispatchers.IO) { download(link) }
         if (loaded != null) {
             ImageCache.put(link, loaded)
             image = loaded
+        } else {
+            ImageCache.markFailed(link)
         }
     }
 

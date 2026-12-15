@@ -34,6 +34,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -92,12 +93,20 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 private val arabicLocale = Locale("ar", "EG")
+
+// 0.21.0: الفورماتير بتتعمل مرة واحدة مع تحميل الكلاس، مش عند كل إعادة رسم.
+// قبل كده كان فيه 3 استدعاءات DateTimeFormatter.ofPattern جوه الرسم (التاريخ والساعة
+// وشريط «آخر تحديث»)، يعني تخصيص جديد كل ما الساعة تدق كل دقيقة.
 private val clockFormat = DateTimeFormatter.ofPattern("HH:mm", arabicLocale)
 private val prayerTimeFormat = DateTimeFormatter.ofPattern("h:mm", arabicLocale)
+private val dateFormat = DateTimeFormatter.ofPattern("EEEE d MMMM", arabicLocale)
+private val hijriFormat = DateTimeFormatter.ofPattern("d MMMM yyyy", arabicLocale)
+private val time12Format = DateTimeFormatter.ofPattern("h:mm a", arabicLocale)
 private const val REFRESH_INTERVAL_MS = 5 * 60 * 1000L
 
 private data class MenuItem(val title: String, val ready: Boolean, val route: String? = null)
 
+// 0.21.0: كل الأقسام جاهزة (ready = true)، ومفيش «قريبًا» في القائمة الجانبية.
 private val menuItems = listOf(
     MenuItem("كل التطبيقات", ready = true, route = "apps"),
     MenuItem("المفضلة", ready = true, route = "favorites"),
@@ -112,6 +121,28 @@ private val menuItems = listOf(
 )
 
 /**
+ * ساعة الدقيقة الواحدة — قابلة للحياة جوه أي كومبوزابل، وبتعيد رسم اللي بيقرأها بس.
+ *
+ * 0.21.0: ده أهم تغيير في الأداء. قبل كده كان فيه state واحد `now` في مستوى
+ * HomeScreen، فنفسه كل دقيقة كانت بتعيد رسم الشجرة كلها (الهيدر + كروت المباريات
+ * التلاتة + كارت الطقس + صف التطبيقات + الشريط + كارت الصلاة ≈ 170 عنصر).
+ */
+@Composable
+private fun rememberMinuteClock(): LocalDateTime {
+    var now by remember { mutableStateOf(LocalDateTime.now()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            now = LocalDateTime.now()
+            // بنستنى لبداية الدقيقة الجاية مش نعد كل ثانية، ونحط حد أدنى 250ms
+            // عشان لو الإشارة وصلت في آخر الدقيقة مايبقاش فيه لفّ سريع.
+            val wait = 60_000L - (System.currentTimeMillis() % 60_000L)
+            delay(if (wait < 250L) 250L else wait)
+        }
+    }
+    return now
+}
+
+/**
  * الرئيسية — 1280×720dp، المستوى الأعلى من 0.15.0.
  *
  * من فوق لتحت: هيدر (اسم المستخدم بخط كبير + التاريخ الميلادي والهجري في سطر + ساعة
@@ -121,6 +152,11 @@ private val menuItems = listOf(
  *
  * الخلفية GradientBackdrop وفوقها شعار logo_mark كبير في الركن بشفافية 6% (watermark
  * مرسوم من الـdrawable — مفيش أي صورة من الشبكة في الخلفية).
+ *
+ * 0.21.0: مفيش `now` في مستوى الشاشة خلاص. الساعة والتاريخ في HeaderBar، والتقدم
+ * وحده في PrayerStrip، و«الصلاة اللي جاية» في PrayerCard — كل واحد بساعته، فالنبضة
+ * الدقيقة بتعيد رسم حوالي 20 عنصر بدل ما كانت تعيد رسم الشاشة. والمليستات ليها keys
+ * فالتحديث كل 5 دقايق مابيبنيش الكروت من الصفر ومابيفقدش الفوكس.
  */
 @Composable
 fun HomeScreen(
@@ -142,18 +178,8 @@ fun HomeScreen(
     var online by remember { mutableStateOf(isOnline(context)) }
     var lastUpdated by remember { mutableStateOf(LocalTime.now()) }
     var menuOpen by remember { mutableStateOf(false) }
-    var now by remember { mutableStateOf(LocalDateTime.now()) }
 
     val city = SaqoulaSettings.state.city
-
-    // الساعة الرقمية: بتتحدث كل دقيقة بالظبط (بتستنى لبداية الدقيقة الجاية مش تعد كل ثانية)
-    LaunchedEffect(Unit) {
-        while (true) {
-            now = LocalDateTime.now()
-            val wait = 60_000L - (System.currentTimeMillis() % 60_000L)
-            delay(if (wait < 250L) 250L else wait)
-        }
-    }
 
     // مواقيت الصلاة بتتطلب بإحداثيات المدينة المختارة في الإعدادات (aladhan.com).
     // لو مفيش نت بيفضل آخر مواقيت معروضة (الملف المضمّن أو آخر طلب ناجح).
@@ -203,11 +229,6 @@ fun HomeScreen(
         if (photos.isNotEmpty()) scorerPhotos = photos
     }
 
-    val today = now.toLocalDate()
-    val gregorian = DateTimeFormatter.ofPattern("EEEE d MMMM", arabicLocale).format(today)
-    val hijri = DateTimeFormatter.ofPattern("d MMMM yyyy", arabicLocale).format(HijrahDate.from(today))
-    val progress = prayerProgress(prayer.times, now.toLocalTime())
-
     GradientBackdrop {
         Box(modifier = Modifier.fillMaxSize()) {
             BackdropWatermark()
@@ -219,14 +240,12 @@ fun HomeScreen(
             ) {
                 HeaderBar(
                     name = SaqoulaSettings.state.userName,
-                    dateLine = "$gregorian  •  $hijri هـ",
-                    clock = clockFormat.format(now),
                     onMenu = { menuOpen = true },
                 )
 
                 Spacer(Modifier.height(SaqoulaSpace.S8))
 
-                PrayerStrip(prayer = prayer, progress = progress, index = 0)
+                PrayerStrip(prayer = prayer, index = 0)
 
                 Spacer(Modifier.height(SaqoulaSpace.S8))
 
@@ -235,14 +254,18 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
                 ) {
                     matches.forEachIndexed { index, match ->
-                        MatchCard(
-                            match = match,
-                            form = forms[match.clubId],
-                            photos = scorerPhotos,
-                            index = index + 1,
-                            onClick = { onOpenMatch(match) },
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        )
+                        // key عشان هوية الكارت تفضل زي ما هي لما matches تتجدد كل 5 دقايق:
+                        // الفوكس والحالة الداخلية مش بيتصفّروا، واللي بيتغير هو النصوص بس.
+                        key(match.clubId.ifBlank { match.home + match.away }) {
+                            MatchCard(
+                                match = match,
+                                form = forms[match.clubId],
+                                photos = scorerPhotos,
+                                index = index + 1,
+                                onClick = { onOpenMatch(match) },
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                            )
+                        }
                     }
                 }
 
@@ -254,7 +277,6 @@ fun HomeScreen(
                 ) {
                     PrayerCard(
                         prayer = prayer,
-                        nextName = progress?.nextName,
                         modifier = Modifier.weight(1.4f),
                     )
                     WeatherCard(weather = weather, modifier = Modifier.weight(1f))
@@ -304,9 +326,20 @@ private fun BackdropWatermark() {
 /**
  * الهيدر: الاسم من الإعدادات بخط كبير، تحته التاريخ الميلادي والهجري في سطر واحد خفيف،
  * وعلى الشمال ساعة رقمية كبيرة بتتحدث كل دقيقة وأيقونة القائمة.
+ *
+ * 0.21.0: الساعة والتاريخ ليهم ساعة داخلية هنا، فالنبضة الدقيقة بتعيد رسم الهيدر بس
+ * (حوالي 8 عناصر) مش الرئيسية كلها. والتاريخ بيتحسب مرة كل ما اليوم يتغير.
  */
 @Composable
-private fun HeaderBar(name: String, dateLine: String, clock: String, onMenu: () -> Unit) {
+private fun HeaderBar(name: String, onMenu: () -> Unit) {
+    val now = rememberMinuteClock()
+    val today = now.toLocalDate()
+    val dateLine = remember(today) {
+        val gregorian = dateFormat.format(today)
+        val hijri = hijriFormat.format(HijrahDate.from(today))
+        "$gregorian  •  $hijri هـ"
+    }
+
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -335,7 +368,7 @@ private fun HeaderBar(name: String, dateLine: String, clock: String, onMenu: () 
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S16),
         ) {
             Text(
-                text = clock,
+                text = clockFormat.format(now),
                 color = SoftWhite,
                 fontSize = SaqoulaType.headline,
                 fontWeight = FontWeight.Bold,
@@ -463,9 +496,13 @@ private fun MenuRow(
 /**
  * شريط حالة الصلاة: «العشاء بعد 23 دقيقة» + شريط تقدم أفقي رفيع 4dp بيوضح
  * الوقت اللي عدّى بين الصلاة اللي فاتت واللي جاية (ذهبي على مسار كحلي).
+ *
+ * 0.21.0: التقدم بيتحسب هنا من ساعة داخلية، فالتحديث الدقيق بيعيد رسم الشريط بس.
  */
 @Composable
-private fun PrayerStrip(prayer: PrayerTimes, progress: PrayerProgress?, index: Int) {
+private fun PrayerStrip(prayer: PrayerTimes, index: Int) {
+    val now = rememberMinuteClock()
+    val progress = prayerProgress(prayer.times, now.toLocalTime())
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     Column(
         modifier = Modifier
@@ -701,26 +738,34 @@ private fun TeamBlock(
             Text(text = "الهدافين: —", color = Muted, fontSize = SaqoulaType.caption)
         } else {
             shown.forEach { scorer ->
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-                ) {
-                    RemoteImage(url = photos[scorerKey(scorer)], size = 28.dp, letter = scorer)
-                    Text(
-                        text = scorer,
-                        color = SoftWhite,
-                        fontSize = SaqoulaType.caption,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                key(scorer) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                    ) {
+                        RemoteImage(url = photos[scorerKey(scorer)], size = 28.dp, letter = scorer)
+                        Text(
+                            text = scorer,
+                            color = SoftWhite,
+                            fontSize = SaqoulaType.caption,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
         }
     }
 }
 
+/**
+ * كارت مواقيت الصلاة. 0.21.0: «الصلاة اللي جاية» بتتحسب هنا من ساعة داخلية،
+ * عشان تفضل مضبوطة بعد نص الليل من غير ما الشاشة كلها تترسم تاني كل دقيقة.
+ */
 @Composable
-private fun PrayerCard(prayer: PrayerTimes, nextName: String?, modifier: Modifier = Modifier) {
+private fun PrayerCard(prayer: PrayerTimes, modifier: Modifier = Modifier) {
+    val now = rememberMinuteClock()
+    val nextName = prayerProgress(prayer.times, now.toLocalTime())?.nextName
     Column(
         modifier = modifier
             .fillMaxHeight()
@@ -801,8 +846,10 @@ private fun WeatherCard(weather: Weather, modifier: Modifier = Modifier) {
 @Composable
 private fun AppsRow(apps: List<DeviceApp>, context: Context) {
     if (apps.isEmpty()) return
+    // 0.21.0: مفتاح لكل أيقونة (اسم الباكيج) — لما القايمة تتحدث الأيقونات اللي
+    // موجودة بيفضلوا بنفس الهوية، مش بيتعاد بناؤهم ولا بيتعاد فك تحميل أيقوناتهم.
     LazyRow(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12)) {
-        items(apps) { app ->
+        items(items = apps, key = { app -> app.packageName }) { app ->
             var focused by remember { mutableStateOf(false) }
             val shape = RoundedCornerShape(SaqoulaRadius.S)
             Column(
@@ -845,6 +892,9 @@ private fun AppsRow(apps: List<DeviceApp>, context: Context) {
 /**
  * شريط الأخبار العاجلة اللي بيمشي لوحده. من 0.18.0 بقى قابل للفوكس والضغط:
  * زر الوسط في الريموت بيفتح شاشة «الأخبار» الكاملة.
+ *
+ * ملاحظة أداء: إزاحة النص بتتقري جوه offset { } (مرحلة الـlayout)، فالشريط بيعمل
+ * relayout كل فريم من غير أي recomposition — ده أهم من أي تحسين تاني هنا.
  */
 @Composable
 private fun NewsTicker(news: List<String>, onClick: () -> Unit) {
@@ -914,7 +964,7 @@ private fun NewsTicker(news: List<String>, onClick: () -> Unit) {
 
 @Composable
 private fun OfflineBar(lastUpdated: LocalTime) {
-    val formatted = DateTimeFormatter.ofPattern("h:mm a", arabicLocale).format(lastUpdated)
+    val formatted = time12Format.format(lastUpdated)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -972,7 +1022,7 @@ private fun kickoffText(match: ClubMatch): String {
     val kickoff = match.kickoff ?: return "لسه"
     return try {
         val time = OffsetDateTime.parse(kickoff).toLocalTime()
-        "البداية ${DateTimeFormatter.ofPattern("h:mm a", arabicLocale).format(time)}"
+        "البداية ${time12Format.format(time)}"
     } catch (error: Exception) {
         "لسه"
     }
