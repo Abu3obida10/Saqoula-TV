@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T11:37:28.623111+02:00",
+  "updated_at": "2026-12-15T11:46:43.591859+02:00",
   "games": {
     "4732588": {
       "status": "scheduled",
@@ -7,7 +7,7 @@
       "away": "Lazio",
       "kickoff": "2026-12-18T19:30:00+02:00",
       "venue": "Stadio Benito Stirpe",
-      "venue_ar": null,
+      "venue_ar": "ملعب بينيتو ستيربي",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
@@ -21,7 +21,7 @@
       "away": "Sunderland",
       "kickoff": "2026-12-30T21:30:00+02:00",
       "venue": "Old Trafford",
-      "venue_ar": null,
+      "venue_ar": "أولد ترافورد",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -35,7 +35,7 @@
       "away": "Nottingham Forest",
       "kickoff": "2026-12-27T18:30:00+02:00",
       "venue": "Old Trafford",
-      "venue_ar": null,
+      "venue_ar": "أولد ترافورد",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -49,7 +49,7 @@
       "away": "Manchester United",
       "kickoff": "2026-12-20T18:30:00+02:00",
       "venue": "Emirates Stadium",
-      "venue_ar": null,
+      "venue_ar": "ملعب الإمارات",
       "referee": "Jarred Gillett",
       "referee_ar": null,
       "lineups_available": null,
@@ -63,7 +63,7 @@
       "away": "Manchester United",
       "kickoff": "2026-12-13T21:00:00+02:00",
       "venue": "Selhurst Park",
-      "venue_ar": null,
+      "venue_ar": "سيلهرست بارك",
       "referee": "Simon Hooper",
       "referee_ar": null,
       "lineups_available": true,
@@ -76,7 +76,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/45455",
           "assist": "Darío Osorio",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "جان فيليب ماتيتا",
+          "assist_ar": "داريو أوسوريو"
         },
         {
           "minute": 59,
@@ -86,7 +88,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/45455",
           "assist": "Darío Osorio",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "جان فيليب ماتيتا",
+          "assist_ar": "داريو أوسوريو"
         },
         {
           "minute": 81,
@@ -96,7 +100,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/56369",
           "assist": "Marcus Rashford",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "بريان مبيومو",
+          "assist_ar": "ماركوس راشفورد"
         }
       ],
       "source": "365scores.com",
@@ -108,7 +114,7 @@
       "away": "Coventry",
       "kickoff": "2026-12-05T18:35:00+02:00",
       "venue": "Old Trafford",
-      "venue_ar": null,
+      "venue_ar": "أولد ترافورد",
       "referee": "Andrew Madley",
       "referee_ar": null,
       "lineups_available": true,
@@ -121,7 +127,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50077",
           "assist": "Bruno Fernandes",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "ماتيوس كونيا",
+          "assist_ar": "برونو فيرنانديز"
         },
         {
           "minute": 10,
@@ -131,7 +139,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50077",
           "assist": "Bruno Fernandes",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "ماتيوس كونيا",
+          "assist_ar": "برونو فيرنانديز"
         },
         {
           "minute": 30,
@@ -141,7 +151,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/6262",
           "assist": "Diogo Dalot",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "برونو فيرنانديز",
+          "assist_ar": "ديوغو دالوت"
         },
         {
           "minute": 53,
@@ -151,7 +163,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/84926",
           "assist": null,
           "own_goal": false,
-          "penalty": true
+          "penalty": true,
+          "player_ar": "جاك رودوني"
         }
       ],
       "source": "365scores.com",
@@ -163,7 +176,7 @@
       "away": "Manchester United",
       "kickoff": "2026-12-02T22:15:00+02:00",
       "venue": "St. James' Park",
-      "venue_ar": null,
+      "venue_ar": "سانت جيمس بارك",
       "referee": "Darren England",
       "referee_ar": null,
       "lineups_available": true,
@@ -176,7 +189,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
           "assist": "Malick Thiaw",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "هارفي بارنز",
+          "assist_ar": "مالك ثياو"
         },
         {
           "minute": 85,
@@ -186,7 +201,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
           "assist": "Anthony Elanga",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "هارفي بارنز",
+          "assist_ar": "أنتوني إيلانجا"
         },
         {
           "minute": 88,
@@ -196,7 +213,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/403",
           "assist": "Bryan Mbeumo",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "لوك شو",
+          "assist_ar": "بريان مبيومو"
         }
       ],
       "source": "365scores.com",
@@ -208,7 +227,7 @@
       "away": "Brentford",
       "kickoff": "2026-11-28T17:00:00+02:00",
       "venue": "Old Trafford",
-      "venue_ar": null,
+      "venue_ar": "أولد ترافورد",
       "referee": "Robert Jones",
       "referee_ar": null,
       "lineups_available": true,
@@ -221,7 +240,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3687",
           "assist": "Dango Ouattara",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كالوم ويلسون",
+          "assist_ar": "دانجو واتارا"
         },
         {
           "minute": 32,
@@ -231,7 +252,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3687",
           "assist": "Dango Ouattara",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كالوم ويلسون",
+          "assist_ar": "دانجو واتارا"
         },
         {
           "minute": 82,
@@ -241,7 +264,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44084",
           "assist": "Dango Ouattara",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كريستوفر آير",
+          "assist_ar": "دانجو واتارا"
         },
         {
           "minute": 90,
@@ -251,7 +276,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/100680",
           "assist": "Michael Kayode",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كيفن شادي",
+          "assist_ar": "مايكل كايودي"
         }
       ],
       "source": "365scores.com",
@@ -263,7 +290,7 @@
       "away": "Real Madrid",
       "kickoff": "2026-12-02T20:00:00+02:00",
       "venue": "Estadio Municipal de Anoeta",
-      "venue_ar": null,
+      "venue_ar": "ملعب أنويتا",
       "referee": "José Sánchez",
       "referee_ar": null,
       "lineups_available": true,
@@ -276,7 +303,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/66764",
           "assist": "Yan Diomande",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "إدواردو كامافينجا",
+          "assist_ar": "يان ديوماندي"
         },
         {
           "minute": 65,
@@ -286,7 +315,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/5542",
           "assist": "Arda Güler",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أنطونيو روديجر",
+          "assist_ar": "أردا جولر"
         },
         {
           "minute": 71,
@@ -296,7 +327,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/101365",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أردا جولر"
         },
         {
           "minute": 76,
@@ -306,7 +338,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48298",
           "assist": "Arda Güler",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "فينيسيوس جونيور",
+          "assist_ar": "أردا جولر"
         }
       ],
       "source": "365scores.com",
@@ -318,7 +352,7 @@
       "away": "Getafe",
       "kickoff": "2027-01-03T17:15:00+02:00",
       "venue": "Estadio Bernabéu",
-      "venue_ar": null,
+      "venue_ar": "سانتياغو برنابيو",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -332,7 +366,7 @@
       "away": "Real Madrid",
       "kickoff": "2026-12-20T22:00:00+02:00",
       "venue": "Estadio Abanca-Riazor",
-      "venue_ar": null,
+      "venue_ar": "ملعب ريازور",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -346,7 +380,7 @@
       "away": "Osasuna",
       "kickoff": "2026-12-13T22:00:00+02:00",
       "venue": "Santiago Bernabéu",
-      "venue_ar": null,
+      "venue_ar": "سانتياغو برنابيو",
       "referee": "Alejandro Quintero",
       "referee_ar": null,
       "lineups_available": true,
@@ -359,7 +393,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
           "assist": null,
           "own_goal": false,
-          "penalty": true
+          "penalty": true,
+          "player_ar": "كيليان مبابي"
         },
         {
           "minute": 51,
@@ -369,7 +404,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4461",
           "assist": "Arda Güler",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "برناردو سيلفا",
+          "assist_ar": "أردا جولر"
         },
         {
           "minute": 69,
@@ -379,7 +416,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/101365",
           "assist": "Jude Bellingham",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أردا جولر",
+          "assist_ar": "جود بيلينجهام"
         },
         {
           "minute": 77,
@@ -389,7 +428,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48298",
           "assist": "Jude Bellingham",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "فينيسيوس جونيور",
+          "assist_ar": "جود بيلينجهام"
         },
         {
           "minute": 87,
@@ -399,7 +440,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/152810",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كارلوس إسبي"
         }
       ],
       "source": "365scores.com",
@@ -411,7 +453,7 @@
       "away": "Real Madrid",
       "kickoff": "2026-12-06T17:15:00+02:00",
       "venue": "Estadio de San Mamés",
-      "venue_ar": null,
+      "venue_ar": "ملعب سان ماميس",
       "referee": "Víctor García",
       "referee_ar": null,
       "lineups_available": true,
@@ -424,7 +466,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/5774",
           "assist": "Álex Berenguer",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "إيميريك لابورت",
+          "assist_ar": "أليكس بيرنجير"
         },
         {
           "minute": 56,
@@ -434,7 +478,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/124224",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "دين هايسن"
         }
       ],
       "source": "365scores.com",
@@ -446,7 +491,7 @@
       "away": "Alaves",
       "kickoff": "2026-11-28T22:00:00+02:00",
       "venue": "Santiago Bernabéu",
-      "venue_ar": null,
+      "venue_ar": "سانتياغو برنابيو",
       "referee": "César Soto",
       "referee_ar": null,
       "lineups_available": true,
@@ -459,7 +504,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/53790",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "توني مارتينيز"
         },
         {
           "minute": 61,
@@ -469,7 +515,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/196387",
           "assist": "Mariano Díaz",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": "ماريانو دياز"
         },
         {
           "minute": 69,
@@ -479,7 +527,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
           "assist": "Jude Bellingham",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كيليان مبابي",
+          "assist_ar": "جود بيلينجهام"
         }
       ],
       "source": "365scores.com",
@@ -491,7 +541,7 @@
       "away": "Werder Bremen",
       "kickoff": "2026-12-18T21:30:00+02:00",
       "venue": "Allianz Arena",
-      "venue_ar": null,
+      "venue_ar": "أليانز أرينا",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
@@ -533,7 +583,7 @@
       "away": "Ittihad Jeddah",
       "kickoff": "2026-12-17T16:45:00+02:00",
       "venue": "Prince Faisal bin Fahd Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد الأمير فيصل بن فهد",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
@@ -547,7 +597,7 @@
       "away": "Diriyah",
       "kickoff": "2026-12-18T15:00:00+02:00",
       "venue": "Prince Mohammed Bin Fahd Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد الأمير محمد بن فهد",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
@@ -561,7 +611,7 @@
       "away": "Abha Club",
       "kickoff": "2026-12-17T19:30:00+02:00",
       "venue": "Kingdom Arena",
-      "venue_ar": null,
+      "venue_ar": "كينغدم أرينا",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
@@ -617,7 +667,7 @@
       "away": "Al Ettifaq",
       "kickoff": "2026-12-15T19:30:00+02:00",
       "venue": "King Abdullah Sports City",
-      "venue_ar": null,
+      "venue_ar": "مدينة الملك عبدالله الرياضية",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
@@ -631,7 +681,7 @@
       "away": "Pyramids",
       "kickoff": "2026-11-23T20:00:00+02:00",
       "venue": "Cairo International Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد القاهرة الدولي",
       "referee": "I. Barton",
       "referee_ar": null,
       "lineups_available": true,
@@ -644,7 +694,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1188",
           "assist": null,
           "own_goal": false,
-          "penalty": true
+          "penalty": true,
+          "player_ar": "كريم حافظ"
         },
         {
           "minute": 48,
@@ -654,7 +705,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/46406",
           "assist": "Mostafa Ziko",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "مصطفى فتحي",
+          "assist_ar": "مصطفى زيكو"
         }
       ],
       "source": "365scores.com",
@@ -666,7 +719,7 @@
       "away": "Al Ahly SC",
       "kickoff": "2026-12-10T20:00:00+02:00",
       "venue": "El Mahalla Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد المحلة",
       "referee": "Tarek Magdy",
       "referee_ar": null,
       "lineups_available": true,
@@ -679,7 +732,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60410",
           "assist": "Rached Arfaoui",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أحمد شوشة",
+          "assist_ar": "رشاد العرفاوي"
         },
         {
           "minute": 15,
@@ -689,7 +744,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/197117",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "علي محمود"
         },
         {
           "minute": 69,
@@ -699,7 +755,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4576",
           "assist": "Ahmed Kouka",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أحمد سيد زيزو",
+          "assist_ar": "أحمد نبيل كوكا"
         }
       ],
       "source": "365scores.com",
@@ -711,7 +769,7 @@
       "away": "Abo Qir Semad",
       "kickoff": "2026-12-15T17:00:00+02:00",
       "venue": "Khaled Bichara Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد خالد بشارة",
       "referee": "Mohamed El Ghazy",
       "referee_ar": null,
       "lineups_available": null,
@@ -725,7 +783,7 @@
       "away": "Petrol Asyut",
       "kickoff": "2026-12-14T20:00:00+02:00",
       "venue": "Al Salam Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد السلام",
       "referee": "Ibrahim Ghuloum Mohamed",
       "referee_ar": null,
       "lineups_available": true,
@@ -738,7 +796,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52811",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أشرف بن شرقي"
         },
         {
           "minute": 61,
@@ -748,7 +807,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/197117",
           "assist": "Achraf Bencharki",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "علي محمود",
+          "assist_ar": "أشرف بن شرقي"
         },
         {
           "minute": 63,
@@ -758,7 +819,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60463",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "إمام عاشور"
         },
         {
           "minute": 71,
@@ -768,7 +830,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/243419",
           "assist": "Fathy Gamal",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "محمد عيد",
+          "assist_ar": null
         },
         {
           "minute": 75,
@@ -778,7 +842,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51509",
           "assist": "Ahmed Sayed Zizo",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "محمد هاني",
+          "assist_ar": "أحمد سيد زيزو"
         }
       ],
       "source": "365scores.com",
@@ -790,7 +856,7 @@
       "away": "Al Ittehad",
       "kickoff": "2026-12-15T20:00:00+02:00",
       "venue": "Suez Canal Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد قناة السويس",
       "referee": "Hamada Al Qalawi",
       "referee_ar": null,
       "lineups_available": null,
@@ -804,7 +870,7 @@
       "away": "Ceramica Cleopatra",
       "kickoff": "2026-12-15T20:00:00+02:00",
       "venue": "Al Salam Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد السلام",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -818,7 +884,7 @@
       "away": "El Geish",
       "kickoff": "2026-12-16T20:00:00+02:00",
       "venue": "Al Salam Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد السلام",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -832,7 +898,7 @@
       "away": "Ghazl El-Mehalla",
       "kickoff": "2026-12-16T20:00:00+02:00",
       "venue": "Suez Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد السويس",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -846,7 +912,7 @@
       "away": "Modern Sport FC",
       "kickoff": "2026-12-16T17:00:00+02:00",
       "venue": "Arab Contractors Stadium (Osman Ahmed Osman Stadium)",
-      "venue_ar": null,
+      "venue_ar": "استاد المقاولون العرب",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -860,7 +926,7 @@
       "away": "Al Ahly SC",
       "kickoff": "2026-12-24T20:00:00+02:00",
       "venue": "Arab Contractors Stadium (Osman Ahmed Osman Stadium)",
-      "venue_ar": null,
+      "venue_ar": "استاد المقاولون العرب",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -874,7 +940,7 @@
       "away": "Al Ittehad",
       "kickoff": "2026-12-29T17:00:00+02:00",
       "venue": "Cairo International Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد القاهرة الدولي",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -888,7 +954,7 @@
       "away": "Real Madrid",
       "kickoff": "2026-12-09T22:00:00+02:00",
       "venue": "Emirates Stadium",
-      "venue_ar": null,
+      "venue_ar": "ملعب الإمارات",
       "referee": "Sven Jablonski",
       "referee_ar": null,
       "lineups_available": true,
@@ -901,7 +967,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
           "assist": "Yan Diomande",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كيليان مبابي",
+          "assist_ar": "يان ديوماندي"
         },
         {
           "minute": 4,
@@ -911,7 +979,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/201651",
           "assist": "Eduardo Camavinga",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "يان ديوماندي",
+          "assist_ar": "إدواردو كامافينجا"
         },
         {
           "minute": 13,
@@ -921,7 +991,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/11583",
           "assist": "Myles Lewis-Skelly",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "مارتن أوديجارد",
+          "assist_ar": "مايلز لويس سكيلي"
         },
         {
           "minute": 19,
@@ -931,7 +1003,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
           "assist": "Federico Valverde",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كيليان مبابي",
+          "assist_ar": "فيديريكو فالفيردي"
         },
         {
           "minute": 38,
@@ -941,7 +1015,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/64922",
           "assist": "Declan Rice",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "فيكتور جيوكيريش",
+          "assist_ar": "ديكلان رايس"
         },
         {
           "minute": 45,
@@ -951,7 +1027,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73000",
           "assist": "Dean Huijsen",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "جود بيلينجهام",
+          "assist_ar": "دين هايسن"
         }
       ],
       "source": "365scores.com",
@@ -963,7 +1041,7 @@
       "away": "RB Leipzig",
       "kickoff": "2026-12-08T22:00:00+02:00",
       "venue": "Old Trafford",
-      "venue_ar": null,
+      "venue_ar": "أولد ترافورد",
       "referee": "Davide Massa",
       "referee_ar": null,
       "lineups_available": true,
@@ -976,7 +1054,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50370",
           "assist": "Joshua Zirkzee",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "ماسون ماونت",
+          "assist_ar": "جوشوا زيركزي"
         },
         {
           "minute": 63,
@@ -986,7 +1066,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/54174",
           "assist": "Brajan Gruda",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "ريدل باكو",
+          "assist_ar": "برايان جرودا"
         }
       ],
       "source": "365scores.com",
@@ -1012,7 +1094,7 @@
       "away": "KF Egnatia",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Estádio Municipal de Braga",
-      "venue_ar": null,
+      "venue_ar": "ملعب براغا البلدي",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
@@ -1138,7 +1220,7 @@
       "away": "Kairat Almaty",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "De Grolsch Veste",
-      "venue_ar": null,
+      "venue_ar": "دي غرولش فيسته",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
@@ -1222,7 +1304,7 @@
       "away": "Lincoln Red Imps",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Stade Louis II",
-      "venue_ar": null,
+      "venue_ar": "ملعب لويس الثاني",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
@@ -1236,7 +1318,7 @@
       "away": "Getafe",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Johan Cruijff Arena",
-      "venue_ar": null,
+      "venue_ar": "يوهان كرويف أرينا",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
@@ -1250,7 +1332,7 @@
       "away": "Palermo",
       "kickoff": "2026-12-15T22:00:00+02:00",
       "venue": "Stadio Renato Dall'Ara",
-      "venue_ar": null,
+      "venue_ar": "ملعب ريناتو دالارا",
       "referee": "Alberto Ruben Arena",
       "referee_ar": null,
       "lineups_available": true,
@@ -1264,7 +1346,7 @@
       "away": "Fiorentina",
       "kickoff": "2026-12-16T22:00:00+02:00",
       "venue": "Stadio Diego Armando Maradona",
-      "venue_ar": null,
+      "venue_ar": "ملعب دييغو أرماندو مارادونا",
       "referee": "Gianluca Manganiello",
       "referee_ar": null,
       "lineups_available": true,
@@ -1278,7 +1360,7 @@
       "away": "Al Hilal Omdurman",
       "kickoff": "2026-12-18T18:00:00+02:00",
       "venue": "30 June Air Defence Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد 30 يونيو",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -1292,7 +1374,7 @@
       "away": "Petro Luanda",
       "kickoff": "2026-12-18T21:00:00+02:00",
       "venue": "Stade Olympique Hammadi Agrebi",
-      "venue_ar": null,
+      "venue_ar": "استاد حمادي العقربي",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -1306,7 +1388,7 @@
       "away": "Raja Casablanca",
       "kickoff": "2026-12-20T18:00:00+02:00",
       "venue": "Cairo International Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد القاهرة الدولي",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -1320,7 +1402,7 @@
       "away": "Al Ahly SC",
       "kickoff": "2026-12-06T18:00:00+02:00",
       "venue": "Stade de Kégué",
-      "venue_ar": null,
+      "venue_ar": "استاد كيغي",
       "referee": "Hillary Hambaba",
       "referee_ar": null,
       "lineups_available": true,
@@ -1333,7 +1415,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51645",
           "assist": "Achraf Bencharki",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "ياسر إبراهيم",
+          "assist_ar": "أشرف بن شرقي"
         },
         {
           "minute": 90,
@@ -1343,7 +1427,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/206933",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أقطاي عبد الله"
         }
       ],
       "source": "365scores.com",
@@ -1355,7 +1440,7 @@
       "away": "Primeiro De Agosto",
       "kickoff": "2026-11-29T18:00:00+02:00",
       "venue": "Cairo International Stadium",
-      "venue_ar": null,
+      "venue_ar": "استاد القاهرة الدولي",
       "referee": "Abdou Abdel Mefire",
       "referee_ar": null,
       "lineups_available": true,
@@ -1368,7 +1453,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/200672",
           "assist": "Mohamed Hany",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "محمود صلاح",
+          "assist_ar": "محمد هاني"
         },
         {
           "minute": 32,
@@ -1378,7 +1465,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52811",
           "assist": "Ali Mahmoud",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أشرف بن شرقي",
+          "assist_ar": "علي محمود"
         },
         {
           "minute": 46,
@@ -1388,7 +1477,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52888",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "طاهر محمد طاهر"
         },
         {
           "minute": 84,
@@ -1398,7 +1488,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52888",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "طاهر محمد طاهر"
         }
       ],
       "source": "365scores.com",
@@ -1410,7 +1501,7 @@
       "away": "Bournemouth",
       "kickoff": "2026-12-16T22:00:00+02:00",
       "venue": "Anfield",
-      "venue_ar": null,
+      "venue_ar": "أنفيلد",
       "referee": "P. Tierney",
       "referee_ar": null,
       "lineups_available": true,
@@ -1424,7 +1515,7 @@
       "away": "Bradford",
       "kickoff": "2026-12-15T22:00:00+02:00",
       "venue": "Etihad Stadium",
-      "venue_ar": null,
+      "venue_ar": "ملعب الاتحاد",
       "referee": "Adam Herczeg",
       "referee_ar": null,
       "lineups_available": true,
@@ -1438,7 +1529,7 @@
       "away": "Sunderland",
       "kickoff": "2026-12-16T21:30:00+02:00",
       "venue": "Selhurst Park",
-      "venue_ar": null,
+      "venue_ar": "سيلهرست بارك",
       "referee": "Thomas Bramall",
       "referee_ar": null,
       "lineups_available": true,
@@ -1578,7 +1669,7 @@
       "away": "Deportivo A Coruña",
       "kickoff": "2026-12-16T22:00:00+02:00",
       "venue": "Estadio Municipal de Anduva",
-      "venue_ar": null,
+      "venue_ar": "ملعب أندوفا",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -1606,7 +1697,7 @@
       "away": "Alaves",
       "kickoff": "2026-12-16T20:00:00+02:00",
       "venue": "Estadi Municipal de Montilivi",
-      "venue_ar": null,
+      "venue_ar": "ملعب مونتيليفي",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -1620,7 +1711,7 @@
       "away": "Athletic Bilbao",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Estadio Nuevo Los Cármenes",
-      "venue_ar": null,
+      "venue_ar": "ملعب لوس كارمينيس",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -1676,7 +1767,7 @@
       "away": "Sporting Gijon",
       "kickoff": "2026-12-17T20:00:00+02:00",
       "venue": "Estadio Nuevo Mirandilla",
-      "venue_ar": null,
+      "venue_ar": "ملعب نويفو ميرانديا",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -1690,7 +1781,7 @@
       "away": "Albacete",
       "kickoff": "2026-12-16T20:00:00+02:00",
       "venue": "Nou Estadi Castalia",
-      "venue_ar": null,
+      "venue_ar": "ملعب كاستاليا",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,

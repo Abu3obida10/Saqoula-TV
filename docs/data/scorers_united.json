@@ -23,7 +23,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "assists": null,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "إيرلينج هالاند"
     },
     {
       "rank": 2,
@@ -39,7 +40,8 @@
       "yellow_cards": 2,
       "red_cards": null,
       "assists": 1,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "نيكولاس جاكسون"
     },
     {
       "rank": 3,
@@ -55,7 +57,8 @@
       "yellow_cards": 3,
       "red_cards": null,
       "assists": 1,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "دومينيك كالفيرت لوين"
     },
     {
       "rank": 4,
@@ -71,7 +74,8 @@
       "yellow_cards": 1,
       "red_cards": null,
       "assists": null,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "ألكسندر إيزاك"
     },
     {
       "rank": 5,
@@ -81,13 +85,14 @@
       "penalties": 0,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/135259",
       "player_id": 135259,
-      "penalty_goals": null,
+      "penalty_goals": 0,
       "penalty_missed": null,
       "rating": null,
       "yellow_cards": null,
       "red_cards": null,
       "assists": null,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "تيرنو باري"
     },
     {
       "rank": 6,
@@ -103,7 +108,8 @@
       "yellow_cards": 6,
       "red_cards": null,
       "assists": 3,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "أوليفر مكبورني"
     },
     {
       "rank": 7,
@@ -119,7 +125,8 @@
       "yellow_cards": 3,
       "red_cards": null,
       "assists": null,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "أليسون"
     },
     {
       "rank": 8,
@@ -135,7 +142,8 @@
       "yellow_cards": 1,
       "red_cards": null,
       "assists": 5,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "إيفانيلسون"
     },
     {
       "rank": 9,
@@ -151,7 +159,8 @@
       "yellow_cards": 4,
       "red_cards": null,
       "assists": 1,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "ماركوس تافيرنييه"
     },
     {
       "rank": 10,
@@ -161,13 +170,14 @@
       "penalties": 0,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/88459",
       "player_id": 88459,
-      "penalty_goals": null,
+      "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
+      "rating": 7.3,
       "yellow_cards": null,
       "red_cards": null,
       "assists": null,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "مورجان روجرز"
     },
     {
       "rank": 11,
@@ -183,7 +193,8 @@
       "yellow_cards": 1,
       "red_cards": null,
       "assists": 2,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "هارفي بارنز"
     },
     {
       "rank": 12,
@@ -199,7 +210,8 @@
       "yellow_cards": 3,
       "red_cards": null,
       "assists": 1,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "بريان مبيومو"
     },
     {
       "rank": 13,
@@ -215,7 +227,8 @@
       "yellow_cards": null,
       "red_cards": 1,
       "assists": null,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "جان فيليب ماتيتا"
     },
     {
       "rank": 14,
@@ -225,13 +238,14 @@
       "penalties": 0,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/67143",
       "player_id": 67143,
-      "penalty_goals": null,
+      "penalty_goals": 0,
       "penalty_missed": null,
       "rating": null,
       "yellow_cards": null,
       "red_cards": null,
-      "assists": null,
-      "matches_played": null
+      "assists": 3,
+      "matches_played": null,
+      "player_ar": "جواو بيدرو"
     },
     {
       "rank": 15,
@@ -247,11 +261,12 @@
       "yellow_cards": null,
       "red_cards": null,
       "assists": 1,
-      "matches_played": null
+      "matches_played": null,
+      "player_ar": "كين لويس بوتر"
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-15T11:35:47.865344+02:00",
+  "fetched_at": "2026-12-15T11:46:14.851788+02:00",
   "stats_fields": {
     "penalty_goals": "ضربات الجزاء اللي سجلها (جدول Penalties Scored)",
     "penalty_missed": "اللي ضيّعها = سدد ناقص سجل (جدول Penalties Scored)؛ null لو اللاعب مش في الجدول",
@@ -263,10 +278,10 @@
   },
   "stats_coverage": {
     "players": 15,
-    "with_rating": 11,
-    "with_penalties": 12,
+    "with_rating": 12,
+    "with_penalties": 15,
     "with_cards": 10,
-    "with_assists": 8
+    "with_assists": 9
   },
-  "stats_updated_at": "2026-12-15T11:37:38.869405+02:00"
+  "stats_updated_at": "2026-12-15T11:46:43.666424+02:00"
 }
