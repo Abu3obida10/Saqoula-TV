@@ -53,10 +53,10 @@ import com.saqoula.tv.ui.theme.Success
 /**
  * شاشة «القوايم» — 0.65.0.
  *
- * من فوق: سطر عنوان + زرار **«+ إضافة حساب Xtream»** واضح بالذهبي، وأزرار الإضافة
- * والاستيراد التانية. وبعدين قسم **«حسابات Xtream»** اللي بيسرد كل حساب بسطر واحد
- * فيه الاسم والسيرفر واسم المستخدم وعدد القنوات وآخر الاشتراك — ومعاه أزرار
- * فتح / تعديل / تحديث / اختبار / حذف. اللي عنده قوايم M3U بيرجع هو كارت تحت.
+ * من فوق: سطر عنوان + زرار **«+ إضافة حساب Xtream»** ذهبي بارز، وأزرار الإضافة
+ * والاستيراد التانية. وبعدين قسم **«حسابات Xtream»** اللي بيسرد كل حساب بسطر فيه
+ * الاسم والسيرفر واسم المستخدم وعدد القنوات وآخر الاشتراك — ومعاه أزرار
+ * فتح / تعديل / تحديث / اختبار / حذف. وقوايم M3U بترجع كروت تحت.
  *
  * كل الأزرار عناصر فوكس مستقلة (مفيش فوكس جوه فوكس)، والمقاسات الصغيرة زي الرندر:
  * خط 10–12sp وأزرار 22dp وصفوف 30dp.
@@ -142,7 +142,7 @@ internal fun IptvPlaylistsPanel(
         Spacer(Modifier.height(5.dp))
 
         if (sources.isEmpty()) {
-            EmptyHint()
+            EmptyHint(modifier = Modifier.weight(1f))
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxWidth().weight(1f),
@@ -191,7 +191,7 @@ internal fun IptvPlaylistsPanel(
                 }
                 item(key = "tip") {
                     Text(
-                        text = "تلميح: «استيراد من ملف» بيقرا حسابات get.php أو host,user,pass " +
+                        text = "تلميح: «استيراد من ملف» بيقرا سطر get.php أو host,user,pass " +
                             "أو صيغة host/api/user/pass ويضيف الشغال بس",
                         color = Muted,
                         fontSize = 10.sp,
@@ -217,9 +217,9 @@ private fun SectionTitle(text: String) {
 }
 
 @Composable
-private fun EmptyHint() {
+private fun EmptyHint(modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier.fillMaxWidth().weight(1f, fill = true),
+        modifier = modifier.fillMaxWidth(),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -626,8 +626,9 @@ internal fun IptvM3uForm(
 }
 
 /**
- * نموذج Xtream: 3 حقول (السيرفر، اسم المستخدم، كلمة السر) + **اختبار الاتصال قبل الحفظ**،
- * وبعدين حفظ وفهرسة القنوات. نفس النموذج بيستخدم للتعديل كمان ([editing] = true).
+ * نموذج Xtream: 3 حقول (السيرفر، اسم المستخدم، كلمة السر) + **اختبار الاتصال قبل
+ * الحفظ**، وبعدين حفظ وفهرسة القنوات. نفس النموذج بيستخدم للتعديل كمان
+ * ([editing] = true).
  */
 @Composable
 internal fun IptvXtreamForm(
