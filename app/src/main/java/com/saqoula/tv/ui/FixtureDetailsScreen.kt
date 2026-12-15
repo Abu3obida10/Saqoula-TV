@@ -123,7 +123,7 @@ private val detailsClock: java.time.format.DateTimeFormatter =
 
 private const val EVENT_REFRESH_MS = 30_000L
 
-private val DetailsHeaderHeight = 48.dp
+private val DetailsHeaderHeight = HEADER_HEIGHT_DP.dp
 private val SectionTitleSize = 12.sp
 private val MetaSize = 11.sp
 private val MetaLine = 13.sp

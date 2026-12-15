@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -48,6 +49,7 @@ import com.saqoula.tv.data.TeamStanding
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
+import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Live
@@ -124,7 +126,12 @@ fun MatchDetailsScreen(
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                // 0.55.0: هيدر ثابت 46dp بخلفية DeepNavy (بره أي سكرول).
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(HEADER_HEIGHT_DP.dp)
+                    .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .padding(horizontal = SaqoulaSpace.S8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
