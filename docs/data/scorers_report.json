@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-15T21:56:09.360669+02:00",
-  "duration_sec": 15.3,
+  "generated_at": "2026-12-15T22:05:52.121776+02:00",
+  "duration_sec": 16.3,
   "mode": "auto",
-  "group": 0,
+  "group": 1,
   "stopped_early": false,
   "competitions_total": 23,
   "processed": 23,
-  "written": 20,
-  "players_total": 300,
-  "no_stats_count": 3,
+  "written": 18,
+  "players_total": 270,
+  "no_stats_count": 5,
   "failed_count": 0,
   "competitions": [
     {
@@ -93,18 +93,10 @@
       "name_ar": "الدوري الفرنسي",
       "season": 94,
       "is_current_season": true,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_35.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 6,
-        "with_penalties": 15,
-        "with_cards": 3,
-        "with_assists": 3,
-        "with_image": 15,
-        "with_name_ar": 0
-      }
+      "tables": []
     },
     {
       "competition_id": 552,
@@ -180,18 +172,10 @@
       "name_ar": "الدوري الأوروبي",
       "season": 62,
       "is_current_season": true,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_573.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 6,
-        "with_penalties": 15,
-        "with_cards": 1,
-        "with_assists": 1,
-        "with_image": 15,
-        "with_name_ar": 0
-      }
+      "tables": []
     },
     {
       "competition_id": 588,

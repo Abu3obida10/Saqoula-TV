@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-15T21:56:04.198266+02:00",
+  "updated_at": "2026-12-15T22:05:48.610733+02:00",
   "window_days": 7,
-  "source": "365scores.com + madrid-live worker (channels + satellites)",
+  "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
   "count": 109,
   "competitions": [
     "الدوري المصري",
@@ -144,7 +144,7 @@
       "lineups_365": {
         "home": 11,
         "away": 11,
-        "home_formation": "5-4-1",
+        "home_formation": "4-2-3-1",
         "away_formation": "3-5-2",
         "source": "365scores.com"
       },
@@ -185,7 +185,7 @@
       "commentators": [
         "ماهر المصطفى"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4804785,
@@ -238,7 +238,7 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": "ON Sport",
+      "channel_ar": "أون سبورت",
       "commentator_ar": "محمد محمود عفيفي",
       "commentator": "محمد محمود عفيفي",
       "channel_en": "On Sport 1",
@@ -341,7 +341,7 @@
       "commentators": [
         "محمد محمود عفيفي"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4789401,
@@ -412,8 +412,8 @@
       "lineups_365": {
         "home": 11,
         "away": 11,
-        "home_formation": "4-2-3-1",
-        "away_formation": "4-2-3-1",
+        "home_formation": "4-3-3",
+        "away_formation": "4-4-1-1",
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
@@ -426,25 +426,157 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Al-Ahli x Al-Ettifaq — 2026-12-15 19:30 القاهرة",
-        "fetched_at": "2026-12-15T20:14:56.909075+02:00"
+        "fetched_at": "2026-12-15T22:02:23.350997+02:00"
       },
       "channels": [
         {
           "name": "منصة ثمانية",
-          "name_ar": "منصة ثمانية",
-          "name_en": "Thmanyah App",
-          "channel_id": null,
+          "name_ar": "ثمانية 4K",
+          "name_en": "Thmanyah 4K",
+          "channel_id": "thmanyah4k",
           "platform": "Thmanyah App",
           "commentator": "جعفر الصليح",
-          "kind": null,
-          "satellites": [],
+          "kind": "tv",
+          "satellites": [
+            {
+              "satellite": "Arabsat Badr 8",
+              "position": "26.0E",
+              "frequency": 12208.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": "3/4",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": null,
+              "transponder_id": null,
+              "primary": true,
+              "verified": true
+            }
+          ],
           "sources": []
         }
       ],
       "commentators": [
         "جعفر الصليح"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "satellites": [
+        {
+          "satellite": "Arabsat Badr 8",
+          "position": "26.0E",
+          "frequency": 12208.0,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true
+        }
+      ],
+      "channels_updated_at": "2026-12-15T20:13:55Z"
+    },
+    {
+      "game_id": 4804787,
+      "competition": "Premier League",
+      "competition_ar": "الدوري المصري",
+      "country_ar": "مصر",
+      "home": "El Qanah FC",
+      "away": "Al Ittehad",
+      "home_ar": "القناة",
+      "away_ar": "الاتحاد",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "status": "finished",
+      "home_score": 0,
+      "away_score": 2,
+      "channel": "ON Sport",
+      "venue": "Suez Canal Stadium",
+      "venue_ar": "استاد قناة السويس",
+      "referee": "Mohamed Al Kalawy",
+      "referee_ar": "حماده القلاوى",
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 10,
+          "team": "away",
+          "player": "Nour Alaa",
+          "player_id": 71387431,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/151696",
+          "assist": "Youssry Wahid",
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": null
+        },
+        {
+          "minute": 90,
+          "team": "away",
+          "player": "Mohamed Tony",
+          "player_id": 4225370,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52953",
+          "assist": "Anas Wael",
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": null
+        }
+      ],
+      "lineups_365": {
+        "home": 11,
+        "away": 11,
+        "home_formation": "4-4-2",
+        "away_formation": "4-2-3-1",
+        "source": "365scores.com"
+      },
+      "lineup_source": "365scores.com",
+      "channel_ar": "أون سبورت",
+      "commentator_ar": "بلال علام",
+      "commentator": "بلال علام",
+      "channel_en": "On Sport 1",
+      "satellites": [
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11862 V 27500"
+        }
+      ],
+      "livefeed": {
+        "source": "live-feed.net/tv-guide",
+        "proof": "Canal x Al-Ittihad — 2026-12-15 20:00 القاهرة",
+        "fetched_at": "2026-12-15T22:02:23.350997+02:00"
+      },
+      "satellites_worker": [
+        {
+          "satellite": "Nilesat 201",
+          "position": "7.0W",
+          "frequency": 11977,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "5/6",
+          "encryption": "clear"
+        }
+      ],
+      "channels": [
+        {
+          "name": "ON Sport",
+          "name_ar": "أون سبورت",
+          "name_en": "ON Sport",
+          "channel_id": "onsport",
+          "platform": null,
+          "commentator": "بلال علام",
+          "kind": "tv",
+          "satellites": [
+            {
+              "sat": "Nilesat 7.0W",
+              "tp": "11862 V 27500"
+            }
+          ],
+          "sources": []
+        }
+      ],
+      "commentators": [
+        "بلال علام"
+      ],
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4804789,
@@ -498,7 +630,7 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": "ON Sport MAX",
+      "channel_ar": "أون سبورت ماكس",
       "commentator_ar": "هشام معمر",
       "commentator": "هشام معمر",
       "channel_en": "On Sport MAX",
@@ -511,7 +643,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Wadi Degla x Cleopatra FC — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T20:14:56.909075+02:00"
+        "fetched_at": "2026-12-15T22:02:23.350997+02:00"
       },
       "satellites_worker": [
         {
@@ -574,7 +706,7 @@
       "commentators": [
         "هشام معمر"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906035,
@@ -1041,7 +1173,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Zamora x Real Betis — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T20:14:56.909075+02:00"
+        "fetched_at": "2026-12-15T22:02:23.350997+02:00"
       },
       "channels": [
         {
@@ -1059,7 +1191,7 @@
       "commentators": [
         "فهد الدريبي"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906038,
@@ -1517,8 +1649,8 @@
       "lineups_365": {
         "home": 11,
         "away": 11,
-        "home_formation": "4-3-3",
-        "away_formation": "4-4-2",
+        "home_formation": "5-4-1",
+        "away_formation": "5-4-1",
         "source": "365scores.com"
       },
       "channel_ar": "شاهد",
@@ -1530,7 +1662,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Europa x Málaga — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T20:14:56.909075+02:00"
+        "fetched_at": "2026-12-15T22:02:23.350997+02:00"
       },
       "channels": [
         {
@@ -1575,97 +1707,7 @@
       "commentators": [
         "عبدالعزيز السبر"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
-    },
-    {
-      "game_id": 4804787,
-      "competition": "Premier League",
-      "competition_ar": "الدوري المصري",
-      "country_ar": "مصر",
-      "home": "El Qanah FC",
-      "away": "Al Ittehad",
-      "home_ar": "القناة",
-      "away_ar": "الاتحاد",
-      "kickoff": "2026-12-15T20:00:00+02:00",
-      "status": "halftime",
-      "home_score": 0,
-      "away_score": 1,
-      "channel": "ON Sport",
-      "venue": "Suez Canal Stadium",
-      "venue_ar": "استاد قناة السويس",
-      "referee": "Mohamed Al Kalawy",
-      "referee_ar": "حماده القلاوى",
-      "lineups_available": true,
-      "goals": [
-        {
-          "minute": 10,
-          "team": "away",
-          "player": "Nour Alaa",
-          "player_id": 71387431,
-          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/151696",
-          "assist": "Youssry Wahid",
-          "own_goal": false,
-          "penalty": false,
-          "player_ar": null,
-          "assist_ar": null
-        }
-      ],
-      "lineups_365": {
-        "home": 11,
-        "away": 11,
-        "home_formation": "4-4-2",
-        "away_formation": "4-2-3-1",
-        "source": "365scores.com"
-      },
-      "lineup_source": "365scores.com",
-      "channel_ar": "ON Sport",
-      "commentator_ar": "بلال علام",
-      "commentator": "بلال علام",
-      "channel_en": "On Sport 1",
-      "satellites": [
-        {
-          "sat": "Nilesat 7.0W",
-          "tp": "11862 V 27500"
-        }
-      ],
-      "livefeed": {
-        "source": "live-feed.net/tv-guide",
-        "proof": "Canal x Al-Ittihad — 2026-12-15 20:00 القاهرة",
-        "fetched_at": "2026-12-15T20:14:56.909075+02:00"
-      },
-      "satellites_worker": [
-        {
-          "satellite": "Nilesat 201",
-          "position": "7.0W",
-          "frequency": 11977,
-          "polarity": "V",
-          "symbol_rate": 27500,
-          "fec": "5/6",
-          "encryption": "clear"
-        }
-      ],
-      "channels": [
-        {
-          "name": "ON Sport",
-          "name_ar": "أون سبورت",
-          "name_en": "ON Sport",
-          "channel_id": "onsport",
-          "platform": null,
-          "commentator": "بلال علام",
-          "kind": "tv",
-          "satellites": [
-            {
-              "sat": "Nilesat 7.0W",
-              "tp": "11862 V 27500"
-            }
-          ],
-          "sources": []
-        }
-      ],
-      "commentators": [
-        "بلال علام"
-      ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4845723,
@@ -1677,10 +1719,10 @@
       "home_ar": "بولونيا",
       "away_ar": "باليرمو",
       "kickoff": "2026-12-15T22:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
-      "channel": "شاهد",
+      "status": "halftime",
+      "home_score": 0,
+      "away_score": 0,
+      "channel": "‎MBC Action",
       "venue": "Stadio Renato Dall'Ara",
       "venue_ar": "ملعب ريناتو دالارا",
       "referee": "Alberto Ruben Arena",
@@ -2114,7 +2156,7 @@
         "away_formation": "4-2-3-1",
         "source": "365scores.com"
       },
-      "channel_ar": "شاهد",
+      "channel_ar": "إم بي سي أكشن",
       "commentator_ar": "محمد أبوكبدة",
       "commentator": "محمد أبوكبدة",
       "channel_en": "MBC Shahid",
@@ -2123,9 +2165,9 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Bologna x Palermo — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T20:14:56.909075+02:00"
+        "fetched_at": "2026-12-15T22:02:23.350997+02:00"
       },
-      "worker_minute": "3'",
+      "worker_minute": "13'",
       "satellites": [
         {
           "sat": "Badrsat 26.0E",
@@ -2390,55 +2432,13 @@
           ]
         },
         {
-          "name": "MBC Action",
+          "name": "‎MBC Action",
           "name_ar": "إم بي سي أكشن",
           "name_en": "MBC Action",
           "channel_id": "mbcaction",
-          "platform": null,
-          "commentator": null,
-          "kind": "tv",
-          "satellites": [
-            {
-              "satellite": "Eutelsat 7 West A",
-              "position": "7.3W",
-              "frequency": 11559.0,
-              "polarity": "V",
-              "symbol_rate": 27500,
-              "fec": "5/6",
-              "standard": "DVB-S QPSK",
-              "encryption": "clear",
-              "service_name": null,
-              "transponder_id": null,
-              "primary": true,
-              "verified": true
-            },
-            {
-              "satellite": "Arabsat Badr 8",
-              "position": "26.0E",
-              "frequency": 12399.7,
-              "polarity": "V",
-              "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S2 8PSK",
-              "encryption": "encrypted",
-              "service_name": "MBC Action HD",
-              "transponder_id": "badr-8-123997v",
-              "primary": false,
-              "verified": true
-            }
-          ],
-          "sources": [
-            "ysscores"
-          ]
-        },
-        {
-          "name": "شاهد",
-          "name_ar": "إم بي سي شاهد رياضة",
-          "name_en": "MBC Shahid",
-          "channel_id": "shahid",
           "platform": "MBC Shahid",
           "commentator": "محمد أبوكبدة",
-          "kind": "app",
+          "kind": "tv",
           "satellites": [
             {
               "sat": "Badrsat 26.0E",
@@ -2704,7 +2704,7 @@
         "محمد أبوكبدة",
         "محمد أبو كبده"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886862,
@@ -2716,16 +2716,29 @@
       "home_ar": "مانشستر سيتي",
       "away_ar": "برادفورد سيتي",
       "kickoff": "2026-12-15T22:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
+      "status": "halftime",
+      "home_score": 1,
+      "away_score": 0,
       "channel": "beIN SPORTS 1",
       "venue": "Etihad Stadium",
       "venue_ar": "ملعب الاتحاد",
       "referee": "Adam Herczeg",
       "referee_ar": null,
       "lineups_available": true,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 3,
+          "team": "home",
+          "player": "Nico O'Reilly",
+          "player_id": 68032675,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/132711",
+          "assist": "Rayan Cherki",
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": null
+        }
+      ],
       "lineups_365": {
         "home": 11,
         "away": 11,
@@ -2734,7 +2747,7 @@
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
-      "channel_ar": "beIN SPORTS 1",
+      "channel_ar": "بي إن سبورت 1",
       "commentator_ar": "حسن العيدروس",
       "commentator": "حسن العيدروس",
       "channel_en": "Bein Sport 1",
@@ -2751,9 +2764,18 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Man City x Bradford — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T20:14:56.909075+02:00"
+        "fetched_at": "2026-12-15T22:02:23.350997+02:00"
       },
-      "worker_minute": "2'",
+      "worker_minute": "12'",
+      "worker_last_event": {
+        "seq": 2000003,
+        "type": "substitution",
+        "minute": 9,
+        "team": "away",
+        "player": null,
+        "photo": null,
+        "id": null
+      },
       "satellites_worker": [
         {
           "satellite": "Es'hail-2",
@@ -3325,7 +3347,7 @@
       "commentators": [
         "حسن العيدروس"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906030,
@@ -3337,9 +3359,9 @@
       "home_ar": "ريال سرقسطة",
       "away_ar": "برشلونة",
       "kickoff": "2026-12-15T22:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
+      "status": "halftime",
+      "home_score": 0,
+      "away_score": 0,
       "channel": "شاهد",
       "venue": "Ibercaja Estadio",
       "venue_ar": "ملعب إيبيركاخا",
@@ -3487,11 +3509,11 @@
             "grid": "3"
           },
           {
-            "player_id": "176399",
-            "name": "João Cancelo",
+            "player_id": "403575",
+            "name": "Brian Fariñas",
             "name_ar": null,
             "image": null,
-            "number": "2",
+            "number": "4",
             "position": "RB",
             "grid": "2"
           },
@@ -3505,13 +3527,13 @@
             "grid": "4"
           },
           {
-            "player_id": "403575",
-            "name": "Brian Fariñas",
+            "player_id": "323702",
+            "name": "Gavi",
             "name_ar": null,
             "image": null,
-            "number": "4",
+            "number": "6",
             "position": "LM",
-            "grid": "7"
+            "grid": "8"
           },
           {
             "player_id": "227765",
@@ -3520,7 +3542,7 @@
             "image": null,
             "number": "20",
             "position": "RM",
-            "grid": "11"
+            "grid": "7"
           },
           {
             "player_id": "217289",
@@ -3532,13 +3554,13 @@
             "grid": "9"
           },
           {
-            "player_id": "323702",
-            "name": "Gavi",
+            "player_id": "176399",
+            "name": "João Cancelo",
             "name_ar": null,
             "image": null,
-            "number": "6",
+            "number": "2",
             "position": "LF",
-            "grid": "8"
+            "grid": "11"
           },
           {
             "player_id": "274913",
@@ -3783,9 +3805,18 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Real Zaragoza x Barcelona — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T20:14:56.909075+02:00"
+        "fetched_at": "2026-12-15T22:02:23.350997+02:00"
       },
-      "worker_minute": "3'",
+      "worker_minute": "13'",
+      "worker_last_event": {
+        "seq": 2,
+        "type": "goal",
+        "minute": 12,
+        "team": "away",
+        "player": null,
+        "photo": null,
+        "id": "365/4906030"
+      },
       "channels": [
         {
           "name": "Digi Sport 1",
@@ -4325,7 +4356,7 @@
           "primary": true
         }
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906033,
@@ -4337,9 +4368,9 @@
       "home_ar": "قرطاجنة",
       "away_ar": "إشبيلية",
       "kickoff": "2026-12-15T22:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
+      "status": "halftime",
+      "home_score": 0,
+      "away_score": 0,
       "channel": "شاهد",
       "venue": "Estadio Municipal Cartagonova",
       "venue_ar": "ملعب كارتاخونوفا",
@@ -4404,20 +4435,20 @@
             "grid": "10"
           },
           {
-            "player_id": "214367",
-            "name": "Clavería",
-            "name_ar": null,
-            "image": null,
-            "number": "6",
-            "position": "LM",
-            "grid": "4"
-          },
-          {
             "player_id": "277719",
             "name": "Jean Jules Sepp Mvondo",
             "name_ar": null,
             "image": null,
             "number": "15",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "214367",
+            "name": "Clavería",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
             "position": "RM",
             "grid": "8"
           },
@@ -4505,20 +4536,20 @@
             "grid": "10"
           },
           {
-            "player_id": "422137",
-            "name": "Nico Guillén",
-            "name_ar": null,
-            "image": null,
-            "number": "27",
-            "position": "LM",
-            "grid": "4"
-          },
-          {
             "player_id": "356228",
             "name": "Manu Bueno",
             "name_ar": null,
             "image": null,
             "number": "14",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "422137",
+            "name": "Nico Guillén",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
             "position": "RM",
             "grid": "8"
           },
@@ -4792,9 +4823,9 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Cartagena x Sevilla — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T20:14:56.909075+02:00"
+        "fetched_at": "2026-12-15T22:02:23.350997+02:00"
       },
-      "worker_minute": "3'",
+      "worker_minute": "13'",
       "channels": [
         {
           "name": "شاهد",
@@ -4837,7 +4868,7 @@
       "commentators": [
         "عبدالله الشهري"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906039,
@@ -4849,9 +4880,9 @@
       "home_ar": "أنتقيرة",
       "away_ar": "فياريال",
       "kickoff": "2026-12-15T22:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
+      "status": "halftime",
+      "home_score": 0,
+      "away_score": 0,
       "channel": "شاهد",
       "venue": "Estadio El Maulí",
       "venue_ar": "ملعب الماولي",
@@ -4925,11 +4956,11 @@
             "grid": "8"
           },
           {
-            "player_id": "329689",
-            "name": "Rafael Diz",
+            "player_id": "300279",
+            "name": "Cristian Fernández",
             "name_ar": null,
             "image": null,
-            "number": "8",
+            "number": "14",
             "position": "RM",
             "grid": "7"
           },
@@ -4952,11 +4983,11 @@
             "grid": "11"
           },
           {
-            "player_id": "300279",
-            "name": "Cristian Fernández",
+            "player_id": "329689",
+            "name": "Rafael Diz",
             "name_ar": null,
             "image": null,
-            "number": "14",
+            "number": "8",
             "position": "RF",
             "grid": "10"
           }
@@ -4972,30 +5003,12 @@
             "grid": "1"
           },
           {
-            "player_id": "248276",
-            "name": "Alex Freeman",
-            "name_ar": null,
-            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/248276.png",
-            "number": "3",
-            "position": "D",
-            "grid": "2"
-          },
-          {
-            "player_id": "289072",
-            "name": "Sergi Cardona",
-            "name_ar": null,
-            "image": null,
-            "number": "23",
-            "position": "D",
-            "grid": "3"
-          },
-          {
             "player_id": "368878",
             "name": "Pau Navarro",
             "name_ar": null,
             "image": null,
             "number": "6",
-            "position": "D",
+            "position": "CD-L",
             "grid": "6"
           },
           {
@@ -5004,8 +5017,26 @@
             "name_ar": null,
             "image": null,
             "number": "8",
-            "position": "D",
+            "position": "CD-R",
             "grid": "5"
+          },
+          {
+            "player_id": "289072",
+            "name": "Sergi Cardona",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "248276",
+            "name": "Alex Freeman",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/248276.png",
+            "number": "3",
+            "position": "RB",
+            "grid": "2"
           },
           {
             "player_id": "415438",
@@ -5013,26 +5044,8 @@
             "name_ar": null,
             "image": null,
             "number": "16",
-            "position": "M",
-            "grid": "4"
-          },
-          {
-            "player_id": "331047",
-            "name": "Ilias Akhomach",
-            "name_ar": null,
-            "image": null,
-            "number": "11",
-            "position": "M",
-            "grid": "7"
-          },
-          {
-            "player_id": "3101324",
-            "name": "Nizar El Jmili Ben Hamou",
-            "name_ar": null,
-            "image": null,
-            "number": "27",
-            "position": "M",
-            "grid": "11"
+            "position": "CM-L",
+            "grid": "8"
           },
           {
             "player_id": "255889",
@@ -5040,8 +5053,26 @@
             "name_ar": null,
             "image": null,
             "number": "18",
-            "position": "M",
-            "grid": "8"
+            "position": "CM-R",
+            "grid": "4"
+          },
+          {
+            "player_id": "3101324",
+            "name": "Nizar El Jmili Ben Hamou",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "LM",
+            "grid": "11"
+          },
+          {
+            "player_id": "331047",
+            "name": "Ilias Akhomach",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "RM",
+            "grid": "7"
           },
           {
             "player_id": "192133",
@@ -5049,7 +5080,7 @@
             "name_ar": null,
             "image": null,
             "number": "22",
-            "position": "F",
+            "position": "CF-L",
             "grid": "9"
           },
           {
@@ -5058,7 +5089,7 @@
             "name_ar": null,
             "image": null,
             "number": "7",
-            "position": "F",
+            "position": "CF-R",
             "grid": "10"
           }
         ],
@@ -5304,9 +5335,18 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Antequera x Villarreal — 2026-12-15 22:00 القاهرة",
-        "fetched_at": "2026-12-15T20:14:56.909075+02:00"
+        "fetched_at": "2026-12-15T22:02:23.350997+02:00"
       },
-      "worker_minute": "3'",
+      "worker_minute": "13'",
+      "worker_last_event": {
+        "seq": 1000001,
+        "type": "yellow_card",
+        "minute": 10,
+        "team": "home",
+        "player": null,
+        "photo": null,
+        "id": null
+      },
       "channels": [
         {
           "name": "Sky Sport Arena",
@@ -5405,7 +5445,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4789400,
@@ -5449,7 +5489,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4789394,
@@ -5493,7 +5533,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4804806,
@@ -5518,7 +5558,7 @@
       "channel_ar": null,
       "commentator": "طارق الأدور",
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4789399,
@@ -5562,7 +5602,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4804799,
@@ -5627,7 +5667,7 @@
       "commentators": [
         "محمد الغياتي"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4804805,
@@ -5692,7 +5732,7 @@
       "commentators": [
         "محمد مصطفى عفيفي"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906029,
@@ -5722,7 +5762,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906036,
@@ -5752,7 +5792,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906051,
@@ -5778,7 +5818,7 @@
       "channel_ar": null,
       "commentator": "أحمد إبراهيم",
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886863,
@@ -5873,7 +5913,7 @@
       "commentators": [
         "محمد المبروكي"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4856829,
@@ -5917,7 +5957,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886861,
@@ -6034,7 +6074,7 @@
       "commentators": [
         "عبدالله الغامدي"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906027,
@@ -6066,7 +6106,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906031,
@@ -6097,7 +6137,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906032,
@@ -6127,7 +6167,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906034,
@@ -6156,7 +6196,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4789395,
@@ -6230,7 +6270,7 @@
           "primary": true
         }
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4789397,
@@ -6274,7 +6314,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906049,
@@ -6300,7 +6340,7 @@
       "channel_ar": null,
       "commentator": "عبد العزيز الزيد",
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906050,
@@ -6326,7 +6366,7 @@
       "channel_ar": null,
       "commentator": "عبدالله المحيسن",
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828834,
@@ -6421,7 +6461,7 @@
       "commentators": [
         "حسن العيدروس"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828835,
@@ -6453,7 +6493,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828836,
@@ -6548,7 +6588,7 @@
       "commentators": [
         "سمير اليعقوبي"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828837,
@@ -6643,7 +6683,7 @@
       "commentators": [
         "محمد نضال"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828838,
@@ -6738,7 +6778,7 @@
       "commentators": [
         "بكر علوان"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828839,
@@ -6833,7 +6873,7 @@
       "commentators": [
         "عامر الخوذيري"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828840,
@@ -6928,7 +6968,7 @@
       "commentators": [
         "أحمد سوكو"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828841,
@@ -7023,7 +7063,7 @@
       "commentators": [
         "أحمد عبده"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828842,
@@ -7055,7 +7095,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828843,
@@ -7172,7 +7212,7 @@
       "commentators": [
         "علي محمد علي"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828844,
@@ -7204,7 +7244,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828845,
@@ -7236,7 +7276,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828846,
@@ -7331,7 +7371,7 @@
       "commentators": [
         "أحمد البلوشي"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828847,
@@ -7426,7 +7466,7 @@
       "commentators": [
         "أحمد فؤاد"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828848,
@@ -7521,7 +7561,7 @@
       "commentators": [
         "باسم الزير"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828849,
@@ -7616,7 +7656,7 @@
       "commentators": [
         "عبدالله الغامدي"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828850,
@@ -7733,7 +7773,7 @@
       "commentators": [
         "منتصر الأزهري"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4828851,
@@ -7828,7 +7868,7 @@
       "commentators": [
         "جواد بدة"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4887227,
@@ -7853,7 +7893,7 @@
       "attendance": 0,
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906028,
@@ -7887,7 +7927,7 @@
       "commentator_ar": "عصام عبده",
       "commentator": "عصام عبده",
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4906037,
@@ -7918,7 +7958,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4789396,
@@ -7941,16 +7981,16 @@
       "lineups_available": true,
       "goals": [],
       "lineups_365": {
-        "home": 11,
+        "home": 0,
         "away": 11,
-        "home_formation": "4-4-2",
-        "away_formation": "3-4-3",
+        "home_formation": null,
+        "away_formation": "4-1-4-1",
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4789393,
@@ -7974,15 +8014,15 @@
       "goals": [],
       "lineups_365": {
         "home": 11,
-        "away": 11,
-        "home_formation": "4-3-3",
-        "away_formation": "4-1-4-1",
+        "away": 0,
+        "home_formation": "4-2-3-1",
+        "away_formation": null,
         "source": "365scores.com"
       },
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886669,
@@ -8096,7 +8136,7 @@
       "commentators": [
         "جواد بدة"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4732588,
@@ -8128,7 +8168,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886676,
@@ -8237,7 +8277,7 @@
       "commentators": [
         "عصام الشوالي"
       ],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4904316,
@@ -8266,7 +8306,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4755309,
@@ -8298,7 +8338,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4732586,
@@ -8324,7 +8364,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4741949,
@@ -8350,7 +8390,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4750743,
@@ -8365,10 +8405,10 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null,
+      "channel": "بى ان سبورت 1HD",
       "venue": "Ramón Sánchez Pizjuán Stadium",
       "attendance": 0,
-      "channel_ar": null,
+      "channel_ar": "بي إن سبورت 1 HD",
       "referee_ar": "90",
       "referee": "90",
       "venue_ar": null,
@@ -8377,8 +8417,131 @@
         "away": 11,
         "source": "worker:expected_lineups"
       },
-      "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels": [
+        {
+          "name": "بى ان سبورت 1HD",
+          "name_ar": "بي إن سبورت 1",
+          "name_en": "beIN Sports MENA 1",
+          "channel_id": "beinsports1",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "satellites": [
+            {
+              "satellite": "Eutelsat 8 West B",
+              "position": "8.0W",
+              "frequency": 11013.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 1 HD",
+              "transponder_id": "eutelsat-8-west-b-110128h",
+              "primary": true,
+              "verified": true
+            },
+            {
+              "satellite": "Astra 1N",
+              "position": "19.2E",
+              "frequency": 12168.7,
+              "polarity": "V",
+              "symbol_rate": 29700,
+              "fec": "2/3",
+              "standard": "DVB-S2",
+              "encryption": "Nagravision 3 Viaccess 4.0",
+              "service_name": "BeIN Sport 1 HD",
+              "transponder_id": "astra-1n-121687v",
+              "primary": false,
+              "verified": true
+            },
+            {
+              "satellite": "Es'hail-2",
+              "position": "26.0E",
+              "frequency": 10810.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 1 HD",
+              "transponder_id": "es-hail-2-108100h",
+              "primary": false,
+              "verified": true
+            },
+            {
+              "satellite": "Eutelsat 7 West A",
+              "position": "7.3W",
+              "frequency": 12245.2,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "BeIN Sport 1 HD",
+              "transponder_id": "eutelsat-7-west-a-122452v",
+              "primary": false,
+              "verified": true
+            }
+          ],
+          "sources": []
+        }
+      ],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 1 HD",
+          "transponder_id": "eutelsat-8-west-b-110128h",
+          "primary": true
+        },
+        {
+          "satellite": "Astra 1N",
+          "position": "19.2E",
+          "frequency": 12168.7,
+          "polarity": "V",
+          "symbol_rate": 29700,
+          "fec": "2/3",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3 Viaccess 4.0",
+          "service_name": "BeIN Sport 1 HD",
+          "transponder_id": "astra-1n-121687v",
+          "primary": false
+        },
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 1 HD",
+          "transponder_id": "es-hail-2-108100h",
+          "primary": false
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245.2,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "BeIN Sport 1 HD",
+          "transponder_id": "eutelsat-7-west-a-122452v",
+          "primary": false
+        }
+      ],
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886717,
@@ -8402,7 +8565,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4732583,
@@ -8428,7 +8591,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4755300,
@@ -8452,7 +8615,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4755303,
@@ -8476,7 +8639,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4755304,
@@ -8502,7 +8665,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4755306,
@@ -8528,7 +8691,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4741944,
@@ -8554,7 +8717,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4741946,
@@ -8580,7 +8743,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4741951,
@@ -8604,7 +8767,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4750742,
@@ -8632,7 +8795,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4876356,
@@ -8656,7 +8819,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886674,
@@ -8680,7 +8843,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886675,
@@ -8699,7 +8862,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886719,
@@ -8718,7 +8881,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886721,
@@ -8737,7 +8900,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4732589,
@@ -8763,7 +8926,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4750744,
@@ -8778,18 +8941,87 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null,
+      "channel": "بى ان سبورت 3 HD",
       "venue": "Estadio de Vallecas",
       "attendance": 0,
-      "channel_ar": null,
+      "channel_ar": "بي إن سبورت 3 HD",
       "venue_ar": null,
       "lineups_worker": {
         "home": 11,
         "away": 11,
         "source": "worker:expected_lineups"
       },
-      "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels": [
+        {
+          "name": "بى ان سبورت 3 HD",
+          "name_ar": "بي إن سبورت 3",
+          "name_en": "beIN Sports MENA 3",
+          "channel_id": "beinsports3",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "satellites": [
+            {
+              "satellite": "Eutelsat 8 West B",
+              "position": "8.0W",
+              "frequency": 11013.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 3 HD",
+              "transponder_id": "eutelsat-8-west-b-110128h",
+              "primary": true,
+              "verified": true
+            },
+            {
+              "satellite": "Es'hail-2",
+              "position": "26.0E",
+              "frequency": 10810.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 3 HD",
+              "transponder_id": "es-hail-2-108100h",
+              "primary": false,
+              "verified": true
+            }
+          ],
+          "sources": []
+        }
+      ],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 3 HD",
+          "transponder_id": "eutelsat-8-west-b-110128h",
+          "primary": true
+        },
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 3 HD",
+          "transponder_id": "es-hail-2-108100h",
+          "primary": false
+        }
+      ],
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4732581,
@@ -8815,7 +9047,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4732582,
@@ -8841,7 +9073,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4741942,
@@ -8867,7 +9099,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4741943,
@@ -8893,7 +9125,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4741948,
@@ -8917,7 +9149,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4755305,
@@ -8941,7 +9173,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4750749,
@@ -8956,18 +9188,87 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null,
+      "channel": "بى ان سبورت 8 HD",
       "venue": "Balaidos",
       "attendance": 0,
-      "channel_ar": null,
+      "channel_ar": "بي إن سبورت 8 HD",
       "venue_ar": null,
       "lineups_worker": {
         "home": 11,
         "away": 11,
         "source": "worker:expected_lineups"
       },
-      "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels": [
+        {
+          "name": "بى ان سبورت 8 HD",
+          "name_ar": "بي إن سبورت 8",
+          "name_en": "beIN Sports MENA 8",
+          "channel_id": "beinsports8",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "satellites": [
+            {
+              "satellite": "Eutelsat 8 West B",
+              "position": "8.0W",
+              "frequency": 11054.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 8 HD",
+              "transponder_id": "eutelsat-8-west-b-110542h",
+              "primary": true,
+              "verified": true
+            },
+            {
+              "satellite": "Es'hail-2",
+              "position": "26.0E",
+              "frequency": 10810.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 8 HD",
+              "transponder_id": "es-hail-2-108100v",
+              "primary": false,
+              "verified": true
+            }
+          ],
+          "sources": []
+        }
+      ],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11054.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 8 HD",
+          "transponder_id": "eutelsat-8-west-b-110542h",
+          "primary": true
+        },
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810.0,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 8 HD",
+          "transponder_id": "es-hail-2-108100v",
+          "primary": false
+        }
+      ],
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4876357,
@@ -8991,7 +9292,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886673,
@@ -9015,7 +9316,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886677,
@@ -9034,7 +9335,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886716,
@@ -9058,7 +9359,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886720,
@@ -9082,7 +9383,7 @@
       "goals": [],
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4741950,
@@ -9112,7 +9413,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4755302,
@@ -9136,7 +9437,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4732587,
@@ -9162,7 +9463,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4750746,
@@ -9177,18 +9478,87 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null,
+      "channel": "بى ان سبورت 3 HD",
       "venue": "Estadio Coliseum",
       "attendance": 0,
-      "channel_ar": null,
+      "channel_ar": "بي إن سبورت 3 HD",
       "venue_ar": null,
       "lineups_worker": {
         "home": 11,
         "away": 11,
         "source": "worker:expected_lineups"
       },
-      "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels": [
+        {
+          "name": "بى ان سبورت 3 HD",
+          "name_ar": "بي إن سبورت 3",
+          "name_en": "beIN Sports MENA 3",
+          "channel_id": "beinsports3",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "satellites": [
+            {
+              "satellite": "Eutelsat 8 West B",
+              "position": "8.0W",
+              "frequency": 11013.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 3 HD",
+              "transponder_id": "eutelsat-8-west-b-110128h",
+              "primary": true,
+              "verified": true
+            },
+            {
+              "satellite": "Es'hail-2",
+              "position": "26.0E",
+              "frequency": 10810.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 3 HD",
+              "transponder_id": "es-hail-2-108100h",
+              "primary": false,
+              "verified": true
+            }
+          ],
+          "sources": []
+        }
+      ],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 3 HD",
+          "transponder_id": "eutelsat-8-west-b-110128h",
+          "primary": true
+        },
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 3 HD",
+          "transponder_id": "es-hail-2-108100h",
+          "primary": false
+        }
+      ],
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4750752,
@@ -9203,18 +9573,87 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null,
+      "channel": "بى ان سبورت 3 HD",
       "venue": "Mendizorrotza",
       "attendance": 0,
-      "channel_ar": null,
+      "channel_ar": "بي إن سبورت 3 HD",
       "venue_ar": null,
       "lineups_worker": {
         "home": 11,
         "away": 11,
         "source": "worker:expected_lineups"
       },
-      "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels": [
+        {
+          "name": "بى ان سبورت 3 HD",
+          "name_ar": "بي إن سبورت 3",
+          "name_en": "beIN Sports MENA 3",
+          "channel_id": "beinsports3",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "satellites": [
+            {
+              "satellite": "Eutelsat 8 West B",
+              "position": "8.0W",
+              "frequency": 11013.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 3 HD",
+              "transponder_id": "eutelsat-8-west-b-110128h",
+              "primary": true,
+              "verified": true
+            },
+            {
+              "satellite": "Es'hail-2",
+              "position": "26.0E",
+              "frequency": 10810.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 3 HD",
+              "transponder_id": "es-hail-2-108100h",
+              "primary": false,
+              "verified": true
+            }
+          ],
+          "sources": []
+        }
+      ],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 3 HD",
+          "transponder_id": "eutelsat-8-west-b-110128h",
+          "primary": true
+        },
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 3 HD",
+          "transponder_id": "es-hail-2-108100h",
+          "primary": false
+        }
+      ],
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4755301,
@@ -9240,7 +9679,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4886715,
@@ -9264,7 +9703,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4732590,
@@ -9290,7 +9729,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4750748,
@@ -9305,21 +9744,90 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null,
+      "channel": "بى ان سبورت 3 HD",
       "venue": "Estadio Abanca-Riazor",
       "venue_ar": "ملعب ريازور",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "channel_ar": null,
+      "channel_ar": "بي إن سبورت 3 HD",
       "lineups_worker": {
         "home": 11,
         "away": 11,
         "source": "worker:expected_lineups"
       },
-      "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels": [
+        {
+          "name": "بى ان سبورت 3 HD",
+          "name_ar": "بي إن سبورت 3",
+          "name_en": "beIN Sports MENA 3",
+          "channel_id": "beinsports3",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "satellites": [
+            {
+              "satellite": "Eutelsat 8 West B",
+              "position": "8.0W",
+              "frequency": 11013.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 3 HD",
+              "transponder_id": "eutelsat-8-west-b-110128h",
+              "primary": true,
+              "verified": true
+            },
+            {
+              "satellite": "Es'hail-2",
+              "position": "26.0E",
+              "frequency": 10810.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 3 HD",
+              "transponder_id": "es-hail-2-108100h",
+              "primary": false,
+              "verified": true
+            }
+          ],
+          "sources": []
+        }
+      ],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 3 HD",
+          "transponder_id": "eutelsat-8-west-b-110128h",
+          "primary": true
+        },
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 3 HD",
+          "transponder_id": "es-hail-2-108100h",
+          "primary": false
+        }
+      ],
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4876161,
@@ -9343,7 +9851,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4876160,
@@ -9367,7 +9875,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4741947,
@@ -9393,7 +9901,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4750750,
@@ -9408,18 +9916,87 @@
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
-      "channel": null,
+      "channel": "بى ان سبورت 3 HD",
       "venue": "San Mamés",
       "attendance": 0,
-      "channel_ar": null,
+      "channel_ar": "بي إن سبورت 3 HD",
       "venue_ar": null,
       "lineups_worker": {
         "home": 11,
         "away": 11,
         "source": "worker:expected_lineups"
       },
-      "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels": [
+        {
+          "name": "بى ان سبورت 3 HD",
+          "name_ar": "بي إن سبورت 3",
+          "name_en": "beIN Sports MENA 3",
+          "channel_id": "beinsports3",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "satellites": [
+            {
+              "satellite": "Eutelsat 8 West B",
+              "position": "8.0W",
+              "frequency": 11013.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 3 HD",
+              "transponder_id": "eutelsat-8-west-b-110128h",
+              "primary": true,
+              "verified": true
+            },
+            {
+              "satellite": "Es'hail-2",
+              "position": "26.0E",
+              "frequency": 10810.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "2/3",
+              "standard": "DVB-S2 8PSK",
+              "encryption": "encrypted",
+              "service_name": "beIN Sports 3 HD",
+              "transponder_id": "es-hail-2-108100h",
+              "primary": false,
+              "verified": true
+            }
+          ],
+          "sources": []
+        }
+      ],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 3 HD",
+          "transponder_id": "eutelsat-8-west-b-110128h",
+          "primary": true
+        },
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 3 HD",
+          "transponder_id": "es-hail-2-108100h",
+          "primary": false
+        }
+      ],
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4804814,
@@ -9438,7 +10015,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4804815,
@@ -9457,7 +10034,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4804816,
@@ -9476,7 +10053,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     },
     {
       "game_id": 4804817,
@@ -9495,7 +10072,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-15T20:04:07Z"
+      "channels_updated_at": "2026-12-15T20:13:55Z"
     }
   ]
 }

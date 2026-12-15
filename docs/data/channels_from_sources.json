@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-15T22:01:54.462007+02:00",
+  "updated_at": "2026-12-15T22:12:17.305364+02:00",
   "entries": [
     {
       "game_id": 4886862,
       "match": "Manchester City x Bradford",
       "kickoff": "2026-12-15T22:00:00+02:00",
       "channel": "beIN SPORTS 1",
-      "already_set": null,
+      "already_set": "beIN SPORTS 1",
       "votes": 1,
       "sources": [
         "sport_news_6"

@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-15T21:56:46.254678+02:00",
+  "updated_at": "2026-12-15T22:06:59.203263+02:00",
   "source": "espn.com",
-  "targets": 58,
-  "groups": 21,
+  "targets": 56,
+  "groups": 20,
   "http_statuses": [
     200,
     400
   ],
-  "events_total": 57,
+  "events_total": 52,
   "fixtures_total": 109,
-  "matched": 35,
-  "match_rate_pct": 32.1,
-  "summaries": 35,
-  "lineups_any": 2,
-  "lineups_complete": 2,
-  "fixtures_completed": 35,
+  "matched": 33,
+  "match_rate_pct": 30.3,
+  "summaries": 33,
+  "lineups_any": 0,
+  "lineups_complete": 0,
+  "fixtures_completed": 33,
   "standings": {
     "eng.1": 20,
     "esp.1": 20,
@@ -35,7 +35,6 @@
     "esp.1:20261219": 200,
     "esp.1:20261220": 200,
     "esp.1:20261221": 200,
-    "esp.copa_del_rey:20261215": 200,
     "esp.copa_del_rey:20261216": 200,
     "esp.copa_del_rey:20261217": 200,
     "ger.1:20261219": 200,
@@ -70,16 +69,7 @@
     "gameInfo": [
       "venue"
     ],
-    "home_roster_first": [
-      "active",
-      "athlete",
-      "formationPlace",
-      "jersey",
-      "position",
-      "starter",
-      "subbedIn",
-      "subbedOut"
-    ]
+    "home_roster_first": []
   },
   "endpoints": [
     {
@@ -144,13 +134,6 @@
       "status": 200,
       "json": true,
       "body_head": "{\"leagues\":[{\"id\":\"740\",\"uid\":\"s:600~l:740\",\"name\":\"Spanish LALIGA\",\"abbreviation\":\"LALIGA\",\"midsizeName\":\"ESP.1\",\"slug\":\"esp.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 Spanish LALIGA\",\"type\":{\"id\":\"1\",\"type\":14357,\"name\":\"2026-27 LA"
-    },
-    {
-      "endpoint": "scoreboard:esp.copa_del_rey:20261215",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261215",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"3951\",\"uid\":\"s:600~l:3951\",\"name\":\"Spanish Copa del Rey\",\"abbreviation\":\"Copa del Rey\",\"midsizeName\":\"ESP.COPA_DEL_REY\",\"slug\":\"esp.copa_del_rey\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Spanish Copa del Rey\",\"type\""
     },
     {
       "endpoint": "scoreboard:esp.copa_del_rey:20261216",
@@ -228,20 +211,6 @@
       "status": 200,
       "json": true,
       "body_head": "{\"leagues\":[{\"id\":\"775\",\"uid\":\"s:600~l:775\",\"name\":\"UEFA Champions League\",\"abbreviation\":\"UEFA Champions League\",\"midsizeName\":\"UEFA.CHAMPIONS\",\"slug\":\"uefa.champions\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 UEFA Champions League\",\""
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938072",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938072",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"5419\",\"uid\":\"s:600~t:5419\",\"slug\":\"esp.fc_cartagena\",\"location\":\"FC Cartagena\",\"name\":\"FC Cartagena\",\"abbreviation\":\"CAR\",\"displayName\":\"FC Cartagena\",\"shortDisplayName\":\"FC Cartagena\",\"color\":\"000000\",\"alternateColor\":\"000000\",\"logo\":\"https://a.espncdn.com/i/tea"
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938087",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938087",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"9449\",\"uid\":\"s:600~t:9449\",\"slug\":\"betbrain.antequera_cf\",\"location\":\"Antequera CF\",\"name\":\"Antequera CF\",\"abbreviation\":\"ANT\",\"displayName\":\"Antequera CF\",\"shortDisplayName\":\"Antequera CF\",\"color\":\"000000\",\"alternateColor\":\"C60000\"},\"statistics\":[{\"name\":\"goalDi"
     },
     {
       "endpoint": "summary:esp.copa_del_rey:401938082",

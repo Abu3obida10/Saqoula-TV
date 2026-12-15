@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-15T22:01:54.548077+02:00",
+  "updated_at": "2026-12-15T22:12:17.428173+02:00",
   "matches_total": 109,
   "commentator_before": 0,
   "commentator_after": 10,
   "referee_before": 42,
   "referee_after": 44,
-  "referee_arabic_before": 2,
+  "referee_arabic_before": 3,
   "referee_arabic_after": 6,
   "venue_before": 86,
   "venue_after": 86,
@@ -13,25 +13,13 @@
   "venue_arabic_after": 67,
   "arabic_names_filled": 3,
   "matches_json_cards_linked": 3,
-  "game_details_fields_filled": 6,
+  "game_details_fields_filled": 13,
   "added_this_run": {
     "commentator_ar": 7,
     "referee_ar": 0,
     "venue_ar": 0
   },
   "conflicts_skipped": [
-    {
-      "game_id": 4906030,
-      "match": "Real Zaragoza x FC Barcelona",
-      "field": "commentator_ar",
-      "reason": "تعادل بين مصدرين",
-      "candidates": [
-        "أحمد النفيسة",
-        "أحمد النفيسة ملعب إيبيركاخا",
-        "أحمد النفسية",
-        "أحمد النفيسة استاد إيبيركايا"
-      ]
-    },
     {
       "game_id": 4804787,
       "match": "El Qanah FC x Al Ittehad",
@@ -80,6 +68,22 @@
       "text": "🚨 ⚽️ | بداية المُباراة [الدوري الإنجليزي - الجولة الخامسة عشرة] : • [ ⚽️ ] توتنهام هوتسبير 🆚 هال سيتي [ ⚽️ ] 📺 • القناة "
     },
     {
+      "channel": "magicoo3",
+      "post": "https://t.me/magicoo3/36636",
+      "name": "حسن العيدروس ملعب الاتحاد",
+      "field": "commentator",
+      "matched": false,
+      "text": "🚨 🏴󠁧󠁢󠁥󠁮󠁧󠁿 | بداية المُباراة [كأس الرابطة الإنجليزية - ربع النهائي]: • [ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 ] مانشستر سيتي 🆚 برادفورد سيتي [ 🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+    },
+    {
+      "channel": "magicoo3",
+      "post": "https://t.me/magicoo3/36637",
+      "name": "أحمد النفيسة ملعب إيبيركاخا",
+      "field": "commentator",
+      "matched": true,
+      "text": "🚨 ⚽️ | بداية المُباراة [كأس ملك إسبانيا - دور الـ32]: • [ 🇪🇸 ] ريال سرقسطة 🆚 برشلونة [ 🇪🇸 ] 📺 - القناة: منقولة عبر منصة "
+    },
+    {
       "channel": "Offsideahdaff",
       "post": "https://t.me/Offsideahdaff/396934",
       "name": "أحمد النفيسة ملعب إيبيركاخا",
@@ -94,14 +98,6 @@
       "field": "commentator",
       "matched": false,
       "text": "🚨 🏴󠁧󠁢󠁥󠁮󠁧󠁿 | بداية المُباراة [كأس الرابطة الإنجليزية - ربع النهائي]: • [ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 ] مانشستر سيتي 🆚 برادفورد سيتي [ 🏴󠁧󠁢󠁥󠁮󠁧󠁿"
-    },
-    {
-      "channel": "YSMSPRZ72",
-      "post": "https://t.me/YSMSPRZ72/123486",
-      "name": "أحمد النفسية",
-      "field": "commentator",
-      "matched": true,
-      "text": "✅ ⚽️ | بداية المُباراة [كأس ملك إسبانيا - دور الـ 32]: • [ ⚽️ ] برشلونة 🆚 ريال سرقسطة [ 🟠 ] 📺 • القناة : MBC شاهد. 🎙 • ا"
     },
     {
       "channel": "mercato077",
@@ -138,76 +134,13 @@
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "26 قناة، 449 بوست، 10 فيهم كلمة معلق/حكم، 6 فيهم اسم، 4 اتطبقوا"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4789398)",
-      "kind": "site",
-      "status": "error",
-      "note": "fetch_failed:HTTPError",
-      "url": "https://www.yallakora.com/ksa-league/3040/match/115188/%d8%a7%d9%84%d8%ad%d8%b2%d9%85-%d8%a7%d9%84%d9%82%d8%a7%d8%af%d8%b3%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4906030)",
-      "kind": "site",
-      "status": "error",
-      "note": "fetch_failed:HTTPError",
-      "url": "https://www.yallakora.com/copa-del-rey/3073/match/115155/%d8%b1%d9%8a%d8%a7%d9%84-%d8%b3%d8%b1%d9%82%d8%b3%d8%b7%d8%a9-%d8%a8%d8%b1%d8%b4%d9%84%d9%88%d9%86%d8%a9--%d9%83%d8%a3%d8%b3-%d9%85%d9%84%d9%83-%d8%a3%d8%b3%d8%a8%d8%a7%d9%86%d9%8a%d8%a7"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4906033)",
-      "kind": "site",
-      "status": "error",
-      "note": "fetch_failed:HTTPError",
-      "url": "https://www.yallakora.com/copa-del-rey/3073/match/115154/%d9%83%d8%a7%d8%b1%d8%aa%d8%a7%d8%ae%d9%8a%d9%86%d8%a7-%d8%a7%d8%b4%d8%a8%d9%8a%d9%84%d9%8a%d8%a9--%d9%83%d8%a3%d8%b3-%d9%85%d9%84%d9%83-%d8%a3%d8%b3%d8%a8%d8%a7%d9%86%d9%8a%d8%a7"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4904316)",
-      "kind": "site",
-      "status": "error",
-      "note": "fetch_failed:HTTPError",
-      "url": "https://www.yallakora.com/african-confederation-cup/3051/match/115120/%d8%b4%d8%a8%d8%a7%d8%a8-%d8%a8%d9%84%d9%88%d8%b2%d8%af%d8%a7%d8%af-%d8%a3%d8%b3-%d9%85%d8%a7%d9%86%d9%8a%d9%85%d8%a7-%d9%8a%d9%88%d9%86%d9%8a%d9%88%d9%86-%d8%a7%d9%84%d9%83%d9%88%d9%86%d9%81%d9%8a%d8%af%d8%b1%d8%a7%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a9"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4741949)",
-      "kind": "site",
-      "status": "error",
-      "note": "fetch_failed:HTTPError",
-      "url": "https://www.yallakora.com/epl/3033/match/115069/%d8%a8%d8%b1%d9%8a%d9%86%d8%aa%d9%81%d9%88%d8%b1%d8%af-%d9%86%d9%8a%d9%88%d9%83%d8%a7%d8%b3%d9%84-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4886717)",
-      "kind": "site",
-      "status": "error",
-      "note": "fetch_failed:HTTPError",
-      "url": "https://www.yallakora.com/african-confederation-cup/3051/match/114187/%d8%b1%d9%8a%d8%af-%d8%a3%d8%b1%d9%88%d8%b3-%d8%b3%d9%8a%d9%86%d8%ac%d9%8a%d8%af%d8%a7-%d8%a8%d9%84%d8%a7%d9%83-%d8%b3%d8%aa%d8%a7%d8%b1%d8%b2-%d8%a7%d9%84%d9%83%d9%88%d9%86%d9%81%d9%8a%d8%af%d8%b1%d8%a7%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a9"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4741944)",
-      "kind": "site",
-      "status": "error",
-      "note": "fetch_failed:HTTPError",
-      "url": "https://www.yallakora.com/epl/3033/match/115071/%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d8%b3%d9%8a%d8%aa%d9%8a-%d9%87%d8%a7%d9%84-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4741946)",
-      "kind": "site",
-      "status": "error",
-      "note": "fetch_failed:HTTPError",
-      "url": "https://www.yallakora.com/epl/3033/match/115070/%d9%84%d9%8a%d8%af%d8%b2-%d9%8a%d9%88%d9%86%d8%a7%d9%8a%d8%aa%d8%af-%d9%81%d9%88%d9%84%d9%87%d8%a7%d9%85-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a"
-    },
-    {
-      "name": "yallakora.com (صفحة المباراة 4886719)",
-      "kind": "site",
-      "status": "error",
-      "note": "fetch_failed:HTTPError",
-      "url": "https://www.yallakora.com/african-confederation-cup/3051/match/114189/%d8%af%d9%8a%d8%b1%d8%a8%d8%a7%d9%86-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a3%d9%87%d9%84%d9%8a-%d8%b7%d8%b1%d8%a7%d8%a8%d9%84%d8%b3-%d8%a7%d9%84%d9%83%d9%88%d9%86%d9%81%d9%8a%d8%af%d8%b1%d8%a7%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a9"
+      "note": "26 قناة، 453 بوست، 11 فيهم كلمة معلق/حكم، 7 فيهم اسم، 4 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
       "kind": "site",
-      "status": "error",
-      "note": "9 صفحة، 0 فيها بيانات، 9 فشلت"
+      "status": "skipped",
+      "note": "0 صفحة، 0 فيها بيانات، 0 فشلت"
     }
   ],
   "evidence": [
@@ -312,12 +245,82 @@
       "status": "error"
     },
     {
+      "name": "mi2040mim",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "mj_aldamkhi",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "TOSPORTHD",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "kuwaity__10",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "euroAS2020",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "Fotball_Today",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "ASK_JEDDAH2018",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "7ASRI_SPORTS",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "MOCODE11",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "eisa_news",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
       "name": "Saad_iQ7",
       "kind": "x",
       "status": "blocked"
     },
     {
+      "name": "Siiros2",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "SfrSport_",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "Khzammm",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
       "name": "Goal_X2",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "ml3b_football",
       "kind": "x",
       "status": "blocked"
     }

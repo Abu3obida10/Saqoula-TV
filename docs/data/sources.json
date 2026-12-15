@@ -1,9 +1,9 @@
 {
-  "probed_at": "2026-12-15T22:01:21.673412+02:00",
+  "probed_at": "2026-12-15T22:11:50.153519+02:00",
   "total": 52,
   "summary": {
-    "ok": 43,
-    "blocked": 3,
+    "ok": 29,
+    "blocked": 17,
     "empty": 5,
     "error": 1
   },
@@ -15,15 +15,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "الدوري الايطالي - الجولة 15 يوفنتوس 1 : 1 مونزا ، توري حسابي عبر تويتر : moha_waheed_rma@",
-        "الدوري الايطالي - الجولة 15 يوفنتوس 1 : 2 مونزا ، غاتي بمرماه حسابي عبر تويتر : moha_waheed_rma@",
-        "حصريا عبر تطبيق شاهدفقط"
+        "حصريا عبر تطبيق شاهدفقط",
+        "دوري روشن - الجولة 16 الحزم 0 : 1 القادسية ، كينيونيس حسابي عبر تويتر : moha_waheed_rma@",
+        "دوري روشن - الجولة 16 الحزم 0 : 2 القادسية ، ريتيغي حسابي عبر تويتر : moha_waheed_rma@"
       ],
       "title": "اهداف المباريات ⚽️⚽️",
       "post_count": 17,
       "note": null,
       "final_url": "https://t.me/s/onsidear2",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -32,15 +32,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "🚨 🚨 🚨 عـــاجـــل 🚨 🚨 🚨 🫦 🇪🇬 تغيير موعد مباراة الزمالك وبيراميدز لتصبح يوم الأحد 27 ديسمبر، بدلًا من الأثنين 28 ديسمبر.",
-        "🚨 🚨 🚨 رســــمـــيًّـــا 🚨 🚨 🚨 🍗 ☺️ رابطة الأندية تُعلن تعديل موعد مُباراة الأهلي ضد الإتحاد السكندري بالدوري لتقام في يوم 28 بدلاً من 29 ديسمبر.",
-        "جووووووووووووول تاااني الاهليييي علي محمووود اسيستتت العالمي بن شرقي"
+        "جووووووووووووول راااابع الاهلييي محمد هانييييي ⚽️ 🔥",
+        "هدف هاني فكرني ب هدف أحمد فتحي في المصري 🫶🏻 ♥️ ♥️ 🦅",
+        "التفاعل فين ي أهلاوية؟؟؟ 🔥 🔥 🔥"
       ],
       "title": "أهداف المباريات | magico",
       "post_count": 19,
       "note": null,
       "final_url": "https://t.me/s/magicoo3",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -53,7 +53,7 @@
       "post_count": 0,
       "note": "no_posts_found",
       "final_url": "https://t.me/matches_today2317260",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -68,7 +68,7 @@
       "post_count": 1,
       "note": null,
       "final_url": "https://t.me/s/infosat44",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -81,7 +81,7 @@
       "post_count": 0,
       "note": "no_posts_found",
       "final_url": "https://t.me/s/AlwanSports",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -90,15 +90,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "⚽️ — تشكيلة برشلونة الرسمية لمواجهة ريال سرقسطة. ✅ ✅",
-        "تشكيلة مانشستر سيتي الرسمية لمواجهة برادفورد.",
-        "🔴 🔵"
+        "🗣 🔴 — هانسي فليك: \"كل مباراة لنا هي نهائي.\"",
+        "أبطال العالم في ملعب سرقسطة.",
+        "🚨 🚨 🚨 مشجع يطلب من آديمي القميص."
       ],
       "title": "اخبار كرة القدم | sport news",
-      "post_count": 17,
+      "post_count": 18,
       "note": null,
       "final_url": "https://t.me/s/sport_news_6",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -107,15 +107,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "الثانييي الأهلي ضد الاتفاق. [2-0] ويندرسون غالينو.",
-        "د41' | هدف ثانٍ لـ الأهلي ضد الاتفاق. [2-0] ⚽️ ويندرسون غالينو.",
-        "الهدف كاملًا"
+        "التعادددل الاتفاق ضد الأهلي. [2-2] عبد الإله هوساوي.",
+        "هدف ملغي للاتفاق.",
+        "لقطة ضربة جزاء الأهلي"
       ],
       "title": "OFFSIDE | أخبار الكرة و أهداف",
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/Offsideahdaff",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -124,15 +124,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "⚽️ هدف هال سيتي الأول هال سيتي [1] - 0 توتنهام",
-        "⚽️ هدف إسبانيول الأول إسبانيول [1] - 0 سيلتا فيغو",
-        "⚽️ 𝐆𝐎𝐀𝐋 Juventus [1] - 0 Monza"
+        "📊 إحصائيات الشوط الأول | يوفنتوس [1] - [0] مونزا",
+        "📊 إحصائيات الشوط الأول | هال سيتي [2] - [0] توتنهام",
+        "⚽️ 𝐆𝐎𝐀𝐋 Juventus 1 - [1] Monza"
       ],
       "title": "اهداف الكرة العالمية",
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/Europaking_md26",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -141,15 +141,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "جماهير ريال سرقسطة لحظة وصول حافلة برشلونة! 🫪",
-        "🚨 🚨 🚨 ⚽️ • تشكيلة برشلونة الرسمية لمواجهة ريال سرقسطة.",
-        "⚽️ - تشكيلة مانشستر سيتي الرسمية لمواجهة برادفورد."
+        "اريك غارسيا هو الكابتن 🔵",
+        "الخط الدفاعي فاريناس ظهير يمين كوندي اريك قلوب دفاع بالدي الظهير الايسر",
+        "كانسيلوو يهدرر الاووول"
       ],
       "title": "أهداف المباريات | YSM Sports",
-      "post_count": 18,
+      "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/YSMSPRZ72",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -163,10 +163,10 @@
         "الأهلـ،ـي والاتفاااق 📺 👇 https://t.me/+u4TUO_Ufna0yNWVk"
       ],
       "title": "أهداف وتغطية كورتك ⚽️",
-      "post_count": 8,
+      "post_count": 9,
       "note": null,
       "final_url": "https://t.me/s/Koortk_Goals",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -183,7 +183,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/FASTERGOALEGYY",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -192,15 +192,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "د6' | هدف ثانٍ لـ القادسية ضد الحزم. [2-0] ⚽️ ماتيو ريتيغي.",
-        "إعادة الهدف الثاني.",
-        "د30' | هدف أول لـ الحزم ضد القادسية. [1-2] ⚽️ أبو بكر دياكيتي. 🎯 عبد العزيز الضويحي."
+        "إعادة الهدف.",
+        "د73' | هدف خامس لـ القادسية ضد الحزم. [5-1] ⚽️ ناتشو فيرنانديز.",
+        "د76' | هدف سادس لـ القادسية ضد الحزم. [6-1] ⚽️ عبد الله آل سالم."
       ],
       "title": "𝘔𝘦𝘥𝘪𝘢 𝘖𝘧𝘧𝘴𝘪𝘥𝘦",
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/OffsideOffside1",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -209,15 +209,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "د 10’ | هدف أول هال سيتي في مرمى توتنهام هوتسبر. [1-0] ⚽️ مات كروكس.",
-        "د 16’ | هدف أول إسبانيول في مرمى سيلتا فيجو. [1-0] ⚽️ خافي هيرنانديز. 🅰️ روبرتو فيرنانديز.",
-        "د 21’ | هدف ثاني هال سيتي في مرمى توتنهام هوتسبر. [2-0] ⚽️ أوليفر مكبورني [P]."
+        "د 77' | هدف التعادل مونزا في مرمى يوفنتوس. [1-1] ⚽️ إدريسا توريه. 🅰️ أندريا كاربوني.",
+        "د 87' | هدف ثاني مونزا في مرمى يوفنتوس. [1-2] ⚽️ فيديريكو جاتي.",
+        "د 84’ | هدف التعادل سيلتا فيجو في مرمى إسبانيول. [1-1] ⚽️ ألايكس موريبا. 🅰️ فيليوت سفيدبيرج."
       ],
       "title": "YSM SPORTS | الميديا",
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/MEDIAYSMSPORTS1",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -234,7 +234,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/d_s29",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -243,15 +243,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "• 🚨 🚨 #رســـــمـيـا ً | #UEFA 🇪🇺 — توصل الاتحاد الأوروبي لكرة القدم (UEFA)، ورابطة الأندية الأوروبية (EFC)، ورابطة الدوريات الأوروبية، والاتحاد الدولي للاعبين المحترفين (FIFPRO Europe) إلى اتفاق بشأن قواعد جديدة لحماية صحة اللاعبين وإدارة أ",
         "‏• 🚨 🚨 #رامـون_ألـفـاريـز (صحفي) | ⤵️ - الصيف الماضي، كان رحيل فينيسيوس عن ريال مدريد مطروحاً بقوة بسبب الخلاف حول المطالب المالية، حيث كان أرسنال يترقب موقف اللاعب، الذي طالب أيضاً بمكافأة توقيع . - إدارة ريال مدريد كانت مستعدة لبيعه في صي",
-        "‏• 🚨 🚨 #رامـون_ألـفـاريـز (صحفي) | ⤵️ - رغم أن فلورنتينو بيريز لم يكن منخرط مباشرة في تفاصيل المفاوضات اليومية لتجديد عقد فينيسيوس إلا أنه قرر في اللحظة الحاسمة تقديم جهد إضافي وتحسين الشروط المعروضة على البرازيلي . - قوبلت هذه الخطوة بإيجا"
+        "‏• 🚨 🚨 #رامـون_ألـفـاريـز (صحفي) | ⤵️ - رغم أن فلورنتينو بيريز لم يكن منخرط مباشرة في تفاصيل المفاوضات اليومية لتجديد عقد فينيسيوس إلا أنه قرر في اللحظة الحاسمة تقديم جهد إضافي وتحسين الشروط المعروضة على البرازيلي . - قوبلت هذه الخطوة بإيجا",
+        "• 🚨 🚨 #رســـــمـيـا ً | #LALIGA 🇪🇸 — أعلنت رابطة الدوري الإسباني التوزيع المالي لعائدات حقوق البث التلفزيوني للموسم الماضي : ⚽️ — ريال مدريد : 167 مليون يورو 💰 ✅ . 🤩 🤩 🤩 🤩 🤩 🤩"
       ],
       "title": "ريال مدريد بالعربي 💯💢",
       "post_count": 19,
       "note": null,
       "final_url": "https://t.me/s/RealMadrIdArabic18",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -268,7 +268,7 @@
       "post_count": 18,
       "note": null,
       "final_url": "https://t.me/s/RealMadridWorldHD",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -285,7 +285,7 @@
       "post_count": 19,
       "note": null,
       "final_url": "https://t.me/s/GOOL53",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -298,7 +298,7 @@
       "post_count": 0,
       "note": "channel_exists_no_public_posts",
       "final_url": "https://t.me/Satellite2024",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -307,15 +307,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "🔴 ميلان بالعربية ⚫️ pinned a photo",
         "- رأيكم في اداء ميلان امام نابولي ❓ وماهو سبب التعثر 🤔",
-        "🚨 بعد التعادل مع نابولي .. • ميلان يصعد الى المركز الثاني رسمياً 🔝 🇮🇹 ."
+        "🚨 بعد التعادل مع نابولي .. • ميلان يصعد الى المركز الثاني رسمياً 🔝 🇮🇹 .",
+        "🚨 لمشاهدة جميع اهداف المباراة 👇 قناة الميديا : https://t.me/+TfoectOyy2Q3Yjhk"
       ],
       "title": "🔴 ميلان بالعربية ⚫️",
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/Milan_Arabic",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -332,7 +332,7 @@
       "post_count": 14,
       "note": null,
       "final_url": "https://t.me/s/Akhbar_Alkora",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -349,7 +349,7 @@
       "post_count": 16,
       "note": null,
       "final_url": "https://t.me/s/Madrid50k",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -366,7 +366,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/ReallMadridNews",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -379,7 +379,7 @@
       "post_count": 0,
       "note": "channel_exists_no_public_posts",
       "final_url": "https://t.me/alnaassrr",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -396,7 +396,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/RealMadridNewsHD",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -413,7 +413,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/Arsenal_Arabic_Channel",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -422,15 +422,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "المجلس الأعلى للإعلام: الأهلي يتنازل رسميًا عن شكواه ضد كريم حسن شحاتة بشأن تصريحاته حول طاقم تحكيم مباراة الأهلي وزد، والمجلس يضم خطاب التنازل إلى ملف الواقعة تمهيدًا لعرضه على لجنة ضبط أداء الإعلام الرياضي غدًا الأربعاء، إلى جانب اعتذار ك",
-        "رامي الجعيدي اسطورة الكرة التونسية: من تونس نبعث لك محبتي ودعواتي بالشفاء إن شاء الله، كابتن محمود الخطيب، أنت عندك مكانة كبيرة في قلوبنا، في قلوب التوانسة وفي العالم العربي ككل. إن شاء الله ربي يشفيك، وإن شاء الله ربي يطمّن العائلة عليك زا",
-        "￼ ‏إبراهيم عبد الجواد عبر فيسبوك 👏 ￼"
+        "الاسطورة مانويل جوزيه: أتمنى للكابتن محمود الخطيب تجاوز ظروفه الصحية والشفاء العاجل، الخطيب إنسان عظيم ولاعب كرة قدم وقائد ورئيس مميز، وأتمنى أن يجمعنا لقاء قريب في القاهرة.",
+        "مصدر مقرب من زيزو: زيزو لا يشعر بالضغط، ومنذ قدوم سامي قمصان مديرا فنيا للفريق واللاعب لديه ارتياح كبير، ولديه قناعة تامة أنه سيقدم أداء أفضل خلال الموسم الحالي، خصوصا وأن الفريق يسير في الطريق الصحيح مع قمصان.",
+        "مصدر باتحاد الكرة: البنود الخاصة بكأس السوبر ضمن لائحة المسابقات لا تنص على نظام محدد للبطولة.. وقبل كل نسخة من المسابقة يصدر خطاب شروط وتعليمات يحدد نظام البطولة وأطراف مباراتي نصف النهائي"
       ],
       "title": "الاهلي المصري | Al Ahly News",
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/Ahly_News72",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -447,7 +447,7 @@
       "post_count": 13,
       "note": null,
       "final_url": "https://t.me/s/PSG_Arabic_3",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -456,15 +456,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "🚨 🚨 🚨 🚨 — دان بينيت | هايتيرس : مانشستر يونايتد يدرس امكانية التعاقد مع مهاجم ميدلزبره ويل لانكشير في يناير!",
-        "د 41' | هدف ثاني الأهلي في مرمى الاتفاق. [2-0] ⚽️ ويندرسون جالينو.",
-        "🚨 🚨 🗣 باتريس ايفرا عن الجيل الحالي مقارنة بجيل السير اليكس فيرغسون : \"لم يكن ليُسمح لهم حتى بتنظيف احذيتنا ولا احد منهم .\""
+        "أرسنال قد يتحرك مجددًا لضم جوليان ألفاريز إذا أبدى انفتاحه على العودة للبريميرليغ. [فابريزيو رومانو]",
+        "🚨 🚨 🚨 ⚽️ - كرة القدم الأوروبية تتفق على مبادئ مشتركة بشأن راحة اللاعبين وتعافيهم : ‏- 3 أسابيع إجازة متواصلة خارج الموسم. ‏- فترة تحضيرية بمدة مماثلة لفترة الراحة، كلما أمكن ذلك. ‏- تدريبات خاصة بعد التوقفات التي تزيد عن 7 أيام. ‏- عودة تدر",
+        "🚨 🏆 | بداية الشوط الثاني [دوري روشن السعودي - الجولة السادسة عشرة]: • [ 🟢 ] الأهلي 2-1 الاتفاق [ ⚪ ]"
       ],
       "title": "ميركاتو - Mercato",
       "post_count": 18,
       "note": null,
       "final_url": "https://t.me/s/mercato077",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -481,7 +481,7 @@
       "post_count": 18,
       "note": null,
       "final_url": "https://t.me/s/ZTT9I",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -494,7 +494,7 @@
       "post_count": 0,
       "note": "channel_exists_no_public_posts",
       "final_url": "https://t.me/ml3bcom1",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "telegram",
@@ -511,7 +511,7 @@
       "post_count": 14,
       "note": null,
       "final_url": "https://t.me/s/MTVLauncher",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "site",
@@ -527,7 +527,7 @@
       "title": "*** LJs LiveOnSat Football / Soccer Schedules on TV",
       "note": null,
       "final_url": "https://liveonsat.com/quickindex.html",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "site",
@@ -543,7 +543,7 @@
       "title": "TV Guide",
       "note": null,
       "final_url": "https://live-feed.net/tv-guide",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "site",
@@ -554,7 +554,7 @@
       "items_sample": [],
       "title": null,
       "note": "http_403",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "site",
@@ -570,7 +570,7 @@
       "title": "حريف 7arif | لعبة كورة يومية وأسئلة كورة ببلاش",
       "note": null,
       "final_url": "https://www.7arif.com",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "site",
@@ -581,241 +581,199 @@
       "items_sample": [],
       "title": null,
       "note": "http_404",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "mi2040mim",
       "url": "https://x.com/mi2040mim",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "جدول المباريات (@mi2040mim) / X جدول المباريات (@mi2040mim) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل جدول المباريات 44.1 ألف منشورات جدول المباريات @mi2040mim t.snapchat.com/DymgDRKB . tiktok.com/@mi2040mi انضم في يناير 2015 563 متابَع 516",
-        "السبت 12 إلى الجمعة 18 ديسمبر عرض الوسائط جدول المباريات @mi2040mim 4 ديسمبر عرض الوسائط 🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨🚨",
-        "أسبوع ناري 🔥🔥🔥"
-      ],
-      "note": null,
-      "final_url": "https://x.com/mi2040mim",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=mi2040mim&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "mj_aldamkhi",
       "url": "https://x.com/mj_aldamkhi",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "محمد جاسم الدمخي 🇰🇼 (@mj_aldamkhi) / X محمد جاسم الدمخي 🇰🇼 (@mj_aldamkhi) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل محمد جاسم الدمخي 🇰🇼 10.9 ألف منشورات محمد جاسم الدمخي 🇰🇼 @mj_aldamkhi رئيس رابطة مشجعي بايرن ميونخ - الكويت 🇩🇪",
-        "مشجع باڤاري وعاشق لمنتخب المانشافت 🇩🇪 رياضة ولياقة واستجمام دولة الكويت انضم في يوليو 2018 337 متابَع 1,493 متابِعًا إشارة متابعة المنشورات المنشورات الردود الردود المنشورات المُعاد نشرها المنشورات المُعاد نشرها الوسائط الوسائط منشورات محمد",
-        "instagram.com/mj_travel_q8?u…"
-      ],
-      "note": null,
-      "final_url": "https://x.com/mj_aldamkhi",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=mj_aldamkhi&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "TOSPORTHD",
       "url": "https://x.com/TOSPORTHD",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "TOSPORTHD 🎥1️⃣ (@TOSPORTHD) / X TOSPORTHD 🎥1️⃣ (@TOSPORTHD) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل TOSPORTHD 🎥1️⃣ 10.4 ألف منشورات TOSPORTHD 🎥1️⃣ @TOSPORTHD 🚨🎥⚽تغطية شاملة ولحظية لأبرز الأهداف",
-        "و اللقطات المباريات",
-        "♦️⚽ نأمل أن تكون التغطية قد حازت على إعجابكم!"
-      ],
-      "note": null,
-      "final_url": "https://x.com/TOSPORTHD",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=TOSPORTHD&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "kuwaity__10",
       "url": "https://x.com/kuwaity__10",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "ابو عبدالله (@kuwaity__10) / X ابو عبدالله (@kuwaity__10) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل ابو عبدالله 18.8 ألف منشورات ابو عبدالله @kuwaity__10 ناقد كل شئ سلبي في وطني الكويت انضم في أكتوبر 2012 1,282 متابَع 589 متابِعًا إشارة متا",
-        "الله يرحمه ويغفر له صديقي واخي هيثم الصايغ (بو جراح)",
-        "هو الذي قام في انشاء حسابي"
-      ],
-      "note": null,
-      "final_url": "https://x.com/kuwaity__10",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=kuwaity__10&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "euroAS2020",
       "url": "https://x.com/euroAS2020",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "كورة تايم (Kora Time) (@euroAS2020) / X كورة تايم (Kora Time) (@euroAS2020) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل كورة تايم (Kora Time) 202 منشورات كورة تايم (Kora Time) @euroAS2020 محرر أخبار رياضية صحفي انضم في مارس 2020 57 متابَع 92",
-        "الثلاثاء 15 ديسمبر 2026",
-        "#مباريات_اليوم #كورة_تايم #دوري_روشن_السعودي #دوري_الدرجة_الأولى_السعودي #الدوري_المصري #كأس_ملك_إسبانيا #كأس_رابطة_المحترفين_الإنجليزية #كأس_إيطاليا عرض الوسائط 49 كورة تايم (Kora Time) @euroAS2020 13 ديسمبر مباريات الاثنين 14 ديسمبر 2026"
-      ],
-      "note": null,
-      "final_url": "https://x.com/euroAS2020",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=euroAS2020&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "Fotball_Today",
       "url": "https://x.com/Fotball_Today",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "مباريات اليوم ® (@Fotball_Today) / X مباريات اليوم ® (@Fotball_Today) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل مباريات اليوم ® 14.9 ألف منشورات مباريات اليوم ® @Fotball_Today جدول المباريات + القنوات الناقله + المعلقين+ بث مباشر اتشرف بمتا",
-        "snapchat.com/add/bu_nasser7… U.A.E ❤️ Ajman Instagram.com/fotball_today انضم في فبراير 2013 30 متابَع 81.1 ألف متابِعًا إشارة متابعة المنشورات المنشورات الردود الردود المنشورات المُعاد نشرها المنشورات المُعاد نشرها الوسائط الوسائط منشورات م",
-        "🏆 المواعيد والمعلقين والقنوات"
-      ],
-      "note": null,
-      "final_url": "https://x.com/Fotball_Today",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=Fotball_Today&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "ASK_JEDDAH2018",
       "url": "https://x.com/ASK_JEDDAH2018",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "قلعة_الكوؤس الجديدة (@ASK_JEDDAH2018) / X قلعة_الكوؤس الجديدة (@ASK_JEDDAH2018) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل قلعة_الكوؤس الجديدة 11.9 ألف منشورات قلعة_الكوؤس الجديدة @ASK_JEDDAH2018 حساب يهتم بكبير جدة انت اسأل ونحن نجيب انضم ف",
-        "🗣️ جالينو:",
-        "أعدهم بتسحيب المدافعين"
-      ],
-      "note": null,
-      "final_url": "https://x.com/ASK_JEDDAH2018",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=ASK_JEDDAH2018&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "7ASRI_SPORTS",
       "url": "https://x.com/7ASRI_SPORTS",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "حصري الرياضة (@7ASRI_SPORTS) / X حصري الرياضة (@7ASRI_SPORTS) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل حصري الرياضة 18.4 ألف منشورات حصري الرياضة @7ASRI_SPORTS تخصص في اخبار الرياضة الإماراتية ، والخليجية ، والعربية ، والعالمية ، بلا ميول",
-        "رئيس الاتحاد الإسباني تيباس يُصرح: استضافة إسبانيا لـ نهائية مونديال 2030 بات صعبًا للغاية !! عرض الوسائط 193 حصري الرياضة @7ASRI_SPORTS 23 س #برشلونة سيوافق على انتقال المصري حمزة عبدالكريم بنظام الإعارة فقط وليس الانتقال الكامل .. عرض الو",
-        "🗓️- 14 ديسمبر 2026"
-      ],
-      "note": null,
-      "final_url": "https://x.com/7ASRI_SPORTS",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=7ASRI_SPORTS&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "MOCODE11",
       "url": "https://x.com/MOCODE11",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "محمد الأسيوي (@MOCODE11) / X محمد الأسيوي (@MOCODE11) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل محمد الأسيوي 21.6 ألف منشورات محمد الأسيوي @MOCODE11 صانع محتوى رياضي سناب :usamohammed89 شخصية مؤثرة على وسائل التواصل الاجتماعي tiktok.com/@us",
-        "إليكم أبرز مباريات اليوم الثلاثاء 15 ديسمبر 2026:",
-        "• 🇸🇦 دوري روشن"
-      ],
-      "note": null,
-      "final_url": "https://x.com/MOCODE11",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=MOCODE11&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "eisa_news",
       "url": "https://x.com/eisa_news",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "عيسى نيوز (@eisa_news) / X عيسى نيوز (@eisa_news) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل عيسى نيوز 30.2 ألف منشورات عيسى نيوز @eisa_news حساب رياضي إخباري📊 .. انضم في أبريل 2017 336 متابَع 11.8 ألف متابِعًا إشارة متابعة المنشورات المنشور",
-        "🟢 الأهـلي 3 / 1 الاتـفاق 🔴",
-        "#الأهلي_الاتفاق"
-      ],
-      "note": null,
-      "final_url": "https://x.com/eisa_news",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=eisa_news&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "Saad_iQ7",
       "url": "https://x.com/Saad_iQ7",
       "status": "blocked",
-      "http_status": 404,
+      "http_status": 403,
       "items_sample": [],
-      "note": "http_404; no_tweets_in_syndication",
+      "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=Saad_iQ7&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "Siiros2",
       "url": "https://x.com/Siiros2",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "Osama 🇸🇦 (@Siiros2) / X Osama 🇸🇦 (@Siiros2) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل Osama 🇸🇦 325.1 ألف منشورات Osama 🇸🇦 @Siiros2 رخصة موثوق : 805406 ،للاعلانات : | @ SaudRT_ | wtspee.com/966592009067 Accountant snapchat.com/add/siiros_2 ا",
-        "إليكم أبرز مباريات اليوم الثلاثاء 15 ديسمبر 2026:",
-        "• 🇸🇦 دوري روشن"
-      ],
-      "note": null,
-      "final_url": "https://x.com/Siiros2",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=Siiros2&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "SfrSport_",
       "url": "https://x.com/SfrSport_",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "صافرة رياضة (@SfrSport_) / X صافرة رياضة (@SfrSport_) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل صافرة رياضة 5,512 منشورات صافرة رياضة @SfrSport_ صافرة | حيث تتحدث الكرة ⚽️",
-        "أخبار وتغطيات وإحصائيات الكرة السعودية والآسيوية والعالمية.. تجدونها هُنا 🗞️ شركة إعلام وأخبار الرياض, المملكة العربية السعودية انضم في أكتوبر 2026 33 متابَع 598 متابِعًا إشارة متابعة المنشورات المنشورات الردود الردود المنشورات المُعاد نشره",
-        "الثلاثاء 15 ديسمبر 📆⚽️ عرض الوسائط 7 11 968 صافرة رياضة @SfrSport_ 20 ث 🚨🚨— بداية المباريات :"
-      ],
-      "note": null,
-      "final_url": "https://x.com/SfrSport_",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=SfrSport_&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "Khzammm",
       "url": "https://x.com/Khzammm",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "خزام (@Khzammm) / X خزام (@Khzammm) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل خزام 30.6 ألف منشورات خزام @Khzammm كرة القدم وأكثر.. ⚽ حساب برائحة الخُزامى 🪻🟣 رياضة ولياقة واستجمام الرياض انضم في مايو 2022 404 متابَع 24.9 ألف متابِعًا إشارة",
-        "لا تنسي اللايك تقديرًا للمجهود المبذول و تـابـع ♥️👇",
-        "• جدول ترتيب دوري روشن"
-      ],
-      "note": null,
-      "final_url": "https://x.com/Khzammm",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=Khzammm&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "Goal_X2",
       "url": "https://x.com/Goal_X2",
       "status": "blocked",
-      "http_status": 404,
+      "http_status": 403,
       "items_sample": [],
-      "note": "http_404; no_tweets_in_syndication",
+      "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=Goal_X2&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     },
     {
       "kind": "x",
       "handle": "ml3b_football",
       "url": "https://x.com/ml3b_football",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "ملعبكم (@ml3b_football) / X ملعبكم (@ml3b_football) / X تسجيل الدخول تسجيل تسجيل الدخول تسجيل ملعبكم 19.4 ألف منشورات ملعبكم @ml3b_football ملعبكم ( أهداف كوره ) سابقا",
-        "ماتغيرنا لكن غيرنا الاسم لنواكب الأحداث الرياضيه",
-        "الملخصات راح تكون موجوده إعلام وأخبار انضم في مارس 2011 156 متابَع 401.9 ألف متابِعًا إشارة متابعة المنشورات المنشورات الردود الردود المنشورات المُعاد نشرها المنشورات المُعاد نشرها الوسائط الوسائط منشورات ملعبكم تسجيل الدخول أو التسجيل في X"
-      ],
-      "note": null,
-      "final_url": "https://x.com/ml3b_football",
-      "probed_at": "2026-12-15T22:01:21.673412+02:00"
+      "status": "blocked",
+      "http_status": 403,
+      "items_sample": [],
+      "note": "http_403; no_tweets_in_syndication",
+      "syndication_http_status": 200,
+      "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=ml3b_football&suppress_response_codes=true&lang=ar&with_replies=false",
+      "probed_at": "2026-12-15T22:11:50.153519+02:00"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T21:56:46.254678+02:00",
+  "updated_at": "2026-12-15T22:06:59.203263+02:00",
   "source": "espn.com",
   "leagues": {
     "egy.1": {
@@ -114,18 +114,6 @@
     "esp.copa_del_rey": {
       "name_ar": "esp.copa_del_rey",
       "fixtures_matched": [
-        {
-          "event": "401938072",
-          "home": "FC Cartagena",
-          "away": "Sevilla",
-          "fixture": "Cartagena × Sevilla"
-        },
-        {
-          "event": "401938087",
-          "home": "Antequera CF",
-          "away": "Villarreal",
-          "fixture": "Antequera CF × Villarreal"
-        },
         {
           "event": "401938082",
           "home": "Reus FC Reddis",

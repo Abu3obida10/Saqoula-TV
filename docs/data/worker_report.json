@@ -1,19 +1,19 @@
 {
-  "started_at": "2026-12-15T22:02:24.009895+02:00",
+  "started_at": "2026-12-15T22:12:40.024599+02:00",
   "base": "https://madrid-live.mostafahassan1582000.workers.dev",
   "files": {
     "match_center.json": {
       "ok": true,
-      "bytes": 247202,
+      "bytes": 247212,
       "error": null,
       "items": 860,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_center.json"
     },
     "live_ticks.json": {
       "ok": true,
-      "bytes": 3354992,
+      "bytes": 3388541,
       "error": null,
-      "items": 411,
+      "items": 415,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/live_ticks.json"
     },
     "lineups_index.json": {
@@ -102,7 +102,7 @@
     },
     "match_stats.json": {
       "ok": true,
-      "bytes": 7311037,
+      "bytes": 7346181,
       "error": null,
       "items": 436,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_stats.json"
@@ -164,7 +164,7 @@
     "live_digest.json": {
       "ok": true,
       "error": null,
-      "bytes": 1999,
+      "bytes": 2337,
       "items": 6
     }
   },
@@ -192,7 +192,7 @@
   "live": {
     "rows": 6,
     "matched_to_our_game_id": 5,
-    "served_at_utc": "2026-12-15T20:02:46.879Z",
+    "served_at_utc": "2026-12-15T20:12:59.139Z",
     "fixtures_touched": 5
   },
   "fixtures_channels": {
@@ -252,10 +252,10 @@
       "2026-12-15|20:00|ys:8394|ys:8634": "http_404",
       "2026-12-15|20:00|ys:8554|ys:8302": "http_404",
       "2026-12-15|20:00|ys:161849|ys:10205": "http_404",
+      "2026-12-15|18:00|ys:316488|ys:101766": "http_404",
       "2026-12-15|18:00|ys:205190|ys:608449": "http_404",
       "2026-12-15|18:00|ys:4031|ys:8603": "http_404",
       "2026-12-15|18:00|ys:189639|ys:9864": "http_404",
-      "2026-12-15|18:00|ys:316488|ys:101766": "http_404",
       "2026-12-15|17:30|ys:2530|ys:101915": "http_404",
       "2026-12-15|15:00|ys:178268|ys:316504": "http_404",
       "2026-12-15|14:50|ys:101911|ys:101919": "http_404",
@@ -377,12 +377,12 @@
   },
   "coverage_after": {
     "fixtures": 109,
-    "channel": 38,
+    "channel": 45,
     "commentator": 39,
     "venue_ar": 67,
     "satellites": 26,
     "lineups": 92
   },
-  "finished_at": "2026-12-15T22:03:59.379968+02:00",
-  "seconds": 95.4
+  "finished_at": "2026-12-15T22:13:50.882842+02:00",
+  "seconds": 70.9
 }

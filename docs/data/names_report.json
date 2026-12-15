@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-15T22:01:21.468031+02:00",
+  "updated_at": "2026-12-15T22:11:50.071029+02:00",
   "source": "scripts/player_names.py",
   "note": "أسماء اللاعبين من مصادر عربية (filgoal / btolat / youm7 / kooora / 365Scores العربي / koraplus / jadwallive / winwin / goal عربي / الموقع الرسمي للأهلي). أي اسم مش متأكدين منه = null، مفيش ترجمة حرفية.",
   "players": {
-    "distinct": 358,
+    "distinct": 362,
     "arabized": 94,
     "unknown": [
       "Abbosbek Fayzullaev",
@@ -58,6 +58,7 @@
       "Amine El Ouazzani",
       "Amine Gouiri",
       "Anas El Mahraoui",
+      "Anas Wael",
       "Anastasios Douvikas",
       "Andreas Cornelius",
       "Andri Guðjohnsen",
@@ -206,11 +207,13 @@
       "Mohamed Al Aksh",
       "Mohamed El Maghraby",
       "Mohamed Salah",
+      "Mohamed Tony",
       "Mohammed Al Qahtani",
       "Musa Al-Taamari",
       "Nacho Fernández",
       "Nasser Al-Rawahi",
       "Niclas Füllkrug",
+      "Nico O'Reilly",
       "Nicolas Gimenez",
       "Nicolò Tresoldi",
       "Niklas Castro",
@@ -238,6 +241,7 @@
       "Randal Kolo Muani",
       "Rasmus Höjlund",
       "Rayan",
+      "Rayan Cherki",
       "Relebohile Mofokeng",
       "Rômulo",
       "Said El Mala",
@@ -272,14 +276,22 @@
       "Ángel Pérez"
     ],
     "scorer_rows": 375,
-    "goal_entries": 92,
-    "assist_entries": 57
+    "goal_entries": 96,
+    "assist_entries": 61
   },
   "channels": {
-    "distinct": 0,
-    "arabized": 0,
+    "distinct": 7,
+    "arabized": 7,
     "unknown": [],
-    "map": {}
+    "map": {
+      "MBC Action": "إم بي سي أكشن",
+      "ON Sport": "أون سبورت",
+      "ON Sport MAX": "أون سبورت ماكس",
+      "beIN SPORTS 1": "بي إن سبورت 1",
+      "بى ان سبورت 1HD": "بي إن سبورت 1 HD",
+      "بى ان سبورت 3 HD": "بي إن سبورت 3 HD",
+      "بى ان سبورت 8 HD": "بي إن سبورت 8 HD"
+    }
   },
   "competitions": {
     "standings_tables": 23,
