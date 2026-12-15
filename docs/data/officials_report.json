@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:11:21.478107+02:00",
+  "updated_at": "2026-12-15T17:16:41.486384+02:00",
   "matches_total": 109,
   "commentator_before": 0,
   "commentator_after": 10,
@@ -83,7 +83,7 @@
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "27 قناة، 440 بوست، 6 فيهم كلمة معلق/حكم، 2 فيهم اسم، 1 اتطبقوا"
+      "note": "27 قناة، 437 بوست، 6 فيهم كلمة معلق/حكم، 2 فيهم اسم، 1 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة 4789398)",
@@ -149,10 +149,17 @@
       "url": "https://www.yallakora.com/epl/3033/match/115070/%d9%84%d9%8a%d8%af%d8%b2-%d9%8a%d9%88%d9%86%d8%a7%d9%8a%d8%aa%d8%af-%d9%81%d9%88%d9%84%d9%87%d8%a7%d9%85-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a"
     },
     {
+      "name": "yallakora.com (صفحة المباراة 4750742)",
+      "kind": "site",
+      "status": "error",
+      "note": "fetch_failed:HTTPError",
+      "url": "https://www.yallakora.com/la-liga/3034/match/111669/%d9%81%d8%a7%d9%84%d9%86%d8%b3%d9%8a%d8%a7--%d8%b1%d9%8a%d8%a7%d9%84-%d8%a8%d9%8a%d8%aa%d9%8a%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a"
+    },
+    {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
       "kind": "site",
       "status": "error",
-      "note": "9 صفحة، 0 فيها بيانات، 9 فشلت"
+      "note": "10 صفحة، 0 فيها بيانات، 10 فشلت"
     }
   ],
   "evidence": [
