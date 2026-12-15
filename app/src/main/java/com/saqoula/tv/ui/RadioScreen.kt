@@ -22,6 +22,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
+import com.saqoula.tv.data.AudioPlayback
+import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.QuranRepository
 import com.saqoula.tv.data.RadioStation
 import com.saqoula.tv.net.RemoteData
@@ -39,6 +41,9 @@ import com.saqoula.tv.ui.theme.SaqoulaType
  * 0.60.0: الشاشات التلاتة التانية (الابتهالات / القرّاء / الوعظ) بتتفتح من هنا عن
  * طريق شريط التنقل — نفس الشكل الموحّد — وكده مفيش أي لمسة على MainActivity
  * (وكيل تاني شغال عليه). التوقيع القديم (onBack, onOpenQuran) زي ما هو.
+ *
+ * 0.64.0: كل صف بيشغّل في المشغّل المشترك مع قايمة الشاشة، والصوت بيكمل لما
+ * تتنقل (مفيش stop في onDispose)، وبشريط التشغيل السفلي AudioBar.
  */
 @Composable
 fun RadioScreen(
@@ -82,16 +87,25 @@ fun RadioScreen(
         loading = false
     }
 
-    DisposableEffect(Unit) {
-        onDispose { SaqoulaAudio.stop() }
-    }
-
     val filters = listOf("الكل", "إذاعات", "قرّاء")
     val shown = remember(radios, filter) {
         when (filter) {
             1 -> radios.filter { it.name.contains("إذاعة") }
             2 -> radios.filterNot { it.name.contains("إذاعة") }
             else -> radios
+        }
+    }
+
+    // 0.64.0: قايمة الشاشة كلها في المشغّل المشترك — الضغطة على أي صف بتشغّله
+    // و«التالي/السابق» في الشريط بيمشوا في نفس القايمة.
+    val queue = remember(shown) {
+        shown.map { radio: RadioStation ->
+            AudioTrack(
+                key = radio.url,
+                title = radio.name,
+                subtitle = if (radio.name.contains("إذاعة")) "إذاعة • بث مباشر" else "قارئ • بث مباشر",
+                url = radio.url,
+            )
         }
     }
 
@@ -136,28 +150,22 @@ fun RadioScreen(
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     itemsIndexed(items = shown) { index, radio ->
+                        val playing = AudioPlayback.isPlaying(radio.url)
                         FaithRow(
                             index = index,
                             badge = radio.name.take(1),
                             title = radio.name,
                             hint = if (radio.name.contains("إذاعة")) "إذاعة" else "قارئ",
-                            trailing = null,
-                            playing = SaqoulaAudio.isPlaying(radio.url),
-                            onPlay = {
-                                SaqoulaAudio.toggle(
-                                    key = radio.url,
-                                    title = radio.name,
-                                    subtitle = "إذاعة قرآنية • بث مباشر",
-                                    url = radio.url,
-                                )
-                            },
+                            trailing = if (playing) "شغال دلوقتي" else null,
+                            playing = playing,
+                            onPlay = { AudioPlayback.playList(queue, index) },
                         )
                     }
                 }
             }
 
             Spacer(Modifier.height(SaqoulaSpace.S8))
-            FaithNowPlaying()
+            AudioBar()
             FaithStatus(
                 text = buildString {
                     append("${shown.size} إذاعة • ${radios.size} في القايمة")

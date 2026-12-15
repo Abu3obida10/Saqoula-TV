@@ -21,6 +21,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
+import com.saqoula.tv.data.AudioPlayback
+import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.Ebtihal
 import com.saqoula.tv.data.EbtihalatRepository
 import com.saqoula.tv.ui.theme.Muted
@@ -32,6 +34,9 @@ import com.saqoula.tv.ui.theme.SaqoulaType
  * هيدر 46dp + فلاتر 30dp (المبتهلين) + صفوف 34dp + كارت «شغال دلوقتي».
  *
  * الابتهالات مضمّنة في assets فالشاشة بتشتغل من غير إنترنت أول مرة.
+ *
+ * 0.64.0: الصفوف بتشغّل في المشغّل المشترك (قايمة الشاشة كلها)، والصوت بيكمل
+ * لما تتنقل، والتحكم في AudioBar.
  */
 @Composable
 fun EbtihalatScreen(
@@ -44,10 +49,6 @@ fun EbtihalatScreen(
     val tracks = remember { EbtihalatRepository.fromAsset(context) }
     var filter by remember { mutableStateOf(0) }
 
-    DisposableEffect(Unit) {
-        onDispose { SaqoulaAudio.stop() }
-    }
-
     val reciters = remember(tracks) {
         tracks.map { it.reciter }.distinct().filter { it.isNotBlank() }
     }
@@ -55,6 +56,18 @@ fun EbtihalatScreen(
     val shown: List<Ebtihal> = remember(tracks, filter) {
         val name = reciters.getOrNull(filter - 1)
         if (name == null) tracks else tracks.filter { it.reciter == name }
+    }
+
+    // 0.64.0: قايمة الشاشة كلها في المشغّل المشترك.
+    val queue = remember(shown) {
+        shown.map { track ->
+            AudioTrack(
+                key = track.url,
+                title = track.title,
+                subtitle = track.reciter,
+                url = track.url,
+            )
+        }
     }
 
     GradientBackdrop {
@@ -91,28 +104,22 @@ fun EbtihalatScreen(
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     itemsIndexed(items = shown) { index, track ->
+                        val playing = AudioPlayback.isPlaying(track.url)
                         FaithRow(
                             index = index,
                             badge = track.title.take(1),
                             title = track.title,
                             hint = track.kind,
-                            trailing = faithClock(track.seconds),
-                            playing = SaqoulaAudio.isPlaying(track.url),
-                            onPlay = {
-                                SaqoulaAudio.toggle(
-                                    key = track.url,
-                                    title = track.title,
-                                    subtitle = track.reciter,
-                                    url = track.url,
-                                )
-                            },
+                            trailing = if (playing) "شغال دلوقتي" else faithClock(track.seconds),
+                            playing = playing,
+                            onPlay = { AudioPlayback.playList(queue, index) },
                         )
                     }
                 }
             }
 
             Spacer(Modifier.height(SaqoulaSpace.S8))
-            FaithNowPlaying()
+            AudioBar()
             FaithStatus(text = "${shown.size} ابتهال • أرشيف archive.org")
         }
     }
