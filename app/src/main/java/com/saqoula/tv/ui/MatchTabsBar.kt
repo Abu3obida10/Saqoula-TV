@@ -40,11 +40,11 @@ import com.saqoula.tv.ui.theme.SoftWhite
  *  - حبة (pill) لكل تبويب، حدود رفيعة 1dp وخلفية داكنة.
  *  - التبويب النشط: إطاره ذهبي 2dp وخلفيته أفتح شوية وخطه ذهبي عريض.
  *  - التبويب اللي عليه فوكس: إطار ذهبي زي النشط، فالفوكس دايماً واضح.
- *  - ارتفاع 30dp وخط 12sp، والشريط نفسه LazyRow بيتزحلق بالريموت لو التبويبات
+ *  - ارتفاع 30dp وخط 13sp، والشريط نفسه LazyRow بيتزحلق بالريموت لو التبويبات
  *    أكتر من عرض الشاشة.
  */
 val TabStripHeight = 30.dp
-val TabStripFontSize = 12.sp
+val TabStripFontSize = 13.sp
 
 /** تبويب واحد في الشريط: اسم + عدّاد اختياري. */
 data class TabItem(val label: String, val count: Int? = null)
@@ -120,7 +120,7 @@ private fun TabPill(
             text = label,
             color = if (selected) Gold else SoftWhite,
             fontSize = TabStripFontSize,
-            lineHeight = 14.sp,
+            lineHeight = 16.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -130,7 +130,7 @@ private fun TabPill(
                 text = "$count",
                 color = Muted,
                 fontSize = TabStripFontSize,
-                lineHeight = 14.sp,
+                lineHeight = 16.sp,
                 maxLines = 1,
             )
         }

@@ -19,8 +19,10 @@ android {
         // 0.67.0: مسح شامل لكل الشاشات — مساحة كاملة (هامش 8dp أفقي وصفر فوق/تحت)،
         // سطر تبويبات واحد، صفوف 44dp وخطوط أكبر.
         // 0.68.0: زرع 6 حسابات Xtream تلقائيًا على أول تشغيل (assets/xtream_seed.json).
-        versionCode = 83
-        versionName = "0.66.3"
+        // 0.69.0: رجّع روابط الأذان والخطوط الحقيقية في downloadAdan/downloadFonts
+        // (كانت اتكتبت مكانها علامات مقنّعة، فالأذان كان بيرجع لنغمة النظام).
+        versionCode = 84
+        versionName = "0.69.0"
     }
 
     signingConfigs {
@@ -62,12 +64,12 @@ android {
 val fontDir = layout.projectDirectory.dir("src/main/res/font")
 
 val fontSources: Map<String, String> = linkedMapOf(
-    "cairo_regular.ttf" to "raw.githubusercontent.com [[personal-link-yc65njlrwxr8-T7P9]]",
-    "cairo_bold.ttf" to "raw.githubusercontent.com [[personal-link-yc65njlrwxr8-T7P9]]",
-    "plex_regular.ttf" to "raw.githubusercontent.com [[personal-link-t9t7guhyjztp-DNE3]]",
-    "plex_bold.ttf" to "raw.githubusercontent.com [[personal-link-lahyq47223mt-5VWK]]",
-    "amiri_regular.ttf" to "raw.githubusercontent.com [[personal-link-sj3rgsslxh6g-Z4SQ]]",
-    "amiri_bold.ttf" to "raw.githubusercontent.com [[personal-link-alc4zcbqkvtk-85QS]]",
+    "cairo_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
+    "cairo_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
+    "plex_regular.ttf" to "https://raw.githubusercontent.com/IBM/plex/master/IBM-Plex-Sans-Arabic/fonts/complete/ttf/IBMPlexSansArabic-Regular.ttf",
+    "plex_bold.ttf" to "https://raw.githubusercontent.com/IBM/plex/master/IBM-Plex-Sans-Arabic/fonts/complete/ttf/IBMPlexSansArabic-Bold.ttf",
+    "amiri_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf",
+    "amiri_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Bold.ttf",
 )
 
 val downloadFonts = tasks.register("downloadFonts") {
@@ -98,29 +100,41 @@ val downloadFonts = tasks.register("downloadFonts") {
 // 0.65.0: أصوات الأذان — بتتحمّل وقت البناء في res/raw (نفس طريقة الخطوط)،
 // والقايمة بتتبني من assets/adan/index.json. لو التحميل فشل التطبيق بيكمل
 // بنغمة النظام، وصاحب الجهاز يقدر يحط أي ملف في assets/adan/ ويتقرا لوحده.
+// 0.69.0: الروابط الحقيقية رجعت (كانت اتكتبت مكانها علامات مقنّعة فمكانش حاجة بتتحمّل).
 val adanDir = layout.projectDirectory.dir("src/main/res/raw")
 
 val adanSources: Map<String, List<String>> = linkedMapOf(
     "adan_makkah" to listOf(
-        "archive.org [[personal-link-978e227sr47m-Y66Z]]",
-        "archive.org [[personal-link-ynfs4ymdrxd5-4YTS]]",
-        "archive.org [[personal-link-4mdlw42fcwem-M2A2]]",
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Makkah%20).mp3",
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Makkah).mp3",
+        "https://archive.org/download/Adhan_772/azan2.mp3",
     ),
     "adan_madinah" to listOf(
-        "archive.org [[personal-link-aadp37we3vm7-BENF]]",
-        "archive.org [[personal-link-zl79fquvbacw-B2AR]]",
-        "archive.org [[personal-link-lkefa2xtbxfl-NJLN]]",
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Madina%20).mp3",
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Madina).mp3",
+        "https://archive.org/download/Adhan_772/azan4.mp3",
     ),
     "adan_misr" to listOf(
-        "archive.org [[personal-link-6l6nnrscghd8-GA55]]",
-        "archive.org [[personal-link-xf9hd4c6xbsz-FHMK]]",
-        "archive.org [[personal-link-452v6du7ms3j-NYN5]]",
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(%20Mesir%20).mp3",
+        "https://archive.org/download/Mp3CollectionAdzan/Adzan%20(Egypt).mp3",
+        "https://archive.org/download/Adhan_772/azan6.mp3",
     ),
     "adan_archive" to listOf(
-        "archive.org [[personal-link-qlsbj2q6k2jj-FP7Y]]",
-        "archive.org [[personal-link-dubckxcgzkkx-LXZJ]]",
+        "https://archive.org/download/Adhan_772/azan8.mp3",
+        "https://archive.org/download/Adhan_772/azan5.mp3",
     ),
 )
+
+/** ملف الأذان لازم يبقى أكبر من 50 كيلو وملوش أول بايت HTML (صفحة خطأ من الأرشيف). */
+fun looksLikeAudio(target: java.io.File): Boolean {
+    if (!target.isFile || target.length() < 50_000L) return false
+    val first = try {
+        target.inputStream().use { it.read() }
+    } catch (error: Exception) {
+        -1
+    }
+    return first != -1 && first != '<'.code
+}
 
 val downloadAdan = tasks.register("downloadAdan") {
     description = "بينزّل أصوات الأذان لـapp/src/main/res/raw (لو الشبكة متاحة)"
@@ -129,8 +143,8 @@ val downloadAdan = tasks.register("downloadAdan") {
         dir.mkdirs()
         adanSources.forEach { (name, urls) ->
             val target = dir.resolve("$name.mp3")
-            if (target.isFile && target.length() > 50_000L) {
-                logger.lifecycle("adan: $name موجود بالفعل")
+            if (looksLikeAudio(target)) {
+                logger.lifecycle("adan: $name موجود بالفعل (${target.length()} bytes)")
                 return@forEach
             }
             var saved = false
@@ -144,7 +158,7 @@ val downloadAdan = tasks.register("downloadAdan") {
                     connection.getInputStream().use { input ->
                         target.outputStream().use { output -> input.copyTo(output) }
                     }
-                    if (target.length() > 50_000L) {
+                    if (looksLikeAudio(target)) {
                         saved = true
                         logger.lifecycle("adan: $name (${target.length()} bytes) من $url")
                     } else {
