@@ -70,7 +70,10 @@ private sealed interface MatchListRow {
  *
  * التجميع بعنوان يوم في التبويبين («النهاردة»، «بكرة»، وبعد كده اسم اليوم).
  * LazyColumn واحد رأسي لكل تبويب — أخف على جهاز 1 جيجا من صف أفقي طويل.
- * لو fixtures.json ناقص أو مفيش نت، التبويب بيفضل فاضي برسالة بدل كراش.
+ *
+ * 0.24.0: لو fixtures.json ناقص أو مفيش نت، التبويب بيعرض ErrorPanelState بنفس
+ * شكل باقي الشاشات وزرار «حاول تاني» اللي بيعيد التحميل فعلًا. وصف المباراة في تبويب
+ * «كل المباريات» بقى مش بياخد فوكس وهو مش بيعمل حاجة (نوع من الفوكس الميت).
  */
 @Composable
 fun MatchesScreen(
@@ -84,6 +87,9 @@ fun MatchesScreen(
     val ordered = remember(matches) { matches.sortedBy { matchOrder(it) } }
     var competitions by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var fixtures by remember { mutableStateOf<List<Fixture>>(emptyList()) }
+    var fixturesLoading by remember { mutableStateOf(false) }
+    var fixturesFailed by remember { mutableStateOf(false) }
+    var attempt by remember { mutableStateOf(0) }
 
     LaunchedEffect(matches) {
         val clubIds = matches.map { it.clubId }.filter { it.isNotBlank() }.distinct()
@@ -97,8 +103,13 @@ fun MatchesScreen(
     }
 
     // كل المباريات: ملف واحد بيتقرأ مرة واحدة عند فتح الشاشة (على IO جوه RemoteData).
-    LaunchedEffect(Unit) {
-        fixtures = RemoteData.fixtures().orEmpty()
+    LaunchedEffect(attempt) {
+        fixturesLoading = true
+        fixturesFailed = false
+        val loaded = RemoteData.fixtures()
+        fixtures = loaded.orEmpty()
+        fixturesFailed = loaded.isNullOrEmpty()
+        fixturesLoading = false
     }
 
     val zone = remember { ZoneId.systemDefault() }
@@ -158,34 +169,45 @@ fun MatchesScreen(
 
             Spacer(Modifier.height(SaqoulaSpace.S8))
 
-            if (rows.isEmpty()) {
-                Text(
-                    text = if (tab == 0) {
-                        "مفيش مباريات متابعة دلوقتي"
-                    } else {
-                        "مفيش مباريات متاحة دلوقتي"
-                    },
+            when {
+                tab == 1 && fixturesFailed -> ErrorPanelState(
+                    title = "كل المباريات مش واصلة",
+                    message = FriendlyError.noConnection(),
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    onRetry = { attempt += 1 },
+                )
+
+                tab == 1 && fixturesLoading && fixtures.isEmpty() -> Text(
+                    text = "بنجيب كل المباريات…",
+                    color = Muted,
+                    fontSize = SaqoulaType.body,
+                )
+
+                rows.isEmpty() -> Text(
+                    text = if (tab == 0) "مفيش مباريات متابعة دلوقتي" else "مفيش مباريات متاحة دلوقتي",
                     color = SoftWhite,
                     fontSize = SaqoulaType.body,
                 )
-            } else {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-                    itemsIndexed(items = rows) { index, row ->
-                        when (row) {
-                            is MatchListRow.Day -> DayHeader(row.label)
-                            is MatchListRow.Followed -> MatchRow(
-                                match = row.match,
-                                competition = competitions[row.match.clubId],
-                                index = index,
-                                onOpen = onOpenMatch,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
 
-                            is MatchListRow.AnyMatch -> FixtureRow(
-                                fixture = row.fixture,
-                                index = index,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
+                else -> {
+                    LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                        itemsIndexed(items = rows) { index, row ->
+                            when (row) {
+                                is MatchListRow.Day -> DayHeader(row.label)
+                                is MatchListRow.Followed -> MatchRow(
+                                    match = row.match,
+                                    competition = competitions[row.match.clubId],
+                                    index = index,
+                                    onOpen = onOpenMatch,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+
+                                is MatchListRow.AnyMatch -> FixtureRow(
+                                    fixture = row.fixture,
+                                    index = index,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
                         }
                     }
                 }
@@ -322,7 +344,6 @@ private fun isLiveFixture(fixture: Fixture): Boolean =
 
 @Composable
 private fun FixtureRow(fixture: Fixture, index: Int, modifier: Modifier = Modifier) {
-    var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.M)
     val live = isLiveFixture(fixture)
     val statusColor = when {
@@ -334,11 +355,8 @@ private fun FixtureRow(fixture: Fixture, index: Int, modifier: Modifier = Modifi
     Column(
         modifier = modifier
             .entranceStagger(index)
-            .focusLift(focused, cornerRadius = SaqoulaRadius.M)
-            .pressBounce()
-            .background(if (focused) CardNavyHigh else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
+            .background(CardNavy, shape)
+            .border(1.dp, Line, shape)
             .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S12),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
