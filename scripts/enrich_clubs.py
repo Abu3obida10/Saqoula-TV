@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""كمّل شعارات أندية دوري أبطال أوروبا في docs/data/clubs.json.
+"""كمّل شعارات أندية كل البطولات اللي ليها جدول ترتيب في docs/data/clubs.json.
 
 المشكلة: scripts/enrich_arabic.py بيكتب الشعارات من docs/data/clubs.json نفسه
-(الأندية اللي ظهرت في بيانات التلات أندية المتابَعة). أندية دوري الأبطال الـ36
-مش كلها ظاهرة هناك، فيفضل 25 نادي من غير شعار.
+(الأندية اللي ظهرت في بيانات التلات أندية المتابَعة). أندية البطولات الموسّعة
+مش كلها ظاهرة هناك، فتفضل من غير شعار.
 
 الحل: الشعار بيتجاب من نفس CDN بتاع 365scores برقم النادي (competitor_id) اللي
 بيجي من جدول الترتيب (/standings) وبيتكتب في docs/data/standings.json،
@@ -23,6 +23,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
+import collect_standings  # noqa: E402
 from collect_matches import (  # noqa: E402
     DATA_DIR,
     competition_standings,
@@ -34,8 +35,12 @@ from team_names import competition_name_ar, team_name_ar  # noqa: E402
 CLUBS_PATH = DATA_DIR / "clubs.json"
 STANDINGS_PATH = DATA_DIR / "standings.json"
 
-# البطولات اللي بنكمّل شعاراتها (دوري أبطال أوروبا بس دلوقتي).
-TARGET_COMPETITIONS = (572,)
+# البطولات اللي بنكمّل شعاراتها: نفس قائمة جداول الترتيب (مصدر واحد للحقيقة).
+TARGET_COMPETITIONS = tuple(competition_id for competition_id, _, _ in collect_standings.COMPETITIONS)
+
+# حد أقصى لعدد الشعارات اللي بتتحقق في التشغيل الواحد — الباقي بيكمّل في
+# التشغيل اللي بعده (السكربت بيشتغل كل نص ساعة)، عشان الخطوة ما تطولش.
+MAX_LOGO_CHECKS = 300
 
 
 def load_json(path: pathlib.Path) -> object:
@@ -62,10 +67,10 @@ def load_clubs() -> tuple[list[dict], bool]:
     return (raw if isinstance(raw, list) else []), False
 
 
-def ids_from_standings() -> dict[str, int]:
-    """أرقام الأندية من standings.json (اللي collect_standings.py بيكتبه)."""
+def ids_from_standings() -> dict[str, tuple[int, object]]:
+    """أرقام الأندية من standings.json + بطولتها (اللي collect_standings.py بيكتبه)."""
     raw = load_json(STANDINGS_PATH)
-    found: dict[str, int] = {}
+    found: dict[str, tuple[int, object]] = {}
     for table in raw if isinstance(raw, list) else []:
         if not isinstance(table, dict) or table.get("competition_id") not in TARGET_COMPETITIONS:
             continue
@@ -75,13 +80,13 @@ def ids_from_standings() -> dict[str, int]:
             name = (row.get("team") or "").strip()
             competitor_id = row.get("competitor_id")
             if name and isinstance(competitor_id, int) and not isinstance(competitor_id, bool):
-                found.setdefault(name, competitor_id)
+                found.setdefault(name, (competitor_id, table.get("competition_id")))
     return found
 
 
-def ids_from_api() -> dict[str, int]:
+def ids_from_api() -> dict[str, tuple[int, object]]:
     """خطة بديلة: نفس الـAPI اللي بيبني الجدول، لو الملف قديم ومفيهوش competitor_id."""
-    found: dict[str, int] = {}
+    found: dict[str, tuple[int, object]] = {}
     for competition_id in TARGET_COMPETITIONS:
         table = competition_standings(competition_id) or {}
         for row in table.get("rows") or []:
@@ -89,7 +94,7 @@ def ids_from_api() -> dict[str, int]:
             name = (competitor.get("name") or "").strip()
             competitor_id = competitor.get("id")
             if name and isinstance(competitor_id, int) and not isinstance(competitor_id, bool):
-                found.setdefault(name, competitor_id)
+                found.setdefault(name, (competitor_id, competition_id))
     return found
 
 
@@ -112,10 +117,13 @@ def main() -> int:
         if isinstance(item, dict) and (item.get("name") or "").strip():
             index.setdefault(item["name"].strip().lower(), item)
 
-    added = updated = verified = missing = 0
-    for name, competitor_id in sorted(ids.items()):
+    added = updated = verified = missing = skipped = 0
+    for name, (competitor_id, competition_id) in sorted(ids.items()):
         entry = index.get(name.lower())
         if entry is not None and entry.get("logo_url"):
+            continue
+        if verified + missing >= MAX_LOGO_CHECKS:
+            skipped += 1
             continue
         url = competitor_logo_url(competitor_id)
         if not url or not image_is_live(url):
@@ -128,7 +136,7 @@ def main() -> int:
                 "name": name,
                 "name_ar": team_name_ar(name),
                 "logo_url": url,
-                "competition": competition_name_ar(TARGET_COMPETITIONS[0]),
+                "competition": competition_name_ar(competition_id),
             }
             clubs.append(entry)
             index[name.lower()] = entry
@@ -139,7 +147,10 @@ def main() -> int:
 
     if added or updated:
         save_json(CLUBS_PATH, {"clubs": clubs} if wrapped else clubs)
-    print(f"clubs.json: شعارات متأكدة {verified} | نادي جديد {added} | تحديث {updated} | من غير شعار {missing}")
+    print(
+        f"clubs.json: شعارات متأكدة {verified} | نادي جديد {added} | تحديث {updated} | "
+        f"من غير شعار {missing} | مؤجل للتشغيل الجاي {skipped}"
+    )
 
     # standings.json: نكمّل logo_url الناقص من نفس الخريطة المتأكدة
     logos = {
