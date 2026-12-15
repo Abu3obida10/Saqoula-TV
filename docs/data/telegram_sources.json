@@ -1,0 +1,214 @@
+{
+  "updated_at": "2026-12-16T00:57:47+02:00",
+  "note": "قنوات تيليجرام اللي collector بيلف عليها كل رن. زوّد handle + kind (goals/news/channels) وهو يشتغل تلقائي. الروابط الخاصة بتتسجل هنا كـprivate_skipped.",
+  "channels_count": 33,
+  "channels": [
+    {
+      "handle": "Koortk_Goals",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "Offsideahdaff",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "OffsideOffside1",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "GOOL53",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "FASTERGOALEGYY",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "fastergoal30",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "onsidear2",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "magicoo3",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "d_s29",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "ZTT9I",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "ml3bcom1",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "MEDIAYSMSPORTS1",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "matches_today2317260",
+      "kind": "channels",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "infosat44",
+      "kind": "channels",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "AlwanSports",
+      "kind": "channels",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "GoogleSatellite2024",
+      "kind": "channels",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "Satellite2024",
+      "kind": "channels",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "MTVLauncher",
+      "kind": "channels",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "sport_news_6",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "YSMSPRZ72",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "Europaking_md26",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "mercato077",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "Akhbar_Alkora",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "alnaassrr",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "RealMadrIdArabic18",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "RealMadridWorldHD",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "RealMadridNewsHD",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "ReallMadridNews",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "Madrid50k",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "Milan_Arabic",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "Arsenal_Arabic_Channel",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "Ahly_News72",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "PSG_Arabic_3",
+      "kind": "news",
+      "seed": true,
+      "added_at": "2026-12-16T00:57:47+02:00"
+    }
+  ],
+  "private": [
+    {
+      "url": "https://t.me/+HNR1NBB2Jjs5MzMy",
+      "kind": "group",
+      "status": "private_skipped",
+      "note": "لينك دعوة لمجموعة خاصة — محتاج حساب منضم، مش بتتقرا من t.me/s",
+      "added_at": "2026-12-16T00:57:47+02:00"
+    }
+  ]
+}
