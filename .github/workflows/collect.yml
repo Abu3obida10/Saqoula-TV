@@ -19,5 +19,5 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Probe API shapes
-        run: python scripts/probe_shapes.py
+      - name: Probe 2
+        run: python scripts/probe2.py
