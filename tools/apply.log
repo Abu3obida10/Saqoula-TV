@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/runner/work/Saqoula-TV/Saqoula-TV/tools/apply_home_062.py", line 391, in <module>
+    g = once('    versionCode = 71', '    versionCode = 72', g)
+  File "/home/runner/work/Saqoula-TV/Saqoula-TV/tools/apply_home_062.py", line 17, in once
+    assert text.count(old) == 1, 'anchor not unique: %r' % old[:60]
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: anchor not unique: '    versionCode = 71'
