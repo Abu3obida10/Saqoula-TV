@@ -6,12 +6,17 @@ import android.view.View
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -44,6 +50,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
@@ -58,6 +65,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -136,6 +144,9 @@ private const val MISSING_ACCOUNT_HINT =
 private const val EMPTY_URL_TEXT = "رابط القناة فاضي — حدّث القايمة وجرّب تاني"
 private const val SOURCE_BUILD_TEXT = "مش قادر أجهّز القناة دي — جرّب قناة تانية"
 private const val DEFAULT_ERROR_HINT = "مفيش صورة وصلت من المصدر — جرّب تاني أو اختار"
+
+/** 0.63.0: رسالة مهلة التحميل — 15 ثانية من غير أول فريم. */
+private const val SLOW_SOURCE_TEXT = "القناة مش بترد (المصدر بطيء)"
 
 private data class PlayerOption(val label: String, val group: TrackGroup?, val index: Int)
 
@@ -228,33 +239,28 @@ fun TvPlayerScreen(
     // 0.61.1: كل ما المشغّل يفتح، بنخلي النافذة اللي شايلاه (الأكتيفيتي أو حوار المشغّل اللي
     // جاي من صف القناة) ملء الشاشة من غير أي insets — ده اللي كان بيخلي الفيديو بأطر سودا
     // وواجهة التطبيق (شريط الأخبار وسطر الأهداف) بتبان حوالينه.
+    // 0.63.0: ملء الشاشة بيتطبق مرة واحدة بس عند الفتح — مفيش إعادة تطبيق مع الضغط
+    // ولا مع إعادة الرسم. تغيير خصائص النافذة على جهاز ضعيف زي mt5862 بيوقف الصورة.
     val hostView = LocalView.current
+    val fullscreenDone = remember(hostView) { booleanArrayOf(false) }
     DisposableEffect(hostView) {
-        makePlayerWindowFullscreen(hostView)
-        val retry = Runnable { makePlayerWindowFullscreen(hostView) }
-        hostView.postDelayed(retry, 300L)
-        onDispose { hostView.removeCallbacks(retry) }
+        if (!fullscreenDone[0]) {
+            fullscreenDone[0] = true
+            makePlayerWindowFullscreen(hostView)
+        }
+        onDispose { }
     }
 
     val trackSelector = remember { DefaultTrackSelector(context) }
-    var software by remember(url) { mutableStateOf(false) }
-    // 0.49.0: صوت مقفول وإعادة بناء عشان 1004 (كوديك صوت مش مدعوم).
+    // 0.63.0: المشغل بيتعمل مرة واحدة لكل قناة — مفيش إعادة بناء من ضغطة ولا من تغيير
+    // نسبة العرض ولا من إعادة رسم. fallback الديكودر شغال في المشغل نفسه.
     var audioOff by remember(url) { mutableStateOf(false) }
-    var audioRetryTried by remember(url) { mutableStateOf(false) }
     var audioNote by remember(url) { mutableStateOf<String?>(null) }
     var videoMime by remember(url) { mutableStateOf<String?>(null) }
     var audioMime by remember(url) { mutableStateOf<String?>(null) }
 
-    val exo = remember(url, software, audioOff) {
+    val exo = remember(url) {
         val renderers = DefaultRenderersFactory(context).setEnableDecoderFallback(true)
-        if (software) {
-            renderers.setMediaCodecSelector(
-                MediaCodecSelector { mimeType, secure, tunneling ->
-                    MediaCodecSelector.DEFAULT.getDecoderInfos(mimeType, secure, tunneling)
-                        .sortedBy { info -> if (isSoftwareDecoder(info.name)) 0 else 1 }
-                },
-            )
-        }
         ExoPlayer.Builder(context, renderers).setTrackSelector(trackSelector).build()
     }
 
@@ -264,7 +270,6 @@ fun TvPlayerScreen(
     var errorCode by remember(url) { mutableStateOf<String?>(null) }
     var showCode by remember { mutableStateOf(false) }
     var hasFrame by remember(url) { mutableStateOf(false) }
-    var retries by remember(url) { mutableStateOf(0) }
     var isPlaying by remember(url) { mutableStateOf(false) }
     var ready by remember(url) { mutableStateOf(false) }
     var live by remember(url) { mutableStateOf(isLive) }
@@ -273,7 +278,8 @@ fun TvPlayerScreen(
     var seekable by remember(url) { mutableStateOf(false) }
     var chromeVisible by remember { mutableStateOf(true) }
     var chromeKey by remember { mutableStateOf(0) }
-    var selectedBar by remember { mutableStateOf(0) }
+    // 0.63.0: مفيش زرار متحدد في الأول — أول ضغطة بتظهر/تخفي الشرايط بس.
+    var selectedBar by remember { mutableStateOf(-1) }
     var note by remember { mutableStateOf<String?>(null) }
     var quality by remember { mutableStateOf<List<PlayerOption>>(emptyList()) }
     var audioOptions by remember { mutableStateOf<List<PlayerOption>>(emptyList()) }
@@ -287,6 +293,8 @@ fun TvPlayerScreen(
     // 0.53.0: سرعة العرض — مطلوبة في جرد الميزات وكانت ناقصة خالص.
     var speedIndex by remember { mutableStateOf(0) }
     var attempt by remember { mutableStateOf(0) }
+    // 0.63.0: عدّاد التحميل بالثواني (15 ثانية رسالة، 30 ثانية رجوع تلقائي).
+    var loadSeconds by remember(url) { mutableStateOf(0) }
     // 0.60.0: خطوة التقديم، مؤقت النوم، وقايمة/سؤال «تكمل من مكانك؟».
     var seekStepSeconds by remember { mutableStateOf(PLAYER_SEEK_STEPS.first()) }
     var seekMenuOpen by remember { mutableStateOf(false) }
@@ -375,6 +383,16 @@ fun TvPlayerScreen(
     }
 
     fun applyAspect(index: Int) {
+        // 0.63.0: نسبة العرض بتتغير على المشغل نفسه (setVideoScalingMode) وعلى العرض،
+        // من غير أي إعادة بناء للمشغل ومن غير setMediaItem — فالصورة ما بتتقطعش.
+        runCatching {
+            val scaling = if (index == 2) {
+                C.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
+            } else {
+                C.VIDEO_SCALING_MODE_SCALE_TO_FIT
+            }
+            exo.setVideoScalingMode(scaling)
+        }
         val view = surface ?: return
         val frame = runCatching { view.getChildAt(0) as? AspectRatioFrameLayout }.getOrNull()
         when (index) {
@@ -405,14 +423,9 @@ fun TvPlayerScreen(
         }
     }
 
-    // 0.61.1: «تمديد» بيتأكد كل نص ثانية في أول 3 ثواني — المصدر/الديكودر بيسيب مقاس الفيديو
-    // يتغيّر بعد البدء، وده كان بيرجّع الصورة «ملء» بأطر سودا فوق وتحت وعلى الجنبين.
+    // 0.63.0: «تمديد» بيتطبق مرة واحدة عند أول فريم — مفيش لوب كل نص ثانية.
     LaunchedEffect(aspectIndex, surface, ready) {
-        if (aspectIndex != 0) return@LaunchedEffect
-        repeat(7) {
-            applyAspect(0)
-            delay(500L)
-        }
+        if (ready) applyAspect(aspectIndex)
     }
 
     fun cycleQuality() {
@@ -566,7 +579,7 @@ fun TvPlayerScreen(
         parts.add("السرعة ${PLAYER_SPEED_LABELS[speedIndex]}")
         parts.add("التقديم ±$seekStepSeconds ثانية")
         if (sleepEndsAt > 0L) parts.add("المؤقت ${playerClock(sleepRemainingMs)}")
-        if (software) parts.add("ديكودر برمجي")
+        // 0.63.0: الديكودر بيتقرر في المشغل نفسه (decoder fallback) — مفيش flag هنا.
         val code = errorCode
         if (code != null) parts.add("كود الخطأ $code")
         note = parts.joinToString(" • ")
@@ -624,18 +637,14 @@ fun TvPlayerScreen(
         return list
     }
 
-    LaunchedEffect(exo, url, attempt, audioOff) {
+    LaunchedEffect(exo, url, attempt) {
         SaqoulaAudio.stop()
         errorText = null
         errorHint = DEFAULT_ERROR_HINT
         showCode = false
-        if (attempt == 0) {
-            hasFrame = false
-            retries = 0
-        }
+        hasFrame = false
         ready = false
         val clean = url.trim()
-        // 0.52.0: زر التشغيل بقى بيقول السبب بدل ما القناة ترجع للقائمة من غير كلام.
         if (clean.isEmpty()) {
             errorHint = EMPTY_URL_TEXT
             errorText = EMPTY_URL_TEXT
@@ -649,7 +658,7 @@ fun TvPlayerScreen(
             return@LaunchedEffect
         }
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent("SaqoulaTV/0.60")
+            .setUserAgent("SaqoulaTV/0.63")
             .setConnectTimeoutMs(15_000)
             .setReadTimeoutMs(15_000)
             .setAllowCrossProtocolRedirects(true)
@@ -673,12 +682,18 @@ fun TvPlayerScreen(
             )
         }
         val item = builder.build()
-        // 0.52.0: أي استثناء في بناء المصدر أو التشغيل بيتلقط ويتعرض على الشاشة.
+        // 0.63.0: نوع المصدر صريح: .m3u8 ← HLS، .ts ← Progressive، وغير كده Progressive.
+        val lower = clean.lowercase(Locale.US)
         val source = runCatching {
-            if (clean.contains(".m3u8", ignoreCase = true)) {
-                HlsMediaSource.Factory(sourceFactory).createMediaSource(item)
-            } else {
-                ProgressiveMediaSource.Factory(sourceFactory).createMediaSource(item)
+            when {
+                lower.contains(".m3u8") ->
+                    HlsMediaSource.Factory(sourceFactory).createMediaSource(item)
+
+                lower.contains(".ts") ->
+                    ProgressiveMediaSource.Factory(sourceFactory).createMediaSource(item)
+
+                else ->
+                    ProgressiveMediaSource.Factory(sourceFactory).createMediaSource(item)
             }
         }.getOrNull()
         if (source == null) {
@@ -699,7 +714,7 @@ fun TvPlayerScreen(
             return@LaunchedEffect
         }
 
-        // 0.53.0: السرعة المختارة تترجع بعد أي بناء جديد للمشغل (1004 / ديكودر برمجي).
+        // 0.53.0: السرعة المختارة بتترجع بعد أي تحميل جديد.
         applySpeed()
 
         // 0.49.0: لو الصوت مقفول — الفيديو يكمل من غير تراك صوت خالص.
@@ -710,20 +725,26 @@ fun TvPlayerScreen(
                     .build(),
             )
         }
+        // 0.63.0: مفيش إعادة تحميل تلقائية — التحميل بيقف على «بيشتغل…» مع عدّاد،
+        // وإعادة المحاولة بضغطة صريحة على «حاول تاني».
+    }
 
-        delay(8_000)
-        if (!hasFrame && errorText == null) {
-            if (!software) {
-                software = true
-                attempt += 1
-            } else if (!audioOff) {
-                audioOff = true
-                audioNote = AUDIO_UNSUPPORTED_NOTE
-                attempt += 1
-            } else {
-                errorCode = errorCode ?: "NO_FIRST_FRAME_8S"
-                errorHint = DEFAULT_ERROR_HINT
-                errorText = "مفيش صورة ظهرت من القناة دي — يمكن البث واقف دلوقتي"
+    // 0.63.0: مهل التحميل: 15 ثانية من غير أول فريم ← «القناة مش بترد» + أزرار،
+    // و30 ثانية من غير فريم ← رجوع تلقائي للقناة السابقة.
+    LaunchedEffect(exo, url, attempt) {
+        loadSeconds = 0
+        while (true) {
+            delay(1_000)
+            if (hasFrame || videoWidth() > 0) break
+            loadSeconds += 1
+            if (loadSeconds == 15 && errorText == null) {
+                errorCode = errorCode ?: "NO_FIRST_FRAME_15S"
+                errorHint = "المصدر بطيء — جرّب تاني أو اختار قناة تانية"
+                errorText = SLOW_SOURCE_TEXT
+            }
+            if (loadSeconds >= 30) {
+                onClose()
+                break
             }
         }
     }
@@ -734,14 +755,8 @@ fun TvPlayerScreen(
                 if (playbackState == Player.STATE_READY) {
                     ready = true
                     if (errorText != null && exo.isPlaying) errorText = null
-                    // 0.49.0: الصورة ماشية — جرّب مسار صوت تاني لو موجود، وشيل السطر لو نجح.
-                    if (audioOff && !audioRetryTried && audioOptions.isNotEmpty()) {
-                        audioRetryTried = true
-                        audioOff = false
-                        attempt += 1
-                    } else if (!audioOff && hasFrame) {
-                        audioNote = null
-                    }
+                    // 0.63.0: الصورة ماشية — بنشيل سطر الصوت من غير أي إعادة بناء.
+                    if (!audioOff && hasFrame) audioNote = null
                 }
                 if (playbackState == Player.STATE_ENDED) isPlaying = false
             }
@@ -759,37 +774,22 @@ fun TvPlayerScreen(
                 val picture = hasFrame || videoWidth() > 0
                 val codec = isRuntimeOrCodecError(error)
 
-                // 1) صوت مش مدعوم (1004) والصورة موجودة: شغّل الفيديو من غير صوت.
-                if (codec && !audioOff) {
+                // 0.63.0: خطأ كوديك والصورة موجودة ← نقفل تراك الصوت على المشغل نفسه،
+                // من غير إعادة بناء ومن غير ما البث يتقطع.
+                if (codec && !audioOff && picture) {
                     audioOff = true
                     audioNote = AUDIO_UNSUPPORTED_NOTE
-                    attempt += 1
+                    runCatching {
+                        trackSelector.setParameters(
+                            trackSelector.buildUponParameters()
+                                .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true)
+                                .build(),
+                        )
+                    }
                     return
                 }
 
-                if (picture) {
-                    if (retries == 0) {
-                        retries = 1
-                        attempt += 1
-                        return
-                    }
-                    if (retries < 2 && !software) {
-                        retries = 2
-                        software = true
-                        attempt += 1
-                        return
-                    }
-                } else if (!software) {
-                    software = true
-                    attempt += 1
-                    return
-                } else if (!audioOff) {
-                    audioOff = true
-                    audioNote = AUDIO_UNSUPPORTED_NOTE
-                    attempt += 1
-                    return
-                }
-
+                // 0.63.0: مفيش إعادة تحميل تلقائية — الرسالة بس، وإعادة المحاولة بضغطة.
                 if (overlayAllowed()) {
                     errorHint = DEFAULT_ERROR_HINT
                     errorText = playbackErrorText(error)
@@ -857,22 +857,18 @@ fun TvPlayerScreen(
         onClose()
     }
 
-    LaunchedEffect(exo, ready) {
-        while (true) {
-            if (ready) {
-                if (!hasFrame && videoWidth() > 0) {
-                    hasFrame = true
-                }
-                positionMs = exo.currentPosition
-                durationMs = runCatching { exo.duration }.getOrDefault(0L)
-                if (seekable && !live) {
-                    PlayerResume.save(context, url, positionMs, durationMs)
-                }
-                seekable = runCatching { exo.isCurrentMediaItemSeekable }.getOrDefault(false)
-                live = runCatching { exo.isCurrentMediaItemLive }.getOrDefault(isLive)
-                if (aspectIndex >= 3) applyAspect(aspectIndex)
-            }
-            delay(500)
+    // 0.63.0: عدّاد الموضع للتسجيلات بس — القناة المباشرة مش محتاجة لوب كل نص ثانية،
+    // واللوب ده كان بيسبب إعادة رسم مستمرة على جهاز 1 جيجا.
+    LaunchedEffect(exo, ready, live) {
+        if (!ready) return@LaunchedEffect
+        if (!hasFrame && videoWidth() > 0) hasFrame = true
+        while (!live) {
+            positionMs = exo.currentPosition
+            durationMs = runCatching { exo.duration }.getOrDefault(0L)
+            seekable = runCatching { exo.isCurrentMediaItemSeekable }.getOrDefault(false)
+            if (seekable) PlayerResume.save(context, url, positionMs, durationMs)
+            live = runCatching { exo.isCurrentMediaItemLive }.getOrDefault(isLive)
+            delay(1_000)
         }
     }
 
@@ -902,11 +898,14 @@ fun TvPlayerScreen(
         subsLoading = false
     }
 
-    LaunchedEffect(chromeKey) {
+    LaunchedEffect(chromeKey, hasFrame) {
         chromeVisible = true
-        if (errorText != null) return@LaunchedEffect
+        // 0.63.0: الشرايط ما بتختفيش قبل أول فريم ولا مع رسالة خطأ.
+        if (errorText != null || !hasFrame) return@LaunchedEffect
         delay(PLAYER_CHROME_MS)
+        if (!hasFrame) return@LaunchedEffect
         chromeVisible = false
+        selectedBar = -1
     }
 
     LaunchedEffect(Unit) {
@@ -985,13 +984,16 @@ fun TvPlayerScreen(
                     }
                     return@onPreviewKeyEvent true
                 }
+                // 0.63.0: أي ضغطة والشرايط مخفية = الشرايط تظهر بس. المشغل مايتلمسش.
                 if (!chromeVisible) {
                     chromeKey += 1
                     return@onPreviewKeyEvent true
                 }
                 when (event.key) {
                     Key.DirectionLeft -> {
-                        selectedBar = if (rtl) {
+                        selectedBar = if (selectedBar < 0) {
+                            0
+                        } else if (rtl) {
                             (selectedBar + 1) % PLAYER_BAR_COUNT
                         } else {
                             (selectedBar - 1 + PLAYER_BAR_COUNT) % PLAYER_BAR_COUNT
@@ -1001,7 +1003,9 @@ fun TvPlayerScreen(
                     }
 
                     Key.DirectionRight -> {
-                        selectedBar = if (rtl) {
+                        selectedBar = if (selectedBar < 0) {
+                            0
+                        } else if (rtl) {
                             (selectedBar - 1 + PLAYER_BAR_COUNT) % PLAYER_BAR_COUNT
                         } else {
                             (selectedBar + 1) % PLAYER_BAR_COUNT
@@ -1010,8 +1014,21 @@ fun TvPlayerScreen(
                         true
                     }
 
-                    Key.DirectionCenter, Key.Enter, Key.MediaPlayPause -> {
-                        activate(selectedBar)
+                    // 0.63.0: الضغط على الشاشة بيغيّر الواجهة بس: مفيش زرار متحدد ←
+                    // الشرايط تختفي، والتنفيذ بعد ما تحدد زرار بالأسهم.
+                    Key.DirectionCenter, Key.Enter -> {
+                        if (selectedBar in 0 until PLAYER_BAR_COUNT) {
+                            activate(selectedBar)
+                        } else {
+                            chromeVisible = false
+                        }
+                        true
+                    }
+
+                    // زر التشغيل/الإيقاف في الريموت قصد صريح — بيوقف/يشغّل.
+                    Key.MediaPlayPause -> {
+                        togglePlay()
+                        chromeKey += 1
                         true
                     }
 
@@ -1090,9 +1107,17 @@ fun TvPlayerScreen(
                     ChipButton(label = "معلومات", onAction = { showCode = true })
                 }
             }
-        } else if (!ready) {
+        } else if (!ready || !hasFrame) {
+            // 0.63.0: «بيشتغل…» + سبينر ذهبي صغير + عدّاد ثواني عشان تعرف إنه بيحاول.
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "بنشغّل…", color = SoftWhite, fontSize = 16.sp)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    GoldSpinner(size = 14.dp, stroke = 2.dp)
+                    Text(
+                        text = "  بيشتغل… " + loadSeconds + " ثانية",
+                        color = SoftWhite,
+                        fontSize = 16.sp,
+                    )
+                }
             }
         }
 
@@ -1365,6 +1390,28 @@ fun TvPlayerScreen(
     }
 }
 
+/** 0.63.0: سبينر ذهبي صغير لشاشة التحميل — رسم بسيط من غير أي مكتبة زيادة. */
+@Composable
+private fun GoldSpinner(size: Dp = 14.dp, stroke: Dp = 2.dp) {
+    val reduced = LocalReducedMotion.current
+    val transition = rememberInfiniteTransition(label = "playerSpinner")
+    val angle by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(animation = tween(900, easing = LinearEasing)),
+        label = "playerSpinnerAngle",
+    )
+    Canvas(modifier = Modifier.size(size)) {
+        drawArc(
+            color = Gold,
+            startAngle = if (reduced) 0f else angle,
+            sweepAngle = 280f,
+            useCenter = false,
+            style = Stroke(width = stroke.toPx(), cap = StrokeCap.Round),
+        )
+    }
+}
+
 private const val PLAYER_BAR_COUNT = 11
 
 /**
@@ -1512,13 +1559,10 @@ private fun PlayerMenuOverlay(
 }
 
 /**
- * 0.61.1: بيخلي نافذة المشغّل ملء الشاشة من الحافة للحافة.
+ * 0.63.0: بيخلي نافذة المشغّل (نافذة الحوار اللي شايلاه) ملء الشاشة من الحافة للحافة.
  *
- * المشغّل بيتفتح من صف القناة جوّه حوار (Dialog)، والحوار بيتقعد جوّه «منطقة الأشرطة
- * الآمنة» — يعني نافذته أصغر من الشاشة، فالفيديو بيطلع بأطر سودا فوق وتحت وعلى الجنبين
- * وواجهة الرئيسية (شريط الأخبار وسطر الأهداف) بتبان حوالينه. بنجيب الجذر الحقيقي للعرض
- * (decorView بتاع النافذة، أكتيفيتي أو حوار) وبنخليه MATCH_PARENT بـFLAG_LAYOUT_NO_LIMITS
- * وFLAG_LAYOUT_IN_SCREEN، بنصفّر أي padding/insets عليه، وبنحط أعلام immersive-sticky.
+ * بيتنفذ مرة واحدة بس عند الفتح، وبيرجع على طول لو النافذة ملء الشاشة أصلًا — لأن
+ * updateViewLayout مع كل ضغطة أو رسمة بيوقف الصورة على أجهزة ضعيفة زي mt5862.
  */
 @Suppress("DEPRECATION")
 private fun makePlayerWindowFullscreen(view: View) {
@@ -1537,6 +1581,10 @@ private fun makePlayerWindowFullscreen(view: View) {
                 View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
         val manager = view.context.getSystemService(Context.WINDOW_SERVICE) as? WindowManager ?: return
         val params = root.layoutParams as? WindowManager.LayoutParams ?: return
+        val already = params.width == WindowManager.LayoutParams.MATCH_PARENT &&
+            params.height == WindowManager.LayoutParams.MATCH_PARENT &&
+            params.flags and WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS != 0
+        if (already) return
         params.width = WindowManager.LayoutParams.MATCH_PARENT
         params.height = WindowManager.LayoutParams.MATCH_PARENT
         params.flags = params.flags or

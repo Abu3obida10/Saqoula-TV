@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,10 +27,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -37,6 +40,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import android.view.WindowManager
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.ChannelHit
 import com.saqoula.tv.data.ChannelIptvBridge
@@ -324,16 +329,41 @@ private fun WatchChip(
     }
 }
 
+/**
+ * 0.63.0: حوار المشغل بيغطي الشاشة كلها — من غير حواف ولا أي جزء من الشاشة اللي ورا:
+ * usePlatformDefaultWidth = false + decorFitsSystemWindows = false، والنافذة MATCH_PARENT
+ * بـFLAG_LAYOUT_NO_LIMITS. بيتطبق مرة واحدة عند الفتح بس.
+ */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun FullScreenOverlay(onClose: () -> Unit, content: @Composable () -> Unit) {
     Dialog(
         onDismissRequest = onClose,
         properties = DialogProperties(
             usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
             dismissOnBackPress = true,
             dismissOnClickOutside = false,
         ),
     ) {
+        val view = LocalView.current
+        DisposableEffect(view) {
+            runCatching {
+                val window = (view.parent as? DialogWindowProvider)?.window
+                if (window != null) {
+                    window.setLayout(
+                        WindowManager.LayoutParams.MATCH_PARENT,
+                        WindowManager.LayoutParams.MATCH_PARENT,
+                    )
+                    window.addFlags(
+                        WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+                            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                    )
+                    window.decorView.setPadding(0, 0, 0, 0)
+                }
+            }
+            onDispose { }
+        }
         Box(modifier = Modifier.fillMaxSize().background(Color(0xFF06090F))) {
             content()
         }
