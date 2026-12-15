@@ -1,0 +1,45 @@
+name: p065fix
+on:
+  workflow_dispatch:
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          python3 - <<'PY'
+          import pathlib
+          old = '          git push origin HEAD:main\n'
+          new = ('          for i in 1 2 3 4 5 6; do\n'
+                 '            git pull --rebase origin main || true\n'
+                 '            if git push origin HEAD:main; then break; fi\n'
+                 '            sleep 4\n'
+                 '          done\n')
+          for name in ('p065b', 'p065c'):
+              p = pathlib.Path('.github/workflows/' + name + '.yml')
+              if not p.exists():
+                  print('skip ' + name)
+                  continue
+              t = p.read_text(encoding='utf-8')
+              assert t.count(old) == 1, name
+              p.write_text(t.replace(old, new), encoding='utf-8')
+              print('fixed ' + name)
+          PY
+          set -e
+          git config user.name "saqoula-bot"
+          git config user.email "saqoula-bot@users.noreply.github.com"
+          rm -f .github/workflows/p065fix.yml
+          git add -A
+          git commit -m "p065: retry loop for push"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase origin main || true
+            if git push origin HEAD:main; then break; fi
+            sleep 4
+          done
