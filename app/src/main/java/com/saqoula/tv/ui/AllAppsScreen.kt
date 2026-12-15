@@ -8,8 +8,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.AppsRepository
 import com.saqoula.tv.data.DeviceApp
@@ -43,12 +44,14 @@ import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
-import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * شاشة «كل التطبيقات»: شبكة بكل تطبيقات الجهاز اللي بتتفتح من لانشر التلفزيون
- * (نفس AppsRepository بتاع الرئيسية). الضغط بيفتح التطبيق، والرجوع بيرجع للرئيسية.
+ * شاشة «كل التطبيقات»: شبكة بكل تطبيقات الجهاز.
+ *
+ * 0.67.0 — من الحافة للحافة (هامش 8dp أفقي وبلا حشو رأسي)، الهيدر 44dp،
+ * الشبكة weight(1f) بتاخد باقي الشاشة، والمربع بقى 104dp وأيقونته 48dp
+ * والاسم 14sp عشان يتشاف من بعيد.
  */
 @Composable
 fun AllAppsScreen(onBack: () -> Unit) {
@@ -61,43 +64,46 @@ fun AllAppsScreen(onBack: () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(FAITH_HEADER_DP.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                ChipButton(label = "رجوع", onAction = onBack)
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "كل التطبيقات",
                         color = Gold,
-                        fontSize = SaqoulaType.title,
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
+                        maxLines = 1,
                     )
                     Text(
                         text = "${apps.size} تطبيق على الجهاز",
                         color = Muted,
-                        fontSize = SaqoulaType.caption,
+                        fontSize = 11.sp,
+                        maxLines = 1,
                     )
                 }
+                FaithBackButton(onBack = onBack)
             }
-
-            Spacer(Modifier.height(SaqoulaSpace.S12))
 
             if (apps.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
                         text = "مفيش تطبيقات ظاهرة على الجهاز دلوقتي",
                         color = Muted,
-                        fontSize = SaqoulaType.body,
+                        fontSize = 15.sp,
                     )
                 }
             } else {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(10),
-                    modifier = Modifier.fillMaxSize(),
+                    columns = GridCells.Fixed(8),
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    contentPadding = PaddingValues(vertical = 2.dp),
                     horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
@@ -113,9 +119,8 @@ fun AllAppsScreen(onBack: () -> Unit) {
     }
 }
 
-/** 0.36.0: مربع التطبيق 88dp والأيقونة جواه 40dp (كان 72/32 في 0.35). */
-private val TileHeight = 88.dp
-private val TileIcon = 40.dp
+private val TileHeight = 104.dp
+private val TileIcon = 48.dp
 
 @Composable
 private fun AppTile(app: DeviceApp, onOpen: () -> Unit) {
@@ -125,15 +130,13 @@ private fun AppTile(app: DeviceApp, onOpen: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .height(TileHeight)
-            .focusLift(focused, cornerRadius = SaqoulaRadius.M)
-            .pressBounce()
             .background(if (focused) CardNavyHigh else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
+            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen() }
             .padding(horizontal = SaqoulaSpace.S4, vertical = SaqoulaSpace.S8),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         val icon = app.icon
         if (icon != null) {
@@ -148,7 +151,7 @@ private fun AppTile(app: DeviceApp, onOpen: () -> Unit) {
         Text(
             text = app.label,
             color = SoftWhite,
-            fontSize = SaqoulaType.caption,
+            fontSize = 14.sp,
             maxLines = 1,
             textAlign = TextAlign.Center,
             overflow = TextOverflow.Ellipsis,
