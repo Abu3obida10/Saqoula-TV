@@ -2,6 +2,7 @@ package com.saqoula.tv.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -93,6 +94,7 @@ import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
+import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 import com.saqoula.tv.ui.theme.Success
 import java.util.Locale
@@ -565,7 +567,10 @@ private fun CardsSection(cards: List<GameCard>, homeName: String, awayName: Stri
                     modifier = Modifier
                         .width(9.dp)
                         .height(13.dp)
-                        .background(if (card.red) Live else Color(0xFFF2C230), RoundedCornerShape(2.dp)),
+                        .background(
+                            if (card.red) Live else Color(0xFFF2C230),
+                            RoundedCornerShape(2.dp),
+                        ),
                 )
                 RemoteImage(url = card.image, size = 20.dp, letter = name.take(1))
                 Text(
@@ -652,7 +657,8 @@ private fun BenchColumn(title: String, players: List<LineupPlayer>, modifier: Mo
             val name = player.displayName
             if (name.isBlank()) return@forEach
             Text(
-                text = player.number?.let { refLtr("$it") + " • " } ?: "" .plus(refLtr(name)),
+                text = player.number?.let { refLtr(it.toString()) + "  " }?.plus(refLtr(name))
+                    ?: refLtr(name),
                 color = SoftWhite,
                 fontSize = MetaSize,
                 lineHeight = MetaLine,
@@ -719,7 +725,7 @@ private fun StatRow(stat: GameStatLine) {
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 textAlign = TextAlign.End,
-                modifier = Modifier.width(46.dp),
+                modifier = Modifier.width(48.dp),
             )
             Text(
                 text = away?.let { refLtr(it.toString() + percentSuffix(stat)) } ?: "—",
@@ -728,7 +734,7 @@ private fun StatRow(stat: GameStatLine) {
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 textAlign = TextAlign.End,
-                modifier = Modifier.width(46.dp),
+                modifier = Modifier.width(48.dp),
             )
         }
         Row(modifier = Modifier.fillMaxWidth().height(4.dp)) {
@@ -915,7 +921,8 @@ private fun SquadColumn(
             val name = player.displayName
             if (name.isBlank()) return@forEach
             Text(
-                text = player.number?.let { refLtr(it.toString()) + "  " }?.plus(refLtr(name)) ?: refLtr(name),
+                text = player.number?.let { refLtr(it.toString()) + "  " }?.plus(refLtr(name))
+                    ?: refLtr(name),
                 color = SoftWhite,
                 fontSize = MetaSize,
                 lineHeight = MetaLine,
@@ -951,6 +958,7 @@ private fun SquadColumn(
 // غلاف القسم: فوكس + سكرول مع الفوكس
 // ------------------------------------------------------------------
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun Modifier.focusScroller(): Modifier {
     val requester = remember { BringIntoViewRequester() }
@@ -1273,7 +1281,11 @@ private fun MatchEventRow(event: MatchEvent, teamName: String) {
                 color = SoftWhite,
                 fontSize = MetaSize,
                 lineHeight = MetaLine,
-                fontWeight = if (event.kind == MatchEventKind.GOAL) FontWeight.Bold else FontWeight.Normal,
+                fontWeight = if (event.kind == MatchEventKind.GOAL) {
+                    FontWeight.Bold
+                } else {
+                    FontWeight.Normal
+                },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1355,7 +1367,7 @@ private fun CardGlyph(color: Color) {
 }
 
 private fun eventPrimary(event: MatchEvent): String = when (event.kind) {
-    MatchEventKind.SUBSTITUTION -> event.player?.let { "دخل: $it" } ?: "تبديل"
+    MatchEventKind.SUBSTITUTION -> cleanName(event.player)?.let { "دخل: $it" } ?: "تبديل"
     else -> cleanName(event.player) ?: "حدث"
 }
 
