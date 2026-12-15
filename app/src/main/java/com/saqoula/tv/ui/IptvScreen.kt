@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -61,10 +62,9 @@ import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
-import com.saqoula.tv.ui.theme.SaqoulaSpace
-import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 /** جروب من القنوات زي ما هو في القايمة. */
 private data class GroupEntry(val name: String, val channels: List<IptvChannel>)
@@ -75,10 +75,40 @@ private class PlayerHolder {
 }
 
 /**
+ * 0.34.0: ترجمة أسماء الجروبات الشائعة في قوايم M3U للإنجليزي.
+ * أي جروب مش في القايمة بيتعرض زي ما هو (من غير ترجمة غلط).
+ */
+private val groupNames: Map<String, String> = mapOf(
+    "general" to "عام",
+    "sports" to "رياضة",
+    "news" to "أخبار",
+    "movies" to "أفلام",
+    "kids" to "أطفال",
+    "music" to "موسيقى",
+    "documentary" to "وثائقي",
+    "education" to "تعليم",
+    "business" to "أعمال",
+    "religious" to "ديني",
+    "entertainment" to "ترفيه",
+)
+
+private fun groupLabel(raw: String): String {
+    val cleaned = raw.trim().substringBefore(";").trim()
+    if (cleaned.isEmpty()) return "عام"
+    return groupNames[cleaned.lowercase(Locale.ROOT)] ?: cleaned
+}
+
+/**
  * شاشة IPTV: مفيش أي قايمة في الريبو. المستخدم بيلزق رابط M3U، التطبيق بيحمّله
  * في الخلفية (Dispatchers.IO)، بيفك القنوات وبيحفظها محليًا في SharedPreferences،
- * وبيعرضها مجمّعة بالجروب في عمودين. الضغط على قناة بيشغّلها بـVideoView (من غير
- * أي مكتبة جديدة) على الشاشة كلها، والرجوع بيرجع للقايمة.
+ * وبيعرضها مجمّعة بالجروب في عمودين (30% / 70%). الضغط على قناة بيشغّلها بـVideoView
+ * على الشاشة كلها، والرجوع بيرجع للقايمة.
+ *
+ * 0.34.0:
+ * - اسم القناة بقى سطرين مع ellipsis، شعار 40dp، زرار «تشغيل» صغير، والصف 64dp.
+ * - القايمة LazyColumn بارتفاع weight (مش ثابت) فالفوكس بيسكرول اللي هو عليه.
+ * - فوق بدل الرابط الطويل: «آلاف القنوات • قائمة محفوظة».
+ * - هوامش الشاشة 54dp من كل ناحية (overscan التلفزيون).
  */
 @Composable
 fun IptvScreen(onBack: () -> Unit) {
@@ -105,7 +135,7 @@ fun IptvScreen(onBack: () -> Unit) {
     LaunchedEffect(channels) { groupIndex = 0 }
 
     val groups = remember(channels) {
-        channels.groupBy { it.group }.map { entry -> GroupEntry(entry.key, entry.value) }
+        channels.groupBy { it.group }.map { entry -> GroupEntry(groupLabel(entry.key), entry.value) }
     }
     val current = groups.getOrNull(groupIndex)?.channels.orEmpty()
 
@@ -155,7 +185,7 @@ fun IptvScreen(onBack: () -> Unit) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                    .padding(TvSafe.SAFE_INSET_DP.dp),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -164,30 +194,30 @@ fun IptvScreen(onBack: () -> Unit) {
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         ChipButton(label = "رجوع", onAction = onBack)
                         Column {
                             Text(
                                 text = "IPTV",
                                 color = Gold,
-                                fontSize = SaqoulaType.title,
+                                fontSize = 28.sp,
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
                                 text = if (sourceUrl.isBlank()) {
                                     "مفيش قائمة مضافة"
                                 } else {
-                                    "${channels.size} قناة • ${sourceUrl.substringAfter("://").substringBefore("/")}"
+                                    "${channels.size} قناة • قائمة محفوظة"
                                 },
                                 color = Muted,
-                                fontSize = SaqoulaType.caption,
+                                fontSize = 16.sp,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (channels.isNotEmpty()) {
                             ChipButton(label = "تحديث", onAction = { submit(sourceUrl) })
                             ChipButton(
@@ -214,18 +244,18 @@ fun IptvScreen(onBack: () -> Unit) {
                     }
                 }
 
-                Spacer(Modifier.height(SaqoulaSpace.S12))
+                Spacer(Modifier.height(10.dp))
 
                 val hint = note
                 if (hint != null) {
                     Text(
                         text = hint,
                         color = Gold,
-                        fontSize = SaqoulaType.caption,
+                        fontSize = 16.sp,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Spacer(Modifier.height(SaqoulaSpace.S8))
+                    Spacer(Modifier.height(8.dp))
                 }
 
                 Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
@@ -272,24 +302,24 @@ private fun EmptyCard(onAdd: () -> Unit, onPaste: () -> Unit) {
             .fillMaxSize()
             .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
             .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-            .padding(SaqoulaSpace.S24),
+            .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
             text = "مفيش قائمة مضافة",
             color = Gold,
-            fontSize = SaqoulaType.title,
+            fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
         )
-        Spacer(Modifier.height(SaqoulaSpace.S8))
+        Spacer(Modifier.height(8.dp))
         Text(
             text = "حتاج رابط قائمة M3U عشان القنوات تظهر هنا",
             color = Muted,
-            fontSize = SaqoulaType.body,
+            fontSize = 18.sp,
         )
-        Spacer(Modifier.height(SaqoulaSpace.S24))
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12)) {
+        Spacer(Modifier.height(16.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             ChipButton(label = "إضافة قائمة", onAction = onAdd)
             ChipButton(label = "لصق رابط", onAction = onPaste)
         }
@@ -311,49 +341,49 @@ private fun EditorCard(
             .fillMaxSize()
             .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
             .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-            .padding(SaqoulaSpace.S24),
+            .padding(16.dp),
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
             text = "رابط قائمة M3U",
             color = Gold,
-            fontSize = SaqoulaType.bodyLarge,
+            fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
         )
-        Spacer(Modifier.height(SaqoulaSpace.S8))
+        Spacer(Modifier.height(8.dp))
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(CardNavyHigh, RoundedCornerShape(SaqoulaRadius.S))
                 .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.S))
-                .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = 10.dp, vertical = 10.dp),
         ) {
             if (input.isBlank()) {
                 Text(
                     text = "الصق الرابط هنا (http أو https)",
                     color = Muted,
-                    fontSize = SaqoulaType.body,
+                    fontSize = 18.sp,
                 )
             }
             BasicTextField(
                 value = input,
                 onValueChange = onInput,
                 singleLine = true,
-                textStyle = TextStyle(color = SoftWhite, fontSize = SaqoulaType.body),
+                textStyle = TextStyle(color = SoftWhite, fontSize = 18.sp),
                 cursorBrush = SolidColor(Gold),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        Spacer(Modifier.height(SaqoulaSpace.S8))
+        Spacer(Modifier.height(8.dp))
         Text(
             text = if (busy) "بنحمّل القايمة… استنى شوية" else "مثال: http://example.com/playlist.m3u",
             color = Muted,
-            fontSize = SaqoulaType.caption,
+            fontSize = 16.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        Spacer(Modifier.height(SaqoulaSpace.S24))
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12)) {
+        Spacer(Modifier.height(16.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             ChipButton(label = if (busy) "بنحمّل…" else "تحميل القائمة", onAction = onSubmit)
             ChipButton(label = "لصق رابط", onAction = onPaste)
             if (canCancel) {
@@ -363,6 +393,11 @@ private fun EditorCard(
     }
 }
 
+/**
+ * عمودين: الجروبات 30% والقنوات 70%، والباقي من ارتفاع الشاشة للقايمتين (weight)
+ * فالفوكس بالريموت بيسكرول جوّا القايمة اللي هو عليها — عكس عمود بارتفاع ثابت كان
+ * بيقص آخر الصفوف.
+ */
 @Composable
 private fun ChannelsView(
     groups: List<GroupEntry>,
@@ -374,24 +409,27 @@ private fun ChannelsView(
 ) {
     Row(
         modifier = Modifier.fillMaxSize(),
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Column(
             modifier = Modifier
-                .width(320.dp)
+                .weight(0.3f)
                 .fillMaxHeight()
                 .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
                 .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-                .padding(SaqoulaSpace.S12),
-            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+                .padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
                 text = "الجروبات",
                 color = Gold,
-                fontSize = SaqoulaType.bodyLarge,
+                fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
             )
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
                 itemsIndexed(items = groups) { index, group ->
                     GroupRow(
                         index = index,
@@ -406,12 +444,12 @@ private fun ChannelsView(
 
         Column(
             modifier = Modifier
-                .weight(1f)
+                .weight(0.7f)
                 .fillMaxHeight()
                 .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
                 .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-                .padding(SaqoulaSpace.S12),
-            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+                .padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -421,25 +459,29 @@ private fun ChannelsView(
                 Text(
                     text = groups.getOrNull(groupIndex)?.name ?: "القنوات",
                     color = Gold,
-                    fontSize = SaqoulaType.bodyLarge,
+                    fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
                 Text(
                     text = "${channels.size} قناة",
                     color = Muted,
-                    fontSize = SaqoulaType.caption,
+                    fontSize = 16.sp,
                 )
             }
             if (truncated) {
                 Text(
                     text = "القايمة أطول من 2000 قناة، بنعرض أول 2000 بس",
                     color = Gold,
-                    fontSize = SaqoulaType.caption,
+                    fontSize = 16.sp,
                 )
             }
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
                 itemsIndexed(items = channels) { index, channel ->
                     ChannelRow(index = index, channel = channel, onPlay = { onPlay(channel) })
                 }
@@ -461,6 +503,7 @@ private fun GroupRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .height(40.dp)
             .entranceStagger(index.coerceAtMost(6))
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
@@ -475,14 +518,14 @@ private fun GroupRow(
             .border(1.dp, if (selected || focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onSelect() }
-            .padding(horizontal = SaqoulaSpace.S8, vertical = SaqoulaSpace.S8),
+            .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
             text = name,
             color = if (selected) Gold else SoftWhite,
-            fontSize = SaqoulaType.body,
+            fontSize = 16.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -490,11 +533,15 @@ private fun GroupRow(
         Text(
             text = count.toString(),
             color = Muted,
-            fontSize = SaqoulaType.caption,
+            fontSize = 16.sp,
         )
     }
 }
 
+/**
+ * صف القناة (0.34.0): ارتفاع 64dp، شعار 40dp، الاسم سطرين 16sp بـellipsis بعد
+ * السطر التاني، وزرار «تشغيل» صغير على الطرف.
+ */
 @Composable
 private fun ChannelRow(index: Int, channel: IptvChannel, onPlay: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
@@ -502,6 +549,7 @@ private fun ChannelRow(index: Int, channel: IptvChannel, onPlay: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .height(64.dp)
             .entranceStagger(index.coerceAtMost(6))
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
@@ -509,23 +557,25 @@ private fun ChannelRow(index: Int, channel: IptvChannel, onPlay: () -> Unit) {
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onPlay() }
-            .padding(horizontal = SaqoulaSpace.S8, vertical = SaqoulaSpace.S8),
+            .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        RemoteImage(url = channel.logo, size = 32.dp, letter = channel.name)
+        RemoteImage(url = channel.logo, size = 40.dp, letter = channel.name)
         Text(
             text = channel.name,
             color = SoftWhite,
-            fontSize = SaqoulaType.body,
-            maxLines = 1,
+            fontSize = 16.sp,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = "تشغيل",
             color = if (focused) Gold else Muted,
-            fontSize = SaqoulaType.caption,
+            fontSize = 16.sp,
+            fontWeight = if (focused) FontWeight.Bold else FontWeight.Normal,
+            maxLines = 1,
         )
     }
 }
@@ -543,7 +593,6 @@ private fun PlayerOverlay(channel: IptvChannel, onClose: () -> Unit) {
         runCatching { closeFocus.requestFocus() }
     }
 
-    // مفيش صوت في الخلفية: لو المستخدم داس HOME الفيديو بيقف، والخروج من الشاشة بيقفله.
     DisposableEffect(lifecycleOwner, channel.url) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
@@ -588,23 +637,23 @@ private fun PlayerOverlay(channel: IptvChannel, onClose: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .background(Color(0xCC000000))
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = TvSafe.SAFE_INSET_DP.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = channel.name,
                     color = SoftWhite,
-                    fontSize = SaqoulaType.bodyLarge,
+                    fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = channel.group,
+                    text = groupLabel(channel.group),
                     color = Muted,
-                    fontSize = SaqoulaType.caption,
+                    fontSize = 16.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -619,13 +668,13 @@ private fun PlayerOverlay(channel: IptvChannel, onClose: () -> Unit) {
         val problem = failure
         if (problem != null) {
             Box(
-                modifier = Modifier.fillMaxSize().padding(SaqoulaSpace.S48),
+                modifier = Modifier.fillMaxSize().padding(24.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = problem,
                     color = AlertRedSoft,
-                    fontSize = SaqoulaType.bodyLarge,
+                    fontSize = 20.sp,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -637,7 +686,7 @@ private fun PlayerOverlay(channel: IptvChannel, onClose: () -> Unit) {
                 Text(
                     text = "بنشغّل القناة…",
                     color = SoftWhite,
-                    fontSize = SaqoulaType.bodyLarge,
+                    fontSize = 20.sp,
                 )
             }
         }
