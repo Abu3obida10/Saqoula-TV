@@ -32,6 +32,7 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -53,6 +54,7 @@ import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.PrayerSettings
 import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.SaqoulaSettings
+import com.saqoula.tv.data.ScreenZoom
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.diagnostics.ErrorLog
 import com.saqoula.tv.image.ImageDiskCache
@@ -272,6 +274,12 @@ class MainActivity : ComponentActivity() {
             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
         )
+        runCatching {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            }
+        }
         WindowInsetsControllerCompat(window, window.decorView).apply {
             hide(WindowInsetsCompat.Type.systemBars())
             systemBarsBehavior =
@@ -279,6 +287,7 @@ class MainActivity : ComponentActivity() {
         }
         // الإعدادات والمفضلة والثيم والخط بتتقرأ قبل أول رسم عشان كل حاجة تبقى جاهزة.
         SaqoulaSettings.load(this)
+        ScreenZoom.load(this)
         SaqoulaLook.load(this)
         FavoritesRepository.load(this)
         // 0.65.0: تفضيلات الشاشة والبيانات (حجم الخط، الساعة، التحديث، الإشعارات).
@@ -318,7 +327,15 @@ class MainActivity : ComponentActivity() {
                         fontScale = density.fontScale * uiPrefs.fontScale,
                     ),
                 ) {
-                    Box(modifier = Modifier.fillMaxSize()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .graphicsLayer {
+                                val zoom = ScreenZoom.percent / 100f
+                                scaleX = zoom
+                                scaleY = zoom
+                            },
+                    ) {
                         SaqoulaApp()
                         // شاشة صغيرة مرة واحدة بس تشرح ليه محتاجين إذن الإشعارات (أندرويد 13+).
                         NotificationPermissionGate()
