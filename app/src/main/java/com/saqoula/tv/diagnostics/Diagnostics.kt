@@ -619,7 +619,7 @@ object Diagnostics {
 
     // ------------------------------------------------------------------ مساعدات
 
-    private fun safe(id: String, group: String, title: String, block: suspend () -> Item): Item =
+    private suspend fun safe(id: String, group: String, title: String, block: suspend () -> Item): Item =
         runCatching { block() }.getOrElse { error -> failed(id, group, title, error) }
 
     private fun failed(id: String, group: String, title: String, error: Throwable): Item {
