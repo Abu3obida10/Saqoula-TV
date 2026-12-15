@@ -1,0 +1,145 @@
+name: p065d
+on:
+  workflow_dispatch:
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          python3 - <<'PY'
+          import pathlib
+          ROOT = pathlib.Path('.')
+          p = ROOT / 'app/src/main/java/com/saqoula/tv/ui/TvPlayerScreen.kt'
+          t = p.read_text(encoding='utf-8')
+          if 'افتح IPTV' in t:
+              print('ALREADY')
+          else:
+              old_row = ('                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {\n'
+                         '                    ChipButton(\n'
+                         '                        label = "حاول تاني",\n'
+                         '                        modifier = Modifier.focusRequester(listFocus),\n'
+                         '                        onAction = {\n'
+                         '                            errorText = null\n'
+                         '                            attempt += 1\n'
+                         '                        },\n'
+                         '                    )\n'
+                         '                    ChipButton(label = closeLabel, onAction = onClose)\n'
+                         '                    ChipButton(label = "معلومات", onAction = { showCode = true })\n'
+                         '                }')
+              new_row = ('                if (tried.isNotEmpty()) {\n'
+                         '                    Text(\n'
+                         '                        text = "المصادر اللي اتجربت:",\n'
+                         '                        color = SoftWhite,\n'
+                         '                        fontSize = 12.sp,\n'
+                         '                        fontWeight = FontWeight.Bold,\n'
+                         '                        textAlign = TextAlign.Center,\n'
+                         '                    )\n'
+                         '                    Column(\n'
+                         '                        horizontalAlignment = Alignment.CenterHorizontally,\n'
+                         '                        verticalArrangement = Arrangement.spacedBy(2.dp),\n'
+                         '                    ) {\n'
+                         '                        tried.forEach { item ->\n'
+                         '                            Text(\n'
+                         '                                text = item.label + " — " + item.status,\n'
+                         '                                color = Muted,\n'
+                         '                                fontSize = 11.sp,\n'
+                         '                                maxLines = 1,\n'
+                         '                                textAlign = TextAlign.Center,\n'
+                         '                            )\n'
+                         '                        }\n'
+                         '                    }\n'
+                         '                }\n'
+                         '                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {\n'
+                         '                    ChipButton(\n'
+                         '                        label = "حاول تاني",\n'
+                         '                        modifier = Modifier.focusRequester(listFocus),\n'
+                         '                        onAction = {\n'
+                         '                            errorText = null\n'
+                         '                            errorCode = null\n'
+                         '                            tried = emptyList()\n'
+                         '                            sourceIndex = 0\n'
+                         '                            activeUrl = plan.firstOrNull()?.url ?: url.trim()\n'
+                         '                            attempt += 1\n'
+                         '                        },\n'
+                         '                    )\n'
+                         '                    ChipButton(label = closeLabel, onAction = onClose)\n'
+                         '                    onOpenIptv?.let { open ->\n'
+                         '                        ChipButton(label = "افتح IPTV", onAction = open)\n'
+                         '                    }\n'
+                         '                    ChipButton(label = "معلومات", onAction = { showCode = true })\n'
+                         '                }')
+              assert t.count(old_row) == 1, 'row'
+              t = t.replace(old_row, new_row)
+
+              old_load = ('            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {\n'
+                          '                Row(verticalAlignment = Alignment.CenterVertically) {\n'
+                          '                    GoldSpinner(size = 14.dp, stroke = 2.dp)\n'
+                          '                    Text(\n'
+                          '                        text = "  بيشتغل… " + loadSeconds + " ثانية",\n'
+                          '                        color = SoftWhite,\n'
+                          '                        fontSize = 16.sp,\n'
+                          '                    )\n'
+                          '                }\n'
+                          '            }')
+              new_load = ('            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {\n'
+                          '                Column(\n'
+                          '                    horizontalAlignment = Alignment.CenterHorizontally,\n'
+                          '                    verticalArrangement = Arrangement.spacedBy(6.dp),\n'
+                          '                ) {\n'
+                          '                    Row(verticalAlignment = Alignment.CenterVertically) {\n'
+                          '                        GoldSpinner(size = 14.dp, stroke = 2.dp)\n'
+                          '                        Text(\n'
+                          '                            text = "  بيشتغل… (" + loadSeconds + " ث)",\n'
+                          '                            color = SoftWhite,\n'
+                          '                            fontSize = 16.sp,\n'
+                          '                        )\n'
+                          '                    }\n'
+                          '                    Text(\n'
+                          '                        text = title,\n'
+                          '                        color = Gold,\n'
+                          '                        fontSize = 14.sp,\n'
+                          '                        fontWeight = FontWeight.Bold,\n'
+                          '                        maxLines = 1,\n'
+                          '                        textAlign = TextAlign.Center,\n'
+                          '                    )\n'
+                          '                    Text(\n'
+                          '                        text = "المصدر " + (plan.getOrNull(sourceIndex)?.label ?: "الأساسي"),\n'
+                          '                        color = Muted,\n'
+                          '                        fontSize = 12.sp,\n'
+                          '                        maxLines = 1,\n'
+                          '                        textAlign = TextAlign.Center,\n'
+                          '                    )\n'
+                          '                    if (maxTries > 1) {\n'
+                          '                        Text(\n'
+                          '                            text = "محاولة " + (sourceIndex + 1) + " من " + maxTries,\n'
+                          '                            color = Muted,\n'
+                          '                            fontSize = 12.sp,\n'
+                          '                            maxLines = 1,\n'
+                          '                        )\n'
+                          '                    }\n'
+                          '                }\n'
+                          '            }')
+              assert t.count(old_load) == 1, 'load'
+              t = t.replace(old_load, new_load)
+              p.write_text(t, encoding='utf-8')
+              print('OK d')
+          PY
+          set -e
+          git config user.name "saqoula-bot"
+          git config user.email "saqoula-bot@users.noreply.github.com"
+          rm -f .github/workflows/p065d.yml
+          git add -A
+          git commit -m "0.67.0-d: clear failure message with tried sources + loading details"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase origin main || true
+            if git push origin HEAD:main; then break; fi
+            sleep 4
+          done
