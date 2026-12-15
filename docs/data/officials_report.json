@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:35:16.654332+02:00",
+  "updated_at": "2026-12-15T17:40:13.095979+02:00",
   "matches_total": 109,
   "commentator_before": 0,
   "commentator_after": 10,
@@ -16,7 +16,7 @@
   "game_details_fields_filled": 6,
   "added_this_run": {
     "commentator_ar": 10,
-    "referee_ar": 2,
+    "referee_ar": 0,
     "venue_ar": 0
   },
   "conflicts_skipped": [],
@@ -144,8 +144,8 @@
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
       "kind": "site",
-      "status": "ok",
-      "note": "10 صفحة، 2 فيها بيانات، 8 فشلت"
+      "status": "error",
+      "note": "8 صفحة، 0 فيها بيانات، 8 فشلت"
     }
   ],
   "evidence": [
@@ -195,15 +195,6 @@
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
     },
     {
-      "game_id": 4789398,
-      "match": "Al Hazm x Qadisiya",
-      "kickoff": "2026-12-15T16:50:00+02:00",
-      "field": "referee_ar",
-      "value": "0",
-      "source": "yallakora.com",
-      "proof": "https://www.yallakora.com/ksa-league/3040/match/115188/%d8%a7%d9%84%d8%ad%d8%b2%d9%85-%d8%a7%d9%84%d9%82%d8%a7%d8%af%d8%b3%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a"
-    },
-    {
       "game_id": 4804785,
       "match": "El Gounah x Abo Qir Semad",
       "kickoff": "2026-12-15T17:00:00+02:00",
@@ -247,15 +238,6 @@
       "value": "عصام عبده",
       "source": "telegram:@RealMadrIdArabic18",
       "proof": "https://t.me/RealMadrIdArabic18/386259"
-    },
-    {
-      "game_id": 4750742,
-      "match": "Valencia x Espanyol",
-      "kickoff": "2026-12-19T17:15:00+02:00",
-      "field": "referee_ar",
-      "value": "90",
-      "source": "yallakora.com",
-      "proof": "https://www.yallakora.com/la-liga/3034/match/111669/%d9%81%d8%a7%d9%84%d9%86%d8%b3%d9%8a%d8%a7--%d8%b1%d9%8a%d8%a7%d9%84-%d8%a8%d9%8a%d8%aa%d9%8a%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a"
     }
   ],
   "blocked_sources": [

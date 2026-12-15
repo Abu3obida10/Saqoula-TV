@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:35:56.016770+02:00",
+  "updated_at": "2026-12-15T17:40:45.828963+02:00",
   "note": "قنوات ومنصات ومعلقي live-feed.net لكل مباراة اتطابقت — الكاش بيفضل بعد ما fixtures.json يتبني من جديد",
   "source": "https://live-feed.net/tv-guide",
   "entries": {
@@ -23,7 +23,7 @@
       "orientation": "same",
       "minute_gap": 0,
       "proof": "Al-Hazem x Al-Qadsiah — 2026-12-15 16:50 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     },
     "4789401": {
       "channel_en": "Thmanyah App",
@@ -40,7 +40,7 @@
       "orientation": "same",
       "minute_gap": 30,
       "proof": "Al-Ahli x Al-Ettifaq — 2026-12-15 19:30 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     },
     "4906038": {
       "channel_en": "MBC Shahid",
@@ -57,7 +57,7 @@
       "orientation": "same",
       "minute_gap": 0,
       "proof": "Europa x Málaga — 2026-12-15 20:00 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     },
     "4906035": {
       "channel_en": "MBC Shahid",
@@ -74,7 +74,7 @@
       "orientation": "same",
       "minute_gap": 0,
       "proof": "Zamora x Real Betis — 2026-12-15 20:00 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     },
     "4906039": {
       "channel_en": "MBC Shahid",
@@ -91,7 +91,7 @@
       "orientation": "same",
       "minute_gap": 0,
       "proof": "Antequera x Villarreal — 2026-12-15 22:00 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     },
     "4906033": {
       "channel_en": "MBC Shahid",
@@ -108,7 +108,7 @@
       "orientation": "same",
       "minute_gap": 0,
       "proof": "Cartagena x Sevilla — 2026-12-15 22:00 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     },
     "4906030": {
       "channel_en": "MBC Shahid",
@@ -125,7 +125,7 @@
       "orientation": "same",
       "minute_gap": 0,
       "proof": "Real Zaragoza x Barcelona — 2026-12-15 22:00 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     },
     "4845723": {
       "channel_en": "MBC Shahid",
@@ -142,7 +142,7 @@
       "orientation": "same",
       "minute_gap": 0,
       "proof": "Bologna x Palermo — 2026-12-15 22:00 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     },
     "4886862": {
       "channel_en": "Bein Sport 1",
@@ -168,7 +168,7 @@
       "orientation": "same",
       "minute_gap": 0,
       "proof": "Man City x Bradford — 2026-12-15 22:00 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     },
     "4804785": {
       "channel_en": "On Sport 1",
@@ -190,7 +190,7 @@
       "orientation": "same",
       "minute_gap": 0,
       "proof": "El Gouna x Abu Qir Fertilizers — 2026-12-15 17:00 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     },
     "4804787": {
       "channel_en": "On Sport 1",
@@ -212,7 +212,7 @@
       "orientation": "same",
       "minute_gap": 0,
       "proof": "Canal x Al-Ittihad — 2026-12-15 20:00 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     },
     "4804789": {
       "channel_en": "On Sport MAX",
@@ -234,7 +234,7 @@
       "orientation": "same",
       "minute_gap": 0,
       "proof": "Wadi Degla x Cleopatra FC — 2026-12-15 20:00 القاهرة",
-      "fetched_at": "2026-12-15T17:35:56.016770+02:00"
+      "fetched_at": "2026-12-15T17:40:45.828963+02:00"
     }
   }
 }
