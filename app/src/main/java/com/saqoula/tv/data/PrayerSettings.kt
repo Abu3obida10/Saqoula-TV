@@ -1,0 +1,245 @@
+package com.saqoula.tv.data
+
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * 0.65.0: إعدادات كل صلاة لوحدها — تنبيه قبل، أذان، إقامة، وصوت.
+ *
+ * كل حاجة بتتحفظ كـJSON واحد في SharedPreferences باسم «saqoula_prayer_settings»،
+ * والحالة mutableStateOf عشان الشاشة والجدولة يقرؤوا نفس القيمة على طول.
+ */
+data class PrayerRule(
+    val name: String,
+    val preMinutes: Int = 10,
+    val adhanOn: Boolean = true,
+    val iqamaOn: Boolean = false,
+    val iqamaMinutes: Int = 10,
+    val soundId: String = PrayerSounds.DEFAULT_ID,
+    val repeatFajr: Boolean = false,
+)
+
+/** إعدادات الصلوات كلها: خمس قواعد + إعداد التكرار للفجر. */
+data class PrayerSettingsState(
+    val rules: Map<String, PrayerRule> = PrayerSettings.defaultRules(),
+    val fajrRepeatMinutes: Int = 5,
+) {
+    fun rule(name: String): PrayerRule = rules[name] ?: PrayerRule(name)
+}
+
+object PrayerSettings {
+
+    const val PREFS = "saqoula_prayer_settings"
+    private const val KEY_JSON = "settings_json"
+
+    /** الصلوات الخمس — نفس أسماء PrayerAlerts عشان الجدولة تلاقي الوقت بالمفتاح. */
+    val PRAYERS = listOf("الفجر", "الظهر", "العصر", "المغرب", "العشاء")
+
+    /** اختيارات «تنبيه قبل» بالدقايق — 0 يعني مقفول. */
+    val PRE_OPTIONS = listOf(0, 5, 10, 15, 20, 30)
+
+    /** اختيارات مدة الإقامة بعد الأذان بالدقايق. */
+    val IQAMA_OPTIONS = listOf(0, 5, 10, 15, 20)
+
+    /** اختيارات تكرار تنبيه الفجر. */
+    val REPEAT_OPTIONS = listOf(5, 10, 15)
+
+    fun defaultRules(): Map<String, PrayerRule> =
+        PRAYERS.associateWith { name ->
+            PrayerRule(
+                name = name,
+                preMinutes = 10,
+                adhanOn = true,
+                iqamaOn = false,
+                iqamaMinutes = 10,
+                soundId = PrayerSounds.DEFAULT_ID,
+                repeatFajr = false,
+            )
+        }
+
+    var state by mutableStateOf(PrayerSettingsState())
+        private set
+
+    fun load(context: Context) {
+        val raw = prefs(context).getString(KEY_JSON, null)
+        if (raw.isNullOrBlank()) {
+            state = PrayerSettingsState()
+            return
+        }
+        state = runCatching { parse(raw) }.getOrElse { PrayerSettingsState() }
+    }
+
+    private fun parse(raw: String): PrayerSettingsState {
+        val root = JSONObject(raw)
+        val defaults = defaultRules()
+        val rulesObject = root.optJSONObject("rules")
+        val rules = LinkedHashMap<String, PrayerRule>()
+        PRAYERS.forEach { name ->
+            val base = defaults[name] ?: PrayerRule(name)
+            val item = rulesObject?.optJSONObject(name)
+            rules[name] = if (item == null) {
+                base
+            } else {
+                base.copy(
+                    preMinutes = snapPre(item.optInt("pre", base.preMinutes)),
+                    adhanOn = item.optBoolean("adhan", base.adhanOn),
+                    iqamaOn = item.optBoolean("iqama", base.iqamaOn),
+                    iqamaMinutes = snapIqama(item.optInt("iqama_min", base.iqamaMinutes)),
+                    soundId = item.optString("sound", base.soundId).ifBlank { base.soundId },
+                    repeatFajr = item.optBoolean("repeat_fajr", base.repeatFajr),
+                )
+            }
+        }
+        return PrayerSettingsState(
+            rules = rules,
+            fajrRepeatMinutes = root.optInt("repeat_every", 5).coerceIn(5, 15),
+        )
+    }
+
+    private fun encode(value: PrayerSettingsState): String {
+        val rulesObject = JSONObject()
+        PRAYERS.forEach { name ->
+            val rule = value.rule(name)
+            rulesObject.put(
+                name,
+                JSONObject()
+                    .put("pre", rule.preMinutes)
+                    .put("adhan", rule.adhanOn)
+                    .put("iqama", rule.iqamaOn)
+                    .put("iqama_min", rule.iqamaMinutes)
+                    .put("sound", rule.soundId)
+                    .put("repeat_fajr", rule.repeatFajr),
+            )
+        }
+        return JSONObject()
+            .put("rules", rulesObject)
+            .put("repeat_every", value.fajrRepeatMinutes)
+            .toString()
+    }
+
+    private fun write(context: Context, value: PrayerSettingsState) {
+        state = value
+        prefs(context).edit().putString(KEY_JSON, encode(value)).apply()
+    }
+
+    /** تعديل قاعدة صلاة واحدة وحفظها على طول. */
+    fun update(context: Context, rule: PrayerRule) {
+        val rules = LinkedHashMap(state.rules)
+        rules[rule.name] = rule.copy(
+            preMinutes = snapPre(rule.preMinutes),
+            iqamaMinutes = snapIqama(rule.iqamaMinutes),
+        )
+        write(context, state.copy(rules = rules))
+    }
+
+    /** مفتاح «كل الصلوات»: نفس التعديل على الخمسة بضغطة. */
+    fun applyToAll(context: Context, mutate: (PrayerRule) -> PrayerRule) {
+        val rules = LinkedHashMap<String, PrayerRule>()
+        PRAYERS.forEach { name -> rules[name] = mutate(state.rule(name)) }
+        write(context, state.copy(rules = rules))
+    }
+
+    fun setFajrRepeatMinutes(context: Context, minutes: Int) {
+        write(context, state.copy(fajrRepeatMinutes = minutes.coerceIn(5, 15)))
+    }
+
+    fun snapPre(minutes: Int): Int = PRE_OPTIONS.minByOrNull { kotlin.math.abs(it - minutes) } ?: 10
+
+    fun snapIqama(minutes: Int): Int = IQAMA_OPTIONS.minByOrNull { kotlin.math.abs(it - minutes) } ?: 10
+
+    private fun prefs(context: Context): SharedPreferences =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+}
+
+/** صوت أذان متاح: ملف في res/raw (اللي بينزل مع البناء) أو النغمة الافتراضية. */
+data class AdhanSound(
+    val id: String,
+    val label: String,
+    val rawName: String? = null,
+)
+
+/**
+ * قايمة الأصوات.
+ *
+ * الملفات بتتحمّل وقت البناء في res/raw (downloadAdan في build.gradle.kts)،
+ * وبتتسجل في assets/adan/index.json، والتطبيق بيقرا الفهرس ده ويضيف أي ملف
+ * تاني مكتوب في assets/adan/ بشكل يدوي. لو الفهرس مش موجود، القايمة بترجع
+ * النغمة الافتراضية و«بدون صوت» بس — مفيش كراش.
+ */
+object PrayerSounds {
+
+    /** نغمة إشعار النظام. */
+    const val DEFAULT_ID = "default"
+
+    /** إشعار صامت خالص. */
+    const val SILENT_ID = "silent"
+
+    private const val INDEX_ASSET = "adan/index.json"
+
+    /** القايمة الكاملة: افتراضي + صامت + ملفات الأذان. */
+    fun catalog(context: Context): List<AdhanSound> {
+        val list = mutableListOf(
+            AdhanSound(DEFAULT_ID, "نغمة النظام"),
+            AdhanSound(SILENT_ID, "بدون صوت"),
+        )
+        val named = linkedMapOf<String, AdhanSound>()
+        readIndex(context).forEach { sound ->
+            if (sound.id == DEFAULT_ID || sound.id == SILENT_ID) return@forEach
+            named[sound.id] = sound
+        }
+        // أي ملف mp3/ogg/opus/ogg حطه صاحب الجهاز في assets/adan/ بيتضاف تلقائيًا.
+        runCatching {
+            context.assets.list("adan")?.forEach { file ->
+                val lower = file.lowercase()
+                if (!lower.endsWith(".mp3") && !lower.endsWith(".ogg") && !lower.endsWith(".m4a")) {
+                    return@forEach
+                }
+                val id = file.substringBeforeLast('.')
+                if (named.containsKey(id)) return@forEach
+                val rawName = if (rawId(context, id) != 0) id else null
+                named[id] = AdhanSound(id, id, rawName)
+            }
+        }
+        list += named.values
+        return list
+    }
+
+    fun find(context: Context, id: String): AdhanSound? =
+        catalog(context).firstOrNull { it.id == id }
+
+    /** اسم الملف اللي بيتعرض على الزرار (من غير امتداد). */
+    fun labelOf(context: Context, id: String): String =
+        find(context, id)?.label ?: "نغمة النظام"
+
+    /** id المورد في res/raw، أو 0 لو مش موجود. */
+    fun rawId(context: Context, name: String?): Int {
+        if (name.isNullOrBlank()) return 0
+        return runCatching {
+            context.resources.getIdentifier(name, "raw", context.packageName)
+        }.getOrDefault(0)
+    }
+
+    private fun readIndex(context: Context): List<AdhanSound> {
+        val text = runCatching {
+            context.assets.open(INDEX_ASSET).bufferedReader().use { it.readText() }
+        }.getOrNull() ?: return emptyList()
+        return runCatching {
+            val array = JSONArray(text)
+            (0 until array.length()).mapNotNull { index ->
+                val item = array.optJSONObject(index) ?: return@mapNotNull null
+                val id = item.optString("id").trim()
+                if (id.isBlank()) return@mapNotNull null
+                AdhanSound(
+                    id = id,
+                    label = item.optString("label").trim().ifBlank { id },
+                    rawName = item.optString("raw").trim().ifBlank { null },
+                )
+            }
+        }.getOrDefault(emptyList())
+    }
+}
