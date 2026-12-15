@@ -1,0 +1,54 @@
+name: Team rich data
+
+# بيانات غنية بالأرقام لكل فريق ولاعب → docs/data/teams_rich.json + squads.json
+# + players_rich.json + team_form.json. كل 12 ساعة، والكاش جوه الملفات نفسها.
+# مستقل عن collect.yml (اللي بيشتغل كل 30 دقيقة) عشان ما يبطّئهوش.
+
+on:
+  schedule:
+    - cron: "10 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  team-rich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build rich team and player numbers
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          python -m py_compile scripts/collect_team_rich.py
+          python scripts/collect_team_rich.py
+
+      - name: Commit data
+        run: |
+          git config user.name "saqoula-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          git diff --staged --quiet || git commit -m "data: rich teams $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main; then
+              if git push; then exit 0; fi
+            else
+              git rebase --abort || true
+              git fetch origin main
+              if git merge --no-edit -X theirs origin/main; then
+                if git push; then exit 0; fi
+              else
+                git merge --abort || true
+              fi
+            fi
+            sleep 15
+          done
+          echo "تعذر الدفع بعد 3 محاولات"
+          exit 1
