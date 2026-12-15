@@ -3,6 +3,10 @@ package com.saqoula.tv.net
 import com.saqoula.tv.data.ClubBadge
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.Fixture
+import com.saqoula.tv.data.FixturesRepository
+import com.saqoula.tv.data.NewsFeed
+import com.saqoula.tv.data.NewsItem
 import com.saqoula.tv.data.PrayerCity
 import com.saqoula.tv.data.PrayerTimes
 import com.saqoula.tv.data.QuranRepository
@@ -32,7 +36,7 @@ object RemoteData {
 
     private const val BASE_URL = "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/data/"
 
-    private const val PRAYER_API = "https://api.aladhan.com/v1/timings"
+    private const val PRAYER_API = "https://api.aladhan.com/v1/timings/"
 
     private const val TIMEOUT_MS = 8_000
 
@@ -41,6 +45,12 @@ object RemoteData {
     suspend fun prayer(): PrayerTimes? = fetch("prayer_times.json") { SeedRepository.prayerFrom(it) }
 
     suspend fun news(): List<String>? = fetch("news.json") { SeedRepository.newsFrom(it) }
+
+    /** الأخبار بعنوانها ومصدرها ووقتها ولينكها — لشاشة «الأخبار». */
+    suspend fun newsItems(): List<NewsItem>? = fetch("news.json") { NewsFeed.parse(it) }
+
+    /** كل مباريات اليوم + الـ7 أيام الجاية من البطولات المهمة — لتبويب «كل المباريات». */
+    suspend fun fixtures(): List<Fixture>? = fetch("fixtures.json") { FixturesRepository.parse(it) }
 
     suspend fun weather(): Weather? = fetch("weather.json") { WeatherRepository.parse(it) }
 
@@ -68,7 +78,7 @@ object RemoteData {
     suspend fun prayerAt(city: PrayerCity): PrayerTimes? = withContext(Dispatchers.IO) {
         try {
             val date = LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy"))
-            val link = "$PRAYER_API/$date?latitude=${city.latitude}&longitude=${city.longitude}&method=5"
+            val link = "$PRAYER_API$date?latitude=${city.latitude}&longitude=${city.longitude}&method=5"
             val connection = (URL(link).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
                 connectTimeout = TIMEOUT_MS
