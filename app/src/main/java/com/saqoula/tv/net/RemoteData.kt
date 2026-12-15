@@ -7,6 +7,8 @@ import com.saqoula.tv.data.CompetitionTable
 import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.FixturesRepository
+import com.saqoula.tv.data.MatchEventsFeed
+import com.saqoula.tv.data.MatchEventsRepository
 import com.saqoula.tv.data.NewsFeed
 import com.saqoula.tv.data.NewsItem
 import com.saqoula.tv.data.PrayerCity
@@ -45,6 +47,10 @@ import org.json.JSONObject
  *
  * 0.26.0: الطقس بقى بيجي من open-meteo مباشرة بكل تفاصيله (بيحس زي، الرطوبة،
  * الريح، الشروق والغروب) وبيتحفظ في الكاش، ولو فشل بيرجع للملف المنشور.
+ *
+ * 0.30.0: matchEvents(gameId) بيكلم نفس مصدر 365scores اللي بيتستخدم في السكربتات
+ * (game endpoint) عشان تايملاين أحداث المباراة الجارية. مش ملف منشور، فمابيدخلش في
+ * prefetch، وبيتحفظ بكاش خاص بيه icon (match_events_<id>.json) وبينضف بـprune.
  */
 object RemoteData {
 
@@ -55,7 +61,19 @@ object RemoteData {
     /** 0.26.0: الطقس بالتفاصيل من open-meteo مباشرة (نفس مصدر weather.json المنشور). */
     private const val WEATHER_API = "https://api.open-meteo.com/v1/forecast"
 
+    /**
+     * 0.30.0: أحداث المباراة من نفس مصدر السكربتات (365scores web API).
+     * نفس النداء اللي اتجرّب على مباراة حقيقية ورجّع game.events و members و statusGroup.
+     */
+    private const val GAME_API =
+        "https://webws.365scores.com/web/game/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=1&gameId="
+
     private const val WEATHER_CACHE = "weather_full.json"
+
+    private const val MATCH_EVENTS_PREFIX = "match_events_"
+
+    /** آخر 6 مباريات بس تفضل في الكاش — رد المباراة الواحدة ~125 كيلو. */
+    private const val MATCH_EVENTS_KEEP = 6
 
     private const val TIMEOUT_MS = 8_000
 
@@ -94,6 +112,32 @@ object RemoteData {
     /** جداول الترتيب الكاملة للبطولات المهمة (0.20.0) — لشاشة «الترتيب» وصفحة الفريق. */
     suspend fun standings(): List<CompetitionTable>? =
         fetch("standings.json") { StandingsRepository.parse(it) }
+
+    /**
+     * أحداث مباراة جارية/خلصت من 365scores (0.30.0).
+     *
+     * مفيش هنا كاش في الذاكرة زي الملفات المنشورة، وده مقصود: الشاشة بتحدّث كل 30
+     * ثانية وقت المباراة، وكاش 60 ثانية كان هيخلي التحديث يرجّع نفس البيانات.
+     * الترتيب: الشبكة ← كاش القرص (match_events_<id>.json) ← null.
+     */
+    suspend fun matchEvents(gameId: String): MatchEventsFeed? {
+        val id = gameId.trim()
+        if (id.isEmpty()) return null
+        val file = "$MATCH_EVENTS_PREFIX$id.json"
+        val body = readText(GAME_API + id)
+        if (body != null) {
+            val parsed = runCatching { MatchEventsRepository.parse(body, id) }.getOrNull()
+            if (parsed != null) {
+                withContext(Dispatchers.IO) {
+                    DataCache.write(file, body)
+                    DataCache.prune(MATCH_EVENTS_PREFIX, MATCH_EVENTS_KEEP)
+                }
+                return parsed
+            }
+        }
+        val saved = withContext(Dispatchers.IO) { DataCache.read(file) } ?: return null
+        return runCatching { MatchEventsRepository.parse(saved, id) }.getOrNull()
+    }
 
     /** الطقس لمدينة الإعدادات الحالية (النسخة القديمة من النداء لسه شغالة). */
     suspend fun weather(): Weather? = weather(SaqoulaSettings.state.city)
