@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -89,11 +88,16 @@ import kotlinx.coroutines.withTimeoutOrNull
  * فوكس: كل زرار عنصر فوكس مستقل زي ما الشاشة القديمة كانت.
  */
 @Composable
-fun IptvScreen(onBack: () -> Unit) {
+fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    var mode by remember { mutableStateOf(IptvMode.Playlists) }
+    // 0.61.0: شاشة المباراة بتفتح الشاشة دي على اسم القناة جاهز في البحث.
+    val starter = initialQuery?.trim().orEmpty()
+
+    var mode by remember {
+        mutableStateOf(if (starter.isEmpty()) IptvMode.Playlists else IptvMode.Browser)
+    }
     var sources by remember { mutableStateOf<List<IptvSource>>(emptyList()) }
     var note by remember { mutableStateOf<String?>(null) }
 
@@ -120,8 +124,8 @@ fun IptvScreen(onBack: () -> Unit) {
     // المتصفح
     var selectedId by remember { mutableStateOf<String?>(null) }
     var groupId by remember { mutableStateOf(IptvRepository.ALL_GROUPS) }
-    var query by remember { mutableStateOf("") }
-    var searchOpen by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf(starter) }
+    var searchOpen by remember { mutableStateOf(starter.isNotEmpty()) }
     var rows by remember { mutableStateOf<List<IptvRow>>(emptyList()) }
     var hasMore by remember { mutableStateOf(false) }
     var searchCapped by remember { mutableStateOf(false) }
