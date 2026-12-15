@@ -1,0 +1,46 @@
+name: Bump App Version
+
+# 0.74.0: أداة صغيرة ترفع versionName/versionCode في app/build.gradle.kts
+# من غير ما حد يلمس الملف بإيده (الخطوط والأذان والروابط بتفضل زي ما هي).
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'versionName زي 0.74.0'
+        required: true
+      version_code:
+        description: 'versionCode رقم صحيح'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bump versionCode and versionName
+        env:
+          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          sed -i -E "s/versionCode = [0-9]+/versionCode = ${VERSION_CODE}/" app/build.gradle.kts
+          sed -i -E "s/versionName = \"[^\"]*\"/versionName = \"${VERSION_NAME}\"/" app/build.gradle.kts
+          grep -nE 'version(Code|Name)' app/build.gradle.kts
+
+      - name: Commit and push
+        env:
+          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          git config user.name "Abu3obida10"
+          git config user.email "mostafahassan1582000@gmail.com"
+          git add app/build.gradle.kts
+          if git diff --cached --quiet; then
+            echo "النسخة زي ما هي — مفيش كوميت"
+          else
+            git commit -m "$VERSION_NAME: رفع النسخة ($VERSION_CODE) — صفحة تفاصيل المباراة الجديدة"
+            git push
+          fi
