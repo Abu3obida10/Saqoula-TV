@@ -75,6 +75,8 @@ import com.saqoula.tv.data.MatchEvent
 import com.saqoula.tv.data.MatchEventKind
 import com.saqoula.tv.data.MatchEventSide
 import com.saqoula.tv.data.MatchEventsFeed
+import com.saqoula.tv.data.MatchExtrasSource
+import com.saqoula.tv.data.MatchPageExtras
 import com.saqoula.tv.data.PlatformCatalog
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
@@ -302,6 +304,10 @@ private fun FixtureDetailsBody(
         awayProfile?.lastMatches.orEmpty().isNotEmpty()
     val hasSquad = lineup != null && (lineup.home.isNotEmpty() || lineup.away.isNotEmpty())
 
+    // 0.58.3: أقسام صفحة المباراة الجديدة (المواجهات / حالة الفريقين / الإحصائيات).
+    var extras by remember(fixture.gameId) { mutableStateOf(MatchPageExtras()) }
+    LaunchedEffect(fixture.gameId) { extras = MatchExtrasSource.load(fixture.gameId) }
+
     LazyColumn(
         modifier = modifier.clipToBounds(),
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
@@ -333,6 +339,7 @@ private fun FixtureDetailsBody(
         if (hasLastFive) {
             item(key = "last5") { LastFiveSection(homeName, homeProfile, awayName, awayProfile) }
         }
+        matchExtrasItems(extras = extras, homeName = homeName, awayName = awayName)
         if (homeStanding != null || awayStanding != null) {
             item(key = "standings") {
                 StandingsSection(homeName, homeStanding, awayName, awayStanding)

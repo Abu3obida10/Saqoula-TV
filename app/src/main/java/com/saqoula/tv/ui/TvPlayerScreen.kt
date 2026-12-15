@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -21,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,6 +76,7 @@ import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SoftWhite
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.util.Locale
 
 private const val PLAYER_SEEK_MS = 10_000L
@@ -242,6 +245,13 @@ fun TvPlayerScreen(
     // 0.53.0: سرعة العرض — مطلوبة في جرد الميزات وكانت ناقصة خالص.
     var speedIndex by remember { mutableStateOf(0) }
     var attempt by remember { mutableStateOf(0) }
+    // 0.58.3: الترجمة الخارجية من وركر صاحب المشروع (بحث ← تنزيل SRT ← ربط بالميديا).
+    var subsOpen by remember { mutableStateOf(false) }
+    var subsLoading by remember { mutableStateOf(false) }
+    var subsMessage by remember { mutableStateOf<String?>(null) }
+    var subsHits by remember { mutableStateOf<List<SubtitleHit>>(emptyList()) }
+    var subsIndex by remember { mutableStateOf(0) }
+    val subsScope = rememberCoroutineScope()
 
     val rootFocus = remember { FocusRequester() }
     val listFocus = remember { FocusRequester() }
@@ -379,6 +389,60 @@ fun TvPlayerScreen(
         note = "الترجمة: ${next.label}"
     }
 
+    /** بينزّل الـSRT ويحفظه في الكاش وبيعيد بناء الميديا بترجمة عربية. */
+    fun attachSubtitle(hit: SubtitleHit) {
+        subsScope.launch {
+            subsMessage = null
+            val saved = runCatching { exo.currentPosition }.getOrDefault(0L)
+            val file = SubtitleStore.download(context, hit.fileId)
+            if (file == null) {
+                subsMessage = SUBTITLE_UNAVAILABLE
+                return@launch
+            }
+            val config = MediaItem.SubtitleConfiguration.Builder(Uri.fromFile(file))
+                .setMimeType(MimeTypes.APPLICATION_SUBRIP)
+                .setLanguage("ar")
+                .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
+                .build()
+            val previous = exo.currentMediaItem?.localConfiguration?.subtitleConfigurations
+                .orEmpty()
+                .filter { existing -> existing.uri != config.uri }
+            val item = MediaItem.Builder()
+                .setUri(url.trim())
+                .setSubtitleConfigurations(previous + config)
+                .build()
+            val applied = runCatching {
+                exo.setMediaItem(item, true)
+                exo.prepare()
+                exo.seekTo(saved)
+                exo.playWhenReady = true
+            }.isSuccess
+            if (applied) {
+                subtitleChoice = hit.label()
+                note = "الترجمة: " + hit.label()
+                subsOpen = false
+            } else {
+                subsMessage = SUBTITLE_UNAVAILABLE
+            }
+        }
+    }
+
+    /** أول صف = مسارات القناة لو موجودة، بعده نتايج الوركر، وآخر صف إغلاق. */
+    fun activateSubsRow(index: Int) {
+        val embedded = if (textOptions.isEmpty()) 0 else 1
+        if (embedded == 1 && index == 0) {
+            cycleSubtitle()
+            subsOpen = false
+            return
+        }
+        val hit = subsHits.getOrNull(index - embedded)
+        if (hit == null) {
+            subsOpen = false
+        } else {
+            attachSubtitle(hit)
+        }
+    }
+
     fun cycleAspect() {
         aspectIndex = (aspectIndex + 1) % PLAYER_ASPECTS.size
         applyAspect(aspectIndex)
@@ -429,7 +493,7 @@ fun TvPlayerScreen(
             2 -> seekBy(PLAYER_SEEK_MS)
             3 -> cycleQuality()
             4 -> cycleAudio()
-            5 -> cycleSubtitle()
+            5 -> subsOpen = true
             6 -> cycleAspect()
             7 -> cycleSpeed()
             else -> showInfo()
@@ -694,6 +758,17 @@ fun TvPlayerScreen(
         }
     }
 
+    // 0.58.3: أول 10 نتايج من وركر الترجمات لما الـoverlay يتفتح.
+    LaunchedEffect(subsOpen) {
+        if (!subsOpen) return@LaunchedEffect
+        subsLoading = true
+        subsMessage = null
+        subsIndex = 0
+        subsHits = SubtitleStore.search(title)
+        if (subsHits.isEmpty()) subsMessage = SUBTITLE_UNAVAILABLE
+        subsLoading = false
+    }
+
     LaunchedEffect(chromeKey) {
         chromeVisible = true
         if (errorText != null) return@LaunchedEffect
@@ -714,7 +789,9 @@ fun TvPlayerScreen(
     }
 
     BackHandler {
-        if (errorText != null) {
+        if (subsOpen) {
+            subsOpen = false
+        } else if (errorText != null) {
             if (hasFrame || runCatching { exo.isPlaying }.getOrDefault(false)) {
                 errorText = null
             } else {
@@ -740,7 +817,23 @@ fun TvPlayerScreen(
                 // (onClose بيشيل المشغّل فبيتنفذ onDispose) ويرجع للقنوات.
                 // لازم يتشيك قبل أي consume عام، وإلا الحدث كان بيتبلع.
                 if (event.key == Key.Back) {
-                    if (chromeVisible) chromeVisible = false else onClose()
+                    if (subsOpen) {
+                        subsOpen = false
+                    } else if (chromeVisible) {
+                        chromeVisible = false
+                    } else {
+                        onClose()
+                    }
+                    return@onPreviewKeyEvent true
+                }
+                if (subsOpen) {
+                    val total = subtitleRowCount(subsHits, textOptions.isNotEmpty())
+                    when (event.key) {
+                        Key.DirectionUp -> subsIndex = (subsIndex - 1 + total) % total
+                        Key.DirectionDown -> subsIndex = (subsIndex + 1) % total
+                        Key.DirectionCenter, Key.Enter -> activateSubsRow(subsIndex)
+                        else -> return@onPreviewKeyEvent false
+                    }
                     return@onPreviewKeyEvent true
                 }
                 if (!chromeVisible) {
@@ -1009,6 +1102,20 @@ fun TvPlayerScreen(
                     onAction = { selectedBar = 8; activate(8) },
                 )
             }
+        }
+
+        if (subsOpen) {
+            SubtitleOverlay(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(horizontal = 24.dp)
+                    .widthIn(max = 620.dp),
+                hits = subsHits,
+                loading = subsLoading,
+                message = subsMessage,
+                embeddedLabel = if (textOptions.isEmpty()) null else "مسارات القناة • " + textOptions.size,
+                selected = subsIndex,
+            )
         }
     }
 }
