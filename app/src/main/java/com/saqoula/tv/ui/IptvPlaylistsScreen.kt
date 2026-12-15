@@ -22,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +53,7 @@ import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SoftWhite
 import com.saqoula.tv.ui.theme.Success
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * شاشة «القوايم» — 0.65.0.
@@ -61,8 +63,9 @@ import kotlinx.coroutines.delay
  * الاسم والسيرفر واسم المستخدم وعدد القنوات وآخر الاشتراك — ومعاه أزرار
  * فتح / تعديل / تحديث / اختبار / حذف. وقوايم M3U بترجع كروت تحت.
  *
- * 0.68.0: تحت العنوان في سطر صغير نتيجة زرع الحسابات المبدئية على أول تشغيل
- * («6 حسابات اترست تلقائيًا · N شغال») — بيتقرا من [XtreamSeed].
+ * 0.69.0: سطر التقرير «6 حسابات مبدئية · جربت X · نجح Y · فشل Z» تحت العنوان،
+ * ومعاه زرار **«ارزع الحسابات المبدئية»** اللي بيشغل نفس الزرع يدويًا ويوري
+ * نتيجة كل حساب (نجح بعدد القنوات / فشل وسببه).
  *
  * كل الأزرار عناصر فوكس مستقلة (مفيش فوكس جوه فوكس)، والمقاسات الصغيرة زي الرندر:
  * خط 10–12sp وأزرار 22dp وصفوف 30dp.
@@ -91,9 +94,13 @@ internal fun IptvPlaylistsPanel(
     val totalChannels = activeSources.sumOf { it.total }
     val idle = busyId == null
 
-    // 0.68.0: زرع الحسابات المبدئية شغال في الخلفية — بنستنى سطره بدل ما نعلن «مفيش».
+    // 0.69.0: تقرير زرع الحسابات المبدئية + الزرع اليدوي.
     val seedContext = LocalContext.current
+    val scope = rememberCoroutineScope()
     var seedLine by remember { mutableStateOf(XtreamSeed.line(seedContext)) }
+    var seedReport by remember { mutableStateOf(XtreamSeed.report(seedContext)) }
+    var seeding by remember { mutableStateOf(false) }
+
     LaunchedEffect(Unit) {
         var waited = 0
         while (XtreamSeed.line(seedContext) == null && XtreamSeed.running && waited < 36) {
@@ -101,6 +108,19 @@ internal fun IptvPlaylistsPanel(
             waited += 1
         }
         seedLine = XtreamSeed.line(seedContext)
+        seedReport = XtreamSeed.report(seedContext)
+    }
+
+    val runSeed: () -> Unit = {
+        if (!seeding && idle) {
+            seeding = true
+            scope.launch {
+                val result = XtreamSeed.seedNow(seedContext)
+                seedReport = result
+                seedLine = XtreamSeed.line(seedContext)
+                seeding = false
+            }
+        }
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -140,15 +160,50 @@ internal fun IptvPlaylistsPanel(
             }
         }
 
-        val seeded = seedLine
-        if (seeded != null) {
-            Text(
-                text = seeded,
-                color = Muted,
-                fontSize = 10.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+        // 0.69.0: التقرير على اليمين وزرار الزرع اليدوي على الشمال.
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            val seeded = seedLine
+            if (seeded != null) {
+                Text(
+                    text = seeded,
+                    color = if ((seedReport?.ok ?: 0) > 0) Success else Live,
+                    fontSize = 10.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+            } else {
+                Spacer(Modifier.weight(1f))
+            }
+            SmallButton(
+                label = if (seeding) "بيرزع…" else "ارزع الحسابات المبدئية",
+                enabled = !seeding && idle,
+                onAction = runSeed,
             )
+        }
+
+        // نتيجة كل حساب من آخر زرع (نجح بعدد القنوات / فشل وسببه).
+        val current = seedReport
+        if (current != null && current.outcomes.isNotEmpty()) {
+            Column(modifier = Modifier.fillMaxWidth().padding(top = 2.dp)) {
+                current.outcomes.forEach { outcome ->
+                    Text(
+                        text = if (outcome.working) {
+                            "✓ ${outcome.name} — ${iptvCount(outcome.channels)} قناة"
+                        } else {
+                            "✗ ${outcome.name} — ${outcome.reason ?: "فشل"}"
+                        },
+                        color = if (outcome.working) Success else Muted,
+                        fontSize = 10.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
         }
 
         if (busyId != null) {
