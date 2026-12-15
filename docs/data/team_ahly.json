@@ -132,7 +132,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52811",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أشرف بن شرقي"
         },
         {
           "minute": 61,
@@ -142,7 +143,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/197117",
           "assist": "Achraf Bencharki",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "علي محمود",
+          "assist_ar": "أشرف بن شرقي"
         },
         {
           "minute": 63,
@@ -152,7 +155,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60463",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "إمام عاشور"
         },
         {
           "minute": 71,
@@ -162,7 +166,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/243419",
           "assist": "Fathy Gamal",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "محمد عيد",
+          "assist_ar": null
         },
         {
           "minute": 75,
@@ -172,7 +178,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51509",
           "assist": "Ahmed Sayed Zizo",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "محمد هاني",
+          "assist_ar": "أحمد سيد زيزو"
         }
       ]
     },
@@ -203,7 +211,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60410",
           "assist": "Rached Arfaoui",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أحمد شوشة",
+          "assist_ar": "رشاد العرفاوي"
         },
         {
           "minute": 15,
@@ -213,7 +223,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/197117",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "علي محمود"
         },
         {
           "minute": 69,
@@ -223,7 +234,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4576",
           "assist": "Ahmed Kouka",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أحمد سيد زيزو",
+          "assist_ar": "أحمد نبيل كوكا"
         }
       ]
     },
@@ -254,7 +267,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51645",
           "assist": "Achraf Bencharki",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "ياسر إبراهيم",
+          "assist_ar": "أشرف بن شرقي"
         },
         {
           "minute": 90,
@@ -264,7 +279,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/206933",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أقطاي عبد الله"
         }
       ]
     },
@@ -295,7 +311,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/200672",
           "assist": "Mohamed Hany",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "محمود صلاح",
+          "assist_ar": "محمد هاني"
         },
         {
           "minute": 32,
@@ -305,7 +323,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52811",
           "assist": "Ali Mahmoud",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "أشرف بن شرقي",
+          "assist_ar": "علي محمود"
         },
         {
           "minute": 46,
@@ -315,7 +335,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52888",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "طاهر محمد طاهر"
         },
         {
           "minute": 84,
@@ -325,7 +346,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52888",
           "assist": null,
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "طاهر محمد طاهر"
         }
       ]
     },
@@ -356,7 +378,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1188",
           "assist": null,
           "own_goal": false,
-          "penalty": true
+          "penalty": true,
+          "player_ar": "كريم حافظ"
         },
         {
           "minute": 48,
@@ -366,11 +389,13 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/46406",
           "assist": "Mostafa Ziko",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "مصطفى فتحي",
+          "assist_ar": "مصطفى زيكو"
         }
       ]
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-15T11:48:18.780559+02:00"
+  "fetched_at": "2026-12-15T11:54:18.215782+02:00"
 }
