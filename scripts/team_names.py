@@ -409,7 +409,7 @@ TEAM_NAMES_AR: dict[str, str] = {
     "Inter Miami": "إنتر ميامي",
     "Monterrey": "مونتيري",
     "Boca Juniors": "بوكا جونيورز",
-    "River Plate": "ريفر بليت",
+    "River Plate": "ريفربليت",
     "Seattle Sounders": "سياتل ساوندرز",
     "Auckland City": "أوكلاند سيتي",
     "Los Angeles FC": "لوس أنجلوس",
@@ -679,7 +679,7 @@ COMPETITION_NAMES_AR: dict[str, str] = {
     "Club World Cup": "كأس العالم للأندية",
     "Friendly International": "مباريات ودية دولية",
     "Saudi League": "الدوري السعودي",
-    "King's Cup": null,
+    "King's Cup": None,  # ملتبسة (السعودية والبحرين): بتتحدد بالـid بس
     "Pro League": None,  # ملتبسة: بتتحدد بالـid بس
     "Egypt Cup": "كأس مصر",
     "Egypt League Cup": "كأس أندية مصر",
