@@ -1,6 +1,7 @@
 name: fix player error 048
 on:
-  workflow_dispatch:
+  push:
+    branches: [ fix/player-error-048 ]
 permissions:
   contents: write
   actions: write
