@@ -1,23 +1,16 @@
 #!/usr/bin/env python3
-"""collect_source_channels.py — استخراج القنوات الناقلة وأسماء الأندية العربية من المصادر.
+"""collect_source_channels.py — القنوات الناقلة وأسماء الأندية العربية من المصادر
+اللي فحصها scripts/probe_sources.py (الحالة ok بس).
 
-بيقرا docs/data/sources.json (اللي كتبه scripts/probe_sources.py)، وبيروح للمصادر اللي
-حالتها ok بس، ويستخرج منها:
+1) قناة لكل مباراة: أي بوست/صف بيذكر فريقين + قناة (beIN/SSC/ON Sport…) بيتحوّل
+   لترشيح لمباراة في docs/data/fixtures.json، بشرط إن الفريقين يطابقوا مباراة واحدة
+   والتاريخ/الوقت (لو مذكورين) يطابقوا. التعادل في الأصوات = null.
+2) أسماء عربية إضافية من btolat و7arif (اسم لاتيني في لينك النادي + عربي في نصه)
+   → docs/data/team_names_extra.json.
 
-  1) القنوات الناقلة: كل بوست/صف بيذكر مباراة (فريقين) + قناة، بيتحوّل لترشيح
-     channel لمباراة في docs/data/fixtures.json — بشرط إن الفريقين يطابقوا مباراة
-     واحدة بس، ولو البوست فيه تاريخ يطابق تاريخ المباراة. غير كده سيبها null.
-  2) أسماء أندية عربية إضافية من btolat و7arif (عبر لينكات الأندية اللي فيها الاسم
-     اللاتيني في الـslug والعربي في النص) → docs/data/team_names_extra.json.
-
-مفيش أي اختراع: كل ترشيح بيتسجل في docs/data/channels_from_sources.json مع نص البوست
-أو الصف اللي جاي منه، وكل اللي مش متأكد منه بيفضل null.
-
-المخرجات:
-  docs/data/channels_from_sources.json  — الأدلة (كل ترشيح + مكانه)
-  docs/data/team_names_extra.json       — الاسم الإنجليزي → العربي اللي اتأكد من المصدر
-  docs/data/channels_report.json        — الأرقام النهائية
-  docs/data/fixtures.json               — يتعدّل: channel / home_ar / away_ar الناقصة بس
+كل ترشيح بيتسجل بدليله في docs/data/channels_from_sources.json — ومفيش أي ا��تراع.
+المخرجات: fixtures.json (channel/home_ar/away_ar الناقصة)، channels_from_sources.json،
+team_names_extra.json، channels_report.json
 """
 
 from __future__ import annotations
@@ -343,11 +336,7 @@ SLUG_TEAM_HINT = re.compile(r"team|club|فريق|نادي", re.I)
 
 
 def harvest_names(source: dict, matches: list[dict], known: dict[str, str]) -> dict[str, str]:
-    """الاسم الإنجليزي → العربي من لينكات الأندية: العربي في النص واللاتيني في الـslug.
-
-    بنقبل الخريطة بس لو في كلمة مشتركة (٣ حروف أو أكتر) بين الـslug واسم الفريق
-    الإنجليزي اللي عندУا، ودي وسيل٩ تحق�", مش تلمين.
-    """
+    """الإنجليزي ← العربي من لينكات الأندية: العربي في نص اللينك واللاتيني في الـslug."""
     try:
         status, page, _ = fetch(source["url"])
     except (urllib.error.URLError, OSError, ValueError) as error:
