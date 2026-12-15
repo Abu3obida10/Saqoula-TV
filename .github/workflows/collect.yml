@@ -69,24 +69,32 @@ jobs:
         continue-on-error: true
         run: python scripts/collect_game_details.py
 
-      # 0.46.0: FotMob — التشكيلات (الأساسي والبدلاء والخطة) والحكم والملعب والحضور
-      # وقنوات مصر وحكام الفيديو لكل مباراة. المصادر: /api/data/matches?date= و
-      # /api/data/matchDetails?matchId= و /api/data/tvlistings?countryCode=EG، والطلب
-      # بيتوقّع بهيدر x-mas اللي بنبنيه من _app-*.js (ولو فشل بيتبعت عادي كمان).
-      # المطابقة بالتاريخ + اسمي الفريقين بس → fixtures.json وgame_details.json
-      # + الكاش docs/data/fotmob_details.json + التقرير docs/data/fotmob_report.json
+      # 0.46.0: FotMob — التشكيلات والحكم والملعب والحضور وقنوات مصر وحكام الفيديو
+      # المصادر: /api/data/matches?date= و /api/data/matchDetails?matchId= و
+      # /api/data/tvlistings?countryCode=EG، والطلب بيتوقّع بهيدر x-mas اللي بنبنيه
+      # من _app-*.js (ولو فشل بيتبعت عادي كمان). كل محاولة بتتسجل بكود الرد بالحرف
+      # في docs/data/fotmob_report.json (403 TURNSTILE_SILENT معناها كلادفلير بيسأل
+      # عن متصفح حقيقي). المطابقة بالتاريخ + اسمي الفريقين → fixtures.json و
+      # game_details.json + الكاش docs/data/fotmob_details.json
       - name: Collect FotMob lineups and TV listings
         continue-on-error: true
         timeout-minutes: 12
         run: python scripts/collect_fotmob.py
 
-      # ESPN احتياطي للبطولات اللي فوتموب مش بيغطيها: scoreboard يوم-بيوم
-      # + summary للحدث (تشكيل/ملعب/حضور) + standings
+      # ESPN احتياطي: scoreboard يوم-بيوم + summary للحدث + standings
       # → docs/data/espn.json وespn_standings.json + التقرير docs/data/espn_report.json
       - name: Collect ESPN scoreboard and standings
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/collect_espn.py
+
+      # تشكيلات ESPN الفعلية: ESPN بيرجع rosters بس لما التشكيلة تتعلن (ساعة قبل
+      # المباراة)، فالخطوة دي بتشتغل على نافذة 6 ساعات قبل / 4 ساعات بعد الانطلاق بس
+      # → lineups في fixtures.json وgame_details.json + docs/data/espn_lineups_report.json
+      - name: Collect ESPN lineups near kickoff
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/collect_espn_lineups.py
 
       # إحصائيات اللاعبين الكاملة في ملفات الهدافين: جزاءات (سجل/ضيّع) وتقييم وكرت وتمريرات
       # → docs/data/scorers_*.json وكاش docs/data/player_stats.json (تحت كل 24 ساعة)
@@ -107,7 +115,7 @@ jobs:
         timeout-minutes: 8
         run: python scripts/collect_source_channels.py
 
-      # 0.40.0: المعلق (كوورة + تيليجرام) والحكم والملعب العربي (يلا كورة)
+      # 0.40.0: المعلق (كووورة + تيليجرام) والحكم والملعب العربي (يلا كورة)
       # → commentator / commentator_ar / referee / referee_ar / venue_ar
       #   في fixtures.json وmatches.json وgame_details.json
       #   + كاش docs/data/officials.json + التقرير docs/data/officials_report.json
