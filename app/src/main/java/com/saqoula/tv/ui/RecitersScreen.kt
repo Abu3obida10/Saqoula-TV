@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,7 +20,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,17 +55,13 @@ import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * 0.60.0 — شاشة «القرّاء» (رندر reciters-v1): 246 قارئ + اختيار السورة.
+ * 0.60.0 — شاشة «القرّاء»: 246 قارئ + اختيار السورة.
  *
- * هيدر 46dp فيه رجوع + بحث + زرار «السورة»، وشريط فلاتر 30dp بالروايات
- * (حفص/قالون/ورش/الدوري…)، وصفوف 34dp لكل قارئ. السورة اللي تختارها هي اللي
- * بتتقرأ لكل قارئ لحد ما تغيّرها.
- *
- * أسماء القرّاء في reciters.json بعضها متخزّن مزدوج الترميز، فبتعدي على
- * repairArabicText قبل العرض.
- *
- * 0.64.0: كل قارئ بيشغّل في المشغّل المشترك على طول، وقايمة القرّاء كلها بتبقى
- * قايمة تشغيل (التالي/السابق)، والصوت بيكمل مع التنقل، والتحكم في AudioBar.
+ * 0.67.0 — على قاعدة الشاشات الجديدة:
+ *   • الجذر fillMaxSize بلا حشو رأسي والهامش الأفقي 8dp بس.
+ *   • التنقل والروايات في سطر تبويبات واحد ([FaithTabStrip]) — مفيش سطرين.
+ *   • أول صف تحت التبويبات على طول (مفيش Spacer زايد) والقايمة weight(1f).
+ *   • صفوف 44dp وخط 15sp، ولوحة السورة صفوفها 34dp بخط 13sp.
  */
 @Composable
 fun RecitersScreen(
@@ -143,7 +139,7 @@ fun RecitersScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
             FaithHeader(
                 title = "القرّاء",
@@ -166,20 +162,19 @@ fun RecitersScreen(
                 },
             )
 
-            FaithNavBar(current = "reciters", onOpen = onOpenRoute)
+            // 0.67.0: تنقل شاشات الدين + روايات القرّاء في سطر واحد.
+            FaithTabStrip(
+                current = "reciters",
+                onOpen = onOpenRoute,
+                filters = filters,
+                selected = filter.coerceIn(0, (filters.size - 1).coerceAtLeast(0)),
+                onSelect = { filter = it },
+            )
 
             if (searchOpen) {
                 SearchField(query = query, focusRequester = searchFocus, onQuery = { query = it })
                 Spacer(Modifier.height(SaqoulaSpace.S4))
             }
-
-            FaithChips(
-                items = filters,
-                selected = filter.coerceIn(0, (filters.size - 1).coerceAtLeast(0)),
-                onSelect = { filter = it },
-            )
-
-            Spacer(Modifier.height(SaqoulaSpace.S8))
 
             when {
                 loading && shown.isEmpty() -> Text(
@@ -197,7 +192,8 @@ fun RecitersScreen(
 
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    contentPadding = PaddingValues(top = 2.dp, bottom = 2.dp),
                 ) {
                     itemsIndexed(items = shown) { index, reciter ->
                         val moshaf = reciter.moshafs.firstOrNull()
@@ -219,7 +215,7 @@ fun RecitersScreen(
                 }
             }
 
-            Spacer(Modifier.height(SaqoulaSpace.S8))
+            Spacer(Modifier.height(2.dp))
             AudioBar()
             FaithStatus(text = "${shown.size} قارئ • السورة: $surahName • ${suwar.size} سورة")
         }
@@ -250,22 +246,22 @@ private fun SearchField(
     val shape = RoundedCornerShape(6.dp)
     Box(
         modifier = Modifier
-            .width(320.dp)
-            .height(30.dp)
+            .width(340.dp)
+            .height(38.dp)
             .background(CardNavy, shape)
             .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 10.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
         if (query.isEmpty()) {
-            Text(text = "اكتب اسم القارئ", color = Muted, fontSize = 11.sp)
+            Text(text = "اكتب اسم القارئ", color = Muted, fontSize = 13.sp)
         }
         BasicTextField(
             value = query,
             onValueChange = onQuery,
             singleLine = true,
-            textStyle = TextStyle(color = SoftWhite, fontSize = 11.sp),
+            textStyle = TextStyle(color = SoftWhite, fontSize = 13.sp),
             cursorBrush = SolidColor(Gold),
             modifier = Modifier
                 .fillMaxWidth()
@@ -291,8 +287,8 @@ private fun SurahPicker(
     ) {
         Column(
             modifier = Modifier
-                .width(520.dp)
-                .height(560.dp)
+                .width(560.dp)
+                .height(640.dp)
                 .background(CardNavy, RoundedCornerShape(10.dp))
                 .border(1.dp, Gold.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
                 .padding(12.dp),
@@ -306,23 +302,23 @@ private fun SurahPicker(
                 Text(
                     text = "اختار السورة",
                     color = Gold,
-                    fontSize = 13.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                 )
                 FaithChip(label = "قفل", selected = false, onAction = onClose)
             }
             LazyColumn(
                 modifier = Modifier.fillMaxWidth().weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 itemsIndexed(items = suwar) { index, surah ->
                     var focused by remember { mutableStateOf(false) }
-                    val shape = RoundedCornerShape(4.dp)
+                    val shape = RoundedCornerShape(6.dp)
                     val selected = surah.id == current
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(28.dp)
+                            .height(34.dp)
                             .then(if (index == 0) Modifier.focusRequester(focusRequester) else Modifier)
                             .background(
                                 when {
@@ -339,19 +335,19 @@ private fun SurahPicker(
                             )
                             .onFocusChanged { focused = it.isFocused }
                             .clickable { onPick(surah) }
-                            .padding(horizontal = 8.dp),
+                            .padding(horizontal = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Text(
                             text = surah.id.toString(),
                             color = if (selected) Gold else Muted,
-                            fontSize = 10.sp,
+                            fontSize = 12.sp,
                         )
                         Text(
                             text = surah.name,
                             color = if (selected) Gold else SoftWhite,
-                            fontSize = 12.sp,
+                            fontSize = 13.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
