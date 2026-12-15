@@ -28,8 +28,8 @@ data class Fixture(
 /** قراءة fixtures.json اللي بيجمعه scripts/collect_fixtures.py. */
 object FixturesRepository {
 
-    private fun JSONObject.intOrNull(key: String): Int? =
-        if (has(key) && !isNull(key)) optInt(key) else null
+    private fun readInt(item: JSONObject, key: String): Int? =
+        if (item.has(key) && !item.isNull(key)) item.optInt(key) else null
 
     /** الملف بييجي {matches: [...]} أو مصفوفة مباشرة؛ أي شكل تاني بيرجع فاضي بدل كراش. */
     fun parse(text: String): List<Fixture> {
@@ -58,8 +58,8 @@ object FixturesRepository {
                 awayAr = item.optString("away_ar").trim().ifBlank { null },
                 kickoff = item.optString("kickoff").trim().ifBlank { null },
                 status = item.optString("status", "scheduled"),
-                homeScore = intOrNull("home_score"),
-                awayScore = intOrNull("away_score"),
+                homeScore = readInt(item, "home_score"),
+                awayScore = readInt(item, "away_score"),
                 channel = item.optString("channel").trim().ifBlank { null },
             )
         }
