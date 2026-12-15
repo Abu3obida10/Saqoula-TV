@@ -58,7 +58,8 @@ import com.saqoula.tv.ui.theme.SoftWhite
  * فوكس بيتلوّن ويتحاط بإطار ذهبي. الريموت بيمشي على الصفوف وLazyColumn بيعمل
  * scroll لوحده، وضغطة على أي فريق بتفتح صفحته (TeamScreen).
  *
- * لو الملف مش موجود أو مفيش نت، الشاشة بتقول كده وتدّي «تحديث» — مفيش كراش.
+ * 0.23.0: لو الملف مش موجود أو مفيش نت، بتظهر ErrorPanelState بنفس شكل باقي
+ * الشاشات وزرار «حاول تاني» اللي بيعيد التحميل فعلًا.
  */
 
 private val PositionWidth = 40.dp
@@ -121,7 +122,7 @@ fun StandingsScreen(
                         },
                         color = Muted,
                         fontSize = SaqoulaType.caption,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -153,14 +154,12 @@ fun StandingsScreen(
                     fontSize = SaqoulaType.body,
                 )
 
-                table == null -> Column(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12)) {
-                    Text(
-                        text = "مفيش جدول ترتيب متاح دلوقتي — يمكن مفيش نت أو الملف لسه منتشرش",
-                        color = SoftWhite,
-                        fontSize = SaqoulaType.body,
-                    )
-                    RefreshChip(onRefresh = { attempt++ })
-                }
+                table == null -> ErrorPanelState(
+                    title = "جداول الترتيب مش واصلة",
+                    message = FriendlyError.noConnection(),
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    onRetry = { attempt += 1 },
+                )
 
                 else -> {
                     TableHeaderRow()
@@ -232,7 +231,7 @@ private fun StandingLine(
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
@@ -330,7 +329,8 @@ private fun CompetitionChip(
             color = if (selected) Gold else SoftWhite,
             fontSize = SaqoulaType.caption,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-            maxLines = 1,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
         Text(text = "$count", color = Muted, fontSize = SaqoulaType.caption)
     }
