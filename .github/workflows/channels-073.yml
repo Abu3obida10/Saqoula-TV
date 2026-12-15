@@ -1,0 +1,34 @@
+name: channels-073
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Patch channels screen
+        run: python3 tools/patch-073.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "Abu3obida10"
+          git config user.email "mostafahassan1582000@gmail.com"
+          git add -A
+          git commit -m "0.73.0: شاشة القنوات + زر قنوات في صفحة المباراة + سطر الحكم والاستاد + كتالوج القنوات المختصر"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              break
+            fi
+            sleep 5
+          done
