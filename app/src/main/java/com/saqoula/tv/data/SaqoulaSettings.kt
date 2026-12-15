@@ -1,0 +1,122 @@
+package com.saqoula.tv.data
+
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+
+/** الاسم الافتراضي في الهيدر قبل ما صاحب الجهاز يغيّره من الإعدادات. */
+const val DEFAULT_USER_NAME = "Madrid"
+
+/** مدينة بإحداثياتها — بتتستخدم في طلب مواقيت الصلاة وفي اسم المدينة اللي بيظهر. */
+data class PrayerCity(
+    val name: String,
+    val latitude: Double,
+    val longitude: Double,
+)
+
+/**
+ * إعدادات التطبيق: بتتحفظ في SharedPreferences، وبتتطبق على الشاشات على طول
+ * من غير إعادة تشغيل (الحالة دي mutableStateOf والواجهة بتقرأ منها).
+ */
+data class AppSettings(
+    val userName: String = DEFAULT_USER_NAME,
+    val cityIndex: Int = PrayerCities.DEFAULT_INDEX,
+    val motionEnabled: Boolean = true,
+    val largeFont: Boolean = false,
+) {
+
+    val city: PrayerCity
+        get() = PrayerCities.list.getOrElse(cityIndex) { PrayerCities.list[PrayerCities.DEFAULT_INDEX] }
+
+    /** عادي = 1، كبير = 1.15. بيتطبّق على النصوص بس (fontScale) والمسافات تفضل زي ما هي. */
+    val fontScale: Float get() = if (largeFont) 1.15f else 1f
+}
+
+/** محافظات مصر بخطوط الطول والعرض. أول واحدة هي مكان الجهاز (سقولة، بني مزار). */
+object PrayerCities {
+
+    const val DEFAULT_INDEX = 0
+
+    val list: List<PrayerCity> = listOf(
+        PrayerCity("بني مزار، المنيا", 28.4993, 30.7996),
+        PrayerCity("المنيا", 28.1099, 30.7503),
+        PrayerCity("القاهرة", 30.0444, 31.2357),
+        PrayerCity("الجيزة", 30.0131, 31.2089),
+        PrayerCity("الإسكندرية", 31.2001, 29.9187),
+        PrayerCity("بنها، القليوبية", 30.4667, 31.1833),
+        PrayerCity("الزقازيق، الشرقية", 30.5877, 31.5020),
+        PrayerCity("المنصورة، الدقهلية", 31.0409, 31.3785),
+        PrayerCity("طنطا، الغربية", 30.7865, 31.0004),
+        PrayerCity("شبين الكوم، المنوفية", 30.5566, 31.0106),
+        PrayerCity("دمنهور، البحيرة", 31.0341, 30.4682),
+        PrayerCity("كفر الشيخ", 31.1107, 30.9388),
+        PrayerCity("دمياط", 31.4165, 31.8133),
+        PrayerCity("بورسعيد", 31.2653, 32.3019),
+        PrayerCity("الإسماعيلية", 30.5965, 32.2715),
+        PrayerCity("السويس", 29.9668, 32.5498),
+        PrayerCity("العريش، شمال سيناء", 31.1316, 33.7984),
+        PrayerCity("الطور، جنوب سيناء", 28.2410, 33.6222),
+        PrayerCity("الفيوم", 29.3084, 30.8428),
+        PrayerCity("بني سويف", 29.0661, 31.0994),
+        PrayerCity("أسيوط", 27.1809, 31.1837),
+        PrayerCity("سوهاج", 26.5591, 31.6957),
+        PrayerCity("قنا", 26.1551, 32.7160),
+        PrayerCity("الأقصر", 25.6872, 32.6396),
+        PrayerCity("أسوان", 24.0889, 32.8998),
+        PrayerCity("الغردقة، البحر الأحمر", 27.2579, 33.8116),
+        PrayerCity("الخارجة، الوادي الجديد", 25.4514, 30.5464),
+        PrayerCity("مرسى مطروح", 31.3543, 27.2373),
+    )
+}
+
+/** قراءة وكتابة الإعدادات المحلية. */
+object SaqoulaSettings {
+
+    private const val PREFS = "saqoula_settings"
+    private const val KEY_USER_NAME = "user_name"
+    private const val KEY_CITY = "city_index"
+    private const val KEY_MOTION = "motion_enabled"
+    private const val KEY_LARGE_FONT = "large_font"
+
+    var state by mutableStateOf(AppSettings())
+        private set
+
+    fun load(context: Context) {
+        val prefs = prefs(context)
+        val defaults = AppSettings()
+        state = AppSettings(
+            userName = prefs.getString(KEY_USER_NAME, null)?.trim()?.takeIf { it.isNotEmpty() }
+                ?: defaults.userName,
+            cityIndex = prefs.getInt(KEY_CITY, defaults.cityIndex).coerceIn(0, PrayerCities.list.lastIndex),
+            motionEnabled = prefs.getBoolean(KEY_MOTION, true),
+            largeFont = prefs.getBoolean(KEY_LARGE_FONT, false),
+        )
+    }
+
+    fun setUserName(context: Context, value: String) {
+        val name = value.trim().ifBlank { DEFAULT_USER_NAME }.take(24)
+        state = state.copy(userName = name)
+        prefs(context).edit().putString(KEY_USER_NAME, name).apply()
+    }
+
+    fun setCity(context: Context, index: Int) {
+        val safe = index.coerceIn(0, PrayerCities.list.lastIndex)
+        state = state.copy(cityIndex = safe)
+        prefs(context).edit().putInt(KEY_CITY, safe).apply()
+    }
+
+    fun setMotionEnabled(context: Context, enabled: Boolean) {
+        state = state.copy(motionEnabled = enabled)
+        prefs(context).edit().putBoolean(KEY_MOTION, enabled).apply()
+    }
+
+    fun setLargeFont(context: Context, enabled: Boolean) {
+        state = state.copy(largeFont = enabled)
+        prefs(context).edit().putBoolean(KEY_LARGE_FONT, enabled).apply()
+    }
+
+    private fun prefs(context: Context): SharedPreferences =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+}

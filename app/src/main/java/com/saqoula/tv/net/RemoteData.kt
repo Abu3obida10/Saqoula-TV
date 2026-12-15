@@ -3,6 +3,7 @@ package com.saqoula.tv.net
 import com.saqoula.tv.data.ClubBadge
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.PrayerCity
 import com.saqoula.tv.data.PrayerTimes
 import com.saqoula.tv.data.QuranRepository
 import com.saqoula.tv.data.RadioStation
@@ -16,8 +17,12 @@ import com.saqoula.tv.data.Weather
 import com.saqoula.tv.data.WeatherRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 
 /**
  * قراءة ملفات طبقة البيانات المنشورة. كل حاجة بترجع null لو فشلت، والتطبيق بيفضل
@@ -26,6 +31,10 @@ import java.net.URL
 object RemoteData {
 
     private const val BASE_URL = "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/data/"
+
+    private const val PRAYER_API = "https://api.aladhan.com/v1/timings"
+
+    private const val TIMEOUT_MS = 8_000
 
     suspend fun matches(): List<ClubMatch>? = fetch("matches.json") { SeedRepository.matchesFrom(it) }
 
@@ -52,12 +61,58 @@ object RemoteData {
     /** الإذاعات القرآنية المتأكدة من radios.json (بس اللي بيرجع 200). */
     suspend fun radios(): List<RadioStation>? = fetch("radios.json") { QuranRepository.radiosFrom(it) }
 
+    /**
+     * مواقيت الصلاة لإحداثيات المدينة المختارة في الإعدادات (طريقة الهيئة المصرية العامة للمساحة).
+     * بترجع null لو مفيش نت أو الرد مش واضح، والشاشة بتفضل على آخر مواقيت عندها.
+     */
+    suspend fun prayerAt(city: PrayerCity): PrayerTimes? = withContext(Dispatchers.IO) {
+        try {
+            val date = LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy"))
+            val link = "$PRAYER_API/$date?latitude=${city.latitude}&longitude=${city.longitude}&method=5"
+            val connection = (URL(link).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = TIMEOUT_MS
+                readTimeout = TIMEOUT_MS
+                setRequestProperty("User-Agent", "SaqoulaTV")
+            }
+            val body = connection.inputStream.bufferedReader().use { it.readText() }
+            connection.disconnect()
+            prayerFromTimings(city.name, body)
+        } catch (error: Exception) {
+            null
+        }
+    }
+
+    /** أسماء المواقيت في aladhan إنجليزي، وهنا بتتحول لنفس مفاتيح prayer_times.json. */
+    private fun prayerFromTimings(cityName: String, body: String): PrayerTimes? = try {
+        val timings = JSONObject(body).getJSONObject("data").getJSONObject("timings")
+        val pairs = listOf(
+            "Fajr" to "الفجر",
+            "Sunrise" to "الشروق",
+            "Dhuhr" to "الظهر",
+            "Asr" to "العصر",
+            "Maghrib" to "المغرب",
+            "Isha" to "العشاء",
+        )
+        val times = LinkedHashMap<String, LocalTime>()
+        pairs.forEach { (key, arabic) ->
+            val raw = timings.optString(key).substringBefore(' ').trim()
+            if (raw.isNotEmpty()) {
+                val parsed = runCatching { LocalTime.parse(raw) }.getOrNull()
+                if (parsed != null) times[arabic] = parsed
+            }
+        }
+        if (times.isEmpty()) null else PrayerTimes(city = cityName, times = times)
+    } catch (error: Exception) {
+        null
+    }
+
     private suspend fun <T> fetch(file: String, parse: (String) -> T): T? = withContext(Dispatchers.IO) {
         try {
             val connection = (URL(BASE_URL + file).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
-                connectTimeout = 8000
-                readTimeout = 8000
+                connectTimeout = TIMEOUT_MS
+                readTimeout = TIMEOUT_MS
                 setRequestProperty("Cache-Control", "no-cache")
             }
             val body = connection.inputStream.bufferedReader().use { it.readText() }
