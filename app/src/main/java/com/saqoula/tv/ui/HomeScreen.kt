@@ -121,20 +121,20 @@ private const val REFRESH_INTERVAL_MS = 5 * 60 * 1000L
 //   + شريط الصلاة 52 (سطر 18sp = 25 + فاصل 6 + شريط 4 + بادينج 16)
 //   + كروت المباريات 330 (ثابت — مش weight)
 //   + صف (الصلاة + الطقس) 199 (الباقي)
-//   + صف التطبيقات 96
-//   + شريط الأخبار 40
-//   + المسافات 38 (8 + 8 + 8 + 8 + 6)
+//   + صف التطبيقات 72 (0.35.0: كان 96)
+//   + شريط الأخبار 36 (كان 40)
+//   + المسافات 40 (8 + 8 + 8 + 8 + 8)
 //   = 815dp بالظبط، يعني مفيش حاجة تحت الحافة.
 //
 // مع الخط الكبير (largeFont) الكروت بقت 360 واللي بيتقلص هو صف الصلاة والطقس (169).
 // ---------------------------------------------------------------------------
 private const val HOME_HEADER_DP = 60
 private const val HOME_PRAYER_STRIP_DP = 52
-private const val HOME_NEWS_DP = 40
-private const val HOME_GAPS_DP = 38
+private const val HOME_NEWS_DP = 36
+private const val HOME_GAPS_DP = 40
 private const val HOME_CARD_ROW_DP = 330
 private const val HOME_CARD_ROW_LARGE_DP = 360
-private const val HOME_APPS_ROW_DP = 96
+private const val HOME_APPS_ROW_DP = 72
 private const val HOME_MIN_PRAYER_ROW_DP = 140
 
 private data class MenuItem(val title: String, val ready: Boolean, val route: String? = null)
@@ -157,7 +157,7 @@ private val menuItems = listOf(
     MenuItem("عن التطبيق", ready = true, route = "about"),
 )
 
-/** ساعة الدقيقة الواحدة — بتعيد رسم اللي بيقرأها بس. */
+/** ساعة الدقيقة الواحدة — بتعيد رسم اللي بيقراها بس. */
 @Composable
 private fun rememberMinuteClock(): LocalDateTime {
     var now by remember { mutableStateOf(LocalDateTime.now()) }
@@ -346,7 +346,7 @@ fun HomeScreen(
                     AppsRow(apps = apps, context = context)
                 }
 
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(8.dp))
 
                 NewsTicker(news, onClick = onOpenNews)
 
@@ -461,7 +461,7 @@ private fun RefreshButton(refreshing: Boolean, onRefresh: () -> Unit) {
         modifier = Modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .size(44.dp)
+            .size(32.dp)
             .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
@@ -471,7 +471,7 @@ private fun RefreshButton(refreshing: Boolean, onRefresh: () -> Unit) {
         Text(
             text = "⟳",
             color = if (refreshing) Gold else SoftWhite,
-            fontSize = 18.sp,
+            fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.rotate(angle),
         )
@@ -486,7 +486,7 @@ private fun MenuButton(onMenu: () -> Unit) {
         modifier = Modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .size(44.dp)
+            .size(32.dp)
             .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
@@ -496,7 +496,7 @@ private fun MenuButton(onMenu: () -> Unit) {
         Text(
             text = "≡",
             color = SoftWhite,
-            fontSize = 18.sp,
+            fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
         )
     }
@@ -518,7 +518,7 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
 
         Column(
             modifier = Modifier
-                .width(380.dp)
+                .width(280.dp)
                 .fillMaxHeight()
                 .background(DeepNavy)
                 .border(1.dp, Line)
@@ -652,8 +652,8 @@ private fun PrayerStrip(prayer: PrayerTimes, index: Int) {
  * كارت المباراة — نسخة 0.34.0 على المرجع اللي بعته صاحب المشروع:
  *
  * 1. فوق في النص: اسم البطولة بلون فاتح خفيف (16sp).
- * 2. شعارين 40dp على الطرفين، وتحتهما اسم الفريق بالعربي (18sp) عبر matchTeamName.
- * 3. النتيجة الكبيرة في النص (24sp) وتحتها حالة «النهائية» / «الدقيقة X» (16sp).
+ * 2. شعارين 32dp على الطرفين، وتحتهما اسم الفريق بالعربي (16sp) عبر matchTeamName.
+ * 3. النتيجة الكبيرة في النص (22sp) وتحتها حالة «النهائية» / «الدقيقة X» (16sp).
  * 4. سطر أهداف لكل فريق: صورة اللاعب 20dp (أو كورة) + الاسم + الدقيقة بين قوسين «(63)».
  * 5. تحت: القناة على اليمين والمعلق تحتها، والاستاد والحكم على الشمال.
  *
@@ -728,7 +728,7 @@ private fun MatchCard(
                 Text(
                     text = scoreText(match),
                     color = Gold,
-                    fontSize = 24.sp,
+                    fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
@@ -820,7 +820,7 @@ private fun MatchCardPlaceholder(index: Int, modifier: Modifier = Modifier) {
     }
 }
 
-/** شعار الفريق 40dp واسمه بالعربي تحته 18sp. */
+/** شعار الفريق 32dp (كان 40) واسمه بالعربي تحته 16sp (كان 18). */
 @Composable
 private fun TeamBadge(name: String, logo: String?, modifier: Modifier = Modifier) {
     Column(
@@ -828,11 +828,11 @@ private fun TeamBadge(name: String, logo: String?, modifier: Modifier = Modifier
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        RemoteImage(url = logo, size = 40.dp, letter = name)
+        RemoteImage(url = logo, size = 32.dp, letter = name)
         Text(
             text = name,
             color = SoftWhite,
-            fontSize = 18.sp,
+            fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1007,7 +1007,7 @@ private fun WeatherCard(
     }
 }
 
-/** صف التطبيقات: أيقونة 32dp واسم 16sp وكارت 88dp (0.34.0: كانت 40/16/104). */
+/** صف التطبيقات (0.35.0): مربع 64dp، أيقونة 24dp، اسم 16sp سطر واحد (كان 88/32/سطرين). */
 @Composable
 private fun AppsRow(apps: List<DeviceApp>, context: Context) {
     if (apps.isEmpty()) return
@@ -1019,31 +1019,31 @@ private fun AppsRow(apps: List<DeviceApp>, context: Context) {
                 modifier = Modifier
                     .focusLift(focused, cornerRadius = SaqoulaRadius.S)
                     .pressBounce()
-                    .width(88.dp)
+                    .width(64.dp)
                     .fillMaxHeight()
                     .background(CardNavy, shape)
                     .border(1.dp, if (focused) Gold else Line, shape)
                     .onFocusChanged { focused = it.isFocused }
                     .clickable { AppsRepository.launch(context, app.packageName) }
-                    .padding(8.dp),
+                    .padding(6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 val icon = app.icon
                 if (icon != null) {
                     Image(
                         bitmap = icon,
                         contentDescription = app.label,
-                        modifier = Modifier.size(32.dp),
+                        modifier = Modifier.size(24.dp),
                     )
                 } else {
-                    Box(modifier = Modifier.size(32.dp).background(Gold.copy(alpha = 0.2f), CircleShape))
+                    Box(modifier = Modifier.size(24.dp).background(Gold.copy(alpha = 0.2f), CircleShape))
                 }
                 Text(
                     text = app.label,
                     color = SoftWhite,
                     fontSize = 16.sp,
-                    maxLines = 2,
+                    maxLines = 1,
                     textAlign = TextAlign.Center,
                     overflow = TextOverflow.Ellipsis,
                 )
