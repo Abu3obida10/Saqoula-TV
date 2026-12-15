@@ -48,7 +48,11 @@ android {
 
     kotlinOptions { jvmTarget = "17" }
 
-    buildFeatures { compose = true }
+    // 0.17.0: BuildConfig لازم يبقى مفعّل عشان Updater يقرأ VERSION_NAME / VERSION_CODE.
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
