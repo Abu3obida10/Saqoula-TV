@@ -5,7 +5,9 @@
     "competition_ar": "الدوري المصري",
     "competition_country_ar": "مصر",
     "season": 74,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -336,7 +338,9 @@
     "competition_ar": "الدوري الإنجليزي",
     "competition_country_ar": "إنجلترا",
     "season": 132,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -667,7 +671,9 @@
     "competition_ar": "الدوري الإسباني",
     "competition_country_ar": "إسبانيا",
     "season": 99,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -998,13 +1004,15 @@
     "competition_ar": "الدوري الإيطالي",
     "competition_country_ar": "إيطاليا",
     "season": 125,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Lazio",
-        "team_ar": null,
+        "team_ar": "لاتسيو",
         "competitor_id": 236,
         "played": 15,
         "wins": 12,
@@ -1084,7 +1092,7 @@
       {
         "position": 6,
         "team": "Frosinone",
-        "team_ar": null,
+        "team_ar": "فروزينوني",
         "competitor_id": 254,
         "played": 15,
         "wins": 8,
@@ -1100,7 +1108,7 @@
       {
         "position": 7,
         "team": "Juventus",
-        "team_ar": null,
+        "team_ar": "يوفنتوس",
         "competitor_id": 226,
         "played": 15,
         "wins": 7,
@@ -1116,7 +1124,7 @@
       {
         "position": 8,
         "team": "Bologna",
-        "team_ar": null,
+        "team_ar": "بولونيا",
         "competitor_id": 245,
         "played": 15,
         "wins": 6,
@@ -1132,7 +1140,7 @@
       {
         "position": 9,
         "team": "Atalanta",
-        "team_ar": null,
+        "team_ar": "أتالانتا",
         "competitor_id": 232,
         "played": 15,
         "wins": 6,
@@ -1158,13 +1166,13 @@
         "goals_against": 16,
         "goal_diff": 4,
         "points": 20,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/234",
+        "logo_url": null,
         "form": "DWDLD"
       },
       {
         "position": 11,
         "team": "Genoa",
-        "team_ar": null,
+        "team_ar": "جنوى",
         "competitor_id": 231,
         "played": 15,
         "wins": 5,
@@ -1180,7 +1188,7 @@
       {
         "position": 12,
         "team": "Cagliari",
-        "team_ar": null,
+        "team_ar": "كالياري",
         "competitor_id": 243,
         "played": 15,
         "wins": 5,
@@ -1196,7 +1204,7 @@
       {
         "position": 13,
         "team": "Torino",
-        "team_ar": null,
+        "team_ar": "تورينو",
         "competitor_id": 235,
         "played": 15,
         "wins": 4,
@@ -1212,7 +1220,7 @@
       {
         "position": 14,
         "team": "Monza",
-        "team_ar": null,
+        "team_ar": "مونزا",
         "competitor_id": 293,
         "played": 15,
         "wins": 5,
@@ -1228,7 +1236,7 @@
       {
         "position": 15,
         "team": "Lecce",
-        "team_ar": null,
+        "team_ar": "ليتشي",
         "competitor_id": 246,
         "played": 15,
         "wins": 4,
@@ -1260,7 +1268,7 @@
       {
         "position": 17,
         "team": "Sassuolo",
-        "team_ar": null,
+        "team_ar": "ساسولو",
         "competitor_id": 266,
         "played": 15,
         "wins": 3,
@@ -1276,7 +1284,7 @@
       {
         "position": 18,
         "team": "Parma",
-        "team_ar": null,
+        "team_ar": "بارما",
         "competitor_id": 241,
         "played": 15,
         "wins": 3,
@@ -1292,7 +1300,7 @@
       {
         "position": 19,
         "team": "Venezia",
-        "team_ar": null,
+        "team_ar": "فينيسيا",
         "competitor_id": 308,
         "played": 15,
         "wins": 3,
@@ -1308,7 +1316,7 @@
       {
         "position": 20,
         "team": "Udinese",
-        "team_ar": null,
+        "team_ar": "أودينيزي",
         "competitor_id": 229,
         "played": 15,
         "wins": 2,
@@ -1329,7 +1337,9 @@
     "competition_ar": "الدوري الألماني",
     "competition_country_ar": "ألمانيا",
     "season": 118,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1351,7 +1361,7 @@
       {
         "position": 2,
         "team": "Bayer Leverkusen",
-        "team_ar": null,
+        "team_ar": "باير ليفركوزن",
         "competitor_id": 333,
         "played": 13,
         "wins": 9,
@@ -1367,7 +1377,7 @@
       {
         "position": 3,
         "team": "Freiburg",
-        "team_ar": null,
+        "team_ar": "فرايبورج",
         "competitor_id": 354,
         "played": 13,
         "wins": 8,
@@ -1415,7 +1425,7 @@
       {
         "position": 6,
         "team": "Eintracht Frankfurt",
-        "team_ar": null,
+        "team_ar": "آينتراخت فرانكفورت",
         "competitor_id": 337,
         "played": 13,
         "wins": 5,
@@ -1431,7 +1441,7 @@
       {
         "position": 7,
         "team": "Werder Bremen",
-        "team_ar": null,
+        "team_ar": "فيردر بريمن",
         "competitor_id": 332,
         "played": 13,
         "wins": 5,
@@ -1447,7 +1457,7 @@
       {
         "position": 8,
         "team": "SV 07 Elversberg",
-        "team_ar": null,
+        "team_ar": "إلفرسبيرج",
         "competitor_id": 418,
         "played": 13,
         "wins": 6,
@@ -1463,7 +1473,7 @@
       {
         "position": 9,
         "team": "FC Augsburg",
-        "team_ar": null,
+        "team_ar": "أوجسبورج",
         "competitor_id": 358,
         "played": 13,
         "wins": 5,
@@ -1489,13 +1499,13 @@
         "goals_against": 23,
         "goal_diff": -2,
         "points": 17,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/338",
+        "logo_url": null,
         "form": "WDDLW"
       },
       {
         "position": 11,
         "team": "1. FC Köln",
-        "team_ar": null,
+        "team_ar": "كولن",
         "competitor_id": 350,
         "played": 13,
         "wins": 4,
@@ -1511,7 +1521,7 @@
       {
         "position": 12,
         "team": "Mainz 05",
-        "team_ar": null,
+        "team_ar": "ماينز 05",
         "competitor_id": 352,
         "played": 13,
         "wins": 5,
@@ -1527,7 +1537,7 @@
       {
         "position": 13,
         "team": "Hoffenheim",
-        "team_ar": null,
+        "team_ar": "هوفنهايم",
         "competitor_id": 351,
         "played": 13,
         "wins": 5,
@@ -1543,7 +1553,7 @@
       {
         "position": 14,
         "team": "Hamburger SV",
-        "team_ar": null,
+        "team_ar": "هامبورج",
         "competitor_id": 334,
         "played": 13,
         "wins": 5,
@@ -1559,7 +1569,7 @@
       {
         "position": 15,
         "team": "SC Paderborn 07",
-        "team_ar": null,
+        "team_ar": "بادربورن 07",
         "competitor_id": 366,
         "played": 13,
         "wins": 3,
@@ -1591,7 +1601,7 @@
       {
         "position": 17,
         "team": "Union Berlin",
-        "team_ar": null,
+        "team_ar": "يونيون برلين",
         "competitor_id": 392,
         "played": 13,
         "wins": 1,
@@ -1607,7 +1617,7 @@
       {
         "position": 18,
         "team": "Borussia Mönchengladbach",
-        "team_ar": null,
+        "team_ar": "بوروسيا مونشنغلادباخ",
         "competitor_id": 349,
         "played": 13,
         "wins": 1,
@@ -1628,7 +1638,9 @@
     "competition_ar": "الدوري الفرنسي",
     "competition_country_ar": "فرنسا",
     "season": 94,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -1644,13 +1656,13 @@
         "goals_against": 12,
         "goal_diff": 19,
         "points": 35,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/480",
+        "logo_url": null,
         "form": "WWWWW"
       },
       {
         "position": 2,
         "team": "Olympique de Marseille",
-        "team_ar": null,
+        "team_ar": "مارسيليا",
         "competitor_id": 469,
         "played": 14,
         "wins": 9,
@@ -1666,7 +1678,7 @@
       {
         "position": 3,
         "team": "Paris FC",
-        "team_ar": null,
+        "team_ar": "باريس إف سي",
         "competitor_id": 6075,
         "played": 14,
         "wins": 7,
@@ -1682,7 +1694,7 @@
       {
         "position": 4,
         "team": "Lyon",
-        "team_ar": null,
+        "team_ar": "ليون",
         "competitor_id": 465,
         "played": 14,
         "wins": 7,
@@ -1698,7 +1710,7 @@
       {
         "position": 5,
         "team": "Monaco",
-        "team_ar": null,
+        "team_ar": "موناكو",
         "competitor_id": 471,
         "played": 14,
         "wins": 6,
@@ -1714,7 +1726,7 @@
       {
         "position": 6,
         "team": "Rennes",
-        "team_ar": null,
+        "team_ar": "رين",
         "competitor_id": 477,
         "played": 14,
         "wins": 7,
@@ -1740,13 +1752,13 @@
         "goals_against": 13,
         "goal_diff": 3,
         "points": 22,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/478",
+        "logo_url": null,
         "form": "WLLDL"
       },
       {
         "position": 8,
         "team": "Lorient",
-        "team_ar": null,
+        "team_ar": "لوريان",
         "competitor_id": 472,
         "played": 14,
         "wins": 6,
@@ -1762,7 +1774,7 @@
       {
         "position": 9,
         "team": "Brest",
-        "team_ar": null,
+        "team_ar": "بريست",
         "competitor_id": 534,
         "played": 14,
         "wins": 6,
@@ -1788,13 +1800,13 @@
         "goals_against": 20,
         "goal_diff": 5,
         "points": 20,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/481",
+        "logo_url": null,
         "form": "LDWLW"
       },
       {
         "position": 11,
         "team": "OGC Nice",
-        "team_ar": null,
+        "team_ar": "نيس",
         "competitor_id": 470,
         "played": 14,
         "wins": 6,
@@ -1810,7 +1822,7 @@
       {
         "position": 12,
         "team": "Toulouse",
-        "team_ar": null,
+        "team_ar": "تولوز",
         "competitor_id": 482,
         "played": 14,
         "wins": 4,
@@ -1826,7 +1838,7 @@
       {
         "position": 13,
         "team": "Le Mans",
-        "team_ar": null,
+        "team_ar": "لو مان",
         "competitor_id": 468,
         "played": 14,
         "wins": 3,
@@ -1842,7 +1854,7 @@
       {
         "position": 14,
         "team": "Troyes",
-        "team_ar": null,
+        "team_ar": "تروا",
         "competitor_id": 488,
         "played": 14,
         "wins": 4,
@@ -1858,7 +1870,7 @@
       {
         "position": 15,
         "team": "Strasbourg",
-        "team_ar": null,
+        "team_ar": "ستراسبورج",
         "competitor_id": 479,
         "played": 14,
         "wins": 4,
@@ -1874,7 +1886,7 @@
       {
         "position": 16,
         "team": "Auxerre",
-        "team_ar": null,
+        "team_ar": "أوكسير",
         "competitor_id": 476,
         "played": 14,
         "wins": 3,
@@ -1890,7 +1902,7 @@
       {
         "position": 17,
         "team": "Angers",
-        "team_ar": null,
+        "team_ar": "أنجيه",
         "competitor_id": 493,
         "played": 14,
         "wins": 3,
@@ -1906,7 +1918,7 @@
       {
         "position": 18,
         "team": "Le Havre",
-        "team_ar": null,
+        "team_ar": "لوهافر",
         "competitor_id": 485,
         "played": 14,
         "wins": 2,
@@ -1927,13 +1939,15 @@
     "competition_ar": "الدوري السعودي",
     "competition_country_ar": "السعودية",
     "season": 68,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Al Hilal Riyadh",
-        "team_ar": null,
+        "team_ar": "الهلال",
         "competitor_id": 5457,
         "played": 14,
         "wins": 12,
@@ -1949,7 +1963,7 @@
       {
         "position": 2,
         "team": "Al Nassr FC Riyadh",
-        "team_ar": null,
+        "team_ar": "النصر",
         "competitor_id": 7549,
         "played": 15,
         "wins": 12,
@@ -1965,7 +1979,7 @@
       {
         "position": 3,
         "team": "Qadisiya",
-        "team_ar": null,
+        "team_ar": "القادسية",
         "competitor_id": 8947,
         "played": 15,
         "wins": 11,
@@ -1981,7 +1995,7 @@
       {
         "position": 4,
         "team": "Al Ahli Jeddah",
-        "team_ar": null,
+        "team_ar": "أهلي جدة",
         "competitor_id": 8946,
         "played": 15,
         "wins": 10,
@@ -1997,7 +2011,7 @@
       {
         "position": 5,
         "team": "Ittihad Jeddah",
-        "team_ar": null,
+        "team_ar": "الاتحاد",
         "competitor_id": 8593,
         "played": 14,
         "wins": 8,
@@ -2013,7 +2027,7 @@
       {
         "position": 6,
         "team": "NEOM SC",
-        "team_ar": null,
+        "team_ar": "نيوم",
         "competitor_id": 55793,
         "played": 15,
         "wins": 7,
@@ -2029,7 +2043,7 @@
       {
         "position": 7,
         "team": "Al Ettifaq",
-        "team_ar": null,
+        "team_ar": "الاتفاق",
         "competitor_id": 8943,
         "played": 15,
         "wins": 6,
@@ -2045,7 +2059,7 @@
       {
         "position": 8,
         "team": "Al Shabab Riyadh",
-        "team_ar": null,
+        "team_ar": "الشباب",
         "competitor_id": 8945,
         "played": 14,
         "wins": 5,
@@ -2061,7 +2075,7 @@
       {
         "position": 9,
         "team": "Al-Kholood",
-        "team_ar": null,
+        "team_ar": "الخلود",
         "competitor_id": 55800,
         "played": 15,
         "wins": 5,
@@ -2077,7 +2091,7 @@
       {
         "position": 10,
         "team": "Diriyah",
-        "team_ar": null,
+        "team_ar": "الدرعية",
         "competitor_id": 13801,
         "played": 15,
         "wins": 4,
@@ -2093,7 +2107,7 @@
       {
         "position": 11,
         "team": "Al Khaleej Club",
-        "team_ar": null,
+        "team_ar": "الخليج",
         "competitor_id": 12138,
         "played": 15,
         "wins": 3,
@@ -2109,7 +2123,7 @@
       {
         "position": 12,
         "team": "Al Feiha",
-        "team_ar": null,
+        "team_ar": "الفيحاء",
         "competitor_id": 20733,
         "played": 15,
         "wins": 3,
@@ -2125,7 +2139,7 @@
       {
         "position": 13,
         "team": "Al Faysaly",
-        "team_ar": null,
+        "team_ar": "الفيصلي",
         "competitor_id": 8949,
         "played": 15,
         "wins": 3,
@@ -2141,7 +2155,7 @@
       {
         "position": 14,
         "team": "Al Hazm",
-        "team_ar": null,
+        "team_ar": "الحزم",
         "competitor_id": 14895,
         "played": 15,
         "wins": 3,
@@ -2157,7 +2171,7 @@
       {
         "position": 15,
         "team": "Al Riyadh SC",
-        "team_ar": null,
+        "team_ar": "الرياض",
         "competitor_id": 12135,
         "played": 14,
         "wins": 3,
@@ -2173,7 +2187,7 @@
       {
         "position": 16,
         "team": "Al Taawoun",
-        "team_ar": null,
+        "team_ar": "التعاون",
         "competitor_id": 8941,
         "played": 15,
         "wins": 1,
@@ -2189,7 +2203,7 @@
       {
         "position": 17,
         "team": "Al Fateh",
-        "team_ar": null,
+        "team_ar": "الفتح",
         "competitor_id": 8942,
         "played": 15,
         "wins": 2,
@@ -2205,7 +2219,7 @@
       {
         "position": 18,
         "team": "Abha Club",
-        "team_ar": null,
+        "team_ar": "أبها",
         "competitor_id": 14898,
         "played": 15,
         "wins": 0,
@@ -2226,13 +2240,15 @@
     "competition_ar": "الدوري الأردني",
     "competition_country_ar": "الأردن",
     "season": 137,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Al Faisaly",
-        "team_ar": null,
+        "team_ar": "الفيصلي",
         "competitor_id": 8276,
         "played": 11,
         "wins": 6,
@@ -2248,7 +2264,7 @@
       {
         "position": 2,
         "team": "Al Ramtha",
-        "team_ar": null,
+        "team_ar": "الرمثا",
         "competitor_id": 8281,
         "played": 11,
         "wins": 6,
@@ -2264,7 +2280,7 @@
       {
         "position": 3,
         "team": "Al Hussein",
-        "team_ar": null,
+        "team_ar": "الحسين إربد",
         "competitor_id": 8285,
         "played": 11,
         "wins": 5,
@@ -2280,7 +2296,7 @@
       {
         "position": 4,
         "team": "Al Wehdat",
-        "team_ar": null,
+        "team_ar": "الوحدات",
         "competitor_id": 8275,
         "played": 11,
         "wins": 5,
@@ -2296,7 +2312,7 @@
       {
         "position": 5,
         "team": "Al Jazeera",
-        "team_ar": null,
+        "team_ar": "الجزيرة",
         "competitor_id": 8283,
         "played": 11,
         "wins": 4,
@@ -2328,7 +2344,7 @@
       {
         "position": 7,
         "team": "Al Salt",
-        "team_ar": null,
+        "team_ar": "السلط",
         "competitor_id": 15387,
         "played": 11,
         "wins": 2,
@@ -2344,7 +2360,7 @@
       {
         "position": 8,
         "team": "Al Buqa'a",
-        "team_ar": null,
+        "team_ar": "البقعة",
         "competitor_id": 8279,
         "played": 11,
         "wins": 3,
@@ -2360,7 +2376,7 @@
       {
         "position": 9,
         "team": "Shabab Al Urdon",
-        "team_ar": null,
+        "team_ar": "شباب الأردن",
         "competitor_id": 8277,
         "played": 11,
         "wins": 1,
@@ -2376,7 +2392,7 @@
       {
         "position": 10,
         "team": "Doqarah",
-        "team_ar": null,
+        "team_ar": "دوقرة",
         "competitor_id": 76783,
         "played": 11,
         "wins": 2,
@@ -2397,7 +2413,9 @@
     "competition_ar": "دوري أبطال أوروبا",
     "competition_country_ar": "أوروبا",
     "season": 74,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -2445,7 +2463,7 @@
         "goals_against": 8,
         "goal_diff": 15,
         "points": 14,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/480",
+        "logo_url": null,
         "form": "WWWDD"
       },
       {
@@ -2525,7 +2543,7 @@
         "goals_against": 6,
         "goal_diff": 4,
         "points": 11,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/890",
+        "logo_url": null,
         "form": "WLWDD"
       },
       {
@@ -2733,7 +2751,7 @@
         "goals_against": 5,
         "goal_diff": 2,
         "points": 7,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1955",
+        "logo_url": null,
         "form": "WLLLW"
       },
       {
@@ -2765,7 +2783,7 @@
         "goals_against": 7,
         "goal_diff": 0,
         "points": 7,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/338",
+        "logo_url": null,
         "form": "WDLLL"
       },
       {
@@ -2781,7 +2799,7 @@
         "goals_against": 14,
         "goal_diff": -2,
         "points": 7,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1980",
+        "logo_url": null,
         "form": "DLWLW"
       },
       {
@@ -2797,7 +2815,7 @@
         "goals_against": 14,
         "goal_diff": -4,
         "points": 7,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/234",
+        "logo_url": null,
         "form": "LWLDW"
       },
       {
@@ -2829,7 +2847,7 @@
         "goals_against": 11,
         "goal_diff": -4,
         "points": 7,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/478",
+        "logo_url": null,
         "form": "LLDWW"
       },
       {
@@ -2877,7 +2895,7 @@
         "goals_against": 19,
         "goal_diff": -10,
         "points": 6,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/481",
+        "logo_url": null,
         "form": "LLLLW"
       },
       {
@@ -2893,7 +2911,7 @@
         "goals_against": 10,
         "goal_diff": -5,
         "points": 5,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/725",
+        "logo_url": null,
         "form": "LWLLD"
       },
       {
@@ -2909,7 +2927,7 @@
         "goals_against": 13,
         "goal_diff": -3,
         "points": 4,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1789",
+        "logo_url": null,
         "form": "LDLLW"
       },
       {
@@ -2957,7 +2975,7 @@
         "goals_against": 18,
         "goal_diff": -11,
         "points": 3,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/50201",
+        "logo_url": null,
         "form": "WLLLL"
       },
       {
@@ -2973,7 +2991,7 @@
         "goals_against": 22,
         "goal_diff": -21,
         "points": 0,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2112",
+        "logo_url": null,
         "form": "LLLLL"
       }
     ]
@@ -2984,13 +3002,15 @@
     "competition_ar": "الدوري الأوروبي",
     "competition_country_ar": "أوروبا",
     "season": 62,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Juventus",
-        "team_ar": null,
+        "team_ar": "يوفنتوس",
         "competitor_id": 226,
         "played": 6,
         "wins": 5,
@@ -3006,7 +3026,7 @@
       {
         "position": 2,
         "team": "Bayer Leverkusen",
-        "team_ar": null,
+        "team_ar": "باير ليفركوزن",
         "competitor_id": 333,
         "played": 6,
         "wins": 5,
@@ -3022,7 +3042,7 @@
       {
         "position": 3,
         "team": "Benfica",
-        "team_ar": null,
+        "team_ar": "بنفيكا",
         "competitor_id": 888,
         "played": 6,
         "wins": 5,
@@ -3070,7 +3090,7 @@
       {
         "position": 6,
         "team": "N.E.C. Nijmegen",
-        "team_ar": null,
+        "team_ar": "نيميخن",
         "competitor_id": 700,
         "played": 6,
         "wins": 4,
@@ -3086,7 +3106,7 @@
       {
         "position": 7,
         "team": "Union St. Gilloise",
-        "team_ar": null,
+        "team_ar": "سان جيلواز",
         "competitor_id": 1204,
         "played": 6,
         "wins": 3,
@@ -3102,7 +3122,7 @@
       {
         "position": 8,
         "team": "AZ Alkmaar",
-        "team_ar": null,
+        "team_ar": "أز ألكمار",
         "competitor_id": 699,
         "played": 6,
         "wins": 4,
@@ -3118,7 +3138,7 @@
       {
         "position": 9,
         "team": "Olympiacos",
-        "team_ar": null,
+        "team_ar": "أولمبياكوس",
         "competitor_id": 1023,
         "played": 6,
         "wins": 3,
@@ -3134,7 +3154,7 @@
       {
         "position": 10,
         "team": "Hoffenheim",
-        "team_ar": null,
+        "team_ar": "هوفنهايم",
         "competitor_id": 351,
         "played": 6,
         "wins": 3,
@@ -3150,7 +3170,7 @@
       {
         "position": 11,
         "team": "Besiktas",
-        "team_ar": null,
+        "team_ar": "بشكتاش",
         "competitor_id": 947,
         "played": 6,
         "wins": 3,
@@ -3166,7 +3186,7 @@
       {
         "position": 12,
         "team": "Red Bull Salzburg",
-        "team_ar": null,
+        "team_ar": "ريد بُل سالزبورج",
         "competitor_id": 1739,
         "played": 6,
         "wins": 3,
@@ -3214,7 +3234,7 @@
       {
         "position": 15,
         "team": "Anderlecht",
-        "team_ar": null,
+        "team_ar": "أندرلخت",
         "competitor_id": 1173,
         "played": 6,
         "wins": 3,
@@ -3230,7 +3250,7 @@
       {
         "position": 16,
         "team": "Viktoria Plzen",
-        "team_ar": null,
+        "team_ar": "فيكتوريا بلزن",
         "competitor_id": 1796,
         "played": 6,
         "wins": 3,
@@ -3246,7 +3266,7 @@
       {
         "position": 17,
         "team": "Rennes",
-        "team_ar": null,
+        "team_ar": "رين",
         "competitor_id": 477,
         "played": 6,
         "wins": 2,
@@ -3262,7 +3282,7 @@
       {
         "position": 18,
         "team": "Lyon",
-        "team_ar": null,
+        "team_ar": "ليون",
         "competitor_id": 465,
         "played": 6,
         "wins": 2,
@@ -3278,7 +3298,7 @@
       {
         "position": 19,
         "team": "Celtic",
-        "team_ar": null,
+        "team_ar": "سيلتيك",
         "competitor_id": 754,
         "played": 6,
         "wins": 3,
@@ -3310,7 +3330,7 @@
       {
         "position": 21,
         "team": "Levski Sofia",
-        "team_ar": null,
+        "team_ar": "ليفسكي صوفيا",
         "competitor_id": 2277,
         "played": 6,
         "wins": 2,
@@ -3342,7 +3362,7 @@
       {
         "position": 23,
         "team": "Dinamo Zagreb",
-        "team_ar": null,
+        "team_ar": "دينامو زغرب",
         "competitor_id": 2245,
         "played": 6,
         "wins": 2,
@@ -3358,7 +3378,7 @@
       {
         "position": 24,
         "team": "Olympique de Marseille",
-        "team_ar": null,
+        "team_ar": "مارسيليا",
         "competitor_id": 469,
         "played": 6,
         "wins": 2,
@@ -3374,7 +3394,7 @@
       {
         "position": 25,
         "team": "Torreense",
-        "team_ar": null,
+        "team_ar": "توريينسي",
         "competitor_id": 921,
         "played": 6,
         "wins": 2,
@@ -3390,7 +3410,7 @@
       {
         "position": 26,
         "team": "NK Celje",
-        "team_ar": null,
+        "team_ar": "تسيليه",
         "competitor_id": 2345,
         "played": 6,
         "wins": 1,
@@ -3406,7 +3426,7 @@
       {
         "position": 27,
         "team": "Omonia Nicosia",
-        "team_ar": null,
+        "team_ar": "أومونيا نيقوسيا",
         "competitor_id": 2262,
         "played": 6,
         "wins": 2,
@@ -3422,7 +3442,7 @@
       {
         "position": 28,
         "team": "OFI Crete",
-        "team_ar": null,
+        "team_ar": "أوفي كريت",
         "competitor_id": 1032,
         "played": 6,
         "wins": 2,
@@ -3438,7 +3458,7 @@
       {
         "position": 29,
         "team": "Jagiellonia",
-        "team_ar": null,
+        "team_ar": "ياجيلونيا",
         "competitor_id": 2220,
         "played": 6,
         "wins": 1,
@@ -3454,7 +3474,7 @@
       {
         "position": 30,
         "team": "Lech Poznan",
-        "team_ar": null,
+        "team_ar": "لخ بوزنان",
         "competitor_id": 2211,
         "played": 6,
         "wins": 1,
@@ -3470,7 +3490,7 @@
       {
         "position": 31,
         "team": "Sparta Praha",
-        "team_ar": null,
+        "team_ar": "سبارتا براج",
         "competitor_id": 1788,
         "played": 6,
         "wins": 1,
@@ -3502,7 +3522,7 @@
       {
         "position": 33,
         "team": "Sturm Graz",
-        "team_ar": null,
+        "team_ar": "شتورم غراتس",
         "competitor_id": 1741,
         "played": 6,
         "wins": 1,
@@ -3518,7 +3538,7 @@
       {
         "position": 34,
         "team": "Lillestrom",
-        "team_ar": null,
+        "team_ar": "ليلستروم",
         "competitor_id": 1985,
         "played": 6,
         "wins": 0,
@@ -3534,7 +3554,7 @@
       {
         "position": 35,
         "team": "Hapoel Beer Sheva",
-        "team_ar": null,
+        "team_ar": "هبوعيل بئر السبع",
         "competitor_id": 579,
         "played": 6,
         "wins": 0,
@@ -3550,7 +3570,7 @@
       {
         "position": 36,
         "team": "FC Ararat-Armenia",
-        "team_ar": null,
+        "team_ar": "أرارات أرمينيا",
         "competitor_id": 48879,
         "played": 6,
         "wins": 0,
@@ -3571,13 +3591,15 @@
     "competition_ar": "دوري المؤتمر الأوروبي",
     "competition_country_ar": "أوروبا",
     "season": 7,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Monaco",
-        "team_ar": null,
+        "team_ar": "موناكو",
         "competitor_id": 471,
         "played": 5,
         "wins": 4,
@@ -3593,7 +3615,7 @@
       {
         "position": 2,
         "team": "STVV",
-        "team_ar": null,
+        "team_ar": "سينت ترويدن",
         "competitor_id": 1185,
         "played": 5,
         "wins": 4,
@@ -3609,7 +3631,7 @@
       {
         "position": 3,
         "team": "Trabzonspor",
-        "team_ar": null,
+        "team_ar": "طرابزون سبور",
         "competitor_id": 950,
         "played": 5,
         "wins": 4,
@@ -3625,7 +3647,7 @@
       {
         "position": 4,
         "team": "Freiburg",
-        "team_ar": null,
+        "team_ar": "فرايبورج",
         "competitor_id": 354,
         "played": 5,
         "wins": 4,
@@ -3657,7 +3679,7 @@
       {
         "position": 6,
         "team": "Atalanta",
-        "team_ar": null,
+        "team_ar": "أتالانتا",
         "competitor_id": 232,
         "played": 5,
         "wins": 3,
@@ -3673,7 +3695,7 @@
       {
         "position": 7,
         "team": "FC Lugano",
-        "team_ar": null,
+        "team_ar": "لوجانو",
         "competitor_id": 1155,
         "played": 5,
         "wins": 3,
@@ -3689,7 +3711,7 @@
       {
         "position": 8,
         "team": "CS Universitatea Craiova",
-        "team_ar": null,
+        "team_ar": "كرايوفا",
         "competitor_id": 2048,
         "played": 5,
         "wins": 3,
@@ -3705,7 +3727,7 @@
       {
         "position": 9,
         "team": "Brann",
-        "team_ar": null,
+        "team_ar": "بران",
         "competitor_id": 1982,
         "played": 5,
         "wins": 3,
@@ -3721,7 +3743,7 @@
       {
         "position": 10,
         "team": "Ajax",
-        "team_ar": null,
+        "team_ar": "أياكس",
         "competitor_id": 690,
         "played": 5,
         "wins": 3,
@@ -3737,7 +3759,7 @@
       {
         "position": 11,
         "team": "Panathinaikos",
-        "team_ar": null,
+        "team_ar": "باناثينايكوس",
         "competitor_id": 1022,
         "played": 5,
         "wins": 3,
@@ -3753,7 +3775,7 @@
       {
         "position": 12,
         "team": "Twente",
-        "team_ar": null,
+        "team_ar": "تفينتي",
         "competitor_id": 696,
         "played": 5,
         "wins": 3,
@@ -3769,7 +3791,7 @@
       {
         "position": 13,
         "team": "FC Nordsjælland",
-        "team_ar": null,
+        "team_ar": "نوردشيلاند",
         "competitor_id": 1827,
         "played": 5,
         "wins": 2,
@@ -3785,7 +3807,7 @@
       {
         "position": 14,
         "team": "Aarhus",
-        "team_ar": null,
+        "team_ar": "آرهوس",
         "competitor_id": 1831,
         "played": 5,
         "wins": 2,
@@ -3801,7 +3823,7 @@
       {
         "position": 15,
         "team": "FC Copenhagen",
-        "team_ar": null,
+        "team_ar": "كوبنهاجن",
         "competitor_id": 1824,
         "played": 5,
         "wins": 2,
@@ -3817,7 +3839,7 @@
       {
         "position": 16,
         "team": "FK Crvena zvezda",
-        "team_ar": null,
+        "team_ar": "النجم الأحمر",
         "competitor_id": 8957,
         "played": 5,
         "wins": 2,
@@ -3833,7 +3855,7 @@
       {
         "position": 17,
         "team": "KF Egnatia",
-        "team_ar": null,
+        "team_ar": "إغناتيا",
         "competitor_id": 49773,
         "played": 5,
         "wins": 2,
@@ -3849,7 +3871,7 @@
       {
         "position": 18,
         "team": "KAA Gent",
-        "team_ar": null,
+        "team_ar": "جنت",
         "competitor_id": 1174,
         "played": 5,
         "wins": 2,
@@ -3865,7 +3887,7 @@
       {
         "position": 19,
         "team": "SC Braga",
-        "team_ar": null,
+        "team_ar": "براغا",
         "competitor_id": 895,
         "played": 5,
         "wins": 2,
@@ -3881,7 +3903,7 @@
       {
         "position": 20,
         "team": "Mjällby AIF",
-        "team_ar": null,
+        "team_ar": "ميالبي",
         "competitor_id": 1906,
         "played": 5,
         "wins": 2,
@@ -3897,7 +3919,7 @@
       {
         "position": 21,
         "team": "FC Midtjylland",
-        "team_ar": null,
+        "team_ar": "ميتيولاند",
         "competitor_id": 1823,
         "played": 5,
         "wins": 2,
@@ -3913,7 +3935,7 @@
       {
         "position": 22,
         "team": "HNK Hajduk Split",
-        "team_ar": null,
+        "team_ar": "هايدوك سبليت",
         "competitor_id": 2249,
         "played": 5,
         "wins": 2,
@@ -3929,7 +3951,7 @@
       {
         "position": 23,
         "team": "FK Jablonec",
-        "team_ar": null,
+        "team_ar": "يابلونيتس",
         "competitor_id": 1800,
         "played": 5,
         "wins": 1,
@@ -3945,7 +3967,7 @@
       {
         "position": 24,
         "team": "Kairat Almaty",
-        "team_ar": null,
+        "team_ar": "كايرات ألماتي",
         "competitor_id": 10564,
         "played": 5,
         "wins": 1,
@@ -3977,7 +3999,7 @@
       {
         "position": 26,
         "team": "CSKA Sofia",
-        "team_ar": null,
+        "team_ar": "سسكا صوفيا",
         "competitor_id": 2276,
         "played": 5,
         "wins": 1,
@@ -4009,7 +4031,7 @@
       {
         "position": 28,
         "team": "Hearts",
-        "team_ar": null,
+        "team_ar": "هارتس",
         "competitor_id": 759,
         "played": 5,
         "wins": 1,
@@ -4025,7 +4047,7 @@
       {
         "position": 29,
         "team": "Pafos FC",
-        "team_ar": null,
+        "team_ar": "بافوس",
         "competitor_id": 2273,
         "played": 5,
         "wins": 1,
@@ -4041,7 +4063,7 @@
       {
         "position": 30,
         "team": "Borac Banjaluka",
-        "team_ar": null,
+        "team_ar": "بوراتس بانيا لوكا",
         "competitor_id": 7528,
         "played": 5,
         "wins": 1,
@@ -4057,7 +4079,7 @@
       {
         "position": 31,
         "team": "FC Thun",
-        "team_ar": null,
+        "team_ar": "ثون",
         "competitor_id": 1147,
         "played": 5,
         "wins": 1,
@@ -4089,7 +4111,7 @@
       {
         "position": 33,
         "team": "Riga",
-        "team_ar": null,
+        "team_ar": "ريجا",
         "competitor_id": 29362,
         "played": 5,
         "wins": 0,
@@ -4105,7 +4127,7 @@
       {
         "position": 34,
         "team": "Lincoln Red Imps",
-        "team_ar": null,
+        "team_ar": "لينكولن ريد إمبس",
         "competitor_id": 16037,
         "played": 5,
         "wins": 1,
@@ -4137,7 +4159,7 @@
       {
         "position": 36,
         "team": "KuPS",
-        "team_ar": null,
+        "team_ar": "كوبس",
         "competitor_id": 1935,
         "played": 5,
         "wins": 0,
@@ -4158,13 +4180,15 @@
     "competition_ar": "دوري الأمم الأوروبية",
     "competition_country_ar": "أوروبا",
     "season": 5,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": false,
+    "season_note_ar": "آخر نسخة — الموسم انتهى",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "France",
-        "team_ar": null,
+        "team_ar": "فرنسا",
         "competitor_id": 5061,
         "played": 6,
         "wins": 4,
@@ -4180,7 +4204,7 @@
       {
         "position": 1,
         "team": "Germany",
-        "team_ar": null,
+        "team_ar": "ألمانيا",
         "competitor_id": 2372,
         "played": 6,
         "wins": 3,
@@ -4196,7 +4220,7 @@
       {
         "position": 1,
         "team": "England",
-        "team_ar": null,
+        "team_ar": "إنجلترا",
         "competitor_id": 5054,
         "played": 6,
         "wins": 5,
@@ -4212,7 +4236,7 @@
       {
         "position": 1,
         "team": "Portugal",
-        "team_ar": null,
+        "team_ar": "البرتغال",
         "competitor_id": 5028,
         "played": 6,
         "wins": 5,
@@ -4228,7 +4252,7 @@
       {
         "position": 1,
         "team": "Switzerland",
-        "team_ar": null,
+        "team_ar": "سويسرا",
         "competitor_id": 5032,
         "played": 6,
         "wins": 5,
@@ -4244,7 +4268,7 @@
       {
         "position": 1,
         "team": "Northern Ireland",
-        "team_ar": null,
+        "team_ar": "أيرلندا الشمالية",
         "competitor_id": 5037,
         "played": 6,
         "wins": 3,
@@ -4260,7 +4284,7 @@
       {
         "position": 1,
         "team": "Austria",
-        "team_ar": null,
+        "team_ar": "النمسا",
         "competitor_id": 5059,
         "played": 6,
         "wins": 3,
@@ -4276,7 +4300,7 @@
       {
         "position": 1,
         "team": "Sweden",
-        "team_ar": null,
+        "team_ar": "السويد",
         "competitor_id": 2371,
         "played": 6,
         "wins": 4,
@@ -4292,7 +4316,7 @@
       {
         "position": 1,
         "team": "Albania",
-        "team_ar": null,
+        "team_ar": "ألبانيا",
         "competitor_id": 5029,
         "played": 6,
         "wins": 5,
@@ -4308,7 +4332,7 @@
       {
         "position": 1,
         "team": "Montenegro",
-        "team_ar": null,
+        "team_ar": "الجبل الأسود",
         "competitor_id": 5063,
         "played": 6,
         "wins": 5,
@@ -4324,7 +4348,7 @@
       {
         "position": 1,
         "team": "Slovakia",
-        "team_ar": null,
+        "team_ar": "سلوفاكيا",
         "competitor_id": 5039,
         "played": 6,
         "wins": 3,
@@ -4340,7 +4364,7 @@
       {
         "position": 1,
         "team": "Iceland",
-        "team_ar": null,
+        "team_ar": "أيسلندا",
         "competitor_id": 5067,
         "played": 6,
         "wins": 4,
@@ -4356,7 +4380,7 @@
       {
         "position": 1,
         "team": "Malta",
-        "team_ar": null,
+        "team_ar": "مالطا",
         "competitor_id": 5035,
         "played": 4,
         "wins": 2,
@@ -4372,7 +4396,7 @@
       {
         "position": 1,
         "team": "Azerbaijan",
-        "team_ar": null,
+        "team_ar": "أذربيجان",
         "competitor_id": 5042,
         "played": 4,
         "wins": 2,
@@ -4388,7 +4412,7 @@
       {
         "position": 2,
         "team": "Belgium",
-        "team_ar": null,
+        "team_ar": "بلجيكا",
         "competitor_id": 2373,
         "played": 6,
         "wins": 4,
@@ -4404,7 +4428,7 @@
       {
         "position": 2,
         "team": "Netherlands",
-        "team_ar": null,
+        "team_ar": "هولندا",
         "competitor_id": 2377,
         "played": 6,
         "wins": 3,
@@ -4420,7 +4444,7 @@
       {
         "position": 2,
         "team": "Spain",
-        "team_ar": null,
+        "team_ar": "إسبانيا",
         "competitor_id": 5050,
         "played": 6,
         "wins": 5,
@@ -4436,7 +4460,7 @@
       {
         "position": 2,
         "team": "Norway",
-        "team_ar": null,
+        "team_ar": "النرويج",
         "competitor_id": 2376,
         "played": 6,
         "wins": 3,
@@ -4452,7 +4476,7 @@
       {
         "position": 2,
         "team": "Slovenia",
-        "team_ar": null,
+        "team_ar": "سلوفينيا",
         "competitor_id": 5041,
         "played": 6,
         "wins": 3,
@@ -4468,7 +4492,7 @@
       {
         "position": 2,
         "team": "Hungary",
-        "team_ar": null,
+        "team_ar": "المجر",
         "competitor_id": 5026,
         "played": 6,
         "wins": 3,
@@ -4484,7 +4508,7 @@
       {
         "position": 2,
         "team": "Ireland",
-        "team_ar": null,
+        "team_ar": "أيرلندا",
         "competitor_id": 5064,
         "played": 6,
         "wins": 2,
@@ -4500,7 +4524,7 @@
       {
         "position": 2,
         "team": "Bosnia & Herzegovina",
-        "team_ar": null,
+        "team_ar": "البوسنة والهرسك",
         "competitor_id": 5048,
         "played": 6,
         "wins": 3,
@@ -4516,7 +4540,7 @@
       {
         "position": 2,
         "team": "Belarus",
-        "team_ar": null,
+        "team_ar": "بيلاروسيا",
         "competitor_id": 5053,
         "played": 6,
         "wins": 3,
@@ -4532,7 +4556,7 @@
       {
         "position": 2,
         "team": "Cyprus",
-        "team_ar": null,
+        "team_ar": "قبرص",
         "competitor_id": 5065,
         "played": 6,
         "wins": 2,
@@ -4548,7 +4572,7 @@
       {
         "position": 2,
         "team": "Faroe Islands",
-        "team_ar": null,
+        "team_ar": "جزر فارو",
         "competitor_id": 5058,
         "played": 6,
         "wins": 1,
@@ -4564,7 +4588,7 @@
       {
         "position": 2,
         "team": "Estonia",
-        "team_ar": null,
+        "team_ar": "إستونيا",
         "competitor_id": 5051,
         "played": 6,
         "wins": 3,
@@ -4580,7 +4604,7 @@
       {
         "position": 2,
         "team": "Andorra",
-        "team_ar": null,
+        "team_ar": "أندورا",
         "competitor_id": 5052,
         "played": 4,
         "wins": 1,
@@ -4596,7 +4620,7 @@
       {
         "position": 2,
         "team": "Lithuania",
-        "team_ar": null,
+        "team_ar": "ليتوانيا",
         "competitor_id": 2312,
         "played": 4,
         "wins": 2,
@@ -4612,7 +4636,7 @@
       {
         "position": 3,
         "team": "Italy",
-        "team_ar": null,
+        "team_ar": "إيطاليا",
         "competitor_id": 2375,
         "played": 6,
         "wins": 3,
@@ -4628,7 +4652,7 @@
       {
         "position": 3,
         "team": "Greece",
-        "team_ar": null,
+        "team_ar": "اليونان",
         "competitor_id": 5030,
         "played": 6,
         "wins": 3,
@@ -4644,7 +4668,7 @@
       {
         "position": 3,
         "team": "Croatia",
-        "team_ar": null,
+        "team_ar": "كرواتيا",
         "competitor_id": 5055,
         "played": 6,
         "wins": 2,
@@ -4660,7 +4684,7 @@
       {
         "position": 3,
         "team": "Denmark",
-        "team_ar": null,
+        "team_ar": "الدنمارك",
         "competitor_id": 5027,
         "played": 6,
         "wins": 3,
@@ -4676,7 +4700,7 @@
       {
         "position": 3,
         "team": "Scotland",
-        "team_ar": null,
+        "team_ar": "اسكتلندا",
         "competitor_id": 5069,
         "played": 6,
         "wins": 2,
@@ -4692,7 +4716,7 @@
       {
         "position": 3,
         "team": "Ukraine",
-        "team_ar": null,
+        "team_ar": "أوكرانيا",
         "competitor_id": 5057,
         "played": 6,
         "wins": 2,
@@ -4708,7 +4732,7 @@
       {
         "position": 3,
         "team": "Kosovo",
-        "team_ar": null,
+        "team_ar": "كوسوفو",
         "competitor_id": 19414,
         "played": 6,
         "wins": 1,
@@ -4724,7 +4748,7 @@
       {
         "position": 3,
         "team": "Poland",
-        "team_ar": null,
+        "team_ar": "بولندا",
         "competitor_id": 5038,
         "played": 6,
         "wins": 1,
@@ -4740,7 +4764,7 @@
       {
         "position": 3,
         "team": "Finland",
-        "team_ar": null,
+        "team_ar": "فنلندا",
         "competitor_id": 5045,
         "played": 6,
         "wins": 3,
@@ -4756,7 +4780,7 @@
       {
         "position": 3,
         "team": "Armenia",
-        "team_ar": null,
+        "team_ar": "أرمينيا",
         "competitor_id": 5049,
         "played": 6,
         "wins": 1,
@@ -4772,7 +4796,7 @@
       {
         "position": 3,
         "team": "Moldova",
-        "team_ar": null,
+        "team_ar": "مولدوفا",
         "competitor_id": 5031,
         "played": 6,
         "wins": 2,
@@ -4788,7 +4812,7 @@
       {
         "position": 3,
         "team": "Bulgaria",
-        "team_ar": null,
+        "team_ar": "بلغاريا",
         "competitor_id": 5062,
         "played": 6,
         "wins": 1,
@@ -4804,7 +4828,7 @@
       {
         "position": 3,
         "team": "Gibraltar",
-        "team_ar": null,
+        "team_ar": "جبل طارق",
         "competitor_id": 12775,
         "played": 4,
         "wins": 0,
@@ -4820,7 +4844,7 @@
       {
         "position": 3,
         "team": "Liechtenstein",
-        "team_ar": null,
+        "team_ar": "ليختنشتاين",
         "competitor_id": 5046,
         "played": 4,
         "wins": 0,
@@ -4836,7 +4860,7 @@
       {
         "position": 4,
         "team": "Turkiye",
-        "team_ar": null,
+        "team_ar": "تركيا",
         "competitor_id": 5047,
         "played": 6,
         "wins": 0,
@@ -4852,7 +4876,7 @@
       {
         "position": 4,
         "team": "Serbia",
-        "team_ar": null,
+        "team_ar": "صربيا",
         "competitor_id": 2374,
         "played": 6,
         "wins": 0,
@@ -4868,7 +4892,7 @@
       {
         "position": 4,
         "team": "Czechia",
-        "team_ar": null,
+        "team_ar": "التشيك",
         "competitor_id": 5040,
         "played": 6,
         "wins": 0,
@@ -4884,7 +4908,7 @@
       {
         "position": 4,
         "team": "Wales",
-        "team_ar": null,
+        "team_ar": "ويلز",
         "competitor_id": 5043,
         "played": 6,
         "wins": 1,
@@ -4900,7 +4924,7 @@
       {
         "position": 4,
         "team": "North Macedonia",
-        "team_ar": null,
+        "team_ar": "مقدونيا الشمالية",
         "competitor_id": 5068,
         "played": 6,
         "wins": 0,
@@ -4916,7 +4940,7 @@
       {
         "position": 4,
         "team": "Georgia",
-        "team_ar": null,
+        "team_ar": "جورجيا",
         "competitor_id": 5066,
         "played": 6,
         "wins": 0,
@@ -4932,7 +4956,7 @@
       {
         "position": 4,
         "team": "Israel",
-        "team_ar": null,
+        "team_ar": "إسرائيل",
         "competitor_id": 5034,
         "played": 6,
         "wins": 0,
@@ -4948,7 +4972,7 @@
       {
         "position": 4,
         "team": "Romania",
-        "team_ar": null,
+        "team_ar": "رومانيا",
         "competitor_id": 5060,
         "played": 6,
         "wins": 1,
@@ -4964,7 +4988,7 @@
       {
         "position": 4,
         "team": "San Marino",
-        "team_ar": null,
+        "team_ar": "سان مارينو",
         "competitor_id": 5036,
         "played": 6,
         "wins": 0,
@@ -4980,7 +5004,7 @@
       {
         "position": 4,
         "team": "Latvia",
-        "team_ar": null,
+        "team_ar": "لاتفيا",
         "competitor_id": 2300,
         "played": 6,
         "wins": 0,
@@ -4996,7 +5020,7 @@
       {
         "position": 4,
         "team": "Kazakhstan",
-        "team_ar": null,
+        "team_ar": "كازاخستان",
         "competitor_id": 5056,
         "played": 6,
         "wins": 0,
@@ -5012,7 +5036,7 @@
       {
         "position": 4,
         "team": "Luxembourg",
-        "team_ar": null,
+        "team_ar": "لوكسمبورج",
         "competitor_id": 5033,
         "played": 6,
         "wins": 1,
@@ -5033,13 +5057,15 @@
     "competition_ar": "دوري أبطال أفريقيا",
     "competition_country_ar": "أفريقيا",
     "season": 67,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Esperance ST",
-        "team_ar": null,
+        "team_ar": "الترجي التونسي",
         "competitor_id": 8235,
         "played": 2,
         "wins": 2,
@@ -5071,7 +5097,7 @@
       {
         "position": 1,
         "team": "RSB Berkane",
-        "team_ar": null,
+        "team_ar": "نهضة بركان",
         "competitor_id": 9974,
         "played": 2,
         "wins": 1,
@@ -5103,7 +5129,7 @@
       {
         "position": 2,
         "team": "Petro Luanda",
-        "team_ar": null,
+        "team_ar": "بترو أتلتيكو",
         "competitor_id": 11284,
         "played": 2,
         "wins": 1,
@@ -5119,7 +5145,7 @@
       {
         "position": 2,
         "team": "Club Africain Tunis",
-        "team_ar": null,
+        "team_ar": "النادي الإفريقي",
         "competitor_id": 8239,
         "played": 2,
         "wins": 1,
@@ -5135,7 +5161,7 @@
       {
         "position": 2,
         "team": "Orlando Pirates",
-        "team_ar": null,
+        "team_ar": "أورلاندو بايرتس",
         "competitor_id": 5450,
         "played": 2,
         "wins": 0,
@@ -5151,7 +5177,7 @@
       {
         "position": 2,
         "team": "Al Hilal Omdurman",
-        "team_ar": null,
+        "team_ar": "الهلال السوداني",
         "competitor_id": 12778,
         "played": 2,
         "wins": 0,
@@ -5167,7 +5193,7 @@
       {
         "position": 3,
         "team": "FC Nouadhibou",
-        "team_ar": null,
+        "team_ar": "نواذيبو",
         "competitor_id": 18964,
         "played": 2,
         "wins": 0,
@@ -5183,7 +5209,7 @@
       {
         "position": 3,
         "team": "MC Alger",
-        "team_ar": null,
+        "team_ar": "مولودية الجزائر",
         "competitor_id": 8218,
         "played": 2,
         "wins": 1,
@@ -5199,7 +5225,7 @@
       {
         "position": 3,
         "team": "Simba SC",
-        "team_ar": null,
+        "team_ar": "سيمبا",
         "competitor_id": 10464,
         "played": 2,
         "wins": 0,
@@ -5215,7 +5241,7 @@
       {
         "position": 3,
         "team": "Maghreb Fès",
-        "team_ar": null,
+        "team_ar": "المغرب الفاسي",
         "competitor_id": 8321,
         "played": 2,
         "wins": 0,
@@ -5247,7 +5273,7 @@
       {
         "position": 4,
         "team": "Young Africans",
-        "team_ar": null,
+        "team_ar": "يانج أفريكانز",
         "competitor_id": 18957,
         "played": 2,
         "wins": 0,
@@ -5279,7 +5305,7 @@
       {
         "position": 4,
         "team": "Horoya AC",
-        "team_ar": null,
+        "team_ar": "هورويا",
         "competitor_id": 10476,
         "played": 2,
         "wins": 0,
@@ -5295,7 +5321,7 @@
       {
         "position": 15,
         "team": "Mamelodi Sundowns",
-        "team_ar": null,
+        "team_ar": "ماميلودي صن داونز",
         "competitor_id": 7277,
         "played": 0,
         "wins": 0,
@@ -5311,7 +5337,7 @@
       {
         "position": 16,
         "team": "TP Mazembe",
-        "team_ar": null,
+        "team_ar": "تي بي مازيمبي",
         "competitor_id": 8170,
         "played": 0,
         "wins": 0,
@@ -5327,7 +5353,7 @@
       {
         "position": 17,
         "team": "Aigles du Congo",
-        "team_ar": null,
+        "team_ar": "نسور الكونغو",
         "competitor_id": 91112,
         "played": 0,
         "wins": 0,
@@ -5343,7 +5369,7 @@
       {
         "position": 18,
         "team": "Merreikh Al Sudan",
-        "team_ar": null,
+        "team_ar": "المريخ السوداني",
         "competitor_id": 15877,
         "played": 0,
         "wins": 0,
@@ -5359,7 +5385,7 @@
       {
         "position": 19,
         "team": "Djoliba Ac",
-        "team_ar": null,
+        "team_ar": "جوليبا",
         "competitor_id": 19392,
         "played": 0,
         "wins": 0,
@@ -5375,7 +5401,7 @@
       {
         "position": 20,
         "team": "Stade Malien",
-        "team_ar": null,
+        "team_ar": "ملعب باماكو",
         "competitor_id": 12172,
         "played": 0,
         "wins": 0,
@@ -5391,7 +5417,7 @@
       {
         "position": 21,
         "team": "Enugu Rangers",
-        "team_ar": null,
+        "team_ar": "إينوغو رينجرز",
         "competitor_id": 6883,
         "played": 0,
         "wins": 0,
@@ -5407,7 +5433,7 @@
       {
         "position": 22,
         "team": "Rivers United",
-        "team_ar": null,
+        "team_ar": "ريفرز يونايتد",
         "competitor_id": 6994,
         "played": 0,
         "wins": 0,
@@ -5423,7 +5449,7 @@
       {
         "position": 23,
         "team": "JS Saoura",
-        "team_ar": null,
+        "team_ar": "شبيبة الساورة",
         "competitor_id": 10213,
         "played": 0,
         "wins": 0,
@@ -5439,7 +5465,7 @@
       {
         "position": 24,
         "team": "San Pédro",
-        "team_ar": null,
+        "team_ar": "سان بيدرو",
         "competitor_id": 46018,
         "played": 0,
         "wins": 0,
@@ -5455,7 +5481,7 @@
       {
         "position": 25,
         "team": "ASEC Mimosas",
-        "team_ar": null,
+        "team_ar": "أسيك ميموزا",
         "competitor_id": 11285,
         "played": 0,
         "wins": 0,
@@ -5471,7 +5497,7 @@
       {
         "position": 26,
         "team": "AC Leopards de Dolisie",
-        "team_ar": null,
+        "team_ar": "ليوبار دوليسي",
         "competitor_id": 13640,
         "played": 0,
         "wins": 0,
@@ -5487,7 +5513,7 @@
       {
         "position": 27,
         "team": "Power Dynamos",
-        "team_ar": null,
+        "team_ar": "باور ديناموز",
         "competitor_id": 76692,
         "played": 0,
         "wins": 0,
@@ -5503,7 +5529,7 @@
       {
         "position": 28,
         "team": "Medeama SC",
-        "team_ar": null,
+        "team_ar": "ميدياما",
         "competitor_id": 8982,
         "played": 0,
         "wins": 0,
@@ -5519,7 +5545,7 @@
       {
         "position": 29,
         "team": "Gaborone United",
-        "team_ar": null,
+        "team_ar": "جابورون يونايتد",
         "competitor_id": 10409,
         "played": 0,
         "wins": 0,
@@ -5535,7 +5561,7 @@
       {
         "position": 30,
         "team": "Teungueth",
-        "team_ar": null,
+        "team_ar": "تونجيث",
         "competitor_id": 45885,
         "played": 0,
         "wins": 0,
@@ -5551,7 +5577,7 @@
       {
         "position": 31,
         "team": "Gor Mahia",
-        "team_ar": null,
+        "team_ar": "جور ماهيا",
         "competitor_id": 10404,
         "played": 0,
         "wins": 0,
@@ -5567,7 +5593,7 @@
       {
         "position": 32,
         "team": "HCB Songo",
-        "team_ar": null,
+        "team_ar": "سونجو",
         "competitor_id": 13724,
         "played": 0,
         "wins": 0,
@@ -5583,7 +5609,7 @@
       {
         "position": 33,
         "team": "ASC Kara",
-        "team_ar": null,
+        "team_ar": "كارا",
         "competitor_id": 57634,
         "played": 0,
         "wins": 0,
@@ -5599,7 +5625,7 @@
       {
         "position": 34,
         "team": "Vipers",
-        "team_ar": null,
+        "team_ar": "فايبرز",
         "competitor_id": 50872,
         "played": 0,
         "wins": 0,
@@ -6100,7 +6126,9 @@
     "competition_ar": "كأس الكونفدرالية الأفريقية",
     "competition_country_ar": "أفريقيا",
     "season": 24,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -6186,7 +6214,7 @@
       {
         "position": 2,
         "team": "AS Far Rabat",
-        "team_ar": null,
+        "team_ar": "الجيش الملكي",
         "competitor_id": 5455,
         "played": 2,
         "wins": 1,
@@ -6250,7 +6278,7 @@
       {
         "position": 3,
         "team": "Azam FC",
-        "team_ar": null,
+        "team_ar": "أزام",
         "competitor_id": 10537,
         "played": 2,
         "wins": 1,
@@ -6362,7 +6390,7 @@
       {
         "position": 14,
         "team": "Kaizer Chiefs",
-        "team_ar": null,
+        "team_ar": "كايزر تشيفز",
         "competitor_id": 5451,
         "played": 0,
         "wins": 0,
@@ -6378,7 +6406,7 @@
       {
         "position": 15,
         "team": "Hilal Alsahil Sc Port Sudan",
-        "team_ar": null,
+        "team_ar": "هلال الساحل",
         "competitor_id": 67686,
         "played": 0,
         "wins": 0,
@@ -6394,7 +6422,7 @@
       {
         "position": 16,
         "team": "Ahli Wad Madani",
-        "team_ar": null,
+        "team_ar": "أهلي واد مدني",
         "competitor_id": 15875,
         "played": 0,
         "wins": 0,
@@ -6442,7 +6470,7 @@
       {
         "position": 19,
         "team": "El Kanemi Warriors",
-        "team_ar": null,
+        "team_ar": "كانيمي واريورز",
         "competitor_id": 10839,
         "played": 0,
         "wins": 0,
@@ -6490,7 +6518,7 @@
       {
         "position": 22,
         "team": "CO Korhogo",
-        "team_ar": null,
+        "team_ar": "كوروغو",
         "competitor_id": 30450,
         "played": 0,
         "wins": 0,
@@ -6506,7 +6534,7 @@
       {
         "position": 23,
         "team": "Shooting Stars",
-        "team_ar": null,
+        "team_ar": "شوتينج ستارز",
         "competitor_id": 6891,
         "played": 0,
         "wins": 0,
@@ -6522,7 +6550,7 @@
       {
         "position": 24,
         "team": "Mogadishu City",
-        "team_ar": null,
+        "team_ar": "مقديشو سيتي",
         "competitor_id": 57052,
         "played": 0,
         "wins": 0,
@@ -6570,7 +6598,7 @@
       {
         "position": 27,
         "team": "KMKM",
-        "team_ar": null,
+        "team_ar": "كي إم كي إم",
         "competitor_id": 18967,
         "played": 0,
         "wins": 0,
@@ -6586,7 +6614,7 @@
       {
         "position": 28,
         "team": "Tusker FC",
-        "team_ar": null,
+        "team_ar": "تسكر",
         "competitor_id": 10663,
         "played": 0,
         "wins": 0,
@@ -6602,7 +6630,7 @@
       {
         "position": 29,
         "team": "Al-Ghazal",
-        "team_ar": null,
+        "team_ar": "الغزال",
         "competitor_id": 23831,
         "played": 0,
         "wins": 0,
@@ -6650,7 +6678,7 @@
       {
         "position": 32,
         "team": "ASPAC FC",
-        "team_ar": null,
+        "team_ar": "أسباك",
         "competitor_id": 10673,
         "played": 0,
         "wins": 0,
@@ -6666,7 +6694,7 @@
       {
         "position": 33,
         "team": "AS Douanes",
-        "team_ar": null,
+        "team_ar": "دوين",
         "competitor_id": 76766,
         "played": 0,
         "wins": 0,
@@ -6682,7 +6710,7 @@
       {
         "position": 34,
         "team": "Hafia FC",
-        "team_ar": null,
+        "team_ar": "هافيا",
         "competitor_id": 51233,
         "played": 0,
         "wins": 0,
@@ -6698,7 +6726,7 @@
       {
         "position": 35,
         "team": "East End Lions",
-        "team_ar": null,
+        "team_ar": "إيست إند ليونز",
         "competitor_id": 69225,
         "played": 0,
         "wins": 0,
@@ -6778,7 +6806,7 @@
       {
         "position": 40,
         "team": "Rayon Sports",
-        "team_ar": null,
+        "team_ar": "رايون سبورت",
         "competitor_id": 18969,
         "played": 0,
         "wins": 0,
@@ -6810,7 +6838,7 @@
       {
         "position": 42,
         "team": "Jwaneng Galaxy FC",
-        "team_ar": null,
+        "team_ar": "جوانينج جالاكسي",
         "competitor_id": 50813,
         "played": 0,
         "wins": 0,
@@ -6826,7 +6854,7 @@
       {
         "position": 43,
         "team": "Green Mamba",
-        "team_ar": null,
+        "team_ar": "جرين مامبا",
         "competitor_id": 56896,
         "played": 0,
         "wins": 0,
@@ -6874,7 +6902,7 @@
       {
         "position": 46,
         "team": "Nations FC",
-        "team_ar": null,
+        "team_ar": "ناشنز",
         "competitor_id": 76463,
         "played": 0,
         "wins": 0,
@@ -7023,13 +7051,15 @@
     "competition_ar": "تصفيات كأس أمم أفريقيا",
     "competition_country_ar": "أفريقيا",
     "season": 12,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Morocco",
-        "team_ar": null,
+        "team_ar": "المغرب",
         "competitor_id": 5093,
         "played": 4,
         "wins": 4,
@@ -7045,7 +7075,7 @@
       {
         "position": 1,
         "team": "Angola",
-        "team_ar": null,
+        "team_ar": "أنجولا",
         "competitor_id": 5105,
         "played": 4,
         "wins": 3,
@@ -7061,7 +7091,7 @@
       {
         "position": 1,
         "team": "Ivory Coast",
-        "team_ar": null,
+        "team_ar": "ساحل العاج",
         "competitor_id": 2385,
         "played": 4,
         "wins": 3,
@@ -7077,7 +7107,7 @@
       {
         "position": 1,
         "team": "South Africa",
-        "team_ar": null,
+        "team_ar": "جنوب أفريقيا",
         "competitor_id": 5103,
         "played": 4,
         "wins": 3,
@@ -7093,7 +7123,7 @@
       {
         "position": 1,
         "team": "DR Congo",
-        "team_ar": null,
+        "team_ar": "الكونغو الديمقراطية",
         "competitor_id": 14650,
         "played": 4,
         "wins": 3,
@@ -7109,7 +7139,7 @@
       {
         "position": 1,
         "team": "Benin",
-        "team_ar": null,
+        "team_ar": "بنين",
         "competitor_id": 5098,
         "played": 4,
         "wins": 3,
@@ -7125,7 +7155,7 @@
       {
         "position": 1,
         "team": "Cameroon",
-        "team_ar": null,
+        "team_ar": "الكاميرون",
         "competitor_id": 2387,
         "played": 4,
         "wins": 3,
@@ -7141,7 +7171,7 @@
       {
         "position": 1,
         "team": "Uganda",
-        "team_ar": null,
+        "team_ar": "أوغندا",
         "competitor_id": 5107,
         "played": 4,
         "wins": 1,
@@ -7157,7 +7187,7 @@
       {
         "position": 1,
         "team": "Algeria",
-        "team_ar": null,
+        "team_ar": "الجزائر",
         "competitor_id": 5109,
         "played": 4,
         "wins": 2,
@@ -7173,7 +7203,7 @@
       {
         "position": 1,
         "team": "Senegal",
-        "team_ar": null,
+        "team_ar": "السنغال",
         "competitor_id": 5102,
         "played": 4,
         "wins": 3,
@@ -7189,7 +7219,7 @@
       {
         "position": 1,
         "team": "Mali",
-        "team_ar": null,
+        "team_ar": "مالي",
         "competitor_id": 5097,
         "played": 4,
         "wins": 4,
@@ -7205,7 +7235,7 @@
       {
         "position": 1,
         "team": "Guinea-Bissau",
-        "team_ar": null,
+        "team_ar": "غينيا بيساو",
         "competitor_id": 8444,
         "played": 4,
         "wins": 3,
@@ -7221,7 +7251,7 @@
       {
         "position": 2,
         "team": "Gabon",
-        "team_ar": null,
+        "team_ar": "الجابون",
         "competitor_id": 5409,
         "played": 4,
         "wins": 2,
@@ -7237,7 +7267,7 @@
       {
         "position": 2,
         "team": "Egypt",
-        "team_ar": null,
+        "team_ar": "مصر",
         "competitor_id": 5100,
         "played": 4,
         "wins": 2,
@@ -7253,7 +7283,7 @@
       {
         "position": 2,
         "team": "Gambia",
-        "team_ar": null,
+        "team_ar": "جامبيا",
         "competitor_id": 5601,
         "played": 4,
         "wins": 2,
@@ -7269,7 +7299,7 @@
       {
         "position": 2,
         "team": "Guinea",
-        "team_ar": null,
+        "team_ar": "غينيا",
         "competitor_id": 5095,
         "played": 4,
         "wins": 3,
@@ -7285,7 +7315,7 @@
       {
         "position": 2,
         "team": "Zimbabwe",
-        "team_ar": null,
+        "team_ar": "زيمبابوي",
         "competitor_id": 5417,
         "played": 4,
         "wins": 2,
@@ -7301,7 +7331,7 @@
       {
         "position": 2,
         "team": "Burkina Faso",
-        "team_ar": null,
+        "team_ar": "بوركينا فاسو",
         "competitor_id": 5420,
         "played": 4,
         "wins": 3,
@@ -7317,7 +7347,7 @@
       {
         "position": 2,
         "team": "Comoros",
-        "team_ar": null,
+        "team_ar": "جزر القمر",
         "competitor_id": 8445,
         "played": 4,
         "wins": 2,
@@ -7333,7 +7363,7 @@
       {
         "position": 2,
         "team": "Libya",
-        "team_ar": null,
+        "team_ar": "ليبيا",
         "competitor_id": 5908,
         "played": 4,
         "wins": 1,
@@ -7349,7 +7379,7 @@
       {
         "position": 2,
         "team": "Togo",
-        "team_ar": null,
+        "team_ar": "توجو",
         "competitor_id": 5405,
         "played": 4,
         "wins": 2,
@@ -7365,7 +7395,7 @@
       {
         "position": 2,
         "team": "Mozambique",
-        "team_ar": null,
+        "team_ar": "موزمبيق",
         "competitor_id": 5418,
         "played": 4,
         "wins": 2,
@@ -7381,7 +7411,7 @@
       {
         "position": 2,
         "team": "Rwanda",
-        "team_ar": null,
+        "team_ar": "رواندا",
         "competitor_id": 5408,
         "played": 4,
         "wins": 2,
@@ -7397,7 +7427,7 @@
       {
         "position": 2,
         "team": "Nigeria",
-        "team_ar": null,
+        "team_ar": "نيجيريا",
         "competitor_id": 2386,
         "played": 4,
         "wins": 2,
@@ -7413,7 +7443,7 @@
       {
         "position": 3,
         "team": "Lesotho",
-        "team_ar": null,
+        "team_ar": "ليسوتو",
         "competitor_id": 5412,
         "played": 4,
         "wins": 1,
@@ -7429,7 +7459,7 @@
       {
         "position": 3,
         "team": "Malawi",
-        "team_ar": null,
+        "team_ar": "مالاوي",
         "competitor_id": 7051,
         "played": 4,
         "wins": 1,
@@ -7445,7 +7475,7 @@
       {
         "position": 3,
         "team": "Ghana",
-        "team_ar": null,
+        "team_ar": "غانا",
         "competitor_id": 5094,
         "played": 4,
         "wins": 2,
@@ -7461,7 +7491,7 @@
       {
         "position": 3,
         "team": "Kenya",
-        "team_ar": null,
+        "team_ar": "كينيا",
         "competitor_id": 5410,
         "played": 4,
         "wins": 0,
@@ -7477,7 +7507,7 @@
       {
         "position": 3,
         "team": "Equatorial Guinea",
-        "team_ar": null,
+        "team_ar": "غينيا الاستوائية",
         "competitor_id": 5419,
         "played": 4,
         "wins": 1,
@@ -7493,7 +7523,7 @@
       {
         "position": 3,
         "team": "Mauritania",
-        "team_ar": null,
+        "team_ar": "موريتانيا",
         "competitor_id": 5599,
         "played": 4,
         "wins": 1,
@@ -7509,7 +7539,7 @@
       {
         "position": 3,
         "team": "Namibia",
-        "team_ar": null,
+        "team_ar": "ناميبيا",
         "competitor_id": 5096,
         "played": 4,
         "wins": 1,
@@ -7525,7 +7555,7 @@
       {
         "position": 3,
         "team": "Botswana",
-        "team_ar": null,
+        "team_ar": "بوتسوانا",
         "competitor_id": 5406,
         "played": 4,
         "wins": 0,
@@ -7541,7 +7571,7 @@
       {
         "position": 3,
         "team": "Zambia",
-        "team_ar": null,
+        "team_ar": "زامبيا",
         "competitor_id": 5101,
         "played": 4,
         "wins": 1,
@@ -7557,7 +7587,7 @@
       {
         "position": 3,
         "team": "Ethiopia",
-        "team_ar": null,
+        "team_ar": "إثيوبيا",
         "competitor_id": 5413,
         "played": 4,
         "wins": 1,
@@ -7573,7 +7603,7 @@
       {
         "position": 3,
         "team": "Cape Verde",
-        "team_ar": null,
+        "team_ar": "الرأس الأخضر",
         "competitor_id": 5411,
         "played": 4,
         "wins": 1,
@@ -7589,7 +7619,7 @@
       {
         "position": 3,
         "team": "Madagascar",
-        "team_ar": null,
+        "team_ar": "مدغشقر",
         "competitor_id": 5597,
         "played": 4,
         "wins": 0,
@@ -7605,7 +7635,7 @@
       {
         "position": 4,
         "team": "Niger",
-        "team_ar": null,
+        "team_ar": "النيجر",
         "competitor_id": 8443,
         "played": 4,
         "wins": 1,
@@ -7621,7 +7651,7 @@
       {
         "position": 4,
         "team": "South Sudan",
-        "team_ar": null,
+        "team_ar": "جنوب السودان",
         "competitor_id": 19417,
         "played": 4,
         "wins": 0,
@@ -7637,7 +7667,7 @@
       {
         "position": 4,
         "team": "Somalia",
-        "team_ar": null,
+        "team_ar": "الصومال",
         "competitor_id": 27810,
         "played": 4,
         "wins": 0,
@@ -7653,7 +7683,7 @@
       {
         "position": 4,
         "team": "Eritrea",
-        "team_ar": null,
+        "team_ar": "إريتريا",
         "competitor_id": 19850,
         "played": 4,
         "wins": 0,
@@ -7669,7 +7699,7 @@
       {
         "position": 4,
         "team": "Sierra Leone",
-        "team_ar": null,
+        "team_ar": "سيراليون",
         "competitor_id": 5603,
         "played": 4,
         "wins": 0,
@@ -7685,7 +7715,7 @@
       {
         "position": 4,
         "team": "Central African Republic",
-        "team_ar": null,
+        "team_ar": "أفريقيا الوسطى",
         "competitor_id": 11226,
         "played": 4,
         "wins": 0,
@@ -7701,7 +7731,7 @@
       {
         "position": 4,
         "team": "Republic of the Congo",
-        "team_ar": null,
+        "team_ar": "الكونغو",
         "competitor_id": 5110,
         "played": 4,
         "wins": 0,
@@ -7717,7 +7747,7 @@
       {
         "position": 4,
         "team": "Tunisia",
-        "team_ar": null,
+        "team_ar": "تونس",
         "competitor_id": 5104,
         "played": 4,
         "wins": 0,
@@ -7733,7 +7763,7 @@
       {
         "position": 4,
         "team": "Burundi",
-        "team_ar": null,
+        "team_ar": "بوروندي",
         "competitor_id": 5600,
         "played": 4,
         "wins": 0,
@@ -7749,7 +7779,7 @@
       {
         "position": 4,
         "team": "Sudan",
-        "team_ar": null,
+        "team_ar": "السودان",
         "competitor_id": 5099,
         "played": 4,
         "wins": 1,
@@ -7765,7 +7795,7 @@
       {
         "position": 4,
         "team": "Liberia",
-        "team_ar": null,
+        "team_ar": "ليبيريا",
         "competitor_id": 5108,
         "played": 4,
         "wins": 1,
@@ -7781,7 +7811,7 @@
       {
         "position": 4,
         "team": "Tanzania",
-        "team_ar": null,
+        "team_ar": "تنزانيا",
         "competitor_id": 5407,
         "played": 4,
         "wins": 0,
@@ -7797,7 +7827,7 @@
       {
         "position": 46,
         "team": "Djibouti",
-        "team_ar": null,
+        "team_ar": "جيبوتي",
         "competitor_id": 5596,
         "played": 0,
         "wins": 0,
@@ -7813,7 +7843,7 @@
       {
         "position": 47,
         "team": "Mauritius",
-        "team_ar": null,
+        "team_ar": "موريشيوس",
         "competitor_id": 5598,
         "played": 0,
         "wins": 0,
@@ -7829,7 +7859,7 @@
       {
         "position": 48,
         "team": "Seychelles",
-        "team_ar": null,
+        "team_ar": "سيشل",
         "competitor_id": 5602,
         "played": 0,
         "wins": 0,
@@ -7845,7 +7875,7 @@
       {
         "position": 49,
         "team": "Eswatini",
-        "team_ar": null,
+        "team_ar": "إسواتيني",
         "competitor_id": 5605,
         "played": 0,
         "wins": 0,
@@ -7861,7 +7891,7 @@
       {
         "position": 50,
         "team": "Chad",
-        "team_ar": null,
+        "team_ar": "تشاد",
         "competitor_id": 5615,
         "played": 0,
         "wins": 0,
@@ -7877,7 +7907,7 @@
       {
         "position": 51,
         "team": "Sao Tome",
-        "team_ar": null,
+        "team_ar": "ساو تومي",
         "competitor_id": 9007,
         "played": 0,
         "wins": 0,
@@ -7898,13 +7928,15 @@
     "competition_ar": "دوري أبطال آسيا للنخبة",
     "competition_country_ar": "آسيا",
     "season": 49,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Qadisiya",
-        "team_ar": null,
+        "team_ar": "القادسية",
         "competitor_id": 8947,
         "played": 6,
         "wins": 4,
@@ -7920,7 +7952,7 @@
       {
         "position": 1,
         "team": "Vissel Kobe",
-        "team_ar": null,
+        "team_ar": "فيسيل كوبي",
         "competitor_id": 2151,
         "played": 6,
         "wins": 5,
@@ -7936,7 +7968,7 @@
       {
         "position": 2,
         "team": "Al Ain",
-        "team_ar": null,
+        "team_ar": "العين",
         "competitor_id": 8353,
         "played": 6,
         "wins": 4,
@@ -7952,7 +7984,7 @@
       {
         "position": 2,
         "team": "Kashima Antlers",
-        "team_ar": null,
+        "team_ar": "كاشيما أنتلرز",
         "competitor_id": 2146,
         "played": 6,
         "wins": 4,
@@ -7968,7 +8000,7 @@
       {
         "position": 3,
         "team": "Al Hilal Riyadh",
-        "team_ar": null,
+        "team_ar": "الهلال",
         "competitor_id": 5457,
         "played": 6,
         "wins": 4,
@@ -7984,7 +8016,7 @@
       {
         "position": 3,
         "team": "Kashiwa Reysol",
-        "team_ar": null,
+        "team_ar": "كاشيوا ريسول",
         "competitor_id": 2145,
         "played": 6,
         "wins": 4,
@@ -8000,7 +8032,7 @@
       {
         "position": 4,
         "team": "Al Nassr FC Riyadh",
-        "team_ar": null,
+        "team_ar": "النصر",
         "competitor_id": 7549,
         "played": 5,
         "wins": 4,
@@ -8016,7 +8048,7 @@
       {
         "position": 4,
         "team": "Gamba Osaka",
-        "team_ar": null,
+        "team_ar": "غامبا أوساكا",
         "competitor_id": 2150,
         "played": 6,
         "wins": 3,
@@ -8032,7 +8064,7 @@
       {
         "position": 5,
         "team": "Al Ahli Jeddah",
-        "team_ar": null,
+        "team_ar": "أهلي جدة",
         "competitor_id": 8946,
         "played": 6,
         "wins": 3,
@@ -8048,7 +8080,7 @@
       {
         "position": 5,
         "team": "Johor Darul Ta’zim",
-        "team_ar": null,
+        "team_ar": "جوهور دار التعظيم",
         "competitor_id": 10080,
         "played": 6,
         "wins": 3,
@@ -8064,7 +8096,7 @@
       {
         "position": 6,
         "team": "Esteghlal FC Tehran",
-        "team_ar": null,
+        "team_ar": "استقلال طهران",
         "competitor_id": 9358,
         "played": 6,
         "wins": 3,
@@ -8080,7 +8112,7 @@
       {
         "position": 6,
         "team": "Shanghai Port",
-        "team_ar": null,
+        "team_ar": "شنغهاي بورت",
         "competitor_id": 10300,
         "played": 6,
         "wins": 3,
@@ -8096,7 +8128,7 @@
       {
         "position": 7,
         "team": "Al Wasl",
-        "team_ar": null,
+        "team_ar": "الوصل",
         "competitor_id": 8346,
         "played": 5,
         "wins": 3,
@@ -8112,7 +8144,7 @@
       {
         "position": 7,
         "team": "Kyoto",
-        "team_ar": null,
+        "team_ar": "كيوتو",
         "competitor_id": 2154,
         "played": 6,
         "wins": 3,
@@ -8128,7 +8160,7 @@
       {
         "position": 8,
         "team": "Shabab Al Ahly",
-        "team_ar": null,
+        "team_ar": "شباب الأهلي",
         "competitor_id": 8347,
         "played": 6,
         "wins": 3,
@@ -8144,7 +8176,7 @@
       {
         "position": 8,
         "team": "Jeonbuk Hyundai Motors",
-        "team_ar": null,
+        "team_ar": "جونبوك",
         "competitor_id": 8592,
         "played": 6,
         "wins": 3,
@@ -8160,7 +8192,7 @@
       {
         "position": 9,
         "team": "Al Shamal",
-        "team_ar": null,
+        "team_ar": "الشمال",
         "competitor_id": 7081,
         "played": 6,
         "wins": 2,
@@ -8176,7 +8208,7 @@
       {
         "position": 9,
         "team": "Beijing Guoan",
-        "team_ar": null,
+        "team_ar": "بكين جوان",
         "competitor_id": 2182,
         "played": 6,
         "wins": 2,
@@ -8192,7 +8224,7 @@
       {
         "position": 10,
         "team": "Ittihad Jeddah",
-        "team_ar": null,
+        "team_ar": "الاتحاد",
         "competitor_id": 8593,
         "played": 6,
         "wins": 2,
@@ -8208,7 +8240,7 @@
       {
         "position": 10,
         "team": "Daejeon Hana Citizen",
-        "team_ar": null,
+        "team_ar": "دايجون هانا",
         "competitor_id": 9816,
         "played": 6,
         "wins": 2,
@@ -8224,7 +8256,7 @@
       {
         "position": 11,
         "team": "Neftchi Fargona",
-        "team_ar": null,
+        "team_ar": "نفتشي فرغانة",
         "competitor_id": 15105,
         "played": 6,
         "wins": 1,
@@ -8240,7 +8272,7 @@
       {
         "position": 11,
         "team": "Công An Hà Nội",
-        "team_ar": null,
+        "team_ar": "كاونج آن هانوي",
         "competitor_id": 72909,
         "played": 6,
         "wins": 2,
@@ -8256,7 +8288,7 @@
       {
         "position": 12,
         "team": "Quwa Al Jawiya",
-        "team_ar": null,
+        "team_ar": "قوة الجوية",
         "competitor_id": 11283,
         "played": 6,
         "wins": 2,
@@ -8272,7 +8304,7 @@
       {
         "position": 12,
         "team": "Buriram United",
-        "team_ar": null,
+        "team_ar": "بوريرام يونايتد",
         "competitor_id": 7747,
         "played": 6,
         "wins": 1,
@@ -8288,7 +8320,7 @@
       {
         "position": 13,
         "team": "Al Sadd",
-        "team_ar": null,
+        "team_ar": "السد",
         "competitor_id": 6992,
         "played": 6,
         "wins": 1,
@@ -8304,7 +8336,7 @@
       {
         "position": 13,
         "team": "Ratchaburi FC",
-        "team_ar": null,
+        "team_ar": "راتشابوري",
         "competitor_id": 10318,
         "played": 6,
         "wins": 1,
@@ -8320,7 +8352,7 @@
       {
         "position": 14,
         "team": "Pakhtakor",
-        "team_ar": null,
+        "team_ar": "باختاكور",
         "competitor_id": 10345,
         "played": 6,
         "wins": 1,
@@ -8336,7 +8368,7 @@
       {
         "position": 14,
         "team": "Thai Port FC",
-        "team_ar": null,
+        "team_ar": "بورت إف سي",
         "competitor_id": 7769,
         "played": 6,
         "wins": 1,
@@ -8352,7 +8384,7 @@
       {
         "position": 15,
         "team": "Tractor FC",
-        "team_ar": null,
+        "team_ar": "تراكتور",
         "competitor_id": 9353,
         "played": 6,
         "wins": 0,
@@ -8368,7 +8400,7 @@
       {
         "position": 15,
         "team": "Pohang Steelers",
-        "team_ar": null,
+        "team_ar": "بوهانج ستيلرز",
         "competitor_id": 9822,
         "played": 6,
         "wins": 1,
@@ -8384,7 +8416,7 @@
       {
         "position": 16,
         "team": "Al Gharafa",
-        "team_ar": null,
+        "team_ar": "الغرافة",
         "competitor_id": 6993,
         "played": 6,
         "wins": 0,
@@ -8400,7 +8432,7 @@
       {
         "position": 16,
         "team": "Newcastle Jets FC",
-        "team_ar": null,
+        "team_ar": "نيوكاسل جيتس",
         "competitor_id": 2203,
         "played": 6,
         "wins": 0,
@@ -8421,13 +8453,15 @@
     "competition_ar": "دوري أبطال آسيا 2",
     "competition_country_ar": "آسيا",
     "season": 27,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Al-Wahda",
-        "team_ar": null,
+        "team_ar": "الوحدة",
         "competitor_id": 8350,
         "played": 6,
         "wins": 5,
@@ -8443,7 +8477,7 @@
       {
         "position": 1,
         "team": "Jazira Abu Dhabi",
-        "team_ar": null,
+        "team_ar": "الجزيرة",
         "competitor_id": 8344,
         "played": 6,
         "wins": 5,
@@ -8459,7 +8493,7 @@
       {
         "position": 1,
         "team": "Al Taawoun",
-        "team_ar": null,
+        "team_ar": "التعاون",
         "competitor_id": 8941,
         "played": 6,
         "wins": 4,
@@ -8475,7 +8509,7 @@
       {
         "position": 1,
         "team": "Al Shorta Baghdad",
-        "team_ar": null,
+        "team_ar": "الشرطة العراقية",
         "competitor_id": 8246,
         "played": 6,
         "wins": 4,
@@ -8491,7 +8525,7 @@
       {
         "position": 1,
         "team": "Persib Bandung",
-        "team_ar": null,
+        "team_ar": "برسيب باندونج",
         "competitor_id": 6034,
         "played": 6,
         "wins": 6,
@@ -8507,7 +8541,7 @@
       {
         "position": 1,
         "team": "Lion City",
-        "team_ar": null,
+        "team_ar": "ليون سيتي",
         "competitor_id": 67508,
         "played": 6,
         "wins": 5,
@@ -8523,7 +8557,7 @@
       {
         "position": 1,
         "team": "Machida Zelvia",
-        "team_ar": null,
+        "team_ar": "ماتشيدا زيلفيا",
         "competitor_id": 9133,
         "played": 6,
         "wins": 5,
@@ -8539,7 +8573,7 @@
       {
         "position": 1,
         "team": "Gangwon FC",
-        "team_ar": null,
+        "team_ar": "جانجون",
         "competitor_id": 9825,
         "played": 6,
         "wins": 3,
@@ -8555,7 +8589,7 @@
       {
         "position": 2,
         "team": "Kuwait SC",
-        "team_ar": null,
+        "team_ar": "الكويت",
         "competitor_id": 10290,
         "played": 6,
         "wins": 2,
@@ -8587,7 +8621,7 @@
       {
         "position": 2,
         "team": "Al Rayyan",
-        "team_ar": null,
+        "team_ar": "الريان",
         "competitor_id": 7077,
         "played": 6,
         "wins": 4,
@@ -8603,7 +8637,7 @@
       {
         "position": 2,
         "team": "Al Hussein",
-        "team_ar": null,
+        "team_ar": "الحسين إربد",
         "competitor_id": 8285,
         "played": 6,
         "wins": 2,
@@ -8619,7 +8653,7 @@
       {
         "position": 2,
         "team": "FC Seoul",
-        "team_ar": null,
+        "team_ar": "سول",
         "competitor_id": 9820,
         "played": 6,
         "wins": 2,
@@ -8635,7 +8669,7 @@
       {
         "position": 2,
         "team": "BG Pathum United",
-        "team_ar": null,
+        "team_ar": "باثوم يونايتد",
         "competitor_id": 7767,
         "played": 6,
         "wins": 3,
@@ -8651,7 +8685,7 @@
       {
         "position": 2,
         "team": "Shanghai Shenhua",
-        "team_ar": null,
+        "team_ar": "شنغهاي شينهوا",
         "competitor_id": 2179,
         "played": 6,
         "wins": 3,
@@ -8667,7 +8701,7 @@
       {
         "position": 2,
         "team": "Phnom Penh Crown",
-        "team_ar": null,
+        "team_ar": "بنوم بنه كراون",
         "competitor_id": 46828,
         "played": 6,
         "wins": 3,
@@ -8683,7 +8717,7 @@
       {
         "position": 3,
         "team": "Nasaf Qarshi",
-        "team_ar": null,
+        "team_ar": "ناساف",
         "competitor_id": 8596,
         "played": 6,
         "wins": 2,
@@ -8699,7 +8733,7 @@
       {
         "position": 3,
         "team": "Muharraq SC",
-        "team_ar": null,
+        "team_ar": "المحرق",
         "competitor_id": 16941,
         "played": 6,
         "wins": 1,
@@ -8715,7 +8749,7 @@
       {
         "position": 3,
         "team": "Al Nahda",
-        "team_ar": null,
+        "team_ar": "النهضة",
         "competitor_id": 12184,
         "played": 6,
         "wins": 1,
@@ -8731,7 +8765,7 @@
       {
         "position": 3,
         "team": "Al Seeb SC",
-        "team_ar": null,
+        "team_ar": "السيب",
         "competitor_id": 12181,
         "played": 6,
         "wins": 2,
@@ -8747,7 +8781,7 @@
       {
         "position": 3,
         "team": "Melbourne Victory",
-        "team_ar": null,
+        "team_ar": "ملبورن فيكتوري",
         "competitor_id": 2202,
         "played": 6,
         "wins": 1,
@@ -8763,7 +8797,7 @@
       {
         "position": 3,
         "team": "Adelaide United FC",
-        "team_ar": null,
+        "team_ar": "أديلايد يونايتد",
         "competitor_id": 2200,
         "played": 6,
         "wins": 3,
@@ -8779,7 +8813,7 @@
       {
         "position": 3,
         "team": "Svay Rieng",
-        "team_ar": null,
+        "team_ar": "سيفاي رينج",
         "competitor_id": 20457,
         "played": 6,
         "wins": 3,
@@ -8795,7 +8829,7 @@
       {
         "position": 3,
         "team": "Kitchee",
-        "team_ar": null,
+        "team_ar": "كيتشي",
         "competitor_id": 8521,
         "played": 6,
         "wins": 2,
@@ -8811,7 +8845,7 @@
       {
         "position": 4,
         "team": "Al Khalidiyah",
-        "team_ar": null,
+        "team_ar": "الخالدية",
         "competitor_id": 68794,
         "played": 6,
         "wins": 1,
@@ -8827,7 +8861,7 @@
       {
         "position": 4,
         "team": "Gol Gohar",
-        "team_ar": null,
+        "team_ar": "جول جهر",
         "competitor_id": 16533,
         "played": 6,
         "wins": 0,
@@ -8843,7 +8877,7 @@
       {
         "position": 4,
         "team": "Al Faisaly",
-        "team_ar": null,
+        "team_ar": "الفيصلي",
         "competitor_id": 8276,
         "played": 6,
         "wins": 1,
@@ -8859,7 +8893,7 @@
       {
         "position": 4,
         "team": "East Bengal",
-        "team_ar": null,
+        "team_ar": "إيست بنغال",
         "competitor_id": 15458,
         "played": 6,
         "wins": 1,
@@ -8875,7 +8909,7 @@
       {
         "position": 4,
         "team": "Viettel",
-        "team_ar": null,
+        "team_ar": "فيتيل",
         "competitor_id": 29873,
         "played": 6,
         "wins": 0,
@@ -8891,7 +8925,7 @@
       {
         "position": 4,
         "team": "Tai Po FC",
-        "team_ar": null,
+        "team_ar": "تاي بو",
         "competitor_id": 16976,
         "played": 6,
         "wins": 0,
@@ -8907,7 +8941,7 @@
       {
         "position": 4,
         "team": "Tampines Rovers",
-        "team_ar": null,
+        "team_ar": "تمبينز روفرز",
         "competitor_id": 2369,
         "played": 6,
         "wins": 0,
@@ -8923,7 +8957,7 @@
       {
         "position": 4,
         "team": "Kuching City FC",
-        "team_ar": null,
+        "team_ar": "كوتشنج سيتي",
         "competitor_id": 51307,
         "played": 6,
         "wins": 2,
@@ -8939,7 +8973,7 @@
       {
         "position": 31,
         "team": "Al Arabi Kuwait",
-        "team_ar": null,
+        "team_ar": "العربي الكويتي",
         "competitor_id": 10297,
         "played": 0,
         "wins": 0,
@@ -8955,7 +8989,7 @@
       {
         "position": 32,
         "team": "Goa",
-        "team_ar": null,
+        "team_ar": "غوا",
         "competitor_id": 21985,
         "played": 0,
         "wins": 0,
@@ -8971,7 +9005,7 @@
       {
         "position": 33,
         "team": "Manila Digger",
-        "team_ar": null,
+        "team_ar": "مانيلا",
         "competitor_id": 86865,
         "played": 0,
         "wins": 0,
@@ -8992,7 +9026,9 @@
     "competition_ar": "كأس آسيا",
     "competition_country_ar": "آسيا",
     "season": 20,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
@@ -9014,7 +9050,7 @@
       {
         "position": 1,
         "team": "Saudi Arabia",
-        "team_ar": null,
+        "team_ar": "السعودية",
         "competitor_id": 5087,
         "played": 0,
         "wins": 0,
@@ -9030,7 +9066,7 @@
       {
         "position": 1,
         "team": "Uzbekistan",
-        "team_ar": null,
+        "team_ar": "أوزبكستان",
         "competitor_id": 5085,
         "played": 0,
         "wins": 0,
@@ -9046,7 +9082,7 @@
       {
         "position": 1,
         "team": "Iran",
-        "team_ar": null,
+        "team_ar": "إيران",
         "competitor_id": 5091,
         "played": 0,
         "wins": 0,
@@ -9062,7 +9098,7 @@
       {
         "position": 1,
         "team": "Australia",
-        "team_ar": null,
+        "team_ar": "أستراليا",
         "competitor_id": 2380,
         "played": 0,
         "wins": 0,
@@ -9078,7 +9114,7 @@
       {
         "position": 1,
         "team": "South Korea",
-        "team_ar": null,
+        "team_ar": "كوريا الجنوبية",
         "competitor_id": 2383,
         "played": 0,
         "wins": 0,
@@ -9094,7 +9130,7 @@
       {
         "position": 1,
         "team": "Japan",
-        "team_ar": null,
+        "team_ar": "اليابان",
         "competitor_id": 2382,
         "played": 0,
         "wins": 0,
@@ -9110,7 +9146,7 @@
       {
         "position": 2,
         "team": "Kuwait",
-        "team_ar": null,
+        "team_ar": "الكويت",
         "competitor_id": 5092,
         "played": 0,
         "wins": 0,
@@ -9126,7 +9162,7 @@
       {
         "position": 2,
         "team": "Bahrain",
-        "team_ar": null,
+        "team_ar": "البحرين",
         "competitor_id": 5080,
         "played": 0,
         "wins": 0,
@@ -9142,7 +9178,7 @@
       {
         "position": 2,
         "team": "Syria",
-        "team_ar": null,
+        "team_ar": "سوريا",
         "competitor_id": 5090,
         "played": 0,
         "wins": 0,
@@ -9158,7 +9194,7 @@
       {
         "position": 2,
         "team": "Iraq",
-        "team_ar": null,
+        "team_ar": "العراق",
         "competitor_id": 5078,
         "played": 0,
         "wins": 0,
@@ -9174,7 +9210,7 @@
       {
         "position": 2,
         "team": "UAE",
-        "team_ar": null,
+        "team_ar": "الإمارات",
         "competitor_id": 5089,
         "played": 0,
         "wins": 0,
@@ -9190,7 +9226,7 @@
       {
         "position": 2,
         "team": "Qatar",
-        "team_ar": null,
+        "team_ar": "قطر",
         "competitor_id": 5079,
         "played": 0,
         "wins": 0,
@@ -9206,7 +9242,7 @@
       {
         "position": 3,
         "team": "Oman",
-        "team_ar": null,
+        "team_ar": "عمان",
         "competitor_id": 5081,
         "played": 0,
         "wins": 0,
@@ -9222,7 +9258,7 @@
       {
         "position": 3,
         "team": "North Korea",
-        "team_ar": null,
+        "team_ar": "كوريا الشمالية",
         "competitor_id": 2384,
         "played": 0,
         "wins": 0,
@@ -9238,7 +9274,7 @@
       {
         "position": 3,
         "team": "Kyrgyzstan",
-        "team_ar": null,
+        "team_ar": "قيرغيزستان",
         "competitor_id": 11295,
         "played": 0,
         "wins": 0,
@@ -9254,7 +9290,7 @@
       {
         "position": 3,
         "team": "Tajikistan",
-        "team_ar": null,
+        "team_ar": "طاجيكستان",
         "competitor_id": 8581,
         "played": 0,
         "wins": 0,
@@ -9270,7 +9306,7 @@
       {
         "position": 3,
         "team": "Yemen",
-        "team_ar": null,
+        "team_ar": "اليمن",
         "competitor_id": 7497,
         "played": 0,
         "wins": 0,
@@ -9286,7 +9322,7 @@
       {
         "position": 3,
         "team": "Indonesia",
-        "team_ar": null,
+        "team_ar": "إندونيسيا",
         "competitor_id": 6499,
         "played": 0,
         "wins": 0,
@@ -9302,7 +9338,7 @@
       {
         "position": 4,
         "team": "Palestine",
-        "team_ar": null,
+        "team_ar": "فلسطين",
         "competitor_id": 18361,
         "played": 0,
         "wins": 0,
@@ -9318,7 +9354,7 @@
       {
         "position": 4,
         "team": "Jordan",
-        "team_ar": null,
+        "team_ar": "الأردن",
         "competitor_id": 5083,
         "played": 0,
         "wins": 0,
@@ -9334,7 +9370,7 @@
       {
         "position": 4,
         "team": "China",
-        "team_ar": null,
+        "team_ar": "الصين",
         "competitor_id": 2381,
         "played": 0,
         "wins": 0,
@@ -9350,7 +9386,7 @@
       {
         "position": 4,
         "team": "Singapore",
-        "team_ar": null,
+        "team_ar": "سنغافورة",
         "competitor_id": 5086,
         "played": 0,
         "wins": 0,
@@ -9366,7 +9402,7 @@
       {
         "position": 4,
         "team": "Vietnam",
-        "team_ar": null,
+        "team_ar": "فيتنام",
         "competitor_id": 5462,
         "played": 0,
         "wins": 0,
@@ -9382,7 +9418,7 @@
       {
         "position": 4,
         "team": "Thailand",
-        "team_ar": null,
+        "team_ar": "تايلاند",
         "competitor_id": 5082,
         "played": 0,
         "wins": 0,
@@ -9403,13 +9439,15 @@
     "competition_ar": "كأس الخليج العربي",
     "competition_country_ar": "آسيا",
     "season": 34,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": false,
+    "season_note_ar": "آخر نسخة — الموسم انتهى",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Saudi Arabia",
-        "team_ar": null,
+        "team_ar": "السعودية",
         "competitor_id": 5087,
         "played": 3,
         "wins": 3,
@@ -9425,7 +9463,7 @@
       {
         "position": 1,
         "team": "UAE",
-        "team_ar": null,
+        "team_ar": "الإمارات",
         "competitor_id": 5089,
         "played": 3,
         "wins": 2,
@@ -9441,7 +9479,7 @@
       {
         "position": 2,
         "team": "Oman",
-        "team_ar": null,
+        "team_ar": "عمان",
         "competitor_id": 5081,
         "played": 3,
         "wins": 1,
@@ -9457,7 +9495,7 @@
       {
         "position": 2,
         "team": "Qatar",
-        "team_ar": null,
+        "team_ar": "قطر",
         "competitor_id": 5079,
         "played": 3,
         "wins": 2,
@@ -9473,7 +9511,7 @@
       {
         "position": 3,
         "team": "Iraq",
-        "team_ar": null,
+        "team_ar": "العراق",
         "competitor_id": 5078,
         "played": 3,
         "wins": 1,
@@ -9489,7 +9527,7 @@
       {
         "position": 3,
         "team": "Yemen",
-        "team_ar": null,
+        "team_ar": "اليمن",
         "competitor_id": 7497,
         "played": 3,
         "wins": 1,
@@ -9505,7 +9543,7 @@
       {
         "position": 4,
         "team": "Kuwait",
-        "team_ar": null,
+        "team_ar": "الكويت",
         "competitor_id": 5092,
         "played": 3,
         "wins": 0,
@@ -9521,7 +9559,7 @@
       {
         "position": 4,
         "team": "Bahrain",
-        "team_ar": null,
+        "team_ar": "البحرين",
         "competitor_id": 5080,
         "played": 3,
         "wins": 0,
@@ -9542,13 +9580,15 @@
     "competition_ar": "كأس العالم",
     "competition_country_ar": "دولي",
     "season": 25,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": false,
+    "season_note_ar": "آخر نسخة — الموسم انتهى",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Mexico",
-        "team_ar": null,
+        "team_ar": "المكسيك",
         "competitor_id": 5106,
         "played": 3,
         "wins": 3,
@@ -9564,7 +9604,7 @@
       {
         "position": 1,
         "team": "Switzerland",
-        "team_ar": null,
+        "team_ar": "سويسرا",
         "competitor_id": 5032,
         "played": 3,
         "wins": 2,
@@ -9580,7 +9620,7 @@
       {
         "position": 1,
         "team": "Brazil",
-        "team_ar": null,
+        "team_ar": "البرازيل",
         "competitor_id": 2379,
         "played": 3,
         "wins": 2,
@@ -9596,7 +9636,7 @@
       {
         "position": 1,
         "team": "USA",
-        "team_ar": null,
+        "team_ar": "الولايات المتحدة",
         "competitor_id": 2389,
         "played": 3,
         "wins": 2,
@@ -9612,7 +9652,7 @@
       {
         "position": 1,
         "team": "Germany",
-        "team_ar": null,
+        "team_ar": "ألمانيا",
         "competitor_id": 2372,
         "played": 3,
         "wins": 2,
@@ -9628,7 +9668,7 @@
       {
         "position": 1,
         "team": "Netherlands",
-        "team_ar": null,
+        "team_ar": "هولندا",
         "competitor_id": 2377,
         "played": 3,
         "wins": 2,
@@ -9644,7 +9684,7 @@
       {
         "position": 1,
         "team": "Belgium",
-        "team_ar": null,
+        "team_ar": "بلجيكا",
         "competitor_id": 2373,
         "played": 3,
         "wins": 1,
@@ -9660,7 +9700,7 @@
       {
         "position": 1,
         "team": "Spain",
-        "team_ar": null,
+        "team_ar": "إسبانيا",
         "competitor_id": 5050,
         "played": 3,
         "wins": 2,
@@ -9676,7 +9716,7 @@
       {
         "position": 1,
         "team": "France",
-        "team_ar": null,
+        "team_ar": "فرنسا",
         "competitor_id": 5061,
         "played": 3,
         "wins": 3,
@@ -9692,7 +9732,7 @@
       {
         "position": 1,
         "team": "Argentina",
-        "team_ar": null,
+        "team_ar": "الأرجنتين",
         "competitor_id": 2378,
         "played": 3,
         "wins": 3,
@@ -9708,7 +9748,7 @@
       {
         "position": 1,
         "team": "Colombia",
-        "team_ar": null,
+        "team_ar": "كولومبيا",
         "competitor_id": 5071,
         "played": 3,
         "wins": 2,
@@ -9724,7 +9764,7 @@
       {
         "position": 1,
         "team": "England",
-        "team_ar": null,
+        "team_ar": "إنجلترا",
         "competitor_id": 5054,
         "played": 3,
         "wins": 2,
@@ -9740,7 +9780,7 @@
       {
         "position": 2,
         "team": "South Africa",
-        "team_ar": null,
+        "team_ar": "جنوب أفريقيا",
         "competitor_id": 5103,
         "played": 3,
         "wins": 1,
@@ -9756,7 +9796,7 @@
       {
         "position": 2,
         "team": "Canada",
-        "team_ar": null,
+        "team_ar": "كندا",
         "competitor_id": 2388,
         "played": 3,
         "wins": 1,
@@ -9772,7 +9812,7 @@
       {
         "position": 2,
         "team": "Morocco",
-        "team_ar": null,
+        "team_ar": "المغرب",
         "competitor_id": 5093,
         "played": 3,
         "wins": 2,
@@ -9788,7 +9828,7 @@
       {
         "position": 2,
         "team": "Australia",
-        "team_ar": null,
+        "team_ar": "أستراليا",
         "competitor_id": 2380,
         "played": 3,
         "wins": 1,
@@ -9804,7 +9844,7 @@
       {
         "position": 2,
         "team": "Ivory Coast",
-        "team_ar": null,
+        "team_ar": "ساحل العاج",
         "competitor_id": 2385,
         "played": 3,
         "wins": 2,
@@ -9820,7 +9860,7 @@
       {
         "position": 2,
         "team": "Japan",
-        "team_ar": null,
+        "team_ar": "اليابان",
         "competitor_id": 2382,
         "played": 3,
         "wins": 1,
@@ -9836,7 +9876,7 @@
       {
         "position": 2,
         "team": "Egypt",
-        "team_ar": null,
+        "team_ar": "مصر",
         "competitor_id": 5100,
         "played": 3,
         "wins": 1,
@@ -9852,7 +9892,7 @@
       {
         "position": 2,
         "team": "Cape Verde",
-        "team_ar": null,
+        "team_ar": "الرأس الأخضر",
         "competitor_id": 5411,
         "played": 3,
         "wins": 0,
@@ -9868,7 +9908,7 @@
       {
         "position": 2,
         "team": "Norway",
-        "team_ar": null,
+        "team_ar": "النرويج",
         "competitor_id": 2376,
         "played": 3,
         "wins": 2,
@@ -9884,7 +9924,7 @@
       {
         "position": 2,
         "team": "Austria",
-        "team_ar": null,
+        "team_ar": "النمسا",
         "competitor_id": 5059,
         "played": 3,
         "wins": 1,
@@ -9900,7 +9940,7 @@
       {
         "position": 2,
         "team": "Portugal",
-        "team_ar": null,
+        "team_ar": "البرتغال",
         "competitor_id": 5028,
         "played": 3,
         "wins": 1,
@@ -9916,7 +9956,7 @@
       {
         "position": 2,
         "team": "Croatia",
-        "team_ar": null,
+        "team_ar": "كرواتيا",
         "competitor_id": 5055,
         "played": 3,
         "wins": 2,
@@ -9932,7 +9972,7 @@
       {
         "position": 3,
         "team": "South Korea",
-        "team_ar": null,
+        "team_ar": "كوريا الجنوبية",
         "competitor_id": 2383,
         "played": 3,
         "wins": 1,
@@ -9948,7 +9988,7 @@
       {
         "position": 3,
         "team": "Bosnia & Herzegovina",
-        "team_ar": null,
+        "team_ar": "البوسنة والهرسك",
         "competitor_id": 5048,
         "played": 3,
         "wins": 1,
@@ -9964,7 +10004,7 @@
       {
         "position": 3,
         "team": "Scotland",
-        "team_ar": null,
+        "team_ar": "اسكتلندا",
         "competitor_id": 5069,
         "played": 3,
         "wins": 1,
@@ -9980,7 +10020,7 @@
       {
         "position": 3,
         "team": "Paraguay",
-        "team_ar": null,
+        "team_ar": "باراجواي",
         "competitor_id": 5070,
         "played": 3,
         "wins": 1,
@@ -9996,7 +10036,7 @@
       {
         "position": 3,
         "team": "Ecuador",
-        "team_ar": null,
+        "team_ar": "الإكوادور",
         "competitor_id": 5075,
         "played": 3,
         "wins": 1,
@@ -10012,7 +10052,7 @@
       {
         "position": 3,
         "team": "Sweden",
-        "team_ar": null,
+        "team_ar": "السويد",
         "competitor_id": 2371,
         "played": 3,
         "wins": 1,
@@ -10028,7 +10068,7 @@
       {
         "position": 3,
         "team": "Iran",
-        "team_ar": null,
+        "team_ar": "إيران",
         "competitor_id": 5091,
         "played": 3,
         "wins": 0,
@@ -10044,7 +10084,7 @@
       {
         "position": 3,
         "team": "Uruguay",
-        "team_ar": null,
+        "team_ar": "أوروجواي",
         "competitor_id": 5073,
         "played": 3,
         "wins": 0,
@@ -10060,7 +10100,7 @@
       {
         "position": 3,
         "team": "Senegal",
-        "team_ar": null,
+        "team_ar": "السنغال",
         "competitor_id": 5102,
         "played": 3,
         "wins": 1,
@@ -10076,7 +10116,7 @@
       {
         "position": 3,
         "team": "Algeria",
-        "team_ar": null,
+        "team_ar": "الجزائر",
         "competitor_id": 5109,
         "played": 3,
         "wins": 1,
@@ -10092,7 +10132,7 @@
       {
         "position": 3,
         "team": "DR Congo",
-        "team_ar": null,
+        "team_ar": "الكونغو الديمقراطية",
         "competitor_id": 14650,
         "played": 3,
         "wins": 1,
@@ -10108,7 +10148,7 @@
       {
         "position": 3,
         "team": "Ghana",
-        "team_ar": null,
+        "team_ar": "غانا",
         "competitor_id": 5094,
         "played": 3,
         "wins": 1,
@@ -10124,7 +10164,7 @@
       {
         "position": 4,
         "team": "Czechia",
-        "team_ar": null,
+        "team_ar": "التشيك",
         "competitor_id": 5040,
         "played": 3,
         "wins": 0,
@@ -10140,7 +10180,7 @@
       {
         "position": 4,
         "team": "Qatar",
-        "team_ar": null,
+        "team_ar": "قطر",
         "competitor_id": 5079,
         "played": 3,
         "wins": 0,
@@ -10156,7 +10196,7 @@
       {
         "position": 4,
         "team": "Haiti",
-        "team_ar": null,
+        "team_ar": "هايتي",
         "competitor_id": 5422,
         "played": 3,
         "wins": 0,
@@ -10172,7 +10212,7 @@
       {
         "position": 4,
         "team": "Turkiye",
-        "team_ar": null,
+        "team_ar": "تركيا",
         "competitor_id": 5047,
         "played": 3,
         "wins": 1,
@@ -10188,7 +10228,7 @@
       {
         "position": 4,
         "team": "Curacao",
-        "team_ar": null,
+        "team_ar": "كوراساو",
         "competitor_id": 24397,
         "played": 3,
         "wins": 0,
@@ -10204,7 +10244,7 @@
       {
         "position": 4,
         "team": "Tunisia",
-        "team_ar": null,
+        "team_ar": "تونس",
         "competitor_id": 5104,
         "played": 3,
         "wins": 0,
@@ -10220,7 +10260,7 @@
       {
         "position": 4,
         "team": "New Zealand",
-        "team_ar": null,
+        "team_ar": "نيوزيلندا",
         "competitor_id": 2391,
         "played": 3,
         "wins": 0,
@@ -10236,7 +10276,7 @@
       {
         "position": 4,
         "team": "Saudi Arabia",
-        "team_ar": null,
+        "team_ar": "السعودية",
         "competitor_id": 5087,
         "played": 3,
         "wins": 0,
@@ -10252,7 +10292,7 @@
       {
         "position": 4,
         "team": "Iraq",
-        "team_ar": null,
+        "team_ar": "العراق",
         "competitor_id": 5078,
         "played": 3,
         "wins": 0,
@@ -10268,7 +10308,7 @@
       {
         "position": 4,
         "team": "Jordan",
-        "team_ar": null,
+        "team_ar": "الأردن",
         "competitor_id": 5083,
         "played": 3,
         "wins": 0,
@@ -10284,7 +10324,7 @@
       {
         "position": 4,
         "team": "Uzbekistan",
-        "team_ar": null,
+        "team_ar": "أوزبكستان",
         "competitor_id": 5085,
         "played": 3,
         "wins": 0,
@@ -10300,7 +10340,7 @@
       {
         "position": 4,
         "team": "Panama",
-        "team_ar": null,
+        "team_ar": "بنما",
         "competitor_id": 5414,
         "played": 3,
         "wins": 0,
@@ -10321,13 +10361,15 @@
     "competition_ar": "كأس العالم تحت 17",
     "competition_country_ar": "دولي",
     "season": 23,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": false,
+    "season_note_ar": "آخر نسخة — الموسم انتهى",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Greece U17",
-        "team_ar": null,
+        "team_ar": "اليونان تحت 17",
         "competitor_id": 5221,
         "played": 3,
         "wins": 3,
@@ -10343,7 +10385,7 @@
       {
         "position": 1,
         "team": "South Korea U17",
-        "team_ar": null,
+        "team_ar": "كوريا الجنوبية تحت 17",
         "competitor_id": 5287,
         "played": 3,
         "wins": 3,
@@ -10359,7 +10401,7 @@
       {
         "position": 1,
         "team": "Australia U17",
-        "team_ar": null,
+        "team_ar": "أستراليا تحت 17",
         "competitor_id": 5279,
         "played": 3,
         "wins": 1,
@@ -10375,7 +10417,7 @@
       {
         "position": 1,
         "team": "France U17",
-        "team_ar": null,
+        "team_ar": "فرنسا تحت 17",
         "competitor_id": 5256,
         "played": 3,
         "wins": 2,
@@ -10391,7 +10433,7 @@
       {
         "position": 1,
         "team": "Italy U17",
-        "team_ar": null,
+        "team_ar": "إيطاليا تحت 17",
         "competitor_id": 5259,
         "played": 3,
         "wins": 3,
@@ -10407,7 +10449,7 @@
       {
         "position": 1,
         "team": "Croatia U17",
-        "team_ar": null,
+        "team_ar": "كرواتيا تحت 17",
         "competitor_id": 5249,
         "played": 3,
         "wins": 2,
@@ -10423,7 +10465,7 @@
       {
         "position": 1,
         "team": "Mali U17",
-        "team_ar": null,
+        "team_ar": "مالي تحت 17",
         "competitor_id": 2325,
         "played": 3,
         "wins": 3,
@@ -10439,7 +10481,7 @@
       {
         "position": 1,
         "team": "Spain U17",
-        "team_ar": null,
+        "team_ar": "إسبانيا تحت 17",
         "competitor_id": 5244,
         "played": 3,
         "wins": 3,
@@ -10455,7 +10497,7 @@
       {
         "position": 1,
         "team": "Brazil U17",
-        "team_ar": null,
+        "team_ar": "البرازيل تحت 17",
         "competitor_id": 5271,
         "played": 3,
         "wins": 3,
@@ -10487,7 +10529,7 @@
       {
         "position": 1,
         "team": "Mexico U17",
-        "team_ar": null,
+        "team_ar": "المكسيك تحت 17",
         "competitor_id": 2336,
         "played": 3,
         "wins": 2,
@@ -10503,7 +10545,7 @@
       {
         "position": 1,
         "team": "Serbia U17",
-        "team_ar": null,
+        "team_ar": "صربيا تحت 17",
         "competitor_id": 5254,
         "played": 3,
         "wins": 3,
@@ -10519,7 +10561,7 @@
       {
         "position": 2,
         "team": "Egypt U17",
-        "team_ar": null,
+        "team_ar": "مصر تحت 17",
         "competitor_id": 2330,
         "played": 3,
         "wins": 2,
@@ -10535,7 +10577,7 @@
       {
         "position": 2,
         "team": "Uganda U17",
-        "team_ar": null,
+        "team_ar": "أوغندا تحت 17",
         "competitor_id": 2337,
         "played": 3,
         "wins": 1,
@@ -10551,7 +10593,7 @@
       {
         "position": 2,
         "team": "Mozambique U17",
-        "team_ar": null,
+        "team_ar": "موزمبيق تحت 17",
         "competitor_id": 94966,
         "played": 3,
         "wins": 1,
@@ -10567,7 +10609,7 @@
       {
         "position": 2,
         "team": "Uruguay U17",
-        "team_ar": null,
+        "team_ar": "أوروجواي تحت 17",
         "competitor_id": 5274,
         "played": 3,
         "wins": 2,
@@ -10583,7 +10625,7 @@
       {
         "position": 2,
         "team": "Ivory Coast U17",
-        "team_ar": null,
+        "team_ar": "ساحل العاج تحت 17",
         "competitor_id": 2324,
         "played": 3,
         "wins": 2,
@@ -10599,7 +10641,7 @@
       {
         "position": 2,
         "team": "Senegal U17",
-        "team_ar": null,
+        "team_ar": "السنغال تحت 17",
         "competitor_id": 2332,
         "played": 3,
         "wins": 1,
@@ -10615,7 +10657,7 @@
       {
         "position": 2,
         "team": "Belgium U17",
-        "team_ar": null,
+        "team_ar": "بلجيكا تحت 17",
         "competitor_id": 5243,
         "played": 3,
         "wins": 2,
@@ -10631,7 +10673,7 @@
       {
         "position": 2,
         "team": "Morocco U17",
-        "team_ar": null,
+        "team_ar": "المغرب تحت 17",
         "competitor_id": 2320,
         "played": 3,
         "wins": 1,
@@ -10647,7 +10689,7 @@
       {
         "position": 2,
         "team": "Ireland U17",
-        "team_ar": null,
+        "team_ar": "أيرلندا تحت 17",
         "competitor_id": 5261,
         "played": 3,
         "wins": 2,
@@ -10663,7 +10705,7 @@
       {
         "position": 2,
         "team": "Algeria U17",
-        "team_ar": null,
+        "team_ar": "الجزائر تحت 17",
         "competitor_id": 2340,
         "played": 3,
         "wins": 2,
@@ -10695,7 +10737,7 @@
       {
         "position": 2,
         "team": "Colombia U17",
-        "team_ar": null,
+        "team_ar": "كولومبيا تحت 17",
         "competitor_id": 5272,
         "played": 3,
         "wins": 2,
@@ -10711,7 +10753,7 @@
       {
         "position": 3,
         "team": "Qatar U17",
-        "team_ar": null,
+        "team_ar": "قطر تحت 17",
         "competitor_id": 23459,
         "played": 3,
         "wins": 1,
@@ -10727,7 +10769,7 @@
       {
         "position": 3,
         "team": "Ecuador U17",
-        "team_ar": null,
+        "team_ar": "الإكوادور تحت 17",
         "competitor_id": 5276,
         "played": 3,
         "wins": 1,
@@ -10743,7 +10785,7 @@
       {
         "position": 3,
         "team": "Argentina U17",
-        "team_ar": null,
+        "team_ar": "الأرجنتين تحت 17",
         "competitor_id": 5270,
         "played": 3,
         "wins": 1,
@@ -10759,7 +10801,7 @@
       {
         "position": 3,
         "team": "Saudi Arabia U17",
-        "team_ar": null,
+        "team_ar": "السعودية تحت 17",
         "competitor_id": 5293,
         "played": 3,
         "wins": 2,
@@ -10775,7 +10817,7 @@
       {
         "position": 3,
         "team": "Uzbekistan U17",
-        "team_ar": null,
+        "team_ar": "أوزبكستان تحت 17",
         "competitor_id": 5291,
         "played": 3,
         "wins": 1,
@@ -10791,7 +10833,7 @@
       {
         "position": 3,
         "team": "Tajikistan U17",
-        "team_ar": null,
+        "team_ar": "طاجيكستان تحت 17",
         "competitor_id": 20553,
         "played": 3,
         "wins": 1,
@@ -10807,7 +10849,7 @@
       {
         "position": 3,
         "team": "Vietnam U17",
-        "team_ar": null,
+        "team_ar": "فيتنام تحت 17",
         "competitor_id": 87205,
         "played": 3,
         "wins": 0,
@@ -10823,7 +10865,7 @@
       {
         "position": 3,
         "team": "China U17",
-        "team_ar": null,
+        "team_ar": "الصين تحت 17",
         "competitor_id": 5280,
         "played": 3,
         "wins": 1,
@@ -10839,7 +10881,7 @@
       {
         "position": 3,
         "team": "Tanzania U17",
-        "team_ar": null,
+        "team_ar": "تنزانيا تحت 17",
         "competitor_id": 87547,
         "played": 3,
         "wins": 0,
@@ -10871,7 +10913,7 @@
       {
         "position": 3,
         "team": "Romania U17",
-        "team_ar": null,
+        "team_ar": "رومانيا تحت 17",
         "competitor_id": 5255,
         "played": 3,
         "wins": 1,
@@ -10887,7 +10929,7 @@
       {
         "position": 3,
         "team": "Japan U17",
-        "team_ar": null,
+        "team_ar": "اليابان تحت 17",
         "competitor_id": 5284,
         "played": 3,
         "wins": 1,
@@ -10903,7 +10945,7 @@
       {
         "position": 4,
         "team": "Panama U17",
-        "team_ar": null,
+        "team_ar": "بنما تحت 17",
         "competitor_id": 11236,
         "played": 3,
         "wins": 0,
@@ -10935,7 +10977,7 @@
       {
         "position": 4,
         "team": "Denmark U17",
-        "team_ar": null,
+        "team_ar": "الدنمارك تحت 17",
         "competitor_id": 5217,
         "played": 3,
         "wins": 0,
@@ -10951,7 +10993,7 @@
       {
         "position": 4,
         "team": "Haiti U17",
-        "team_ar": null,
+        "team_ar": "هايتي تحت 17",
         "competitor_id": 48112,
         "played": 3,
         "wins": 0,
@@ -10999,7 +11041,7 @@
       {
         "position": 4,
         "team": "New Zealand U17",
-        "team_ar": null,
+        "team_ar": "نيوزيلندا تحت 17",
         "competitor_id": 11238,
         "played": 3,
         "wins": 0,
@@ -11047,7 +11089,7 @@
       {
         "position": 4,
         "team": "Montenegro U17",
-        "team_ar": null,
+        "team_ar": "الجبل الأسود تحت 17",
         "competitor_id": 5260,
         "played": 3,
         "wins": 0,
@@ -11063,7 +11105,7 @@
       {
         "position": 4,
         "team": "Cameroon U17",
-        "team_ar": null,
+        "team_ar": "الكاميرون تحت 17",
         "competitor_id": 2328,
         "played": 3,
         "wins": 0,
@@ -11100,13 +11142,15 @@
     "competition_ar": "كأس العالم للأندية",
     "competition_country_ar": "دولي",
     "season": 26,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": false,
+    "season_note_ar": "آخر نسخة — الموسم انتهى",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
         "position": 1,
         "team": "Palmeiras",
-        "team_ar": null,
+        "team_ar": "بالميراس",
         "competitor_id": 1222,
         "played": 3,
         "wins": 1,
@@ -11132,13 +11176,13 @@
         "goals_against": 1,
         "goal_diff": 5,
         "points": 6,
-        "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/480",
+        "logo_url": null,
         "form": "WWWWL"
       },
       {
         "position": 1,
         "team": "Benfica",
-        "team_ar": null,
+        "team_ar": "بنفيكا",
         "competitor_id": 888,
         "played": 3,
         "wins": 2,
@@ -11154,7 +11198,7 @@
       {
         "position": 1,
         "team": "Flamengo",
-        "team_ar": null,
+        "team_ar": "فلامينجو",
         "competitor_id": 1215,
         "played": 3,
         "wins": 2,
@@ -11234,7 +11278,7 @@
       {
         "position": 2,
         "team": "Inter Miami",
-        "team_ar": null,
+        "team_ar": "إنتر ميامي",
         "competitor_id": 54729,
         "played": 3,
         "wins": 1,
@@ -11250,7 +11294,7 @@
       {
         "position": 2,
         "team": "Botafogo",
-        "team_ar": null,
+        "team_ar": "بوتافوجو",
         "competitor_id": 1211,
         "played": 3,
         "wins": 2,
@@ -11298,7 +11342,7 @@
       {
         "position": 2,
         "team": "Monterrey",
-        "team_ar": null,
+        "team_ar": "مونتيري",
         "competitor_id": 1257,
         "played": 3,
         "wins": 1,
@@ -11314,7 +11358,7 @@
       {
         "position": 2,
         "team": "Fluminense",
-        "team_ar": null,
+        "team_ar": "فلومينينسي",
         "competitor_id": 1216,
         "played": 3,
         "wins": 1,
@@ -11330,7 +11374,7 @@
       {
         "position": 2,
         "team": "Juventus",
-        "team_ar": null,
+        "team_ar": "يوفنتوس",
         "competitor_id": 226,
         "played": 3,
         "wins": 2,
@@ -11346,7 +11390,7 @@
       {
         "position": 2,
         "team": "Al Hilal Riyadh",
-        "team_ar": null,
+        "team_ar": "الهلال",
         "competitor_id": 5457,
         "played": 3,
         "wins": 1,
@@ -11394,7 +11438,7 @@
       {
         "position": 3,
         "team": "Boca Juniors",
-        "team_ar": null,
+        "team_ar": "بوكا جونيورز",
         "competitor_id": 866,
         "played": 3,
         "wins": 0,
@@ -11410,7 +11454,7 @@
       {
         "position": 3,
         "team": "Esperance ST",
-        "team_ar": null,
+        "team_ar": "الترجي التونسي",
         "competitor_id": 8235,
         "played": 3,
         "wins": 1,
@@ -11426,7 +11470,7 @@
       {
         "position": 3,
         "team": "River Plate",
-        "team_ar": null,
+        "team_ar": "ريفربليت",
         "competitor_id": 868,
         "played": 3,
         "wins": 1,
@@ -11442,7 +11486,7 @@
       {
         "position": 3,
         "team": "Mamelodi Sundowns",
-        "team_ar": null,
+        "team_ar": "ماميلودي صن داونز",
         "competitor_id": 7277,
         "played": 3,
         "wins": 1,
@@ -11458,7 +11502,7 @@
       {
         "position": 3,
         "team": "Al Ain",
-        "team_ar": null,
+        "team_ar": "العين",
         "competitor_id": 8353,
         "played": 3,
         "wins": 1,
@@ -11474,7 +11518,7 @@
       {
         "position": 3,
         "team": "Red Bull Salzburg",
-        "team_ar": null,
+        "team_ar": "ريد بُل سالزبورج",
         "competitor_id": 1739,
         "played": 3,
         "wins": 1,
@@ -11506,7 +11550,7 @@
       {
         "position": 4,
         "team": "Seattle Sounders",
-        "team_ar": null,
+        "team_ar": "سياتل ساوندرز",
         "competitor_id": 1347,
         "played": 3,
         "wins": 0,
@@ -11522,7 +11566,7 @@
       {
         "position": 4,
         "team": "Auckland City",
-        "team_ar": null,
+        "team_ar": "أوكلاند سيتي",
         "competitor_id": 8884,
         "played": 3,
         "wins": 0,
@@ -11538,7 +11582,7 @@
       {
         "position": 4,
         "team": "Los Angeles FC",
-        "team_ar": null,
+        "team_ar": "لوس أنجلوس",
         "competitor_id": 51178,
         "played": 3,
         "wins": 0,
@@ -11554,7 +11598,7 @@
       {
         "position": 4,
         "team": "Urawa Red Diamonds",
-        "team_ar": null,
+        "team_ar": "أوراوا ريد دايموندز",
         "competitor_id": 2141,
         "played": 3,
         "wins": 0,
@@ -11570,7 +11614,7 @@
       {
         "position": 4,
         "team": "Ulsan HD",
-        "team_ar": null,
+        "team_ar": "أولسان",
         "competitor_id": 8967,
         "played": 3,
         "wins": 0,
@@ -11586,7 +11630,7 @@
       {
         "position": 4,
         "team": "Wydad AC",
-        "team_ar": null,
+        "team_ar": "الوداد",
         "competitor_id": 8326,
         "played": 3,
         "wins": 0,
@@ -11602,7 +11646,7 @@
       {
         "position": 4,
         "team": "Pachuca",
-        "team_ar": null,
+        "team_ar": "باتشوكا",
         "competitor_id": 1250,
         "played": 3,
         "wins": 0,
@@ -11623,7 +11667,9 @@
     "competition_ar": "كأس أندية مصر",
     "competition_country_ar": "مصر",
     "season": 6,
-    "updated_at": "2026-12-15T11:17:57.972380+02:00",
+    "is_current_season": true,
+    "season_note_ar": "الموسم الحالي",
+    "updated_at": "2026-12-15T11:26:46.296466+02:00",
     "source": "365scores.com",
     "rows": [
       {
