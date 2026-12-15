@@ -3,9 +3,9 @@
   "latitude": 28.4993,
   "longitude": 30.7996,
   "source": "open-meteo.com",
-  "fetched_at": "2026-12-15T11:29:24.520475+02:00",
+  "fetched_at": "2026-12-15T11:32:27.787185+02:00",
   "now": {
-    "temp_c": 17,
+    "temp_c": 18,
     "condition": "غيوم متفرقة"
   },
   "forecast": [
