@@ -1,0 +1,24 @@
+name: h037b
+on:
+  push:
+    paths:
+      - '.github/workflows/tb.run'
+
+permissions:
+  contents: write
+
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git pull --rebase --autostash
+          python3 .github/workflows/p037b.py
+      - name: Push
+        run: |
+          git config user.name "Pally"
+          git config user.email "pally@users.noreply.github.com"
+          git add -A
+          git commit -m "0.37.0: 12dp insets + immersive + Cairo + IPTV buttons + version 37"
+          git push
