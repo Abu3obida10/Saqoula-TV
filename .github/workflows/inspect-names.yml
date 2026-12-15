@@ -1,0 +1,60 @@
+name: Inspect names
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Inspect
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+
+          p = pathlib.Path("app/src/main/assets/player_names_ar.json")
+          print("BYTES=", p.stat().st_size)
+          obj = json.loads(p.read_text(encoding="utf-8"))
+
+          def walk(node, path, depth):
+              if depth > 3:
+                  return
+              if isinstance(node, dict):
+                  keys = list(node)
+                  print(f"{path} dict n={len(node)} keys={keys[:5]}")
+                  for k in keys[:2]:
+                      walk(node[k], f"{path}.{k}", depth + 1)
+              elif isinstance(node, list):
+                  print(f"{path} list n={len(node)} first={type(node[0]).__name__ if node else None}")
+                  if node:
+                      walk(node[0], f"{path}[0]", depth + 1)
+              else:
+                  print(f"{path} {type(node).__name__} {repr(node)[:80]}")
+
+          walk(obj, "$", 0)
+
+          hits = []
+
+          def scan(node, path):
+              if isinstance(node, dict):
+                  if len(node) == 7734:
+                      hits.append(path + " dict")
+                  for k, v in node.items():
+                      scan(v, f"{path}.{k}")
+              elif isinstance(node, list):
+                  if len(node) == 7734:
+                      hits.append(path + " list")
+                  for i, v in enumerate(node[:5]):
+                      scan(v, f"{path}[{i}]")
+
+          scan(obj, "$")
+          print("SIZE_7734_HITS=", len(hits), hits[:10])
+          PY
