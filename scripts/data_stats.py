@@ -4,6 +4,11 @@
 بيعد لكل مباراة: هل فيه تشكيل كامل (11+11)؟ حكم؟ ملعب؟ قناة؟ معلق؟ حضور؟
 وبيكتب docs/data/stats_report.json — عشان الأرقام تبقى من الملف اللي التطبيق
 بيقرأه فعلاً، مش من كاش سكربت معين.
+
+التشكيل بيتقرا من أي شكل من التلاتة:
+  - lineups.home/away كـ **مصفوفة لاعبين** (شكل ESPN وقارئ التطبيق)،
+  - lineups.home/away كـ **كائن** فيه starters/bench (شكل docs/data/lineups.json)،
+  - lineups_365.home/away كأعداد (الملخص اللي scripts/collect_lineups.py بيكتبه).
 """
 
 from __future__ import annotations
@@ -30,7 +35,18 @@ def load(path: pathlib.Path) -> object:
 def starters(entry: dict, side: str) -> int:
     lineups = entry.get("lineups") if isinstance(entry.get("lineups"), dict) else {}
     players = lineups.get(side)
-    return len(players) if isinstance(players, list) else 0
+    if isinstance(players, list):
+        return len(players)
+    if isinstance(players, dict):
+        named = players.get("starters")
+        if isinstance(named, list):
+            return len(named)
+    summary = entry.get("lineups_365")
+    if isinstance(summary, dict):
+        value = summary.get(side)
+        if isinstance(value, int) and not isinstance(value, bool):
+            return value
+    return 0
 
 
 def main() -> int:
@@ -71,6 +87,8 @@ def main() -> int:
         "lineups_partial": len(any_lineup) - len(complete),
         "lineups_available_flag": sum(1 for entry in entries if entry.get("lineups_available") is True),
         "lineups_complete_by_source": sources,
+        "lineups_365_games": sum(1 for entry in entries if isinstance(entry.get("lineups_365"), dict)),
+        "lineups_starters_total": sum(starters(entry, side) for entry in entries for side in ("home", "away")),
         "referee": count("referee"),
         "referee_ar": count("referee_ar"),
         "venue": count("venue"),
