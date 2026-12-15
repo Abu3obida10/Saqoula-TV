@@ -102,6 +102,7 @@ private val menuItems = listOf(
     MenuItem("كل التطبيقات", ready = true, route = "apps"),
     MenuItem("المفضلة", ready = true, route = "favorites"),
     MenuItem("كل المباريات", ready = true, route = "matches"),
+    MenuItem("الأخبار", ready = true, route = "news"),
     MenuItem("IPTV", ready = true, route = "iptv"),
     MenuItem("القرآن والإذاعات", ready = true, route = "quran"),
     MenuItem("الأذكار", ready = true, route = "athkar"),
@@ -114,7 +115,7 @@ private val menuItems = listOf(
  * من فوق لتحت: هيدر (اسم المستخدم بخط كبير + التاريخ الميلادي والهجري في سطر + ساعة
  * رقمية بتتحدث كل دقيقة على الشمال + أيقونة القائمة)، شريط حالة الصلاة بشريط تقدم ذهبي
  * رفيع 4dp، كروت الفرق (اللي بتاخد weight(1f))، مواقيت الصلاة والطقس، صف التطبيقات،
- * وشريط الأخبار العاجلة تحت خالص.
+ * وشريط الأخبار العاجلة تحت خالص (والضغط عليه بيفتح شاشة الأخبار الكاملة).
  *
  * الخلفية GradientBackdrop وفوقها شعار logo_mark كبير في الركن بشفافية 6% (watermark
  * مرسوم من الـdrawable — مفيش أي صورة من الشبكة في الخلفية).
@@ -124,6 +125,7 @@ fun HomeScreen(
     matches: List<ClubMatch>,
     onOpenRoute: (String) -> Unit,
     onOpenMatch: (ClubMatch) -> Unit,
+    onOpenNews: () -> Unit,
 ) {
     val context = LocalContext.current
     val latestMatches by rememberUpdatedState(matches)
@@ -264,7 +266,7 @@ fun HomeScreen(
 
                 Spacer(Modifier.height(6.dp))
 
-                NewsTicker(news)
+                NewsTicker(news, onClick = onOpenNews)
 
                 if (!online) {
                     Spacer(Modifier.height(6.dp))
@@ -838,16 +840,30 @@ private fun AppsRow(apps: List<DeviceApp>, context: Context) {
     }
 }
 
+/**
+ * شريط الأخبار العاجلة اللي بيمشي لوحده. من 0.18.0 بقى قابل للفوكس والضغط:
+ * زر الوسط في الريموت بيفتح شاشة «الأخبار» الكاملة.
+ */
 @Composable
-private fun NewsTicker(news: List<String>) {
+private fun NewsTicker(news: List<String>, onClick: () -> Unit) {
     if (news.isEmpty()) return
+    var focused by remember { mutableStateOf(false) }
     val line = news.joinToString("     •     ")
 
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
             .height(44.dp)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
             .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+            .border(
+                width = 1.dp,
+                color = if (focused) Gold else Color.Transparent,
+                shape = RoundedCornerShape(SaqoulaRadius.S),
+            )
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onClick() }
             .padding(horizontal = SaqoulaSpace.S12),
     ) {
         val density = LocalDensity.current
