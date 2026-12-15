@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-15T20:14:56.909075+02:00",
+  "updated_at": "2026-12-15T22:02:23.350997+02:00",
   "page": "https://live-feed.net/tv-guide",
   "page_date": "2026-12-15",
   "server_offset_hours": 3.0,
-  "rows_today": 12,
+  "rows_today": 10,
   "rows_by_date": [
     {
       "server_date": "2026-12-15",
-      "rows": 12
+      "rows": 10
     }
   ],
-  "matched_rows": 12,
+  "matched_rows": 10,
   "rejected_rows": 0,
   "rejected_by_reason": {},
   "matches_total": 109,
   "with_commentator_before": 10,
   "with_commentator_after": 13,
-  "with_channel_before": 17,
-  "with_channel_after": 20,
-  "with_channel_ar": 20,
+  "with_channel_before": 2,
+  "with_channel_after": 13,
+  "with_channel_ar": 12,
   "with_platform_after": 7,
   "with_platform_ar": 7,
   "with_satellites_after": 5,
@@ -43,26 +43,6 @@
     "note": "<urlopen error [Errno -2] Name or service not known>"
   },
   "matched": [
-    {
-      "game_id": 4789398,
-      "match": "Al Hazm x Qadisiya",
-      "kickoff": "2026-12-15T16:50:00+02:00",
-      "livefeed_row": "Al-Hazem x Al-Qadsiah 2026-12-15 16:50",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "Thmanyah 2",
-      "channel_ar": "ثمانية 2",
-      "platform": null,
-      "platform_ar": null,
-      "commentator": null,
-      "satellites": [
-        {
-          "sat": "Badrsat 26.0E",
-          "tp": "11919 H 27500"
-        }
-      ],
-      "written": []
-    },
     {
       "game_id": 4789401,
       "match": "Al Ahli Jeddah x Al Ettifaq",
@@ -188,26 +168,6 @@
         {
           "sat": "Nilesat 7.0W",
           "tp": "11013 H 27500"
-        }
-      ],
-      "written": []
-    },
-    {
-      "game_id": 4804785,
-      "match": "El Gounah x Abo Qir Semad",
-      "kickoff": "2026-12-15T17:00:00+02:00",
-      "livefeed_row": "El Gouna x Abu Qir Fertilizers 2026-12-15 17:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "On Sport 1",
-      "channel_ar": "ON Sport",
-      "platform": null,
-      "platform_ar": null,
-      "commentator": "محمد محمود عفيفي",
-      "satellites": [
-        {
-          "sat": "Nilesat 7.0W",
-          "tp": "11862 V 27500"
         }
       ],
       "written": []

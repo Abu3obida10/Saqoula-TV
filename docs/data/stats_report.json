@@ -1,26 +1,26 @@
 {
-  "updated_at": "2026-12-15T20:15:06.682732+02:00",
+  "updated_at": "2026-12-15T22:04:08.405836+02:00",
   "fixtures_total": 109,
-  "lineups_complete": 42,
-  "lineups_complete_pct": 38.5,
+  "lineups_complete": 44,
+  "lineups_complete_pct": 40.4,
   "lineups_partial": 0,
-  "lineups_available_flag": 42,
+  "lineups_available_flag": 44,
   "lineups_complete_by_source": {
-    "365scores.com": 42
+    "365scores.com": 44
   },
-  "lineups_365_games": 42,
-  "lineups_starters_total": 924,
+  "lineups_365_games": 44,
+  "lineups_starters_total": 968,
   "referee": 44,
   "referee_ar": 6,
   "venue": 86,
   "venue_ar": 67,
-  "attendance": 37,
-  "channel": 20,
-  "channels_list": 0,
+  "attendance": 39,
+  "channel": 38,
+  "channels_list": 38,
   "var_referees": 0,
   "commentator": 52,
   "fotmob_id": 0,
-  "espn_id": 2,
+  "espn_id": 6,
   "per_competition": {
     "دوري المؤتمر الأوروبي": {
       "total": 18,
@@ -31,7 +31,7 @@
     },
     "كأس ملك إسبانيا": {
       "total": 16,
-      "lineups_complete": 5,
+      "lineups_complete": 7,
       "referee": 12,
       "venue": 16,
       "channel": 5
@@ -76,7 +76,7 @@
       "lineups_complete": 0,
       "referee": 2,
       "venue": 8,
-      "channel": 8
+      "channel": 0
     },
     "كأس الكونفدرالية الأفريقية": {
       "total": 7,

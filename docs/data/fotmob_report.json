@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T20:09:24.701056+02:00",
+  "updated_at": "2026-12-15T21:56:32.405716+02:00",
   "source": "fotmob",
   "window_days": {
     "back": 1,
@@ -407,13 +407,6 @@
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "El Qanah FC",
-      "away": "Al Ittehad",
-      "kickoff": "2026-12-15T20:00:00+02:00",
-      "competition": "Premier League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
       "home": "Wadi Degla",
       "away": "Ceramica Cleopatra",
       "kickoff": "2026-12-15T20:00:00+02:00",
@@ -432,6 +425,13 @@
       "away": "Malaga",
       "kickoff": "2026-12-15T20:00:00+02:00",
       "competition": "Copa del Rey - 3rd Round",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "El Qanah FC",
+      "away": "Al Ittehad",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "competition": "Premier League",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {

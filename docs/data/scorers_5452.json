@@ -49,7 +49,7 @@
     {
       "rank": 3,
       "name": "Ali Saleh",
-      "player_ar": null,
+      "player_ar": "علي صالح",
       "player_id": 55237,
       "team": "UAE",
       "team_ar": "الإمارات",
@@ -61,12 +61,13 @@
       "yellow_cards": 1,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/55237",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 4,
       "name": "Nicolas Gimenez",
-      "player_ar": null,
+      "player_ar": "نيكولاس خيمينيز",
       "player_id": 15447,
       "team": "UAE",
       "team_ar": "الإمارات",
@@ -78,12 +79,13 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/15447",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 5,
       "name": "Ousmane Camara",
-      "player_ar": null,
+      "player_ar": "عثمان كمارا",
       "player_id": 102220,
       "team": "UAE",
       "team_ar": "الإمارات",
@@ -95,7 +97,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/102220",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 6,
@@ -134,7 +137,7 @@
     {
       "rank": 8,
       "name": "Abdullah Al Salem",
-      "player_ar": null,
+      "player_ar": "عبدالله آل سالم",
       "player_id": 4738,
       "team": "Saudi Arabia",
       "team_ar": "السعودية",
@@ -146,7 +149,8 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4738",
-      "matches_played": null
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 9,

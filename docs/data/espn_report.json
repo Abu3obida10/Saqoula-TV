@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T20:09:40.187401+02:00",
+  "updated_at": "2026-12-15T21:56:46.254678+02:00",
   "source": "espn.com",
   "targets": 58,
   "groups": 21,
@@ -12,8 +12,8 @@
   "matched": 35,
   "match_rate_pct": 32.1,
   "summaries": 35,
-  "lineups_any": 0,
-  "lineups_complete": 0,
+  "lineups_any": 2,
+  "lineups_complete": 2,
   "fixtures_completed": 35,
   "standings": {
     "eng.1": 20,
@@ -70,7 +70,16 @@
     "gameInfo": [
       "venue"
     ],
-    "home_roster_first": []
+    "home_roster_first": [
+      "active",
+      "athlete",
+      "formationPlace",
+      "jersey",
+      "position",
+      "starter",
+      "subbedIn",
+      "subbedOut"
+    ]
   },
   "endpoints": [
     {

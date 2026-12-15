@@ -1,19 +1,19 @@
 {
-  "started_at": "2026-12-15T20:18:42.293195+02:00",
+  "started_at": "2026-12-15T22:02:24.009895+02:00",
   "base": "https://madrid-live.mostafahassan1582000.workers.dev",
   "files": {
     "match_center.json": {
       "ok": true,
-      "bytes": 245296,
+      "bytes": 247202,
       "error": null,
       "items": 860,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_center.json"
     },
     "live_ticks.json": {
       "ok": true,
-      "bytes": 3247070,
+      "bytes": 3354992,
       "error": null,
-      "items": 401,
+      "items": 411,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/live_ticks.json"
     },
     "lineups_index.json": {
@@ -102,21 +102,21 @@
     },
     "match_stats.json": {
       "ok": true,
-      "bytes": 7223611,
+      "bytes": 7311037,
       "error": null,
-      "items": 431,
+      "items": 436,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_stats.json"
     },
     "match_goals.json": {
       "ok": true,
-      "bytes": 215573,
+      "bytes": 215688,
       "error": null,
-      "items": 626,
+      "items": 627,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_goals.json"
     },
     "match_events.json": {
       "ok": true,
-      "bytes": 7150387,
+      "bytes": 7150336,
       "error": null,
       "items": 391,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_events.json"
@@ -164,8 +164,8 @@
     "live_digest.json": {
       "ok": true,
       "error": null,
-      "bytes": 2114,
-      "items": 4
+      "bytes": 1999,
+      "items": 6
     }
   },
   "files_rejected": [
@@ -185,20 +185,20 @@
     "match_goals.json"
   ],
   "join": {
-    "by_365_id": 524,
+    "by_365_id": 527,
     "channel_rows": 30,
     "fixtures": 109
   },
   "live": {
-    "rows": 4,
-    "matched_to_our_game_id": 4,
-    "served_at_utc": "2026-12-15T18:18:54.683Z",
-    "fixtures_touched": 4
+    "rows": 6,
+    "matched_to_our_game_id": 5,
+    "served_at_utc": "2026-12-15T20:02:46.879Z",
+    "fixtures_touched": 5
   },
   "fixtures_channels": {
     "fixtures": 109,
     "matched": 103,
-    "channel_filled": 26,
+    "channel_filled": 25,
     "commentator_filled": 26,
     "venue_filled": 0,
     "satellites_filled": 21,
@@ -218,10 +218,10 @@
     "applied": 0
   },
   "scorers": {
-    "files": 27,
-    "rows": 360,
-    "name_filled": 155,
-    "value_filled": 7,
+    "files": 28,
+    "rows": 375,
+    "name_filled": 159,
+    "value_filled": 13,
     "files_matched": 20
   },
   "lineups": {
@@ -247,16 +247,16 @@
     "table": 0,
     "fixture_venue": 0,
     "errors": {
-      "2026-12-15|18:00|ys:316488|ys:101766": "http_404",
-      "2026-12-15|18:00|ys:205190|ys:608449": "http_404",
-      "2026-12-15|18:00|ys:4031|ys:8603": "http_404",
-      "2026-12-15|18:00|ys:189639|ys:9864": "http_404",
-      "2026-12-15|17:30|ys:2530|ys:101915": "http_404",
       "2026-12-15|20:00|ys:9857|ys:8540": "http_404",
       "2026-12-15|20:00|ys:8456|ys:8484": "http_404",
       "2026-12-15|20:00|ys:8394|ys:8634": "http_404",
       "2026-12-15|20:00|ys:8554|ys:8302": "http_404",
       "2026-12-15|20:00|ys:161849|ys:10205": "http_404",
+      "2026-12-15|18:00|ys:205190|ys:608449": "http_404",
+      "2026-12-15|18:00|ys:4031|ys:8603": "http_404",
+      "2026-12-15|18:00|ys:189639|ys:9864": "http_404",
+      "2026-12-15|18:00|ys:316488|ys:101766": "http_404",
+      "2026-12-15|17:30|ys:2530|ys:101915": "http_404",
       "2026-12-15|15:00|ys:178268|ys:316504": "http_404",
       "2026-12-15|14:50|ys:101911|ys:101919": "http_404",
       "2026-12-16|14:30|ys:177356|ys:1523706": "http_404",
@@ -377,12 +377,12 @@
   },
   "coverage_after": {
     "fixtures": 109,
-    "channel": 46,
+    "channel": 38,
     "commentator": 39,
     "venue_ar": 67,
     "satellites": 26,
     "lineups": 92
   },
-  "finished_at": "2026-12-15T20:19:31.366050+02:00",
-  "seconds": 49.1
+  "finished_at": "2026-12-15T22:03:59.379968+02:00",
+  "seconds": 95.4
 }
