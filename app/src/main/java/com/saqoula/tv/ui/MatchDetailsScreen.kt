@@ -60,7 +60,7 @@ import com.saqoula.tv.ui.theme.SoftWhite
 /**
  * صفحة تفاصيل المباراة: الفريقين والشعارين والنتيجة والقناة والمعلق، وآخر 5 مباريات
  * وترتيب كل فريق من team_<club>.json، وجدول الهدافين بصورهم من scorers_<club>.json،
- * ونجمة «★» لكل فريق لإضافته للمفضلة، ومن 0.16.0 زر «· ذكّرني قبل المباراة»
+ * ونجمة «★» لكل فريق لإضافته للمفضلة، ومن 0.16.0 زر «🔔 ذكّرني قبل المباراة»
  * (15 / 30 / 60 دقيقة) اللي بيجدول تنبيه بـAlarmManager.
  * من 0.20.0 اسم كل فريق بقى قابل للضغط وبيفتح صفحة الفريق.
  * من 0.29.0 القناة والمعلق بقوا في شريط بارز تحت النتيجة (BroadcastBar) بدل سطرين
@@ -217,7 +217,7 @@ fun MatchDetailsScreen(
                     modifier = Modifier.weight(1.15f),
                 )
                 // 0.31.0: عمود «أحداث المباراة» جنب الهدافين — نفس الحقول الجديدة
-                // اللي في matches.json (استاد/حكم/أهداف) وبيظهر «لم يُعلن» لو لسه مش موجودة.
+                // اللي في matches.json (استاد/حكم/أهداف)، وبيظهر «لم يُعلن» لو لسه مش موجودة.
                 EventsColumn(
                     match = match,
                     homeName = homeName,
@@ -239,7 +239,7 @@ fun MatchDetailsScreen(
 /**
  * عمود «أحداث المباراة» (0.31.0): الاستاد والحكم والأهداف بصور اللاعبين.
  *
- * - الاستاد والحكم بيقرأوا من الحقول الجديدة، ولوcast null بيتكتب «لم يُعلن»
+ * - الاستاد والحكم بيقرأوا من الحقول الجديدة، ولو الحقل null بيتكتب «لم يُعلن»
  *   (مش سطر فاضي ولا كراش).
  * - الأهداف: صورة دائرية 24dp + اسم اللاعب + الدقيقة، وشعار الفريق 16dp لو المصدر
  *   حدد الهدف لمين. بحد أقصى 5 أهداف عشان العمود يفضل جوه الـ395dp.
@@ -277,6 +277,14 @@ private fun EventsColumn(
         Text(text = "الأهداف", color = Muted, fontSize = SaqoulaType.caption)
         if (goals.isEmpty()) {
             Text(text = "مفيش أهداف", color = Muted, fontSize = SaqoulaType.caption)
+            if (match.venue == null && match.referee == null) {
+                Text(
+                    text = "بيانات المباراة لسه واصلة من المصدر",
+                    color = Muted,
+                    fontSize = SaqoulaType.caption,
+                    maxLines = 2,
+                )
+            }
         } else {
             val shown = goals.take(5)
             shown.forEach { goal ->
@@ -289,15 +297,6 @@ private fun EventsColumn(
                     fontSize = SaqoulaType.caption,
                 )
             }
-        }
-        if (goals.isEmpty() && match.venue == null && match.referee == null) {
-            Spacer(Modifier.width(SaqoulaSpace.S4))
-            Text(
-                text = "استاد وحكم وأهداف المباراة لسه واصلين من المصدر",
-                color = Muted,
-                fontSize = SaqoulaType.caption,
-                maxLines = 3,
-            )
         }
     }
 }
@@ -339,7 +338,7 @@ private fun GoalLine(goal: MatchGoal, homeLogo: String?, awayLogo: String?) {
 }
 
 /**
- * تنبيه المباراة: زر «· ذكّرني قبل المباراة» بيفتح اختيار 15 / 30 / 60 دقيقة،
+ * تنبيه المباراة: زر «🔔 ذكّرني قبل المباراة» بيفتح اختيار 15 / 30 / 60 دقيقة،
  * ولو فيه تنبيه موجود بيظهر باقي قد إيه وبيكون فيه «إلغاء التنبيه».
  */
 @Composable
@@ -366,9 +365,9 @@ private fun ReminderRow(match: ClubMatch, homeName: String, awayName: String) {
             )
             ChipButton(
                 label = when {
-                    !masterOn -> "· التنبيهات مقفولة من الإعدادات"
-                    alert != null -> "· قبل ${alert.minutesBefore} دقيقة"
-                    else -> "· ذكّرني قبل المباراة"
+                    !masterOn -> "🔔 التنبيهات مقفولة من الإعدادات"
+                    alert != null -> "🔔 قبل ${alert.minutesBefore} دقيقة"
+                    else -> "🔔 ذكّرني قبل المباراة"
                 },
                 selected = alert != null,
                 onAction = {
