@@ -35,9 +35,12 @@ import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.FavoritesRepository
+import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
+import com.saqoula.tv.image.ImageDiskCache
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.AboutScreen
 import com.saqoula.tv.ui.AllAppsScreen
@@ -155,6 +158,9 @@ class MainActivity : ComponentActivity() {
         SaqoulaSettings.load(this)
         SaqoulaLook.load(this)
         FavoritesRepository.load(this)
+        // 0.25.0: كاش البيانات والصور على القرص — بيفتح من غير نت بعد أول تشغيل.
+        DataCache.attach(this)
+        ImageDiskCache.attach(this)
         // قنوات الإشعارات بتتعمل بدري، ولو فتحنا التطبيق من ضغطة على إشعار بنحفظ المباراة.
         SaqoulaNotifications.ensureChannels(this)
         readNotificationIntent(intent)
@@ -218,15 +224,16 @@ private fun SaqoulaApp() {
     // بيرجّعه للرئيسية بعد ما الاسم يتحفظ.
     var welcomeShowing by remember { mutableStateOf(!SaqoulaSettings.state.welcomeSeen) }
 
-    // صفحة الفريق بترجع للمكان اللي اتفتحت منه (الترتيب أو تفاصيل المباراة).
+    // صفحة الفريق بترجع للمكان اللي اتفدحت منه (الترتيب أو تفاصيل المباراة).
     var teamReturn by remember { mutableStateOf<Screen>(Screen.Home) }
     val openTeam: (String, String?) -> Unit = { name, arabic ->
         teamReturn = screen
         screen = Screen.TeamDetails(name, arabic.orEmpty())
     }
 
-    // نسخة واحدة من قايمة المباريات بتتقرأ من الشبكة مرة واحدة وتتشارك بين الشاشات.
-    LaunchedEffect(Unit) {
+    // نسخة واحدة من قايمة المباريات بتتقرأ من الشبكة مرة واحدة وبتتشارك بين الشاشات.
+    // 0.25.0: المفتاح فيه RefreshBus.tick عشان زرار «تحديث» يجبر تنزيل جديد للمباريات.
+    LaunchedEffect(RefreshBus.tick) {
         val fresh = RemoteData.matches()
         if (!fresh.isNullOrEmpty()) {
             matches = fresh
@@ -241,6 +248,12 @@ private fun SaqoulaApp() {
     LaunchedEffect(Unit) {
         val clubs = RemoteData.clubs()
         if (!clubs.isNullOrEmpty()) ClubDirectory.load(clubs)
+    }
+
+    // 0.25.0: بعد أول تشغيل بنزّل كل ملفات البيانات الأساسية مرة واحدة في الخلفية
+    // (بحد أقصى 3 طلبات في نفس الوقت) عشان التطبيق يبقى كامل من غير نت بعد كده.
+    LaunchedEffect(RefreshBus.tick) {
+        RemoteData.prefetch()
     }
 
     // تنبيهات الأذان: بنجيب مواقيت النهارده وبكرة وبعده (المدينة من الإعدادات) ونجدولهم.

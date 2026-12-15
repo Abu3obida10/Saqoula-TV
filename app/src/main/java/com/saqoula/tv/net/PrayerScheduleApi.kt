@@ -33,21 +33,30 @@ object PrayerScheduleApi {
     )
 
     suspend fun times(city: PrayerCity, date: LocalDate): PrayerTimes? = withContext(Dispatchers.IO) {
-        try {
-            val link = "$ENDPOINT/${date.format(stampFormat)}" +
-                "?latitude=${city.latitude}&longitude=${city.longitude}&method=5"
-            val connection = (URL(link).openConnection() as HttpURLConnection).apply {
-                requestMethod = "GET"
-                connectTimeout = TIMEOUT_MS
-                readTimeout = TIMEOUT_MS
-                setRequestProperty("User-Agent", "SaqoulaTV")
+        // 0.25.0: الطلب بيعدّي على NetGate (3 طلبات في نفس الوقت كحد أقصى).
+        val body = NetGate.limit {
+            var connection: HttpURLConnection? = null
+            try {
+                val link = "$ENDPOINT/${date.format(stampFormat)}" +
+                    "?latitude=${city.latitude}&longitude=${city.longitude}&method=5"
+                connection = (URL(link).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = TIMEOUT_MS
+                    readTimeout = TIMEOUT_MS
+                    setRequestProperty("User-Agent", "SaqoulaTV")
+                }
+                if (connection.responseCode !in 200..299) {
+                    null
+                } else {
+                    connection.inputStream.bufferedReader().use { it.readText() }
+                }
+            } catch (error: Exception) {
+                null
+            } finally {
+                connection?.disconnect()
             }
-            val body = connection.inputStream.bufferedReader().use { it.readText() }
-            connection.disconnect()
-            parse(city.name, body)
-        } catch (error: Exception) {
-            null
         }
+        if (body == null) null else parse(city.name, body)
     }
 
     private fun parse(cityName: String, body: String): PrayerTimes? = try {

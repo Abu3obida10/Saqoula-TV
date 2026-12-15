@@ -46,10 +46,13 @@ import com.saqoula.tv.alerts.Alarms
 import com.saqoula.tv.alerts.MatchAlerts
 import com.saqoula.tv.alerts.PrayerAlerts
 import com.saqoula.tv.alerts.SaqoulaNotifications
+import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.PrayerCities
 import com.saqoula.tv.data.PrayerCity
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SettingsBackup
+import com.saqoula.tv.image.ImageCache
+import com.saqoula.tv.image.ImageDiskCache
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
 import com.saqoula.tv.ui.theme.Gold
@@ -67,14 +70,18 @@ import com.saqoula.tv.ui.theme.Success
 import com.saqoula.tv.update.UpdateStatus
 import com.saqoula.tv.update.Updater
 import java.io.File
+import java.util.Locale
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * شاشة «الإعدادات»: الاسم في الهيدر، مدينة مواقيت الصلاة، الحركة، حجم الخط،
  * حالة الإشعارات ومفاتيح التنبيهات (مباريات + أذان) من 0.16.0،
  * ومن 0.17.0: التحديث الذاتي من GitHub، واختيار الثيم والخط،
- * ومن 0.21.0: «إعادة الترحيب»، ومن 0.23.0: تصدير واستيراد الإعدادات.
+ * ومن 0.21.0: «إعادة الترحيب»، ومن 0.23.0: تصدير واستيراد الإعدادات،
+ * ومن 0.25.0: حجم البيانات المؤقتة على الجهاز وزرار مسحها.
  * كل إعداد بيتحفظ على الجهاز وبيتطبق على طول من غير إعادة تشغيل.
  */
 @Composable
@@ -86,6 +93,18 @@ fun SettingsScreen(onBack: () -> Unit, onReplayWelcome: () -> Unit) {
     var draftName by remember { mutableStateOf(settings.userName) }
     var note by remember { mutableStateOf<String?>(null) }
     var backupPath by remember { mutableStateOf<String?>(null) }
+
+    // 0.25.0: حجم البيانات المؤقتة (بيانات + صور) — بيتحسب على IO وبيتحدث بعد المسح.
+    var cacheSummary by remember { mutableStateOf<String?>(null) }
+    var cacheTick by remember { mutableStateOf(0) }
+    LaunchedEffect(cacheTick) {
+        cacheSummary = withContext(Dispatchers.IO) {
+            val total = DataCache.sizeBytes() + ImageDiskCache.sizeBytes()
+            val files = DataCache.fileCount()
+            val images = ImageDiskCache.fileCount()
+            "المساحة المستخدمة: ${formatBytes(total)} • $files ملف بيانات و$images صورة"
+        }
+    }
 
     // 0.23.0: استيراد الإعدادات من ملف اختاره المستخدم (ACTION_OPEN_DOCUMENT).
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -149,6 +168,42 @@ fun SettingsScreen(onBack: () -> Unit, onReplayWelcome: () -> Unit) {
                     modifier = Modifier.weight(1.15f).fillMaxHeight(),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
                 ) {
+                    // 0.25.0: البيانات المؤقتة — حجمها على الجهاز وزرار مسحها.
+                    item {
+                        SettingsCard(title = "البيانات المؤقتة") {
+                            val scope = rememberCoroutineScope()
+                            Text(
+                                text = "التطبيق بيحفظ آخر نسخة من الأخبار والمباريات وجداول الترتيب " +
+                                    "وصور الشعارات على الجهاز، عشان يفتح ويعرض كل حاجة من غير نت.",
+                                color = Muted,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                text = cacheSummary ?: "المساحة المستخدمة: بيتحسب…",
+                                color = Gold,
+                                fontSize = SaqoulaType.caption,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            ChipButton(
+                                label = "مسح البيانات المؤقتة",
+                                onAction = {
+                                    scope.launch {
+                                        val freed = withContext(Dispatchers.IO) {
+                                            DataCache.clear() + ImageDiskCache.clear()
+                                        }
+                                        ImageCache.clear()
+                                        cacheTick += 1
+                                        note = "اتمسحت البيانات المؤقتة (${formatBytes(freed)}) — " +
+                                            "هترجع تتحمل لوحدها مع أول اتصال بالنت"
+                                    }
+                                },
+                            )
+                        }
+                    }
+
                     // 0.23.0: نسخة احتياطية للإعدادات — ملف JSON واحد للتصدير والمشاركة والاستيراد.
                     item {
                         SettingsCard(title = "نسخة احتياطية للإعدادات") {
@@ -718,4 +773,11 @@ private fun CityRow(city: PrayerCity, selected: Boolean, onSelect: () -> Unit) {
             Text(text = "مختارة", color = Gold, fontSize = SaqoulaType.caption)
         }
     }
+}
+
+/** حجم مقروء بالعربي: كيلو بايت أو ميجا (بيتعرض في كارت البيانات المؤقتة). */
+private fun formatBytes(bytes: Long): String = when {
+    bytes <= 0L -> "0 كيلو بايت"
+    bytes < 1024L * 1024L -> "${bytes / 1024L} كيلو بايت"
+    else -> String.format(Locale.US, "%.1f ميجا", bytes / (1024.0 * 1024.0))
 }
