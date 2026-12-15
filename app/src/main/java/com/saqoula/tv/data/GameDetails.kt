@@ -3,23 +3,39 @@ package com.saqoula.tv.data
 import com.saqoula.tv.net.NetGate
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * تفاصيل مباراة واحدة من docs/data/game_details.json (0.39.0).
- *
- * الملف المنشور حاليًا فيه لكل مباراة: status، الفريقين، الموعد، الملعب (venue /
- * venue_ar)، الحكم (referee / referee_ar)، وlineups_available، وقائمة الأهداف
- * (دقيقة، الفريق، اللاعب، الأسيست، صورة اللاعب، جزاء/عكسي).
- *
- * التشكيلات والتقييمات مش موجودة في الملف المنشور لحد دلوقتي، فالقارئ هنا بيدعمهم
- * **لو ظهروا** في الملف بعد كده: كائن lineups بيتقري لو كان فيه home/away وformation،
- * وكائن ratings بيتقري لو كان فيه تقييم لكل لاعب. أي حقل مش موجود بيتسجل null،
- * ومفيش أي رقم بيتألف من عندنا.
+ * 0.52.0 — كل قيمة فاضية أو وهمية بتيجي من المصدر بتتشال قبل العرض:
+ * «null» و«undefined» و«—» و«0» والفراغ مش بيانات، فمفيش سطر بيتعرض بقيمة منهم.
+ * كل الشاشات بتستعمل [cleanName] عشان الكلمة دي ما تظهرش في أي مكان تاني.
  */
+internal val junkValues: Set<String> = setOf(
+    "null", "nil", "undefined", "none", "n/a", "na", "nan", "-", "—", "--", "0", "٠",
+)
+
+/** نص نضيف أو null — الفراغ والقيم الوهمية بترجع null مش "". */
+internal fun cleanName(raw: String?): String? {
+    val text = raw?.trim().orEmpty()
+    if (text.isEmpty()) return null
+    if (junkValues.contains(text.lowercase(Locale.ROOT))) return null
+    return text
+}
+
+/** رقم لوحده (زي «0» أو «12») — الحكم اللي قيمته رقم مش اسم بيتشال سطره. */
+internal fun isNumericText(raw: String?): Boolean {
+    val text = raw?.trim().orEmpty()
+    if (text.isEmpty()) return false
+    return text.all { it.isDigit() }
+}
+
+internal fun hasArabicLetters(raw: String?): Boolean =
+    raw.orEmpty().any { it in '\u0600'..'\u06FF' }
+
 data class GameGoal(
     val minute: Int?,
     val side: String,
@@ -31,12 +47,15 @@ data class GameGoal(
     val assistAr: String?,
     val ownGoal: Boolean,
     val penalty: Boolean,
+    /** قدم/رأس/ضربة حرة لو المصدر بيبعتها — وإلا null ومفيش نوع بيتكتب. */
+    val goalType: String? = null,
 ) {
-    /** الاسم اللي بيتعرض: العربي الأول، وبعده الإنجليزي. */
+    /** الاسم اللي بيتعرض: العربي ثم الإنجليزي ثم اسم اللاعب العام — والفراغ = "". */
     val displayName: String
-        get() = playerAr?.trim()?.takeUnless { it.isBlank() }
-            ?: player?.trim()?.takeUnless { it.isBlank() }
-            ?: "—"
+        get() = cleanName(playerAr) ?: cleanName(player) ?: ""
+
+    val assistName: String?
+        get() = cleanName(assistAr) ?: cleanName(assist)
 }
 
 /** لاعب واحد في التشكيل. */
@@ -48,19 +67,39 @@ data class LineupPlayer(
     val rating: Double?,
 ) {
     val displayName: String
-        get() = nameAr?.trim()?.takeUnless { it.isBlank() }
-            ?: name?.trim()?.takeUnless { it.isBlank() }
-            ?: "—"
+        get() = cleanName(nameAr) ?: cleanName(name) ?: ""
 }
 
-/** تشكيل المباراة: الخطة + 11 لاعب لكل فريق (لما تكون متاحة). */
+/** تشكيل المباراة: الخطة + 11 لاعب لكل فريق + البدلاء لو موجودين. */
 data class GameLineup(
     val formation: String?,
     val home: List<LineupPlayer>,
     val away: List<LineupPlayer>,
+    val homeBench: List<LineupPlayer> = emptyList(),
+    val awayBench: List<LineupPlayer> = emptyList(),
 ) {
     val isComplete: Boolean get() = home.size >= 11 && away.size >= 11
 }
+
+/** كارت (إنذار/طرد) واحد. */
+data class GameCard(
+    val minute: Int?,
+    val side: String,
+    val player: String?,
+    val playerAr: String?,
+    val image: String?,
+    val red: Boolean,
+) {
+    val displayName: String
+        get() = cleanName(playerAr) ?: cleanName(player) ?: ""
+}
+
+/** سطر إحصائية: اسم عربي + رقم الفريقين. */
+data class GameStatLine(
+    val label: String,
+    val home: Int?,
+    val away: Int?,
+)
 
 /** كل اللي عارفينه عن مباراة واحدة من game_details.json. */
 data class GameDetails(
@@ -74,14 +113,21 @@ data class GameDetails(
     val goals: List<GameGoal>,
     val lineup: GameLineup?,
     val ratings: Map<String, Double>,
+    /** 0.52.0: حقول اختيارية — القسم بيختفي لو مش موجودة في الملف. */
+    val cards: List<GameCard> = emptyList(),
+    val stats: List<GameStatLine> = emptyList(),
+    val attendance: Int? = null,
 ) {
     val venueLabel: String?
-        get() = venueAr?.trim()?.takeUnless { it.isBlank() }
-            ?: venue?.trim()?.takeUnless { it.isBlank() }
+        get() = cleanName(venueAr) ?: cleanName(venue)
 
+    /** «0» أو رقم لوحده مش حكم — بيرجع null وسطر الحكم بيتشال. */
     val refereeLabel: String?
-        get() = refereeAr?.trim()?.takeUnless { it.isBlank() }
-            ?: referee?.trim()?.takeUnless { it.isBlank() }
+        get() = listOfNotNull(cleanName(refereeAr), cleanName(referee))
+            .firstOrNull { !isNumericText(it) }
+
+    val attendanceLabel: Int?
+        get() = attendance?.takeIf { it > 0 }
 }
 
 /** قراءة game_details.json بحذر: أي شكل غلط بيرجع خريطة فاضية بدل كراش. */
@@ -106,15 +152,18 @@ object GameDetailsRepository {
         val ratings = readRatings(item.optJSONObject("ratings"))
         return GameDetails(
             gameId = id,
-            status = item.optString("status").trim().ifBlank { null },
-            venue = item.optString("venue").trim().ifBlank { null },
-            venueAr = item.optString("venue_ar").trim().ifBlank { null },
-            referee = item.optString("referee").trim().ifBlank { null },
-            refereeAr = item.optString("referee_ar").trim().ifBlank { null },
+            status = cleanName(item.optString("status")),
+            venue = cleanName(item.optString("venue")),
+            venueAr = cleanName(item.optString("venue_ar")),
+            referee = cleanName(item.optString("referee")),
+            refereeAr = cleanName(item.optString("referee_ar")),
             lineupsAvailable = item.optBoolean("lineups_available", false),
             goals = readGoals(item.optJSONArray("goals")),
             lineup = readLineup(item),
             ratings = ratings,
+            cards = readCards(item.optJSONArray("cards")),
+            stats = readStats(item.optJSONObject("stats")),
+            attendance = readInt(item, "attendance"),
         )
     }
 
@@ -125,21 +174,47 @@ object GameDetailsRepository {
             val item = array.optJSONObject(index) ?: continue
             goals += GameGoal(
                 minute = readInt(item, "minute"),
-                side = item.optString("team").trim().ifBlank { "home" },
-                playerId = item.optString("player_id").trim().ifBlank { null },
-                player = item.optString("player").trim().ifBlank { null },
-                playerAr = item.optString("player_ar").trim().ifBlank { null },
-                playerImage = item.optString("player_image").trim().ifBlank { null },
-                assist = item.optString("assist").trim().ifBlank { null },
-                assistAr = item.optString("assist_ar").trim().ifBlank { null },
+                side = cleanName(item.optString("team")) ?: "home",
+                playerId = cleanName(item.optString("player_id")),
+                player = cleanName(item.optString("player")),
+                playerAr = cleanName(item.optString("player_ar")),
+                playerImage = cleanName(item.optString("player_image")),
+                assist = cleanName(item.optString("assist")),
+                assistAr = cleanName(item.optString("assist_ar")),
                 ownGoal = item.optBoolean("own_goal", false),
                 penalty = item.optBoolean("penalty", false),
+                goalType = cleanName(item.optString("type"))
+                    ?: cleanName(item.optString("body_part"))
+                    ?: cleanName(item.optString("goal_type")),
             )
         }
-        return goals
+        return goals.sortedBy { it.minute ?: Int.MAX_VALUE }
     }
 
-    /** التشكيل لو الملف بقى فيه كائن lineups (أو home_lineup / away_lineup). */
+    private fun readCards(array: JSONArray?): List<GameCard> {
+        if (array == null) return emptyList()
+        val cards = mutableListOf<GameCard>()
+        for (index in 0 until array.length()) {
+            val item = array.optJSONObject(index) ?: continue
+            val kind = cleanName(item.optString("type"))?.lowercase(Locale.ROOT)
+                ?: cleanName(item.optString("card"))?.lowercase(Locale.ROOT)
+            val name = cleanName(item.optString("player"))
+            val arabic = cleanName(item.optString("player_ar"))
+            if (name == null && arabic == null) continue
+            cards += GameCard(
+                minute = readInt(item, "minute"),
+                side = cleanName(item.optString("team")) ?: "home",
+                player = name,
+                playerAr = arabic,
+                image = cleanName(item.optString("player_image"))
+                    ?: cleanName(item.optString("image")),
+                red = kind?.startsWith("red") == true || item.optBoolean("red", false),
+            )
+        }
+        return cards.sortedBy { it.minute ?: Int.MAX_VALUE }
+    }
+
+    /** التشكيل لو الملف بقى فيه كائن lineups (أو home_lineup / away_lineup) + البدلاء. */
     private fun readLineup(item: JSONObject): GameLineup? {
         val raw = item.optJSONObject("lineups") ?: item.optJSONObject("lineup")
         val home = readPlayers(
@@ -148,10 +223,22 @@ object GameDetailsRepository {
         val away = readPlayers(
             raw?.optJSONArray("away") ?: item.optJSONArray("away_lineup"),
         )
+        val homeBench = readPlayers(
+            raw?.optJSONArray("home_bench") ?: item.optJSONArray("home_bench"),
+        )
+        val awayBench = readPlayers(
+            raw?.optJSONArray("away_bench") ?: item.optJSONArray("away_bench"),
+        )
         if (home.isEmpty() && away.isEmpty()) return null
-        val formation = raw?.optString("formation")?.trim()?.ifBlank { null }
-            ?: item.optString("formation").trim().ifBlank { null }
-        return GameLineup(formation = formation, home = home, away = away)
+        val formation = cleanName(raw?.optString("formation"))
+            ?: cleanName(item.optString("formation"))
+        return GameLineup(
+            formation = formation,
+            home = home,
+            away = away,
+            homeBench = homeBench,
+            awayBench = awayBench,
+        )
     }
 
     private fun readPlayers(array: JSONArray?): List<LineupPlayer> {
@@ -160,17 +247,15 @@ object GameDetailsRepository {
         for (index in 0 until array.length()) {
             val item = array.optJSONObject(index)
             if (item == null) {
-                val plain = array.optString(index).trim()
-                if (plain.isNotBlank()) {
-                    players += LineupPlayer(plain, null, null, null, null)
-                }
+                val plain = cleanName(array.optString(index)) ?: continue
+                players += LineupPlayer(plain, null, null, null, null)
                 continue
             }
             players += LineupPlayer(
-                name = item.optString("name").trim().ifBlank { null },
-                nameAr = item.optString("name_ar").trim().ifBlank { null },
+                name = cleanName(item.optString("name")),
+                nameAr = cleanName(item.optString("name_ar")),
                 number = readInt(item, "number"),
-                position = item.optString("position").trim().ifBlank { null },
+                position = cleanName(item.optString("position")),
                 rating = readDouble(item, "rating"),
             )
         }
@@ -189,6 +274,62 @@ object GameDetailsRepository {
         return result
     }
 
+    /** أسماء الإحصائيات المعروفة بس — أي مفتاح تاني بيتجاهل. */
+    private val knownStats: List<Pair<String, String>> = listOf(
+        "possession" to "الاستحواذ",
+        "shots" to "التسديدات",
+        "shots_on_target" to "على المرمى",
+        "corners" to "الركنيات",
+        "fouls" to "الأخطاء",
+        "offsides" to "التسلل",
+        "yellow_cards" to "بطاقات صفراء",
+        "red_cards" to "بطاقات حمراء",
+        "passes_accuracy" to "دقة التمرير",
+        "passes" to "التمريرات",
+    )
+
+    private fun readStats(raw: JSONObject?): List<GameStatLine> {
+        if (raw == null) return emptyList()
+        val rows = mutableListOf<GameStatLine>()
+        knownStats.forEach { (key, label) ->
+            val value = runCatching { raw.get(key) }.getOrNull()
+            val pair = statPair(value)
+                ?: (readInt(raw, key + "_home") to readInt(raw, key + "_away"))
+            if (pair.first == null && pair.second == null) return@forEach
+            rows += GameStatLine(label = label, home = pair.first, away = pair.second)
+        }
+        return rows
+    }
+
+    private fun statPair(value: Any?): Pair<Int?, Int?>? = when (value) {
+        null -> null
+        is JSONObject -> readInt(value, "home") to readInt(value, "away")
+        is JSONArray -> arrayPair(value)
+        is Number -> value.toInt() to null
+        is String -> {
+            val numbers = value.split('-', ':', '/').mapNotNull { it.trim().toIntOrNull() }
+            when {
+                numbers.size >= 2 -> numbers[0] to numbers[1]
+                numbers.size == 1 -> numbers[0] to null
+                else -> null
+            }
+        }
+
+        else -> null
+    }
+
+    private fun arrayPair(array: JSONArray): Pair<Int?, Int?> {
+        fun at(index: Int): Int? {
+            if (index >= array.length()) return null
+            return when (val item = runCatching { array.get(index) }.getOrNull()) {
+                is Number -> item.toInt()
+                is String -> item.trim().toIntOrNull()
+                else -> null
+            }
+        }
+        return at(0) to at(1)
+    }
+
     private fun readInt(item: JSONObject, key: String): Int? {
         if (!item.has(key) || item.isNull(key)) return null
         val value = item.optInt(key, Int.MIN_VALUE)
@@ -204,9 +345,8 @@ object GameDetailsRepository {
 
 /**
  * تحميل game_details.json: الشبكة ← الكاش على القرص ← آخر نسخة في الذاكرة ← null.
- * بينادي عليه شاشة «كل المباريات» (الملعب في الصف) وصفحة التفاصيل (التشكيل
- * وأهم اللاعبين). نسخة واحدة في الذاكرة لمدة 10 دقايق عشان التنقل بين الشاشات
- * ما يعملش تحميل جديد كل مرة على جهاز 1 جيجا.
+ * بينادي عليه شاشة «كل المباريات» وصفحة التفاصيل. نسخة واحدة في الذاكرة لمدة
+ * 10 دقايق عشان التنقل بين الشاشات ما يعملش تحميل جديد كل مرة على جهاز 1 جيجا.
  */
 object GameDetailsSource {
 
