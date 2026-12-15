@@ -26,12 +26,12 @@ jobs:
         continue-on-error: true
         run: python scripts/collect_matches.py --only matches
 
-      # 0.18.0: كل مباريات اليوم + الـ7 أيام الجاية من 5 بطولات ← docs/data/fixtures.json
+      # 0.18.0: كل مباريات اليوم + الـ7 أيام الجاية من 5 بطولات → docs/data/fixtures.json
       - name: Collect all fixtures
         continue-on-error: true
         run: python scripts/collect_fixtures.py
 
-      # 0.20.0: جداول الترتيب الكاملة للبطولات المهمة ← docs/data/standings.json
+      # 0.20.0: جدول الترتيب الكامل للبطولات المهمة → docs/data/standings.json
       - name: Collect standings
         continue-on-error: true
         run: python scripts/collect_standings.py
@@ -48,7 +48,7 @@ jobs:
         continue-on-error: true
         run: python scripts/enrich_arabic.py
 
-      # 0.29.0: القناة الناقلة لكل مباراة قادمة (مش مباريات اليوم بس) + تكملة الأسماء العربية
+      # 0.29.0: القنوات الناقلة لكل مباراة (مش مباريات اليوم بس) + تكملة الأسماء العربية
       - name: Collect match channels
         continue-on-error: true
         run: python scripts/collect_channels.py
@@ -58,16 +58,29 @@ jobs:
         continue-on-error: true
         run: python scripts/enrich_clubs.py
 
-      # 0.31.0: الاستاد والحكم والتشكيلات وأهداف كل فريق بصور اللعيبة ← docs/data/game_details.json
+      # 0.31.0: الاستاد والحكم والتشكيلات وأهداف كل فريق بصور اللاعبين → docs/data/game_details.json
       - name: Collect match details
         continue-on-error: true
         run: python scripts/collect_game_details.py
 
-      # إحصائيات اللاعبين الكاملة في ملفات الهدافين: جزاءات (سجل/ضيّع) وتقييم وكروت وتمريرات
-      # ← docs/data/scorers_*.json وكاش docs/data/player_stats.json (تحديث كل 24 ساعة)
+      # إحصائيات اللاعبين الكاملة في ملفات الهدافين: جزاءات (سجل/ضيّع) وتقييم وكرت وتمريرات
+      # → docs/data/scorers_*.json وكاش docs/data/player_stats.json (تحت كل 24 ساعة)
       - name: Enrich scorer statistics
         continue-on-error: true
         run: python scripts/enrich_scorers.py
+
+      # 0.32.0: فحص كل مصادر القنوات اللي بعتها صاحب المشروع (تيليجرام/مواقع/X)
+      # → docs/data/sources.json (ok / blocked / empty / error + أول 3 عناصر فعلية)
+      - name: Probe sources
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/probe_sources.py
+
+      # 0.32.0: القنوات من المصادر الشغالة بس + أسماء أندية عربية إضافية → fixtures.json
+      - name: Channels from sources
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/collect_source_channels.py
 
       - name: Commit data
         run: |
@@ -75,6 +88,6 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add docs/data
           git diff --staged --quiet || git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
-          # حد ممكن يكون دفع كود في نفس وقت التجميع — الـrebase بيمنع فشل الـpush
+          # حد ممكن يكون دفع كود في نفس وقت التجديد — الـrebase بيمنع فشل الـpush
           git pull --rebase --autostash origin main
           git push
