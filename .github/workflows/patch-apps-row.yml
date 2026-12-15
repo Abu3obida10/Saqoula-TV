@@ -1,0 +1,30 @@
+name: Patch apps row
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply patch
+        run: python3 scripts/patch_apps_row.py
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "Pally"
+          git config user.email "pally@users.noreply.github.com"
+          git add -A
+          git commit -m "0.63.0: صف التطبيقات 13 خانة متساوية وخلفية زي كروت الرئيسية"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          git --no-pager log --oneline -3
