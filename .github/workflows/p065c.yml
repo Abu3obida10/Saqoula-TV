@@ -1,0 +1,159 @@
+name: p065c
+on:
+  workflow_dispatch:
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          python3 - <<'PY'
+          import pathlib
+          ROOT = pathlib.Path('.')
+          path = 'app/src/main/java/com/saqoula/tv/ui/TvPlayerScreen.kt'
+          p = ROOT / path
+          t = p.read_text(encoding='utf-8')
+          if 'activeUrl' in t:
+              print('ALREADY')
+          else:
+              pairs = []
+              pairs.append((
+                  'import androidx.media3.datasource.DefaultDataSource',
+                  'import androidx.media3.datasource.DefaultDataSource\n'
+                  'import androidx.media3.datasource.HttpDataSource'))
+              pairs.append((
+                  'import com.saqoula.tv.data.PlayerResume',
+                  'import com.saqoula.tv.data.PlayerResume\n'
+                  'import com.saqoula.tv.data.PlayerSource\n'
+                  'import com.saqoula.tv.data.SourceAttempt\n'
+                  'import com.saqoula.tv.data.StreamHealth'))
+              pairs.append((
+                  'private const val SLOW_SOURCE_TEXT',
+                  'private const val ATTEMPT_SECONDS = 10\n'
+                  'private const val MAX_ATTEMPTS = 6\n'
+                  'private const val SLOW_SOURCE_TEXT'))
+              pairs.append((
+                  '    closeLabel: String = "قناة تانية",\n    subtitleUrl: String? = null,\n) {',
+                  '    closeLabel: String = "قناة تانية",\n'
+                  '    subtitleUrl: String? = null,\n'
+                  '    sources: List<PlayerSource> = emptyList(),\n'
+                  '    onOpenIptv: (() -> Unit)? = null,\n) {'))
+              pairs.append((
+                  '    var attempt by remember { mutableStateOf(0) }',
+                  '    var attempt by remember { mutableStateOf(0) }\n'
+                  '    val plan = remember(url, sources, attempt) {\n'
+                  '        val base = if (sources.isEmpty()) {\n'
+                  '            listOf(PlayerSource("المصدر الأساسي", url.trim()))\n'
+                  '        } else {\n'
+                  '            sources.filter { it.url.isNotBlank() }\n'
+                  '        }\n'
+                  '        StreamHealth.rank(context, base.distinctBy { it.url })\n'
+                  '    }\n'
+                  '    val maxTries = remember(plan) {\n'
+                  '        kotlin.math.min(plan.size, MAX_ATTEMPTS).coerceAtLeast(1)\n'
+                  '    }\n'
+                  '    var sourceIndex by remember(url) { mutableStateOf(0) }\n'
+                  '    var tried by remember(url) { mutableStateOf<List<SourceAttempt>>(emptyList()) }\n'
+                  '    var activeUrl by remember(url) { mutableStateOf(url.trim()) }\n'
+                  '    var firstFrameMs by remember(url) { mutableStateOf(0L) }\n'
+                  '    val openedAt = remember(url) { System.currentTimeMillis() }'))
+              pairs.append((
+                  '    fun activate(index: Int) {',
+                  '    fun failedSource(status: String) {\n'
+                  '        val index = sourceIndex\n'
+                  '        val source = plan.getOrNull(index) ?: plan.firstOrNull()\n'
+                  '        val target = source?.url ?: activeUrl\n'
+                  '        val label = source?.label ?: ("المصدر " + (index + 1))\n'
+                  '        StreamHealth.markFailed(context, target)\n'
+                  '        tried = tried + SourceAttempt(label, status)\n'
+                  '        val next = index + 1\n'
+                  '        if (next < plan.size && next < maxTries) {\n'
+                  '            sourceIndex = next\n'
+                  '            errorText = null\n'
+                  '            errorCode = null\n'
+                  '            note = "محاولة " + (next + 1) + " من " + maxTries\n'
+                  '            activeUrl = plan[next].url\n'
+                  '        } else {\n'
+                  '            errorCode = status\n'
+                  '            errorText = "القناة دي مش شغالة في قوايمك (جربت " + tried.size + " مصدر)"\n'
+                  '            errorHint = "اتجرب كل المصادر والجودات اللي عندك"\n'
+                  '        }\n'
+                  '    }\n'
+                  '\n'
+                  '    fun activate(index: Int) {'))
+              pairs.append((
+                  '    LaunchedEffect(exo, url, attempt) {\n'
+                  '        SaqoulaAudio.stop()',
+                  '    LaunchedEffect(exo, activeUrl, attempt) {\n'
+                  '        SaqoulaAudio.stop()'))
+              pairs.append((
+                  '        ready = false\n        val clean = url.trim()',
+                  '        ready = false\n        val clean = activeUrl'))
+              pairs.append((
+                  '            if (hasFrame || videoWidth() > 0) break\n'
+                  '            loadSeconds += 1\n'
+                  '            if (loadSeconds == 15 && errorText == null) {\n'
+                  '                errorCode = errorCode ?: "NO_FIRST_FRAME_15S"\n'
+                  '                errorHint = "المصدر بطيء — جرّب تاني أو اختار قناة تانية"\n'
+                  '                errorText = SLOW_SOURCE_TEXT\n'
+                  '            }\n'
+                  '            if (loadSeconds >= 30) {\n'
+                  '                onClose()\n'
+                  '                break\n'
+                  '            }',
+                  '            if (hasFrame || videoWidth() > 0) {\n'
+                  '                if (firstFrameMs == 0L) firstFrameMs = System.currentTimeMillis()\n'
+                  '                StreamHealth.markOk(context, activeUrl)\n'
+                  '                break\n'
+                  '            }\n'
+                  '            loadSeconds += 1\n'
+                  '            if (loadSeconds >= ATTEMPT_SECONDS) {\n'
+                  '                failedSource(errorCode ?: ("مفيش فريم في " + ATTEMPT_SECONDS + " ثواني"))\n'
+                  '                break\n'
+                  '            }'))
+              pairs.append((
+                  '                errorCode = errorCodeLine(error)',
+                  '                val httpStatus = httpStatusOf(error)\n'
+                  '                errorCode = if (httpStatus != null) "HTTP " + httpStatus else errorCodeLine(error)'))
+              pairs.append((
+                  '/**\n * 0.63.0: بيخلي نافذة المشغّل',
+                  'private fun httpStatusOf(error: Throwable?): Int? {\n'
+                  '    var cause: Throwable? = error\n'
+                  '    var guard = 0\n'
+                  '    while (cause != null && guard < 6) {\n'
+                  '        if (cause is HttpDataSource.InvalidResponseCodeException) return cause.responseCode\n'
+                  '        cause = cause.cause\n'
+                  '        guard += 1\n'
+                  '    }\n'
+                  '    return null\n'
+                  '}\n'
+                  '\n'
+                  '/**\n * 0.63.0: بيخلي نافذة المشغّل'))
+              pairs.append((
+                  '        parts.add("الرابط ${maskedUrl(url)}")',
+                  '        parts.add("الرابط ${maskedUrl(activeUrl)}")\n'
+                  '        parts.add("الصيغة " + if (activeUrl.lowercase(Locale.US).contains(".m3u8")) "HLS" else "TS")\n'
+                  '        parts.add(if (firstFrameMs > 0L) "أول فريم وصل" else "أول فريم لسه")\n'
+                  '        parts.add("من البدء " + playerClock(System.currentTimeMillis() - openedAt))\n'
+                  '        parts.add("المحاولة " + (sourceIndex + 1) + " من " + maxTries)'))
+              for old, new in pairs:
+                  assert t.count(old) == 1, old[:50]
+                  t = t.replace(old, new)
+              p.write_text(t, encoding='utf-8')
+              print('OK c')
+          PY
+          set -e
+          git config user.name "saqoula-bot"
+          git config user.email "saqoula-bot@users.noreply.github.com"
+          rm -f .github/workflows/p065c.yml
+          git add -A
+          git commit -m "0.67.0-c: player tries every source for 10s + stream health"
+          git pull --rebase origin main
+          git push origin HEAD:main
