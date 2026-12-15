@@ -96,8 +96,8 @@
       "stage": "",
       "home_name_ar": "الأهلي",
       "away_name_ar": "الاتحاد",
-      "venue": "Cairo International Stadium",
-      "venue_ar": "استاد القاهرة الدولي",
+      "venue": "Al Salam Stadium",
+      "venue_ar": "استاد السلام",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -397,5 +397,5 @@
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-15T12:10:59.199325+02:00"
+  "fetched_at": "2026-12-15T14:46:43.531765+02:00"
 }

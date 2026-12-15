@@ -1,0 +1,296 @@
+{
+  "updated_at": "2026-12-15T14:50:26.398028+02:00",
+  "matches_total": 109,
+  "commentator_before": 0,
+  "commentator_after": 6,
+  "referee_before": 42,
+  "referee_after": 42,
+  "referee_arabic_before": 0,
+  "referee_arabic_after": 0,
+  "venue_before": 63,
+  "venue_after": 63,
+  "venue_arabic_before": 62,
+  "venue_arabic_after": 62,
+  "matches_json_cards_linked": 3,
+  "game_details_fields_filled": 12,
+  "added_this_run": {
+    "commentator_ar": 6,
+    "referee_ar": 0,
+    "venue_ar": 0
+  },
+  "conflicts_skipped": [],
+  "skipped_unmatched": [
+    {
+      "source": "kooora.com",
+      "match": "أوروبا - مالاجا",
+      "reason": "مفيش مباراة مطابقة"
+    },
+    {
+      "source": "kooora.com",
+      "match": "زامورا - ريال بيتيس",
+      "reason": "مفيش مباراة مطابقة"
+    },
+    {
+      "source": "kooora.com",
+      "match": "قرطاجنة - إشبيلية",
+      "reason": "مفيش مباراة مطابقة"
+    },
+    {
+      "source": "kooora.com",
+      "match": "أنتقيرة - فياريال",
+      "reason": "مفيش مباراة مطابقة"
+    }
+  ],
+  "sources": [
+    {
+      "name": "kooora.com (جدول مباريات اليوم والمعلقين)",
+      "kind": "site",
+      "status": "ok",
+      "note": "1 مقالة"
+    },
+    {
+      "name": "kooora.com: القنوات الناقلة جدول مباريات اليوم الثلاثاء 15 ديسمبر 2026 .. القنوات الناقلة وا",
+      "kind": "site",
+      "status": "ok",
+      "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba",
+      "note": "14 مباراة في الجدول، 10 بمعلق، تاريخ (15, 12)"
+    },
+    {
+      "name": "yallakora.com (صفحة المباراة 4789398)",
+      "kind": "site",
+      "status": "error",
+      "note": "no_fields:cntr|cntsPopup|copyright|info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-head",
+      "url": "https://www.yallakora.com/ksa-league/3040/match/115188/%d8%a7%d9%84%d8%ad%d8%b2%d9%85-%d8%a7%d9%84%d9%82%d8%a7%d8%af%d8%b3%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a"
+    },
+    {
+      "name": "yallakora.com (صفحة المباراة 4804785)",
+      "kind": "site",
+      "status": "error",
+      "note": "no_fields:cntr|cntsPopup|copyright|info |info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--stick",
+      "url": "https://www.yallakora.com/egyptian-league/3031/match/112126/%d8%a7%d9%84%d8%ac%d9%88%d9%86%d8%a9-%d8%a3%d8%a8%d9%88-%d9%82%d9%8a%d8%b1-%d9%84%d9%84%d8%a7%d8%b3%d9%85%d8%af%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
+    },
+    {
+      "name": "yallakora.com (صفحة المباراة 4789401)",
+      "kind": "site",
+      "status": "error",
+      "note": "no_fields:cntr|cntsPopup|copyright|info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-head",
+      "url": "https://www.yallakora.com/ksa-league/3040/match/115189/%d8%a3%d9%87%d9%84%d9%8a-%d8%ac%d8%af%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d9%81%d9%80%d9%80%d9%80%d9%80%d9%80%d8%a7%d9%82-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a"
+    },
+    {
+      "name": "yallakora.com (صفحة المباراة 4804787)",
+      "kind": "site",
+      "status": "error",
+      "note": "no_fields:cntr|cntsPopup|copyright|info |info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--stick",
+      "url": "https://www.yallakora.com/egyptian-league/3031/match/112130/%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%b3%d9%83%d9%86%d8%af%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a"
+    },
+    {
+      "name": "yallakora.com (صفحة المباراة 4886862)",
+      "kind": "site",
+      "status": "error",
+      "note": "no_fields:cntr|cntsPopup|copyright|info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-head",
+      "url": "https://www.yallakora.com/carabao-cup/3060/match/114217/%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a8%d8%b1%d8%a7%d8%af%d9%81%d9%88%d8%b1%d8%af-%d8%b3%d9%8a%d8%aa%d9%8a-%d9%83%d8%a3%d8%b3-%d9%83%d8%a7%d8%b1%d8%a7%d8%a8%d8%a7%d9%88"
+    },
+    {
+      "name": "yallakora.com (صفحة المباراة 4906030)",
+      "kind": "site",
+      "status": "error",
+      "note": "no_fields:cntr|cntsPopup|copyright|info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-head",
+      "url": "https://www.yallakora.com/copa-del-rey/3073/match/115155/%d8%b1%d9%8a%d8%a7%d9%84-%d8%b3%d8%b1%d9%82%d8%b3%d8%b7%d8%a9-%d8%a8%d8%b1%d8%b4%d9%84%d9%88%d9%86%d8%a9--%d9%83%d8%a3%d8%b3-%d9%85%d9%84%d9%83-%d8%a3%d8%b3%d8%a8%d8%a7%d9%86%d9%8a%d8%a7"
+    },
+    {
+      "name": "yallakora.com (صفحة المباراة 4906033)",
+      "kind": "site",
+      "status": "error",
+      "note": "no_fields:cntr|cntsPopup|copyright|info icon-channel|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-head",
+      "url": "https://www.yallakora.com/copa-del-rey/3073/match/115154/%d9%83%d8%a7%d8%b1%d8%aa%d8%a7%d8%ae%d9%8a%d9%86%d8%a7-%d8%a7%d8%b4%d8%a8%d9%8a%d9%84%d9%8a%d8%a9--%d9%83%d8%a3%d8%b3-%d9%85%d9%84%d9%83-%d8%a3%d8%b3%d8%a8%d8%a7%d9%86%d9%8a%d8%a7"
+    },
+    {
+      "name": "yallakora.com (صفحة المباراة 4904316)",
+      "kind": "site",
+      "status": "error",
+      "note": "no_fields:cntr|cntsPopup|copyright|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-header izooto-optin--p",
+      "url": "https://www.yallakora.com/african-confederation-cup/3051/match/115120/%d8%b4%d8%a8%d8%a7%d8%a8-%d8%a8%d9%84%d9%88%d8%b2%d8%af%d8%a7%d8%af-%d8%a3%d8%b3-%d9%85%d8%a7%d9%86%d9%8a%d9%85%d8%a7-%d9%8a%d9%88%d9%86%d9%8a%d9%88%d9%86-%d8%a7%d9%84%d9%83%d9%88%d9%86%d9%81%d9%8a%d8%af%d8%b1%d8%a7%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a9"
+    },
+    {
+      "name": "yallakora.com (صفحة المباراة 4741949)",
+      "kind": "site",
+      "status": "error",
+      "note": "no_fields:cntr|cntsPopup|copyright|item|iz-col|iz-row iz-row--flex-end izooto-optin--ctas-container izooto-optin--ctas-container-for-mob|iz-row iz-row--space-btwn|iz-row iz-row--space-btwn iz-row--mobile-col|izooto-optin--content|izooto-optin--message mt-5|izooto-optin--sticky-header izooto-optin--p",
+      "url": "https://www.yallakora.com/epl/3033/match/115069/%d8%a8%d8%b1%d9%8a%d9%86%d8%aa%d9%81%d9%88%d8%b1%d8%af-%d9%86%d9%8a%d9%88%d9%83%d8%a7%d8%b3%d9%84-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a"
+    },
+    {
+      "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
+      "kind": "site",
+      "status": "error",
+      "note": "9 صفحة، 0 فيها بيانات، 9 فشلت"
+    }
+  ],
+  "evidence": [
+    {
+      "game_id": 4886862,
+      "match": "Manchester City x Bradford",
+      "kickoff": "2026-12-15T22:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "حسن العيدروس",
+      "source": "kooora.com",
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+    },
+    {
+      "game_id": 4906030,
+      "match": "Real Zaragoza x FC Barcelona",
+      "kickoff": "2026-12-15T22:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "أحمد النفيسة",
+      "source": "kooora.com",
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+    },
+    {
+      "game_id": 4804785,
+      "match": "El Gounah x Abo Qir Semad",
+      "kickoff": "2026-12-15T17:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "محمد محمود عفيفي",
+      "source": "kooora.com",
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+    },
+    {
+      "game_id": 4804787,
+      "match": "El Qanah FC x Al Ittehad",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "بلال علام",
+      "source": "kooora.com",
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+    },
+    {
+      "game_id": 4804789,
+      "match": "Wadi Degla x Ceramica Cleopatra",
+      "kickoff": "2026-12-15T20:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "هشام معمر",
+      "source": "kooora.com",
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+    },
+    {
+      "game_id": 4845723,
+      "match": "Bologna x Palermo",
+      "kickoff": "2026-12-15T22:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "محمد أبوكبدة",
+      "source": "kooora.com",
+      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltfa21e2e6e08446ba"
+    }
+  ],
+  "blocked_sources": [
+    {
+      "name": "matches_today2317260",
+      "kind": "telegram",
+      "status": "empty"
+    },
+    {
+      "name": "AlwanSports",
+      "kind": "telegram",
+      "status": "empty"
+    },
+    {
+      "name": "Satellite2024",
+      "kind": "telegram",
+      "status": "empty"
+    },
+    {
+      "name": "alnaassrr",
+      "kind": "telegram",
+      "status": "empty"
+    },
+    {
+      "name": "mobile.btolat.com",
+      "kind": "site",
+      "status": "blocked"
+    },
+    {
+      "name": "alithamer900.github.io",
+      "kind": "site",
+      "status": "error"
+    },
+    {
+      "name": "mi2040mim",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "mj_aldamkhi",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "TOSPORTHD",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "kuwaity__10",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "euroAS2020",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "Fotball_Today",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "ASK_JEDDAH2018",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "7ASRI_SPORTS",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "MOCODE11",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "eisa_news",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "Saad_iQ7",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "Siiros2",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "SfrSport_",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "Khzammm",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "Goal_X2",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "ml3b_football",
+      "kind": "x",
+      "status": "blocked"
+    }
+  ]
+}

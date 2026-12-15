@@ -36,7 +36,7 @@
     "home_name_ar": "ريال أفيلا",
     "away_name_ar": "ريال مدريد",
     "venue": "Estadio Municipal Adolfo Suárez",
-    "venue_ar": null,
+    "venue_ar": "ملعب أدولفو سواريث البلدي",
     "referee": null,
     "referee_ar": null,
     "lineups_available": null,
@@ -57,7 +57,7 @@
       "home_name_ar": "ريال أفيلا",
       "away_name_ar": "ريال مدريد",
       "venue": "Estadio Municipal Adolfo Suárez",
-      "venue_ar": null,
+      "venue_ar": "ملعب أدولفو سواريث البلدي",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -447,5 +447,5 @@
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-15T12:10:59.199325+02:00"
+  "fetched_at": "2026-12-15T14:46:43.531765+02:00"
 }

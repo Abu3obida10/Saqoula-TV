@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T12:11:23.122649+02:00",
+  "updated_at": "2026-12-15T14:47:27.371524+02:00",
   "games": {
     "4732588": {
       "status": "scheduled",
@@ -13,7 +13,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4741924": {
       "status": "scheduled",
@@ -27,7 +27,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4741934": {
       "status": "scheduled",
@@ -41,7 +41,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4741950": {
       "status": "scheduled",
@@ -55,7 +55,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4741958": {
       "status": "finished",
@@ -358,7 +358,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4750748": {
       "status": "scheduled",
@@ -372,7 +372,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4750754": {
       "status": "finished",
@@ -547,7 +547,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4789393": {
       "status": "scheduled",
@@ -555,13 +555,13 @@
       "away": "Al Faysaly",
       "kickoff": "2026-12-18T16:45:00+02:00",
       "venue": "King Abdullah Sport City Stadium",
-      "venue_ar": null,
+      "venue_ar": "مدينة الملك عبدالله الرياضية",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4789394": {
       "status": "scheduled",
@@ -569,13 +569,13 @@
       "away": "NEOM SC",
       "kickoff": "2026-12-16T16:45:00+02:00",
       "venue": "SHG Arena",
-      "venue_ar": null,
+      "venue_ar": "إس إتش جي أرينا",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4789395": {
       "status": "scheduled",
@@ -589,7 +589,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4789396": {
       "status": "scheduled",
@@ -603,21 +603,21 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4789397": {
       "status": "scheduled",
       "home": "Al Hilal Riyadh",
       "away": "Abha Club",
       "kickoff": "2026-12-17T19:30:00+02:00",
-      "venue": "Kingdom Arena",
-      "venue_ar": "كينغدم أرينا",
+      "venue": "King Fahd International Stadium",
+      "venue_ar": "استاد الملك فهد الدولي",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4789398": {
       "status": "scheduled",
@@ -625,27 +625,27 @@
       "away": "Qadisiya",
       "kickoff": "2026-12-15T16:50:00+02:00",
       "venue": "Ar-Rass Stadium (Al Hazm Club Stadium)",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "استاد الرس",
+      "referee": "Shukri Al Hanfosh",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4789399": {
       "status": "scheduled",
       "home": "Al Feiha",
       "away": "Al Nassr FC Riyadh",
-      "kickoff": "2026-12-16T19:30:00+02:00",
+      "kickoff": "2026-12-16T18:00:00+02:00",
       "venue": "Al Majma'ah Sports City Stadium",
-      "venue_ar": null,
+      "venue_ar": "مدينة المجمعة الرياضية",
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4789400": {
       "status": "scheduled",
@@ -659,7 +659,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4789401": {
       "status": "scheduled",
@@ -668,12 +668,12 @@
       "kickoff": "2026-12-15T19:30:00+02:00",
       "venue": "King Abdullah Sports City",
       "venue_ar": "مدينة الملك عبدالله الرياضية",
-      "referee": null,
+      "referee": "Ali Al Qahtani",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4804736": {
       "status": "finished",
@@ -770,12 +770,14 @@
       "kickoff": "2026-12-15T17:00:00+02:00",
       "venue": "Khaled Bichara Stadium",
       "venue_ar": "استاد خالد بشارة",
-      "referee": "Mohamed El Ghazy",
+      "referee": "Mohamed El Ghazi",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "commentator": "محمد محمود عفيفي",
+      "commentator_ar": "محمد محمود عفيفي"
     },
     "4804786": {
       "status": "finished",
@@ -857,12 +859,14 @@
       "kickoff": "2026-12-15T20:00:00+02:00",
       "venue": "Suez Canal Stadium",
       "venue_ar": "استاد قناة السويس",
-      "referee": "Hamada Al Qalawi",
+      "referee": "Mohamed Al Kalawy",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "commentator": "بلال علام",
+      "commentator_ar": "بلال علام"
     },
     "4804789": {
       "status": "scheduled",
@@ -871,12 +875,14 @@
       "kickoff": "2026-12-15T20:00:00+02:00",
       "venue": "Al Salam Stadium",
       "venue_ar": "استاد السلام",
-      "referee": null,
+      "referee": "Ahmed Ghandour",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "commentator": "هشام معمر",
+      "commentator_ar": "هشام معمر"
     },
     "4804799": {
       "status": "scheduled",
@@ -890,7 +896,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4804805": {
       "status": "scheduled",
@@ -904,7 +910,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4804806": {
       "status": "scheduled",
@@ -918,7 +924,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4804823": {
       "status": "scheduled",
@@ -932,21 +938,21 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4804924": {
       "status": "scheduled",
       "home": "Al Ahly SC",
       "away": "Al Ittehad",
       "kickoff": "2026-12-29T17:00:00+02:00",
-      "venue": "Cairo International Stadium",
-      "venue_ar": "استاد القاهرة الدولي",
+      "venue": "Al Salam Stadium",
+      "venue_ar": "استاد السلام",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828397": {
       "status": "finished",
@@ -1080,13 +1086,13 @@
       "away": "Brighton",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Olympiako Stadio Spyros Louis",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "الملعب الأولمبي سبيروس لويس",
+      "referee": "Miloš Milanović",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828835": {
       "status": "scheduled",
@@ -1095,12 +1101,12 @@
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Estádio Municipal de Braga",
       "venue_ar": "ملعب براغا البلدي",
-      "referee": null,
+      "referee": "Martin Matoša",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828836": {
       "status": "scheduled",
@@ -1108,13 +1114,13 @@
       "away": "Hearts",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Alphamega Stadium",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "ألفاميغا ستاديوم",
+      "referee": "Juan Martínez",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828837": {
       "status": "scheduled",
@@ -1122,13 +1128,13 @@
       "away": "FC Copenhagen",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Complex Sportiv Craiova",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "المركب الرياضي في كرايوفا",
+      "referee": "Damian Sylwestrzak",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828838": {
       "status": "scheduled",
@@ -1136,13 +1142,13 @@
       "away": "FC Thun",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Stadion Bâlgarska Armija",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "ملعب الجيش البلغاري",
+      "referee": "T. Stieler",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828839": {
       "status": "scheduled",
@@ -1150,13 +1156,13 @@
       "away": "Brann",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Planet Group Arena",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "بلانيت غروب أرينا",
+      "referee": "Nikola Dabanović",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828840": {
       "status": "scheduled",
@@ -1164,13 +1170,13 @@
       "away": "Aarhus",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Estadi de la FAF d'Encamp",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "ملعب اتحاد أندورا",
+      "referee": "Dominik Stary",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828841": {
       "status": "scheduled",
@@ -1178,13 +1184,13 @@
       "away": "Freiburg",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "S. Dariaus ir S. Girėno stadionas",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "ملعب داريوس وجيريناس",
+      "referee": "Urs Schnyder",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828842": {
       "status": "scheduled",
@@ -1192,13 +1198,13 @@
       "away": "FC Iberia 1999",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Stadion Střelnice",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "ملعب ستشيلنيتسه",
+      "referee": "Sascha Stegemann",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828843": {
       "status": "scheduled",
@@ -1206,13 +1212,13 @@
       "away": "Trabzonspor",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Stadion Rajko Mitić",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "ملعب رايكو ميتيتش",
+      "referee": "Luís Godinho",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828844": {
       "status": "scheduled",
@@ -1221,12 +1227,12 @@
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "De Grolsch Veste",
       "venue_ar": "دي غرولش فيسته",
-      "referee": null,
+      "referee": "Patrik Kolarić",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828845": {
       "status": "scheduled",
@@ -1234,13 +1240,13 @@
       "away": "KuPS",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Right to Dream Park",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "رايت تو دريم بارك",
+      "referee": "Mateo Erceg",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828846": {
       "status": "scheduled",
@@ -1248,13 +1254,13 @@
       "away": "Riga",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Gradski Stadion",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "الملعب البلدي",
+      "referee": "W. Delajod",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828847": {
       "status": "scheduled",
@@ -1262,13 +1268,13 @@
       "away": "HNK Hajduk Split",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Idraetspark",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "إيدراتسبارك",
+      "referee": "Elçin Məsiyev",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828848": {
       "status": "scheduled",
@@ -1276,13 +1282,13 @@
       "away": "STVV",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "AIL Arena",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "إيه آي إل أرينا",
+      "referee": "Vassilios Fotias",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828849": {
       "status": "scheduled",
@@ -1290,13 +1296,13 @@
       "away": "Mjällby AIF",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "New Balance Arena",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "نيو بالانس أرينا",
+      "referee": "Manfredas Lukjančukas",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828850": {
       "status": "scheduled",
@@ -1305,12 +1311,12 @@
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Stade Louis II",
       "venue_ar": "ملعب لويس الثاني",
-      "referee": null,
+      "referee": "Oliver Reitala",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4828851": {
       "status": "scheduled",
@@ -1319,12 +1325,12 @@
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Johan Cruijff Arena",
       "venue_ar": "يوهان كرويف أرينا",
-      "referee": null,
+      "referee": "Antoni Bandić",
       "referee_ar": null,
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4845723": {
       "status": "scheduled",
@@ -1338,7 +1344,9 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "commentator": "محمد أبوكبدة",
+      "commentator_ar": "محمد أبوكبدة"
     },
     "4856829": {
       "status": "scheduled",
@@ -1352,7 +1360,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4886669": {
       "status": "scheduled",
@@ -1366,7 +1374,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4886676": {
       "status": "scheduled",
@@ -1380,7 +1388,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4886720": {
       "status": "scheduled",
@@ -1394,7 +1402,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4886728": {
       "status": "finished",
@@ -1507,7 +1515,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4886862": {
       "status": "scheduled",
@@ -1521,7 +1529,9 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "commentator": "حسن العيدروس",
+      "commentator_ar": "حسن العيدروس"
     },
     "4886863": {
       "status": "scheduled",
@@ -1535,7 +1545,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4887227": {
       "status": "scheduled",
@@ -1543,13 +1553,13 @@
       "away": "Everton",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Highbury Stadium",
-      "venue_ar": null,
+      "venue_ar": "هايبري ستاديوم",
       "referee": "Ruebyn Ricardo",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4904316": {
       "status": "scheduled",
@@ -1557,13 +1567,13 @@
       "away": "As Maniema Union",
       "kickoff": "2026-12-18T21:00:00+02:00",
       "venue": "Stade de Nelson Mandela",
-      "venue_ar": null,
+      "venue_ar": "ملعب نيلسون مانديلا",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906027": {
       "status": "scheduled",
@@ -1571,13 +1581,13 @@
       "away": "Atletico Madrid",
       "kickoff": "2026-12-16T22:00:00+02:00",
       "venue": "Estadio A Lomba",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "ملعب ألومبا",
+      "referee": "Miguel Sesma",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906028": {
       "status": "scheduled",
@@ -1585,13 +1595,13 @@
       "away": "Real Madrid",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "venue": "Estadio Municipal Adolfo Suárez",
-      "venue_ar": null,
+      "venue_ar": "ملعب أدولفو سواريث البلدي",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906029": {
       "status": "scheduled",
@@ -1599,13 +1609,13 @@
       "away": "Real Sociedad",
       "kickoff": "2026-12-16T20:00:00+02:00",
       "venue": "Estadio Camp Nou Municipal",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "ملعب كامب نو البلدي",
+      "referee": "Miguel Ortiz",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906030": {
       "status": "scheduled",
@@ -1613,13 +1623,15 @@
       "away": "FC Barcelona",
       "kickoff": "2026-12-15T22:00:00+02:00",
       "venue": "Ibercaja Estadio",
-      "venue_ar": null,
+      "venue_ar": "ملعب إيبيركاخا",
       "referee": "Alejandro Quintero",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00",
+      "commentator": "أحمد النفيسة",
+      "commentator_ar": "أحمد النفيسة"
     },
     "4906031": {
       "status": "scheduled",
@@ -1627,13 +1639,13 @@
       "away": "Osasuna",
       "kickoff": "2026-12-16T22:00:00+02:00",
       "venue": "Miniestadio Cerro del Espino",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "ملعب سيرو ديل إسبينو",
+      "referee": "César Soto",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906032": {
       "status": "scheduled",
@@ -1641,13 +1653,13 @@
       "away": "Valencia",
       "kickoff": "2026-12-16T22:00:00+02:00",
       "venue": "Camp Municipal Narcís Sala",
-      "venue_ar": null,
-      "referee": null,
+      "venue_ar": "ملعب نارسيس سالا",
+      "referee": "José Luis Munuera Montero",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906033": {
       "status": "scheduled",
@@ -1655,13 +1667,13 @@
       "away": "Sevilla",
       "kickoff": "2026-12-15T22:00:00+02:00",
       "venue": "Estadio Municipal Cartagonova",
-      "venue_ar": null,
+      "venue_ar": "ملعب كارتاخونوفا",
       "referee": "Isidro Díaz de Mera Escuderos",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906034": {
       "status": "scheduled",
@@ -1670,12 +1682,12 @@
       "kickoff": "2026-12-16T22:00:00+02:00",
       "venue": "Estadio Municipal de Anduva",
       "venue_ar": "ملعب أندوفا",
-      "referee": null,
+      "referee": "Adrián Cordero",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906035": {
       "status": "scheduled",
@@ -1683,13 +1695,13 @@
       "away": "Real Betis",
       "kickoff": "2026-12-15T20:00:00+02:00",
       "venue": "Estadio Ruta de la Plata",
-      "venue_ar": null,
+      "venue_ar": "ملعب روتا دي لا بلاتا",
       "referee": "Mateo Busquets",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906036": {
       "status": "scheduled",
@@ -1698,12 +1710,12 @@
       "kickoff": "2026-12-16T20:00:00+02:00",
       "venue": "Estadi Municipal de Montilivi",
       "venue_ar": "ملعب مونتيليفي",
-      "referee": null,
+      "referee": "Javier Alberola",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906037": {
       "status": "scheduled",
@@ -1717,7 +1729,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906038": {
       "status": "scheduled",
@@ -1725,13 +1737,13 @@
       "away": "Malaga",
       "kickoff": "2026-12-15T20:00:00+02:00",
       "venue": "Camp Municipal de Futbol Nou Sardenya",
-      "venue_ar": null,
+      "venue_ar": "ملعب نو ساردينيا",
       "referee": "Carlos Muñiz",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906039": {
       "status": "scheduled",
@@ -1739,13 +1751,13 @@
       "away": "Villarreal",
       "kickoff": "2026-12-15T22:00:00+02:00",
       "venue": "Estadio El Maulí",
-      "venue_ar": null,
+      "venue_ar": "ملعب الماولي",
       "referee": "José Sánchez",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906049": {
       "status": "scheduled",
@@ -1753,13 +1765,13 @@
       "away": "Tenerife",
       "kickoff": "2026-12-17T20:00:00+02:00",
       "venue": "Estadi Nacional",
-      "venue_ar": null,
+      "venue_ar": "الملعب الوطني",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906050": {
       "status": "scheduled",
@@ -1773,7 +1785,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     },
     "4906051": {
       "status": "scheduled",
@@ -1782,12 +1794,12 @@
       "kickoff": "2026-12-16T20:00:00+02:00",
       "venue": "Nou Estadi Castalia",
       "venue_ar": "ملعب كاستاليا",
-      "referee": null,
+      "referee": "Rafael Sánchez",
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-15T11:37:28.623111+02:00"
+      "checked_at": "2026-12-15T14:47:27.371524+02:00"
     }
   },
   "players": {
