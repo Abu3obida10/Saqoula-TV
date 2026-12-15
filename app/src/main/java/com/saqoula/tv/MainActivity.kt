@@ -1,5 +1,6 @@
 package com.saqoula.tv
 
+import android.animation.ValueAnimator
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -13,19 +14,26 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.net.RemoteData
+import com.saqoula.tv.ui.AllAppsScreen
 import com.saqoula.tv.ui.AthkarScreen
 import com.saqoula.tv.ui.HomeScreen
+import com.saqoula.tv.ui.IptvScreen
+import com.saqoula.tv.ui.LocalReducedMotion
 import com.saqoula.tv.ui.MatchDetailsScreen
 import com.saqoula.tv.ui.MatchesScreen
 import com.saqoula.tv.ui.QuranScreen
 import com.saqoula.tv.ui.RadioScreen
+import com.saqoula.tv.ui.SettingsScreen
 import com.saqoula.tv.ui.theme.SaqoulaTheme
 
 /**
@@ -39,6 +47,9 @@ sealed class Screen {
     data object Quran : Screen()
     data object Radio : Screen()
     data object Athkar : Screen()
+    data object AllApps : Screen()
+    data object Iptv : Screen()
+    data object Settings : Screen()
 }
 
 internal fun matchKeyOf(match: ClubMatch): String =
@@ -53,6 +64,9 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Quran -> listOf("quran")
             is Screen.Radio -> listOf("radio")
             is Screen.Athkar -> listOf("athkar")
+            is Screen.AllApps -> listOf("apps")
+            is Screen.Iptv -> listOf("iptv")
+            is Screen.Settings -> listOf("settings")
         }
     },
     restore = { saved ->
@@ -62,6 +76,9 @@ private val screenSaver = listSaver<Screen, String>(
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
+            "apps" -> Screen.AllApps
+            "iptv" -> Screen.Iptv
+            "settings" -> Screen.Settings
             else -> Screen.Home
         }
     },
@@ -71,9 +88,21 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // الإعدادات المحلية بتتقرأ قبل أول رسم عشان الاسم وحجم الخط والحركة يبقوا جاهزين.
+        SaqoulaSettings.load(this)
         setContent {
+            val density = LocalDensity.current
+            val settings = SaqoulaSettings.state
+            val systemReduced = remember { !ValueAnimator.areAnimatorsEnabled() }
             SaqoulaTheme {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                CompositionLocalProvider(
+                    LocalLayoutDirection provides LayoutDirection.Rtl,
+                    LocalReducedMotion provides (!settings.motionEnabled || systemReduced),
+                    LocalDensity provides Density(
+                        density = density.density,
+                        fontScale = density.fontScale * settings.fontScale,
+                    ),
+                ) {
                     SaqoulaApp()
                 }
             }
@@ -108,10 +137,13 @@ private fun SaqoulaApp() {
     // مسارات القائمة الجانبية: مفتاح واحد لكل شاشة.
     val openRoute: (String) -> Unit = { route ->
         val target = when (route) {
+            "apps" -> Screen.AllApps
             "matches" -> Screen.Matches
+            "iptv" -> Screen.Iptv
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
+            "settings" -> Screen.Settings
             else -> null
         }
         if (target != null) screen = target
@@ -154,6 +186,18 @@ private fun SaqoulaApp() {
         )
 
         is Screen.Athkar -> AthkarScreen(
+            onBack = { screen = Screen.Home },
+        )
+
+        is Screen.AllApps -> AllAppsScreen(
+            onBack = { screen = Screen.Home },
+        )
+
+        is Screen.Iptv -> IptvScreen(
+            onBack = { screen = Screen.Home },
+        )
+
+        is Screen.Settings -> SettingsScreen(
             onBack = { screen = Screen.Home },
         )
     }
