@@ -27,8 +27,10 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -165,6 +167,11 @@ private fun rememberMinuteClock(): LocalDateTime {
  * البيانات من الكاش («آخر تحديث قبل X») أو لو مفيش نت خالص.
  *
  * 0.26.0: كارت الطقس بقى قابل للفوكس والضغط وبيفتح شاشة تفاصيل الطقس.
+ *
+ * 0.28.0: الارتفاع الثابت للرئيسية 414dp (هوامش 24 + هيدر 56 + شريط الصلاة 44 +
+ * كروت 120 + تطبيقات 88 + شريط أخبار 44 + مسافات 38) والباقي ≈306dp لكروت الفرق،
+ * وهي اللي بتاخد weight(1f) فبتستحمل أي زيادة. درج الأقسام (SideMenu) كان 819dp
+ * على شاشة 720dp — يعني «الإعدادات» و«عن التطبيق» كانوا تحت الحافة — وبقى LazyColumn.
  */
 @Composable
 fun HomeScreen(
@@ -264,6 +271,10 @@ fun HomeScreen(
         if (photos.isNotEmpty()) scorerPhotos = photos
     }
 
+    // 0.28.0: البلوكين الثابتين (كروت الصلاة/الطقس وصف التطبيقات) بيكبروا مع الخط
+    // الكبير بدل ما يتقص آخر سطر فيهم — المسافة بتتاخد من كروت الفرق اللي weight.
+    val blockScale = SaqoulaSettings.state.fontScale
+
     GradientBackdrop {
         Box(modifier = Modifier.fillMaxSize()) {
             BackdropWatermark()
@@ -309,7 +320,7 @@ fun HomeScreen(
                 Spacer(Modifier.height(SaqoulaSpace.S8))
 
                 Row(
-                    modifier = Modifier.fillMaxWidth().height(120.dp),
+                    modifier = Modifier.fillMaxWidth().height((120 * blockScale).dp),
                     horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
                 ) {
                     PrayerCard(
@@ -325,7 +336,7 @@ fun HomeScreen(
 
                 Spacer(Modifier.height(SaqoulaSpace.S8))
 
-                Box(modifier = Modifier.fillMaxWidth().height(88.dp)) {
+                Box(modifier = Modifier.fillMaxWidth().height((88 * blockScale).dp)) {
                     AppsRow(apps = apps, context = context)
                 }
 
@@ -511,7 +522,10 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
                 .background(Color(0xB3000000))
                 .clickable { onClose() },
         )
-        Column(
+        // 0.28.0: 12 قسم في عمود ثابت كانوا 819dp (24 هوامش + 39 عنوان + 4 + 12×52 صف
+        // + 11×8 مسافات) على شاشة 720dp، فآخر قسمين «الإعدادات» و«عن التطبيق» كانوا
+        // بيقعوا تحت الحافة ومافيش طريقة توصلهم بالريموت. LazyColumn بتسكرول مع الفوكس.
+        LazyColumn(
             modifier = Modifier
                 .width(360.dp)
                 .fillMaxHeight()
@@ -519,14 +533,18 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
                 .padding(SaqoulaSpace.S24),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Text(
-                text = "الأقسام",
-                color = Gold,
-                fontSize = SaqoulaType.title,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.height(SaqoulaSpace.S4))
-            menuItems.forEachIndexed { index, item ->
+            item(key = "title") {
+                Column {
+                    Text(
+                        text = "الأقسام",
+                        color = Gold,
+                        fontSize = SaqoulaType.title,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Spacer(Modifier.height(SaqoulaSpace.S4))
+                }
+            }
+            itemsIndexed(items = menuItems, key = { _, item -> item.title }) { index, item ->
                 MenuRow(
                     item = item,
                     index = index,
