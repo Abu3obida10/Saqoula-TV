@@ -58,6 +58,7 @@ import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.DeviceApp
 import com.saqoula.tv.data.PrayerTimes
+import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.TeamForm
 import com.saqoula.tv.data.Weather
@@ -90,13 +91,13 @@ private const val REFRESH_INTERVAL_MS = 5 * 60 * 1000L
 private data class MenuItem(val title: String, val ready: Boolean, val route: String? = null)
 
 private val menuItems = listOf(
-    MenuItem("كل التطبيقات", ready = true),
+    MenuItem("كل التطبيقات", ready = true, route = "apps"),
     MenuItem("المفضلة", ready = false),
     MenuItem("كل المباريات", ready = true, route = "matches"),
-    MenuItem("IPTV", ready = false),
+    MenuItem("IPTV", ready = true, route = "iptv"),
     MenuItem("القرآن والإذاعات", ready = true, route = "quran"),
     MenuItem("الأذكار", ready = true, route = "athkar"),
-    MenuItem("الإعدادات", ready = false),
+    MenuItem("الإعدادات", ready = true, route = "settings"),
 )
 
 /**
@@ -126,13 +127,23 @@ fun HomeScreen(
     var lastUpdated by remember { mutableStateOf(LocalTime.now()) }
     var menuOpen by remember { mutableStateOf(false) }
 
+    val city = SaqoulaSettings.state.city
+
+    // مواقيت الصلاة بتتطلب بإحداثيات المدينة المختارة في الإعدادات (aladhan.com).
+    // لو مفيش نت بيفضل آخر مواقيت معروضة (الملف المضمّن أو آخر طلب ناجح).
+    LaunchedEffect(city.name) {
+        while (true) {
+            val fresh = RemoteData.prayerAt(city)
+            if (fresh != null) prayer = fresh
+            delay(REFRESH_INTERVAL_MS)
+        }
+    }
+
     LaunchedEffect(Unit) {
         while (true) {
-            val freshPrayer = RemoteData.prayer()
             val freshWeather = RemoteData.weather()
             val freshNews = RemoteData.news()
 
-            if (freshPrayer != null) prayer = freshPrayer
             if (freshWeather != null) weather = freshWeather
             if (freshNews != null && freshNews.isNotEmpty()) news = freshNews
 
@@ -144,7 +155,7 @@ fun HomeScreen(
             }
             if (loadedForms.isNotEmpty()) forms = loadedForms
 
-            val anyFresh = freshPrayer != null || freshWeather != null || freshNews != null
+            val anyFresh = freshWeather != null || freshNews != null
             online = isOnline(context) && anyFresh
             if (anyFresh) lastUpdated = LocalTime.now()
             delay(REFRESH_INTERVAL_MS)
@@ -253,10 +264,12 @@ private fun HeaderBar(nextPrayerName: String?, minutesLeft: Long?, onMenu: () ->
             MenuButton(onMenu)
             Column {
                 Text(
-                    text = "Madrid",
+                    text = SaqoulaSettings.state.userName,
                     color = Gold,
                     fontSize = SaqoulaType.title,
                     fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = "$gregorian  •  $hijriText هـ",
@@ -565,6 +578,8 @@ private fun PrayerCard(prayer: PrayerTimes, nextName: String?, modifier: Modifie
             color = Gold,
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
