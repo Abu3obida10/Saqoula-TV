@@ -11,12 +11,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -53,9 +50,9 @@ import com.saqoula.tv.ui.theme.SoftWhite
  * الرسمي. الكارت نفسه هو اللي بياخد الفوكس ويفتح الموقع (ACTION_VIEW) — كل عنصر
  * فوكس في الشاشة بيعمل حاجة، ومفيش أي كارت بيتحرك من غير ضغطة.
  *
- * الارتفاع على 720dp: ثابت 97 (هوامش 24 + هيدر 64 + فاصل 12) و~13dp لسطر التنبيه
- * تحت القايمة، والباقي ≈590dp لـLazyColumn — يعني ~3.5 كارت باينين والسكرول
- * بالريموت يوصل لآخر منصة. لو مفيش ملف أو الملف باظ بتظهر رسالة مكان القايمة.
+ * الارتفاع على 720dp: ثابت 97 (هوامش 24 + هيدر 64 + فاصل 12) وسطر تنبيه تحت
+ * القايمة، والباقي ≈590dp لـLazyColumn — يعني ~3.5 كارت باينين والسكرول بالريموت
+ * يوصل لآخر منصة. لو مفيش ملف أو الملف باظ بتظهر رسالة مكان القايمة.
  *
  * لو الجهاز مفيهوش متصفح، الشاشة ما بتـcrashـش: بتقول «مفيش متصفح على الجهاز —
  * الرابط: …» والرابط نفسه مكتوب عشان المستخدم يقراه.
@@ -89,7 +86,7 @@ fun PlatformsScreen(onBack: () -> Unit) {
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        text = "منصات البث الرياضي ولبنات المباريات — كل رابط رسمي",
+                        text = "منصات البث الرياضي وروابطها الرسمية — كل منصة كارت تفتحه بالريموت",
                         color = Muted,
                         fontSize = SaqoulaType.caption,
                         maxLines = 1,
