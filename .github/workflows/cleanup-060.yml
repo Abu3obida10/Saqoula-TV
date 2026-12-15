@@ -1,0 +1,50 @@
+name: cleanup-060
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      # بنطبّق الباتش على آخر main لحظة التشغيل (وكيل تاني بيدفع في نفس الوقت).
+      - name: Apply patches on top of main
+        run: |
+          cp p060.py /tmp/p060.py
+          git fetch origin main
+          git reset --hard origin/main
+          python3 /tmp/p060.py
+
+      - name: Compile check
+        run: gradle :app:compileDebugKotlin --no-daemon --stacktrace
+
+      - name: Commit and push to main
+        run: |
+          rm -f p060.py .github/workflows/cleanup-060.yml
+          git config user.name "Pally"
+          git config user.email "pally@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "0.60.0: تنظيف الكود الميت والفروع + شاشة الابتهالات + تلميح Xtream"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            git rebase --abort || true
+            sleep 5
+          done
