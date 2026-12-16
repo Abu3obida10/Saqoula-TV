@@ -75,13 +75,13 @@ import kotlinx.coroutines.coroutineScope
  *  3) الأسماء عربي من `player_ar` في الملف، وإلا من `assets/player_names_ar.json`
  *     بمطابقة مطبّعة + تشابه ≥ 0.85. اللي مش موجود يفضل إنجليزي 10sp بـLTR
  *     مثبّت بعلامات العزل (LRI…PDI).
- *  4) الصف 46dp، الاسم 16sp، وعمدان (# / اللاعب / أهداف / جزاء) 14sp، والترتيب
+ *  4) الصف 46dp، الاسم 16sp، والأعمدة (# / اللاعب / أهداف / جزاء) 14sp، والترتيب
  *     بيتحسب من مكان الصف في القايمة (1، 2، 3…).
- *  5) مفيش فراغ: القايمة واخدة باقي الشاشة بالظبط، من تحت آخر صف لحد آخر بكسل.
+ *  5) مفيش فراغ: القايمة واخدة باقي الشاشة بالظبط.
  *
- * البيانات: الفهرس البريدي ← الكاش ← assets، وكل جدول بيتحمّل لوحده على
- * NetGate (3 طلبات في نفس الوقت)، والتبويب المختار بيتحمّل الأول. النسخة
- * اللي في الكاش بتظهر على طول فالشاشة عمرها ما بتفضل فاضية.
+ * البيانات: الشبكة ← الكاش ← assets، وكل جدول بيتحمّل لوحده على NetGate (3 طلبات
+ * في نفس الوقت)، والتبويب المختار بيتحمّل الأول. النسخة اللي في الكاش بتظهر على
+ * طول فالشاشة عمرها ما بتفضل فاضية.
  */
 
 // مقاسات الشاشة (أرقام صاحب المشروع بالحرف).
@@ -135,7 +135,7 @@ fun TopScorersScreen(onBack: () -> Unit) {
         }
         loading = false
 
-        // وبعدها كل الباقي في الخلفية، واحد ورا التاني على NetGate.
+        // وبعدها كل الباقي في الخلفية، على NetGate.
         if (index.size > 1) {
             coroutineScope {
                 index.filter { it.id != current?.id }.map { competition ->
@@ -236,7 +236,7 @@ fun TopScorersScreen(onBack: () -> Unit) {
     }
 }
 
-/** نص حالة (تحميل / فاضي) — تحت الهيدر بالظبط ووسط المساحة الباقية. */
+/** نص حالة (تحميل / فاضي) — تحت الهيدر بالظبط. */
 @Composable
 private fun StateNote(text: String, modifier: Modifier = Modifier) {
     Box(
@@ -351,7 +351,6 @@ private fun ScorerLine(
             text = "${index + 1}",
             color = if (leader) Gold else SoftWhite,
             fontSize = ColumnSize,
-            lineHeight = 16.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             maxLines = 1,
@@ -366,7 +365,6 @@ private fun ScorerLine(
             text = label.first,
             color = SoftWhite,
             fontSize = label.second,
-            lineHeight = label.second + 2.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Clip,
@@ -384,9 +382,9 @@ private fun ScorerLine(
 
 /**
  * الاسم اللي بيتعرض وحجمه: عربي 16sp (وبيصغر لوحده لو طويل)، أو إنجليزي 10sp
- * بـLTR مثبّت بعلامات العزل U+2066/U+2069 — عشانه ما يتقلبش جوه واجهة عربية.
+ * بـLTR مثبّت بعلامات العزل U+2066/U+2069 — عشان ما يتقلبش جوه واجهة عربية.
  */
-private fun scorerLabel(raw: String): Pair<String, TextUnit> {
+internal fun scorerLabel(raw: String): Pair<String, TextUnit> {
     val arabic = PlayerNames.arabicFuzzy(raw)
     if (arabic != null) {
         val size = when {
@@ -410,7 +408,6 @@ private fun ScoreCell(
         text = text.orEmpty(),
         color = color,
         fontSize = ColumnSize,
-        lineHeight = 16.sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         textAlign = TextAlign.Center,
         maxLines = 1,
@@ -480,7 +477,7 @@ private fun PlayerCard(player: PlayerStatRow, onClose: () -> Unit) {
             )
             if (!player.team.isNullOrBlank()) {
                 Text(
-                    text = player.team,
+                    text = player.team.orEmpty(),
                     color = Muted,
                     fontSize = 12.sp,
                     maxLines = 1,
