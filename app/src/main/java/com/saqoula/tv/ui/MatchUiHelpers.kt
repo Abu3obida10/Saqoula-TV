@@ -13,42 +13,41 @@ import java.util.Locale
 /**
  * تنسيقات مشتركة بين شاشة «كل المباريات» وصفحة تفاصيل المباراة،
  * عشان التاريخ والحالة والنتيجة يتعرضوا بنفس الشكل في المكانين.
+ * 0.85.1: كل الأرقام والأوقات والنتايج بتتعرض بـLTR isolation (ltr()) بأرقام لاتينية.
  */
 internal val matchLocale: Locale = Locale("ar", "EG")
 internal val matchFullFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("EEEE d MMMM • h:mm a", matchLocale)
 internal val matchShortFormat: DateTimeFormatter =
-    DateTimeFormatter.ofPattern("d MMM", matchLocale)
+    DateTimeFormatter.ofPattern("d MMM", Locale.US)
 
-/**
- * 0.56.0 — كل وقت بيطلع في التطبيق بيتحول للقاهرة قبل التنسيق.
- */
+/** 0.56.0 — كل وقت بيطلع في التطبيق بيتحول للقاهرة قبل التنسيق. */
 internal val cairoZone: java.time.ZoneId = java.time.ZoneId.of("Africa/Cairo")
 
-internal fun java.time.OffsetDateTime.inCairo(): java.time.ZonedDateTime =
+internal fun OffsetDateTime.inCairo(): java.time.ZonedDateTime =
     atZoneSameInstant(cairoZone)
 
 /**
  * اسم الفريق بالعربي الأول؛ لو القيمة العربية null بيرجع الاسم الإنجليزي،
- * ولو الاتنين فاضيين بيرجع «لم يُعلن».
+ * ولو الاتنين فاضيين بيرجع نص فاضي (مفيش «لم يُعلن» في الشاشة).
  */
 internal fun matchTeamName(raw: String, arabic: String?): String {
     val translated = arabic?.trim().orEmpty()
     if (translated.isNotBlank()) return translated
-    return raw.trim().ifBlank { "لم يُعلن" }
+    return raw.trim()
 }
 
 internal fun matchScoreText(match: ClubMatch): String {
     val home = match.homeScore
     val away = match.awayScore
-    return if (home != null && away != null) "$home - $away" else "—"
+    return if (home != null && away != null) ltr("$home - $away") else ""
 }
 
 internal fun isLiveMatch(match: ClubMatch): Boolean =
     match.status == "live" || match.status == "halftime"
 
 internal fun matchStatusLabel(match: ClubMatch): String = when (match.status) {
-    "live" -> if (match.minute != null) "مباشر • الدقيقة ${match.minute}" else "مباشر"
+    "live" -> if (match.minute != null) "مباشر • الدقيقة " + ltr("${match.minute}") else "مباشر"
     "halftime" -> "مباشر • بين الشوطين"
     "delayed" -> "متأجلة"
     "finished" -> "انتهت"
@@ -65,7 +64,7 @@ internal fun matchStatusColor(match: ClubMatch): Color = when (match.status) {
 internal fun matchDateLine(match: ClubMatch): String {
     val kickoff = match.kickoff ?: return "الموعد لسه مش معروف"
     return try {
-        matchFullFormat.format(OffsetDateTime.parse(kickoff).inCairo())
+        cairoDateLine(OffsetDateTime.parse(kickoff))
     } catch (error: Exception) {
         "الموعد لسه مش معروف"
     }
@@ -78,11 +77,18 @@ internal fun matchOrder(match: ClubMatch): Long = try {
 }
 
 internal fun shortKickoff(kickoff: String?): String {
-    if (kickoff == null) return "—"
+    if (kickoff == null) return ""
     return try {
-        matchShortFormat.format(OffsetDateTime.parse(kickoff).inCairo())
+        val z = OffsetDateTime.parse(kickoff).inCairo()
+        val month = when (z.monthValue) {
+            1 -> "يناير"; 2 -> "فبراير"; 3 -> "مارس"; 4 -> "أبريل"
+            5 -> "مايو"; 6 -> "يونيو"; 7 -> "يوليو"; 8 -> "أغسطس"
+            9 -> "سبتمبر"; 10 -> "أكتوبر"; 11 -> "نوفمبر"; else -> "ديسمبر"
+        }
+        val day = String.format(Locale.US, "%d", z.dayOfMonth)
+        "$day $month"
     } catch (error: Exception) {
-        "—"
+        ""
     }
 }
 
@@ -106,7 +112,7 @@ internal fun teamMatchLine(match: TeamMatch, teamName: String?): TeamMatchLine {
     }
     val forGoals = if (isHome) match.homeScore else match.awayScore
     val againstGoals = if (isHome) match.awayScore else match.homeScore
-    val score = if (forGoals != null && againstGoals != null) "$forGoals - $againstGoals" else "—"
+    val score = if (forGoals != null && againstGoals != null) ltr("$forGoals - $againstGoals") else ""
     val result = when {
         forGoals == null || againstGoals == null -> "•"
         forGoals > againstGoals -> "ف"
@@ -120,7 +126,7 @@ internal fun teamMatchLine(match: TeamMatch, teamName: String?): TeamMatchLine {
     }
     return TeamMatchLine(
         date = shortKickoff(match.kickoff),
-        text = "ضد $opponent  $score",
+        text = if (score.isEmpty()) "ضد $opponent" else "ضد $opponent  $score",
         result = result,
         color = color,
     )

@@ -352,7 +352,7 @@ private fun FixtureDetailsBody(
     val venueEn = if (venueAr == null) venueRaw else null
     val venueLine = venueAr ?: venueEn
 
-    val clock = fixture.kickoffAt()?.let { detailsClock.format(it.inCairo()) }
+    val clock = fixture.kickoffAt()?.let { cairoClockText(it) }
     val competition = fixtureCompetitionOf(fixture)
 
     val goals = details?.goals.orEmpty()
@@ -372,19 +372,6 @@ private fun FixtureDetailsBody(
     ) {
         item(key = "banner") {
             BannerSection(fixture = fixture, homeName = homeName, awayName = awayName)
-        }
-
-        item(key = "quickFacts") {
-            QuickFactsStrip(
-                facts = listOfNotNull(
-                    clock?.let { "الوقت" to refLtr(it) },
-                    venueLine?.let { "الملعب" to it },
-                    referee?.let { "الحكم" to refLtr(it) },
-                    commentator?.let { "المعلق" to refLtr(it) },
-                    channel?.let { "القناة" to refLtr(it) },
-                    attendance?.let { "الحضور" to refLtr(it.toString()) },
-                ),
-            )
         }
 
         item(key = "grid") {
@@ -549,7 +536,7 @@ private fun BannerSection(fixture: Fixture, homeName: String, awayName: String) 
             .takeIf { it.size == 2 }
             ?.joinToString(" - ")
     } ?: baseScore
-    val clock = fixture.kickoffAt()?.let { detailsClock.format(it.inCairo()) }
+    val clock = fixture.kickoffAt()?.let { cairoClockText(it) }
 
     DetailSection(title = null, focusable = false) {
         Row(
@@ -615,28 +602,6 @@ private fun BannerSection(fixture: Fixture, homeName: String, awayName: String) 
                 letter = awayName.take(1),
             )
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-        ) {
-            Text(
-                text = fixtureCompetitionOf(fixture),
-                color = Gold,
-                fontSize = MetaSize,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                text = fixtureDateLine(fixture),
-                color = Muted,
-                fontSize = MetaSize,
-                maxLines = 1,
-                textAlign = TextAlign.End,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
     }
 }
 
@@ -665,7 +630,7 @@ private fun ScoreOrCountdown(
     }
     val big = when {
         score != null -> refLtr(score)
-        counting -> refLtr(countdownLabel(remaining ?: 0L))
+        counting -> ltr(countdownLabel(remaining ?: 0L))
         clock != null -> refLtr(clock)
         else -> null
     }
@@ -698,17 +663,7 @@ private fun ScoreOrCountdown(
     }
 }
 
-private fun countdownLabel(remainingMs: Long): String {
-    val total = (remainingMs / 1000L).coerceAtLeast(0L)
-    val hours = total / 3_600L
-    val minutes = (total % 3_600L) / 60L
-    val seconds = total % 60L
-    return if (hours > 0L) {
-        "%02d:%02d:%02d".format(hours, minutes, seconds)
-    } else {
-        "%02d:%02d".format(minutes, seconds)
-    }
-}
+private fun countdownLabel(remainingMs: Long): String = countdownHms(remainingMs)
 
 // ------------------------------------------------------------------
 // شريط الأرقام السريعة
@@ -777,8 +732,7 @@ private fun DetailsGrid(
     onOpenChannels: (String?) -> Unit,
 ) {
     val infoRows = listOfNotNull(
-        "البطولة" to competition,
-        clock?.let { "الموعد" to refLtr(it) },
+        clock?.let { "الموعد" to it },
         venueLine?.let { "الملعب" to it },
         referee?.let { "الحكم" to refLtr(it) },
         attendance?.let { "الحضور" to refLtr(it.toString()) },
@@ -842,8 +796,6 @@ private fun DetailsGrid(
                     maxLines = 1,
                 )
             }
-            commentator?.let { InfoRow("المعلق", refLtr(it)) }
-            platform?.let { InfoRow("المنصة", refLtr(it)) }
             Spacer(Modifier.height(2.dp))
             OpenChannelsRow(onOpen = { onOpenChannels(channel) })
         }
@@ -969,10 +921,7 @@ private fun LineupTeamColumn(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        if (players.isEmpty()) {
-            Text(text = "لسه مش نازل", color = Muted, fontSize = LabelSize, maxLines = 1)
-            return@Column
-        }
+        if (players.isEmpty()) return@Column
         players.take(11).forEach { player ->
             val name = player.displayName
             if (name.isBlank()) return@forEach
@@ -1614,7 +1563,7 @@ private fun MatchEventsCard(fixture: Fixture, homeName: String, awayName: String
         ) {
             Text(
                 text = when {
-                    liveMinute != null -> "مباشر • الدقيقة " + liveMinute
+                    liveMinute != null -> "مباشر • الدقيقة " + ltr(liveMinute.toString())
                     currentFeed?.hasEnded == true -> "انتهت"
                     loading -> "بنجيب الأحداث…"
                     else -> ""
@@ -1669,7 +1618,7 @@ private fun MatchEventRow(event: MatchEvent, teamName: String) {
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         Text(
-            text = event.minuteLabel,
+            text = refLtr(event.minuteLabel),
             color = Gold,
             fontSize = MetaSize,
             fontWeight = FontWeight.Bold,
@@ -1902,7 +1851,7 @@ private fun fixtureCompetitionOf(fixture: Fixture): String =
 
 private fun fixtureDateLine(fixture: Fixture): String {
     val kickoff = fixture.kickoffAt() ?: return "الموعد لسه مش معروف"
-    return matchFullFormat.format(kickoff.inCairo())
+    return cairoDateLine(kickoff)
 }
 
 private fun fixtureIsLive(fixture: Fixture): Boolean =
@@ -1928,7 +1877,7 @@ private fun liveStateText(
 ): String {
     val base = overlay?.stateLabel ?: fixtureStateLabel(fixture)
     val stateClock = overlay?.clock ?: return base
-    return base + " • " + stateClock
+    return base + " • " + ltr(stateClock)
 }
 
 /** قناة واحدة: العربي لو موجود، والإنجليزي بس لو العربي مش موجود. */
