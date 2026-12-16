@@ -13,14 +13,14 @@
       "rank": 1,
       "name": "Mahmoud Mamdouh",
       "team": "Modern Sport FC",
-      "goals": 8,
+      "goals": 9,
       "penalties": 0,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/122017",
       "player_id": 122017,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": 7.5,
-      "yellow_cards": null,
+      "rating": 7.4,
+      "yellow_cards": 1,
       "red_cards": null,
       "assists": 1,
       "matches_played": null,
@@ -70,9 +70,9 @@
       "player_id": 105178,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": 7.3,
+      "rating": 7.2,
       "yellow_cards": 2,
-      "red_cards": null,
+      "red_cards": 1,
       "assists": 1,
       "matches_played": null,
       "player_ar": "إدريسا ثيام"
@@ -223,10 +223,10 @@
       "player_id": 83180,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": 7.0,
+      "rating": 7.1,
       "yellow_cards": 1,
       "red_cards": null,
-      "assists": null,
+      "assists": 1,
       "matches_played": null,
       "player_ar": "حسام غانم"
     },
@@ -266,7 +266,7 @@
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-16T16:44:10.713923+02:00",
+  "fetched_at": "2026-12-17T00:30:18.235127+02:00",
   "stats_fields": {
     "penalty_goals": "ضربات الجزاء اللي سجلها (جدول Penalties Scored)",
     "penalty_missed": "اللي ضيّعها = سدد ناقص سجل (جدول Penalties Scored)؛ null لو اللاعب مش في الجدول",
@@ -280,8 +280,8 @@
     "players": 15,
     "with_rating": 15,
     "with_penalties": 15,
-    "with_cards": 10,
-    "with_assists": 11
+    "with_cards": 11,
+    "with_assists": 12
   },
-  "stats_updated_at": "2026-12-16T16:45:52.562832+02:00"
+  "stats_updated_at": "2026-12-17T00:34:04.887877+02:00"
 }

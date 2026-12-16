@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-16T23:03:49+02:00",
+  "updated_at": "2026-12-17T00:40:45+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "google": 228
+    "google": 127,
+    "mymemory": 4
   },
   "providers_order": [
     "google_unofficial",
@@ -17,78 +18,76 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 243,
-    "translated_now": 228,
-    "from_cache": 15,
-    "from_official_names": 2,
-    "skipped_already_arabic": 664,
+    "texts_considered": 239,
+    "translated_now": 131,
+    "from_cache": 108,
+    "from_official_names": 75,
+    "skipped_already_arabic": 0,
     "failed": 0,
-    "http_requests": 228,
-    "cache_entries": 828,
-    "seconds": 276.0
+    "http_requests": 143,
+    "cache_entries": 959,
+    "seconds": 181.6
   },
   "files": {
-    "news.json": {
-      "translated": 220,
-      "from_cache": 10,
-      "official": 0,
-      "failed": 0,
-      "skipped_arabic": 284,
-      "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
-      "fields": {
-        "title_ar": 116,
-        "summary_ar": 109,
-        "body_ar": 5
-      },
-      "items": 400,
-      "langs": {
-        "ar": 282,
-        "en": 69,
-        "es": 162,
-        "unknown": 1
-      }
-    },
-    "news_telegram.json": {
-      "translated": 8,
-      "from_cache": 1,
-      "official": 0,
-      "failed": 0,
-      "skipped_arabic": 380,
-      "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
-      "fields": {
-        "title_ar": 4,
-        "body_ar": 5
-      },
-      "items": 400,
-      "langs": {
-        "ar": 376,
-        "unknown": 3,
-        "en": 9,
-        "es": 1
-      }
-    },
     "match_previews.json": {
       "translated": 0,
-      "from_cache": 4,
-      "official": 2,
+      "from_cache": 0,
+      "official": 0,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
       "ar_fields_left": 1,
-      "fields": {
-        "home_ar": 3,
-        "away_ar": 1,
-        "channel_ar": 2
-      },
+      "fields": {},
       "items": 235
+    },
+    "fixtures.json": {
+      "translated": 131,
+      "from_cache": 20,
+      "official": 56,
+      "failed": 0,
+      "skipped_arabic": 0,
+      "ar_fields_fixed": 1,
+      "ar_fields_left": 0,
+      "fields": {
+        "home_ar": 8,
+        "referee_ar": 98,
+        "channel_ar": 17,
+        "away_ar": 3,
+        "name_ar": 1,
+        "venue_ar": 80
+      },
+      "items": 645
+    },
+    "results_recent.json": {
+      "translated": 0,
+      "from_cache": 88,
+      "official": 19,
+      "failed": 0,
+      "skipped_arabic": 0,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {
+        "referee_ar": 59,
+        "home_ar": 7,
+        "assist_ar": 12,
+        "channel_ar": 12,
+        "venue_ar": 16,
+        "away_ar": 1
+      },
+      "items": 1337
     }
   },
   "arabic_fields_fixed": {
-    "count": 0,
-    "samples_count": 0,
-    "samples": []
+    "count": 1,
+    "samples_count": 1,
+    "samples": [
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Shahid",
+        "after": "شاهد"
+      }
+    ]
   },
   "arabic_fields_left_alone": {
     "count": 1,
@@ -106,6 +105,11 @@
       "issue": "حقول عربية فيها قيمة مش عربية ومش نسخة من الإنجليزي — اتسابت زي ما هي (مفيش دهس)",
       "count": 1,
       "detail": "match_previews.json:venue_ar=Stadio Ettore Giardiniero - Via del Mare"
+    },
+    {
+      "issue": "أسماء لاعبين مش في القواميس العربية — null بقرار المشروع (مفيش ترجمة آلية)",
+      "count": 870,
+      "detail": "A. Camara، Aaron Mayol، Abbas Al Hassan، Abdalellah Hawsawi، Abdallah Bakri، Abde Rebbach، Abdel Abqar، Abdel Rahman Rizk"
     }
   ],
   "failures": [],

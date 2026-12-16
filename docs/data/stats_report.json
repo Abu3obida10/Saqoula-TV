@@ -1,26 +1,26 @@
 {
-  "updated_at": "2026-12-16T17:03:56.668372+02:00",
-  "fixtures_total": 88,
-  "lineups_complete": 44,
-  "lineups_complete_pct": 50.0,
+  "updated_at": "2026-12-17T00:40:45.894374+02:00",
+  "fixtures_total": 74,
+  "lineups_complete": 49,
+  "lineups_complete_pct": 66.2,
   "lineups_partial": 0,
-  "lineups_available_flag": 44,
+  "lineups_available_flag": 50,
   "lineups_complete_by_source": {
-    "365scores.com": 44
+    "365scores.com": 49
   },
-  "lineups_365_games": 44,
-  "lineups_starters_total": 968,
-  "referee": 45,
-  "referee_ar": 3,
-  "venue": 69,
-  "venue_ar": 55,
-  "attendance": 19,
-  "channel": 46,
-  "channels_list": 46,
+  "lineups_365_games": 49,
+  "lineups_starters_total": 1078,
+  "referee": 42,
+  "referee_ar": 42,
+  "venue": 62,
+  "venue_ar": 62,
+  "attendance": 5,
+  "channel": 31,
+  "channels_list": 31,
   "var_referees": 0,
-  "commentator": 47,
+  "commentator": 23,
   "fotmob_id": 0,
-  "espn_id": 1,
+  "espn_id": 0,
   "per_competition": {
     "دوري المؤتمر الأوروبي": {
       "total": 18,
@@ -29,95 +29,88 @@
       "venue": 18,
       "channel": 15
     },
-    "كأس ملك إسبانيا": {
-      "total": 11,
-      "lineups_complete": 2,
-      "referee": 8,
-      "venue": 11,
-      "channel": 11
-    },
     "الدوري المصري": {
       "total": 10,
-      "lineups_complete": 1,
-      "referee": 3,
-      "venue": 3,
-      "channel": 3
-    },
-    "الدوري السعودي": {
-      "total": 9,
-      "lineups_complete": 7,
-      "referee": 3,
-      "venue": 7,
-      "channel": 5
-    },
-    "دوري أبطال أفريقيا": {
-      "total": 6,
       "lineups_complete": 0,
       "referee": 0,
-      "venue": 2,
-      "channel": 2
+      "venue": 1,
+      "channel": 0
     },
-    "الدوري الألماني": {
+    "دوري أبطال أفريقيا": {
       "total": 6,
       "lineups_complete": 5,
       "referee": 0,
       "venue": 6,
-      "channel": 0
-    },
-    "الدوري الإنجليزي": {
-      "total": 6,
-      "lineups_complete": 4,
-      "referee": 4,
-      "venue": 6,
       "channel": 2
     },
     "الدوري الإيطالي": {
-      "total": 5,
-      "lineups_complete": 3,
-      "referee": 3,
-      "venue": 5,
+      "total": 6,
+      "lineups_complete": 5,
+      "referee": 6,
+      "venue": 6,
+      "channel": 0
+    },
+    "الدوري الألماني": {
+      "total": 6,
+      "lineups_complete": 6,
+      "referee": 6,
+      "venue": 6,
       "channel": 0
     },
     "كأس الكونفدرالية الأفريقية": {
       "total": 5,
       "lineups_complete": 0,
       "referee": 0,
-      "venue": 2,
+      "venue": 5,
       "channel": 0
+    },
+    "الدوري الإنجليزي": {
+      "total": 5,
+      "lineups_complete": 5,
+      "referee": 5,
+      "venue": 5,
+      "channel": 2
     },
     "الدوري الإسباني": {
       "total": 5,
-      "lineups_complete": 1,
+      "lineups_complete": 4,
       "referee": 2,
       "venue": 5,
       "channel": 5
     },
-    "كأس الرابطة الإنجليزية": {
-      "total": 3,
-      "lineups_complete": 2,
-      "referee": 3,
-      "venue": 3,
+    "الدوري السعودي": {
+      "total": 4,
+      "lineups_complete": 4,
+      "referee": 0,
+      "venue": 4,
       "channel": 2
     },
+    "كأس ملك إسبانيا": {
+      "total": 4,
+      "lineups_complete": 1,
+      "referee": 4,
+      "venue": 4,
+      "channel": 4
+    },
     "الدوري الأردني": {
-      "total": 2,
+      "total": 3,
       "lineups_complete": 0,
       "referee": 0,
       "venue": 0,
       "channel": 0
     },
-    "كأس إيطاليا": {
+    "كأس الرابطة الإنجليزية": {
       "total": 1,
-      "lineups_complete": 1,
+      "lineups_complete": 0,
       "referee": 1,
       "venue": 1,
       "channel": 1
     },
     "كأس السوبر السعودي": {
       "total": 1,
-      "lineups_complete": 0,
+      "lineups_complete": 1,
       "referee": 0,
-      "venue": 0,
+      "venue": 1,
       "channel": 0
     }
   }

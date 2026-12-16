@@ -1,6 +1,6 @@
 {
   "schema": "saqoula-channels/1",
-  "generated_at_utc": "2026-12-16T14:50:59Z",
+  "generated_at_utc": "2026-12-16T22:37:38Z",
   "source": "madrid-live worker: channels_frequencies.json + channel_sat_map.json + sat_frequencies.json + satellites.json",
   "note": "صف واحد لكل قناة. كل سطر قمر جاي من المصدر بنصه: التردد بالميجاهرتز، القطبية، معدل الرمز بالكيلو، FEC، والتشفير. الحقل الناقص null مش مخمّن. verified=false معناها السطر من مصدر واحد غير متحقق، وapp_only=true معناها منصة من غير بث قمر.",
   "counts": {

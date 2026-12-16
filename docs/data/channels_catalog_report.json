@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T14:50:59Z",
+  "generated_at_utc": "2026-12-16T22:37:38Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -39,24 +39,24 @@
   },
   "satellites_covered": 32,
   "fixtures": {
-    "total": 88,
-    "with_channels": 46,
-    "with_satellites": 37,
-    "without_channels": 42,
-    "channel_entries": 139,
+    "total": 74,
+    "with_channels": 31,
+    "with_satellites": 27,
+    "without_channels": 43,
+    "channel_entries": 36,
     "matched_by_worker": {
-      "exact": 42,
-      "unmatched": 42,
-      "fuzzy": 4
+      "unmatched": 37,
+      "fuzzy": 4,
+      "exact": 33
     },
     "without_channel_reasons": {
-      "no_worker_row": 18,
+      "no_worker_row": 19,
       "worker_row_without_pairs": 24
     }
   },
   "channels_resolution": {
-    "exact": 136,
-    "none": 3
+    "exact": 35,
+    "none": 1
   },
   "without_channel": [
     {
@@ -78,13 +78,6 @@
       "away": "كوبس",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "competition": "دوري المؤتمر الأوروبي",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "فليتوود تاون",
-      "away": "إيفرتون",
-      "kickoff": "2026-12-17T22:00:00+02:00",
-      "competition": "كأس الرابطة الإنجليزية",
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
     },
     {
@@ -270,24 +263,10 @@
       "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {
-      "home": "الرياض",
-      "away": "الهلال",
-      "kickoff": "2026-12-21T16:55:00+02:00",
-      "competition": "الدوري السعودي",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "الاتحاد",
-      "away": "الشباب",
-      "kickoff": "2026-12-21T19:30:00+02:00",
-      "competition": "الدوري السعودي",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "تشيلسي",
-      "away": "أستون فيلا",
-      "kickoff": "2026-12-21T22:00:00+02:00",
-      "competition": "الدوري الإنجليزي",
+      "home": "فيورنتينا",
+      "away": "بولونيا",
+      "kickoff": "2026-12-20T13:30:00+02:00",
+      "competition": "الدوري الإيطالي",
       "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {
@@ -352,6 +331,34 @@
       "kickoff": "2026-12-23T20:00:00+02:00",
       "competition": "الدوري المصري",
       "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
+    },
+    {
+      "home": "الجزيرة",
+      "away": "Al Arabi",
+      "kickoff": "2026-12-24T14:00:00+02:00",
+      "competition": "الدوري الأردني",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
+    {
+      "home": "الاتحاد",
+      "away": "زد",
+      "kickoff": "2026-12-24T17:00:00+02:00",
+      "competition": "الدوري المصري",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
+    {
+      "home": "بتروجت",
+      "away": "مودرن سبورت",
+      "kickoff": "2026-12-24T20:00:00+02:00",
+      "competition": "الدوري المصري",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
+    {
+      "home": "سيراميكا كليوباترا",
+      "away": "الأهلي",
+      "kickoff": "2026-12-24T20:00:00+02:00",
+      "competition": "الدوري المصري",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
     }
   ],
   "unresolved_channel_names": [

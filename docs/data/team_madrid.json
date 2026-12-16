@@ -37,7 +37,7 @@
     "away_name_ar": "ريال مدريد",
     "venue": "Estadio Municipal Adolfo Suárez",
     "venue_ar": "ملعب أدولفو سواريث البلدي",
-    "referee": null,
+    "referee": "Manuel Orellana",
     "referee_ar": null,
     "lineups_available": true,
     "goals": []
@@ -58,7 +58,7 @@
       "away_name_ar": "ريال مدريد",
       "venue": "Estadio Municipal Adolfo Suárez",
       "venue_ar": "ملعب أدولفو سواريث البلدي",
-      "referee": null,
+      "referee": "Manuel Orellana",
       "referee_ar": null,
       "lineups_available": true,
       "goals": []
@@ -447,5 +447,5 @@
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-16T16:44:09.675805+02:00"
+  "fetched_at": "2026-12-17T00:30:16.586354+02:00"
 }

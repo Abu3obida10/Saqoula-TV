@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-16T16:44:52.222709+02:00",
+  "updated_at": "2026-12-17T00:31:28.369214+02:00",
   "source": "espn.com",
-  "targets": 36,
-  "groups": 15,
+  "targets": 16,
+  "groups": 7,
   "http_statuses": [
     200,
     400
   ],
-  "events_total": 33,
-  "fixtures_total": 88,
-  "matched": 18,
-  "match_rate_pct": 20.5,
-  "summaries": 18,
+  "events_total": 10,
+  "fixtures_total": 74,
+  "matched": 5,
+  "match_rate_pct": 6.8,
+  "summaries": 5,
   "lineups_any": 0,
   "lineups_complete": 0,
-  "fixtures_completed": 18,
+  "fixtures_completed": 5,
   "standings": {
     "eng.1": 20,
     "esp.1": 20,
@@ -26,21 +26,13 @@
     "uefa.europa.conf": 36
   },
   "day_status": {
-    "egy.1:20261216": 400,
     "egy.1:20261222": 400,
     "egy.1:20261223": 400,
-    "eng.1:20261219": 200,
-    "eng.1:20261221": 200,
+    "egy.1:20261224": 400,
     "eng.league_cup:20261217": 200,
-    "esp.1:20261219": 200,
-    "esp.1:20261221": 200,
-    "esp.copa_del_rey:20261216": 200,
+    "esp.1:20261220": 200,
     "esp.copa_del_rey:20261217": 200,
-    "ger.1:20261219": 200,
-    "ita.1:20261219": 200,
-    "ksa.1:20261221": 200,
-    "uefa.champions:20261218": 200,
-    "uefa.champions:20261219": 200
+    "uefa.champions:20261218": 200
   },
   "shape_sample": {
     "top": [
@@ -68,13 +60,6 @@
   },
   "endpoints": [
     {
-      "endpoint": "scoreboard:egy.1:20261216",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/egy.1/scoreboard?dates=20261216",
-      "status": 400,
-      "json": true,
-      "body_head": "{\"code\":400,\"message\":\"Failed to get events endpoint.\"}"
-    },
-    {
       "endpoint": "scoreboard:egy.1:20261222",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/egy.1/scoreboard?dates=20261222",
       "status": 400,
@@ -89,18 +74,11 @@
       "body_head": "{\"code\":400,\"message\":\"Failed to get events endpoint.\"}"
     },
     {
-      "endpoint": "scoreboard:eng.1:20261219",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261219",
-      "status": 200,
+      "endpoint": "scoreboard:egy.1:20261224",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/egy.1/scoreboard?dates=20261224",
+      "status": 400,
       "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"700\",\"uid\":\"s:600~l:700\",\"name\":\"English Premier League\",\"abbreviation\":\"Premier League\",\"midsizeName\":\"ENG.1\",\"slug\":\"eng.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 English Premier League\",\"type\":{\"id\":\"1\",\"type\":"
-    },
-    {
-      "endpoint": "scoreboard:eng.1:20261221",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261221",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"700\",\"uid\":\"s:600~l:700\",\"name\":\"English Premier League\",\"abbreviation\":\"Premier League\",\"midsizeName\":\"ENG.1\",\"slug\":\"eng.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 English Premier League\",\"type\":{\"id\":\"1\",\"type\":"
+      "body_head": "{\"code\":400,\"message\":\"Failed to get events endpoint.\"}"
     },
     {
       "endpoint": "scoreboard:eng.league_cup:20261217",
@@ -110,25 +88,11 @@
       "body_head": "{\"leagues\":[{\"id\":\"3920\",\"uid\":\"s:600~l:3920\",\"name\":\"English Carabao Cup\",\"abbreviation\":\"Carabao Cup\",\"midsizeName\":\"ENG.LEAGUE_CUP\",\"slug\":\"eng.league_cup\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 English Carabao Cup\",\"type\":{\"id\":"
     },
     {
-      "endpoint": "scoreboard:esp.1:20261219",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261219",
+      "endpoint": "scoreboard:esp.1:20261220",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261220",
       "status": 200,
       "json": true,
       "body_head": "{\"leagues\":[{\"id\":\"740\",\"uid\":\"s:600~l:740\",\"name\":\"Spanish LALIGA\",\"abbreviation\":\"LALIGA\",\"midsizeName\":\"ESP.1\",\"slug\":\"esp.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 Spanish LALIGA\",\"type\":{\"id\":\"1\",\"type\":14357,\"name\":\"2026-27 LA"
-    },
-    {
-      "endpoint": "scoreboard:esp.1:20261221",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261221",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"740\",\"uid\":\"s:600~l:740\",\"name\":\"Spanish LALIGA\",\"abbreviation\":\"LALIGA\",\"midsizeName\":\"ESP.1\",\"slug\":\"esp.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 Spanish LALIGA\",\"type\":{\"id\":\"1\",\"type\":14357,\"name\":\"2026-27 LA"
-    },
-    {
-      "endpoint": "scoreboard:esp.copa_del_rey:20261216",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261216",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"3951\",\"uid\":\"s:600~l:3951\",\"name\":\"Spanish Copa del Rey\",\"abbreviation\":\"Copa del Rey\",\"midsizeName\":\"ESP.COPA_DEL_REY\",\"slug\":\"esp.copa_del_rey\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Spanish Copa del Rey\",\"type\""
     },
     {
       "endpoint": "scoreboard:esp.copa_del_rey:20261217",
@@ -138,74 +102,11 @@
       "body_head": "{\"leagues\":[{\"id\":\"3951\",\"uid\":\"s:600~l:3951\",\"name\":\"Spanish Copa del Rey\",\"abbreviation\":\"Copa del Rey\",\"midsizeName\":\"ESP.COPA_DEL_REY\",\"slug\":\"esp.copa_del_rey\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Spanish Copa del Rey\",\"type\""
     },
     {
-      "endpoint": "scoreboard:ger.1:20261219",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=20261219",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"720\",\"uid\":\"s:600~l:720\",\"name\":\"German Bundesliga\",\"abbreviation\":\"Bundesliga\",\"midsizeName\":\"GER.1\",\"slug\":\"ger.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 German Bundesliga\",\"type\":{\"id\":\"1\",\"type\":14358,\"name\":\""
-    },
-    {
-      "endpoint": "scoreboard:ita.1:20261219",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261219",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"730\",\"uid\":\"s:600~l:730\",\"name\":\"Italian Serie A\",\"abbreviation\":\"Serie A\",\"midsizeName\":\"ITA.1\",\"slug\":\"ita.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-05T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Italian Serie A\",\"type\":{\"id\":\"1\",\"type\":14240,\"name\":\"2026-27"
-    },
-    {
-      "endpoint": "scoreboard:ksa.1:20261221",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261221",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"21231\",\"uid\":\"s:600~l:21231\",\"name\":\"Saudi Pro League\",\"abbreviation\":\"Saudi Pro League\",\"midsizeName\":\"KSA.1\",\"slug\":\"ksa.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Saudi Pro League\",\"type\":{\"id\":\"1\",\"type\":14436,"
-    },
-    {
       "endpoint": "scoreboard:uefa.champions:20261218",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261218",
       "status": 200,
       "json": true,
       "body_head": "{\"leagues\":[{\"id\":\"775\",\"uid\":\"s:600~l:775\",\"name\":\"UEFA Champions League\",\"abbreviation\":\"UEFA Champions League\",\"midsizeName\":\"UEFA.CHAMPIONS\",\"slug\":\"uefa.champions\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 UEFA Champions League\",\""
-    },
-    {
-      "endpoint": "scoreboard:uefa.champions:20261219",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261219",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"775\",\"uid\":\"s:600~l:775\",\"name\":\"UEFA Champions League\",\"abbreviation\":\"UEFA Champions League\",\"midsizeName\":\"UEFA.CHAMPIONS\",\"slug\":\"uefa.champions\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 UEFA Champions League\",\""
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938082",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938082",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"131470\",\"uid\":\"s:600~t:131470\",\"slug\":\"reddis\",\"location\":\"Reus FC Reddis\",\"name\":\"Reus FC Reddis\",\"abbreviation\":\"REUS\",\"displayName\":\"Reus FC Reddis\",\"shortDisplayName\":\"Reus FCR\",\"color\":\"000000\",\"alternateColor\":\"C60000\"},\"statistics\":[{\"name\":\"goalDifference"
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938085",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938085",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"9812\",\"uid\":\"s:600~t:9812\",\"slug\":\"esp.girona\",\"location\":\"Girona\",\"name\":\"Girona\",\"abbreviation\":\"GIR\",\"displayName\":\"Girona\",\"shortDisplayName\":\"Girona\",\"color\":\"C60000\",\"alternateColor\":\"004996\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/9812.png\"},\""
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938088",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938088",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"4438\",\"uid\":\"s:600~t:4438\",\"slug\":\"esp.castellon\",\"location\":\"Castellón\",\"name\":\"Castellón\",\"abbreviation\":\"CAS\",\"displayName\":\"Castellón\",\"shortDisplayName\":\"Castellón\",\"color\":\"000000\",\"alternateColor\":\"000000\",\"logo\":\"https://a.espncdn.com/i/teamlogos/socc"
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938067",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938067",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"9028\",\"uid\":\"s:600~t:9028\",\"slug\":\"team.rayo_majadahonda.betbrain\",\"location\":\"Rayo Majadahonda\",\"name\":\"Rayo Majadahonda\",\"abbreviation\":\"MAJ\",\"displayName\":\"Rayo Majadahonda\",\"shortDisplayName\":\"Rayo Majadahonda\",\"color\":\"000000\",\"alternateColor\":\"000000\",\"logo"
-    },
-    {
-      "endpoint": "summary:esp.copa_del_rey:401938069",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938069",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"5424\",\"uid\":\"s:600~t:5424\",\"slug\":\"team.sant_andreu.betbrain\",\"location\":\"Sant Andreu\",\"name\":\"Sant Andreu\",\"abbreviation\":\"AND\",\"displayName\":\"Sant Andreu\",\"shortDisplayName\":\"Sant Andreu\",\"color\":\"000000\",\"alternateColor\":\"000000\"},\"statistics\":[{\"name\":\"goalDi"
     },
     {
       "endpoint": "summary:esp.copa_del_rey:401938073",
@@ -236,67 +137,11 @@
       "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"3747\",\"uid\":\"s:600~t:3747\",\"slug\":\"esp.granada_cf\",\"location\":\"Granada\",\"name\":\"Granada\",\"abbreviation\":\"GRA\",\"displayName\":\"Granada\",\"shortDisplayName\":\"Granada\",\"color\":\"C8142F\",\"alternateColor\":\"3366CC\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/3747"
     },
     {
-      "endpoint": "summary:esp.1:401882757",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882757",
+      "endpoint": "summary:esp.1:401882759",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882759",
       "status": 200,
       "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"94\",\"uid\":\"s:600~t:94\",\"slug\":\"esp.valencia\",\"location\":\"Valencia\",\"name\":\"Valencia\",\"abbreviation\":\"VAL\",\"displayName\":\"Valencia\",\"shortDisplayName\":\"Valencia\",\"color\":\"ffffff\",\"alternateColor\":\"FF6F00\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/94.png"
-    },
-    {
-      "endpoint": "summary:ita.1:401875044",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875044",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"103\",\"uid\":\"s:600~t:103\",\"slug\":\"ita.ac_milan\",\"location\":\"AC Milan\",\"name\":\"AC Milan\",\"abbreviation\":\"MIL\",\"displayName\":\"AC Milan\",\"shortDisplayName\":\"Milan\",\"color\":\"e4002b\",\"alternateColor\":\"ffffff\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/103.png"
-    },
-    {
-      "endpoint": "summary:eng.1:401879200",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879200",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"364\",\"uid\":\"s:600~t:364\",\"slug\":\"eng.liverpool\",\"location\":\"Liverpool\",\"name\":\"Liverpool\",\"abbreviation\":\"LIV\",\"displayName\":\"Liverpool\",\"shortDisplayName\":\"Liverpool\",\"color\":\"d11317\",\"alternateColor\":\"FFFFFF\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500"
-    },
-    {
-      "endpoint": "summary:esp.1:401882760",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882760",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"97\",\"uid\":\"s:600~t:97\",\"slug\":\"esp.osasuna\",\"location\":\"Osasuna\",\"name\":\"Osasuna\",\"abbreviation\":\"OSA\",\"displayName\":\"Osasuna\",\"shortDisplayName\":\"Osasuna\",\"color\":\"cd0000\",\"alternateColor\":\"ffffff\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/97.png\"},\"s"
-    },
-    {
-      "endpoint": "summary:ger.1:401884699",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884699",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"11420\",\"uid\":\"s:600~t:11420\",\"slug\":\"ger.rb_leipzig\",\"location\":\"RB Leipzig\",\"name\":\"RB Leipzig\",\"abbreviation\":\"RBL\",\"displayName\":\"RB Leipzig\",\"shortDisplayName\":\"RB Leipzig\",\"color\":\"ffffff\",\"alternateColor\":\"740c14\",\"logo\":\"https://a.espncdn.com/i/teamlogos/s"
-    },
-    {
-      "endpoint": "summary:ita.1:401874813",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401874813",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"104\",\"uid\":\"s:600~t:104\",\"slug\":\"ita.as_roma\",\"location\":\"AS Roma\",\"name\":\"AS Roma\",\"abbreviation\":\"ROMA\",\"displayName\":\"AS Roma\",\"shortDisplayName\":\"AS Roma\",\"color\":\"990a2c\",\"alternateColor\":\"F5F3E5\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/104.png\""
-    },
-    {
-      "endpoint": "summary:esp.1:401882762",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882762",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"83\",\"uid\":\"s:600~t:83\",\"slug\":\"esp.barcelona\",\"location\":\"Barcelona\",\"name\":\"Barcelona\",\"abbreviation\":\"BAR\",\"displayName\":\"Barcelona\",\"shortDisplayName\":\"Barcelona\",\"color\":\"990000\",\"alternateColor\":\"FCE38A\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/8"
-    },
-    {
-      "endpoint": "summary:eng.1:401879202",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879202",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"363\",\"uid\":\"s:600~t:363\",\"slug\":\"eng.chelsea\",\"location\":\"Chelsea\",\"name\":\"Chelsea\",\"abbreviation\":\"CHE\",\"displayName\":\"Chelsea\",\"shortDisplayName\":\"Chelsea\",\"color\":\"144992\",\"alternateColor\":\"FFFFFF\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/363.png\"}"
-    },
-    {
-      "endpoint": "summary:esp.1:401882765",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882765",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"93\",\"uid\":\"s:600~t:93\",\"slug\":\"esp.athletic_club\",\"location\":\"Athletic Club\",\"name\":\"Athletic Club\",\"abbreviation\":\"ATH\",\"displayName\":\"Athletic Club\",\"shortDisplayName\":\"Athletic\",\"color\":\"C8142F\",\"alternateColor\":\"000000\",\"logo\":\"https://a.espncdn.com/i/teamlog"
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"101\",\"uid\":\"s:600~t:101\",\"slug\":\"esp.rayo_vallecano\",\"location\":\"Rayo Vallecano\",\"name\":\"Rayo Vallecano\",\"abbreviation\":\"RAY\",\"displayName\":\"Rayo Vallecano\",\"shortDisplayName\":\"Rayo\",\"color\":\"ffffff\",\"alternateColor\":\"cd0000\",\"logo\":\"https://a.espncdn.com/i/teaml"
     },
     {
       "endpoint": "standings:eng.1",
@@ -357,18 +202,6 @@
   ],
   "unmatched": [
     {
-      "home": "ENPPI",
-      "away": "El Geish",
-      "competition": "Premier League",
-      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 400)"
-    },
-    {
-      "home": "Al Masry",
-      "away": "Ghazl El-Mehalla",
-      "competition": "Premier League",
-      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 400)"
-    },
-    {
       "home": "Petrol Asyut",
       "away": "ENPPI",
       "competition": "Premier League",
@@ -411,59 +244,29 @@
       "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 400)"
     },
     {
-      "home": "Mirandes",
-      "away": "Deportivo A Coruña",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "مفيش اسم مطابق"
+      "home": "Al Ittehad",
+      "away": "Zed FC",
+      "competition": "Premier League",
+      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 400)"
     },
     {
-      "home": "Al Riyadh SC",
-      "away": "Al Hilal Riyadh",
-      "competition": "Saudi League",
-      "reason": "مفيش اسم مطابق"
+      "home": "Petrojet",
+      "away": "Modern Sport FC",
+      "competition": "Premier League",
+      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 400)"
     },
     {
-      "home": "Ittihad Jeddah",
-      "away": "Al Shabab Riyadh",
-      "competition": "Saudi League",
-      "reason": "مفيش اسم مطابق"
+      "home": "Ceramica Cleopatra",
+      "away": "Al Ahly SC",
+      "competition": "Premier League",
+      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 400)"
     },
     {
       "home": "Pyramids",
       "away": "Al Hilal Omdurman",
       "competition": "CAF Champions League - Group Stage",
       "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 200)"
-    },
-    {
-      "home": "Esperance ST",
-      "away": "Petro Luanda",
-      "competition": "CAF Champions League - Group Stage",
-      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 200)"
-    },
-    {
-      "home": "Zamalek SC",
-      "away": "Young Africans",
-      "competition": "CAF Champions League - Group Stage",
-      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 200)"
-    },
-    {
-      "home": "Club Africain Tunis",
-      "away": "MC Alger",
-      "competition": "CAF Champions League - Group Stage",
-      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 200)"
-    },
-    {
-      "home": "Maghreb Fès",
-      "away": "Horoya AC",
-      "competition": "CAF Champions League - Group Stage",
-      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 200)"
-    },
-    {
-      "home": "RSB Berkane",
-      "away": "Simba SC",
-      "competition": "CAF Champions League - Group Stage",
-      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 200)"
     }
   ],
-  "unmatched_count": 18
+  "unmatched_count": 11
 }

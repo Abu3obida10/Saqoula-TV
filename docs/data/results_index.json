@@ -1,108 +1,100 @@
 {
-  "updated_at": "2026-12-16T16:51:44.043689+02:00",
+  "updated_at": "2026-12-17T00:37:44.199177+02:00",
   "results": {
     "window_days": 4,
-    "window_from": "2026-12-12",
-    "window_to": "2026-12-16",
-    "matches": 69,
-    "competitions": 14,
-    "with_score": 69,
-    "with_goals": 67,
-    "goals_total": 230,
-    "with_assist": 136,
-    "with_penalty": 32,
-    "with_cards": 68,
-    "cards_total": 305,
-    "with_substitutions": 66,
-    "substitutions_total": 606,
-    "with_statistics": 69,
-    "with_possession": 69,
-    "with_channel": 42,
-    "with_commentator": 42,
-    "with_satellites": 41,
-    "with_referee": 69,
+    "window_from": "2026-12-13",
+    "window_to": "2026-12-17",
+    "matches": 59,
+    "competitions": 13,
+    "with_score": 59,
+    "with_goals": 59,
+    "goals_total": 218,
+    "with_assist": 126,
+    "with_penalty": 37,
+    "with_cards": 57,
+    "cards_total": 256,
+    "with_substitutions": 58,
+    "substitutions_total": 549,
+    "with_statistics": 59,
+    "with_possession": 59,
+    "with_channel": 37,
+    "with_commentator": 37,
+    "with_satellites": 35,
+    "with_referee": 59,
     "with_referee_ar": 0,
-    "with_venue": 69,
-    "with_attendance": 46,
+    "with_venue": 59,
+    "with_attendance": 28,
     "with_lineup": 0,
-    "with_logos": 38,
-    "complete": 42,
+    "with_logos": 30,
+    "complete": 37,
     "by_competition": [
       {
-        "competition_ar": "الدوري الإنجليزي",
+        "competition_ar": "كأس ملك إسبانيا",
+        "count": 12,
+        "rounds": []
+      },
+      {
+        "competition_ar": "الدوري المصري",
         "count": 10,
+        "rounds": [
+          11
+        ]
+      },
+      {
+        "competition_ar": "الدوري الإنجليزي",
+        "count": 6,
         "rounds": [
           15
         ]
       },
       {
-        "competition_ar": "الدوري الإسباني",
-        "count": 9,
+        "competition_ar": "الدوري الإيطالي",
+        "count": 6,
+        "rounds": [
+          15
+        ]
+      },
+      {
+        "competition_ar": "الدوري السعودي",
+        "count": 5,
         "rounds": [
           16
         ]
       },
       {
-        "competition_ar": "الدوري الإيطالي",
-        "count": 9,
+        "competition_ar": "الدوري الإسباني",
+        "count": 5,
         "rounds": [
-          15
+          16
         ]
       },
       {
+        "competition_ar": "كأس الرابطة الإنجليزية",
+        "count": 3,
+        "rounds": []
+      },
+      {
         "competition_ar": "الدوري الفرنسي",
-        "count": 8,
+        "count": 3,
         "rounds": [
           14
         ]
       },
       {
         "competition_ar": "الدوري الألماني",
-        "count": 8,
+        "count": 3,
         "rounds": [
           13
         ]
       },
       {
-        "competition_ar": "الدوري المصري",
-        "count": 7,
-        "rounds": [
-          11
-        ]
-      },
-      {
-        "competition_ar": "كأس ملك إسبانيا",
-        "count": 5,
-        "rounds": []
-      },
-      {
-        "competition_ar": "الدوري السعودي",
-        "count": 4,
-        "rounds": [
-          15,
-          16
-        ]
-      },
-      {
-        "competition_ar": "الدوري الأردني",
-        "count": 3,
-        "rounds": [
-          11
-        ]
-      },
-      {
-        "competition_ar": "كأس العالم تحت 17",
+        "competition_ar": "كأس إيطاليا",
         "count": 2,
         "rounds": []
       },
       {
-        "competition_ar": "كأس إيطاليا",
-        "count": 1,
-        "rounds": []
-      },
-      {
-        "competition_ar": "كأس الرابطة الإنجليزية",
-        "count": 1,
+        "competition_ar": "كأس العالم تحت 17",
+        "count": 2,
         "rounds": []
       },
       {
@@ -111,45 +103,41 @@
         "rounds": []
       },
       {
-        "competition_ar": "كأس الكونفدرالية الأفريقية",
+        "competition_ar": "الدوري الأردني",
         "count": 1,
         "rounds": [
-          1
+          11
         ]
       }
     ]
   },
   "upcoming": {
     "window_days": 7,
-    "window_from": "2026-12-17",
-    "window_to": "2026-12-23",
-    "matches": 72,
-    "competitions": 13,
-    "with_channel": 30,
-    "with_commentator": 21,
-    "with_satellites": 25,
-    "with_expected_lineups": 61,
-    "with_starters": 26,
-    "with_venue": 53,
-    "with_referee": 29,
-    "with_logos": 45,
-    "first_kickoff": "2026-12-17T16:45:00+02:00",
-    "last_kickoff": "2026-12-23T20:00:00+02:00",
+    "window_from": "2026-12-18",
+    "window_to": "2026-12-24",
+    "matches": 49,
+    "competitions": 10,
+    "with_channel": 9,
+    "with_commentator": 3,
+    "with_satellites": 9,
+    "with_expected_lineups": 39,
+    "with_starters": 9,
+    "with_venue": 37,
+    "with_referee": 19,
+    "with_logos": 35,
+    "first_kickoff": "2026-12-18T15:00:00+02:00",
+    "last_kickoff": "2026-12-24T20:00:00+02:00",
     "by_competition": [
       {
-        "competition_ar": "دوري المؤتمر الأوروبي",
-        "count": 18
-      },
-      {
         "competition_ar": "الدوري المصري",
-        "count": 7
-      },
-      {
-        "competition_ar": "الدوري السعودي",
-        "count": 6
+        "count": 10
       },
       {
         "competition_ar": "دوري أبطال أفريقيا",
+        "count": 6
+      },
+      {
+        "competition_ar": "الدوري الإيطالي",
         "count": 6
       },
       {
@@ -157,15 +145,11 @@
         "count": 6
       },
       {
-        "competition_ar": "الدوري الإنجليزي",
-        "count": 6
-      },
-      {
-        "competition_ar": "الدوري الإيطالي",
+        "competition_ar": "كأس الكونفدرالية الأفريقية",
         "count": 5
       },
       {
-        "competition_ar": "كأس الكونفدرالية الأفريقية",
+        "competition_ar": "الدوري الإنجليزي",
         "count": 5
       },
       {
@@ -173,16 +157,12 @@
         "count": 5
       },
       {
-        "competition_ar": "كأس ملك إسبانيا",
-        "count": 4
-      },
-      {
         "competition_ar": "الدوري الأردني",
-        "count": 2
+        "count": 3
       },
       {
-        "competition_ar": "كأس الرابطة الإنجليزية",
-        "count": 1
+        "competition_ar": "الدوري السعودي",
+        "count": 2
       },
       {
         "competition_ar": "كأس السوبر السعودي",

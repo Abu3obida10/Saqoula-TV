@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-16T16:49:48.897014+02:00",
+  "updated_at": "2026-12-17T00:37:06.593966+02:00",
   "page": "https://live-feed.net/tv-guide",
-  "page_date": "2026-12-16",
+  "page_date": "2026-12-17",
   "server_offset_hours": 3.0,
-  "rows_today": 25,
+  "rows_today": 9,
   "rows_by_date": [
     {
       "server_date": "2026-12-16",
-      "rows": 25
+      "rows": 9
     }
   ],
-  "matched_rows": 15,
-  "rejected_rows": 10,
+  "matched_rows": 0,
+  "rejected_rows": 9,
   "rejected_by_reason": {
-    "no_team_match": 10
+    "no_team_match": 9
   },
-  "matches_total": 88,
-  "with_commentator_before": 12,
-  "with_commentator_after": 13,
-  "with_channel_before": 19,
-  "with_channel_after": 23,
-  "with_channel_ar": 22,
-  "with_platform_after": 6,
-  "with_platform_ar": 6,
-  "with_satellites_after": 9,
-  "with_commentator_ar": 13,
+  "matches_total": 74,
+  "with_commentator_before": 2,
+  "with_commentator_after": 2,
+  "with_channel_before": 18,
+  "with_channel_after": 18,
+  "with_channel_ar": 18,
+  "with_platform_after": 0,
+  "with_platform_ar": 0,
+  "with_satellites_after": 0,
+  "with_commentator_ar": 2,
   "added_this_run": {
     "channel": 0,
     "commentator": 0,
@@ -36,299 +36,44 @@
     "commentator_ar": 0
   },
   "cache_entries": 27,
-  "fixtures_filled_from_cache": 15,
-  "matches_json_cards_linked": 1,
+  "fixtures_filled_from_cache": 0,
+  "matches_json_cards_linked": 0,
   "ysscore": {
     "url": "https://ysscore.com/matches",
     "status": "error",
     "http": null,
     "note": "<urlopen error [Errno -2] Name or service not known>"
   },
-  "matched": [
-    {
-      "game_id": 4886863,
-      "match": "Crystal Palace x Sunderland",
-      "kickoff": "2026-12-16T21:30:00+02:00",
-      "livefeed_row": "Crystal Palace x Sunderland 2026-12-16 21:30",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "Bein Sport 3",
-      "channel_ar": "beIN SPORTS 3",
-      "platform": null,
-      "platform_ar": null,
-      "commentator": "محمد المبروكي",
-      "satellites": [
-        {
-          "sat": "Badrsat 26.0E",
-          "tp": "10810 H 27500"
-        },
-        {
-          "sat": "Nilesat 7.0W",
-          "tp": "12245 V 27500"
-        }
-      ],
-      "written": []
-    },
-    {
-      "game_id": 4886861,
-      "match": "Liverpool x Bournemouth",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "livefeed_row": "Liverpool x Bournemouth 2026-12-16 22:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "Bein Sport 2",
-      "channel_ar": "beIN SPORTS 2",
-      "platform": null,
-      "platform_ar": null,
-      "commentator": "عبدالله الغامدي",
-      "satellites": [
-        {
-          "sat": "Badrsat 26.0E",
-          "tp": "10810 H 27500"
-        },
-        {
-          "sat": "Nilesat 7.0W",
-          "tp": "11013 H 27500"
-        }
-      ],
-      "written": []
-    },
-    {
-      "game_id": 4906051,
-      "match": "Castellon x Albacete",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "livefeed_row": "Castellón x Albacete 2026-12-16 20:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "MBC Shahid",
-      "channel_ar": "شاهد",
-      "platform": "MBC Shahid",
-      "platform_ar": "منصة شاهد",
-      "commentator": "أحمد إبراهيم",
-      "satellites": [],
-      "written": []
-    },
-    {
-      "game_id": 4906036,
-      "match": "Girona x Alaves",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "livefeed_row": "Girona x Alavés 2026-12-16 20:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "MBC Shahid",
-      "channel_ar": "شاهد",
-      "platform": "MBC Shahid",
-      "platform_ar": "منصة شاهد",
-      "commentator": "عبدالعزيز السبر",
-      "satellites": [],
-      "written": []
-    },
-    {
-      "game_id": 4906029,
-      "match": "Reus FC Reddis x Real Sociedad",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "livefeed_row": "Reus x Real Sociedad 2026-12-16 20:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "MBC Shahid",
-      "channel_ar": "شاهد",
-      "platform": "MBC Shahid",
-      "platform_ar": "منصة شاهد",
-      "commentator": "عبد العزيز الزيد",
-      "satellites": [],
-      "written": []
-    },
-    {
-      "game_id": 4906027,
-      "match": "Arosa SC x Atletico Madrid",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "livefeed_row": "Arosa x Atlético Madrid 2026-12-16 22:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "MBC Shahid",
-      "channel_ar": "شاهد",
-      "platform": "MBC Shahid",
-      "platform_ar": "منصة شاهد",
-      "commentator": "محمد حسين",
-      "satellites": [],
-      "written": []
-    },
-    {
-      "game_id": 4906034,
-      "match": "Mirandes x Deportivo A Coruña",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "livefeed_row": "Mirandés x Deportivo 2026-12-16 22:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "MBC Shahid",
-      "channel_ar": "شاهد",
-      "platform": "MBC Shahid",
-      "platform_ar": "منصة شاهد",
-      "commentator": "محمد الخامسي",
-      "satellites": [],
-      "written": []
-    },
-    {
-      "game_id": 4906032,
-      "match": "Sant Andreu x Valencia",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "livefeed_row": "Sant Andreu x Valencia 2026-12-16 22:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "MBC Shahid",
-      "channel_ar": "شاهد",
-      "platform": "MBC Shahid",
-      "platform_ar": "منصة شاهد",
-      "commentator": "عائد العصيمي",
-      "satellites": [],
-      "written": []
-    },
-    {
-      "game_id": 4789400,
-      "match": "Al Fateh x Al-Kholood",
-      "kickoff": "2026-12-16T16:30:00+02:00",
-      "livefeed_row": "Al-Fateh x Al-Kholood 2026-12-16 16:30",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "Thmanyah 3",
-      "channel_ar": "ثمانية 3",
-      "platform": null,
-      "platform_ar": null,
-      "commentator": null,
-      "satellites": [
-        {
-          "sat": "Badrsat 26.0E",
-          "tp": "11919 H 27500"
-        }
-      ],
-      "written": []
-    },
-    {
-      "game_id": 4789394,
-      "match": "Al Shabab Riyadh x NEOM SC",
-      "kickoff": "2026-12-16T16:45:00+02:00",
-      "livefeed_row": "Al-Shabab x Neom 2026-12-16 16:45",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "Thmanyah 2",
-      "channel_ar": "ثمانية 2",
-      "platform": null,
-      "platform_ar": null,
-      "commentator": null,
-      "satellites": [
-        {
-          "sat": "Badrsat 26.0E",
-          "tp": "11919 H 27500"
-        }
-      ],
-      "written": []
-    },
-    {
-      "game_id": 4789399,
-      "match": "Al Feiha x Al Nassr FC Riyadh",
-      "kickoff": "2026-12-16T18:00:00+02:00",
-      "livefeed_row": "Al-Fayha x Al-Nassr 2026-12-16 18:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "Thmanyah 1",
-      "channel_ar": "ثمانية 1",
-      "platform": null,
-      "platform_ar": null,
-      "commentator": null,
-      "satellites": [
-        {
-          "sat": "Badrsat 26.0E",
-          "tp": "11919 H 27500"
-        }
-      ],
-      "written": []
-    },
-    {
-      "game_id": 4856829,
-      "match": "Napoli x Fiorentina",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "livefeed_row": "Napoli x Fiorentina 2026-12-16 22:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "MBC Action",
-      "channel_ar": "MBC Action",
-      "platform": null,
-      "platform_ar": null,
-      "commentator": "غازي العمري",
-      "satellites": [
-        {
-          "sat": "Badrsat 26.0E",
-          "tp": "11270 V 27500"
-        },
-        {
-          "sat": "Nilesat 7.0W",
-          "tp": "11471 V 27500"
-        }
-      ],
-      "written": []
-    },
-    {
-      "game_id": 4804806,
-      "match": "Al Mokawloon Al Arab x Modern Sport FC",
-      "kickoff": "2026-12-16T17:00:00+02:00",
-      "livefeed_row": "Arab Contractors x Modern Sport 2026-12-16 17:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "On Sport 1",
-      "channel_ar": "ON Sport",
-      "platform": null,
-      "platform_ar": null,
-      "commentator": "طارق الأدور",
-      "satellites": [
-        {
-          "sat": "Nilesat 7.0W",
-          "tp": "11862 V 27500"
-        }
-      ],
-      "written": []
-    },
-    {
-      "game_id": 4804805,
-      "match": "Al Masry x Ghazl El-Mehalla",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "livefeed_row": "Al-Masry x Ghazl El Mahalla 2026-12-16 20:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "On Sport 1",
-      "channel_ar": "ON Sport",
-      "platform": null,
-      "platform_ar": null,
-      "commentator": "محمد مصطفى عفيفي",
-      "satellites": [
-        {
-          "sat": "Nilesat 7.0W",
-          "tp": "11862 V 27500"
-        }
-      ],
-      "written": []
-    },
-    {
-      "game_id": 4804799,
-      "match": "ENPPI x El Geish",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "livefeed_row": "El Sharkia Enppi x El-Gaish 2026-12-16 20:00",
-      "orientation": "same",
-      "minute_gap": 0,
-      "channel": "On Sport MAX",
-      "channel_ar": "ON Sport MAX",
-      "platform": null,
-      "platform_ar": null,
-      "commentator": "محمد الغياتي",
-      "satellites": [
-        {
-          "sat": "Nilesat 7.0W",
-          "tp": "11977 V 27500"
-        }
-      ],
-      "written": []
-    }
-  ],
+  "matched": [],
   "rejected": [
+    {
+      "row": "Crystal Palace x Sunderland",
+      "league": "Efl Cup",
+      "kickoff_cairo": "2026-12-16 21:30",
+      "reason": "no_team_match",
+      "candidates": null
+    },
+    {
+      "row": "Liverpool x Bournemouth",
+      "league": "Efl Cup",
+      "kickoff_cairo": "2026-12-16 22:00",
+      "reason": "no_team_match",
+      "candidates": null
+    },
+    {
+      "row": "Arosa x Atlético Madrid",
+      "league": "Copa Del Rey",
+      "kickoff_cairo": "2026-12-16 22:00",
+      "reason": "no_team_match",
+      "candidates": null
+    },
+    {
+      "row": "Mirandés x Deportivo",
+      "league": "Copa Del Rey",
+      "kickoff_cairo": "2026-12-16 22:00",
+      "reason": "no_team_match",
+      "candidates": null
+    },
     {
       "row": "R. Majadahonda x Osasuna",
       "league": "Copa Del Rey",
@@ -337,9 +82,16 @@
       "candidates": null
     },
     {
-      "row": "GVVV x Feyenoord",
-      "league": "Knvb Beker",
-      "kickoff_cairo": "2026-12-16 19:45",
+      "row": "Sant Andreu x Valencia",
+      "league": "Copa Del Rey",
+      "kickoff_cairo": "2026-12-16 22:00",
+      "reason": "no_team_match",
+      "candidates": null
+    },
+    {
+      "row": "Napoli x Fiorentina",
+      "league": "Coppa Italia",
+      "kickoff_cairo": "2026-12-16 22:00",
       "reason": "no_team_match",
       "candidates": null
     },
@@ -354,48 +106,6 @@
       "row": "PSV x Vitesse",
       "league": "Knvb Beker",
       "kickoff_cairo": "2026-12-16 22:00",
-      "reason": "no_team_match",
-      "candidates": null
-    },
-    {
-      "row": "PSG x Sundowns",
-      "league": "Fifa Intercontinental Cup",
-      "kickoff_cairo": "2026-12-16 18:00",
-      "reason": "no_team_match",
-      "candidates": null
-    },
-    {
-      "row": "Al Anwar x Al Jabalin",
-      "league": "Division 1",
-      "kickoff_cairo": "2026-12-16 14:10",
-      "reason": "no_team_match",
-      "candidates": null
-    },
-    {
-      "row": "Al Jandal x Al Orobah",
-      "league": "Division 1",
-      "kickoff_cairo": "2026-12-16 14:25",
-      "reason": "no_team_match",
-      "candidates": null
-    },
-    {
-      "row": "Al-Okhdood x Al-Jeel",
-      "league": "Division 1",
-      "kickoff_cairo": "2026-12-16 14:40",
-      "reason": "no_team_match",
-      "candidates": null
-    },
-    {
-      "row": "Al Adalah x Hajer",
-      "league": "Division 1",
-      "kickoff_cairo": "2026-12-16 16:30",
-      "reason": "no_team_match",
-      "candidates": null
-    },
-    {
-      "row": "Al Wehda x Al Ula",
-      "league": "Division 1",
-      "kickoff_cairo": "2026-12-16 17:15",
       "reason": "no_team_match",
       "candidates": null
     }

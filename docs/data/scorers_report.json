@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-16T16:43:52.321333+02:00",
-  "duration_sec": 17.3,
+  "generated_at": "2026-12-17T00:29:57.967335+02:00",
+  "duration_sec": 18.5,
   "mode": "auto",
-  "group": 0,
+  "group": 1,
   "stopped_early": false,
   "competitions_total": 23,
   "processed": 23,
-  "written": 19,
-  "players_total": 285,
-  "no_stats_count": 4,
+  "written": 18,
+  "players_total": 270,
+  "no_stats_count": 5,
   "failed_count": 0,
   "competitions": [
     {
@@ -55,10 +55,18 @@
       "name_ar": "الدوري الإيطالي",
       "season": 125,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_17.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 7,
+        "with_penalties": 15,
+        "with_cards": 1,
+        "with_assists": 3,
+        "with_image": 15,
+        "with_name_ar": 0
+      }
     },
     {
       "competition_id": 25,
@@ -66,18 +74,10 @@
       "name_ar": "الدوري الألماني",
       "season": 118,
       "is_current_season": true,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_25.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 7,
-        "with_penalties": 15,
-        "with_cards": 2,
-        "with_assists": 1,
-        "with_image": 15,
-        "with_name_ar": 0
-      }
+      "tables": []
     },
     {
       "competition_id": 35,
@@ -85,18 +85,10 @@
       "name_ar": "الدوري الفرنسي",
       "season": 94,
       "is_current_season": true,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_35.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 6,
-        "with_penalties": 15,
-        "with_cards": 3,
-        "with_assists": 3,
-        "with_image": 15,
-        "with_name_ar": 0
-      }
+      "tables": []
     },
     {
       "competition_id": 552,
@@ -111,7 +103,7 @@
         "players": 15,
         "with_rating": 7,
         "with_penalties": 15,
-        "with_cards": 0,
+        "with_cards": 1,
         "with_assists": 3,
         "with_image": 15,
         "with_name_ar": 15
@@ -142,18 +134,10 @@
       "name_ar": "دوري أبطال آسيا 2",
       "season": 27,
       "is_current_season": true,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_568.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 4,
-        "with_penalties": 15,
-        "with_cards": 2,
-        "with_assists": 0,
-        "with_image": 13,
-        "with_name_ar": 0
-      }
+      "tables": []
     },
     {
       "competition_id": 572,
@@ -161,10 +145,18 @@
       "name_ar": "دوري أبطال أوروبا",
       "season": 74,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_572.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 7,
+        "with_penalties": 15,
+        "with_cards": 0,
+        "with_assists": 2,
+        "with_image": 15,
+        "with_name_ar": 5
+      }
     },
     {
       "competition_id": 573,
@@ -191,10 +183,18 @@
       "name_ar": "تصفيات كأس أمم أفريقيا",
       "season": 12,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_588.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 0,
+        "with_penalties": 15,
+        "with_cards": 1,
+        "with_assists": 0,
+        "with_image": 14,
+        "with_name_ar": 1
+      }
     },
     {
       "competition_id": 623,
@@ -267,7 +267,7 @@
         "with_rating": 8,
         "with_penalties": 15,
         "with_cards": 1,
-        "with_assists": 4,
+        "with_assists": 5,
         "with_image": 15,
         "with_name_ar": 0
       }
@@ -278,18 +278,10 @@
       "name_ar": "كأس العالم للأندية",
       "season": 26,
       "is_current_season": false,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_5096.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 7,
-        "with_penalties": 15,
-        "with_cards": 0,
-        "with_assists": 2,
-        "with_image": 15,
-        "with_name_ar": 2
-      }
+      "tables": []
     },
     {
       "competition_id": 5452,

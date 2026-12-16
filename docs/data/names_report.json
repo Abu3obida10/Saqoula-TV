@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T16:48:46.019015+02:00",
+  "updated_at": "2026-12-17T00:36:20.304470+02:00",
   "source": "scripts/player_names.py",
   "note": "أسماء اللاعبين من مصادر عربية (filgoal / btolat / youm7 / kooora / 365Scores العربي / koraplus / jadwallive / winwin / goal عربي / الموقع الرسمي للأهلي). أي اسم مش متأكدين منه = null، مفيش ترجمة حرفية.",
   "players": {
@@ -227,7 +227,6 @@
       "Samed Bazdar",
       "Saúl Castro",
       "Seif Darwish",
-      "Sergej Milinković-Savić",
       "Serhou Guirassy",
       "Shady Hussein",
       "Taxiarchis Fountas",
@@ -239,6 +238,7 @@
       "Troy Parrott",
       "Yahya Al-Bakheet",
       "Yakhouba Barry",
+      "Yannick Carrasco",
       "Yaseen Al-Bakheet",
       "Yazan Al-Naimat",
       "Youcef Belaili",
@@ -253,18 +253,22 @@
     "assist_entries": 39
   },
   "channels": {
-    "distinct": 10,
-    "arabized": 10,
+    "distinct": 14,
+    "arabized": 14,
     "unknown": [],
     "map": {
-      "MBC Action": "إم بي سي أكشن",
-      "ON Sport": "أون سبورت",
       "Shahid": "شاهد",
       "beIN SPORTS 1": "بي إن سبورت 1",
       "beIN SPORTS 2": "بي إن سبورت 2",
       "beIN SPORTS 3": "بي إن سبورت 3",
+      "beIN SPORTS 5": "بي إن سبورت 5",
+      "beIN SPORTS 8": "بي إن سبورت 8",
+      "beIN SPORTS 9": "بي إن سبورت 9",
       "بى ان سبورت 1HD": "بي إن سبورت 1 HD",
       "بى ان سبورت 3 HD": "بي إن سبورت 3 HD",
+      "بى ان سبورت اكسترا 3": "بي إن سبورت 3",
+      "بى ان سبورت اكسترا 6": "بي إن سبورت 6",
+      "بى ان سبورت اكسترا 7": "بي إن سبورت 7",
       "ثمانية 1": "ثمانية 1",
       "ثمانية 2": "ثمانية 2"
     }

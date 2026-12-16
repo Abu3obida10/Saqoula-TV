@@ -2,32 +2,49 @@
   "version": 1,
   "teams": {
     "552:50877": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "122017": {
           "name": "Mahmoud Mamdouh",
-          "goals": 8,
+          "goals": 9,
           "penalty_goals": 0,
           "assists": 1,
-          "rating": 7.5
+          "rating": 7.4,
+          "yellow_cards": 1
+        },
+        "129968": {
+          "name": "Adem Redjem",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 7.0,
+          "yellow_cards": 1
         },
         "51563": {
           "name": "Ahmed Mostafa",
           "goals": 1,
           "penalty_goals": 0
         },
+        "151740": {
+          "name": "Arnold Eba",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 2,
+          "rating": 6.8,
+          "yellow_cards": 2
+        },
         "245368": {
           "name": "Mahmoud El Halawani",
           "goals": 1,
           "penalty_goals": 0,
           "assists": 1,
-          "rating": 7.2
+          "rating": 7.1,
+          "yellow_cards": 1
         },
         "193777": {
           "name": "Mohamed Sabry",
           "goals": 1,
           "penalty_goals": 0,
-          "rating": 6.7,
+          "rating": 6.6,
           "yellow_cards": 2
         },
         "116536": {
@@ -39,31 +56,26 @@
         "51535": {
           "name": "Ali Fawzi",
           "assists": 2,
-          "rating": 6.8,
+          "rating": 6.7,
+          "yellow_cards": 1,
           "penalty_goals": 0,
           "penalty_missed": 1
         },
         "188366": {
           "name": "Mohamed Mosaad",
           "assists": 2,
-          "rating": 6.8
+          "rating": 6.7
         },
         "241019": {
           "name": "Mohamed Ghareb Tito",
           "assists": 1,
-          "rating": 6.7,
+          "rating": 6.6,
           "yellow_cards": 1
         },
         "245367": {
           "name": "Kamel Kaboria",
           "assists": 1,
           "rating": 6.5
-        },
-        "151740": {
-          "name": "Arnold Eba",
-          "assists": 1,
-          "rating": 6.7,
-          "yellow_cards": 2
         },
         "132765": {
           "name": "Mostafa Makhlouf",
@@ -79,23 +91,15 @@
           "rating": 6.8,
           "yellow_cards": 1
         },
-        "129968": {
-          "name": "Adem Redjem",
-          "rating": 6.8
+        "60444": {
+          "name": "Ghanam Mohamed",
+          "rating": 6.7,
+          "yellow_cards": 2
         },
         "81978": {
           "name": "Abdel Rahman Rizk",
           "rating": 6.7,
           "yellow_cards": 1
-        },
-        "104735": {
-          "name": "Ali Zaazaa",
-          "rating": 6.7
-        },
-        "60444": {
-          "name": "Ghanam Mohamed",
-          "rating": 6.6,
-          "yellow_cards": 2
         },
         "51969": {
           "name": "Khaled Reda",
@@ -103,13 +107,13 @@
         },
         "244991": {
           "name": "Michael Ephson",
-          "rating": 6.4,
-          "yellow_cards": 1
+          "rating": 6.3,
+          "yellow_cards": 2
         }
       }
     },
     "552:8303": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "51530": {
           "name": "Salah Mohsen",
@@ -118,6 +122,13 @@
           "rating": 7.3,
           "penalty_missed": 0
         },
+        "218420": {
+          "name": "Ali Sulieman",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "yellow_cards": 1
+        },
         "95329": {
           "name": "Ameed Sawafta",
           "goals": 1,
@@ -125,6 +136,11 @@
         },
         "73928": {
           "name": "Hussein Faisal",
+          "goals": 1,
+          "penalty_goals": 0
+        },
+        "139652": {
+          "name": "Kheir Eddine Toual",
           "goals": 1,
           "penalty_goals": 0,
           "rating": 6.9
@@ -144,47 +160,44 @@
         "161703": {
           "name": "Abdellah Ziani",
           "assists": 2,
-          "rating": 6.8,
-          "yellow_cards": 1
+          "rating": 6.7,
+          "yellow_cards": 2
         },
         "108146": {
           "name": "Abderrahim Deghmoum",
-          "assists": 1,
+          "assists": 2,
           "rating": 6.8,
-          "yellow_cards": 2
+          "yellow_cards": 3
         },
-        "61913": {
-          "name": "Mohamed Makhlouf",
-          "rating": 7.0,
-          "yellow_cards": 2
+        "60434": {
+          "name": "Amr El Saadawy",
+          "assists": 1,
+          "rating": 6.6
         },
         "83197": {
           "name": "Mohamed Shokry",
           "rating": 7.0,
           "yellow_cards": 1
         },
+        "61913": {
+          "name": "Mohamed Makhlouf",
+          "rating": 6.9,
+          "yellow_cards": 2
+        },
         "122771": {
           "name": "Ahmed El Armouty",
           "rating": 6.8
         },
-        "53981": {
-          "name": "Mahmoud Hamdy",
-          "rating": 6.8
-        },
         "133912": {
           "name": "Mohamed Seha",
-          "rating": 6.8
-        },
-        "218420": {
-          "name": "Ali Sulieman",
-          "rating": 6.6
+          "rating": 6.7
         },
         "60436": {
           "name": "Khaled Sobhi",
           "rating": 6.6
         },
-        "139652": {
-          "name": "Kheir Eddine Toual",
+        "51511": {
+          "name": "Karim Bambo",
           "rating": 6.6
         },
         "51581": {
@@ -197,27 +210,18 @@
           "rating": 6.5,
           "yellow_cards": 3
         },
-        "51511": {
-          "name": "Karim Bambo",
-          "rating": 6.5
-        },
         "51519": {
           "name": "Baher El Mohamady",
           "rating": 6.4,
           "yellow_cards": 1
         },
-        "60434": {
-          "name": "Amr El Saadawy",
-          "rating": 6.4
-        },
-        "179509": {
-          "name": "Yassin El Mallah",
-          "rating": 6.3,
-          "yellow_cards": 2
-        },
         "70776": {
           "name": "Hassan Ali",
           "yellow_cards": 4
+        },
+        "179509": {
+          "name": "Yassin El Mallah",
+          "yellow_cards": 2
         },
         "51525": {
           "name": "Mohamed Hashem",
@@ -230,7 +234,7 @@
       }
     },
     "552:8312": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "10675": {
           "name": "Hossam Hassan",
@@ -333,15 +337,16 @@
       }
     },
     "552:8310": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "105178": {
           "name": "Idrissa Thiam",
           "goals": 4,
           "penalty_goals": 0,
           "assists": 1,
-          "rating": 7.3,
-          "yellow_cards": 2
+          "rating": 7.2,
+          "yellow_cards": 2,
+          "red_cards": 1
         },
         "52955": {
           "name": "Islam Gaber",
@@ -356,7 +361,7 @@
           "name": "Mostafa Gamal",
           "goals": 2,
           "penalty_goals": 2,
-          "rating": 6.5,
+          "rating": 6.6,
           "yellow_cards": 2,
           "penalty_missed": 0
         },
@@ -364,21 +369,28 @@
           "name": "Anas Baniowda",
           "goals": 1,
           "penalty_goals": 0,
-          "rating": 6.8
+          "rating": 6.7
         },
         "218064": {
           "name": "Hassan Hussein",
           "goals": 1,
           "penalty_goals": 0,
           "assists": 1,
-          "rating": 7.2,
+          "rating": 7.1,
           "yellow_cards": 1
+        },
+        "105005": {
+          "name": "Mohamed Hamed",
+          "goals": 1,
+          "penalty_goals": 0,
+          "rating": 6.7,
+          "red_cards": 1
         },
         "52877": {
           "name": "Omar Kamal",
           "goals": 1,
           "penalty_goals": 0,
-          "rating": 6.9
+          "rating": 6.7
         },
         "85743": {
           "name": "Shady Hussein",
@@ -390,7 +402,7 @@
         },
         "147962": {
           "name": "Ahmed Magdy Kahraba",
-          "assists": 3,
+          "assists": 4,
           "rating": 6.8,
           "yellow_cards": 1
         },
@@ -400,38 +412,29 @@
         },
         "51529": {
           "name": "Omar El Wahsh",
-          "rating": 6.9,
+          "rating": 7.0,
           "yellow_cards": 1
         },
         "122009": {
           "name": "Mohamed Fawzi",
-          "rating": 6.9
-        },
-        "138776": {
-          "name": "Dokou Dodo",
-          "rating": 6.7,
-          "yellow_cards": 2
+          "rating": 6.7
         },
         "46365": {
           "name": "Joseph Ochaya",
           "rating": 6.7
         },
-        "105005": {
-          "name": "Mohamed Hamed",
-          "rating": 6.5,
-          "red_cards": 1
+        "138776": {
+          "name": "Dokou Dodo",
+          "rating": 6.6,
+          "yellow_cards": 2
         },
         "201164": {
           "name": "Mohammed Sandouqa",
           "rating": 6.5,
-          "yellow_cards": 1
+          "yellow_cards": 2
         },
         "72936": {
           "name": "Khaled Abdelfattah",
-          "rating": 6.4
-        },
-        "231093": {
-          "name": "Mohamed Refat",
           "rating": 6.4
         },
         "187751": {
@@ -440,7 +443,7 @@
         },
         "152218": {
           "name": "Joackiam Ojera",
-          "rating": 6.3,
+          "rating": 6.1,
           "yellow_cards": 1
         },
         "49902": {
@@ -458,7 +461,7 @@
       }
     },
     "552:12252": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "244979": {
           "name": "Mawuli Wayo",
@@ -560,7 +563,7 @@
       }
     },
     "552:22143": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "122016": {
           "name": "Mostafa Ziko",
@@ -695,7 +698,7 @@
       }
     },
     "552:8200": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "4576": {
           "name": "Ahmed Sayed Zizo",
@@ -820,7 +823,7 @@
       }
     },
     "552:50527": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "52852": {
           "name": "Ahmed Yasser Rayan",
@@ -940,7 +943,7 @@
       }
     },
     "552:29732": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "85833": {
           "name": "Ahmed Atef",
@@ -1066,7 +1069,7 @@
       }
     },
     "552:8302": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "52905": {
           "name": "Ahmed Bahbah",
@@ -1167,7 +1170,7 @@
       }
     },
     "552:8201": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "138727": {
           "name": "Chico Banza",
@@ -1288,13 +1291,14 @@
       }
     },
     "552:8300": {
-      "fetched_at": "2026-12-16T06:38:32.369868+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "83180": {
           "name": "Hossam Ghanem",
           "goals": 3,
           "penalty_goals": 0,
-          "rating": 7.0,
+          "assists": 1,
+          "rating": 7.1,
           "yellow_cards": 1
         },
         "203914": {
@@ -1302,7 +1306,7 @@
           "goals": 2,
           "penalty_goals": 0,
           "assists": 1,
-          "rating": 7.2
+          "rating": 7.1
         },
         "106625": {
           "name": "Emad Mayhoub",
@@ -1324,7 +1328,7 @@
           "name": "Ahmed Kalousha",
           "goals": 1,
           "penalty_goals": 0,
-          "rating": 6.6,
+          "rating": 6.7,
           "yellow_cards": 1
         },
         "179511": {
@@ -1332,6 +1336,14 @@
           "goals": 1,
           "penalty_goals": 0,
           "rating": 6.5,
+          "yellow_cards": 1
+        },
+        "110963": {
+          "name": "Mohamed El Nahas",
+          "goals": 1,
+          "penalty_goals": 0,
+          "assists": 1,
+          "rating": 7.2,
           "yellow_cards": 1
         },
         "185649": {
@@ -1347,12 +1359,6 @@
           "rating": 6.7,
           "yellow_cards": 2
         },
-        "110963": {
-          "name": "Mohamed El Nahas",
-          "assists": 1,
-          "rating": 7.1,
-          "yellow_cards": 1
-        },
         "72951": {
           "name": "Ziad Kamal",
           "assists": 1,
@@ -1361,52 +1367,51 @@
         },
         "218726": {
           "name": "Sayed Said",
-          "rating": 6.7
+          "rating": 6.8
         },
         "125698": {
           "name": "Seif Elkhashab",
-          "rating": 6.6,
-          "yellow_cards": 1
-        },
-        "104440": {
-          "name": "Marwan Daoud",
-          "rating": 6.6
-        },
-        "102982": {
-          "name": "Ahmed Mahmoud",
-          "rating": 6.5,
+          "rating": 6.7,
           "yellow_cards": 1
         },
         "218244": {
           "name": "Mohamed Abdelbasir Sharkia",
-          "rating": 6.5,
+          "rating": 6.7,
           "yellow_cards": 1
         },
         "104545": {
           "name": "Abdelrahman Samir",
-          "rating": 6.3,
+          "rating": 6.4,
           "yellow_cards": 2
+        },
+        "122472": {
+          "name": "Mohamed Hamdi Ibrahim",
+          "rating": 6.3,
+          "yellow_cards": 3,
+          "penalty_goals": 0,
+          "penalty_missed": 1
         },
         "117582": {
           "name": "Ahmed Nader Hawash",
           "rating": 6.2,
           "yellow_cards": 1
         },
-        "122472": {
-          "name": "Mohamed Hamdi Ibrahim",
-          "rating": 6.1,
-          "yellow_cards": 3,
-          "penalty_goals": 0,
-          "penalty_missed": 1
+        "102982": {
+          "name": "Ahmed Mahmoud",
+          "yellow_cards": 1
         },
         "218247": {
           "name": "Hazem Mohamed Temsah",
+          "yellow_cards": 1
+        },
+        "131599": {
+          "name": "Mohamed Samir",
           "yellow_cards": 1
         }
       }
     },
     "552:8306": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "50180": {
           "name": "Islam Mohareb",
@@ -1447,7 +1452,7 @@
           "name": "Khaled Aboziada",
           "assists": 1,
           "rating": 6.7,
-          "yellow_cards": 4
+          "yellow_cards": 5
         },
         "39847": {
           "name": "Amro Tarek",
@@ -1457,7 +1462,7 @@
         },
         "86016": {
           "name": "Mohamed Camacho",
-          "rating": 6.9,
+          "rating": 6.8,
           "yellow_cards": 1
         },
         "55490": {
@@ -1469,13 +1474,13 @@
           "name": "Hamed Khaled El Gabry",
           "rating": 6.6
         },
-        "136921": {
-          "name": "Ismaïl Ouro-Agoro",
+        "103981": {
+          "name": "Mostafa El Khawaga",
           "rating": 6.5,
           "yellow_cards": 1
         },
-        "103981": {
-          "name": "Mostafa El Khawaga",
+        "136921": {
+          "name": "Ismaïl Ouro-Agoro",
           "rating": 6.5,
           "yellow_cards": 1
         },
@@ -1492,13 +1497,8 @@
         },
         "51811": {
           "name": "Omar Radwan",
-          "rating": 6.5,
+          "rating": 6.4,
           "red_cards": 1
-        },
-        "142787": {
-          "name": "Zaghloul Mohamed Desouki",
-          "rating": 6.3,
-          "yellow_cards": 1
         },
         "233814": {
           "name": "Yehia Mostafa",
@@ -1511,9 +1511,14 @@
           "rating": 6.2,
           "yellow_cards": 2
         },
-        "51632": {
-          "name": "Emad El Sayed",
-          "rating": 5.9
+        "142787": {
+          "name": "Zaghloul Mohamed Desouki",
+          "rating": 6.2,
+          "yellow_cards": 1
+        },
+        "55492": {
+          "name": "Ragab Omran Riga",
+          "yellow_cards": 1
         },
         "203113": {
           "name": "Ahmed Wahid",
@@ -1526,7 +1531,7 @@
       }
     },
     "11:132": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "39789": {
           "name": "Raphinha",
@@ -1673,7 +1678,7 @@
       }
     },
     "11:131": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "39820": {
           "name": "Kylian Mbappe",
@@ -1805,7 +1810,7 @@
       }
     },
     "11:137": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "152287": {
           "name": "Yassir Zabiri",
@@ -1939,7 +1944,7 @@
       }
     },
     "11:143": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "42614": {
           "name": "Ante Budimir",
@@ -2204,7 +2209,7 @@
       }
     },
     "11:134": {
-      "fetched_at": "2026-12-16T06:38:32.369868+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "39937": {
           "name": "Alex Grimaldo",
@@ -2341,7 +2346,7 @@
       }
     },
     "11:152": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "141992": {
           "name": "Adrián Niño",
@@ -2600,7 +2605,7 @@
       }
     },
     "11:174": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "73623": {
           "name": "Sergio Camello",
@@ -2721,7 +2726,7 @@
       }
     },
     "11:154": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "80670": {
           "name": "Luka Sučić",
@@ -2866,7 +2871,7 @@
       }
     },
     "11:156": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "73879": {
           "name": "Fer Niño",
@@ -3002,7 +3007,7 @@
       }
     },
     "7:110": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "65760": {
           "name": "Erling Haaland",
@@ -3122,7 +3127,7 @@
       }
     },
     "7:109": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "82362": {
           "name": "Nicolas Jackson",
@@ -3337,7 +3342,7 @@
       }
     },
     "7:108": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "46509": {
           "name": "Alexander Isak",
@@ -3452,7 +3457,7 @@
       }
     },
     "7:11": {
-      "fetched_at": "2026-12-16T05:06:51.576973+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "27709": {
           "name": "Oliver McBurnie",
@@ -3578,7 +3583,7 @@
       }
     },
     "7:50": {
-      "fetched_at": "2026-12-16T05:06:51.576973+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "71258": {
           "name": "Evanilson",
@@ -3690,7 +3695,7 @@
       }
     },
     "7:116": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "50605": {
           "name": "Harvey Barnes",
@@ -3834,7 +3839,7 @@
       }
     },
     "7:105": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "56369": {
           "name": "Bryan Mbeumo",
@@ -3962,7 +3967,7 @@
       }
     },
     "7:10": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "45455": {
           "name": "Jean Philippe Mateta",
@@ -4078,7 +4083,7 @@
       }
     },
     "7:63": {
-      "fetched_at": "2026-12-16T00:40:17.722583+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "72322": {
           "name": "Keane Lewis Potter",
@@ -4208,7 +4213,7 @@
       }
     },
     "552:50882": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "51688": {
           "name": "Mohamed Reda Bobo",
@@ -4337,7 +4342,7 @@
       }
     },
     "11:168": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "10954": {
           "name": "Lucas Boyé",
@@ -4474,7 +4479,7 @@
       }
     },
     "7:107": {
-      "fetched_at": "2026-12-16T16:45:52.562832+02:00",
+      "fetched_at": "2026-12-17T00:34:04.887877+02:00",
       "players": {
         "135259": {
           "name": "Thierno Barry",

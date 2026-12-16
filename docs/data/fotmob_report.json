@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T16:44:37.474064+02:00",
+  "updated_at": "2026-12-17T00:31:13.147435+02:00",
   "source": "fotmob",
   "window_days": {
     "back": 1,
@@ -7,18 +7,18 @@
   },
   "signing": {
     "ready": true,
-    "foo": "production:3b9ac165d82d93521f91ad8a852f12c9a3333e56",
+    "foo": "production:3dd542a09026c54035379be3dbd821e047dd2dc0",
     "secret_chars": 34303,
-    "chunk": "https://static.fotmob.com/_next/static/chunks/pages/_app-51797827ed291f6f.js",
+    "chunk": "https://static.fotmob.com/_next/static/chunks/pages/_app-2ceb27ae748a92d6.js",
     "problem": null
   },
   "endpoints": [
     {
-      "endpoint": "matches:20261215",
+      "endpoint": "matches:20261216",
       "attempt": "signed",
       "path": "/api/data/matches",
       "params": {
-        "date": "20261215",
+        "date": "20261216",
         "timezone": "Africa/Cairo",
         "ccode3": "EGY"
       },
@@ -27,11 +27,11 @@
       "body_head": "{\"code\":\"TURNSTILE_SILENT\"}"
     },
     {
-      "endpoint": "matches:20261215",
+      "endpoint": "matches:20261216",
       "attempt": "plain",
       "path": "/api/data/matches",
       "params": {
-        "date": "20261215",
+        "date": "20261216",
         "timezone": "Africa/Cairo",
         "ccode3": "EGY"
       },
@@ -40,50 +40,11 @@
       "body_head": "{\"code\":\"TURNSTILE_SILENT\"}"
     },
     {
-      "endpoint": "matches:20261215",
+      "endpoint": "matches:20261216",
       "attempt": "legacy-path",
       "path": "/api/matches",
       "params": {
-        "date": "20261215",
-        "timezone": "Africa/Cairo",
-        "ccode3": "EGY"
-      },
-      "status": 404,
-      "json": false,
-      "body_head": ""
-    },
-    {
-      "endpoint": "matches:20261217",
-      "attempt": "signed",
-      "path": "/api/data/matches",
-      "params": {
-        "date": "20261217",
-        "timezone": "Africa/Cairo",
-        "ccode3": "EGY"
-      },
-      "status": 403,
-      "json": true,
-      "body_head": "{\"code\":\"TURNSTILE_SILENT\"}"
-    },
-    {
-      "endpoint": "matches:20261217",
-      "attempt": "plain",
-      "path": "/api/data/matches",
-      "params": {
-        "date": "20261217",
-        "timezone": "Africa/Cairo",
-        "ccode3": "EGY"
-      },
-      "status": 403,
-      "json": true,
-      "body_head": "{\"code\":\"TURNSTILE_SILENT\"}"
-    },
-    {
-      "endpoint": "matches:20261217",
-      "attempt": "legacy-path",
-      "path": "/api/matches",
-      "params": {
-        "date": "20261217",
+        "date": "20261216",
         "timezone": "Africa/Cairo",
         "ccode3": "EGY"
       },
@@ -318,6 +279,45 @@
       "path": "/api/matches",
       "params": {
         "date": "20261223",
+        "timezone": "Africa/Cairo",
+        "ccode3": "EGY"
+      },
+      "status": 404,
+      "json": false,
+      "body_head": ""
+    },
+    {
+      "endpoint": "matches:20261224",
+      "attempt": "signed",
+      "path": "/api/data/matches",
+      "params": {
+        "date": "20261224",
+        "timezone": "Africa/Cairo",
+        "ccode3": "EGY"
+      },
+      "status": 403,
+      "json": true,
+      "body_head": "{\"code\":\"TURNSTILE_SILENT\"}"
+    },
+    {
+      "endpoint": "matches:20261224",
+      "attempt": "plain",
+      "path": "/api/data/matches",
+      "params": {
+        "date": "20261224",
+        "timezone": "Africa/Cairo",
+        "ccode3": "EGY"
+      },
+      "status": 403,
+      "json": true,
+      "body_head": "{\"code\":\"TURNSTILE_SILENT\"}"
+    },
+    {
+      "endpoint": "matches:20261224",
+      "attempt": "legacy-path",
+      "path": "/api/matches",
+      "params": {
+        "date": "20261224",
         "timezone": "Africa/Cairo",
         "ccode3": "EGY"
       },
@@ -367,7 +367,7 @@
   "days_ok": 0,
   "days_asked": 8,
   "fotmob_matches_seen": 0,
-  "fixtures_total": 88,
+  "fixtures_total": 74,
   "matched": 0,
   "match_rate_pct": 0.0,
   "details_fetched": 0,
@@ -375,9 +375,9 @@
   "details_failed": 0,
   "lineups_any": 0,
   "lineups_complete": 0,
-  "referees": 42,
-  "venues": 60,
-  "venues_ar": 51,
+  "referees": 40,
+  "venues": 61,
+  "venues_ar": 41,
   "channels": 0,
   "attendance": 0,
   "var": 0,
@@ -385,118 +385,6 @@
   "shape_sample": null,
   "pairs": [],
   "unmatched": [
-    {
-      "home": "Al Fateh",
-      "away": "Al-Kholood",
-      "kickoff": "2026-12-16T16:30:00+02:00",
-      "competition": "Saudi League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Al Shabab Riyadh",
-      "away": "NEOM SC",
-      "kickoff": "2026-12-16T16:45:00+02:00",
-      "competition": "Saudi League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Al Mokawloon Al Arab",
-      "away": "Modern Sport FC",
-      "kickoff": "2026-12-16T17:00:00+02:00",
-      "competition": "Premier League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Al Feiha",
-      "away": "Al Nassr FC Riyadh",
-      "kickoff": "2026-12-16T18:00:00+02:00",
-      "competition": "Saudi League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "ENPPI",
-      "away": "El Geish",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "competition": "Premier League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Al Masry",
-      "away": "Ghazl El-Mehalla",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "competition": "Premier League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Reus FC Reddis",
-      "away": "Real Sociedad",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Girona",
-      "away": "Alaves",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Castellon",
-      "away": "Albacete",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Crystal Palace",
-      "away": "Sunderland",
-      "kickoff": "2026-12-16T21:30:00+02:00",
-      "competition": "EFL Cup - Quarter Finals",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Napoli",
-      "away": "Fiorentina",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "competition": "Coppa Italia - Round of 16",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Liverpool",
-      "away": "Bournemouth",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "competition": "EFL Cup - Quarter Finals",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Arosa SC",
-      "away": "Atletico Madrid",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Rayo Majadahonda",
-      "away": "Osasuna",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Sant Andreu",
-      "away": "Valencia",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Mirandes",
-      "away": "Deportivo A Coruña",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
     {
       "home": "Al Riyadh SC",
       "away": "Ittihad Jeddah",
@@ -911,30 +799,16 @@
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Al Riyadh SC",
-      "away": "Al Hilal Riyadh",
-      "kickoff": "2026-12-21T16:55:00+02:00",
-      "competition": "Saudi League",
+      "home": "Fiorentina",
+      "away": "Bologna",
+      "kickoff": "2026-12-20T13:30:00+02:00",
+      "competition": "Serie A",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Ittihad Jeddah",
-      "away": "Al Shabab Riyadh",
-      "kickoff": "2026-12-21T19:30:00+02:00",
-      "competition": "Saudi League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Chelsea",
-      "away": "Aston Villa",
-      "kickoff": "2026-12-21T22:00:00+02:00",
-      "competition": "Premier League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Athletic Bilbao",
-      "away": "Real Betis",
-      "kickoff": "2026-12-21T22:00:00+02:00",
+      "home": "Rayo Vallecano",
+      "away": "Malaga",
+      "kickoff": "2026-12-20T15:00:00+02:00",
       "competition": "LaLiga",
       "reason": "اليوم مش في نافذة فوتموب"
     },
@@ -944,7 +818,91 @@
       "kickoff": "2026-12-22T17:00:00+02:00",
       "competition": "Premier League",
       "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Abo Qir Semad",
+      "away": "Wadi Degla",
+      "kickoff": "2026-12-22T17:00:00+02:00",
+      "competition": "Premier League",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Ghazl El-Mehalla",
+      "away": "Al Mokawloon Al Arab",
+      "kickoff": "2026-12-22T20:00:00+02:00",
+      "competition": "Premier League",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "National Bank Of Egypt",
+      "away": "El Qanah FC",
+      "kickoff": "2026-12-22T20:00:00+02:00",
+      "competition": "Premier League",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Al Salt",
+      "away": "Doqarah",
+      "kickoff": "2026-12-23T15:00:00+02:00",
+      "competition": "Pro League",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Al Masry",
+      "away": "El Gounah",
+      "kickoff": "2026-12-23T17:00:00+02:00",
+      "competition": "Premier League",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Al Hussein",
+      "away": "Shabab Al Urdon",
+      "kickoff": "2026-12-23T18:00:00+02:00",
+      "competition": "Pro League",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Smouha",
+      "away": "Pyramids",
+      "kickoff": "2026-12-23T20:00:00+02:00",
+      "competition": "Premier League",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Zamalek SC",
+      "away": "El Geish",
+      "kickoff": "2026-12-23T20:00:00+02:00",
+      "competition": "Premier League",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Al Jazeera",
+      "away": "Al Arabi",
+      "kickoff": "2026-12-24T14:00:00+02:00",
+      "competition": "Pro League",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Al Ittehad",
+      "away": "Zed FC",
+      "kickoff": "2026-12-24T17:00:00+02:00",
+      "competition": "Premier League",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Petrojet",
+      "away": "Modern Sport FC",
+      "kickoff": "2026-12-24T20:00:00+02:00",
+      "competition": "Premier League",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Ceramica Cleopatra",
+      "away": "Al Ahly SC",
+      "kickoff": "2026-12-24T20:00:00+02:00",
+      "competition": "Premier League",
+      "reason": "اليوم مش في نافذة فوتموب"
     }
   ],
-  "unmatched_count": 88
+  "unmatched_count": 74
 }
