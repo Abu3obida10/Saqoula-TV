@@ -14,12 +14,12 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * 0.75.0 — أهداف المباريات كفيديو.
+ * 0.76.0 — أهداف المباريات كفيديو.
  *
  * الملف اللي بيغذّي الشاشة هو `docs/data/goal_clips.json` (بيتجمّع من قنوات
  * تيليجرام)، وكل هدف فيه:
- * id, match_id, game_id, team, team_en, player_ar, player_en, minute,
- * post_url, media_url, thumb, published_at, channel.
+ * id, match_id, game_id, team, team_en, home_ar, away_ar, opponent, player_ar,
+ * player_en, minute, post_url, media_url, thumb, published_at, date, channel.
  *
  * - التطبيق بيقرا الملف من نفس مصدر باقي البيانات (raw على main)، وبيحفظه في
  *   DataCache فيشتغل من غير نت بعد أول تحميل.
@@ -31,7 +31,10 @@ data class GoalClip(
     val id: String,
     val gameId: String? = null,
     val matchId: String? = null,
-    /** الفريق بالعربي (أو اللي المتاح) زي ما القناة كتبته. */
+    /** طرفي المباراة زي ما القناة كتبتهم — أساس الربط الصح. */
+    val homeAr: String? = null,
+    val awayAr: String? = null,
+    /** الفريق اللي سجل (أو صاحب الهدف). */
     val team: String? = null,
     val teamEn: String? = null,
     val playerAr: String? = null,
@@ -41,7 +44,7 @@ data class GoalClip(
     val mediaUrl: String? = null,
     val thumb: String? = null,
     val publishedAt: String? = null,
-    /** يوم المباراة لو القناة كتبته (match_date / kickoff). */
+    /** يوم المباراة لو القناة كتبته (date / match_date / kickoff). */
     val matchDate: String? = null,
     val channel: String? = null,
 ) {
@@ -102,7 +105,7 @@ object GoalClipsFeed {
     }
 
     private fun clipFrom(item: JSONObject, index: Int): GoalClip? {
-        val media = textOf(item, "media_url", "video_url", "video", "file", "mp4")
+        val media = textOf(item, "media_url", "media_cdn", "video_url", "video", "file", "mp4")
         val post = textOf(item, "post_url", "link", "url", "permalink")
         val playerAr = textOf(item, "player_ar", "scorer_ar", "player", "title")
         val playerEn = textOf(item, "player_en", "scorer_en", "player_name_en")
@@ -114,6 +117,8 @@ object GoalClipsFeed {
             id = id,
             gameId = textOf(item, "game_id", "gameId"),
             matchId = textOf(item, "match_id", "matchId"),
+            homeAr = textOf(item, "home_ar", "home", "team_home_ar"),
+            awayAr = textOf(item, "away_ar", "away", "team_away_ar"),
             team = textOf(item, "team", "team_ar", "teamAr", "team_name_ar"),
             teamEn = textOf(item, "team_en", "teamEn", "team_name_en"),
             playerAr = playerAr,
@@ -122,8 +127,8 @@ object GoalClipsFeed {
             postUrl = post,
             mediaUrl = media,
             thumb = textOf(item, "thumb", "thumbnail", "image", "player_image"),
-            publishedAt = textOf(item, "published_at", "publishedAt", "date", "created_at"),
-            matchDate = textOf(item, "match_date", "matchDate", "kickoff", "kickoff_at"),
+            publishedAt = textOf(item, "published_at", "publishedAt", "created_at"),
+            matchDate = textOf(item, "date", "match_date", "matchDate", "kickoff", "kickoff_at"),
             channel = textOf(item, "channel", "channel_name", "source"),
         )
     }
@@ -235,9 +240,14 @@ object GoalClipsRepository {
  *
  * الترتيب:
  * 1) game_id لو موجود (أقوى دليل).
- * 2) وإلا: اسم الفريق العربي مطبّع + نفس اليوم (± يوم) + الدقيقة.
+ * 2) وإلا: طرفي المباراة (أو الفريق لو الطرفين مش مكتوبين) مطبّعين + نفس اليوم ± يوم،
+ *    وبعدين الدقيقة في الهدف الواحد.
  * 3) اللاعب: تشابه عربي ≥ 0.85، وإلا الاسم الإنجليزي.
  * 4) منع التكرار بمفتاح (الفريق + الدقيقة + اللاعب).
+ *
+ * 0.76.0: لو القناة كتبت طرفي المباراة (home_ar / away_ar) الاتنين لازم يطابقوا
+ * — عشان هدف في مباراة مش موجوده في fixtures.json ما يتربطش بمباراة تانية
+ * لنفس الفريق في نفس اليوم.
  */
 object GoalLink {
 
@@ -265,10 +275,29 @@ object GoalLink {
             val clipDay = clipDayOf(clip)
             val sameDay = clipDay != null &&
                 abs(ChronoUnit.DAYS.between(clipDay, matchDay)) <= 1L
-            val sameTeamName = names.any { name -> sameTeam(clip.team ?: clip.teamEn, name) }
-            sameDay && sameTeamName
+            sameDay && fixtureFits(clip, names)
         }
         return sortAndDedupe(byTeamAndDay)
+    }
+
+    /** كليب بمباراة (زي الخبر): نفس الشكل لكن من غير يوم. */
+    fun fixtureClips(clips: List<GoalClip>, teamNames: List<String>): List<GoalClip> {
+        val names = teamNames.filter { it.isNotBlank() }
+        if (clips.isEmpty() || names.isEmpty()) return emptyList()
+        return sortAndDedupe(clips.filter { clip -> fixtureFits(clip, names) })
+    }
+
+    /**
+     * الهدف بيخص المباراة لو طرفي المباراة اللي في الكليب الاتنين موجودين في
+     * أسماء المباراة. ولو الكليب فيه فريق واحد بس، بنقبل الفريق ده لوحده.
+     */
+    private fun fixtureFits(clip: GoalClip, names: List<String>): Boolean {
+        val sides = listOfNotNull(clip.homeAr, clip.awayAr).filter { it.isNotBlank() }
+        if (sides.size >= 2) {
+            return sides.all { side -> names.any { name -> sameTeam(side, name) } }
+        }
+        val singles = listOfNotNull(clip.team, clip.teamEn, clip.homeAr, clip.awayAr)
+        return singles.any { candidate -> names.any { name -> sameTeam(candidate, name) } }
     }
 
     /** الهدف الواحد جوه مباراة: الفريق + الدقيقة (± 1) + اللاعب بالتشابه. */
