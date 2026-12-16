@@ -11,8 +11,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,6 +44,10 @@ import com.saqoula.tv.ui.theme.SoftWhite
  *  - التبويب اللي عليه فوكس: إطار ذهبي زي النشط، فالفوكس دايماً واضح.
  *  - ارتفاع 30dp وخط 13sp، والشريط نفسه LazyRow بيتزحلق بالريموت لو التبويبات
  *    أكتر من عرض الشاشة.
+ *
+ * 0.80.0: التمرير بيبدأ عند التبويب المختار (startIndex) — فاللي راجع للشاشة
+ * والبطولة المختارة بعيدة بيلاقيها ظاهرة، ولو التبويب المختار خرج بره الشاشة
+ * الشريط بيوديه عليه لوحده من غير ما يتحرك الفوكس.
  */
 val TabStripHeight = 30.dp
 val TabStripFontSize = 13.sp
@@ -55,9 +61,27 @@ fun TabStrip(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    startIndex: Int = 0,
     trailing: (@Composable () -> Unit)? = null,
 ) {
+    val state = rememberLazyListState(
+        initialFirstVisibleItemIndex = startIndex.coerceAtLeast(0),
+    )
+
+    // التبويب المختار يفضل ظاهر: أول ما يتغيّر، لو مش على الشاشة بنزحلق عليه.
+    LaunchedEffect(selectedIndex, tabs.size) {
+        if (tabs.isEmpty()) {
+            return@LaunchedEffect
+        }
+        val target = selectedIndex.coerceIn(0, tabs.lastIndex)
+        val visible = state.layoutInfo.visibleItemsInfo.any { it.index == target }
+        if (!visible) {
+            state.animateScrollToItem(target)
+        }
+    }
+
     LazyRow(
+        state = state,
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         contentPadding = PaddingValues(vertical = 2.dp),

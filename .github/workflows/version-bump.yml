@@ -1,0 +1,53 @@
+name: Version bump
+
+# 0.80.0: workflow مؤقت لرفع رقم النسخة في نفس الدفعة، وبيتمسح نفسه في نفس الكوميت.
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/version-bump.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Bump versionCode / versionName
+        run: |
+          python3 - <<'PY'
+          import re
+          path = 'app/build.gradle.kts'
+          src = open(path, encoding='utf-8').read()
+          code = int(re.search(r'versionCode\s*=\s*(\d+)', src).group(1))
+          name = re.search(r'versionName\s*=\s*"([^"]+)"', src).group(1)
+          print('current: %s (%d)' % (name, code))
+          if code < 93:
+              src = re.sub(r'versionCode\s*=\s*\d+', 'versionCode = %d' % (code + 1), src, count=1)
+              src = re.sub(r'versionName\s*=\s*"[^"]+"', 'versionName = "0.80.0"', src, count=1)
+              note = ('        // 0.80.0: شاشة «الترتيب» — الهيدر والتبويبات وصف العناوين ثابتين فوق '
+                      'بخلفية صلبة، والقايمة contentPadding قد الباند، صفوف 44dp.\n')
+              src = src.replace('        versionCode =', note + '        versionCode =', 1)
+              open(path, 'w', encoding='utf-8').write(src)
+          print('after: %s' % re.search(r'versionCode\s*=\s*(\d+)', open(path, encoding='utf-8').read()).group(1))
+          PY
+          grep -m2 -E 'versionName|versionCode' app/build.gradle.kts
+
+      - name: Commit, drop this workflow, push
+        run: |
+          git rm -q .github/workflows/version-bump.yml || true
+          git config user.name "Pally"
+          git config user.email "pally@users.noreply.github.com"
+          git add -A app/build.gradle.kts .github/workflows/version-bump.yml
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "0.80.0: نسخة جديدة (93) — شاشة الترتيب"
+          git pull --rebase origin main
+          git push origin HEAD:main

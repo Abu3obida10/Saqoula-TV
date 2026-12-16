@@ -6,8 +6,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,8 +34,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.CompetitionTable
@@ -53,51 +55,58 @@ import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * شاشة «الترتيب» — 0.41.0: مطابقة حرفية للرندر المعتمد design/standings-v1.png.
+ * شاشة «الترتيب» — 0.80.0 (سكرين شوت صاحب المشروع، الدوري المصري).
  *
- *  - فوق اليمين «الترتيب» 14sp ذهبي، وجنبه في نفس السطر وصف 10sp خافت
- *    «<البطولة> • موسم <n>»، وعلى الشمال «كل البطولات» وزرار رجوع 28dp.
- *  - شريط تبويبات [TabStrip] (30dp / 12sp، حبة بحدود رفيعة، النشط إطاره ذهبي 2dp
- *    وخلفيته أفتح) بترتيب ثابت: المصري · الإسباني · الإنجليزي · السعودي ·
- *    أبطال أوروبا · الإيطالي · الألماني · الفرنسي · «باقي البطولات».
- *  - «باقي البطولات» بيفتح قايمة الـ15 بطولة الباقية بصفوف 32dp، والبطولة اللي
- *    تختارها بتفتح جدولها وزرار «كل البطولات» بيرجّعك للقايمة.
- *  - الجدول: صف رأس 24dp بعناوين 11sp خافتة ثم صفوف 32dp (بتمدد لحد 44dp لو
- *    المساحة تسمح) — المركز وشعار 16dp واسم الفريق 12sp أبيض والأرقام 11sp
- *    والنقاط ذهبية. أول 4 مراكز عليهم خط ذهبي رفيع على الحافة اليمنى.
- *  - الصف اللي عليه فوكس: إطار ذهبي 2dp وخلفية أفتح شوية.
- *  - الهيدر والتبويبات ثابتين، والجدول هو اللي بيسكرول، وبياخد كل المساحة
- *    المتبقية (weight) فمفيش فراغ تحته.
- *  - البطولة اللي موسمها خلص (is_current_season=false) بيتكتب «آخر نسخة» 10sp
- *    جنب اسمها.
+ * اللي اتغيّر:
+ *  1) الهيدر + شريط التبويبات + صف عناوين الأعمدة بقوا **باند واحد فوق خالص**
+ *     بخلفية صلبة (DeepNavy) و zIndex(1f) — مفيش صف بيعدي من تحتهم.
+ *  2) القايمة (LazyColumn) واخدة الشاشة كلها بـ clipToBounds و contentPadding
+ *     أعلى = ارتفاع الهيدر + التبويبات + صف العناوين بالظبط (TopInset)، فأول صف
+ *     بيظهر كامل مش مقطوع تحت التبويبات.
+ *  3) صفوف ثابتة 44dp، أسماء الفرق 16sp (وبتصغر لوحدها لو الاسم طويل بدل القص)،
+ *     والأرقام وعناوين الأعمدة 14sp/13sp.
+ *  4) مفيش فراغ فوق ولا تحت: الباند لازق في أعلى الشاشة، والقايمة لازقا في آخرها،
+ *     والهامش الأفقي 8dp بس.
+ *  5) شريط البطولات سطر واحد 30dp (TabStrip = LazyRow) بيتزحلق بالريموت، والبطولة
+ *     المختارة بتفضل ظاهرة (التمرير بيبدأ عندها).
+ *
+ * «باقي البطولات» بيفتح قايمة البطولات الباقية بنفس القاعدة، والبطولة اللي
+ * تختارها بتفتح جدولها وزرار «كل البطولات» بيرجّعك للقايمة.
+ * أول 4 مراكز عليهم خط ذهبي رفيع على الحافة، والصف اللي عليه فوكس إطاره ذهبي 2dp.
  */
 
 private val ChampionsMark = 3.dp
-private val PositionWidth = 34.dp
-private val PlayedWidth = 36.dp
-private val ResultWidth = 30.dp
-private val GoalsWidth = 40.dp
+private val PositionWidth = 38.dp
+private val PlayedWidth = 40.dp
+private val ResultWidth = 34.dp
+private val GoalsWidth = 44.dp
 private val DiffWidth = SaqoulaSpace.S48
-private val PointsWidth = 44.dp
+private val PointsWidth = 48.dp
 private val LogoSize = SaqoulaSpace.S16
 
 private val TitleSize = 14.sp
 private val SubtitleSize = 10.sp
-private val TeamNameSize = 12.sp
-private val NumberSize = 11.sp
-private val HeaderSize = 11.sp
+private val TeamNameSize = 16.sp
+private val NumberSize = 14.sp
+private val HeaderSize = 13.sp
 private val SeasonNoteSize = 10.sp
 
 // 0.59.1: نفس نمط «كل المباريات» — باند هيدر 62dp سطر واحد وزرار رجوع 28dp.
-private val CompactHeaderHeight = 62.dp
+private val HeaderHeight = 62.dp
 private val CompactBackHeight = 28.dp
 
-private val StandingRowHeight = SaqoulaSpace.S32
-private val StandingHeaderHeight = SaqoulaSpace.S24
+private val StandingRowHeight = 44.dp
+private val ColumnHeaderHeight = 22.dp
 private val RowSpacing = 2.dp
+private val BandGap = SaqoulaSpace.S4
+private val TabsGap = 2.dp
 
-/** أقصى ارتفاع للصف لو الجدول متملّي (مش بيكسر الصفوف الكبيرة على 36 فريق). */
-private val MaxStandingRowHeight = 44.dp
+/** شريط التبويبات TabStrip بارتفاع 30dp + حشو رأسي 2dp فوق وتحت. */
+private val TabsBandHeight = TabStripHeight + 4.dp
+
+/** كل اللي بيتغطّى من فوق: الهيدر + التبويبات + رأس الأعمدة + مسافاتهم. */
+private val TopInset =
+    HeaderHeight + BandGap + TabsBandHeight + TabsGap + ColumnHeaderHeight + BandGap
 
 private const val CHAMPIONS_PLACES = 4
 
@@ -143,66 +152,85 @@ fun StandingsScreen(
     val table = if (onRestTab) restTable else named.getOrNull(selected)
 
     GradientBackdrop {
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S12),
-            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+                .padding(horizontal = SaqoulaSpace.S8),
         ) {
-            StandingsHeader(
-                table = table,
-                restCount = if (showingRestList) rest.size else null,
-                showAllTables = onRestTab && !showingRestList,
-                onAllTables = { restIndex = -1 },
-                onBack = onBack,
-            )
 
-            if (named.isNotEmpty() || rest.isNotEmpty()) {
-                TabStrip(
-                    tabs = named.map { TabItem(label = it.title) } +
-                        listOfNotNull(if (rest.isEmpty()) null else TabItem(label = REST_LABEL)),
-                    selectedIndex = selected,
-                    onSelect = { index ->
-                        selected = index
-                        if (index != restTab) restIndex = -1
-                    },
-                    trailing = { TabAction(label = "تحديث", onAction = { attempt += 1 }) },
-                )
-            }
-
+            // ------------- القايمة: هي اللي بتسكرول، والداتا بتبدأ تحت الباند -------------
             when {
-                loading && tables.isEmpty() -> Text(
-                    text = "بيحمّل الجداول…",
-                    color = SoftWhite,
-                    fontSize = NumberSize,
-                    maxLines = 1,
-                )
+                loading && tables.isEmpty() -> StateNote(text = "بيحمّل الجداول…")
 
                 tables.isEmpty() -> ErrorPanelState(
                     title = "جداول الترتيب مش واصلة",
                     message = FriendlyError.noConnection(),
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = TopInset),
                     onRetry = { attempt += 1 },
                 )
 
                 showingRestList -> RestTablesList(
                     rest = rest,
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier.fillMaxSize(),
                     onPick = { index -> restIndex = index },
                 )
 
                 table == null -> ErrorPanelState(
                     title = "البطولة مش موجودة",
                     message = FriendlyError.notFound(),
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = TopInset),
                     onRetry = { attempt += 1 },
                 )
 
                 else -> StandingsTable(
                     table = table,
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier.fillMaxSize(),
                     onOpenTeam = onOpenTeam,
                 )
+            }
+
+            // ------------- الباند العلوي فوق خالص: خلفية صلبة و zIndex(1f) -------------
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .zIndex(1f)
+                    .background(DeepNavy),
+            ) {
+                StandingsHeader(
+                    table = table,
+                    restCount = if (showingRestList) rest.size else null,
+                    showAllTables = onRestTab && !showingRestList,
+                    onAllTables = { restIndex = -1 },
+                    onBack = onBack,
+                )
+                Spacer(Modifier.height(BandGap))
+                if (named.isNotEmpty() || rest.isNotEmpty()) {
+                    TabStrip(
+                        tabs = named.map { TabItem(label = it.title) } +
+                            listOfNotNull(if (rest.isEmpty()) null else TabItem(label = REST_LABEL)),
+                        selectedIndex = selected,
+                        onSelect = { index ->
+                            selected = index
+                            if (index != restTab) restIndex = -1
+                        },
+                        modifier = Modifier.padding(horizontal = SaqoulaSpace.S4),
+                        startIndex = selected,
+                        trailing = { TabAction(label = "تحديث", onAction = { attempt += 1 }) },
+                    )
+                } else {
+                    Spacer(Modifier.height(TabsBandHeight))
+                }
+                Spacer(Modifier.height(TabsGap))
+                if (table != null || showingRestList) {
+                    TableHeaderRow(table = if (showingRestList) null else table)
+                } else {
+                    Spacer(Modifier.height(ColumnHeaderHeight))
+                }
+                Spacer(Modifier.height(BandGap))
             }
         }
     }
@@ -221,6 +249,24 @@ private fun restTables(
     return tables.filter { table -> table.competitionId == null || table.competitionId !in used }
 }
 
+/** نص حالة (تحميل) — تحت الباند بالظبط. */
+@Composable
+private fun StateNote(text: String, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(top = TopInset + SaqoulaSpace.S4, start = SaqoulaSpace.S4, end = SaqoulaSpace.S4),
+        contentAlignment = Alignment.TopStart,
+    ) {
+        Text(
+            text = text,
+            color = SoftWhite,
+            fontSize = NumberSize,
+            maxLines = 2,
+        )
+    }
+}
+
 @Composable
 private fun StandingsHeader(
     table: CompetitionTable?,
@@ -233,8 +279,7 @@ private fun StandingsHeader(
         // 0.59.1: هيدر 62dp سطر واحد — العنوان والوصف جنب بعض، وزرار الرجوع 28dp على الشمال.
         modifier = Modifier
             .fillMaxWidth()
-            .height(CompactHeaderHeight)
-            .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
+            .height(HeaderHeight)
             .padding(horizontal = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
@@ -253,7 +298,8 @@ private fun StandingsHeader(
             )
             Text(
                 text = when {
-                    table != null -> "${table.title} • موسم ${table.season ?: "—"}"
+                    table != null && table.season != null -> "${table.title} • موسم ${table.season}"
+                    table != null -> table.title
                     restCount != null -> "$REST_LABEL • $restCount بطولة"
                     else -> "جداول الترتيب من طبقة البيانات"
                 },
@@ -283,32 +329,19 @@ private fun StandingsTable(
     modifier: Modifier,
     onOpenTeam: (String, String?) -> Unit,
 ) {
-    BoxWithConstraints(modifier) {
-        val rows = table.rows
-        val available = maxHeight - StandingHeaderHeight - SaqoulaSpace.S4 - RowSpacing * rows.size
-        val rowHeight = if (rows.isEmpty()) {
-            StandingRowHeight
-        } else {
-            (available / rows.size.toFloat()).coerceIn(StandingRowHeight, MaxStandingRowHeight)
-        }
-
-        Column(modifier = Modifier.fillMaxSize()) {
-            TableHeaderRow()
-            Spacer(Modifier.height(SaqoulaSpace.S4))
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
-                verticalArrangement = Arrangement.spacedBy(RowSpacing),
-            ) {
-                itemsIndexed(items = rows) { index, row ->
-                    StandingLine(
-                        row = row,
-                        index = index,
-                        champions = (row.position ?: Int.MAX_VALUE) <= CHAMPIONS_PLACES,
-                        rowHeight = rowHeight,
-                        onOpen = { onOpenTeam(row.team, row.teamAr) },
-                    )
-                }
-            }
+    val rows = table.rows
+    LazyColumn(
+        modifier = modifier.clipToBounds(),
+        contentPadding = PaddingValues(top = TopInset),
+        verticalArrangement = Arrangement.spacedBy(RowSpacing),
+    ) {
+        itemsIndexed(items = rows) { index, row ->
+            StandingLine(
+                row = row,
+                index = index,
+                champions = (row.position ?: Int.MAX_VALUE) <= CHAMPIONS_PLACES,
+                onOpen = { onOpenTeam(row.team, row.teamAr) },
+            )
         }
     }
 }
@@ -321,6 +354,7 @@ private fun RestTablesList(
 ) {
     LazyColumn(
         modifier = modifier.clipToBounds(),
+        contentPadding = PaddingValues(top = TopInset),
         verticalArrangement = Arrangement.spacedBy(RowSpacing),
     ) {
         itemsIndexed(items = rest) { index, table ->
@@ -341,6 +375,7 @@ private fun RestTableLine(
 ) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
+    val label = remember(table.title) { fitLabel(table.title, TeamNameSize) }
 
     Row(
         modifier = Modifier
@@ -358,13 +393,12 @@ private fun RestTableLine(
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         Text(
-            text = table.title,
+            text = label.first,
             color = SoftWhite,
-            fontSize = TeamNameSize,
-            lineHeight = 14.sp,
+            fontSize = label.second,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            overflow = TextOverflow.Clip,
             modifier = Modifier.weight(1f),
         )
         if (table.isCurrentSeason == false) {
@@ -389,16 +423,16 @@ private fun StandingLine(
     row: StandingRow,
     index: Int,
     champions: Boolean,
-    rowHeight: Dp,
     onOpen: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
+    val label = remember(row.displayName) { fitLabel(row.displayName, TeamNameSize) }
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(rowHeight)
+            .height(StandingRowHeight)
             .entranceStagger(index)
             .focusLift(focused, cornerRadius = SaqoulaRadius.Xs)
             .pressBounce()
@@ -406,7 +440,7 @@ private fun StandingLine(
             .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen() }
-            .padding(horizontal = SaqoulaSpace.S8, vertical = 1.dp),
+            .padding(horizontal = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // خط ذهبي رفيع على الحافة = أول 4 مراكز.
@@ -433,13 +467,12 @@ private fun StandingLine(
         )
         Spacer(Modifier.width(SaqoulaSpace.S4))
         Text(
-            text = row.displayName,
+            text = label.first,
             color = SoftWhite,
-            fontSize = TeamNameSize,
-            lineHeight = 14.sp,
+            fontSize = label.second,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            overflow = TextOverflow.Clip,
             modifier = Modifier.weight(1f),
         )
         NumberCell(text = row.played?.toString(), width = PlayedWidth)
@@ -457,35 +490,57 @@ private fun StandingLine(
     }
 }
 
+/**
+ * صف عناوين الأعمدة (# · الفريق · لعب · ف · ت · خ · له · عليه · الفارق · نقاط).
+ * في قايمة «باقي البطولات» مفيش أعمدة، فبيتعرض سطر فاضي بنفس الارتفاع.
+ */
 @Composable
-private fun TableHeaderRow() {
+private fun TableHeaderRow(table: CompetitionTable?) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(StandingHeaderHeight)
+            .height(ColumnHeaderHeight)
             .padding(horizontal = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Spacer(Modifier.width(ChampionsMark + SaqoulaSpace.S4))
-        HeaderCell(text = "#", width = PositionWidth)
-        Spacer(Modifier.width(LogoSize))
-        Spacer(Modifier.width(SaqoulaSpace.S4))
-        Text(
-            text = "الفريق",
-            color = Muted,
-            fontSize = HeaderSize,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            modifier = Modifier.weight(1f),
-        )
-        HeaderCell(text = "لعب", width = PlayedWidth)
-        HeaderCell(text = "ف", width = ResultWidth)
-        HeaderCell(text = "ت", width = ResultWidth)
-        HeaderCell(text = "خ", width = ResultWidth)
-        HeaderCell(text = "له", width = GoalsWidth)
-        HeaderCell(text = "عليه", width = GoalsWidth)
-        HeaderCell(text = "الفارق", width = DiffWidth)
-        HeaderCell(text = "نقاط", width = PointsWidth)
+        if (table == null) {
+            Text(
+                text = "البطولة",
+                color = Muted,
+                fontSize = HeaderSize,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = "الفرق",
+                color = Muted,
+                fontSize = HeaderSize,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+            )
+        } else {
+            Spacer(Modifier.width(ChampionsMark + SaqoulaSpace.S4))
+            HeaderCell(text = "#", width = PositionWidth)
+            Spacer(Modifier.width(LogoSize))
+            Spacer(Modifier.width(SaqoulaSpace.S4))
+            Text(
+                text = "الفريق",
+                color = Muted,
+                fontSize = HeaderSize,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                modifier = Modifier.weight(1f),
+            )
+            HeaderCell(text = "لعب", width = PlayedWidth)
+            HeaderCell(text = "ف", width = ResultWidth)
+            HeaderCell(text = "ت", width = ResultWidth)
+            HeaderCell(text = "خ", width = ResultWidth)
+            HeaderCell(text = "له", width = GoalsWidth)
+            HeaderCell(text = "عليه", width = GoalsWidth)
+            HeaderCell(text = "الفارق", width = DiffWidth)
+            HeaderCell(text = "نقاط", width = PointsWidth)
+        }
     }
 }
 
@@ -497,10 +552,9 @@ private fun NumberCell(
     color: Color = SoftWhite,
 ) {
     Text(
-        text = text ?: "—",
+        text = text.orEmpty(),
         color = color,
         fontSize = NumberSize,
-        lineHeight = 13.sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         textAlign = TextAlign.Center,
         maxLines = 1,
@@ -514,12 +568,25 @@ private fun HeaderCell(text: String, width: Dp) {
         text = text,
         color = Muted,
         fontSize = HeaderSize,
-        lineHeight = 13.sp,
         fontWeight = FontWeight.Bold,
         textAlign = TextAlign.Center,
         maxLines = 1,
         modifier = Modifier.width(width),
     )
+}
+
+/**
+ * اسم بسطر واحد من غير قص: بيفضل بالمقاس الأساسي، ولو طويل بيصغر لوحده
+ * (16sp ← 14sp ← 13sp) بدل ما يتقصّ بثلاث نقط.
+ */
+private fun fitLabel(raw: String, base: TextUnit): Pair<String, TextUnit> {
+    val text = raw.trim()
+    val size = when {
+        text.length > 26 -> 13.sp
+        text.length > 20 -> 14.sp
+        else -> base
+    }
+    return text to size
 }
 
 @Composable
