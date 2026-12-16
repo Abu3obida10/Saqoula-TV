@@ -40,7 +40,8 @@ fun EbtihalatScreen(
     BackHandler { onBack() }
 
     val context = LocalContext.current
-    val tracks = remember { EbtihalatRepository.fromAsset(context) }
+    var attempt by remember { mutableStateOf(0) }
+    val tracks = remember(attempt) { EbtihalatRepository.fromAsset(context) }
     var filter by remember { mutableStateOf(0) }
 
     val reciters = remember(tracks) {
@@ -85,9 +86,13 @@ fun EbtihalatScreen(
             )
 
             if (shown.isEmpty()) {
-                ErrorPanelState(
-                    title = "الابتهالات مش موجودة",
-                    message = "ملف الابتهالات مش مقروء في النسخة دي — جرّب تحديث التطبيق.",
+                TvEmptyState(
+                    icon = "🎧",
+                    title = "مفيش ابتهالات لسه",
+                    hint = "ملف الابتهالات مش مقروء في النسخة دي — حاول تاني، ولو فضل فاضي حمّل النسخة من جديد.",
+                    actionLabel = "حاول تاني",
+                    onAction = { attempt += 1 },
+                    tech = "assets/ebtihalat • 0 ابتهال",
                     modifier = Modifier.fillMaxWidth().weight(1f),
                 )
             } else {

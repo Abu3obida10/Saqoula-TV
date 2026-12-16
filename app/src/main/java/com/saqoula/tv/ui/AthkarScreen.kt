@@ -87,7 +87,7 @@ fun AthkarScreen(onBack: () -> Unit) {
                     Text(
                         text = "حصن المسلم • ${group?.lines?.size ?: 0} ذكر",
                         color = Muted,
-                        fontSize = 11.sp,
+                        fontSize = 12.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -120,11 +120,14 @@ fun AthkarScreen(onBack: () -> Unit) {
             }
 
             if (group == null) {
-                ErrorPanelState(
-                    title = "ملف الأذكار مش موجود في التطبيق",
-                    message = "الملف اللي فيه الأذكار مش مقروء دلوقتي. جرّب تحمّل النسخة من الأول، أو افتح الشاشة تاني.",
+                TvEmptyState(
+                    icon = "📿",
+                    title = "مفيش أذكار لسه",
+                    hint = "ملف الأذكار مش مقروء دلوقتي — جرّب تحدّث أو حاول تاني.",
+                    actionLabel = "حاول تاني",
+                    onAction = { attempt += 1 },
+                    tech = "assets/athkar • 0 ذكر",
                     modifier = Modifier.fillMaxWidth().weight(1f),
-                    onRetry = { attempt += 1 },
                 )
             } else {
                 LazyColumn(

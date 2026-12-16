@@ -127,7 +127,7 @@ fun SettingsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = 8.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth().height(46.dp),

@@ -79,11 +79,15 @@ fun WeatherDetailScreen(onBack: () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = 8.dp),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(HEADER_HEIGHT_DP.dp)
+                    .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .padding(horizontal = SaqoulaSpace.S8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
@@ -215,6 +219,8 @@ private fun windText(weather: Weather): String? {
 
 @Composable
 private fun DetailTile(label: String, value: String?, modifier: Modifier = Modifier) {
+    // الحقل الناقص سطره يختفي — مش «—» على الشاشة.
+    val shown: String = value?.takeIf { it.isNotBlank() } ?: return
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     Column(
         modifier = modifier
@@ -225,7 +231,7 @@ private fun DetailTile(label: String, value: String?, modifier: Modifier = Modif
     ) {
         Text(text = label, color = Muted, fontSize = SaqoulaType.caption, maxLines = 1)
         Text(
-            text = value ?: "—",
+            text = shown,
             color = SoftWhite,
             fontSize = SaqoulaType.body,
             fontWeight = FontWeight.SemiBold,
@@ -256,7 +262,7 @@ private fun ForecastCard(weather: Weather, modifier: Modifier = Modifier) {
         )
         if (days.isEmpty()) {
             Text(
-                text = "مفيش توقعات محفوظة لسه — جرّب «تحديث» لما النت يرجع.",
+                text = "مفيش توقعات محفوظة لسه — دوس «تحديث» فوق لما النت يرجع، وهنعرض 5 أيام.",
                 color = SoftWhite,
                 fontSize = SaqoulaType.body,
             )
@@ -328,7 +334,7 @@ private fun ForecastColumn(
         )
         Text(text = "${day.low}°", color = Muted, fontSize = SaqoulaType.caption)
         Text(
-            text = day.condition ?: "—",
+            text = day.condition.orEmpty(),
             color = Muted,
             fontSize = SaqoulaType.caption,
             textAlign = TextAlign.Center,

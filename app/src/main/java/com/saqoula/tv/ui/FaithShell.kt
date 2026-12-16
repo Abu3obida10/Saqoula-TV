@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -55,7 +56,7 @@ import com.saqoula.tv.ui.theme.SoftWhite
  *   • الخطوط والصفوف أكبر للقراءة من بعيد: صف 44dp، اسم 15sp، تلميح 12sp،
  *     أيقونة 30dp، عدّاد/حالة 12sp.
  */
-const val FAITH_HEADER_DP = 44
+const val FAITH_HEADER_DP = 46
 const val FAITH_CHIP_DP = 30
 const val FAITH_ROW_DP = 44
 const val FAITH_SIDE_PAD_DP = 8
@@ -102,7 +103,9 @@ fun FaithHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(FAITH_HEADER_DP.dp),
+            .height(FAITH_HEADER_DP.dp)
+            .clipToBounds()
+            .background(Color(0xF20B1220)),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -122,7 +125,7 @@ fun FaithHeader(
                 Text(
                     text = subtitle,
                     color = Muted,
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -323,7 +326,7 @@ fun FaithRow(
             Text(
                 text = title,
                 color = if (playing) Gold else SoftWhite,
-                fontSize = 15.sp,
+                fontSize = 16.sp,
                 fontWeight = if (playing) FontWeight.Bold else FontWeight.Normal,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

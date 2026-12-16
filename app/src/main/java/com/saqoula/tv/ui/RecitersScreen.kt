@@ -177,15 +177,16 @@ fun RecitersScreen(
             }
 
             when {
-                loading && shown.isEmpty() -> Text(
-                    text = "بنجيب قايمة القرّاء…",
-                    color = Muted,
-                    fontSize = SaqoulaType.body,
+                loading && shown.isEmpty() -> TvLoadingState(
+                    label = "بنجيب قايمة القرّاء…",
+                    rows = 8,
+                    modifier = Modifier.fillMaxWidth().weight(1f),
                 )
 
-                shown.isEmpty() -> ErrorPanelState(
+                shown.isEmpty() -> TvErrorState(
                     title = "قايمة القرّاء مش واصلة",
                     message = FriendlyError.noConnection(),
+                    tech = "reciters.json • محاولة $attempt",
                     modifier = Modifier.fillMaxWidth().weight(1f),
                     onRetry = { attempt += 1 },
                 )

@@ -68,11 +68,15 @@ fun AboutScreen(onBack: () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = 8.dp),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(HEADER_HEIGHT_DP.dp)
+                    .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .padding(horizontal = SaqoulaSpace.S8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
@@ -192,6 +196,7 @@ fun AboutScreen(onBack: () -> Unit) {
 
 /** سجل مختصر: رقم النسخة + أهم حاجة فيها. آخر 5 نسخ بس. */
 private val changelog: List<Pair<String, String>> = listOf(
+    "0.82.0" to "مراجعة شاملة: حالة فاضية وحالة تحميل وحالة خطأ في كل الشاشات، وهيدر 46dp ثابت، وهامش 8dp بس على كل حاجة",
     "0.60.0" to "شاشة «الابتهالات» المستقلة من صف التطبيقات، وتنظيف الكود الميت والفروع القديمة",
     "0.58.0" to "زرار الرجوع شغال في كل الشاشات: المشغّل بيخفي الشرائط الأول وبعدين يقفل ويرجع للقنوات، والدرج الجانبي بيتقفل بالرجوع، والرئيسية مابتخرجش فجأة — بضغطة تانية خلال ثانيتين",
     "0.57.0" to "تحديث لحظي للمباريات: النتيجة والدقيقة:الثانية وحالة الشوط بتتحدث كل 20 ثانية وقت وجود مباراة، وكل 10 دقايق بس لما مفيش مباراة، وآخر تيك بيتحفظ على الجهاز لو النت قطع",

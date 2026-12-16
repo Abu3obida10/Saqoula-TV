@@ -109,7 +109,7 @@ fun FavoritesScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = 8.dp),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
         ) {
             Row(
@@ -155,32 +155,15 @@ fun FavoritesScreen(
             }
 
             if (favorites.isEmpty()) {
-                Box(
+                TvEmptyState(
+                    icon = "★",
+                    title = "مفيش فرق في المفضلة لسه",
+                    hint = "افتح أي مباراة من «كل المباريات» واضغط «★» جنب اسم الفريق — الفرق هتظهر هنا بمبارياتها الجاية.",
+                    actionLabel = "رجوع للمباريات",
+                    onAction = onBack,
+                    tech = "saqoula_favorites • 0 فريق",
                     modifier = Modifier.fillMaxWidth().weight(1f),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
-                    ) {
-                        Text(
-                            text = "★",
-                            color = Gold,
-                            fontSize = SaqoulaType.score,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            text = "افتح أي مباراة من «كل المباريات» واضغط «★» جنب اسم الفريق",
-                            color = SoftWhite,
-                            fontSize = SaqoulaType.body,
-                        )
-                        Text(
-                            text = "الفرق المفضلة بتظهر هنا بمبارياتها الجاية",
-                            color = Muted,
-                            fontSize = SaqoulaType.caption,
-                        )
-                    }
-                }
+                )
             } else {
                 Row(
                     modifier = Modifier.fillMaxWidth().weight(1f),

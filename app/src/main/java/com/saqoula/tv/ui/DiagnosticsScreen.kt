@@ -26,6 +26,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -143,10 +144,14 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                .padding(horizontal = 8.dp),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().height(HEADER_HEIGHT_DP.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(HEADER_HEIGHT_DP.dp)
+                    .background(CardNavyHigh, RoundedCornerShape(SaqoulaRadius.S))
+                    .padding(horizontal = SaqoulaSpace.S8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
@@ -183,7 +188,7 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
                 Text(
                     text = reportPath ?: "",
                     color = Muted,
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -191,7 +196,7 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
             }
 
             LazyColumn(
-                modifier = Modifier.fillMaxWidth().weight(1f).padding(top = SaqoulaSpace.S8),
+                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds().padding(top = SaqoulaSpace.S8),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 items(items = snapshot.rows, key = { row -> row.key }) { row ->
@@ -347,7 +352,7 @@ private fun ResultRow(item: Diagnostics.Item) {
         Text(
             text = item.detail,
             color = Muted,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1.4f),
@@ -362,7 +367,7 @@ private fun LogRow(line: String) {
     Text(
         text = line,
         color = if (focused) SoftWhite else Muted,
-        fontSize = 11.sp,
+        fontSize = 12.sp,
         fontFamily = FontFamily.Monospace,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

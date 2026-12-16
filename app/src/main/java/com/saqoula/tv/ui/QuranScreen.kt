@@ -71,12 +71,13 @@ fun QuranScreen(
     var reciters by remember { mutableStateOf(QuranRepository.recitersFromAsset(context)) }
     val suwar = remember { QuranRepository.suwar(context) }
     var loading by remember { mutableStateOf(reciters.isEmpty()) }
+    var attempt by remember { mutableStateOf(0) }
     var reciterIndex by remember { mutableStateOf(0) }
     var moshafIndex by remember { mutableStateOf(0) }
 
     // القايمة الجديدة من طبقة البيانات بتحل مكان النسخة المضمّنة لو الإنترنت شغال.
-    LaunchedEffect(Unit) {
-        if (reciters.isNotEmpty()) return@LaunchedEffect
+    LaunchedEffect(attempt) {
+        if (reciters.isNotEmpty() && attempt == 0) return@LaunchedEffect
         val fresh = RemoteData.reciters()
         if (!fresh.isNullOrEmpty()) reciters = fresh
         loading = false
@@ -120,7 +121,7 @@ fun QuranScreen(
                     Text(
                         text = "${reciters.size} قارئ • ${suwar.size} سورة",
                         color = Muted,
-                        fontSize = 11.sp,
+                        fontSize = 12.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -130,8 +131,6 @@ fun QuranScreen(
                 FaithChip(label = "الإذاعات", selected = false, onAction = onOpenRadios)
                 FaithBackButton(onBack = onBack)
             }
-
-            Spacer(Modifier.height(6.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth().weight(1f),
@@ -197,22 +196,27 @@ fun QuranScreen(
                     }
 
                     when {
-                        loading -> Text(
-                            text = "بنجيب قايمة القرّاء…",
-                            color = Muted,
-                            fontSize = 13.sp,
+                        loading -> TvLoadingState(
+                            label = "بنجيب قايمة القرّاء…",
+                            rows = 6,
+                            modifier = Modifier.fillMaxWidth().weight(1f),
                         )
 
-                        reciter == null -> Text(
-                            text = "قايمة القرّاء محتاجة إنترنت أول مرة، جرّب تاني بعد شوية",
-                            color = Muted,
-                            fontSize = 13.sp,
+                        reciter == null -> TvEmptyState(
+                            icon = "📖",
+                            title = "مفيش قرّاء متاحين لسه",
+                            hint = "قايمة القرّاء محتاجة إنترنت أول مرة — حاول تاني بعد شوية.",
+                            actionLabel = "حاول تاني",
+                            onAction = { attempt += 1 },
+                            tech = "reciters.json • 0 قارئ",
+                            modifier = Modifier.fillMaxWidth().weight(1f),
                         )
 
-                        surahs.isEmpty() -> Text(
-                            text = "القارئ ده لسه مفيش له سور متاحة",
-                            color = Muted,
-                            fontSize = 13.sp,
+                        surahs.isEmpty() -> TvEmptyState(
+                            icon = "📖",
+                            title = "مفيش سور لسه للقارئ ده",
+                            hint = "ملف الرواية ممكن يكون ناقص — جرّب رواية تانية من فوق.",
+                            modifier = Modifier.fillMaxWidth().weight(1f),
                         )
 
                         else -> LazyColumn(

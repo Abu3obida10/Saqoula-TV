@@ -124,15 +124,16 @@ fun RadioScreen(
             )
 
             when {
-                loading && radios.isEmpty() -> Text(
-                    text = "بنجيب الإذاعات…",
-                    color = Muted,
-                    fontSize = SaqoulaType.body,
+                loading && radios.isEmpty() -> TvLoadingState(
+                    label = "بنجيب الإذاعات…",
+                    rows = 7,
+                    modifier = Modifier.fillMaxWidth().weight(1f),
                 )
 
-                shown.isEmpty() -> ErrorPanelState(
+                shown.isEmpty() -> TvErrorState(
                     title = "قايمة الإذاعات مش واصلة",
                     message = FriendlyError.noConnection(),
+                    tech = "radios.json • محاولة $attempt",
                     modifier = Modifier.fillMaxWidth().weight(1f),
                     onRetry = { attempt += 1 },
                 )

@@ -174,7 +174,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                         Text(
                             text = articleMetaLine(item),
                             color = Muted,
-                            fontSize = 11.sp,
+                            fontSize = 12.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -222,7 +222,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                                     Text(
                                         text = articleMetaLine(item),
                                         color = Muted,
-                                        fontSize = 11.sp,
+                                        fontSize = 12.sp,
                                     )
                                 }
                             }
@@ -260,7 +260,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                                             Text(
                                                 text = goalClip.titleLine(),
                                                 color = Muted,
-                                                fontSize = 11.sp,
+                                                fontSize = 12.sp,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
                                             )
@@ -268,7 +268,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                                             Text(
                                                 text = "مفيش فيديو للهدف ده لسه — هيظهر أول ما ينزل",
                                                 color = Muted,
-                                                fontSize = 11.sp,
+                                                fontSize = 12.sp,
                                             )
                                         }
                                     }
