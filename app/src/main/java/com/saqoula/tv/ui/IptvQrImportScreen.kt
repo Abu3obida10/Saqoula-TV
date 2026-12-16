@@ -34,6 +34,7 @@ import com.google.zxing.qrcode.QRCodeWriter
 import com.saqoula.tv.data.IptvBuildResult
 import com.saqoula.tv.data.IptvImport
 import com.saqoula.tv.data.IptvRepository
+import com.saqoula.tv.data.IptvSource
 import com.saqoula.tv.data.IptvSources
 import com.saqoula.tv.data.XtreamCandidate
 import com.saqoula.tv.data.XtreamProbe
