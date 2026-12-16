@@ -397,7 +397,7 @@ private fun PlayerRow(row: PlayerStatRow, index: Int, columns: List<StatColumn>)
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
     val leader = index == 0
-    val label = remember(row.name) { scorerLabel(row.name) }
+    val label = remember(row.name) { scorerLabel(row.name).first }
 
     Row(
         modifier = Modifier
