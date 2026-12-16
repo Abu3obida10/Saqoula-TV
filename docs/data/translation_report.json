@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-16T13:44:46+02:00",
+  "updated_at": "2026-12-16T23:03:49+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "google": 184
+    "google": 228
   },
   "providers_order": [
     "google_unofficial",
@@ -17,71 +17,72 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 266,
-    "translated_now": 184,
-    "from_cache": 82,
-    "from_official_names": 9,
-    "skipped_already_arabic": 572,
+    "texts_considered": 243,
+    "translated_now": 228,
+    "from_cache": 15,
+    "from_official_names": 2,
+    "skipped_already_arabic": 664,
     "failed": 0,
-    "http_requests": 189,
-    "cache_entries": 555,
-    "seconds": 232.1
+    "http_requests": 228,
+    "cache_entries": 828,
+    "seconds": 276.0
   },
   "files": {
     "news.json": {
-      "translated": 168,
-      "from_cache": 75,
+      "translated": 220,
+      "from_cache": 10,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 279,
+      "skipped_arabic": 284,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {
-        "title_ar": 121,
-        "summary_ar": 117,
+        "title_ar": 116,
+        "summary_ar": 109,
         "body_ar": 5
       },
       "items": 400,
       "langs": {
-        "ar": 279,
-        "es": 192,
-        "en": 50,
-        "fr": 1
+        "ar": 282,
+        "en": 69,
+        "es": 162,
+        "unknown": 1
       }
     },
     "news_telegram.json": {
-      "translated": 16,
-      "from_cache": 3,
+      "translated": 8,
+      "from_cache": 1,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 293,
+      "skipped_arabic": 380,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {
-        "body_ar": 9,
-        "title_ar": 10
+        "title_ar": 4,
+        "body_ar": 5
       },
-      "items": 307,
+      "items": 400,
       "langs": {
-        "ar": 291,
-        "unknown": 2,
-        "en": 19
+        "ar": 376,
+        "unknown": 3,
+        "en": 9,
+        "es": 1
       }
     },
     "match_previews.json": {
       "translated": 0,
       "from_cache": 4,
-      "official": 9,
+      "official": 2,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
+      "ar_fields_left": 1,
       "fields": {
-        "channel_ar": 9,
         "home_ar": 3,
-        "away_ar": 1
+        "away_ar": 1,
+        "channel_ar": 2
       },
-      "items": 303
+      "items": 235
     }
   },
   "arabic_fields_fixed": {
@@ -90,10 +91,23 @@
     "samples": []
   },
   "arabic_fields_left_alone": {
-    "count": 0,
-    "samples": []
+    "count": 1,
+    "samples": [
+      {
+        "file": "match_previews.json",
+        "field": "venue_ar",
+        "value": "Stadio Ettore Giardiniero - Via del Mare",
+        "reason": "no_source"
+      }
+    ]
   },
-  "issues": [],
+  "issues": [
+    {
+      "issue": "حقول عربية فيها قيمة مش عربية ومش نسخة من الإنجليزي — اتسابت زي ما هي (مفيش دهس)",
+      "count": 1,
+      "detail": "match_previews.json:venue_ar=Stadio Ettore Giardiniero - Via del Mare"
+    }
+  ],
   "failures": [],
   "mode": "live"
 }

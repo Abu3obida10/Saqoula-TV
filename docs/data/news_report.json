@@ -1,31 +1,31 @@
 {
- "updated_at": "2026-12-16T13:40:35+02:00",
+ "updated_at": "2026-12-16T22:59:01+02:00",
  "window_hours": 72,
- "raw_in_window": 756,
- "after_dedupe": 696,
+ "raw_in_window": 861,
+ "after_dedupe": 795,
  "selected": 400,
- "with_full_text": 26,
- "teams_with_news": 84,
+ "with_full_text": 25,
+ "teams_with_news": 88,
  "per_source": {
   "تيليجرام": 120,
   "اليوم السابع": 74,
-  "AS": 57,
-  "Marca": 43,
-  "في الجول": 41,
+  "AS": 45,
+  "Marca": 42,
+  "في الجول": 33,
+  "يلا كورة": 26,
   "كووورة": 20,
-  "Sky Sports": 18,
-  "يلا كورة": 12,
-  "بي بي سي عربي": 9,
-  "الجزيرة نت": 4,
-  "Fabrizio Romano": 2
+  "Sky Sports": 19,
+  "Fabrizio Romano": 9,
+  "بي بي سي عربي": 7,
+  "الجزيرة نت": 5
  },
  "per_category": {
-  "خبر": 258,
-  "مباراة": 89,
-  "تصريح": 22,
+  "خبر": 243,
+  "مباراة": 95,
   "ميركاتو": 19,
-  "إصابة": 7,
-  "تحليل": 5
+  "إصابة": 16,
+  "تصريح": 14,
+  "تحليل": 13
  },
  "source_status": [
   {
@@ -43,14 +43,14 @@
   {
    "source": "يلا كورة",
    "status": "ok",
-   "items": 59,
+   "items": 63,
    "url": "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://www.yallakora.com/rss/1.0/news.aspx",
     "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
    "error": "ParseError: not well-formed (invalid token): line 8, column 18",
-   "skipped_old": 41,
+   "skipped_old": 37,
    "skipped_undated": 0
   },
   {
@@ -82,7 +82,7 @@
   {
    "source": "الجزيرة نت",
    "status": "ok",
-   "items": 4,
+   "items": 5,
    "url": "https://www.aljazeera.net/rss",
    "tried": [
     "https://www.aljazeera.net/rss"
@@ -169,14 +169,14 @@
   {
    "source": "Fabrizio Romano",
    "status": "ok",
-   "items": 6,
+   "items": 35,
    "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
    "tried": [
     "https://nitter.net/FabrizioRomano/rss",
     "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
    ],
    "error": "HTTPError: HTTP Error 410: Gone",
-   "skipped_old": 94,
+   "skipped_old": 65,
    "skipped_undated": 0
   }
  ]
