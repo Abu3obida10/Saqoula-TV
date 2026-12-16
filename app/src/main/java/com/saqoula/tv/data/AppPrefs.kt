@@ -31,6 +31,8 @@ data class UiPrefs(
     val matchLeadMinutes: Int = 15,
     val newsAlerts: Boolean = false,
     val alertSound: Boolean = true,
+    /** 0.86.0: فلتر شاشة «كل المباريات» (all · favorites · live · finished · upcoming). */
+    val matchesFilter: String = "all",
 ) {
 
     /** معامل حجم الخط اللي بيتطبق على كل الشاشات من MainActivity. */
@@ -65,6 +67,7 @@ object AppPrefs {
     private const val KEY_MATCH_LEAD = "match_lead_minutes"
     private const val KEY_NEWS_ALERTS = "news_alerts"
     private const val KEY_ALERT_SOUND = "alert_sound"
+    private const val KEY_MATCHES_FILTER = "matches_filter"
 
     /** فترات التحديث المتاحة بالدقايق. */
     val REFRESH_OPTIONS = listOf(15, 30, 60)
@@ -74,6 +77,9 @@ object AppPrefs {
 
     /** دقايق تنبيه المباراة قبل الانطلاق. */
     val LEAD_OPTIONS = listOf(5, 10, 15, 30)
+
+    /** 0.86.0: مفاتيح فلاتر شاشة «كل المباريات». */
+    val MATCHES_FILTERS = listOf("all", "favorites", "live", "finished", "upcoming")
 
     /** البطولات اللي تختارها من الإعدادات. */
     val COMPETITIONS = listOf(
@@ -107,6 +113,8 @@ object AppPrefs {
                 .let { if (it in LEAD_OPTIONS) it else defaults.matchLeadMinutes },
             newsAlerts = prefs.getBoolean(KEY_NEWS_ALERTS, defaults.newsAlerts),
             alertSound = prefs.getBoolean(KEY_ALERT_SOUND, defaults.alertSound),
+            matchesFilter = prefs.getString(KEY_MATCHES_FILTER, defaults.matchesFilter)
+                ?.takeIf { it in MATCHES_FILTERS } ?: defaults.matchesFilter,
         )
     }
 
@@ -177,6 +185,13 @@ object AppPrefs {
     fun setAlertSound(context: Context, enabled: Boolean) {
         state = state.copy(alertSound = enabled)
         prefs(context).edit().putBoolean(KEY_ALERT_SOUND, enabled).apply()
+    }
+
+    /** 0.86.0: حفظ فلتر شاشة «كل المباريات» بين الفتحات. */
+    fun setMatchesFilter(context: Context, key: String) {
+        val safe = if (key in MATCHES_FILTERS) key else "all"
+        state = state.copy(matchesFilter = safe)
+        prefs(context).edit().putString(KEY_MATCHES_FILTER, safe).apply()
     }
 
     private fun readList(raw: String?): List<String> {

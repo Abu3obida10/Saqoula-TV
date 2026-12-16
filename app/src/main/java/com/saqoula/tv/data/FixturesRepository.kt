@@ -19,6 +19,10 @@ import java.time.ZoneId
  * 0.46.0 — زاد `channel_en` و`platform` / `platform_ar` (زي «منصة شاهد»)
  * و`satellites` (قمر + تردد) زي ما وكيل البيانات بيكتبهم في fixtures.json.
  */
+ *
+ * 0.86.0 — بيقرا كمان `results` (المباريات المنتهية في آخر الأيام) جنب `matches`،
+ * عشان شاشة «كل المباريات» تعرض الأيام اللي فاتت وفلتر «انتهت» يشتغل.
+ */
 data class Fixture(
     val gameId: String?,
     val competition: String?,
@@ -64,19 +68,24 @@ object FixturesRepository {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return emptyList()
 
-        val array: JSONArray
+        val arrays = mutableListOf<JSONArray>()
         val stamp: String?
         if (trimmed.startsWith("[")) {
-            array = runCatching { JSONArray(trimmed) }.getOrNull() ?: return emptyList()
+            val array = runCatching { JSONArray(trimmed) }.getOrNull() ?: return emptyList()
+            arrays += array
             stamp = null
         } else {
             val root = runCatching { JSONObject(trimmed) }.getOrNull() ?: return emptyList()
-            array = root.optJSONArray("matches") ?: return emptyList()
+            val matches = root.optJSONArray("matches")
+            val results = runCatching { root.optJSONArray("results") }.getOrNull()
+            if (matches == null && results == null) return emptyList()
+            matches?.let { arrays += it }
+            results?.let { arrays += it }
             stamp = root.optString("updated_at").trim().ifBlank { null }
         }
 
         val fixtures = mutableListOf<Fixture>()
-        for (index in 0 until array.length()) {
+        for (array in arrays) for (index in 0 until array.length()) {
             val item = array.optJSONObject(index) ?: continue
             val home = item.optString("home").trim()
             val away = item.optString("away").trim()

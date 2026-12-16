@@ -41,11 +41,15 @@ import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.alerts.MatchAlerts
 import com.saqoula.tv.alerts.SaqoulaNotifications
+import com.saqoula.tv.data.AppPrefs
 import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.Fixture
+import com.saqoula.tv.data.LiveTick
 import com.saqoula.tv.data.GameDetails
 import com.saqoula.tv.data.GameDetailsSource
 import com.saqoula.tv.data.dayIn
+import com.saqoula.tv.data.findTick
 import com.saqoula.tv.data.kickoffAt
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
@@ -63,6 +67,7 @@ import java.time.ZoneId
 import java.time.chrono.HijrahChronology
 import java.time.chrono.HijrahDate
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 private val GroupRowHeight = 22.dp
 private val DayRowHeight = 24.dp
@@ -105,6 +110,24 @@ private const val TabIndexAll = 3
 private const val TabIndexStandings = 4
 private const val TabIndexGoals = 5
 
+/** 0.86.0: نافذة الأيام حوالين النهاردة — 7 أيام فاتوا و7 أيام جايين (15 يوم). */
+private const val DAYS_BACK = 7
+private const val DAYS_FORWARD = 7
+
+/** 0.86.0: شريط الفلاتر في شاشة «كل المباريات» — بيتحفظ في AppPrefs. */
+private enum class MatchesFilter(val key: String, val label: String) {
+    All("all", "الكل"),
+    Favorites("favorites", "المفضلة"),
+    Live("live", "مباشر"),
+    Finished("finished", "انتهت"),
+    Upcoming("upcoming", "القادمة");
+
+    companion object {
+        fun fromKey(key: String?): MatchesFilter =
+            values().firstOrNull { it.key == key } ?: All
+    }
+}
+
 private sealed interface MatchListRow {
     data class Day(val title: String, val count: Int) : MatchListRow
     data class Group(val title: String, val count: Int) : MatchListRow
@@ -132,6 +155,9 @@ fun MatchesScreen(
 
     // 0.61.2: الأيام بتتقلب بالأسهم اللي في نص الهيدر، والتبويبات بقت
     // (الكل · الترتيب · الأهداف والاسيست) بس — اليوم والأمس وبكرة مش تبويبات.
+    val context = LocalContext.current
+    val ticks = rememberLiveTicks()
+    val activeFilter = MatchesFilter.fromKey(AppPrefs.state.matchesFilter)
     var dayOffset by rememberSaveable { mutableStateOf(0) }
     var allDays by rememberSaveable { mutableStateOf(false) }
     val filterIndex = when {
@@ -179,13 +205,31 @@ fun MatchesScreen(
 
     val zone = remember { CairoZone }
     val today = LocalDate.now(CairoZone)
-    val rows = remember(filterIndex, ordered, fixtures, competitions, details) {
+    val favoriteTeams = (FavoritesRepository.teams + AppPrefs.state.favoriteTeam)
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+    val favoriteCompetitions = AppPrefs.state.favoriteCompetitions
+    val rows = remember(
+        filterIndex,
+        activeFilter,
+        ordered,
+        fixtures,
+        competitions,
+        details,
+        ticks,
+        favoriteTeams,
+        favoriteCompetitions,
+    ) {
         buildRows(
             filterIndex = filterIndex,
+            filter = activeFilter,
+            ticks = ticks,
             followed = ordered,
             fixtures = fixtures,
             competitions = competitions,
             details = details,
+            favoriteTeams = favoriteTeams,
+            favoriteCompetitions = favoriteCompetitions,
             zone = zone,
             today = today,
         )
@@ -242,15 +286,15 @@ fun MatchesScreen(
                     }
                     // النص: سهم يمين (اليوم اللي قبله) + اسم اليوم + سهم شمال (اللي بعده)
                     DaySwitcher(
-                        label = daySwitchLabel(zone, dayOffset),
-                        canPrev = dayOffset > -1,
-                        canNext = dayOffset < 1,
+                        label = if (allDays) "كل الأيام" else daySwitchLabel(zone, dayOffset),
+                        canPrev = dayOffset > -DAYS_BACK,
+                        canNext = dayOffset < DAYS_FORWARD,
                         onPrev = {
-                            dayOffset = (dayOffset - 1).coerceAtLeast(-1)
+                            dayOffset = (dayOffset - 1).coerceAtLeast(-DAYS_BACK)
                             allDays = false
                         },
                         onNext = {
-                            dayOffset = (dayOffset + 1).coerceAtMost(1)
+                            dayOffset = (dayOffset + 1).coerceAtMost(DAYS_FORWARD)
                             allDays = false
                         },
                     )
@@ -292,6 +336,37 @@ fun MatchesScreen(
                         },
                     )
                 }
+
+                // 0.86.0: شريط الفلاتر — سطر واحد 32dp تحت شريط الأيام والتبويبات.
+                // الفلتر المختار عليه إطار ذهبي (ChipButton)، ومحفوظ في AppPrefs.
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(32.dp)
+                        .padding(horizontal = SaqoulaSpace.S8),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+                ) {
+                    MatchesFilter.values().forEach { filter ->
+                        ChipButton(
+                            label = filter.label,
+                            selected = activeFilter == filter,
+                            onAction = {
+                                AppPrefs.setMatchesFilter(context, filter.key)
+                            },
+                        )
+                    }
+                    if (activeFilter == MatchesFilter.Live || activeFilter == MatchesFilter.Finished) {
+                        ChipButton(
+                            label = "كل الأيام",
+                            selected = allDays,
+                            onAction = {
+                                allDays = !allDays
+                                if (!allDays) dayOffset = 0
+                            },
+                        )
+                    }
+                }
             }
 
             Box(
@@ -320,12 +395,29 @@ fun MatchesScreen(
                         modifier = Modifier.fillMaxSize(),
                         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                     ) {
-                        Text(
-                            text = emptyLabel(filterIndex),
-                            color = SoftWhite,
-                            fontSize = TeamNameSize,
-                            maxLines = 1,
-                        )
+                        if (activeFilter != MatchesFilter.All) {
+                            Text(
+                                text = "مفيش مباريات في فلتر ${activeFilter.label} " +
+                                    dayScopeWord(zone, dayOffset, allDays),
+                                color = SoftWhite,
+                                fontSize = TeamNameSize,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            ChipButton(
+                                label = "شيل الفلتر",
+                                onAction = {
+                                    AppPrefs.setMatchesFilter(context, MatchesFilter.All.key)
+                                },
+                            )
+                        } else {
+                            Text(
+                                text = emptyLabel(filterIndex),
+                                color = SoftWhite,
+                                fontSize = TeamNameSize,
+                                maxLines = 1,
+                            )
+                        }
                         if (filterIndex == TabIndexToday && nearestLine != null) {
                             Text(
                                 text = "أقرب مباراة: $nearestLine",
@@ -445,12 +537,24 @@ private fun DaySwitcher(
 
 private fun daySwitchLabel(zone: ZoneId, offset: Int): String {
     val day = LocalDate.now(zone).plusDays(offset.toLong())
-    val prefix = when {
-        offset == 0 -> "اليوم"
-        offset < 0 -> "الأمس"
-        else -> "بكرة"
+    val prefix = when (offset) {
+        0 -> "اليوم"
+        -1 -> "الأمس"
+        1 -> "بكرة"
+        else -> return gregorianFormat.format(day)
     }
     return prefix + " · " + gregorianFormat.format(day)
+}
+
+/** 0.86.0: نطاق اليوم المختار في رسالة الفلتر الفاضي. */
+private fun dayScopeWord(zone: ZoneId, offset: Int, allDays: Boolean): String {
+    if (allDays) return "في كل الأيام"
+    return when (offset) {
+        0 -> "النهاردة"
+        -1 -> "امبارح"
+        1 -> "بكرة"
+        else -> "يوم " + gregorianFormat.format(LocalDate.now(zone).plusDays(offset.toLong()))
+    }
 }
 
 /**
@@ -708,10 +812,14 @@ private fun BellBadge(
 
 private fun buildRows(
     filterIndex: Int,
+    filter: MatchesFilter,
+    ticks: Map<Long, LiveTick>,
     followed: List<ClubMatch>,
     fixtures: List<Fixture>,
     competitions: Map<String, String>,
     details: Map<String, GameDetails>,
+    favoriteTeams: List<String>,
+    favoriteCompetitions: List<String>,
     zone: ZoneId,
     today: LocalDate,
 ): List<MatchListRow> {
@@ -721,6 +829,16 @@ private fun buildRows(
         TabIndexTomorrow -> today.plusDays(1)
         else -> null
     }
+    val minDay = today.minusDays(DAYS_BACK.toLong())
+    val maxDay = today.plusDays(DAYS_FORWARD.toLong())
+    val now = System.currentTimeMillis()
+
+    fun inDayWindow(day: LocalDate?): Boolean =
+        if (target != null) {
+            day == target
+        } else {
+            day != null && !day.isBefore(minDay) && !day.isAfter(maxDay)
+        }
 
     val uniqueFixtures = mutableListOf<Fixture>()
     val seenGames = mutableSetOf<String>()
@@ -729,7 +847,16 @@ private fun buildRows(
     }
 
     val keptFixtures = uniqueFixtures.filter { fixture ->
-        target == null || fixture.dayIn(zone) == target
+        if (!inDayWindow(fixture.dayIn(zone))) return@filter false
+        val tick = tickForFixture(ticks, fixture)
+        filterAcceptsFixture(
+            filter = filter,
+            fixture = fixture,
+            tick = tick,
+            nowMs = now,
+            favoriteTeams = favoriteTeams,
+            favoriteCompetitions = favoriteCompetitions,
+        )
     }
 
     val dedupeKeys = uniqueFixtures.map { fixture ->
@@ -742,8 +869,22 @@ private fun buildRows(
 
     val keptFollowed = followed.filter { match ->
         val date = matchDate(match, zone)
-        val inFilter = target == null || date == target
-        inFilter && !duplicated(match, date, dedupeKeys)
+        if (!inDayWindow(date)) return@filter false
+        val tick = findTick(
+            ticks,
+            null,
+            match.kickoff,
+            listOf(match.homeNameAr, match.home),
+            listOf(match.awayNameAr, match.away),
+        )
+        filterAcceptsMatch(
+            filter = filter,
+            match = match,
+            tick = tick,
+            nowMs = now,
+            favoriteTeams = favoriteTeams,
+            favoriteCompetitions = favoriteCompetitions,
+        ) && !duplicated(match, date, dedupeKeys)
     }
 
     val entries = mutableListOf<RowEntry>()
@@ -926,6 +1067,165 @@ private fun nearestMatchLabel(
     if (candidates.isEmpty()) return null
     val upcoming = candidates.filter { it.first >= now }.minByOrNull { it.first }
     return (upcoming ?: candidates.maxByOrNull { it.first })?.second
+}
+
+// ------------------------------------------------------------------
+// 0.86.0: الفلاتر — المفضلة · مباشر · انتهت · القادمة
+// ------------------------------------------------------------------
+
+private val fixedFavoriteTeams: List<String> = listOf(
+    "ريال مدريد", "real madrid",
+    "الأهلي", "الاهلي", "al ahly", "ahly",
+    "مانشستر يونايتد", "manchester united", "man utd", "man united",
+)
+
+private fun normalizeTeamKey(raw: String?): String {
+    if (raw == null) return ""
+    return raw.trim()
+        .lowercase(Locale.ROOT)
+        .replace(Regex("[\\u064B-\\u0652\\u0670\\u0640]"), "")
+        .replace('أ', 'ا')
+        .replace('إ', 'ا')
+        .replace('آ', 'ا')
+        .replace('ى', 'ي')
+        .replace('ة', 'ه')
+        .replace(Regex("[\\s\\p{P}\\p{S}]+"), "")
+}
+
+private fun teamMatchKey(raw: String?): String {
+    val norm = normalizeTeamKey(raw)
+    return if (norm.length > 2 && norm.startsWith("ال")) norm.substring(2) else norm
+}
+
+private fun matchesAnyTeam(raw: String?, extraTeams: List<String>): Boolean {
+    val norm = teamMatchKey(raw)
+    if (norm.isEmpty()) return false
+    val keys = fixedFavoriteTeams + extraTeams
+    return keys.any { key -> teamMatchKey(key) == norm }
+}
+
+private fun isFavoriteFixture(
+    fixture: Fixture,
+    favoriteTeams: List<String>,
+    favoriteCompetitions: List<String>,
+): Boolean {
+    if (listOf(fixture.home, fixture.away, fixture.homeAr, fixture.awayAr)
+            .any { matchesAnyTeam(it, favoriteTeams) }
+    ) return true
+    val comps = listOfNotNull(fixture.competitionAr, fixture.competition)
+    return comps.any { comp ->
+        val norm = normalizeTeamKey(comp)
+        norm.isNotEmpty() && favoriteCompetitions.any { fav ->
+            val f = normalizeTeamKey(fav)
+            f.isNotEmpty() && (norm == f || norm.contains(f) || f.contains(norm))
+        }
+    }
+}
+
+private fun isFavoriteMatch(
+    match: ClubMatch,
+    favoriteTeams: List<String>,
+    favoriteCompetitions: List<String>,
+): Boolean {
+    if (listOf(match.home, match.away, match.homeNameAr, match.awayNameAr)
+            .any { matchesAnyTeam(it, favoriteTeams) }
+    ) return true
+    val norm = normalizeTeamKey(match.competition)
+    return norm.isNotEmpty() && favoriteCompetitions.any { fav ->
+        val f = normalizeTeamKey(fav)
+        f.isNotEmpty() && (norm == f || norm.contains(f) || f.contains(norm))
+    }
+}
+
+private fun tickForFixture(ticks: Map<Long, LiveTick>, fixture: Fixture): LiveTick? =
+    findTick(
+        ticks,
+        fixture.gameId,
+        fixture.kickoff,
+        listOf(fixture.homeAr, fixture.home),
+        listOf(fixture.awayAr, fixture.away),
+    )
+
+private fun fixtureKickoffMs(fixture: Fixture): Long? =
+    fixture.kickoffAt()?.toInstant()?.toEpochMilli()
+
+private fun matchKickoffMs(match: ClubMatch): Long? =
+    match.kickoff?.let { runCatching { OffsetDateTime.parse(it).toInstant().toEpochMilli() }.getOrNull() }
+
+private fun filterAcceptsFixture(
+    filter: MatchesFilter,
+    fixture: Fixture,
+    tick: LiveTick?,
+    nowMs: Long,
+    favoriteTeams: List<String>,
+    favoriteCompetitions: List<String>,
+): Boolean {
+    return when (filter) {
+        MatchesFilter.All -> true
+        MatchesFilter.Favorites -> isFavoriteFixture(fixture, favoriteTeams, favoriteCompetitions)
+        MatchesFilter.Live -> {
+            val liveStatus = fixture.status == "live" || fixture.status == "halftime"
+            val tickLive = tick?.isLive == true ||
+                (tick?.minute != null && tick.statusGroup == 3)
+            liveStatus || tickLive
+        }
+        MatchesFilter.Finished -> {
+            val liveNow = tick?.isLive == true ||
+                fixture.status == "live" || fixture.status == "halftime"
+            val hasScore = fixture.homeScore != null && fixture.awayScore != null
+            val kickoffMs = fixtureKickoffMs(fixture)
+            val kickoffPast = kickoffMs != null && kickoffMs < nowMs
+            !liveNow && hasScore && (
+                fixture.status == "finished" ||
+                    tick?.isFinished == true ||
+                    kickoffPast
+                )
+        }
+        MatchesFilter.Upcoming -> {
+            val kickoffMs = fixtureKickoffMs(fixture)
+            val liveNow = tick?.isLive == true ||
+                fixture.status == "live" || fixture.status == "halftime"
+            !liveNow && fixture.status != "finished" && kickoffMs != null && kickoffMs > nowMs
+        }
+    }
+}
+
+private fun filterAcceptsMatch(
+    filter: MatchesFilter,
+    match: ClubMatch,
+    tick: LiveTick?,
+    nowMs: Long,
+    favoriteTeams: List<String>,
+    favoriteCompetitions: List<String>,
+): Boolean {
+    return when (filter) {
+        MatchesFilter.All -> true
+        MatchesFilter.Favorites -> isFavoriteMatch(match, favoriteTeams, favoriteCompetitions)
+        MatchesFilter.Live -> {
+            val liveStatus = match.status == "live" || match.status == "halftime"
+            val tickLive = tick?.isLive == true ||
+                (tick?.minute != null && tick.statusGroup == 3)
+            liveStatus || tickLive
+        }
+        MatchesFilter.Finished -> {
+            val liveNow = tick?.isLive == true ||
+                match.status == "live" || match.status == "halftime"
+            val hasScore = match.homeScore != null && match.awayScore != null
+            val kickoffMs = matchKickoffMs(match)
+            val kickoffPast = kickoffMs != null && kickoffMs < nowMs
+            !liveNow && hasScore && (
+                match.status == "finished" ||
+                    tick?.isFinished == true ||
+                    kickoffPast
+                )
+        }
+        MatchesFilter.Upcoming -> {
+            val kickoffMs = matchKickoffMs(match)
+            val liveNow = tick?.isLive == true ||
+                match.status == "live" || match.status == "halftime"
+            !liveNow && match.status != "finished" && kickoffMs != null && kickoffMs > nowMs
+        }
+    }
 }
 
 private fun emptyLabel(filterIndex: Int): String = when (filterIndex) {
