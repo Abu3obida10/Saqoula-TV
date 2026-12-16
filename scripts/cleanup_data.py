@@ -2,12 +2,14 @@
 # -*- coding: utf-8 -*-
 """cleanup_data.py — تنظيف docs/data: تكرار + حقول ميتة + روابط ميتة.
 
-1) توحيد المباريات المكررة في fixtures.json / fixtures_upcoming.json / results_recent.json
-   بمفتاح (الفريقين + التاريخ)، بنسخة واحدة مدموجة (أغنى صف + اللي ناقص منه من التانيين).
-2) شيل أي حقل فاضي 100% في كل صفوف الملف (غير المفاتيح البنيوية) — من غير أي حشو
-   بقيمة مخترعة.
-3) فحص روابط الشعارات/الصور: 404/410 بس هي اللي تتشال (أخطاء الشبكة أو timeouts
-   ما بتشالّش حاجة). ونفس الحكاية لمسارات أصول محلية مش موجودة.
+1) توحيد المباريات المكررة بمفتاح (الفريقين + التاريخ) في fixtures.json،
+   fixtures_upcoming.json، results_recent.json — نسخة واحدة مدموجة (أغنى صف +
+   اللي ناقص منه من التانيين).
+2) شيل الحقول التزيينية الفاضية في كل الصفوف (SAFE_STRIP بس — زي referee_ar
+   أو venue_ar). حقول الأبلكيشن الأساسية (النتيجة، الأهداف، القنوات، الدقيقة…)
+   عمرها ما تتشال حتى لو فاضية، عشان ما نكسرش قراءة التطبيق.
+3) فحص روابط الشعارات/الصور المتداخلة برضه: 404/410 بس هي اللي تتشال
+   (أخطاء الشبكة أو timeouts ما بتشالّش حاجة). نفس الحكاية لمسارات أصول محلية.
 4) يكتب docs/data/cleanup_report.json بالأرقام.
 
 مفيش لمس لـ app/ ولا لأي ملف بره docs/data.
@@ -25,12 +27,20 @@ from datetime import datetime, timedelta, timezone
 CAIRO = timezone(timedelta(hours=2))
 DATA = "docs/data"
 
-KEEP_KEYS = {
+# الحقول التزيينية اللي يجوز تشيلها لو فاضية في كل الصفوف
+SAFE_STRIP = {
+    "referee_ar", "referee", "venue_ar", "venue", "commentator_ar", "attendance",
+    "channel_en", "channel_ar", "platform", "platform_ar", "lineup_source",
+    "season_label", "season_note_ar", "competition_country_ar", "group_ar",
+    "referee_source", "venue_source", "form", "logo_url", "crest", "thumb",
+}
+# عمرهم ما يتشالوا مهما كان
+NEVER_STRIP = {
     "game_id", "id", "match_id", "competition_id", "kickoff", "date", "status",
-    "home", "away", "home_ar", "away_ar", "updated_at", "count", "source",
-    "competition", "competition_ar", "position", "team", "points", "played",
-    "window_days", "window_from", "window_to", "matches", "results",
-    "rows", "season", "is_current_season", "reason", "note", "error",
+    "home", "away", "home_ar", "away_ar", "count", "source", "updated_at",
+    "competition", "competition_ar", "position", "team", "team_ar", "points",
+    "played", "matches", "results", "rows", "home_score", "away_score", "goals",
+    "channels", "minute", "satellites", "channel", "commentator", "season",
 }
 URL_FIELDS = {"logo_url", "crest", "crest_url", "image", "image_url", "photo",
               "thumb", "thumb_url", "poster", "media_url", "avatar", "flag"}
@@ -79,13 +89,15 @@ def is_empty(v):
 
 
 def richness(row):
-    return sum(1 for k, v in row.items() if not is_empty(v))
+    return sum(1 for v in row.values() if not is_empty(v))
 
 
 def merge_rows(keep, other):
     added = 0
     for k, v in other.items():
-        if is_empty(keep.get(k)) and not is_empty(v) and k not in ("channels", "satellites"):
+        if k in ("channels", "satellites"):
+            continue
+        if is_empty(keep.get(k)) and not is_empty(v):
             keep[k] = v
             added += 1
     for listkey in ("channels", "satellites"):
@@ -95,10 +107,8 @@ def merge_rows(keep, other):
             continue
         seen = set()
         for it in a:
-            if isinstance(it, dict):
-                seen.add(str(it.get("channel_id") or it.get("name") or it.get("sat")))
-            else:
-                seen.add(str(it))
+            seen.add(str(it.get("channel_id") or it.get("name") or it.get("sat"))
+                     if isinstance(it, dict) else str(it))
         for it in b:
             sig = (str(it.get("channel_id") or it.get("name") or it.get("sat"))
                    if isinstance(it, dict) else str(it))
@@ -123,43 +133,37 @@ def dedupe(rows, label, report):
             order.append(k)
         else:
             groups[k].append(r)
-    keepers, merged = [], 0
+    keepers, merged_dups, merged_fields = [], 0, 0
     for k in order:
         g = groups[k]
-        if len(g) == 1:
-            keepers.append(g[0])
-            continue
-        g = sorted(g, key=richness, reverse=True)
-        best = g[0]
-        for other in g[1:]:
-            merged += merge_rows(best, other)
-        keepers.append(best)
-        report["duplicates"].append({"file": label, "key": k, "rows": len(g),
-                                     "kept_game_id": best.get("game_id")})
+        if len(g) > 1:
+            g = sorted(g, key=richness, reverse=True)
+            for other in g[1:]:
+                merged_fields += merge_rows(g[0], other)
+            merged_dups += len(g) - 1
+            report["duplicates"].append({"file": label, "key": k, "rows": len(g),
+                                         "kept_game_id": g[0].get("game_id")})
+        keepers.append(g[0])
     keyed = {id(r) for r in keepers}
     out = [r for r in rows if not isinstance(r, dict) or id(r) in keyed or not row_key(r)]
-    merged_dups = sum(len(groups[k]) - 1 for k in order)
     report["duplicates_merged"] += merged_dups
-    report["fields_merged"] += merged
+    report["fields_merged"] += merged_fields
     return out
 
 
 def strip_always_empty(rows, label, report):
-    if not rows or not isinstance(rows[0], dict):
+    dicts = [r for r in rows if isinstance(r, dict)]
+    if not dicts:
         return rows
-    keys = set()
-    for r in rows:
-        if isinstance(r, dict):
-            keys.update(r.keys())
-    always = [k for k in keys
-              if k not in KEEP_KEYS and all(is_empty(r.get(k)) for r in rows if isinstance(r, dict))]
-    for r in rows:
-        if isinstance(r, dict):
-            for k in always:
+    removed = []
+    for k in set(SAFE_STRIP) - NEVER_STRIP:
+        if all(k in r and is_empty(r[k]) for r in dicts):
+            for r in dicts:
                 r.pop(k, None)
-    if always:
-        report["fields_removed"].append({"file": label, "fields": sorted(always)})
-        report["fields_removed_count"] += len(always)
+            removed.append(k)
+    if removed:
+        report["fields_removed"].append({"file": label, "fields": sorted(removed)})
+        report["fields_removed_count"] += len(removed)
     return rows
 
 
@@ -186,27 +190,37 @@ def _get_ok(url, timeout=8):
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return 200 <= r.status < 400
     except urllib.error.HTTPError as e:
-        if e.code in (404, 410):
-            return False
-        return None
+        return False if e.code in (404, 410) else None
     except Exception:
         return None
 
 
-def check_links(files, report, root_dir, cap=250):
+def walk_rows(node, out, depth=0):
+    """كل dict جوه الملف، حتى المتداخل (rows جوه البطولات مثلًا)."""
+    if depth > 6:
+        return
+    if isinstance(node, list):
+        for it in node:
+            walk_rows(it, out, depth + 1)
+    elif isinstance(node, dict):
+        out.append(node)
+        for v in node.values():
+            if isinstance(v, (list, dict)):
+                walk_rows(v, out, depth + 1)
+
+
+def check_links(objs, report, root_dir, cap=300):
     urls = {}
-    for path, rows in files:
+    for rows in objs:
         for r in rows:
-            if not isinstance(r, dict):
-                continue
             for k, v in r.items():
                 if not isinstance(v, str):
                     continue
                 if k in URL_FIELDS and v.startswith("http"):
-                    urls.setdefault(v, set()).add((path, k))
+                    urls.setdefault(v, set()).add(k)
                 elif k in URL_FIELDS and v.startswith(LOCAL_PREFIXES):
                     if not os.path.exists(os.path.join(root_dir, v)):
-                        report["assets_missing"].append({"file": path, "field": k, "path": v})
+                        report["assets_missing"].append({"field": k, "path": v})
     todo = list(urls)[:cap]
     report["links_checked"] = len(todo)
     if not todo:
@@ -216,12 +230,10 @@ def check_links(files, report, root_dir, cap=250):
         for url, ok in zip(todo, ex.map(url_ok, todo)):
             if ok is False:
                 dead.append(url)
-    report["links_dead"] = dead[:60]
+    report["links_dead"] = dead[:80]
     deadset = set(dead)
-    for path, rows in files:
+    for rows in objs:
         for r in rows:
-            if not isinstance(r, dict):
-                continue
             for k, v in list(r.items()):
                 if not isinstance(v, str):
                     continue
@@ -244,30 +256,23 @@ def main():
     d = args.data_dir
     report = {
         "updated_at": now_iso(),
-        "rule": ("التنظيف بيشيل اللي ميت بس: صف مكرر، حقل فاضي في كل الصفوف، "
-                 "ورابط بيرجع 404/410. مفيش حقل بيتملى بقيمة مخترعة، والصفوف "
-                 "المكررة بتتوحد على (الفريقين + التاريخ) بنسخة مدموجة."),
-        "files": {},
-        "duplicates": [], "duplicates_merged": 0, "fields_merged": 0,
+        "rule": ("التنظيف بيشيل اللي ميت بس: صف مكرر، حقل تزييني فاضي في كل الصفوف "
+                 "(SAFE_STRIP)، ورابط بيرجع 404/410. حقول التطبيق الأساسية ما بتتشالش. "
+                 "مفيش حقل بيتملى بقيمة مخترعة."),
+        "files": {}, "duplicates": [], "duplicates_merged": 0, "fields_merged": 0,
         "fields_removed": [], "fields_removed_count": 0,
         "links_checked": 0, "links_dead": [], "links_removed": 0,
-        "assets_missing": [], "assets_removed": 0,
-        "errors": [],
+        "assets_missing": [], "assets_removed": 0, "errors": [],
     }
-    loaded = []
+    loaded, all_rows = [], []
     for name in ("fixtures.json", "fixtures_upcoming.json", "results_recent.json",
                  "matches.json", "standings.json"):
         path = os.path.join(d, name)
         obj = read_json(path)
         if obj is None:
             continue
-        lists = []
-        if isinstance(obj, list):
-            lists.append(("", obj))
-        elif isinstance(obj, dict):
-            for k in ("matches", "results", "rows"):
-                if isinstance(obj.get(k), list):
-                    lists.append((k, obj[k]))
+        lists = [("", obj)] if isinstance(obj, list) else \
+            [(k, obj[k]) for k in ("matches", "results", "rows") if isinstance(obj.get(k), list)]
         for k, rows in lists:
             label = name + (("#" + k) if k else "")
             before = len(rows)
@@ -280,12 +285,15 @@ def main():
                 if isinstance(obj.get("count"), int):
                     obj["count"] = len(rows)
             report["files"][label] = {"rows_before": before, "rows_after": len(rows)}
-            loaded.append((obj, name, k, label))
+            loaded.append((obj, name, k))
+            all_rows.append(rows)
 
     if not args.no_links:
         try:
-            check_links([(label, obj if k == "" else obj[k]) for obj, name, k, label in loaded],
-                        report, args.root)
+            flat = []
+            for rows in all_rows:
+                walk_rows(rows, flat)
+            check_links([flat], report, args.root)
         except Exception as e:  # noqa
             report["errors"].append("links: %s: %s" % (type(e).__name__, e))
 
@@ -302,7 +310,7 @@ def main():
     if args.dry_run:
         print(json.dumps(report["totals"], ensure_ascii=False, indent=1))
         return 0
-    for obj, name, k, label in loaded:
+    for obj, name, k in loaded:
         write_json(os.path.join(d, name), obj)
     write_json(os.path.join(d, "cleanup_report.json"), report)
     print("cleanup: " + json.dumps(report["totals"], ensure_ascii=False))
