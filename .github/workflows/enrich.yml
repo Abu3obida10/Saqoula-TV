@@ -38,16 +38,22 @@ jobs:
         timeout-minutes: 6
         run: python scripts/enrich_commentators.py
 
+      # القناة لوحدها (من غير معلق) للفاضي بس، من نفس الكاش
+      - name: Fill channels from cache
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python scripts/fill_channels_from_cache.py
+
       # توسيع الترتيب ببطولات الوركر اللي فيها جدول (زيادة بس)
       - name: Enrich standings from worker
         continue-on-error: true
         timeout-minutes: 6
         run: python scripts/enrich_standings.py
 
-      # تكرار + حقول ميتة + روابط 404 → docs/data/cleanup_report.json
+      # تكرار + حقول تزيينية ميتة + روابط 404 → docs/data/cleanup_report.json
       - name: Cleanup duplicates, dead fields and dead links
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 10
         run: python scripts/cleanup_data.py
 
       - name: Commit data
@@ -55,7 +61,7 @@ jobs:
           git config user.name "saqoula-data"
           git config user.email "actions@users.noreply.github.com"
           git add docs/data
-          git diff --staged --quiet || git commit -m "data: تنطيف + تعبئة المعلقين والترتيب $(date -u +%Y-%m-%dT%H:%MZ)"
+          git diff --staged --quiet || git commit -m "data: تنظيف + تعبئة المعلقين والقنوات والترتيب $(date -u +%Y-%m-%dT%H:%MZ)"
           for attempt in 1 2 3; do
             if git pull --rebase --autostash origin main; then
               if git push; then exit 0; fi
