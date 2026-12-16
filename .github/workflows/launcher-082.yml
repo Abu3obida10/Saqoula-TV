@@ -20,7 +20,8 @@ jobs:
 
       - name: Write HomeSetupScreen.kt
         run: |
-          cat > app/src/main/java/com/saqoula/tv/ui/HomeSetupScreen.kt <<'KT'
+          mkdir -p app/src/main/java/com/saqoula/tv/ui
+          cat > app/src/main/java/com/saqoula/tv/ui/HomeSetupScreen.kt <<'KTEOF'
           package com.saqoula.tv.ui
 
           import android.app.role.RoleManager
@@ -90,7 +91,7 @@ jobs:
                   overlayAllowed = runCatching { Settings.canDrawOverlays(app) }.getOrDefault(false)
               }
 
-              /** مين اللانشر الافتراضي دلوقتي — نقارن اسم الباكدج باسمنا. */
+              /** مين اللانشر الافتراضي دلوقتي — بنقارن اسم الباكدج باسمنا. */
               fun defaultHomePackage(context: Context): String? = runCatching {
                   val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
                   context.packageManager
@@ -276,7 +277,7 @@ jobs:
               }
           }
 
-          /** كارت خطوة واحدة: الرقم، العنوان، الحالة ✓، الشرح، وزرار ذهبي. */
+          /** كارت خطوة واحدة: الرقم، العنوان، حالة ✓، الشرح، وزرار ذهبي. */
           @Composable
           private fun SetupStepCard(
               number: String,
@@ -333,11 +334,12 @@ jobs:
                   ChipButton(label = actionLabel, onAction = onAction)
               }
           }
-          KT
+          KTEOF
+          wc -l app/src/main/java/com/saqoula/tv/ui/HomeSetupScreen.kt
 
-      - name: Patch manifest, activity, settings, island, version
+      - name: Patch manifest, MainActivity, Settings, Island, version
         run: |
-          python3 - <<'PY'
+          python3 - <<'PYEOF'
           import pathlib, re, sys
 
           def patch(path, pairs):
@@ -346,69 +348,146 @@ jobs:
               for old, new in pairs:
                   count = text.count(old)
                   if count != 1:
-                      sys.exit("ANCHOR FAIL %s (%d): %r" % (path, count, old[:70]))
+                      sys.exit("ANCHOR FAIL " + path + " count=" + str(count))
                   text = text.replace(old, new)
               p.write_text(text, encoding="utf-8")
-              print("patched", path)
+              print("patched " + path)
 
 
           patch("app/src/main/AndroidManifest.xml", [
               (
-                  "    <uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />",
-                  "    <uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />\n"
-                  "\n"
-                  "    <!-- 0.82.0: الجزيرة الديناميكية فوق كل التطبيقات وفوق شاشة النظام -->\n"
-                  "    <uses-permission android:name=\"android.permission.SYSTEM_ALERT_WINDOW\" />",
+                  '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
+                  '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n'
+                  '\n'
+                  '    <!-- 0.82.0: الجزيرة الديناميكية فوق كل التطبيقات وفوق شاشة النظام -->\n'
+                  '    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />',
               ),
               (
-                  """        <activity
-                          android:name=".MainActivity"
-                          android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode"
-                          android:exported="true"
-                          android:launchMode="singleTop"
-                          android:screenOrientation="landscape">
-                          <intent-filter>
-                              <action android:name="android.intent.action.MAIN" />
-                              <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-                          </intent-filter>
-                          <intent-filter>
-                              <action android:name="android.intent.action.MAIN" />
-                              <category android:name="android.intent.category.LAUNCHER" />
-                          </intent-filter>
-                      </activity>""".replace("\n                  ", "\n      ").replace("        <activity", "    <activity"),
-                  """    <!-- 0.82.0: التطبيق لانشر التلفزيون (HOME) — singleTask + من غير state
-                       عشان زر الهوم يفتحه في مكانه، ومش بيظهر في «الأخيرة» ولا بيتبني state من جديد. -->
-                      <activity
-                          android:name=".MainActivity"
-                          android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode"
-                          android:excludeFromRecents="true"
-                          android:exported="true"
-                          android:launchMode="singleTask"
-                          android:screenOrientation="landscape"
-                          android:stateNotNeeded="true">
-                          <intent-filter>
-                              <action android:name="android.intent.action.MAIN" />
-                              <category android:name="android.intent.category.HOME" />
-                              <category android:name="android.intent.category.DEFAULT" />
-                              <category android:name="android.intent.category.LAUNCHER" />
-                          </intent-filter>
-                          <intent-filter>
-                              <action android:name="android.intent.action.MAIN" />
-                              <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-                          </intent-filter>
-                      </activity>""".replace("\n                  ", "\n      ").replace("    <!-- 0.82.0", "    <!-- 0.82.0"),
+                  '            android:launchMode="singleTop"\n'
+                  '            android:screenOrientation="landscape">\n'
+                  '            <intent-filter>\n'
+                  '                <action android:name="android.intent.action.MAIN" />\n'
+                  '                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />\n'
+                  '            </intent-filter>',
+                  '            android:excludeFromRecents="true"\n'
+                  '            android:launchMode="singleTask"\n'
+                  '            android:screenOrientation="landscape"\n'
+                  '            android:stateNotNeeded="true">\n'
+                  '            <!-- 0.82.0: HOME مع DEFAULT عشان التطبيق يبقى شاشة التلفزيون الأساسية -->\n'
+                  '            <intent-filter>\n'
+                  '                <action android:name="android.intent.action.MAIN" />\n'
+                  '                <category android:name="android.intent.category.HOME" />\n'
+                  '                <category android:name="android.intent.category.DEFAULT" />\n'
+                  '                <category android:name="android.intent.category.LAUNCHER" />\n'
+                  '            </intent-filter>\n'
+                  '            <intent-filter>\n'
+                  '                <action android:name="android.intent.action.MAIN" />\n'
+                  '                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />\n'
+                  '            </intent-filter>',
               ),
           ])
-          PY
+
+          patch("app/src/main/java/com/saqoula/tv/MainActivity.kt", [
+              (
+                  'import com.saqoula.tv.ui.GoalsAssistsScreen\n',
+                  'import com.saqoula.tv.ui.GoalsAssistsScreen\n'
+                  'import com.saqoula.tv.ui.HomeLauncher\n'
+                  'import com.saqoula.tv.ui.HomeSetupScreen\n',
+              ),
+              (
+                  'import com.saqoula.tv.ui.SaqoulaIsland\n',
+                  'import com.saqoula.tv.ui.IslandOverlay\n'
+                  'import com.saqoula.tv.ui.SaqoulaIsland\n',
+              ),
+              (
+                  '    data object Settings : Screen()\n',
+                  '    data object Settings : Screen()\n'
+                  '\n'
+                  '    /** 0.82.0: «خلي ريال TV شاشتك الرئيسية» — اللانشر وفوق التطبيقات وخدمة الدخول. */\n'
+                  '    data object HomeSetup : Screen()\n',
+              ),
+              (
+                  '            is Screen.Settings -> listOf("settings")\n',
+                  '            is Screen.Settings -> listOf("settings")\n'
+                  '            is Screen.HomeSetup -> listOf("homesetup")\n',
+              ),
+              (
+                  '            "settings" -> Screen.Settings\n',
+                  '            "settings" -> Screen.Settings\n'
+                  '            "homesetup" -> Screen.HomeSetup\n',
+              ),
+              (
+                  '        readNotificationIntent(intent)\n        setContent {',
+                  '        readNotificationIntent(intent)\n'
+                  '        // 0.82.0: فحص اللانشر الافتراضي وصلاحية «فوق التطبيقات»، وتجهيز الجزيرة كـoverlay نظام.\n'
+                  '        HomeLauncher.refresh(this)\n'
+                  '        IslandOverlay.attach(this)\n'
+                  '        setContent {',
+              ),
+              (
+                  '        if (now - backStamp[0] in 1..EXIT_BACK_WINDOW_MS) {\n'
+                  '            backStamp[0] = 0L\n'
+                  '            (context as? Activity)?.finish()\n'
+                  '        } else {',
+                  '        if (now - backStamp[0] in 1..EXIT_BACK_WINDOW_MS) {\n'
+                  '            backStamp[0] = 0L\n'
+                  '            // 0.82.0: لو التطبيق هو لانشر التلفزيون، الرجوع على الرئيسية مبيخرجوش منه.\n'
+                  '            if (HomeLauncher.isDefaultHome) {\n'
+                  '                Toast.makeText(context, "ريال TV شاشتك الرئيسية — مفيش خروج بالرجوع", Toast.LENGTH_SHORT).show()\n'
+                  '            } else {\n'
+                  '                (context as? Activity)?.finish()\n'
+                  '            }\n'
+                  '        } else {',
+              ),
+              (
+                  '            is Screen.Settings -> SettingsScreen(\n'
+                  '                onBack = { screen = Screen.Home },\n'
+                  '                onOpenDiagnostics = { screen = Screen.Diagnostics },\n'
+                  '                onOpenIptv = { screen = Screen.Iptv },\n'
+                  '                onOpenAbout = { screen = Screen.About },\n'
+                  '            )',
+                  '            is Screen.Settings -> SettingsScreen(\n'
+                  '                onBack = { screen = Screen.Home },\n'
+                  '                onOpenDiagnostics = { screen = Screen.Diagnostics },\n'
+                  '                onOpenIptv = { screen = Screen.Iptv },\n'
+                  '                onOpenAbout = { screen = Screen.About },\n'
+                  '                onOpenHomeSetup = { screen = Screen.HomeSetup },\n'
+                  '            )\n'
+                  '\n'
+                  '            is Screen.HomeSetup -> HomeSetupScreen(\n'
+                  '                onBack = { screen = Screen.Settings },\n'
+                  '            )',
+              ),
+              (
+                  '    // الصوت بيتقفل لما التطبيق يخرج من الشاشة: مفيش تشغيل في الخلفية ولا Service.\n    override fun onStop() {',
+                  '    /** 0.82.0: كل رجوع للتطبيق بيعيد فحص اللانشر والصلاحية والجزيرة. */\n'
+                  '    override fun onResume() {\n'
+                  '        super.onResume()\n'
+                  '        HomeLauncher.refresh(this)\n'
+                  '        IslandOverlay.ensure(this)\n'
+                  '    }\n'
+                  '\n'
+                  '    /** 0.82.0: نافذة الجزيرة فوق التطبيقات بتتشال مع التطبيق. */\n'
+                  '    override fun onDestroy() {\n'
+                  '        IslandOverlay.detach()\n'
+                  '        super.onDestroy()\n'
+                  '    }\n'
+                  '\n'
+                  '    // الصوت بيتقفل لما التطبيق يخرج من الشاشة: مفيش تشغيل في الخلفية ولا Service.\n    override fun onStop() {',
+              ),
+          ])
+          PYEOF
 
       - name: Commit and push
         run: |
           git config user.name "saqoula-bot"
           git config user.email "bot@saqoula.tv"
-          rm -f .github/workflows/launcher-082.yml
           git add -A
           git status --short | head -20
-          git commit -m "0.82.0: بداية العمل على اللانشر" || exit 0
+          git commit -m "0.82.0: لانشر أساسي (HOME) + شاشة تفعيل + جزيرة فوق التطبيقات" || echo nothing
+          rm -f .github/workflows/launcher-082.yml
+          git add -A
+          git commit -m "0.82.0: مسح الـworkflow المؤقت" || echo nothing
           for i in 1 2 3 4 5; do
             if git push; then exit 0; fi
             git pull --rebase --autostash
