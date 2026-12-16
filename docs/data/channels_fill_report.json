@@ -1,13 +1,11 @@
 {
- "updated_at": "2026-12-16T02:41:22+02:00",
+ "updated_at": "2026-12-16T05:10:26+02:00",
  "rule": "قناة من كاش مصدر حقيقي بس. مفيش قناة = الصف يفضل فاضي. مفيش تأليف.",
- "added": 2,
- "by_source": {
-  "goal:goal.com/ar daily table 2026-12-16 (read 2026-12-16 00:10 UTC)": 2
- },
+ "added": 0,
+ "by_source": {},
  "per_file": {
   "fixtures.json": {
-   "added": 2,
+   "added": 0,
    "rows": 88
   },
   "fixtures_upcoming.json": {
@@ -21,6 +19,6 @@
    "2026-12-23"
   ],
   "matches": 72,
-  "with_channel": 23
+  "with_channel": 27
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T02:41:22+02:00",
+ "updated_at": "2026-12-16T05:10:26+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -8,10 +8,10 @@
  "fetch": [
   "worker: fetched"
  ],
- "cache_entries": 544,
+ "cache_entries": 562,
  "cache": {
-  "worker_entries": 532,
-  "livefeed_entries": 12
+  "worker_entries": 535,
+  "livefeed_entries": 27
  },
  "fixtures_rows": 88,
  "upcoming_rows": 72,
@@ -20,12 +20,12 @@
    "window_from": "2026-12-16",
    "window_to": "2026-12-23",
    "matches": 88,
-   "with_commentator": 30,
-   "percent": 34.1,
+   "with_commentator": 33,
+   "percent": 37.5,
    "by_day": {
     "2026-12-16": {
      "matches": 16,
-     "with": 10
+     "with": 13
     },
     "2026-12-17": {
      "matches": 25,
@@ -57,12 +57,12 @@
    "window_from": "2026-12-16",
    "window_to": "2026-12-23",
    "matches": 88,
-   "with_commentator": 30,
-   "percent": 34.1,
+   "with_commentator": 33,
+   "percent": 37.5,
    "by_day": {
     "2026-12-16": {
      "matches": 16,
-     "with": 10
+     "with": 13
     },
     "2026-12-17": {
      "matches": 25,
@@ -93,7 +93,7 @@
  },
  "added": 0,
  "already_had": 11,
- "matched_rows": 16,
+ "matched_rows": 17,
  "conflicts": [
   {
    "match": "المصري × غزل المحلة",
@@ -115,8 +115,8 @@
   "fixtures": {
    "added": 0,
    "already": 7,
-   "matched": 12,
-   "unmatched": 76,
+   "matched": 13,
+   "unmatched": 75,
    "added_by_source": {}
   },
   "upcoming": {
