@@ -1,0 +1,42 @@
+name: Patch home 0.79
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Track latest main
+        run: |
+          git fetch origin main
+          git checkout -B work origin/main
+          git checkout "${GITHUB_REF_NAME}" -- app/src/main/java/com/saqoula/tv/ui/HomeAppsRow.kt scripts/apply_home_079.py
+          ls -l app/src/main/java/com/saqoula/tv/ui/HomeAppsRow.kt scripts/apply_home_079.py
+
+      - name: Apply patch
+        run: python3 scripts/apply_home_079.py
+
+      - name: Commit and push to main
+        run: |
+          git config user.name "Abu3obida10"
+          git config user.email "mostafahassan1582000@gmail.com"
+          rm -f scripts/apply_home_079.py .github/workflows/patch-079.yml
+          git add -A
+          git diff --cached --stat
+          git commit -m "0.79.x: صف التطبيقات = تطبيقات الجهاز بس + ملء الفراغ، خطوط الرئيسية أكبر، سطر تفاصيل واحد، درج أقصر، شريط أخبار أصفر 52dp"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            echo "push retry $i"
+            sleep 15
+            git fetch origin main
+            git rebase origin/main || true
+          done
+          exit 1
