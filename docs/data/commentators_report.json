@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T17:04:20+02:00",
+ "updated_at": "2026-12-16T23:42:43+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -57,12 +57,12 @@
    "window_from": "2026-12-16",
    "window_to": "2026-12-23",
    "matches": 88,
-   "with_commentator": 34,
-   "percent": 38.6,
+   "with_commentator": 35,
+   "percent": 39.8,
    "by_day": {
     "2026-12-16": {
      "matches": 16,
-     "with": 13
+     "with": 14
     },
     "2026-12-17": {
      "matches": 25,
@@ -91,8 +91,8 @@
    }
   }
  },
- "added": 0,
- "already_had": 15,
+ "added": 1,
+ "already_had": 17,
  "matched_rows": 21,
  "conflicts": [
   {
@@ -103,6 +103,13 @@
    "source": "ys:ysscores"
   },
   {
+   "match": "جيرونا × ألافيس",
+   "date": "2026-12-16",
+   "kept": "عبد العزيز السبر",
+   "skipped": "عبدالعزيز السبر",
+   "source": "ys:ysscores"
+  },
+  {
    "match": "ليفربول × بورنموث",
    "date": "2026-12-16",
    "kept": "عبد الله الغامدي",
@@ -110,14 +117,18 @@
    "source": "ysscores page"
   }
  ],
- "added_by_source": {},
+ "added_by_source": {
+  "ys:ysscores": 1
+ },
  "per_file": {
   "fixtures": {
-   "added": 0,
-   "already": 9,
+   "added": 1,
+   "already": 11,
    "matched": 15,
    "unmatched": 73,
-   "added_by_source": {}
+   "added_by_source": {
+    "ys:ysscores": 1
+   }
   },
   "upcoming": {
    "added": 0,

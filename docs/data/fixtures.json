@@ -499,7 +499,7 @@
      "name_en": "Thmanyah.3",
      "channel_id": "thmanyah3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد معنوزة",
      "kind": "tv",
      "satellites": [
       {
@@ -519,7 +519,8 @@
      ],
      "sources": [
       "live-feed.net/tv-guide (read 2026-12-16T00:10:16Z)"
-     ]
+     ],
+     "commentator_source": "ys:ysscores"
     },
     {
      "name": "تطبيق ثمانية",
@@ -535,7 +536,10 @@
      ]
     }
    ],
-   "channels_updated_at": "2026-12-16T14:50:59Z"
+   "channels_updated_at": "2026-12-16T14:50:59Z",
+   "commentator": "محمد معنوزة",
+   "commentator_ar": "محمد معنوزة",
+   "commentator_source": "ys:ysscores"
   },
   {
    "game_id": 4789394,
@@ -3466,12 +3470,13 @@
      "name_en": null,
      "channel_id": "shahid",
      "platform": "شاهد",
-     "commentator": null,
+     "commentator": "عائد العصيمي",
      "kind": "app",
      "satellites": [],
      "sources": [
       "goal.com/ar daily table 2026-12-16 (read 2026-12-16 00:10 UTC)"
-     ]
+     ],
+     "commentator_source": "ys:ysscores"
     }
    ],
    "commentators": [
