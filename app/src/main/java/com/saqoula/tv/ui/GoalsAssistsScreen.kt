@@ -1,6 +1,5 @@
 package com.saqoula.tv.ui
 
-import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -44,9 +43,9 @@ import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.PlayerStatRow
 import com.saqoula.tv.data.PlayerStatsTable
+import com.saqoula.tv.data.ScorerCompetition
 import com.saqoula.tv.data.ScorerStats
 import com.saqoula.tv.image.RemoteImage
-import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
 import com.saqoula.tv.ui.theme.DeepNavy
@@ -56,35 +55,27 @@ import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SoftWhite
-import java.io.File
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import java.util.Locale
 
 /**
- * شاشة «الأهداف والاسيست» — نسخة 0.58.1 (إعادة بناء كاملة للشكل).
+ * شاشة «الأهداف والاسيست» — نسخة 0.79.0.
  *
- * التصميم زي ما صاحب المشروع طلبه على التلفزيون بالحرف:
- * - هيدر 46dp بالظبط: يمين «الأهداف والاسيست» 14sp، وشمال زر «رجوع» وزر «تحديث»
- *   بارتفاع 28dp. مفيش أي حاجة تانية جوه الهيدر.
- * - شريط تبويبات البطولات تحته مباشرة، ارتفاع 30dp، خط 11sp، LazyRow أفقي،
- *   بره السكرول فبيفضل ثابت.
- * - منطقة الجدول في Box بـclipToBounds وخلفية معتمة، والجدول LazyColumn بـweight(1f)
- *   عشان الصفوف ما تعديش تحت الهيدر ولا التبويبات.
- * - كل الصفوف RTL بالقوة (CompositionLocalProvider بـRtl) فالترتيب من اليمين:
- *   # · اللاعب (صورة 24dp + الاسم العربي 12sp + الفريق العربي 10sp تحته) · أهداف ·
- *   اسيست · جزاء · ضيّع · تقييم · إنذار · طرد. كل عمود عرض ثابت والصف 40dp.
+ * الشكل زي ما صاحب المشروع طلبه على التلفزيون بالحرف:
+ * - هيدر 46dp بالظبط: «الأهداف والاسيست» + زر «رجوع» وزر «تحديث» بارتفاع 28dp.
+ * - شريط تبويبات البطولات تحته مباشرة، ارتفاع 30dp، LazyRow أفقي، بره السكرول.
+ * - منطقة الجدول في Box بـclipToBounds وخلفية معتمة، والجدول LazyColumn بـweight(1f).
+ * - كل الصفوف RTL بالقوة، وكل عمود عرض ثابت والصف 40dp.
  * - رقم الترتيب بيتحسب من مكان الصف في القائمة (1، 2، 3…) مش من الملف.
- * - أي عمود كله فاضي في البطولة الحالية بيتشال خالص، وأي خلية ناقصة بتفضل فاضية
- *   — مفيش «—» ولا أرقام وهمية.
+ * - أي عمود كله فاضي في البطولة الحالية بيتشال خالص، وأي خلية ناقصة بتفضل فاضية.
  *
- * 720dp: الهيدر 46 + التبويبات 30 + المسافات ≈ 90dp ثابت، والباقي (≈610dp)
- * للجدول، فبيبان منه 13 صف بارتفاع 40dp.
+ * 0.79.0 — نفس مشكلة شاشة «الهدافين»: كانت بتدور على ملفات الهدافين على الجهاز
+ * (assets / كاش) ومالقياش غير 3 ملفات أندية، فطلعت 3 تبويبات بس. بقت بتقرا
+ * فهرس البطولات (`scorers_index.json`) فتطلع كل البطولات المتاحة، بنفس الترتيب:
+ * بطولات الفرق المفضلة الأول (المصري · الإسباني · الإنجليزي) وبعدها الباقي أبجديًا.
  */
 
-private const val SCORERS_PREFIX = "scorers_"
-private const val JSON_SUFFIX = ".json"
-private const val CACHE_FOLDER = "data-cache"
-
-// مقاسات الشاشة (أرقام صاحب المشروع بالحرف)
 private const val HEADER_HEIGHT = 46
 private const val TABS_HEIGHT = 30
 private const val TAB_HEIGHT = 26
@@ -123,8 +114,10 @@ private fun visibleColumns(rows: List<PlayerStatRow>): List<StatColumn> =
 @Composable
 fun GoalsAssistsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
+    PlayerNames.ensureLoaded(context)
 
-    var tables by remember { mutableStateOf(loadFromDevice(context)) }
+    var competitions by remember { mutableStateOf(emptyList<ScorerCompetition>()) }
+    var tables by remember { mutableStateOf<Map<Int, PlayerStatsTable>>(emptyMap()) }
     var selected by rememberSaveable { mutableStateOf(0) }
     var loading by remember { mutableStateOf(true) }
     var attempt by remember { mutableStateOf(0) }
@@ -133,26 +126,33 @@ fun GoalsAssistsScreen(onBack: () -> Unit) {
 
     LaunchedEffect(attempt) {
         loading = true
-        var clubIds = discoverClubIds(context)
-        if (clubIds.isEmpty()) clubIds = remoteClubIds()
-        if (clubIds.isNotEmpty()) {
-            val fresh = clubIds.mapNotNull { clubId ->
-                runCatching { ScorerStats.load(context, clubId) }.getOrNull()
-            }
-            if (fresh.isNotEmpty()) {
-                val merged = tables.toMutableList()
-                fresh.forEach { table ->
-                    val position = merged.indexOfFirst { it.key == table.key }
-                    if (position >= 0) merged[position] = table else merged += table
-                }
-                tables = merged
+        val index = runCatching { ScorerStats.competitions(context) }.getOrNull().orEmpty()
+        if (index.isNotEmpty()) competitions = index
+        if (selected > index.lastIndex) selected = 0
+
+        val current = index.getOrNull(selected)
+        if (current != null) {
+            runCatching { ScorerStats.load(context, current) }.getOrNull()?.let { table ->
+                if (table.rows.isNotEmpty()) tables = tables + (current.id to table)
             }
         }
-        if (selected > tables.lastIndex) selected = 0
         loading = false
+
+        if (index.size > 1) {
+            coroutineScope {
+                index.filter { it.id != current?.id }.map { competition ->
+                    async {
+                        runCatching { ScorerStats.load(context, competition) }.getOrNull()?.let { table ->
+                            if (table.rows.isNotEmpty()) tables = tables + (competition.id to table)
+                        }
+                    }
+                }.forEach { it.await() }
+            }
+        }
     }
 
-    val table = tables.getOrNull(selected)
+    val competition = competitions.getOrNull(selected)
+    val table = competition?.let { tables[it.id] }
     val rows = remember(table) { sortRows(table?.rows ?: emptyList()) }
     val columns = remember(rows) { visibleColumns(rows) }
 
@@ -162,7 +162,7 @@ fun GoalsAssistsScreen(onBack: () -> Unit) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
+                    .padding(horizontal = SaqoulaSpace.S8, vertical = SaqoulaSpace.S8),
                 verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
             ) {
                 ScreenHeader(
@@ -170,22 +170,22 @@ fun GoalsAssistsScreen(onBack: () -> Unit) {
                     onRefresh = { attempt += 1 },
                 )
 
-                if (tables.isNotEmpty()) {
+                if (competitions.isNotEmpty()) {
                     CompetitionTabs(
-                        tables = tables,
+                        competitions = competitions,
                         selected = selected,
                         onSelect = { selected = it },
                     )
                 }
 
                 when {
-                    loading && tables.isEmpty() -> Text(
+                    loading && table == null -> Text(
                         text = "بيحمّل جدول الأهداف والاسيست…",
                         color = SoftWhite,
                         fontSize = 12.sp,
                     )
 
-                    table == null -> ErrorPanelState(
+                    competition == null -> ErrorPanelState(
                         title = "جدول الأهداف والاسيست مش واصل",
                         message = FriendlyError.noConnection(),
                         modifier = Modifier.fillMaxWidth().weight(1f),
@@ -289,7 +289,7 @@ private fun HeaderButton(label: String, onAction: () -> Unit) {
 /** تبويبات البطولات: شريط 30dp تحت الهيدر مباشرة، بره السكرول. */
 @Composable
 private fun CompetitionTabs(
-    tables: List<PlayerStatsTable>,
+    competitions: List<ScorerCompetition>,
     selected: Int,
     onSelect: (Int) -> Unit,
 ) {
@@ -300,9 +300,9 @@ private fun CompetitionTabs(
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        itemsIndexed(items = tables) { index, item ->
+        itemsIndexed(items = competitions) { index, item ->
             TabChip(
-                label = tabLabel(item),
+                label = item.nameAr.ifBlank { "بطولة" },
                 selected = index == selected,
                 onAction = { onSelect(index) },
             )
@@ -397,6 +397,7 @@ private fun PlayerRow(row: PlayerStatRow, index: Int, columns: List<StatColumn>)
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
     val leader = index == 0
+    val label = remember(row.name) { scorerLabel(row.name) }
 
     Row(
         modifier = Modifier
@@ -436,7 +437,7 @@ private fun PlayerRow(row: PlayerStatRow, index: Int, columns: List<StatColumn>)
             Spacer(Modifier.width(SaqoulaSpace.S4))
             Column {
                 Text(
-                    text = row.name,
+                    text = label,
                     color = SoftWhite,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -473,63 +474,3 @@ private fun sortRows(rows: List<PlayerStatRow>): List<PlayerStatRow> =
             .thenByDescending { it.penaltyGoals ?: -1 }
             .thenBy { it.rank ?: Int.MAX_VALUE }
     )
-
-/** اسم التبويب: اسم البطولة العربي من غير «الدوري»، وإلا اسم النادي. */
-private fun tabLabel(table: PlayerStatsTable): String {
-    val raw = table.competition?.trim().orEmpty()
-    if (raw.isBlank()) return table.clubName.ifBlank { "بطولة" }
-    return raw.removePrefix("الدوري ").trim().ifBlank { raw }
-}
-
-/** أندية ليها ملف هدافين متاح على الجهاز (assets أو كاش القرص). */
-private fun discoverClubIds(context: Context): List<String> {
-    val ids = linkedSetOf<String>()
-    runCatching {
-        context.assets.list("")?.forEach { name ->
-            if (name.startsWith(SCORERS_PREFIX) && name.endsWith(JSON_SUFFIX)) {
-                ids += name.removePrefix(SCORERS_PREFIX).removeSuffix(JSON_SUFFIX)
-            }
-        }
-    }
-    runCatching {
-        val dir = File(context.filesDir, CACHE_FOLDER)
-        if (dir.isDirectory) {
-            dir.listFiles()?.forEach { file ->
-                val name = file.name
-                if (file.isFile &&
-                    name.startsWith(SCORERS_PREFIX) &&
-                    name.endsWith(JSON_SUFFIX)
-                ) {
-                    ids += name.removePrefix(SCORERS_PREFIX).removeSuffix(JSON_SUFFIX)
-                }
-            }
-        }
-    }
-    return ids.toList()
-}
-
-/** لو مفيش ملفات على الجهاز لسه: أندية matches.json — أقل حاجة تخلي الشاشة تشتغل. */
-private suspend fun remoteClubIds(): List<String> =
-    runCatching { RemoteData.matches() }.getOrNull()
-        ?.map { it.clubId }
-        ?.filter { it.isNotBlank() }
-        ?.distinct()
-        ?: emptyList()
-
-/** النسخة المحفوظة على الجهاز — الشاشة بتفتح على بيانات فورًا قبل الشبكة. */
-private fun loadFromDevice(context: Context): List<PlayerStatsTable> {
-    val tables = mutableListOf<PlayerStatsTable>()
-    discoverClubIds(context).forEach { clubId ->
-        val fileName = "$SCORERS_PREFIX$clubId$JSON_SUFFIX"
-        val text = runCatching {
-            context.assets.open(fileName).bufferedReader().use { it.readText() }
-        }.getOrNull() ?: runCatching {
-            val file = File(File(context.filesDir, CACHE_FOLDER), fileName)
-            if (file.isFile && file.length() > 0L) file.readText() else null
-        }.getOrNull()
-        if (text != null) {
-            runCatching { ScorerStats.parse(text) }.getOrNull()?.let { tables += it }
-        }
-    }
-    return tables
-}
