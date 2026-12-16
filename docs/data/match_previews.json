@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T01:55:15+02:00",
+ "updated_at": "2026-12-16T02:12:25+02:00",
  "window_hours": 48,
  "fixtures_source": "fixtures_upcoming.json + fixtures.json",
  "count": 41,
@@ -33,7 +33,40 @@
      "points_per_game": 1.33
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2026-05-21",
+     "home": "الخلود",
+     "away": "الفتح",
+     "score": "0-0",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2026-01-20",
+     "home": "الفتح",
+     "away": "الخلود",
+     "score": "2-5",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2025-03-06",
+     "home": "الخلود",
+     "away": "الفتح",
+     "score": "2-1",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2024-10-20",
+     "home": "الفتح",
+     "away": "الخلود",
+     "score": "1-1",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
@@ -76,7 +109,24 @@
      "points_per_game": 1.53
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2026-05-11",
+     "home": "نيوم",
+     "away": "الشباب",
+     "score": "2-1",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2026-01-14",
+     "home": "الشباب",
+     "away": "نيوم",
+     "score": "3-2",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
@@ -119,7 +169,48 @@
      "points_per_game": 1.5
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2026-05-29",
+     "home": "المقاولون العرب",
+     "away": "مودرن سبورت",
+     "score": "3-1",
+     "competition": "الدوري المصري الممتاز (مجموعة الهبوط)",
+     "round": null
+    },
+    {
+     "date": "2025-10-25",
+     "home": "مودرن سبورت",
+     "away": "المقاولون العرب",
+     "score": "1-2",
+     "competition": "دوري ORA",
+     "round": null
+    },
+    {
+     "date": "2024-07-11",
+     "home": "المقاولون العرب",
+     "away": "مودرن سبورت",
+     "score": "1-2",
+     "competition": "دوري ORA",
+     "round": null
+    },
+    {
+     "date": "2024-02-19",
+     "home": "مودرن سبورت",
+     "away": "المقاولون العرب",
+     "score": "2-2",
+     "competition": "دوري ORA",
+     "round": null
+    },
+    {
+     "date": "2023-02-22",
+     "home": "المقاولون العرب",
+     "away": "مودرن سبورت",
+     "score": "0-0",
+     "competition": "دوري ORA",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
@@ -162,7 +253,48 @@
      "points_per_game": 2.47
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2026-02-28",
+     "home": "الفيحاء",
+     "away": "النصر",
+     "score": "1-3",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2025-11-01",
+     "home": "النصر",
+     "away": "الفيحاء",
+     "score": "2-1",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2025-02-07",
+     "home": "النصر",
+     "away": "الفيحاء",
+     "score": "3-0",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2024-08-27",
+     "home": "الفيحاء",
+     "away": "النصر",
+     "score": "1-4",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2024-04-19",
+     "home": "النصر",
+     "away": "الفيحاء",
+     "score": "3-1",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
@@ -276,7 +408,7 @@
    "channel": null,
    "venue_ar": "ملعب كامب نو البلدي",
    "form_home": null,
-   "form_away": "W",
+   "form_away": "LLWWW",
    "table": {
     "home": {
      "position": null,
@@ -297,9 +429,9 @@
     "away": []
    },
    "prediction": {
-    "home_win_pct": 70,
+    "home_win_pct": 55,
     "draw_pct": 18,
-    "away_win_pct": 12,
+    "away_win_pct": 27,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -318,8 +450,8 @@
    "away_logo": null,
    "channel": null,
    "venue_ar": "ملعب مونتيليفي",
-   "form_home": null,
-   "form_away": "D",
+   "form_home": "WLWWD",
+   "form_away": "WLDDD",
    "table": {
     "home": {
      "position": null,
@@ -334,15 +466,56 @@
      "points_per_game": null
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2026-02-23",
+     "home": "ألافيس",
+     "away": "جيرونا",
+     "score": "2-2",
+     "competition": "الدوري الإسباني",
+     "round": null
+    },
+    {
+     "date": "2025-11-08",
+     "home": "جيرونا",
+     "away": "ألافيس",
+     "score": "1-0",
+     "competition": "الدوري الإسباني",
+     "round": null
+    },
+    {
+     "date": "2025-07-30",
+     "home": "ألافيس",
+     "away": "جيرونا",
+     "score": "0-1",
+     "competition": "ودية الأندية",
+     "round": null
+    },
+    {
+     "date": "2025-04-05",
+     "home": "جيرونا",
+     "away": "ألافيس",
+     "score": "0-1",
+     "competition": "الدوري الإسباني",
+     "round": null
+    },
+    {
+     "date": "2025-01-11",
+     "home": "ألافيس",
+     "away": "جيرونا",
+     "score": "0-1",
+     "competition": "الدوري الإسباني",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
    },
    "prediction": {
-    "home_win_pct": 78,
+    "home_win_pct": 56,
     "draw_pct": 18,
-    "away_win_pct": 4,
+    "away_win_pct": 26,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -361,8 +534,8 @@
    "away_logo": null,
    "channel": null,
    "venue_ar": "ملعب كاستاليا",
-   "form_home": null,
-   "form_away": null,
+   "form_home": "DDLDW",
+   "form_away": "DDWDL",
    "table": {
     "home": {
      "position": null,
@@ -377,15 +550,56 @@
      "points_per_game": null
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2026-09-06",
+     "home": "كاستيون",
+     "away": "ألباسيتي",
+     "score": "2-0",
+     "competition": "الدوري الإسباني الدرجة الثانية",
+     "round": null
+    },
+    {
+     "date": "2026-03-28",
+     "home": "ألباسيتي",
+     "away": "كاستيون",
+     "score": "1-1",
+     "competition": "الدوري الإسباني الدرجة الثانية",
+     "round": null
+    },
+    {
+     "date": "2025-10-19",
+     "home": "كاستيون",
+     "away": "ألباسيتي",
+     "score": "0-1",
+     "competition": "الدوري الإسباني الدرجة الثانية",
+     "round": null
+    },
+    {
+     "date": "2025-04-04",
+     "home": "كاستيون",
+     "away": "ألباسيتي",
+     "score": "2-2",
+     "competition": "الدوري الإسباني الدرجة الثانية",
+     "round": null
+    },
+    {
+     "date": "2024-12-08",
+     "home": "ألباسيتي",
+     "away": "كاستيون",
+     "score": "0-0",
+     "competition": "الدوري الإسباني الدرجة الثانية",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
    },
    "prediction": {
-    "home_win_pct": 40,
+    "home_win_pct": 45,
     "draw_pct": 26,
-    "away_win_pct": 34,
+    "away_win_pct": 29,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -404,8 +618,8 @@
    "away_logo": null,
    "channel": "beIN SPORTS 3",
    "venue_ar": "سيلهرست بارك",
-   "form_home": "W",
-   "form_away": "D",
+   "form_home": "WLDLW",
+   "form_away": "LWDWD",
    "table": {
     "home": {
      "position": null,
@@ -420,15 +634,56 @@
      "points_per_game": null
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2026-01-17",
+     "home": "سندرلاند",
+     "away": "كريستال بالاس",
+     "score": "2-1",
+     "competition": "الدوري الإنجليزي الممتاز",
+     "round": null
+    },
+    {
+     "date": "2025-09-13",
+     "home": "كريستال بالاس",
+     "away": "سندرلاند",
+     "score": "0-0",
+     "competition": "الدوري الإنجليزي الممتاز",
+     "round": null
+    },
+    {
+     "date": "2017-02-04",
+     "home": "كريستال بالاس",
+     "away": "سندرلاند",
+     "score": "0-4",
+     "competition": "الدوري الإنجليزي الممتاز",
+     "round": null
+    },
+    {
+     "date": "2016-09-24",
+     "home": "سندرلاند",
+     "away": "كريستال بالاس",
+     "score": "2-3",
+     "competition": "الدوري الإنجليزي الممتاز",
+     "round": null
+    },
+    {
+     "date": "2016-03-01",
+     "home": "سندرلاند",
+     "away": "كريستال بالاس",
+     "score": "2-2",
+     "competition": "الدوري الإنجليزي الممتاز",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
    },
    "prediction": {
-    "home_win_pct": 64,
+    "home_win_pct": 41,
     "draw_pct": 26,
-    "away_win_pct": 10,
+    "away_win_pct": 33,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -447,8 +702,8 @@
    "away_logo": null,
    "channel": "‎MBC Action",
    "venue_ar": "ملعب دييغو أرماندو مارادونا",
-   "form_home": "D",
-   "form_away": "L",
+   "form_home": "WWLDD",
+   "form_away": "DWLDL",
    "table": {
     "home": {
      "position": null,
@@ -463,15 +718,56 @@
      "points_per_game": null
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2026-09-20",
+     "home": "فيورنتينا",
+     "away": "نابولي",
+     "score": "1-1",
+     "competition": "الدوري الإيطالي",
+     "round": null
+    },
+    {
+     "date": "2026-01-31",
+     "home": "نابولي",
+     "away": "فيورنتينا",
+     "score": "2-1",
+     "competition": "الدوري الإيطالي",
+     "round": null
+    },
+    {
+     "date": "2025-09-13",
+     "home": "فيورنتينا",
+     "away": "نابولي",
+     "score": "1-3",
+     "competition": "الدوري الإيطالي",
+     "round": null
+    },
+    {
+     "date": "2025-03-09",
+     "home": "نابولي",
+     "away": "فيورنتينا",
+     "score": "2-1",
+     "competition": "الدوري الإيطالي",
+     "round": null
+    },
+    {
+     "date": "2025-01-04",
+     "home": "فيورنتينا",
+     "away": "نابولي",
+     "score": "0-3",
+     "competition": "الدوري الإيطالي",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
    },
    "prediction": {
-    "home_win_pct": 74,
+    "home_win_pct": 51,
     "draw_pct": 26,
-    "away_win_pct": 0,
+    "away_win_pct": 23,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -490,8 +786,8 @@
    "away_logo": null,
    "channel": "beIN SPORTS 2",
    "venue_ar": "أنفيلد",
-   "form_home": "D",
-   "form_away": "L",
+   "form_home": "LDWWD",
+   "form_away": "LLWLL",
    "table": {
     "home": {
      "position": null,
@@ -506,15 +802,56 @@
      "points_per_game": null
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2026-09-20",
+     "home": "بورنموث",
+     "away": "ليفربول",
+     "score": "0-1",
+     "competition": "الدوري الإنجليزي الممتاز",
+     "round": null
+    },
+    {
+     "date": "2026-01-24",
+     "home": "بورنموث",
+     "away": "ليفربول",
+     "score": "3-2",
+     "competition": "الدوري الإنجليزي الممتاز",
+     "round": null
+    },
+    {
+     "date": "2025-08-15",
+     "home": "ليفربول",
+     "away": "بورنموث",
+     "score": "4-2",
+     "competition": "الدوري الإنجليزي الممتاز",
+     "round": null
+    },
+    {
+     "date": "2025-02-01",
+     "home": "بورنموث",
+     "away": "ليفربول",
+     "score": "0-2",
+     "competition": "الدوري الإنجليزي الممتاز",
+     "round": null
+    },
+    {
+     "date": "2024-09-21",
+     "home": "ليفربول",
+     "away": "بورنموث",
+     "score": "3-0",
+     "competition": "الدوري الإنجليزي الممتاز",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
    },
    "prediction": {
-    "home_win_pct": 74,
-    "draw_pct": 26,
-    "away_win_pct": 0,
+    "home_win_pct": 65,
+    "draw_pct": 18,
+    "away_win_pct": 17,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -534,7 +871,7 @@
    "channel": null,
    "venue_ar": "ملعب ألومبا",
    "form_home": null,
-   "form_away": "D",
+   "form_away": "WDDLD",
    "table": {
     "home": {
      "position": null,
@@ -555,9 +892,9 @@
     "away": []
    },
    "prediction": {
-    "home_win_pct": 78,
+    "home_win_pct": 62,
     "draw_pct": 18,
-    "away_win_pct": 4,
+    "away_win_pct": 20,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -577,7 +914,7 @@
    "channel": null,
    "venue_ar": "ملعب سيرو ديل إسبينو",
    "form_home": null,
-   "form_away": "L",
+   "form_away": "DLLDL",
    "table": {
     "home": {
      "position": null,
@@ -598,9 +935,9 @@
     "away": []
    },
    "prediction": {
-    "home_win_pct": 82,
+    "home_win_pct": 74,
     "draw_pct": 18,
-    "away_win_pct": 0,
+    "away_win_pct": 8,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -620,7 +957,7 @@
    "channel": null,
    "venue_ar": "ملعب نارسيس سالا",
    "form_home": null,
-   "form_away": "D",
+   "form_away": "DDDWD",
    "table": {
     "home": {
      "position": null,
@@ -641,9 +978,9 @@
     "away": []
    },
    "prediction": {
-    "home_win_pct": 78,
+    "home_win_pct": 59,
     "draw_pct": 18,
-    "away_win_pct": 4,
+    "away_win_pct": 23,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -662,7 +999,7 @@
    "away_logo": null,
    "channel": null,
    "venue_ar": "ملعب أندوفا",
-   "form_home": null,
+   "form_home": "WWDLL",
    "form_away": "D",
    "table": {
     "home": {
@@ -684,9 +1021,9 @@
     "away": []
    },
    "prediction": {
-    "home_win_pct": 78,
+    "home_win_pct": 75,
     "draw_pct": 18,
-    "away_win_pct": 4,
+    "away_win_pct": 7,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -721,7 +1058,48 @@
      "points_per_game": 2.07
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2026-03-13",
+     "home": "الرياض",
+     "away": "الاتحاد",
+     "score": "3-1",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2025-11-21",
+     "home": "الاتحاد",
+     "away": "الرياض",
+     "score": "2-1",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2025-03-13",
+     "home": "الاتحاد",
+     "away": "الرياض",
+     "score": "2-1",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2024-10-24",
+     "home": "الرياض",
+     "away": "الاتحاد",
+     "score": "0-1",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2024-02-18",
+     "home": "الاتحاد",
+     "away": "الرياض",
+     "score": "2-0",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
@@ -764,7 +1142,48 @@
      "points_per_game": 0.33
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2023-12-21",
+     "home": "الهلال",
+     "away": "أبها",
+     "score": "7-0",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2023-08-14",
+     "home": "أبها",
+     "away": "الهلال",
+     "score": "1-3",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2023-05-27",
+     "home": "أبها",
+     "away": "الهلال",
+     "score": "0-3",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2023-01-22",
+     "home": "الهلال",
+     "away": "أبها",
+     "score": "2-1",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    },
+    {
+     "date": "2022-05-29",
+     "home": "الهلال",
+     "away": "أبها",
+     "score": "2-0",
+     "competition": "الدوري السعودي للمحترفين",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
@@ -834,7 +1253,7 @@
    "away_logo": null,
    "channel": null,
    "venue_ar": "ملعب نويفو ميرانديا",
-   "form_home": null,
+   "form_home": "LWWLL",
    "form_away": null,
    "table": {
     "home": {
@@ -856,13 +1275,13 @@
     "away": []
    },
    "prediction": {
-    "home_win_pct": 40,
+    "home_win_pct": 28,
     "draw_pct": 26,
-    "away_win_pct": 34,
+    "away_win_pct": 46,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
+    "favourite": "away"
    }
   },
   {
@@ -1652,7 +2071,7 @@
    "channel": null,
    "venue_ar": "هايبري ستاديوم",
    "form_home": null,
-   "form_away": "L",
+   "form_away": "LWWWL",
    "table": {
     "home": {
      "position": null,
@@ -1680,9 +2099,9 @@
     "away": []
    },
    "prediction": {
-    "home_win_pct": 82,
+    "home_win_pct": 55,
     "draw_pct": 18,
-    "away_win_pct": 0,
+    "away_win_pct": 27,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -1702,7 +2121,7 @@
    "channel": null,
    "venue_ar": "ملعب أدولفو سواريث البلدي",
    "form_home": null,
-   "form_away": "W",
+   "form_away": "WWWWW",
    "table": {
     "home": {
      "position": null,
@@ -1723,9 +2142,9 @@
     "away": []
    },
    "prediction": {
-    "home_win_pct": 70,
-    "draw_pct": 18,
-    "away_win_pct": 12,
+    "home_win_pct": 40,
+    "draw_pct": 26,
+    "away_win_pct": 34,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -1744,8 +2163,8 @@
    "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/144",
    "channel": null,
    "venue_ar": "ملعب لوس كارمينيس",
-   "form_home": null,
-   "form_away": "D",
+   "form_home": "LDWDD",
+   "form_away": "DDWWD",
    "table": {
     "home": {
      "position": null,
@@ -1760,15 +2179,56 @@
      "points_per_game": null
     }
    },
-   "head_to_head": [],
+   "head_to_head": [
+    {
+     "date": "2024-04-19",
+     "home": "أتلتيك بلباو",
+     "away": "غرناطة",
+     "score": "1-1",
+     "competition": "الدوري الإسباني",
+     "round": null
+    },
+    {
+     "date": "2023-12-11",
+     "home": "غرناطة",
+     "away": "أتلتيك بلباو",
+     "score": "1-1",
+     "competition": "الدوري الإسباني",
+     "round": null
+    },
+    {
+     "date": "2022-05-10",
+     "home": "غرناطة",
+     "away": "أتلتيك بلباو",
+     "score": "1-0",
+     "competition": "الدوري الإسباني",
+     "round": null
+    },
+    {
+     "date": "2021-11-26",
+     "home": "أتلتيك بلباو",
+     "away": "غرناطة",
+     "score": "2-2",
+     "competition": "الدوري الإسباني",
+     "round": null
+    },
+    {
+     "date": "2021-03-07",
+     "home": "أتلتيك بلباو",
+     "away": "غرناطة",
+     "score": "2-1",
+     "competition": "الدوري الإسباني",
+     "round": null
+    }
+   ],
    "absences": {
     "home": [],
     "away": []
    },
    "prediction": {
-    "home_win_pct": 78,
-    "draw_pct": 18,
-    "away_win_pct": 4,
+    "home_win_pct": 37,
+    "draw_pct": 26,
+    "away_win_pct": 37,
     "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
     "label_ar": "تقدير آلي — مش حقيقة",
     "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
