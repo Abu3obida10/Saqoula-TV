@@ -1,0 +1,212 @@
+--- a/app/src/main/java/com/saqoula/tv/ui/FixtureDetailsScreen.kt
++++ b/app/src/main/java/com/saqoula/tv/ui/FixtureDetailsScreen.kt
+@@ -61,6 +61,9 @@
+ import com.saqoula.tv.data.GameGoal
+ import com.saqoula.tv.data.GameLineup
+ import com.saqoula.tv.data.GameStatLine
++import com.saqoula.tv.data.GoalClip
++import com.saqoula.tv.data.GoalClipsRepository
++import com.saqoula.tv.data.GoalLink
+ import com.saqoula.tv.data.LineupPlayer
+ import com.saqoula.tv.data.MatchEvent
+ import com.saqoula.tv.data.MatchEventKind
+@@ -178,6 +181,9 @@
+     var awayStanding by remember(fixtureKey) { mutableStateOf<StandingRow?>(null) }
+     var loading by remember(fixtureKey) { mutableStateOf(true) }
+     var attempt by remember(fixtureKey) { mutableStateOf(0) }
++    // 0.74.0: أهداف المباراة كفيديو (goal_clips.json) والمشغّل الداخلي.
++    var goalClips by remember(fixtureKey) { mutableStateOf<List<GoalClip>>(emptyList()) }
++    var playingClip by remember(fixtureKey) { mutableStateOf<GoalClip?>(null) }
+ 
+     val context = LocalContext.current
+     LaunchedEffect(fixtureKey, attempt) {
+@@ -197,12 +203,23 @@
+             awayProfile = profileFor(followed, found.away, found.awayAr)
+             homeStanding = standingRowFor(tables, found.home, found.homeAr)
+             awayStanding = standingRowFor(tables, found.away, found.awayAr)
++            // 0.74.0: game_id الأول، وإلا الفريق + نفس اليوم ± يوم (GoalLink).
++            val everyClip = runCatching { GoalClipsRepository.all() }.getOrDefault(emptyList())
++            goalClips = GoalLink.forFixture(
++                clips = everyClip,
++                gameId = found.gameId,
++                teamNames = listOfNotNull(found.homeAr, found.awayAr, found.home, found.away),
++                kickoff = found.kickoff,
++            )
++        } else {
++            goalClips = emptyList()
+         }
+         loading = false
+     }
+ 
+     val current = fixture
+ 
++    Box(modifier = Modifier.fillMaxSize()) {
+     GradientBackdrop {
+         Column(
+             modifier = Modifier
+@@ -273,6 +290,8 @@
+                     details = details,
+                     results = results,
+                     onOpenChannels = onOpenChannels,
++                    clips = goalClips,
++                    onPlayClip = { playingClip = it },
+                     homeProfile = homeProfile,
+                     awayProfile = awayProfile,
+                     homeStanding = homeStanding,
+@@ -282,6 +301,17 @@
+             }
+         }
+     }
++
++        // 0.74.0: المشغّل الداخلي فوق الصفحة — رجوع واحد بيرجع للتفاصيل.
++        val playing = playingClip
++        if (playing != null) {
++            GoalClipPlayerScreen(
++                clips = goalClips,
++                startClipId = playing.id,
++                onBack = { playingClip = null },
++            )
++        }
++    }
+ }
+ 
+ @Composable
+@@ -290,6 +320,8 @@
+     details: GameDetails?,
+     results: ResultDetails?,
+     onOpenChannels: (String?) -> Unit = {},
++    clips: List<GoalClip> = emptyList(),
++    onPlayClip: (GoalClip) -> Unit = {},
+     homeProfile: TeamProfile?,
+     awayProfile: TeamProfile?,
+     homeStanding: StandingRow?,
+@@ -379,21 +411,35 @@
+ 
+         item(key = "reminder") { FixtureReminderCard(fixture, homeName, awayName) }
+ 
++        // 0.74.0: قسم «أهداف المباراة (فيديو)» — كل هدف بيتشغّل في المشغّل الداخلي.
++        if (clips.isNotEmpty()) {
++            item(key = "goalClips") {
++                DetailSection(title = "أهداف المباراة (فيديو)", focusable = false) {
++                    clips.forEach { clip ->
++                        GoalClipRow(clip = clip, onPlay = onPlayClip)
++                    }
++                }
++            }
++        }
++
+         if (goals.isNotEmpty()) {
+             item(key = "goals") {
+-                DetailSection(title = "الأهداف") {
++                DetailSection(title = "الأهداف", focusable = clips.isEmpty()) {
+                     goals.forEach { goal ->
+                         val team = if (goal.side.trim().startsWith("a", ignoreCase = true)) {
+                             awayName
+                         } else {
+                             homeName
+                         }
++                        val clip = GoalLink.clipFor(clips, team, goal.minute, goal.displayName)
+                         GoalRow(
+                             minute = goal.minute,
+                             image = goal.playerImage,
+                             name = goal.displayName.ifBlank { team },
+                             detail = goalDetailLabel(goal),
+                             team = team,
++                            clip = clip,
++                            onPlay = onPlayClip,
+                         )
+                     }
+                 }
+@@ -990,6 +1036,8 @@
+     name: String,
+     detail: String?,
+     team: String,
++    clip: GoalClip? = null,
++    onPlay: (GoalClip) -> Unit = {},
+ ) {
+     Row(
+         modifier = Modifier.fillMaxWidth().height(30.dp),
+@@ -1025,6 +1073,20 @@
+                 overflow = TextOverflow.Ellipsis,
+             )
+         }
++        // 0.74.0: «شاهد الآن» قدام كل هدف ليه فيديو، وحالة صريحة لو لسه مفيش.
++        when {
++            clip != null && clip.playable -> WatchNowButton(
++                compact = true,
++                onClick = { onPlay(clip) },
++            )
++
++            clip == null -> Text(
++                text = "مفيش فيديو لسه",
++                color = Muted,
++                fontSize = LabelSize,
++                maxLines = 1,
++            )
++        }
+         Text(
+             text = refLtr(team),
+             color = Muted,
+@@ -1033,6 +1095,62 @@
+             textAlign = TextAlign.End,
+             modifier = Modifier.widthIn(max = 110.dp),
+         )
++    }
++}
++
++/** صف هدف فيديو: الدقيقة + صاحب الهدف + الفريق/القناة + «شاهد الآن». */
++@Composable
++private fun GoalClipRow(clip: GoalClip, onPlay: (GoalClip) -> Unit) {
++    Row(
++        modifier = Modifier.fillMaxWidth().height(30.dp),
++        verticalAlignment = Alignment.CenterVertically,
++        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
++    ) {
++        Text(
++            text = clip.minute?.let { refLtr(it.toString() + "'") } ?: "",
++            color = Gold,
++            fontSize = MetaSize,
++            fontWeight = FontWeight.Bold,
++            textAlign = TextAlign.End,
++            maxLines = 1,
++            modifier = Modifier.width(36.dp),
++        )
++        RemoteImage(
++            url = clip.thumb,
++            size = 22.dp,
++            letter = (clip.playerAr ?: clip.team).orEmpty().take(1),
++        )
++        Column(modifier = Modifier.weight(1f)) {
++            Text(
++                text = refLtr(clip.playerAr ?: clip.playerEn ?: "هدف"),
++                color = SoftWhite,
++                fontSize = MetaSize,
++                lineHeight = MetaLine,
++                fontWeight = FontWeight.Bold,
++                maxLines = 1,
++                overflow = TextOverflow.Ellipsis,
++            )
++            Text(
++                text = listOfNotNull(
++                    clip.team ?: clip.teamEn,
++                    clip.channel?.let { "من " + refLtr(it) },
++                ).joinToString(" • "),
++                color = Muted,
++                fontSize = LabelSize,
++                maxLines = 1,
++                overflow = TextOverflow.Ellipsis,
++            )
++        }
++        if (clip.playable) {
++            WatchNowButton(compact = true, onClick = { onPlay(clip) })
++        } else {
++            Text(
++                text = "مفيش فيديو لسه",
++                color = Muted,
++                fontSize = LabelSize,
++                maxLines = 1,
++            )
++        }
+     }
+ }
+ 
