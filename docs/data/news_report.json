@@ -1,29 +1,29 @@
 {
- "updated_at": "2026-12-16T02:12:06+02:00",
+ "updated_at": "2026-12-16T06:36:46+02:00",
  "window_hours": 72,
- "raw_in_window": 508,
- "after_dedupe": 506,
+ "raw_in_window": 530,
+ "after_dedupe": 528,
  "selected": 400,
- "with_full_text": 37,
- "teams_with_news": 72,
+ "with_full_text": 34,
+ "teams_with_news": 91,
  "per_source": {
-  "Marca": 83,
-  "AS": 83,
-  "في الجول": 82,
-  "اليوم السابع": 76,
+  "في الجول": 86,
+  "AS": 78,
+  "Marca": 78,
+  "اليوم السابع": 75,
+  "يلا كورة": 21,
   "كووورة": 20,
-  "يلا كورة": 20,
   "Sky Sports": 19,
-  "بي بي سي عربي": 10,
-  "الجزيرة نت": 5,
-  "Fabrizio Romano": 2
+  "بي بي سي عربي": 9,
+  "Fabrizio Romano": 9,
+  "الجزيرة نت": 5
  },
  "per_category": {
-  "خبر": 236,
-  "مباراة": 111,
-  "تصريح": 23,
-  "ميركاتو": 18,
-  "إصابة": 6,
+  "خبر": 221,
+  "مباراة": 118,
+  "ميركاتو": 23,
+  "تصريح": 21,
+  "إصابة": 11,
   "تحليل": 6
  },
  "source_status": [
@@ -68,14 +68,14 @@
   {
    "source": "اليوم السابع",
    "status": "ok",
-   "items": 80,
+   "items": 79,
    "url": "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://youm7.com/rss/SectionRss?SectionID=298",
     "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
    "error": null,
-   "skipped_old": 20,
+   "skipped_old": 21,
    "skipped_undated": 20
   },
   {
@@ -168,14 +168,14 @@
   {
    "source": "Fabrizio Romano",
    "status": "ok",
-   "items": 6,
+   "items": 29,
    "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
    "tried": [
     "https://nitter.net/FabrizioRomano/rss",
     "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
    ],
    "error": "HTTPError: HTTP Error 410: Gone",
-   "skipped_old": 94,
+   "skipped_old": 71,
    "skipped_undated": 0
   }
  ]

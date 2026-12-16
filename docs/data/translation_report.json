@@ -1,9 +1,8 @@
 {
-  "updated_at": "2026-12-16T06:46:07+02:00",
+  "updated_at": "2026-12-16T06:43:56+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "google": 218,
-    "mymemory": 7
+    "google": 371
   },
   "providers_order": [
     "google_unofficial",
@@ -18,195 +17,70 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 368,
-    "translated_now": 225,
-    "from_cache": 143,
-    "from_official_names": 74,
-    "skipped_already_arabic": 0,
+    "texts_considered": 375,
+    "translated_now": 371,
+    "from_cache": 4,
+    "from_official_names": 9,
+    "skipped_already_arabic": 215,
     "failed": 0,
-    "http_requests": 246,
-    "cache_entries": 225,
-    "seconds": 331.9
+    "http_requests": 374,
+    "cache_entries": 371,
+    "seconds": 416.0
   },
   "files": {
-    "match_previews.json": {
-      "translated": 8,
+    "news.json": {
+      "translated": 366,
+      "from_cache": 4,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 215,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {
+        "title_ar": 185,
+        "summary_ar": 177,
+        "body_ar": 8
+      },
+      "items": 400,
+      "langs": {
+        "es": 282,
+        "ar": 215,
+        "en": 86,
+        "fr": 2
+      }
+    },
+    "news_telegram.json": {
+      "translated": 0,
       "from_cache": 0,
-      "official": 5,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 0,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {},
+      "items": 0,
+      "langs": {}
+    },
+    "match_previews.json": {
+      "translated": 5,
+      "from_cache": 0,
+      "official": 9,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
       "ar_fields_left": 1,
       "fields": {
-        "channel_ar": 5,
-        "home_ar": 7,
+        "channel_ar": 9,
+        "home_ar": 4,
         "away_ar": 1
       },
       "items": 304
-    },
-    "fixtures.json": {
-      "translated": 217,
-      "from_cache": 30,
-      "official": 52,
-      "failed": 0,
-      "skipped_arabic": 0,
-      "ar_fields_fixed": 82,
-      "ar_fields_left": 0,
-      "fields": {
-        "venue_ar": 83,
-        "referee_ar": 105,
-        "name_ar": 81,
-        "channel_ar": 11,
-        "home_ar": 11,
-        "platform_ar": 6,
-        "away_ar": 2
-      },
-      "items": 809
-    },
-    "results_recent.json": {
-      "translated": 0,
-      "from_cache": 113,
-      "official": 17,
-      "failed": 0,
-      "skipped_arabic": 0,
-      "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
-      "fields": {
-        "referee_ar": 69,
-        "channel_ar": 10,
-        "home_ar": 4,
-        "venue_ar": 34,
-        "assist_ar": 12,
-        "away_ar": 1
-      },
-      "items": 1510
     }
   },
   "arabic_fields_fixed": {
-    "count": 82,
-    "samples_count": 60,
-    "samples": [
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "On Sport 1",
-        "after": "أون سبورت 1"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "channel_ar",
-        "before": "ON Sport MAX",
-        "after": "أون سبورت ماكس"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "On Sport 1",
-        "after": "أون سبورت 1"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Shahid",
-        "after": "شاهد"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Arena Sport 8 HRV",
-        "after": "أرينا سبورت 8 إتش آر في"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "M+ Liga de Campeones 2",
-        "after": "م + دوري أبطال أوروبا 2"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Sport 2 HD HUN",
-        "after": "الرياضة 2 HD هون"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Sport 4 [Amos]",
-        "after": "سبورت 4 [عاموس]"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "M+ LaLiga 4",
-        "after": "م + الدوري الاسباني 4"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Diema Sport 3",
-        "after": "ديما سبورت 3"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Digi Sport 4",
-        "after": "ديجي سبورت 4"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Sport TV 6",
-        "after": "التلفزيون الرياضي 6"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Super Sport 3",
-        "after": "سوبر سبورت 3"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "TVP Sport",
-        "after": "تي في بي سبورت"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "V Sport 2",
-        "after": "في سبورت 2"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Arena Premium 4 BIH",
-        "after": "ارينا بريميوم 4 البوسنة والهرسك"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Arena Premium 5 SRB",
-        "after": "ارينا بريميوم 5 SRB"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Arena Sport 6 HRV",
-        "after": "أرينا سبورت 6 إتش آر في"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "CBS Sports Golazo",
-        "after": "سي بي اس سبورتس جولازو"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Kayo Sports",
-        "after": "أنت الرياضة"
-      }
-    ]
+    "count": 0,
+    "samples_count": 0,
+    "samples": []
   },
   "arabic_fields_left_alone": {
     "count": 1,
@@ -224,11 +98,6 @@
       "issue": "حقول عربية فيها قيمة مش عربية ومش نسخة من الإنجليزي — اتسابت زي ما هي (مفيش دهس)",
       "count": 1,
       "detail": "match_previews.json:venue_ar=Maydan Tamweel Aloula"
-    },
-    {
-      "issue": "أسماء لاعبين مش في القواميس العربية — null بقرار المشروع (مفيش ترجمة آلية)",
-      "count": 998,
-      "detail": "Aaron Mayol، Abdalellah Hawsawi، Abdallah Bakri، Abdallah Sima، Abde Rebbach، Abdel Abqar، Abdelgawad Taalab، Abdelghani Mohamed"
     }
   ],
   "failures": [],

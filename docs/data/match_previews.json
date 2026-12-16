@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T02:12:25+02:00",
+  "updated_at": "2026-12-16T06:37:00+02:00",
   "window_hours": 48,
   "fixtures_source": "fixtures_upcoming.json + fixtures.json",
   "count": 41,
@@ -15,7 +15,7 @@
       "away": "الخلود",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8942",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/55800",
-      "channel": "تطبيق ثمانية",
+      "channel": "ثمانية 1",
       "venue_ar": "Maydan Tamweel Aloula",
       "form_home": "LLWLL",
       "form_away": "LWWDD",
@@ -91,7 +91,7 @@
       "away": "نيوم",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8945",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/55793",
-      "channel": "تطبيق ثمانية",
+      "channel": "ثمانية 2",
       "venue_ar": "إس إتش جي أرينا",
       "form_home": "WWWWL",
       "form_away": "WWLLD",
@@ -236,7 +236,7 @@
       "away": "النصر",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/20733",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/7549",
-      "channel": "تطبيق ثمانية",
+      "channel": "ثمانية 1",
       "venue_ar": "مدينة المجمعة الرياضية",
       "form_home": "DWLWD",
       "form_away": "WLWWW",
@@ -320,7 +320,7 @@
       "away": "طلائع الجيش",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8300",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8306",
-      "channel": "أون سبورت ماكس",
+      "channel": "ON Sport MAX",
       "venue_ar": "استاد السلام",
       "form_home": "LLWWD",
       "form_away": "LLDDD",
@@ -351,7 +351,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
-      }
+      },
+      "channel_ar": "أون سبورت ماكس"
     },
     {
       "game_id": 4804805,
@@ -403,11 +404,11 @@
       "competition_ar": "كأس ملك إسبانيا",
       "kickoff": "2026-12-16T20:00:00+02:00",
       "status": "scheduled",
-      "home": "Reus FC Reddis",
+      "home": "ريوس ديبورتيو",
       "away": "ريال سوسيداد",
       "home_logo": null,
       "away_logo": null,
-      "channel": null,
+      "channel": "Shahid",
       "venue_ar": "ملعب كامب نو البلدي",
       "form_home": null,
       "form_away": "LLWWW",
@@ -439,7 +440,7 @@
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
       },
-      "home_ar": "ريوس إف سي ريديس"
+      "channel_ar": "شاهد"
     },
     {
       "game_id": 4906036,
@@ -451,7 +452,7 @@
       "away": "ألافيس",
       "home_logo": null,
       "away_logo": null,
-      "channel": null,
+      "channel": "شاهد",
       "venue_ar": "ملعب مونتيليفي",
       "form_home": "WLWWD",
       "form_away": "WLDDD",
@@ -535,7 +536,7 @@
       "away": "ألباسيتي",
       "home_logo": null,
       "away_logo": null,
-      "channel": null,
+      "channel": "شاهد",
       "venue_ar": "ملعب كاستاليا",
       "form_home": "DDLDW",
       "form_away": "DDWDL",
@@ -870,11 +871,11 @@
       "competition_ar": "كأس ملك إسبانيا",
       "kickoff": "2026-12-16T22:00:00+02:00",
       "status": "scheduled",
-      "home": "Arosa SC",
+      "home": "أروسا إس سي",
       "away": "أتلتيكو مدريد",
       "home_logo": null,
       "away_logo": null,
-      "channel": null,
+      "channel": "Shahid",
       "venue_ar": "ملعب ألومبا",
       "form_home": null,
       "form_away": "WDDLD",
@@ -906,7 +907,7 @@
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
       },
-      "home_ar": "أروسا إس سي"
+      "channel_ar": "شاهد"
     },
     {
       "game_id": 4906031,
@@ -918,7 +919,7 @@
       "away": "أوساسونا",
       "home_logo": null,
       "away_logo": null,
-      "channel": null,
+      "channel": "إم بي سي شاهد رياضة",
       "venue_ar": "ملعب سيرو ديل إسبينو",
       "form_home": null,
       "form_away": "DLLDL",
@@ -958,11 +959,11 @@
       "competition_ar": "كأس ملك إسبانيا",
       "kickoff": "2026-12-16T22:00:00+02:00",
       "status": "scheduled",
-      "home": "Sant Andreu",
+      "home": "سانت اندرو",
       "away": "فالنسيا",
       "home_logo": null,
       "away_logo": null,
-      "channel": null,
+      "channel": "Shahid",
       "venue_ar": "ملعب نارسيس سالا",
       "form_home": null,
       "form_away": "DDDWD",
@@ -994,7 +995,7 @@
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
       },
-      "home_ar": "القديس أندرو"
+      "channel_ar": "شاهد"
     },
     {
       "game_id": 4906034,
@@ -1006,7 +1007,7 @@
       "away": "ديبورتيفو لاكورونيا",
       "home_logo": null,
       "away_logo": null,
-      "channel": null,
+      "channel": "شاهد",
       "venue_ar": "ملعب أندوفا",
       "form_home": "WWDLL",
       "form_away": "D",
@@ -1217,7 +1218,7 @@
       "away": "تينيريفي",
       "home_logo": null,
       "away_logo": null,
-      "channel": null,
+      "channel": "MBC شاهد",
       "venue_ar": "الملعب الوطني",
       "form_home": null,
       "form_away": null,
@@ -1261,7 +1262,7 @@
       "away": "سبورتينج خيخون",
       "home_logo": null,
       "away_logo": null,
-      "channel": null,
+      "channel": "MBC شاهد",
       "venue_ar": "ملعب نويفو ميرانديا",
       "form_home": "LWWLL",
       "form_away": null,
