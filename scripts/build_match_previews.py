@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
 """
-تحليلات المباريات الجاية — ملف match_previews.json.
+تحليلات المباريات الجاية — docs/data/match_previews.json
 
-لكل مباراة جاية في الـ٤٨ ساعة الجاية:
-  - فورمة الفريقين (من عمود form في standings.json، ولو مش موجود من آخر نتايجهم)
-  - آخر ٥ مواجهات مباشرة بينهم (من h2h.json ونتايج الفريقين)
-  - الغيابات (إصابات/إيقاف من الأخبار المرتبطة بكل فريق)
-  - توقع بسيط بنِسَب فوز/تعادل/خسارة من الفورمة + نقاط الترتيب
+لكل مباراة في الـ٤٨ ساعة الجاية: فورمة الفريقين، ترتيبهما، آخر ٥ مواجهات
+مباشرة، الغيابات اللي في الأخبار، وتوقع بسيط (فوز/تعادل/خسارة). التوقع
+موسوم بوضوح إنه **تقدير آلي مش حقيقة** وطريقة حسابه مكتوبة مع كل مباراة.
 
-التوقع موسوم بوضوح إنه **تقدير آلي مش حقيقة** ولا نصيحة مراهنات، وطريقة
-حسبته مكتوبة مع كل مباراة.
+بيكتب كمان match_previews_report.json بأرقام التغطية.
 
-التشغيل: python scripts/build_match_previews.py [--hours 48]
+python scripts/build_match_previews.py [--hours 48]
 """
 
 from __future__ import annotations
@@ -27,7 +24,7 @@ import unicodedata
 DATA_DIR = pathlib.Path("docs/data")
 OUT_FILE = DATA_DIR / "match_previews.json"
 REPORT_FILE = DATA_DIR / "match_previews_report.json"
-TZ = dt.timezone(dt.timedelta(hours=2))     # توقيت القاهرة
+TZ = dt.timezone(dt.timedelta(hours=2))
 DEFAULT_HOURS = 48
 MAX_H2H = 5
 ABSENCE_LIMIT = 3
@@ -38,7 +35,7 @@ PREDICTION_NOTE_AR = (
 )
 
 
-# ------------------------------------------------------------------ أدوات عامة
+# ------------------------------------------------------------------ أدوات
 
 def norm(text: str | None) -> str:
     text = unicodedata.normalize("NFKD", text or "")
@@ -88,13 +85,15 @@ def load_fixtures() -> tuple[list[dict], str]:
         for match in payload.get("matches") or []:
             if not isinstance(match, dict):
                 continue
-            key = str(match.get("game_id") or f"{match.get('home')}|{match.get('away')}|{match.get('kickoff')}")
+            key = str(match.get("game_id")
+                      or f"{match.get('home')}|{match.get('away')}|{match.get('kickoff')}")
             fixtures.setdefault(key, match)
-    return list(fixtures.values()), ("fixtures_upcoming.json + fixtures.json" if fixtures else "none")
+    return list(fixtures.values()), (
+        "fixtures_upcoming.json + fixtures.json" if fixtures else "none")
 
 
 def load_standings() -> dict[str, dict]:
-    """competition_ar -> {norm(team) : row}"""
+    """اسم البطولة المتطبع → {اسم الفريق المتطبع: صف الجدول}"""
     payload = load("standings.json") or {}
     competitions = payload.get("competitions") if isinstance(payload, dict) else payload
     index: dict[str, dict] = {}
@@ -108,32 +107,32 @@ def load_standings() -> dict[str, dict]:
             for key in (row.get("team_ar"), row.get("team")):
                 if key:
                     table[norm(key)] = row
-        if table:
-            index[norm(competition.get("competition_ar")) or norm(competition.get("competition"))] = table
-            index.setdefault(norm(competition.get("competition")), table)
+        if not table:
+            continue
+        index[norm(competition.get("competition_ar")) or norm(competition.get("competition"))] = table
+        index.setdefault(norm(competition.get("competition")), table)
     return index
 
 
 def load_history() -> list[dict]:
-    """كل النتايج المتاحة (نتايج قريبة/تفاصيل/مواجهات) موحّدة في شكل واحد."""
+    """كل النتايج المتاحة موحّدة: نتايج قريبة + تفاصيل + مواجهات مباشرة."""
     rows: list[dict] = []
     seen: set[str] = set()
 
     def add(match: dict) -> None:
-        if not isinstance(match, dict):
-            return
         home = match.get("home_ar") or match.get("home")
         away = match.get("away_ar") or match.get("away")
-        home_score = match.get("home_score")
-        away_score = match.get("away_score")
+        home_score = match.get("home_score", match.get("score_home"))
+        away_score = match.get("away_score", match.get("score_away"))
         if not home or not away or home_score is None or away_score is None:
             return
-        key = str(match.get("game_id") or f"{home}|{away}|{match.get('kickoff')}")
+        kickoff = match.get("kickoff") or match.get("utc") or match.get("date") or ""
+        key = str(match.get("game_id") or f"{home}|{away}|{kickoff}")
         if key in seen:
             return
         seen.add(key)
-        rows.append(
-            {
+        try:
+            rows.append({
                 "game_id": match.get("game_id"),
                 "home": home,
                 "away": away,
@@ -141,36 +140,30 @@ def load_history() -> list[dict]:
                 "away_norm": norm(away),
                 "home_score": int(home_score),
                 "away_score": int(away_score),
-                "kickoff": match.get("kickoff") or match.get("date") or "",
+                "kickoff": kickoff,
                 "competition_ar": match.get("competition_ar") or match.get("competition"),
                 "round": match.get("round") or match.get("stage"),
-            }
-        )
+            })
+        except (TypeError, ValueError):
+            return
+
+    def walk(node) -> None:
+        """يلف على أي شكل ملف (قوايم/ديكشنري متداخل) ويلقط أي نتيجة مباراة."""
+        if isinstance(node, list):
+            for entry in node:
+                walk(entry)
+        elif isinstance(node, dict):
+            if (node.get("home_score", node.get("score_home")) is not None
+                    and (node.get("home") or node.get("home_ar"))):
+                add(node)
+            for value in node.values():
+                if isinstance(value, (list, dict)):
+                    walk(value)
 
     for name in ("h2h.json", "results_recent.json", "results_details.json"):
         payload = load(name)
-        if payload is None:
-            continue
-        candidates: list = []
-        if isinstance(payload, list):
-            candidates = payload
-        elif isinstance(payload, dict):
-            for field in ("matches", "results", "items", "h2h"):
-                value = payload.get(field)
-                if isinstance(value, list):
-                    candidates.extend(value)
-            if not candidates:      # ملف مفهرس بمفتاح المباراة
-                for value in payload.values():
-                    if isinstance(value, list):
-                        candidates.extend(value)
-                    elif isinstance(value, dict):
-                        for inner in value.values():
-                            if isinstance(inner, list):
-                                candidates.extend(inner)
-                            elif isinstance(inner, dict) and inner.get("home_score") is not None:
-                                candidates.append(inner)
-        for match in candidates:
-            add(match)
+        if payload is not None:
+            walk(payload)
     return rows
 
 
@@ -184,13 +177,8 @@ def news_by_team() -> dict[str, list[dict]]:
 
 # ------------------------------------------------------------------ الحسابات
 
-def form_from_text(rows: list[dict]) -> str:
-    """آخر فورمة كسلسلة WWDLW (الأقدم أولًا زي ما المصدر بيديها)."""
-    for row in rows:
-        form = (row.get("form") or "").strip().upper()
-        if form:
-            return form[-5:]
-    return ""
+def form_points(form: str) -> int:
+    return sum(3 if ch == "W" else 1 if ch == "D" else 0 for ch in form)
 
 
 def form_from_results(team_norm: str, history: list[dict], limit: int = 5) -> str:
@@ -206,13 +194,10 @@ def form_from_results(team_norm: str, history: list[dict], limit: int = 5) -> st
     return "".join(reversed(letters))
 
 
-def form_points(form: str) -> int:
-    return sum(3 if ch == "W" else 1 if ch == "D" else 0 for ch in form)
-
-
 def team_strength(rows: list[dict], history: list[dict], team_norm: str) -> dict:
-    form = form_from_text(rows) or form_from_results(team_norm, history)
     row = rows[0] if rows else {}
+    form = ((row.get("form") or "").strip().upper()[-5:] if rows else "") \
+        or form_from_results(team_norm, history)
     played = row.get("played") or 0
     points = row.get("points")
     ppg = (points / played) if (points is not None and played) else None
@@ -231,25 +216,25 @@ def team_strength(rows: list[dict], history: list[dict], team_norm: str) -> dict
 
 
 def predict(home: dict, away: dict, has_standings: bool) -> dict:
-    """توقع بسيط: مزيج من متوسط النقاط/مباراة وقوة الفورمة + ميزة أرض الملعب."""
+    """مزيج من متوسط النقاط/مباراة ونقاط الفورمة + ميزة أرض الملعب."""
     def base(side: dict) -> float:
         ppg = side.get("points_per_game")
         form = side.get("form_points")
+        if ppg is None and form is None:
+            return 1.2
         score = 0.0
         if ppg is not None:
             score += min(ppg, 3.0) * 0.6
         if form is not None:
             score += (form / 15.0) * 3.0 * 0.4
-        if ppg is None and form is None:
-            score = 1.2
         return score
 
-    home_score = base(home) + 0.25          # ميزة أرض الملعب
+    home_score = base(home) + 0.25
     away_score = base(away)
     draw_share = 0.26 if abs(home_score - away_score) < 0.5 else 0.18
     total = home_score + away_score
     if total <= 0:
-        home_share, away_share = 0.4, 0.4
+        home_share = away_share = 0.4
     else:
         home_share = home_score / total * (1 - draw_share)
         away_share = away_score / total * (1 - draw_share)
@@ -258,39 +243,30 @@ def predict(home: dict, away: dict, has_standings: bool) -> dict:
         "home_win_pct": round(home_share / total_pct * 100),
         "draw_pct": round(draw_share / total_pct * 100),
         "away_win_pct": round(away_share / total_pct * 100),
-        "basis": (
-            "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب"
-            if has_standings
-            else "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)"
-        ),
+        "basis": ("متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب"
+                  if has_standings else
+                  "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)"),
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": PREDICTION_NOTE_AR,
     }
-    result["label_ar"] = "تقدير آلي — مش حقيقة"
-    result["note_ar"] = PREDICTION_NOTE_AR
-    favourite = max(
-        (("home", result["home_win_pct"]), ("draw", result["draw_pct"]), ("away", result["away_win_pct"])),
-        key=lambda pair: pair[1],
-    )[0]
-    result["favourite"] = favourite
+    result["favourite"] = max(
+        (("home", result["home_win_pct"]), ("draw", result["draw_pct"]),
+         ("away", result["away_win_pct"])), key=lambda pair: pair[1])[0]
     return result
 
 
 def head_to_head(history: list[dict], home_norm: str, away_norm: str) -> list[dict]:
-    meetings = [
-        row for row in history
-        if {row["home_norm"], row["away_norm"]} == {home_norm, away_norm}
-    ]
+    meetings = [row for row in history
+                if {row["home_norm"], row["away_norm"]} == {home_norm, away_norm}]
     meetings.sort(key=lambda row: row["kickoff"], reverse=True)
-    return [
-        {
-            "date": row["kickoff"][:10] if row["kickoff"] else None,
-            "home": row["home"],
-            "away": row["away"],
-            "score": f"{row['home_score']}-{row['away_score']}",
-            "competition": row["competition_ar"],
-            "round": row["round"],
-        }
-        for row in meetings[:MAX_H2H]
-    ]
+    return [{
+        "date": row["kickoff"][:10] if row["kickoff"] else None,
+        "home": row["home"],
+        "away": row["away"],
+        "score": f"{row['home_score']}-{row['away_score']}",
+        "competition": row["competition_ar"],
+        "round": row["round"],
+    } for row in meetings[:MAX_H2H]]
 
 
 def absences(team_norm: str, news: dict[str, list[dict]]) -> list[dict]:
@@ -301,14 +277,12 @@ def absences(team_norm: str, news: dict[str, list[dict]]) -> list[dict]:
         for item in items:
             if item.get("category") != "إصابة":
                 continue
-            found.append(
-                {
-                    "title": (item.get("title") or "")[:160],
-                    "source": item.get("source"),
-                    "link": item.get("link"),
-                    "published_at": item.get("published_at"),
-                }
-            )
+            found.append({
+                "title": (item.get("title") or "")[:160],
+                "source": item.get("source"),
+                "link": item.get("link"),
+                "published_at": item.get("published_at"),
+            })
             if len(found) >= ABSENCE_LIMIT:
                 return found
     return found
@@ -336,14 +310,14 @@ def main() -> int:
         if not (now - dt.timedelta(minutes=30) <= kickoff <= horizon):
             continue
         status = (match.get("status") or "").lower()
-        if status and status not in {"scheduled", "notstarted", "not_started", "upcoming", ""}:
+        if status and status not in {"scheduled", "notstarted", "not_started", "upcoming"}:
             continue
         home_name = match.get("home_ar") or match.get("home") or ""
         away_name = match.get("away_ar") or match.get("away") or ""
         if not home_name or not away_name:
             continue
-        competition_key = norm(match.get("competition_ar")) or norm(match.get("competition"))
-        table = standings.get(competition_key) or {}
+
+        table = standings.get(norm(match.get("competition_ar")) or norm(match.get("competition"))) or {}
         home_rows = [table[norm(home_name)]] if norm(home_name) in table else []
         away_rows = [table[norm(away_name)]] if norm(away_name) in table else []
         if not home_rows:
@@ -356,47 +330,47 @@ def main() -> int:
         home["logo"] = home.get("logo") or match.get("home_logo")
         away["logo"] = away.get("logo") or match.get("away_logo")
 
-        previews.append(
-            {
-                "game_id": match.get("game_id"),
-                "competition": match.get("competition"),
-                "competition_ar": match.get("competition_ar"),
-                "kickoff": kickoff.astimezone(TZ).isoformat(timespec="seconds"),
-                "status": match.get("status"),
-                "home": home_name,
-                "away": away_name,
-                "home_logo": home.get("logo"),
-                "away_logo": away.get("logo"),
-                "channel": match.get("channel") or match.get("channel_ar"),
-                "venue_ar": match.get("venue_ar") or match.get("venue"),
-                "form_home": home.get("form"),
-                "form_away": away.get("form"),
-                "table": {"home": {k: home.get(k) for k in ("position", "points", "played", "points_per_game")},
-                          "away": {k: away.get(k) for k in ("position", "points", "played", "points_per_game")}},
-                "head_to_head": head_to_head(history, norm(home_name), norm(away_name)),
-                "absences": {"home": absences(norm(home_name), news),
-                             "away": absences(norm(away_name), news)},
-                "prediction": predict(home, away, has_standings=bool(home_rows or away_rows)),
-            }
-        )
+        previews.append({
+            "game_id": match.get("game_id"),
+            "competition": match.get("competition"),
+            "competition_ar": match.get("competition_ar"),
+            "kickoff": kickoff.astimezone(TZ).isoformat(timespec="seconds"),
+            "status": match.get("status"),
+            "home": home_name,
+            "away": away_name,
+            "home_logo": home.get("logo"),
+            "away_logo": away.get("logo"),
+            "channel": match.get("channel") or match.get("channel_ar"),
+            "venue_ar": match.get("venue_ar") or match.get("venue"),
+            "form_home": home.get("form"),
+            "form_away": away.get("form"),
+            "table": {
+                "home": {k: home.get(k) for k in ("position", "points", "played", "points_per_game")},
+                "away": {k: away.get(k) for k in ("position", "points", "played", "points_per_game")},
+            },
+            "head_to_head": head_to_head(history, norm(home_name), norm(away_name)),
+            "absences": {"home": absences(norm(home_name), news),
+                         "away": absences(norm(away_name), news)},
+            "prediction": predict(home, away, has_standings=bool(home_rows or away_rows)),
+        })
 
     previews.sort(key=lambda row: row["kickoff"])
-    payload = {
+    write_json(OUT_FILE, {
         "updated_at": now.astimezone(TZ).isoformat(timespec="seconds"),
         "window_hours": args.hours,
         "fixtures_source": fixtures_source,
         "count": len(previews),
         "note_ar": PREDICTION_NOTE_AR,
         "matches": previews,
-    }
-    write_json(OUT_FILE, payload)
+    })
 
     with_form = sum(1 for row in previews if row["form_home"] and row["form_away"])
     with_h2h = sum(1 for row in previews if row["head_to_head"])
     with_absences = sum(1 for row in previews if row["absences"]["home"] or row["absences"]["away"])
-    with_table = sum(1 for row in previews if row["table"]["home"]["points"] is not None
+    with_table = sum(1 for row in previews
+                     if row["table"]["home"]["points"] is not None
                      and row["table"]["away"]["points"] is not None)
-    report = {
+    write_json(REPORT_FILE, {
         "updated_at": now.astimezone(TZ).isoformat(timespec="seconds"),
         "window_hours": args.hours,
         "fixtures_read": len(fixtures),
@@ -409,19 +383,14 @@ def main() -> int:
         "history_matches_available": len(history),
         "news_teams_available": len(news),
         "fixtures_source": fixtures_source,
-    }
-    write_json(REPORT_FILE, report)
-    print(
-        f"previews: {len(previews)} مباراة في {args.hours} ساعة — "
-        f"فورمة {with_form} · جدول {with_table} · مواجهات {with_h2h} · غيابات {with_absences}"
-    )
+    })
+    print(f"previews: {len(previews)} مباراة في {args.hours} ساعة — فورمة {with_form} · "
+          f"جدول {with_table} · مواجهات {with_h2h} · غيابات {with_absences}")
     if previews:
         sample = previews[0]
-        print(
-            f"  مثال: {sample['home']} × {sample['away']} — "
-            f"{sample['prediction']['home_win_pct']}%/{sample['prediction']['draw_pct']}%/"
-            f"{sample['prediction']['away_win_pct']}%"
-        )
+        print(f"  مثال: {sample['home']} × {sample['away']} — "
+              f"{sample['prediction']['home_win_pct']}%/{sample['prediction']['draw_pct']}%/"
+              f"{sample['prediction']['away_win_pct']}%")
     return 0
 
 
