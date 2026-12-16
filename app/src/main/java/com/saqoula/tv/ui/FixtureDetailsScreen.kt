@@ -667,21 +667,23 @@ private fun ScoreOrCountdown(
         score != null -> refLtr(score)
         counting -> refLtr(countdownLabel(remaining ?: 0L))
         clock != null -> refLtr(clock)
-        else -> "—"
+        else -> null
     }
     val state = liveStateText(fixture, overlay)
     Column(
         modifier = Modifier.widthIn(min = 136.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            text = big,
-            color = Gold,
-            fontSize = CountdownSize,
-            lineHeight = 38.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-        )
+        if (big != null) {
+            Text(
+                text = big,
+                color = Gold,
+                fontSize = CountdownSize,
+                lineHeight = 38.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+            )
+        }
         Text(
             text = if (counting) "باقي على المباراة" else state,
             color = when {
@@ -934,7 +936,7 @@ private fun OpenChannelsRow(onOpen: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "قنوات · الترددات والأقمار",
+            text = "قنوات المباراة",
             color = if (focused) Gold else SoftWhite,
             fontSize = MetaSize,
             fontWeight = FontWeight.Bold,
@@ -1314,7 +1316,7 @@ private fun StatsSection(stats: List<GameStatLine>, homeName: String, awayName: 
                 modifier = Modifier.weight(1f),
             )
         }
-        stats.forEach { stat -> StatRow(stat) }
+        stats.filter { it.home != null && it.away != null }.forEach { stat -> StatRow(stat) }
     }
 }
 
@@ -1341,7 +1343,7 @@ private fun StatRow(stat: GameStatLine) {
                 modifier = Modifier.weight(1f),
             )
             Text(
-                text = home?.let { refLtr(it.toString() + percentSuffix(stat)) } ?: "—",
+                text = home?.let { refLtr(it.toString() + percentSuffix(stat)) }.orEmpty(),
                 color = Gold,
                 fontSize = MetaSize,
                 fontWeight = FontWeight.Bold,
@@ -1350,7 +1352,7 @@ private fun StatRow(stat: GameStatLine) {
                 modifier = Modifier.width(56.dp),
             )
             Text(
-                text = away?.let { refLtr(it.toString() + percentSuffix(stat)) } ?: "—",
+                text = away?.let { refLtr(it.toString() + percentSuffix(stat)) }.orEmpty(),
                 color = Muted,
                 fontSize = MetaSize,
                 fontWeight = FontWeight.Bold,

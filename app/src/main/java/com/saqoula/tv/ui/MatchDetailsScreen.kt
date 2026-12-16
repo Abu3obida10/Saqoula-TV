@@ -185,10 +185,11 @@ fun MatchDetailsScreen(
                 )
             }
 
-            BroadcastBar(
-                channel = channelName(match),
-                commentator = commentatorName(match),
-            )
+            val channelLine = channelName(match)
+            val commentatorLine = commentatorName(match)
+            if (channelLine != null || commentatorLine != null) {
+                BroadcastBar(channel = channelLine, commentator = commentatorLine)
+            }
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -311,9 +312,11 @@ private fun EventsColumn(
 /** سطر حقل واحد: «الاستاد: …» — و«لم يُعلن» لو الحقل null. */
 @Composable
 private fun FieldLine(label: String, value: String?) {
+    val text = value?.trim().orEmpty()
+    if (text.isEmpty()) return
     Text(
-        text = "$label: ${value ?: "لم يُعلن"}",
-        color = if (value == null) Muted else SoftWhite,
+        text = "$label: $text",
+        color = SoftWhite,
         fontSize = SaqoulaType.caption,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -649,18 +652,18 @@ private fun standingLine(standing: TeamStanding): String {
 
 private fun scorerLine(row: ScorerRow): String {
     val rank = row.rank?.let { "$it • " }.orEmpty()
-    val goals = row.goals?.let { "$it هدف" } ?: "—"
-    return "$rank${row.name}  $goals"
+    val goals = row.goals?.let { "  $it هدف" }.orEmpty()
+    return "$rank${row.name}$goals"
 }
 
-private fun channelName(match: ClubMatch): String {
+private fun channelName(match: ClubMatch): String? {
     val names = match.channels.mapNotNull { it.name?.trim()?.ifBlank { null } }.distinct()
-    return if (names.isEmpty()) "لم يُعلن بعد" else names.joinToString(" • ")
+    return names.joinToString(" • ").ifBlank { null }
 }
 
-private fun commentatorName(match: ClubMatch): String {
+private fun commentatorName(match: ClubMatch): String? {
     val names = match.channels.mapNotNull { it.commentator?.trim()?.ifBlank { null } }.distinct()
-    return if (names.isEmpty()) "لم يُعلن بعد" else names.joinToString(" • ")
+    return names.joinToString(" • ").ifBlank { null }
 }
 
 /**
@@ -669,7 +672,7 @@ private fun commentatorName(match: ClubMatch): String {
  * ارتفاعه ~40dp، فمش بيزوّد ثابت الشاشة (325dp) عن سقف TvSafe.
  */
 @Composable
-private fun BroadcastBar(channel: String, commentator: String) {
+private fun BroadcastBar(channel: String?, commentator: String?) {
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     Row(
         modifier = Modifier
@@ -680,35 +683,39 @@ private fun BroadcastBar(channel: String, commentator: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
     ) {
-        Text(
-            text = "القناة",
-            color = Muted,
-            fontSize = SaqoulaType.caption,
-            fontWeight = FontWeight.Bold,
-        )
-        Text(
-            text = channel,
-            color = Gold,
-            fontSize = SaqoulaType.body,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            text = "المعلق",
-            color = Muted,
-            fontSize = SaqoulaType.caption,
-            fontWeight = FontWeight.Bold,
-        )
-        Text(
-            text = commentator,
-            color = SoftWhite,
-            fontSize = SaqoulaType.body,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
+        if (channel != null) {
+            Text(
+                text = "القناة",
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = channel,
+                color = Gold,
+                fontSize = SaqoulaType.body,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        if (commentator != null) {
+            Text(
+                text = "المعلق",
+                color = Muted,
+                fontSize = SaqoulaType.caption,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = commentator,
+                color = SoftWhite,
+                fontSize = SaqoulaType.body,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+        }
     }
 }
 

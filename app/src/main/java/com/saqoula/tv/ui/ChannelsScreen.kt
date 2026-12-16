@@ -688,14 +688,17 @@ private fun ChannelHitRow(hit: ChannelHit, onPick: () -> Unit) {
                 .background(Gold.copy(alpha = 0.18f), RoundedCornerShape(3.dp)),
             contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = hit.quality.label.ifBlank { "—" },
-                color = Gold,
-                fontSize = 8.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                softWrap = false,
-            )
+            val qualityLabel = hit.quality.label
+            if (qualityLabel.isNotBlank()) {
+                Text(
+                    text = qualityLabel,
+                    color = Gold,
+                    fontSize = 8.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
         }
         Text(
             text = refLtr(channelArabicLabel(hit.name) ?: hit.name),
