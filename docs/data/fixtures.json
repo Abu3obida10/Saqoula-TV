@@ -456,7 +456,7 @@
    "away_ar": "ألافيس",
    "kickoff": "2026-12-16T20:00:00+02:00",
    "status": "scheduled",
-   "channel": null,
+   "channel": "إم بي سي شاهد رياضة",
    "venue": "Estadi Municipal de Montilivi",
    "venue_ar": "ملعب مونتيليفي",
    "referee": "Javier Alberola",
@@ -472,7 +472,8 @@
     "source": "worker:expected_lineups"
    },
    "channels": [],
-   "channels_updated_at": "2026-12-15T22:42:23Z"
+   "channels_updated_at": "2026-12-15T22:42:23Z",
+   "channel_source": "goal:goal.com/ar daily table 2026-12-16 (read 2026-12-16 00:10 UTC)"
   },
   {
    "game_id": 4906051,
@@ -485,7 +486,7 @@
    "away_ar": "ألباسيتي",
    "kickoff": "2026-12-16T20:00:00+02:00",
    "status": "scheduled",
-   "channel": null,
+   "channel": "إم بي سي شاهد رياضة",
    "venue": "Nou Estadi Castalia",
    "venue_ar": "ملعب كاستاليا",
    "referee": "Rafael Sánchez",
@@ -496,7 +497,8 @@
    "commentator_ar": "أحمد إبراهيم",
    "commentator": "أحمد إبراهيم",
    "channels": [],
-   "channels_updated_at": "2026-12-15T22:42:23Z"
+   "channels_updated_at": "2026-12-15T22:42:23Z",
+   "channel_source": "goal:goal.com/ar daily table 2026-12-16 (read 2026-12-16 00:10 UTC)"
   },
   {
    "game_id": 4886863,
