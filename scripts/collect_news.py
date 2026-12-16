@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
 """
-أخبار غنية + تحليلات — طبقة أخبار Saqoula TV.
+أخبار Saqoula TV — جمع غني، ونص كامل، وتصنيف، وفرق.
 
-١) بيجمع آخر أخبار الرياضة من خلاصات RSS عربية وأوروبية (كووورة، يلا كورة،
-   في الجول، اليوم السابع، الجزيرة، بي بي سي عربي، سكاي سبورت عربي، Marca،
-   AS، ESPN، Sky Sports، وفابريزيو رومانو لو اتاح مصدر عام)، ومن غير أي
-   مكتبة خارجية (urllib + xml.etree + html.parser من المكتبة القياسية).
-٢) لكل خبر: عنوان، ملخص، نص كامل (استخراج من صفحة الخبر)، صورة، مصدر،
-   تاريخ، تصنيف (ميركاتو / إصابة / مباراة / تصريح / تحليل / خبر)، وفرق مرتبطة.
-٣) سقف ٤٠٠ خبر، آخر ٧٢ ساعة، ومن غير تكرار (بصمة على العنوان المتطبع).
-٤) بيدمج كمان اللي وكيل تيليجرام بيسحبه من docs/data/news_telegram.json
-   و goals_telegram.json لو موجودين.
-٥) بيكتب:
-   - docs/data/news.json          (كل الأخبار)
-   - docs/data/news_by_team.json  (كل فريق → آخر ١٠ أخبار عنه)
-   - docs/data/news_report.json   (تقرير الأرقام: كام خبر من كل مصدر، كام
-     واحد بنص كامل، كام فريق ليه أخبار، وأخطاء المصادر)
+بيجمع من ١٢ مصدر (كووورة، يلا كورة، في الجول، اليوم السابع، الجزيرة، بي بي سي
+عربي، سكاي سبورت عربي، Marca، AS، ESPN، Sky Sports، فابريزيو رومانو). كل مصدر
+ليه روابط بديلة: لو الخلاصة المباشرة اتدفعت بـ403 أو وقعت، بنجرّب خلاصة
+Google News للموقع نفسه، فالمصدر ما يغيبش من الشريط.
 
-التشغيل: python scripts/collect_news.py [--no-fulltext] [--max-fulltext 120]
+لكل خبر: عنوان، ملخص، نص كامل من الصفحة، صورة، مصدر، تاريخ، تصنيف، وفرق.
+سقف ٤٠٠ خبر، آخر ٧٢ ساعة، من غير تكرار (بصمة على العنوان المتطبع).
+بيدمج كمان اللي وكيل تيليجرام سحبه (news_telegram.json / goals_telegram.json).
+
+بيكتب: docs/data/news.json · news_by_team.json · news_report.json
+مكتبات: urllib + xml.etree + html.parser بس (مفيش تبعيات خارجية).
+
+python scripts/collect_news.py [--no-fulltext] [--max-fulltext 120]
 """
 
 from __future__ import annotations
@@ -44,12 +41,12 @@ REPORT_FILE = DATA_DIR / "news_report.json"
 
 WINDOW_HOURS = 72
 MAX_ITEMS = 400
-MAX_PER_SOURCE = 120          # ما يمنع مصدر واحد يبلع الملف كله
+MAX_PER_SOURCE = 120
 FULLTEXT_MAX_CHARS = 4000
 FULLTEXT_TIMEOUT = 15
 FETCH_TIMEOUT = 25
 PER_TEAM = 10
-TZ = dt.timezone(dt.timedelta(hours=2))     # توقيت القاهرة
+TZ = dt.timezone(dt.timedelta(hours=2))
 UA = "Mozilla/5.0 (compatible; SaqoulaTV-News/1.0; +https://github.com/Abu3obida10/Saqoula-TV)"
 
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -58,45 +55,64 @@ DC = "{http://purl.org/dc/elements/1.1/}"
 CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}"
 MEDIA_NS = "{http://search.yahoo.com/mrss/}"
 
-# اسم المصدر، رابط الخلاصة، فلتر تصنيف اختياري (لو الخلاصة فيها كل الأقسام)
-SOURCES: tuple[tuple[str, str, str | None], ...] = (
-    ("كووورة", "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick", None),
-    ("يلا كورة", "https://www.yallakora.com/rss/1.0/news.aspx", None),
-    ("في الجول", "https://www.filgoal.com/rss/news", None),
-    ("اليوم السابع", "https://youm7.com/rss/SectionRss?SectionID=298", None),
-    ("الجزيرة نت", "https://www.aljazeera.net/rss", "رياضة"),
-    ("بي بي سي عربي", "https://feeds.bbci.co.uk/arabic/sport/rss.xml", None),
-    ("سكاي سبورت عربي", "https://www.skysportsarabic.com/feed/", None),
-    ("Marca", "https://e00-marca.uecdn.es/rss/portada.xml", None),
-    ("AS", "https://feeds.as.com/as/portada", None),
-    ("ESPN", "https://www.espn.com/espn/rss/news", None),
-    ("Sky Sports", "https://www.skysports.com/rss/12040", None),
-    ("Fabrizio Romano", "https://nitter.net/FabrizioRomano/rss", None),
+
+def gnews(site: str, lang: str = "ar", country: str = "EG") -> str:
+    """خلاصة Google News لمصدر واحد — بتشتغل لما الموقع نفسه يدفع القارئ."""
+    return (
+        f"https://news.google.com/rss/search?q=site:{site}"
+        f"&hl={lang}&gl={country}&ceid={country}:{lang}"
+    )
+
+
+# (اسم المصدر، روابط الخلاصة بالترتيب، فلتر تصنيف اختياري)
+SOURCES: tuple[tuple[str, tuple[str, ...], str | None], ...] = (
+    ("كووورة", ("https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick",), None),
+    ("يلا كورة", ("https://www.yallakora.com/rss/1.0/news.aspx", gnews("yallakora.com")), None),
+    ("في الجول", ("https://www.filgoal.com/rss/news", gnews("filgoal.com")), None),
+    ("اليوم السابع", ("https://youm7.com/rss/SectionRss?SectionID=298", gnews("youm7.com")), None),
+    ("الجزيرة نت", ("https://www.aljazeera.net/rss", gnews("aljazeera.net")), "رياضة"),
+    ("بي بي سي عربي", ("https://feeds.bbci.co.uk/arabic/sport/rss.xml",), None),
+    ("سكاي سبورت عربي",
+     ("https://www.skysportsarabic.com/feed/", gnews("skysportsarabic.com")), None),
+    ("Marca", ("https://e00-marca.uecdn.es/rss/portada.xml",
+               gnews("marca.com", "es", "ES")), None),
+    ("AS", ("https://feeds.as.com/as/portada", gnews("as.com", "es", "ES")), None),
+    ("ESPN", ("https://www.espn.com/espn/rss/news",), None),
+    ("Sky Sports", ("https://www.skysports.com/rss/12040",), None),
+    ("Fabrizio Romano",
+     ("https://nitter.net/FabrizioRomano/rss",
+      "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"), None),
 )
 
-# تصنيفات الخبر بترتيب الأولوية: أول تصنيف يتحقق هو اللي بيتسجل
+# أول تصنيف يتحقق هو اللي بيتسجل (عربي + إنجليزي للمصادر الأجنبية)
 CATEGORY_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("ميركاتو", ("انتقال", "ميركاتو", "صفقة", "تعاقد", "يتعاقد", "يوقّع", "يوقع",
                  "ضمّ", "ضم ", "استعارة", "رحيل", "بيع", "شراء", "إنهاء عقد",
-                 "تجديد عقد", "عرض رسمي", "شرط جزائي", "الميركاتو")),
+                 "تجديد عقد", "عرض رسمي", "شرط جزائي", "transfer", "signing",
+                 "signs", "deal", "loan", "contract", "bid", "move to")),
     ("إصابة", ("إصابة", "مصاب", "يغيب", "غياب", "إيقاف", "موقوف", "عملية جراحية",
-               "تأهيل", "الرباط الصليبي", "العضلة", "كسر", "التواء", "شرخ")),
+               "تأهيل", "الرباط الصليبي", "العضلة", "كسر", "التواء", "شرخ",
+               "injur", "suspension", "suspended", "out for", "ruled out",
+               "fitness", "surgery")),
     ("تصريح", ("صرّح", "صرح", "تصريح", "أكد", "أكّد", "كشف", "هاجم", "أشاد",
-               "قال ", "يرى أن", "وجه رسالة", "ردّ على", "رد على")),
+               "قال ", "يرى أن", "وجه رسالة", "ردّ على", "رد على",
+               "said", "says", "claims", "admits", "insists", "slams", "hits back")),
     ("تحليل", ("تحليل", "لماذا", "كيف ", "أسباب", "تقرير", "دراسة", "مقارنة",
-               "رأي", "توقعات", "مستقبل")),
-    ("مباراة", ("مباراة", "يلتقي", "يواجه", "يواجهة", "فوز", "خسارة", "تعادل",
-                "هدف", "أهداف", "نتيجة", "دوري", "كأس", "نهائي", "تأهل",
-                "تشكيل", "ملعب", "الشوط")),
+               "رأي", "توقعات", "مستقبل", "analysis", "why ", "how ", "explained",
+               "preview", "prediction", "tactical")),
+    ("مباراة", ("مباراة", "يلتقي", "يواجه", "فوز", "خسارة", "تعادل", "هدف",
+                "أهداف", "نتيجة", "دوري", "كأس", "نهائي", "تأهل", "تشكيل",
+                "ملعب", "الشوط", "match", "game", "win", "beat", "draw",
+                "goal", "league", "cup", "final", "lineup", "kick-off")),
 )
 
 IMAGE_HINTS = ("jpg", "jpeg", "png", "webp")
+TITLE_SUFFIX = re.compile(r"\s+[-–—|]\s+[^-–—|]{2,40}$")
 
 
-# ---------------------------------------------------------------- نصوص وتواريخ
+# ------------------------------------------------------------------ نصوص وتواريخ
 
 def clean_text(raw: str | None) -> str:
-    """يشيل وسوم HTML ويفكّ الكيانات ويظبط المسافات."""
     if not raw:
         return ""
     text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
@@ -107,7 +123,6 @@ def clean_text(raw: str | None) -> str:
 
 
 def norm_key(text: str) -> str:
-    """تطبيع للعناوين: من غير تشكيل ولا فرق بين الألف والياء والتاء المربوطة."""
     text = unicodedata.normalize("NFKD", text or "")
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     text = (text.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
@@ -121,8 +136,14 @@ def title_hash(title: str) -> str:
     return hashlib.sha1(norm_key(title).encode("utf-8")).hexdigest()[:16]
 
 
+def tidy_title(title: str) -> str:
+    """يشيل « - اسم الموقع» اللي Google News بيلزقه في آخر العنوان."""
+    cleaned = re.sub(r"\s+", " ", title or "").strip()
+    trimmed = TITLE_SUFFIX.sub("", cleaned)
+    return trimmed if len(trimmed) >= 18 else cleaned
+
+
 def parse_date(raw: str | None) -> dt.datetime | None:
-    """يقرا التاريخ بأنواعه الشائعة؛ يرجّع None لو مش معروف."""
     value = (raw or "").strip()
     if not value:
         return None
@@ -145,7 +166,6 @@ def parse_date(raw: str | None) -> dt.datetime | None:
 # ------------------------------------------------------------------ جلب الصفحات
 
 def fetch(url: str, timeout: int = FETCH_TIMEOUT) -> str:
-    """بيجيب صفحة كنص، وبيحترم ترميز الرد لو مذكور."""
     request = urllib.request.Request(
         url,
         headers={
@@ -155,10 +175,8 @@ def fetch(url: str, timeout: int = FETCH_TIMEOUT) -> str:
         },
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        charset = None
         match = re.search(r"charset=([\w-]+)", response.headers.get("Content-Type", ""), re.I)
-        if match:
-            charset = match.group(1)
+        charset = match.group(1) if match else None
         raw = response.read()
     for candidate in (charset, "utf-8", "cp1256", "latin-1"):
         if not candidate:
@@ -171,7 +189,7 @@ def fetch(url: str, timeout: int = FETCH_TIMEOUT) -> str:
 
 
 class _Readable(HTMLParser):
-    """مستخرج نص مبسّط: بيجمع الفقرات الحقيقية ويرمي القوايم والهيدر والفوتر."""
+    """مستخرج نص مبسّط: فقرات حقيقية بس، ويرمي الهيدر والفوتر والقوايم."""
 
     SKIP = {"script", "style", "nav", "footer", "header", "aside", "form", "noscript"}
 
@@ -207,19 +225,22 @@ class _Readable(HTMLParser):
 
 
 def _og_image(page: str) -> str:
-    """صورة الخبر من وسوم og:image / twitter:image في الصفحة."""
     if not page:
         return ""
-    match = re.search(r'(?is)<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', page)
-    if not match:
-        match = re.search(r'(?is)<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', page)
-    if not match:
-        match = re.search(r'(?is)<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)', page)
-    return html_mod.unescape(match.group(1)) if match else ""
+    patterns = (
+        r'(?is)<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
+        r'(?is)<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image',
+        r'(?is)<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)',
+    )
+    for pattern in patterns:
+        match = re.search(pattern, page)
+        if match:
+            return html_mod.unescape(match.group(1))
+    return ""
 
 
 def extract_article(url: str) -> tuple[str, str]:
-    """(نص كامل، صورة og) من صفحة الخبر — بفتح الصفحة مرة واحدة بس."""
+    """(نص كامل، صورة og) — صفحة واحدة تفتح مرة واحدة بس."""
     if not url or not url.startswith("http"):
         return "", ""
     try:
@@ -241,13 +262,7 @@ def extract_article(url: str) -> tuple[str, str]:
             continue
         seen.add(paragraph)
         kept.append(paragraph)
-    text = "\n".join(kept)[:FULLTEXT_MAX_CHARS].strip()
-    return text, og
-
-
-def extract_full_text(url: str) -> str:
-    """نص الخبر الكامل بس (للتوافق مع النداءات القديمة)."""
-    return extract_article(url)[0]
+    return "\n".join(kept)[:FULLTEXT_MAX_CHARS].strip(), og
 
 
 # ------------------------------------------------------------------ قراءة الخلاصة
@@ -281,46 +296,52 @@ def item_categories(node: ElementTree.Element) -> list[str]:
 
 
 def item_image(node: ElementTree.Element) -> str:
-    """صورة الخبر من الـfeed نفسه (والـog بتتجاب مع النص الكامل)."""
-    for tag in node.findall("enclosure") + node.findall(f"{MEDIA_NS}content") + node.findall(f"{MEDIA_NS}thumbnail"):
+    for tag in (node.findall("enclosure")
+                + node.findall(f"{MEDIA_NS}content")
+                + node.findall(f"{MEDIA_NS}thumbnail")):
         url = (tag.get("url") or "").strip()
         if url and any(hint in url.lower() for hint in IMAGE_HINTS):
             return url
-    raw = (
-        child_text(node, f"{CONTENT_NS}encoded", "description", f"{ATOM}summary", f"{ATOM}content") or ""
-    )
+    raw = child_text(node, f"{CONTENT_NS}encoded", "description",
+                     f"{ATOM}summary", f"{ATOM}content") or ""
     match = re.search(r'(?i)<img[^>]+src="([^"]+)"', raw)
-    if match:
-        return html_mod.unescape(match.group(1))
-    return ""
+    return html_mod.unescape(match.group(1)) if match else ""
 
 
 def parse_feed(raw: str) -> ElementTree.Element:
-    return ElementTree.fromstring(raw.encode("utf-8"))
+    """XML بمسامحة: لو الموقع لزق حاجة بعد نهاية الوثيقة بنقطعها."""
+    body = (raw or "").strip()
+    if not body:
+        raise ValueError("empty feed")
+    try:
+        return ElementTree.fromstring(body.encode("utf-8"))
+    except ElementTree.ParseError:
+        for closing in ("</rss>", "</feed>", "</RDF>"):
+            index = body.rfind(closing)
+            if index > 0:
+                return ElementTree.fromstring(body[: index + len(closing)].encode("utf-8"))
+        raise
 
-
-# ------------------------------------------------------------------ التصنيف والفرق
 
 def classify(title: str, summary: str) -> str:
-    haystack = f"{title} {summary}"
+    haystack = f"{title} {summary}".lower()
     for name, words in CATEGORY_RULES:
-        if any(word in haystack for word in words):
+        if any(word.lower() in haystack for word in words):
             return name
     return "خبر"
 
 
 class TeamIndex:
-    """فهرس أسماء الفرق (عربي وإنجليزي) من بيانات المشروع نفسه."""
+    """فهرس أسماء الفرق من بيانات المشروع نفسه (عربي وإنجليزي)."""
 
     def __init__(self) -> None:
         self.arabic: dict[str, str] = {}
         self.english: dict[str, str] = {}
         self._load_clubs()
-        self._load_from("standings.json", self._scan_standings)
-        self._load_from("fixtures.json", self._scan_fixtures)
-        self._load_from("fixtures_upcoming.json", self._scan_fixtures)
+        for name in ("standings.json", "fixtures.json", "fixtures_upcoming.json"):
+            self._load_from(name)
 
-    def _load_from(self, name: str, scanner) -> None:
+    def _load_from(self, name: str) -> None:
         path = DATA_DIR / name
         if not path.exists():
             return
@@ -329,8 +350,17 @@ class TeamIndex:
         except (json.JSONDecodeError, OSError):
             return
         try:
-            scanner(payload)
-        except Exception:      # noqa: BLE001 — ملف بيانات مش متوقع ما يوقفش التشغيلة
+            if name == "standings.json":
+                competitions = payload.get("competitions") if isinstance(payload, dict) else payload
+                for competition in competitions or []:
+                    if isinstance(competition, dict):
+                        for row in competition.get("rows") or []:
+                            self.add(row.get("team"), row.get("team_ar"))
+            else:
+                for match in payload.get("matches") or []:
+                    self.add(match.get("home"), match.get("home_ar"))
+                    self.add(match.get("away"), match.get("away_ar"))
+        except Exception:      # noqa: BLE001
             pass
 
     def _load_clubs(self) -> None:
@@ -341,24 +371,9 @@ class TeamIndex:
             clubs = json.loads(path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             return
-        if not isinstance(clubs, list):
-            return
-        for club in clubs:
+        for club in clubs if isinstance(clubs, list) else []:
             if isinstance(club, dict):
                 self.add(club.get("name"), club.get("name_ar"))
-
-    def _scan_standings(self, payload) -> None:
-        competitions = payload.get("competitions") if isinstance(payload, dict) else payload
-        for competition in competitions or []:
-            if not isinstance(competition, dict):
-                continue
-            for row in competition.get("rows") or []:
-                self.add(row.get("team"), row.get("team_ar"))
-
-    def _scan_fixtures(self, payload: dict) -> None:
-        for match in payload.get("matches") or []:
-            self.add(match.get("home"), match.get("home_ar"))
-            self.add(match.get("away"), match.get("away_ar"))
 
     def add(self, english: str | None, arabic: str | None) -> None:
         english = (english or "").strip()
@@ -379,14 +394,12 @@ class TeamIndex:
         for name_key, display in self.english.items():
             if f" {name_key} " in key and display not in found:
                 found.append(display)
-        found.sort(key=len, reverse=True)      # الأطول الأول: «ريال مدريد» قبل «مدريد»
+        found.sort(key=len, reverse=True)
         return found[:limit]
 
 
-# ------------------------------------------------------------------ تيليجرام
-
 def load_telegram_items(now: dt.datetime) -> list[dict]:
-    """يقرا اللي وكيل تيليجرام سحبه، بأي شكل من الأشكال المعقولة."""
+    """اللي وكيل تيليجرام سحبه، بأي شكل معقول."""
     items: list[dict] = []
     for name in ("news_telegram.json", "goals_telegram.json"):
         path = DATA_DIR / name
@@ -407,90 +420,85 @@ def load_telegram_items(now: dt.datetime) -> list[dict]:
         elif isinstance(payload, list):
             rows = [row for row in payload if isinstance(row, dict)]
         for row in rows:
-            title = clean_text(row.get("title") or row.get("text") or row.get("caption") or "")
+            title = tidy_title(clean_text(row.get("title") or row.get("text") or row.get("caption") or ""))
             if len(title) < 20:
                 continue
-            link = row.get("link") or row.get("url") or ""
             published = parse_date(row.get("date") or row.get("published_at") or row.get("time")) or now
             if published < now - dt.timedelta(hours=WINDOW_HOURS):
                 continue
-            items.append(
-                {
-                    "title": title[:220],
-                    "label": "تيليجرام",
-                    "summary": clean_text(row.get("summary") or "")[:400],
-                    "full_text": clean_text(row.get("full_text") or "")[:FULLTEXT_MAX_CHARS],
-                    "image": row.get("image") or "",
-                    "link": link,
-                    "published": published,
-                    "categories": [],
-                    "category": "مباراة" if name.startswith("goals") else None,
-                }
-            )
+            items.append({
+                "title": title[:220],
+                "label": "تيليجرام",
+                "link": row.get("link") or row.get("url") or "",
+                "published": published,
+                "summary": clean_text(row.get("summary") or "")[:400],
+                "image": row.get("image") or "",
+                "categories": [],
+                "category": "مباراة" if name.startswith("goals") else None,
+                "full_text": clean_text(row.get("full_text") or "")[:FULLTEXT_MAX_CHARS],
+            })
     return items
 
 
-# ------------------------------------------------------------------ المجمّع
-
-def collect_source(name: str, url: str, category: str | None, now: dt.datetime) -> tuple[list[dict], dict]:
-    status: dict = {"source": name, "url": url, "status": "ok", "items": 0,
-                    "error": None, "skipped_old": 0, "skipped_undated": 0}
-    try:
-        root = parse_feed(fetch(url))
-    except Exception as error:      # noqa: BLE001 — مصدر واحد يقع ما يوقفش الباقي
-        status["status"] = "failed"
-        status["error"] = f"{type(error).__name__}: {error}"[:200]
-        return [], status
-
-    nodes = (
-        root.findall("./channel/item")
-        or root.findall(f".//{ATOM}entry")
-        or root.findall(f".//{RSS1}item")
-        or []
-    )
+def collect_source(name: str, urls: tuple[str, ...], category: str | None,
+                   now: dt.datetime) -> tuple[list[dict], dict]:
+    """بيجرّب روابط المصدر بالترتيب لحد ما واحد يرجّع أخبار."""
+    status: dict = {"source": name, "status": "failed", "items": 0, "url": None,
+                    "tried": [], "error": None, "skipped_old": 0, "skipped_undated": 0}
     cutoff = now - dt.timedelta(hours=WINDOW_HOURS)
-    items: list[dict] = []
-    for node in nodes:
-        if category and category not in item_categories(node):
+    errors: list[str] = []
+    for url in urls:
+        status["tried"].append(url)
+        try:
+            root = parse_feed(fetch(url))
+        except Exception as error:      # noqa: BLE001 — مصدر يقع ما يوقفش الباقي
+            errors.append(f"{type(error).__name__}: {error}"[:160])
             continue
-        title = clean_text(child_text(node, "title", f"{ATOM}title", f"{RSS1}title"))
-        link = clean_text(item_link(node))
-        if not title or not link:
-            continue
-        published = parse_date(
-            child_text(node, "pubDate", f"{ATOM}published", f"{ATOM}updated", f"{DC}date")
-        )
-        if published is None:
-            status["skipped_undated"] += 1
-            continue
-        if published < cutoff:
-            status["skipped_old"] += 1
-            continue
-        body_raw = (
-            child_text(node, f"{CONTENT_NS}encoded", "description", f"{ATOM}summary", f"{ATOM}content")
-            or ""
-        )
-        items.append(
-            {
+        nodes = (root.findall("./channel/item")
+                 or root.findall(f".//{ATOM}entry")
+                 or root.findall(f".//{RSS1}item") or [])
+        items: list[dict] = []
+        for node in nodes:
+            if category and category not in item_categories(node):
+                continue
+            title = tidy_title(clean_text(child_text(node, "title", f"{ATOM}title", f"{RSS1}title")))
+            link = clean_text(item_link(node))
+            if not title or not link:
+                continue
+            published = parse_date(child_text(node, "pubDate", f"{ATOM}published",
+                                              f"{ATOM}updated", f"{DC}date"))
+            if published is None:
+                status["skipped_undated"] += 1
+                continue
+            if published < cutoff:
+                status["skipped_old"] += 1
+                continue
+            body = child_text(node, f"{CONTENT_NS}encoded", "description",
+                              f"{ATOM}summary", f"{ATOM}content") or ""
+            items.append({
                 "title": title[:220],
                 "label": name,
                 "link": link,
                 "published": published,
-                "summary": clean_text(body_raw)[:400],
+                "summary": clean_text(body)[:400],
                 "image": item_image(node),
                 "categories": item_categories(node),
                 "category": None,
                 "full_text": "",
-            }
-        )
-    status["items"] = len(items)
-    return items, status
+            })
+        if items:
+            status.update({"status": "ok", "items": len(items), "url": url,
+                           "error": "; ".join(errors) or None})
+            return items, status
+        status["url"] = url
+    status["error"] = "; ".join(errors) or "no items in window"
+    return [], status
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Saqoula TV news collector")
-    parser.add_argument("--no-fulltext", action="store_true", help="اقفش من غير ما تفتح صفحات الأخبار")
-    parser.add_argument("--max-fulltext", type=int, default=120, help="أقصى عدد صفحات يتفتح لكل تشغيلة")
+    parser.add_argument("--no-fulltext", action="store_true")
+    parser.add_argument("--max-fulltext", type=int, default=120)
     args = parser.parse_args()
 
     now = dt.datetime.now(dt.timezone.utc)
@@ -499,15 +507,14 @@ def main() -> int:
 
     raw_items: list[dict] = []
     statuses: list[dict] = []
-    for name, url, category in SOURCES:
-        items, status = collect_source(name, url, category, now)
+    for name, urls, category in SOURCES:
+        items, status = collect_source(name, urls, category, now)
         statuses.append(status)
         raw_items.extend(items)
         print(f"  {name}: {status['status']} — {len(items)} خبر في النافذة")
 
     raw_items.extend(load_telegram_items(now))
 
-    # منع التكرار على مستوى كل المصادر (بصمة العنوان المتطبع)
     seen: dict[str, dict] = {}
     for item in sorted(raw_items, key=lambda row: row["published"], reverse=True):
         key = title_hash(item["title"])
@@ -516,7 +523,6 @@ def main() -> int:
             seen[key] = item
     unique_items = list(seen.values())
 
-    # سقف لكل مصدر، وبعدها السقف العام
     per_source: dict[str, int] = {}
     bounded: list[dict] = []
     for item in unique_items:
@@ -529,7 +535,6 @@ def main() -> int:
     bounded.sort(key=lambda row: row["published"], reverse=True)
     selected = bounded[:MAX_ITEMS]
 
-    # النص الكامل للأحدث الأول، بالتوازي، وبصفحة واحدة لكل خبر (نص + صورة)
     if not args.no_fulltext:
         targets = [item for item in selected if item["link"].startswith("http")][: args.max_fulltext]
         if targets:
@@ -544,22 +549,20 @@ def main() -> int:
     enriched: list[dict] = []
     for item in selected:
         full_text = (item.get("full_text") or "")[:FULLTEXT_MAX_CHARS]
-        category = item.get("category") or classify(item["title"], f"{item.get('summary','')} {full_text[:600]}")
-        enriched.append(
-            {
-                "title": item["title"],
-                "summary": (item.get("summary") or "")[:400],
-                "full_text": full_text,
-                "full_text_chars": len(full_text),
-                "image": item.get("image") or "",
-                "source": item.get("label") or "",
-                "link": item["link"],
-                "published_at": item["published"].astimezone(TZ).isoformat(timespec="seconds"),
-                "category": category,
-                "teams": teams.find(f"{item['title']} {item.get('summary','')}"),
-                "hash": title_hash(item["title"]),
-            }
-        )
+        enriched.append({
+            "title": item["title"],
+            "summary": (item.get("summary") or "")[:400],
+            "full_text": full_text,
+            "full_text_chars": len(full_text),
+            "image": item.get("image") or "",
+            "source": item.get("label") or "",
+            "link": item["link"],
+            "published_at": item["published"].astimezone(TZ).isoformat(timespec="seconds"),
+            "category": item.get("category") or classify(
+                item["title"], f"{item.get('summary','')} {full_text[:600]}"),
+            "teams": teams.find(f"{item['title']} {item.get('summary','')}"),
+            "hash": title_hash(item["title"]),
+        })
 
     payload = {
         "updated_at": now.astimezone(TZ).isoformat(timespec="seconds"),
@@ -573,34 +576,28 @@ def main() -> int:
     }
     write_json(NEWS_FILE, payload)
 
-    # news_by_team.json — آخر ١٠ أخبار لكل فريق
     by_team: dict[str, list[dict]] = {}
     for item in enriched:
         for team in item["teams"]:
             bucket = by_team.setdefault(team, [])
             if len(bucket) < PER_TEAM:
-                bucket.append(
-                    {
-                        "title": item["title"],
-                        "summary": item["summary"][:220],
-                        "source": item["source"],
-                        "link": item["link"],
-                        "image": item["image"],
-                        "published_at": item["published_at"],
-                        "category": item["category"],
-                        "has_full_text": bool(item["full_text"]),
-                    }
-                )
-    write_json(
-        BY_TEAM_FILE,
-        {
-            "updated_at": now.astimezone(TZ).isoformat(timespec="seconds"),
-            "window_hours": WINDOW_HOURS,
-            "per_team": PER_TEAM,
-            "count": len(by_team),
-            "teams": dict(sorted(by_team.items(), key=lambda pair: len(pair[1]), reverse=True)),
-        },
-    )
+                bucket.append({
+                    "title": item["title"],
+                    "summary": item["summary"][:220],
+                    "source": item["source"],
+                    "link": item["link"],
+                    "image": item["image"],
+                    "published_at": item["published_at"],
+                    "category": item["category"],
+                    "has_full_text": bool(item["full_text"]),
+                })
+    write_json(BY_TEAM_FILE, {
+        "updated_at": now.astimezone(TZ).isoformat(timespec="seconds"),
+        "window_hours": WINDOW_HOURS,
+        "per_team": PER_TEAM,
+        "count": len(by_team),
+        "teams": dict(sorted(by_team.items(), key=lambda pair: len(pair[1]), reverse=True)),
+    })
 
     report = {
         "updated_at": now.astimezone(TZ).isoformat(timespec="seconds"),
@@ -616,10 +613,8 @@ def main() -> int:
     }
     write_json(REPORT_FILE, report)
 
-    print(
-        f"news: {len(enriched)} خبر — {payload['with_full_text']} بنص كامل — "
-        f"{len(by_team)} فريق ليه أخبار"
-    )
+    print(f"news: {len(enriched)} خبر — {payload['with_full_text']} بنص كامل — "
+          f"{len(by_team)} فريق ليه أخبار")
     for label, count in sorted(report["per_source"].items(), key=lambda pair: -pair[1]):
         print(f"  {label}: {count}")
     return 0
