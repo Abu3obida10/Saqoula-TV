@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T13:47:49.581353+02:00",
+  "updated_at": "2026-12-16T23:03:53.832368+02:00",
   "source": "365scores.com",
   "windows": {
     "results_cache_ttl_hours": 12,
@@ -15,19 +15,19 @@
     "teams_with_top_assister": 64,
     "teams_with_squad": 186,
     "teams_with_match_stats": 117,
-    "players": 2691,
-    "players_with_number": 1685,
-    "players_with_position": 1766,
-    "players_with_image": 1976,
+    "players": 2749,
+    "players_with_number": 1742,
+    "players_with_position": 1824,
+    "players_with_image": 2024,
     "players_with_goals": 513,
     "players_with_assists": 330,
     "players_with_rating": 708,
-    "players_with_arabic_name": 2370,
+    "players_with_arabic_name": 2418,
     "players_with_cards": 551,
     "form_matches_total": 9215
   },
   "squad_sizes": {
-    "avg": 14.47,
+    "avg": 14.78,
     "max": 46,
     "min": 1
   },
@@ -102,13 +102,13 @@
         "assists": 3
       },
       "squad": {
-        "players": 20,
-        "with_number": 0,
-        "with_image": 5,
-        "goalkeepers": 0,
-        "defenders": 0,
-        "midfielders": 0,
-        "forwards": 0
+        "players": 40,
+        "with_number": 20,
+        "with_image": 25,
+        "goalkeepers": 2,
+        "defenders": 7,
+        "midfielders": 7,
+        "forwards": 4
       },
       "seasons_history": 4
     },
@@ -156,8 +156,8 @@
   "file_sizes_kb": {
     "teams_rich.json": 1046,
     "team_form.json": 2363,
-    "squads.json": 495,
-    "players_rich.json": 715
+    "squads.json": 506,
+    "players_rich.json": 731
   },
   "sources_used": [
     "standings.json",
