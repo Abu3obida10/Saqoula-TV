@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,22 +29,26 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.tv.material3.Text
-import com.saqoula.tv.data.DataCache
-import com.saqoula.tv.data.ScorerRow
-import com.saqoula.tv.data.ScorersTable
-import com.saqoula.tv.data.TeamRepository
+import com.saqoula.tv.data.PlayerStatRow
+import com.saqoula.tv.data.PlayerStatsTable
+import com.saqoula.tv.data.ScorerCompetition
+import com.saqoula.tv.data.ScorerStats
 import com.saqoula.tv.image.RemoteImage
-import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
 import com.saqoula.tv.ui.theme.DeepNavy
@@ -51,45 +57,64 @@ import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
-import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 
 /**
- * شاشة «الهدافين» (0.26.0): تبويب لكل بطولة من ملفات scorers_*.json المنشورة.
+ * شاشة «الهدافين» — 0.79.0.
  *
- * 0.39.0: تبويبات البطولات بقت بشريط [TabStrip] الموحّد (30dp وخط 12sp وLazyRow
- * بيتزحلق بالريموت)، وصف الهداف بقى 32dp زي باقي الشاشات: المركز، صورة 22dp،
- * الاسم والفريق في سطرين، الأهداف والجزاء في عمودين. الصف الأول (المتصدّر) عليه
- * إطار ذهبي دائم، وضغظة على أي صف بتفتح بطاقة اللاعب.
+ * اللي اتغيّر عن 0.78.0 (شكوى صاحب المشروع من السكرين شوت):
+ *  1) التبويبات بقت **كل بطولات الفهرس** (scorers_index.json) — 22 بطولة — مش 3
+ *     ملفات أندية (scorers_ahly / madrid / united). الترتيب: بطولات فرقه المفضلة
+ *     الأول (المصري · الإسباني · الإنجليزي) وبعدها الباقي أبجديًا، في شريط
+ *     أفقي سطر واحد 30dp (TabStrip) بيتزحلق بالريموت.
+ *  2) الهيدر والتبويبات فوق خالص بـ zIndex(1f) وخلفية صلبة (DeepNavy)، والقايمة
+ *     تحتها بـ clipToBounds و contentPadding top = ارتفاع الهيدر + التبويبات +
+ *     رأس الأعمدة — مفيش صف بيعدي تحتهم ولا فراغ فوق.
+ *  3) الأسماء عربي من `player_ar` في الملف، وإلا من `assets/player_names_ar.json`
+ *     بمطابقة مطبّعة + تشابه ≥ 0.85. اللي مش موجود يفضل إنجليزي 10sp بـLTR
+ *     مثبّت بعلامات العزل (LRI…PDI).
+ *  4) الصف 46dp، الاسم 16sp، وعمدان (# / اللاعب / أهداف / جزاء) 14sp، والترتيب
+ *     بيتحسب من مكان الصف في القايمة (1، 2، 3…).
+ *  5) مفيش فراغ: القايمة واخدة باقي الشاشة بالظبط، من تحت آخر صف لحد آخر بكسل.
  *
- * 0.59.1: الهيدر بقى باند سطر واحد 62dp زي «كل المباريات» — العنوان والوصف
- * جنب بعض، وزرار رجوع 28dp على الشمال، والتبويبات 30dp تحته.
- *
- * البيانات: النسخة اللي في الكاش (أو المضمّنة في التطبيق) بتظهر على طول، وبعدين
- * بتتجدد من الشبكة — فالشاشة عمرها ما بتفضل فاضية من غير نت.
+ * البيانات: الفهرس البريدي ← الكاش ← assets، وكل جدول بيتحمّل لوحده على
+ * NetGate (3 طلبات في نفس الوقت)، والتبويب المختار بيتحمّل الأول. النسخة
+ * اللي في الكاش بتظهر على طول فالشاشة عمرها ما بتفضل فاضية.
  */
 
-private val ScorerClubs = listOf("ahly", "madrid", "united")
+// مقاسات الشاشة (أرقام صاحب المشروع بالحرف).
+private val HeaderHeight = 46.dp
+private val ColumnHeaderHeight = 22.dp
+private val BandGap = SaqoulaSpace.S4
+private val TabsGap = 2.dp
 
-private val RankWidth = 26.dp
-private val GoalsWidth = 44.dp
-private val PenaltyWidth = 40.dp
-private val PlayerPhotoSize = 22.dp
-private val ScorerRowHeight = SaqoulaSpace.S32
+/** شريط التبويبات TabStrip بارتفاع 30dp + حشو رأسي 2dp فوق وتحت. */
+private val TabsBandHeight = TabStripHeight + 4.dp
 
-// 0.59.1: نفس نمط «كل المباريات» — باند 62dp سطر واحد وزرار رجوع 28dp.
-private val CompactHeaderHeight = 62.dp
-private val CompactBackSize = 28.dp
+/** كل اللي بيتغطّى من فوق: الهيدر + التبويبات + رأس الأعمدة + مسافاتهم. */
+private val TopInset = HeaderHeight + BandGap + TabsBandHeight + TabsGap + ColumnHeaderHeight + BandGap
+
+private val ScorerRowHeight = 46.dp
+private val RankWidth = 30.dp
+private val GoalsWidth = 56.dp
+private val PenaltyWidth = 56.dp
+private val PlayerPhotoSize = 26.dp
+private val NameSize = 16.sp
+private val ColumnSize = 14.sp
 
 @Composable
 fun TopScorersScreen(onBack: () -> Unit) {
     val context = LocalContext.current
+    PlayerNames.ensureLoaded(context)
 
-    var tables by remember { mutableStateOf(loadBundled(context)) }
+    var competitions by remember { mutableStateOf(emptyList<ScorerCompetition>()) }
+    var tables by remember { mutableStateOf<Map<Int, PlayerStatsTable>>(emptyMap()) }
     var selected by rememberSaveable { mutableStateOf(0) }
     var loading by remember { mutableStateOf(true) }
     var attempt by remember { mutableStateOf(0) }
-    var openedPlayer by remember { mutableStateOf<ScorerRow?>(null) }
+    var openedPlayer by remember { mutableStateOf<PlayerStatRow?>(null) }
 
     BackHandler {
         if (openedPlayer != null) openedPlayer = null else onBack()
@@ -97,146 +122,211 @@ fun TopScorersScreen(onBack: () -> Unit) {
 
     LaunchedEffect(attempt) {
         loading = true
-        val fresh = ScorerClubs.mapNotNull { clubId -> RemoteData.scorers(clubId) }
-        if (fresh.isNotEmpty()) {
-            val merged = tables.toMutableList()
-            fresh.forEach { table ->
-                val index = merged.indexOfFirst { it.clubName == table.clubName }
-                if (index >= 0) merged[index] = table else merged += table
+        val index = runCatching { ScorerStats.competitions(context) }.getOrNull().orEmpty()
+        if (index.isNotEmpty()) competitions = index
+        if (selected > index.lastIndex) selected = 0
+
+        // التبويب المختار الأول — عشان الشاشة تبقى مليانة من أول ثانية.
+        val current = index.getOrNull(selected)
+        if (current != null) {
+            runCatching { ScorerStats.load(context, current) }.getOrNull()?.let { table ->
+                if (table.rows.isNotEmpty()) tables = tables + (current.id to table)
             }
-            tables = merged
         }
-        if (selected > tables.lastIndex) selected = 0
         loading = false
+
+        // وبعدها كل الباقي في الخلفية، واحد ورا التاني على NetGate.
+        if (index.size > 1) {
+            coroutineScope {
+                index.filter { it.id != current?.id }.map { competition ->
+                    async {
+                        runCatching { ScorerStats.load(context, competition) }.getOrNull()?.let { table ->
+                            if (table.rows.isNotEmpty()) tables = tables + (competition.id to table)
+                        }
+                    }
+                }.forEach { it.await() }
+            }
+        }
     }
 
-    val table = tables.getOrNull(selected)
+    val competition = competitions.getOrNull(selected)
+    val table = competition?.let { tables[it.id] }
+    val rows = remember(table) { sortedRows(table) }
 
-    GradientBackdrop {
-        Box(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
-                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
-            ) {
-                Row(
-                    // 0.59.1: هيدر 62dp سطر واحد — العنوان والوصف جنب بعض، والرجوع 28dp على الشمال.
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(CompactHeaderHeight)
-                        .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
-                        .padding(horizontal = SaqoulaSpace.S8),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-                    ) {
-                        Text(
-                            text = "الهدافين",
-                            color = Gold,
-                            fontSize = SaqoulaType.bodyLarge,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                        )
-                        Text(
-                            text = if (table == null) {
-                                "ترتيب الهدافين بالجول في كل بطولة"
-                            } else {
-                                "${table.clubName} • ${table.competition ?: "—"} • ${table.rows.size} لاعب"
-                            },
-                            color = Muted,
-                            fontSize = 10.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f, fill = false),
-                        )
-                    }
-                    Text(
-                        text = "اضغط على أي لاعب تفتح بطاقته",
-                        color = Muted,
-                        fontSize = 10.sp,
-                        maxLines = 1,
-                    )
-                    ScorersBackChip(onBack)
-                }
+    // كل الشاشة من اليمين للشمال، مهما كانت لغة الجهاز.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        GradientBackdrop {
+            Box(modifier = Modifier.fillMaxSize()) {
 
-                if (tables.isNotEmpty()) {
-                    TabStrip(
-                        tabs = tables.map { item ->
-                            TabItem(
-                                label = competitionLabel(item).ifBlank {
-                                    ScorerClubs.getOrElse(0) { "بطولة" }
-                                },
-                                count = item.rows.size,
-                            )
-                        },
-                        selectedIndex = selected,
-                        onSelect = { index -> selected = index },
-                        trailing = { TabAction(label = "تحديث", onAction = { attempt += 1 }) },
-                    )
-                }
-
+                // ------------- القايمة (بتعدّي تحت الهيدر بالـ padding) -------------
                 when {
-                    loading && tables.isEmpty() -> Text(
+                    table != null && rows.isNotEmpty() -> LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clipToBounds(),
+                        contentPadding = PaddingValues(top = TopInset, bottom = SaqoulaSpace.S4),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        itemsIndexed(items = rows) { index, row ->
+                            ScorerLine(
+                                row = row,
+                                index = index,
+                                onOpen = { openedPlayer = row },
+                            )
+                        }
+                    }
+
+                    loading || competitions.isEmpty() -> StateNote(
                         text = "بيحمّل جدول الهدافين…",
-                        color = SoftWhite,
-                        fontSize = SaqoulaType.body,
+                        modifier = Modifier.fillMaxSize(),
                     )
 
-                    table == null -> ErrorPanelState(
+                    competition == null -> ErrorPanelState(
                         title = "جدول الهدافين مش واصل",
                         message = FriendlyError.noConnection(),
-                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(top = TopInset, start = SaqoulaSpace.S8, end = SaqoulaSpace.S8),
                         onRetry = { attempt += 1 },
                     )
 
-                    table.rows.isEmpty() -> Text(
-                        text = "الجدول لسه فاضي — جرّب «تحديث» بعد ما النت يرجع.",
-                        color = SoftWhite,
-                        fontSize = SaqoulaType.body,
+                    else -> StateNote(
+                        text = "جدول ${competition.nameAr} لسه مش واصل — جرّب «تحديث» بعد ما النت يرجع.",
+                        modifier = Modifier.fillMaxSize(),
                     )
-
-                    else -> {
-                        ScorersHeaderRow()
-                        val sorted = table.rows.sortedByDescending { it.goals ?: 0 }
-                        LazyColumn(
-                            modifier = Modifier.fillMaxWidth().weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
-                        ) {
-                            itemsIndexed(items = sorted) { index, row ->
-                                ScorerLine(
-                                    row = row,
-                                    index = index,
-                                    onOpen = { openedPlayer = row },
-                                )
-                            }
-                        }
-                    }
                 }
-            }
 
-            val player = openedPlayer
-            if (player != null) {
-                PlayerCard(player = player, onClose = { openedPlayer = null })
+                // ------------- الهيدر فوق خالص: خلفية صلبة و zIndex(1f) -------------
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .zIndex(1f)
+                        .background(DeepNavy),
+                ) {
+                    ScorersHeader(
+                        competition = competition,
+                        players = rows.size,
+                        onBack = onBack,
+                    )
+                    Spacer(Modifier.height(BandGap))
+                    if (competitions.isNotEmpty()) {
+                        TabStrip(
+                            tabs = competitions.map { item ->
+                                TabItem(label = item.nameAr.ifBlank { "بطولة" })
+                            },
+                            selectedIndex = selected,
+                            onSelect = { index -> selected = index },
+                            modifier = Modifier.padding(horizontal = SaqoulaSpace.S8),
+                            trailing = { TabAction(label = "تحديث", onAction = { attempt += 1 }) },
+                        )
+                    } else {
+                        Spacer(Modifier.height(TabsBandHeight))
+                    }
+                    Spacer(Modifier.height(TabsGap))
+                    ScorersHeaderRow()
+                    Spacer(Modifier.height(BandGap))
+                }
+
+                val player = openedPlayer
+                if (player != null) {
+                    PlayerCard(player = player, onClose = { openedPlayer = null })
+                }
             }
         }
     }
 }
 
-/** صف هداف واحد — 32dp. الصف الأول عليه إطار ذهبي دايم. */
+/** نص حالة (تحميل / فاضي) — تحت الهيدر بالظبط ووسط المساحة الباقية. */
+@Composable
+private fun StateNote(text: String, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.padding(top = TopInset, start = SaqoulaSpace.S8, end = SaqoulaSpace.S8),
+        contentAlignment = Alignment.TopStart,
+    ) {
+        Text(
+            text = text,
+            color = SoftWhite,
+            fontSize = ColumnSize,
+            maxLines = 2,
+        )
+    }
+}
+
+/** هيدر 46dp: «الهدافين» + اسم البطولة وعدد اللاعبين + زرار رجوع 28dp. */
+@Composable
+private fun ScorersHeader(
+    competition: ScorerCompetition?,
+    players: Int,
+    onBack: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(HeaderHeight)
+            .padding(horizontal = SaqoulaSpace.S8),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        Text(
+            text = "الهدافين",
+            color = Gold,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
+        Text(
+            text = if (competition == null) {
+                "ترتيب هدافي كل البطولات"
+            } else {
+                "${competition.nameAr} • $players لاعب"
+            },
+            color = Muted,
+            fontSize = 11.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        ScorersBackChip(onBack)
+    }
+}
+
+/** رأس الأعمدة: # · اللاعب · أهداف · جزاء — بنفس عرض عمود كل خانة. */
+@Composable
+private fun ScorersHeaderRow() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(ColumnHeaderHeight)
+            .padding(horizontal = SaqoulaSpace.S8),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+    ) {
+        HeaderCell(text = "#", width = RankWidth)
+        Spacer(Modifier.size(PlayerPhotoSize))
+        Text(
+            text = "اللاعب",
+            color = Muted,
+            fontSize = ColumnSize,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            modifier = Modifier.weight(1f),
+        )
+        HeaderCell(text = "أهداف", width = GoalsWidth)
+        HeaderCell(text = "جزاء", width = PenaltyWidth)
+    }
+}
+
+/** صف هداف واحد — 46dp. الصف الأول عليه إطار ذهبي دايم. */
 @Composable
 private fun ScorerLine(
-    row: ScorerRow,
+    row: PlayerStatRow,
     index: Int,
     onOpen: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
     val leader = index == 0
+    val label = remember(row.name) { scorerLabel(row.name) }
 
     Row(
         modifier = Modifier
@@ -253,15 +343,15 @@ private fun ScorerLine(
             )
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen() }
-            .padding(horizontal = SaqoulaSpace.S8, vertical = 1.dp),
+            .padding(horizontal = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
         Text(
-            text = row.rank?.toString() ?: "${index + 1}",
+            text = "${index + 1}",
             color = if (leader) Gold else SoftWhite,
-            fontSize = 11.sp,
-            lineHeight = 13.sp,
+            fontSize = ColumnSize,
+            lineHeight = 16.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             maxLines = 1,
@@ -272,28 +362,19 @@ private fun ScorerLine(
             size = PlayerPhotoSize,
             letter = row.name.take(1),
         )
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = row.name,
-                color = SoftWhite,
-                fontSize = SaqoulaType.caption,
-                lineHeight = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = row.team ?: "—",
-                color = Muted,
-                fontSize = 11.sp,
-                lineHeight = 12.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        Text(
+            text = label.first,
+            color = SoftWhite,
+            fontSize = label.second,
+            lineHeight = label.second + 2.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Clip,
+            modifier = Modifier.weight(1f),
+        )
         ScoreCell(text = row.goals?.toString(), width = GoalsWidth, bold = true, color = Gold)
         ScoreCell(
-            text = row.penalties?.toString(),
+            text = row.penaltyGoals?.toString(),
             width = PenaltyWidth,
             bold = false,
             color = Muted,
@@ -301,28 +382,21 @@ private fun ScorerLine(
     }
 }
 
-@Composable
-private fun ScorersHeaderRow() {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = SaqoulaSpace.S8, vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
-    ) {
-        HeaderCell(text = "#", width = RankWidth)
-        Spacer(Modifier.size(PlayerPhotoSize))
-        Text(
-            text = "اللاعب",
-            color = Muted,
-            fontSize = SaqoulaType.caption,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            modifier = Modifier.weight(1f),
-        )
-        HeaderCell(text = "أهداف", width = GoalsWidth)
-        HeaderCell(text = "جزاء", width = PenaltyWidth)
+/**
+ * الاسم اللي بيتعرض وحجمه: عربي 16sp (وبيصغر لوحده لو طويل)، أو إنجليزي 10sp
+ * بـLTR مثبّت بعلامات العزل U+2066/U+2069 — عشانه ما يتقلبش جوه واجهة عربية.
+ */
+private fun scorerLabel(raw: String): Pair<String, TextUnit> {
+    val arabic = PlayerNames.arabicFuzzy(raw)
+    if (arabic != null) {
+        val size = when {
+            arabic.length > 26 -> 13.sp
+            arabic.length > 20 -> 14.sp
+            else -> NameSize
+        }
+        return arabic to size
     }
+    return "\u2066$raw\u2069" to 10.sp
 }
 
 @Composable
@@ -333,10 +407,10 @@ private fun ScoreCell(
     color: Color = SoftWhite,
 ) {
     Text(
-        text = text ?: "—",
+        text = text.orEmpty(),
         color = color,
-        fontSize = SaqoulaType.caption,
-        lineHeight = 14.sp,
+        fontSize = ColumnSize,
+        lineHeight = 16.sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         textAlign = TextAlign.Center,
         maxLines = 1,
@@ -355,19 +429,20 @@ private fun ScorersBackChip(onBack: () -> Unit) {
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
     Box(
         modifier = Modifier
-            .size(CompactBackSize)
+            .height(28.dp)
             .focusLift(focused, cornerRadius = SaqoulaRadius.Xs)
             .pressBounce()
             .background(if (focused) Gold.copy(alpha = 0.22f) else CardNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable { onBack() },
+            .clickable { onBack() }
+            .padding(horizontal = SaqoulaSpace.S12),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = "رجوع",
             color = SoftWhite,
-            fontSize = 10.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
@@ -376,7 +451,7 @@ private fun ScorersBackChip(onBack: () -> Unit) {
 
 /** بطاقة اللاعب: صورته أكبر مع أهدافه وجزاءاته. */
 @Composable
-private fun PlayerCard(player: ScorerRow, onClose: () -> Unit) {
+private fun PlayerCard(player: PlayerStatRow, onClose: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -395,25 +470,27 @@ private fun PlayerCard(player: ScorerRow, onClose: () -> Unit) {
         ) {
             RemoteImage(url = player.image, size = 96.dp, letter = player.name.take(1))
             Text(
-                text = player.name,
+                text = scorerLabel(player.name).first,
                 color = SoftWhite,
-                fontSize = SaqoulaType.bodyLarge,
+                fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
             )
+            if (!player.team.isNullOrBlank()) {
+                Text(
+                    text = player.team,
+                    color = Muted,
+                    fontSize = 12.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             Text(
-                text = player.team ?: "—",
-                color = Muted,
-                fontSize = SaqoulaType.caption,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = "${player.goals ?: 0} هدف • ${player.penalties ?: 0} من ضربات الجزاء",
+                text = "${player.goals ?: 0} هدف • ${player.penaltyGoals ?: 0} من ضربات الجزاء",
                 color = Gold,
-                fontSize = SaqoulaType.caption,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
             )
@@ -422,28 +499,11 @@ private fun PlayerCard(player: ScorerRow, onClose: () -> Unit) {
     }
 }
 
-/** «الدوري المصري» → «المصري» — اسم البطولة القصير على التبويب. */
-private fun competitionLabel(table: ScorersTable): String {
-    val raw = table.competition?.trim().orEmpty()
-    if (raw.isBlank()) return table.clubName
-    return raw.removePrefix("الدوري ").trim().ifBlank { raw }
-}
-
-/** النسخة المضمنة من ملفات الهدافين — عشان الشاشة تفتح من غير نت. */
-private fun loadBundled(context: android.content.Context): List<ScorersTable> {
-    val loaded = mutableListOf<ScorersTable>()
-    ScorerClubs.forEach { clubId ->
-        val text = runCatching {
-            context.assets.open("scorers_$clubId.json").bufferedReader().use { it.readText() }
-        }.getOrNull() ?: return@forEach
-        runCatching { TeamRepository.parseScorers(text) }.getOrNull()?.let { loaded += it }
-    }
-    if (loaded.isNotEmpty()) return loaded
-
-    // لو مفيش ملفات مضمّنة (نسخة قديمة)، بنجرّب النسخة المحفوظة في الكاش.
-    ScorerClubs.forEach { clubId ->
-        val text = DataCache.read("scorers_$clubId.json") ?: return@forEach
-        runCatching { TeamRepository.parseScorers(text) }.getOrNull()?.let { loaded += it }
-    }
-    return loaded
+/** ترتيب الصفوف: الأهداف من الأعلى، وبعدين رقم الترتيب في الملف. */
+private fun sortedRows(table: PlayerStatsTable?): List<PlayerStatRow> {
+    val rows = table?.rows ?: return emptyList()
+    return rows.sortedWith(
+        compareByDescending<PlayerStatRow> { it.goals ?: -1 }
+            .thenBy { it.rank ?: Int.MAX_VALUE }
+    )
 }
