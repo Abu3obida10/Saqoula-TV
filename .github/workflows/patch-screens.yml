@@ -1,6 +1,8 @@
 name: Patch screens states
 
 on:
+  push:
+    branches: [ review/screens-states ]
   workflow_dispatch:
 
 permissions:
@@ -9,6 +11,7 @@ permissions:
 jobs:
   patch:
     runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, 'حالات فاضية/تحميل/خطأ')"
     steps:
       - uses: actions/checkout@v4
 
