@@ -40,10 +40,10 @@ jobs:
 
       - name: Commit, drop this workflow, push
         run: |
-          git rm -q .github/workflows/version-bump.yml || true
+          rm -f .github/workflows/version-bump.yml
           git config user.name "Pally"
           git config user.email "pally@users.noreply.github.com"
-          git add -A app/build.gradle.kts .github/workflows/version-bump.yml
+          git add -A
           if git diff --cached --quiet; then
             echo "nothing to commit"
             exit 0
