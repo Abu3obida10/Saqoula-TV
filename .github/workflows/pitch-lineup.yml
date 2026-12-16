@@ -1,0 +1,33 @@
+name: Pitch lineup patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Bring PitchLineup.kt and apply
+        run: |
+          git fetch origin pitch-src
+          git checkout FETCH_HEAD -- app/src/main/java/com/saqoula/tv/ui/PitchLineup.kt
+          python3 .github/pitch_lineup.py .
+      - name: Commit and push
+        run: |
+          git config user.name "Abu3obida10"
+          git config user.email "mostafahassan1582000@gmail.com"
+          git rm -q .github/pitch_lineup.py .github/workflows/pitch-lineup.yml
+          git add -A
+          git commit -m "0.85.x: التشكيل على ملعب بصيغة الخطة وصور اللاعبين بدل عمود الأسماء"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then break; fi
+            git pull --rebase origin main || exit 1
+          done
+          git push origin --delete pitch-src || true
