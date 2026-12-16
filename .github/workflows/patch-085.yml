@@ -1,0 +1,26 @@
+name: Espi 085 patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply patch
+        run: python3 .github/patch_085.py
+      - name: Commit and push
+        run: |
+          git config user.name "Abu3obida10"
+          git config user.email "mostafahassan1582000@gmail.com"
+          git rm -q .github/patch_085.py .github/workflows/patch-085.yml
+          git add -A
+          git commit -m "0.84.1: إزالة «لم يُعلن» و«—» من شاشة المباراة + زرار قنوات المباراة"
+          git push origin HEAD:main
