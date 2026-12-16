@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T06:37:00+02:00",
+  "updated_at": "2026-12-16T13:40:54+02:00",
   "window_hours": 48,
   "fixtures_source": "fixtures_upcoming.json + fixtures.json",
   "count": 41,
@@ -16,7 +16,7 @@
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8942",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/55800",
       "channel": "ثمانية 1",
-      "venue_ar": "Maydan Tamweel Aloula",
+      "venue_ar": "ميدان تمويل العلولة",
       "form_home": "LLWLL",
       "form_away": "LWWDD",
       "table": {
@@ -404,7 +404,7 @@
       "competition_ar": "كأس ملك إسبانيا",
       "kickoff": "2026-12-16T20:00:00+02:00",
       "status": "scheduled",
-      "home": "ريوس ديبورتيو",
+      "home": "ريوس إف سي ريديس",
       "away": "ريال سوسيداد",
       "home_logo": null,
       "away_logo": null,
@@ -915,7 +915,7 @@
       "competition_ar": "كأس ملك إسبانيا",
       "kickoff": "2026-12-16T22:00:00+02:00",
       "status": "scheduled",
-      "home": "Rayo Majadahonda",
+      "home": "رايو ماجاداهوندا",
       "away": "أوساسونا",
       "home_logo": null,
       "away_logo": null,
@@ -950,8 +950,7 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
-      },
-      "home_ar": "رايو ماجاداهوندا"
+      }
     },
     {
       "game_id": 4906032,
@@ -959,7 +958,7 @@
       "competition_ar": "كأس ملك إسبانيا",
       "kickoff": "2026-12-16T22:00:00+02:00",
       "status": "scheduled",
-      "home": "سانت اندرو",
+      "home": "القديس أندرو",
       "away": "فالنسيا",
       "home_logo": null,
       "away_logo": null,
@@ -2102,14 +2101,7 @@
       },
       "head_to_head": [],
       "absences": {
-        "home": [
-          {
-            "title": "فيديو: بصمات شرقي.. السيتي يكتسح برادفورد ويمر إلى نصف نهائي كأس الرابطة",
-            "source": "كووورة",
-            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%A7%D9%84%D8%B3%D9%8A%D8%AA%D9%8A-%D9%8A%D9%83%D8%AA%D8%B3%D8%AD-%D9%82%D8%A7%D9%87%D8%B1-%D8%A7%D9%93%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%88%D9%8A%D9%85%D8%B1-%D8%A7%D9%95%D9%84%D9%89-%D9%86%D8%B5%D9%81-%D9%86%D9%87%D8%A7%D9%8A%D9%94%D9%8A-%D9%83%D8%A7%D9%94%D8%B3-%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9/bltd558c40e71930863?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-            "published_at": "2026-12-16T00:12:44+02:00"
-          }
-        ],
+        "home": [],
         "away": []
       },
       "prediction": {
@@ -2132,7 +2124,7 @@
       "away": "ريال مدريد",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/18056",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/131",
-      "channel": null,
+      "channel": "MBC شاهد",
       "venue_ar": "ملعب أدولفو سواريث البلدي",
       "form_home": null,
       "form_away": "WWWWW",
@@ -2175,7 +2167,7 @@
       "away": "أتلتيك بلباو",
       "home_logo": null,
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/144",
-      "channel": null,
+      "channel": "MBC شاهد",
       "venue_ar": "ملعب لوس كارمينيس",
       "form_home": "LDWDD",
       "form_away": "DDWWD",

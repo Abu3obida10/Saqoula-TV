@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-16T06:43:56+02:00",
+  "updated_at": "2026-12-16T13:44:46+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "google": 371
+    "google": 184
   },
   "providers_order": [
     "google_unofficial",
@@ -17,64 +17,71 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 375,
-    "translated_now": 371,
-    "from_cache": 4,
+    "texts_considered": 266,
+    "translated_now": 184,
+    "from_cache": 82,
     "from_official_names": 9,
-    "skipped_already_arabic": 215,
+    "skipped_already_arabic": 572,
     "failed": 0,
-    "http_requests": 374,
-    "cache_entries": 371,
-    "seconds": 416.0
+    "http_requests": 189,
+    "cache_entries": 555,
+    "seconds": 232.1
   },
   "files": {
     "news.json": {
-      "translated": 366,
-      "from_cache": 4,
+      "translated": 168,
+      "from_cache": 75,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 215,
+      "skipped_arabic": 279,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {
-        "title_ar": 185,
-        "summary_ar": 177,
-        "body_ar": 8
+        "title_ar": 121,
+        "summary_ar": 117,
+        "body_ar": 5
       },
       "items": 400,
       "langs": {
-        "es": 282,
-        "ar": 215,
-        "en": 86,
-        "fr": 2
+        "ar": 279,
+        "es": 192,
+        "en": 50,
+        "fr": 1
       }
     },
     "news_telegram.json": {
-      "translated": 0,
-      "from_cache": 0,
+      "translated": 16,
+      "from_cache": 3,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 0,
+      "skipped_arabic": 293,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
-      "fields": {},
-      "items": 0,
-      "langs": {}
+      "fields": {
+        "body_ar": 9,
+        "title_ar": 10
+      },
+      "items": 307,
+      "langs": {
+        "ar": 291,
+        "unknown": 2,
+        "en": 19
+      }
     },
     "match_previews.json": {
-      "translated": 5,
-      "from_cache": 0,
+      "translated": 0,
+      "from_cache": 4,
       "official": 9,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
-      "ar_fields_left": 1,
+      "ar_fields_left": 0,
       "fields": {
         "channel_ar": 9,
-        "home_ar": 4,
+        "home_ar": 3,
         "away_ar": 1
       },
-      "items": 304
+      "items": 303
     }
   },
   "arabic_fields_fixed": {
@@ -83,23 +90,10 @@
     "samples": []
   },
   "arabic_fields_left_alone": {
-    "count": 1,
-    "samples": [
-      {
-        "file": "match_previews.json",
-        "field": "venue_ar",
-        "value": "Maydan Tamweel Aloula",
-        "reason": "no_source"
-      }
-    ]
+    "count": 0,
+    "samples": []
   },
-  "issues": [
-    {
-      "issue": "حقول عربية فيها قيمة مش عربية ومش نسخة من الإنجليزي — اتسابت زي ما هي (مفيش دهس)",
-      "count": 1,
-      "detail": "match_previews.json:venue_ar=Maydan Tamweel Aloula"
-    }
-  ],
+  "issues": [],
   "failures": [],
   "mode": "live"
 }
