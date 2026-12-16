@@ -113,7 +113,7 @@ object Diagnostics {
         Probe("d_h2h", "المواجهات (h2h)", "h2h.json"),
         Probe("d_match_stats", "إحصاءات المباراة (match_stats)", "match_stats.json"),
         Probe("d_live_ticks", "التحديث الحي (live_ticks)", "live_ticks.json"),
-        Probe("d_waaz", "الوعظ (waaz)", "waaz.json"),
+        Probe("d_waaz", "الإنشاء والابتهالات (waaz)", "waaz.json"),
         Probe("d_sources", "المصادر (sources)", "sources.json"),
     )
 

@@ -14,7 +14,7 @@ import org.json.JSONObject
  * - `h2h.json`: المواجهات المباشرة لكل مباراة (آخر 5 لقاءات + العدد الكلي + التقسيم).
  * - `match_stats.json`: إحصائيات الفريقين (استحواذ/تسديدات/ركنيات/بطاقات/أهداف متوقعة).
  * - `game_details.json`: صفحة المباراة، وفيها `form` (آخر 5 لكل فريق) و`coaches`.
- * - `waaz.json`: 3 شيوخ ومحاضراتهم لشاشة «الوعظ».
+ * - `waaz.json`: منشدين وتواشيحهم لشاشة «الإنشاء والابتهالات».
  *
  * كل الدوال آمنة: أي ملف ناقص أو تالف بيرجع فاضي، والقسم بيختفي من الشاشة،
  * ومفيش أي قيمة مخترعة في أي مكان.
@@ -92,14 +92,14 @@ data class TeamStatus(
     val hasAnything: Boolean get() = results.isNotEmpty() || coach != null || stadium != null
 }
 
-/** شيخ ومحاضراته لشاشة «الوعظ». */
+/** منشد وتواشيحه لشاشة «الإنشاء والابتهالات». */
 data class WaazScholar(
     val id: String?,
     val name: String,
     val lectures: List<WaazLecture>,
 )
 
-/** محاضرة واحدة. */
+/** توشيح واحد. */
 data class WaazLecture(
     val id: String?,
     val title: String,
@@ -339,7 +339,7 @@ object MatchExtrasRepository {
     }
 
     // ----------------------------------------------------------------
-    // الوعظ — waaz.json
+    // الإنشاء والابتهالات — waaz.json
     // ----------------------------------------------------------------
 
     /** {count, scholars: [{id, name, archive, count, lectures:[{id, title, url, duration_s}]}]}. */

@@ -12,7 +12,7 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 
-/** مقطع واحد في المشغّل المشترك (قارئ / ابتهال / إذاعة / محاضرة). */
+/** مقطع واحد في المشغّل المشترك (قارئ / ابتهال / إذاعة / توشيح). */
 data class AudioTrack(
     val key: String,
     val title: String,
@@ -139,7 +139,7 @@ object AudioPlayback {
         tick()
     }
 
-    /** 1× ← 1.25× ← 1.5× ← 0.75× ← 1× (للمحاضرات والسور الطويلة). */
+    /** 1× ← 1.25× ← 1.5× ← 0.75× ← 1× (للتواشيح والسور الطويلة). */
     fun cycleSpeed() {
         val at = SPEEDS.indexOf(speed).let { if (it < 0) 0 else it }
         speed = SPEEDS[(at + 1) % SPEEDS.size]

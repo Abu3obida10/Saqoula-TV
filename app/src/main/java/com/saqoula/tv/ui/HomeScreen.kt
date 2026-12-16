@@ -379,7 +379,7 @@ private val menuItems = listOf(
     MenuItem("المنصات", ready = true, route = "platforms"),
     MenuItem("الوسائط", ready = true, route = "media"),
     MenuItem("القرآن والإذاعات", ready = true, route = "quran"),
-    MenuItem("الوعظ", ready = true, route = "waaz"),
+    MenuItem("الإنشاء والابتهالات", ready = true, route = "waaz"),
     MenuItem("الأذكار", ready = true, route = "athkar"),
     MenuItem("الإعدادات", ready = true, route = "settings"),
     MenuItem("فحص النظام", ready = true, route = "diagnostics"),

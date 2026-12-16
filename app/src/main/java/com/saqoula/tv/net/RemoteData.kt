@@ -54,7 +54,7 @@ import org.json.JSONObject
  * (game endpoint) عشان تايملاين أحداث المباراة الجارية. مش ملف منشور، فمابيدخلش في
  * prefetch، وبيتحفظ بكاش خاص بيه icon (match_events_<id>.json) وبينضف بـprune.
  *
- * 0.58.0: waaz() — محاضرات الوعظ (كشك/الحويني/حسان) من waaz.json لشاشة «الوعظ».
+ * 0.58.0: waaz() — تواشيح وإنشاد (كشك/الحويني/حسان) من waaz.json لشاشة «الإنشاء والابتهالات».
  */
 object RemoteData {
 
@@ -204,7 +204,7 @@ object RemoteData {
     /** الإذاعات القرآنية المتأكدة من radios.json (بس اللي بيرجع 200). */
     suspend fun radios(): List<RadioStation>? = fetch("radios.json") { QuranRepository.radiosFrom(it) }
 
-    /** 0.58.0: محاضرات الوعظ لـ3 شيوخ من waaz.json — لشاشة «الوعظ». */
+    /** 0.58.0: تواشيح وإنشاد من waaz.json — لشاشة «الإنشاء والابتهالات». */
     suspend fun waaz(): List<WaazScholar>? =
         fetch("waaz.json") { MatchExtrasRepository.waazFrom(it) }
 

@@ -30,7 +30,7 @@ import com.saqoula.tv.ui.theme.SaqoulaType
 import java.util.Locale
 
 /**
- * 0.60.0 — شاشة «الوعظ» بقت شاشة مستقلة بالتصميم الموحّد (رندر waaz-v1).
+ * 0.60.0 — شاشة «الإنشاء والابتهالات» بقت شاشة مستقلة بالتصميم الموحّد (رندر waaz-v1).
  *
  * 0.67.0 — نفس قاعدة الشاشات: من الحافة للحافة (هامش افقي 8dp وبلا حشو رأسي)،
  * تنقل + فلاتر في سطر واحد ([FaithTabStrip])، وأول صف ملزوق تحت التبويبات،
@@ -73,7 +73,7 @@ fun WaazScreen(
         map
     }
 
-    // 0.64.0: قايمة المحاضرات اللي على الشاشة هي قايمة المشغّل المشترك.
+    // 0.64.0: قايمة التواشيح اللي على الشاشة هي قايمة المشغّل المشترك.
     val queue = remember(shown, ownerOf) {
         shown.map { lecture ->
             AudioTrack(
@@ -92,8 +92,8 @@ fun WaazScreen(
                 .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
             FaithHeader(
-                title = "الوعظ",
-                subtitle = if (scholars.isEmpty()) "محاضرات الشيوخ" else "${scholars.size} شيوخ • $total محاضرة",
+                title = "الإنشاء والابتهالات",
+                subtitle = if (scholars.isEmpty()) "تواشيح وإنشاد" else "$total توشيح وإنشاد",
                 onBack = onBack,
             )
 
@@ -107,13 +107,13 @@ fun WaazScreen(
 
             when {
                 loading && shown.isEmpty() -> Text(
-                    text = "بنجيب المحاضرات…",
+                    text = "بنجيب التواشيح…",
                     color = Muted,
                     fontSize = SaqoulaType.body,
                 )
 
                 shown.isEmpty() -> ErrorPanelState(
-                    title = "قايمة المحاضرات مش واصلة",
+                    title = "قايمة التواشيح مش واصلة",
                     message = FriendlyError.noConnection(),
                     modifier = Modifier.fillMaxWidth().weight(1f),
                     onRetry = { attempt += 1 },
@@ -144,7 +144,7 @@ fun WaazScreen(
             FaithStatus(
                 text = buildString {
                     append(String.format(Locale.US, "%,d", shown.size))
-                    append(" محاضرة")
+                    append(" توشيح وإنشاد")
                     if (loading) append(" • بنحدّث…")
                 },
             )
@@ -152,7 +152,7 @@ fun WaazScreen(
     }
 }
 
-/** «الشيخ سيد النقشبندي» ← «سيد النقشبندي» (آخر كلمتين) عشان الفلتر يبقى قصير. */
+/** «المنشد سيد النقشبندي» ← «سيد النقشبندي» (آخر كلمتين) عشان الفلتر يبقى قصير. */
 internal fun shortScholarName(name: String): String {
     val parts = name.trim().split(' ').filter { it.isNotBlank() }
     if (parts.size <= 2) return name.trim()
