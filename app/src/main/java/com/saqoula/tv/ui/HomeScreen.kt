@@ -139,6 +139,11 @@ private const val REFRESH_INTERVAL_MS = 5 * 60 * 1000L
 
 private val digitRun = Regex("[0-9]+")
 
+// 0.79.0: ألوان شريط الأخبار — خلفية صفراء زي شرايط الأخبار العاجلة، ونص أسود.
+private val NewsYellow = Color(0xFFF5C542)
+private val NewsInk = Color(0xFF141414)
+private val NewsInkSoft = Color(0xFF3A3A3A)
+
 /** أرقام لاتينية معزولة (U+2066 … U+2069) عشان ترتيبها مايتلخبطش وهيه جنب العربي. */
 internal fun String.isolated(): String = digitRun.replace(this) { "\u2066${it.value}\u2069" }
 
@@ -189,6 +194,7 @@ private fun OneLineText(
         fontWeight = fontWeight,
         maxLines = 1,
         softWrap = false,
+        overflow = TextOverflow.Ellipsis,
         textAlign = textAlign,
         modifier = modifier,
     )
@@ -205,14 +211,14 @@ internal object HomeMetrics {
     const val CARDS_DP = 208
 
     /** صف مواقيت الصلاة جوه الكارت: 48dp، بياخد اسم + وقت لكل صلاة. */
-    const val PRAYER_TIMES_DP = 48
+    const val PRAYER_TIMES_DP = 58
 
     /** مربع التطبيق وأيقونته. */
     const val APPS_TILE_DP = 56
     const val APPS_ICON_DP = 34
 
     /** شريط الأخبار: 40dp ثابت وبيتعرض دايًا. */
-    const val NEWS_DP = 40
+    const val NEWS_DP = 52
 
     /** الدرج الجانبي. */
     const val MENU_WIDTH_DP = 240
@@ -264,20 +270,20 @@ internal object HomeLayout {
 
     // جوه كارت المباراة
     const val CARD_PAD_H_DP = 22
-    const val CARD_PAD_TOP_DP = 14
-    const val CARD_COMP_DP = 14
-    const val CARD_COMP_TO_STATUS_DP = 6
-    const val CARD_STATUS_ROW_DP = 20
-    const val CARD_STATUS_TO_LOGOS_DP = 6
+    const val CARD_PAD_TOP_DP = 12
+    const val CARD_COMP_DP = 16
+    const val CARD_COMP_TO_STATUS_DP = 4
+    const val CARD_STATUS_ROW_DP = 22
+    const val CARD_STATUS_TO_LOGOS_DP = 3
     const val CARD_LOGO_DP = 72
     const val CARD_LOGO_OFFSET_DP = 127
-    const val CARD_LOGOS_TO_NAMES_DP = 4
-    const val CARD_NAMES_ROW_DP = 26
+    const val CARD_LOGOS_TO_NAMES_DP = 3
+    const val CARD_NAMES_ROW_DP = 30
     const val CARD_NAME_BOX_DP = 205
-    const val CARD_NAMES_TO_SCORE_DP = 6
+    const val CARD_NAMES_TO_SCORE_DP = 4
     const val CARD_SCORE_ROW_DP = 74
     const val CARD_SCORE_SP = 74.6f
-    const val CARD_SCORE_TO_GOALS_DP = 6
+    const val CARD_SCORE_TO_GOALS_DP = 4
     const val CARD_GOAL_ROW_DP = 36
     const val CARD_GOALS_GAP_DP = 2.5f
     const val CARD_GOAL_FACE_DP = 20
@@ -295,10 +301,10 @@ internal object HomeLayout {
  */
 internal object HomeBands {
     const val HEADER = 0.10f
-    const val CARDS = 0.45f
+    const val CARDS = 0.435f
     const val WEATHER_PRAYER = 0.16f
     const val APPS = 0.15f
-    const val NEWS = 0.04f
+    const val NEWS = 0.055f
 
     /**
      * 0.62.0: شريط الآية اتشال من الباندات، والفواصل لسه 0.10 من الشاشة موزّعة بنسبة
@@ -314,7 +320,7 @@ internal object HomeBands {
     const val CARDS_REF_DP = 394f
     const val WEATHER_PRAYER_REF_DP = 158f
     const val APPS_REF_DP = 124f
-    const val NEWS_REF_DP = 33f
+    const val NEWS_REF_DP = 52f
 }
 
 /**
@@ -368,21 +374,22 @@ private data class MenuItem(val title: String, val ready: Boolean, val route: St
 // 0.21.0: كل الأقسام جاهزة (ready = true)، ومفيش «قريباً» في القائمة الجانبية.
 // 0.23.0: «عن التطبيق» اتضافت آخر القايمة. 0.26.0: «الهدافين». 0.33.0: «المنصات».
 // 0.60.0: «فحص النظام» بعد الإعدادات.
+// 0.79.0: الدرج قصير وواضح — 13 مدخل بس. الترتيب والهدافين والأهداف والاسيست
+// موجودين في تبويبات «كل المباريات»، وفحص النظام جوه الإعدادات، والمنصات وIPTV
+// والأذكار ليها مداخل جوه شاشاتها. «الرئيسية» من غير مسار: بتقفل الدرج وبترجع للرئيسية.
 private val menuItems = listOf(
-    MenuItem("كل التطبيقات", ready = true, route = "apps"),
+    MenuItem("الرئيسية", ready = true),
     MenuItem("المفضلة", ready = true, route = "favorites"),
     MenuItem("كل المباريات", ready = true, route = "matches"),
-    MenuItem("الترتيب", ready = true, route = "standings"),
-    MenuItem("الهدافين", ready = true, route = "scorers"),
+    MenuItem("القنوات", ready = true, route = "channels"),
     MenuItem("الأخبار", ready = true, route = "news"),
-    MenuItem("IPTV", ready = true, route = "iptv"),
-    MenuItem("المنصات", ready = true, route = "platforms"),
-    MenuItem("الوسائط", ready = true, route = "media"),
-    MenuItem("القرآن والإذاعات", ready = true, route = "quran"),
+    MenuItem("القرآن", ready = true, route = "quran"),
+    MenuItem("الابتهالات", ready = true, route = "ibtihalat"),
+    MenuItem("الإذاعات", ready = true, route = "radio"),
     MenuItem("الإنشاء والابتهالات", ready = true, route = "waaz"),
-    MenuItem("الأذكار", ready = true, route = "athkar"),
+    MenuItem("الوسائط", ready = true, route = "media"),
+    MenuItem("التطبيقات", ready = true, route = "apps"),
     MenuItem("الإعدادات", ready = true, route = "settings"),
-    MenuItem("فحص النظام", ready = true, route = "diagnostics"),
     MenuItem("عن التطبيق", ready = true, route = "about"),
 )
 
@@ -480,7 +487,7 @@ fun HomeScreen(
         var firstPass = true
         while (true) {
             val freshWeather = RemoteData.weather(city)
-            val freshNews = RemoteData.news()
+            val freshNews = RemoteData.tickerNews()
 
             if (freshWeather != null) weather = freshWeather
             if (freshNews != null && freshNews.isNotEmpty()) news = freshNews
@@ -621,16 +628,15 @@ fun HomeScreen(
                     }
                     BandGap(HomeBands.GAP_WEATHER_TO_APPS)
 
-                    // 4) صف التطبيقات — 15%: 4 أبواب دين + 9 تطبيقات، 13 خانة في صف واحد.
+                    // 4) صف التطبيقات — 15%: تطبيقات الجهاز بس، والخانات على عرض الباند كله.
                     HomeBand(
                         weight = HomeBands.APPS,
                         refDp = HomeBands.APPS_REF_DP,
                         screenHeightDp = screenHeightDp,
                     ) {
-                        FaithAppsRow(
+                        HomeAppsRow(
                             apps = apps,
                             context = context,
-                            onOpenRoute = onOpenRoute,
                         )
                     }
                     BandGap(HomeBands.GAP_APPS_TO_NEWS)
@@ -1168,7 +1174,7 @@ private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = 
                         text = prayerTimeFormat.format(time).isolated(),
                         color = if (name == nextName) Gold else SoftWhite,
                         fontWeight = FontWeight.SemiBold,
-                        size = 20.sp,
+                        size = 22.sp,
                     )
                 }
             }
@@ -1185,7 +1191,7 @@ private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = 
                     text = "\uFD3F " + verse.text + " \uFD3E",
                     color = GoldSoft,
                     fontWeight = FontWeight.SemiBold,
-                    size = 12.sp,
+                    size = 13.sp,
                 )
                 if (verse.surah.isNotBlank()) {
                     Spacer(Modifier.width(6.dp))
@@ -1221,7 +1227,7 @@ private fun WeatherCard(
             Text(
                 text = "${weather.now.tempC}°",
                 color = Gold,
-                fontSize = 40.sp,
+                fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 softWrap = false,
@@ -1242,7 +1248,7 @@ private fun WeatherCard(
         ) {
             weather.forecast.take(5).forEach { day ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    OneLineText(text = day.day, color = Muted, size = 13.sp)
+                    OneLineText(text = day.day, color = Muted, size = 14.sp)
                     OneLineText(text = "${day.high}°".isolated(), color = SoftWhite, size = 16.sp)
                 }
             }
@@ -1250,250 +1256,7 @@ private fun WeatherCard(
     }
 }
 
-/** باب دين في صف التطبيقات: أيقونة كبيرة والاسم تحتها. */
-private data class FaithDoor(val label: String, val glyph: String, val route: String)
-
-// 0.59.0: الأربعة اللي طلبهم صاحب المشروع بالاسم في صف التطبيقات.
-// «الابتهالات» مالها شاشة خاصة لسه، فبتفتح شاشة القرآن والإذاعات زي «المصحف».
-private val faithDoors = listOf(
-    FaithDoor("إذاعة القرآن", "📻", "radio"),
-    FaithDoor("الابتهالات", "🤲", "ibtihalat"),
-    FaithDoor("حصن المسلم", "📿", "athkar"),
-    FaithDoor("المصحف", "📖", "quran"),
-)
-
-/** تطبيق معروف بيظهر في صف الرئيسية حتى لو لسه مش متثبت على الجهاز. */
-private data class KnownApp(val label: String, val glyph: String, val packageName: String)
-
-// 0.63.0: تسع تطبيقات بأسماء عربية كاملة وبنفس الترتيب دايًا — الخانة بتفضل موجودة
-// حتى لو التطبيق مش متثبت، بس بتبقى باهتة ومعاها «تثبيت».
-private val knownApps = listOf(
-    KnownApp("يوتيوب", "▶", "com.google.android.youtube.tv"),
-    KnownApp("نتفليكس", "🎬", "com.netflix.ninja"),
-    KnownApp("شاهد", "🎥", "com.shahid.mbc.androidtv"),
-    KnownApp("ستارزبلاي", "★", "com.starzplay.tv"),
-    KnownApp("تود", "⚽", "com.tod.tv"),
-    KnownApp("بي إن", "🏆", "com.beinsports.androidtv"),
-    KnownApp("ثمانية", "🎙", "com.thmanyah.tv"),
-    KnownApp("إس إس سي", "⚑", "com.ssc.tv"),
-    KnownApp("برايم", "🎞", "com.amazon.amazonvideo.factory.tv"),
-)
-
-/** خانة تطبيق: التطبيق المعروف، ولو متثبت على الجهاز بناخد منه الأيقونة. */
-private data class AppSlot(
-    val label: String,
-    val glyph: String,
-    val packageName: String,
-    val installed: DeviceApp?,
-) {
-    val key: String get() = "known:$packageName"
-}
-
-/**
- * 0.63.0: الخانات التسعة هي المعروفة بالاسم والترتيب — التطبيقات اللي على الجهاز
- * بتدخل بس لو هي واحدة من التسعة دي. قبل كده أي تطبيق متثبت كان بياخد خانة
- * ويطرد واحد من التسعة، فاللي كان بيظهر مش التسعة المطلوبين.
- */
-private fun appSlots(installed: List<DeviceApp>): List<AppSlot> = knownApps.map { known ->
-    AppSlot(
-        label = known.label,
-        glyph = known.glyph,
-        packageName = known.packageName,
-        installed = installed.firstOrNull { it.packageName == known.packageName },
-    )
-}
-
-/**
- * صف التطبيقات 0.63.0: 13 خانة في صف واحد دايًا — 4 أبواب دين وبعدهم 9 تطبيقات.
- *
- * كل خانة `weight(1f)` وارتفاعها ارتفاع الباند، ومفيش فواصل بين الخانات: الصف
- * كله بيتقسم على 13 بالتساوي على أي مقاس شاشة، فمفيش خانة أعرض من التانية ولا فراغ.
- */
-@Composable
-private fun FaithAppsRow(
-    apps: List<DeviceApp>,
-    context: Context,
-    onOpenRoute: (String) -> Unit,
-) {
-    val slots = remember(apps) { appSlots(apps) }
-    Row(
-        modifier = Modifier.fillMaxSize(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        faithDoors.forEach { door ->
-            key(door.route) {
-                FaithTile(
-                    door = door,
-                    onOpen = { onOpenRoute(door.route) },
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                )
-            }
-        }
-        slots.forEach { slot ->
-            key(slot.key) {
-                val app = slot.installed
-                AppTile(
-                    label = slot.label,
-                    glyph = slot.glyph,
-                    icon = app?.icon,
-                    installed = app != null,
-                    onOpen = {
-                        if (app != null) {
-                            AppsRepository.launch(context, app.packageName)
-                        } else {
-                            openStore(context, slot.packageName, slot.label)
-                        }
-                    },
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                )
-            }
-        }
-    }
-}
-
-/**
- * بيفتح متجر بلاي على صفحة التطبيق نفسه (وبالاحتياطي على نتايج البحث باسمه)،
- * ولو المتجر مش متاح خالص رسالة عربية بدل الكراش.
- */
-private fun openStore(context: Context, packageName: String, label: String) {
-    val search = Uri.encode(label)
-    val attempts = listOf(
-        "market://details?id=$packageName",
-        "https://play.google.com/store/apps/details?id=$packageName",
-        "market://search?q=$search",
-        "https://play.google.com/store/search?q=$search",
-    )
-    for (url in attempts) {
-        try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-            return
-        } catch (error: Exception) {
-            // بنجرب اللي بعده
-        }
-    }
-    Toast.makeText(context, "المتجر مش متاح", Toast.LENGTH_SHORT).show()
-}
-
-/**
- * خانة في صف التطبيقات 0.63.0: خلفية زي باقي كروت الرئيسية بالظبط (CardNavy ونفس
- * الحواف)، إطار 2dp بيتلوّن ذهبي بالفوكس، والأيقونة 28dp والاسم 12sp في سطر واحد.
- *
- * مفيش focusLift هنا: الفوكس ما بيكبّرش الخانة ولا بيزقّ الصف، والإطار هو اللي
- * بيوضّح الفوكس. الخلفية زيها زي أي كارت، والفرق في التطبيق اللي مش متثبت هو
- * باهتان الأيقونة وسطر «تثبيت» تحته.
- */
-@Composable
-private fun FaithTile(door: FaithDoor, onOpen: () -> Unit, modifier: Modifier = Modifier) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.M)
-    Column(
-        modifier = modifier
-            .pressBounce()
-            .background(CardNavy, shape)
-            .border(2.dp, if (focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable { onOpen() }
-            .padding(horizontal = 4.dp, vertical = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Box(
-            modifier = Modifier.size(HomeMetrics.APPS_ICON_DP.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = door.glyph,
-                fontSize = 22.sp,
-                maxLines = 1,
-                softWrap = false,
-            )
-        }
-        Spacer(Modifier.height(3.dp))
-        OneLineText(
-            text = door.label,
-            color = if (focused) Gold else SoftWhite,
-            fontWeight = FontWeight.SemiBold,
-            size = 13.sp,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-    }
-}
-
-/**
- * خانة تطبيق 0.63.0: أيقونة 28dp والاسم 12sp في سطر واحد (ellipsis لو طويل).
- * التطبيق اللي مش متثبت: الخانة زي ما هي، الأيقونة باهتة، الاسم عادي، وتحته
- * «تثبيت» 9sp — والضغط بيفتح المتجر.
- */
-@Composable
-private fun AppTile(
-    label: String,
-    glyph: String,
-    icon: ImageBitmap?,
-    installed: Boolean,
-    onOpen: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.M)
-    Column(
-        modifier = modifier
-            .pressBounce()
-            .background(CardNavy, shape)
-            .border(2.dp, if (focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable { onOpen() }
-            .padding(horizontal = 4.dp, vertical = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Box(
-            modifier = Modifier.size(HomeMetrics.APPS_ICON_DP.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (icon != null) {
-                Image(
-                    bitmap = icon,
-                    contentDescription = label,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
-                        .size(HomeMetrics.APPS_ICON_DP.dp)
-                        .alpha(if (installed) 1f else 0.45f),
-                )
-            } else {
-                Text(
-                    text = glyph,
-                    color = if (installed) Gold else Muted.copy(alpha = 0.6f),
-                    fontSize = 22.sp,
-                    maxLines = 1,
-                    softWrap = false,
-                )
-            }
-        }
-        Spacer(Modifier.height(3.dp))
-        Text(
-            text = label,
-            color = if (focused) Gold else SoftWhite,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        if (!installed) {
-            Text(
-                text = "تثبيت",
-                color = Gold.copy(alpha = 0.75f),
-                fontSize = 9.sp,
-                maxLines = 1,
-                softWrap = false,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
-}
+/** 0.79.0: صف تطبيقات الرئيسية — الكود كله في HomeAppsRow.kt (تطبيقات الجهاز بس). */
 
 /**
  * شريط الأخبار العاجلة — 0.38.0 (إصلاح اختفاء الشريط):
@@ -1521,10 +1284,10 @@ private fun NewsTicker(news: List<String>, onClick: () -> Unit, modifier: Modifi
             .fillMaxWidth()
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+            .background(NewsYellow, RoundedCornerShape(SaqoulaRadius.S))
             .border(
-                width = 1.dp,
-                color = if (focused) Gold else Color.Transparent,
+                width = if (focused) 2.dp else 0.dp,
+                color = if (focused) DeepNavy else Color.Transparent,
                 shape = RoundedCornerShape(SaqoulaRadius.S),
             )
             .onFocusChanged { focused = it.isFocused }
@@ -1540,7 +1303,7 @@ private fun NewsTicker(news: List<String>, onClick: () -> Unit, modifier: Modifi
                 Text(
                     text = "عاجل",
                     color = Live,
-                    fontSize = 12.sp,
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     softWrap = false,
@@ -1579,8 +1342,8 @@ private fun StaticNewsLine(
     ) {
         Text(
             text = if (empty) text else "• $text",
-            color = if (empty) Muted else SoftWhite,
-            fontSize = 12.sp,
+            color = if (empty) NewsInkSoft else NewsInk,
+            fontSize = 16.sp,
             maxLines = 1,
             softWrap = false,
         )
@@ -1595,7 +1358,7 @@ private fun MarqueeNewsLine(items: List<String>, modifier: Modifier = Modifier) 
     val measurer = rememberTextMeasurer()
     val baseStyle = LocalTextStyle.current
     val marqueeStyle = remember(baseStyle) {
-        baseStyle.copy(fontSize = 12.sp, fontWeight = FontWeight.Normal)
+        baseStyle.copy(fontSize = 16.sp, fontWeight = FontWeight.Normal)
     }
 
     BoxWithConstraints(modifier = modifier.fillMaxHeight()) {
@@ -1652,8 +1415,8 @@ private fun MarqueeNewsLine(items: List<String>, modifier: Modifier = Modifier) 
                     if (copy > 0) Spacer(Modifier.width(48.dp))
                     Text(
                         text = line,
-                        color = SoftWhite,
-                        fontSize = 12.sp,
+                        color = NewsInk,
+                        fontSize = 16.sp,
                         maxLines = 1,
                         softWrap = false,
                     )
@@ -1804,12 +1567,12 @@ private fun HomeMatchCard(
                 text = data.stateLabel.orEmpty(),
                 color = data.stateColor,
                 fontWeight = FontWeight.Bold,
-                size = 15.sp,
+                size = 16.sp,
             )
             OneLineText(
                 text = data.clockLine.orEmpty(),
                 color = data.stateColor.copy(alpha = 0.85f),
-                size = 15.sp,
+                size = 16.sp,
             )
         }
         Spacer(Modifier.height(HomeLayout.CARD_STATUS_TO_LOGOS_DP.dp))
@@ -1849,7 +1612,7 @@ private fun HomeMatchCard(
                 text = data.homeName,
                 color = SoftWhite,
                 fontWeight = FontWeight.Bold,
-                size = 18.sp,
+                size = 22.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.width(HomeLayout.CARD_NAME_BOX_DP.dp),
             )
@@ -1857,7 +1620,7 @@ private fun HomeMatchCard(
                 text = data.awayName,
                 color = SoftWhite,
                 fontWeight = FontWeight.Bold,
-                size = 18.sp,
+                size = 22.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.width(HomeLayout.CARD_NAME_BOX_DP.dp),
             )
@@ -1883,8 +1646,7 @@ private fun HomeMatchCard(
             data.referee?.takeIf { it.isNotBlank() }?.let { "⚖ " + it },
             data.stadium?.takeIf { it.isNotBlank() }?.let { "🏟 " + it },
         )
-        if (topLine.isNotEmpty()) MatchDetailLine(parts = topLine)
-        if (bottomLine.isNotEmpty()) MatchDetailLine(parts = bottomLine)
+        if (topLine.isNotEmpty()) MatchDetailLine(parts = topLine + bottomLine)
     }
 }
 
@@ -1894,7 +1656,7 @@ private fun MatchDetailLine(parts: List<String>) {
     OneLineText(
         text = parts.joinToString("  ·  ").isolated(),
         color = Muted,
-        size = 12.sp,
+        size = 13.sp,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )

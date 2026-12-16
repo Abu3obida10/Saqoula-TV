@@ -81,6 +81,9 @@ object RemoteData {
 
     private const val TIMEOUT_MS = 8_000
 
+    /** 0.79.0: أقصى عدد أخبار في شريط الرئيسية. */
+    private const val TICKER_NEWS_LIMIT = 30
+
     /** مدة صلاحية آخر نسخة في الذاكرة — الطلبات المتزامنة ماتكررش نفس التحميل. */
     private const val RECENT_TTL_MS = 60_000L
 
@@ -94,6 +97,7 @@ object RemoteData {
         "prayer_times.json",
         "weather.json",
         "news.json",
+        "news_telegram.json",
         "clubs.json",
         "fixtures.json",
         "standings.json",
@@ -106,6 +110,21 @@ object RemoteData {
     suspend fun prayer(): PrayerTimes? = fetch("prayer_times.json") { SeedRepository.prayerFrom(it) }
 
     suspend fun news(): List<String>? = fetch("news.json") { SeedRepository.newsFrom(it) }
+
+    /**
+     * 0.79.0: أخبار شريط الرئيسية — news.json + news_telegram.json (اللي وكيل البيانات
+     * بيملاهم)، أحدث 30 خبر من غير تكرار. التيليجرام الأول لأنه الأحدث، ولو ملفه لسه
+     * فاضي أو مش موجود بنعرض news.json زي ما هو.
+     */
+    suspend fun tickerNews(): List<String>? {
+        val telegram = fetch("news_telegram.json") { SeedRepository.newsFrom(it) }.orEmpty()
+        val published = fetch("news.json") { SeedRepository.newsFrom(it) }.orEmpty()
+        val merged = (telegram + published)
+            .map { line -> line.trim() }
+            .filter { line -> line.isNotEmpty() }
+            .distinct()
+        return if (merged.isEmpty()) null else merged.take(TICKER_NEWS_LIMIT)
+    }
 
     /** الأخبار بعنوانها ومصدرها ووقتها ولينكها — لشاشة «الأخبار». */
     suspend fun newsItems(): List<NewsItem>? = fetch("news.json") { NewsFeed.parse(it) }
