@@ -1,0 +1,38 @@
+name: fix-iptv-import
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: patch import
+        run: |
+          F=app/src/main/java/com/saqoula/tv/ui/IptvQrImportScreen.kt
+          if grep -q "^import com.saqoula.tv.data.IptvSource$" "$F"; then
+            echo "already present"
+          else
+            python3 - "$F" <<'PY'
+import sys
+p=sys.argv[1]
+s=open(p,encoding='utf-8').read()
+old='import com.saqoula.tv.data.IptvSources'
+assert s.count(old)==1, s.count(old)
+s=s.replace(old,'import com.saqoula.tv.data.IptvSource\nimport com.saqoula.tv.data.IptvSources')
+open(p,'w',encoding='utf-8').write(s)
+print('patched')
+PY
+          fi
+      - name: delete this workflow
+        run: rm -f .github/workflows/fix-import.yml
+      - name: commit
+        run: |
+          git config user.name "Abu3obida10"
+          git config user.email "mostafahassan1582000@gmail.com"
+          git add -A
+          git commit -m "fix: import IptvSource (build 0.82 compile error)" || echo "nothing"
+          git push origin HEAD:main
