@@ -75,14 +75,6 @@
    "seconds": 224
   },
   {
-   "id": 10,
-   "title": "يا نور كل شيء",
-   "reciter": "الشيخ سيد النقشبندي",
-   "kind": "ابتهال",
-   "url": "https://archive.org/download/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.mp3",
-   "seconds": 243
-  },
-  {
    "id": 11,
    "title": "الأذان",
    "reciter": "الشيخ سيد النقشبندي",
@@ -105,6 +97,14 @@
    "kind": "ابتهال",
    "url": "https://archive.org/download/tubar/tubar.mp3",
    "seconds": 1390
+  },
+  {
+   "id": 10,
+   "title": "يا نور كل شيء",
+   "reciter": "الشيخ سيد النقشبندي",
+   "kind": "ابتهال",
+   "url": "https://archive.org/download/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.mp3",
+   "seconds": 243
   }
  ]
 }
