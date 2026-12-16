@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T05:10:26+02:00",
+ "updated_at": "2026-12-16T06:46:23+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -8,9 +8,9 @@
  "fetch": [
   "worker: fetched"
  ],
- "cache_entries": 562,
+ "cache_entries": 565,
  "cache": {
-  "worker_entries": 535,
+  "worker_entries": 538,
   "livefeed_entries": 27
  },
  "fixtures_rows": 88,
@@ -92,8 +92,8 @@
   }
  },
  "added": 0,
- "already_had": 11,
- "matched_rows": 17,
+ "already_had": 16,
+ "matched_rows": 21,
  "conflicts": [
   {
    "match": "المصري × غزل المحلة",
@@ -114,16 +114,16 @@
  "per_file": {
   "fixtures": {
    "added": 0,
-   "already": 7,
-   "matched": 13,
-   "unmatched": 75,
+   "already": 10,
+   "matched": 15,
+   "unmatched": 73,
    "added_by_source": {}
   },
   "upcoming": {
    "added": 0,
-   "already": 4,
-   "matched": 4,
-   "unmatched": 68,
+   "already": 6,
+   "matched": 6,
+   "unmatched": 66,
    "added_by_source": {}
   }
  }
