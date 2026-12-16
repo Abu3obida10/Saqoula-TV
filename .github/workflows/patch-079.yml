@@ -1,6 +1,8 @@
 name: Patch home 0.79
 
 on:
+  push:
+    branches: [ apps-row-079 ]
   workflow_dispatch:
 
 permissions:
