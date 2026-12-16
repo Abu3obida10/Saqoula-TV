@@ -1,0 +1,43 @@
+name: Cleanup 0.75
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply cleanup script
+        run: python3 tmp/cleanup/apply_cleanup.py .
+      - name: Bump version
+        run: |
+          CODE=$(grep -oE 'versionCode = [0-9]+' app/build.gradle.kts | grep -oE '[0-9]+')
+          NAME=$(grep -oE 'versionName = "[^"]+"' app/build.gradle.kts | sed -E 's/.*"(.*)"/\1/')
+          MAJ=${NAME%%.*}
+          REST=${NAME#*.}
+          MIN=${REST%%.*}
+          NEWNAME="${MAJ}.$((MIN + 1)).0"
+          NEWCODE=$((CODE + 1))
+          sed -i -E "s/versionCode = [0-9]+/versionCode = ${NEWCODE}/" app/build.gradle.kts
+          sed -i -E "s/versionName = \"[^\"]*\"/versionName = \"${NEWNAME}\"/" app/build.gradle.kts
+          echo "NEWNAME=${NEWNAME}" >> "$GITHUB_ENV"
+          echo "NEWCODE=${NEWCODE}" >> "$GITHUB_ENV"
+          grep -nE 'version(Code|Name)' app/build.gradle.kts
+      - name: Commit and push
+        run: |
+          git config user.name "Abu3obida10"
+          git config user.email "mostafahassan1582000@gmail.com"
+          rm -rf tmp/cleanup .github/workflows/cleanup-075.yml
+          git add -A
+          git commit -m "${NEWNAME}: تنظيف الكود الميت والاستيرادات وتوحيد المسافات على SaqoulaSpace (${NEWCODE})"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push; then break; fi
+            sleep 10
+          done
