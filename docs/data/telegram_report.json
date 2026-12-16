@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T21:53:48+02:00",
-  "mode": "goals-only",
+  "updated_at": "2026-12-16T22:15:50+02:00",
+  "mode": "full",
   "channels_total": 33,
   "channels_ok": 28,
   "channels_failed": [
@@ -43,66 +43,66 @@
       "note": "لينك دعوة لمجموعة خاصة — محتاج حساب منضم، مش بتتقرا من t.me/s"
     }
   ],
-  "posts_read": 508,
+  "posts_read": 511,
   "classified": {
-    "goal": 63,
-    "result": 4,
-    "news": 284,
-    "lineup": 26,
-    "channel": 9,
-    "transfer": 26,
-    "other": 92
+    "goal": 74,
+    "result": 2,
+    "news": 278,
+    "lineup": 23,
+    "channel": 19,
+    "transfer": 25,
+    "other": 86
   },
   "new": {
-    "goal_posts": 25,
-    "goal_clips": 16,
-    "merged_duplicates": 20,
-    "news": 0,
-    "lineups": 0,
-    "channels": 0,
-    "telegram_matches": 16
+    "goal_posts": 7,
+    "goal_clips": 3,
+    "merged_duplicates": 39,
+    "news": 205,
+    "lineups": 1,
+    "channels": 17,
+    "telegram_matches": 17
   },
   "totals": {
-    "goal_posts_all_time": 58,
-    "goal_clips": 33,
-    "dropped_older_than_window": 6,
+    "goal_posts_all_time": 65,
+    "goal_clips": 36,
+    "dropped_older_than_window": 0,
     "trimmed_for_size": 0,
-    "news": 307,
-    "lineups": 1,
-    "channels": 9,
-    "telegram_matches": 16,
-    "clips_linked_to_fixtures": 10,
+    "news": 400,
+    "lineups": 2,
+    "channels": 26,
+    "telegram_matches": 17,
+    "clips_linked_to_fixtures": 12,
     "clips_with_local_media": 0,
-    "clips_with_video_any": 9,
+    "clips_with_video_any": 11,
     "clips_cdn_only": 9,
     "clips_without_video": 24,
-    "clips_multi_channel": 13
+    "clips_multi_channel": 15
   },
   "goals_by_channel": [
+    {
+      "channel": "OffsideOffside1",
+      "goals": 16,
+      "with_video": 7
+    },
+    {
+      "channel": "FASTERGOALEGYY",
+      "goals": 15,
+      "with_video": 3
+    },
     {
       "channel": "Koortk_Goals",
       "goals": 14,
       "with_video": 4
     },
     {
-      "channel": "OffsideOffside1",
-      "goals": 14,
-      "with_video": 6
-    },
-    {
-      "channel": "FASTERGOALEGYY",
-      "goals": 14,
-      "with_video": 2
-    },
-    {
       "channel": "fastergoal30",
-      "goals": 10,
-      "with_video": 4
+      "goals": 12,
+      "with_video": 5
     },
     {
       "channel": "Offsideahdaff",
-      "goals": 0,
-      "with_video": 0
+      "goals": 2,
+      "with_video": 1
     },
     {
       "channel": "GOOL53",
@@ -141,17 +141,18 @@
     }
   ],
   "goal_posts_by_channel": {
-    "FASTERGOALEGYY": 20,
+    "FASTERGOALEGYY": 21,
+    "OffsideOffside1": 16,
     "Koortk_Goals": 14,
-    "OffsideOffside1": 14,
-    "fastergoal30": 10
+    "fastergoal30": 12,
+    "Offsideahdaff": 2
   },
   "media": {
     "videos_downloaded": 0,
-    "images_downloaded": 16,
-    "skipped_too_big": 9,
-    "embed_lookups": 37,
-    "pruned_files": 6,
+    "images_downloaded": 90,
+    "skipped_too_big": 0,
+    "embed_lookups": 0,
+    "pruned_files": 0,
     "max_video_mb": 8,
     "max_news_image_mb": 6
   },
@@ -160,14 +161,14 @@
       "handle": "OffsideOffside1",
       "posts": 20,
       "cats": {
-        "other": 10,
+        "other": 8,
         "news": 2,
-        "goal": 8
+        "goal": 10
       },
-      "added_news": 0,
-      "added_goals": 8,
+      "added_news": 1,
+      "added_goals": 2,
       "added_lineups": 0,
-      "images": 0,
+      "images": 1,
       "videos": 0,
       "status": "ok"
     },
@@ -175,11 +176,11 @@
       "handle": "FASTERGOALEGYY",
       "posts": 20,
       "cats": {
-        "news": 6,
-        "goal": 14
+        "goal": 15,
+        "news": 5
       },
       "added_news": 0,
-      "added_goals": 8,
+      "added_goals": 1,
       "added_lineups": 0,
       "images": 0,
       "videos": 0,
@@ -189,17 +190,16 @@
       "handle": "fastergoal30",
       "posts": 20,
       "cats": {
-        "result": 2,
         "transfer": 1,
         "lineup": 1,
         "news": 8,
-        "goal": 4,
+        "goal": 6,
         "other": 4
       },
-      "added_news": 0,
-      "added_goals": 4,
+      "added_news": 3,
+      "added_goals": 2,
       "added_lineups": 0,
-      "images": 0,
+      "images": 3,
       "videos": 0,
       "status": "ok"
     },
@@ -211,10 +211,10 @@
         "transfer": 2,
         "other": 5
       },
-      "added_news": 0,
+      "added_news": 15,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 15,
       "videos": 0,
       "status": "ok"
     },
@@ -224,10 +224,10 @@
       "cats": {
         "news": 20
       },
-      "added_news": 0,
+      "added_news": 1,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 1,
       "videos": 0,
       "status": "ok"
     },
@@ -238,10 +238,10 @@
         "goal": 19,
         "news": 1
       },
-      "added_news": 0,
+      "added_news": 1,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 1,
       "videos": 0,
       "status": "ok"
     },
@@ -259,6 +259,23 @@
       "status": "ok"
     },
     {
+      "handle": "YSMSPRZ72",
+      "posts": 20,
+      "cats": {
+        "lineup": 2,
+        "news": 6,
+        "goal": 6,
+        "other": 2,
+        "channel": 4
+      },
+      "added_news": 6,
+      "added_goals": 0,
+      "added_lineups": 0,
+      "images": 5,
+      "videos": 0,
+      "status": "ok"
+    },
+    {
       "handle": "Europaking_md26",
       "posts": 20,
       "cats": {
@@ -266,10 +283,10 @@
         "other": 2,
         "result": 2
       },
-      "added_news": 0,
+      "added_news": 16,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 12,
       "videos": 0,
       "status": "ok"
     },
@@ -277,10 +294,11 @@
       "handle": "RealMadridNewsHD",
       "posts": 20,
       "cats": {
-        "news": 14,
-        "other": 6
+        "news": 13,
+        "other": 6,
+        "channel": 1
       },
-      "added_news": 0,
+      "added_news": 13,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -294,7 +312,7 @@
         "news": 19,
         "other": 1
       },
-      "added_news": 0,
+      "added_news": 10,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -305,11 +323,10 @@
       "handle": "Milan_Arabic",
       "posts": 20,
       "cats": {
-        "transfer": 4,
-        "other": 1,
-        "news": 15
+        "news": 17,
+        "transfer": 3
       },
-      "added_news": 0,
+      "added_news": 6,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -320,11 +337,11 @@
       "handle": "Ahly_News72",
       "posts": 20,
       "cats": {
-        "news": 16,
+        "news": 15,
         "channel": 1,
-        "transfer": 3
+        "transfer": 4
       },
-      "added_news": 0,
+      "added_news": 19,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -332,17 +349,19 @@
       "status": "ok"
     },
     {
-      "handle": "Koortk_Goals",
+      "handle": "Offsideahdaff",
       "posts": 19,
       "cats": {
-        "other": 2,
-        "news": 4,
-        "goal": 11
+        "other": 4,
+        "news": 6,
+        "lineup": 2,
+        "channel": 4,
+        "goal": 2
       },
-      "added_news": 0,
-      "added_goals": 5,
+      "added_news": 6,
+      "added_goals": 2,
       "added_lineups": 0,
-      "images": 0,
+      "images": 4,
       "videos": 0,
       "status": "ok"
     },
@@ -355,10 +374,27 @@
         "lineup": 3,
         "other": 3
       },
-      "added_news": 0,
+      "added_news": 3,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 3,
+      "videos": 0,
+      "status": "ok"
+    },
+    {
+      "handle": "mercato077",
+      "posts": 19,
+      "cats": {
+        "news": 10,
+        "channel": 3,
+        "lineup": 2,
+        "transfer": 2,
+        "goal": 2
+      },
+      "added_news": 12,
+      "added_goals": 0,
+      "added_lineups": 0,
+      "images": 13,
       "videos": 0,
       "status": "ok"
     },
@@ -366,13 +402,14 @@
       "handle": "RealMadrIdArabic18",
       "posts": 19,
       "cats": {
-        "other": 2,
-        "news": 17
+        "news": 17,
+        "other": 1,
+        "lineup": 1
       },
-      "added_news": 0,
+      "added_news": 17,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 15,
       "videos": 0,
       "status": "ok"
     },
@@ -385,7 +422,7 @@
         "lineup": 2,
         "transfer": 1
       },
-      "added_news": 0,
+      "added_news": 13,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -400,7 +437,7 @@
         "transfer": 4,
         "other": 1
       },
-      "added_news": 0,
+      "added_news": 6,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -408,18 +445,17 @@
       "status": "ok"
     },
     {
-      "handle": "Offsideahdaff",
+      "handle": "Koortk_Goals",
       "posts": 18,
       "cats": {
-        "news": 8,
-        "other": 5,
-        "lineup": 3,
-        "channel": 1
+        "other": 2,
+        "news": 4,
+        "goal": 10
       },
-      "added_news": 0,
+      "added_news": 3,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 1,
       "videos": 0,
       "status": "ok"
     },
@@ -433,10 +469,10 @@
         "lineup": 1,
         "channel": 1
       },
-      "added_news": 0,
+      "added_news": 9,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 6,
       "videos": 0,
       "status": "ok"
     },
@@ -456,40 +492,6 @@
       "status": "ok"
     },
     {
-      "handle": "YSMSPRZ72",
-      "posts": 18,
-      "cats": {
-        "news": 7,
-        "lineup": 4,
-        "transfer": 1,
-        "goal": 3,
-        "other": 1,
-        "channel": 2
-      },
-      "added_news": 0,
-      "added_goals": 0,
-      "added_lineups": 0,
-      "images": 0,
-      "videos": 0,
-      "status": "ok"
-    },
-    {
-      "handle": "mercato077",
-      "posts": 18,
-      "cats": {
-        "news": 12,
-        "transfer": 2,
-        "lineup": 3,
-        "channel": 1
-      },
-      "added_news": 0,
-      "added_goals": 0,
-      "added_lineups": 0,
-      "images": 0,
-      "videos": 0,
-      "status": "ok"
-    },
-    {
       "handle": "Akhbar_Alkora",
       "posts": 18,
       "cats": {
@@ -497,10 +499,10 @@
         "other": 1,
         "lineup": 6
       },
-      "added_news": 0,
+      "added_news": 11,
       "added_goals": 0,
-      "added_lineups": 0,
-      "images": 0,
+      "added_lineups": 1,
+      "images": 6,
       "videos": 0,
       "status": "ok"
     },
@@ -511,7 +513,7 @@
         "news": 14,
         "other": 3
       },
-      "added_news": 0,
+      "added_news": 14,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -522,15 +524,15 @@
       "handle": "sport_news_6",
       "posts": 16,
       "cats": {
-        "news": 5,
-        "other": 7,
         "lineup": 3,
-        "channel": 1
+        "news": 5,
+        "other": 5,
+        "channel": 3
       },
-      "added_news": 0,
+      "added_news": 5,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 4,
       "videos": 0,
       "status": "ok"
     },
@@ -541,7 +543,7 @@
         "news": 13,
         "transfer": 2
       },
-      "added_news": 0,
+      "added_news": 15,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
