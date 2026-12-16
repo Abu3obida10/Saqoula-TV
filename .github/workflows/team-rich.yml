@@ -1,7 +1,7 @@
 name: Team rich data
 
 # بيانات غنية بالأرقام لكل فريق ولاعب → docs/data/teams_rich.json + squads.json
-# + players_rich.json + team_form.json + آخر 5 مواسم. كل 12 ساعة، والكاش جوه الملفات.
+# + players_rich.json + team_form.json + آخر 5 مواسم. كل 12 ساعة.
 # مستقل عن collect.yml (اللي بيشتغل كل 30 دقيقة) عشان ما يبطّئهوش.
 
 on:
@@ -29,11 +29,14 @@ jobs:
           python -m py_compile scripts/collect_team_rich.py
           python scripts/collect_team_rich.py
 
+      # كاش التاريخ بيتشال قبل الخطوة: التشغيلة نفسها كل 12 ساعة، وكده كل موسم
+      # بيتطلب من جديد بدل ما كاش ناقص (seasons_done فاضي) يمنع التحديث 12 ساعة.
       - name: Seasons history (last 5) — continue on error
         continue-on-error: true
         timeout-minutes: 15
         run: |
           python -m py_compile scripts/collect_team_history.py
+          rm -f docs/data/team_history_cache.json
           python scripts/collect_team_history.py
 
       - name: Commit data
