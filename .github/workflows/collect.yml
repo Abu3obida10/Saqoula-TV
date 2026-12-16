@@ -207,6 +207,16 @@ jobs:
         timeout-minutes: 6
         run: python scripts/collect_results_upcoming.py --only index
 
+      # 0.80: محرك الترجمة لكل محتوى أجنبي — نفس سكربت news.yml. النص الأصلي ما
+      # بيتلمسش والترجمة في حقل _ar لوحده. العربي الرسمي (team_names / player_names /
+      # venue_names / player_names_ar.json) قبل الآلي، وأسماء اللاعبين ممنوع تتترجم
+      # آليًا. كاش docs/data/.translate_cache.json → التقرير translation_report.json
+      # (بيشتغل هنا على fixtures/results/previews؛ الأخبار بتتترجم في news.yml)
+      - name: Translate foreign content
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python scripts/translate.py --only fixtures,results,previews
+
       # تقرير أرقام جودة البيانات من fixtures.json النهائي (بعد كل المصادر):
       # كام مباراة ليها تشكيل كامل وحكم وملعب وقناة وحضور → docs/data/stats_report.json
       - name: Data quality stats

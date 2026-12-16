@@ -43,6 +43,16 @@ jobs:
         timeout-minutes: 10
         run: python scripts/build_match_previews.py --hours 48
 
+      # محرك الترجمة (0.80): أي خبر أجنبي → title_ar / summary_ar / body_ar،
+      # والنص الأصلي في مكانه زي ما هو. كشف اللغة من النص نفسه (نسبة الحروف
+      # العربية < 20% = أجنبي) لأن news.json مفيهوش حقل lang أصلاً.
+      # المصادر: جوجل غير الرسمي ثم MyMemory ثم LibreTranslate + كاش
+      # docs/data/.translate_cache.json. الأرقام في docs/data/translation_report.json
+      - name: Translate foreign content
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scripts/translate.py --only news,previews
+
       - name: Commit data
         run: |
           git config user.name "saqoula-data"
