@@ -1,22 +1,22 @@
 {
- "updated_at": "2026-12-16T23:42:44+02:00",
+ "updated_at": "2026-12-17T00:41:13+02:00",
  "rule": "التنظيف بيشيل اللي ميت بس: صف مكرر، حقل تزييني فاضي في كل الصفوف (SAFE_STRIP)، ورابط بيرجع 404/410. حقول التطبيق الأساسية ما بتتشالش. مفيش حقل بيتملى بقيمة مخترعة.",
  "files": {
   "fixtures.json#matches": {
-   "rows_before": 88,
-   "rows_after": 88
+   "rows_before": 74,
+   "rows_after": 74
   },
   "fixtures.json#results": {
-   "rows_before": 69,
-   "rows_after": 69
+   "rows_before": 59,
+   "rows_after": 59
   },
   "fixtures_upcoming.json#matches": {
-   "rows_before": 72,
-   "rows_after": 72
+   "rows_before": 49,
+   "rows_after": 49
   },
   "results_recent.json#matches": {
-   "rows_before": 69,
-   "rows_after": 69
+   "rows_before": 59,
+   "rows_after": 59
   },
   "matches.json": {
    "rows_before": 3,
@@ -30,8 +30,32 @@
  "duplicates": [],
  "duplicates_merged": 0,
  "fields_merged": 0,
- "fields_removed": [],
- "fields_removed_count": 0,
+ "fields_removed": [
+  {
+   "file": "fixtures_upcoming.json#matches",
+   "fields": [
+    "channel_en",
+    "commentator_ar",
+    "platform",
+    "platform_ar",
+    "referee_ar"
+   ]
+  },
+  {
+   "file": "results_recent.json#matches",
+   "fields": [
+    "platform",
+    "platform_ar"
+   ]
+  },
+  {
+   "file": "matches.json",
+   "fields": [
+    "referee_ar"
+   ]
+  }
+ ],
+ "fields_removed_count": 8,
  "links_checked": 300,
  "links_dead": [],
  "links_removed": 0,
@@ -39,11 +63,11 @@
  "assets_removed": 0,
  "errors": [],
  "totals": {
-  "rows_before": 360,
-  "rows_after": 360,
+  "rows_before": 303,
+  "rows_after": 303,
   "duplicates_merged": 0,
   "fields_merged": 0,
-  "fields_removed": 0,
+  "fields_removed": 8,
   "links_checked": 300,
   "links_removed": 0,
   "assets_removed": 0

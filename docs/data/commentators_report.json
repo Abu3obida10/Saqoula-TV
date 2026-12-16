@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T23:42:43+02:00",
+ "updated_at": "2026-12-17T00:41:12+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -13,20 +13,16 @@
   "worker_entries": 538,
   "livefeed_entries": 27
  },
- "fixtures_rows": 88,
- "upcoming_rows": 72,
+ "fixtures_rows": 74,
+ "upcoming_rows": 49,
  "coverage_week": {
   "before": {
-   "window_from": "2026-12-16",
-   "window_to": "2026-12-23",
-   "matches": 88,
-   "with_commentator": 34,
-   "percent": 38.6,
+   "window_from": "2026-12-17",
+   "window_to": "2026-12-24",
+   "matches": 74,
+   "with_commentator": 21,
+   "percent": 28.4,
    "by_day": {
-    "2026-12-16": {
-     "matches": 16,
-     "with": 13
-    },
     "2026-12-17": {
      "matches": 25,
      "with": 18
@@ -39,8 +35,8 @@
      "matches": 26,
      "with": 0
     },
-    "2026-12-21": {
-     "matches": 4,
+    "2026-12-20": {
+     "matches": 2,
      "with": 0
     },
     "2026-12-22": {
@@ -49,21 +45,21 @@
     },
     "2026-12-23": {
      "matches": 5,
+     "with": 0
+    },
+    "2026-12-24": {
+     "matches": 4,
      "with": 0
     }
    }
   },
   "after": {
-   "window_from": "2026-12-16",
-   "window_to": "2026-12-23",
-   "matches": 88,
-   "with_commentator": 35,
-   "percent": 39.8,
+   "window_from": "2026-12-17",
+   "window_to": "2026-12-24",
+   "matches": 74,
+   "with_commentator": 21,
+   "percent": 28.4,
    "by_day": {
-    "2026-12-16": {
-     "matches": 16,
-     "with": 14
-    },
     "2026-12-17": {
      "matches": 25,
      "with": 18
@@ -76,8 +72,8 @@
      "matches": 26,
      "with": 0
     },
-    "2026-12-21": {
-     "matches": 4,
+    "2026-12-20": {
+     "matches": 2,
      "with": 0
     },
     "2026-12-22": {
@@ -87,54 +83,32 @@
     "2026-12-23": {
      "matches": 5,
      "with": 0
+    },
+    "2026-12-24": {
+     "matches": 4,
+     "with": 0
     }
    }
   }
  },
- "added": 1,
- "already_had": 17,
- "matched_rows": 21,
- "conflicts": [
-  {
-   "match": "المصري × غزل المحلة",
-   "date": "2026-12-16",
-   "kept": "محمد عفيفي",
-   "skipped": "محمد مصطفى عفيفي",
-   "source": "ys:ysscores"
-  },
-  {
-   "match": "جيرونا × ألافيس",
-   "date": "2026-12-16",
-   "kept": "عبد العزيز السبر",
-   "skipped": "عبدالعزيز السبر",
-   "source": "ys:ysscores"
-  },
-  {
-   "match": "ليفربول × بورنموث",
-   "date": "2026-12-16",
-   "kept": "عبد الله الغامدي",
-   "skipped": "عبدالله الغامدي",
-   "source": "ysscores page"
-  }
- ],
- "added_by_source": {
-  "ys:ysscores": 1
- },
+ "added": 0,
+ "already_had": 7,
+ "matched_rows": 7,
+ "conflicts": [],
+ "added_by_source": {},
  "per_file": {
   "fixtures": {
-   "added": 1,
-   "already": 11,
-   "matched": 15,
-   "unmatched": 73,
-   "added_by_source": {
-    "ys:ysscores": 1
-   }
-  },
-  "upcoming": {
    "added": 0,
    "already": 6,
    "matched": 6,
-   "unmatched": 66,
+   "unmatched": 68,
+   "added_by_source": {}
+  },
+  "upcoming": {
+   "added": 0,
+   "already": 1,
+   "matched": 1,
+   "unmatched": 48,
    "added_by_source": {}
   }
  }
