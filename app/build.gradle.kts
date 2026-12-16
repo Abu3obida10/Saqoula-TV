@@ -26,8 +26,8 @@ android {
         // 0.78.0: قسم «الوعظ» بقى «الإنشاء والابتهالات»، والعدّاد «X توشيح وإنشاد»
         // بدل «X شيوخ • Y محاضرة»، ونصوص الشاشة كلها تواشيح ومنشدين.
         // 0.80.0: شاشة «الترتيب» — الهيدر والتبويبات وصف العناوين ثابتين فوق بخلفية صلبة، والقايمة contentPadding قد الباند، صفوف 44dp.
-        versionCode = 101
-        versionName = "0.85.1"
+        versionCode = 102
+        versionName = "0.85.2"
     }
 
     signingConfigs {
@@ -206,4 +206,7 @@ dependencies {
 
     // 0.82.0: zxing لتوليد كود QR لاستيراد القوايم من الموبايل.
     implementation("com.google.zxing:core:3.5.3")
+
+    // صور اللاعبين في ملعب التشكيل — Coil.
+    implementation("io.coil-kt:coil-compose:2.7.0")
 }

@@ -65,6 +65,7 @@ data class LineupPlayer(
     val number: Int?,
     val position: String?,
     val rating: Double?,
+    val image: String? = null,
 ) {
     val displayName: String
         get() = cleanName(nameAr) ?: cleanName(name) ?: ""
@@ -77,6 +78,8 @@ data class GameLineup(
     val away: List<LineupPlayer>,
     val homeBench: List<LineupPlayer> = emptyList(),
     val awayBench: List<LineupPlayer> = emptyList(),
+    val homeFormation: String? = null,
+    val awayFormation: String? = null,
 ) {
     val isComplete: Boolean get() = home.size >= 11 && away.size >= 11
 }
@@ -246,6 +249,12 @@ object GameDetailsRepository {
             away = away,
             homeBench = homeBench,
             awayBench = awayBench,
+            homeFormation = cleanName(raw?.optString("home_formation"))
+                ?: cleanName(item.optString("home_formation"))
+                ?: formation,
+            awayFormation = cleanName(raw?.optString("away_formation"))
+                ?: cleanName(item.optString("away_formation"))
+                ?: formation,
         )
     }
 
@@ -265,6 +274,9 @@ object GameDetailsRepository {
                 number = readInt(item, "number"),
                 position = cleanName(item.optString("position")),
                 rating = readDouble(item, "rating"),
+                image = cleanName(item.optString("image"))
+                    ?: cleanName(item.optString("photo"))
+                    ?: cleanName(item.optString("photo_url")),
             )
         }
         return players
