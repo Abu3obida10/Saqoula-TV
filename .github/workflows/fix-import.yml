@@ -1,5 +1,7 @@
 name: fix-iptv-import
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,8 +17,9 @@ jobs:
           F=app/src/main/java/com/saqoula/tv/ui/IptvQrImportScreen.kt
           if grep -q "^import com.saqoula.tv.data.IptvSource$" "$F"; then
             echo "already present"
-          else
-            python3 - "$F" <<'PY'
+            exit 0
+          fi
+          python3 - "$F" <<'PY'
 import sys
 p=sys.argv[1]
 s=open(p,encoding='utf-8').read()
@@ -26,13 +29,11 @@ s=s.replace(old,'import com.saqoula.tv.data.IptvSource\nimport com.saqoula.tv.da
 open(p,'w',encoding='utf-8').write(s)
 print('patched')
 PY
-          fi
-      - name: delete this workflow
-        run: rm -f .github/workflows/fix-import.yml
-      - name: commit
+      - name: commit and self-delete
         run: |
           git config user.name "Abu3obida10"
           git config user.email "mostafahassan1582000@gmail.com"
+          rm -f .github/workflows/fix-import.yml
           git add -A
-          git commit -m "fix: import IptvSource (build 0.82 compile error)" || echo "nothing"
+          git commit -m "fix: import IptvSource الناقص (سبب فشل البناء)" || echo nothing
           git push origin HEAD:main
