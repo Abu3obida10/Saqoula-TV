@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -24,13 +25,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
+import com.saqoula.tv.data.GoalClip
+import com.saqoula.tv.data.GoalClipsRepository
+import com.saqoula.tv.data.GoalLink
 import com.saqoula.tv.data.NewsFeed
 import com.saqoula.tv.data.NewsItem
+import com.saqoula.tv.data.asClip
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
@@ -47,101 +53,139 @@ import com.saqoula.tv.ui.theme.SoftWhite
  * 0.67.0 — من الحافة للحافة: هامش 8dp أفقي وبلا حشو رأسي، الهيدر 44dp،
  * أول صف ملزوق تحت الهيدر، والقايمة weight(1f) بصفوف 44dp وخط 15sp
  * وصورة 34dp — تتشاف من بعيد على 55 بوصة.
+ *
+ * 0.75.0 — كل خبر فيه هدف بقى قدامه زرار «شاهد الآن»: ضغطة واحدة بتشغّل
+ * الفيديو في مشغّل الأهداف الداخلي، من غير ما يفتح الخبر ولا متصفح.
  */
 @Composable
 fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
-    BackHandler { onBack() }
-
     var items by remember { mutableStateOf<List<NewsItem>>(emptyList()) }
+    var clips by remember { mutableStateOf<List<GoalClip>>(emptyList()) }
     var loaded by remember { mutableStateOf(false) }
+    var playing by remember { mutableStateOf<GoalClip?>(null) }
+
+    BackHandler {
+        if (playing != null) playing = null else onBack()
+    }
 
     LaunchedEffect(Unit) {
         items = RemoteData.newsItems().orEmpty()
+        clips = runCatching { GoalClipsRepository.all() }.getOrDefault(emptyList())
         loaded = true
     }
 
-    GradientBackdrop {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
-        ) {
-            Row(
+    Box(modifier = Modifier.fillMaxSize()) {
+        GradientBackdrop {
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(FAITH_HEADER_DP.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    .fillMaxSize()
+                    .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "الأخبار",
-                        color = Gold,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                    )
-                    Text(
-                        text = if (items.isEmpty()) {
-                            "آخر الأخبار الرياضية"
-                        } else {
-                            "${items.size} خبر • الأحدث فوق"
-                        },
-                        color = Muted,
-                        fontSize = 11.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                FaithBackButton(onBack = onBack)
-            }
-
-            when {
-                items.isNotEmpty() -> LazyColumn(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    contentPadding = PaddingValues(vertical = 2.dp),
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(FAITH_HEADER_DP.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    itemsIndexed(items = items) { index, item ->
-                        NewsRow(
-                            item = item,
-                            index = index,
-                            onOpen = { onOpenArticle(item) },
-                            modifier = Modifier.fillMaxWidth(),
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "الأخبار",
+                            color = Gold,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                        )
+                        Text(
+                            text = if (items.isEmpty()) {
+                                "آخر الأخبار الرياضية"
+                            } else {
+                                "${items.size} خبر • الأحدث فوق"
+                            },
+                            color = Muted,
+                            fontSize = 11.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
+                    FaithBackButton(onBack = onBack)
                 }
 
-                loaded -> Text(
-                    text = "مفيش أخبار متاحة دلوقتي — جرّب تاني بعد شوية",
-                    color = SoftWhite,
-                    fontSize = 15.sp,
-                )
+                when {
+                    items.isNotEmpty() -> LazyColumn(
+                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        contentPadding = PaddingValues(vertical = 2.dp),
+                    ) {
+                        itemsIndexed(items = items) { index, item ->
+                            NewsRow(
+                                item = item,
+                                index = index,
+                                clip = clipForNewsItem(item, clips),
+                                onWatch = { clip -> playing = clip },
+                                onOpen = { onOpenArticle(item) },
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
 
-                else -> Text(
-                    text = "بنجهّز الأخبار…",
-                    color = Muted,
-                    fontSize = 15.sp,
+                    loaded -> Text(
+                        text = "مفيش أخبار متاحة دلوقتي — جرّب تاني بعد شوية",
+                        color = SoftWhite,
+                        fontSize = 15.sp,
+                    )
+
+                    else -> Text(
+                        text = "بنجهّز الأخبار…",
+                        color = Muted,
+                        fontSize = 15.sp,
+                    )
+                }
+
+                FaithStatus(
+                    text = if (items.isEmpty()) "بنحدّث…" else "${items.size} خبر • الأحدث فوق",
                 )
             }
+        }
 
-            FaithStatus(
-                text = if (items.isEmpty()) "بنحدّث…" else "${items.size} خبر • الأحدث فوق",
-            )
+        val playingClip = playing
+        if (playingClip != null) {
+            Box(modifier = Modifier.fillMaxSize().background(Color(0xFF05080F))) {
+                GoalClipPlayerScreen(
+                    clips = clips,
+                    startClipId = playingClip.id,
+                    onBack = { playing = null },
+                )
+            }
         }
     }
+}
+
+/** خبر فيه هدف: يا إما الهدف جاي معاه في news.json، يا إما بوست الهدف نفسه. */
+private fun clipForNewsItem(item: NewsItem, clips: List<GoalClip>): GoalClip? {
+    item.goal?.asClip(item.title, item.link)?.let { return it }
+    return GoalLink.clipForLink(clips, item.link)
 }
 
 private val NewsRowHeight = 44.dp
 private val NewsThumb = 34.dp
 
 @Composable
-private fun NewsRow(item: NewsItem, index: Int, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+private fun NewsRow(
+    item: NewsItem,
+    index: Int,
+    clip: GoalClip?,
+    onWatch: (GoalClip) -> Unit,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     val relative = NewsFeed.relativeTime(item.publishedAt)
     // خبر من غير لينك مش بيكد التركيز على الفاضي: العنصر بيتعرض بس مش قابل للضغط.
     val canOpen = item.link != null
+    val hasVideo = clip != null && clip.playable
+    val playedClip = clip
 
     Row(
         modifier = modifier
@@ -167,6 +211,12 @@ private fun NewsRow(item: NewsItem, index: Int, onOpen: () -> Unit, modifier: Mo
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
+        if (hasVideo && playedClip != null) {
+            WatchNowButton(
+                compact = true,
+                onClick = { onWatch(playedClip) },
+            )
+        }
         Text(
             text = item.source ?: "مصدر غير معروف",
             color = Gold,
