@@ -2,6 +2,8 @@ package com.saqoula.tv.data
 
 import android.content.Context
 import com.saqoula.tv.net.NetGate
+import java.text.Collator
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -9,7 +11,7 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** صف لاعب في جدول «الأهداف والاسيست» (0.32.0). أي حقل ناقص في الملف = null. */
+/** صف لاعب في جدول الهــدافين (0.79.0). أي حقل ناقص في الملف = null. */
 data class PlayerStatRow(
     val rank: Int?,
     val name: String,
@@ -39,12 +41,27 @@ data class PlayerStatsTable(
 )
 
 /**
- * قراءة `scorers_<club>.json` لشاشة «الأهداف والاسيست».
+ * 0.79.0 — بطولة واحدة من فهرس الهدافين `scorers_index.json`.
  *
- * ليه ملف جديد مش [TeamRepository]؟ عشان شاشة «الهدافين» القديمة تقرا نفس الملفات
- * بنفس الشكل وما تتغيرش. هنا بنقرا الحقول الزيادة كمان (assists / penalty_goals /
- * penalty_missed / rating / yellow_cards / red_cards)، وأي حقل مش موجود بيفضل null
- * عشان الشاشة تكتب «—» بدل رقم مش حقيقي.
+ * التطبيق بيتابع 23 بطولة في السكربت، 22 منهم ليهم ملف هدافين فعلي (كأس العالم
+ * تحت 17 بيرجع صفر لاعبين فمش بيدخل الفهرس). كل ملف فيه 15 هداف بالعربي والإنجليزي.
+ */
+data class ScorerCompetition(
+    val id: Int,
+    val name: String,
+    val nameAr: String,
+    val file: String,
+    val players: Int,
+    val currentSeason: Boolean,
+)
+
+/**
+ * قراءة `scorers_index.json` وملفات `scorers_<id>.json` لشاشة «الهدافين».
+ *
+ * ليه ملف جديد مش [TeamRepository]؟ عشان الشاشة القديمة كانت بتقرا 3 ملفات أندية
+ * بس (scorers_ahly / madrid / united) وبتاخد الاسم الإنجليزي `name`، فطلعت 3 تبويبات
+ * وأسماء إنجليزي. هنا بنقرا فهرس البطولات وبنفضّل `player_ar` على `name`، وأي حقل
+ * مش موجود بيفضل null عشان الشاشة ما تكتبش رقم مش حقيقي.
  *
  * الشبكة بتمشي على نفس بوابة [NetGate] (حد 3 طلبات في نفس الوقت) وبتتحفظ في
  * [DataCache]، ولو النت قطع بترجع آخر نسخة محفوظة، ولو مفيش خالص بترجع null من غير كرش.
@@ -55,6 +72,79 @@ object ScorerStats {
         "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/data/"
 
     private const val TIMEOUT_MS = 15000
+
+    /** فهرس البطولات. */
+    private const val INDEX_FILE = "scorers_index.json"
+
+    /** بطولات فرق صاحب المشروع المفضلة (الأهلي · ريال مدريد · مانشستر يونايتد) — الأول في الشريط. */
+    private val FavoriteCompetitions = listOf(552, 11, 7)
+
+    // ----------------------------------------------------------------
+    // الفهرس
+    // ----------------------------------------------------------------
+
+    /**
+     * كل البطولات اللي ليها ملف هدافين، مرتّبة: بطولات الفرق المفضلة الأول
+     * (المصري · الإسباني · الإنجليزي) وبعدها الباقي أبجديًا بالاسم العربي.
+     */
+    suspend fun competitions(context: Context): List<ScorerCompetition> {
+        val fresh = fetch(BASE_URL + INDEX_FILE)
+        val text = if (fresh != null) {
+            withContext(Dispatchers.IO) { DataCache.write(INDEX_FILE, fresh) }
+            fresh
+        } else {
+            withContext(Dispatchers.IO) { DataCache.read(INDEX_FILE) ?: readAsset(context, INDEX_FILE) }
+        } ?: return emptyList()
+        return runCatching { parseIndex(text) }.getOrDefault(emptyList())
+    }
+
+    /** قراءة الفهرس من نص JSON. */
+    fun parseIndex(text: String): List<ScorerCompetition> {
+        val root = JSONObject(text)
+        val array = root.optJSONArray("competitions") ?: return emptyList()
+        val list = mutableListOf<ScorerCompetition>()
+        for (position in 0 until array.length()) {
+            val item = array.optJSONObject(position) ?: continue
+            val id = item.optInt("competition_id", -1)
+            if (id <= 0) continue
+            // 5582 (كأس العالم تحت 17) بيرجع صفر لاعبين — تبويب فاضي مش بيدخل الشريط.
+            if (item.optInt("players", 0) <= 0) continue
+            val nameAr = item.optString("name_ar").trim().ifBlank {
+                item.optString("competition").trim()
+            }
+            if (nameAr.isBlank()) continue
+            list += ScorerCompetition(
+                id = id,
+                name = item.optString("competition").trim(),
+                nameAr = nameAr,
+                file = item.optString("file").trim().ifBlank { "scorers_$id.json" },
+                players = item.optInt("players", 0),
+                currentSeason = item.optBoolean("is_current_season", false),
+            )
+        }
+        return order(list)
+    }
+
+    /** المفضلة الأول بترتيبها، والباقي أبجديًا (ترتيب عربي حقيقي مش ترتيب يونيكود). */
+    private fun order(list: List<ScorerCompetition>): List<ScorerCompetition> {
+        if (list.isEmpty()) return emptyList()
+        val collator = runCatching { Collator.getInstance(Locale("ar", "EG")) }.getOrNull()
+        val comparator = Comparator<ScorerCompetition> { first, second ->
+            collator?.compare(first.nameAr, second.nameAr)
+                ?: first.nameAr.compareTo(second.nameAr)
+        }
+        val favorites = FavoriteCompetitions.mapNotNull { id ->
+            list.firstOrNull { it.id == id }
+        }
+        val rest = list
+            .filter { competition -> FavoriteCompetitions.none { it == competition.id } }
+            .sortedWith(comparator)
+        return favorites + rest
+    }
+
+    // ----------------------------------------------------------------
+    // الجداول
+    // ----------------------------------------------------------------
 
     fun parse(text: String): PlayerStatsTable {
         val root = JSONObject(text)
@@ -72,16 +162,23 @@ object ScorerStats {
         )
     }
 
+    /** جدول بطولة من الفهرس. */
+    suspend fun load(context: Context, competition: ScorerCompetition): PlayerStatsTable? =
+        loadFile(context, competition.file)
+
+    /** جدول من ملف نادي (`scorers_<club>.json`) — الشاشات القديمة. */
+    suspend fun load(context: Context, clubId: String): PlayerStatsTable? =
+        loadFile(context, "scorers_$clubId.json")
+
     /**
      * الجدول من الشبكة (وبيتحفظ في الكاش)، وإلا آخر نسخة محفوظة، وإلا الملف
      * المضمّن في التطبيق، وإلا null.
      */
-    suspend fun load(context: Context, clubId: String): PlayerStatsTable? {
-        val fileName = "scorers_$clubId.json"
+    private suspend fun loadFile(context: Context, fileName: String): PlayerStatsTable? {
         val fresh = fetch(BASE_URL + fileName)
         if (fresh != null) {
             val parsed = runCatching { parse(fresh) }.getOrNull()
-            if (parsed != null) {
+            if (parsed != null && parsed.rows.isNotEmpty()) {
                 withContext(Dispatchers.IO) { DataCache.write(fileName, fresh) }
                 return parsed
             }
@@ -163,4 +260,6 @@ object ScorerStats {
         val value = optDouble(key, Double.NaN)
         return if (value.isNaN() || value <= 0.0) null else value
     }
+
+    private fun cleanName(raw: String?): String? = raw?.trim()?.takeUnless { it.isBlank() }
 }
