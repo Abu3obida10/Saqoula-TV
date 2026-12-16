@@ -87,12 +87,26 @@ internal fun IptvPlaylistsPanel(
     onAddM3u: () -> Unit,
     onAddXtream: () -> Unit,
     onImport: () -> Unit,
+    onQr: () -> Unit,
 ) {
     val accounts = sources.filter { it.kind == IptvKind.XTREAM }
     val lists = sources.filter { it.kind != IptvKind.XTREAM }
     val activeSources = sources.filter { it.active }
     val totalChannels = activeSources.sumOf { it.total }
     val idle = busyId == null
+
+    // 0.82.0: بحث في الحسابات لما يعدوا 8 (القايمة نفسها بتتمرر عادي).
+    var accountQuery by remember { mutableStateOf("") }
+    val shownAccounts = if (accountQuery.isBlank()) {
+        accounts
+    } else {
+        val needle = accountQuery.trim().lowercase()
+        accounts.filter { source ->
+            source.name.lowercase().contains(needle) ||
+                source.endpoint.lowercase().contains(needle) ||
+                source.user.orEmpty().lowercase().contains(needle)
+        }
+    }
 
     // 0.69.0: تقرير زرع الحسابات المبدئية + الزرع اليدوي.
     val seedContext = LocalContext.current
@@ -157,6 +171,7 @@ internal fun IptvPlaylistsPanel(
                 )
                 SmallButton(label = "إضافة قائمة M3U", enabled = idle, onAction = onAddM3u)
                 SmallButton(label = "استيراد من ملف", enabled = idle, onAction = onImport)
+                SmallButton(label = "استيراد من الموبايل (QR)", enabled = idle, onAction = onQr)
             }
         }
 
@@ -236,7 +251,17 @@ internal fun IptvPlaylistsPanel(
                     item(key = "accounts-title") {
                         SectionTitle("حسابات Xtream — ${accounts.size}")
                     }
-                    items(items = accounts, key = { source -> "acc:" + source.id }) { source ->
+                    if (accounts.size > 8) {
+                        item(key = "acc-search") {
+                            FormField(
+                                label = "بحث في الحسابات (${shownAccounts.size} من ${accounts.size})",
+                                value = accountQuery,
+                                hint = "اسم الحساب أو السيرفر",
+                                onChange = { accountQuery = it },
+                            )
+                        }
+                    }
+                    items(items = shownAccounts, key = { source -> "acc:" + source.id }) { source ->
                         XtreamAccountRow(
                             source = source,
                             busy = busyId == source.id,

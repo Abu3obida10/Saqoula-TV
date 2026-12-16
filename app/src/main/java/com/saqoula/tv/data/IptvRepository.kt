@@ -75,15 +75,15 @@ const val IPTV_GENERAL_GROUP = "قنوات عامة"
  */
 object IptvRepository {
 
-    const val MAX_CHANNELS = 800_000
+    const val MAX_CHANNELS = 1_500_000
     const val PAGE_SIZE = 200
-    const val MAX_SEARCH_HITS = 20_000
+    const val MAX_SEARCH_HITS = 60_000
     const val ALL_GROUPS = -1
 
     /** معرّف المصدر القديم (القائمة الواحدة اللي كانت على الجهاز). */
     const val LEGACY_SOURCE = "legacy"
 
-    private const val MAX_GROUPS = 4000
+    private const val MAX_GROUPS = 60_000
     private const val PREFS = "saqoula_iptv"
     private const val DATA = "channels.dat"
     private const val OFFSETS = "channels.off"

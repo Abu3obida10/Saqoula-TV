@@ -673,6 +673,10 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                             importTotal = 0
                             mode = IptvMode.Import
                         },
+                        onQr = {
+                            note = null
+                            mode = IptvMode.Qr
+                        },
                     )
 
                     IptvMode.AddM3u -> IptvM3uForm(
@@ -738,6 +742,19 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                         onClose = {
                             importError = null
                             mode = IptvMode.Playlists
+                        },
+                    )
+
+                    IptvMode.Qr -> IptvQrImportPanel(
+                        onClose = {
+                            note = null
+                            mode = IptvMode.Playlists
+                        },
+                        onImported = {
+                            scope.launch {
+                                sources = withContext(Dispatchers.IO) { IptvSources.list(context) }
+                                reloadToken += 1
+                            }
                         },
                     )
 
@@ -1016,7 +1033,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
 
 // ---------------------------------------------------------------------------
 
-private enum class IptvMode { Playlists, Browser, AddM3u, AddXtream, Import }
+private enum class IptvMode { Playlists, Browser, AddM3u, AddXtream, Import, Qr }
 
 private data class IptvPlay(val title: String, val subtitle: String, val url: String)
 
