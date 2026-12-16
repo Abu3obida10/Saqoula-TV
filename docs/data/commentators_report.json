@@ -1,0 +1,134 @@
+{
+ "updated_at": "2026-12-16T02:36:57+02:00",
+ "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
+ "sources": {
+  "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
+  "live-feed.net/tv-guide": "https://live-feed.net/tv-guide"
+ },
+ "fetch": [
+  "worker: fetched"
+ ],
+ "cache_entries": 544,
+ "cache": {
+  "worker_entries": 532,
+  "livefeed_entries": 12
+ },
+ "fixtures_rows": 88,
+ "upcoming_rows": 72,
+ "coverage_week": {
+  "before": {
+   "window_from": "2026-12-16",
+   "window_to": "2026-12-23",
+   "matches": 88,
+   "with_commentator": 29,
+   "percent": 33.0,
+   "by_day": {
+    "2026-12-16": {
+     "matches": 16,
+     "with": 9
+    },
+    "2026-12-17": {
+     "matches": 25,
+     "with": 18
+    },
+    "2026-12-18": {
+     "matches": 8,
+     "with": 2
+    },
+    "2026-12-19": {
+     "matches": 26,
+     "with": 0
+    },
+    "2026-12-21": {
+     "matches": 4,
+     "with": 0
+    },
+    "2026-12-22": {
+     "matches": 4,
+     "with": 0
+    },
+    "2026-12-23": {
+     "matches": 5,
+     "with": 0
+    }
+   }
+  },
+  "after": {
+   "window_from": "2026-12-16",
+   "window_to": "2026-12-23",
+   "matches": 88,
+   "with_commentator": 30,
+   "percent": 34.1,
+   "by_day": {
+    "2026-12-16": {
+     "matches": 16,
+     "with": 10
+    },
+    "2026-12-17": {
+     "matches": 25,
+     "with": 18
+    },
+    "2026-12-18": {
+     "matches": 8,
+     "with": 2
+    },
+    "2026-12-19": {
+     "matches": 26,
+     "with": 0
+    },
+    "2026-12-21": {
+     "matches": 4,
+     "with": 0
+    },
+    "2026-12-22": {
+     "matches": 4,
+     "with": 0
+    },
+    "2026-12-23": {
+     "matches": 5,
+     "with": 0
+    }
+   }
+  }
+ },
+ "added": 1,
+ "already_had": 10,
+ "matched_rows": 16,
+ "conflicts": [
+  {
+   "match": "المصري × غزل المحلة",
+   "date": "2026-12-16",
+   "kept": "محمد عفيفي",
+   "skipped": "محمد مصطفى عفيفي",
+   "source": "ysscores page"
+  },
+  {
+   "match": "ليفربول × بورنموث",
+   "date": "2026-12-16",
+   "kept": "عبد الله الغامدي",
+   "skipped": "عبدالله الغامدي",
+   "source": "ysscores page"
+  }
+ ],
+ "added_by_source": {
+  "tvguide:live-feed.net/tv-guide": 1
+ },
+ "per_file": {
+  "fixtures": {
+   "added": 1,
+   "already": 6,
+   "matched": 12,
+   "unmatched": 76,
+   "added_by_source": {
+    "tvguide:live-feed.net/tv-guide": 1
+   }
+  },
+  "upcoming": {
+   "added": 0,
+   "already": 4,
+   "matched": 4,
+   "unmatched": 68,
+   "added_by_source": {}
+  }
+ }
+}

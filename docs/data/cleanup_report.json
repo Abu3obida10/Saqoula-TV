@@ -1,0 +1,88 @@
+{
+ "updated_at": "2026-12-16T02:36:58+02:00",
+ "rule": "التنظيف بيشيل اللي ميت بس: صف مكرر، حقل فاضي في كل الصفوف، ورابط بيرجع 404/410. مفيش حقل بيتملى بقيمة مخترعة، والصفوف المكررة بتتوحد على (الفريقين + التاريخ) بنسخة مدموجة.",
+ "files": {
+  "fixtures.json#matches": {
+   "rows_before": 88,
+   "rows_after": 88
+  },
+  "fixtures.json#results": {
+   "rows_before": 68,
+   "rows_after": 68
+  },
+  "fixtures_upcoming.json#matches": {
+   "rows_before": 72,
+   "rows_after": 72
+  },
+  "results_recent.json#matches": {
+   "rows_before": 68,
+   "rows_after": 68
+  },
+  "matches.json": {
+   "rows_before": 3,
+   "rows_after": 3
+  },
+  "standings.json": {
+   "rows_before": 59,
+   "rows_after": 59
+  }
+ },
+ "duplicates": [],
+ "duplicates_merged": 0,
+ "fields_merged": 0,
+ "fields_removed": [
+  {
+   "file": "fixtures.json#matches",
+   "fields": [
+    "away_score",
+    "goals",
+    "home_score"
+   ]
+  },
+  {
+   "file": "fixtures_upcoming.json#matches",
+   "fields": [
+    "channel_en",
+    "platform",
+    "platform_ar"
+   ]
+  },
+  {
+   "file": "results_recent.json#matches",
+   "fields": [
+    "platform",
+    "platform_ar",
+    "referee_ar"
+   ]
+  },
+  {
+   "file": "matches.json",
+   "fields": [
+    "away_score",
+    "channels",
+    "goals",
+    "home_score",
+    "minute",
+    "scorers_away",
+    "scorers_home"
+   ]
+  }
+ ],
+ "fields_removed_count": 16,
+ "links_checked": 0,
+ "links_dead": [],
+ "links_removed": 0,
+ "assets_missing": [],
+ "assets_removed": 0,
+ "errors": [],
+ "totals": {
+  "rows_before": 358,
+  "rows_after": 358,
+  "duplicates_merged": 0,
+  "fields_merged": 0,
+  "fields_removed": 16,
+  "links_checked": 0,
+  "links_removed": 0,
+  "assets_removed": 0
+ }
+}
