@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-16T05:03:55.974216+02:00",
-  "duration_sec": 16.9,
+  "generated_at": "2026-12-16T06:37:14.266516+02:00",
+  "duration_sec": 15.5,
   "mode": "auto",
-  "group": 0,
+  "group": 1,
   "stopped_early": false,
   "competitions_total": 23,
   "processed": 23,
-  "written": 22,
-  "players_total": 330,
-  "no_stats_count": 1,
+  "written": 20,
+  "players_total": 300,
+  "no_stats_count": 3,
   "failed_count": 0,
   "competitions": [
     {
@@ -17,18 +17,10 @@
       "name_ar": "الدوري الإنجليزي",
       "season": 132,
       "is_current_season": true,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_7.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 5,
-        "with_penalties": 15,
-        "with_cards": 1,
-        "with_assists": 2,
-        "with_image": 15,
-        "with_name_ar": 15
-      }
+      "tables": []
     },
     {
       "competition_id": 11,
@@ -302,18 +294,10 @@
       "name_ar": "كأس العالم للأندية",
       "season": 26,
       "is_current_season": false,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_5096.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 7,
-        "with_penalties": 15,
-        "with_cards": 0,
-        "with_assists": 2,
-        "with_image": 15,
-        "with_name_ar": 2
-      }
+      "tables": []
     },
     {
       "competition_id": 5452,

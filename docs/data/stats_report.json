@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-16T05:10:11.219643+02:00",
+  "updated_at": "2026-12-16T06:46:08.084482+02:00",
   "fixtures_total": 88,
-  "lineups_complete": 43,
-  "lineups_complete_pct": 48.9,
-  "lineups_partial": 0,
+  "lineups_complete": 41,
+  "lineups_complete_pct": 46.6,
+  "lineups_partial": 2,
   "lineups_available_flag": 43,
   "lineups_complete_by_source": {
-    "365scores.com": 43
+    "365scores.com": 41
   },
   "lineups_365_games": 43,
-  "lineups_starters_total": 946,
+  "lineups_starters_total": 924,
   "referee": 39,
-  "referee_ar": 3,
+  "referee_ar": 39,
   "venue": 69,
-  "venue_ar": 55,
+  "venue_ar": 69,
   "attendance": 18,
   "channel": 43,
   "channels_list": 43,
@@ -31,7 +31,7 @@
     },
     "كأس ملك إسبانيا": {
       "total": 11,
-      "lineups_complete": 2,
+      "lineups_complete": 0,
       "referee": 8,
       "venue": 11,
       "channel": 9

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T05:09:31.951535+02:00",
+  "updated_at": "2026-12-16T06:40:03.292674+02:00",
   "page": "https://live-feed.net/tv-guide",
   "page_date": "2026-12-16",
   "server_offset_hours": 3.0,
@@ -26,17 +26,17 @@
   "with_satellites_after": 9,
   "with_commentator_ar": 13,
   "added_this_run": {
-    "channel": 4,
-    "commentator": 1,
-    "platform": 6,
-    "satellites": 9,
-    "channel_ar": 4,
-    "channel_en": 15,
-    "platform_ar": 6,
-    "commentator_ar": 1
+    "channel": 0,
+    "commentator": 0,
+    "platform": 0,
+    "satellites": 0,
+    "channel_ar": 0,
+    "channel_en": 0,
+    "platform_ar": 0,
+    "commentator_ar": 0
   },
   "cache_entries": 27,
-  "fixtures_filled_from_cache": 0,
+  "fixtures_filled_from_cache": 15,
   "matches_json_cards_linked": 0,
   "ysscore": {
     "url": "https://ysscore.com/matches",
@@ -67,10 +67,7 @@
           "tp": "12245 V 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4886861,
@@ -94,10 +91,7 @@
           "tp": "11013 H 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4906051,
@@ -112,13 +106,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "أحمد إبراهيم",
       "satellites": [],
-      "written": [
-        "channel",
-        "channel_ar",
-        "channel_en",
-        "platform",
-        "platform_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4906036,
@@ -133,13 +121,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "عبدالعزيز السبر",
       "satellites": [],
-      "written": [
-        "channel",
-        "channel_ar",
-        "channel_en",
-        "platform",
-        "platform_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4906029,
@@ -154,11 +136,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "عبد العزيز الزيد",
       "satellites": [],
-      "written": [
-        "channel_en",
-        "platform",
-        "platform_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4906027,
@@ -173,11 +151,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "محمد حسين",
       "satellites": [],
-      "written": [
-        "channel_en",
-        "platform",
-        "platform_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4906034,
@@ -192,13 +166,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "محمد الخامسي",
       "satellites": [],
-      "written": [
-        "channel",
-        "channel_ar",
-        "channel_en",
-        "platform",
-        "platform_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4906032,
@@ -213,11 +181,7 @@
       "platform_ar": "منصة شاهد",
       "commentator": "عائد العصيمي",
       "satellites": [],
-      "written": [
-        "channel_en",
-        "platform",
-        "platform_ar"
-      ]
+      "written": []
     },
     {
       "game_id": 4789400,
@@ -237,10 +201,7 @@
           "tp": "11919 H 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4789394,
@@ -260,10 +221,7 @@
           "tp": "11919 H 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4789399,
@@ -283,10 +241,7 @@
           "tp": "11919 H 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4856829,
@@ -310,12 +265,7 @@
           "tp": "11471 V 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "commentator",
-        "commentator_ar",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4804806,
@@ -335,10 +285,7 @@
           "tp": "11862 V 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4804805,
@@ -358,10 +305,7 @@
           "tp": "11862 V 27500"
         }
       ],
-      "written": [
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     },
     {
       "game_id": 4804799,
@@ -381,12 +325,7 @@
           "tp": "11977 V 27500"
         }
       ],
-      "written": [
-        "channel",
-        "channel_ar",
-        "channel_en",
-        "satellites"
-      ]
+      "written": []
     }
   ],
   "rejected": [

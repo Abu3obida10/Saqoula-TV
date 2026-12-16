@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T03:10:08Z",
+  "generated_at_utc": "2026-12-16T04:40:33Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -43,10 +43,10 @@
     "with_channels": 43,
     "with_satellites": 34,
     "without_channels": 45,
-    "channel_entries": 136,
+    "channel_entries": 133,
     "matched_by_worker": {
-      "exact": 42,
-      "unmatched": 42,
+      "exact": 41,
+      "unmatched": 43,
       "fuzzy": 4
     },
     "without_channel_reasons": {
@@ -55,7 +55,7 @@
     }
   },
   "channels_resolution": {
-    "exact": 133,
+    "exact": 130,
     "none": 3
   },
   "without_channel": [

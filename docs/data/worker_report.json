@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-16T05:09:34.237821+02:00",
+  "started_at": "2026-12-16T06:40:04.788441+02:00",
   "base": "https://madrid-live.mostafahassan1582000.workers.dev",
   "files": {
     "match_center.json": {
@@ -11,7 +11,7 @@
     },
     "live_ticks.json": {
       "ok": true,
-      "bytes": 3537246,
+      "bytes": 3537070,
       "error": null,
       "items": 415,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/live_ticks.json"
@@ -39,7 +39,7 @@
     },
     "competition_standings.json": {
       "ok": true,
-      "bytes": 1127512,
+      "bytes": 1127908,
       "error": null,
       "items": 85,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/competition_standings.json"
@@ -60,14 +60,14 @@
     },
     "match_channels.json": {
       "ok": true,
-      "bytes": 6578256,
+      "bytes": 6582481,
       "error": null,
       "items": 1254,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json"
     },
     "channels_frequencies.json": {
       "ok": true,
-      "bytes": 444727,
+      "bytes": 445763,
       "error": null,
       "items": 371,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/channels_frequencies.json"
@@ -192,7 +192,7 @@
   "live": {
     "rows": 0,
     "matched_to_our_game_id": 0,
-    "served_at_utc": "2026-12-16T03:09:44.972Z",
+    "served_at_utc": "2026-12-16T04:40:13.483Z",
     "fixtures_touched": 0
   },
   "fixtures_channels": {
@@ -221,7 +221,7 @@
     "files": 28,
     "rows": 375,
     "name_filled": 159,
-    "value_filled": 1,
+    "value_filled": 7,
     "files_matched": 20
   },
   "lineups": {
@@ -361,6 +361,6 @@
     "satellites": 27,
     "lineups": 76
   },
-  "finished_at": "2026-12-16T05:10:07.203404+02:00",
-  "seconds": 33.0
+  "finished_at": "2026-12-16T06:40:32.404322+02:00",
+  "seconds": 27.6
 }

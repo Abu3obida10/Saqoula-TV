@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T05:10:11.143196+02:00",
+  "updated_at": "2026-12-16T06:40:36.005032+02:00",
   "results": {
     "window_days": 4,
     "window_from": "2026-12-12",
@@ -25,7 +25,7 @@
     "with_venue": 69,
     "with_attendance": 46,
     "with_lineup": 0,
-    "with_logos": 38,
+    "with_logos": 61,
     "complete": 42,
     "by_competition": [
       {
@@ -132,7 +132,7 @@
     "with_starters": 27,
     "with_venue": 53,
     "with_referee": 26,
-    "with_logos": 45,
+    "with_logos": 68,
     "first_kickoff": "2026-12-17T16:45:00+02:00",
     "last_kickoff": "2026-12-23T20:00:00+02:00",
     "by_competition": [
