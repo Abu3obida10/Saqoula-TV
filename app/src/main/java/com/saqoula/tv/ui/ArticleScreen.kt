@@ -46,6 +46,7 @@ import com.saqoula.tv.data.NewsFeed
 import com.saqoula.tv.data.NewsItem
 import com.saqoula.tv.data.asClip
 import com.saqoula.tv.net.RemoteData
+import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
@@ -152,8 +153,8 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                    .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
+                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -206,11 +207,11 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                         val current = page
                         LazyColumn(
                             modifier = Modifier.fillMaxWidth().weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                             contentPadding = PaddingValues(vertical = 2.dp),
                         ) {
                             item(key = "headline") {
-                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Column(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
                                     Text(
                                         text = item?.title ?: title,
                                         color = SoftWhite,
@@ -250,7 +251,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                             if (goalClip != null) {
                                 item(key = "goal") {
                                     Row(
-                                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                                        modifier = Modifier.fillMaxWidth().padding(top = SaqoulaSpace.S4),
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                                     ) {
@@ -277,14 +278,14 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                             item(key = "browser") {
                                 Row(
                                     modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                                 ) {
                                     ChipButton(
                                         label = "اقرأ في المتصفح",
                                         onAction = { openInBrowser(context, safeLink) },
                                     )
                                 }
-                                Spacer(Modifier.height(8.dp))
+                                Spacer(Modifier.height(SaqoulaSpace.S8))
                             }
                         }
                     }

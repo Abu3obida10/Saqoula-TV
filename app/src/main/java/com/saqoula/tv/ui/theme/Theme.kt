@@ -3,9 +3,6 @@ package com.saqoula.tv.ui.theme
 import android.content.Context
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -253,7 +250,6 @@ val AlertRed = Color(0xFFB3261E)
 val AlertRedDeep = Color(0xFF3A1414)
 val AlertRedSoft = Color(0xFFFF8A7A)
 val Success = Color(0xFF3BD08A)
-val Warning = Color(0xFFF2B23C)
 val RoyalTeal = Color(0xFF1B8A8F)
 val TealDeep = Color(0xFF0E3A44)
 
@@ -311,26 +307,9 @@ object SaqoulaScale {
     /** تفاصيل صغيرة: قناة، استاد، حكم، ملاحظة. */
     val DETAIL: TextUnit = 12.sp
 
-    /** أصغر مقاس مسموح (تلميح أو عدّاد صغير). */
-    val MICRO: TextUnit = 11.sp
-
     /** رقم كبير (نتيجة/حرارة/ساعة). */
     val NUMBER: TextUnit = 24.sp
 
-    /** صف جدول أو قائمة. */
-    const val ROW_DP = 32
-
-    /** تبويب (Chip) — 36dp بخط 14sp. */
-    const val TAB_DP = 36
-
-    /** أيقونة زرار أو أيقونة قائمة. */
-    const val ICON_DP = 28
-
-    /** شعار فريق/نادي. */
-    const val LOGO_DP = 24
-
-    /** الارتفاع الآمن اللي محتوى أي شاشة لازم يسع فيه (923 − 2×12). */
-    const val CONTENT_HEIGHT_DP = 899
 }
 
 /**
@@ -388,9 +367,6 @@ object SaqoulaMotion {
     /** فاصل التتابع بين عنصر واللي بعده */
     const val stagger = 60
 
-    /** دورة الشيمر */
-    const val shimmer = 1100
-
     /** نبضة نقطة المباشر */
     const val pulse = 1400
 
@@ -405,29 +381,20 @@ object SaqoulaMotion {
 object SaqoulaEase {
     val standard: Easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
     val decelerate: Easing = CubicBezierEasing(0f, 0f, 0.2f, 1f)
-    val accelerate: Easing = CubicBezierEasing(0.4f, 0f, 1f, 1f)
-    val linear: Easing = LinearEasing
 
-    /** بديل اختياري للفوكس لو الأرقام على الجهاز طلعت ناعمة */
-    val focusSpring = spring<Float>(dampingRatio = 0.85f, stiffness = Spring.StiffnessMedium)
 }
 
 /** فوكس الكارت. */
 object SaqoulaFocus {
-    const val borderWidth = 4f
     const val gap = 2f
 
     val ringWidth = 4.dp
     val ringGap = 2.dp
-    val ringColor: Color get() = Gold
-    val haloColor: Color get() = Gold
     const val haloAlpha = 0.22f
-    const val minTargetDp = 72
 }
 
 /** شبكة المسافات: 8dp أساس، والمسموح 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64. */
 object SaqoulaSpace {
-    val Grid = 8.dp
     val S4 = 4.dp
     val S8 = 8.dp
     val S12 = 12.dp
@@ -435,7 +402,6 @@ object SaqoulaSpace {
     val S24 = 24.dp
     val S32 = 32.dp
     val S48 = 48.dp
-    val S64 = 64.dp
 }
 
 /** أنصاف الأقطار المسموحة. */

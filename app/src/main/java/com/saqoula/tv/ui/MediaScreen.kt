@@ -2,7 +2,6 @@ package com.saqoula.tv.ui
 
 import android.app.Activity
 import android.content.Intent
-import android.widget.VideoView
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -54,7 +53,6 @@ import kotlinx.coroutines.withContext
 import java.util.Locale
 
 /** مقدار التقديم/التأخير بضغطة يمين أو شمال. */
-
 
 /**
  * شاشة «الوسائط»: مشغل فيديو وصوت لملفات الجهاز (فلاشة أو تخزين داخلي).
@@ -341,14 +339,6 @@ private fun MediaRow(
             fontWeight = FontWeight.Bold,
         )
     }
-}
-
-/** 83:05 لدقيقة وثانية. */
-private fun clockText(milliseconds: Int): String {
-    val total = (milliseconds / 1000).coerceAtLeast(0)
-    val minutes = total / 60
-    val seconds = total % 60
-    return String.format(Locale.US, "%d:%02d", minutes, seconds)
 }
 
 private fun sizeText(bytes: Long): String {

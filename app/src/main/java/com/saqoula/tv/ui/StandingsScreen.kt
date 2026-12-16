@@ -77,9 +77,9 @@ private val PositionWidth = 34.dp
 private val PlayedWidth = 36.dp
 private val ResultWidth = 30.dp
 private val GoalsWidth = 40.dp
-private val DiffWidth = 48.dp
+private val DiffWidth = SaqoulaSpace.S48
 private val PointsWidth = 44.dp
-private val LogoSize = 16.dp
+private val LogoSize = SaqoulaSpace.S16
 
 private val TitleSize = 14.sp
 private val SubtitleSize = 10.sp
@@ -92,8 +92,8 @@ private val SeasonNoteSize = 10.sp
 private val CompactHeaderHeight = 62.dp
 private val CompactBackHeight = 28.dp
 
-private val StandingRowHeight = 32.dp
-private val StandingHeaderHeight = 24.dp
+private val StandingRowHeight = SaqoulaSpace.S32
+private val StandingHeaderHeight = SaqoulaSpace.S24
 private val RowSpacing = 2.dp
 
 /** أقصى ارتفاع للصف لو الجدول متملّي (مش بيكسر الصفوف الكبيرة على 36 فريق). */
@@ -147,7 +147,7 @@ fun StandingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S12),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
         ) {
             StandingsHeader(
                 table = table,

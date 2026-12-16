@@ -149,7 +149,7 @@ fun MatchDetailsScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
-                    if (isLiveMatch(match)) PulseDot(dotSize = 8.dp)
+                    if (isLiveMatch(match)) PulseDot(dotSize = SaqoulaSpace.S8)
                     Text(
                         text = matchStatusLabel(match),
                         color = matchStatusColor(match),
@@ -332,8 +332,8 @@ private fun GoalLine(goal: MatchGoal, homeLogo: String?, awayLogo: String?) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
-        if (teamLogo != null) RemoteImage(url = teamLogo, size = 16.dp, letter = "")
-        RemoteImage(url = goal.image, size = 24.dp, letter = goal.player)
+        if (teamLogo != null) RemoteImage(url = teamLogo, size = SaqoulaSpace.S16, letter = "")
+        RemoteImage(url = goal.image, size = SaqoulaSpace.S24, letter = goal.player)
         Text(
             text = if (goal.minute == null) goal.player else "${goal.player}  ${goal.minute}'",
             color = SoftWhite,
@@ -536,7 +536,7 @@ private fun TeamColumn(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            RemoteImage(url = logo, size = 32.dp, letter = title)
+            RemoteImage(url = logo, size = SaqoulaSpace.S32, letter = title)
             Text(
                 text = title,
                 color = Gold,

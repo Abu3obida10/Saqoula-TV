@@ -75,7 +75,7 @@ private val RankWidth = 26.dp
 private val GoalsWidth = 44.dp
 private val PenaltyWidth = 40.dp
 private val PlayerPhotoSize = 22.dp
-private val ScorerRowHeight = 32.dp
+private val ScorerRowHeight = SaqoulaSpace.S32
 
 // 0.59.1: نفس نمط «كل المباريات» — باند 62dp سطر واحد وزرار رجوع 28dp.
 private val CompactHeaderHeight = 62.dp
@@ -118,7 +118,7 @@ fun TopScorersScreen(onBack: () -> Unit) {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
             ) {
                 Row(
                     // 0.59.1: هيدر 62dp سطر واحد — العنوان والوصف جنب بعض، والرجوع 28dp على الشمال.

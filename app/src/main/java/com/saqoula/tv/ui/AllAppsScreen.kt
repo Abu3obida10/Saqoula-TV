@@ -71,7 +71,7 @@ fun AllAppsScreen(onBack: () -> Unit) {
                     .fillMaxWidth()
                     .height(FAITH_HEADER_DP.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -120,7 +120,7 @@ fun AllAppsScreen(onBack: () -> Unit) {
 }
 
 private val TileHeight = 104.dp
-private val TileIcon = 48.dp
+private val TileIcon = SaqoulaSpace.S48
 
 @Composable
 private fun AppTile(app: DeviceApp, onOpen: () -> Unit) {

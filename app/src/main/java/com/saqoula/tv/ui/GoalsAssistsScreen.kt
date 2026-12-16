@@ -92,17 +92,17 @@ private const val ROW_HEIGHT = 40
 private const val PHOTO_SIZE = 24
 
 private val RankWidth = 28.dp
-private val PlayerPhotoWidth = 24.dp
+private val PlayerPhotoWidth = SaqoulaSpace.S24
 
 /** عمود رقمي: عنوانه وعرضه والقيمة اللي بياخدها من الصف. */
 private enum class StatColumn(val label: String, val width: Dp) {
     Goals("أهداف", 52.dp),
     Assists("اسيست", 52.dp),
-    Penalty("جزاء", 48.dp),
-    Missed("ضيّع", 48.dp),
+    Penalty("جزاء", SaqoulaSpace.S48),
+    Missed("ضيّع", SaqoulaSpace.S48),
     Rating("تقييم", 52.dp),
-    Yellow("إنذار", 48.dp),
-    Red("طرد", 48.dp);
+    Yellow("إنذار", SaqoulaSpace.S48),
+    Red("طرد", SaqoulaSpace.S48);
 
     /** القيمة المعروضة، أو null لو الرقم مش موجود في الملف (الخلية تفضل فاضية). */
     fun cell(row: PlayerStatRow): String? = when (this) {
