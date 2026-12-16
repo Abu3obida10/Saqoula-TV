@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T00:42:24.878429+02:00",
-  "count": 68,
+  "updated_at": "2026-12-16T05:10:09.610813+02:00",
+  "count": 69,
   "entries": {
     "4845723": {
       "venue": "Stadio Renato Dall'Ara",
@@ -17692,6 +17692,327 @@
         "updated_at": "2026-12-16T00:42:25.914901+02:00"
       },
       "checked_at": "2026-12-16T00:42:24.878429+02:00",
+      "attempts": 1,
+      "details_source": "madrid-live worker + 365scores (details)"
+    },
+    "4906033": {
+      "venue": "Estadio Municipal Cartagonova",
+      "venue_ar": "ملعب كارتاخونوفا",
+      "referee": "Isidro Díaz de Mera Escuderos",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [
+        {
+          "minute": 23,
+          "added_time": 0,
+          "side": "away",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Nico Guillén",
+          "player_ar": null,
+          "player_id": 76708558,
+          "related": null
+        },
+        {
+          "minute": 40,
+          "added_time": 0,
+          "side": "home",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Luca Lohr",
+          "player_ar": null,
+          "player_id": 76903101,
+          "related": null
+        },
+        {
+          "minute": 42,
+          "added_time": 0,
+          "side": "away",
+          "type": "goal",
+          "detail": "Field Goal",
+          "player": "Manu Bueno",
+          "player_ar": null,
+          "player_id": 66680411,
+          "related": [
+            "Peque Fernández"
+          ]
+        },
+        {
+          "minute": 46,
+          "added_time": 0,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Félix Correia",
+          "player_ar": null,
+          "player_id": 54826476,
+          "related": [
+            "Peque Fernández"
+          ]
+        },
+        {
+          "minute": 59,
+          "added_time": 0,
+          "side": "home",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Imanol Baz",
+          "player_ar": null,
+          "player_id": 82667954,
+          "related": null
+        },
+        {
+          "minute": 60,
+          "added_time": 0,
+          "side": "home",
+          "type": "substitution",
+          "detail": null,
+          "player": "Marcos Moreno",
+          "player_ar": null,
+          "player_id": 77631255,
+          "related": [
+            "Javier Hyjek"
+          ]
+        },
+        {
+          "minute": 60,
+          "added_time": 0,
+          "side": "home",
+          "type": "substitution",
+          "detail": null,
+          "player": "Iban Ribeiro",
+          "player_ar": null,
+          "player_id": 81473535,
+          "related": [
+            "Marcelo Ribeiro"
+          ]
+        },
+        {
+          "minute": 63,
+          "added_time": 0,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Giorgi Kochorashvili",
+          "player_ar": null,
+          "player_id": 49581346,
+          "related": [
+            "Nico Guillén"
+          ]
+        },
+        {
+          "minute": 64,
+          "added_time": 0,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Lucas Stassin",
+          "player_ar": null,
+          "player_id": 66029772,
+          "related": [
+            "Jon Guridi"
+          ]
+        },
+        {
+          "minute": 68,
+          "added_time": 0,
+          "side": "home",
+          "type": "substitution",
+          "detail": null,
+          "player": "Pablo De Blasis",
+          "player_ar": null,
+          "player_id": 330599,
+          "related": [
+            "Clavería"
+          ]
+        },
+        {
+          "minute": 69,
+          "added_time": 0,
+          "side": "home",
+          "type": "substitution",
+          "detail": null,
+          "player": "Álex Guti",
+          "player_ar": null,
+          "player_id": 83776027,
+          "related": [
+            "Rubén Richarte"
+          ]
+        },
+        {
+          "minute": 72,
+          "added_time": 0,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Youssouf Fofana",
+          "player_ar": null,
+          "player_id": 1765601,
+          "related": [
+            "Robbie Ure"
+          ]
+        },
+        {
+          "minute": 79,
+          "added_time": 0,
+          "side": "away",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Arouna Sangante",
+          "player_ar": null,
+          "player_id": 57682756,
+          "related": null
+        },
+        {
+          "minute": 85,
+          "added_time": 0,
+          "side": "home",
+          "type": "goal",
+          "detail": "Field Goal",
+          "player": "Iban Ribeiro",
+          "player_ar": null,
+          "player_id": 81473535,
+          "related": [
+            "Marcos Moreno"
+          ]
+        },
+        {
+          "minute": 90,
+          "added_time": 4,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Juan Iglesias",
+          "player_ar": null,
+          "player_id": 54191092,
+          "related": [
+            "Adrian Perez"
+          ]
+        },
+        {
+          "minute": 96,
+          "added_time": 0,
+          "side": "away",
+          "type": "substitution",
+          "detail": null,
+          "player": "Andrés Castrín",
+          "player_ar": null,
+          "player_id": 64404146,
+          "related": [
+            "Arouna Sangante"
+          ]
+        },
+        {
+          "minute": 103,
+          "added_time": 0,
+          "side": "home",
+          "type": "substitution",
+          "detail": null,
+          "player": "Toni Villa",
+          "player_ar": null,
+          "player_id": 3087191,
+          "related": [
+            "Raúl Dacosta"
+          ]
+        },
+        {
+          "minute": 103,
+          "added_time": 0,
+          "side": "home",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Jean Jules",
+          "player_ar": null,
+          "player_id": 3631528,
+          "related": null
+        },
+        {
+          "minute": 115,
+          "added_time": 0,
+          "side": "home",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Álex Guti",
+          "player_ar": null,
+          "player_id": 82667957,
+          "related": null
+        },
+        {
+          "minute": 119,
+          "added_time": 0,
+          "side": "away",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Manu Bueno",
+          "player_ar": null,
+          "player_id": 66680411,
+          "related": null
+        },
+        {
+          "minute": 120,
+          "added_time": 0,
+          "side": "home",
+          "type": "yellow_card",
+          "detail": null,
+          "player": "Dani Perejón",
+          "player_ar": null,
+          "player_id": 81125516,
+          "related": null
+        },
+        {
+          "minute": 121,
+          "added_time": 0,
+          "side": "away",
+          "type": "penalty",
+          "detail": "Penalty",
+          "player": "Giorgi Kochorashvili",
+          "player_ar": null,
+          "player_id": 49581346,
+          "related": null
+        },
+        {
+          "minute": 123,
+          "added_time": 0,
+          "side": "away",
+          "type": "penalty",
+          "detail": "Penalty",
+          "player": "Lucas Stassin",
+          "player_ar": null,
+          "player_id": 66029772,
+          "related": null
+        }
+      ],
+      "statistics": {
+        "home": {
+          "possession": 41,
+          "expected_goals": 1.67,
+          "shots": 17,
+          "shots_on_target": 5,
+          "big_chances_created": 3,
+          "corners": 4,
+          "offsides": 5,
+          "passes_completed": 271,
+          "red_cards": 0,
+          "fouls": 23,
+          "yellow_cards": 5
+        },
+        "away": {
+          "possession": 59,
+          "expected_goals": 2.4,
+          "shots": 31,
+          "shots_on_target": 12,
+          "big_chances_created": 1,
+          "corners": 7,
+          "offsides": 3,
+          "passes_completed": 432,
+          "red_cards": 0,
+          "fouls": 18,
+          "yellow_cards": 3
+        },
+        "source": "365scores.com",
+        "updated_at": "2026-12-16T05:10:10.939626+02:00"
+      },
+      "checked_at": "2026-12-16T05:10:09.610813+02:00",
       "attempts": 1,
       "details_source": "madrid-live worker + 365scores (details)"
     }

@@ -1,10 +1,10 @@
 {
   "schema": "saqoula-channels-index/1",
-  "generated_at_utc": "2026-12-15T22:42:23Z",
+  "generated_at_utc": "2026-12-16T03:10:08Z",
   "note": "خريطة اسم القناة → كل أقمارها وتردداتها. by_name مفتاحه الاسم بعد التنضيف (من غير تشكيل ولا مسافات، والهمزات متوحدة) والقيمة معرّف القناة في channels.json.",
   "counts": {
-    "channels": 917,
-    "names": 1052
+    "channels": 924,
+    "names": 1060
   },
   "channels": {
     "vamos": {
@@ -1883,6 +1883,13 @@
         }
       ]
     },
+    "bbconenorthernireland": {
+      "name_ar": "BBC One Northern Ireland",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
     "btsportmosaic": {
       "name_ar": null,
       "name_en": "BT Sport Mosaic",
@@ -2444,6 +2451,13 @@
           "verified": false
         }
       ]
+    },
+    "cbssportsgolazo": {
+      "name_ar": "CBS Sports Golazo",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
     },
     "cbssportsnetwork": {
       "name_ar": "CBS Sports Network",
@@ -4542,10 +4556,10 @@
       ]
     },
     "diemasport": {
-      "name_ar": null,
+      "name_ar": "Diema Sport",
       "name_en": "Diema Sport",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Hot Bird 13F",
@@ -6485,6 +6499,13 @@
       "kind": "discovered",
       "satellites": []
     },
+    "itv1": {
+      "name_ar": "ITV 1",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
     "idmantv": {
       "name_ar": "Idman TV",
       "name_en": null,
@@ -7201,6 +7222,13 @@
       "kind": "discovered",
       "satellites": []
     },
+    "mlaliga4": {
+      "name_ar": "M+ LaLiga 4",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
     "mligadecampeones": {
       "name_ar": "M+ Liga de Campeones",
       "name_en": null,
@@ -7210,6 +7238,13 @@
     },
     "mligadecampeones2": {
       "name_ar": "M+ Liga de Campeones 2",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
+    "mligadecampeones3": {
+      "name_ar": "M+ Liga de Campeones 3",
       "name_en": null,
       "platform": "unknown",
       "kind": "discovered",
@@ -10260,10 +10295,10 @@
       ]
     },
     "polsatsport3": {
-      "name_ar": null,
+      "name_ar": "Polsat Sport 3",
       "name_en": "Polsat Sport 3",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Hot Bird 13G",
@@ -11299,42 +11334,6 @@
       "platform": "unknown",
       "kind": "discovered",
       "satellites": []
-    },
-    "skysport": {
-      "name_ar": null,
-      "name_en": "Sky Sport",
-      "platform": null,
-      "kind": null,
-      "satellites": [
-        {
-          "satellite": "Hot Bird 13F",
-          "position": "13.0E",
-          "frequency": 12034.0,
-          "polarity": "V",
-          "symbol_rate": 29900,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Clear",
-          "service_name": "Sky Sport HD",
-          "transponder_id": "hot-bird-13f-120340v",
-          "primary": true,
-          "verified": false
-        },
-        {
-          "satellite": "Astra 1P",
-          "position": "19.2E",
-          "frequency": 11798.2,
-          "polarity": "H",
-          "symbol_rate": 27500,
-          "fec": "9/1",
-          "standard": "DVB-S2",
-          "encryption": "VideoGuard",
-          "service_name": "Sky Sport UHD",
-          "transponder_id": "astra-1p-117982h",
-          "primary": false,
-          "verified": false
-        }
-      ]
     },
     "skysport1germany": {
       "name_ar": null,
@@ -12564,6 +12563,42 @@
       "kind": "discovered",
       "satellites": []
     },
+    "skysport": {
+      "name_ar": "Sky Sport+ منصة سكاي سبورت بلاس",
+      "name_en": "Sky Sport",
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12034.0,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Clear",
+          "service_name": "Sky Sport HD",
+          "transponder_id": "hot-bird-13f-120340v",
+          "primary": true,
+          "verified": false
+        },
+        {
+          "satellite": "Astra 1P",
+          "position": "19.2E",
+          "frequency": 11798.2,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "9/1",
+          "standard": "DVB-S2",
+          "encryption": "VideoGuard",
+          "service_name": "Sky Sport UHD",
+          "transponder_id": "astra-1p-117982h",
+          "primary": false,
+          "verified": false
+        }
+      ]
+    },
     "skysportscricket": {
       "name_ar": null,
       "name_en": "Sky Sports Cricket",
@@ -13355,6 +13390,13 @@
       "kind": "discovered",
       "satellites": []
     },
+    "sport6amos": {
+      "name_ar": "Sport 6 [Amos]",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
     "sportklub1hrv": {
       "name_ar": "Sport Klub 1 HRV",
       "name_en": null,
@@ -14024,6 +14066,28 @@
         }
       ]
     },
+    "supersport1": {
+      "name_ar": "Super Sport 1",
+      "name_en": "SuperSport -1",
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 10845.5,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": "3/5",
+          "standard": "DVB-S2",
+          "encryption": "Conax",
+          "service_name": "SuperSport HD-1",
+          "transponder_id": "eutelsat-16d-108455h",
+          "primary": true,
+          "verified": false
+        }
+      ]
+    },
     "supersport2": {
       "name_ar": "Super Sport 2",
       "name_en": "SuperSport -2",
@@ -14097,28 +14161,6 @@
       "kind": "discovered",
       "satellites": []
     },
-    "supersport1": {
-      "name_ar": null,
-      "name_en": "SuperSport -1",
-      "platform": null,
-      "kind": "tv",
-      "satellites": [
-        {
-          "satellite": "Eutelsat 16D",
-          "position": "16.0E",
-          "frequency": 10845.5,
-          "polarity": "H",
-          "symbol_rate": 30000,
-          "fec": "3/5",
-          "standard": "DVB-S2",
-          "encryption": "Conax",
-          "service_name": "SuperSport HD-1",
-          "transponder_id": "eutelsat-16d-108455h",
-          "primary": true,
-          "verified": false
-        }
-      ]
-    },
     "supersport11africa": {
       "name_ar": null,
       "name_en": "SuperSport 11 Africa",
@@ -14179,6 +14221,13 @@
     },
     "supersportfootballplus": {
       "name_ar": "SuperSport Football Plus",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
+    "supersportgrandstand": {
+      "name_ar": "SuperSport Grandstand",
       "name_en": null,
       "platform": "unknown",
       "kind": "discovered",
@@ -20174,6 +20223,7 @@
     "astrograndstand": "astrograndstand",
     "automotorsport": "automotorsport",
     "automotolachaine": "automotolachaine",
+    "bbconenorthernireland": "bbconenorthernireland",
     "btsportmosaic": "btsportmosaic",
     "btsportmosaic2": "btsportmosaic2",
     "bahrainsport1": "bahrainsport1",
@@ -20199,6 +20249,7 @@
     "canalultra": "canalultra",
     "canalseries": "canalseries",
     "cbcabudhabi": "cbcabudhabi",
+    "cbssportsgolazo": "cbssportsgolazo",
     "cbssportsnetwork": "cbssportsnetwork",
     "crtvsport": "crtvsport",
     "crtvsports": "crtvsportshd",
@@ -20381,6 +20432,7 @@
     "htspor": "htspor",
     "hagerietv": "hagerietv",
     "iribvarzesh": "iribvarzesh",
+    "itv1": "itv1",
     "idmantv": "idmantv",
     "infosport": "infosport",
     "italia1": "italia1",
@@ -20414,8 +20466,10 @@
     "mlaliga": "mlaliga",
     "mlaliga2": "mlaliga2",
     "mlaliga3": "mlaliga3",
+    "mlaliga4": "mlaliga4",
     "mligadecampeones": "mligadecampeones",
     "mligadecampeones2": "mligadecampeones2",
+    "mligadecampeones3": "mligadecampeones3",
     "mvamos": "mvamos",
     "m4sport": "m4sport",
     "m4sportparttime": "m4sportparttime",
@@ -20607,7 +20661,6 @@
     "ssc3": "saudisport3",
     "setantasports1": "setantasports1",
     "setantasports2": "setantasports2",
-    "skysport": "skysport",
     "skysport1germany": "skysport1germany",
     "skysport1italia": "skysport1italia",
     "skysport10": "skysport10",
@@ -20666,6 +20719,8 @@
     "skysporttennisgermany": "skysporttennisgermany",
     "skysporttopevent": "skysporttopevent",
     "skysportuno": "skysportuno",
+    "skysportمنصهسكايسبورتبلاس": "skysport",
+    "skysport": "skysport",
     "skysportscricket": "skysportscricket",
     "skysportsf1": "skysportsf1",
     "skysportsfootball": "skysportsfootball",
@@ -20708,6 +20763,7 @@
     "sport2amos": "sport2amos",
     "sport3amos": "sport3amos",
     "sport4amos": "sport4amos",
+    "sport6amos": "sport6amos",
     "sportklub1hrv": "sportklub1hrv",
     "sportklub1slo": "sportklub1slo",
     "sportklub2hrv": "sportklub2hrv",
@@ -20748,16 +20804,17 @@
     "striketv": "striketv",
     "strongmanchampionsleague": "strongmanchampionsleague",
     "sunsportstv": "sunsportstv",
+    "supersport1": "supersport1",
     "supersport2": "supersport2",
     "supersport3": "supersport3",
     "supersport4": "supersport4",
     "supersport5": "supersport5",
-    "supersport1": "supersport1",
     "supersport11africa": "supersport11africa",
     "supersport12africa": "supersport12africa",
     "supersportaction": "supersportaction",
     "supersportfootball": "supersportfootball",
     "supersportfootballplus": "supersportfootballplus",
+    "supersportgrandstand": "supersportgrandstand",
     "supersportkickoff": "supersportkickoff",
     "supersportlaliga": "supersportlaliga",
     "supersportmximo1": "supersportmximo1",

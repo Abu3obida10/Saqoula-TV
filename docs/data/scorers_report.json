@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-16T00:37:16.743128+02:00",
-  "duration_sec": 15.1,
+  "generated_at": "2026-12-16T05:03:55.974216+02:00",
+  "duration_sec": 16.9,
   "mode": "auto",
-  "group": 1,
+  "group": 0,
   "stopped_early": false,
   "competitions_total": 23,
   "processed": 23,
-  "written": 19,
-  "players_total": 285,
-  "no_stats_count": 4,
+  "written": 22,
+  "players_total": 330,
+  "no_stats_count": 1,
   "failed_count": 0,
   "competitions": [
     {
@@ -93,10 +93,18 @@
       "name_ar": "الدوري الفرنسي",
       "season": 94,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_35.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 6,
+        "with_penalties": 15,
+        "with_cards": 3,
+        "with_assists": 3,
+        "with_image": 15,
+        "with_name_ar": 0
+      }
     },
     {
       "competition_id": 552,
@@ -104,10 +112,18 @@
       "name_ar": "الدوري المصري",
       "season": 74,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_552.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 7,
+        "with_penalties": 15,
+        "with_cards": 0,
+        "with_assists": 3,
+        "with_image": 15,
+        "with_name_ar": 15
+      }
     },
     {
       "competition_id": 565,
@@ -172,10 +188,18 @@
       "name_ar": "الدوري الأوروبي",
       "season": 62,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_573.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 6,
+        "with_penalties": 15,
+        "with_cards": 1,
+        "with_assists": 1,
+        "with_image": 15,
+        "with_name_ar": 0
+      }
     },
     {
       "competition_id": 588,

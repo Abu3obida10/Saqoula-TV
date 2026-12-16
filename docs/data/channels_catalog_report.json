@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-15T22:42:23Z",
+  "generated_at_utc": "2026-12-16T03:10:08Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -27,11 +27,11 @@
     }
   },
   "catalog": {
-    "channels": 917,
-    "kind_discovered": 195,
+    "channels": 924,
+    "kind_discovered": 206,
     "with_frequency": 729,
     "frequency_lines": 923,
-    "kind_tv": 649,
+    "kind_tv": 646,
     "kind_both": 3,
     "kind_terrestrial": 3,
     "app_only": 8,
@@ -40,87 +40,25 @@
   "satellites_covered": 31,
   "fixtures": {
     "total": 88,
-    "with_channels": 32,
-    "with_satellites": 27,
-    "without_channels": 56,
-    "channel_entries": 35,
+    "with_channels": 43,
+    "with_satellites": 34,
+    "without_channels": 45,
+    "channel_entries": 136,
     "matched_by_worker": {
-      "exact": 40,
-      "unmatched": 44,
+      "exact": 42,
+      "unmatched": 42,
       "fuzzy": 4
     },
     "without_channel_reasons": {
-      "no_worker_row": 27,
-      "worker_row_without_pairs": 29
+      "no_worker_row": 19,
+      "worker_row_without_pairs": 26
     }
   },
   "channels_resolution": {
-    "exact": 35
+    "exact": 133,
+    "none": 3
   },
   "without_channel": [
-    {
-      "home": "Reus FC Reddis",
-      "away": "ريال سوسيداد",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "competition": "كأس ملك إسبانيا",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "جيرونا",
-      "away": "ألافيس",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "competition": "كأس ملك إسبانيا",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
-    {
-      "home": "كاستيون",
-      "away": "ألباسيتي",
-      "kickoff": "2026-12-16T20:00:00+02:00",
-      "competition": "كأس ملك إسبانيا",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
-    {
-      "home": "Arosa SC",
-      "away": "أتلتيكو مدريد",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "competition": "كأس ملك إسبانيا",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "Rayo Majadahonda",
-      "away": "أوساسونا",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "competition": "كأس ملك إسبانيا",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "Sant Andreu",
-      "away": "فالنسيا",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "competition": "كأس ملك إسبانيا",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "ميرانديس",
-      "away": "ديبورتيفو لاكورونيا",
-      "kickoff": "2026-12-16T22:00:00+02:00",
-      "competition": "كأس ملك إسبانيا",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "Andorra CF",
-      "away": "تينيريفي",
-      "kickoff": "2026-12-17T20:00:00+02:00",
-      "competition": "كأس ملك إسبانيا",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "قادش",
-      "away": "سبورتينج خيخون",
-      "kickoff": "2026-12-17T20:00:00+02:00",
-      "competition": "كأس ملك إسبانيا",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
     {
       "home": "براغا",
       "away": "إغناتيا",
@@ -276,13 +214,6 @@
       "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {
-      "home": "فالنسيا",
-      "away": "إسبانيول",
-      "kickoff": "2026-12-19T17:15:00+02:00",
-      "competition": "الدوري الإسباني",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
-    {
       "home": "القادسية",
       "away": "أهلي جدة",
       "kickoff": "2026-12-19T18:00:00+02:00",
@@ -323,13 +254,6 @@
       "kickoff": "2026-12-19T19:00:00+02:00",
       "competition": "الدوري الإيطالي",
       "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
-    {
-      "home": "ليفربول",
-      "away": "توتنهام",
-      "kickoff": "2026-12-19T19:30:00+02:00",
-      "competition": "الدوري الإنجليزي",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
     },
     {
       "home": "لايبزيج",
@@ -420,7 +344,7 @@
       "away": "دوقرة",
       "kickoff": "2026-12-23T15:00:00+02:00",
       "competition": "الدوري الأردني",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {
       "home": "المصري",
@@ -451,5 +375,7 @@
       "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     }
   ],
-  "unresolved_channel_names": []
+  "unresolved_channel_names": [
+    "Shahid"
+  ]
 }

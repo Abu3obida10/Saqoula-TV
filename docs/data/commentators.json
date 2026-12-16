@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T00:41:48.137079+02:00",
+  "updated_at": "2026-12-16T05:09:31.951535+02:00",
   "note": "قنوات ومنصات ومعلقي live-feed.net لكل مباراة اتطابقت — الكاش بيفضل بعد ما fixtures.json يتبني من جديد",
   "source": "https://live-feed.net/tv-guide",
   "entries": {
@@ -235,6 +235,318 @@
       "minute_gap": 0,
       "proof": "Wadi Degla x Cleopatra FC — 2026-12-15 20:00 القاهرة",
       "fetched_at": "2026-12-15T22:12:38.656069+02:00"
+    },
+    "4886863": {
+      "channel_en": "Bein Sport 3",
+      "channel_ar": "beIN SPORTS 3",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "محمد المبروكي",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10810 H 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "12245 V 27500"
+        }
+      ],
+      "league": "Efl Cup",
+      "league_ar": "كأس رابطة الدوري الإنجليزي",
+      "kickoff": "2026-12-16T21:30:00+02:00",
+      "home": "Crystal Palace",
+      "away": "Sunderland",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Crystal Palace x Sunderland — 2026-12-16 21:30 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4886861": {
+      "channel_en": "Bein Sport 2",
+      "channel_ar": "beIN SPORTS 2",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "عبدالله الغامدي",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10810 H 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11013 H 27500"
+        }
+      ],
+      "league": "Efl Cup",
+      "league_ar": "كأس رابطة الدوري الإنجليزي",
+      "kickoff": "2026-12-16T22:00:00+02:00",
+      "home": "Liverpool",
+      "away": "Bournemouth",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Liverpool x Bournemouth — 2026-12-16 22:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4906051": {
+      "channel_en": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "أحمد إبراهيم",
+      "satellites": [],
+      "league": "Copa Del Rey",
+      "league_ar": "كأس ملك إسبانيا",
+      "kickoff": "2026-12-16T20:00:00+02:00",
+      "home": "Castellón",
+      "away": "Albacete",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Castellón x Albacete — 2026-12-16 20:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4906036": {
+      "channel_en": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "عبدالعزيز السبر",
+      "satellites": [],
+      "league": "Copa Del Rey",
+      "league_ar": "كأس ملك إسبانيا",
+      "kickoff": "2026-12-16T20:00:00+02:00",
+      "home": "Girona",
+      "away": "Alavés",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Girona x Alavés — 2026-12-16 20:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4906029": {
+      "channel_en": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "عبد العزيز الزيد",
+      "satellites": [],
+      "league": "Copa Del Rey",
+      "league_ar": "كأس ملك إسبانيا",
+      "kickoff": "2026-12-16T20:00:00+02:00",
+      "home": "Reus",
+      "away": "Real Sociedad",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Reus x Real Sociedad — 2026-12-16 20:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4906027": {
+      "channel_en": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "محمد حسين",
+      "satellites": [],
+      "league": "Copa Del Rey",
+      "league_ar": "كأس ملك إسبانيا",
+      "kickoff": "2026-12-16T22:00:00+02:00",
+      "home": "Arosa",
+      "away": "Atlético Madrid",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Arosa x Atlético Madrid — 2026-12-16 22:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4906034": {
+      "channel_en": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "محمد الخامسي",
+      "satellites": [],
+      "league": "Copa Del Rey",
+      "league_ar": "كأس ملك إسبانيا",
+      "kickoff": "2026-12-16T22:00:00+02:00",
+      "home": "Mirandés",
+      "away": "Deportivo",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Mirandés x Deportivo — 2026-12-16 22:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4906032": {
+      "channel_en": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "عائد العصيمي",
+      "satellites": [],
+      "league": "Copa Del Rey",
+      "league_ar": "كأس ملك إسبانيا",
+      "kickoff": "2026-12-16T22:00:00+02:00",
+      "home": "Sant Andreu",
+      "away": "Valencia",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Sant Andreu x Valencia — 2026-12-16 22:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4789400": {
+      "channel_en": "Thmanyah 3",
+      "channel_ar": "ثمانية 3",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": null,
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "11919 H 27500"
+        }
+      ],
+      "league": "Saudi Pro League",
+      "league_ar": "دوري روشن السعودي",
+      "kickoff": "2026-12-16T16:30:00+02:00",
+      "home": "Al-Fateh",
+      "away": "Al-Kholood",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Al-Fateh x Al-Kholood — 2026-12-16 16:30 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4789394": {
+      "channel_en": "Thmanyah 2",
+      "channel_ar": "ثمانية 2",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": null,
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "11919 H 27500"
+        }
+      ],
+      "league": "Saudi Pro League",
+      "league_ar": "دوري روشن السعودي",
+      "kickoff": "2026-12-16T16:45:00+02:00",
+      "home": "Al-Shabab",
+      "away": "Neom",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Al-Shabab x Neom — 2026-12-16 16:45 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4789399": {
+      "channel_en": "Thmanyah 1",
+      "channel_ar": "ثمانية 1",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": null,
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "11919 H 27500"
+        }
+      ],
+      "league": "Saudi Pro League",
+      "league_ar": "دوري روشن السعودي",
+      "kickoff": "2026-12-16T18:00:00+02:00",
+      "home": "Al-Fayha",
+      "away": "Al-Nassr",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Al-Fayha x Al-Nassr — 2026-12-16 18:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4856829": {
+      "channel_en": "MBC Action",
+      "channel_ar": "MBC Action",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "غازي العمري",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "11270 V 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11471 V 27500"
+        }
+      ],
+      "league": "Coppa Italia",
+      "league_ar": "كأس إيطاليا",
+      "kickoff": "2026-12-16T22:00:00+02:00",
+      "home": "Napoli",
+      "away": "Fiorentina",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Napoli x Fiorentina — 2026-12-16 22:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4804806": {
+      "channel_en": "On Sport 1",
+      "channel_ar": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "طارق الأدور",
+      "satellites": [
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11862 V 27500"
+        }
+      ],
+      "league": "Premier League",
+      "league_ar": "الدوري المصري الممتاز",
+      "kickoff": "2026-12-16T17:00:00+02:00",
+      "home": "Arab Contractors",
+      "away": "Modern Sport",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Arab Contractors x Modern Sport — 2026-12-16 17:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4804805": {
+      "channel_en": "On Sport 1",
+      "channel_ar": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "محمد مصطفى عفيفي",
+      "satellites": [
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11862 V 27500"
+        }
+      ],
+      "league": "Premier League",
+      "league_ar": "الدوري المصري الممتاز",
+      "kickoff": "2026-12-16T20:00:00+02:00",
+      "home": "Al-Masry",
+      "away": "Ghazl El Mahalla",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Al-Masry x Ghazl El Mahalla — 2026-12-16 20:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
+    },
+    "4804799": {
+      "channel_en": "On Sport MAX",
+      "channel_ar": "ON Sport MAX",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "محمد الغياتي",
+      "satellites": [
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11977 V 27500"
+        }
+      ],
+      "league": "Premier League",
+      "league_ar": "الدوري المصري الممتاز",
+      "kickoff": "2026-12-16T20:00:00+02:00",
+      "home": "El Sharkia Enppi",
+      "away": "El-Gaish",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "El Sharkia Enppi x El-Gaish — 2026-12-16 20:00 القاهرة",
+      "fetched_at": "2026-12-16T05:09:31.951535+02:00"
     }
   }
 }

@@ -3,16 +3,16 @@
   "latitude": 28.4993,
   "longitude": 30.7996,
   "source": "open-meteo.com",
-  "fetched_at": "2026-12-16T00:37:12.731217+02:00",
+  "fetched_at": "2026-12-16T05:03:50.217777+02:00",
   "now": {
     "temp_c": 10,
-    "condition": "صافي إلى حد كبير"
+    "condition": "غيوم"
   },
   "forecast": [
     {
       "day": "النهاردة",
       "high": 18,
-      "low": 10
+      "low": 9
     },
     {
       "day": "الخميس",
