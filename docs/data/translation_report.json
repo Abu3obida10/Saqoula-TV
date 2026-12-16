@@ -1,0 +1,105 @@
+{
+  "updated_at": "2026-12-16T06:43:56+02:00",
+  "engine": "scripts/translate.py",
+  "sources_used": {
+    "google": 371
+  },
+  "providers_order": [
+    "google_unofficial",
+    "mymemory",
+    "libretranslate"
+  ],
+  "rules": [
+    "النص الأصلي ما بيتلمسش؛ الترجمة في حقل _ar لوحده",
+    "حقل _ar بيتكتب لو فاضي أو نسخة حرفية من الإنجليزي؛ قيمة مختلفة بتتساب",
+    "العربي الرسمي (team_names/player_names/venue_names/player_names_ar.json) قبل الآلي",
+    "أسماء اللاعبين ممنوع تتترجم آليًا — null",
+    "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
+  ],
+  "totals": {
+    "texts_considered": 375,
+    "translated_now": 371,
+    "from_cache": 4,
+    "from_official_names": 9,
+    "skipped_already_arabic": 215,
+    "failed": 0,
+    "http_requests": 374,
+    "cache_entries": 371,
+    "seconds": 416.0
+  },
+  "files": {
+    "news.json": {
+      "translated": 366,
+      "from_cache": 4,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 215,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {
+        "title_ar": 185,
+        "summary_ar": 177,
+        "body_ar": 8
+      },
+      "items": 400,
+      "langs": {
+        "es": 282,
+        "ar": 215,
+        "en": 86,
+        "fr": 2
+      }
+    },
+    "news_telegram.json": {
+      "translated": 0,
+      "from_cache": 0,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 0,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {},
+      "items": 0,
+      "langs": {}
+    },
+    "match_previews.json": {
+      "translated": 5,
+      "from_cache": 0,
+      "official": 9,
+      "failed": 0,
+      "skipped_arabic": 0,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 1,
+      "fields": {
+        "channel_ar": 9,
+        "home_ar": 4,
+        "away_ar": 1
+      },
+      "items": 304
+    }
+  },
+  "arabic_fields_fixed": {
+    "count": 0,
+    "samples_count": 0,
+    "samples": []
+  },
+  "arabic_fields_left_alone": {
+    "count": 1,
+    "samples": [
+      {
+        "file": "match_previews.json",
+        "field": "venue_ar",
+        "value": "Maydan Tamweel Aloula",
+        "reason": "no_source"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "issue": "حقول عربية فيها قيمة مش عربية ومش نسخة من الإنجليزي — اتسابت زي ما هي (مفيش دهس)",
+      "count": 1,
+      "detail": "match_previews.json:venue_ar=Maydan Tamweel Aloula"
+    }
+  ],
+  "failures": [],
+  "mode": "live"
+}
