@@ -30,7 +30,7 @@ jobs:
           python scripts/collect_team_rich.py
 
       # كاش التاريخ بيتشال قبل الخطوة: التشغيلة نفسها كل 12 ساعة، وكده كل موسم
-      # بيتطلب من جديد بدل ما كاش ناقص (seasons_done فاضي) يمنع التحديث 12 ساعة.
+      # بيتطلب من جديد بدل ما كاش ناقص يمنع التحديث 12 ساعة.
       - name: Seasons history (last 5) — continue on error
         continue-on-error: true
         timeout-minutes: 15
@@ -38,6 +38,12 @@ jobs:
           python -m py_compile scripts/collect_team_history.py
           rm -f docs/data/team_history_cache.json
           python scripts/collect_team_history.py
+
+      # إعادة بناء الملفات من الكاش (من غير نت) عشان seasons_history يدخل
+      # teams_rich.json وتقرير الأرقام يبقى مطابق للملفات الفعلية.
+      - name: Rebuild published files with history
+        continue-on-error: true
+        run: python scripts/collect_team_rich.py --offline
 
       - name: Commit data
         run: |
