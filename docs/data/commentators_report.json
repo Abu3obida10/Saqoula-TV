@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T06:46:23+02:00",
+ "updated_at": "2026-12-16T14:22:01+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -100,7 +100,7 @@
    "date": "2026-12-16",
    "kept": "محمد عفيفي",
    "skipped": "محمد مصطفى عفيفي",
-   "source": "ysscores page"
+   "source": "ys:ysscores"
   },
   {
    "match": "ليفربول × بورنموث",

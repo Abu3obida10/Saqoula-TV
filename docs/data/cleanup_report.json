@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T06:46:24+02:00",
+ "updated_at": "2026-12-16T14:22:02+02:00",
  "rule": "التنظيف بيشيل اللي ميت بس: صف مكرر، حقل تزييني فاضي في كل الصفوف (SAFE_STRIP)، ورابط بيرجع 404/410. حقول التطبيق الأساسية ما بتتشالش. مفيش حقل بيتملى بقيمة مخترعة.",
  "files": {
   "fixtures.json#matches": {
@@ -30,24 +30,8 @@
  "duplicates": [],
  "duplicates_merged": 0,
  "fields_merged": 0,
- "fields_removed": [
-  {
-   "file": "fixtures_upcoming.json#matches",
-   "fields": [
-    "channel_en",
-    "platform",
-    "platform_ar"
-   ]
-  },
-  {
-   "file": "results_recent.json#matches",
-   "fields": [
-    "platform",
-    "platform_ar"
-   ]
-  }
- ],
- "fields_removed_count": 5,
+ "fields_removed": [],
+ "fields_removed_count": 0,
  "links_checked": 300,
  "links_dead": [],
  "links_removed": 0,
@@ -59,7 +43,7 @@
   "rows_after": 360,
   "duplicates_merged": 0,
   "fields_merged": 0,
-  "fields_removed": 5,
+  "fields_removed": 0,
   "links_checked": 300,
   "links_removed": 0,
   "assets_removed": 0
