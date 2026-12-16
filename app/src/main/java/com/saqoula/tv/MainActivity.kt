@@ -81,6 +81,8 @@ import com.saqoula.tv.ui.MediaScreen
 import com.saqoula.tv.ui.NewsScreen
 import com.saqoula.tv.ui.NotificationPermissionGate
 import com.saqoula.tv.ui.PlatformsScreen
+import com.saqoula.tv.ui.PlayerLaunch
+import com.saqoula.tv.ui.TvPlayerScreen
 import com.saqoula.tv.ui.QuranScreen
 import com.saqoula.tv.ui.RadioScreen
 import com.saqoula.tv.ui.RecitersScreen
@@ -154,6 +156,9 @@ sealed class Screen {
 
     /** 0.73.0: «القنوات» — كل قنوات الأقمار بتردداتها + «شاهد الآن». */
     data class Channels(val matchChannel: String) : Screen()
+
+    /** 0.81.0: المشغل — شاشة كاملة مستقلة (route) بدل Dialog، والطلب في PlayerLaunch. */
+    data object Player : Screen()
 }
 
 /** مفتاح مباراة جاي من ضغطة على إشعار — بيتفتح عليه أول ما المباراة تبقى معانا. */
@@ -237,6 +242,7 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.About -> listOf("about")
             is Screen.Platforms -> listOf("platforms")
             is Screen.Channels -> listOf("channels", screen.matchChannel)
+            is Screen.Player -> listOf("player")
         }
     },
     restore = { saved ->
@@ -272,6 +278,7 @@ private val screenSaver = listSaver<Screen, String>(
             "about" -> Screen.About
             "platforms" -> Screen.Platforms
             "channels" -> Screen.Channels(saved.getOrElse(1) { "" })
+            "player" -> Screen.Player
             else -> Screen.Home
         }
     },
@@ -505,6 +512,19 @@ private fun SaqoulaApp() {
     }
 
     // مسارات القائمة الجانبية: مفتاح واحد لكل شاشة.
+    // 0.81.0: المشغل شاشة route مستقلة. زر «شاهد» بيسيب طلب في PlayerLaunch،
+    // وهنا بنفتح Screen.Player ونحفظ الشاشة اللي هنرجع لها لما نقفل.
+    var playerReturn by remember { mutableStateOf<Screen>(Screen.Home) }
+    val playerRequest = PlayerLaunch.request
+    LaunchedEffect(playerRequest) {
+        if (playerRequest != null) {
+            playerReturn = screen
+            PlayerLaunch.active = playerRequest
+            PlayerLaunch.request = null
+            screen = Screen.Player
+        }
+    }
+
     val openRoute: (String) -> Unit = { route ->
         val target = when (route) {
             "apps" -> Screen.AllApps
@@ -567,6 +587,10 @@ private fun SaqoulaApp() {
             is Screen.About -> Screen.Home
             is Screen.Platforms -> Screen.Home
             is Screen.Channels -> Screen.Home
+            is Screen.Player -> {
+                PlayerLaunch.active = null
+                playerReturn
+            }
         }
         if (target != null) {
             backStamp[0] = 0L
@@ -742,6 +766,29 @@ private fun SaqoulaApp() {
                 onBack = { screen = Screen.Home },
             )
 
+            // 0.81.0: المشغل شاشة كاملة من الحافة للحافة — مفيش Dialog ولا حواف.
+            is Screen.Player -> {
+                val playing = PlayerLaunch.active
+                if (playing == null) {
+                    LaunchedEffect(Unit) { screen = Screen.Home }
+                } else {
+                    TvPlayerScreen(
+                        title = playing.title,
+                        subtitle = playing.subtitle,
+                        url = playing.url,
+                        isLive = playing.isLive,
+                        closeLabel = playing.closeLabel,
+                        subtitleUrl = playing.subtitleUrl,
+                        sources = playing.sources,
+                        onOpenIptv = null,
+                        onClose = {
+                            PlayerLaunch.active = null
+                            screen = playerReturn
+                        },
+                    )
+                }
+            }
+
             is Screen.Settings -> SettingsScreen(
                 onBack = { screen = Screen.Home },
                 onOpenDiagnostics = { screen = Screen.Diagnostics },
@@ -754,6 +801,8 @@ private fun SaqoulaApp() {
             )
         }
     }
-        SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))
+        if (screen !is Screen.Player) {
+            SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))
+        }
     }
 }

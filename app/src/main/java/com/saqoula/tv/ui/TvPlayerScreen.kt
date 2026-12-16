@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import android.app.Activity
 import android.net.Uri
 import android.content.Context
 import android.view.View
@@ -69,6 +70,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -227,6 +231,36 @@ private fun maskedUrl(raw: String): String {
     return if (text.length > 30) text.substring(0, 30) + "…" else text
 }
 
+/**
+ * 0.81.0: طلب فتح المشغل. المشغل بقى شاشة route كاملة في MainActivity (Screen.Player)
+ * بدل Dialog — الطلب بيتحط هنا وMainActivity بتفتح الشاشة وتقرأ [PlayerLaunch.active].
+ */
+data class PlayerRequest(
+    val title: String,
+    val url: String,
+    val subtitle: String? = null,
+    val isLive: Boolean = true,
+    val closeLabel: String = "قناة تانية",
+    val subtitleUrl: String? = null,
+    val sources: List<PlayerSource> = emptyList(),
+)
+
+object PlayerLaunch {
+    /** طلب لسه ما اتفتحش. */
+    var request by mutableStateOf<PlayerRequest?>(null)
+
+    /** المشغل اللي على الشاشة دلوقتي. */
+    var active by mutableStateOf<PlayerRequest?>(null)
+
+    fun open(request: PlayerRequest) {
+        this.request = request
+    }
+
+    fun close() {
+        active = null
+    }
+}
+
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
 fun TvPlayerScreen(
@@ -244,20 +278,11 @@ fun TvPlayerScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
-    // 0.61.1: كل ما المشغّل يفتح، بنخلي النافذة اللي شايلاه (الأكتيفيتي أو حوار المشغّل اللي
-    // جاي من صف القناة) ملء الشاشة من غير أي insets — ده اللي كان بيخلي الفيديو بأطر سودا
-    // وواجهة التطبيق (شريط الأخبار وسطر الأهداف) بتبان حوالينه.
-    // 0.63.0: ملء الشاشة بيتطبق مرة واحدة بس عند الفتح — مفيش إعادة تطبيق مع الضغط
-    // ولا مع إعادة الرسم. تغيير خصائص النافذة على جهاز ضعيف زي mt5862 بيوقف الصورة.
-    val hostView = LocalView.current
-    val fullscreenDone = remember(hostView) { booleanArrayOf(false) }
-    DisposableEffect(hostView) {
-        if (!fullscreenDone[0]) {
-            fullscreenDone[0] = true
-            makePlayerWindowFullscreen(hostView)
-        }
-        onDispose { }
-    }
+    // 0.81.0: المشغل بقى شاشة route كاملة في MainActivity (مش Dialog) والتطبيق كله
+    // ملء الشاشة من onCreate — فمفيش أي لمس لخصائص النافذة هنا ولا updateViewLayout.
+    // ملء الشاشة (immersive sticky + cutout ALWAYS) بيتطبق مرة واحدة بعد أول فريم
+    // من onRenderedFirstFrame — مفيش أي تعديل نافذة مع الضغط ولا مع إعادة الرسم.
+    val fullscreenApplied = remember { booleanArrayOf(false) }
 
     val trackSelector = remember { DefaultTrackSelector(context) }
     // 0.63.0: المشغل بيتعمل مرة واحدة لكل قناة — مفيش إعادة بناء من ضغطة ولا من تغيير
@@ -272,7 +297,9 @@ fun TvPlayerScreen(
         ExoPlayer.Builder(context, renderers).setTrackSelector(trackSelector).build()
     }
 
-    var surface by remember { mutableStateOf<PlayerView?>(null) }
+    // 0.81.0: مرجع عادي للـ PlayerView مش state — إظهار/إخفاء الشرايط مايعملش
+    // recomposition للـ AndroidView ولا إعادة ربط للمشغل.
+    val surfaceRef = remember { arrayOfNulls<PlayerView>(1) }
     var errorText by remember(url) { mutableStateOf<String?>(null) }
     var errorHint by remember(url) { mutableStateOf(DEFAULT_ERROR_HINT) }
     var errorCode by remember(url) { mutableStateOf<String?>(null) }
@@ -417,7 +444,7 @@ fun TvPlayerScreen(
             }
             exo.setVideoScalingMode(scaling)
         }
-        val view = surface ?: return
+        val view = surfaceRef[0] ?: return
         val frame = runCatching { view.getChildAt(0) as? AspectRatioFrameLayout }.getOrNull()
         when (index) {
             1 -> {
@@ -448,7 +475,7 @@ fun TvPlayerScreen(
     }
 
     // 0.63.0: «تمديد» بيتطبق مرة واحدة عند أول فريم — مفيش لوب كل نص ثانية.
-    LaunchedEffect(aspectIndex, surface, ready) {
+    LaunchedEffect(aspectIndex, ready) {
         if (ready) applyAspect(aspectIndex)
     }
 
@@ -811,6 +838,11 @@ fun TvPlayerScreen(
 
             override fun onRenderedFirstFrame() {
                 hasFrame = true
+                // 0.81.0: ملء الشاشة مرة واحدة بس بعد أول فريم — مش مع أي ضغطة.
+                if (!fullscreenApplied[0]) {
+                    fullscreenApplied[0] = true
+                    applyPlayerFullscreen(context)
+                }
             }
 
             override fun onIsPlayingChanged(playing: Boolean) {
@@ -1098,18 +1130,18 @@ fun TvPlayerScreen(
                     setKeepContentOnPlayerReset(true)
                     resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FILL
                     player = exo
-                    surface = this
+                    surfaceRef[0] = this
                 }
             },
             modifier = Modifier.fillMaxSize(),
-            update = { view ->
-                if (view.player !== exo) view.player = exo
-                // 0.61.1: الوضع الافتراضي «تمديد» بيتفرض تاني لو أي حاجة رجّعته «ملء».
-                if (aspectIndex == 0 && view.resizeMode != AspectRatioFrameLayout.RESIZE_MODE_FILL) {
-                    view.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FILL
-                }
-            },
+            update = {},
         )
+
+        // 0.81.0: ربط المشغل بالعرض مرة واحدة لكل مشغل — من غير update.
+        DisposableEffect(exo) {
+            surfaceRef[0]?.player = exo
+            onDispose { }
+        }
 
         val problem = errorText
         if (problem != null) {
@@ -1683,31 +1715,30 @@ private fun httpStatusOf(error: Throwable?): Int? {
  * updateViewLayout مع كل ضغطة أو رسمة بيوقف الصورة على أجهزة ضعيفة زي mt5862.
  */
 @Suppress("DEPRECATION")
-private fun makePlayerWindowFullscreen(view: View) {
-    val root = runCatching { view.rootView }.getOrNull() ?: return
+/** 0.81.0: ملء الشاشة للمشغل — immersive sticky + cutout ALWAYS، مرة واحدة بعد أول فريم. */
+private fun applyPlayerFullscreen(context: Context) {
+    val activity = context.findPlayerActivity() ?: return
     runCatching {
-        if (root is android.view.ViewGroup) {
-            root.setPadding(0, 0, 0, 0)
-            root.fitsSystemWindows = false
+        val window = activity.window
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.attributes = window.attributes.apply {
+            layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
         }
-        root.systemUiVisibility =
-            View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
-                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
-                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
-                View.SYSTEM_UI_FLAG_FULLSCREEN or
-                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-        val manager = view.context.getSystemService(Context.WINDOW_SERVICE) as? WindowManager ?: return
-        val params = root.layoutParams as? WindowManager.LayoutParams ?: return
-        val already = params.width == WindowManager.LayoutParams.MATCH_PARENT &&
-            params.height == WindowManager.LayoutParams.MATCH_PARENT &&
-            params.flags and WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS != 0
-        if (already) return
-        params.width = WindowManager.LayoutParams.MATCH_PARENT
-        params.height = WindowManager.LayoutParams.MATCH_PARENT
-        params.flags = params.flags or
-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
-            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
-        manager.updateViewLayout(root, params)
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            hide(WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
     }
+}
+
+/** المشغل ممكن يشتغل من الأكتيفيتي أو من Context ملفوف — بنطلع للأكتيفيتي. */
+private fun Context.findPlayerActivity(): Activity? {
+    var current: Context? = this
+    while (current is android.content.ContextWrapper) {
+        if (current is Activity) return current
+        current = current.baseContext
+    }
+    return null
 }

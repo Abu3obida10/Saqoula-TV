@@ -220,18 +220,13 @@ private fun WatchScaffold(
     when (val current = state) {
         null -> Unit
 
-        is WatchState.Playing -> FullScreenOverlay(onClose = { state = null }) {
+        // 0.81.0: المشغل بقى شاشة route كاملة في MainActivity — مفيش Dialog ولا overlay
+        // حوالين البث، فمافيش حواف ولا تعديل نافذة بيقطع الصورة.
+        is WatchState.Playing -> {
             val hit = current.hit
-            val siblings = current.siblings
-            TvPlayerScreen(
-                title = channelArabicLabel(hit.name) ?: hit.name,
-                subtitle = hitSubtitle(hit),
-                url = IptvSources.playUrl(context, rowOf(hit)),
-                isLive = true,
-                onClose = { state = null },
-                sources = sourcesOf(context, hit, siblings),
-                onOpenIptv = { state = WatchState.Browsing(label) },
-            )
+            LaunchedEffect(hit) {
+                PlayerLaunch.open(playerRequestOf(context, hit, current.siblings))
+            }
         }
 
         is WatchState.Picker -> PickerDialog(
@@ -252,6 +247,19 @@ private fun WatchScaffold(
         }
     }
 }
+
+/** 0.81.0: طلب فتح المشغل كشاشة كاملة — الرابط وكل المصادر بتتحسب مرة واحدة هنا. */
+private fun playerRequestOf(
+    context: Context,
+    hit: ChannelHit,
+    siblings: List<ChannelHit>,
+): PlayerRequest = PlayerRequest(
+    title = channelArabicLabel(hit.name) ?: hit.name,
+    url = IptvSources.playUrl(context, rowOf(hit)),
+    subtitle = hitSubtitle(hit),
+    isLive = true,
+    sources = sourcesOf(context, hit, siblings),
+)
 
 private fun sourcesOf(
     context: Context,
