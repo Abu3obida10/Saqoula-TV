@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T02:08:31.384260+02:00",
+  "updated_at": "2026-12-16T02:19:32.881233+02:00",
   "source": "365scores.com",
   "windows": {
     "results_cache_ttl_hours": 12,
@@ -10,7 +10,7 @@
     "teams": 407,
     "teams_with_table_numbers": 407,
     "teams_with_recent_10": 404,
-    "teams_with_seasons_history": 0,
+    "teams_with_seasons_history": 230,
     "teams_with_top_scorer": 154,
     "teams_with_top_assister": 64,
     "teams_with_squad": 181,
@@ -70,7 +70,7 @@
         "midfielders": 4,
         "forwards": 2
       },
-      "seasons_history": 0
+      "seasons_history": 5
     },
     "8200": {
       "name": "Al Ahly SC",
@@ -110,7 +110,7 @@
         "midfielders": 0,
         "forwards": 0
       },
-      "seasons_history": 0
+      "seasons_history": 4
     },
     "105": {
       "name": "Manchester United",
@@ -150,11 +150,11 @@
         "midfielders": 5,
         "forwards": 1
       },
-      "seasons_history": 0
+      "seasons_history": 5
     }
   },
   "file_sizes_kb": {
-    "teams_rich.json": 418,
+    "teams_rich.json": 510,
     "team_form.json": 949,
     "squads.json": 434,
     "players_rich.json": 628
