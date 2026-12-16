@@ -36,6 +36,8 @@ data class Fixture(
     val platform: String? = null,
     val platformAr: String? = null,
     val satellites: List<FixtureSatellite> = emptyList(),
+    /** 0.84.0: كل القنوات اللي بتنقل الماتش (channels في fixtures.json). */
+    val channels: List<MatchChannel> = emptyList(),
     val commentator: String? = null,
     val venue: String? = null,
     val gameTime: String? = null,
@@ -96,6 +98,7 @@ object FixturesRepository {
                 platform = textOrNull(item, "platform"),
                 platformAr = textOrNull(item, "platform_ar"),
                 satellites = satellitesFrom(item),
+                channels = channelsFrom(item),
                 commentator = textOrNull(item, "commentator_ar", "commentator", "comment"),
                 venue = textOrNull(item, "venue_ar", "venue", "stadium_ar", "stadium"),
                 gameTime = textOrNull(item, "game_time", "gameTime", "live_time", "clock", "minute_text")
@@ -108,6 +111,63 @@ object FixturesRepository {
         }
         return fixtures
     }
+}
+
+/**
+ * 0.84.0: قناة واحدة من قايمة channels بتاعة المباراة في fixtures.json:
+ * {name, name_ar, name_en, platform, commentator, satellites}. 
+ */
+data class MatchChannel(
+    val name: String? = null,
+    val nameAr: String? = null,
+    val nameEn: String? = null,
+    val platform: String? = null,
+    val commentator: String? = null,
+    val satellites: List<FixtureSatellite> = emptyList(),
+)
+
+private fun channelsFrom(item: JSONObject): List<MatchChannel> {
+    val array = runCatching { item.optJSONArray("channels") }.getOrNull() ?: return emptyList()
+    val result = mutableListOf<MatchChannel>()
+    for (index in 0 until array.length()) {
+        val entry = runCatching { array.optJSONObject(index) }.getOrNull() ?: continue
+        val nameEn = textOrNull(entry, "name_en")
+        val nameAr = textOrNull(entry, "name_ar", "name")
+        val name = textOrNull(entry, "name", "name_ar", "name_en") ?: continue
+        val satellites = mutableListOf<FixtureSatellite>()
+        val sats = runCatching { entry.optJSONArray("satellites") }.getOrNull()
+        if (sats != null) {
+            for (j in 0 until sats.length()) {
+                val satEntry = runCatching { sats.optJSONObject(j) }.getOrNull() ?: continue
+                val satName = textOrNull(satEntry, "sat", "satellite", "name")
+                val position = textOrNull(satEntry, "position")
+                val sat = listOfNotNull(satName, position).joinToString(" ").trim().ifEmpty { null }
+                var tp = textOrNull(satEntry, "tp", "transponder", "freq", "frequency")
+                if (tp == null) {
+                    val frequency = satEntry.optString("frequency").trim()
+                    if (frequency.isNotEmpty()) {
+                        val polarity = satEntry.optString("polarity").trim()
+                        val symbolRate = satEntry.optString("symbol_rate").trim()
+                        tp = listOf(frequency, polarity, symbolRate)
+                            .filter { it.isNotEmpty() }
+                            .joinToString(" ")
+                    }
+                }
+                if (sat != null || tp != null) {
+                    satellites += FixtureSatellite(sat = sat, tp = tp)
+                }
+            }
+        }
+        result += MatchChannel(
+            name = name,
+            nameAr = nameAr ?: name,
+            nameEn = nameEn,
+            platform = textOrNull(entry, "platform"),
+            commentator = textOrNull(entry, "commentator", "commentator_ar"),
+            satellites = satellites,
+        )
+    }
+    return result
 }
 
 private fun intOrNull(item: JSONObject, key: String): Int? =

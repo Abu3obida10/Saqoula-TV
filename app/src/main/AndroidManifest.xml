@@ -6,6 +6,9 @@
 
     <!-- 0.16.0: إشعارات المباريات والأذان -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- 0.84.0: الجزيرة الديناميكية فوق كل التطبيقات وفوق شاشة النظام -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -25,8 +28,9 @@
          usesCleartextTraffic: روابط قوايم وقنوات IPTV بتيجي http كتير. -->
     <application
         android:allowBackup="true"
-        android:banner="@drawable/app_banner_v2"
-        android:icon="@drawable/ic_saqoula_icon"
+        android:banner="@drawable/app_banner_espi"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
@@ -36,8 +40,17 @@
             android:name=".MainActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode"
             android:exported="true"
-            android:launchMode="singleTop"
-            android:screenOrientation="landscape">
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:stateNotNeeded="true">
+            <!-- 0.84.0: HOME مع DEFAULT و LAUNCHER — Espi TV هو شاشة التلفزيون الأساسية -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
@@ -93,6 +106,19 @@
         </receiver>
 
         <!-- 0.17.0: بيدي مثبّت أندرويد صلاحية قراءة الـAPK اللي نزّلناه في updates/ -->
+        <!-- 0.84.0: خدمة الدخول بتاعة شاشة «Espi TV شاشتك الرئيسية» -->
+        <service
+            android:name=".home.TvHomeOverrideService"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

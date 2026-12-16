@@ -70,7 +70,10 @@ import com.saqoula.tv.ui.DiagnosticsScreen
 import com.saqoula.tv.ui.FavoritesScreen
 import com.saqoula.tv.ui.FixtureDetailsScreen
 import com.saqoula.tv.ui.GoalsAssistsScreen
+import com.saqoula.tv.ui.HomeLauncher
 import com.saqoula.tv.ui.HomeScreen
+import com.saqoula.tv.ui.HomeSetupScreen
+import com.saqoula.tv.ui.MatchChannelsScreen
 import com.saqoula.tv.ui.SaqoulaIsland
 import com.saqoula.tv.ui.IbtihalatScreen
 import com.saqoula.tv.ui.IptvScreen
@@ -147,6 +150,12 @@ sealed class Screen {
     data object AllApps : Screen()
     data object Iptv : Screen()
     data object Settings : Screen()
+
+    /** 0.84.0: «Espi TV شاشتك الرئيسية» — اللانشر وفوق التطبيقات وخدمة الدخول. */
+    data object HomeSetup : Screen()
+
+    /** 0.84.0: «قنوات المباراة» — قنوات الماتش ده بس بالقمر والتردد. */
+    data class MatchChannels(val fixtureKey: String) : Screen()
 
     /** 0.60.0: شاشة «فحص النظام» — كل تشييكات التطبيق وسجل الأخطاء. */
     data object Diagnostics : Screen()
@@ -238,6 +247,8 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.AllApps -> listOf("apps")
             is Screen.Iptv -> listOf("iptv")
             is Screen.Settings -> listOf("settings")
+            is Screen.HomeSetup -> listOf("homesetup")
+            is Screen.MatchChannels -> listOf("matchchannels", screen.fixtureKey)
             is Screen.Diagnostics -> listOf("diagnostics")
             is Screen.About -> listOf("about")
             is Screen.Platforms -> listOf("platforms")
@@ -278,6 +289,8 @@ private val screenSaver = listSaver<Screen, String>(
             "about" -> Screen.About
             "platforms" -> Screen.Platforms
             "channels" -> Screen.Channels(saved.getOrElse(1) { "" })
+            "homesetup" -> Screen.HomeSetup
+            "matchchannels" -> Screen.MatchChannels(saved.getOrElse(1) { "" })
             "player" -> Screen.Player
             else -> Screen.Home
         }
@@ -330,6 +343,8 @@ class MainActivity : ComponentActivity() {
             runCatching { XtreamSeed.runIfNeeded(applicationContext) }
         }
         readNotificationIntent(intent)
+        // 0.84.0: فحص اللانشر الافتراضي وصلاحية «فوق التطبيقات».
+        HomeLauncher.refresh(this)
         setContent {
             val density = LocalDensity.current
             val settings = SaqoulaSettings.state
@@ -396,6 +411,12 @@ class MainActivity : ComponentActivity() {
     private fun readNotificationIntent(intent: Intent?) {
         val key = intent?.getStringExtra(SaqoulaNotifications.EXTRA_MATCH_KEY)
         if (!key.isNullOrBlank()) PendingNavigation.matchKey = key
+    }
+
+    /** 0.84.0: كل رجوع للتطبيق بيعيد فحص اللانشر والصلاحية. */
+    override fun onResume() {
+        super.onResume()
+        HomeLauncher.refresh(this)
     }
 
     // الصوت بيتقفل لما التطبيق يخرج من الشاشة: مفيش تشغيل في الخلفية ولا Service.
@@ -583,6 +604,9 @@ private fun SaqoulaApp() {
             is Screen.AllApps -> Screen.Home
             is Screen.Iptv -> Screen.Home
             is Screen.Settings -> Screen.Home
+            is Screen.HomeSetup -> Screen.Settings
+            is Screen.MatchChannels ->
+                Screen.FixtureDetails((screen as Screen.MatchChannels).fixtureKey)
             is Screen.Diagnostics -> Screen.Home
             is Screen.About -> Screen.Home
             is Screen.Platforms -> Screen.Home
@@ -600,7 +624,12 @@ private fun SaqoulaApp() {
         val now = System.currentTimeMillis()
         if (now - backStamp[0] in 1..EXIT_BACK_WINDOW_MS) {
             backStamp[0] = 0L
-            (context as? Activity)?.finish()
+            // 0.84.0: لو التطبيق هو لانشر التلفزيون، الرجوع على الرئيسية مبيخرجوش منه.
+            if (HomeLauncher.isDefaultHome) {
+                Toast.makeText(context, "Espi TV شاشتك الرئيسية — مفيش خروج بالرجوع", Toast.LENGTH_SHORT).show()
+            } else {
+                (context as? Activity)?.finish()
+            }
         } else {
             backStamp[0] = now
             Toast.makeText(context, EXIT_BACK_HINT, Toast.LENGTH_SHORT).show()
@@ -665,7 +694,7 @@ private fun SaqoulaApp() {
             is Screen.FixtureDetails -> FixtureDetailsScreen(
                 fixtureKey = current.fixtureKey,
                 onBack = { screen = Screen.Matches },
-                onOpenChannels = { name -> screen = Screen.Channels(name.orEmpty()) },
+                onOpenChannels = { _ -> screen = Screen.MatchChannels(current.fixtureKey) },
             )
 
             is Screen.Standings -> StandingsScreen(
@@ -794,6 +823,16 @@ private fun SaqoulaApp() {
                 onOpenDiagnostics = { screen = Screen.Diagnostics },
                 onOpenIptv = { screen = Screen.Iptv },
                 onOpenAbout = { screen = Screen.About },
+                onOpenHomeSetup = { screen = Screen.HomeSetup },
+            )
+
+            is Screen.HomeSetup -> HomeSetupScreen(
+                onBack = { screen = Screen.Settings },
+            )
+
+            is Screen.MatchChannels -> MatchChannelsScreen(
+                fixtureKey = current.fixtureKey,
+                onBack = { screen = Screen.FixtureDetails(current.fixtureKey) },
             )
 
             is Screen.Diagnostics -> DiagnosticsScreen(

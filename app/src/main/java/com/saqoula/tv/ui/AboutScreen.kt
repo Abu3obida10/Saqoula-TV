@@ -89,7 +89,7 @@ fun AboutScreen(onBack: () -> Unit) {
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        text = "ريال TV • النسخة ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                        text = "Espi TV • النسخة ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
                         color = Muted,
                         fontSize = SaqoulaType.caption,
                     )
@@ -196,6 +196,7 @@ fun AboutScreen(onBack: () -> Unit) {
 
 /** سجل مختصر: رقم النسخة + أهم حاجة فيها. آخر 5 نسخ بس. */
 private val changelog: List<Pair<String, String>> = listOf(
+    "0.84.0" to "اسم التطبيق Espi TV باللوجو الجديد + اللانشر الأساسي وشاشة التفعيل + شاشة قنوات المباراة",
     "0.82.0" to "مراجعة شاملة: حالة فاضية وحالة تحميل وحالة خطأ في كل الشاشات، وهيدر 46dp ثابت، وهامش 8dp بس على كل حاجة",
     "0.60.0" to "شاشة «الابتهالات» المستقلة من صف التطبيقات، وتنظيف الكود الميت والفروع القديمة",
     "0.58.0" to "زرار الرجوع شغال في كل الشاشات: المشغّل بيخفي الشرائط الأول وبعدين يقفل ويرجع للقنوات، والدرج الجانبي بيتقفل بالرجوع، والرئيسية مابتخرجش فجأة — بضغطة تانية خلال ثانيتين",
@@ -249,7 +250,7 @@ private fun copyLink(context: Context, link: String): Boolean = try {
     if (manager == null) {
         false
     } else {
-        manager.setPrimaryClip(ClipData.newPlainText("Real TV", link))
+        manager.setPrimaryClip(ClipData.newPlainText("Espi TV", link))
         true
     }
 } catch (error: Exception) {

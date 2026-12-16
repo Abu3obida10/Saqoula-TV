@@ -223,7 +223,7 @@ object Diagnostics {
         val seconds = String.format(Locale.US, "%.1f", (end - start) / 1000.0)
 
         return buildString {
-            appendLine("تقرير فحص النظام — ريال TV ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+            appendLine("تقرير فحص النظام — Espi TV ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
             appendLine("${stamp(start)} • استغرق $seconds ثانية")
             appendLine("النتيجة: $ok ✅ • $warn ⚠️ • $fail ❌" + if (pending > 0) " • $pending لسه" else "")
             appendLine()

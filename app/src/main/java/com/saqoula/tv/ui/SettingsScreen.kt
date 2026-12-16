@@ -108,6 +108,7 @@ fun SettingsScreen(
     onOpenDiagnostics: () -> Unit = {},
     onOpenIptv: () -> Unit = {},
     onOpenAbout: () -> Unit = {},
+    onOpenHomeSetup: () -> Unit = {},
 ) {
     var showPrayer by remember { mutableStateOf(false) }
     BackHandler { if (showPrayer) showPrayer = false else onBack() }
@@ -190,7 +191,11 @@ fun SettingsScreen(
                             "iptv" -> IptvSection(onOpen = onOpenIptv, onNote = { note = it })
                             "media" -> MediaSection(onNote = { note = it })
                             "update" -> UpdateSection(onNote = { note = it })
-                            else -> SystemSection(onOpenDiagnostics = onOpenDiagnostics, onOpenAbout = onOpenAbout)
+                            else -> SystemSection(
+                                onOpenDiagnostics = onOpenDiagnostics,
+                                onOpenAbout = onOpenAbout,
+                                onOpenHomeSetup = onOpenHomeSetup,
+                            )
                         }
                     }
                 }
@@ -1167,7 +1172,22 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
 // ----------------------------------------------------------------------
 
 @Composable
-private fun SystemSection(onOpenDiagnostics: () -> Unit, onOpenAbout: () -> Unit) {
+private fun SystemSection(
+    onOpenDiagnostics: () -> Unit,
+    onOpenAbout: () -> Unit,
+    onOpenHomeSetup: () -> Unit = {},
+) {
+    SettingsCard(title = "Espi TV شاشتك الرئيسية") {
+        Text(
+            text = "خلّي Espi TV لانشر التلفزيون: الشاشة الرئيسية، الرسم فوق التطبيقات، وخدمة الدخول.",
+            color = Muted,
+            fontSize = 10.sp,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        ChipButton(label = "فعّل الشاشة الرئيسية", onAction = onOpenHomeSetup)
+    }
+
     SettingsCard(title = "فحص النظام") {
         Text(
             text = "بيفحص النت وروابط البيانات والتخزين والمشغل وقوائم IPTV والتنبيهات والتحديث، وبعدها بيعرض سجل الأخطاء.",
@@ -1181,7 +1201,7 @@ private fun SystemSection(onOpenDiagnostics: () -> Unit, onOpenAbout: () -> Unit
 
     SettingsCard(title = "عن التطبيق") {
         Text(
-            text = "Saqoula TV • النسخة " + Updater.versionName,
+            text = "Espi TV • النسخة " + Updater.versionName,
             color = Gold,
             fontSize = SaqoulaType.caption,
         )
