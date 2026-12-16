@@ -62,13 +62,15 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
     var items by remember { mutableStateOf<List<NewsItem>>(emptyList()) }
     var clips by remember { mutableStateOf<List<GoalClip>>(emptyList()) }
     var loaded by remember { mutableStateOf(false) }
+    var attempt by remember { mutableStateOf(0) }
     var playing by remember { mutableStateOf<GoalClip?>(null) }
 
     BackHandler {
         if (playing != null) playing = null else onBack()
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(attempt) {
+        loaded = false
         items = RemoteData.newsItems().orEmpty()
         clips = runCatching { GoalClipsRepository.all() }.getOrDefault(emptyList())
         loaded = true
@@ -103,7 +105,7 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                                 "${items.size} خبر • الأحدث فوق"
                             },
                             color = Muted,
-                            fontSize = 11.sp,
+                            fontSize = 12.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -129,16 +131,20 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                         }
                     }
 
-                    loaded -> Text(
-                        text = "مفيش أخبار متاحة دلوقتي — جرّب تاني بعد شوية",
-                        color = SoftWhite,
-                        fontSize = 15.sp,
+                    loaded -> TvEmptyState(
+                        icon = "🗞",
+                        title = "مفيش أخبار واصلة لسه",
+                        hint = "الأخبار بتتبنى كل نص ساعة من كووورة والجزيرة — لو النت فاصل هتظهر آخر نسخة محفوظة",
+                        actionLabel = "حدّث البيانات",
+                        onAction = { attempt += 1 },
+                        tech = "news.json • ${items.size} خبر",
+                        modifier = Modifier.fillMaxWidth().weight(1f),
                     )
 
-                    else -> Text(
-                        text = "بنجهّز الأخبار…",
-                        color = Muted,
-                        fontSize = 15.sp,
+                    else -> TvLoadingState(
+                        label = "بنجيب الأخبار…",
+                        rows = 7,
+                        modifier = Modifier.fillMaxWidth().weight(1f),
                     )
                 }
 

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -35,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
 import com.saqoula.tv.data.MediaFile
@@ -131,7 +133,7 @@ fun MediaScreen(onBack: () -> Unit) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
+                    .padding(horizontal = 8.dp),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -198,19 +200,21 @@ fun MediaScreen(onBack: () -> Unit) {
                 Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
                     when {
                         folder == null -> EmptyMediaCard(
+                            icon = "📁",
                             title = "مفيش مجلد مختار",
                             text = "اختار مجلد الفلاشة أو التخزين مرة واحدة، وهنفتكر الإذن بعد كده",
                             primary = "اختار مجلد",
                             onPrimary = openPicker,
                         )
 
-                        scanning -> Text(
-                            text = "بنقرا المجلد وبنلمّ الفيديو والصوت…",
-                            color = Muted,
-                            fontSize = SaqoulaType.body,
+                        scanning -> TvLoadingState(
+                            label = "بنقرا المجلد وبنلمّ الفيديو والصوت…",
+                            rows = 7,
+                            modifier = Modifier.fillMaxWidth(),
                         )
 
                         files.isEmpty() -> EmptyMediaCard(
+                            icon = "🎬",
                             title = "المجلد فاضي",
                             text = "مفيش ملفات فيديو أو صوت في المجلد ده",
                             primary = "اختار مجلد تاني",
@@ -254,6 +258,7 @@ private fun EmptyMediaCard(
     text: String,
     primary: String,
     onPrimary: () -> Unit,
+    icon: String = "🎬",
 ) {
     val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
@@ -265,11 +270,22 @@ private fun EmptyMediaCard(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
+        Box(
+            modifier = Modifier
+                .size(76.dp)
+                .background(Gold.copy(alpha = 0.12f), RoundedCornerShape(SaqoulaRadius.M))
+                .border(1.dp, Gold.copy(alpha = 0.45f), RoundedCornerShape(SaqoulaRadius.M)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text = icon, fontSize = 34.sp, maxLines = 1)
+        }
+        Spacer(Modifier.height(SaqoulaSpace.S8))
         Text(
             text = title,
             color = Gold,
             fontSize = SaqoulaType.title,
             fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(SaqoulaSpace.S8))
         Text(

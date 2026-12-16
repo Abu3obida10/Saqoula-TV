@@ -58,7 +58,8 @@ fun AllAppsScreen(onBack: () -> Unit) {
     BackHandler { onBack() }
 
     val context = LocalContext.current
-    val apps = remember { AppsRepository.launchableApps(context) }
+    var attempt by remember { mutableStateOf(0) }
+    val apps = remember(attempt) { AppsRepository.launchableApps(context) }
 
     GradientBackdrop {
         Column(
@@ -84,7 +85,7 @@ fun AllAppsScreen(onBack: () -> Unit) {
                     Text(
                         text = "${apps.size} تطبيق على الجهاز",
                         color = Muted,
-                        fontSize = 11.sp,
+                        fontSize = 12.sp,
                         maxLines = 1,
                     )
                 }
@@ -92,13 +93,15 @@ fun AllAppsScreen(onBack: () -> Unit) {
             }
 
             if (apps.isEmpty()) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        text = "مفيش تطبيقات ظاهرة على الجهاز دلوقتي",
-                        color = Muted,
-                        fontSize = 15.sp,
-                    )
-                }
+                TvEmptyState(
+                    icon = "▦",
+                    title = "مفيش تطبيقات ظاهرة لسه",
+                    hint = "الجهاز مش معلن عن تطبيقات بتفتح من هنا — جرّب تحديث القايمة.",
+                    actionLabel = "حدّث القايمة",
+                    onAction = { attempt += 1 },
+                    tech = "launchableApps • 0 تطبيق",
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                )
             } else {
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(8),
