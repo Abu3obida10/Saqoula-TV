@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-16T06:38:16.678707+02:00",
+  "updated_at": "2026-12-16T16:44:52.222709+02:00",
   "source": "espn.com",
-  "targets": 37,
+  "targets": 36,
   "groups": 15,
   "http_statuses": [
     200,
@@ -357,12 +357,6 @@
   ],
   "unmatched": [
     {
-      "home": "Al Mokawloon Al Arab",
-      "away": "Modern Sport FC",
-      "competition": "Premier League",
-      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 400)"
-    },
-    {
       "home": "ENPPI",
       "away": "El Geish",
       "competition": "Premier League",
@@ -471,5 +465,5 @@
       "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 200)"
     }
   ],
-  "unmatched_count": 19
+  "unmatched_count": 18
 }

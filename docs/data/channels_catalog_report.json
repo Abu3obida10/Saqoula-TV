@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T04:40:33Z",
+  "generated_at_utc": "2026-12-16T14:50:59Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -28,34 +28,34 @@
   },
   "catalog": {
     "channels": 924,
-    "kind_discovered": 206,
-    "with_frequency": 729,
-    "frequency_lines": 923,
-    "kind_tv": 646,
+    "kind_discovered": 165,
+    "with_frequency": 753,
+    "frequency_lines": 944,
+    "kind_tv": 687,
     "kind_both": 3,
     "kind_terrestrial": 3,
     "app_only": 8,
     "kind_app": 8
   },
-  "satellites_covered": 31,
+  "satellites_covered": 32,
   "fixtures": {
     "total": 88,
-    "with_channels": 43,
-    "with_satellites": 34,
-    "without_channels": 45,
-    "channel_entries": 133,
+    "with_channels": 46,
+    "with_satellites": 37,
+    "without_channels": 42,
+    "channel_entries": 139,
     "matched_by_worker": {
-      "exact": 41,
-      "unmatched": 43,
+      "exact": 42,
+      "unmatched": 42,
       "fuzzy": 4
     },
     "without_channel_reasons": {
-      "no_worker_row": 19,
-      "worker_row_without_pairs": 26
+      "no_worker_row": 18,
+      "worker_row_without_pairs": 24
     }
   },
   "channels_resolution": {
-    "exact": 130,
+    "exact": 136,
     "none": 3
   },
   "without_channel": [
@@ -74,13 +74,6 @@
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
     },
     {
-      "home": "تفينتي",
-      "away": "كايرات ألماتي",
-      "kickoff": "2026-12-17T22:00:00+02:00",
-      "competition": "دوري المؤتمر الأوروبي",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
       "home": "نوردشيلاند",
       "away": "كوبس",
       "kickoff": "2026-12-17T22:00:00+02:00",
@@ -93,20 +86,6 @@
       "kickoff": "2026-12-17T22:00:00+02:00",
       "competition": "كأس الرابطة الإنجليزية",
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "ريال أفيلا",
-      "away": "ريال مدريد",
-      "kickoff": "2026-12-17T22:00:00+02:00",
-      "competition": "كأس ملك إسبانيا",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
-    {
-      "home": "غرناطة",
-      "away": "أتلتيك بلباو",
-      "kickoff": "2026-12-17T22:00:00+02:00",
-      "competition": "كأس ملك إسبانيا",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {
       "home": "الخليج",

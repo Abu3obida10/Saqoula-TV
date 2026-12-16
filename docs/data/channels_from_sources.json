@@ -1,4 +1,17 @@
 {
-  "updated_at": "2026-12-16T06:39:47.164881+02:00",
-  "entries": []
+  "updated_at": "2026-12-16T16:49:18.528797+02:00",
+  "entries": [
+    {
+      "game_id": 4906028,
+      "match": "Real Ávila x Real Madrid",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "channel": "Alkass",
+      "already_set": null,
+      "votes": 1,
+      "sources": [
+        "Madrid50k"
+      ],
+      "proof": "Madrid50k: ملعب ريال افيلا خصم ريال مدريد في الكأس غدًا! #mohammed #ريـــــال_مــــدريــد_بالعربية 🤍 ☑️"
+    }
+  ]
 }

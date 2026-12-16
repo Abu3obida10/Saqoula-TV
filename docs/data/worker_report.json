@@ -1,24 +1,24 @@
 {
-  "started_at": "2026-12-16T06:40:04.788441+02:00",
+  "started_at": "2026-12-16T16:49:50.813220+02:00",
   "base": "https://madrid-live.mostafahassan1582000.workers.dev",
   "files": {
     "match_center.json": {
       "ok": true,
-      "bytes": 247304,
+      "bytes": 1150935,
       "error": null,
       "items": 872,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_center.json"
     },
     "live_ticks.json": {
       "ok": true,
-      "bytes": 3537070,
+      "bytes": 3517589,
       "error": null,
       "items": 415,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/live_ticks.json"
     },
     "lineups_index.json": {
       "ok": true,
-      "bytes": 198361,
+      "bytes": 198374,
       "error": null,
       "items": 535,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/lineups_index.json"
@@ -32,42 +32,42 @@
     },
     "expected_lineups.json": {
       "ok": true,
-      "bytes": 2971856,
+      "bytes": 3003157,
       "error": null,
       "items": 131,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/expected_lineups.json"
     },
     "competition_standings.json": {
       "ok": true,
-      "bytes": 1127908,
+      "bytes": 1133002,
       "error": null,
       "items": 85,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/competition_standings.json"
     },
     "competition_scorers.json": {
       "ok": true,
-      "bytes": 1003232,
+      "bytes": 1001697,
       "error": null,
       "items": 40,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/competition_scorers.json"
     },
     "league_scorers_ar.json": {
       "ok": true,
-      "bytes": 277548,
+      "bytes": 277843,
       "error": null,
       "items": 22,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/league_scorers_ar.json"
     },
     "match_channels.json": {
       "ok": true,
-      "bytes": 6582481,
+      "bytes": 6623798,
       "error": null,
       "items": 1254,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json"
     },
     "channels_frequencies.json": {
       "ok": true,
-      "bytes": 445763,
+      "bytes": 502374,
       "error": null,
       "items": 371,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/channels_frequencies.json"
@@ -81,7 +81,7 @@
     },
     "team_crests.json": {
       "ok": true,
-      "bytes": 244227,
+      "bytes": 244239,
       "error": null,
       "items": 823,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/team_crests.json"
@@ -95,16 +95,16 @@
     },
     "player_names_ar.json": {
       "ok": true,
-      "bytes": 4142071,
+      "bytes": 4142968,
       "error": null,
       "items": 7734,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/player_names_ar.json"
     },
     "match_stats.json": {
       "ok": true,
-      "bytes": 7349594,
+      "bytes": 7370616,
       "error": null,
-      "items": 436,
+      "items": 439,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_stats.json"
     },
     "match_goals.json": {
@@ -116,9 +116,9 @@
     },
     "match_events.json": {
       "ok": true,
-      "bytes": 7536724,
+      "bytes": 7575654,
       "error": null,
-      "items": 400,
+      "items": 401,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_events.json"
     },
     "news.json": {
@@ -164,8 +164,8 @@
     "live_digest.json": {
       "ok": true,
       "error": null,
-      "bytes": 1077,
-      "items": 0
+      "bytes": 1840,
+      "items": 3
     }
   },
   "files_rejected": [
@@ -190,18 +190,18 @@
     "fixtures": 88
   },
   "live": {
-    "rows": 0,
-    "matched_to_our_game_id": 0,
-    "served_at_utc": "2026-12-16T04:40:13.483Z",
-    "fixtures_touched": 0
+    "rows": 3,
+    "matched_to_our_game_id": 2,
+    "served_at_utc": "2026-12-16T14:50:04.416Z",
+    "fixtures_touched": 2
   },
   "fixtures_channels": {
     "fixtures": 88,
     "matched": 81,
-    "channel_filled": 21,
-    "commentator_filled": 20,
+    "channel_filled": 23,
+    "commentator_filled": 21,
     "venue_filled": 0,
-    "satellites_filled": 18,
+    "satellites_filled": 19,
     "satellites_kept_separate": 8,
     "unmatched": 7
   },
@@ -221,7 +221,7 @@
     "files": 28,
     "rows": 375,
     "name_filled": 159,
-    "value_filled": 7,
+    "value_filled": 1,
     "files_matched": 20
   },
   "lineups": {
@@ -247,9 +247,9 @@
     "table": 0,
     "fixture_venue": 0,
     "errors": {
-      "2026-12-16|14:30|ys:177356|ys:1523706": "http_404",
       "2026-12-16|14:45|ys:101916|ys:1699505": "http_404",
       "2026-12-16|15:00|ys:101757|ys:797212": "http_404",
+      "2026-12-16|14:30|ys:177356|ys:1523706": "http_404",
       "2026-12-16|17:30|ys:582749|ys:101918": "http_404",
       "2026-12-16|18:00|ys:101754|ys:101747": "http_404",
       "2026-12-16|18:00|ys:101762|ys:101752": "http_404",
@@ -332,7 +332,7 @@
   },
   "crests": {
     "teams": 823,
-    "with_arabic_name": 786,
+    "with_arabic_name": 787,
     "crest_filled_in_details": 0,
     "name_map_resolved": 438
   },
@@ -355,12 +355,12 @@
   },
   "coverage_after": {
     "fixtures": 88,
-    "channel": 43,
-    "commentator": 33,
+    "channel": 46,
+    "commentator": 34,
     "venue_ar": 55,
-    "satellites": 27,
+    "satellites": 28,
     "lineups": 76
   },
-  "finished_at": "2026-12-16T06:40:32.404322+02:00",
-  "seconds": 27.6
+  "finished_at": "2026-12-16T16:50:56.410703+02:00",
+  "seconds": 65.6
 }

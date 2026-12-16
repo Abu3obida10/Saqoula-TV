@@ -1,14 +1,14 @@
 {
   "schema": "saqoula-channels/1",
-  "generated_at_utc": "2026-12-16T04:40:33Z",
+  "generated_at_utc": "2026-12-16T14:50:59Z",
   "source": "madrid-live worker: channels_frequencies.json + channel_sat_map.json + sat_frequencies.json + satellites.json",
   "note": "صف واحد لكل قناة. كل سطر قمر جاي من المصدر بنصه: التردد بالميجاهرتز، القطبية، معدل الرمز بالكيلو، FEC، والتشفير. الحقل الناقص null مش مخمّن. verified=false معناها السطر من مصدر واحد غير متحقق، وapp_only=true معناها منصة من غير بث قمر.",
   "counts": {
     "channels": 924,
-    "kind_discovered": 206,
-    "with_frequency": 729,
-    "frequency_lines": 923,
-    "kind_tv": 646,
+    "kind_discovered": 165,
+    "with_frequency": 753,
+    "frequency_lines": 944,
+    "kind_tv": 687,
     "kind_both": 3,
     "kind_terrestrial": 3,
     "app_only": 8,
@@ -30,31 +30,31 @@
     {
       "satellite": "Thor 6",
       "position": "0.8W",
-      "channels": 82,
+      "channels": 81,
       "satellite_id": "thor-6"
     },
     {
       "satellite": "Thor 7",
       "position": "0.8W",
-      "channels": 5,
+      "channels": 6,
       "satellite_id": "thor-7"
     },
     {
       "satellite": "Hot Bird 13F",
       "position": "13.0E",
-      "channels": 93,
+      "channels": 95,
       "satellite_id": "hot-bird-13f"
     },
     {
       "satellite": "Hot Bird 13G",
       "position": "13.0E",
-      "channels": 57,
+      "channels": 55,
       "satellite_id": "hot-bird-13g"
     },
     {
       "satellite": "Eutelsat 16D",
       "position": "16.0E",
-      "channels": 64,
+      "channels": 77,
       "satellite_id": "eutelsat-16d"
     },
     {
@@ -72,7 +72,7 @@
     {
       "satellite": "Astra 1P",
       "position": "19.2E",
-      "channels": 127,
+      "channels": 126,
       "satellite_id": "astra-1p"
     },
     {
@@ -147,7 +147,7 @@
     {
       "satellite": "Hispasat 30W-5",
       "position": "30.0W",
-      "channels": 25,
+      "channels": 30,
       "satellite_id": "hispasat-30w-5"
     },
     {
@@ -171,7 +171,12 @@
     {
       "satellite": "Hellas Sat 3",
       "position": "39.0E",
-      "channels": 7
+      "channels": 8
+    },
+    {
+      "satellite": "Hellas Sat 4",
+      "position": "39.0E",
+      "channels": 3
     },
     {
       "satellite": "Dror 1",
@@ -1423,15 +1428,29 @@
       "channel_id": "arenapremium1srb",
       "name_ar": "Arena Premium 1 SRB",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Premium 1 SRB",
-        "unknown"
+        "Arena Premium 1 SRB"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11366.3,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-113663v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -1502,15 +1521,29 @@
       "channel_id": "arenapremium2srb",
       "name_ar": "Arena Premium 2 SRB",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Premium 2 SRB",
-        "unknown"
+        "Arena Premium 2 SRB"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11429.3,
+          "polarity": "V",
+          "symbol_rate": 28330,
+          "fec": "3/5",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-114293v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -1581,15 +1614,29 @@
       "channel_id": "arenapremium3srb",
       "name_ar": "Arena Premium 3 SRB",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Premium 3 SRB",
-        "unknown"
+        "Arena Premium 3 SRB"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 10721.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-107210h",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -1660,15 +1707,29 @@
       "channel_id": "arenapremium4srb",
       "name_ar": "Arena Premium 4 SRB",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Premium 4 SRB",
-        "unknown"
+        "Arena Premium 4 SRB"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11366.3,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-113663v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -1739,15 +1800,29 @@
       "channel_id": "arenapremium5srb",
       "name_ar": "Arena Premium 5 SRB",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Premium 5 SRB",
-        "unknown"
+        "Arena Premium 5 SRB"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11429.3,
+          "polarity": "V",
+          "symbol_rate": 28330,
+          "fec": "3/5",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-114293v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -2008,15 +2083,29 @@
       "channel_id": "arenasport10hrv",
       "name_ar": "Arena Sport 10 HRV",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Sport 10 HRV",
-        "unknown"
+        "Arena Sport 10 HRV"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11366.3,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-113663v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -2087,15 +2176,29 @@
       "channel_id": "arenasport2hrv",
       "name_ar": "Arena Sport 2 HRV",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Sport 2 HRV",
-        "unknown"
+        "Arena Sport 2 HRV"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11429.3,
+          "polarity": "V",
+          "symbol_rate": 28330,
+          "fec": "3/5",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-114293v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -2211,15 +2314,29 @@
       "channel_id": "arenasport3hrv",
       "name_ar": "Arena Sport 3 HRV",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Sport 3 HRV",
-        "unknown"
+        "Arena Sport 3 HRV"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 10721.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-107210h",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -2290,15 +2407,29 @@
       "channel_id": "arenasport4hrv",
       "name_ar": "Arena Sport 4 HRV",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Sport 4 HRV",
-        "unknown"
+        "Arena Sport 4 HRV"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11366.3,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-113663v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -2400,15 +2531,29 @@
       "channel_id": "arenasport5hrv",
       "name_ar": "Arena Sport 5 HRV",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Sport 5 HRV",
-        "unknown"
+        "Arena Sport 5 HRV"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11429.3,
+          "polarity": "V",
+          "symbol_rate": 28330,
+          "fec": "3/5",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-114293v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -2493,15 +2638,29 @@
       "channel_id": "arenasport6hrv",
       "name_ar": "Arena Sport 6 HRV",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Sport 6 HRV",
-        "unknown"
+        "Arena Sport 6 HRV"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 10721.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-107210h",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -2603,15 +2762,29 @@
       "channel_id": "arenasport7hrv",
       "name_ar": "Arena Sport 7 HRV",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Sport 7 HRV",
-        "unknown"
+        "Arena Sport 7 HRV"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11366.3,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-113663v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -2682,15 +2855,29 @@
       "channel_id": "arenasport8hrv",
       "name_ar": "Arena Sport 8 HRV",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Arena Sport 8 HRV",
-        "unknown"
+        "Arena Sport 8 HRV"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11429.3,
+          "polarity": "V",
+          "symbol_rate": 28330,
+          "fec": "3/5",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-114293v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -5821,15 +6008,29 @@
       "channel_id": "dazn1ger",
       "name_ar": "DAZN 1 GER",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "DAZN 1 GER",
-        "unknown"
+        "DAZN 1 GER"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Hispasat 30W-5",
+          "position": "30.0W",
+          "frequency": 12398.8,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3",
+          "service_name": null,
+          "transponder_id": "hispasat-30w-5-123988h",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -5931,15 +6132,29 @@
       "channel_id": "dazn1por",
       "name_ar": "DAZN 1 POR",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "DAZN 1 POR",
-        "unknown"
+        "DAZN 1 POR"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Hispasat 30W-5",
+          "position": "30.0W",
+          "frequency": 12398.8,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3",
+          "service_name": null,
+          "transponder_id": "hispasat-30w-5-123988h",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -6089,15 +6304,29 @@
       "channel_id": "dazn2ger",
       "name_ar": "DAZN 2 GER",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "DAZN 2 GER",
-        "unknown"
+        "DAZN 2 GER"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Hispasat 30W-5",
+          "position": "30.0W",
+          "frequency": 12398.8,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3",
+          "service_name": null,
+          "transponder_id": "hispasat-30w-5-123988h",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -6278,15 +6507,29 @@
       "channel_id": "dazn3por",
       "name_ar": "DAZN 3 POR",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "DAZN 3 POR",
-        "unknown"
+        "DAZN 3 POR"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Hispasat 30W-5",
+          "position": "30.0W",
+          "frequency": 12398.8,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3",
+          "service_name": null,
+          "transponder_id": "hispasat-30w-5-123988h",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -6405,15 +6648,29 @@
       "channel_id": "dazn4por",
       "name_ar": "DAZN 4 POR",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "DAZN 4 POR",
-        "unknown"
+        "DAZN 4 POR"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Hispasat 30W-5",
+          "position": "30.0W",
+          "frequency": 12398.8,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3",
+          "service_name": null,
+          "transponder_id": "hispasat-30w-5-123988h",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -6681,27 +6938,13 @@
         {
           "satellite": "Astra 1P",
           "position": "19.2E",
-          "frequency": 10906.0,
-          "polarity": "V",
-          "symbol_rate": 22000,
-          "fec": "2/3",
-          "standard": "DVB-S2",
-          "encryption": "Nagravision 3",
-          "service_name": "DAZN LaLiga HD",
-          "transponder_id": "astra-1p-109060v",
-          "primary": true,
-          "verified": false
-        },
-        {
-          "satellite": "Astra 1P",
-          "position": "19.2E",
           "frequency": 11038.0,
           "polarity": "V",
           "symbol_rate": 22000,
           "fec": "5/6",
           "standard": "DVB-S",
           "encryption": "encrypted",
-          "service_name": null,
+          "service_name": "DAZN LaLiga",
           "transponder_id": "astra-1p-110380v",
           "primary": true,
           "verified": true
@@ -6727,27 +6970,13 @@
         {
           "satellite": "Astra 1P",
           "position": "19.2E",
-          "frequency": 10758.5,
-          "polarity": "V",
-          "symbol_rate": 22000,
-          "fec": "2/3",
-          "standard": "DVB-S2",
-          "encryption": "Nagravision 3",
-          "service_name": "DAZN LaLiga 2 HD",
-          "transponder_id": "astra-1p-107585v",
-          "primary": true,
-          "verified": false
-        },
-        {
-          "satellite": "Astra 1P",
-          "position": "19.2E",
           "frequency": 10788.0,
           "polarity": "V",
           "symbol_rate": 22000,
           "fec": "5/6",
           "standard": "DVB-S",
           "encryption": "encrypted",
-          "service_name": null,
+          "service_name": "DAZN LaLiga 2",
           "transponder_id": "astra-1p-107880v",
           "primary": true,
           "verified": true
@@ -6855,13 +7084,12 @@
       "channel_id": "diemasport",
       "name_ar": "Diema Sport",
       "name_en": "Diema Sport",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Diema Sport",
-        "unknown"
+        "Diema Sport"
       ],
       "satellites": [
         {
@@ -6872,11 +7100,25 @@
           "symbol_rate": 27500,
           "fec": "3/4",
           "standard": "DVB-S2",
-          "encryption": "Irdeto 2 VideoGuard",
+          "encryption": "Irdeto 2VideoGuard",
           "service_name": "Diema Sport HD",
           "transponder_id": "hot-bird-13f-126665v",
           "primary": true,
-          "verified": false
+          "verified": true
+        },
+        {
+          "satellite": "Hellas Sat 3",
+          "position": "39.0E",
+          "frequency": 12137.3,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Conax",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false,
+          "verified": true
         }
       ],
       "sources": [
@@ -8003,27 +8245,13 @@
         {
           "satellite": "Hot Bird 13G",
           "position": "13.0E",
-          "frequency": 10795.8,
-          "polarity": "V",
-          "symbol_rate": 27500,
-          "fec": "5/6",
-          "standard": "DVB-S2",
-          "encryption": "Conax Irdeto 2 Mediaguard 3 Nagravision 3 Viaccess 3.0",
-          "service_name": "Eleven Sports 3 HD",
-          "transponder_id": "hot-bird-13g-107958v",
-          "primary": true,
-          "verified": false
-        },
-        {
-          "satellite": "Hot Bird 13G",
-          "position": "13.0E",
           "frequency": 11116.5,
           "polarity": "V",
           "symbol_rate": 27500,
           "fec": "3/4",
           "standard": "DVB-S2",
           "encryption": "encrypted",
-          "service_name": null,
+          "service_name": "Eleven Sports 3 HD",
           "transponder_id": "hot-bird-13g-111165v",
           "primary": true,
           "verified": true
@@ -8049,27 +8277,13 @@
         {
           "satellite": "Hot Bird 13G",
           "position": "13.0E",
-          "frequency": 10795.8,
-          "polarity": "V",
-          "symbol_rate": 27500,
-          "fec": "5/6",
-          "standard": "DVB-S2",
-          "encryption": "Conax Mediaguard 3 Nagravision 3 Viaccess 3.0",
-          "service_name": "Eleven Sports 4 HD",
-          "transponder_id": "hot-bird-13g-107958v",
-          "primary": true,
-          "verified": false
-        },
-        {
-          "satellite": "Hot Bird 13G",
-          "position": "13.0E",
           "frequency": 11116.5,
           "polarity": "V",
           "symbol_rate": 27500,
           "fec": "3/4",
           "standard": "DVB-S2",
           "encryption": "encrypted",
-          "service_name": null,
+          "service_name": "Eleven Sports 4 HD",
           "transponder_id": "hot-bird-13g-111165v",
           "primary": true,
           "verified": true
@@ -9649,15 +9863,29 @@
       "channel_id": "italia1",
       "name_ar": "Italia 1",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Italia 1",
-        "unknown"
+        "Italia 1"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 11431.6,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3VideoGuard",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -10066,15 +10294,29 @@
       "channel_id": "la1uhd",
       "name_ar": "La 1 UHD",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "La 1 UHD",
-        "unknown"
+        "La 1 UHD"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Astra 1P",
+          "position": "19.2E",
+          "frequency": 10729.0,
+          "polarity": "V",
+          "symbol_rate": 23500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3",
+          "service_name": null,
+          "transponder_id": "astra-1p-107290v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -11313,13 +11555,12 @@
       "channel_id": "match4",
       "name_ar": "Match 4",
       "name_en": "Match4",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "Match 4",
-        "unknown",
         "Match4"
       ],
       "satellites": [
@@ -11331,11 +11572,11 @@
           "symbol_rate": 28000,
           "fec": "7/8",
           "standard": "DVB-S",
-          "encryption": "Conax Cryptoworks Irdeto 2 Nagravision 3",
+          "encryption": "ConaxCryptoworksIrdeto 2Nagravision 3",
           "service_name": "Match4",
           "transponder_id": "thor-6-119580v",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -13431,15 +13672,29 @@
       "channel_id": "novasport2cz",
       "name_ar": "Nova Sport 2 CZ",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Nova Sport 2 CZ",
-        "unknown"
+        "Nova Sport 2 CZ"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Thor 6",
+          "position": "0.8W",
+          "frequency": 12379.6,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "ConaxCryptoworksIrdeto 2Nagravision 3",
+          "service_name": null,
+          "transponder_id": "thor-6-123796v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -13741,15 +13996,29 @@
       "channel_id": "novasport6cz",
       "name_ar": "Nova Sport 6 CZ",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Nova Sport 6 CZ",
-        "unknown"
+        "Nova Sport 6 CZ"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Thor 6",
+          "position": "0.8W",
+          "frequency": 12379.6,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3",
+          "service_name": null,
+          "transponder_id": "thor-6-123796v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -13903,13 +14172,12 @@
       "channel_id": "novasports4",
       "name_ar": "Nova Sports 4",
       "name_en": "NovaSports 4",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "Nova Sports 4",
-        "unknown",
         "NovaSports 4"
       ],
       "satellites": [
@@ -13925,7 +14193,7 @@
           "service_name": "NovaSports 4",
           "transponder_id": "hot-bird-13f-121683h",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -13937,13 +14205,12 @@
       "channel_id": "novasports5",
       "name_ar": "Nova Sports 5",
       "name_en": "Novasports 5",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "Nova Sports 5",
-        "unknown",
         "Novasports 5"
       ],
       "satellites": [
@@ -13959,7 +14226,7 @@
           "service_name": "Novasports 5 HD",
           "transponder_id": "hot-bird-13f-118042v",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -13971,13 +14238,12 @@
       "channel_id": "novasports6",
       "name_ar": "Nova Sports 6",
       "name_en": "Novasports 6",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "Nova Sports 6",
-        "unknown",
         "Novasports 6"
       ],
       "satellites": [
@@ -13989,11 +14255,11 @@
           "symbol_rate": 30000,
           "fec": "5/6",
           "standard": "DVB-S2",
-          "encryption": "Irdeto 2 VideoGuard",
+          "encryption": "Irdeto 2VideoGuard",
           "service_name": "Novasports 6 HD",
           "transponder_id": "hot-bird-13f-118042v",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -14036,13 +14302,12 @@
       "channel_id": "novasportspremierleague",
       "name_ar": "Nova Sports Premier League",
       "name_en": "Novasports Premier League",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "Nova Sports Premier League",
-        "unknown",
         "Novasports Premier League"
       ],
       "satellites": [
@@ -14054,11 +14319,11 @@
           "symbol_rate": 30000,
           "fec": "5/6",
           "standard": "DVB-S2",
-          "encryption": "Irdeto 2 VideoGuard",
+          "encryption": "Irdeto 2VideoGuard",
           "service_name": "Novasports Premier League",
           "transponder_id": "hot-bird-13f-118042v",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -14103,13 +14368,12 @@
       "channel_id": "novasportsstart",
       "name_ar": "Nova Sports Start",
       "name_en": "Novasports Start",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "Nova Sports Start",
-        "unknown",
         "Novasports Start"
       ],
       "satellites": [
@@ -14121,11 +14385,11 @@
           "symbol_rate": 30000,
           "fec": "5/6",
           "standard": "DVB-S2",
-          "encryption": "Irdeto 2 VideoGuard",
+          "encryption": "Irdeto 2VideoGuard",
           "service_name": "Novasports Start HD",
           "transponder_id": "hot-bird-13f-118042v",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -15068,13 +15332,12 @@
       "channel_id": "polsatsport3",
       "name_ar": "Polsat Sport 3",
       "name_en": "Polsat Sport 3",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Polsat Sport 3",
-        "unknown"
+        "Polsat Sport 3"
       ],
       "satellites": [
         {
@@ -15085,11 +15348,11 @@
           "symbol_rate": 27500,
           "fec": "3/4",
           "standard": "DVB-S2",
-          "encryption": "Irdeto 2 Nagravision 3",
+          "encryption": "Irdeto 2Nagravision 3",
           "service_name": "Polsat Sport 3",
           "transponder_id": "hot-bird-13g-122836h",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -15101,13 +15364,12 @@
       "channel_id": "polsatsportextra1",
       "name_ar": "Polsat Sport Extra 1",
       "name_en": "Polsat Sport Extra 1",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Polsat Sport Extra 1",
-        "unknown"
+        "Polsat Sport Extra 1"
       ],
       "satellites": [
         {
@@ -15118,11 +15380,11 @@
           "symbol_rate": 27500,
           "fec": "3/4",
           "standard": "DVB-S2",
-          "encryption": "Irdeto 2 Nagravision 3",
+          "encryption": "Irdeto 2Nagravision 3",
           "service_name": "Polsat Sport Extra 1",
           "transponder_id": "hot-bird-13g-122642v",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -17302,27 +17564,13 @@
         {
           "satellite": "Astra 1P",
           "position": "19.2E",
-          "frequency": 11798.2,
-          "polarity": "H",
-          "symbol_rate": 27500,
-          "fec": "9/1",
-          "standard": "DVB-S2",
-          "encryption": "VideoGuard",
-          "service_name": "Sky Sport Bundesliga UHD",
-          "transponder_id": "astra-1p-117982h",
-          "primary": true,
-          "verified": false
-        },
-        {
-          "satellite": "Astra 1P",
-          "position": "19.2E",
           "frequency": 12305.2,
           "polarity": "H",
           "symbol_rate": 27500,
           "fec": "9/10",
           "standard": "DVB-S2",
           "encryption": "encrypted",
-          "service_name": null,
+          "service_name": "Sky Sport Bundesliga",
           "transponder_id": "astra-1p-123052h",
           "primary": true,
           "verified": true
@@ -18070,15 +18318,43 @@
       "channel_id": "skysportmixita",
       "name_ar": "Sky Sport Mix ITA",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Sky Sport Mix ITA",
-        "unknown"
+        "Sky Sport Mix ITA"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Astra 1P",
+          "position": "19.2E",
+          "frequency": 11759.1,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "9/10",
+          "standard": "DVB-S2",
+          "encryption": "VideoGuard",
+          "service_name": null,
+          "transponder_id": "astra-1p-117591h",
+          "primary": true,
+          "verified": true
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12072.6,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "VideoGuard",
+          "service_name": null,
+          "transponder_id": "hot-bird-13f-120726v",
+          "primary": false,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -19467,15 +19743,29 @@
       "channel_id": "sport2hdhun",
       "name_ar": "Sport 2 HD HUN",
       "name_en": null,
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Sport 2 HD HUN",
-        "unknown"
+        "Sport 2 HD HUN"
       ],
-      "satellites": [],
+      "satellites": [
+        {
+          "satellite": "Thor 7",
+          "position": "0.8W",
+          "frequency": 12149.8,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "ConaxCryptoworksIrdeto 2Nagravision 3",
+          "service_name": null,
+          "transponder_id": "thor-7-121498v",
+          "primary": true,
+          "verified": true
+        }
+      ],
       "sources": [
         "channels_frequencies"
       ]
@@ -19850,20 +20140,6 @@
       ],
       "satellites": [
         {
-          "satellite": "Eutelsat 16D",
-          "position": "16.0E",
-          "frequency": 11231.3,
-          "polarity": "V",
-          "symbol_rate": 42000,
-          "fec": "5/6",
-          "standard": "DVB-S2",
-          "encryption": "Irdeto 2 VideoGuard",
-          "service_name": "Sport TV 1",
-          "transponder_id": "eutelsat-16d-112313v",
-          "primary": true,
-          "verified": false
-        },
-        {
           "satellite": "Hispasat 30W-5",
           "position": "30.0W",
           "frequency": 12360.3,
@@ -19874,8 +20150,22 @@
           "encryption": "Nagravision 3",
           "service_name": "Sport TV 1 HD",
           "transponder_id": "hispasat-30w-5-123603h",
+          "primary": true,
+          "verified": true
+        },
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11231.3,
+          "polarity": "V",
+          "symbol_rate": 42000,
+          "fec": "5/6",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": "Sport TV 1",
+          "transponder_id": "eutelsat-16d-112313v",
           "primary": false,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -19887,13 +20177,12 @@
       "channel_id": "sporttv2",
       "name_ar": "Sport TV 2",
       "name_en": "Sport TV 2",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Sport TV 2",
-        "unknown"
+        "Sport TV 2"
       ],
       "satellites": [
         {
@@ -19908,7 +20197,7 @@
           "service_name": "Sport TV 2 HD",
           "transponder_id": "hispasat-30w-5-123603h",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -20128,13 +20417,12 @@
       "channel_id": "sportdigitalfussball",
       "name_ar": "Sportdigital Fussball",
       "name_en": "Sport Digital Fussball",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "Sportdigital Fussball",
-        "unknown",
         "Sport Digital Fussball"
       ],
       "satellites": [
@@ -20146,11 +20434,11 @@
           "symbol_rate": 22000,
           "fec": "2/3",
           "standard": "DVB-S2",
-          "encryption": "Irdeto 2 Marlin Nagravision 3 Viaccess 5.0 VideoGuard",
+          "encryption": "Irdeto 2MarlinNagravision 3Viaccess 5.0VideoGuard",
           "service_name": "Sport Digital Fussball HD",
           "transponder_id": "astra-1p-111855v",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -20619,16 +20907,29 @@
       "channel_id": "supersport1",
       "name_ar": "Super Sport 1",
       "name_en": "SuperSport -1",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "Super Sport 1",
-        "unknown",
         "SuperSport -1"
       ],
       "satellites": [
+        {
+          "satellite": "Hellas Sat 4",
+          "position": "39.0E",
+          "frequency": 10930.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": "5/6",
+          "standard": "DVB-S2",
+          "encryption": "Conax",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": true
+        },
         {
           "satellite": "Eutelsat 16D",
           "position": "16.0E",
@@ -20640,8 +20941,8 @@
           "encryption": "Conax",
           "service_name": "SuperSport HD-1",
           "transponder_id": "eutelsat-16d-108455h",
-          "primary": true,
-          "verified": false
+          "primary": false,
+          "verified": true
         }
       ],
       "sources": [
@@ -20653,13 +20954,12 @@
       "channel_id": "supersport2",
       "name_ar": "Super Sport 2",
       "name_en": "SuperSport -2",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "Super Sport 2",
-        "unknown",
         "SuperSport -2"
       ],
       "satellites": [
@@ -20675,7 +20975,7 @@
           "service_name": "SuperSport HD-2",
           "transponder_id": "eutelsat-16d-108455h",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -20687,16 +20987,29 @@
       "channel_id": "supersport3",
       "name_ar": "Super Sport 3",
       "name_en": "SuperSport -3",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "Super Sport 3",
-        "unknown",
         "SuperSport -3"
       ],
       "satellites": [
+        {
+          "satellite": "Hellas Sat 4",
+          "position": "39.0E",
+          "frequency": 10930.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": "5/6",
+          "standard": "DVB-S2",
+          "encryption": "Conax",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": true
+        },
         {
           "satellite": "Eutelsat 16D",
           "position": "16.0E",
@@ -20708,8 +21021,8 @@
           "encryption": "Conax",
           "service_name": "SuperSport HD-3",
           "transponder_id": "eutelsat-16d-108455h",
-          "primary": true,
-          "verified": false
+          "primary": false,
+          "verified": true
         }
       ],
       "sources": [
@@ -20721,16 +21034,29 @@
       "channel_id": "supersport4",
       "name_ar": "Super Sport 4",
       "name_en": "SuperSport -4",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "Super Sport 4",
-        "unknown",
         "SuperSport -4"
       ],
       "satellites": [
+        {
+          "satellite": "Hellas Sat 4",
+          "position": "39.0E",
+          "frequency": 10930.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": "5/6",
+          "standard": "DVB-S2",
+          "encryption": "Conax",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": true
+        },
         {
           "satellite": "Eutelsat 16D",
           "position": "16.0E",
@@ -20742,8 +21068,8 @@
           "encryption": "Conax",
           "service_name": "SuperSport HD-4",
           "transponder_id": "eutelsat-16d-108455h",
-          "primary": true,
-          "verified": false
+          "primary": false,
+          "verified": true
         }
       ],
       "sources": [
@@ -21589,19 +21915,18 @@
       "channel_id": "trtspor",
       "name_ar": "TRT Spor",
       "name_en": "TRT Spor",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "TRT Spor",
-        "unknown"
+        "TRT Spor"
       ],
       "satellites": [
         {
           "satellite": "Türksat 4A",
           "position": "42.0E",
-          "frequency": 11794.3,
+          "frequency": 11794.4,
           "polarity": "V",
           "symbol_rate": 30000,
           "fec": "3/4",
@@ -21610,7 +21935,7 @@
           "service_name": "TRT Spor HD",
           "transponder_id": "t-rksat-4a-117943v",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -21698,27 +22023,13 @@
         {
           "satellite": "Thor 6",
           "position": "0.8W",
-          "frequency": 10715.7,
-          "polarity": "H",
-          "symbol_rate": 25000,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Conax Nagravision 3 VideoGuard",
-          "service_name": "TV 2 Sport HD 1",
-          "transponder_id": "thor-6-107157h",
-          "primary": true,
-          "verified": false
-        },
-        {
-          "satellite": "Thor 6",
-          "position": "0.8W",
           "frequency": 10746.9,
           "polarity": "H",
           "symbol_rate": 25000,
           "fec": "3/4",
           "standard": "DVB-S2",
           "encryption": "encrypted",
-          "service_name": null,
+          "service_name": "TV 2 Sport HD 1",
           "transponder_id": "thor-6-107469h",
           "primary": true,
           "verified": true
@@ -21906,13 +22217,12 @@
       "channel_id": "tv4sportkanalen",
       "name_ar": "TV 4 Sportkanalen",
       "name_en": "TV4 Sportkanalen",
-      "platform": "unknown",
-      "kind": "discovered",
+      "platform": null,
+      "kind": "tv",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
         "TV 4 Sportkanalen",
-        "unknown",
         "TV4 Sportkanalen"
       ],
       "satellites": [
@@ -21924,11 +22234,11 @@
           "symbol_rate": 25000,
           "fec": "3/4",
           "standard": "DVB-S2",
-          "encryption": "Conax Nagravision 3 VideoGuard",
+          "encryption": "ConaxNagravision 3VideoGuard",
           "service_name": "TV4 Sportkanalen HD",
           "transponder_id": "thor-6-107783h",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
@@ -23285,27 +23595,13 @@
         {
           "satellite": "Thor 6",
           "position": "0.8W",
-          "frequency": 10809.6,
-          "polarity": "V",
-          "symbol_rate": 25000,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Conax Nagravision 3 VideoGuard",
-          "service_name": "V Sport 2 HD",
-          "transponder_id": "thor-6-108096v",
-          "primary": true,
-          "verified": false
-        },
-        {
-          "satellite": "Thor 6",
-          "position": "0.8W",
           "frequency": 12437.3,
           "polarity": "H",
           "symbol_rate": 30000,
           "fec": "3/4",
           "standard": "DVB-S2",
           "encryption": "encrypted",
-          "service_name": null,
+          "service_name": "V Sport 2 HD",
           "transponder_id": "thor-7-124373h",
           "primary": true,
           "verified": true
@@ -23410,27 +23706,13 @@
         {
           "satellite": "Thor 6",
           "position": "0.8W",
-          "frequency": 10903.2,
-          "polarity": "V",
-          "symbol_rate": 25000,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Conax Nagravision 3 VideoGuard",
-          "service_name": "V Sport Extra HD",
-          "transponder_id": "thor-6-109032v",
-          "primary": true,
-          "verified": false
-        },
-        {
-          "satellite": "Thor 6",
-          "position": "0.8W",
           "frequency": 11842.7,
           "polarity": "V",
           "symbol_rate": 30000,
           "fec": "3/4",
           "standard": "DVB-S2",
           "encryption": "encrypted",
-          "service_name": null,
+          "service_name": "V Sport Extra HD",
           "transponder_id": "thor-6-118427v",
           "primary": true,
           "verified": true

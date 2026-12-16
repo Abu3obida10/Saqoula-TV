@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-16T06:40:03.292674+02:00",
+  "updated_at": "2026-12-16T16:49:48.897014+02:00",
   "page": "https://live-feed.net/tv-guide",
   "page_date": "2026-12-16",
   "server_offset_hours": 3.0,
-  "rows_today": 27,
+  "rows_today": 25,
   "rows_by_date": [
     {
       "server_date": "2026-12-16",
-      "rows": 27
+      "rows": 25
     }
   ],
   "matched_rows": 15,
-  "rejected_rows": 12,
+  "rejected_rows": 10,
   "rejected_by_reason": {
-    "no_team_match": 12
+    "no_team_match": 10
   },
   "matches_total": 88,
   "with_commentator_before": 12,
   "with_commentator_after": 13,
-  "with_channel_before": 18,
-  "with_channel_after": 22,
+  "with_channel_before": 19,
+  "with_channel_after": 23,
   "with_channel_ar": 22,
   "with_platform_after": 6,
   "with_platform_ar": 6,
@@ -37,7 +37,7 @@
   },
   "cache_entries": 27,
   "fixtures_filled_from_cache": 15,
-  "matches_json_cards_linked": 0,
+  "matches_json_cards_linked": 1,
   "ysscore": {
     "url": "https://ysscore.com/matches",
     "status": "error",
@@ -396,20 +396,6 @@
       "row": "Al Wehda x Al Ula",
       "league": "Division 1",
       "kickoff_cairo": "2026-12-16 17:15",
-      "reason": "no_team_match",
-      "candidates": null
-    },
-    {
-      "row": "Cavaliers x Spurs",
-      "league": "NBA",
-      "kickoff_cairo": "2026-12-16 03:00",
-      "reason": "no_team_match",
-      "candidates": null
-    },
-    {
-      "row": "Trail Blazers x Nuggets",
-      "league": "NBA",
-      "kickoff_cairo": "2026-12-16 06:00",
       "reason": "no_team_match",
       "candidates": null
     }

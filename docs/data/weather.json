@@ -3,9 +3,9 @@
   "latitude": 28.4993,
   "longitude": 30.7996,
   "source": "open-meteo.com",
-  "fetched_at": "2026-12-16T06:37:04.013246+02:00",
+  "fetched_at": "2026-12-16T16:43:47.858955+02:00",
   "now": {
-    "temp_c": 10,
+    "temp_c": 16,
     "condition": "غيوم"
   },
   "forecast": [
@@ -21,18 +21,18 @@
     },
     {
       "day": "الجمعة",
-      "high": 19,
+      "high": 20,
       "low": 8
     },
     {
       "day": "السبت",
       "high": 21,
-      "low": 8
+      "low": 9
     },
     {
       "day": "الحد",
       "high": 22,
-      "low": 6
+      "low": 7
     }
   ]
 }
