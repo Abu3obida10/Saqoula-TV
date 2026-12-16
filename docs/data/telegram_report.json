@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T12:05:32+02:00",
-  "mode": "goals-only",
+  "updated_at": "2026-12-16T12:11:10+02:00",
+  "mode": "full",
   "channels_total": 33,
   "channels_ok": 28,
   "channels_failed": [
@@ -43,23 +43,23 @@
       "note": "لينك دعوة لمجموعة خاصة — محتاج حساب منضم، مش بتتقرا من t.me/s"
     }
   ],
-  "posts_read": 513,
+  "posts_read": 515,
   "classified": {
     "goal": 47,
     "result": 12,
-    "news": 300,
+    "news": 301,
     "lineup": 14,
     "channel": 9,
     "transfer": 29,
-    "other": 99
+    "other": 100
   },
   "new": {
     "goal_posts": 0,
     "goal_clips": 0,
     "merged_duplicates": 28,
-    "news": 0,
-    "lineups": 0,
-    "channels": 0,
+    "news": 307,
+    "lineups": 1,
+    "channels": 9,
     "telegram_matches": 12
   },
   "totals": {
@@ -67,9 +67,9 @@
     "goal_clips": 23,
     "dropped_older_than_window": 0,
     "trimmed_for_size": 0,
-    "news": 0,
-    "lineups": 0,
-    "channels": 0,
+    "news": 307,
+    "lineups": 1,
+    "channels": 9,
     "telegram_matches": 12,
     "clips_linked_to_fixtures": 0,
     "clips_with_local_media": 0,
@@ -148,9 +148,9 @@
   },
   "media": {
     "videos_downloaded": 0,
-    "images_downloaded": 0,
-    "skipped_too_big": 8,
-    "embed_lookups": 22,
+    "images_downloaded": 90,
+    "skipped_too_big": 0,
+    "embed_lookups": 0,
     "pruned_files": 0,
     "max_video_mb": 8,
     "max_news_image_mb": 6
@@ -164,10 +164,10 @@
         "news": 11,
         "transfer": 3
       },
-      "added_news": 0,
+      "added_news": 14,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 10,
       "videos": 0,
       "status": "ok"
     },
@@ -179,10 +179,10 @@
         "goal": 6,
         "news": 1
       },
-      "added_news": 0,
+      "added_news": 1,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 1,
       "videos": 0,
       "status": "ok"
     },
@@ -193,10 +193,10 @@
         "goal": 10,
         "news": 10
       },
-      "added_news": 0,
+      "added_news": 10,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 5,
       "videos": 0,
       "status": "ok"
     },
@@ -211,10 +211,10 @@
         "transfer": 1,
         "lineup": 1
       },
-      "added_news": 0,
+      "added_news": 8,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 7,
       "videos": 0,
       "status": "ok"
     },
@@ -227,10 +227,10 @@
         "other": 2,
         "result": 1
       },
-      "added_news": 0,
+      "added_news": 14,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 6,
       "videos": 0,
       "status": "ok"
     },
@@ -240,10 +240,10 @@
       "cats": {
         "news": 20
       },
-      "added_news": 0,
+      "added_news": 17,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 17,
       "videos": 0,
       "status": "ok"
     },
@@ -255,10 +255,10 @@
         "other": 2,
         "news": 2
       },
-      "added_news": 0,
+      "added_news": 2,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 2,
       "videos": 0,
       "status": "ok"
     },
@@ -283,10 +283,10 @@
         "channel": 3,
         "result": 3
       },
-      "added_news": 0,
+      "added_news": 14,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 10,
       "videos": 0,
       "status": "ok"
     },
@@ -294,12 +294,12 @@
       "handle": "YSMSPRZ72",
       "posts": 20,
       "cats": {
-        "news": 16,
-        "other": 2,
+        "news": 15,
+        "other": 3,
         "lineup": 1,
         "transfer": 1
       },
-      "added_news": 0,
+      "added_news": 16,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -314,7 +314,7 @@
         "other": 1,
         "result": 2
       },
-      "added_news": 0,
+      "added_news": 17,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -330,7 +330,23 @@
         "transfer": 2,
         "channel": 1
       },
-      "added_news": 0,
+      "added_news": 17,
+      "added_goals": 0,
+      "added_lineups": 0,
+      "images": 0,
+      "videos": 0,
+      "status": "ok"
+    },
+    {
+      "handle": "RealMadrIdArabic18",
+      "posts": 20,
+      "cats": {
+        "news": 15,
+        "other": 3,
+        "transfer": 1,
+        "lineup": 1
+      },
+      "added_news": 16,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -345,7 +361,7 @@
         "transfer": 2,
         "other": 4
       },
-      "added_news": 0,
+      "added_news": 16,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -361,7 +377,7 @@
         "transfer": 1,
         "lineup": 2
       },
-      "added_news": 0,
+      "added_news": 13,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -377,7 +393,7 @@
         "other": 2,
         "news": 12
       },
-      "added_news": 0,
+      "added_news": 17,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -393,7 +409,7 @@
         "result": 1,
         "transfer": 4
       },
-      "added_news": 0,
+      "added_news": 18,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -406,7 +422,7 @@
       "cats": {
         "news": 20
       },
-      "added_news": 0,
+      "added_news": 20,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -421,10 +437,10 @@
         "transfer": 6,
         "lineup": 3
       },
-      "added_news": 0,
+      "added_news": 16,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 18,
       "videos": 0,
       "status": "ok"
     },
@@ -435,10 +451,10 @@
         "news": 12,
         "other": 7
       },
-      "added_news": 0,
+      "added_news": 12,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 12,
       "videos": 0,
       "status": "ok"
     },
@@ -450,23 +466,7 @@
         "other": 2,
         "transfer": 1
       },
-      "added_news": 0,
-      "added_goals": 0,
-      "added_lineups": 0,
-      "images": 0,
-      "videos": 0,
-      "status": "ok"
-    },
-    {
-      "handle": "RealMadrIdArabic18",
-      "posts": 19,
-      "cats": {
-        "news": 14,
-        "other": 3,
-        "transfer": 1,
-        "lineup": 1
-      },
-      "added_news": 0,
+      "added_news": 17,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -495,7 +495,23 @@
         "other": 9,
         "news": 9
       },
-      "added_news": 0,
+      "added_news": 9,
+      "added_goals": 0,
+      "added_lineups": 0,
+      "images": 0,
+      "videos": 0,
+      "status": "ok"
+    },
+    {
+      "handle": "RealMadridWorldHD",
+      "posts": 17,
+      "cats": {
+        "news": 11,
+        "lineup": 2,
+        "channel": 1,
+        "other": 3
+      },
+      "added_news": 11,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -511,26 +527,10 @@
         "goal": 9,
         "result": 1
       },
-      "added_news": 0,
+      "added_news": 1,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
-      "videos": 0,
-      "status": "ok"
-    },
-    {
-      "handle": "RealMadridWorldHD",
-      "posts": 16,
-      "cats": {
-        "news": 10,
-        "lineup": 2,
-        "channel": 1,
-        "other": 3
-      },
-      "added_news": 0,
-      "added_goals": 0,
-      "added_lineups": 0,
-      "images": 0,
+      "images": 1,
       "videos": 0,
       "status": "ok"
     },
@@ -542,10 +542,10 @@
         "other": 2,
         "channel": 1
       },
-      "added_news": 0,
+      "added_news": 4,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 1,
       "videos": 0,
       "status": "ok"
     },
@@ -559,9 +559,9 @@
         "channel": 1,
         "news": 6
       },
-      "added_news": 0,
+      "added_news": 7,
       "added_goals": 0,
-      "added_lineups": 0,
+      "added_lineups": 1,
       "images": 0,
       "videos": 0,
       "status": "ok"
