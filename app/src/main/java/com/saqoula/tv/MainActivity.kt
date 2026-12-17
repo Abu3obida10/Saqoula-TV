@@ -30,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.zIndex
@@ -303,6 +304,40 @@ private val screenSaver = listSaver<Screen, String>(
     },
 )
 
+/** 0.89.1: مفتاح ثابت لكل شاشة عشان SaveableStateProvider يحفظ السكرول والفلتر ويرجعهم. */
+private fun screenStateKey(screen: Screen): String = when (screen) {
+    is Screen.Home -> "home"
+    is Screen.Matches -> "matches"
+    is Screen.MatchDetails -> "match:${screen.matchKey}"
+    is Screen.FixtureDetails -> "fixture:${screen.fixtureKey}"
+    is Screen.Standings -> "standings"
+    is Screen.TopScorers -> "scorers"
+    is Screen.GoalsAssists -> "goals"
+    is Screen.Weather -> "weather"
+    is Screen.TeamDetails -> "team:${screen.name}"
+    is Screen.Favorites -> "favorites"
+    is Screen.News -> "news"
+    is Screen.Article -> "article:${screen.link}"
+    is Screen.Media -> "media"
+    is Screen.Quran -> "quran"
+    is Screen.Radio -> "radio"
+    is Screen.Athkar -> "athkar"
+    is Screen.Ibtihalat -> "ibtihalat"
+    is Screen.Reciters -> "reciters"
+    is Screen.Waaz -> "waaz"
+    is Screen.AllApps -> "apps"
+    is Screen.Iptv -> "iptv"
+    is Screen.Settings -> "settings"
+    is Screen.HomeSetup -> "homesetup"
+    is Screen.MatchChannels -> "matchchannels:${screen.fixtureKey}"
+    is Screen.Diagnostics -> "diagnostics"
+    is Screen.About -> "about"
+    is Screen.Platforms -> "platforms"
+    is Screen.Channels -> "channels:${screen.matchChannel}"
+    is Screen.Player -> "player"
+    is Screen.AudioPlayer -> "audioplayer"
+}
+
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -436,9 +471,15 @@ private fun SaqoulaApp() {
     // 0.55.0: قايمة «كل المباريات» — كارت الرئيسية بيفتح منها الصفحة الكاملة لو لقى مباراة مطابقة.
     var fixtures by remember { mutableStateOf<List<Fixture>>(emptyList()) }
     val reducedMotion = LocalReducedMotion.current
+    // 0.89.1: حفظ حالة كل شاشة (السكرول/الفلتر/التبويب) عشان الرجوع يرجع لنفس المكان.
+    val screenStateHolder = rememberSaveableStateHolder()
 
     // صفحة الفريق بترجع للمكان اللي اتفدحت منه (الترتيب أو تفاصيل المباراة).
     var teamReturn by remember { mutableStateOf<Screen>(Screen.Home) }
+    // 0.89.1: تفاصيل المباراة/التفاصيل/الترتيب/الأهداف بترجع لنفس الشاشة اللي جت منها.
+    var matchReturn by remember { mutableStateOf<Screen>(Screen.Home) }
+    var fixtureReturn by remember { mutableStateOf<Screen>(Screen.Matches) }
+    var subReturn by remember { mutableStateOf<Screen>(Screen.Home) }
     val openTeam: (String, String?) -> Unit = { name, arabic ->
         teamReturn = screen
         screen = Screen.TeamDetails(name, arabic.orEmpty())
@@ -515,10 +556,12 @@ private fun SaqoulaApp() {
     LaunchedEffect(pendingMatch, matches) {
         if (pendingMatch == null) return@LaunchedEffect
         if (matches.any { matchKeyOf(it) == pendingMatch }) {
+            matchReturn = Screen.Home
             screen = Screen.MatchDetails(pendingMatch)
             PendingNavigation.matchKey = null
         } else if (MatchAlerts.isFixtureKey(pendingMatch)) {
             // 0.29.0: ضغطة على إشعار مباراة من «كل المباريات» بتفتح صفحتها هي.
+            fixtureReturn = Screen.Home
             screen = Screen.FixtureDetails(pendingMatch)
             PendingNavigation.matchKey = null
         }
@@ -528,8 +571,10 @@ private fun SaqoulaApp() {
     val openMatch: (ClubMatch) -> Unit = { match ->
         val twin = matchingFixture(fixtures, match)
         screen = if (twin != null) {
+            fixtureReturn = screen
             Screen.FixtureDetails(MatchAlerts.fixtureKey(twin))
         } else {
+            matchReturn = screen
             Screen.MatchDetails(matchKeyOf(match))
         }
     }
@@ -587,7 +632,13 @@ private fun SaqoulaApp() {
             "about" -> Screen.About
             else -> null
         }
-        if (target != null) screen = target
+        if (target != null) {
+            // 0.89.1: الترتيب/الهدافين/الأهداف بترجع للشاشة اللي فتحتهم (كل المباريات أو الرئيسية).
+            if (target is Screen.Standings || target is Screen.TopScorers || target is Screen.GoalsAssists) {
+                subReturn = screen
+            }
+            screen = target
+        }
     }
 
     // انتقال ناعم بين الشاشات: fade + slide 220ms (صفر لما الحركة متقفلة من الإعدادات أو النظام).
@@ -600,11 +651,11 @@ private fun SaqoulaApp() {
         val target: Screen? = when (screen) {
             is Screen.Home -> null
             is Screen.Matches -> Screen.Home
-            is Screen.MatchDetails -> Screen.Home
-            is Screen.FixtureDetails -> Screen.Matches
-            is Screen.Standings -> Screen.Home
-            is Screen.TopScorers -> Screen.Home
-            is Screen.GoalsAssists -> Screen.Home
+            is Screen.MatchDetails -> matchReturn
+            is Screen.FixtureDetails -> fixtureReturn
+            is Screen.Standings -> subReturn
+            is Screen.TopScorers -> subReturn
+            is Screen.GoalsAssists -> subReturn
             is Screen.Weather -> Screen.Home
             is Screen.TeamDetails -> teamReturn
             is Screen.Favorites -> Screen.Home
@@ -674,6 +725,7 @@ private fun SaqoulaApp() {
         },
         label = "screenTransition",
     ) { current ->
+        screenStateHolder.SaveableStateProvider(screenStateKey(current)) {
         when (current) {
             is Screen.Home -> HomeScreen(
                 matches = matches,
@@ -685,13 +737,23 @@ private fun SaqoulaApp() {
 
             is Screen.Matches -> MatchesScreen(
                 matches = matches,
-                onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
+                onOpenMatch = { match ->
+                    matchReturn = Screen.Matches
+                    screen = Screen.MatchDetails(matchKeyOf(match))
+                },
                 onOpenFixture = { fixture ->
+                    fixtureReturn = Screen.Matches
                     screen = Screen.FixtureDetails(MatchAlerts.fixtureKey(fixture))
                 },
                 onBack = { screen = Screen.Home },
-                onOpenStandings = { screen = Screen.Standings },
-                onOpenGoals = { screen = Screen.GoalsAssists },
+                onOpenStandings = {
+                    subReturn = Screen.Matches
+                    screen = Screen.Standings
+                },
+                onOpenGoals = {
+                    subReturn = Screen.Matches
+                    screen = Screen.GoalsAssists
+                },
             )
 
             is Screen.MatchDetails -> {
@@ -702,7 +764,7 @@ private fun SaqoulaApp() {
                     MatchDetailsScreen(
                         match = match,
                         matches = matches,
-                        onBack = { screen = Screen.Home },
+                        onBack = { screen = matchReturn },
                         onOpenTeam = openTeam,
                     )
                 }
@@ -710,21 +772,21 @@ private fun SaqoulaApp() {
 
             is Screen.FixtureDetails -> FixtureDetailsScreen(
                 fixtureKey = current.fixtureKey,
-                onBack = { screen = Screen.Matches },
+                onBack = { screen = fixtureReturn },
                 onOpenChannels = { _ -> screen = Screen.MatchChannels(current.fixtureKey) },
             )
 
             is Screen.Standings -> StandingsScreen(
                 onOpenTeam = openTeam,
-                onBack = { screen = Screen.Home },
+                onBack = { screen = subReturn },
             )
 
             is Screen.TopScorers -> TopScorersScreen(
-                onBack = { screen = Screen.Home },
+                onBack = { screen = subReturn },
             )
 
             is Screen.GoalsAssists -> GoalsAssistsScreen(
-                onBack = { screen = Screen.Home },
+                onBack = { screen = subReturn },
             )
 
             is Screen.Weather -> WeatherDetailScreen(
@@ -739,7 +801,10 @@ private fun SaqoulaApp() {
 
             is Screen.Favorites -> FavoritesScreen(
                 matches = matches,
-                onOpenMatch = { match -> screen = Screen.MatchDetails(matchKeyOf(match)) },
+                onOpenMatch = { match ->
+                    matchReturn = Screen.Favorites
+                    screen = Screen.MatchDetails(matchKeyOf(match))
+                },
                 onBack = { screen = Screen.Home },
             )
 
@@ -860,6 +925,7 @@ private fun SaqoulaApp() {
             is Screen.Diagnostics -> DiagnosticsScreen(
                 onBack = { screen = Screen.Home },
             )
+        }
         }
     }
         if (screen !is Screen.Player && screen !is Screen.AudioPlayer) {

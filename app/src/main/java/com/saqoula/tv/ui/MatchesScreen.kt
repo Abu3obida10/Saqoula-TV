@@ -14,9 +14,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,11 +31,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.zIndex
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -142,6 +146,22 @@ private fun listRowKey(row: MatchListRow): String = when (row) {
     is MatchListRow.AnyFixture -> MatchAlerts.fixtureKey(row.fixture)
 }
 
+/**
+ * 0.89.1: حالة شاشة «كل المباريات» بتفضل محفوظة لما ندخل تفاصيل مباراة ونرجع —
+ * نفس اليوم والتبويب والفلتر وموضع السكرول (زي ViewModel بسيط على مستوى التطبيق).
+ */
+private object MatchesUiMemory {
+    var dayOffset by mutableStateOf(0)
+    var allDays by mutableStateOf(false)
+    var scrollIndex by mutableStateOf(0)
+    var scrollOffset by mutableStateOf(0)
+
+    fun resetScroll() {
+        scrollIndex = 0
+        scrollOffset = 0
+    }
+}
+
 @Composable
 fun MatchesScreen(
     matches: List<ClubMatch>,
@@ -158,8 +178,11 @@ fun MatchesScreen(
     val context = LocalContext.current
     val ticks = rememberLiveTicks()
     val activeFilter = MatchesFilter.fromKey(AppPrefs.state.matchesFilter)
-    var dayOffset by rememberSaveable { mutableStateOf(0) }
-    var allDays by rememberSaveable { mutableStateOf(false) }
+    val dayOffset = MatchesUiMemory.dayOffset
+    val allDays = MatchesUiMemory.allDays
+    val listState = rememberLazyListState()
+    var restorePending by remember { mutableStateOf(true) }
+    var launchedOnce by remember { mutableStateOf(false) }
     val filterIndex = when {
         allDays -> TabIndexAll
         dayOffset < 0 -> TabIndexYesterday
@@ -241,6 +264,37 @@ fun MatchesScreen(
         nearestMatchLabel(fixtures, ordered, zone, today)
     }
 
+    // 0.89.1: الرجوع من تفاصيل المباراة لنفس مكان السكرول — بنستنى القايمة تترسم
+    // وبعدين نظبط أول عنصر ظاهر على المكان المحفوظ.
+    LaunchedEffect(rows.size, loading) {
+        if (restorePending && rows.isNotEmpty()) {
+            val targetIndex = MatchesUiMemory.scrollIndex.coerceIn(0, rows.lastIndex)
+            val targetOffset = MatchesUiMemory.scrollOffset.coerceAtLeast(0)
+            if (targetIndex > 0 || targetOffset > 0) {
+                runCatching { listState.scrollToItem(targetIndex, targetOffset) }
+            }
+            restorePending = false
+        }
+    }
+    DisposableEffect(listState) {
+        onDispose {
+            if (!restorePending) {
+                MatchesUiMemory.scrollIndex = listState.firstVisibleItemIndex
+                MatchesUiMemory.scrollOffset = listState.firstVisibleItemScrollOffset
+            }
+        }
+    }
+    LaunchedEffect(dayOffset, allDays, activeFilter) {
+        if (!launchedOnce) {
+            launchedOnce = true
+            return@LaunchedEffect
+        }
+        // تغيير اليوم/الفلتر بيرجّع القايمة لأولها؛ الرجوع من التفاصيل مش بيمسها.
+        MatchesUiMemory.resetScroll()
+        restorePending = false
+        runCatching { listState.scrollToItem(0) }
+    }
+
     GradientBackdrop {
         // 0.61.2: مفيش أي فراغ فوق الهيدر ولا على الجنبين غير 8dp، والهيدر
         // والتبويبات باند صلب فوق القايمة (zIndex 1f) والقايمة نفسها مقصوصة
@@ -290,12 +344,12 @@ fun MatchesScreen(
                         canPrev = dayOffset > -DAYS_BACK,
                         canNext = dayOffset < DAYS_FORWARD,
                         onPrev = {
-                            dayOffset = (dayOffset - 1).coerceAtLeast(-DAYS_BACK)
-                            allDays = false
+                            MatchesUiMemory.dayOffset = (dayOffset - 1).coerceAtLeast(-DAYS_BACK)
+                            MatchesUiMemory.allDays = false
                         },
                         onNext = {
-                            dayOffset = (dayOffset + 1).coerceAtMost(DAYS_FORWARD)
-                            allDays = false
+                            MatchesUiMemory.dayOffset = (dayOffset + 1).coerceAtMost(DAYS_FORWARD)
+                            MatchesUiMemory.allDays = false
                         },
                     )
 
@@ -329,7 +383,7 @@ fun MatchesScreen(
                         selectedIndex = if (allDays) 0 else -1,
                         onSelect = { index ->
                             when (index) {
-                                0 -> allDays = true
+                                0 -> MatchesUiMemory.allDays = true
                                 1 -> onOpenStandings()
                                 2 -> onOpenGoals()
                             }
@@ -361,8 +415,9 @@ fun MatchesScreen(
                             label = "كل الأيام",
                             selected = allDays,
                             onAction = {
-                                allDays = !allDays
-                                if (!allDays) dayOffset = 0
+                                val next = !allDays
+                                MatchesUiMemory.allDays = next
+                                if (!next) MatchesUiMemory.dayOffset = 0
                             },
                         )
                     }
@@ -431,6 +486,7 @@ fun MatchesScreen(
                     }
 
                     else -> LazyColumn(
+                        state = listState,
                         modifier = Modifier.fillMaxSize().clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                         // 0.61.2: 4dp بس من فوق، والقايمة مقصوصة تحت الهيدر
