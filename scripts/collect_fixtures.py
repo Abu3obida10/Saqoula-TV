@@ -41,6 +41,7 @@ from collect_matches import (  # noqa: E402
     write_json,
     yallakora_matches,
 )
+from sanitize_fixtures import sanitize_fixture_doc  # noqa: E402
 from team_names import (  # noqa: E402
     COMPETITIONS_BY_ID_AR,
     competition_country_ar,
@@ -184,6 +185,7 @@ def main() -> int:
         "competitions": list(COMPETITIONS_BY_ID_AR.values()),
         "matches": entries,
     }
+    sanitize_fixture_doc(payload)
     write_json(OUT_PATH, payload)
 
     named = sum(1 for entry in entries if entry["home_ar"] and entry["away_ar"])

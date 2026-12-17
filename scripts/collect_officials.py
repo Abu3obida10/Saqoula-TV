@@ -38,6 +38,7 @@ from collect_matches import DATA_DIR, fetch, now_cairo, parse_iso, write_json  #
 from collect_source_channels import MONTHS, has_arabic, local_kickoff, norm_ar, norm_la  # noqa: E402
 from probe_sources import TG_MESSAGE_RE, TG_TEXT_RE, fetch as fetch_status, plain_text  # noqa: E402
 from venue_names import venue_name_ar  # noqa: E402
+from sanitize_fixtures import sanitize_fixture_doc, sanitize_officials_cache  # noqa: E402
 
 FIXTURES_PATH = DATA_DIR / "fixtures.json"
 MATCHES_PATH = DATA_DIR / "matches.json"
@@ -823,6 +824,10 @@ def main() -> int:
             entry["referee"] = entry["referee_ar"]
         if not entry.get("venue_ar"):
             entry["venue_ar"] = venue_name_ar(entry.get("venue"))
+    # فحص أخير: أي اسم حكم/معلق مشبه للجملة أو رقم يتشال قبل الكتابة
+    removed = sanitize_fixture_doc(payload)
+    if removed:
+        print(f"officials: شال {len(removed)} اسم مشوه من fixtures")
     write_json(FIXTURES_PATH, payload)
 
     # matches.json: الكروت بتتطابق مع fixtures بالميعاد والأسماء الإنجليزية
@@ -866,6 +871,7 @@ def main() -> int:
         print("game_details.json مش موجود — تخطي")
 
     # 6) الكاش والتقرير
+    sanitize_officials_cache(cache)
     write_json(
         CACHE_PATH,
         {
