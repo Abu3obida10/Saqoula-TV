@@ -74,8 +74,9 @@ BAD_PATHS = re.compile(
     r"register|signup|privacy|cookies|terms|contact|about|rss|feed|newsletter|"
     r"subscribe|advertise|shop|store|tickets|hospitality|podcast|videos|video|"
     r"photos|gallery|live-scores|scores|results|fixtures|tables?|standings|"
-    r"schedule|calendar|membership|members|socios|stadium|tour|museum|foundation|"
-    r"academy|apps?|faq|help|careers|legal)(?:/|$)",
+    r"schedule|calendar|calendario|calendarios|clasificacion|clasificaciones|"
+    r"horarios|plantillas|estadisticas|membership|members|socios|stadium|tour|museum|foundation|"
+    r"academy|apps?|faq|help|careers|legal)(?:[-_/]|\.|$)",
     re.I,
 )
 
@@ -115,16 +116,16 @@ SITES: tuple[dict, ...] = (
     },
     {
         "name": "Fabrizio Romano",
-        "domain": "fabrizioromano.com",
+        "domain": "thedailybriefing.io",
         "locale": "en-GB",
         "accept_lang": "en-GB,en;q=0.9",
         "urls": (
-            "https://fabrizioromano.com/",
-            "https://fabrizioromano.com/news",
-            "https://www.fabrizioromano.com/",
+            "https://thedailybriefing.io/archive",
+            "https://www.thedailybriefing.io/archive",
+            "https://thedailybriefing.io/",
         ),
-        "link_re": r"fabrizioromano\.com/(?!.*(?:about|contact|privacy|terms|podcast|shop|store|advertise|newsletter))[a-z0-9\-]+[^?#]*",
-        "trusted": None,
+        "link_re": r"thedailybriefing\.io/p/[^?#]+",
+        "trusted": False,
         "team_hint": "",
     },
     {
@@ -794,6 +795,40 @@ class DedupeIndex:
             self.tokens.append(toks)
 
 
+KNOWN_DOMAINS = tuple(site["domain"] for site in SITES)
+
+
+def browser_item_is_junk(item: dict) -> bool:
+    if item.get("source_kind") != "browser":
+        return False
+    link = clean_url(item.get("link") or "")
+    if not link:
+        return True
+    host = urllib.parse.urlsplit(link).netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    if not any(host == domain or host.endswith("." + domain) for domain in KNOWN_DOMAINS):
+        return True
+    path = urllib.parse.urlsplit(link).path or "/"
+    if BAD_PATHS.search(path):
+        return True
+    segments = [part for part in path.split("/") if part]
+    if len(segments) < 2:
+        return True
+    return False
+
+
+def cleanup_browser_items(existing: list[dict]) -> tuple[list[dict], list[dict]]:
+    kept: list[dict] = []
+    removed: list[dict] = []
+    for item in existing:
+        if isinstance(item, dict) and browser_item_is_junk(item):
+            removed.append(item)
+        else:
+            kept.append(item)
+    return kept, removed
+
+
 def merge_into_news(new_items: list[dict], now: dt.datetime,
                     statuses: list[dict]) -> tuple[int, int, int]:
     payload = read_json(NEWS_FILE, {})
@@ -802,6 +837,9 @@ def merge_into_news(new_items: list[dict], now: dt.datetime,
     existing = payload.get("items") if isinstance(payload.get("items"), list) else []
     before_count = len(existing)
     before_sources = count_by(existing, "source")
+    existing, removed_items = cleanup_browser_items(existing)
+    removed_links = {base_link(i.get("link") or "") for i in removed_items}
+    removed_titles = {norm_key(i.get("title") or "") for i in removed_items}
     merged = list(existing) + list(new_items)
     merged.sort(key=lambda row: str(row.get("published_at") or ""), reverse=True)
     payload.update({
@@ -821,6 +859,15 @@ def merge_into_news(new_items: list[dict], now: dt.datetime,
         by_payload = {}
     per_team = int(by_payload.get("per_team") or PER_TEAM)
     teams_map = by_payload.get("teams") if isinstance(by_payload.get("teams"), dict) else {}
+    if removed_links or removed_titles:
+        for team in list(teams_map.keys()):
+            bucket = teams_map.get(team)
+            if isinstance(bucket, list):
+                teams_map[team] = [
+                    row for row in bucket
+                    if base_link(row.get("link") or "") not in removed_links
+                    and norm_key(row.get("title") or "") not in removed_titles
+                ]
     added_team_entries = 0
     for item in sorted(new_items, key=lambda row: row["published_at"], reverse=True):
         for team in item.get("teams") or []:
@@ -865,10 +912,13 @@ def merge_into_news(new_items: list[dict], now: dt.datetime,
     report = read_json(REPORT_FILE, {})
     if not isinstance(report, dict):
         report = {}
-    report["browser_sites"] = statuses
+    if statuses:
+        report["browser_sites"] = statuses
     report["browser_last_run"] = now.astimezone(TZ).isoformat(timespec="seconds")
-    report["browser_added_items"] = len(new_items)
-    report["browser_added_team_entries"] = added_team_entries
+    if new_items:
+        report["browser_added_items"] = len(new_items)
+        report["browser_added_team_entries"] = added_team_entries
+    report["browser_removed_items"] = int(report.get("browser_removed_items") or 0) + len(removed_items)
     report["browser_before_count"] = before_count
     report["browser_after_count"] = len(merged)
     report["browser_before_sources"] = before_sources
@@ -938,14 +988,26 @@ def main() -> int:
     parser.add_argument("--max-translate", type=int, default=300)
     parser.add_argument("--site-budget", type=float, default=75.0)
     parser.add_argument("--sites", default="", help="comma separated site names (debug)")
+    parser.add_argument("--cleanup-only", action="store_true")
     args = parser.parse_args()
 
     now = dt.datetime.now(dt.timezone.utc)
     teams = TeamIndex()
     payload = read_json(NEWS_FILE, {})
     existing = payload.get("items") if isinstance(payload, dict) and isinstance(payload.get("items"), list) else []
-    dedupe = DedupeIndex(existing)
+    existing_clean, removed_preview = cleanup_browser_items(existing)
+    dedupe = DedupeIndex(existing_clean)
     before_count = len(existing)
+
+    if args.cleanup_only:
+        _, after_count, _ = merge_into_news([], now, [])
+        print(
+            f"browser news cleanup: قبل {before_count} → بعد {after_count} | "
+            f"اتشال {len(removed_preview)}"
+        )
+        for item in removed_preview:
+            print(f"  - {item.get('source')}: {str(item.get('title'))[:90]}")
+        return 0
 
     wanted = [name.strip() for name in args.sites.split(",") if name.strip()]
     sites = [site for site in SITES if not wanted or site["name"] in wanted]

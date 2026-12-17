@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T13:06:51+02:00",
+ "updated_at": "2026-12-17T13:27:11+02:00",
  "window_hours": 72,
  "per_team": 10,
  "count": 100,
@@ -3186,20 +3186,6 @@
     "summary_ar": "Marc Aguado y su renovación: “Soy muy feliz en el Elche, ya veremos qué pasa”"
    }
   ],
-  "برايتون": [
-   {
-    "title": "Brighton And Hove Albion Women",
-    "summary": "Brighton And Hove Albion Women",
-    "source": "Sky Sports",
-    "link": "https://www.skysports.com/brighton-and-hove-albion-women",
-    "image": "",
-    "published_at": "2026-12-17T13:06:51+02:00",
-    "category": "خبر",
-    "has_full_text": false,
-    "title_ar": "برايتون وهوف ألبيون للسيدات",
-    "summary_ar": "Brighton And Hove Albion Women"
-   }
-  ],
   "إبسويتش": [
    {
     "title": "Ipswich latest: O'Neil future in doubt ahead of crucial week",
@@ -3283,6 +3269,7 @@
     "title_ar": "\"أمر مخجل\".. أوسيمين يرد بغضب على شائعات انتقاله إلى مانشستر يونايتد",
     "summary_ar": "\"أمر مخجل\".. أوسيمين يرد بغضب على شائعات انتقاله إلى مانشستر يونايتد"
    }
-  ]
+  ],
+  "برايتون": []
  }
 }
