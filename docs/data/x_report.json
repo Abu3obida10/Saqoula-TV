@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T18:43:45+02:00",
+ "updated_at": "2026-12-17T22:13:05+02:00",
  "accounts_before": 27,
  "accounts": [
   {
@@ -11,9 +11,13 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty_after_filter",
+   "status": "empty",
    "browser_note": "no_tweets_dom",
-   "fallback": "syndication"
+   "notes": [
+    "empty",
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
   },
   {
    "handle": "beINSPORTS",
@@ -92,13 +96,9 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty",
+   "status": "empty_after_filter",
    "browser_note": "no_tweets_dom",
-   "notes": [
-    "empty",
-    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
-    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
-   ]
+   "fallback": "syndication"
   },
   {
    "handle": "arbhdd",
@@ -166,13 +166,13 @@
    "handle": "BBCSport",
    "kind": "news",
    "priority": false,
-   "tweets": 16,
+   "tweets": 4,
    "goals": 0,
-   "news": 14,
+   "news": 4,
    "summaries": 0,
-   "method": "syndication",
+   "method": "embed",
    "status": "ok",
-   "fallback": "syndication"
+   "fallback": "embed"
   },
   {
    "handle": "ESPNFC",
@@ -420,9 +420,9 @@
   "browser": 0,
   "dom": 0,
   "browser-net": 0,
-  "syndication": 1,
+  "syndication": 0,
   "nitter": 0,
-  "embed": 0
+  "embed": 1
  },
  "accounts_after": 27,
  "summary": {
@@ -430,19 +430,19 @@
   "accounts_ok": 1,
   "accounts_login_wall": 0,
   "accounts_empty_or_blocked": 26,
-  "tweets": 16,
+  "tweets": 4,
   "goals_posts_total": 0,
   "goals_new_clips": 0,
   "goals_merged_into_existing": 0,
-  "goal_clips_total": 59,
+  "goal_clips_total": 62,
   "goal_clips_linked": 58,
   "goal_clips_from_x": 0,
   "goal_clips_with_x_source": 0,
-  "news_new_raw": 14,
-  "news_added_to_main": 14,
+  "news_new_raw": 0,
+  "news_added_to_main": 4,
   "news_x_total": 14,
   "summaries_new": 0,
-  "downloads": 8
+  "downloads": 0
  },
- "duration_seconds": 1417.4
+ "duration_seconds": 1136.4
 }
