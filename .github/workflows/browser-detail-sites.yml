@@ -1,0 +1,81 @@
+name: browser detail sites
+
+on:
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "sites separated by space, or all"
+        default: "all"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright + Chromium + xvfb
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y xvfb
+      - name: Decode browser_detail_sites.py and commit
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python - <<'PY'
+          import base64, gzip, pathlib
+          b64 = pathlib.Path("scripts/_bd_seed.b64").read_text().strip()
+          pathlib.Path("scripts/browser_detail_sites.py").write_bytes(gzip.decompress(base64.b64decode(b64)))
+          pathlib.Path("scripts/_bd_seed.b64").unlink()
+          PY
+          python -m py_compile scripts/browser_detail_sites.py
+          git add scripts/browser_detail_sites.py
+          git rm -q scripts/_bd_seed.b64
+          git commit -m "browser-detail: add scripts/browser_detail_sites.py (Playwright, 7 sites)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main || { git rebase --abort || true; }
+            git push origin HEAD:main && break
+            sleep 5
+          done
+      - name: Collect per site and push incrementally
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase -X theirs origin main || true
+          SITES="${{ github.event.inputs.sites }}"
+          if [ -z "$SITES" ] || [ "$SITES" = "all" ]; then SITES="ysscores fotmob 365scores livefeed elbotola goal flashscore"; fi
+          for SITE in $SITES; do
+            echo "=== $SITE ==="
+            git pull --rebase -X theirs origin main || { git rebase --abort || true; git pull --rebase -X theirs origin main || true; }
+            timeout 1500 xvfb-run -a python scripts/browser_detail_sites.py --site "$SITE" || echo "site $SITE rc=$?"
+            git add docs/data/fixtures.json docs/data/officials.json docs/data/browser_detail_sites_report.json docs/data/browser_detail_sites_cache.json 2>/dev/null || true
+            if git diff --cached --quiet; then echo "no changes for $SITE"; continue; fi
+            git commit -m "browser-detail: $SITE — channels/officials/lineups/results ($(date -u +%FT%TZ))" || true
+            pushed=0
+            for i in 1 2 3 4 5; do
+              git pull --rebase -X theirs origin main || { git rebase --abort || true; sleep 3; continue; }
+              if git push origin HEAD:main; then pushed=1; break; fi
+              sleep 5
+            done
+            echo "pushed=$pushed site=$SITE"
+          done
+      - name: Remove temp workflow
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase -X theirs origin main || true
+          git rm -f .github/workflows/browser-detail-sites.yml || true
+          git commit -m "browser-detail: remove temporary workflow" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main || true
+            git push origin HEAD:main && break
+            sleep 5
+          done
