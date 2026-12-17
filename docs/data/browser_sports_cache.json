@@ -3,16 +3,17 @@
   "4789395": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4789395"
     },
     "ysscores": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.ysscores.com/ar/match/5970230/Al-Riyadh-SC-vs-Al-Ittihad-Club",
      "fields": [
+      "referee",
       "commentator"
      ]
     },
@@ -22,23 +23,23 @@
      "fields": []
     },
     "browser-yallakora": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.yallakora.com/ksa-league/3040/match/115193/%d8%a7%d9%84%d8%b1%d9%8a%d8%a7%d8%b6-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#matchesclip",
      "fields": []
     },
     "browser-filgoal": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.filgoal.com/articles/544309/%D9%84%D8%A7%D8%B9%D8%A8-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D8%AA%D8%B1%D9%8A%D8%B2%D9%8A%D8%AC%D9%8A%D9%87-%D9%82%D8%AF%D9%88%D8%AA%D9%86%D8%A7-%D9%88%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D8%A3%D9%81%D8%B6%D9%84-%D9%85%D9%86-%D8%A8%D8%B9%D8%B6-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A%D8%A9",
      "fields": []
     },
     "browser-btolat": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.btolat.com/matches/details/231435",
      "fields": []
     },
     "browser-elbotola": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
-     "url": "https://m.elbotola.com/article/2026-12-16-19-02-118.html",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "url": "https://m.elbotola.com/article/2026-12-17-15-06-536.html",
      "fields": []
     },
     "browser-goal": {
@@ -47,20 +48,20 @@
      "fields": []
     }
    },
-   "checked_at": "2026-12-17T13:53:57.692225+02:00",
-   "last_run": "2026-12-17T11:56:55Z"
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
   },
   "4789397": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4789397"
     },
     "ysscores": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.ysscores.com/ar/match/5970228/Al-Hilal-SFC-vs-Abha-Club",
      "fields": [
       "commentator"
@@ -79,7 +80,7 @@
      ]
     },
     "browser-btolat": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.btolat.com/matches/details/231433",
      "fields": []
     },
@@ -92,49 +93,72 @@
      ]
     }
    },
-   "checked_at": "2026-12-17T13:53:57.692225+02:00",
-   "last_run": "2026-12-17T11:56:55Z"
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
   },
   "4906049": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4906049"
     },
     "browser-bbc": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.bbc.com/sport/football/live/ck7v2gg5rmeet",
      "fields": [
       "venue"
      ]
+    },
+    "browser-kooora": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D9%94%D9%86%D8%AF%D9%88%D8%B1%D8%A7-v-%D8%AA%D9%8A%D9%86%D9%8A%D8%B1%D9%8A%D9%81%D9%8A/q6lfFNP7A0ZRRTGYs97Zl",
+     "fields": []
+    },
+    "browser-goal": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "url": "https://www.goal.com/ar/%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D9%94%D9%86%D8%AF%D9%88%D8%B1%D8%A7-%D8%B6%D8%AF-%D8%AA%D9%8A%D9%86%D9%8A%D8%B1%D9%8A%D9%81%D9%8A/q6lfFNP7A0ZRRTGYs97Zl",
+     "fields": []
     }
    },
-   "checked_at": "2026-12-17T13:53:57.692225+02:00",
-   "last_run": "2026-12-17T11:56:55Z"
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
   },
   "4906050": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4906050"
     },
     "ysscores": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.ysscores.com/ar/match/6844017/C%C3%A1diz-CF-vs-Sporting-Gij%C3%B3n",
      "fields": [
       "referee",
       "commentator"
      ]
+    },
+    "browser-kooora": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D9%82%D8%A7%D8%AF%D8%B4-v-%D8%B3%D8%A8%D9%88%D8%B1%D8%AA%D9%86%D8%AC-%D8%AE%D9%8A%D8%AE%D9%88%D9%86/00LqBfPoqExYUu-36IC9S",
+     "fields": [
+      "referee",
+      "venue"
+     ]
+    },
+    "browser-goal": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "url": "https://www.goal.com/ar/%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D9%82%D8%A7%D8%AF%D8%B4-%D8%B6%D8%AF-%D8%B3%D8%A8%D9%88%D8%B1%D8%AA%D9%86%D8%AC-%D8%AE%D9%8A%D8%AE%D9%88%D9%86/00LqBfPoqExYUu-36IC9S",
+     "fields": []
     }
    },
-   "checked_at": "2026-12-17T13:53:57.692225+02:00",
-   "last_run": "2026-12-17T11:56:55Z"
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
   },
   "4828834": {
    "sources": {
@@ -146,7 +170,7 @@
      "proof": "https://www.365scores.com/ar/football/match/4828834"
     },
     "ysscores": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.ysscores.com/ar/match/6112414/Panathinaikos-vs-Brighton-Hove-Albion",
      "fields": [
       "referee",
@@ -154,7 +178,7 @@
      ]
     },
     "browser-elbotola": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://m.elbotola.com/analytics/match/dj2ryohlw8kyq1z/",
      "fields": [
       "referee",
@@ -162,45 +186,155 @@
      ]
     },
     "browser-livescore": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.livescore.com/en/football/conference-league/league-stage/panathinaikos-vs-brighton/1883632/",
      "fields": [
       "venue"
      ]
     },
     "browser-bbc": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.bbc.com/sport/football/live/cjn50nnrkpvlt",
      "fields": [
       "venue"
      ]
     },
     "browser-skysports": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.skysports.com/brighton-and-hove-albion",
      "fields": []
+    },
+    "browser-yallakora": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "url": "https://www.yallakora.com/uefa-europa-conference-league/3053/match/115037/%d8%a8%d8%a7%d9%86%d8%a7%d8%ab%d9%8a%d9%86%d8%a7%d9%8a%d9%83%d9%88%d8%b3-%d8%a8%d8%b1%d8%a7%d9%8a%d8%aa%d9%88%d9%86-%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%a4%d8%aa%d9%85%d8%b1-%d8%a7%d9%84%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a#matchesclip",
+     "fields": []
+    },
+    "browser-soccerway": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "url": "https://us.soccerway.com/game/brighton-2XrRecc3/ipswich-thqhB2MB/",
+     "fields": [
+      "referee",
+      "venue"
+     ]
+    },
+    "browser-transfermarkt": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "url": "https://www.transfermarkt.com/brighton-amp-hove-albion/startseite/verein/1237",
+     "fields": [
+      "venue"
+     ]
     }
    },
-   "checked_at": "2026-12-17T13:53:57.692225+02:00",
-   "last_run": "2026-12-17T11:56:55Z"
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
   },
   "4828835": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "lineups_home": 0,
      "lineups_away": 0,
      "has_real_lineups": false,
      "proof": "https://www.365scores.com/ar/football/match/4828835"
     },
     "browser-livescore": {
-     "checked_at": "2026-12-17T13:53:57.692225+02:00",
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
      "url": "https://www.livescore.com/en/football/conference-league/league-stage/sc-braga-vs-kf-egnatia/1883610/",
      "fields": []
     }
    },
-   "checked_at": "2026-12-17T13:53:57.692225+02:00",
-   "last_run": "2026-12-17T11:56:55Z"
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
+  },
+  "4828836": {
+   "sources": {
+    "365scores": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "lineups_home": 0,
+     "lineups_away": 0,
+     "has_real_lineups": false,
+     "proof": "https://www.365scores.com/ar/football/match/4828836"
+    },
+    "browser-skysports": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "url": "https://www.skysports.com/hearts",
+     "fields": []
+    }
+   },
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
+  },
+  "4828837": {
+   "sources": {
+    "365scores": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "lineups_home": 0,
+     "lineups_away": 0,
+     "has_real_lineups": false,
+     "proof": "https://www.365scores.com/ar/football/match/4828837"
+    }
+   },
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
+  },
+  "4828838": {
+   "sources": {
+    "365scores": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "lineups_home": 0,
+     "lineups_away": 0,
+     "has_real_lineups": false,
+     "proof": "https://www.365scores.com/ar/football/match/4828838"
+    }
+   },
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
+  },
+  "4828839": {
+   "sources": {
+    "365scores": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "lineups_home": 0,
+     "lineups_away": 0,
+     "has_real_lineups": false,
+     "proof": "https://www.365scores.com/ar/football/match/4828839"
+    }
+   },
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
+  },
+  "4828840": {
+   "sources": {
+    "365scores": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "lineups_home": 0,
+     "lineups_away": 0,
+     "has_real_lineups": false,
+     "proof": "https://www.365scores.com/ar/football/match/4828840"
+    }
+   },
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
+  },
+  "4828841": {
+   "sources": {
+    "365scores": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "lineups_home": 0,
+     "lineups_away": 0,
+     "has_real_lineups": false,
+     "proof": "https://www.365scores.com/ar/football/match/4828841"
+    },
+    "browser-transfermarkt": {
+     "checked_at": "2026-12-17T19:34:38.652478+02:00",
+     "url": "https://www.transfermarkt.com/sc-freiburg/startseite/verein/60",
+     "fields": [
+      "venue"
+     ]
+    }
+   },
+   "checked_at": "2026-12-17T19:34:38.652478+02:00",
+   "last_run": "2026-12-17T17:39:02Z"
   }
  },
  "geocode": {
@@ -225,6 +359,30 @@
    "lon": null
   },
   "Estádio Municipal de Braga": {
+   "lat": null,
+   "lon": null
+  },
+  "Alphamega Stadium": {
+   "lat": null,
+   "lon": null
+  },
+  "Complex Sportiv Craiova": {
+   "lat": null,
+   "lon": null
+  },
+  "Stadion Bâlgarska Armija": {
+   "lat": null,
+   "lon": null
+  },
+  "Planet Group Arena": {
+   "lat": null,
+   "lon": null
+  },
+  "Estadi de la FAF d'Encamp": {
+   "lat": null,
+   "lon": null
+  },
+  "S. Dariaus ir S. Girėno stadionas": {
    "lat": null,
    "lon": null
   }
