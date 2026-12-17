@@ -1,35 +1,36 @@
 {
- "updated_at": "2026-12-17T07:05:51+02:00",
+ "updated_at": "2026-12-17T07:16:12+02:00",
  "window_hours": 72,
- "raw_before_sport_filter": 789,
+ "raw_before_sport_filter": 824,
  "non_sport_removed": 41,
- "raw_in_window": 748,
+ "raw_in_window": 783,
  "telegram_in_window": 290,
  "telegram_after_filter": 290,
- "telegram_complete": 109,
- "after_dedupe": 720,
+ "telegram_complete": 117,
+ "after_dedupe": 755,
  "selected": 400,
- "with_full_text": 138,
- "teams_with_news": 97,
+ "with_full_text": 146,
+ "teams_with_news": 99,
  "per_source": {
-  "تيليجرام": 118,
-  "في الجول": 58,
-  "AS": 54,
-  "Marca": 53,
+  "تيليجرام": 126,
+  "في الجول": 52,
+  "AS": 50,
+  "Marca": 49,
   "اليوم السابع": 37,
   "يلا كورة": 32,
   "Sky Sports": 20,
   "كووورة": 20,
+  "Fabrizio Romano": 6,
   "بي بي سي عربي": 5,
   "الجزيرة نت": 3
  },
  "per_category": {
-  "خبر": 174,
-  "مباراة": 158,
-  "ميركاتو": 23,
+  "خبر": 169,
+  "مباراة": 160,
+  "ميركاتو": 28,
   "تصريح": 18,
-  "تحليل": 14,
-  "إصابة": 13
+  "تحليل": 13,
+  "إصابة": 12
  },
  "source_status": [
   {
@@ -47,14 +48,14 @@
   {
    "source": "يلا كورة",
    "status": "ok",
-   "items": 66,
+   "items": 67,
    "url": "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://www.yallakora.com/rss/1.0/news.aspx",
     "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
    "error": "ParseError: not well-formed (invalid token): line 8, column 18",
-   "skipped_old": 34,
+   "skipped_old": 33,
    "skipped_undated": 0
   },
   {
@@ -172,15 +173,15 @@
   },
   {
    "source": "Fabrizio Romano",
-   "status": "failed",
-   "items": 0,
-   "url": null,
+   "status": "ok",
+   "items": 34,
+   "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
    "tried": [
     "https://nitter.net/FabrizioRomano/rss",
     "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
    ],
-   "error": "HTTPError: HTTP Error 410: Gone; HTTPError: HTTP Error 429: Too Many Requests",
-   "skipped_old": 0,
+   "error": "HTTPError: HTTP Error 410: Gone",
+   "skipped_old": 66,
    "skipped_undated": 0
   }
  ]

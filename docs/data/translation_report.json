@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-17T07:09:24+02:00",
+  "updated_at": "2026-12-17T07:16:36+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "google": 147
+    "google": 4
   },
   "providers_order": [
     "google_unofficial",
@@ -17,61 +17,57 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 285,
-    "translated_now": 147,
-    "from_cache": 138,
+    "texts_considered": 258,
+    "translated_now": 4,
+    "from_cache": 254,
     "from_official_names": 13,
-    "skipped_already_arabic": 555,
+    "skipped_already_arabic": 557,
     "failed": 0,
-    "http_requests": 156,
-    "cache_entries": 1106,
-    "seconds": 196.0
+    "http_requests": 4,
+    "cache_entries": 1110,
+    "seconds": 7.4
   },
   "files": {
     "news.json": {
-      "translated": 147,
-      "from_cache": 127,
+      "translated": 4,
+      "from_cache": 252,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 267,
+      "skipped_arabic": 269,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {
-        "title_ar": 132,
-        "summary_ar": 130,
-        "body_ar": 12
+        "title_ar": 126,
+        "summary_ar": 122,
+        "body_ar": 8
       },
       "items": 400,
       "items_before_filter": 400,
       "non_sport_removed": 0,
       "dupes_removed": 0,
       "langs": {
-        "ar": 266,
-        "en": 77,
-        "es": 197,
+        "ar": 268,
+        "en": 76,
+        "es": 180,
         "unknown": 1
       }
     },
     "news_telegram.json": {
       "translated": 0,
-      "from_cache": 9,
+      "from_cache": 0,
       "official": 0,
       "failed": 0,
       "skipped_arabic": 288,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
-      "fields": {
-        "title_ar": 5,
-        "body_ar": 4
-      },
+      "fields": {},
       "items": 298,
       "items_before_filter": 298,
       "non_sport_removed": 0,
       "dupes_removed": 0,
       "langs": {
         "ar": 287,
-        "unknown": 1,
-        "en": 9
+        "unknown": 1
       }
     },
     "match_previews.json": {
