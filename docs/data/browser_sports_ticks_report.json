@@ -1,0 +1,85 @@
+{
+ "started_at": "2026-12-17T11:57:33Z",
+ "mode": "ticks",
+ "favorite_interval_s": 2.5,
+ "others_interval_s": 10.0,
+ "duration_minutes": 2.0,
+ "sites": {
+  "365scores": {
+   "status": "pending",
+   "requests": 2,
+   "errors": [],
+   "http": [
+    {
+     "u": "https://webws.365scores.com/web/games/allscores/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/games/allscores/",
+     "s": 200,
+     "a": 1
+    }
+   ],
+   "started_at": "2026-12-17T11:57:33Z"
+  },
+  "ysscores": {
+   "status": "pending",
+   "requests": 1,
+   "errors": [],
+   "http": [],
+   "started_at": "2026-12-17T11:57:33Z"
+  },
+  "fotmob": {
+   "status": "error",
+   "requests": 3,
+   "errors": [
+    "req https://www.fotmob.com/api/data/matches?date=20261217&timezone=Africa/Cairo&ccode3=EGY -> http_403"
+   ],
+   "http": [
+    {
+     "u": "https://www.fotmob.com/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://static.fotmob.com/_next/static/chunks/pages/_app-b919cb2e78e959be.js",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://www.fotmob.com/api/data/matches",
+     "s": 403,
+     "a": 1
+    }
+   ],
+   "started_at": "2026-12-17T11:57:36Z"
+  },
+  "livefeed": {
+   "status": "pending",
+   "requests": 1,
+   "errors": [],
+   "http": [],
+   "started_at": "2026-12-17T11:57:36Z"
+  }
+ },
+ "tracked": 0,
+ "favorites": [],
+ "tracked_matches": [],
+ "last_tick": {
+  "at": "2026-12-17T11:57:40Z",
+  "tracked": 0,
+  "live": 0,
+  "favorites": 0,
+  "cycles": 2,
+  "favorite_polls": 0,
+  "other_polls": 1,
+  "site_polls": {
+   "365scores": 1,
+   "ysscores": 1,
+   "fotmob": 1,
+   "livefeed": 1
+  }
+ },
+ "elapsed_s": 6.8
+}
