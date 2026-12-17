@@ -29,7 +29,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +44,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
+import com.saqoula.tv.data.AudioKind
+import com.saqoula.tv.data.AudioPlayback
+import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.Moshaf
 import com.saqoula.tv.data.QuranRepository
 import com.saqoula.tv.data.Reciter
@@ -89,10 +91,6 @@ fun QuranScreen(
         loading = false
     }
 
-    DisposableEffect(Unit) {
-        onDispose { SaqoulaAudio.stop() }
-    }
-
     val reciter: Reciter? = reciters.getOrNull(reciterIndex) ?: reciters.firstOrNull()
     val moshaf: Moshaf? = reciter?.moshafs?.getOrNull(moshafIndex) ?: reciter?.firstMoshaf
     val surahs = remember(moshaf, suwar) {
@@ -100,6 +98,25 @@ fun QuranScreen(
         moshaf?.surahs.orEmpty().distinct().sorted().mapNotNull { id ->
             val name = names[id]?.name ?: return@mapNotNull null
             Surah(id, name)
+        }
+    }
+    // 0.88.0: قايمة سور القارئ كلها في المشغّل الموحّد (قائمة تشغيل جاهزة).
+    val queue = remember(moshaf, surahs, reciter) {
+        val target = moshaf
+        val reciterName = reciter?.name.orEmpty()
+        if (target == null) {
+            emptyList()
+        } else {
+            surahs.map { item ->
+                val url = QuranRepository.surahUrl(target, item.id)
+                AudioTrack(
+                    key = url,
+                    title = "سورة ${item.name}",
+                    subtitle = reciterName,
+                    url = url,
+                    kind = AudioKind.QURAN,
+                )
+            }
         }
     }
 
@@ -240,14 +257,10 @@ fun QuranScreen(
                                     SurahRow(
                                         index = index,
                                         surah = surah,
-                                        playing = SaqoulaAudio.isPlaying(url),
+                                        playing = AudioPlayback.isPlaying(url),
                                         onPlay = {
-                                            SaqoulaAudio.toggle(
-                                                key = url,
-                                                title = "سورة ${surah.name}",
-                                                subtitle = reciter.name,
-                                                url = url,
-                                            )
+                                            AudioPlayback.playList(queue, index)
+                                            AudioPlayback.requestOpenPlayer()
                                         },
                                     )
                                 }
@@ -257,10 +270,8 @@ fun QuranScreen(
                 }
             }
 
-            if (SaqoulaAudio.state != null) {
-                Spacer(Modifier.height(4.dp))
-                NowPlayingBar()
-            }
+            Spacer(Modifier.height(2.dp))
+            AudioBar()
         }
     }
 }

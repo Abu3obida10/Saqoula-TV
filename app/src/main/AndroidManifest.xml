@@ -7,6 +7,10 @@
     <!-- 0.16.0: إشعارات المباريات والأذان -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- 0.88.0: تشغيل الصوت في الخلفية بإشعار MediaSession -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
     <!-- 0.84.0: الجزيرة الديناميكية فوق كل التطبيقات وفوق شاشة النظام -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -117,6 +121,16 @@
             <meta-data
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- 0.88.0: خدمة المشغّل الصوتي (MediaSession + إشعار + خلفية) -->
+        <service
+            android:name=".audio.AudioPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
         </service>
 
         <provider

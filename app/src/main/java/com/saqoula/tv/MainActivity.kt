@@ -62,6 +62,7 @@ import com.saqoula.tv.diagnostics.ErrorLog
 import com.saqoula.tv.image.ImageDiskCache
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.AboutScreen
+import com.saqoula.tv.ui.AudioPlayerScreen
 import com.saqoula.tv.ui.AllAppsScreen
 import com.saqoula.tv.ui.ArticleScreen
 import com.saqoula.tv.ui.ChannelsScreen
@@ -168,6 +169,9 @@ sealed class Screen {
 
     /** 0.81.0: المشغل — شاشة كاملة مستقلة (route) بدل Dialog، والطلب في PlayerLaunch. */
     data object Player : Screen()
+
+    /** 0.88.0: المشغل الصوتي الموحّد (قرآن / ابتهالات / إذاعات). */
+    data object AudioPlayer : Screen()
 }
 
 /** مفتاح مباراة جاي من ضغطة على إشعار — بيتفتح عليه أول ما المباراة تبقى معانا. */
@@ -254,6 +258,7 @@ private val screenSaver = listSaver<Screen, String>(
             is Screen.Platforms -> listOf("platforms")
             is Screen.Channels -> listOf("channels", screen.matchChannel)
             is Screen.Player -> listOf("player")
+            is Screen.AudioPlayer -> listOf("audioplayer")
         }
     },
     restore = { saved ->
@@ -292,6 +297,7 @@ private val screenSaver = listSaver<Screen, String>(
             "homesetup" -> Screen.HomeSetup
             "matchchannels" -> Screen.MatchChannels(saved.getOrElse(1) { "" })
             "player" -> Screen.Player
+            "audioplayer" -> Screen.AudioPlayer
             else -> Screen.Home
         }
     },
@@ -419,11 +425,7 @@ class MainActivity : ComponentActivity() {
         HomeLauncher.refresh(this)
     }
 
-    // الصوت بيتقفل لما التطبيق يخرج من الشاشة: مفيش تشغيل في الخلفية ولا Service.
-    override fun onStop() {
-        SaqoulaAudio.stop()
-        super.onStop()
-    }
+    // 0.88.0: التشغيل الصوتي بيكمل في الخلفية عن طريق AudioPlaybackService (MediaSession).
 }
 
 @Composable
@@ -536,6 +538,15 @@ private fun SaqoulaApp() {
     // 0.81.0: المشغل شاشة route مستقلة. زر «شاهد» بيسيب طلب في PlayerLaunch،
     // وهنا بنفتح Screen.Player ونحفظ الشاشة اللي هنرجع لها لما نقفل.
     var playerReturn by remember { mutableStateOf<Screen>(Screen.Home) }
+    // 0.88.0: المشغل الصوتي الموحّد — أي شاشة تطلب فتحه من AudioPlayback.requestOpenPlayer.
+    var audioReturn by remember { mutableStateOf<Screen>(Screen.Home) }
+    val audioOpenRequest = AudioPlayback.openRequest
+    LaunchedEffect(audioOpenRequest) {
+        if (audioOpenRequest > 0 && screen != Screen.AudioPlayer) {
+            audioReturn = screen
+            screen = Screen.AudioPlayer
+        }
+    }
     val playerRequest = PlayerLaunch.request
     LaunchedEffect(playerRequest) {
         if (playerRequest != null) {
@@ -611,6 +622,7 @@ private fun SaqoulaApp() {
             is Screen.About -> Screen.Home
             is Screen.Platforms -> Screen.Home
             is Screen.Channels -> Screen.Home
+            is Screen.AudioPlayer -> audioReturn
             is Screen.Player -> {
                 PlayerLaunch.active = null
                 playerReturn
@@ -795,6 +807,10 @@ private fun SaqoulaApp() {
                 onBack = { screen = Screen.Home },
             )
 
+            is Screen.AudioPlayer -> AudioPlayerScreen(
+                onBack = { screen = audioReturn },
+            )
+
             // 0.81.0: المشغل شاشة كاملة من الحافة للحافة — مفيش Dialog ولا حواف.
             is Screen.Player -> {
                 val playing = PlayerLaunch.active
@@ -840,7 +856,7 @@ private fun SaqoulaApp() {
             )
         }
     }
-        if (screen !is Screen.Player) {
+        if (screen !is Screen.Player && screen !is Screen.AudioPlayer) {
             SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))
         }
     }

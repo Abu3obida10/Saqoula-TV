@@ -41,6 +41,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
+import com.saqoula.tv.data.AudioKind
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.QuranRepository
@@ -126,6 +127,7 @@ fun RecitersScreen(
                 title = "سورة $surahName — " + repairArabicText(reciter.name),
                 subtitle = moshaf?.name,
                 url = url,
+                kind = AudioKind.QURAN,
             )
         }
     }
@@ -211,7 +213,10 @@ fun RecitersScreen(
                             trailing = if (playing) "شغال دلوقتي" else null,
                             playing = playing,
                             onPlay = {
-                                if (url != null) AudioPlayback.playList(queue, index)
+                                if (url != null) {
+                                    AudioPlayback.playList(queue, index)
+                                    AudioPlayback.requestOpenPlayer()
+                                }
                             },
                         )
                     }

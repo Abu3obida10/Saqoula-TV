@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
+import com.saqoula.tv.data.AudioKind
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.QuranRepository
@@ -100,6 +101,7 @@ fun RadioScreen(
                 title = radio.name,
                 subtitle = if (radio.name.contains("إذاعة")) "إذاعة • بث مباشر" else "قارئ • بث مباشر",
                 url = radio.url,
+                kind = AudioKind.RADIO,
             )
         }
     }
@@ -154,7 +156,10 @@ fun RadioScreen(
                             hint = if (radio.name.contains("إذاعة")) "إذاعة" else "قارئ",
                             trailing = if (playing) "شغال دلوقتي" else null,
                             playing = playing,
-                            onPlay = { AudioPlayback.playList(queue, index) },
+                            onPlay = {
+                                AudioPlayback.playList(queue, index)
+                                AudioPlayback.requestOpenPlayer()
+                            },
                         )
                     }
                 }

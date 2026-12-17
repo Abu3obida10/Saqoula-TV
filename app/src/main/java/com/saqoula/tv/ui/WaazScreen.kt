@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
+import com.saqoula.tv.data.AudioKind
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.WaazLecture
@@ -83,6 +84,7 @@ fun WaazScreen(
                 title = lecture.title,
                 subtitle = ownerOf[lecture.url],
                 url = lecture.url,
+                kind = AudioKind.WAAZ,
             )
         }
     }
@@ -135,7 +137,10 @@ fun WaazScreen(
                             hint = ownerOf[lecture.url],
                             trailing = if (playing) "شغال دلوقتي" else lecture.durationLabel,
                             playing = playing,
-                            onPlay = { AudioPlayback.playList(queue, index) },
+                            onPlay = {
+                                AudioPlayback.playList(queue, index)
+                                AudioPlayback.requestOpenPlayer()
+                            },
                         )
                     }
                 }

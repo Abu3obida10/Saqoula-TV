@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
+import com.saqoula.tv.data.AudioKind
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.Ebtihal
@@ -63,6 +64,7 @@ fun EbtihalatScreen(
                 title = track.title,
                 subtitle = track.reciter,
                 url = track.url,
+                kind = AudioKind.EBTH,
             )
         }
     }
@@ -112,7 +114,10 @@ fun EbtihalatScreen(
                             hint = track.kind,
                             trailing = if (playing) "شغال دلوقتي" else faithClock(track.seconds),
                             playing = playing,
-                            onPlay = { AudioPlayback.playList(queue, index) },
+                            onPlay = {
+                                AudioPlayback.playList(queue, index)
+                                AudioPlayback.requestOpenPlayer()
+                            },
                         )
                     }
                 }

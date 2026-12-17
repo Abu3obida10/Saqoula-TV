@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
+import com.saqoula.tv.data.AudioKind
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.IbtihalTrack
@@ -138,6 +139,7 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                                 title = track.title,
                                 subtitle = active.name,
                                 url = track.url,
+                                kind = AudioKind.EBTH,
                             )
                         }
                     }
@@ -150,7 +152,10 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                             IbtihalRow(
                                 index = index,
                                 track = track,
-                                onToggle = { AudioPlayback.playList(queue, index) },
+                                onToggle = {
+                                    AudioPlayback.playList(queue, index)
+                                    AudioPlayback.requestOpenPlayer()
+                                },
                             )
                         }
                     }

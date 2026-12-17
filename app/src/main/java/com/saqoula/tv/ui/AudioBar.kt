@@ -60,7 +60,8 @@ fun AudioBar(modifier: Modifier = Modifier) {
             .height(AUDIO_BAR_DP.dp)
             .clip(shape)
             .background(CardNavy, shape)
-            .border(1.dp, Gold.copy(alpha = 0.45f), shape),
+            .border(1.dp, Gold.copy(alpha = 0.45f), shape)
+            .clickable { AudioPlayback.requestOpenPlayer() },
     ) {
         val fraction = if (playback.durationMs > 0L) {
             (playback.positionMs.toFloat() / playback.durationMs.toFloat()).coerceIn(0f, 1f)
@@ -191,7 +192,7 @@ private fun audioBarClock(playback: AudioState): String {
     if (playback.durationMs <= 0L) return "بث مباشر"
     val position = faithClock((playback.positionMs / 1000L).toInt()) ?: "0:00"
     val total = faithClock((playback.durationMs / 1000L).toInt()) ?: "0:00"
-    return "$position / $total"
+    return ltr("$position / $total")
 }
 
 /** «1×» / «1.25×» / «1.5×». */
