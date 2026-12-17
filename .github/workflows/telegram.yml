@@ -13,6 +13,7 @@ on:
   push:
     paths:
       - "scripts/collect_telegram.py"
+      - "scripts/sport_filter.py"
       - ".github/workflows/telegram.yml"
   workflow_dispatch:
 
@@ -41,16 +42,14 @@ jobs:
         run: |
           git config user.name "saqoula-telegram"
           git config user.email "actions@users.noreply.github.com"
-          git add -A docs/data
-          if [ -d docs/assets ]; then git add -A docs/assets; fi
-          if git diff --staged --quiet; then echo "مفيش جديد"; exit 0; fi
-          git commit -m "telegram: goals $(date -u +%Y-%m-%dT%H:%MZ)"
           for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin main; then
-              if git push; then exit 0; fi
-            else
-              git rebase --abort || true
-            fi
+            git fetch origin main
+            git reset --soft origin/main
+            git add -A docs/data
+            if [ -d docs/assets ]; then git add -A docs/assets; fi
+            if git diff --staged --quiet; then echo "مفيش جديد"; exit 0; fi
+            git commit -m "telegram: goals $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push origin HEAD:main; then exit 0; fi
             sleep 12
           done
           echo "تعذر الدفع بعد 3 محاولات"
@@ -78,16 +77,14 @@ jobs:
         run: |
           git config user.name "saqoula-telegram"
           git config user.email "actions@users.noreply.github.com"
-          git add -A docs/data
-          if [ -d docs/assets ]; then git add -A docs/assets; fi
-          if git diff --staged --quiet; then echo "مفيش جديد"; exit 0; fi
-          git commit -m "telegram: full $(date -u +%Y-%m-%dT%H:%MZ)"
           for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin main; then
-              if git push; then exit 0; fi
-            else
-              git rebase --abort || true
-            fi
+            git fetch origin main
+            git reset --soft origin/main
+            git add -A docs/data
+            if [ -d docs/assets ]; then git add -A docs/assets; fi
+            if git diff --staged --quiet; then echo "مفيش جديد"; exit 0; fi
+            git commit -m "telegram: full $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push origin HEAD:main; then exit 0; fi
             sleep 12
           done
           echo "تعذر الدفع بعد 3 محاولات"
