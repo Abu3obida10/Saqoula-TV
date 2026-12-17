@@ -617,8 +617,69 @@
     "channels": 0,
     "results_found": 24
    }
+  },
+  "browser-elbotola": {
+   "4828834": {
+    "url": "https://m.elbotola.com/analytics/match/dj2ryohlw8kyq1z/",
+    "details": {
+     "referee": null,
+     "venue": null,
+     "commentator": null,
+     "channels": [
+      "بي إن سبورت 3"
+     ]
+    },
+    "scanned_at": "2026-12-17T13:53:10.622619+02:00"
+   },
+   "4828851": {
+    "url": "https://m.elbotola.com/analytics/match/pxwrxlhy6d9xryk/",
+    "details": {
+     "referee": null,
+     "venue": null,
+     "commentator": null,
+     "channels": [
+      "بي إن سبورت 4"
+     ]
+    },
+    "scanned_at": "2026-12-17T13:53:10.622619+02:00"
+   },
+   "4887227": {
+    "url": "https://m.elbotola.com/analytics/match/jw2r09h5lpy2rz8/",
+    "details": {
+     "referee": null,
+     "venue": null,
+     "commentator": null,
+     "channels": [
+      "بي إن سبورت 9"
+     ]
+    },
+    "scanned_at": "2026-12-17T13:53:10.622619+02:00"
+   },
+   "4906028": {
+    "url": "https://m.elbotola.com/analytics/match/x7lm7phxo9dlm2w/",
+    "details": {
+     "referee": null,
+     "venue": null,
+     "commentator": null,
+     "channels": [
+      "MBC شاهد",
+      "رياضة"
+     ]
+    },
+    "scanned_at": "2026-12-17T13:53:10.622619+02:00"
+   },
+   "4886720": {
+    "url": "https://m.elbotola.com/article/2026-12-16-19-02-118.html",
+    "details": {
+     "referee": null,
+     "venue": null,
+     "commentator": null,
+     "channels": []
+    },
+    "scanned_at": "2026-12-17T13:53:10.622619+02:00"
+   }
   }
  },
- "updated_at": "2026-12-17T13:53:08.728811+02:00",
+ "updated_at": "2026-12-17T13:53:53.235498+02:00",
  "note": "كاش وكيل المتصفح #2 (browser-*) — كل حقل معاه مصدره ولينكه"
 }

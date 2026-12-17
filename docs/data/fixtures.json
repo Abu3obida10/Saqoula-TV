@@ -2575,6 +2575,20 @@
       "live-feed.net/tv-guide"
      ],
      "satellites": []
+    },
+    {
+     "name": "بي إن سبورت 3",
+     "name_ar": "بي إن سبورت 3",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "online": false,
+     "satellites": [],
+     "sources": [
+      "browser-elbotola"
+     ]
     }
    ],
    "commentators": [
@@ -9475,6 +9489,20 @@
       "live-feed.net/tv-guide"
      ],
      "satellites": []
+    },
+    {
+     "name": "بي إن سبورت 4",
+     "name_ar": "بي إن سبورت 4",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "online": false,
+     "satellites": [],
+     "sources": [
+      "browser-elbotola"
+     ]
     }
    ],
    "commentators": [
@@ -10555,6 +10583,20 @@
       "live-feed.net/tv-guide"
      ],
      "satellites": []
+    },
+    {
+     "name": "بي إن سبورت 9",
+     "name_ar": "بي إن سبورت 9",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "online": false,
+     "satellites": [],
+     "sources": [
+      "browser-elbotola"
+     ]
     }
    ],
    "commentators": [
@@ -11802,6 +11844,34 @@
      "satellites": [],
      "sources": [
       "kooora.com"
+     ]
+    },
+    {
+     "name": "MBC شاهد",
+     "name_ar": "MBC شاهد",
+     "name_en": "MBC شاهد",
+     "channel_id": "mbc",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "online": false,
+     "satellites": [],
+     "sources": [
+      "browser-elbotola"
+     ]
+    },
+    {
+     "name": "رياضة",
+     "name_ar": "رياضة",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "online": false,
+     "satellites": [],
+     "sources": [
+      "browser-elbotola"
      ]
     }
    ],

@@ -1503,9 +1503,119 @@
     "last5": 77,
     "standings": 71
    }
+  },
+  "elbotola": {
+   "status": "ok",
+   "url": "https://www.elbotola.com/",
+   "matched": 5,
+   "pages_visited": 5,
+   "fields_added": 5,
+   "channels_added": 5,
+   "notes": [],
+   "http_status": 200,
+   "blocked": false,
+   "headed": false,
+   "challenge_passed": null,
+   "link_count": 25,
+   "matched_links": 5,
+   "link_samples": [
+    {
+     "href": "https://m.elbotola.com/analytics/calendar/live/",
+     "text": "1"
+    },
+    {
+     "href": "https://m.elbotola.com/analytics/calendar/",
+     "text": "جميع المباريات"
+    },
+    {
+     "href": "https://m.elbotola.com/analytics/match/x7lm7phxo9dlm2w/",
+     "text": "ريال أفيلا 22:00 ريال مدريد"
+    },
+    {
+     "href": "https://m.elbotola.com/analytics/match/jw2r09h5lpy2rz8/",
+     "text": "فليتوود تاون 22:00 إيفرتون"
+    },
+    {
+     "href": "https://m.elbotola.com/analytics/match/dj2ryohlw8kyq1z/",
+     "text": "باناثينايكوس 22:00 برايتون"
+    },
+    {
+     "href": "https://m.elbotola.com/analytics/match/pxwrxlhy6d9xryk/",
+     "text": "أياكس 22:00 خيتافي"
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-17-11-21-355.html",
+     "text": "منذ 31 دقائق ・ المغرب \"الطاس\" ترفض طلب الجامعة بتنحية المحكّم أولريش هاس لغياب الأدلة في ق"
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-16-20-54-362.html",
+     "text": "ريال مدريد مورينيو: \"هناك لاعبون سيكونون سعداء إذا لعبوا مثل براهيم دياز\""
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-16-20-22-252.html",
+     "text": "منذ 15 ساعات ・ ريال مدريد مورينيو: \"أنا لست ساذجاً ومن يخون المجموعة سأضع عليه علامة\""
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-16-19-02-118.html",
+     "text": "منذ 16 ساعات ・ الرجاء الرياضي الرجاء يصل إلى القاهرة استعدادا لمواجهة الأهلي في كأس الكونف"
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-16-18-31-474.html",
+     "text": "المغرب رسميا | كأس العالم 2030 سيلعب بمشاركة 48 منتخبا.. 6 تأهلوا مسبقا من بينهم المغرب"
+    },
+    {
+     "href": "https://m.elbotola.com/news/?filter=video",
+     "text": "جميع الفيديوهات"
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-16-16-42-941.html",
+     "text": "كأس العالم رئيس الاتحاد الإسباني: \"يجب أن يُقام نهائي مونديال 2030 في إسبانيا.. نحن نعرف ك"
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-16-21-28-743.html",
+     "text": "منذ ساعة ・ باريس سان جيرمان لويس إنريكي: \"لسنا متعبين من الفوز بالألقاب\""
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-16-22-36-188.html",
+     "text": "منذ ساعة ・ جورجينيو إيقاف جورجينيو لاعب فلامينغو 4 أشهر بسبب المنشطات"
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-17-00-02-317.html",
+     "text": "منذ 3 ساعات ・ أرسنال أرسنال يعلن تجديد عقد الهولندي يوريان تيمبر حتى صيف 2031"
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-16-23-24-505.html",
+     "text": "منذ 12 ساعات ・ إبراهيم الرباج من بينها باريس سان جيرمان وأياكس.. 4 أندية أوروبية تتنافس عل"
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-16-23-12-625.html",
+     "text": "منذ 12 ساعات ・ سكوت مكتوميناي شجار عنيف في مباراة نابولي وفيورنتينا ينتهي بطرد ماكتوميناي "
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-16-21-12-278.html",
+     "text": "منذ 13 ساعات ・ باو كوبارسي كوبارسي: \" لسنا بحاجة إلى هالاند\""
+    },
+    {
+     "href": "https://m.elbotola.com/article/2026-12-16-21-34-904.html",
+     "text": "منذ 14 ساعات ・ الفتح السلامي بعد الخسارة ضد الخلود: “نرتكب أخطاء ضد أنفسنا”"
+    }
+   ],
+   "source": "browser-elbotola",
+   "elapsed_s": 42.6,
+   "finished_at": "2026-12-17T13:53:53.213085+02:00",
+   "window_after": {
+    "channels": 35,
+    "satellites": 31,
+    "commentator": 23,
+    "referee": 43,
+    "venue": 77,
+    "lineups": 52,
+    "last5": 77,
+    "standings": 71
+   }
   }
  },
- "updated_at": "2026-12-17T13:53:08.704700+02:00",
+ "updated_at": "2026-12-17T13:53:53.213429+02:00",
  "window": {
   "back_days": 4,
   "ahead_days": 7,
