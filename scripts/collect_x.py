@@ -918,7 +918,7 @@ def main(argv: list[str] | None = None) -> int:
     if not accounts:
         print("no X accounts in twitter_sources.json")
         return 1
-    accounts.sort(key=lambda a: (0 if a.get("priority") else 1, accounts.index(a)))
+    accounts.sort(key=lambda a: (0 if a.get("priority") else 1))
     if args.max_accounts > 0:
         accounts = accounts[: args.max_accounts]
     fixtures_payload = load_json(DATA_DIR / "fixtures.json", {})
