@@ -443,10 +443,31 @@ def main():
         log("فتح الصفحة:", URL)
         page.goto(URL, wait_until="domcontentloaded", timeout=90000)
         pause(3.0, 5.5)
-        try:
-            page.wait_for_selector("article.sch-match", timeout=60000)
-        except Exception as err:
-            log("الصفحة ما حمّلتش صفوف مباريات:", err)
+        probe_js = """() => ({
+          title: document.title, url: location.href,
+          articles: document.querySelectorAll('article').length,
+          sch: document.querySelectorAll('article.sch-match').length,
+          chRows: document.querySelectorAll('.sch-ch-row').length,
+          initial: (document.getElementById('initial') ? (document.getElementById('initial').textContent || '').length : 0),
+          text: (document.body.innerText || '').replace(/\\s+/g, ' ').slice(0, 500),
+          classes: [...new Set([...document.querySelectorAll('[class*="sch"]')].slice(0, 80).map(e => (e.className || '').toString()))].slice(0, 12)
+        })"""
+        loaded = False
+        wstart = time.time()
+        last_probe = 0
+        while time.time() - wstart < 95:
+            pr = page.evaluate(probe_js)
+            if pr.get("sch", 0) > 0:
+                loaded = True
+                log("الصفحة فيها صفوف مباريات:", pr.get("sch"), "| chRows:", pr.get("chRows"), "| initial:", pr.get("initial"))
+                break
+            if time.time() - last_probe > 8:
+                last_probe = time.time()
+                log("probe:", json.dumps(pr, ensure_ascii=False)[:700])
+            pause(1.8, 2.8)
+        if not loaded:
+            pr = page.evaluate(probe_js)
+            log("الصفحة ما حمّلتش صفوف مباريات:", json.dumps(pr, ensure_ascii=False)[:1200])
             log("html_len", len(page.content()), "title", page.title())
             browser.close()
             return 1
