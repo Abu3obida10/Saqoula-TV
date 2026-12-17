@@ -1,8 +1,790 @@
 {
- "updated_at": "2026-12-17T22:13:06+02:00",
- "matches_count": 17,
- "clips_count": 62,
+ "updated_at": "2026-12-18T00:20:30+02:00",
+ "matches_count": 22,
+ "clips_count": 64,
  "by_match": {
+  "365-4887227": [
+   {
+    "id": "0a12123778bf",
+    "merge_base": "فليتوود تاون|ايفرتون|26",
+    "match_id": 4887227,
+    "match_in_fixtures": true,
+    "team": "إيفرتون",
+    "opponent": "فليتوود تاون",
+    "home_ar": "فليتوود تاون",
+    "away_ar": "إيفرتون",
+    "score_home": 0,
+    "score_away": 1,
+    "goal_no": 1,
+    "player_ar": "جيمس تاركوفسكي",
+    "assist_ar": null,
+    "minute": 26,
+    "minute_label": "26",
+    "penalty": false,
+    "own_goal": false,
+    "post_url": "https://t.me/MEDIAYSMSPORTS1/5224",
+    "telegram_link": "https://t.me/OffsideOffside1/7236",
+    "fingerprint": "0a12123778bf",
+    "channel": "MEDIAYSMSPORTS1",
+    "channels": [
+     "OffsideOffside1",
+     "MEDIAYSMSPORTS1",
+     "YSMSPRZ72"
+    ],
+    "sources": [
+     {
+      "type": "local",
+      "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4887227/5224.mp4",
+      "label": "Media YSM Sports",
+      "host": "raw.githubusercontent.com"
+     },
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/861e135f02.mp4?token=rdIISqg0k28a1bnOQXjeCqNdbKhJjr9qWM1kxxCDCwIHPUHfv38q8Sy7rdiFiVgKvzimbPAjiRG_QPB-BYosr54fxWVnwS_4UgZzMVNgCnB4uU-iVGS23b5tS-eFWyrp0dW3NfSdVZa9_VYJQxuJhO5SBL--qUkER6lI6fn4mlwCu140LSnPct5YeiUEK82jRZ3boITuEJcdPnxSX8E3Ywmf2tjmuMEiIKTIbLXBENGeSoNPC9NsXuDfjVoBfuaVigw7foumP0DHw04o_gywpqOvg-J9UfbQZEH19oIBk3t1tTzCU-uh2fuzJTy64aVcYwyv7qjnsvGUyjgWhiJjIw",
+      "label": "Media YSM Sports",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5224",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/OffsideOffside1/7236",
+      "label": "Media Offside",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124275",
+      "label": "YSM Sports",
+      "host": "t.me"
+     }
+    ],
+    "sources_count": 5,
+    "alt_posts": [
+     "https://t.me/MEDIAYSMSPORTS1/5224",
+     "https://t.me/OffsideOffside1/7236",
+     "https://t.me/YSMSPRZ72/124275"
+    ],
+    "published_at": "2026-12-17T22:28:09+02:00",
+    "date": "2026-12-17",
+    "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4887227/5224.mp4",
+    "media_local": "docs/assets/goals/4887227/5224.mp4",
+    "media_cdn": "https://cdn4.telesco.pe/file/861e135f02.mp4?token=rdIISqg0k28a1bnOQXjeCqNdbKhJjr9qWM1kxxCDCwIHPUHfv38q8Sy7rdiFiVgKvzimbPAjiRG_QPB-BYosr54fxWVnwS_4UgZzMVNgCnB4uU-iVGS23b5tS-eFWyrp0dW3NfSdVZa9_VYJQxuJhO5SBL--qUkER6lI6fn4mlwCu140LSnPct5YeiUEK82jRZ3boITuEJcdPnxSX8E3Ywmf2tjmuMEiIKTIbLXBENGeSoNPC9NsXuDfjVoBfuaVigw7foumP0DHw04o_gywpqOvg-J9UfbQZEH19oIBk3t1tTzCU-uh2fuzJTy64aVcYwyv7qjnsvGUyjgWhiJjIw",
+    "media_size": 1126677,
+    "media_status": "local",
+    "thumb": "https://cdn4.telesco.pe/file/LrlrkfWWKm5XddBcWmv_B2aqgNF5jzRAL3zoGI__bLopxVYnrQDMlOVjWX3GuqDZIyqEFIcZycARwFfpOQ1fb5bUeG0XWgoFW-Y57FS3EHaUUGg8eFQql57uwtlbnZ4RTRz4MI4oieGpMsfoRkNdkW-aotK62rrI5IgAPNn5a7NeUnjS_bTEPA4NM3yLGCfP4xz7OOzgYJNOHz3Kao2x84FHZZUv4O9w0ng4WCZnA3uWqmrMcqqHN_gU3fsARHDf65Le0KArvltT7B-UZHmpDw40Auquc5PQg0r8Z1Jdvn0quPWLDTIGi9Tx-ZQ3iWExPSvJEMTjTopA5-pLltR5mw",
+    "thumb_local": "docs/assets/goals/4887227/5224.jpg",
+    "raw_text": "د 26' | هدف أول إيفرتون في مرمى فليتوود تاون. [0-1] ⚽️ جيمس تاركوفسكي.",
+    "media_kind": "video",
+    "match_key": "365-4887227",
+    "match_confidence": 1.0,
+    "confidence": 1.0,
+    "match_home_ar": "فليتوود تاون",
+    "match_away_ar": "إيفرتون",
+    "match_kickoff": "2026-12-17T22:00:00+02:00",
+    "alternatives": [
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/861e135f02.mp4?token=rdIISqg0k28a1bnOQXjeCqNdbKhJjr9qWM1kxxCDCwIHPUHfv38q8Sy7rdiFiVgKvzimbPAjiRG_QPB-BYosr54fxWVnwS_4UgZzMVNgCnB4uU-iVGS23b5tS-eFWyrp0dW3NfSdVZa9_VYJQxuJhO5SBL--qUkER6lI6fn4mlwCu140LSnPct5YeiUEK82jRZ3boITuEJcdPnxSX8E3Ywmf2tjmuMEiIKTIbLXBENGeSoNPC9NsXuDfjVoBfuaVigw7foumP0DHw04o_gywpqOvg-J9UfbQZEH19oIBk3t1tTzCU-uh2fuzJTy64aVcYwyv7qjnsvGUyjgWhiJjIw",
+      "label": "Media YSM Sports",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5224",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/OffsideOffside1/7236",
+      "label": "Media Offside",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124275",
+      "label": "YSM Sports",
+      "host": "t.me"
+     }
+    ]
+   }
+  ],
+  "tg-85148cffcc": [
+   {
+    "id": "0a224e8a259c",
+    "merge_base": "اتالانتا|ميالبو سولفسبورغ|24",
+    "match_id": "tg-85148cffcc",
+    "match_in_fixtures": false,
+    "team": "أتالانتا",
+    "opponent": "ميالبو سولفسبورغ",
+    "home_ar": "أتالانتا",
+    "away_ar": "ميالبو سولفسبورغ",
+    "score_home": 2,
+    "score_away": 0,
+    "goal_no": 2,
+    "player_ar": "لازار ساماردزيتش",
+    "assist_ar": "إيديرسون",
+    "minute": 24,
+    "minute_label": "24",
+    "penalty": false,
+    "own_goal": false,
+    "post_url": "https://t.me/MEDIAYSMSPORTS1/5223",
+    "telegram_link": "https://t.me/MEDIAYSMSPORTS1/5223",
+    "fingerprint": "0a224e8a259c",
+    "channel": "MEDIAYSMSPORTS1",
+    "channels": [
+     "MEDIAYSMSPORTS1",
+     "YSMSPRZ72"
+    ],
+    "sources": [
+     {
+      "type": "local",
+      "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-85148cffcc/5223.mp4",
+      "label": "Media YSM Sports",
+      "host": "raw.githubusercontent.com"
+     },
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/aa0dc2caa6.mp4?token=cqunnBYhqIb1KwCkPQK1Tv1xE3hIjeRB35tUrb9LfPXeP9t4B25oXMjspGErro1px_yLGVdCx9ZRTyjhGxTxB7k8yGnTZPfvpm6VmAy-D4EpyzaZVgy5UB6oooMEv3q4DsYjUNvfi4AUFTvIFw-8tUlJ6BRTZW5UAhyCE_EUfoShJkkwJ5mqfFykrag66tGwObXnx9ZEoCYdFXiXPNkkKsYqDb0_98AbEvAoYiqoe6-ZnwqnBCLUqz0MbyurwHw-D2K7qt61LDT8Z3jdiYCHIg1uCsUTcSQqKTg5-3bZqLmGrqCVAuq2bYCrg8Ev1fs1GPbyzMfR0Qm-FlC2FeNeHQ",
+      "label": "Media YSM Sports",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5223",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124274",
+      "label": "YSM Sports",
+      "host": "t.me"
+     }
+    ],
+    "sources_count": 4,
+    "alt_posts": [
+     "https://t.me/MEDIAYSMSPORTS1/5223",
+     "https://t.me/YSMSPRZ72/124274"
+    ],
+    "published_at": "2026-12-17T22:27:57+02:00",
+    "date": "2026-12-17",
+    "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-85148cffcc/5223.mp4",
+    "media_local": "docs/assets/goals/tg-85148cffcc/5223.mp4",
+    "media_cdn": "https://cdn4.telesco.pe/file/aa0dc2caa6.mp4?token=cqunnBYhqIb1KwCkPQK1Tv1xE3hIjeRB35tUrb9LfPXeP9t4B25oXMjspGErro1px_yLGVdCx9ZRTyjhGxTxB7k8yGnTZPfvpm6VmAy-D4EpyzaZVgy5UB6oooMEv3q4DsYjUNvfi4AUFTvIFw-8tUlJ6BRTZW5UAhyCE_EUfoShJkkwJ5mqfFykrag66tGwObXnx9ZEoCYdFXiXPNkkKsYqDb0_98AbEvAoYiqoe6-ZnwqnBCLUqz0MbyurwHw-D2K7qt61LDT8Z3jdiYCHIg1uCsUTcSQqKTg5-3bZqLmGrqCVAuq2bYCrg8Ev1fs1GPbyzMfR0Qm-FlC2FeNeHQ",
+    "media_size": 2637455,
+    "media_status": "local",
+    "thumb": "https://cdn4.telesco.pe/file/A3KOYMeNHcGDvYr_0DFkqj233TT6-EwZD4aB7m-vc2gA2yLNdaQOOQNUHBW4AHvQd25fWl2ENKcarnxNgFCmV4VmwSmKhW-ZTacLusx8nGxwSNSL207wTaeruA65uZu0pTnp9SOC5FPEFC2wYjoe4sCGm0p3Lgby3dttbDlb5Nwob2bw0C36BrvbsvOZkLSTik7wdF28fStlohWE2qTJREFkYUm4aqlax59nSPtBZVKBq2skV5qgp23Vai1agpOPW5_wwdrbim4VUzzbdjZ8vEjRgV8tA_dLCd-F2FpBHvKuSuQTrv7J1GaOQJx7WBFtq_ZKKAmm5aX6yg9ocPFudg",
+    "thumb_local": "docs/assets/goals/tg-85148cffcc/5223.jpg",
+    "raw_text": "د 24' | هدف ثاني أتالانتا في مرمى ميالبو سولفسبورغ. [2-0] ⚽️ لازار ساماردزيتش. 🅰️ إيديرسون.",
+    "media_kind": "video",
+    "match_key": "tg-85148cffcc",
+    "match_confidence": 0.0,
+    "confidence": 0.0,
+    "alternatives": [
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/aa0dc2caa6.mp4?token=cqunnBYhqIb1KwCkPQK1Tv1xE3hIjeRB35tUrb9LfPXeP9t4B25oXMjspGErro1px_yLGVdCx9ZRTyjhGxTxB7k8yGnTZPfvpm6VmAy-D4EpyzaZVgy5UB6oooMEv3q4DsYjUNvfi4AUFTvIFw-8tUlJ6BRTZW5UAhyCE_EUfoShJkkwJ5mqfFykrag66tGwObXnx9ZEoCYdFXiXPNkkKsYqDb0_98AbEvAoYiqoe6-ZnwqnBCLUqz0MbyurwHw-D2K7qt61LDT8Z3jdiYCHIg1uCsUTcSQqKTg5-3bZqLmGrqCVAuq2bYCrg8Ev1fs1GPbyzMfR0Qm-FlC2FeNeHQ",
+      "label": "Media YSM Sports",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5223",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124274",
+      "label": "YSM Sports",
+      "host": "t.me"
+     }
+    ]
+   },
+   {
+    "id": "5dbf5a1cde56",
+    "merge_base": "اتالانتا|ميالبو سولفسبورغ|7",
+    "match_id": "tg-85148cffcc",
+    "match_in_fixtures": false,
+    "team": "أتالانتا",
+    "opponent": "ميالبو سولفسبورغ",
+    "home_ar": "أتالانتا",
+    "away_ar": "ميالبو سولفسبورغ",
+    "score_home": 1,
+    "score_away": 0,
+    "goal_no": 1,
+    "player_ar": "جانلوكا سكاماكا",
+    "assist_ar": null,
+    "minute": 7,
+    "minute_label": "7",
+    "penalty": false,
+    "own_goal": false,
+    "post_url": "https://t.me/MEDIAYSMSPORTS1/5219",
+    "telegram_link": "https://t.me/MEDIAYSMSPORTS1/5219",
+    "fingerprint": "5dbf5a1cde56",
+    "channel": "MEDIAYSMSPORTS1",
+    "channels": [
+     "MEDIAYSMSPORTS1"
+    ],
+    "sources": [
+     {
+      "type": "local",
+      "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-85148cffcc/5219.mp4",
+      "label": "Media YSM Sports",
+      "host": "raw.githubusercontent.com"
+     },
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/94338858a8.mp4?token=qBND2I3hD4K7CtNNiq8i0lQ3iKvzOT0dSxQMHK72t6zzgoxH4dicpwINyF3_sifYWj3jlD1w0ttf2nazgI-vxtqxu2z9DlF7k84ENy-JVsTkyH0XfGcvjhXNIJAS01xeqK9qgAO3WHLE-MGwPWI6DCBQfHmAJHvSX-hBJaqDcUcNX1BMTnL51cdq_aDJqyyWwyEzJyFFLLWAeZmzqTKW5_PRITJENWMR5hMRnNAgxZW5gzUyxGUR097X7lH8PmqTkPkuTP8TWWtU4sExCXGNrv_UA0VNBmm7hlJTr6bjdtsDLciVDLIhnV5Ddrh7-4KoSC6wVmhEEdzlX3X42Owe9w",
+      "label": "Media YSM Sports",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5219",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     }
+    ],
+    "sources_count": 3,
+    "alt_posts": [
+     "https://t.me/MEDIAYSMSPORTS1/5219"
+    ],
+    "published_at": "2026-12-17T22:11:16+02:00",
+    "date": "2026-12-17",
+    "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-85148cffcc/5219.mp4",
+    "media_local": "docs/assets/goals/tg-85148cffcc/5219.mp4",
+    "media_cdn": "https://cdn4.telesco.pe/file/94338858a8.mp4?token=qBND2I3hD4K7CtNNiq8i0lQ3iKvzOT0dSxQMHK72t6zzgoxH4dicpwINyF3_sifYWj3jlD1w0ttf2nazgI-vxtqxu2z9DlF7k84ENy-JVsTkyH0XfGcvjhXNIJAS01xeqK9qgAO3WHLE-MGwPWI6DCBQfHmAJHvSX-hBJaqDcUcNX1BMTnL51cdq_aDJqyyWwyEzJyFFLLWAeZmzqTKW5_PRITJENWMR5hMRnNAgxZW5gzUyxGUR097X7lH8PmqTkPkuTP8TWWtU4sExCXGNrv_UA0VNBmm7hlJTr6bjdtsDLciVDLIhnV5Ddrh7-4KoSC6wVmhEEdzlX3X42Owe9w",
+    "media_size": 3218506,
+    "media_status": "local",
+    "thumb": "https://cdn4.telesco.pe/file/GlOT_5YGo6IImHR9PNiIAbJ0P7XhShRe6XSurIDmy6OctiZyuOK0go4ruMRQJg7PdZZDkGCaglZ77O8b1OWp3cMYCpzTL2P4dj37Tir1oZcDmdrdz0sh_e7oWk5Cl3viWw1B5hQicjGmtLbfkf3yUMAtBdZXYs6W1AC7oRgpYeuemE6_PDg0_gRya_rBzZpBAHjqT0K0r8HlAdWzCT4PC-NZnmYn0mrLg6plfH3lYYpcDKQn3OQGk1gjawU_QxOMrYmKfmGWQfvnyZg15wRrU6l2dxdithR9OPVV-UXhQ9RozQT8unVrrrJYKhMmSboYzlCJwQN-rwu0BbggR_NrXw",
+    "thumb_local": "docs/assets/goals/tg-85148cffcc/5219.jpg",
+    "raw_text": "د 7' | هدف أول أتالانتا في مرمى ميالبو سولفسبورغ. [1-0] ⚽️ جانلوكا سكاماكا.",
+    "media_kind": "video",
+    "match_key": "tg-85148cffcc",
+    "match_confidence": 0.0,
+    "confidence": 0.0,
+    "alternatives": [
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/94338858a8.mp4?token=qBND2I3hD4K7CtNNiq8i0lQ3iKvzOT0dSxQMHK72t6zzgoxH4dicpwINyF3_sifYWj3jlD1w0ttf2nazgI-vxtqxu2z9DlF7k84ENy-JVsTkyH0XfGcvjhXNIJAS01xeqK9qgAO3WHLE-MGwPWI6DCBQfHmAJHvSX-hBJaqDcUcNX1BMTnL51cdq_aDJqyyWwyEzJyFFLLWAeZmzqTKW5_PRITJENWMR5hMRnNAgxZW5gzUyxGUR097X7lH8PmqTkPkuTP8TWWtU4sExCXGNrv_UA0VNBmm7hlJTr6bjdtsDLciVDLIhnV5Ddrh7-4KoSC6wVmhEEdzlX3X42Owe9w",
+      "label": "Media YSM Sports",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5219",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     }
+    ]
+   }
+  ],
+  "365-4828851": [
+   {
+    "id": "84e1bf7a01b4",
+    "merge_base": "اياكس|خيتافي|21",
+    "match_id": 4828851,
+    "match_in_fixtures": true,
+    "team": "أياكس",
+    "opponent": "خيتافي",
+    "home_ar": "أياكس",
+    "away_ar": "خيتافي",
+    "score_home": 1,
+    "score_away": 0,
+    "goal_no": 1,
+    "player_ar": "آرون بوومان",
+    "assist_ar": "سفيان أمرابط",
+    "minute": 21,
+    "minute_label": "21",
+    "penalty": false,
+    "own_goal": false,
+    "post_url": "https://t.me/MEDIAYSMSPORTS1/5222",
+    "telegram_link": "https://t.me/MEDIAYSMSPORTS1/5222",
+    "fingerprint": "84e1bf7a01b4",
+    "channel": "MEDIAYSMSPORTS1",
+    "channels": [
+     "MEDIAYSMSPORTS1",
+     "YSMSPRZ72"
+    ],
+    "sources": [
+     {
+      "type": "local",
+      "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4828851/5222.mp4",
+      "label": "Media YSM Sports",
+      "host": "raw.githubusercontent.com"
+     },
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/511421cbf8.mp4?token=ZpCiOx1fWeiQNM2aufzEwD_PzLTKNUIZmesBOycukYmXamL3J-eAFB1_xcJ6PXwW1hnTZCB5lXIUpxljCVWAFymLsOhUqwa5TIIxV8Y8Eandr3eR7SSAaaKbzxaHFH6WNYSVFYo1VCkgyq4wcHcTJN1QjdJ8Re9QbErot5bvmVLFlljOJ3ECjx4nzGEAh7j_ywOLAqvuPc4MRDTQ8DMh-jhNv1sioI0cdR75XXYJ6yNjAllUCTFjVhWoXSOdkaE4pKvi1qjiiTz-xkqnNCKi58AECbvOQLohRj8eX3nbUCQ3X6B7kpRCz8wg8SFNB9J8EB50OQcf0AV1A7PshvO39w",
+      "label": "Media YSM Sports",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5222",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/Offsideahdaff/397262",
+      "label": "Offside Ahdaff",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/OffsideOffside1/7233",
+      "label": "Media Offside",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/fastergoal30/55114",
+      "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124273",
+      "label": "YSM Sports",
+      "host": "t.me"
+     }
+    ],
+    "sources_count": 7,
+    "alt_posts": [
+     "https://t.me/MEDIAYSMSPORTS1/5222",
+     "https://t.me/Offsideahdaff/397262",
+     "https://t.me/OffsideOffside1/7233",
+     "https://t.me/fastergoal30/55114",
+     "https://t.me/YSMSPRZ72/124273"
+    ],
+    "published_at": "2026-12-17T22:26:52+02:00",
+    "date": "2026-12-17",
+    "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4828851/5222.mp4",
+    "media_local": "docs/assets/goals/4828851/5222.mp4",
+    "media_cdn": "https://cdn4.telesco.pe/file/511421cbf8.mp4?token=ZpCiOx1fWeiQNM2aufzEwD_PzLTKNUIZmesBOycukYmXamL3J-eAFB1_xcJ6PXwW1hnTZCB5lXIUpxljCVWAFymLsOhUqwa5TIIxV8Y8Eandr3eR7SSAaaKbzxaHFH6WNYSVFYo1VCkgyq4wcHcTJN1QjdJ8Re9QbErot5bvmVLFlljOJ3ECjx4nzGEAh7j_ywOLAqvuPc4MRDTQ8DMh-jhNv1sioI0cdR75XXYJ6yNjAllUCTFjVhWoXSOdkaE4pKvi1qjiiTz-xkqnNCKi58AECbvOQLohRj8eX3nbUCQ3X6B7kpRCz8wg8SFNB9J8EB50OQcf0AV1A7PshvO39w",
+    "media_size": 4967503,
+    "media_status": "local",
+    "thumb": "https://cdn4.telesco.pe/file/jiuM0g3MsBqY7EtKi1g2lf96uMmj7b8Bu0ksbb2Yi-E_8r_r5ma6qa7coE_jPS0iLB6iYZxzBFKBSDlW-wvMRXbGnzO1kHrX9SrOUuxxwdqPVCCW_rpNEeyjGpxL_443h2Pz32juDaXap3I5ic-UPelE8znAH5rb9IKnAFyGh3i89wHqexb838PKs3dU2W7SngJ148HmquwpN2-Sk4dDtGgrdCL6e9E2C8NJhm-pW6n9uaNb47xYzlC__PGD8z7Ojn9WNGdIVnZjAqnGWMbcjMHcjVcXQQPMZGLCOWw3lhw5qTW3vFgLba7opJupDteBBC04pdBov9HSNND0ZI3HAA",
+    "thumb_local": "docs/assets/goals/4828851/5222.jpg",
+    "raw_text": "د 21' | هدف أول أياكس في مرمى خيتافي. [1-0] ⚽️ آرون بوومان. 🅰️ سفيان أمرابط.",
+    "media_kind": "video",
+    "match_key": "365-4828851",
+    "match_confidence": 1.0,
+    "confidence": 1.0,
+    "match_home_ar": "أياكس",
+    "match_away_ar": "خيتافي",
+    "match_kickoff": "2026-12-17T22:00:00+02:00",
+    "alternatives": [
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/511421cbf8.mp4?token=ZpCiOx1fWeiQNM2aufzEwD_PzLTKNUIZmesBOycukYmXamL3J-eAFB1_xcJ6PXwW1hnTZCB5lXIUpxljCVWAFymLsOhUqwa5TIIxV8Y8Eandr3eR7SSAaaKbzxaHFH6WNYSVFYo1VCkgyq4wcHcTJN1QjdJ8Re9QbErot5bvmVLFlljOJ3ECjx4nzGEAh7j_ywOLAqvuPc4MRDTQ8DMh-jhNv1sioI0cdR75XXYJ6yNjAllUCTFjVhWoXSOdkaE4pKvi1qjiiTz-xkqnNCKi58AECbvOQLohRj8eX3nbUCQ3X6B7kpRCz8wg8SFNB9J8EB50OQcf0AV1A7PshvO39w",
+      "label": "Media YSM Sports",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5222",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/Offsideahdaff/397262",
+      "label": "Offside Ahdaff",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/OffsideOffside1/7233",
+      "label": "Media Offside",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/fastergoal30/55114",
+      "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124273",
+      "label": "YSM Sports",
+      "host": "t.me"
+     }
+    ]
+   },
+   {
+    "id": "bd711c8ce969",
+    "merge_base": "اياكس امستردام|خيتافي|21",
+    "match_id": 4828851,
+    "match_in_fixtures": true,
+    "team": "أياكس أمستردام",
+    "opponent": "خيتافي",
+    "home_ar": "أياكس أمستردام",
+    "away_ar": "خيتافي",
+    "score_home": 1,
+    "score_away": 0,
+    "goal_no": 1,
+    "player_ar": "آرون بوفمان",
+    "assist_ar": "سفيان أمرابط",
+    "minute": 21,
+    "minute_label": "21",
+    "penalty": false,
+    "own_goal": false,
+    "post_url": "https://t.me/Offsideahdaff/397262",
+    "telegram_link": "https://t.me/Offsideahdaff/397262",
+    "fingerprint": "bd711c8ce969",
+    "channel": "Offsideahdaff",
+    "channels": [
+     "Offsideahdaff",
+     "OffsideOffside1",
+     "fastergoal30"
+    ],
+    "sources": [
+     {
+      "type": "telegram",
+      "url": "https://t.me/Offsideahdaff/397262",
+      "label": "Offside Ahdaff",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/OffsideOffside1/7233",
+      "label": "Media Offside",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/fastergoal30/55114",
+      "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5222",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124273",
+      "label": "YSM Sports",
+      "host": "t.me"
+     }
+    ],
+    "sources_count": 5,
+    "alt_posts": [
+     "https://t.me/Offsideahdaff/397262",
+     "https://t.me/OffsideOffside1/7233",
+     "https://t.me/fastergoal30/55114",
+     "https://t.me/MEDIAYSMSPORTS1/5222",
+     "https://t.me/YSMSPRZ72/124273"
+    ],
+    "published_at": "2026-12-17T22:23:37+02:00",
+    "date": "2026-12-17",
+    "media_url": "https://t.me/Offsideahdaff/397262",
+    "media_local": null,
+    "media_cdn": null,
+    "media_size": null,
+    "media_status": "thumb_only",
+    "thumb": "https://cdn4.telesco.pe/file/NLquGWKAUk2zS7FxMjcSTRPkfXoTup4NFU1736HuUcBnTieOFuVXx4AFTYImjmmVZOZ4sVi2MTdIZ4u9qlZ2teC-2KR50OGB6IZwCReDfAty3LwN5isVRakaGuPDupXvcMAO1zNtUj-46oPGJdlc5URtzijdOh_G1tXX9buzFmvBbr3x3Y2umYxxHc32wKq76w8pe6GcOFhLsasWWjE9pGTTBRsx87eb2sO2Kli_tDNqVCPvPE8NgOLSEFPpMqlSd1daiSwt7_1hFZ55MqWwPffu3HQszivWWZIeZUUxOxPawmHD02tqKa4f559mfJAWVvm9kT_7nvEf6M4VOrZGWg",
+    "thumb_local": "docs/assets/goals/tg-094333bd6d/397262.jpg",
+    "raw_text": "د21' | هدف أول لـ أياكس أمستردام ضد خيتافي. [1-0] ⚽️ آرون بوفمان. 🎯 سفيان أمرابط.",
+    "media_kind": "none",
+    "match_key": "365-4828851",
+    "match_confidence": 0.95,
+    "confidence": 0.95,
+    "match_home_ar": "أياكس",
+    "match_away_ar": "خيتافي",
+    "match_kickoff": "2026-12-17T22:00:00+02:00",
+    "alternatives": [
+     {
+      "type": "telegram",
+      "url": "https://t.me/OffsideOffside1/7233",
+      "label": "Media Offside",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/fastergoal30/55114",
+      "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5222",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124273",
+      "label": "YSM Sports",
+      "host": "t.me"
+     }
+    ]
+   }
+  ],
+  "365-4828850": [
+   {
+    "id": "2844e7da2206",
+    "merge_base": "موناكو|ينكولن ريد امبس|10",
+    "match_id": 4828850,
+    "match_in_fixtures": true,
+    "team": "موناكو",
+    "opponent": "ينكولن ريد امبس",
+    "home_ar": "موناكو",
+    "away_ar": "ينكولن ريد امبس",
+    "score_home": 1,
+    "score_away": 0,
+    "goal_no": 1,
+    "player_ar": "إيدان ديوب",
+    "assist_ar": "لامين كامارا",
+    "minute": 10,
+    "minute_label": "10",
+    "penalty": false,
+    "own_goal": false,
+    "post_url": "https://t.me/MEDIAYSMSPORTS1/5221",
+    "telegram_link": "https://t.me/MEDIAYSMSPORTS1/5221",
+    "fingerprint": "2844e7da2206",
+    "channel": "MEDIAYSMSPORTS1",
+    "channels": [
+     "MEDIAYSMSPORTS1",
+     "YSMSPRZ72"
+    ],
+    "sources": [
+     {
+      "type": "local",
+      "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-4bb8633440/5221.mp4",
+      "label": "Media YSM Sports",
+      "host": "raw.githubusercontent.com"
+     },
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/a0ee4adc6e.mp4?token=jQoEs3SL9ZV7oUB0ZgvhyckseSE_s_GWuxZZyr_9L6I3kHEOsrwz4ZY9IwDM7OoS3fU1DjtK4TVTtR5vm_8sYMMczgOjBVr_vuF1oxLigpa3e7zRGQ60Jju474CjHnblC1P-5p3gZs--mcSec5vwRd1rZckDxFYE7crjT0DeqG7Ql8WHlAnM-pYK4l_i5W3gDyrU9MMEKXwzj0MP3gWUZEBjx21QlYY_LrYclDXxlGN9XQhyMaMG9IPMb3H0xJNh_lkY62Xez8ecRCFVKXvfsf4I8PK5Xt7hkSZc5n9y7C6UFdZxfJs0P1-OUB0bM2EhmnCN6gAuI39nepGZtw_y0w",
+      "label": "Media YSM Sports",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5221",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124272",
+      "label": "YSM Sports",
+      "host": "t.me"
+     }
+    ],
+    "sources_count": 4,
+    "alt_posts": [
+     "https://t.me/MEDIAYSMSPORTS1/5221",
+     "https://t.me/YSMSPRZ72/124272"
+    ],
+    "published_at": "2026-12-17T22:26:31+02:00",
+    "date": "2026-12-17",
+    "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-4bb8633440/5221.mp4",
+    "media_local": "docs/assets/goals/tg-4bb8633440/5221.mp4",
+    "media_cdn": "https://cdn4.telesco.pe/file/a0ee4adc6e.mp4?token=jQoEs3SL9ZV7oUB0ZgvhyckseSE_s_GWuxZZyr_9L6I3kHEOsrwz4ZY9IwDM7OoS3fU1DjtK4TVTtR5vm_8sYMMczgOjBVr_vuF1oxLigpa3e7zRGQ60Jju474CjHnblC1P-5p3gZs--mcSec5vwRd1rZckDxFYE7crjT0DeqG7Ql8WHlAnM-pYK4l_i5W3gDyrU9MMEKXwzj0MP3gWUZEBjx21QlYY_LrYclDXxlGN9XQhyMaMG9IPMb3H0xJNh_lkY62Xez8ecRCFVKXvfsf4I8PK5Xt7hkSZc5n9y7C6UFdZxfJs0P1-OUB0bM2EhmnCN6gAuI39nepGZtw_y0w",
+    "media_size": 2763901,
+    "media_status": "local",
+    "thumb": "https://cdn4.telesco.pe/file/udhFKZSRZ1Z5bu2XVf07OTFntSqv0GcHCkjMoaAAPxxaNSYJJUkre6w-XSdnGcUvnnVqyfhOQcvkL5X_tySw2nOKHyeAq-HUdQjDMUcFvnXBYTDyAX4FuRTLNJvPlNqmwO161QBTmbOfiJDue2fWsdeYKm4pY3Iq-VoEpgPDc7YNVM2vFimrVwiAgXOncIjv0cS18JLOzAxon7q4ce6CfmdZkZjep3PEtkaCeZicNHlVbETbArvWxWUauj6pbTWYw601cDqi-0ktQtrr83I5WwKsakisfTuoxmuBDoW0lR1kujkfGAjj2QSorQnSPKn3xhFsXsf3q89cVKvN9ZmqRw",
+    "thumb_local": "docs/assets/goals/tg-4bb8633440/5221.jpg",
+    "raw_text": "د 10' | هدف أول موناكو في مرمى لينكولن ريد امبس. [1-0] ⚽️ إيدان ديوب. 🅰️ لامين كامارا.",
+    "media_kind": "video",
+    "match_key": "365-4828850",
+    "match_confidence": 0.95,
+    "confidence": 0.95,
+    "match_home_ar": "موناكو",
+    "match_away_ar": "لينكولن ريد إمبس",
+    "match_kickoff": "2026-12-17T22:00:00+02:00",
+    "alternatives": [
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/a0ee4adc6e.mp4?token=jQoEs3SL9ZV7oUB0ZgvhyckseSE_s_GWuxZZyr_9L6I3kHEOsrwz4ZY9IwDM7OoS3fU1DjtK4TVTtR5vm_8sYMMczgOjBVr_vuF1oxLigpa3e7zRGQ60Jju474CjHnblC1P-5p3gZs--mcSec5vwRd1rZckDxFYE7crjT0DeqG7Ql8WHlAnM-pYK4l_i5W3gDyrU9MMEKXwzj0MP3gWUZEBjx21QlYY_LrYclDXxlGN9XQhyMaMG9IPMb3H0xJNh_lkY62Xez8ecRCFVKXvfsf4I8PK5Xt7hkSZc5n9y7C6UFdZxfJs0P1-OUB0bM2EhmnCN6gAuI39nepGZtw_y0w",
+      "label": "Media YSM Sports",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5221",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124272",
+      "label": "YSM Sports",
+      "host": "t.me"
+     }
+    ]
+   }
+  ],
+  "365-4906028": [
+   {
+    "id": "c7f1bbdd67cb",
+    "merge_base": "ريال افيلا|ريال مدريد|5",
+    "match_id": 4906028,
+    "match_in_fixtures": true,
+    "team": "ريال مدريد",
+    "opponent": "ريال أفيلا",
+    "home_ar": "ريال أفيلا",
+    "away_ar": "ريال مدريد",
+    "score_home": 0,
+    "score_away": 1,
+    "goal_no": 1,
+    "player_ar": "دينزل دومفريس",
+    "assist_ar": "براهيم دياز",
+    "minute": 5,
+    "minute_label": "5",
+    "penalty": false,
+    "own_goal": false,
+    "post_url": "https://t.me/MEDIAYSMSPORTS1/5220",
+    "telegram_link": "https://t.me/Offsideahdaff/397249",
+    "fingerprint": "c7f1bbdd67cb",
+    "channel": "MEDIAYSMSPORTS1",
+    "channels": [
+     "Offsideahdaff",
+     "OffsideOffside1",
+     "fastergoal30",
+     "magicoo3",
+     "MEDIAYSMSPORTS1",
+     "YSMSPRZ72",
+     "mercato077"
+    ],
+    "sources": [
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/be18c5f453.mp4?token=C51akcQ73FcZ6grVSuJ8ESpQqDtdy5XNG43eobDazqhFC1V5QjjDbJg2GYA6FPq76P59qpoH8XDeuQmohP0UIoa_jZZGYdBbIV8WFSevcOwvnP8aBHGXd6-GwacDi2zDKCjIIxhO3P_eRZqtJGrna5MbriKXYAZHLvvprLddTn6Hic1kgTmCqk9Xeq9U0DozdqrcRITi7J1u3_SFjyEvs4ZT0vTRPqwVEXHyaJjUqteGNxxkZA9gWK4KVmpMJIu25uO9Pnmi1pCnULHeDZDaXXtH-Zg1fqy95mAVgXQt8jSJAk1kPBE63wV9iFryoy71ATIg7cU4Nl9bXah-uGPwR1K6Zy67Jp54HplpeIVcF8DcSWcm_m5xkjrgB-kRtE-VPHh9MCC5nszSZNSRjtj38DhP1VUuIH9huHGm4jasSzy1TAd5fb61v7vVqEFGRvmX1m-skbn3AVauUJGXYXcV4rT3bJUyuy9iInuOFDvvWWy1tCc6IdnR1yHOy8cpn-9Bx8o0ZyoC1Ffcnl1PcWIQ3IyltrlTILG8qXXuu2R8uHcS85ILmH-olvPZDUQMlfPWWqOjaguj5eETAxFF5Q4gpW3kQutQ_pn8pURKR3vnd1r9NK4TmvxrfonQFisbTBBc3Uda4fXq95I4dQt4TyY1kFCZuHKGwcKpUhWjYUsW8LE",
+      "label": "Media YSM Sports",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5220",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/Offsideahdaff/397249",
+      "label": "Offside Ahdaff",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/fastergoal30/55112",
+      "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/OffsideOffside1/7231",
+      "label": "Media Offside",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/mercato077/166960",
+      "label": "Mercato",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124258",
+      "label": "YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/magicoo3/36715",
+      "label": "Magico",
+      "host": "t.me"
+     }
+    ],
+    "sources_count": 8,
+    "alt_posts": [
+     "https://t.me/MEDIAYSMSPORTS1/5220",
+     "https://t.me/Offsideahdaff/397249",
+     "https://t.me/fastergoal30/55112",
+     "https://t.me/OffsideOffside1/7231",
+     "https://t.me/mercato077/166960",
+     "https://t.me/YSMSPRZ72/124258",
+     "https://t.me/magicoo3/36715"
+    ],
+    "published_at": "2026-12-17T22:12:19+02:00",
+    "date": "2026-12-17",
+    "media_url": "https://cdn4.telesco.pe/file/be18c5f453.mp4?token=C51akcQ73FcZ6grVSuJ8ESpQqDtdy5XNG43eobDazqhFC1V5QjjDbJg2GYA6FPq76P59qpoH8XDeuQmohP0UIoa_jZZGYdBbIV8WFSevcOwvnP8aBHGXd6-GwacDi2zDKCjIIxhO3P_eRZqtJGrna5MbriKXYAZHLvvprLddTn6Hic1kgTmCqk9Xeq9U0DozdqrcRITi7J1u3_SFjyEvs4ZT0vTRPqwVEXHyaJjUqteGNxxkZA9gWK4KVmpMJIu25uO9Pnmi1pCnULHeDZDaXXtH-Zg1fqy95mAVgXQt8jSJAk1kPBE63wV9iFryoy71ATIg7cU4Nl9bXah-uGPwR1K6Zy67Jp54HplpeIVcF8DcSWcm_m5xkjrgB-kRtE-VPHh9MCC5nszSZNSRjtj38DhP1VUuIH9huHGm4jasSzy1TAd5fb61v7vVqEFGRvmX1m-skbn3AVauUJGXYXcV4rT3bJUyuy9iInuOFDvvWWy1tCc6IdnR1yHOy8cpn-9Bx8o0ZyoC1Ffcnl1PcWIQ3IyltrlTILG8qXXuu2R8uHcS85ILmH-olvPZDUQMlfPWWqOjaguj5eETAxFF5Q4gpW3kQutQ_pn8pURKR3vnd1r9NK4TmvxrfonQFisbTBBc3Uda4fXq95I4dQt4TyY1kFCZuHKGwcKpUhWjYUsW8LE",
+    "media_local": null,
+    "media_cdn": "https://cdn4.telesco.pe/file/be18c5f453.mp4?token=C51akcQ73FcZ6grVSuJ8ESpQqDtdy5XNG43eobDazqhFC1V5QjjDbJg2GYA6FPq76P59qpoH8XDeuQmohP0UIoa_jZZGYdBbIV8WFSevcOwvnP8aBHGXd6-GwacDi2zDKCjIIxhO3P_eRZqtJGrna5MbriKXYAZHLvvprLddTn6Hic1kgTmCqk9Xeq9U0DozdqrcRITi7J1u3_SFjyEvs4ZT0vTRPqwVEXHyaJjUqteGNxxkZA9gWK4KVmpMJIu25uO9Pnmi1pCnULHeDZDaXXtH-Zg1fqy95mAVgXQt8jSJAk1kPBE63wV9iFryoy71ATIg7cU4Nl9bXah-uGPwR1K6Zy67Jp54HplpeIVcF8DcSWcm_m5xkjrgB-kRtE-VPHh9MCC5nszSZNSRjtj38DhP1VUuIH9huHGm4jasSzy1TAd5fb61v7vVqEFGRvmX1m-skbn3AVauUJGXYXcV4rT3bJUyuy9iInuOFDvvWWy1tCc6IdnR1yHOy8cpn-9Bx8o0ZyoC1Ffcnl1PcWIQ3IyltrlTILG8qXXuu2R8uHcS85ILmH-olvPZDUQMlfPWWqOjaguj5eETAxFF5Q4gpW3kQutQ_pn8pURKR3vnd1r9NK4TmvxrfonQFisbTBBc3Uda4fXq95I4dQt4TyY1kFCZuHKGwcKpUhWjYUsW8LE",
+    "media_size": 12082180,
+    "media_status": "cdn_only",
+    "thumb": "https://cdn4.telesco.pe/file/BYkgeZpIF9QkDeFD7BHwrFlyaZODZApiI20YkeAZpn1CRmYtm7axvR0UorCf3-fVU2wP0cW_e_46E3kkcK705pcG6nuC-JU_5Y_iuBP6fdQG729GCs8kpo8Ah-hblxtrv1KMUK90JH3mmTPozSGzAUNet8lyp86LXFP6G9xSoBkaWRsMd1M8xEpCoW2j0jACBxLfNmHAWCUXDOscBhmzxGrKr6RY0jjVj7lN2N5xgMTDxp-3_IRmdfwIfOLTVz-BOuJmBB0ReNl38E5aGzXbQYG1nHJ_8SJ1oTd4ca7IgE8UiBKKY081mNAP7EOh3lq4G59OYq8SsCQOdSqB-QOXtA",
+    "thumb_local": "docs/assets/goals/4906028/5220.jpg",
+    "raw_text": "د 5' | هدف أول ريال مدريد في مرمى ريال أفيلا. [0-1] ⚽️ دينزل دومفريس. 🅰️ براهيم دياز.",
+    "media_kind": "video",
+    "match_key": "365-4906028",
+    "match_confidence": 1.0,
+    "confidence": 1.0,
+    "match_home_ar": "ريال أفيلا",
+    "match_away_ar": "ريال مدريد",
+    "match_kickoff": "2026-12-17T22:00:00+02:00",
+    "alternatives": [
+     {
+      "type": "telegram",
+      "url": "https://t.me/MEDIAYSMSPORTS1/5220",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/Offsideahdaff/397249",
+      "label": "Offside Ahdaff",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/fastergoal30/55112",
+      "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/OffsideOffside1/7231",
+      "label": "Media Offside",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/mercato077/166960",
+      "label": "Mercato",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124258",
+      "label": "YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/magicoo3/36715",
+      "label": "Magico",
+      "host": "t.me"
+     }
+    ]
+   }
+  ],
   "365-4789397": [
    {
     "id": "f86d071fd893",
@@ -35,12 +817,6 @@
      "worldsport2"
     ],
     "sources": [
-     "https://t.me/OffsideOffside1/7229",
-     "https://t.me/Offsideahdaff/397228",
-     "https://t.me/MEDIAYSMSPORTS1/5216",
-     "https://t.me/YSMSPRZ72/124196",
-     "https://t.me/Koortk_Goals/42664",
-     "https://t.me/worldsport2/118457",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/6849f5c712.mp4?token=BAGF2pP593HDqPZqraIbpegpiPPQSvnY0ci2BrDYU9sXhRQmNM884OXLM8hfE_ZVwq-RMNqZTJy-JnKdMOl8E8LSjlXeN0Vt06WicM1Scal0pVWh9Bapn8_Gi9gx0sbMxLYOUVVOoTcYP5LFBCPQgEjAIQwBAhxK9ZDXOFc5dSlScGQBUqzeuXCtjQ0Af3kpTOwFq-9WvX_amCcigFHH8DuczZ4R02f41RB0NKvwxtSrmsXbjVLPOOxsPoPS9b-c3iyP8wVqoJm6ouT3IfoL94lmXCO6lpX5YlG6fcD0OhA3nlWb1MtEkbSIp1RSrfiOnZr58o2oSmVjvzFWHcDRVj2gtqIXBYTKgH7BiFG8kAVHBn8DRZ2PNYBzaYZifQ9WgIRyo7VnSU24yzabzQCEoDBA2UsSd5dOF1-CxynOh2jRk8mjIbj2z4Hsg9HSxu67uYKOUQi4S8DWfzDTC5tYMdxGXvSGTVi3AiKIHTLq2H5FpYBp3L94AQ4GG3bkcjw-btI5qeyn0ka_HJePnhzS_xuSnFTK1lQmObq-0_-Z0Wavp1xr3malu2XHkWNxXfZfStIsWmibmefe2pHGFoDT1y-gIoOXPtaj57x6SAbQOFjcXttaGYufdRq9QBLkus2iqeDMgZ1zPyrigJV7NBCFP9AiVIKYdLh-TVG3N1cBAV0",
@@ -76,9 +852,15 @@
       "url": "https://t.me/Koortk_Goals/42664",
       "label": "Koortk Goals",
       "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118457",
+      "label": "World Sport",
+      "host": "t.me"
      }
     ],
-    "sources_count": 12,
+    "sources_count": 7,
     "alt_posts": [
      "https://t.me/OffsideOffside1/7229",
      "https://t.me/Offsideahdaff/397228",
@@ -178,13 +960,6 @@
      "Koortk_Goals"
     ],
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5214",
-     "https://t.me/Offsideahdaff/397209",
-     "https://t.me/OffsideOffside1/7222",
-     "https://t.me/mercato077/166913",
-     "https://t.me/YSMSPRZ72/124157",
-     "https://t.me/worldsport2/118447",
-     "https://t.me/Koortk_Goals/42663",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4789395/118447.mp4",
@@ -214,9 +989,33 @@
       "url": "https://t.me/OffsideOffside1/7222",
       "label": "Media Offside",
       "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/mercato077/166913",
+      "label": "Mercato",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124157",
+      "label": "YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118447",
+      "label": "World Sport",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/Koortk_Goals/42663",
+      "label": "Koortk Goals",
+      "host": "t.me"
      }
     ],
-    "sources_count": 12,
+    "sources_count": 9,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5214",
      "https://t.me/Offsideahdaff/397209",
@@ -328,13 +1127,6 @@
      "Koortk_Goals"
     ],
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5213",
-     "https://t.me/Offsideahdaff/397200",
-     "https://t.me/OffsideOffside1/7220",
-     "https://t.me/mercato077/166911",
-     "https://t.me/YSMSPRZ72/124152",
-     "https://t.me/worldsport2/118446",
-     "https://t.me/Koortk_Goals/42662",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4789395/118446.mp4",
@@ -364,9 +1156,33 @@
       "url": "https://t.me/OffsideOffside1/7220",
       "label": "Media Offside",
       "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/mercato077/166911",
+      "label": "Mercato",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/YSMSPRZ72/124152",
+      "label": "YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118446",
+      "label": "World Sport",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/Koortk_Goals/42662",
+      "label": "Koortk Goals",
+      "host": "t.me"
      }
     ],
-    "sources_count": 12,
+    "sources_count": 9,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5213",
      "https://t.me/Offsideahdaff/397200",
@@ -447,12 +1263,12 @@
     ]
    }
   ],
-  "365-4906027": [
+  "4906027": [
    {
     "id": "9a7d505a7537",
     "merge_base": "اتلتيكو مدريد|اروسا|80",
     "match_id": 4906027,
-    "match_in_fixtures": true,
+    "match_in_fixtures": false,
     "team": "أتلتيكو مدريد",
     "opponent": "أروسا",
     "home_ar": "أتلتيكو مدريد",
@@ -476,7 +1292,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 12,
+    "sources_count": 8,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5212",
      "https://t.me/Offsideahdaff/397176",
@@ -496,18 +1312,12 @@
     "thumb_local": "docs/assets/goals/tg-d18a7beaf7/397176.jpg",
     "raw_text": "د 80’ | هدف خامس أتلتيكو مدريد في مرمى أروسا. [0-5] ⚽️ أرناو أورتيز. 🅰️ جوني كاردوسو.",
     "media_kind": "video",
-    "match_key": "365-4906027",
-    "match_confidence": 0.95,
+    "match_key": 4906027,
+    "match_confidence": 0.0,
     "match_home_ar": "أروسا إس سي",
     "match_away_ar": "أتلتيكو مدريد",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5212",
-     "https://t.me/Offsideahdaff/397176",
-     "https://t.me/OffsideOffside1/7218",
-     "https://t.me/mercato077/166878",
-     "https://t.me/fastergoal30/55104",
-     "https://t.me/worldsport2/118432",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4906027/118432.mp4",
@@ -543,11 +1353,23 @@
       "url": "https://t.me/mercato077/166878",
       "label": "Mercato",
       "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/fastergoal30/55104",
+      "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118432",
+      "label": "World Sport",
+      "host": "t.me"
      }
     ],
     "telegram_link": "https://t.me/MEDIAYSMSPORTS1/5212",
     "fingerprint": "9a7d505a7537",
-    "confidence": 0.95,
+    "confidence": 0.0,
     "via_userbot": true,
     "media_source": "userbot",
     "alternatives": [
@@ -599,7 +1421,7 @@
     "id": "20bb281d03e0",
     "merge_base": "اتلتيكو مدريد|اروسا|74",
     "match_id": 4906027,
-    "match_in_fixtures": true,
+    "match_in_fixtures": false,
     "team": "أتلتيكو مدريد",
     "opponent": "أروسا",
     "home_ar": "أتلتيكو مدريد",
@@ -621,7 +1443,7 @@
      "MEDIAYSMSPORTS1",
      "mercato077"
     ],
-    "sources_count": 10,
+    "sources_count": 6,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5208",
      "https://t.me/OffsideOffside1/7217",
@@ -639,16 +1461,12 @@
     "thumb_local": "docs/assets/goals/tg-d18a7beaf7/397169.jpg",
     "raw_text": "د 74' | هدف رابع أتلتيكو مدريد في مرمى أروسا. [0-4] ⚽️ أرناو أورتيز. 🅰️ رودريجو ميندوزا.",
     "media_kind": "video",
-    "match_key": "365-4906027",
-    "match_confidence": 0.95,
+    "match_key": 4906027,
+    "match_confidence": 0.0,
     "match_home_ar": "أروسا إس سي",
     "match_away_ar": "أتلتيكو مدريد",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5208",
-     "https://t.me/OffsideOffside1/7217",
-     "https://t.me/Offsideahdaff/397169",
-     "https://t.me/mercato077/166877",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4906027/166877.mp4",
@@ -688,7 +1506,7 @@
     ],
     "telegram_link": "https://t.me/MEDIAYSMSPORTS1/5208",
     "fingerprint": "20bb281d03e0",
-    "confidence": 0.95,
+    "confidence": 0.0,
     "via_userbot": true,
     "media_source": "userbot",
     "alternatives": [
@@ -728,7 +1546,7 @@
     "id": "b94289273246",
     "merge_base": "اتلتيكو مدريد|اروسا|60",
     "match_id": 4906027,
-    "match_in_fixtures": true,
+    "match_in_fixtures": false,
     "team": "أتلتيكو مدريد",
     "opponent": "أروسا",
     "home_ar": "أتلتيكو مدريد",
@@ -752,7 +1570,7 @@
      "Offsideahdaff",
      "mercato077"
     ],
-    "sources_count": 12,
+    "sources_count": 8,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5206",
      "https://t.me/Offsideahdaff/397158",
@@ -772,18 +1590,12 @@
     "thumb_local": "docs/assets/goals/tg-d18a7beaf7/7211.jpg",
     "raw_text": "د 60' | هدف ثالث أتلتيكو مدريد في مرمى أروسا. [0-3] ⚽️ أرناو أورتيز. 🅰️ جوناثان دايفيد.",
     "media_kind": "video",
-    "match_key": "365-4906027",
-    "match_confidence": 0.95,
+    "match_key": 4906027,
+    "match_confidence": 0.0,
     "match_home_ar": "أروسا إس سي",
     "match_away_ar": "أتلتيكو مدريد",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5206",
-     "https://t.me/Offsideahdaff/397158",
-     "https://t.me/OffsideOffside1/7211",
-     "https://t.me/fastergoal30/55099",
-     "https://t.me/worldsport2/118428",
-     "https://t.me/mercato077/166871",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-d18a7beaf7/5206.mp4",
@@ -819,11 +1631,23 @@
       "url": "https://t.me/fastergoal30/55099",
       "label": "Faster Goal 30",
       "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118428",
+      "label": "World Sport",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/mercato077/166871",
+      "label": "Media YSM Sports",
+      "host": "t.me"
      }
     ],
     "telegram_link": "https://t.me/MEDIAYSMSPORTS1/5206",
     "fingerprint": "b94289273246",
-    "confidence": 0.95,
+    "confidence": 0.0,
     "via_userbot": true,
     "alternatives": [
      {
@@ -874,7 +1698,7 @@
     "id": "1f3207c1b22a",
     "merge_base": "اتلتيكو مدريد|اروسا|56",
     "match_id": 4906027,
-    "match_in_fixtures": true,
+    "match_in_fixtures": false,
     "team": "أتلتيكو مدريد",
     "opponent": "أروسا",
     "home_ar": "أتلتيكو مدريد",
@@ -897,8 +1721,6 @@
      "Offsideahdaff"
     ],
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5204",
-     "https://t.me/Offsideahdaff/397152",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-d18a7beaf7/5204.mp4",
@@ -924,7 +1746,7 @@
       "host": "t.me"
      }
     ],
-    "sources_count": 6,
+    "sources_count": 4,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5204",
      "https://t.me/Offsideahdaff/397152"
@@ -940,9 +1762,9 @@
     "thumb_local": "docs/assets/goals/tg-d18a7beaf7/5204.jpg",
     "raw_text": "د 56' | هدف ثاني أتلتيكو مدريد في مرمى أروسا. [0-2] ⚽️ أرناو أورتيز. 🅰️ لي كانغ إن.",
     "media_kind": "video",
-    "match_key": "365-4906027",
-    "match_confidence": 0.95,
-    "confidence": 0.95,
+    "match_key": 4906027,
+    "match_confidence": 0.0,
+    "confidence": 0.0,
     "match_home_ar": "أروسا إس سي",
     "match_away_ar": "أتلتيكو مدريد",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
@@ -972,7 +1794,7 @@
     "id": "bfa04f1b54f8",
     "merge_base": "اتلتيكو مدريد|اروسا|11",
     "match_id": 4906027,
-    "match_in_fixtures": true,
+    "match_in_fixtures": false,
     "team": "أتلتيكو مدريد",
     "opponent": "أروسا",
     "home_ar": "أتلتيكو مدريد",
@@ -996,7 +1818,7 @@
      "mercato077",
      "worldsport2"
     ],
-    "sources_count": 12,
+    "sources_count": 8,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5199",
      "https://t.me/Offsideahdaff/397114",
@@ -1016,18 +1838,12 @@
     "thumb_local": "docs/assets/goals/tg-d18a7beaf7/397114.jpg",
     "raw_text": "د 11' | هدف أول أتلتيكو مدريد في مرمى أروسا. [0-1] ⚽️ كريستيان روميرو. 🅰️ لي كانغ إن.",
     "media_kind": "video",
-    "match_key": "365-4906027",
-    "match_confidence": 0.95,
+    "match_key": 4906027,
+    "match_confidence": 0.0,
     "match_home_ar": "أروسا إس سي",
     "match_away_ar": "أتلتيكو مدريد",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5199",
-     "https://t.me/Offsideahdaff/397114",
-     "https://t.me/OffsideOffside1/7200",
-     "https://t.me/fastergoal30/55086",
-     "https://t.me/mercato077/166854",
-     "https://t.me/worldsport2/118423",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-d18a7beaf7/5199.mp4",
@@ -1063,11 +1879,23 @@
       "url": "https://t.me/fastergoal30/55086",
       "label": "Faster Goal 30",
       "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/mercato077/166854",
+      "label": "Media YSM Sports",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118423",
+      "label": "Media YSM Sports",
+      "host": "t.me"
      }
     ],
     "telegram_link": "https://t.me/MEDIAYSMSPORTS1/5199",
     "fingerprint": "bfa04f1b54f8",
-    "confidence": 0.95,
+    "confidence": 0.0,
     "via_userbot": true,
     "alternatives": [
      {
@@ -1142,7 +1970,6 @@
      "MEDIAYSMSPORTS1"
     ],
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5211",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-a0f817927c/5211.mp4",
@@ -1162,7 +1989,7 @@
       "host": "t.me"
      }
     ],
-    "sources_count": 4,
+    "sources_count": 3,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5211"
     ],
@@ -1224,7 +2051,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 10,
+    "sources_count": 6,
     "alt_posts": [
      "https://t.me/Offsideahdaff/397173",
      "https://t.me/MEDIAYSMSPORTS1/5210",
@@ -1248,10 +2075,6 @@
     "match_away_ar": "فيورنتينا",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/Offsideahdaff/397173",
-     "https://t.me/MEDIAYSMSPORTS1/5210",
-     "https://t.me/fastergoal30/55103",
-     "https://t.me/worldsport2/118431",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4856829/5210.mp4",
@@ -1351,7 +2174,7 @@
      "OffsideOffside1",
      "fastergoal30"
     ],
-    "sources_count": 5,
+    "sources_count": 3,
     "alt_posts": [
      "https://t.me/OffsideOffside1/7203",
      "https://t.me/fastergoal30/55088"
@@ -1361,8 +2184,8 @@
     "media_url": "https://cdn4.telesco.pe/file/d95a113679.mp4?token=TH38RLE2pdQrXr2SfFDV1axSkKpteFoDtPj3vL9ZeKbgwkAWwZOAcshc-TwMie9xHRyrlt6aag7loWWF_Mp_hVOCFXg4DsqdyUhhdLqWBhgFPfuvzNEcaxd7qIQMpc_D1IGfcrw7gEhRp8kiIIogEwyQQj0KTNIhqb2-QHWj4eq4KuVZkJ0M_PGZJ85i4mFgpqejiuQgG2o8kHyTSxU9UvxvIgg1F02RxJZwzBr_Ik5MF-l_ygoHsN8D3pjtmcMoj7TioXrkSs5GzQQcH0QsxzKkae2mdCzcQgRyiLKgQClNUpfTU4ZS2pDc9ZDCSGiNkWAsW-6IbltpgrEyL1hNkTIxUFDGUwHWQ1c3U6Xl--066Jc2YteovPlRreupeJGaJL-KXVcSu3GC89m6OligDPt8WAE5aWROvVJwhJ2ET2j4vtB1yh7A40cjE59eR2P761NsSdY-c6Fu_MljcJoEjcIS274S_SQC1xp2T1ktsRGEyBd5d0VyGi2VF0cAkjvT9F68O4qWmER7PRo7FLXGmDlN2DZHEVKzKntJNf31Tt3j3NzMuScXWXk4bVqfoG4mXFJgTdk6Bpw_eBkvMOIc4tXEx96NrTVIrdoywIzgJIAbmlQ1a2gMpe-kWVUwaCLD-I0zVx9581HPuznChVQOR3eYaScdP7NNHiQPhSk761U",
     "media_local": null,
     "media_cdn": "https://cdn4.telesco.pe/file/d95a113679.mp4?token=TH38RLE2pdQrXr2SfFDV1axSkKpteFoDtPj3vL9ZeKbgwkAWwZOAcshc-TwMie9xHRyrlt6aag7loWWF_Mp_hVOCFXg4DsqdyUhhdLqWBhgFPfuvzNEcaxd7qIQMpc_D1IGfcrw7gEhRp8kiIIogEwyQQj0KTNIhqb2-QHWj4eq4KuVZkJ0M_PGZJ85i4mFgpqejiuQgG2o8kHyTSxU9UvxvIgg1F02RxJZwzBr_Ik5MF-l_ygoHsN8D3pjtmcMoj7TioXrkSs5GzQQcH0QsxzKkae2mdCzcQgRyiLKgQClNUpfTU4ZS2pDc9ZDCSGiNkWAsW-6IbltpgrEyL1hNkTIxUFDGUwHWQ1c3U6Xl--066Jc2YteovPlRreupeJGaJL-KXVcSu3GC89m6OligDPt8WAE5aWROvVJwhJ2ET2j4vtB1yh7A40cjE59eR2P761NsSdY-c6Fu_MljcJoEjcIS274S_SQC1xp2T1ktsRGEyBd5d0VyGi2VF0cAkjvT9F68O4qWmER7PRo7FLXGmDlN2DZHEVKzKntJNf31Tt3j3NzMuScXWXk4bVqfoG4mXFJgTdk6Bpw_eBkvMOIc4tXEx96NrTVIrdoywIzgJIAbmlQ1a2gMpe-kWVUwaCLD-I0zVx9581HPuznChVQOR3eYaScdP7NNHiQPhSk761U",
-    "media_size": 15657011,
-    "media_status": "cdn_only",
+    "media_size": null,
+    "media_status": "cdn_HTTPError",
     "thumb": "https://cdn4.telesco.pe/file/AuRSLbeyD6wQ5M36FYRy1l6OpmreuK8-LQ_Dh0hnwN28Zn0OFtsoo3YpqmW3vGU2ACOv8od_wd79AbwhTUEU4Nu7WNeZ90UKuYjaozwbVDQQCs-A0-lEk6J2_-6YBZ1X5UumwCRD7GtZfPGtZiT4dcjSW-it99tHQ_jC2pzmXIFKgSP90lYBZLSyFSahe0Tmu2omDP7I_q1-BfvaafpI2mwjDW7SqWMBUzRTJ8ZaaFO-KIcMhh5HlJ53QMjrvQuZ9BC-PIameaYYGSydFCQoPP2XgnDddvqo4N2m0pJ_RXCaBilVhfLM8raQm8ATxtkTWaR8gDFFl8wM7XgLt8CusA",
     "thumb_local": "docs/assets/goals/tg-1ec6d4e02b/7203.jpg",
     "raw_text": "د24' | هدف أول لـ فيورنتينا ضد نابولي. [1-0] ⚽ أليو نجاي. 🎯 بيتو.",
@@ -1373,8 +2196,6 @@
     "match_away_ar": "فيورنتينا",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/OffsideOffside1/7203",
-     "https://t.me/fastergoal30/55088",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/d95a113679.mp4?token=TH38RLE2pdQrXr2SfFDV1axSkKpteFoDtPj3vL9ZeKbgwkAWwZOAcshc-TwMie9xHRyrlt6aag7loWWF_Mp_hVOCFXg4DsqdyUhhdLqWBhgFPfuvzNEcaxd7qIQMpc_D1IGfcrw7gEhRp8kiIIogEwyQQj0KTNIhqb2-QHWj4eq4KuVZkJ0M_PGZJ85i4mFgpqejiuQgG2o8kHyTSxU9UvxvIgg1F02RxJZwzBr_Ik5MF-l_ygoHsN8D3pjtmcMoj7TioXrkSs5GzQQcH0QsxzKkae2mdCzcQgRyiLKgQClNUpfTU4ZS2pDc9ZDCSGiNkWAsW-6IbltpgrEyL1hNkTIxUFDGUwHWQ1c3U6Xl--066Jc2YteovPlRreupeJGaJL-KXVcSu3GC89m6OligDPt8WAE5aWROvVJwhJ2ET2j4vtB1yh7A40cjE59eR2P761NsSdY-c6Fu_MljcJoEjcIS274S_SQC1xp2T1ktsRGEyBd5d0VyGi2VF0cAkjvT9F68O4qWmER7PRo7FLXGmDlN2DZHEVKzKntJNf31Tt3j3NzMuScXWXk4bVqfoG4mXFJgTdk6Bpw_eBkvMOIc4tXEx96NrTVIrdoywIzgJIAbmlQ1a2gMpe-kWVUwaCLD-I0zVx9581HPuznChVQOR3eYaScdP7NNHiQPhSk761U",
@@ -1441,7 +2262,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 10,
+    "sources_count": 6,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5209",
      "https://t.me/Offsideahdaff/397170",
@@ -1465,10 +2286,6 @@
     "match_away_ar": "بورنموث",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5209",
-     "https://t.me/Offsideahdaff/397170",
-     "https://t.me/fastergoal30/55102",
-     "https://t.me/worldsport2/118430",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4886861/118430.mp4",
@@ -1572,7 +2389,7 @@
      "worldsport2",
      "Offsideahdaff"
     ],
-    "sources_count": 12,
+    "sources_count": 8,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5207",
      "https://t.me/Offsideahdaff/397162",
@@ -1598,12 +2415,6 @@
     "match_away_ar": "بورنموث",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5207",
-     "https://t.me/Offsideahdaff/397162",
-     "https://t.me/OffsideOffside1/7215",
-     "https://t.me/fastergoal30/55100",
-     "https://t.me/Koortk_Goals/42657",
-     "https://t.me/worldsport2/118429",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4886861/118429.mp4",
@@ -1638,6 +2449,18 @@
       "type": "telegram",
       "url": "https://t.me/fastergoal30/55100",
       "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/Koortk_Goals/42657",
+      "label": "Koortk Goals",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118429",
+      "label": "World Sport",
       "host": "t.me"
      }
     ],
@@ -1717,9 +2540,8 @@
      "fastergoal30",
      "Offsideahdaff"
     ],
-    "sources_count": 8,
+    "sources_count": 4,
     "alt_posts": [
-     "https://t.me/Koortk_Goals/42656",
      "https://t.me/Offsideahdaff/397157",
      "https://t.me/OffsideOffside1/7212",
      "https://t.me/fastergoal30/55098"
@@ -1741,12 +2563,8 @@
     "match_away_ar": "بورنموث",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/Koortk_Goals/42656",
-     "https://t.me/Offsideahdaff/397157",
-     "https://t.me/OffsideOffside1/7212",
-     "https://t.me/fastergoal30/55098",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/Koortk_Goals/42656",
       "label": "Koortk Goals",
       "host": "t.me"
@@ -1823,7 +2641,7 @@
      "worldsport2",
      "Offsideahdaff"
     ],
-    "sources_count": 12,
+    "sources_count": 8,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5203",
      "https://t.me/Offsideahdaff/397148",
@@ -1849,12 +2667,6 @@
     "match_away_ar": "بورنموث",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5203",
-     "https://t.me/Offsideahdaff/397148",
-     "https://t.me/OffsideOffside1/7209",
-     "https://t.me/fastergoal30/55097",
-     "https://t.me/Koortk_Goals/42655",
-     "https://t.me/worldsport2/118427",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-36a88d308a/5203.mp4",
@@ -1889,6 +2701,18 @@
       "type": "telegram",
       "url": "https://t.me/fastergoal30/55097",
       "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/Koortk_Goals/42655",
+      "label": "Koortk Goals",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118427",
+      "label": "World Sport",
       "host": "t.me"
      }
     ],
@@ -1968,7 +2792,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 12,
+    "sources_count": 7,
     "alt_posts": [
      "https://t.me/Koortk_Goals/42654",
      "https://t.me/MEDIAYSMSPORTS1/5202",
@@ -1993,11 +2817,6 @@
     "match_away_ar": "بورنموث",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/Koortk_Goals/42654",
-     "https://t.me/MEDIAYSMSPORTS1/5202",
-     "https://t.me/OffsideOffside1/7207",
-     "https://t.me/worldsport2/118426",
-     "https://t.me/fastergoal30/55096",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4886861/118426.mp4",
@@ -2113,7 +2932,7 @@
      "worldsport2",
      "mercato077"
     ],
-    "sources_count": 12,
+    "sources_count": 8,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5201",
      "https://t.me/OffsideOffside1/7205",
@@ -2139,12 +2958,6 @@
     "match_away_ar": "بورنموث",
     "match_kickoff": "2026-12-16T22:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5201",
-     "https://t.me/OffsideOffside1/7205",
-     "https://t.me/worldsport2/118425",
-     "https://t.me/Koortk_Goals/42653",
-     "https://t.me/fastergoal30/55095",
-     "https://t.me/mercato077/166859",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4886861/118425.mp4",
@@ -2179,6 +2992,18 @@
       "type": "telegram",
       "url": "https://t.me/Koortk_Goals/42653",
       "label": "Koortk Goals",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/fastergoal30/55095",
+      "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/mercato077/166859",
+      "label": "Media YSM Sports",
       "host": "t.me"
      }
     ],
@@ -2262,11 +3087,6 @@
      "MEDIAYSMSPORTS1"
     ],
     "sources": [
-     "https://t.me/OffsideOffside1/7202",
-     "https://t.me/Offsideahdaff/397116",
-     "https://t.me/fastergoal30/55087",
-     "https://t.me/magicoo3/36706",
-     "https://t.me/MEDIAYSMSPORTS1/5198",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4741942/5198.mp4",
@@ -2310,7 +3130,7 @@
       "host": "t.me"
      }
     ],
-    "sources_count": 12,
+    "sources_count": 7,
     "alt_posts": [
      "https://t.me/OffsideOffside1/7202",
      "https://t.me/Offsideahdaff/397116",
@@ -2403,7 +3223,7 @@
      "magicoo3",
      "MEDIAYSMSPORTS1"
     ],
-    "sources_count": 11,
+    "sources_count": 6,
     "alt_posts": [
      "https://t.me/Offsideahdaff/397116",
      "https://t.me/OffsideOffside1/7202",
@@ -2416,8 +3236,8 @@
     "media_url": "https://cdn4.telesco.pe/file/104a98a2f5.mp4?token=miSLeN6LC6nEOD1PEdKUcnB1f5AANWerBTQKpse6a_SbQW58eg5SOZ3aaNB5uPs2-EKa_Ys84SscODQoS3PeMegLwU63uW5YmU13r2GtRncKbwzV7fS-6p3F_lk0utoDDPr2IVzdRWlOUq-s-r3TTg_WILIibB_rqqIJh4jM2kLpPmvKSmmTF4zAz2x4wwQKmD9XvUudvE3iZmMEKVSl8NsOLdZ8n4QZu1hW-o50vV3g-1Ilj5EIbzVrocZ8qwPubs0NKhdG3UMLdAwYBi-3wy8wkzTtgnB9bXiGqN6AibwPePpH3Z7g78avzNZ2ZfVmeM_d4vYKZs0k2NpyX_Eo9jzoLYYGMqknLXWitR9ENcuYlvuH2_duRcW1gSNrDutwJRiNb4oohoOr2QiJZhWoYyGpijaw_6z9cGAq5qraeb67jIHbQJRGf3qFSIx1nXYKlYBH2IGEFbmyeDQT784STQ5YPI-eEt4U2NpNTzs5qqOhyJVQlX8AwFaoOXyE8JMF1U5N6F2kgYRk9lSL-fG7i4rS94h3rQJ8XKuOf9GXGF6tJT-wZRWgCS1AQJnzDxJQ0sz9GR52DM9Ho7mOsVJxsH0JrprSkZ-jLGCuNWz4izHcr0djjMAgjRxHVogYUkwXcmv5R27x7EdgEMGthHOr_gJwSqXM3BRMKCcD7HrBjy0",
     "media_local": null,
     "media_cdn": "https://cdn4.telesco.pe/file/104a98a2f5.mp4?token=miSLeN6LC6nEOD1PEdKUcnB1f5AANWerBTQKpse6a_SbQW58eg5SOZ3aaNB5uPs2-EKa_Ys84SscODQoS3PeMegLwU63uW5YmU13r2GtRncKbwzV7fS-6p3F_lk0utoDDPr2IVzdRWlOUq-s-r3TTg_WILIibB_rqqIJh4jM2kLpPmvKSmmTF4zAz2x4wwQKmD9XvUudvE3iZmMEKVSl8NsOLdZ8n4QZu1hW-o50vV3g-1Ilj5EIbzVrocZ8qwPubs0NKhdG3UMLdAwYBi-3wy8wkzTtgnB9bXiGqN6AibwPePpH3Z7g78avzNZ2ZfVmeM_d4vYKZs0k2NpyX_Eo9jzoLYYGMqknLXWitR9ENcuYlvuH2_duRcW1gSNrDutwJRiNb4oohoOr2QiJZhWoYyGpijaw_6z9cGAq5qraeb67jIHbQJRGf3qFSIx1nXYKlYBH2IGEFbmyeDQT784STQ5YPI-eEt4U2NpNTzs5qqOhyJVQlX8AwFaoOXyE8JMF1U5N6F2kgYRk9lSL-fG7i4rS94h3rQJ8XKuOf9GXGF6tJT-wZRWgCS1AQJnzDxJQ0sz9GR52DM9Ho7mOsVJxsH0JrprSkZ-jLGCuNWz4izHcr0djjMAgjRxHVogYUkwXcmv5R27x7EdgEMGthHOr_gJwSqXM3BRMKCcD7HrBjy0",
-    "media_size": 9268527,
-    "media_status": "cdn_only",
+    "media_size": null,
+    "media_status": "cdn_HTTPError",
     "thumb": "https://cdn4.telesco.pe/file/DhGLcBRYvkhxIrGLGk9S74x25Dw2S3fF6WO1YVk2wvWPpmxlxonfI-TgPMK7aR5eaUtvPcFiCQoX3fMPgFWweTcHcOhBk8ckl8qXS98VSNKB3FlH4DHkxkFqJ34xFgquYsnh3WUQ7k9wtH-rhJcmigWxB2wLEvbwarwyR5NS8YYsYqfQnnanAxlHrjfrD77hhW6zKTXKmzlOK5cupZRCgtG2iJZ4t9q6KTDevIOrHzZglFafjI5Af4ANjQx4Bl1dmnUJK2k5jXCTEYt5F_vtBPltJvkOTTiVJs5YS5qlixrzvPAxnEqZV0WVwtrN7mGrt1-dfnkEAW0aUtDiqjh6Bg",
     "thumb_local": "docs/assets/goals/4886863/397116.jpg",
     "raw_text": "د42' | هدف أول لـ كريستال بالاس ضد سندرلاند. ⚽ كونتين تيمبير. 🎯 إيدي نيكيتاه.",
@@ -2428,11 +3248,6 @@
     "match_away_ar": "سندرلاند",
     "match_kickoff": "2026-12-16T21:30:00+02:00",
     "sources": [
-     "https://t.me/Offsideahdaff/397116",
-     "https://t.me/OffsideOffside1/7202",
-     "https://t.me/fastergoal30/55087",
-     "https://t.me/magicoo3/36706",
-     "https://t.me/MEDIAYSMSPORTS1/5198",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/104a98a2f5.mp4?token=miSLeN6LC6nEOD1PEdKUcnB1f5AANWerBTQKpse6a_SbQW58eg5SOZ3aaNB5uPs2-EKa_Ys84SscODQoS3PeMegLwU63uW5YmU13r2GtRncKbwzV7fS-6p3F_lk0utoDDPr2IVzdRWlOUq-s-r3TTg_WILIibB_rqqIJh4jM2kLpPmvKSmmTF4zAz2x4wwQKmD9XvUudvE3iZmMEKVSl8NsOLdZ8n4QZu1hW-o50vV3g-1Ilj5EIbzVrocZ8qwPubs0NKhdG3UMLdAwYBi-3wy8wkzTtgnB9bXiGqN6AibwPePpH3Z7g78avzNZ2ZfVmeM_d4vYKZs0k2NpyX_Eo9jzoLYYGMqknLXWitR9ENcuYlvuH2_duRcW1gSNrDutwJRiNb4oohoOr2QiJZhWoYyGpijaw_6z9cGAq5qraeb67jIHbQJRGf3qFSIx1nXYKlYBH2IGEFbmyeDQT784STQ5YPI-eEt4U2NpNTzs5qqOhyJVQlX8AwFaoOXyE8JMF1U5N6F2kgYRk9lSL-fG7i4rS94h3rQJ8XKuOf9GXGF6tJT-wZRWgCS1AQJnzDxJQ0sz9GR52DM9Ho7mOsVJxsH0JrprSkZ-jLGCuNWz4izHcr0djjMAgjRxHVogYUkwXcmv5R27x7EdgEMGthHOr_gJwSqXM3BRMKCcD7HrBjy0",
@@ -2534,8 +3349,6 @@
      "MEDIAYSMSPORTS1"
     ],
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5197",
-     "https://t.me/FASTERGOALEGYY/22339",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/f3d65a5b74.mp4?token=kwylr0BZF-H4MFr1cFSHIDKcg0qU4U-xOYFylfUMhOu325oRoS4GUYY5Gmr_zqlq0sbRYAeJR4vz6qKcl2cdaAgbWz4NkEhxgi4_gCYvn6UC9uExyegeMEPs8uvyCaRQ_ohPdnsl2FPyiNRfPMIGlFw2BcLYXCiOM2WaTA03GftHMFHC8YnGChIvoIVnTGbLxDl2HipRkvG2y7VPAPdo9b3SQiMStWFc6_s9_jEWCSnjFFAlEPl_FO9QP3NRHnlqNA2p0gwDwHacpL4-VigIwrkyGfP4t-MBwLaok8I1QFmBUZesACm_Kwda2OziW_siYQ7Awq4gSkd1h87I9hM7NCr4d65JEzQtrjbDi_rZHNxWwcz30IJ0-pvROeRHW-HfoiveolxQnt0AkJVlWaN0FfGgMZuINMrCDCHcwCGEhOmIYA_FTMQb4jCuBt5WtZxLuA1hRn3zMdc-6BWW7r1mkTDb1O_yoSHr2vWwET1q2gJAXIYjYgbjkElAU-PRQF3F1l_2WdoDz9qbYuVCe3xoTDCpWwZMO0anX90sUP4g8N6rQLZNvtpybOOy9hLOJacviupjcDuwcNtsGRkl3DATF8Dd9uImvaFP39liCNQBxVA3y9xMHkE7DZGr-hd1bY3ZwKRQf8vSGkilXK0eb4kaDfSikk1tCfdeSmjjMGGW0YQ",
@@ -2555,7 +3368,7 @@
       "host": "t.me"
      }
     ],
-    "sources_count": 5,
+    "sources_count": 3,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5197",
      "https://t.me/FASTERGOALEGYY/22339"
@@ -2565,8 +3378,8 @@
     "media_url": "https://cdn4.telesco.pe/file/f3d65a5b74.mp4?token=kwylr0BZF-H4MFr1cFSHIDKcg0qU4U-xOYFylfUMhOu325oRoS4GUYY5Gmr_zqlq0sbRYAeJR4vz6qKcl2cdaAgbWz4NkEhxgi4_gCYvn6UC9uExyegeMEPs8uvyCaRQ_ohPdnsl2FPyiNRfPMIGlFw2BcLYXCiOM2WaTA03GftHMFHC8YnGChIvoIVnTGbLxDl2HipRkvG2y7VPAPdo9b3SQiMStWFc6_s9_jEWCSnjFFAlEPl_FO9QP3NRHnlqNA2p0gwDwHacpL4-VigIwrkyGfP4t-MBwLaok8I1QFmBUZesACm_Kwda2OziW_siYQ7Awq4gSkd1h87I9hM7NCr4d65JEzQtrjbDi_rZHNxWwcz30IJ0-pvROeRHW-HfoiveolxQnt0AkJVlWaN0FfGgMZuINMrCDCHcwCGEhOmIYA_FTMQb4jCuBt5WtZxLuA1hRn3zMdc-6BWW7r1mkTDb1O_yoSHr2vWwET1q2gJAXIYjYgbjkElAU-PRQF3F1l_2WdoDz9qbYuVCe3xoTDCpWwZMO0anX90sUP4g8N6rQLZNvtpybOOy9hLOJacviupjcDuwcNtsGRkl3DATF8Dd9uImvaFP39liCNQBxVA3y9xMHkE7DZGr-hd1bY3ZwKRQf8vSGkilXK0eb4kaDfSikk1tCfdeSmjjMGGW0YQ",
     "media_local": null,
     "media_cdn": "https://cdn4.telesco.pe/file/f3d65a5b74.mp4?token=kwylr0BZF-H4MFr1cFSHIDKcg0qU4U-xOYFylfUMhOu325oRoS4GUYY5Gmr_zqlq0sbRYAeJR4vz6qKcl2cdaAgbWz4NkEhxgi4_gCYvn6UC9uExyegeMEPs8uvyCaRQ_ohPdnsl2FPyiNRfPMIGlFw2BcLYXCiOM2WaTA03GftHMFHC8YnGChIvoIVnTGbLxDl2HipRkvG2y7VPAPdo9b3SQiMStWFc6_s9_jEWCSnjFFAlEPl_FO9QP3NRHnlqNA2p0gwDwHacpL4-VigIwrkyGfP4t-MBwLaok8I1QFmBUZesACm_Kwda2OziW_siYQ7Awq4gSkd1h87I9hM7NCr4d65JEzQtrjbDi_rZHNxWwcz30IJ0-pvROeRHW-HfoiveolxQnt0AkJVlWaN0FfGgMZuINMrCDCHcwCGEhOmIYA_FTMQb4jCuBt5WtZxLuA1hRn3zMdc-6BWW7r1mkTDb1O_yoSHr2vWwET1q2gJAXIYjYgbjkElAU-PRQF3F1l_2WdoDz9qbYuVCe3xoTDCpWwZMO0anX90sUP4g8N6rQLZNvtpybOOy9hLOJacviupjcDuwcNtsGRkl3DATF8Dd9uImvaFP39liCNQBxVA3y9xMHkE7DZGr-hd1bY3ZwKRQf8vSGkilXK0eb4kaDfSikk1tCfdeSmjjMGGW0YQ",
-    "media_size": 15464241,
-    "media_status": "cdn_only",
+    "media_size": null,
+    "media_status": "cdn_HTTPError",
     "thumb": "https://cdn4.telesco.pe/file/DTPBOWJqB0aytmgL8_JSdRs2ipwIi-t2gxm2JgwgxdkjoPzqYop_23fZEtLs9yUCXcMxchItjoohL4exDZJBwvrP38Mua-FVxo1F0YDYpvZzcbabRwH4-TqVRnC8PR1rq1zTargEBd-0lDA0amXSI_Uurvsblowis5Jw5yarwO3dXaZZ5Jru-egxh34gPwzYsTZNot5JTshEG0DdNcvFNKf3adrEKWZvgsOhtz7Yh8ngBJClU9UFxCZq7JCIE7IzQUyjLRNfj6b3PIs80mzabnhQgyN8wTBfEf2ZRpGRalnEfK51XlbwCP09wKpHlVViq3vsrGkoi5ro2Smb0mPU1g",
     "thumb_local": "docs/assets/goals/tg-ba3060dd3e/5197.jpg",
     "raw_text": "د 95' | هدف التعادل المصري في مرمى غزل المحلة. [2-2] ⚽️ علي سليمان. 🅰️ عمرو السعدواي.",
@@ -2616,7 +3429,7 @@
     "channels": [
      "FASTERGOALEGYY"
     ],
-    "sources_count": 5,
+    "sources_count": 3,
     "alt_posts": [
      "https://t.me/FASTERGOALEGYY/22339",
      "https://t.me/MEDIAYSMSPORTS1/5197"
@@ -2626,8 +3439,8 @@
     "media_url": "https://cdn4.telesco.pe/file/f3d65a5b74.mp4?token=kwylr0BZF-H4MFr1cFSHIDKcg0qU4U-xOYFylfUMhOu325oRoS4GUYY5Gmr_zqlq0sbRYAeJR4vz6qKcl2cdaAgbWz4NkEhxgi4_gCYvn6UC9uExyegeMEPs8uvyCaRQ_ohPdnsl2FPyiNRfPMIGlFw2BcLYXCiOM2WaTA03GftHMFHC8YnGChIvoIVnTGbLxDl2HipRkvG2y7VPAPdo9b3SQiMStWFc6_s9_jEWCSnjFFAlEPl_FO9QP3NRHnlqNA2p0gwDwHacpL4-VigIwrkyGfP4t-MBwLaok8I1QFmBUZesACm_Kwda2OziW_siYQ7Awq4gSkd1h87I9hM7NEs0IvhFXRvoSIri8hjPTpBSwCP8OkmcjhmN9o8CnuBOY8iZNd79lzwu41GTDQT0yGRzN9I9JUT-BApYD7PdaGc_63kjTnMzuErRvhdvKFc6tbVyEJpR8qB7gBe3bBmMg3dsmVi1ranlARIY0R9ZaXw4ETFOBPLHb6YAJUbJJylGgw0XIzdk4C7oycIpLNSb7zXzJkE9hz0bLXXOl_g_X9vIrUP8StUeTz8xyoYJPyhtJjnQo0wT8uS-WZPidWmmlyMnVLua_7v_KvNaRg6N7gBMmxgfE8PbuhUMIUSlwlQMkA8eb6RgFWuS2BBchBYu7r7dfq0RkRD_sN3HOWCFf_M",
     "media_local": null,
     "media_cdn": "https://cdn4.telesco.pe/file/f3d65a5b74.mp4?token=kwylr0BZF-H4MFr1cFSHIDKcg0qU4U-xOYFylfUMhOu325oRoS4GUYY5Gmr_zqlq0sbRYAeJR4vz6qKcl2cdaAgbWz4NkEhxgi4_gCYvn6UC9uExyegeMEPs8uvyCaRQ_ohPdnsl2FPyiNRfPMIGlFw2BcLYXCiOM2WaTA03GftHMFHC8YnGChIvoIVnTGbLxDl2HipRkvG2y7VPAPdo9b3SQiMStWFc6_s9_jEWCSnjFFAlEPl_FO9QP3NRHnlqNA2p0gwDwHacpL4-VigIwrkyGfP4t-MBwLaok8I1QFmBUZesACm_Kwda2OziW_siYQ7Awq4gSkd1h87I9hM7NEs0IvhFXRvoSIri8hjPTpBSwCP8OkmcjhmN9o8CnuBOY8iZNd79lzwu41GTDQT0yGRzN9I9JUT-BApYD7PdaGc_63kjTnMzuErRvhdvKFc6tbVyEJpR8qB7gBe3bBmMg3dsmVi1ranlARIY0R9ZaXw4ETFOBPLHb6YAJUbJJylGgw0XIzdk4C7oycIpLNSb7zXzJkE9hz0bLXXOl_g_X9vIrUP8StUeTz8xyoYJPyhtJjnQo0wT8uS-WZPidWmmlyMnVLua_7v_KvNaRg6N7gBMmxgfE8PbuhUMIUSlwlQMkA8eb6RgFWuS2BBchBYu7r7dfq0RkRD_sN3HOWCFf_M",
-    "media_size": 15464241,
-    "media_status": "cdn_only",
+    "media_size": null,
+    "media_status": "cdn_HTTPError",
     "thumb": "https://cdn4.telesco.pe/file/mXQqSXjXYNryYjGdSWxo_UcgQpAHfhjCf0MLZyHQwJMqEuL8VaRDI-OXfmXoM6cOP3fTP-6sRsUgAdPjFwYPanqrTGIurBm-ZtySIYSZtxhY-x07scGfbzkWX7ZwjWS74rQtpLdKYXz_0YfhE3EjOtvXWfIxjbuQXyNBzkspZbQ7g2TuPhe17AlBVT3ZWPo7LHQO-XhiYgFs_eEgx3SdqIpBdXxvJJVwijEk3yn_wMbt7c1c0qiGiSQ-FJ-6zehLd86_mjDbdbOmRTLahEFm_l1iFhbCauD5RL00USuCjD2iW38soUyQjzsiGeuLoklMI43Nfx7Kndv4VmNm36Hi9w",
     "thumb_local": "docs/assets/goals/4804805/22339.jpg",
     "raw_text": "د95+8' | هدف التعادل لـ المصري ضد غزل المحلة. [2-2] ⚽️ علي سليمان.",
@@ -2638,8 +3451,6 @@
     "match_away_ar": "غزل المحلة",
     "match_kickoff": "2026-12-16T20:00:00+02:00",
     "sources": [
-     "https://t.me/FASTERGOALEGYY/22339",
-     "https://t.me/MEDIAYSMSPORTS1/5197",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/f3d65a5b74.mp4?token=kwylr0BZF-H4MFr1cFSHIDKcg0qU4U-xOYFylfUMhOu325oRoS4GUYY5Gmr_zqlq0sbRYAeJR4vz6qKcl2cdaAgbWz4NkEhxgi4_gCYvn6UC9uExyegeMEPs8uvyCaRQ_ohPdnsl2FPyiNRfPMIGlFw2BcLYXCiOM2WaTA03GftHMFHC8YnGChIvoIVnTGbLxDl2HipRkvG2y7VPAPdo9b3SQiMStWFc6_s9_jEWCSnjFFAlEPl_FO9QP3NRHnlqNA2p0gwDwHacpL4-VigIwrkyGfP4t-MBwLaok8I1QFmBUZesACm_Kwda2OziW_siYQ7Awq4gSkd1h87I9hM7NEs0IvhFXRvoSIri8hjPTpBSwCP8OkmcjhmN9o8CnuBOY8iZNd79lzwu41GTDQT0yGRzN9I9JUT-BApYD7PdaGc_63kjTnMzuErRvhdvKFc6tbVyEJpR8qB7gBe3bBmMg3dsmVi1ranlARIY0R9ZaXw4ETFOBPLHb6YAJUbJJylGgw0XIzdk4C7oycIpLNSb7zXzJkE9hz0bLXXOl_g_X9vIrUP8StUeTz8xyoYJPyhtJjnQo0wT8uS-WZPidWmmlyMnVLua_7v_KvNaRg6N7gBMmxgfE8PbuhUMIUSlwlQMkA8eb6RgFWuS2BBchBYu7r7dfq0RkRD_sN3HOWCFf_M",
@@ -2701,9 +3512,8 @@
     "channels": [
      "FASTERGOALEGYY"
     ],
-    "sources_count": 4,
+    "sources_count": 2,
     "alt_posts": [
-     "https://t.me/FASTERGOALEGYY/22335",
      "https://t.me/MEDIAYSMSPORTS1/5193"
     ],
     "published_at": "2026-12-16T21:40:36+02:00",
@@ -2724,10 +3534,8 @@
     "match_kickoff": "2026-12-16T20:00:00+02:00",
     "telegram_link": "https://t.me/FASTERGOALEGYY/22335",
     "sources": [
-     "https://t.me/FASTERGOALEGYY/22335",
-     "https://t.me/MEDIAYSMSPORTS1/5193",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/FASTERGOALEGYY/22335",
       "label": "Faster Goal Egy",
       "host": "t.me"
@@ -2773,7 +3581,7 @@
     "channels": [
      "FASTERGOALEGYY"
     ],
-    "sources_count": 3,
+    "sources_count": 2,
     "alt_posts": [
      "https://t.me/FASTERGOALEGYY/22336"
     ],
@@ -2782,8 +3590,8 @@
     "media_url": "https://cdn4.telesco.pe/file/a4f614fb7c.mp4?token=K6qhx1z5wp2udMWwiJskZuzJNS8CKB4Y5CllowyN-rUgLXiRMWRL1XtENqfUbBESYb6h0qdSricOLppftbjkNk8qc9s3mt_guubmCaEHTmKXx7K4N9I0114yvJcpbq0hfRUA3DFVrRHbhmhARuwJKaPiH6NmhxOEgHiL90mkyDiOh7lnhHZcxqXVij_2hbhhiIk0RrBAmf0xcDoHRbCr5p8gZ26e2aw2hzmX_apRQB_ToycX__fxBMbOZ3vgWfa73f5WQ53r6PFDu8NrR8AoN3xd_orMkTszKqF-zcO7MC80RSKvfyVL86jdNx9IpnqkUJ0slRbTijrWSaxZPGYAY7wmVmWB-AXcY_a-V5zUfoCB9mxTdSYSYqP4SO26BqTSKzMpgonX6gHgGE4kC1Bh1OU1TAMP5J4rVEx3edHB9WmNPLo_sSPbKl_cKIwlUgpC5dS1kDiagZvV81Lk_u7r2NxeDOE6lsmJdODhnbWkFom0ncMlw99lM-cn0czJ0Z62fsddLHNj28pavLUAPprj0xemKobW6pX5KsDth1bDA8kCpwurqGiwQqWTebsgXRlDf4mcu6eVIShRTIOrVO1_i2Ki4B0JgOA0rrwLd0ys2PYCt7msHPlePZoPa3ulUxuf73YuGHjeC2qKOu7Fh83VxTqXo6PRjUcjeAZmJquTDEU",
     "media_local": null,
     "media_cdn": "https://cdn4.telesco.pe/file/a4f614fb7c.mp4?token=K6qhx1z5wp2udMWwiJskZuzJNS8CKB4Y5CllowyN-rUgLXiRMWRL1XtENqfUbBESYb6h0qdSricOLppftbjkNk8qc9s3mt_guubmCaEHTmKXx7K4N9I0114yvJcpbq0hfRUA3DFVrRHbhmhARuwJKaPiH6NmhxOEgHiL90mkyDiOh7lnhHZcxqXVij_2hbhhiIk0RrBAmf0xcDoHRbCr5p8gZ26e2aw2hzmX_apRQB_ToycX__fxBMbOZ3vgWfa73f5WQ53r6PFDu8NrR8AoN3xd_orMkTszKqF-zcO7MC80RSKvfyVL86jdNx9IpnqkUJ0slRbTijrWSaxZPGYAY7wmVmWB-AXcY_a-V5zUfoCB9mxTdSYSYqP4SO26BqTSKzMpgonX6gHgGE4kC1Bh1OU1TAMP5J4rVEx3edHB9WmNPLo_sSPbKl_cKIwlUgpC5dS1kDiagZvV81Lk_u7r2NxeDOE6lsmJdODhnbWkFom0ncMlw99lM-cn0czJ0Z62fsddLHNj28pavLUAPprj0xemKobW6pX5KsDth1bDA8kCpwurqGiwQqWTebsgXRlDf4mcu6eVIShRTIOrVO1_i2Ki4B0JgOA0rrwLd0ys2PYCt7msHPlePZoPa3ulUxuf73YuGHjeC2qKOu7Fh83VxTqXo6PRjUcjeAZmJquTDEU",
-    "media_size": 14645686,
-    "media_status": "cdn_only",
+    "media_size": null,
+    "media_status": "cdn_HTTPError",
     "thumb": "https://cdn4.telesco.pe/file/QZuPHXT6C2ypAeCJyPMeU_d8ZsjRtQeIRqcj0Xox_j2kSVPXA-bjMN82e_7MuJAgdZNBblQsVCLikMtyHdUPqW2n93uMBi97qyVcMZG3vIS3vGndB2tdjPcR-mQt0E1AMFQ3JwDGUZqynlyMOkqOWsjtWc-m-FX7bvy-Ct4dDccPi2xv3KKuz-F-RLwE8bMobQuLEeMmpeVW24zhSwiaD2R2EjBhCls-HYaJVDpHRQmFHdG-knoKOP_dIgAJDyKI0x7mP0FBsDDWmXbFj9l93mNCX2ssLmZJlmIUUkAx7Jp37ZvoDjWch3AbrecT20IfKfT2Gouv1dscOnKhvLU6Vw",
     "thumb_local": "docs/assets/goals/4804805/22336.jpg",
     "raw_text": "د45+5' | هدف ثانٍ لـ غزل المحلة ضد المصري. [2-0] ⚽ أحمد حامد شوشة [ضربة جزاء].",
@@ -2795,7 +3603,6 @@
     "match_kickoff": "2026-12-16T20:00:00+02:00",
     "telegram_link": "https://t.me/FASTERGOALEGYY/22336",
     "sources": [
-     "https://t.me/FASTERGOALEGYY/22336",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/a4f614fb7c.mp4?token=K6qhx1z5wp2udMWwiJskZuzJNS8CKB4Y5CllowyN-rUgLXiRMWRL1XtENqfUbBESYb6h0qdSricOLppftbjkNk8qc9s3mt_guubmCaEHTmKXx7K4N9I0114yvJcpbq0hfRUA3DFVrRHbhmhARuwJKaPiH6NmhxOEgHiL90mkyDiOh7lnhHZcxqXVij_2hbhhiIk0RrBAmf0xcDoHRbCr5p8gZ26e2aw2hzmX_apRQB_ToycX__fxBMbOZ3vgWfa73f5WQ53r6PFDu8NrR8AoN3xd_orMkTszKqF-zcO7MC80RSKvfyVL86jdNx9IpnqkUJ0slRbTijrWSaxZPGYAY7wmVmWB-AXcY_a-V5zUfoCB9mxTdSYSYqP4SO26BqTSKzMpgonX6gHgGE4kC1Bh1OU1TAMP5J4rVEx3edHB9WmNPLo_sSPbKl_cKIwlUgpC5dS1kDiagZvV81Lk_u7r2NxeDOE6lsmJdODhnbWkFom0ncMlw99lM-cn0czJ0Z62fsddLHNj28pavLUAPprj0xemKobW6pX5KsDth1bDA8kCpwurqGiwQqWTebsgXRlDf4mcu6eVIShRTIOrVO1_i2Ki4B0JgOA0rrwLd0ys2PYCt7msHPlePZoPa3ulUxuf73YuGHjeC2qKOu7Fh83VxTqXo6PRjUcjeAZmJquTDEU",
@@ -2843,7 +3650,7 @@
     "channels": [
      "FASTERGOALEGYY"
     ],
-    "sources_count": 3,
+    "sources_count": 2,
     "alt_posts": [
      "https://t.me/FASTERGOALEGYY/22336"
     ],
@@ -2852,8 +3659,8 @@
     "media_url": "https://cdn4.telesco.pe/file/a4f614fb7c.mp4?token=K6qhx1z5wp2udMWwiJskZuzJNS8CKB4Y5CllowyN-rUgLXiRMWRL1XtENqfUbBESYb6h0qdSricOLppftbjkNk8qc9s3mt_guubmCaEHTmKXx7K4N9I0114yvJcpbq0hfRUA3DFVrRHbhmhARuwJKaPiH6NmhxOEgHiL90mkyDiOh7lnhHZcxqXVij_2hbhhiIk0RrBAmf0xcDoHRbCr5p8gZ26e2aw2hzmX_apRQB_ToycX__fxBMbOZ3vgWfa73f5WQ53r6PFDu8NrR8AoN3xd_orMkTszKqF-zcO7MC80RSKvfyVL86jdNx9IpnqkUJ0slRbTijrWSaxZPGYAY7wmVmWB-AXcY_a-V5zUfoCB9mxTdSYSYqP4SO26BqTSKzMpgonX6gHgGE4kC1Bh1OU1TAMP5J4rVEx3edHB9WmNPLo_sSPbKl_cKIwlUgpC5dS1kDiagZvV81Lk_u7r2NxeDOE6lsmJdODhnbWkFom0ncMlw99lM-cn0czJ0Z62fsddLHNj28pavLUAPprj0xemKobW6pX5KsDth1bDA8kCpwurqGiwQqWTebsgXRlDf4mcu6eVIShRTIOrVO1_i2Ki4B0JgOA0rrwLd0ys2PYCt7msHPlePZoPa3ulUxuf73YuGHjeC2qKOu7Fh83VxTqXo6PRjUcjeAZmJquTDEU",
     "media_local": null,
     "media_cdn": "https://cdn4.telesco.pe/file/a4f614fb7c.mp4?token=K6qhx1z5wp2udMWwiJskZuzJNS8CKB4Y5CllowyN-rUgLXiRMWRL1XtENqfUbBESYb6h0qdSricOLppftbjkNk8qc9s3mt_guubmCaEHTmKXx7K4N9I0114yvJcpbq0hfRUA3DFVrRHbhmhARuwJKaPiH6NmhxOEgHiL90mkyDiOh7lnhHZcxqXVij_2hbhhiIk0RrBAmf0xcDoHRbCr5p8gZ26e2aw2hzmX_apRQB_ToycX__fxBMbOZ3vgWfa73f5WQ53r6PFDu8NrR8AoN3xd_orMkTszKqF-zcO7MC80RSKvfyVL86jdNx9IpnqkUJ0slRbTijrWSaxZPGYAY7wmVmWB-AXcY_a-V5zUfoCB9mxTdSYSYqP4SO26BqTSKzMpgonX6gHgGE4kC1Bh1OU1TAMP5J4rVEx3edHB9WmNPLo_sSPbKl_cKIwlUgpC5dS1kDiagZvV81Lk_u7r2NxeDOE6lsmJdODhnbWkFom0ncMlw99lM-cn0czJ0Z62fsddLHNj28pavLUAPprj0xemKobW6pX5KsDth1bDA8kCpwurqGiwQqWTebsgXRlDf4mcu6eVIShRTIOrVO1_i2Ki4B0JgOA0rrwLd0ys2PYCt7msHPlePZoPa3ulUxuf73YuGHjeC2qKOu7Fh83VxTqXo6PRjUcjeAZmJquTDEU",
-    "media_size": 14645686,
-    "media_status": "cdn_only",
+    "media_size": null,
+    "media_status": "cdn_HTTPError",
     "thumb": "https://cdn4.telesco.pe/file/QZuPHXT6C2ypAeCJyPMeU_d8ZsjRtQeIRqcj0Xox_j2kSVPXA-bjMN82e_7MuJAgdZNBblQsVCLikMtyHdUPqW2n93uMBi97qyVcMZG3vIS3vGndB2tdjPcR-mQt0E1AMFQ3JwDGUZqynlyMOkqOWsjtWc-m-FX7bvy-Ct4dDccPi2xv3KKuz-F-RLwE8bMobQuLEeMmpeVW24zhSwiaD2R2EjBhCls-HYaJVDpHRQmFHdG-knoKOP_dIgAJDyKI0x7mP0FBsDDWmXbFj9l93mNCX2ssLmZJlmIUUkAx7Jp37ZvoDjWch3AbrecT20IfKfT2Gouv1dscOnKhvLU6Vw",
     "thumb_local": "docs/assets/goals/tg-3356798967/22336.jpg",
     "raw_text": "د45+5' | هدف ثانٍ لـ غزل المحلة ضد المصري. [2-0] ⚽ أحمد حامد شوشة [ضربة جزاء].",
@@ -2864,7 +3671,6 @@
     "match_away_ar": "غزل المحلة",
     "match_kickoff": "2026-12-16T20:00:00+02:00",
     "sources": [
-     "https://t.me/FASTERGOALEGYY/22336",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/a4f614fb7c.mp4?token=K6qhx1z5wp2udMWwiJskZuzJNS8CKB4Y5CllowyN-rUgLXiRMWRL1XtENqfUbBESYb6h0qdSricOLppftbjkNk8qc9s3mt_guubmCaEHTmKXx7K4N9I0114yvJcpbq0hfRUA3DFVrRHbhmhARuwJKaPiH6NmhxOEgHiL90mkyDiOh7lnhHZcxqXVij_2hbhhiIk0RrBAmf0xcDoHRbCr5p8gZ26e2aw2hzmX_apRQB_ToycX__fxBMbOZ3vgWfa73f5WQ53r6PFDu8NrR8AoN3xd_orMkTszKqF-zcO7MC80RSKvfyVL86jdNx9IpnqkUJ0slRbTijrWSaxZPGYAY7wmVmWB-AXcY_a-V5zUfoCB9mxTdSYSYqP4SO26BqTSKzMpgonX6gHgGE4kC1Bh1OU1TAMP5J4rVEx3edHB9WmNPLo_sSPbKl_cKIwlUgpC5dS1kDiagZvV81Lk_u7r2NxeDOE6lsmJdODhnbWkFom0ncMlw99lM-cn0czJ0Z62fsddLHNj28pavLUAPprj0xemKobW6pX5KsDth1bDA8kCpwurqGiwQqWTebsgXRlDf4mcu6eVIShRTIOrVO1_i2Ki4B0JgOA0rrwLd0ys2PYCt7msHPlePZoPa3ulUxuf73YuGHjeC2qKOu7Fh83VxTqXo6PRjUcjeAZmJquTDEU",
@@ -2915,7 +3721,7 @@
      "FASTERGOALEGYY",
      "MEDIAYSMSPORTS1"
     ],
-    "sources_count": 5,
+    "sources_count": 3,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5196",
      "https://t.me/FASTERGOALEGYY/22338"
@@ -2925,8 +3731,8 @@
     "media_url": "https://cdn4.telesco.pe/file/01e2e6c784.mp4?token=UU_8M-jNwSIPY9ZIqniZP9lq1H_D_2rQ9GQq05_y8M6rNQDsGCkPnP09TFsftBT8Q0itLlIBLM5hqGoUnXc2WLOeFcozqP6_jCnvNttAJngmh_oKATSKi1vc0oTkwVrtc9FCkV8XAk5ZtNK-T4ElMIVtE3v-c4GNO2gv1sn5zi-St7d-gjEEnpBiXt_ZGlgs8WdYNaatTNW74HxDlAXWKtaH0HzQiInNTZ0XxlH30Tiy61uokuH0UcjT6oxq71hWLOCDqj3cf6LkKOKa62BIFUhNhEGmq40gtLx_vqfNXinJ_lvhL1aJHzC21Ny5iAHf20gS3kqeCQEti-UOjk2J9BQk2ljFGAGHjMpY6cDXnvvugfwLNudIL_YasFVqXsT4iOp829gW-JctKrpPL44lH1RcVfDqafYD7no2-gvJA69GnEb8vxt_6oKmKzC_Ahz-AJ3fE5v7G7qk8bz6x33HMFeXDW5PHmckP4rZ446zCTltNZhG3udVjUszsKGI2iS1NX1ALW5bYgAxhJA9A_Zq7U-M0pLcJR2VNxML0oTDV7Jy07VZMVkcjl_WyNM8Gh3krcm7wB9ddHhTQdGCWXjG_m6llDXnKdqc-TXLU7wTwckh14hB3lbiFXjG-VG9pGhOQXQEUGZjrmOeI9_pJF3sGDlK0Tolec8AWNBd-_Xs-_U",
     "media_local": null,
     "media_cdn": "https://cdn4.telesco.pe/file/01e2e6c784.mp4?token=UU_8M-jNwSIPY9ZIqniZP9lq1H_D_2rQ9GQq05_y8M6rNQDsGCkPnP09TFsftBT8Q0itLlIBLM5hqGoUnXc2WLOeFcozqP6_jCnvNttAJngmh_oKATSKi1vc0oTkwVrtc9FCkV8XAk5ZtNK-T4ElMIVtE3v-c4GNO2gv1sn5zi-St7d-gjEEnpBiXt_ZGlgs8WdYNaatTNW74HxDlAXWKtaH0HzQiInNTZ0XxlH30Tiy61uokuH0UcjT6oxq71hWLOCDqj3cf6LkKOKa62BIFUhNhEGmq40gtLx_vqfNXinJ_lvhL1aJHzC21Ny5iAHf20gS3kqeCQEti-UOjk2J9BQk2ljFGAGHjMpY6cDXnvvugfwLNudIL_YasFVqXsT4iOp829gW-JctKrpPL44lH1RcVfDqafYD7no2-gvJA69GnEb8vxt_6oKmKzC_Ahz-AJ3fE5v7G7qk8bz6x33HMFeXDW5PHmckP4rZ446zCTltNZhG3udVjUszsKGI2iS1NX1ALW5bYgAxhJA9A_Zq7U-M0pLcJR2VNxML0oTDV7Jy07VZMVkcjl_WyNM8Gh3krcm7wB9ddHhTQdGCWXjG_m6llDXnKdqc-TXLU7wTwckh14hB3lbiFXjG-VG9pGhOQXQEUGZjrmOeI9_pJF3sGDlK0Tolec8AWNBd-_Xs-_U",
-    "media_size": 15681903,
-    "media_status": "cdn_only",
+    "media_size": null,
+    "media_status": "cdn_HTTPError",
     "thumb": "https://cdn4.telesco.pe/file/DgMMMd7hNJV6ss-TSGy3YUIe42_Kf_EbSf5pRJRH1hdtMSyo92LhXjvvUjiaefWY0ZlD2B03-fiBRru3jS7MjkivuCwIgbFKHacxdNp9XfxjlzvnP-uaFIo_b04xf4YhUw40-z2d8RRAkoxpqKFc8J1HvZdHfTLXCpB7UziAM2-4w0yNBAYM5u8AbMsbv_vFdc-Bszyig6g-bfWC8I_rSv97dwszimNyoTdA5-qEiT9JcdkO05VMf0XsZG9-R7taSNxyivbimXiDyd5boVxlv_kiJrOKqCwSTP-4uu_qd6cpvP9y4I8WYlLbjFuksQjTUov4S539QGbWM2sevSQa7w",
     "thumb_local": "docs/assets/goals/4804805/22338.jpg",
     "raw_text": "د 58' | هدف أول المصري في مرمى غزل المحلة. [1-2] ⚽️ خير الدين طوال. 🅰️ عبدالرحيم دغموم.",
@@ -2937,8 +3743,6 @@
     "match_away_ar": "غزل المحلة",
     "match_kickoff": "2026-12-16T20:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5196",
-     "https://t.me/FASTERGOALEGYY/22338",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/01e2e6c784.mp4?token=UU_8M-jNwSIPY9ZIqniZP9lq1H_D_2rQ9GQq05_y8M6rNQDsGCkPnP09TFsftBT8Q0itLlIBLM5hqGoUnXc2WLOeFcozqP6_jCnvNttAJngmh_oKATSKi1vc0oTkwVrtc9FCkV8XAk5ZtNK-T4ElMIVtE3v-c4GNO2gv1sn5zi-St7d-gjEEnpBiXt_ZGlgs8WdYNaatTNW74HxDlAXWKtaH0HzQiInNTZ0XxlH30Tiy61uokuH0UcjT6oxq71hWLOCDqj3cf6LkKOKa62BIFUhNhEGmq40gtLx_vqfNXinJ_lvhL1aJHzC21Ny5iAHf20gS3kqeCQEti-UOjk2J9BQk2ljFGAGHjMpY6cDXnvvugfwLNudIL_YasFVqXsT4iOp829gW-JctKrpPL44lH1RcVfDqafYD7no2-gvJA69GnEb8vxt_6oKmKzC_Ahz-AJ3fE5v7G7qk8bz6x33HMFeXDW5PHmckP4rZ446zCTltNZhG3udVjUszsKGI2iS1NX1ALW5bYgAxhJA9A_Zq7U-M0pLcJR2VNxML0oTDV7Jy07VZMVkcjl_WyNM8Gh3krcm7wB9ddHhTQdGCWXjG_m6llDXnKdqc-TXLU7wTwckh14hB3lbiFXjG-VG9pGhOQXQEUGZjrmOeI9_pJF3sGDlK0Tolec8AWNBd-_Xs-_U",
@@ -3003,7 +3807,6 @@
      "MEDIAYSMSPORTS1"
     ],
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5194",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/a4f614fb7c.mp4?token=K6qhx1z5wp2udMWwiJskZuzJNS8CKB4Y5CllowyN-rUgLXiRMWRL1XtENqfUbBESYb6h0qdSricOLppftbjkNk8qc9s3mt_guubmCaEHTmKXx7K4N9I0114yvJcpbq0hfRUA3DFVrRHbhmhARuwJKaPiH6NmhxOEgHiL90mkyDiOh7lnhHZcxqXVij_2hbhhiIk0RrBAmf0xcDoHRbCr5p8gZ26e2aw2hzmX_apRQB_ToycX__fxBMbOZ3vgWfa73f5WQ53r6PFDu8NrR8AoN3xd_orMkTszKqF-zcO7MC80RSKvfyVL86jdNx9IpnqkUJ0slRbTijrWSaxZPGYAY1ei2j8h1zGBol_KlxMzWGVyE1FzNC4kZkSazfcVqEdu7IHguOCRS4vxDU4QuEBVMH1gNSCag-iqk2Vhapbpp97_8UfcTr-Ea1FPbmNeoEowfkdsYPcJR2p7JsY9y4dY4dPnGC-CaLC_qtuCzcb0F_RvEFGEG-KO11mZSLojJ9X-L6pcenU8Mid9YR7FepyJgbhTJLPEsXQZpPttgehEm6xOvdrJhixFbvj1N_HRK0RAFodWFcmal6g-cWODKr95Y03Rai8PGc2pfW1mPLlMVvMGejAblDn1O2GBG3MAF-g5GRZ1F-P8G1Oqez-zJldS6i1xCsoEOSbSdBeXacWQp3c",
@@ -3017,7 +3820,7 @@
       "host": "t.me"
      }
     ],
-    "sources_count": 3,
+    "sources_count": 2,
     "alt_posts": [
      "https://t.me/MEDIAYSMSPORTS1/5194"
     ],
@@ -3072,9 +3875,8 @@
      "FASTERGOALEGYY",
      "MEDIAYSMSPORTS1"
     ],
-    "sources_count": 4,
+    "sources_count": 2,
     "alt_posts": [
-     "https://t.me/MEDIAYSMSPORTS1/5193",
      "https://t.me/FASTERGOALEGYY/22335"
     ],
     "published_at": "2026-12-16T20:35:49+02:00",
@@ -3094,10 +3896,8 @@
     "match_away_ar": "غزل المحلة",
     "match_kickoff": "2026-12-16T20:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5193",
-     "https://t.me/FASTERGOALEGYY/22335",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/MEDIAYSMSPORTS1/5193",
       "label": "Media YSM Sports",
       "host": "t.me"
@@ -3148,9 +3948,8 @@
      "FASTERGOALEGYY",
      "MEDIAYSMSPORTS1"
     ],
-    "sources_count": 4,
+    "sources_count": 2,
     "alt_posts": [
-     "https://t.me/MEDIAYSMSPORTS1/5195",
      "https://t.me/FASTERGOALEGYY/22337"
     ],
     "published_at": "2026-12-16T21:31:01+02:00",
@@ -3170,10 +3969,8 @@
     "match_away_ar": "طلائع الجيش",
     "match_kickoff": "2026-12-16T20:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5195",
-     "https://t.me/FASTERGOALEGYY/22337",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/MEDIAYSMSPORTS1/5195",
       "label": "Media YSM Sports",
       "host": "t.me"
@@ -3228,7 +4025,7 @@
      "Akhbar_Alkora",
      "worldsport2"
     ],
-    "sources_count": 12,
+    "sources_count": 8,
     "alt_posts": [
      "https://t.me/OffsideOffside1/7198",
      "https://t.me/MEDIAYSMSPORTS1/5192",
@@ -3254,12 +4051,6 @@
     "match_away_ar": "ماميلودي صن داونز",
     "match_kickoff": "2026-12-16T18:00:00+02:00",
     "sources": [
-     "https://t.me/OffsideOffside1/7198",
-     "https://t.me/MEDIAYSMSPORTS1/5192",
-     "https://t.me/magicoo3/36689",
-     "https://t.me/fastergoal30/55083",
-     "https://t.me/Akhbar_Alkora/240427",
-     "https://t.me/worldsport2/118408",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4921306/118408.mp4",
@@ -3294,6 +4085,18 @@
       "type": "telegram",
       "url": "https://t.me/fastergoal30/55083",
       "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/Akhbar_Alkora/240427",
+      "label": "Media Offside",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118408",
+      "label": "Media Offside",
       "host": "t.me"
      }
     ],
@@ -3371,7 +4174,7 @@
      "OffsideOffside1",
      "fastergoal30"
     ],
-    "sources_count": 9,
+    "sources_count": 5,
     "alt_posts": [
      "https://t.me/OffsideOffside1/7187",
      "https://t.me/MEDIAYSMSPORTS1/5183",
@@ -3396,10 +4199,6 @@
     "match_kickoff": "2026-12-16T18:00:00+02:00",
     "telegram_link": "https://t.me/OffsideOffside1/7187",
     "sources": [
-     "https://t.me/OffsideOffside1/7187",
-     "https://t.me/MEDIAYSMSPORTS1/5183",
-     "https://t.me/fastergoal30/55075",
-     "https://t.me/magicoo3/36681",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/d5c1fd6fbf.mp4?token=JVsuET13nYFXYIv17LJN0-8015LoS9d0X1bh0W51OB1C8bLi3SnoX29mzHrDPsxujzB-xX4uPEkGhsoIOvfxWrKpY3CYs4_RpjabqgEjvfGMlTRLh3MhIyxr6KuW6aCirZvtr-eeFi9QJN_QJBl_vBRHTQlnlO6ay1ugYRkm2YdztguUn_zk6lF-dVHyYyohbPvNV7XOdSA_gkMlw6bSpupRRL3JE5eBKpOMf_-29ItF2hRajUvctNZSYnRmVaZnXmyn3nTg3gZW4YzmG_OGjGGoyReW2A0finY3nqQAZNANOl-3gWmcfegg12GsiE5LYe03ktCCTVic8DuuDTOBhwA-qxEybsqdeRX_z5DFZ_lHKhMER_EPgFgcCNKqAbHe75-l1o39Xf70qi0J8OYQX5p8I6wzDGXw81atB6EWfFsT5A06LNC0npJiqCsSp-oE8GH0AMI_y5axK6xMEaU685IXFjfnfZPsj8dNx9neHyuLergnUYPVYPCoCdmN9Md8fPW8u_MtfMZyZ_G5VoCn9gy2V2i3M9wX8tJi80GMNlc9691H_uXlH5ZnToeVhs8F5x5P6i0pNFJkA4TwHzsFERq_BvOvuy_jXtevY-eH97eoVNGBUShv3HmNfo3a-Efsx9TMN42m6vQThrkhDmSr0Dr8CAyGrLHYEePMvbakf-g",
@@ -3488,7 +4287,7 @@
      "OffsideOffside1",
      "fastergoal30"
     ],
-    "sources_count": 10,
+    "sources_count": 7,
     "alt_posts": [
      "https://t.me/Koortk_Goals/42651",
      "https://t.me/MEDIAYSMSPORTS1/5191",
@@ -3498,15 +4297,15 @@
     ],
     "published_at": "2026-12-16T19:49:16+02:00",
     "date": "2026-12-16",
-    "media_url": "https://t.me/Koortk_Goals/42651",
-    "media_local": null,
-    "media_cdn": null,
-    "media_size": null,
-    "media_status": "thumb_only",
+    "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4789399/42651.mp4",
+    "media_local": "docs/assets/goals/4789399/42651.mp4",
+    "media_cdn": "https://cdn4.telesco.pe/file/9f92b25790.mp4?token=HRQHdY7zhKARG0ka4AHpaInNdVmlmEQ-SlR-aXV4WyHfRc7W1mnFMBYqtSIgaZi7DGhtCXQXCRhO-cFM8dJaoV4l3dIuqQQTEArjG98t9Jvm5ovnIn5SRNyFo2PBI88xHaTri73Pk0iO_8nx3NjsX045uSQUK6BgkOu95xC0pePZ2FhVSeBlpqRuk_OO_T1QFI1LLEaQsHczS_zkgEpRZOzaWv7ddbXpuqrOHXeH2f4mEtKUGAOuJrCcS1LBYioVKBLBJCP74e4VEHyVeYm7CpNevtZqcHeQOE-N57xpAf_OFmBXOEBwPf0ha8gJUnajAkPurLbUBOMW7G5ouKZhxA",
+    "media_size": 5076283,
+    "media_status": "local",
     "thumb": "https://cdn4.telesco.pe/file/rX12HfczCOx0GqOWE2qgG_UPF6tEiPoBMxKaW6yQCaNqbojNSNJf-lzPYKFhKpdiqNEEAL7gcy-tD7QyuBqoaLmuzzJ5V7nm0xE5u9bIQMKLocqTKuhkFcZ5npeEB12NoqDVrzGbZNVo51H2oYIX_bRAECTB1HerpqFvgfc-6x3XonpMNuvRkln0bJ2TODAHgol_BC9DekVe_BRfeRu_cqktFVKsjQc7-3Ov2IGYQpewEWUgKHVoGDaZP8GwmQgJgD2M__048alEXiRK0zwmqbU093K1mKU4gq-zcaHNaTW93VvJz3OYEXWAQLabh3omp5zwyN4OPz5IsZygjukmDQ",
     "thumb_local": "docs/assets/goals/4789399/42651.jpg",
     "raw_text": "د82' | هدف رابع لـ النصر ضد الفيحاء. [4-2] ⚽ كريستيانو رونالدو.",
-    "media_kind": "thumb",
+    "media_kind": "video",
     "match_key": "365-4789399",
     "match_confidence": 1.0,
     "match_home_ar": "الفيحاء",
@@ -3514,11 +4313,18 @@
     "match_kickoff": "2026-12-16T18:00:00+02:00",
     "telegram_link": "https://t.me/Koortk_Goals/42651",
     "sources": [
-     "https://t.me/Koortk_Goals/42651",
-     "https://t.me/MEDIAYSMSPORTS1/5191",
-     "https://t.me/magicoo3/36687",
-     "https://t.me/fastergoal30/55081",
-     "https://t.me/OffsideOffside1/7197",
+     {
+      "type": "local",
+      "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4789399/42651.mp4",
+      "label": "Koortk Goals",
+      "host": "raw.githubusercontent.com"
+     },
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/9f92b25790.mp4?token=HRQHdY7zhKARG0ka4AHpaInNdVmlmEQ-SlR-aXV4WyHfRc7W1mnFMBYqtSIgaZi7DGhtCXQXCRhO-cFM8dJaoV4l3dIuqQQTEArjG98t9Jvm5ovnIn5SRNyFo2PBI88xHaTri73Pk0iO_8nx3NjsX045uSQUK6BgkOu95xC0pePZ2FhVSeBlpqRuk_OO_T1QFI1LLEaQsHczS_zkgEpRZOzaWv7ddbXpuqrOHXeH2f4mEtKUGAOuJrCcS1LBYioVKBLBJCP74e4VEHyVeYm7CpNevtZqcHeQOE-N57xpAf_OFmBXOEBwPf0ha8gJUnajAkPurLbUBOMW7G5ouKZhxA",
+      "label": "Koortk Goals",
+      "host": "cdn4.telesco.pe"
+     },
      {
       "type": "telegram",
       "url": "https://t.me/Koortk_Goals/42651",
@@ -3553,6 +4359,18 @@
     "fingerprint": "7a91122e0364",
     "confidence": 1.0,
     "alternatives": [
+     {
+      "type": "cdn",
+      "url": "https://cdn4.telesco.pe/file/9f92b25790.mp4?token=HRQHdY7zhKARG0ka4AHpaInNdVmlmEQ-SlR-aXV4WyHfRc7W1mnFMBYqtSIgaZi7DGhtCXQXCRhO-cFM8dJaoV4l3dIuqQQTEArjG98t9Jvm5ovnIn5SRNyFo2PBI88xHaTri73Pk0iO_8nx3NjsX045uSQUK6BgkOu95xC0pePZ2FhVSeBlpqRuk_OO_T1QFI1LLEaQsHczS_zkgEpRZOzaWv7ddbXpuqrOHXeH2f4mEtKUGAOuJrCcS1LBYioVKBLBJCP74e4VEHyVeYm7CpNevtZqcHeQOE-N57xpAf_OFmBXOEBwPf0ha8gJUnajAkPurLbUBOMW7G5ouKZhxA",
+      "label": "Koortk Goals",
+      "host": "cdn4.telesco.pe"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/Koortk_Goals/42651",
+      "label": "Koortk Goals",
+      "host": "t.me"
+     },
      {
       "type": "telegram",
       "url": "https://t.me/MEDIAYSMSPORTS1/5191",
@@ -3607,7 +4425,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 12,
+    "sources_count": 8,
     "alt_posts": [
      "https://t.me/magicoo3/36687",
      "https://t.me/MEDIAYSMSPORTS1/5191",
@@ -3633,12 +4451,6 @@
     "match_away_ar": "النصر",
     "match_kickoff": "2026-12-16T18:00:00+02:00",
     "sources": [
-     "https://t.me/magicoo3/36687",
-     "https://t.me/MEDIAYSMSPORTS1/5191",
-     "https://t.me/fastergoal30/55081",
-     "https://t.me/OffsideOffside1/7197",
-     "https://t.me/Koortk_Goals/42651",
-     "https://t.me/worldsport2/118402",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-5fd424d556/36687.mp4",
@@ -3673,6 +4485,18 @@
       "type": "telegram",
       "url": "https://t.me/OffsideOffside1/7197",
       "label": "Media Offside",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/Koortk_Goals/42651",
+      "label": "Koortk Goals",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118402",
+      "label": "Magico",
       "host": "t.me"
      }
     ],
@@ -3749,9 +4573,8 @@
      "Koortk_Goals",
      "OffsideOffside1"
     ],
-    "sources_count": 4,
+    "sources_count": 2,
     "alt_posts": [
-     "https://t.me/Koortk_Goals/42648",
      "https://t.me/OffsideOffside1/7188"
     ],
     "published_at": "2026-12-16T19:42:04+02:00",
@@ -3771,10 +4594,8 @@
     "match_away_ar": "النصر",
     "match_kickoff": "2026-12-16T18:00:00+02:00",
     "sources": [
-     "https://t.me/Koortk_Goals/42648",
-     "https://t.me/OffsideOffside1/7188",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/Koortk_Goals/42648",
       "label": "Koortk Goals",
       "host": "t.me"
@@ -3824,7 +4645,7 @@
      "OffsideOffside1",
      "fastergoal30"
     ],
-    "sources_count": 11,
+    "sources_count": 6,
     "alt_posts": [
      "https://t.me/Koortk_Goals/42649",
      "https://t.me/MEDIAYSMSPORTS1/5188",
@@ -3850,11 +4671,6 @@
     "match_kickoff": "2026-12-16T18:00:00+02:00",
     "telegram_link": "https://t.me/Koortk_Goals/42649",
     "sources": [
-     "https://t.me/Koortk_Goals/42649",
-     "https://t.me/MEDIAYSMSPORTS1/5188",
-     "https://t.me/magicoo3/36683",
-     "https://t.me/fastergoal30/55077",
-     "https://t.me/OffsideOffside1/7191",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/7f74f3b97a.mp4?token=JLYUZ1kWBcxw5BHUINQLNP9luVANg-GA6Aqy6aBXxSG3yCLAl_Nece6Oy-NtDtZZGykAapxZ51hlD_9S5ePRdw_fofsXxqe5k2yFEWuIMVz8VH-pEUNOG_9XFZdX3jRARkk0Kmdmfs-F0ZHcvsxvHemt53F8iZxTmOHpqvL49_4Y_GZfLWr85m-oL3qhcBH5_lx05EVDFELF2HWo3-SkLHGEliOLd-sGWJ60HaM1dn8lO_h5yyBCPiJ1m35H11qotYlThbOkmreA4-Gc1hlglkrUjdF7VogVTVX97bE5wSodf5pNHvcAENtqeq_Hr9tlCAuN7jckNYZeEx8_qyph9TXDhsMwt_C63H-iic_E2akNL5B5YhTZtma7r8tL-aQuQje0WrSfUwRqCos0OVsK1OnH-EOsR2_vRftbxALrUptQAGwkh5jjGH3mKJ350fB_MxbFUrM7ryfGHotdUKTuvzbadx6QSMeNYxx1OTSa_v3Kzsu1rwuYAq8QbirVuJsRH3LHXpvnpLByCqHdLYU2c3WjJH49lRWbIjq84QSYTR9uzo5c2vm8OsQef1nsJhhvG8dkdFx7glGiSG7IUjwY4Bg5F9D-i0SgC3jmdgeI01G_T36tEutsLs2R37OxyMiH9W0jdfnXZqhqxWIjlXgTQfAb9fuIbJXpsCGSRYvpaAU",
@@ -3953,7 +4769,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 9,
+    "sources_count": 5,
     "alt_posts": [
      "https://t.me/Koortk_Goals/42650",
      "https://t.me/OffsideOffside1/7195",
@@ -3977,10 +4793,6 @@
     "match_away_ar": "النصر",
     "match_kickoff": "2026-12-16T18:00:00+02:00",
     "sources": [
-     "https://t.me/Koortk_Goals/42650",
-     "https://t.me/OffsideOffside1/7195",
-     "https://t.me/MEDIAYSMSPORTS1/5189",
-     "https://t.me/worldsport2/118401",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4789399/118401.mp4",
@@ -4071,7 +4883,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 12,
+    "sources_count": 8,
     "alt_posts": [
      "https://t.me/Koortk_Goals/42649",
      "https://t.me/MEDIAYSMSPORTS1/5188",
@@ -4097,12 +4909,6 @@
     "match_away_ar": "النصر",
     "match_kickoff": "2026-12-16T18:00:00+02:00",
     "sources": [
-     "https://t.me/Koortk_Goals/42649",
-     "https://t.me/MEDIAYSMSPORTS1/5188",
-     "https://t.me/magicoo3/36683",
-     "https://t.me/fastergoal30/55077",
-     "https://t.me/OffsideOffside1/7191",
-     "https://t.me/worldsport2/118400",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4789399/118400.mp4",
@@ -4137,6 +4943,18 @@
       "type": "telegram",
       "url": "https://t.me/fastergoal30/55077",
       "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/OffsideOffside1/7191",
+      "label": "Media Offside",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118400",
+      "label": "Koortk Goals",
       "host": "t.me"
      }
     ],
@@ -4218,9 +5036,6 @@
      "worldsport2"
     ],
     "sources": [
-     "https://t.me/magicoo3/36682",
-     "https://t.me/MEDIAYSMSPORTS1/5184",
-     "https://t.me/worldsport2/118398",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-1c4b012683/118398.mp4",
@@ -4246,7 +5061,7 @@
       "host": "t.me"
      }
     ],
-    "sources_count": 7,
+    "sources_count": 4,
     "alt_posts": [
      "https://t.me/magicoo3/36682",
      "https://t.me/MEDIAYSMSPORTS1/5184",
@@ -4316,7 +5131,7 @@
      "Koortk_Goals",
      "OffsideOffside1"
     ],
-    "sources_count": 9,
+    "sources_count": 5,
     "alt_posts": [
      "https://t.me/Koortk_Goals/42647",
      "https://t.me/MEDIAYSMSPORTS1/5182",
@@ -4341,10 +5156,6 @@
     "match_kickoff": "2026-12-16T18:00:00+02:00",
     "telegram_link": "https://t.me/Koortk_Goals/42647",
     "sources": [
-     "https://t.me/Koortk_Goals/42647",
-     "https://t.me/MEDIAYSMSPORTS1/5182",
-     "https://t.me/OffsideOffside1/7185",
-     "https://t.me/magicoo3/36680",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/0e06f7e659.mp4?token=ThIaPpgAGWT-432ToR08tWCRomNTeB6t3ZbaKNugkK0YfKc7TB0I0AlDqz2OexqFoSFo4rrEuxF0fpiuHmJvXaTlRmyEMKSAIN-vB6MObidvfFHKOXtqogWsxD252lmVuMWkfpCUtU-MVeCqYzFqx5n1rXpLcaG6jxMgjPQFjodPwxm9AmU_mfBlHN7asAVOyPMOrHxTu7BgQQwDx5Mp0abNeoN_WMo-0OZm3kF9a2Nc0s70sOIrQe8BnFB4HmMGiWTVH6O-abL7GFHF-3SCSA8_yZ40P9Xbheq9ntp6fPakVsc4B1XFquWZHe6deVa8ye-BRytHpPSCoJovdFnbc7-4uIbcDiZk9OYVwMQempg6N7SymDc1VALxl3VXfoND8jRa6br3aOHqFunWcTlpaDTMqJmjzJP8oaA8EspBrRcWRz7h_P79qFVsyA5jV5C54z3lAYlx4U7p6Q_zrJ-OcILV-bHRhZS21AFWxKrqrqEdf9LA7A5za_mhbOeDR6QYd0IP0ZBMqwnwnbhpBUljMM-767PeCCPmdnYgaiIVUB6RIpxtxI1Dxb9Zshg2OX4LgM5XwoLJTgVej9IYN5NsPIlf01dSLVTIy3B0Xmr-t8qfP-2fB-mgOdPj_cCuB9x0GGP6iAEkwCPqE-rPVzd9e1JhMco-nkJWG0YE8yskAVY",
@@ -4432,7 +5243,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 12,
+    "sources_count": 7,
     "alt_posts": [
      "https://t.me/Koortk_Goals/42647",
      "https://t.me/MEDIAYSMSPORTS1/5182",
@@ -4457,11 +5268,6 @@
     "match_away_ar": "النصر",
     "match_kickoff": "2026-12-16T18:00:00+02:00",
     "sources": [
-     "https://t.me/Koortk_Goals/42647",
-     "https://t.me/MEDIAYSMSPORTS1/5182",
-     "https://t.me/OffsideOffside1/7185",
-     "https://t.me/magicoo3/36680",
-     "https://t.me/worldsport2/118397",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4789399/118397.mp4",
@@ -4572,7 +5378,7 @@
     "channels": [
      "OffsideOffside1"
     ],
-    "sources_count": 9,
+    "sources_count": 5,
     "alt_posts": [
      "https://t.me/OffsideOffside1/7184",
      "https://t.me/MEDIAYSMSPORTS1/5181",
@@ -4597,10 +5403,6 @@
     "match_kickoff": "2026-12-16T18:00:00+02:00",
     "telegram_link": "https://t.me/OffsideOffside1/7184",
     "sources": [
-     "https://t.me/OffsideOffside1/7184",
-     "https://t.me/MEDIAYSMSPORTS1/5181",
-     "https://t.me/Koortk_Goals/42646",
-     "https://t.me/magicoo3/36679",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/9fab71b160.mp4?token=jkaxgNT30GCwGcdQh_--mb19y_w-on4cu4Tm47JhDO-6wPvi_TohipOqeZUXGKlmfK8RZCAAcoo_LSiS2LuIUvkGCXvtSe48dhtWrTNkgLXvMP5nIdwoFhhPpLc2b6cMM3PCRe5sVA1FCM_sT3OBEflXmvS98Fj2-pfv0YQQyrAlqbcVCs7ES0_0jhGR5QaZqGfN1FfgMnO-tfoYx3I431zdBXQMwtou8cHJg-3Pd3z10aFv5DBP0YHTCg5_ozsswLncl-Xpa403U-0mVT4uRmyOaowV84P9vTsTpsZBrTTybreoLm_6KzQi9xk6X_yXbsnV7YkvcyN17rqQm2ABum_uFpEh95DidwkPEuCZVQctkt9qViggycrFRM6W4YnYHI28lmUdVFpwRM5ylgvMlDdYPUnpGkIDaT1MccY0pKKdrqdHLiRAcpjNlfWwDVfIH3UevcQ9p_d2VPz1yksbHGyk3pV6ea1ucOhhWGpNtcARC7-VnrEuIVMeCFd_kGTMcQR6FKJixotWslz3gi6SEBupeqNYJdXE3oXGpApoBJW_9mDhwy0zEybDb0_In6SbnXR_4m9sOA2moyESW6nz2RdRmCVMhCc4h3V1dPFjWSvx6sZbYJY0QyPwsNfA48np2ABXHPTTwGQaTV1WSV4ORY3AM6Lk7I4GJKfC4d3pHBQ",
@@ -4691,11 +5493,6 @@
      "worldsport2"
     ],
     "sources": [
-     "https://t.me/Koortk_Goals/42646",
-     "https://t.me/MEDIAYSMSPORTS1/5181",
-     "https://t.me/magicoo3/36679",
-     "https://t.me/OffsideOffside1/7184",
-     "https://t.me/worldsport2/118396",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-5fd424d556/42646.mp4",
@@ -4739,7 +5536,7 @@
       "host": "t.me"
      }
     ],
-    "sources_count": 12,
+    "sources_count": 7,
     "alt_posts": [
      "https://t.me/Koortk_Goals/42646",
      "https://t.me/MEDIAYSMSPORTS1/5181",
@@ -4834,11 +5631,6 @@
      "worldsport2"
     ],
     "sources": [
-     "https://t.me/magicoo3/36681",
-     "https://t.me/MEDIAYSMSPORTS1/5183",
-     "https://t.me/OffsideOffside1/7187",
-     "https://t.me/fastergoal30/55075",
-     "https://t.me/worldsport2/118399",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/8dde13b574.mp4?token=tdkLY_shbyysjyZLePeNa1NO_ysnRBruaenNMSPJAXPvNwEaq896q_s-5uc-NnGip2Y0SnYJ2tmUlkEj6OFvw0zloWtuxiMLEpimxNa-m8ZvPFN8Y9HSyDUBJFkM62jctuiDySEIaRJh1YZ_t64mKxcQLigS-HOep7T9NCN2AltYTvxVuDtdVGrcICMCZ-KONOhSqdSfReVyMQr8apj83Up1fK8QGsLKWXb30_F8gB71JdPhUlyIJkd8m6PCwYyG_qbvOFqWz9NSA7KUwj8WvmkoK5nKf9cuO8plxZpcRNpiutHziQBDqfjqo9p1kcjluu-LHXaL_k7VxMVKpZc5gE7VSEiV2cMOx1tpLweqbJh99yaYlBZDPzUlzQLHVLYQYcUazaQLronQRSMRMztdCFDxLtRvMLh6D-_UtiWJQYk8fU9xQNgJ54KV5xSzki9Jf_NECkdVK2J1lFk5UsW1vc_U2Xi4pMp5hklgUZutYD7bYLzuVFMpfG3QZqqri8ZZ_Me9_SqQx5QZ9RJm4zSfeKsYGmDvKZNH7-Vtn1V9QvjhAgVZJQGrcJFWtsIeO0maINsewVr4SOU9jWM5ZRrUpggERKjt1-zNtm6rt56fOdkvtWeFNVPj5ucXUTsFfsd_uhiSZ9KjvNddYD9G_VFp8pCdgIGH6J8mnfk9eZE0WGM",
@@ -4876,7 +5668,7 @@
       "host": "t.me"
      }
     ],
-    "sources_count": 11,
+    "sources_count": 6,
     "alt_posts": [
      "https://t.me/magicoo3/36681",
      "https://t.me/MEDIAYSMSPORTS1/5183",
@@ -4960,10 +5752,8 @@
      "MEDIAYSMSPORTS1"
     ],
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5187",
-     "https://t.me/FASTERGOALEGYY/22333",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/MEDIAYSMSPORTS1/5187",
       "label": "Media YSM Sports",
       "host": "t.me"
@@ -4975,9 +5765,8 @@
       "host": "t.me"
      }
     ],
-    "sources_count": 4,
+    "sources_count": 2,
     "alt_posts": [
-     "https://t.me/MEDIAYSMSPORTS1/5187",
      "https://t.me/FASTERGOALEGYY/22333"
     ],
     "published_at": "2026-12-16T19:20:00+02:00",
@@ -5033,18 +5822,15 @@
      "MEDIAYSMSPORTS1"
     ],
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5186",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/MEDIAYSMSPORTS1/5186",
       "label": "Media YSM Sports",
       "host": "t.me"
      }
     ],
-    "sources_count": 2,
-    "alt_posts": [
-     "https://t.me/MEDIAYSMSPORTS1/5186"
-    ],
+    "sources_count": 1,
+    "alt_posts": [],
     "published_at": "2026-12-16T19:16:02+02:00",
     "date": "2026-12-16",
     "media_url": "https://t.me/MEDIAYSMSPORTS1/5186",
@@ -5088,9 +5874,8 @@
     "channels": [
      "FASTERGOALEGYY"
     ],
-    "sources_count": 4,
+    "sources_count": 2,
     "alt_posts": [
-     "https://t.me/FASTERGOALEGYY/22333",
      "https://t.me/MEDIAYSMSPORTS1/5187"
     ],
     "published_at": "2026-12-16T19:14:09+02:00",
@@ -5110,10 +5895,8 @@
     "match_away_ar": "مودرن سبورت",
     "match_kickoff": "2026-12-16T17:00:00+02:00",
     "sources": [
-     "https://t.me/FASTERGOALEGYY/22333",
-     "https://t.me/MEDIAYSMSPORTS1/5187",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/FASTERGOALEGYY/22333",
       "label": "Faster Goal Egy",
       "host": "t.me"
@@ -5161,10 +5944,8 @@
     "channels": [
      "FASTERGOALEGYY"
     ],
-    "sources_count": 2,
-    "alt_posts": [
-     "https://t.me/FASTERGOALEGYY/22334"
-    ],
+    "sources_count": 1,
+    "alt_posts": [],
     "published_at": "2026-12-16T19:14:09+02:00",
     "date": "2026-12-16",
     "media_url": "https://t.me/FASTERGOALEGYY/22334",
@@ -5182,9 +5963,8 @@
     "match_away_ar": "مودرن سبورت",
     "match_kickoff": "2026-12-16T17:00:00+02:00",
     "sources": [
-     "https://t.me/FASTERGOALEGYY/22334",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/FASTERGOALEGYY/22334",
       "label": "Faster Goal Egy",
       "host": "t.me"
@@ -5219,9 +5999,8 @@
     "channels": [
      "FASTERGOALEGYY"
     ],
-    "sources_count": 4,
+    "sources_count": 2,
     "alt_posts": [
-     "https://t.me/FASTERGOALEGYY/22332",
      "https://t.me/MEDIAYSMSPORTS1/5185"
     ],
     "published_at": "2026-12-16T19:05:24+02:00",
@@ -5241,10 +6020,8 @@
     "match_away_ar": "مودرن سبورت",
     "match_kickoff": "2026-12-16T17:00:00+02:00",
     "sources": [
-     "https://t.me/FASTERGOALEGYY/22332",
-     "https://t.me/MEDIAYSMSPORTS1/5185",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/FASTERGOALEGYY/22332",
       "label": "Faster Goal Egy",
       "host": "t.me"
@@ -5295,10 +6072,8 @@
      "MEDIAYSMSPORTS1"
     ],
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5185",
-     "https://t.me/FASTERGOALEGYY/22332",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/MEDIAYSMSPORTS1/5185",
       "label": "Media YSM Sports",
       "host": "t.me"
@@ -5310,9 +6085,8 @@
       "host": "t.me"
      }
     ],
-    "sources_count": 4,
+    "sources_count": 2,
     "alt_posts": [
-     "https://t.me/MEDIAYSMSPORTS1/5185",
      "https://t.me/FASTERGOALEGYY/22332"
     ],
     "published_at": "2026-12-16T19:01:33+02:00",
@@ -5366,9 +6140,8 @@
      "FASTERGOALEGYY",
      "MEDIAYSMSPORTS1"
     ],
-    "sources_count": 4,
+    "sources_count": 2,
     "alt_posts": [
-     "https://t.me/MEDIAYSMSPORTS1/5180",
      "https://t.me/FASTERGOALEGYY/22331"
     ],
     "published_at": "2026-12-16T17:18:08+02:00",
@@ -5388,10 +6161,8 @@
     "match_away_ar": "مودرن سبورت",
     "match_kickoff": "2026-12-16T17:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5180",
-     "https://t.me/FASTERGOALEGYY/22331",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/MEDIAYSMSPORTS1/5180",
       "label": "Media YSM Sports",
       "host": "t.me"
@@ -5444,18 +6215,15 @@
      "MEDIAYSMSPORTS1"
     ],
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5179",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/MEDIAYSMSPORTS1/5179",
       "label": "Media YSM Sports",
       "host": "t.me"
      }
     ],
-    "sources_count": 2,
-    "alt_posts": [
-     "https://t.me/MEDIAYSMSPORTS1/5179"
-    ],
+    "sources_count": 1,
+    "alt_posts": [],
     "published_at": "2026-12-16T10:58:00+02:00",
     "date": "2026-12-16",
     "media_url": "https://t.me/MEDIAYSMSPORTS1/5179",
@@ -5475,136 +6243,6 @@
     "match_away_ar": "الاتحاد",
     "match_kickoff": "2026-12-15T20:00:00+02:00",
     "alternatives": []
-   },
-   {
-    "id": "2a740c272021",
-    "merge_base": "الاتحاد السكندري|القناه|90+5",
-    "match_id": 4804787,
-    "match_in_fixtures": true,
-    "team": "الاتحاد السكندري",
-    "opponent": "القناة",
-    "home_ar": "الاتحاد السكندري",
-    "away_ar": "القناة",
-    "score_home": 2,
-    "score_away": 0,
-    "goal_no": 2,
-    "player_ar": "محمد توني",
-    "assist_ar": "أنس وائل",
-    "minute": 90,
-    "minute_label": "90+5",
-    "penalty": false,
-    "own_goal": false,
-    "post_url": "https://t.me/FASTERGOALEGYY/22326",
-    "channel": "FASTERGOALEGYY",
-    "channels": [
-     "FASTERGOALEGYY"
-    ],
-    "sources_count": 2,
-    "published_at": "2026-12-15T22:01:04+02:00",
-    "date": "2026-12-15",
-    "media_url": "https://t.me/FASTERGOALEGYY/22326",
-    "media_local": null,
-    "media_cdn": null,
-    "media_size": 13107200,
-    "media_status": "thumb_only",
-    "thumb": "https://cdn4.telesco.pe/file/B-QLTuAdYu968SDrEibuD8ZZew8YZXY7Ax-C5R2-YyNmq71_r1GgdLQBsZts0D2rvfOV1jcfui9T1TfX0d15GnTT4zaGm30jhQ1RT2fJ3iK2nX-sDNW5sIdDxbC34BZOWY_bg0KLfPNTOUXU2GC4VnfKoX_EgmnGvVnLV1QHQAFJo1-T8nZ0BjpMGzvmehUnGYDjwEozQqla1ffzr-6bLkz2uM17Bos7YaJWJNc8B3e981gdk31YZfieAl1U2QAhGV4cSvdwrK3tYGQGyi5QFnlVZUmeb1egyphPiQVitBJalL8ioRbJ7DvyUDOnwuRUIYYKZjnKcjsV9czmNn2lpg",
-    "thumb_local": "docs/assets/goals/tg-9c49ac7f98/22326.jpg",
-    "raw_text": "د90+5' | هدف ثانٍ لـ الاتحاد السكندري ضد القناة. [2-0] ⚽️ محمد توني. 🎯 أنس وائل.",
-    "alt_posts": [
-     "https://t.me/FASTERGOALEGYY/22326"
-    ],
-    "media_kind": "thumb",
-    "match_key": "365-4804787",
-    "match_confidence": 0.95,
-    "match_home_ar": "القناة",
-    "match_away_ar": "الاتحاد",
-    "match_kickoff": "2026-12-15T20:00:00+02:00",
-    "sources": [
-     "https://t.me/FASTERGOALEGYY/22326",
-     {
-      "type": "telegram",
-      "url": "https://t.me/FASTERGOALEGYY/22326",
-      "label": "Faster Goal Egy",
-      "host": "t.me"
-     }
-    ],
-    "telegram_link": "https://t.me/FASTERGOALEGYY/22326",
-    "fingerprint": "2a740c272021",
-    "confidence": 0.95,
-    "via_userbot": true,
-    "alternatives": []
-   },
-   {
-    "id": "4524a7a5ebe9",
-    "merge_base": "الاتحاد السكندري|القناه|10",
-    "match_id": 4804787,
-    "match_in_fixtures": true,
-    "team": "الاتحاد السكندري",
-    "opponent": "القناة",
-    "home_ar": "الاتحاد السكندري",
-    "away_ar": "القناة",
-    "score_home": 1,
-    "score_away": 0,
-    "goal_no": 1,
-    "player_ar": "نور علاء",
-    "assist_ar": "يسري وحيد",
-    "minute": 10,
-    "minute_label": "10",
-    "penalty": false,
-    "own_goal": false,
-    "post_url": "https://t.me/FASTERGOALEGYY/22323",
-    "telegram_link": "https://t.me/FASTERGOALEGYY/22323",
-    "fingerprint": "4524a7a5ebe9",
-    "channel": "FASTERGOALEGYY",
-    "channels": [
-     "FASTERGOALEGYY"
-    ],
-    "sources": [
-     "https://t.me/FASTERGOALEGYY/22323",
-     "https://t.me/MEDIAYSMSPORTS1/5162",
-     {
-      "type": "telegram",
-      "url": "https://t.me/FASTERGOALEGYY/22323",
-      "label": "Faster Goal Egy",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/MEDIAYSMSPORTS1/5162",
-      "label": "Media YSM Sports",
-      "host": "t.me"
-     }
-    ],
-    "sources_count": 4,
-    "alt_posts": [
-     "https://t.me/FASTERGOALEGYY/22323",
-     "https://t.me/MEDIAYSMSPORTS1/5162"
-    ],
-    "published_at": "2026-12-15T21:40:34+02:00",
-    "date": "2026-12-15",
-    "media_url": "https://t.me/FASTERGOALEGYY/22323",
-    "media_local": null,
-    "media_cdn": null,
-    "media_size": null,
-    "media_status": "thumb_only",
-    "thumb": "https://cdn4.telesco.pe/file/oe8iIxi-iTbTHMW7RFODihlI4dWAt9bKUplOaP2KMQJBfZUTtPkgMCpwERKp9C-5_siVwdYqHN2e4TmNsSbXr4KQsOwMY7t2GK-RgVjsZWrmy-CMXX1ildVAUCb0bgaBS29NXoMrupQnz8ISUdcvA00BaVllfyAuzonpN5lvEZcsobCmu-PrX59tHIyP_niE3fQSMtEdPeI2GADy7ax37Gt3gSjzaGdoKwRSlF5g0jVoFHtgDoRaRr5sx5EUzGzIdyX35zQB54CsvqOZHqjBWFX2CXQef01yprGHPDQ5Lvztc0NpdHDoZ8qRMWWBOixCCw07bJYnaFahWWqlFqLl0A",
-    "thumb_local": "docs/assets/goals/tg-9c49ac7f98/22323.jpg",
-    "raw_text": "د10' | هدف أول لـ الاتحاد السكندري ضد القناة. [1-0] ⚽️ نور علاء. 🎯 يسري وحيد.",
-    "media_kind": "none",
-    "match_key": "365-4804787",
-    "match_confidence": 0.95,
-    "confidence": 0.95,
-    "match_home_ar": "القناة",
-    "match_away_ar": "الاتحاد",
-    "match_kickoff": "2026-12-15T20:00:00+02:00",
-    "alternatives": [
-     {
-      "type": "telegram",
-      "url": "https://t.me/MEDIAYSMSPORTS1/5162",
-      "label": "Media YSM Sports",
-      "host": "t.me"
-     }
-    ]
    }
   ],
   "365-4804789": [
@@ -5632,7 +6270,7 @@
      "FASTERGOALEGYY",
      "MEDIAYSMSPORTS1"
     ],
-    "sources_count": 4,
+    "sources_count": 2,
     "published_at": "2026-12-16T10:57:48+02:00",
     "date": "2026-12-16",
     "media_url": "https://t.me/MEDIAYSMSPORTS1/5178",
@@ -5644,7 +6282,6 @@
     "thumb_local": "docs/assets/goals/tg-d5a7cf99c3/22325.jpg",
     "raw_text": "د 80' | هدف التعادل سيراميكا كليوباترا في مرمى وادي دجلة. [1-1] ⚽️ محمد المغربي.",
     "alt_posts": [
-     "https://t.me/MEDIAYSMSPORTS1/5178",
      "https://t.me/FASTERGOALEGYY/22325"
     ],
     "media_kind": "thumb",
@@ -5654,10 +6291,8 @@
     "match_away_ar": "سيراميكا كليوباترا",
     "match_kickoff": "2026-12-15T20:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5178",
-     "https://t.me/FASTERGOALEGYY/22325",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/MEDIAYSMSPORTS1/5178",
       "label": "Media YSM Sports",
       "host": "t.me"
@@ -5706,7 +6341,7 @@
      "FASTERGOALEGYY",
      "MEDIAYSMSPORTS1"
     ],
-    "sources_count": 4,
+    "sources_count": 2,
     "published_at": "2026-12-16T10:57:37+02:00",
     "date": "2026-12-16",
     "media_url": "https://t.me/MEDIAYSMSPORTS1/5177",
@@ -5718,7 +6353,6 @@
     "thumb_local": "docs/assets/goals/tg-11ee76de62/22324.jpg",
     "raw_text": "د 56' | هدف أول وادي دجلة في مرمى سيراميكا كليوباترا. [1-0] ⚽️ محمود دياسطي. 🅰️ يوسف أويا.",
     "alt_posts": [
-     "https://t.me/MEDIAYSMSPORTS1/5177",
      "https://t.me/FASTERGOALEGYY/22324"
     ],
     "media_kind": "thumb",
@@ -5728,10 +6362,8 @@
     "match_away_ar": "سيراميكا كليوباترا",
     "match_kickoff": "2026-12-15T20:00:00+02:00",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5177",
-     "https://t.me/FASTERGOALEGYY/22324",
      {
-      "type": "telegram",
+      "type": "cdn",
       "url": "https://t.me/MEDIAYSMSPORTS1/5177",
       "label": "Media YSM Sports",
       "host": "t.me"
@@ -5786,7 +6418,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 12,
+    "sources_count": 7,
     "published_at": "2026-12-15T23:16:35+02:00",
     "date": "2026-12-15",
     "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4886862/118379.mp4",
@@ -5813,12 +6445,6 @@
     "match_kickoff": "2026-12-15T22:00:00+02:00",
     "telegram_link": "https://t.me/Koortk_Goals/42641",
     "sources": [
-     "https://t.me/Koortk_Goals/42641",
-     "https://t.me/MEDIAYSMSPORTS1/5174",
-     "https://t.me/OffsideOffside1/7173",
-     "https://t.me/fastergoal30/55059",
-     "https://t.me/magicoo3/36658",
-     "https://t.me/worldsport2/118379",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4886862/118379.mp4",
@@ -5853,6 +6479,12 @@
       "type": "telegram",
       "url": "https://t.me/magicoo3/36658",
       "label": "Magico",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118379",
+      "label": "Koortk Goals",
       "host": "t.me"
      }
     ],
@@ -5927,7 +6559,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 12,
+    "sources_count": 7,
     "published_at": "2026-12-15T23:15:44+02:00",
     "date": "2026-12-15",
     "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-885114af4b/118380.mp4",
@@ -5954,12 +6586,6 @@
     "match_kickoff": "2026-12-15T22:00:00+02:00",
     "telegram_link": "https://t.me/Koortk_Goals/42642",
     "sources": [
-     "https://t.me/magicoo3/36660",
-     "https://t.me/MEDIAYSMSPORTS1/5175",
-     "https://t.me/OffsideOffside1/7174",
-     "https://t.me/fastergoal30/55060",
-     "https://t.me/Koortk_Goals/42642",
-     "https://t.me/worldsport2/118380",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-885114af4b/118380.mp4",
@@ -5994,6 +6620,12 @@
       "type": "telegram",
       "url": "https://t.me/Koortk_Goals/42642",
       "label": "Koortk Goals",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118380",
+      "label": "Magico",
       "host": "t.me"
      }
     ],
@@ -6068,7 +6700,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 12,
+    "sources_count": 7,
     "published_at": "2026-12-15T23:15:15+02:00",
     "date": "2026-12-15",
     "media_url": "https://cdn4.telesco.pe/file/61504cb3e1.mp4?token=qGlakjLoeeh0S4jPvstHDnqMZ9o1wt5FhTE36cWlEwLS-mUcfzVy79h6gPvbo6VeDZEb66xLh0JHuiHRF0MqMZ5ux4zBX9NnNaYKHM3CtnNqOeJxMP0nQ3oYvNrXfyjtjiWYOM0gbIG3Wqf0OLueVC23kLyufoFO6-HjeO9qS71O4Jk3kSzUH-_8ZnyVLrJBQCVJ3lJIjOujMprHIXlcCOVtgWMZoBZNhKO8QuUBbigain_stdh05tCswvbhDi9rrRoAujlEvW9S_OaimuveXwHjN480dm54N1HCfj_U6MVLK-b2H0vyCtG6s_c17L7J66MP6JKB2v7jqaN-qvv_6BVYhh2i12ixn7DbjO2iDSfxJCGg5vEEOlAKa5eMbYbBU49xV7_UyxVW_fBVwgwfNFEWkStdL3GlY3ZthSjBqzp6DfZHSrM_FFEmoD_QHV7IxkQglmI3tov25H0h48g6KdNxlKu6GztD9e5jNUBDQ9-XP0D6UZPilEkyno5vgmR9LUIl5tBzQfRAhEoRm9MtIQsiIDYFOhUojUn2w1qQNFnY8tnehZVnEzr_K2ALONg6nhIhKaTiBOLYPugPxA7tkC3UFdkAYlqq-_4AAC1Szp2Wt70srVCEeIAPBOH0rKdUOFHjH2tDsPIoF2Zhu45uvKTUn_dR3n8T01GkdlviWHo",
@@ -6095,12 +6727,6 @@
     "match_kickoff": "2026-12-15T22:00:00+02:00",
     "telegram_link": "https://t.me/Koortk_Goals/42640",
     "sources": [
-     "https://t.me/magicoo3/36656",
-     "https://t.me/MEDIAYSMSPORTS1/5173",
-     "https://t.me/OffsideOffside1/7171",
-     "https://t.me/fastergoal30/55057",
-     "https://t.me/Koortk_Goals/42640",
-     "https://t.me/worldsport2/118378",
      {
       "type": "cdn",
       "url": "https://cdn4.telesco.pe/file/61504cb3e1.mp4?token=qGlakjLoeeh0S4jPvstHDnqMZ9o1wt5FhTE36cWlEwLS-mUcfzVy79h6gPvbo6VeDZEb66xLh0JHuiHRF0MqMZ5ux4zBX9NnNaYKHM3CtnNqOeJxMP0nQ3oYvNrXfyjtjiWYOM0gbIG3Wqf0OLueVC23kLyufoFO6-HjeO9qS71O4Jk3kSzUH-_8ZnyVLrJBQCVJ3lJIjOujMprHIXlcCOVtgWMZoBZNhKO8QuUBbigain_stdh05tCswvbhDi9rrRoAujlEvW9S_OaimuveXwHjN480dm54N1HCfj_U6MVLK-b2H0vyCtG6s_c17L7J66MP6JKB2v7jqaN-qvv_6BVYhh2i12ixn7DbjO2iDSfxJCGg5vEEOlAKa5eMbYbBU49xV7_UyxVW_fBVwgwfNFEWkStdL3GlY3ZthSjBqzp6DfZHSrM_FFEmoD_QHV7IxkQglmI3tov25H0h48g6KdNxlKu6GztD9e5jNUBDQ9-XP0D6UZPilEkyno5vgmR9LUIl5tBzQfRAhEoRm9MtIQsiIDYFOhUojUn2w1qQNFnY8tnehZVnEzr_K2ALONg6nhIhKaTiBOLYPugPxA7tkC3UFdkAYlqq-_4AAC1Szp2Wt70srVCEeIAPBOH0rKdUOFHjH2tDsPIoF2Zhu45uvKTUn_dR3n8T01GkdlviWHo",
@@ -6135,6 +6761,12 @@
       "type": "telegram",
       "url": "https://t.me/Koortk_Goals/42640",
       "label": "Koortk Goals",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118378",
+      "label": "Magico",
       "host": "t.me"
      }
     ],
@@ -6207,7 +6839,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 11,
+    "sources_count": 6,
     "published_at": "2026-12-15T22:35:20+02:00",
     "date": "2026-12-15",
     "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-885114af4b/118376.mp4",
@@ -6233,11 +6865,6 @@
     "match_kickoff": "2026-12-15T22:00:00+02:00",
     "telegram_link": "https://t.me/OffsideOffside1/7167",
     "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5170",
-     "https://t.me/OffsideOffside1/7167",
-     "https://t.me/fastergoal30/55052",
-     "https://t.me/magicoo3/36646",
-     "https://t.me/worldsport2/118376",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/tg-885114af4b/118376.mp4",
@@ -6311,115 +6938,14 @@
       "host": "t.me"
      }
     ]
-   },
-   {
-    "id": "1f63aa134012",
-    "merge_base": "مانشستر سيتي|برادفورد سيتي|3",
-    "match_id": 4886862,
-    "match_in_fixtures": true,
-    "team": "مانشستر سيتي",
-    "opponent": "برادفورد سيتي",
-    "home_ar": "مانشستر سيتي",
-    "away_ar": "برادفورد سيتي",
-    "score_home": 1,
-    "score_away": 0,
-    "goal_no": 1,
-    "player_ar": "نيكو أوريلي",
-    "assist_ar": "ريان شرقي",
-    "minute": 3,
-    "minute_label": "3",
-    "penalty": false,
-    "own_goal": false,
-    "post_url": "https://t.me/MEDIAYSMSPORTS1/5164",
-    "telegram_link": "https://t.me/OffsideOffside1/7159",
-    "fingerprint": "1f63aa134012",
-    "channel": "MEDIAYSMSPORTS1",
-    "channels": [
-     "OffsideOffside1",
-     "magicoo3",
-     "MEDIAYSMSPORTS1"
-    ],
-    "sources": [
-     "https://t.me/MEDIAYSMSPORTS1/5164",
-     "https://t.me/OffsideOffside1/7159",
-     "https://t.me/magicoo3/36639",
-     {
-      "type": "cdn",
-      "url": "https://cdn4.telesco.pe/file/ca0805e552.mp4?token=ldm1UIvVzZUSNyQT8mjA1neoZRmNvhaMweYvYJRLJgbSGUmVgxLqxYUoYikwtxxeK06wPUZC4eDXX08tJ85He9WpWA2L5FG9dMKXTnICallnVBbTyK3KK2ZjNoIEtNkYir1ckPgyqTTHQVgzFMZL2NxNWnUI71RgK-j__QJ4Y50zFROdPUcyPpk5o4CQwgARWg5YZ2Xfy974PwSFnnfYzjr-cvRxE1-Q8KDlYGTL9OAzdxJQ1IjDFNSwaUj1xEntbIYxIB8vxhnvHrMjsGz1Kb-4qhC0hNlqXjiT93-aovm3L62pkVB86dGMxch8hgg4DjiJoxwTPeZ4DDT2iOtn0DSOtqneHQOF-QDjEZCniVHT4cPW-SXoshuttwezPu9_KAXP2QJxNS-ZTfB-yI831fj9bzbvQMMPz9_kT3DVijnp79FarrogJYLs_2OnLNgPzCMpe9_gIgEtwNI6chQHK2Br-dMibAxj_4Lu0KaP0SY_LdeT9x6QuGcRaf7o4g9t8CQ8YI1eatcdygyP_FkPUBDcL9dQeHp1Nml_zuEq0ucikYU9KJCvbNcvwJYmKTYxzhiXUDT091TRDDFKbl8-dvQKnV-VQ_TiCNk59yg4LSlsBF5Yj-dL5_2n7zVe1L9reYVzQUai0XHmDtCHIwtTBRhXRLLM-B2iCiaG6f6j3Ic",
-      "label": "Media YSM Sports",
-      "host": "cdn4.telesco.pe"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/MEDIAYSMSPORTS1/5164",
-      "label": "Media YSM Sports",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/OffsideOffside1/7159",
-      "label": "Media Offside",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/magicoo3/36639",
-      "label": "Magico",
-      "host": "t.me"
-     }
-    ],
-    "sources_count": 7,
-    "alt_posts": [
-     "https://t.me/MEDIAYSMSPORTS1/5164",
-     "https://t.me/OffsideOffside1/7159",
-     "https://t.me/magicoo3/36639"
-    ],
-    "published_at": "2026-12-15T22:04:46+02:00",
-    "date": "2026-12-15",
-    "media_url": "https://cdn4.telesco.pe/file/ca0805e552.mp4?token=ldm1UIvVzZUSNyQT8mjA1neoZRmNvhaMweYvYJRLJgbSGUmVgxLqxYUoYikwtxxeK06wPUZC4eDXX08tJ85He9WpWA2L5FG9dMKXTnICallnVBbTyK3KK2ZjNoIEtNkYir1ckPgyqTTHQVgzFMZL2NxNWnUI71RgK-j__QJ4Y50zFROdPUcyPpk5o4CQwgARWg5YZ2Xfy974PwSFnnfYzjr-cvRxE1-Q8KDlYGTL9OAzdxJQ1IjDFNSwaUj1xEntbIYxIB8vxhnvHrMjsGz1Kb-4qhC0hNlqXjiT93-aovm3L62pkVB86dGMxch8hgg4DjiJoxwTPeZ4DDT2iOtn0DSOtqneHQOF-QDjEZCniVHT4cPW-SXoshuttwezPu9_KAXP2QJxNS-ZTfB-yI831fj9bzbvQMMPz9_kT3DVijnp79FarrogJYLs_2OnLNgPzCMpe9_gIgEtwNI6chQHK2Br-dMibAxj_4Lu0KaP0SY_LdeT9x6QuGcRaf7o4g9t8CQ8YI1eatcdygyP_FkPUBDcL9dQeHp1Nml_zuEq0ucikYU9KJCvbNcvwJYmKTYxzhiXUDT091TRDDFKbl8-dvQKnV-VQ_TiCNk59yg4LSlsBF5Yj-dL5_2n7zVe1L9reYVzQUai0XHmDtCHIwtTBRhXRLLM-B2iCiaG6f6j3Ic",
-    "media_local": null,
-    "media_cdn": "https://cdn4.telesco.pe/file/ca0805e552.mp4?token=ldm1UIvVzZUSNyQT8mjA1neoZRmNvhaMweYvYJRLJgbSGUmVgxLqxYUoYikwtxxeK06wPUZC4eDXX08tJ85He9WpWA2L5FG9dMKXTnICallnVBbTyK3KK2ZjNoIEtNkYir1ckPgyqTTHQVgzFMZL2NxNWnUI71RgK-j__QJ4Y50zFROdPUcyPpk5o4CQwgARWg5YZ2Xfy974PwSFnnfYzjr-cvRxE1-Q8KDlYGTL9OAzdxJQ1IjDFNSwaUj1xEntbIYxIB8vxhnvHrMjsGz1Kb-4qhC0hNlqXjiT93-aovm3L62pkVB86dGMxch8hgg4DjiJoxwTPeZ4DDT2iOtn0DSOtqneHQOF-QDjEZCniVHT4cPW-SXoshuttwezPu9_KAXP2QJxNS-ZTfB-yI831fj9bzbvQMMPz9_kT3DVijnp79FarrogJYLs_2OnLNgPzCMpe9_gIgEtwNI6chQHK2Br-dMibAxj_4Lu0KaP0SY_LdeT9x6QuGcRaf7o4g9t8CQ8YI1eatcdygyP_FkPUBDcL9dQeHp1Nml_zuEq0ucikYU9KJCvbNcvwJYmKTYxzhiXUDT091TRDDFKbl8-dvQKnV-VQ_TiCNk59yg4LSlsBF5Yj-dL5_2n7zVe1L9reYVzQUai0XHmDtCHIwtTBRhXRLLM-B2iCiaG6f6j3Ic",
-    "media_size": 12823071,
-    "media_status": "cdn_only",
-    "media_kind": "video",
-    "thumb": null,
-    "thumb_local": "docs/assets/goals/4886862/36639.jpg",
-    "raw_text": "د 3' | هدف أول مانشستر سيتي في مرمى برادفورد سيتي. [1-0] ⚽️ نيكو أوريلي. 🅰️ ريان شرقي.",
-    "via_userbot": true,
-    "match_key": "365-4886862",
-    "match_confidence": 1.0,
-    "confidence": 1.0,
-    "match_home_ar": "مانشستر سيتي",
-    "match_away_ar": "برادفورد سيتي",
-    "match_kickoff": "2026-12-15T22:00:00+02:00",
-    "alternatives": [
-     {
-      "type": "telegram",
-      "url": "https://t.me/MEDIAYSMSPORTS1/5164",
-      "label": "Media YSM Sports",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/OffsideOffside1/7159",
-      "label": "Media Offside",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/magicoo3/36639",
-      "label": "Magico",
-      "host": "t.me"
-     }
-    ]
    }
   ],
-  "365-4906030": [
+  "4906030": [
    {
     "id": "e0fc190fc373",
     "merge_base": "برشلونه|ريال سرقسطه|43",
     "match_id": 4906030,
-    "match_in_fixtures": true,
+    "match_in_fixtures": false,
     "team": "برشلونة",
     "opponent": "ريال سرقسطة",
     "home_ar": "برشلونة",
@@ -6443,7 +6969,7 @@
      "MEDIAYSMSPORTS1",
      "worldsport2"
     ],
-    "sources_count": 12,
+    "sources_count": 8,
     "published_at": "2026-12-15T22:47:34+02:00",
     "date": "2026-12-15",
     "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4906030/118377.mp4",
@@ -6463,19 +6989,13 @@
      "https://t.me/worldsport2/118377"
     ],
     "media_kind": "video",
-    "match_key": "365-4906030",
-    "match_confidence": 0.99,
+    "match_key": 4906030,
+    "match_confidence": 0.0,
     "match_home_ar": "رويال سرقسطة",
     "match_away_ar": "برشلونة",
     "match_kickoff": "2026-12-15T22:00:00+02:00",
     "telegram_link": "https://t.me/Koortk_Goals/42639",
     "sources": [
-     "https://t.me/Koortk_Goals/42639",
-     "https://t.me/MEDIAYSMSPORTS1/5171",
-     "https://t.me/magicoo3/36648",
-     "https://t.me/OffsideOffside1/7169",
-     "https://t.me/fastergoal30/55054",
-     "https://t.me/worldsport2/118377",
      {
       "type": "local",
       "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4906030/118377.mp4",
@@ -6511,10 +7031,22 @@
       "url": "https://t.me/OffsideOffside1/7169",
       "label": "Media Offside",
       "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/fastergoal30/55054",
+      "label": "Faster Goal 30",
+      "host": "t.me"
+     },
+     {
+      "type": "telegram",
+      "url": "https://t.me/worldsport2/118377",
+      "label": "Koortk Goals",
+      "host": "t.me"
      }
     ],
     "fingerprint": "e0fc190fc373",
-    "confidence": 0.99,
+    "confidence": 0.0,
     "via_userbot": true,
     "media_source": "userbot",
     "alternatives": [
@@ -6558,279 +7090,6 @@
       "type": "telegram",
       "url": "https://t.me/worldsport2/118377",
       "label": "Koortk Goals",
-      "host": "t.me"
-     }
-    ]
-   },
-   {
-    "id": "69b4e6fe645c",
-    "merge_base": "برشلونه|ريال سرقسطه|12",
-    "match_id": 4906030,
-    "match_in_fixtures": true,
-    "team": "برشلونة",
-    "opponent": "ريال سرقسطة",
-    "home_ar": "برشلونة",
-    "away_ar": "ريال سرقسطة",
-    "score_home": 2,
-    "score_away": 0,
-    "goal_no": 2,
-    "player_ar": "كريم أديمي",
-    "assist_ar": "جواو كانسيلو",
-    "minute": 12,
-    "minute_label": "12",
-    "penalty": false,
-    "own_goal": false,
-    "post_url": "https://t.me/OffsideOffside1/7165",
-    "channel": "OffsideOffside1",
-    "channels": [
-     "OffsideOffside1",
-     "fastergoal30",
-     "magicoo3",
-     "MEDIAYSMSPORTS1",
-     "worldsport2"
-    ],
-    "sources_count": 12,
-    "published_at": "2026-12-15T22:15:09+02:00",
-    "date": "2026-12-15",
-    "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4906030/118375.mp4",
-    "media_local": "docs/assets/goals/4906030/118375.mp4",
-    "media_cdn": "https://cdn4.telesco.pe/file/2a33437e69.mp4?token=AxcTBb17lkjhmXaU3IpxWr7Jo2Qm2-_KRy6Ar49FlAY5U--BetJvPtAFBFavUZVPN9QRNtZep19n4m8muGFN3tYEa9UeIavqwKmuusuRGOg05rTfVUSH2KAPPBjx_1j8ZtIXceIHflyjr01oU6KA6HmcMMCYa3PEQQQSts3jonROkfisPufeFups5x40PXoSfG6ZEvnNaeGvMfL3eWv5aLl3E5UA7lwLkwLU7vbG3g9mDOuzECZRfM62kfJnTrXqnYbpykGGP67FACiKmh7QfRcKivnfXTi4cYRkyLO9d3dC-2_7S4PRf0he8bZfBn3EJSuwIYFeewxccBiOPW-CRRQ70ny3K8ryHBFJv3gM2YY6Qf__kmUqyMpDnpSb_1zIAYtcQnNOPi_pJrEOoA4QEyeYFJwEYsrQKlaIVUwemAvUkqvU64kOvXlOcNKPxVRdnozYPZK0tP9u8deR9T7a_e7sjeuwDB7JGxufUznD0WSo_n8FyEzCwX6R7nZGzl8hCc_mLRbj5kMZ7nc0xQ7JGpmpBBt5vSEvOyOVS2KzJe9wKzm8wsN-sgTUYp_UmhKRYSdZl7EUFtasPsTTfFUi5a-UTeRVExKwjaclgq0z9IAZKWHVDlhlhB0beZ2rZIJ6Wt1ECjA66DJZpRjw-L0YtPHc_tWmT_eT0EzMQZ35SPA",
-    "media_size": 11773835,
-    "media_status": "local",
-    "thumb": "https://cdn4.telesco.pe/file/LJmq_PNpZKwERF1eoF9gix6D9NXAxXu2lAU9TVdoz6aF2jaq6G6lXKLphL4xvRUJNAaNxJIIP3O0H3fCRf0TW2vYNRqS4WRtw4zHfnuFziXB2kodrbFbwQ9FJh-QlVrjLWRQk-X2SzlUnBXHUNI2iG5KURgtF8_PPpQLOlobQCwyWKsxTT2rb3gRH_nuEGSwPQl-GgPwB1mfWmejnZH8zbMmmVpY5vNSldKOzQr82YiFA2tQyIb3Zs8IrPxB8oTIglFLtz3SmUvB3eKpunNIb7f2M-up_FFWd6MeRHxlKvxSVa5E3YsNavPQIDcxBN9c8RQtlIy3QWzyqHqc2-iaDg",
-    "thumb_local": "docs/assets/goals/tg-88217a5e8c/7165.jpg",
-    "raw_text": "د12' | هدف ثانٍ لـ برشلونة ضد ريال سرقسطة. [2-0] ⚽️ كريم أديمي. 🎯 جواو كانسيلو.",
-    "alt_posts": [
-     "https://t.me/OffsideOffside1/7165",
-     "https://t.me/MEDIAYSMSPORTS1/5168",
-     "https://t.me/fastergoal30/55050",
-     "https://t.me/magicoo3/36643",
-     "https://t.me/worldsport2/118375"
-    ],
-    "media_kind": "video",
-    "match_key": "365-4906030",
-    "match_confidence": 0.99,
-    "match_home_ar": "رويال سرقسطة",
-    "match_away_ar": "برشلونة",
-    "match_kickoff": "2026-12-15T22:00:00+02:00",
-    "telegram_link": "https://t.me/OffsideOffside1/7165",
-    "sources": [
-     "https://t.me/OffsideOffside1/7165",
-     "https://t.me/MEDIAYSMSPORTS1/5168",
-     "https://t.me/fastergoal30/55050",
-     "https://t.me/magicoo3/36643",
-     "https://t.me/worldsport2/118375",
-     {
-      "type": "local",
-      "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4906030/118375.mp4",
-      "label": "Media Offside",
-      "host": "raw.githubusercontent.com"
-     },
-     {
-      "type": "cdn",
-      "url": "https://cdn4.telesco.pe/file/2a33437e69.mp4?token=AxcTBb17lkjhmXaU3IpxWr7Jo2Qm2-_KRy6Ar49FlAY5U--BetJvPtAFBFavUZVPN9QRNtZep19n4m8muGFN3tYEa9UeIavqwKmuusuRGOg05rTfVUSH2KAPPBjx_1j8ZtIXceIHflyjr01oU6KA6HmcMMCYa3PEQQQSts3jonROkfisPufeFups5x40PXoSfG6ZEvnNaeGvMfL3eWv5aLl3E5UA7lwLkwLU7vbG3g9mDOuzECZRfM62kfJnTrXqnYbpykGGP67FACiKmh7QfRcKivnfXTi4cYRkyLO9d3dC-2_7S4PRf0he8bZfBn3EJSuwIYFeewxccBiOPW-CRRQ70ny3K8ryHBFJv3gM2YY6Qf__kmUqyMpDnpSb_1zIAYtcQnNOPi_pJrEOoA4QEyeYFJwEYsrQKlaIVUwemAvUkqvU64kOvXlOcNKPxVRdnozYPZK0tP9u8deR9T7a_e7sjeuwDB7JGxufUznD0WSo_n8FyEzCwX6R7nZGzl8hCc_mLRbj5kMZ7nc0xQ7JGpmpBBt5vSEvOyOVS2KzJe9wKzm8wsN-sgTUYp_UmhKRYSdZl7EUFtasPsTTfFUi5a-UTeRVExKwjaclgq0z9IAZKWHVDlhlhB0beZ2rZIJ6Wt1ECjA66DJZpRjw-L0YtPHc_tWmT_eT0EzMQZ35SPA",
-      "label": "Media Offside",
-      "host": "cdn4.telesco.pe"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/OffsideOffside1/7165",
-      "label": "Media Offside",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/MEDIAYSMSPORTS1/5168",
-      "label": "Media YSM Sports",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/fastergoal30/55050",
-      "label": "Faster Goal 30",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/magicoo3/36643",
-      "label": "Magico",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/worldsport2/118375",
-      "label": "Media Offside",
-      "host": "t.me"
-     }
-    ],
-    "fingerprint": "69b4e6fe645c",
-    "confidence": 0.99,
-    "via_userbot": true,
-    "media_source": "userbot",
-    "alternatives": [
-     {
-      "type": "cdn",
-      "url": "https://cdn4.telesco.pe/file/2a33437e69.mp4?token=AxcTBb17lkjhmXaU3IpxWr7Jo2Qm2-_KRy6Ar49FlAY5U--BetJvPtAFBFavUZVPN9QRNtZep19n4m8muGFN3tYEa9UeIavqwKmuusuRGOg05rTfVUSH2KAPPBjx_1j8ZtIXceIHflyjr01oU6KA6HmcMMCYa3PEQQQSts3jonROkfisPufeFups5x40PXoSfG6ZEvnNaeGvMfL3eWv5aLl3E5UA7lwLkwLU7vbG3g9mDOuzECZRfM62kfJnTrXqnYbpykGGP67FACiKmh7QfRcKivnfXTi4cYRkyLO9d3dC-2_7S4PRf0he8bZfBn3EJSuwIYFeewxccBiOPW-CRRQ70ny3K8ryHBFJv3gM2YY6Qf__kmUqyMpDnpSb_1zIAYtcQnNOPi_pJrEOoA4QEyeYFJwEYsrQKlaIVUwemAvUkqvU64kOvXlOcNKPxVRdnozYPZK0tP9u8deR9T7a_e7sjeuwDB7JGxufUznD0WSo_n8FyEzCwX6R7nZGzl8hCc_mLRbj5kMZ7nc0xQ7JGpmpBBt5vSEvOyOVS2KzJe9wKzm8wsN-sgTUYp_UmhKRYSdZl7EUFtasPsTTfFUi5a-UTeRVExKwjaclgq0z9IAZKWHVDlhlhB0beZ2rZIJ6Wt1ECjA66DJZpRjw-L0YtPHc_tWmT_eT0EzMQZ35SPA",
-      "label": "Media Offside",
-      "host": "cdn4.telesco.pe"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/OffsideOffside1/7165",
-      "label": "Media Offside",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/MEDIAYSMSPORTS1/5168",
-      "label": "Media YSM Sports",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/fastergoal30/55050",
-      "label": "Faster Goal 30",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/magicoo3/36643",
-      "label": "Magico",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/worldsport2/118375",
-      "label": "Media Offside",
-      "host": "t.me"
-     }
-    ]
-   },
-   {
-    "id": "0fe38202cb89",
-    "merge_base": "برشلونه|ريال سرقسطه|7",
-    "match_id": 4906030,
-    "match_in_fixtures": true,
-    "team": "برشلونة",
-    "opponent": "ريال سرقسطة",
-    "home_ar": "برشلونة",
-    "away_ar": "ريال سرقسطة",
-    "score_home": 1,
-    "score_away": 0,
-    "goal_no": 1,
-    "player_ar": "غابرييل خيسوس",
-    "assist_ar": "جواو كانسيلو",
-    "minute": 7,
-    "minute_label": "7",
-    "penalty": false,
-    "own_goal": false,
-    "post_url": "https://t.me/Koortk_Goals/42635",
-    "channel": "Koortk_Goals",
-    "channels": [
-     "Koortk_Goals",
-     "OffsideOffside1",
-     "magicoo3",
-     "MEDIAYSMSPORTS1"
-    ],
-    "sources_count": 10,
-    "published_at": "2026-12-15T22:09:32+02:00",
-    "date": "2026-12-15",
-    "media_url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4906030/36641.mp4",
-    "media_local": "docs/assets/goals/4906030/36641.mp4",
-    "media_cdn": "https://cdn4.telesco.pe/file/beb0da1b9b.mp4?token=YUpij5nCaCbf3FkNJrXeaAkrGiS6tG0-8nxTsHFKXVGa_SwhZuhnouf5nlipz8JvUmLb8mO370S-yVoCbEh2DXkMcdUkYXSRChwN2flb7ITsGpnJee028yhy3VrpqcEx4Xagl-8RNtEnM5xd-o1pSemHJZzLSGTTqfyraSUebQ-lpZ-F0qpKKnasrjqXUDcJ5FJgLuiWQS4q8oTdwW_y4EEBixkvvLvTtIvOh5Y-CGYNXXKrNMtJKUSc3g9to7xWC4FRu3GwNO_BF_3auKmg1CWywcwigzcr3AdORc-85ma8RwIo8Tt1U4bJgP-8LC7-dxyU_URF-FCpbYXDsnbI-KfolaeTe8IKFL71-IIWOLODsMiihA1OQwqSUJNU2Wpp0PaMKisddJ16ISIB_3oDHzJ0y-idOMM-Zy1O73o41qzbVPKbbqJtOCRfQOWpJUmJXdKWwo9yzx6ORgk4f_-chokqfZA77lPUZ_nIo7Yi7tanz2IuWnRNI1Xu6XP-MIdgyoV9XU5ujo-xwn8XlX2GziSFBRTu9afJARX_iIvEa8G8tMey3d6rdwkZVHcf0NUTJP-b_P5FUDAjaT6_g_CwX5PUta1Uzv8fIhwgd9MiYhLtynSqWPFeiqiebjQ-zctEp0gWSGDvsXx-M9UNNAicViKuPJt2Yt0kPvJPKjXexU0",
-    "media_size": 11327391,
-    "media_status": "local",
-    "thumb": "https://cdn4.telesco.pe/file/kt8ra9tdMcmOPLM04Khai5svFPXYAi7V1g0LZF_J3jjEHAK6iKpjnd2lp2cA-fy8_82Xe1STMUJzYxWkdO3wUBwMF7T6l5NXB-SYZSDjnrAxuwMIvCX2JG44DBhrdB1t7E1prCi-F2TKe-Z-5MQzTePABJDv5jyES_EGcBO9VqVUz97sAu8pPI_nuEsLmquQKfVCGHiZBhZg_hRJDhYz8MWcKtSPiBoynnDKSy3ux1JAhpUfwbBXH7sNdYHvHZ9KFDpUiRKsgVf3CPHwMbHz01wQ5GtpVnQIcewaI9NGHTh7Enfk0shViNPIrxkbWQlZKjiRBrG7M5SX1DFcj40_Ng",
-    "thumb_local": "docs/assets/goals/tg-88217a5e8c/42635.jpg",
-    "raw_text": "د7' | هدف أول لـ برشلونة ضد ريال سرقسطة. [1-0] ⚽️ غابرييل خيسوس. 🎯 جواو كانسيلو.",
-    "alt_posts": [
-     "https://t.me/Koortk_Goals/42635",
-     "https://t.me/MEDIAYSMSPORTS1/5165",
-     "https://t.me/OffsideOffside1/7161",
-     "https://t.me/magicoo3/36641"
-    ],
-    "media_kind": "video",
-    "match_key": "365-4906030",
-    "match_confidence": 0.99,
-    "match_home_ar": "رويال سرقسطة",
-    "match_away_ar": "برشلونة",
-    "match_kickoff": "2026-12-15T22:00:00+02:00",
-    "telegram_link": "https://t.me/Koortk_Goals/42635",
-    "sources": [
-     "https://t.me/Koortk_Goals/42635",
-     "https://t.me/MEDIAYSMSPORTS1/5165",
-     "https://t.me/OffsideOffside1/7161",
-     "https://t.me/magicoo3/36641",
-     {
-      "type": "local",
-      "url": "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/docs/assets/goals/4906030/36641.mp4",
-      "label": "Koortk Goals",
-      "host": "raw.githubusercontent.com"
-     },
-     {
-      "type": "cdn",
-      "url": "https://cdn4.telesco.pe/file/beb0da1b9b.mp4?token=YUpij5nCaCbf3FkNJrXeaAkrGiS6tG0-8nxTsHFKXVGa_SwhZuhnouf5nlipz8JvUmLb8mO370S-yVoCbEh2DXkMcdUkYXSRChwN2flb7ITsGpnJee028yhy3VrpqcEx4Xagl-8RNtEnM5xd-o1pSemHJZzLSGTTqfyraSUebQ-lpZ-F0qpKKnasrjqXUDcJ5FJgLuiWQS4q8oTdwW_y4EEBixkvvLvTtIvOh5Y-CGYNXXKrNMtJKUSc3g9to7xWC4FRu3GwNO_BF_3auKmg1CWywcwigzcr3AdORc-85ma8RwIo8Tt1U4bJgP-8LC7-dxyU_URF-FCpbYXDsnbI-KfolaeTe8IKFL71-IIWOLODsMiihA1OQwqSUJNU2Wpp0PaMKisddJ16ISIB_3oDHzJ0y-idOMM-Zy1O73o41qzbVPKbbqJtOCRfQOWpJUmJXdKWwo9yzx6ORgk4f_-chokqfZA77lPUZ_nIo7Yi7tanz2IuWnRNI1Xu6XP-MIdgyoV9XU5ujo-xwn8XlX2GziSFBRTu9afJARX_iIvEa8G8tMey3d6rdwkZVHcf0NUTJP-b_P5FUDAjaT6_g_CwX5PUta1Uzv8fIhwgd9MiYhLtynSqWPFeiqiebjQ-zctEp0gWSGDvsXx-M9UNNAicViKuPJt2Yt0kPvJPKjXexU0",
-      "label": "Koortk Goals",
-      "host": "cdn4.telesco.pe"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/Koortk_Goals/42635",
-      "label": "Koortk Goals",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/MEDIAYSMSPORTS1/5165",
-      "label": "Media YSM Sports",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/OffsideOffside1/7161",
-      "label": "Media Offside",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/magicoo3/36641",
-      "label": "Magico",
-      "host": "t.me"
-     }
-    ],
-    "fingerprint": "0fe38202cb89",
-    "confidence": 0.99,
-    "via_userbot": true,
-    "media_source": "userbot",
-    "alternatives": [
-     {
-      "type": "cdn",
-      "url": "https://cdn4.telesco.pe/file/beb0da1b9b.mp4?token=YUpij5nCaCbf3FkNJrXeaAkrGiS6tG0-8nxTsHFKXVGa_SwhZuhnouf5nlipz8JvUmLb8mO370S-yVoCbEh2DXkMcdUkYXSRChwN2flb7ITsGpnJee028yhy3VrpqcEx4Xagl-8RNtEnM5xd-o1pSemHJZzLSGTTqfyraSUebQ-lpZ-F0qpKKnasrjqXUDcJ5FJgLuiWQS4q8oTdwW_y4EEBixkvvLvTtIvOh5Y-CGYNXXKrNMtJKUSc3g9to7xWC4FRu3GwNO_BF_3auKmg1CWywcwigzcr3AdORc-85ma8RwIo8Tt1U4bJgP-8LC7-dxyU_URF-FCpbYXDsnbI-KfolaeTe8IKFL71-IIWOLODsMiihA1OQwqSUJNU2Wpp0PaMKisddJ16ISIB_3oDHzJ0y-idOMM-Zy1O73o41qzbVPKbbqJtOCRfQOWpJUmJXdKWwo9yzx6ORgk4f_-chokqfZA77lPUZ_nIo7Yi7tanz2IuWnRNI1Xu6XP-MIdgyoV9XU5ujo-xwn8XlX2GziSFBRTu9afJARX_iIvEa8G8tMey3d6rdwkZVHcf0NUTJP-b_P5FUDAjaT6_g_CwX5PUta1Uzv8fIhwgd9MiYhLtynSqWPFeiqiebjQ-zctEp0gWSGDvsXx-M9UNNAicViKuPJt2Yt0kPvJPKjXexU0",
-      "label": "Koortk Goals",
-      "host": "cdn4.telesco.pe"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/Koortk_Goals/42635",
-      "label": "Koortk Goals",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/MEDIAYSMSPORTS1/5165",
-      "label": "Media YSM Sports",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/OffsideOffside1/7161",
-      "label": "Media Offside",
-      "host": "t.me"
-     },
-     {
-      "type": "telegram",
-      "url": "https://t.me/magicoo3/36641",
-      "label": "Magico",
       "host": "t.me"
      }
     ]

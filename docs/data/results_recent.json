@@ -206,7 +206,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "commentator"
+   "commentator_ar_source": "commentator",
+   "summary_text": "فاز الهلال على أبها 1-0 — الأهداف: Sergej Milinković-Savić (88') الهلال"
   },
   {
    "game_id": 4789395,
@@ -306,7 +307,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "commentator"
+   "commentator_ar_source": "commentator",
+   "summary_text": "فاز الاتحاد على الرياض 2-0 — الأهداف: Youssef En-Nesyri (11') الاتحاد، Youssef En-Nesyri (23') الاتحاد"
   },
   {
    "game_id": 4856829,
@@ -642,7 +644,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "تعادل نابولي مع فيورنتينا 1-1 — الأهداف: Alieu Njie (24') فيورنتينا، Costantino Favasuli (72') نابولي"
   },
   {
    "game_id": 4886861,
@@ -1002,7 +1005,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز ليفربول على بورنموث 4-2 — الأهداف: James McConnell (36') ليفربول، Víctor Muñoz (40') ليفربول، Víctor Muñoz (50') ليفربول، Trey Nyoni (58') ليفربول، Bafodé Diakite (62') بورنموث، Amine Adli (73') بورنموث"
   },
   {
    "game_id": 4906027,
@@ -1227,7 +1231,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "kooora.com"
+   "commentator_ar_source": "kooora.com",
+   "summary_text": "فاز أتلتيكو مدريد على Arosa SC 5-0 — الأهداف: Cristian Romero (11') أتلتيكو مدريد، Arnau Ortiz (56') أتلتيكو مدريد، Arnau Ortiz (60') أتلتيكو مدريد، Arnau Ortiz (74') أتلتيكو مدريد، Arnau Ortiz (80') أتلتيكو مدريد"
   },
   {
    "game_id": 4906031,
@@ -1464,7 +1469,8 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "summary_text": "فاز Rayo Majadahonda على أوساسونا 2-1 — الأهداف: Jorge Herrando (52') Rayo Majadahonda، Rubén Quintanilla (58') Rayo Majadahonda، Raúl García (67') أوساسونا"
   },
   {
    "game_id": 4906032,
@@ -1669,7 +1675,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "kooora.com"
+   "commentator_ar_source": "kooora.com",
+   "summary_text": "فاز فالنسيا على Sant Andreu 2-1 — الأهداف: Alexis García (31') Sant Andreu، Hugo Duro (58') فالنسيا، Hugo Duro (90' ض.ج) فالنسيا"
   },
   {
    "game_id": 4906034,
@@ -1915,7 +1922,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "kooora.com"
+   "commentator_ar_source": "kooora.com",
+   "summary_text": "فاز ديبورتيفو لاكورونيا على ميرانديس 2-1 — الأهداف: Raul Martínez (67') ميرانديس، Adama Traoré (73') ديبورتيفو لاكورونيا، Bil Nsongo (90') ديبورتيفو لاكورونيا"
   },
   {
    "game_id": 4886863,
@@ -2188,7 +2196,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز كريستال بالاس على سندرلاند 1-0 — الأهداف: Quinten Timber (42') كريستال بالاس"
   },
   {
    "game_id": 4804799,
@@ -2404,7 +2413,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "kooora.com"
+   "commentator_ar_source": "kooora.com",
+   "summary_text": "فاز إنبي على طلائع الجيش 1-0 — الأهداف: Mohamed El Nahas (55') إنبي"
   },
   {
    "game_id": 4804805,
@@ -2683,7 +2693,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "تعادل المصري مع غزل المحلة 2-2 — الأهداف: Mostafa Oufa (23') غزل المحلة، Ahmed Hamed Shousha (45' ض.ج) غزل المحلة، Kheir Eddine Toual (58') المصري، Ali Sulieman (90') المصري"
   },
   {
    "game_id": 4906029,
@@ -2904,7 +2915,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "kooora.com"
+   "commentator_ar_source": "kooora.com",
+   "summary_text": "فاز ريال سوسيداد على Reus FC Reddis 2-1 — الأهداف: Pol Fernández (31') Reus FC Reddis، Orri Óskarsson (50') ريال سوسيداد، Jon Aramburu (65') ريال سوسيداد"
   },
   {
    "game_id": 4906036,
@@ -3151,7 +3163,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز ألافيس على جيرونا 3-0 — الأهداف: Miguel Rodríguez (6') ألافيس، Carles Aleñà (45') ألافيس، Carles Aleñà (54') ألافيس"
   },
   {
    "game_id": 4906051,
@@ -3414,7 +3427,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز كاستيون على ألباسيتي 3-1 — الأهداف: Álvaro García (5') كاستيون، Ilias Kostis (32') ألباسيتي، Álvaro García (49') كاستيون، Ilias Kostis (57') كاستيون"
   },
   {
    "game_id": 4789399,
@@ -3666,7 +3680,8 @@
       "channels.json"
      ]
     }
-   ]
+   ],
+   "summary_text": "فاز النصر على الفيحاء 4-2 — الأهداف: Mohamed Simakan (8') النصر، Samú Costa (35') النصر، Lazaro (45') الفيحاء، Cristiano Ronaldo (66') النصر، Alfa Semedo (73') الفيحاء، Cristiano Ronaldo (82') النصر"
   },
   {
    "game_id": 4804806,
@@ -3970,7 +3985,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز مودرن سبورت على المقاولون العرب 3-1 — الأهداف: Mohamed Hamed (7') المقاولون العرب، Arnold Eba (75') مودرن سبورت، Mahmoud Mamdouh (86') مودرن سبورت، Adem Redjem (90') مودرن سبورت"
   },
   {
    "game_id": 4789394,
@@ -4226,7 +4242,8 @@
       "channels.json"
      ]
     }
-   ]
+   ],
+   "summary_text": "فاز الشباب على نيوم 4-2 — الأهداف: Mohannad Mahmoud Abu Taha (42') نيوم، Roger Martínez (57') الشباب، Yannick Carrasco (66' ض.ج) الشباب، Said Benrahma (73' ض.ج) نيوم، Thomas Partey (83') الشباب، Yacine Adli (86') الشباب"
   },
   {
    "game_id": 4789400,
@@ -4485,7 +4502,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز الخلود على الفتح 2-1 — الأهداف: Lukas Haraslín (35') الفتح، Guga (71') الخلود، Coba da Costa (89') الخلود"
   },
   {
    "game_id": 4845723,
@@ -4790,7 +4808,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "تعادل بولونيا مع باليرمو 1-1 — الأهداف: Samuel Mbangula (35') بولونيا، Alessandro Gabrielloni (62') باليرمو"
   },
   {
    "game_id": 4886862,
@@ -5099,7 +5118,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز مانشستر سيتي على برادفورد سيتي 5-0 — الأهداف: Nico O'Reilly (3') مانشستر سيتي، Rico Lewis (33') مانشستر سيتي، Rayan Ait Nouri (47') مانشستر سيتي، Rayan Cherki (51') مانشستر سيتي، Macaulay Gillesphey (53') مانشستر سيتي"
   },
   {
    "game_id": 4906030,
@@ -5361,7 +5381,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "kooora.com"
+   "commentator_ar_source": "kooora.com",
+   "summary_text": "فاز برشلونة على Real Zaragoza 3-0 — الأهداف: Gabriel Jesus (7') برشلونة، Karim Adeyemi (12') برشلونة، Gabriel Jesus (42') برشلونة"
   },
   {
    "game_id": 4906033,
@@ -5650,7 +5671,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "kooora.com"
+   "commentator_ar_source": "kooora.com",
+   "summary_text": "تعادل Cartagena مع إشبيلية 1-1 — الأهداف: Manu Bueno (42') إشبيلية، Iban Ribeiro (85') Cartagena"
   },
   {
    "game_id": 4906039,
@@ -5972,7 +5994,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "kooora.com"
+   "commentator_ar_source": "kooora.com",
+   "summary_text": "تعادل Antequera CF مع فياريال 1-1 — الأهداف: Gerard Moreno (20') فياريال، Adrià Gené (61') Antequera CF"
   },
   {
    "game_id": 4804787,
@@ -6207,7 +6230,8 @@
     }
    ],
    "commentator_ar_source": "kooora.com",
-   "referee_ar_source": "yallakora.com"
+   "referee_ar_source": "yallakora.com",
+   "summary_text": "فاز الاتحاد على القناة 2-0 — الأهداف: Nour Alaa (10') الاتحاد، Mohamed Tony (90') الاتحاد"
   },
   {
    "game_id": 4804789,
@@ -6442,7 +6466,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "تعادل وادي دجلة مع سيراميكا كليوباترا 1-1 — الأهداف: Mahmoud Diasty (56') وادي دجلة، Mohamed El Maghraby (80') سيراميكا كليوباترا"
   },
   {
    "game_id": 4906035,
@@ -6672,7 +6697,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "live-feed.net/tv-guide"
+   "commentator_ar_source": "live-feed.net/tv-guide",
+   "summary_text": "فاز ريال بيتيس على سامورا 3-0 — الأهداف: Alvaro Fidalgo (33') ريال بيتيس، Aitor Ruibal (69') ريال بيتيس، Iker Losada (86') ريال بيتيس"
   },
   {
    "game_id": 4906038,
@@ -6897,7 +6923,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز أوروبا على مالقا 1-0 — الأهداف: Khalid Noureddine (81') أوروبا"
   },
   {
    "game_id": 4789401,
@@ -7141,7 +7168,8 @@
      "sources": []
     }
    ],
-   "commentator_ar_source": "live-feed.net/tv-guide"
+   "commentator_ar_source": "live-feed.net/tv-guide",
+   "summary_text": "فاز أهلي جدة على الاتفاق 3-1 — الأهداف: Matheus Gonçalves (19') أهلي جدة، Wenderson Galeno (41') أهلي جدة، Jack Hendry (45') الاتفاق، Ivan Toney (90' ض.ج) أهلي جدة"
   },
   {
    "game_id": 4804785,
@@ -7408,7 +7436,8 @@
      ]
     }
    ],
-   "referee_ar_source": "yallakora.com"
+   "referee_ar_source": "yallakora.com",
+   "summary_text": "تعادل الجونة مع أبو قير للأسمدة 1-1 — الأهداف: Nour El Sayed (14' ض.ج) الجونة، Ziad Farag (90') أبو قير للأسمدة"
   },
   {
    "game_id": 4789398,
@@ -7677,7 +7706,8 @@
      ]
     }
    ],
-   "commentator_ar_source": "kooora.com"
+   "commentator_ar_source": "kooora.com",
+   "summary_text": "فاز القادسية على الحزم 6-1 — الأهداف: Julian Quinones (4') القادسية، Mateo Retegui (6') القادسية، Aboubacar Diakité (30') الحزم، Julian Quinones (38') القادسية، Julian Quinones (64') القادسية، Nacho Fernández (73') القادسية، Abdullah Al Salem (76') القادسية"
   },
   {
    "game_id": 4741956,
@@ -7912,7 +7942,8 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "summary_text": "فاز هال سيتي على توتنهام 2-0 — الأهداف: Antonín Kinský (10') هال سيتي، Oliver McBurnie (21' ض.ج) هال سيتي"
   },
   {
    "game_id": 4750757,
@@ -8249,7 +8280,8 @@
     }
    ],
    "referee_ar_source": "worker:match_center",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "summary_text": "تعادل إسبانيول مع سيلتا فيجو 1-1 — الأهداف: Javi Hernández (16') إسبانيول، Ilaix Moriba (84') سيلتا فيجو"
   },
   {
    "game_id": 4732596,
@@ -8495,7 +8527,8 @@
       "channels.json"
      ]
     }
-   ]
+   ],
+   "summary_text": "فاز مونزا على يوفنتوس 2-1 — الأهداف: Nick Woltemade (35') يوفنتوس، Idrissa Touré (77') مونزا، Federico Gatti (87') مونزا"
   },
   {
    "game_id": 4804783,
@@ -8747,7 +8780,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز بيراميدز على البنك الأهلي 2-0 — الأهداف: Mostafa Ziko (30') بيراميدز، Abdelrahman Magdi (90') بيراميدز"
   },
   {
    "game_id": 4804786,
@@ -8980,7 +9014,8 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "game_details.json",
-   "details_checked_at": "2026-12-15T11:37:28.623111+02:00"
+   "details_checked_at": "2026-12-15T11:37:28.623111+02:00",
+   "summary_text": "فاز الأهلي على بترول أسيوط 4-1 — الأهداف: Achraf Bencharki (7') الأهلي، Ali Mahmoud (61') الأهلي، Emam Ashour (63') الأهلي، Mohamed Eid (71') بترول أسيوط، Mohamed Hany (75') الأهلي"
   },
   {
    "game_id": 4732600,
@@ -9210,7 +9245,8 @@
       "channels.json"
      ]
     }
-   ]
+   ],
+   "summary_text": "فاز أتالانتا على جنوى 3-0 — الأهداف: Eljif Elmas (28') أتالانتا، Nikola Krstovic (56') أتالانتا، Gianluca Scamacca (90') أتالانتا"
   },
   {
    "game_id": 4804782,
@@ -9443,7 +9479,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز سموحة على الزمالك 1-0 — الأهداف: Mohamed Said Makrona (74') سموحة"
   },
   {
    "game_id": 4804784,
@@ -9688,7 +9725,8 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "summary_text": "فاز زد على بتروجت 5-2 — الأهداف: Badr Mousa (10') بتروجت، Ahmed Atef (36') زد، Abdo Gouda (51') زد، Abdelrahman El Banouby (75') زد، Abdelrahman El Banouby (81') زد، Tarek Alaa (89') زد، Abubakar Liadi (90') بتروجت"
   },
   {
    "game_id": 4882775,
@@ -9992,7 +10030,8 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "summary_text": "فاز الولايات المتحدة على Jamaica 4-0 — الأهداف: Cavan Sullivan (28') الولايات المتحدة، Julian Hall (54') الولايات المتحدة، Cavan Sullivan (76') الولايات المتحدة، Cade Cowell (90') الولايات المتحدة"
   },
   {
    "game_id": 4750754,
@@ -10334,7 +10373,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز ريال مدريد على أوساسونا 5-0 — الأهداف: Kylian Mbappe (23' ض.ج) ريال مدريد، Bernardo Silva (51') ريال مدريد، Arda Güler (69') ريال مدريد، Vinicius Júnior (77') ريال مدريد، Carlos Espí (87') ريال مدريد"
   },
   {
    "game_id": 4732593,
@@ -10553,7 +10593,8 @@
       "channels.json"
      ]
     }
-   ]
+   ],
+   "summary_text": "تعادل نابولي مع ميلان 1-1 — الأهداف: Christian Pulisic (46') ميلان، Scott McTominay (52') نابولي"
   },
   {
    "game_id": 4735173,
@@ -10777,7 +10818,8 @@
       "channels.json"
      ]
     }
-   ]
+   ],
+   "summary_text": "فاز مارسيليا على ليون 2-1 — الأهداف: Amine Gouiri (18') مارسيليا، Zachary Athekame (27') ليون، Amine Gouiri (35' ض.ج) مارسيليا"
   },
   {
    "game_id": 4741958,
@@ -11072,7 +11114,8 @@
       "channels.json"
      ]
     }
-   ]
+   ],
+   "summary_text": "فاز كريستال بالاس على مانشستر يونايتد 2-1 — الأهداف: Jean Philippe Mateta (35') كريستال بالاس، Jean Philippe Mateta (59') كريستال بالاس، Bryan Mbeumo (81') مانشستر يونايتد"
   },
   {
    "game_id": 4755310,
@@ -11319,7 +11362,8 @@
     }
    ],
    "referee_ar_source": "worker:match_center",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "summary_text": "فاز باير ليفركوزن على فيردر بريمن 3-0 — الأهداف: Christian Kofane (26') باير ليفركوزن، Afonso Moreira (51') باير ليفركوزن، Malik Tillman (88') باير ليفركوزن"
   },
   {
    "game_id": 4750753,
@@ -11670,7 +11714,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز ريال سوسيداد على خيتافي 2-0 — الأهداف: Carlos Soler (36') ريال سوسيداد، Mikel Oyarzabal (63' ض.ج) ريال سوسيداد"
   },
   {
    "game_id": 4732592,
@@ -11913,7 +11958,8 @@
     }
    ],
    "referee_ar_source": "worker:match_center",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "summary_text": "فاز بارما على فيورنتينا 1-0 — الأهداف: Nesta Elphege (38') بارما"
   },
   {
    "game_id": 4741959,
@@ -12255,7 +12301,8 @@
       "channels.json"
      ]
     }
-   ]
+   ],
+   "summary_text": "فاز أستون فيلا على كوفنتري 6-0 — الأهداف: Nicolas Jackson (13') أستون فيلا، Johan Manzambi (18') أستون فيلا، Nicolas Jackson (49') أستون فيلا، Alysson (78') أستون فيلا، Alysson (80') أستون فيلا، Nicolas Jackson (89') أستون فيلا"
   },
   {
    "game_id": 4755315,
@@ -12496,7 +12543,8 @@
     }
    ],
    "referee_ar_source": "worker:match_center",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "summary_text": "فاز هوفنهايم على بايرن ميونخ 3-1 — الأهداف: Adam Hložek (19' ض.ج) هوفنهايم، Nathaniel Brown (29') بايرن ميونخ، Adam Hložek (65') هوفنهايم، Fisnik Asllani (85') هوفنهايم"
   },
   {
    "game_id": 4735174,
@@ -12802,7 +12850,8 @@
      ]
     }
    ],
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "summary_text": "فاز رين على موناكو 4-2 — الأهداف: Eliezer Mayenda (25') رين، Folarin Balogun (29') موناكو، Esteban Lepaul (45') رين، Folarin Balogun (67') موناكو، Arnaud Nordin (73') رين، Boulaye Dia (78') رين"
   },
   {
    "game_id": 4918988,
@@ -13102,7 +13151,8 @@
     }
    ],
    "referee_ar_source": "worker:match_center",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "summary_text": "فاز إيطاليا تحت 17 على إسبانيا تحت 17 3-1 — الأهداف: Jacopo Landi (2') إيطاليا تحت 17، Ebrima Tunkara (6' ض.ج) إسبانيا تحت 17، Diego Perillo (40') إيطاليا تحت 17، Tommaso Casagrande (88') إيطاليا تحت 17"
   },
   {
    "game_id": 4750759,
@@ -13304,7 +13354,8 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "summary_text": "تعادل ديبورتيفو لاكورونيا مع أتلتيك بلباو 1-1 — الأهداف: Bil Nsongo (19') ديبورتيفو لاكورونيا، Diego Villares (85') أتلتيك بلباو"
   },
   {
    "game_id": 4892082,
@@ -13402,7 +13453,8 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "summary_text": "فاز الفيصلي على دوقرة 3-0 — الأهداف: Majdi Al-Attar (68') الفيصلي، Majdi Al-Attar (78') الفيصلي، Reziq Bani Hani (90' ض.ج) الفيصلي"
   },
   {
    "game_id": 4755314,
@@ -13652,7 +13704,8 @@
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
    "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
-   "venue_ar_source": "same_venue:match_previews.json"
+   "venue_ar_source": "same_venue:match_previews.json",
+   "summary_text": "فاز فرايبورج على ماينز 05 4-1 — الأهداف: Ransford Königsdörffer (1') ماينز 05، Igor Matanovic (8') فرايبورج، Igor Matanovic (35') فرايبورج، Jan-Niklas Beste (79') فرايبورج، Yuito Suzuki (86') فرايبورج"
   },
   {
    "game_id": 4732597,
@@ -13919,7 +13972,8 @@
       "channels.json"
      ]
     }
-   ]
+   ],
+   "summary_text": "تعادل إنتر ميلان مع تورينو 3-3 — الأهداف: Che Adams (8') تورينو، Nicolo Barella (14') إنتر ميلان، Rolando Mandragora (29') تورينو، Lautaro Martinez (50') إنتر ميلان، Giovanni Simeone (60') تورينو، Lautaro Martinez (89') إنتر ميلان"
   },
   {
    "game_id": 4735177,
@@ -14195,7 +14249,8 @@
     }
    ],
    "referee_ar_source": "worker:match_center",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "summary_text": "فاز لوريان على ليل 2-0 — الأهداف: Noah Mbamba (84') لوريان، Gabin Bernardeau (90' ض.ج) لوريان"
   },
   {
    "game_id": 4741952,
@@ -14477,7 +14532,8 @@
     }
    ],
    "referee_ar_source": "worker:match_center",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "summary_text": "تعادل سندرلاند مع نوتنجهام فورست 2-2 — الأهداف: Wilson Isidor (4') سندرلاند، Dan Ndoye (45') نوتنجهام فورست، Liam Delap (52') نوتنجهام فورست، Luke O'Nien (61') سندرلاند"
   },
   {
    "game_id": 4741960,
@@ -14776,7 +14832,8 @@
     }
    ],
    "referee_ar_source": "worker:match_center",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "summary_text": "فاز برايتون على إيفرتون 2-1 — الأهداف: Pascal Gross (21') برايتون، Charalampos Kostoulas (61') برايتون، Tyler Dibling (72') إيفرتون"
   },
   {
    "game_id": 4741961,
@@ -15094,7 +15151,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "فاز أرسنال على بورنموث 4-1 — الأهداف: Kai Havertz (9' ض.ج) أرسنال، James Hill (32') بورنموث، Martin Odegaard (52' ض.ج) أرسنال، Bruno Guimarães (56') أرسنال، Martin Odegaard (75') أرسنال"
   },
   {
    "game_id": 4750761,
@@ -15434,7 +15492,8 @@
      ]
     }
    ],
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "summary_text": "تعادل أتلتيكو مدريد مع فالنسيا 2-2 — الأهداف: Copete (18') أتلتيكو مدريد، Umar Sadiq (29') فالنسيا، Alex Grimaldo (34') أتلتيكو مدريد، Arnaut Danjuma (44') فالنسيا"
   },
   {
    "game_id": 4918989,
@@ -15679,7 +15738,8 @@
     }
    ],
    "referee_ar_source": "worker:match_center",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "summary_text": "فاز السنغال تحت 17 على فرنسا تحت 17 1-0 — الأهداف: S. Mbodji (50') السنغال تحت 17"
   },
   {
    "game_id": 4732595,
@@ -15982,7 +16042,8 @@
      ]
     }
    ],
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "summary_text": "فاز لاتسيو على روما 2-1 — الأهداف: Tijanni Noslin (4') لاتسيو، Donyell Malen (31') روما، Mattia Zaccagni (73' ض.ج) لاتسيو"
   }
  ]
 }
