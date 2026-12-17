@@ -1,0 +1,448 @@
+{
+ "updated_at": "2026-12-17T18:43:45+02:00",
+ "accounts_before": 27,
+ "accounts": [
+  {
+   "handle": "KoraPlusEG",
+   "kind": "goals",
+   "priority": true,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty_after_filter",
+   "browser_note": "no_tweets_dom",
+   "fallback": "syndication"
+  },
+  {
+   "handle": "beINSPORTS",
+   "kind": "goals",
+   "priority": true,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "browser_note": "no_tweets_dom",
+   "notes": [
+    "empty",
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "ADSportsTV",
+   "kind": "goals",
+   "priority": true,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "browser_note": "no_tweets_dom",
+   "notes": [
+    "empty",
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "thmanyahsports",
+   "kind": "news",
+   "priority": true,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "browser_note": "no_tweets_dom",
+   "notes": [
+    "empty",
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "JawlaSport",
+   "kind": "news",
+   "priority": true,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "browser_note": "no_tweets_dom",
+   "notes": [
+    "empty",
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "Fieldleague1",
+   "kind": "goals",
+   "priority": true,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "browser_note": "no_tweets_dom",
+   "notes": [
+    "empty",
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "arbhdd",
+   "kind": "goals",
+   "priority": true,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "browser_note": "no_tweets_dom",
+   "notes": [
+    "empty",
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "FabrizioRomano",
+   "kind": "news",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "David_Ornstein",
+   "kind": "news",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "SkySportsNews",
+   "kind": "news",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "BBCSport",
+   "kind": "news",
+   "priority": false,
+   "tweets": 16,
+   "goals": 0,
+   "news": 14,
+   "summaries": 0,
+   "method": "syndication",
+   "status": "ok",
+   "fallback": "syndication"
+  },
+  {
+   "handle": "ESPNFC",
+   "kind": "news",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "goal",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "433",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "Transfermarkt",
+   "kind": "news",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "Yallakora",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "FilGoal",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "KingFut",
+   "kind": "news",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "AhlyNews",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "ZamalekNews",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "AlNassrFC_EN",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "realmadriden",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "ManUtd",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "LFC",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "Arsenal",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "PSG_inside",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  },
+  {
+   "handle": "FCBarcelona",
+   "kind": "goals",
+   "priority": false,
+   "tweets": 0,
+   "goals": 0,
+   "news": 0,
+   "summaries": 0,
+   "method": null,
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
+  }
+ ],
+ "notes": [],
+ "methods": {
+  "browser": 0,
+  "dom": 0,
+  "browser-net": 0,
+  "syndication": 1,
+  "nitter": 0,
+  "embed": 0
+ },
+ "accounts_after": 27,
+ "summary": {
+  "accounts_total": 27,
+  "accounts_ok": 1,
+  "accounts_login_wall": 0,
+  "accounts_empty_or_blocked": 26,
+  "tweets": 16,
+  "goals_posts_total": 0,
+  "goals_new_clips": 0,
+  "goals_merged_into_existing": 0,
+  "goal_clips_total": 59,
+  "goal_clips_linked": 58,
+  "goal_clips_from_x": 0,
+  "goal_clips_with_x_source": 0,
+  "news_new_raw": 14,
+  "news_added_to_main": 14,
+  "news_x_total": 14,
+  "summaries_new": 0,
+  "downloads": 8
+ },
+ "duration_seconds": 1417.4
+}

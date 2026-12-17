@@ -1,8 +1,140 @@
 {
- "updated_at": "2026-12-17T15:56:18+02:00",
- "matches_count": 16,
- "clips_count": 57,
+ "updated_at": "2026-12-17T18:43:46+02:00",
+ "matches_count": 17,
+ "clips_count": 59,
  "by_match": {
+  "365-4789395": [
+   {
+    "id": "9c2a840a95fc",
+    "merge_base": "الرياض|الاتحاد|23",
+    "match_id": 4789395,
+    "match_in_fixtures": true,
+    "team": "الاتحاد",
+    "opponent": "الرياض",
+    "home_ar": "الرياض",
+    "away_ar": "الاتحاد",
+    "score_home": 0,
+    "score_away": 2,
+    "goal_no": 2,
+    "player_ar": "يوسف النصيري",
+    "assist_ar": "ستيفن بيرجوين",
+    "minute": 23,
+    "minute_label": "23",
+    "penalty": false,
+    "own_goal": false,
+    "post_url": "https://t.me/MEDIAYSMSPORTS1/5214",
+    "telegram_link": "https://t.me/Offsideahdaff/397209",
+    "fingerprint": "9c2a840a95fc",
+    "channel": "MEDIAYSMSPORTS1",
+    "channels": [
+     "Offsideahdaff",
+     "OffsideOffside1",
+     "MEDIAYSMSPORTS1",
+     "YSMSPRZ72",
+     "mercato077",
+     "worldsport2"
+    ],
+    "sources": [
+     "https://t.me/MEDIAYSMSPORTS1/5214",
+     "https://t.me/Offsideahdaff/397209",
+     "https://t.me/OffsideOffside1/7222",
+     "https://t.me/YSMSPRZ72/124157",
+     "https://t.me/mercato077/166913",
+     "https://t.me/worldsport2/118447"
+    ],
+    "sources_count": 6,
+    "alt_posts": [
+     "https://t.me/Offsideahdaff/397209",
+     "https://t.me/OffsideOffside1/7222",
+     "https://t.me/MEDIAYSMSPORTS1/5214",
+     "https://t.me/YSMSPRZ72/124157",
+     "https://t.me/mercato077/166913",
+     "https://t.me/worldsport2/118447"
+    ],
+    "published_at": "2026-12-17T17:17:31+02:00",
+    "date": "2026-12-17",
+    "media_url": "https://cdn4.telesco.pe/file/43e9960fe5.mp4?token=UZrEFW0bm319rsFFwca7VP5RLVks5K2WjyjXcOKyYTStsJ48GK4_Eg10CMT0uAyqfirbOJ7se5q1rqdg3fuXw6BXw2ccaxs6vAT7k23Av0cysMZfzk33v7Cq7mFiDBdmjY94KO_KqWRNNuyxnziy-jplknLfSLFPQe93Wg8tHrk16tkmZw1iiRyhnX4MPjQxRW3addYBeaVwbco8ksbLypwJFTPe2zOvNhHQK-jastmndq7cj4UyOnI-rd9iM3aye2LetG8aqhHNHuC1LfSM7oLSr52yqxCyPZguDL01Sfk4StGEJdElr8z-aJO5TRBEZilZTr24YEOGwnUwnLRQwbXSzBGXCdp5Ma4YLV6MSBAwxxmNHHU4jttHzqV1cZBsWlo5IxIRelYrVp1cFjxemqxeVmszkuCpTkErTleP1Q6VG--qRH6amMcseaXOT2VgNPjoJCaqqhpT15diLS2EyeCiQJEUDy4UXmBXiZVXEAdxIO703AFFCsCIOwwpfIdda0Af6yVWR86oW-WgNHtyBUABORYOhng9sV8a_0vQuHlgwKa6V0Sd-1YXGlJWB7UMH-jEdRYnwkw4y7SfFZi6MBvaeCn_yC92x4n-FwcsC4Y-ZP3Fl3u67EEdtWYXjmo9HRaJwE5jbaYD-vAy9vgRGTVsK1y56pWdGg7Yo1gMIeU",
+    "media_local": null,
+    "media_cdn": "https://cdn4.telesco.pe/file/43e9960fe5.mp4?token=UZrEFW0bm319rsFFwca7VP5RLVks5K2WjyjXcOKyYTStsJ48GK4_Eg10CMT0uAyqfirbOJ7se5q1rqdg3fuXw6BXw2ccaxs6vAT7k23Av0cysMZfzk33v7Cq7mFiDBdmjY94KO_KqWRNNuyxnziy-jplknLfSLFPQe93Wg8tHrk16tkmZw1iiRyhnX4MPjQxRW3addYBeaVwbco8ksbLypwJFTPe2zOvNhHQK-jastmndq7cj4UyOnI-rd9iM3aye2LetG8aqhHNHuC1LfSM7oLSr52yqxCyPZguDL01Sfk4StGEJdElr8z-aJO5TRBEZilZTr24YEOGwnUwnLRQwbXSzBGXCdp5Ma4YLV6MSBAwxxmNHHU4jttHzqV1cZBsWlo5IxIRelYrVp1cFjxemqxeVmszkuCpTkErTleP1Q6VG--qRH6amMcseaXOT2VgNPjoJCaqqhpT15diLS2EyeCiQJEUDy4UXmBXiZVXEAdxIO703AFFCsCIOwwpfIdda0Af6yVWR86oW-WgNHtyBUABORYOhng9sV8a_0vQuHlgwKa6V0Sd-1YXGlJWB7UMH-jEdRYnwkw4y7SfFZi6MBvaeCn_yC92x4n-FwcsC4Y-ZP3Fl3u67EEdtWYXjmo9HRaJwE5jbaYD-vAy9vgRGTVsK1y56pWdGg7Yo1gMIeU",
+    "media_size": 11133785,
+    "media_status": "cdn_only",
+    "thumb": "https://cdn4.telesco.pe/file/MryQQzb_AV1S1PfPj7i0xCxt07lT-VOjeWJpcNB8eXd1Rn7THtu0MKdsuu7quEuXbSu0osF1zC9LUlY7YVoIfghv11eoZUPE2sQevgQcwVNHm9YoAcU2yP1TKRUZ0bSTYNpVRq4NYHOuRT9e5s0sizOsirvss8hMcRrKRsolAKEvwqopbUK7X_yItAQRB1QOUqqXUlfSt7qL879HGKU3XiuXI48lFHAPWvP8eKa6fqsMXssfXCU0M6a4AQn6ADfhhldlgoUVdusae92IpFS48Cld-TqsMbqeeRuHImP_K4_2sL-QjH_8tbd6o5ErPMXhB2oQk89PuTDV9DtBEQbPfQ",
+    "thumb_local": "docs/assets/goals/4789395/5214.jpg",
+    "raw_text": "د 23' | هدف ثاني الاتحاد في مرمى الرياض. [0-2] ⚽️ يوسف النصيري. 🅰️ ستيفن بيرجوين.",
+    "media_kind": "video",
+    "match_key": "365-4789395",
+    "match_confidence": 1.0,
+    "confidence": 1.0,
+    "match_home_ar": "الرياض",
+    "match_away_ar": "الاتحاد",
+    "match_kickoff": "2026-12-17T16:45:00+02:00"
+   },
+   {
+    "id": "6a8f520470f8",
+    "merge_base": "الرياض|الاتحاد|11",
+    "match_id": 4789395,
+    "match_in_fixtures": true,
+    "team": "الاتحاد",
+    "opponent": "الرياض",
+    "home_ar": "الرياض",
+    "away_ar": "الاتحاد",
+    "score_home": 0,
+    "score_away": 1,
+    "goal_no": 1,
+    "player_ar": "يوسف النصيري",
+    "assist_ar": "ستيفن بيرجوين",
+    "minute": 11,
+    "minute_label": "11",
+    "penalty": false,
+    "own_goal": false,
+    "post_url": "https://t.me/MEDIAYSMSPORTS1/5213",
+    "telegram_link": "https://t.me/Offsideahdaff/397200",
+    "fingerprint": "6a8f520470f8",
+    "channel": "MEDIAYSMSPORTS1",
+    "channels": [
+     "Offsideahdaff",
+     "OffsideOffside1",
+     "MEDIAYSMSPORTS1",
+     "YSMSPRZ72",
+     "mercato077",
+     "worldsport2"
+    ],
+    "sources": [
+     "https://t.me/MEDIAYSMSPORTS1/5213",
+     "https://t.me/Offsideahdaff/397200",
+     "https://t.me/OffsideOffside1/7220",
+     "https://t.me/YSMSPRZ72/124152",
+     "https://t.me/mercato077/166911",
+     "https://t.me/worldsport2/118446"
+    ],
+    "sources_count": 6,
+    "alt_posts": [
+     "https://t.me/Offsideahdaff/397200",
+     "https://t.me/OffsideOffside1/7220",
+     "https://t.me/MEDIAYSMSPORTS1/5213",
+     "https://t.me/YSMSPRZ72/124152",
+     "https://t.me/mercato077/166911",
+     "https://t.me/worldsport2/118446"
+    ],
+    "published_at": "2026-12-17T17:00:58+02:00",
+    "date": "2026-12-17",
+    "media_url": "https://cdn4.telesco.pe/file/7dafb5c93b.mp4?token=RUY6py-hNeKafGVo5ho6QC7tRD6Mwb6Rm1n_GE5_HV_8oawwsWIRcTKo_Pcp1ZlPjlhbY_iRJ6KxxzP0JHdnw_aTeckv0IyeX3r6sCMfZS9WMjcv7rAIapm5rJM8G4SFTWwy8KIv0IPHNQHmiws4katj3I7HK4HmhtiMMwAFhYZmovVjoQgcMwznlXuLmQ_uJya4uILEysGR4rid89N4ZsngArNGqsrIgXBh43WJFoBnJCn7gbSjMfdlkdQDGRapkp8HyaMtRUFB7YEa9nAKtYHEbjwc1WNg3mHJ7x_M-CXM2MupTDQ6XRrfAtqm_uVDgGPQXDbG1vsZsosw-a8pExRJ2Fw3Zwh_LnwbzE6AJKzVKLaw2MVFv0EpFFEVe8E1A-_1p5rKDYuMKj2f0gz7oYXL-fsI1LVbpGc7MmjwghayhKPYL3nh3xbVFtuHUs6OoHLTLL-jpSnHeBLR7f5-KTZ2vAkl3pOnc-jPxaMt9GOPo4ULyiT6gMvV7emtTKGKvT-w-VFa9UpK-YFn_Vr6_AQ0Yf1wUHf2Z-AGXnMc5M4Pz6IaxBPMtsmsfOn0cIW9zpXYXiVfWxRSeCGhwjP3d6_OY1-opJBloFDSiQ6vMCt4cxcmbZHOW6TV2IN8q1Qg4W6dZ0KrFkmNRsN105da9bJBC-fFfGZIsJMBVV2hhZE",
+    "media_local": null,
+    "media_cdn": "https://cdn4.telesco.pe/file/7dafb5c93b.mp4?token=RUY6py-hNeKafGVo5ho6QC7tRD6Mwb6Rm1n_GE5_HV_8oawwsWIRcTKo_Pcp1ZlPjlhbY_iRJ6KxxzP0JHdnw_aTeckv0IyeX3r6sCMfZS9WMjcv7rAIapm5rJM8G4SFTWwy8KIv0IPHNQHmiws4katj3I7HK4HmhtiMMwAFhYZmovVjoQgcMwznlXuLmQ_uJya4uILEysGR4rid89N4ZsngArNGqsrIgXBh43WJFoBnJCn7gbSjMfdlkdQDGRapkp8HyaMtRUFB7YEa9nAKtYHEbjwc1WNg3mHJ7x_M-CXM2MupTDQ6XRrfAtqm_uVDgGPQXDbG1vsZsosw-a8pExRJ2Fw3Zwh_LnwbzE6AJKzVKLaw2MVFv0EpFFEVe8E1A-_1p5rKDYuMKj2f0gz7oYXL-fsI1LVbpGc7MmjwghayhKPYL3nh3xbVFtuHUs6OoHLTLL-jpSnHeBLR7f5-KTZ2vAkl3pOnc-jPxaMt9GOPo4ULyiT6gMvV7emtTKGKvT-w-VFa9UpK-YFn_Vr6_AQ0Yf1wUHf2Z-AGXnMc5M4Pz6IaxBPMtsmsfOn0cIW9zpXYXiVfWxRSeCGhwjP3d6_OY1-opJBloFDSiQ6vMCt4cxcmbZHOW6TV2IN8q1Qg4W6dZ0KrFkmNRsN105da9bJBC-fFfGZIsJMBVV2hhZE",
+    "media_size": 11276065,
+    "media_status": "cdn_only",
+    "thumb": "https://cdn4.telesco.pe/file/QEx-LVMPQWK_Uk-1pOE6Y2stlf9Z2c5CFRAgdmg8dLnTT0yLKGzj5l2bWzoy1sLL9tdpsibozSsGkTUW_RB2loKpOWsgzgeojpyV9LT5AM3fES9_rlkZt-EVYVAHEf5x1cjLpV9joTWtTsK9-orYtCUvXgLL7UsB5MeDflO63RxA1SOWG8nP1Rp8CR7aD0WEnhV5VcDRsyfvBmoAtRNd4Nnw7OsdyMp7DXqbT_luzuLkNlvcmZm7sMO_2ZWuGOD0UzV3bAz1yLf1Ps5DMknEkRgx57GLa6G155ulFpl--rv8Zi4CN0305iWOhYBv4a_kSx7_37RwrbD77i0elhVVhA",
+    "thumb_local": "docs/assets/goals/4789395/5213.jpg",
+    "raw_text": "د 11' | هدف أول الاتحاد في مرمى الرياض. [0-1] ⚽️ يوسف النصيري. 🅰️ ستيفن بيرجوين.",
+    "media_kind": "video",
+    "match_key": "365-4789395",
+    "match_confidence": 1.0,
+    "confidence": 1.0,
+    "match_home_ar": "الرياض",
+    "match_away_ar": "الاتحاد",
+    "match_kickoff": "2026-12-17T16:45:00+02:00"
+   }
+  ],
   "365-4906027": [
    {
     "id": "9a7d505a7537",
@@ -1349,12 +1481,12 @@
     "confidence": 0.95
    }
   ],
-  "365-4921306": [
+  "4921306": [
    {
     "id": "cd0d64e2d5ea",
     "merge_base": "باريس سان جيرمان|صن داونز|87",
     "match_id": 4921306,
-    "match_in_fixtures": true,
+    "match_in_fixtures": false,
     "team": "باريس سان جيرمان",
     "opponent": "صن داونز",
     "home_ar": "باريس سان جيرمان",
@@ -1394,8 +1526,8 @@
     "thumb_local": "docs/assets/goals/tg-da83744a04/7198.jpg",
     "raw_text": "د87' | هدف ثانٍ لـ باريس سان جيرمان ضد صن داونز. [2-0] ⚽ كوينتين ندجانتو. 🎯 ميكا غوتس.",
     "media_kind": "video",
-    "match_key": "365-4921306",
-    "match_confidence": 0.95,
+    "match_key": 4921306,
+    "match_confidence": 0.0,
     "match_home_ar": "باريس سان جيرمان",
     "match_away_ar": "ماميلودي صن داونز",
     "match_kickoff": "2026-12-16T18:00:00+02:00",
@@ -1407,13 +1539,13 @@
     ],
     "telegram_link": "https://t.me/OffsideOffside1/7198",
     "fingerprint": "cd0d64e2d5ea",
-    "confidence": 0.95
+    "confidence": 0.0
    },
    {
     "id": "f4aa2d61fc5e",
     "merge_base": "باريس سان جيرمان|ضن داونز|44",
     "match_id": 4921306,
-    "match_in_fixtures": true,
+    "match_in_fixtures": false,
     "team": "باريس سان جيرمان",
     "opponent": "ضن داونز",
     "home_ar": "باريس سان جيرمان",
@@ -1449,8 +1581,8 @@
     "thumb_local": "docs/assets/goals/tg-552d8b88be/7187.jpg",
     "raw_text": "د44' | هدف أول لـ باريس سان جيرمان ضد ضن داونز. [1-0] ⚽ فيران توريس. 🎯 عثمان ديمبيلي.",
     "media_kind": "video",
-    "match_key": "365-4921306",
-    "match_confidence": 0.95,
+    "match_key": 4921306,
+    "match_confidence": 0.0,
     "match_home_ar": "باريس سان جيرمان",
     "match_away_ar": "ماميلودي صن داونز",
     "match_kickoff": "2026-12-16T18:00:00+02:00",
@@ -1460,7 +1592,7 @@
      "https://t.me/fastergoal30/55075"
     ],
     "fingerprint": "f4aa2d61fc5e",
-    "confidence": 0.95
+    "confidence": 0.0
    }
   ],
   "365-4789399": [
