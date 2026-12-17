@@ -125,6 +125,35 @@ object NewsFeed {
         return null
     }
 
+    /** 0.89.x: أخبار كل فريق من news_by_team.json → teams.<اسم الفريق>[] */
+    fun parseByTeam(text: String): Map<String, List<NewsItem>> {
+        val root = runCatching { JSONObject(text) }.getOrNull() ?: return emptyMap()
+        val teams = root.optJSONObject("teams") ?: return emptyMap()
+        val out = LinkedHashMap<String, List<NewsItem>>()
+        val keys = teams.keys()
+        while (keys.hasNext()) {
+            val team = keys.next()
+            val items = teams.optJSONArray(team) ?: continue
+            val list = mutableListOf<NewsItem>()
+            for (index in 0 until items.length()) {
+                val item = items.optJSONObject(index) ?: continue
+                val title = item.optString("title").trim()
+                if (title.isBlank()) continue
+                list += NewsItem(
+                    title = title,
+                    source = item.optString("source").trim().ifBlank { null },
+                    link = item.optString("link").trim().ifBlank { null },
+                    publishedAt = item.optString("published_at").trim().ifBlank { null },
+                    image = item.optString("image").trim().ifBlank { null },
+                    body = textOf(item, "summary", "body", "content"),
+                    images = imagesFrom(item),
+                )
+            }
+            if (list.isNotEmpty()) out[team] = list
+        }
+        return out
+    }
+
     /** الوقت النسبي بالمصري: «دلوقتي»، «من ساعتين»، «من 3 أيام». */
     fun relativeTime(publishedAt: String?, now: Instant = Instant.now()): String? {
         val raw = publishedAt ?: return null

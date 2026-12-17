@@ -1,9 +1,5 @@
 package com.saqoula.tv.ui
 
-import androidx.compose.foundation.layout.PaddingValues
-
-import androidx.compose.ui.zIndex
-
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -11,15 +7,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,14 +26,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.FavoritesRepository
+import com.saqoula.tv.data.NewsFeed
+import com.saqoula.tv.data.NewsItem
 import com.saqoula.tv.data.TeamMatch
 import com.saqoula.tv.data.TeamProfile
 import com.saqoula.tv.data.TeamStanding
@@ -56,12 +55,10 @@ import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * شاشة «المفضلة» — الفرق اللي المستخدم ضافها بـ«★» من صفحة تفاصيل المباراة.
+ * شاشة «المفضلة» — كل فريق مفضل له قسم لوحده:
+ * كارت الفريق بلونه وشعاره، مبارياته الجاية، آخر نتائجه، وأخباره من news_by_team.json.
  *
- * على اليمين قايمة الفرق المفضلة (بتتحفظ في SharedPreferences باسم saqoula_favorites)،
- * وعلى الشمال مباريات الفريق المختار الجاية: كروت من matches.json بتفتح صفحة التفاصيل،
- * ولو مفيش كروت بيعرض أقرب مبارياته من ملف الفريق team_<club>.json.
- * كل البيانات من الملفات المنشورة؛ لو مفيش نت الشاشة بتعرض اللي عندها من غير كراش.
+ * الفرق الافتراضية: الأهلي · ريال مدريد · مانشستر يونايتد (من غير برشلونة).
  */
 @Composable
 fun FavoritesScreen(
@@ -73,8 +70,8 @@ fun FavoritesScreen(
 
     val context = LocalContext.current
     val favorites = FavoritesRepository.teams
-    var selectedTeam by remember { mutableStateOf("") }
     var profiles by remember { mutableStateOf<Map<String, TeamProfile>>(emptyMap()) }
+    var newsByTeam by remember { mutableStateOf<Map<String, List<NewsItem>>>(emptyMap()) }
 
     LaunchedEffect(matches) {
         val clubIds = matches.map { it.clubId }.filter { it.isNotBlank() }.distinct()
@@ -86,26 +83,9 @@ fun FavoritesScreen(
         if (loaded.isNotEmpty()) profiles = loaded
     }
 
-    // الفريق المختار، ولو مفيش اختيار (أو اتشال) بنرجع لأول فريق في المفضلة.
-    val activeName: String = favorites
-        .firstOrNull { FavoritesRepository.sameTeam(it, selectedTeam) }
-        ?: favorites.firstOrNull().orEmpty()
-
-    val activeProfile: TeamProfile? = if (activeName.isBlank()) {
-        null
-    } else {
-        profiles.values.firstOrNull { profile ->
-            teamKeys(activeName).any { key -> key in teamKeys(profile.clubName, profile.standing?.teamName) }
-        }
-    }
-
-    val upcoming: List<ClubMatch> = remember(matches, activeName) {
-        if (activeName.isBlank()) {
-            emptyList()
-        } else {
-            matches
-                .filter { match -> match.status != "finished" && involves(match, activeName) }
-                .sortedBy { matchOrder(it) }
+    LaunchedEffect(Unit) {
+        RemoteData.newsByTeam()?.let { loaded ->
+            if (loaded.isNotEmpty()) newsByTeam = loaded
         }
     }
 
@@ -114,10 +94,9 @@ fun FavoritesScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
             Row(
-                // 0.55.0: هيدر ثابت 46dp بخلفية DeepNavy (بره أي سكرول).
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(HEADER_HEIGHT_DP.dp)
@@ -140,22 +119,12 @@ fun FavoritesScreen(
                         text = if (favorites.isEmpty()) {
                             "لسه مفيش فرق — ضيف فريق من صفحة تفاصيل المباراة"
                         } else {
-                            "${favorites.size} فريق • مبارياتهم الجاية"
+                            "${favorites.size} فرق • مبارياتهم ونتائجهم وأخبارهم"
                         },
                         color = Muted,
                         fontSize = SaqoulaType.caption,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                if (activeName.isNotBlank()) {
-                    val teamToRemove = activeName
-                    ChipButton(
-                        label = "★ إزالة $teamToRemove",
-                        onAction = {
-                            FavoritesRepository.remove(context, teamToRemove)
-                            selectedTeam = ""
-                        },
                     )
                 }
             }
@@ -164,96 +133,28 @@ fun FavoritesScreen(
                 TvEmptyState(
                     icon = "★",
                     title = "مفيش فرق في المفضلة لسه",
-                    hint = "افتح أي مباراة من «كل المباريات» واضغط «★» جنب اسم الفريق — الفرق هتظهر هنا بمبارياتها الجاية.",
+                    hint = "افتح أي مباراة من «كل المباريات» واضغط «★» جنب اسم الفريق — الفرق هتظهر هنا بمبارياتها وأخبارها.",
                     actionLabel = "رجوع للمباريات",
                     onAction = onBack,
                     tech = "saqoula_favorites • 0 فريق",
                     modifier = Modifier.fillMaxWidth().weight(1f),
                 )
             } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
-                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+                LazyColumn(
+                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                    contentPadding = PaddingValues(bottom = SaqoulaSpace.S8),
+                    verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
                 ) {
-                    LazyColumn(
-                        modifier = Modifier.width(340.dp).fillMaxHeight().clipToBounds(),
-                        contentPadding = PaddingValues(top = 0.dp),
-                        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-                    ) {
-                        itemsIndexed(items = favorites) { index, team ->
-                            FavoriteTeamRow(
+                    favorites.forEach { team ->
+                        item(key = "team-$team") {
+                            FavoriteTeamSection(
                                 team = team,
-                                index = index,
-                                selected = FavoritesRepository.sameTeam(team, activeName),
-                                onSelect = { selectedTeam = team },
+                                matches = matches,
+                                profile = profileFor(team, profiles),
+                                news = newsFor(team, newsByTeam),
+                                onOpenMatch = onOpenMatch,
+                                onRemove = { FavoritesRepository.remove(context, team) },
                             )
-                        }
-                    }
-
-                    Column(
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-                    ) {
-                        Text(
-                            text = if (activeName.isBlank()) "اختار فريق" else "مباريات $activeName الجاية",
-                            color = SoftWhite,
-                            fontSize = SaqoulaType.bodyLarge,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        val standing = standingText(activeProfile?.standing)
-                        if (standing != null) {
-                            Text(
-                                text = standing,
-                                color = Gold,
-                                fontSize = SaqoulaType.caption,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-
-                        if (upcoming.isNotEmpty()) {
-                            LazyColumn(
-                                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
-                                contentPadding = PaddingValues(top = 0.dp),
-                                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-                            ) {
-                                itemsIndexed(items = upcoming) { index, match ->
-                                    FavoriteMatchCard(
-                                        match = match,
-                                        index = index,
-                                        onOpen = onOpenMatch,
-                                    )
-                                }
-                            }
-                        } else {
-                            Text(
-                                text = "مفيش مباريات جاية للفريق ده في البيانات المنشورة دلوقتي",
-                                color = Muted,
-                                fontSize = SaqoulaType.caption,
-                            )
-                            val next: List<TeamMatch> = activeProfile?.nextMatches.orEmpty().take(6)
-                            if (next.isEmpty()) {
-                                Text(
-                                    text = "ملف الفريق لسه مش متاح — لو النت رجع هيتحدث لوحده",
-                                    color = Muted,
-                                    fontSize = SaqoulaType.caption,
-                                )
-                            } else {
-                                Text(
-                                    text = "من ملف الفريق",
-                                    color = Gold,
-                                    fontSize = SaqoulaType.caption,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                next.forEach { teamMatch ->
-                                    NextMatchRow(
-                                        match = teamMatch,
-                                        teamName = activeProfile?.standing?.teamName ?: activeName,
-                                    )
-                                }
-                            }
                         }
                     }
                 }
@@ -263,77 +164,179 @@ fun FavoritesScreen(
 }
 
 @Composable
-private fun FavoriteTeamRow(
+private fun FavoriteTeamSection(
     team: String,
-    index: Int,
-    selected: Boolean,
-    onSelect: () -> Unit,
+    matches: List<ClubMatch>,
+    profile: TeamProfile?,
+    news: List<NewsItem>,
+    onOpenMatch: (ClubMatch) -> Unit,
+    onRemove: () -> Unit,
 ) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    val accent = teamAccent(team)
     val logo = ClubDirectory.logoFor(team)
+    val shape = RoundedCornerShape(SaqoulaRadius.M)
 
-    Row(
+    val upcoming: List<ClubMatch> = remember(matches, team) {
+        matches
+            .filter { match -> match.status != "finished" && involves(match, team) }
+            .sortedBy { matchOrder(it) }
+            .take(3)
+    }
+    val nextFromProfile: List<TeamMatch> = if (upcoming.isEmpty()) {
+        profile?.nextMatches.orEmpty().take(3)
+    } else {
+        emptyList()
+    }
+    val recentClub: List<ClubMatch> = remember(matches, team) {
+        matches
+            .filter { match -> match.status == "finished" && involves(match, team) }
+            .sortedByDescending { matchOrder(it) }
+            .take(3)
+    }
+    val recentProfile: List<TeamMatch> = if (recentClub.isEmpty()) {
+        profile?.lastMatches.orEmpty()
+            .filter { it.homeScore != null && it.awayScore != null }
+            .takeLast(3)
+            .reversed()
+    } else {
+        emptyList()
+    }
+
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .entranceStagger(index)
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
-            .pressBounce()
-            .background(
-                color = when {
-                    selected -> Gold.copy(alpha = 0.16f)
-                    focused -> CardNavyHigh
-                    else -> CardNavy
-                },
-                shape = shape,
-            )
-            .border(1.dp, if (selected || focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable { onSelect() }
-            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            .background(CardNavy, shape)
+            .border(1.dp, accent.copy(alpha = 0.55f), shape)
+            .padding(SaqoulaSpace.S12),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
-        RemoteImage(url = logo, size = 32.dp, letter = team)
-        Text(
-            text = team,
-            color = if (selected) Gold else SoftWhite,
-            fontSize = SaqoulaType.body,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            text = if (selected) "★ مختار" else "★",
-            color = if (selected) Gold else Muted,
-            fontSize = SaqoulaType.caption,
-        )
+        // رأس القسم: شعار الفريق ولونه المميز وترتيبه.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(accent.copy(alpha = 0.14f), RoundedCornerShape(SaqoulaRadius.S))
+                .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .height(40.dp)
+                    .background(accent, RoundedCornerShape(SaqoulaRadius.Xs)),
+            )
+            RemoteImage(url = logo, size = 40.dp, letter = team)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = team,
+                    color = accent,
+                    fontSize = SaqoulaType.bodyLarge,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                val standing = standingText(profile?.standing)
+                if (standing != null) {
+                    Text(
+                        text = standing,
+                        color = Muted,
+                        fontSize = SaqoulaType.caption,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            ChipButton(label = "★ إزالة", onAction = onRemove)
+        }
+
+        // مباريات الفريق الجاية.
+        SectionTitle(text = "مباريات $team الجاية", color = accent)
+        if (upcoming.isNotEmpty()) {
+            upcoming.forEach { match ->
+                FavoriteMatchCard(match = match, onOpen = onOpenMatch)
+            }
+        } else if (nextFromProfile.isNotEmpty()) {
+            nextFromProfile.forEach { teamMatch ->
+                NextMatchRow(match = teamMatch, teamName = profile?.standing?.teamName ?: team)
+            }
+        } else {
+            EmptySectionLine(text = "مفيش مباريات جاية للفريق ده في البيانات المنشورة دلوقتي")
+        }
+
+        // آخر النتائج.
+        SectionTitle(text = "آخر نتائج $team", color = accent)
+        if (recentClub.isNotEmpty()) {
+            recentClub.forEach { match ->
+                FinishedMatchRow(match = match)
+            }
+        } else if (recentProfile.isNotEmpty()) {
+            recentProfile.forEach { teamMatch ->
+                ResultRow(match = teamMatch, teamName = profile?.standing?.teamName ?: team)
+            }
+        } else {
+            EmptySectionLine(text = "مفيش نتائج حديثة متاحة للفريق ده دلوقتي")
+        }
+
+        // أخبار الفريق.
+        SectionTitle(text = "أخبار $team", color = accent)
+        if (news.isNotEmpty()) {
+            news.take(4).forEach { item ->
+                NewsRow(item = item, accent = accent)
+            }
+        } else {
+            EmptySectionLine(text = "مفيش أخبار للفريق ده في آخر 72 ساعة")
+        }
     }
+}
+
+@Composable
+private fun SectionTitle(text: String, color: Color) {
+    Text(
+        text = text,
+        color = color,
+        fontSize = SaqoulaType.caption,
+        fontWeight = FontWeight.Bold,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+@Composable
+private fun EmptySectionLine(text: String) {
+    Text(
+        text = text,
+        color = Muted,
+        fontSize = SaqoulaType.caption,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(CardNavyHigh, RoundedCornerShape(SaqoulaRadius.S))
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
+    )
 }
 
 /** كارت مباراة جاية للفريق: بيفتح صفحة التفاصيل زي كروت الرئيسية. */
 @Composable
 private fun FavoriteMatchCard(
     match: ClubMatch,
-    index: Int,
     onOpen: (ClubMatch) -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(SaqoulaRadius.M)
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
     val statusColor = matchStatusColor(match)
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .entranceStagger(index)
-            .focusLift(focused, cornerRadius = SaqoulaRadius.M)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .background(if (focused) CardNavyHigh else CardNavy, shape)
+            .background(if (focused) CardNavyHigh else DeepNavy, shape)
             .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onOpen(match) }
-            .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S12),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -351,9 +354,9 @@ private fun FavoriteMatchCard(
             Row(
                 modifier = Modifier
                     .background(statusColor.copy(alpha = 0.18f), RoundedCornerShape(SaqoulaRadius.Xs))
-                    .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S4),
+                    .padding(horizontal = SaqoulaSpace.S8, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
             ) {
                 if (isLiveMatch(match)) PulseDot(dotSize = 8.dp)
                 Text(
@@ -372,13 +375,13 @@ private fun FavoriteMatchCard(
         ) {
             RemoteImage(
                 url = ClubDirectory.logoFor(match.homeNameAr, match.home),
-                size = 28.dp,
+                size = 26.dp,
                 letter = match.home,
             )
             Text(
                 text = matchTeamName(match.home, match.homeNameAr),
                 color = SoftWhite,
-                fontSize = SaqoulaType.bodyLarge,
+                fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -387,13 +390,13 @@ private fun FavoriteMatchCard(
             Text(
                 text = matchScoreText(match),
                 color = Gold,
-                fontSize = SaqoulaType.bodyLarge,
+                fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.Bold,
             )
             Text(
                 text = matchTeamName(match.away, match.awayNameAr),
                 color = SoftWhite,
-                fontSize = SaqoulaType.bodyLarge,
+                fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -401,21 +404,97 @@ private fun FavoriteMatchCard(
             )
             RemoteImage(
                 url = ClubDirectory.logoFor(match.awayNameAr, match.away),
-                size = 28.dp,
+                size = 26.dp,
                 letter = match.away,
             )
         }
     }
 }
 
-/** سطر مباراة من ملف الفريق (team_<club>.json) لما مفيش كارت كامل في matches.json. */
+/** صف مباراة منتهية من matches.json. */
+@Composable
+private fun FinishedMatchRow(match: ClubMatch) {
+    val date = dayOf(match.kickoff, matchDateLine(match))
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
+            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.S))
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        Text(
+            text = date,
+            color = Muted,
+            fontSize = SaqoulaType.caption,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.width(96.dp),
+        )
+        Text(
+            text = matchTeamName(match.home, match.homeNameAr),
+            color = SoftWhite,
+            fontSize = SaqoulaType.caption,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = matchScoreText(match),
+            color = Gold,
+            fontSize = SaqoulaType.body,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            text = matchTeamName(match.away, match.awayNameAr),
+            color = SoftWhite,
+            fontSize = SaqoulaType.caption,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+/** صف مباراة منتهية من ملف الفريق (team_<club>.json). */
+@Composable
+private fun ResultRow(match: TeamMatch, teamName: String?) {
+    val line = teamMatchLine(match, teamName)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
+            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.S))
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        Text(
+            text = line.date,
+            color = Muted,
+            fontSize = SaqoulaType.caption,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            text = line.text,
+            color = SoftWhite,
+            fontSize = SaqoulaType.caption,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+/** سطر مباراة جاية من ملف الفريق (team_<club>.json) لما مفيش كارت كامل في matches.json. */
 @Composable
 private fun NextMatchRow(match: TeamMatch, teamName: String?) {
     val line = teamMatchLine(match, teamName)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+            .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
             .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.S))
             .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
@@ -435,6 +514,92 @@ private fun NextMatchRow(match: TeamMatch, teamName: String?) {
             overflow = TextOverflow.Ellipsis,
         )
     }
+}
+
+/** سطر خبر للفريق: العنوان + المصدر والوقت النسبي. */
+@Composable
+private fun NewsRow(item: NewsItem, accent: Color) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    val meta = listOfNotNull(
+        item.source?.takeIf { it.isNotBlank() },
+        NewsFeed.relativeTime(item.publishedAt),
+    ).joinToString(" • ")
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
+            .background(if (focused) CardNavyHigh else DeepNavy, shape)
+            .border(1.dp, if (focused) accent else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Text(
+            text = item.title,
+            color = SoftWhite,
+            fontSize = SaqoulaType.caption,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        if (meta.isNotEmpty()) {
+            Text(
+                text = meta,
+                color = accent,
+                fontSize = SaqoulaType.caption,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+private fun profileFor(team: String, profiles: Map<String, TeamProfile>): TeamProfile? {
+    val keys = teamKeys(team)
+    if (keys.isEmpty()) return null
+    return profiles.values.firstOrNull { profile ->
+        keys.any { key -> key in teamKeys(profile.clubName, profile.standing?.teamName) }
+    }
+}
+
+private fun newsFor(team: String, byTeam: Map<String, List<NewsItem>>): List<NewsItem> {
+    if (byTeam.isEmpty()) return emptyList()
+    val keys = teamKeys(team)
+    val direct = byTeam.entries
+        .filter { (key, _) -> teamKeys(key).any { it in keys } }
+        .flatMap { it.value }
+    val result = if (direct.isNotEmpty()) {
+        direct
+    } else {
+        val norm = FavoritesRepository.normalize(team)
+        byTeam.entries
+            .filter { (key, _) -> norm.isNotBlank() && (key.contains(norm) || norm.contains(key)) }
+            .flatMap { it.value }
+    }
+    return result
+        .distinctBy { it.title }
+        .sortedByDescending { it.publishedAt.orEmpty() }
+}
+
+private fun teamAccent(team: String): Color {
+    val key = FavoritesRepository.normalize(team)
+    val badge = ClubDirectory.badgeFor(team)
+    val names = listOfNotNull(team, badge?.name, badge?.nameAr).joinToString(" ") { FavoritesRepository.normalize(it) }
+    return when {
+        names.contains("اهلي") || names.contains("ahly") -> Color(0xFFE53935)
+        names.contains("ريال") || names.contains("real madrid") || names.contains("madrid") -> Color(0xFFF5C542)
+        names.contains("يونايتد") || names.contains("united") || names.contains("مانشستر") -> Color(0xFFFF7043)
+        key.isBlank() -> Gold
+        else -> Gold
+    }
+}
+
+private fun dayOf(kickoff: String?, fallback: String): String {
+    val raw = kickoff?.trim().orEmpty()
+    if (raw.length >= 10 && raw[4] == '-' && raw[7] == '-') return raw.substring(0, 10)
+    return fallback
 }
 
 private fun standingText(standing: TeamStanding?): String? {

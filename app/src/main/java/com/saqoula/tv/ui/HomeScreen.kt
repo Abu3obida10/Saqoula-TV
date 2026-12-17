@@ -89,7 +89,6 @@ import com.saqoula.tv.data.PrayerTimes
 import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
-import com.saqoula.tv.data.TeamProfile
 import com.saqoula.tv.data.Verse
 import com.saqoula.tv.data.Verses
 import com.saqoula.tv.data.Weather
@@ -443,8 +442,6 @@ fun HomeScreen(
     var news by remember { mutableStateOf(SeedRepository.news(context)) }
     var weather by remember { mutableStateOf(WeatherRepository.load(context)) }
     var scorerPhotos by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
-    // 0.85.0: آخر 3 نتائج لكل نادي بيتعرضوا في كارت المباراة لو الملف متاح.
-    var teamForms by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     // 0.62.0: تفاصيل الكارت (القناة والمعلق والحكم والاستاد والأهداف) من fixtures.json،
     // بتتملى مرة واحدة وبتتدمج مع بيانات matches.json.
     var fixtureDetails by remember { mutableStateOf<Map<String, HomeFixtureDetail>>(emptyMap()) }
@@ -523,18 +520,6 @@ fun HomeScreen(
         if (photos.isNotEmpty()) scorerPhotos = photos
     }
 
-    // آخر 3 نتائج لكل نادي من team_<club>.json — لو متاحة بس.
-    LaunchedEffect(latestMatches) {
-        if (teamForms.isNotEmpty()) return@LaunchedEffect
-        val forms = mutableMapOf<String, String>()
-        val clubIds = latestMatches.map { it.clubId }.filter { it.isNotBlank() }.distinct()
-        for (clubId in clubIds) {
-            val profile = RemoteData.teamProfile(clubId) ?: continue
-            homeFormLine(profile)?.let { forms[clubId] = it }
-        }
-        if (forms.isNotEmpty()) teamForms = forms
-    }
-
     // 0.59.0: ساعة اليوم — الآية بتتغيّر كل ساعة بالظبط.
     val now = rememberMinuteClock()
     val hourStamp = now.toLocalDate().toEpochDay() * 24L + now.hour.toLong()
@@ -606,7 +591,6 @@ fun HomeScreen(
                                                 match,
                                                 fixtureDetails,
                                             ),
-                                            formLine = teamForms[match.clubId],
                                             modifier = Modifier
                                                 .weight(1f)
                                                 .fillMaxHeight()
@@ -1535,7 +1519,6 @@ private fun isOnline(context: Context): Boolean {
 @Composable
 private fun HomeMatchCard(
     data: RefCardData,
-    formLine: String? = null,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
 ) {
@@ -1660,12 +1643,10 @@ private fun HomeMatchCard(
             data.referee?.takeIf { it.isNotBlank() }?.let { "⚖ " + it },
             data.stadium?.takeIf { it.isNotBlank() }?.let { "🏟 " + it },
         )
-        val form = formLine?.trim().orEmpty()
         val hasInfo = data.homeGoals.isNotEmpty()
             || data.awayGoals.isNotEmpty()
             || topLine.isNotEmpty()
             || bottomLine.isNotEmpty()
-            || form.isNotEmpty()
         if (hasInfo) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -1676,7 +1657,6 @@ private fun HomeMatchCard(
                 if (data.awayGoals.isNotEmpty()) HomeGoalRow(goals = data.awayGoals, onStart = false)
                 if (topLine.isNotEmpty()) MatchDetailLine(parts = topLine)
                 if (bottomLine.isNotEmpty()) MatchDetailLine(parts = bottomLine)
-                if (form.isNotEmpty()) MatchDetailLine(parts = listOf(form), color = GoldSoft)
             }
         }
 
@@ -1709,38 +1689,6 @@ private fun MatchDetailLine(parts: List<String>, color: Color = Muted) {
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
-}
-
-/** آخر 3 نتائج لنادي من team_<club>.json بصيغة «فوز 2-1 · خسارة 0-2» — null لو مش متاحة. */
-private fun homeFormLine(profile: TeamProfile): String? {
-    val team = profile.clubName.trim()
-    if (team.isEmpty()) return null
-    val results = profile.lastMatches
-        .filter { it.homeScore != null && it.awayScore != null }
-        .takeLast(3)
-        .mapNotNull { match ->
-            val host = match.home.trim()
-            val guest = match.away.trim()
-            val homeSide = host.equals(team, ignoreCase = true)
-                || match.homeNameAr?.trim()?.equals(team, ignoreCase = true) == true
-            val awaySide = guest.equals(team, ignoreCase = true)
-                || match.awayNameAr?.trim()?.equals(team, ignoreCase = true) == true
-            val forGoals = when {
-                homeSide -> match.homeScore
-                awaySide -> match.awayScore
-                else -> null
-            } ?: return@mapNotNull null
-            val against = (if (homeSide) match.awayScore else match.homeScore)
-                ?: return@mapNotNull null
-            val label = when {
-                forGoals > against -> "فوز"
-                forGoals < against -> "خسارة"
-                else -> "تعادل"
-            }
-            "$label $forGoals-$against"
-        }
-    if (results.isEmpty()) return null
-    return "آخر ${results.size} نتائج: " + results.joinToString(" · ")
 }
 
 /**

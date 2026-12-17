@@ -98,6 +98,7 @@ object RemoteData {
         "weather.json",
         "news.json",
         "news_telegram.json",
+        "news_by_team.json",
         "clubs.json",
         "fixtures.json",
         "standings.json",
@@ -128,6 +129,10 @@ object RemoteData {
 
     /** الأخبار بعنوانها ومصدرها ووقتها ولينكها — لشاشة «الأخبار». */
     suspend fun newsItems(): List<NewsItem>? = fetch("news.json") { NewsFeed.parse(it) }
+
+    /** 0.89.x: أخبار الفرق المفضلة من news_by_team.json — كل فريق بأخباره في شاشة «المفضلة». */
+    suspend fun newsByTeam(): Map<String, List<NewsItem>>? =
+        fetch("news_by_team.json") { NewsFeed.parseByTeam(it) }
 
     /** كل مباريات اليوم + الـ7 أيام الجاية من البطولات المهمة — لتبويب «كل المباريات». */
     suspend fun fixtures(): List<Fixture>? = fetch("fixtures.json") { FixturesRepository.parse(it) }

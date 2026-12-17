@@ -26,6 +26,11 @@ object FavoritesRepository {
     /** أقصى عدد فرق في المفضلة — الجهاز 1 جيجا، والقايمة بتتعرض كلها على الشاشة. */
     const val MAX_TEAMS = 12
 
+    /** 0.89.x: الفرق المفضلة الافتراضية — الأهلي وريال مدريد ومانشستر يونايتد (من غير برشلونة). */
+    val DEFAULT_TEAMS = listOf("الأهلي", "ريال مدريد", "مانشستر يونايتد")
+
+    private val BLOCKED_TEAMS = setOf("برشلونة", "barcelona", "fc barcelona", "barça", "barca")
+
     var teams by mutableStateOf<List<String>>(emptyList())
         private set
 
@@ -91,12 +96,13 @@ object FavoritesRepository {
             prefs(context).getString(KEY_TEAMS, null)
         } catch (error: Exception) {
             null
-        } ?: return emptyList()
+        } ?: return DEFAULT_TEAMS
         return try {
             val array = JSONArray(raw)
             (0 until array.length())
                 .mapNotNull { index -> array.optString(index).trim().ifBlank { null } }
                 .distinctBy { normalize(it) }
+                .filterNot { normalize(it) in BLOCKED_TEAMS }
                 .take(MAX_TEAMS)
         } catch (error: Exception) {
             emptyList()
