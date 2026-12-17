@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
+import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
@@ -460,6 +461,11 @@ fun FaithNowPlaying(modifier: Modifier = Modifier) {
             onAction = {
                 SaqoulaAudio.toggle(playback.key, playback.title, playback.subtitle, playback.url)
             },
+        )
+        FaithChip(
+            label = "فتح المشغل",
+            selected = false,
+            onAction = { AudioPlayback.requestOpenPlayer() },
         )
         FaithChip(
             label = "إنهاء",

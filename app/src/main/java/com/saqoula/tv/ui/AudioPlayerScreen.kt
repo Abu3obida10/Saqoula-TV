@@ -136,7 +136,7 @@ private fun audioStyleFor(kind: AudioKind): AudioStyle {
 private val SLEEP_OPTIONS = listOf(10, 15, 30, 45, 60)
 
 @Composable
-fun AudioPlayerScreen(onBack: () -> Unit) {
+fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
     BackHandler { onBack() }
     val playback = AudioPlayback.state
     val style = audioStyleFor(playback?.track?.kind ?: AudioKind.OTHER)
@@ -160,12 +160,23 @@ fun AudioPlayerScreen(onBack: () -> Unit) {
                 modifier = Modifier.fillMaxWidth().weight(1f),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = "اختار سورة أو ابتهال أو إذاعة عشان المشغّل يشتغل",
-                    color = Muted,
-                    fontSize = 18.sp,
-                    textAlign = TextAlign.Center,
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(
+                        text = "اختار سورة أو ابتهال أو إذاعة عشان المشغّل يشتغل",
+                        color = Muted,
+                        fontSize = 18.sp,
+                        textAlign = TextAlign.Center,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FaithChip(label = "القرآن", selected = false, onAction = { onOpenRoute("quran") })
+                        FaithChip(label = "القرّاء", selected = false, onAction = { onOpenRoute("reciters") })
+                        FaithChip(label = "الابتهالات", selected = false, onAction = { onOpenRoute("ibtihalat") })
+                        FaithChip(label = "الإذاعات", selected = false, onAction = { onOpenRoute("radio") })
+                    }
+                }
             }
         }
         return
