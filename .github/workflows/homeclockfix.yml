@@ -22,7 +22,7 @@ jobs:
           s = p.read_text(encoding='utf-8')
           def rep(old, new):
               global s
-              assert s.count(old) == 1, 'not unique/found: ' + old[:60]
+              assert s.count(old) == 1, 'not unique/found: ' + old[:70]
               s = s.replace(old, new, 1)
 
           rep('''private val clockSecondsFormat = DateTimeFormatter.ofPattern("HH:mm:ss", arabicLocale)
@@ -34,13 +34,8 @@ jobs:
 
           rep('''"$gregorian • $hijri".isolated()''', '''ltrNumbersIn("$gregorian • $hijri")''')
 
-          rep('''        OneLineText(
-              text = clockSecondsFormat.format(tick).isolated(),
-              color = SoftWhite,''',
-              '''        val clockText = remember(tick) { ltr(clockSecondsFormat.format(tick)) }
-              OneLineText(
-              text = clockText,
-              color = SoftWhite,''')
+          rep('''text = clockSecondsFormat.format(tick).isolated(),''',
+              '''text = remember(tick) { ltr(clockSecondsFormat.format(tick)) },''')
 
           rep('''OneLineText(text = notice.isolated(), color = Live, size = 12.sp)''',
               '''OneLineText(text = ltrNumbersIn(notice), color = Live, size = 12.sp)''')
@@ -54,18 +49,17 @@ jobs:
           rep('''text = prayerTimeFormat.format(time).isolated(),''',
               '''text = ltr(prayerTimeFormat.format(time)),''')
 
-          rep('''            Text(
-              text = "${weather.now.tempC}°",''',
-              '''            Text(
-              text = ltr("${weather.now.tempC}°"),''')
+          rep('''text = "${weather.now.tempC}°",''',
+              '''text = ltr("${weather.now.tempC}°"),''')
 
           rep('''text = (weather.now.feelsLikeC?.let { "بيحس زي $it°" } ?: weather.city).isolated(),''',
               '''text = ltrNumbersIn(weather.now.feelsLikeC?.let { "بيحس زي $it°" } ?: weather.city),''')
 
-          rep('''OneLineText(text = day.day, color = Muted, size = 15.sp)
-              OneLineText(text = "${day.high}°".isolated(), color = SoftWhite, size = 20.sp)''',
-              '''OneLineText(text = ltrNumbersIn(day.day), color = Muted, size = 15.sp)
-              OneLineText(text = ltr("${day.high}°"), color = SoftWhite, size = 20.sp)''')
+          rep('''OneLineText(text = day.day, color = Muted, size = 15.sp)''',
+              '''OneLineText(text = ltrNumbersIn(day.day), color = Muted, size = 15.sp)''')
+
+          rep('''OneLineText(text = "${day.high}°".isolated(), color = SoftWhite, size = 20.sp)''',
+              '''OneLineText(text = ltr("${day.high}°"), color = SoftWhite, size = 20.sp)''')
 
           rep('''text = data.clockLine.orEmpty(),''',
               '''text = data.clockLine?.let { ltrNumbersIn(it) }.orEmpty(),''')
