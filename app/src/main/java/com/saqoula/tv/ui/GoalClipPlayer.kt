@@ -1,6 +1,7 @@
 package com.saqoula.tv.ui
 
 import android.content.Context
+import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -54,32 +55,23 @@ import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SoftWhite
-import java.net.HttpURLConnection
-import java.net.URL
+import java.io.File
 import java.util.Locale
-import org.json.JSONArray
-import org.json.JSONObject
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 
 /**
- * 0.89.0 — مشغّل أهداف المباريات ملء الشاشة + مشغّل ذكي بكل البدائل:
+ * 0.88.6 — مشغّل أهداف المباريات ملء الشاشة:
  *
- * - الترتيب: media_url ← sources[] ← alternatives[] ← telegram_link / أي لينك بديل
- *   (المصادر بتتقرا من goal_clips.json لكل هدف، ولو الشبكة فشلت بيجرّب media_url وpost_url).
- *   أول مصدر يشتغل يتشغّل؛ ولو واحد فشل ينتقل للتاني بهدوء من غير رسالة خطأ.
- * - بوستات تليجرام بتتحوّل لرابط الفيديو المباشر من صفحة embed، فلو الـCDN مات
- *   المشغل بيكمّل من تليجرام لوحده.
- * - تحت شارة المصدر: «من <المصدر>» + عدّاد المصادر + زر «بدائل تانية» لو فيه أكتر من واحد.
- * - «حاول تاني» يبدأ من أول المصادر مش نفس اللينك.
+ * - الفيديو ملء الشاشة Crop-to-fill (RESIZE_MODE_ZOOM) — مفيش حواف سودا يمين ولا شمال
+ *   ولا نص شاشة فاضي.
  * - تحكم كامل بالريموت: تشغيل/إيقاف · -10 ثواني · +10 ثواني · السابق/التالي ·
- *   شريط تقدّم ذهبي + الوقت LTR، والضغط يظهر/يخفي التحكم من غير ما يوقف البث.
+ *   شريط تقدّم ذهبي + الوقت LTR، وشريط علوي (رجوع + عنوان + المصدر).
+ * - الضغط على الفيديو يظهر/يخفي التحكم والشريط العلوي من غير ما يوقف البث.
+ * - «أهداف أكث» شريط أفقي صغير تحت؛ لو مفيش أهداف تانية بيختفي وياخد الفيديو الشاشة.
  */
 
 private const val PLAYER_BLACK = 0xFF05080F
 private const val SEEK_STEP_MS = 10_000L
-private const val RAW_BASE = "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/"
 
 @Composable
 fun GoalClipPlayerScreen(
@@ -137,9 +129,6 @@ fun GoalClipPlayerScreen(
     val previous = playable.getOrNull(index - 1)
     val next = playable.getOrNull(index + 1)
 
-    var candidates by remember(current.id) { mutableStateOf<List<ClipSource>>(emptyList()) }
-    var sourcesReady by remember(current.id) { mutableStateOf(false) }
-    var sourceIndex by remember(current.id) { mutableStateOf(0) }
     var attempt by remember(current.id) { mutableStateOf(0) }
     var failed by remember(current.id) { mutableStateOf(false) }
     var loading by remember(current.id) { mutableStateOf(true) }
@@ -150,42 +139,15 @@ fun GoalClipPlayerScreen(
 
     val exo = remember(current.id) { ExoPlayer.Builder(context).build() }
 
-    LaunchedEffect(current.id) {
-        val remote = withContext(Dispatchers.IO) { loadRemoteSources(current.id) }
-        candidates = mergeSources(current, remote)
-        sourcesReady = true
-    }
-
-    LaunchedEffect(current.id, attempt, sourceIndex, candidates, sourcesReady) {
-        if (!sourcesReady) return@LaunchedEffect
+    LaunchedEffect(current.id, attempt) {
         failed = false
         loading = true
         positionMs = 0L
         durationMs = 0L
         controlsVisible = true
         runCatching { SaqoulaAudio.stop() }
-        val source = candidates.getOrNull(sourceIndex)
-        if (source == null) {
-            loading = false
-            failed = true
-            return@LaunchedEffect
-        }
         runCatching {
-            exo.stop()
-            exo.clearMediaItems()
-        }
-        val direct = withContext(Dispatchers.IO) { resolveDirect(source) }
-        if (direct.isNullOrBlank()) {
-            if (sourceIndex < candidates.lastIndex) {
-                sourceIndex += 1
-            } else {
-                loading = false
-                failed = true
-            }
-            return@LaunchedEffect
-        }
-        runCatching {
-            exo.setMediaItem(MediaItem.fromUri(direct))
+            exo.setMediaItem(MediaItem.fromUri(mediaUri(context, current)))
             exo.prepare()
             exo.playWhenReady = true
         }
@@ -208,11 +170,7 @@ fun GoalClipPlayerScreen(
 
             override fun onPlayerError(error: PlaybackException) {
                 loading = false
-                if (sourceIndex < candidates.lastIndex) {
-                    sourceIndex += 1
-                } else {
-                    failed = true
-                }
+                failed = true
             }
         }
         exo.addListener(listener)
@@ -250,11 +208,6 @@ fun GoalClipPlayerScreen(
         exo.seekTo(target.coerceAtMost(limit))
         positionMs = target
     }
-
-    val activeSource = candidates.getOrNull(sourceIndex)
-    val sourceLabel = activeSource?.label?.trim()?.takeIf { it.isNotEmpty() }
-        ?: activeSource?.host?.trim()?.takeIf { it.isNotEmpty() }
-        ?: current.channel?.trim().orEmpty()
 
     Box(
         modifier = Modifier
@@ -307,17 +260,11 @@ fun GoalClipPlayerScreen(
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        text = "جرّبنا كل المصادر المتاحة — ممكن الفيديو اتشال أو النت قطع",
+                        text = "ممكن يكون الفيديو اتشال أو النت قطع",
                         color = Muted,
                         fontSize = 12.sp,
                     )
-                    WatchNowButton(
-                        label = "حاول تاني",
-                        onClick = {
-                            sourceIndex = 0
-                            attempt += 1
-                        },
-                    )
+                    WatchNowButton(label = "حاول تاني", onClick = { attempt += 1 })
                 }
             }
         } else if (loading) {
@@ -332,7 +279,7 @@ fun GoalClipPlayerScreen(
             ) {
                 PulseDot(dotSize = 8.dp)
                 Text(
-                    text = if (sourceLabel.isNotEmpty()) "بيحمّل من $sourceLabel…" else "بيحمّل الهدف…",
+                    text = "بيحمّل الهدف…",
                     color = Live,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
@@ -341,7 +288,7 @@ fun GoalClipPlayerScreen(
         }
 
         if (controlsVisible) {
-            // الشريط العلوي: رجوع + العنوان + شارة المصدر + عدّاد المصادر + بدائل تانية.
+            // الشريط العلوي: رجوع + العنوان + المصدر.
             Row(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
@@ -352,46 +299,22 @@ fun GoalClipPlayerScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 ChipButton(label = "رجوع", onAction = onBack)
-                Column(
+                Text(
+                    text = refLtr(ltrNumbersIn(current.titleLine())),
+                    color = Gold,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(1.dp),
-                ) {
+                )
+                val channel = current.channel?.trim().orEmpty()
+                if (channel.isNotEmpty()) {
                     Text(
-                        text = refLtr(ltrNumbersIn(current.titleLine())),
-                        color = Gold,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
+                        text = "من " + channel,
+                        color = Muted,
+                        fontSize = 11.sp,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        if (sourceLabel.isNotEmpty()) {
-                            Text(
-                                text = "من $sourceLabel",
-                                color = Muted,
-                                fontSize = 11.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                        if (candidates.isNotEmpty()) {
-                            Text(
-                                text = ltr("${sourceIndex + 1}/${candidates.size} مصادر"),
-                                color = Muted,
-                                fontSize = 11.sp,
-                                maxLines = 1,
-                            )
-                        }
-                    }
-                }
-                if (candidates.size > 1) {
-                    WatchNowButton(
-                        label = "بدائل تانية",
-                        compact = true,
-                        onClick = { sourceIndex = (sourceIndex + 1) % candidates.size },
                     )
                 }
             }
@@ -468,7 +391,7 @@ fun GoalClipPlayerScreen(
             }
         }
 
-        // «أهداف أكتر» — شريط أفقي صغير تحت، وبيختفي لو مفيش أهداف تانية.
+        // «أهداف أكث» — شريط أفقي صغير تحت، وبيختفي لو مفيش أهداف تانية.
         if (others.isNotEmpty()) {
             Column(
                 modifier = Modifier
@@ -575,7 +498,7 @@ private fun MoreGoalChip(clip: GoalClip, onPlay: () -> Unit) {
     }
 }
 
-/** زرار ذهبي صغير بيتنقل بالريموت — «شاهد الآن» / «حاول تاني» / «بدائل تانية». */
+/** زرار ذهبي صغير بيتنقل بالريموت — «شاهد الآن» / «حاول تاني». */
 @Composable
 fun WatchNowButton(
     label: String = "شاهد الآن",
@@ -614,183 +537,26 @@ private fun formatClock(ms: Long): String {
     return String.format(Locale.US, "%d:%02d", minutes, seconds)
 }
 
-/** يبني قائمة المصادر بالترتيب: media_url ← sources[] ← alternatives[] ← telegram_link. */
-private data class ClipSource(
-    val type: String = "web",
-    val url: String = "",
-    val label: String? = null,
-    val host: String? = null,
-)
-
-private fun mergeSources(clip: GoalClip, remote: List<ClipSource>): List<ClipSource> {
-    val out = LinkedHashMap<String, ClipSource>()
-    fun add(source: ClipSource?) {
-        val raw = source?.url?.trim().orEmpty()
-        if (raw.isEmpty()) return
-        val url = absoluteUrl(raw)
-        val key = url.substringBefore('#').trimEnd('/').lowercase()
-        if (!out.containsKey(key)) out[key] = source!!.copy(url = url)
-    }
-
-    clip.mediaUrl?.trim()?.takeIf { it.isNotEmpty() }?.let { media ->
-        val url = absoluteUrl(media)
-        val type = when {
-            media.startsWith("docs/") || media.startsWith("assets/") -> "local"
-            media.lowercase().contains(".mp4") || media.contains(".m3u8") -> "cdn"
-            else -> "video"
-        }
-        val label = clip.channel?.trim()?.takeIf { it.isNotEmpty() } ?: hostOf(url)
-        add(ClipSource(type = if (url.contains("t.me/")) "telegram" else type, url = url, label = label, host = hostOf(url)))
-    }
-    remote.forEach { add(it) }
-    clip.postUrl?.trim()?.takeIf { it.isNotEmpty() }?.let { link ->
-        val url = absoluteUrl(link)
-        val label = clip.channel?.trim()?.takeIf { it.isNotEmpty() } ?: "تليجرام"
-        add(ClipSource(type = "telegram", url = url, label = label, host = hostOf(url)))
-    }
-    return out.values.toList()
+/** المسار المحلي الأول، وبعده لينك media_url. */
+private fun mediaUri(context: Context, clip: GoalClip): Uri {
+    val local = localFile(context, clip)
+    if (local != null) return Uri.fromFile(local)
+    return Uri.parse(clip.videoUrl.orEmpty())
 }
 
-/** يقرا sources[] و alternatives[] و telegram_link لهدف واحد من goal_clips.json (كاش دقيقة). */
-private fun loadRemoteSources(clipId: String): List<ClipSource> {
-    val now = System.currentTimeMillis()
-    synchronized(sourcesCacheLock) {
-        if (sourcesCacheMap.isNotEmpty() && now - sourcesCacheAt < 60_000L) {
-            return sourcesCacheMap[clipId].orEmpty()
+private fun localFile(context: Context, clip: GoalClip): File? {
+    val name = clip.id
+        .filter { char -> char.isLetterOrDigit() || char == '-' || char == '_' }
+        .ifBlank { "clip" }
+    val folders = listOf(
+        File(context.filesDir, "goal_clips"),
+        File(context.cacheDir, "goal_clips"),
+    )
+    folders.forEach { folder ->
+        listOf("mp4", "mkv", "webm", "m4a", "mp3").forEach { suffix ->
+            val file = File(folder, "$name.$suffix")
+            if (file.isFile && file.length() > 0L) return file
         }
     }
-    var connection: HttpURLConnection? = null
-    val map = HashMap<String, List<ClipSource>>()
-    try {
-        val url = RAW_BASE + "docs/data/goal_clips.json"
-        connection = (URL(url).openConnection() as HttpURLConnection).apply {
-            requestMethod = "GET"
-            connectTimeout = 8_000
-            readTimeout = 8_000
-            setRequestProperty("Cache-Control", "no-cache")
-            setRequestProperty("User-Agent", "SaqoulaTV")
-        }
-        if (connection.responseCode !in 200..299) return emptyList()
-        val body = connection.inputStream.bufferedReader().use { it.readText() }
-        val root = JSONObject(body)
-        val items = root.optJSONArray("items") ?: JSONArray()
-        for (i in 0 until items.length()) {
-            val item = items.optJSONObject(i) ?: continue
-            val id = item.optString("id").trim()
-            if (id.isEmpty()) continue
-            val list = ArrayList<ClipSource>()
-            list += parseSourceArray(item.optJSONArray("sources"))
-            list += parseSourceArray(item.optJSONArray("alternatives"))
-            val tg = item.optString("telegram_link").trim()
-            if (tg.isNotEmpty() && tg != "null") {
-                list += ClipSource(type = "telegram", url = absoluteUrl(tg), label = item.optString("channel"), host = hostOf(absoluteUrl(tg)))
-            }
-            map[id] = list
-        }
-        synchronized(sourcesCacheLock) {
-            sourcesCacheMap = map
-            sourcesCacheAt = now
-        }
-        return map[clipId].orEmpty()
-    } catch (error: Exception) {
-        return emptyList()
-    } finally {
-        connection?.disconnect()
-    }
-}
-
-private fun parseSourceArray(array: JSONArray?): List<ClipSource> {
-    if (array == null) return emptyList()
-    val out = ArrayList<ClipSource>()
-    for (i in 0 until array.length()) {
-        when (val raw = array.opt(i)) {
-            is JSONObject -> {
-                val url = raw.optString("url").trim().takeIf { it.isNotEmpty() && it != "null" } ?: continue
-                val absolute = absoluteUrl(url)
-                val type = raw.optString("type").trim().takeIf { it.isNotEmpty() && it != "null" } ?: guessType(absolute)
-                out += ClipSource(
-                    type = type,
-                    url = absolute,
-                    label = raw.optString("label").trim().takeIf { it.isNotEmpty() && it != "null" },
-                    host = raw.optString("host").trim().takeIf { it.isNotEmpty() && it != "null" } ?: hostOf(absolute),
-                )
-            }
-            is String -> {
-                val url = raw.trim()
-                if (url.isNotEmpty() && url != "null") {
-                    val absolute = absoluteUrl(url)
-                    out += ClipSource(type = guessType(absolute), url = absolute, host = hostOf(absolute))
-                }
-            }
-        }
-    }
-    return out
-}
-
-private fun guessType(url: String): String {
-    val lower = url.lowercase()
-    return when {
-        lower.contains("t.me/") || lower.contains("telegram.me/") -> "telegram"
-        lower.contains("youtube.com") || lower.contains("youtu.be") -> "youtube"
-        lower.contains("x.com/") || lower.contains("twitter.com/") -> "x"
-        lower.contains("docs/assets/") -> "local"
-        lower.endsWith(".mp4") || lower.contains(".mp4?") || lower.contains(".m3u8") -> "video"
-        else -> "web"
-    }
-}
-
-private val sourcesCacheLock = Any()
-@Volatile private var sourcesCacheAt = 0L
-@Volatile private var sourcesCacheMap: Map<String, List<ClipSource>> = emptyMap()
-
-private fun absoluteUrl(raw: String): String {
-    val url = raw.trim()
-    if (url.startsWith("http://") || url.startsWith("https://")) return url
-    if (url.startsWith("docs/") || url.startsWith("assets/")) return RAW_BASE + url.trimStart('/')
-    if (url.startsWith("t.me/") || url.startsWith("telegram.me/")) return "https://$url"
-    if (url.startsWith("//")) return "https:$url"
-    return url
-}
-
-private fun hostOf(url: String): String? {
-    val cleaned = url.substringAfter("://", url).substringBefore('/').lowercase()
-    return cleaned.takeIf { it.isNotBlank() && it.contains('.') }
-}
-
-/**
- * الفيديو المباشر يفضل زي ما هو. بوست تليجرام بنجيب منه رابط الفيديو المباشر
- * من صفحة الـembed بدل ما نعرض رسالة خطأ — فلو الـCDN مات المشغل يكمّل من تليجرام.
- */
-private fun resolveDirect(source: ClipSource): String? {
-    val url = absoluteUrl(source.url)
-    val isTelegram = source.type.equals("telegram", ignoreCase = true) ||
-        url.contains("t.me/") || url.contains("telegram.me/")
-    if (!isTelegram) return url
-
-    val post = url.replace("telegram.me/", "t.me/").substringBefore("?").trimEnd('/')
-    val embed = "$post?embed=1&mode=tme"
-    var connection: HttpURLConnection? = null
-    return try {
-        connection = (URL(embed).openConnection() as HttpURLConnection).apply {
-            requestMethod = "GET"
-            connectTimeout = 7_000
-            readTimeout = 7_000
-            setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 11) SaqoulaTV")
-            setRequestProperty("Accept-Language", "ar,en;q=0.8")
-        }
-        if (connection.responseCode !in 200..299) return null
-        val html = connection.inputStream.bufferedReader().use { it.readText() }
-        val patterns = listOf(
-            Regex("<video[^>]+src=[\"']([^\"']+)[\"']", RegexOption.IGNORE_CASE),
-            Regex("[\"'](https?://[^\"']+\\.(?:mp4|m3u8|webm)(?:\\?[^\"']*)?)[\"']", RegexOption.IGNORE_CASE),
-            Regex("contentUrl[\"']?\\s*[:=]\\s*[\"']([^\"']+)[\"']", RegexOption.IGNORE_CASE),
-        )
-        patterns.firstNotNullOfOrNull { regex ->
-            regex.find(html)?.groupValues?.getOrNull(1)?.replace("\\/", "/")
-        }
-    } catch (error: Exception) {
-        null
-    } finally {
-        connection?.disconnect()
-    }
+    return null
 }
