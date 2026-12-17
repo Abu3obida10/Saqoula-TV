@@ -4,6 +4,7 @@ import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import com.saqoula.tv.data.AudioPlayback
 
 /**
  * 0.88.0 — خدمة التشغيل في الخلفية: MediaSession على نفس الـExoPlayer المشترك
