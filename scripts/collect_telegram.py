@@ -1356,7 +1356,7 @@ def main(argv: list[str] | None = None) -> int:
             "news": len(news_items),
             "news_complete": sum(
                 1 for i in news_items
-                if i.get("title") and len(clean_excerpt(i.get("body") or "")) >= MIN_NEWS_CHARS
+                if i.get("title") and len(clean_excerpt(i.get("body") or "")) >= 40
             ),
             "lineups": len(lineups),
             "channels": len(channel_items),
