@@ -1,8 +1,59 @@
 {
-  "updated_at": "2026-12-17T21:13:36+02:00",
+  "updated_at": "2026-12-17T22:31:35+02:00",
   "note": "مباريات اكتشفناها من بوستات تيليجرام ومش في fixtures.json (نفس شكل match في fixtures عشان التطبيق يدمجها)",
-  "count": 32,
+  "count": 35,
   "items": [
+    {
+      "game_id": "tg-85148cffcc",
+      "home_ar": "أتالانتا",
+      "away_ar": "ميالبو سولفسبورغ",
+      "kickoff": "2026-12-17T00:00:00+02:00",
+      "time_known": false,
+      "competition": null,
+      "score_home": 1,
+      "score_away": 0,
+      "in_fixtures": false,
+      "source": "telegram",
+      "channel": "MEDIAYSMSPORTS1",
+      "post_url": "https://t.me/MEDIAYSMSPORTS1/5219",
+      "first_seen": "2026-12-17T22:11:16+02:00",
+      "last_post_at": "2026-12-17T22:28:05+02:00",
+      "goal_count": 3
+    },
+    {
+      "game_id": "tg-4bb8633440",
+      "home_ar": "موناكو",
+      "away_ar": "ينكولن ريد امبس",
+      "kickoff": "2026-12-17T00:00:00+02:00",
+      "time_known": false,
+      "competition": null,
+      "score_home": 1,
+      "score_away": 0,
+      "in_fixtures": false,
+      "source": "telegram",
+      "channel": "MEDIAYSMSPORTS1",
+      "post_url": "https://t.me/MEDIAYSMSPORTS1/5221",
+      "first_seen": "2026-12-17T22:26:31+02:00",
+      "last_post_at": "2026-12-17T22:26:39+02:00",
+      "goal_count": 2
+    },
+    {
+      "game_id": "tg-094333bd6d",
+      "home_ar": "أياكس أمستردام",
+      "away_ar": "خيتافي",
+      "kickoff": "2026-12-17T00:00:00+02:00",
+      "time_known": false,
+      "competition": null,
+      "score_home": 1,
+      "score_away": 0,
+      "in_fixtures": false,
+      "source": "telegram",
+      "channel": "Offsideahdaff",
+      "post_url": "https://t.me/Offsideahdaff/397262",
+      "first_seen": "2026-12-17T22:23:37+02:00",
+      "last_post_at": "2026-12-17T22:25:37+02:00",
+      "goal_count": 3
+    },
     {
       "game_id": "tg-e64e56eaa4",
       "home_ar": "أتلتيكو مدريد",
@@ -86,7 +137,7 @@
       "post_url": "https://t.me/Offsideahdaff/397114",
       "first_seen": "2026-12-16T22:13:50+02:00",
       "last_post_at": "2026-12-16T23:41:15+02:00",
-      "goal_count": 87
+      "goal_count": 93
     },
     {
       "game_id": "tg-a0f817927c",
@@ -103,7 +154,7 @@
       "post_url": "https://t.me/MEDIAYSMSPORTS1/5211",
       "first_seen": "2026-12-16T23:39:51+02:00",
       "last_post_at": "2026-12-16T23:39:51+02:00",
-      "goal_count": 4
+      "goal_count": 5
     },
     {
       "game_id": "tg-e06af78658",
@@ -120,7 +171,7 @@
       "post_url": "https://t.me/Offsideahdaff/397173",
       "first_seen": "2026-12-16T23:35:50+02:00",
       "last_post_at": "2026-12-16T23:36:42+02:00",
-      "goal_count": 13
+      "goal_count": 14
     },
     {
       "game_id": "tg-3cd9d4ed4c",
@@ -137,7 +188,7 @@
       "post_url": "https://t.me/Koortk_Goals/42657",
       "first_seen": "2026-12-16T23:37:16+02:00",
       "last_post_at": "2026-12-16T23:32:46+02:00",
-      "goal_count": 38
+      "goal_count": 42
     },
     {
       "game_id": "tg-36a88d308a",
@@ -153,8 +204,8 @@
       "channel": "Koortk_Goals",
       "post_url": "https://t.me/Koortk_Goals/42653",
       "first_seen": "2026-12-16T22:58:56+02:00",
-      "last_post_at": "2026-12-16T23:17:07+02:00",
-      "goal_count": 102
+      "last_post_at": "2026-12-16T23:21:57+02:00",
+      "goal_count": 106
     },
     {
       "game_id": "tg-1ec6d4e02b",
@@ -205,7 +256,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22338",
       "first_seen": "2026-12-16T21:40:36+02:00",
       "last_post_at": "2026-12-16T22:03:11+02:00",
-      "goal_count": 26
+      "goal_count": 28
     },
     {
       "game_id": "tg-360563b66d",
@@ -222,7 +273,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22337",
       "first_seen": "2026-12-16T21:40:36+02:00",
       "last_post_at": "2026-12-16T21:40:36+02:00",
-      "goal_count": 15
+      "goal_count": 16
     },
     {
       "game_id": "tg-3356798967",
@@ -239,7 +290,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22335",
       "first_seen": "2026-12-16T21:40:36+02:00",
       "last_post_at": "2026-12-16T21:40:36+02:00",
-      "goal_count": 25
+      "goal_count": 27
     },
     {
       "game_id": "tg-da83744a04",
@@ -307,7 +358,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22332",
       "first_seen": "2026-12-16T19:05:24+02:00",
       "last_post_at": "2026-12-16T19:14:09+02:00",
-      "goal_count": 36
+      "goal_count": 39
     },
     {
       "game_id": "tg-552d8b88be",
@@ -341,7 +392,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22331",
       "first_seen": "2026-12-16T18:38:04+02:00",
       "last_post_at": "2026-12-16T18:38:04+02:00",
-      "goal_count": 10
+      "goal_count": 11
     },
     {
       "game_id": "tg-885114af4b",
@@ -392,7 +443,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22323",
       "first_seen": "2026-12-15T21:40:34+02:00",
       "last_post_at": "2026-12-15T22:01:04+02:00",
-      "goal_count": 34
+      "goal_count": 36
     },
     {
       "game_id": "tg-d5a7cf99c3",
@@ -409,7 +460,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22325",
       "first_seen": "2026-12-15T21:46:15+02:00",
       "last_post_at": "2026-12-15T21:46:15+02:00",
-      "goal_count": 17
+      "goal_count": 18
     },
     {
       "game_id": "tg-11ee76de62",
@@ -426,7 +477,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22324",
       "first_seen": "2026-12-15T21:40:35+02:00",
       "last_post_at": "2026-12-15T21:40:35+02:00",
-      "goal_count": 17
+      "goal_count": 18
     },
     {
       "game_id": "tg-b5b1a570f6",
@@ -479,7 +530,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22320",
       "first_seen": "2026-12-15T19:15:19+02:00",
       "last_post_at": "2026-12-15T19:15:19+02:00",
-      "goal_count": 17
+      "goal_count": 18
     },
     {
       "game_id": "tg-d558bd7adf",
