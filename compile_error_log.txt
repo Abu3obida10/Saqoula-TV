@@ -1,0 +1,68 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+
+> Task :app:downloadAdan
+adan: adan_makkah مش اتحمّل من archive.org [[personal-link-tvqsks2lyazb-S7PG]] — `Illegal character in path at index 11: archive.org [[personal-link-tvqsks2lyazb-S7PG]]`
+adan: adan_makkah مش اتحمّل من archive.org [[personal-link-5a3dm9jy87cl-7TDY]] — `Illegal character in path at index 11: archive.org [[personal-link-5a3dm9jy87cl-7TDY]]`
+adan: adan_makkah مش اتحمّل من archive.org [[personal-link-t48x83y57w8t-T9VA]] — `Illegal character in path at index 11: archive.org [[personal-link-t48x83y57w8t-T9VA]]`
+adan: adan_makkah مش موجود — القايمة هتستخدم نغمة النظام
+adan: adan_madinah مش اتحمّل من archive.org [[personal-link-enk97y9kk85e-KEZ6]] — `Illegal character in path at index 11: archive.org [[personal-link-enk97y9kk85e-KEZ6]]`
+adan: adan_madinah مش اتحمّل من archive.org [[personal-link-axfwjmhnd4zh-TC3N]] — `Illegal character in path at index 11: archive.org [[personal-link-axfwjmhnd4zh-TC3N]]`
+adan: adan_madinah مش اتحمّل من archive.org [[personal-link-drbg5l7p2ztf-6HC4]] — `Illegal character in path at index 11: archive.org [[personal-link-drbg5l7p2ztf-6HC4]]`
+adan: adan_madinah مش موجود — القايمة هتستخدم نغمة النظام
+adan: adan_misr مش اتحمّل من archive.org [[personal-link-8h2jm7j34amj-FDXD]] — `Illegal character in path at index 11: archive.org [[personal-link-8h2jm7j34amj-FDXD]]`
+adan: adan_misr مش اتحمّل من archive.org [[personal-link-trcu7tf5s34t-T9U3]] — `Illegal character in path at index 11: archive.org [[personal-link-trcu7tf5s34t-T9U3]]`
+adan: adan_misr مش اتحمّل من archive.org [[personal-link-rmax79utznb7-WJHP]] — `Illegal character in path at index 11: archive.org [[personal-link-rmax79utznb7-WJHP]]`
+adan: adan_misr مش موجود — القايمة هتستخدم نغمة النظام
+adan: adan_archive مش اتحمّل من archive.org [[personal-link-nlfn9ym3uydr-M3LC]] — `Illegal character in path at index 11: archive.org [[personal-link-nlfn9ym3uydr-M3LC]]`
+adan: adan_archive مش اتحمّل من archive.org [[personal-link-7nw64sbf92jd-LF8T]] — `Illegal character in path at index 11: archive.org [[personal-link-7nw64sbf92jd-LF8T]]`
+adan: adan_archive مش موجود — القايمة هتستخدم نغمة النظام
+
+> Task :app:downloadFonts
+fonts: cairo_regular.ttf موجود بالفعل
+fonts: cairo_bold.ttf موجود بالفعل
+fonts: plex_regular.ttf موجود بالفعل
+fonts: plex_bold.ttf موجود بالفعل
+fonts: amiri_regular.ttf موجود بالفعل
+fonts: amiri_bold.ttf موجود بالفعل
+
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:mergeDebugResources
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+
+> Task :app:compileDebugKotlin
+e: file:///home/runner/work/Saqoula-TV/Saqoula-TV/app/src/main/java/com/saqoula/tv/audio/AudioPlaybackService.kt:19:9 Unresolved reference 'AudioPlayback'.
+e: file:///home/runner/work/Saqoula-TV/Saqoula-TV/app/src/main/java/com/saqoula/tv/audio/AudioPlaybackService.kt:20:22 Unresolved reference 'AudioPlayback'.
+
+> Task :app:compileDebugKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797483205611.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 37s
+17 actionable tasks: 16 executed, 1 up-to-date
