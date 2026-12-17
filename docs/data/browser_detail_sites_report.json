@@ -197,9 +197,40 @@
     "last5": 0,
     "standings": 0
    }
+  },
+  "fotmob": {
+   "status": "ok_no_match",
+   "url": "https://www.fotmob.com/",
+   "matched": 0,
+   "details": 0,
+   "fields_added": 0,
+   "channels_added": 0,
+   "notes": [],
+   "captured": 24,
+   "next_data": 7,
+   "days_ok": 0,
+   "http_status": 200,
+   "blocked": false,
+   "headed": false,
+   "challenge_passed": null,
+   "fotmob_matches_seen": 0,
+   "match_samples": [],
+   "source": "browser-fotmob",
+   "elapsed_s": 101.2,
+   "finished_at": "2026-12-17T13:49:45.434738+02:00",
+   "window_after": {
+    "channels": 35,
+    "satellites": 31,
+    "commentator": 23,
+    "referee": 43,
+    "venue": 71,
+    "lineups": 52,
+    "last5": 0,
+    "standings": 0
+   }
   }
  },
- "updated_at": "2026-12-17T13:47:55.788240+02:00",
+ "updated_at": "2026-12-17T13:49:45.434998+02:00",
  "window": {
   "back_days": 4,
   "ahead_days": 7,
