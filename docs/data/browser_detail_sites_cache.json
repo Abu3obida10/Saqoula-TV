@@ -1,5 +1,624 @@
 {
- "matches": {},
- "updated_at": "2026-12-17T13:49:45.447222+02:00",
+ "matches": {
+  "browser-365scores": {
+   "4789395": {
+    "url": "https://www.365scores.com/ar/football/game/4789395",
+    "referee": null,
+    "venue": "Prince Faisal bin Fahd Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 29
+   },
+   "4789397": {
+    "url": "https://www.365scores.com/ar/football/game/4789397",
+    "referee": null,
+    "venue": "Kingdom Arena",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 27
+   },
+   "4906049": {
+    "url": "https://www.365scores.com/ar/football/game/4906049",
+    "referee": null,
+    "venue": "Estadi Nacional",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 29
+   },
+   "4906050": {
+    "url": "https://www.365scores.com/ar/football/game/4906050",
+    "referee": null,
+    "venue": "Estadio Nuevo Mirandilla",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 28
+   },
+   "4828834": {
+    "url": "https://www.365scores.com/ar/football/game/4828834",
+    "referee": null,
+    "venue": "Olympiako Stadio Spyros Louis",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 33
+   },
+   "4828835": {
+    "url": "https://www.365scores.com/ar/football/game/4828835",
+    "referee": null,
+    "venue": "Estádio Municipal de Braga",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 31
+   },
+   "4828836": {
+    "url": "https://www.365scores.com/ar/football/game/4828836",
+    "referee": null,
+    "venue": "Alphamega Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 36
+   },
+   "4828837": {
+    "url": "https://www.365scores.com/ar/football/game/4828837",
+    "referee": null,
+    "venue": "Complex Sportiv Craiova",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 39
+   },
+   "4828838": {
+    "url": "https://www.365scores.com/ar/football/game/4828838",
+    "referee": null,
+    "venue": "Stadion Bâlgarska Armija",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 37
+   },
+   "4828839": {
+    "url": "https://www.365scores.com/ar/football/game/4828839",
+    "referee": null,
+    "venue": "Planet Group Arena",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 34
+   },
+   "4828840": {
+    "url": "https://www.365scores.com/ar/football/game/4828840",
+    "referee": null,
+    "venue": "Estadi de la FAF d'Encamp",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 37
+   },
+   "4828841": {
+    "url": "https://www.365scores.com/ar/football/game/4828841",
+    "referee": null,
+    "venue": "S. Dariaus ir S. Girėno stadionas",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 35
+   },
+   "4828842": {
+    "url": "https://www.365scores.com/ar/football/game/4828842",
+    "referee": null,
+    "venue": "Stadion Střelnice",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 37
+   },
+   "4828843": {
+    "url": "https://www.365scores.com/ar/football/game/4828843",
+    "referee": null,
+    "venue": "Stadion Rajko Mitić",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 36
+   },
+   "4828844": {
+    "url": "https://www.365scores.com/ar/football/game/4828844",
+    "referee": null,
+    "venue": "De Grolsch Veste",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 35
+   },
+   "4828845": {
+    "url": "https://www.365scores.com/ar/football/game/4828845",
+    "referee": null,
+    "venue": "Right to Dream Park",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 40
+   },
+   "4828846": {
+    "url": "https://www.365scores.com/ar/football/game/4828846",
+    "referee": null,
+    "venue": "Gradski Stadion",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 37
+   },
+   "4828847": {
+    "url": "https://www.365scores.com/ar/football/game/4828847",
+    "referee": null,
+    "venue": "Idraetspark",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 37
+   },
+   "4828848": {
+    "url": "https://www.365scores.com/ar/football/game/4828848",
+    "referee": null,
+    "venue": "AIL Arena",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 37
+   },
+   "4828849": {
+    "url": "https://www.365scores.com/ar/football/game/4828849",
+    "referee": null,
+    "venue": "New Balance Arena",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 34
+   },
+   "4828850": {
+    "url": "https://www.365scores.com/ar/football/game/4828850",
+    "referee": null,
+    "venue": "Stade Louis II",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 28
+   },
+   "4828851": {
+    "url": "https://www.365scores.com/ar/football/game/4828851",
+    "referee": null,
+    "venue": "Johan Cruijff Arena",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 34
+   },
+   "4887227": {
+    "url": "https://www.365scores.com/ar/football/game/4887227",
+    "referee": null,
+    "venue": "Highbury Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 34
+   },
+   "4906028": {
+    "url": "https://www.365scores.com/ar/football/game/4906028",
+    "referee": null,
+    "venue": "Estadio Municipal Adolfo Suárez",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 29
+   },
+   "4906037": {
+    "url": "https://www.365scores.com/ar/football/game/4906037",
+    "referee": null,
+    "venue": "Estadio Nuevo Los Cármenes",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 29
+   },
+   "4789396": {
+    "url": "https://www.365scores.com/ar/football/game/4789396",
+    "referee": null,
+    "venue": "Prince Mohammed Bin Fahd Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 22
+   },
+   "4789393": {
+    "url": "https://www.365scores.com/ar/football/game/4789393",
+    "referee": null,
+    "venue": "King Abdullah Sport City Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 28
+   },
+   "4886669": {
+    "url": "https://www.365scores.com/ar/football/game/4886669",
+    "referee": null,
+    "venue": "30 June Air Defence Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 25
+   },
+   "4732588": {
+    "url": "https://www.365scores.com/ar/football/game/4732588",
+    "referee": null,
+    "venue": "Stadio Benito Stirpe",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 23
+   },
+   "4886676": {
+    "url": "https://www.365scores.com/ar/football/game/4886676",
+    "referee": null,
+    "venue": "Stade Olympique Hammadi Agrebi",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 24
+   },
+   "4904316": {
+    "url": "https://www.365scores.com/ar/football/game/4904316",
+    "referee": null,
+    "venue": "Stade de Nelson Mandela",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 21
+   },
+   "4755309": {
+    "url": "https://www.365scores.com/ar/football/game/4755309",
+    "referee": null,
+    "venue": "Allianz Arena",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 29
+   },
+   "4732586": {
+    "url": "https://www.365scores.com/ar/football/game/4732586",
+    "referee": null,
+    "venue": "Stadio Ettore Giardiniero - Via del Mare",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 28
+   },
+   "4741949": {
+    "url": "https://www.365scores.com/ar/football/game/4741949",
+    "referee": null,
+    "venue": "Gtech Community Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 25
+   },
+   "4750743": {
+    "url": "https://www.365scores.com/ar/football/game/4750743",
+    "referee": null,
+    "venue": "Estadio Ramón Sánchez Pizjuán",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 27
+   },
+   "4886717": {
+    "url": "https://www.365scores.com/ar/football/game/4886717",
+    "referee": null,
+    "venue": "National Heroes Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 25
+   },
+   "4732583": {
+    "url": "https://www.365scores.com/ar/football/game/4732583",
+    "referee": null,
+    "venue": "MAPEI Stadium - Città del Tricolore",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 25
+   },
+   "4755300": {
+    "url": "https://www.365scores.com/ar/football/game/4755300",
+    "referee": null,
+    "venue": "URSAPHARM-Arena an der Kaiserlinde",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 24
+   },
+   "4755303": {
+    "url": "https://www.365scores.com/ar/football/game/4755303",
+    "referee": null,
+    "venue": "MEWA ARENA",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 23
+   },
+   "4755304": {
+    "url": "https://www.365scores.com/ar/football/game/4755304",
+    "referee": null,
+    "venue": "WWK Arena",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 22
+   },
+   "4755306": {
+    "url": "https://www.365scores.com/ar/football/game/4755306",
+    "referee": null,
+    "venue": "BayArena",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 29
+   },
+   "4741944": {
+    "url": "https://www.365scores.com/ar/football/game/4741944",
+    "referee": null,
+    "venue": "Etihad Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 28
+   },
+   "4741946": {
+    "url": "https://www.365scores.com/ar/football/game/4741946",
+    "referee": null,
+    "venue": "Elland Road",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 24
+   },
+   "4741951": {
+    "url": "https://www.365scores.com/ar/football/game/4741951",
+    "referee": null,
+    "venue": "Vitality Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 29
+   },
+   "4750742": {
+    "url": "https://www.365scores.com/ar/football/game/4750742",
+    "referee": null,
+    "venue": "Estadio de Mestalla",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 27
+   },
+   "4876356": {
+    "url": "https://www.365scores.com/ar/football/game/4876356",
+    "referee": null,
+    "venue": "Jaber Al-Ahmad International Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 36
+   },
+   "4886674": {
+    "url": "https://www.365scores.com/ar/football/game/4886674",
+    "referee": null,
+    "venue": "Cairo International Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 24
+   },
+   "4886675": {
+    "url": "https://www.365scores.com/ar/football/game/4886675",
+    "referee": null,
+    "venue": "Stade Olympique Hammadi Agrebi",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 24
+   },
+   "4886719": {
+    "url": "https://www.365scores.com/ar/football/game/4886719",
+    "referee": null,
+    "venue": "11 June Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 21
+   },
+   "4886721": {
+    "url": "https://www.365scores.com/ar/football/game/4886721",
+    "referee": null,
+    "venue": "Estádio 11 de Novembro",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 21
+   },
+   "4732585": {
+    "url": "https://www.365scores.com/ar/football/game/4732585",
+    "referee": null,
+    "venue": "San Siro Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 29
+   },
+   "4741945": {
+    "url": "https://www.365scores.com/ar/football/game/4741945",
+    "referee": null,
+    "venue": "Anfield",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 30
+   },
+   "4750745": {
+    "url": "https://www.365scores.com/ar/football/game/4750745",
+    "referee": null,
+    "venue": "Estadio El Sadar",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 32
+   },
+   "4755307": {
+    "url": "https://www.365scores.com/ar/football/game/4755307",
+    "referee": null,
+    "venue": "Red Bull Arena (Wals-Siezenheim)",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 29
+   },
+   "4886671": {
+    "url": "https://www.365scores.com/ar/football/game/4886671",
+    "referee": null,
+    "venue": "Stade d'Honneur",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 21
+   },
+   "4886672": {
+    "url": "https://www.365scores.com/ar/football/game/4886672",
+    "referee": null,
+    "venue": "Stade Municipal de Berkane",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 26
+   },
+   "4886718": {
+    "url": "https://www.365scores.com/ar/football/game/4886718",
+    "referee": null,
+    "venue": "Stade Prince Moulay Abdallah",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 26
+   },
+   "4732584": {
+    "url": "https://www.365scores.com/ar/football/game/4732584",
+    "referee": null,
+    "venue": "Stadio Olimpico (Rome)",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 30
+   },
+   "4750747": {
+    "url": "https://www.365scores.com/ar/football/game/4750747",
+    "referee": null,
+    "venue": "Spotify Camp Nou",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 33
+   },
+   "4732589": {
+    "url": "https://www.365scores.com/ar/football/game/4732589",
+    "referee": null,
+    "venue": "Stadio Artemio Franchi",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 24
+   },
+   "4750744": {
+    "url": "https://www.365scores.com/ar/football/game/4750744",
+    "referee": null,
+    "venue": "Estadio de Vallecas",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 25
+   },
+   "4886720": {
+    "url": "https://www.365scores.com/ar/football/game/4886720",
+    "referee": null,
+    "venue": "Cairo International Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 24
+   },
+   "4741950": {
+    "url": "https://www.365scores.com/ar/football/game/4741950",
+    "referee": null,
+    "venue": "Emirates Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 29
+   },
+   "4750748": {
+    "url": "https://www.365scores.com/ar/football/game/4750748",
+    "referee": null,
+    "venue": "Estadio Abanca-Riazor",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 29
+   },
+   "4804814": {
+    "url": "https://www.365scores.com/ar/football/game/4804814",
+    "referee": null,
+    "venue": "Cairo Military Academy Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 42
+   },
+   "4804815": {
+    "url": "https://www.365scores.com/ar/football/game/4804815",
+    "referee": null,
+    "venue": "Alexandria Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 45
+   },
+   "4804816": {
+    "url": "https://www.365scores.com/ar/football/game/4804816",
+    "referee": null,
+    "venue": "El Mahalla Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 42
+   },
+   "4804817": {
+    "url": "https://www.365scores.com/ar/football/game/4804817",
+    "referee": null,
+    "venue": "New Suez Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 41
+   },
+   "4892083": {
+    "url": "https://www.365scores.com/ar/football/game/4892083",
+    "referee": null,
+    "venue": "King Abdullah International Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 32
+   },
+   "4804818": {
+    "url": "https://www.365scores.com/ar/football/game/4804818",
+    "referee": null,
+    "venue": "New Suez Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 43
+   },
+   "4892089": {
+    "url": "https://www.365scores.com/ar/football/game/4892089",
+    "referee": null,
+    "venue": "Amman International Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 31
+   },
+   "4804819": {
+    "url": "https://www.365scores.com/ar/football/game/4804819",
+    "referee": null,
+    "venue": "Borg El Arab Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 35
+   },
+   "4804820": {
+    "url": "https://www.365scores.com/ar/football/game/4804820",
+    "referee": null,
+    "venue": "Suez Canal Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 44
+   },
+   "4892090": {
+    "url": "https://www.365scores.com/ar/football/game/4892090",
+    "referee": null,
+    "venue": "Petra Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 32
+   },
+   "4804821": {
+    "url": "https://www.365scores.com/ar/football/game/4804821",
+    "referee": null,
+    "venue": "Alexandria Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 40
+   },
+   "4804822": {
+    "url": "https://www.365scores.com/ar/football/game/4804822",
+    "referee": null,
+    "venue": "New Suez Stadium",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 43
+   },
+   "4804823": {
+    "url": "https://www.365scores.com/ar/football/game/4804823",
+    "referee": null,
+    "venue": "Arab Contractors Stadium (Osman Ahmed Osman Stadium)",
+    "scanned_at": "2026-12-17T13:49:53.129124+02:00",
+    "channels": 0,
+    "results_found": 24
+   }
+  }
+ },
+ "updated_at": "2026-12-17T13:51:32.527351+02:00",
  "note": "كاش وكيل المتصفح #2 (browser-*) — كل حقل معاه مصدره ولينكه"
 }

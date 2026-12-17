@@ -228,9 +228,1257 @@
     "last5": 0,
     "standings": 0
    }
+  },
+  "365scores": {
+   "status": "ok",
+   "url": "https://www.365scores.com/ar",
+   "matched": 77,
+   "games": 77,
+   "fields_added": 351,
+   "channels_added": 0,
+   "notes": [],
+   "http": [
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/standings/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/game/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    },
+    {
+     "endpoint": "/web/games/results/",
+     "status": 200,
+     "json": true
+    }
+   ],
+   "http_status": 200,
+   "blocked": false,
+   "headed": false,
+   "challenge_passed": null,
+   "source": "browser-365scores",
+   "elapsed_s": 99.4,
+   "finished_at": "2026-12-17T13:51:32.505414+02:00",
+   "window_after": {
+    "channels": 35,
+    "satellites": 31,
+    "commentator": 23,
+    "referee": 43,
+    "venue": 77,
+    "lineups": 52,
+    "last5": 77,
+    "standings": 71
+   }
   }
  },
- "updated_at": "2026-12-17T13:49:45.434998+02:00",
+ "updated_at": "2026-12-17T13:51:32.505665+02:00",
  "window": {
   "back_days": 4,
   "ahead_days": 7,
@@ -270,10 +1518,10 @@
    "satellites": 31,
    "commentator": 23,
    "referee": 43,
-   "venue": 71,
+   "venue": 77,
    "lineups": 52,
-   "last5": 0,
-   "standings": 0
+   "last5": 77,
+   "standings": 71
   },
   "all": {
    "channel": 35,
@@ -282,13 +1530,13 @@
    "commentator_ar": 23,
    "referee": 43,
    "referee_ar": 42,
-   "venue": 65,
-   "venue_ar": 71,
+   "venue": 77,
+   "venue_ar": 72,
    "lineups": 0,
-   "last5_home": 0,
-   "last5_away": 0,
-   "standings_home": 0,
-   "standings_away": 0
+   "last5_home": 77,
+   "last5_away": 77,
+   "standings_home": 71,
+   "standings_away": 71
   }
  }
 }
