@@ -4,13 +4,13 @@
  "window_from": "2026-12-18",
  "window_to": "2026-12-24",
  "source": "365scores.com + yallakora.com + live-feed.net + madrid-live worker (channels)",
- "count": 49,
+ "count": 52,
  "competitions": [
   "الدوري المصري",
   "دوري أبطال أفريقيا",
   "الدوري الإيطالي",
-  "الدوري الألماني",
   "كأس الكونفدرالية الأفريقية",
+  "الدوري الألماني",
   "الدوري الإنجليزي",
   "الدوري الإسباني",
   "الدوري الأردني",
@@ -31,20 +31,20 @@
    "count": 6
   },
   {
+   "competition_ar": "كأس الكونفدرالية الأفريقية",
+   "count": 6
+  },
+  {
    "competition_ar": "الدوري الألماني",
    "count": 6
   },
   {
-   "competition_ar": "كأس الكونفدرالية الأفريقية",
-   "count": 5
-  },
-  {
    "competition_ar": "الدوري الإنجليزي",
-   "count": 5
+   "count": 6
   },
   {
    "competition_ar": "الدوري الإسباني",
-   "count": 5
+   "count": 6
   },
   {
    "competition_ar": "الدوري الأردني",
@@ -2273,6 +2273,99 @@
      "starters": []
     }
    },
+   "source": "365scores.com"
+  },
+  {
+   "game_id": 4886720,
+   "competition": "CAF Confederation Cup",
+   "competition_ar": "كأس الكونفدرالية الأفريقية",
+   "country_ar": "أفريقيا",
+   "home": "Al Ahly SC",
+   "away": "Raja Casablanca",
+   "home_ar": "الأهلي",
+   "away_ar": "الرجاء البيضاوي",
+   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8200",
+   "away_logo": null,
+   "kickoff": "2026-12-20T18:00:00+02:00",
+   "status": "scheduled",
+   "countdown_seconds": 306511,
+   "channel": null,
+   "channel_ar": null,
+   "channel_en": null,
+   "platform": null,
+   "platform_ar": null,
+   "commentator": null,
+   "commentator_ar": null,
+   "satellites": [],
+   "channels": [],
+   "venue": "Cairo International Stadium",
+   "venue_ar": "استاد القاهرة الدولي",
+   "referee": null,
+   "referee_ar": null,
+   "lineups_available": null,
+   "expected_lineups": null,
+   "source": "365scores.com"
+  },
+  {
+   "game_id": 4741950,
+   "competition": "Premier League",
+   "competition_ar": "الدوري الإنجليزي",
+   "country_ar": "إنجلترا",
+   "home": "Arsenal",
+   "away": "Manchester United",
+   "home_ar": "أرسنال",
+   "away_ar": "مانشستر يونايتد",
+   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/104",
+   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/105",
+   "kickoff": "2026-12-20T18:30:00+02:00",
+   "status": "scheduled",
+   "countdown_seconds": 308311,
+   "channel": null,
+   "channel_ar": null,
+   "channel_en": null,
+   "platform": null,
+   "platform_ar": null,
+   "commentator": null,
+   "commentator_ar": null,
+   "satellites": [],
+   "channels": [],
+   "venue": "Emirates Stadium",
+   "venue_ar": "ملعب الإمارات",
+   "referee": "Jarred Gillett",
+   "referee_ar": null,
+   "lineups_available": true,
+   "expected_lineups": null,
+   "source": "365scores.com"
+  },
+  {
+   "game_id": 4750748,
+   "competition": "LaLiga",
+   "competition_ar": "الدوري الإسباني",
+   "country_ar": "إسبانيا",
+   "home": "Deportivo A Coruña",
+   "away": "Real Madrid",
+   "home_ar": "ديبورتيفو لاكورونيا",
+   "away_ar": "ريال مدريد",
+   "home_logo": null,
+   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/131",
+   "kickoff": "2026-12-20T22:00:00+02:00",
+   "status": "scheduled",
+   "countdown_seconds": 320911,
+   "channel": null,
+   "channel_ar": null,
+   "channel_en": null,
+   "platform": null,
+   "platform_ar": null,
+   "commentator": null,
+   "commentator_ar": null,
+   "satellites": [],
+   "channels": [],
+   "venue": "Estadio Abanca-Riazor",
+   "venue_ar": "ملعب ريازور",
+   "referee": null,
+   "referee_ar": null,
+   "lineups_available": true,
+   "expected_lineups": null,
    "source": "365scores.com"
   },
   {

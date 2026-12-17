@@ -57,9 +57,9 @@
  {
   "club_id": "united",
   "club_name": "مانشستر يونايتد",
-  "home": "Manchester United",
-  "away": "Nottingham Forest",
-  "kickoff": "2026-12-27T18:30:00+02:00",
+  "home": "Arsenal",
+  "away": "Manchester United",
+  "kickoff": "2026-12-20T18:30:00+02:00",
   "status": "scheduled",
   "minute": null,
   "home_score": null,
@@ -69,12 +69,12 @@
   "scorers_away": [],
   "source": "365scores.com",
   "fetched_at": "2026-12-17T04:44:11.434939+02:00",
-  "home_name_ar": "مانشستر يونايتد",
-  "away_name_ar": "نوتنجهام فورست",
-  "venue": "Old Trafford",
-  "venue_ar": "أولد ترافورد",
-  "referee": null,
-  "lineups_available": null,
+  "home_name_ar": "أرسنال",
+  "away_name_ar": "مانشستر يونايتد",
+  "venue": "Emirates Stadium",
+  "venue_ar": "ملعب الإمارات",
+  "referee": "Jarred Gillett",
+  "lineups_available": true,
   "goals": []
  }
 ]

@@ -101,7 +101,7 @@ private enum class StatColumn(val label: String, val width: Dp) {
         Assists -> row.assists?.toString()
         Penalty -> row.penaltyGoals?.toString()
         Missed -> row.penaltyMissed?.toString()
-        Rating -> row.rating?.let { String.format(Locale.ROOT, "%.1f", it) }
+        Rating -> row.rating?.let { String.format(Locale.US, "%.1f", it) }
         Yellow -> row.yellowCards?.toString()
         Red -> row.redCards?.toString()
     }
@@ -417,7 +417,7 @@ private fun PlayerRow(row: PlayerStatRow, index: Int, columns: List<StatColumn>)
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "${index + 1}",
+            text = ltr("${index + 1}"),
             color = if (leader) Gold else SoftWhite,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
@@ -455,7 +455,7 @@ private fun PlayerRow(row: PlayerStatRow, index: Int, columns: List<StatColumn>)
         }
         columns.forEach { column ->
             Text(
-                text = column.cell(row).orEmpty(),
+                text = column.cell(row)?.let { ltr(it) }.orEmpty(),
                 color = SoftWhite,
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center,

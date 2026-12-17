@@ -262,7 +262,7 @@ private fun IslandPill(
     val shape = RoundedCornerShape(height / 2)
     val glow = if (focused) Gold.copy(alpha = 0.55f) else Gold.copy(alpha = 0.16f)
     val borderColor = if (focused) Gold else Gold.copy(alpha = 0.5f)
-    val line = listOfNotNull(alert.title, alert.detail).joinToString(" · ")
+    val line = ltrNumbersIn(listOfNotNull(alert.title, alert.detail).joinToString(" · "))
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Row(
@@ -304,7 +304,7 @@ private fun IslandPill(
             val score = alert.score
             if (score != null) {
                 Text(
-                    text = score,
+                    text = ltr(score),
                     color = Gold,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,

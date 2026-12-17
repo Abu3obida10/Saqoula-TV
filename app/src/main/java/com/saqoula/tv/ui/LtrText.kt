@@ -41,6 +41,17 @@ internal fun cairoClockText(kickoff: OffsetDateTime): String {
     return ltr(String.format(Locale.US, "%d:%02d %s", hour12, z.minute, suffix))
 }
 
+private val numericToken = Regex("\\d+(?:[.,:]\\d+)*(?:\\s*[-–×/]\\s*\\d+(?:[.,:]\\d+)*)?%?")
+
+/**
+ * يعزل كل جزء رقمي/وقت/نتيجة/نسبة/تردد جوه نص عربي من غير ما يقلب ترتيب الكلام:
+ * «هدف! ⚽ هالاند (د 34) — 2 - 1» → الرقم والنتيجة معزولين LTR والعربي زي ما هو.
+ */
+internal fun ltrNumbersIn(raw: String): String {
+    if (raw.isEmpty()) return raw
+    return numericToken.replace(raw) { ltr(it.value) }
+}
+
 /** «الأربعاء 16 ديسمبر • 8:00 م» بتوقيت القاهرة. */
 internal fun cairoDateLine(kickoff: OffsetDateTime): String {
     val z = kickoff.atZoneSameInstant(CairoZone)

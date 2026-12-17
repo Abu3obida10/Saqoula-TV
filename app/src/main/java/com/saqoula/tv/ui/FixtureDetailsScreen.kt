@@ -69,11 +69,14 @@ import com.saqoula.tv.data.MatchEventSide
 import com.saqoula.tv.data.MatchEventsFeed
 import com.saqoula.tv.data.MatchExtrasSource
 import com.saqoula.tv.data.MatchPageExtras
+import com.saqoula.tv.data.PlayerStatRow
 import com.saqoula.tv.data.PlatformCatalog
 import com.saqoula.tv.data.ResultDetails
 import com.saqoula.tv.data.ResultEvent
 import com.saqoula.tv.data.ResultsDetailsSource
 import com.saqoula.tv.data.SaqoulaSettings
+import com.saqoula.tv.data.ScorerCompetition
+import com.saqoula.tv.data.ScorerStats
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.StandingRow
 import com.saqoula.tv.data.TeamMatch
@@ -364,6 +367,30 @@ private fun FixtureDetailsBody(
     var extras by remember(fixture.gameId) { mutableStateOf(MatchPageExtras()) }
     LaunchedEffect(fixture.gameId) { extras = MatchExtrasSource.load(fixture.gameId) }
 
+    // 0.87.0: أول 3 هدافين لكل فريق من ملف هدافين البطولة (scorers_index → scorers_<id>.json).
+    // لو البطولة مالّهاش ملف، الكارت بيختفي خالص.
+    var teamScorers by remember(fixture.gameId) {
+        mutableStateOf<Map<String, List<PlayerStatRow>>>(emptyMap())
+    }
+    LaunchedEffect(fixture.gameId, homeName, awayName) {
+        teamScorers = emptyMap()
+        val competitions = runCatching { ScorerStats.competitions(context) }.getOrNull().orEmpty()
+        val competition = scorersCompetitionFor(fixture, competitions) ?: return@LaunchedEffect
+        val table = runCatching { ScorerStats.load(context, competition) }.getOrNull()
+            ?: return@LaunchedEffect
+        val homeRows = topScorersFor(
+            table.rows,
+            listOfNotNull(cleanName(fixture.homeAr), cleanName(fixture.home), cleanName(homeName)),
+        )
+        val awayRows = topScorersFor(
+            table.rows,
+            listOfNotNull(cleanName(fixture.awayAr), cleanName(fixture.away), cleanName(awayName)),
+        )
+        if (homeRows.isNotEmpty() || awayRows.isNotEmpty()) {
+            teamScorers = mapOf("home" to homeRows, "away" to awayRows)
+        }
+    }
+
     LazyColumn(
         modifier = modifier.clipToBounds(),
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
@@ -404,6 +431,17 @@ private fun FixtureDetailsBody(
         }
 
         item(key = "reminder") { FixtureReminderCard(fixture, homeName, awayName) }
+
+        if (teamScorers.isNotEmpty()) {
+            item(key = "teamScorers") {
+                TeamScorersCard(
+                    homeName = homeName,
+                    awayName = awayName,
+                    homeRows = teamScorers["home"].orEmpty(),
+                    awayRows = teamScorers["away"].orEmpty(),
+                )
+            }
+        }
 
         // 0.74.0: قسم «أهداف المباراة (فيديو)» — كل هدف بيتشغّل في المشغّل الداخلي.
         if (clips.isNotEmpty()) {
@@ -1737,6 +1775,134 @@ private fun venueArabicName(raw: String?): String? {
 
 private fun fixtureCompetitionOf(fixture: Fixture): String =
     cleanName(fixture.competitionAr) ?: cleanName(fixture.competition) ?: "بطولة"
+
+// ------------------------------------------------------------------
+// كارت هدافي الفريقين
+// ------------------------------------------------------------------
+
+@Composable
+private fun TeamScorersCard(
+    homeName: String,
+    awayName: String,
+    homeRows: List<PlayerStatRow>,
+    awayRows: List<PlayerStatRow>,
+) {
+    DetailSection(title = "هدافين الفريقين") {
+        if (homeRows.isNotEmpty() && awayRows.isNotEmpty()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+            ) {
+                TeamScorersColumn(
+                    teamName = homeName,
+                    rows = homeRows,
+                    modifier = Modifier.weight(1f),
+                )
+                TeamScorersColumn(
+                    teamName = awayName,
+                    rows = awayRows,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        } else {
+            TeamScorersColumn(
+                teamName = if (homeRows.isNotEmpty()) homeName else awayName,
+                rows = if (homeRows.isNotEmpty()) homeRows else awayRows,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun TeamScorersColumn(
+    teamName: String,
+    rows: List<PlayerStatRow>,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Text(
+            text = teamName,
+            color = Muted,
+            fontSize = MetaSize,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        rows.forEach { row ->
+            Row(
+                modifier = Modifier.fillMaxWidth().height(30.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+            ) {
+                RemoteImage(
+                    url = row.image,
+                    size = 24.dp,
+                    letter = row.name.take(1),
+                )
+                Text(
+                    text = row.name,
+                    color = SoftWhite,
+                    fontSize = MetaSize,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                row.goals?.let { goals ->
+                    Text(
+                        text = ltr("$goals") + " هدف",
+                        color = Gold,
+                        fontSize = MetaSize,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** بطولة الهدافين المطابقة: العربي (competitionAr) الأول، وبعده الإنجليزي. */
+private fun scorersCompetitionFor(
+    fixture: Fixture,
+    competitions: List<ScorerCompetition>,
+): ScorerCompetition? {
+    if (competitions.isEmpty()) return null
+    val arabic = cleanName(fixture.competitionAr)?.substringBefore(" - ")?.trim()
+    if (!arabic.isNullOrBlank()) {
+        competitions.firstOrNull { it.nameAr.trim() == arabic }?.let { return it }
+    }
+    val english = cleanName(fixture.competition)?.substringBefore(" - ")?.trim()
+    if (!english.isNullOrBlank()) {
+        competitions.firstOrNull { it.name.trim().equals(english, ignoreCase = true) }?.let { return it }
+    }
+    return null
+}
+
+/** أول 3 هدافين لفريق واحد (بعدد الأهداف) من صفوف جدول الهدافين. */
+private fun topScorersFor(rows: List<PlayerStatRow>, teamNames: List<String>): List<PlayerStatRow> {
+    val keys = teamNames.map { teamKey(it) }.filter { it.isNotBlank() }.toSet()
+    if (keys.isEmpty()) return emptyList()
+    return rows
+        .filter { teamKey(it.team) in keys }
+        .sortedByDescending { it.goals ?: 0 }
+        .take(3)
+}
+
+private fun teamKey(raw: String?): String {
+    val text = raw?.trim()?.lowercase(Locale.ROOT).orEmpty()
+    if (text.isEmpty()) return ""
+    return text
+        .replace('أ', 'ا')
+        .replace('إ', 'ا')
+        .replace('آ', 'ا')
+        .replace('ى', 'ي')
+        .replace('ة', 'ه')
+        .replace(Regex("\\s+"), " ")
+}
 
 private fun fixtureDateLine(fixture: Fixture): String {
     val kickoff = fixture.kickoffAt() ?: return "الموعد لسه مش معروف"

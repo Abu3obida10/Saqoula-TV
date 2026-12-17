@@ -134,7 +134,7 @@ fun GoalClipPlayerScreen(
         ) {
             ChipButton(label = "رجوع", onAction = onBack)
             Text(
-                text = current.titleLine(),
+                text = ltrNumbersIn(current.titleLine()),
                 color = Gold,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
@@ -206,14 +206,14 @@ private fun MoreGoalRow(clip: GoalClip, onPlay: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
-            text = clip.minute?.let { "د $it" } ?: "",
+            text = clip.minute?.let { ltr("د $it") } ?: "",
             color = Gold,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
         Text(
-            text = clip.titleLine().removePrefix("هدف: "),
+            text = ltrNumbersIn(clip.titleLine().removePrefix("هدف: ")),
             color = SoftWhite,
             fontSize = 12.sp,
             maxLines = 1,

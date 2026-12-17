@@ -106,7 +106,7 @@ fun MatchChannelsScreen(
                         text = if (matchTitle.isBlank()) {
                             "كل القنوات الناقلة للماتش ده"
                         } else {
-                            "$matchTitle • ${channels.size} قناة"
+                            "$matchTitle • ${ltr(channels.size.toString())} قناة"
                         },
                         color = Muted,
                         fontSize = 11.sp,

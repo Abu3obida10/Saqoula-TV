@@ -298,9 +298,9 @@ private fun StandingsHeader(
             )
             Text(
                 text = when {
-                    table != null && table.season != null -> "${table.title} • موسم ${table.season}"
+                    table != null && table.season != null -> "${table.title} • موسم ${ltr(table.season.toString())}"
                     table != null -> table.title
-                    restCount != null -> "$REST_LABEL • $restCount بطولة"
+                    restCount != null -> "$REST_LABEL • ${ltr(restCount.toString())} بطولة"
                     else -> "جداول الترتيب من طبقة البيانات"
                 },
                 color = Muted,
@@ -410,7 +410,7 @@ private fun RestTableLine(
             )
         }
         Text(
-            text = "${table.rows.size} فريق",
+            text = "${ltr(table.rows.size.toString())} فريق",
             color = Muted,
             fontSize = NumberSize,
             maxLines = 1,
@@ -552,7 +552,7 @@ private fun NumberCell(
     color: Color = SoftWhite,
 ) {
     Text(
-        text = text.orEmpty(),
+        text = text?.let { ltr(it) }.orEmpty(),
         color = color,
         fontSize = NumberSize,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
@@ -647,7 +647,7 @@ private fun StandingsBackChip(onBack: () -> Unit) {
  */
 private fun diffText(value: Int?): String? = when {
     value == null -> null
-    value > 0 -> "\u2066+$value\u2069"
-    value < 0 -> "\u2066$value\u2069"
-    else -> "0"
+    value > 0 -> ltr("+$value")
+    value < 0 -> ltr("$value")
+    else -> ltr("0")
 }

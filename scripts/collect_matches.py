@@ -158,8 +158,9 @@ def scores_window(start: dt.date, end: dt.date) -> list[dict]:
     return games
 
 
-def scores_around(today: dt.date, days_ahead: int = 14, chunk: int = 5) -> list[dict]:
-    """المصدر بيرجّع نافذة أيام محدودة، فبنجمعها على دفعات وبنشيل المكرر."""
+def scores_around(today: dt.date, days_ahead: int = 14, chunk: int = 2) -> list[dict]:
+    """المصدر بيرجّع نافذة أيام محدودة (حوالي 3 أيام)، فبنجمعها على دفعات 2 أيام وبنشيل المكرر.
+    دفعة 5 أيام كانت بترجّع أول 3 أيام بس، فمباريات اليوم الرابع والخامس (مثل أرسنال × مانشستر يونايتد 20 ديسمبر) كانت بتضيع."""
     seen: dict[object, dict] = {}
     ok_windows = 0
     start = today

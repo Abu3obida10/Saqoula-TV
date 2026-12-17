@@ -398,7 +398,7 @@ fun TvPlayerScreen(
         positionMs = exo.currentPosition
         // 0.60.0: الإشعار بيعرض الخطوة الحقيقية (10/30/60) مش رقم ثابت.
         val step = kotlin.math.abs(delta) / 1000L
-        note = if (delta > 0L) "+$step ثانية" else "-$step ثانية"
+        note = if (delta > 0L) ltr("+$step") + " ثانية" else ltr("-$step") + " ثانية"
     }
 
     fun applyQuality(option: PlayerOption) {
@@ -573,7 +573,7 @@ fun TvPlayerScreen(
     fun cycleAspect() {
         aspectIndex = (aspectIndex + 1) % PLAYER_ASPECTS.size
         applyAspect(aspectIndex)
-        note = "نسبة العرض: ${PLAYER_ASPECTS[aspectIndex]}"
+        note = "نسبة العرض: " + ltr(PLAYER_ASPECTS[aspectIndex])
     }
 
     /** 0.53.0: سرعة العرض بالدورة. */
@@ -598,20 +598,20 @@ fun TvPlayerScreen(
         }
         sleepEndsAt = System.currentTimeMillis() + minutes * 60_000L
         sleepRemainingMs = minutes * 60_000L
-        note = "المؤقت: $minutes دقيقة"
+        note = "المؤقت: " + ltr(minutes.toString()) + " دقيقة"
     }
 
     /** 0.60.0: خطوة التقديم/التأخير من قايمة 10/30/60. */
     fun setSeekStep(seconds: Int) {
         seekStepSeconds = seconds
         seekMenuOpen = false
-        note = "التقديم بقى ±$seconds ثانية"
+        note = "التقديم بقى " + ltr("±$seconds") + " ثانية"
     }
 
     fun showInfo() {
         val size = runCatching {
             val video = exo.videoSize
-            if (video.width > 0 && video.height > 0) "${video.width}×${video.height}" else null
+            if (video.width > 0 && video.height > 0) ltr("${video.width}×${video.height}") else null
         }.getOrNull()
         val host = runCatching { Uri.parse(url).host.orEmpty() }.getOrDefault("")
         val parts = ArrayList<String>()
@@ -621,8 +621,8 @@ fun TvPlayerScreen(
         parts.add("الرابط ${maskedUrl(activeUrl)}")
         parts.add("الصيغة " + if (activeUrl.lowercase(Locale.US).contains(".m3u8")) "HLS" else "TS")
         parts.add(if (firstFrameMs > 0L) "أول فريم وصل" else "أول فريم لسه")
-        parts.add("من البدء " + playerClock(System.currentTimeMillis() - openedAt))
-        parts.add("المحاولة " + (sourceIndex + 1) + " من " + maxTries)
+        parts.add("من البدء " + ltr(playerClock(System.currentTimeMillis() - openedAt)))
+        parts.add("المحاولة " + ltr((sourceIndex + 1).toString()) + " من " + ltr(maxTries.toString()))
         parts.add(if (live) "مباشر" else "مسجّل")
         if (!size.isNullOrBlank()) parts.add("الدقة $size")
         if (host.isNotBlank()) parts.add(host)
@@ -632,8 +632,8 @@ fun TvPlayerScreen(
         parts.add("الجودة $qualityChoice")
         parts.add("العرض ${PLAYER_ASPECTS[aspectIndex]}")
         parts.add("السرعة ${PLAYER_SPEED_LABELS[speedIndex]}")
-        parts.add("التقديم ±$seekStepSeconds ثانية")
-        if (sleepEndsAt > 0L) parts.add("المؤقت ${playerClock(sleepRemainingMs)}")
+        parts.add("التقديم " + ltr("±$seekStepSeconds") + " ثانية")
+        if (sleepEndsAt > 0L) parts.add("المؤقت " + ltr(playerClock(sleepRemainingMs)))
         // 0.63.0: الديكودر بيتقرر في المشغل نفسه (decoder fallback) — مفيش flag هنا.
         val code = errorCode
         if (code != null) parts.add("كود الخطأ $code")
@@ -656,7 +656,7 @@ fun TvPlayerScreen(
             activeUrl = plan[next].url
         } else {
             errorCode = status
-            errorText = "القناة دي مش شغالة في قوايمك (جربت " + tried.size + " مصدر)"
+            errorText = "القناة دي مش شغالة في قوايمك (جربت " + ltr(tried.size.toString()) + " مصدر)"
             errorHint = "اتجرب كل المصادر والجودات اللي عندك"
         }
     }
@@ -1333,7 +1333,7 @@ fun TvPlayerScreen(
                     }
                 } else {
                     Text(
-                        text = "${playerClock(positionMs)} / ${playerClock(durationMs)}",
+                        text = ltr("${playerClock(positionMs)} / ${playerClock(durationMs)}"),
                         color = Gold,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
@@ -1342,7 +1342,7 @@ fun TvPlayerScreen(
                 }
                 if (sleepRemainingMs > 0L) {
                     Text(
-                        text = "⏱ " + playerClock(sleepRemainingMs),
+                        text = "⏱ " + ltr(playerClock(sleepRemainingMs)),
                         color = Gold,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
@@ -1409,12 +1409,12 @@ fun TvPlayerScreen(
                     onAction = { selectedBar = 0; activate(0) },
                 )
                 PlayerBarButton(
-                    label = "−${seekStepSeconds}ث",
+                    label = ltr("−${seekStepSeconds}ث"),
                     selected = selectedBar == 1,
                     onAction = { selectedBar = 1; activate(1) },
                 )
                 PlayerBarButton(
-                    label = "+${seekStepSeconds}ث",
+                    label = ltr("+${seekStepSeconds}ث"),
                     selected = selectedBar == 2,
                     onAction = { selectedBar = 2; activate(2) },
                 )
@@ -1424,7 +1424,7 @@ fun TvPlayerScreen(
                     onAction = { selectedBar = 3; activate(3) },
                 )
                 PlayerBarButton(
-                    label = if (sleepEndsAt > 0L) "المؤقت " + playerClock(sleepRemainingMs) else "المؤقت",
+                    label = if (sleepEndsAt > 0L) "المؤقت " + ltr(playerClock(sleepRemainingMs)) else "المؤقت",
                     selected = selectedBar == 4 || timerMenuOpen,
                     onAction = { selectedBar = 4; activate(4) },
                 )
@@ -1444,7 +1444,7 @@ fun TvPlayerScreen(
                     onAction = { selectedBar = 7; activate(7) },
                 )
                 PlayerBarButton(
-                    label = "نسبة العرض: ${PLAYER_ASPECTS[aspectIndex]}",
+                    label = "نسبة العرض: " + ltr(PLAYER_ASPECTS[aspectIndex]),
                     selected = selectedBar == 8,
                     onAction = { selectedBar = 8; activate(8) },
                 )
@@ -1465,7 +1465,7 @@ fun TvPlayerScreen(
         if (timerMenuOpen) {
             PlayerMenuOverlay(
                 title = "مؤقت النوم",
-                options = PLAYER_SLEEP_MINUTES.map { "$it دقيقة" } + "إيقاف المؤقت",
+                options = PLAYER_SLEEP_MINUTES.map { ltr(it.toString()) + " دقيقة" } + "إيقاف المؤقت",
                 selected = -1,
                 firstFocus = menuFocus,
                 onPick = { index ->
@@ -1482,7 +1482,7 @@ fun TvPlayerScreen(
         if (seekMenuOpen) {
             PlayerMenuOverlay(
                 title = "خطوة التقديم/التأخير",
-                options = PLAYER_SEEK_STEPS.map { "±$it ثانية" },
+                options = PLAYER_SEEK_STEPS.map { ltr("±$it") + " ثانية" },
                 selected = PLAYER_SEEK_STEPS.indexOf(seekStepSeconds),
                 firstFocus = menuFocus,
                 onPick = { index -> setSeekStep(PLAYER_SEEK_STEPS[index]) },
@@ -1492,7 +1492,7 @@ fun TvPlayerScreen(
 
         if (resumeAskMs > 0L) {
             PlayerMenuOverlay(
-                title = "تكمل من " + playerClock(resumeAskMs) + "؟",
+                title = "تكمل من " + ltr(playerClock(resumeAskMs)) + "؟",
                 options = listOf("نعم، كمّل", "من الأول"),
                 selected = 0,
                 firstFocus = menuFocus,
@@ -1504,7 +1504,7 @@ fun TvPlayerScreen(
                         exo.play()
                     }
                     resumeAskMs = 0L
-                    note = if (index == 0) "بنكمّل من " + playerClock(target) else "من الأول"
+                    note = if (index == 0) "بنكمّل من " + ltr(playerClock(target)) else "من الأول"
                 },
                 onClose = {
                     resumeAskMs = 0L
@@ -1522,7 +1522,7 @@ fun TvPlayerScreen(
                 hits = subsHits,
                 loading = subsLoading,
                 message = subsMessage,
-                embeddedLabel = if (textOptions.isEmpty()) null else "مسارات القناة • " + textOptions.size,
+                embeddedLabel = if (textOptions.isEmpty()) null else "مسارات القناة • " + ltr(textOptions.size.toString()),
                 selected = subsIndex,
             )
         }

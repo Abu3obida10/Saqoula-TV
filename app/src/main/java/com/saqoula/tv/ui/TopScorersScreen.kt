@@ -278,7 +278,7 @@ private fun ScorersHeader(
             text = if (competition == null) {
                 "ترتيب هدافي كل البطولات"
             } else {
-                "${competition.nameAr} • $players لاعب"
+                "${competition.nameAr} • ${ltr(players.toString())} لاعب"
             },
             color = Muted,
             fontSize = 11.sp,
@@ -348,7 +348,7 @@ private fun ScorerLine(
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
         Text(
-            text = "${index + 1}",
+            text = ltr("${index + 1}"),
             color = if (leader) Gold else SoftWhite,
             fontSize = ColumnSize,
             fontWeight = FontWeight.Bold,
@@ -394,7 +394,7 @@ internal fun scorerLabel(raw: String): Pair<String, TextUnit> {
         }
         return arabic to size
     }
-    return "\u2066$raw\u2069" to 10.sp
+    return ltr(raw) to 10.sp
 }
 
 @Composable
@@ -405,7 +405,7 @@ private fun ScoreCell(
     color: Color = SoftWhite,
 ) {
     Text(
-        text = text.orEmpty(),
+        text = text?.let { ltr(it) }.orEmpty(),
         color = color,
         fontSize = ColumnSize,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
@@ -485,7 +485,7 @@ private fun PlayerCard(player: PlayerStatRow, onClose: () -> Unit) {
                 )
             }
             Text(
-                text = "${player.goals ?: 0} هدف • ${player.penaltyGoals ?: 0} من ضربات الجزاء",
+                text = "${ltr((player.goals ?: 0).toString())} هدف • ${ltr((player.penaltyGoals ?: 0).toString())} من ضربات الجزاء",
                 color = Gold,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,

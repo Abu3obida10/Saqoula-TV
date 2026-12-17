@@ -313,13 +313,13 @@ private fun headerCount(
     satellites: Int,
 ): String {
     if (all.isEmpty()) return ""
-    val shown = String.format(Locale.US, "%,d", visible.size)
-    val total = String.format(Locale.US, "%,d", all.size)
+    val shown = ltr(String.format(Locale.US, "%,d", visible.size))
+    val total = ltr(String.format(Locale.US, "%,d", all.size))
     val head = if (visible.size == all.size) total + " قناة" else shown + " من " + total + " قناة"
-    return head + " • " + satellites + " قمر"
+    return head + " • " + ltr(satellites.toString()) + " قمر"
 }
 
-private fun countLabel(count: Int): String = "(" + count + ")"
+private fun countLabel(count: Int): String = ltr("(" + count + ")")
 
 // ------------------------------------------------------------------
 // الصفوف والعناصر
