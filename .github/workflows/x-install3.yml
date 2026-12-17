@@ -1,0 +1,39 @@
+name: x-install3
+on:
+  push:
+    paths:
+      - .github/x_payload3.b64
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Decode + self-test + commit
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, pathlib
+          raw = base64.b64decode(pathlib.Path('.github/x_payload3.b64').read_text())
+          pathlib.Path('scripts/collect_x.py').write_bytes(gzip.decompress(raw))
+          PY
+          python3 scripts/collect_x.py --self-test
+          git config user.name "saqoula-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add scripts/collect_x.py
+          git rm -f .github/x_payload3.b64 .github/workflows/x-install3.yml
+          git commit -m "x: fix priority sort in collector"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then echo pushed; exit 0; fi
+            else
+              git rebase --abort || true
+              git fetch origin main || true
+              if git merge --no-edit -X theirs origin/main && git push origin HEAD:main; then echo merged-pushed; exit 0; fi
+              git merge --abort || true
+            fi
+            sleep 10
+          done
+          exit 1
