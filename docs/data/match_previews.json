@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T03:45:40+02:00",
+  "updated_at": "2026-12-17T07:06:08+02:00",
   "window_hours": 48,
   "fixtures_source": "fixtures_upcoming.json + fixtures.json",
   "count": 33,
@@ -190,7 +190,7 @@
       "away": "تينيريفي",
       "home_logo": null,
       "away_logo": null,
-      "channel": "MBC شاهد",
+      "channel": "شاهد",
       "venue_ar": "الملعب الوطني",
       "form_home": null,
       "form_away": null,
@@ -233,7 +233,7 @@
       "away": "سبورتينج خيخون",
       "home_logo": null,
       "away_logo": null,
-      "channel": "MBC شاهد",
+      "channel": "شاهد",
       "venue_ar": "ملعب نويفو ميرانديا",
       "form_home": "LWWLL",
       "form_away": null,
@@ -363,7 +363,7 @@
       "away": "هارتس",
       "home_logo": null,
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/759",
-      "channel": "beIN Xtra 2",
+      "channel": "BeIn Sports Xtra 2",
       "venue_ar": "ألفاميغا ستاديوم",
       "form_home": "LDLLW",
       "form_away": "DLLLW",
@@ -667,7 +667,7 @@
       "away": "طرابزون سبور",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8957",
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/950",
-      "channel": "بي إن سبورت 1",
+      "channel": "beIN SPORTS 1",
       "venue_ar": "ملعب رايكو ميتيتش",
       "form_home": "LDWDW",
       "form_away": "WWLWW",
@@ -698,7 +698,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "away"
-      }
+      },
+      "channel_ar": "بي إن سبورت 1"
     },
     {
       "game_id": 4828844,
@@ -710,7 +711,7 @@
       "away": "كايرات ألماتي",
       "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/696",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10564",
-      "channel": "beIN Xtra 8",
+      "channel": "BeIn Sports Xtra 8",
       "venue_ar": "دي غرولش فيسته",
       "form_home": "WWWLL",
       "form_away": "DLDWL",
@@ -754,7 +755,7 @@
       "away": "كوبس",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/1827",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/1935",
-      "channel": null,
+      "channel": "منصة TOD",
       "venue_ar": "رايت تو دريم بارك",
       "form_home": "DDLWW",
       "form_away": "LLDLL",
@@ -1016,7 +1017,7 @@
       "away": "خيتافي",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/690",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/140",
-      "channel": "بي إن سبورت 4",
+      "channel": "beIN SPORTS 4",
       "venue_ar": "يوهان كرويف أرينا",
       "form_home": "LWWWL",
       "form_away": "DLLLW",
@@ -1047,7 +1048,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
-      }
+      },
+      "channel_ar": "بي إن سبورت 4"
     },
     {
       "game_id": 4887227,
@@ -1147,7 +1149,7 @@
       "away": "أتلتيك بلباو",
       "home_logo": null,
       "away_logo": null,
-      "channel": "MBC شاهد",
+      "channel": "شاهد",
       "venue_ar": "ملعب لوس كارمينيس",
       "form_home": "LDWDD",
       "form_away": "DDWWD",
@@ -1408,7 +1410,7 @@
       "away": "لاتسيو",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/254",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/236",
-      "channel": null,
+      "channel": "StarzPlay",
       "venue_ar": "ملعب بينيتو ستيربي",
       "form_home": "LLWDW",
       "form_away": "DWWDW",
@@ -1480,7 +1482,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "away"
-      }
+      },
+      "channel_ar": "ستارزبلاي"
     },
     {
       "game_id": 4886676,
@@ -1578,7 +1581,7 @@
       "away": "فيردر بريمن",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/331",
       "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/332",
-      "channel": null,
+      "channel": "MBC شاهد",
       "venue_ar": "أليانز أرينا",
       "form_home": "WDDWL",
       "form_away": "LWDLL",
@@ -1662,7 +1665,7 @@
       "away": "إنتر ميلان",
       "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/246",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/224",
-      "channel": null,
+      "channel": "StarzPlay",
       "venue_ar": "Stadio Ettore Giardiniero - Via del Mare",
       "form_home": "DLLWL",
       "form_away": "WDWDD",
@@ -1734,7 +1737,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "away"
-      }
+      },
+      "channel_ar": "ستارزبلاي"
     }
   ]
 }

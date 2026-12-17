@@ -1,7 +1,9 @@
 {
-  "updated_at": "2026-12-17T04:51:28+02:00",
+  "updated_at": "2026-12-17T07:09:24+02:00",
   "engine": "scripts/translate.py",
-  "sources_used": {},
+  "sources_used": {
+    "google": 147
+  },
   "providers_order": [
     "google_unofficial",
     "mymemory",
@@ -15,91 +17,81 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 239,
-    "translated_now": 0,
-    "from_cache": 239,
-    "from_official_names": 92,
-    "skipped_already_arabic": 0,
+    "texts_considered": 285,
+    "translated_now": 147,
+    "from_cache": 138,
+    "from_official_names": 13,
+    "skipped_already_arabic": 555,
     "failed": 0,
-    "http_requests": 0,
-    "cache_entries": 959,
-    "seconds": 0.1
+    "http_requests": 156,
+    "cache_entries": 1106,
+    "seconds": 196.0
   },
   "files": {
+    "news.json": {
+      "translated": 147,
+      "from_cache": 127,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 267,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {
+        "title_ar": 132,
+        "summary_ar": 130,
+        "body_ar": 12
+      },
+      "items": 400,
+      "items_before_filter": 400,
+      "non_sport_removed": 0,
+      "dupes_removed": 0,
+      "langs": {
+        "ar": 266,
+        "en": 77,
+        "es": 197,
+        "unknown": 1
+      }
+    },
+    "news_telegram.json": {
+      "translated": 0,
+      "from_cache": 9,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 288,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {
+        "title_ar": 5,
+        "body_ar": 4
+      },
+      "items": 298,
+      "items_before_filter": 298,
+      "non_sport_removed": 0,
+      "dupes_removed": 0,
+      "langs": {
+        "ar": 287,
+        "unknown": 1,
+        "en": 9
+      }
+    },
     "match_previews.json": {
       "translated": 0,
-      "from_cache": 0,
-      "official": 11,
+      "from_cache": 2,
+      "official": 13,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
       "ar_fields_left": 1,
       "fields": {
-        "channel_ar": 11
+        "channel_ar": 15
       },
       "items": 236
-    },
-    "fixtures.json": {
-      "translated": 0,
-      "from_cache": 151,
-      "official": 62,
-      "failed": 0,
-      "skipped_arabic": 0,
-      "ar_fields_fixed": 3,
-      "ar_fields_left": 0,
-      "fields": {
-        "home_ar": 8,
-        "referee_ar": 98,
-        "platform_ar": 4,
-        "channel_ar": 19,
-        "away_ar": 3,
-        "name_ar": 1,
-        "venue_ar": 80
-      },
-      "items": 624
-    },
-    "results_recent.json": {
-      "translated": 0,
-      "from_cache": 88,
-      "official": 19,
-      "failed": 0,
-      "skipped_arabic": 0,
-      "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
-      "fields": {
-        "referee_ar": 59,
-        "home_ar": 7,
-        "assist_ar": 12,
-        "channel_ar": 12,
-        "venue_ar": 16,
-        "away_ar": 1
-      },
-      "items": 1337
     }
   },
   "arabic_fields_fixed": {
-    "count": 3,
-    "samples_count": 3,
-    "samples": [
-      {
-        "file": "fixtures.json",
-        "field": "channel_ar",
-        "before": "beIN SPORTS 1",
-        "after": "بي إن سبورت 1"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "channel_ar",
-        "before": "beIN SPORTS 4",
-        "after": "بي إن سبورت 4"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Shahid",
-        "after": "شاهد"
-      }
-    ]
+    "count": 0,
+    "samples_count": 0,
+    "samples": []
   },
   "arabic_fields_left_alone": {
     "count": 1,
@@ -117,11 +109,6 @@
       "issue": "حقول عربية فيها قيمة مش عربية ومش نسخة من الإنجليزي — اتسابت زي ما هي (مفيش دهس)",
       "count": 1,
       "detail": "match_previews.json:venue_ar=Stadio Ettore Giardiniero - Via del Mare"
-    },
-    {
-      "issue": "أسماء لاعبين مش في القواميس العربية — null بقرار المشروع (مفيش ترجمة آلية)",
-      "count": 870,
-      "detail": "A. Camara، Aaron Mayol، Abbas Al Hassan، Abdalellah Hawsawi، Abdallah Bakri، Abde Rebbach، Abdel Abqar، Abdel Rahman Rizk"
     }
   ],
   "failures": [],
