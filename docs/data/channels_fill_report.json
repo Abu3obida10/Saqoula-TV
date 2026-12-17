@@ -1,24 +1,24 @@
 {
- "updated_at": "2026-12-17T23:11:49+02:00",
+ "updated_at": "2026-12-18T01:52:22+02:00",
  "rule": "قناة من كاش مصدر حقيقي بس. مفيش قناة = الصف يفضل فاضي. مفيش تأليف.",
  "added": 0,
  "by_source": {},
  "per_file": {
   "fixtures.json": {
    "added": 0,
-   "rows": 99
+   "rows": 75
   },
   "fixtures_upcoming.json": {
    "added": 0,
-   "rows": 74
+   "rows": 67
   }
  },
  "week_channel_coverage": {
   "window": [
-   "2026-12-18",
-   "2026-12-24"
+   "2026-12-19",
+   "2026-12-25"
   ],
-  "matches": 74,
-  "with_channel": 21
+  "matches": 67,
+  "with_channel": 12
  }
 }
