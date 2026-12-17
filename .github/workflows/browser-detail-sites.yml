@@ -14,6 +14,8 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,17 +32,19 @@ jobs:
         run: |
           git config user.name "saqoula-bot"
           git config user.email "actions@users.noreply.github.com"
-          python - <<'PY'
+          python -B - <<'PY'
           import base64, gzip, pathlib
-          b64 = pathlib.Path("scripts/_bd_seed.b64").read_text().strip()
+          b64 = pathlib.Path("scripts/_bd_seed2.b64").read_text().strip()
           pathlib.Path("scripts/browser_detail_sites.py").write_bytes(gzip.decompress(base64.b64decode(b64)))
-          pathlib.Path("scripts/_bd_seed.b64").unlink()
+          pathlib.Path("scripts/_bd_seed2.b64").unlink()
           PY
-          python -m py_compile scripts/browser_detail_sites.py
+          python -B -c "import py_compile; py_compile.compile('scripts/browser_detail_sites.py', doraise=True, cfile='/tmp/x.pyc')"
           git add scripts/browser_detail_sites.py
-          git rm -q scripts/_bd_seed.b64
-          git commit -m "browser-detail: add scripts/browser_detail_sites.py (Playwright, 7 sites)"
+          git rm -q scripts/_bd_seed2.b64
+          git checkout -- . || true
+          git commit -m "browser-detail: update script (ysscores links, fotmob browser capture, diagnostics)"
           for i in 1 2 3 4 5; do
+            git checkout -- . || true
             git pull --rebase -X theirs origin main || { git rebase --abort || true; }
             git push origin HEAD:main && break
             sleep 5
@@ -49,16 +53,20 @@ jobs:
         run: |
           git config user.name "saqoula-bot"
           git config user.email "actions@users.noreply.github.com"
-          git pull --rebase -X theirs origin main || true
+          git checkout -- . || true
+          git pull --rebase -X theirs origin main || { git rebase --abort || true; git pull --rebase -X theirs origin main || true; }
           SITES="${{ github.event.inputs.sites }}"
           if [ -z "$SITES" ] || [ "$SITES" = "all" ]; then SITES="ysscores fotmob 365scores livefeed elbotola goal flashscore"; fi
           for SITE in $SITES; do
             echo "=== $SITE ==="
+            git checkout -- . || true
             git pull --rebase -X theirs origin main || { git rebase --abort || true; git pull --rebase -X theirs origin main || true; }
-            timeout 1500 xvfb-run -a python scripts/browser_detail_sites.py --site "$SITE" || echo "site $SITE rc=$?"
+            timeout 1500 xvfb-run -a python -B scripts/browser_detail_sites.py --site "$SITE" || echo "site $SITE rc=$?"
+            git checkout -- scripts/__pycache__ 2>/dev/null || true
             git add docs/data/fixtures.json docs/data/officials.json docs/data/browser_detail_sites_report.json docs/data/browser_detail_sites_cache.json 2>/dev/null || true
             if git diff --cached --quiet; then echo "no changes for $SITE"; continue; fi
             git commit -m "browser-detail: $SITE — channels/officials/lineups/results ($(date -u +%FT%TZ))" || true
+            git checkout -- . || true
             pushed=0
             for i in 1 2 3 4 5; do
               git pull --rebase -X theirs origin main || { git rebase --abort || true; sleep 3; continue; }
@@ -71,10 +79,12 @@ jobs:
         run: |
           git config user.name "saqoula-bot"
           git config user.email "actions@users.noreply.github.com"
+          git checkout -- . || true
           git pull --rebase -X theirs origin main || true
           git rm -f .github/workflows/browser-detail-sites.yml || true
           git commit -m "browser-detail: remove temporary workflow" || true
           for i in 1 2 3 4 5; do
+            git checkout -- . || true
             git pull --rebase -X theirs origin main || true
             git push origin HEAD:main && break
             sleep 5
