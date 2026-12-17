@@ -1,5 +1,6 @@
 name: _tmp lftv patch
 on:
+  workflow_dispatch:
   push:
     branches: [data/lftv-channels-1218]
 permissions:
