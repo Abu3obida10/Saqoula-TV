@@ -192,9 +192,22 @@
        "modulation": null
       }
      ]
+    },
+    {
+     "name": "ثمانية 2",
+     "name_ar": "ثمانية 2",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [],
+     "sources": [
+      "yallakora.com"
+     ]
     }
    ],
-   "channels_updated_at": "2026-12-17T10:50:53Z",
+   "channels_updated_at": "2026-12-17T11:09:42Z",
    "livefeed_channels": [
     {
      "name": "Thmanyah 1",
@@ -257,7 +270,8 @@
      ]
     }
    ],
-   "livefeed_channels_count": 5
+   "livefeed_channels_count": 5,
+   "channels_source": "yallakora.com"
   },
   {
    "game_id": 4789397,
@@ -5752,7 +5766,8 @@
      ]
     }
    ],
-   "livefeed_channels_count": 9
+   "livefeed_channels_count": 9,
+   "venue_ar_source": "btolat.com"
   },
   {
    "game_id": 4828851,
@@ -6844,7 +6859,8 @@
      "satellites": []
     }
    ],
-   "livefeed_channels_count": 24
+   "livefeed_channels_count": 24,
+   "venue_ar_source": "yallakora.com"
   },
   {
    "game_id": 4887227,
@@ -8570,12 +8586,25 @@
       "live-feed.net/tv-guide"
      ],
      "satellites": []
+    },
+    {
+     "name": "MBC شاهد رياضة",
+     "name_ar": "MBC شاهد رياضة",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": "عصام عبده",
+     "kind": "tv",
+     "satellites": [],
+     "sources": [
+      "kooora.com"
+     ]
     }
    ],
    "commentators": [
     "عصام عبده"
    ],
-   "channels_updated_at": "2026-12-17T10:50:53Z",
+   "channels_updated_at": "2026-12-17T11:09:42Z",
    "satellites": [
     {
      "satellite": "Hispasat 30W-5",
@@ -9118,7 +9147,9 @@
      "satellites": []
     }
    ],
-   "livefeed_channels_count": 28
+   "livefeed_channels_count": 28,
+   "commentator_ar_source": "kooora.com",
+   "channels_source": "kooora.com"
   },
   {
    "game_id": 4906037,
@@ -14693,5 +14724,12 @@
  "upcoming_7d_count": 52,
  "upcoming_7d_from": "2026-12-18",
  "upcoming_7d_to": "2026-12-24",
- "channels_updated_at": "2026-12-17T10:50:53Z"
+ "channels_updated_at": "2026-12-17T10:50:53Z",
+ "arab_sites_updated_at": "2026-12-17T13:09:42.427245+02:00",
+ "arab_sites_sources": [
+  "kooora.com",
+  "yallakora.com",
+  "filgoal.com",
+  "btolat.com"
+ ]
 }

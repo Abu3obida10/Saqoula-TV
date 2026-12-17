@@ -1,0 +1,191 @@
+{
+ "generated_at": "2026-12-17T13:09:42.427245+02:00",
+ "stats": {
+  "sites": {
+   "kooora.com": {
+    "pages": 6,
+    "ok": 1,
+    "links": 261,
+    "hits": 1,
+    "errors": []
+   },
+   "yallakora.com": {
+    "pages": 12,
+    "ok": 11,
+    "links": 302,
+    "hits": 11,
+    "errors": []
+   },
+   "filgoal.com": {
+    "pages": 15,
+    "ok": 0,
+    "links": 152,
+    "hits": 0,
+    "errors": []
+   },
+   "btolat.com": {
+    "pages": 14,
+    "ok": 10,
+    "links": 238,
+    "hits": 10,
+    "errors": []
+   }
+  }
+ },
+ "elapsed_sec": 639.1,
+ "before": {
+  "commentator_ar": 23,
+  "referee_ar": 101,
+  "venue_ar": 130,
+  "channels_with_data": 233,
+  "channels_matches_with_any": 35
+ },
+ "after": {
+  "commentator_ar": 23,
+  "referee_ar": 101,
+  "venue_ar": 130,
+  "channels_with_data": 235,
+  "channels_matches_with_any": 35
+ },
+ "added": {
+  "commentator_ar": 0,
+  "referee_ar": 0,
+  "venue_ar": 0,
+  "channels": 2
+ },
+ "same": {
+  "commentator_ar": 1,
+  "referee_ar": 0,
+  "venue_ar": 2,
+  "channels": 9
+ },
+ "conflicts": [
+  {
+   "game_id": 4906028,
+   "field": "venue_ar",
+   "kept": "ملعب أدولفو سواريث البلدي",
+   "ignored": "ملعب أدولفو سواريز البلدي",
+   "site": "kooora.com"
+  },
+  {
+   "game_id": 4789397,
+   "field": "venue_ar",
+   "kept": "كينغدم أرينا",
+   "ignored": "كينجدوم أرينا",
+   "site": "yallakora.com"
+  },
+  {
+   "game_id": 4789395,
+   "field": "venue_ar",
+   "kept": "استاد الأمير فيصل بن فهد",
+   "ignored": "إس إتش جي أرينا",
+   "site": "yallakora.com"
+  },
+  {
+   "game_id": 4828834,
+   "field": "venue_ar",
+   "kept": "الملعب الأولمبي سبيروس لويس",
+   "ignored": "ستاد أبوستولوس نيكولايديس",
+   "site": "yallakora.com"
+  },
+  {
+   "game_id": 4828848,
+   "field": "venue_ar",
+   "kept": "إيه آي إل أرينا",
+   "ignored": "ستاد كورناريدو",
+   "site": "yallakora.com"
+  },
+  {
+   "game_id": 4828836,
+   "field": "venue_ar",
+   "kept": "ألفاميغا ستاديوم",
+   "ignored": "ستاد ستيليوس كيرياكيدس",
+   "site": "btolat.com"
+  },
+  {
+   "game_id": 4828849,
+   "field": "venue_ar",
+   "kept": "نيو بالانس أرينا",
+   "ignored": "جيويس ستاديوم",
+   "site": "btolat.com"
+  },
+  {
+   "game_id": 4906037,
+   "field": "venue_ar",
+   "kept": "ملعب لوس كارمينيس",
+   "ignored": "ملعب لوس كارمينيس الجديد",
+   "site": "btolat.com"
+  }
+ ],
+ "matches_updated": [
+  {
+   "game_id": 4906028,
+   "scope": "matches",
+   "site": "kooora.com",
+   "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt92d984020d41620d",
+   "fields": {
+    "commentator_ar": "عصام عبده",
+    "channels": [
+     "MBC شاهد رياضة"
+    ],
+    "venue_ar": "ملعب أدولفو سواريز البلدي"
+   },
+   "proof": [
+    {
+     "site": "kooora.com",
+     "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt92d984020d41620d",
+     "fields": {
+      "commentator_ar": "عصام عبده",
+      "channels": [
+       "MBC شاهد رياضة"
+      ]
+     }
+    },
+    {
+     "site": "yallakora.com",
+     "url": "https://www.yallakora.com/copa-del-rey/3073/news/578266/%d9%81%d8%b1%d8%b5%d8%a9-%d8%b0%d9%87%d8%a8%d9%8a%d8%a9-6-%d9%86%d8%a7%d8%b4%d8%a6%d9%8a%d9%86-%d9%8a%d8%ad%d9%84%d9%85%d9%88%d9%86-%d8%a8%d8%a7%d9%84%d8%b8%d9%87%d9%88%d8%b1-%d9%85%d8%b9-%d8%b1%d9%8a%d8%a7%d9%84-%d9%85%d8%af%d8%b1%d9%8a%d8%af-%d8%a3%d9%85%d8%a7%d9%85-%d8%a3%d9%81%d9%8a%d9%84%d8%a7",
+     "fields": {
+      "commentator_ar": "ات"
+     }
+    },
+    {
+     "site": "btolat.com",
+     "url": "https://www.btolat.com/team/16104/real-vila",
+     "fields": {
+      "venue_ar": "ملعب أدولفو سواريز البلدي"
+     }
+    }
+   ]
+  },
+  {
+   "game_id": 4789395,
+   "scope": "matches",
+   "site": "yallakora.com",
+   "url": "https://www.yallakora.com/ksa-league/3040/match/115193/%d8%a7%d9%84%d8%b1%d9%8a%d8%a7%d8%b6-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a",
+   "fields": {
+    "channels": [
+     "ثمانية 2"
+    ],
+    "venue_ar": "إس إتش جي أرينا"
+   },
+   "proof": [
+    {
+     "site": "yallakora.com",
+     "url": "https://www.yallakora.com/ksa-league/3040/match/115193/%d8%a7%d9%84%d8%b1%d9%8a%d8%a7%d8%b6-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a",
+     "fields": {
+      "channels": [
+       "ثمانية 2"
+      ]
+     }
+    },
+    {
+     "site": "btolat.com",
+     "url": "https://www.btolat.com/team/15016/al-riyadh",
+     "fields": {
+      "venue_ar": "إس إتش جي أرينا"
+     }
+    }
+   ]
+  }
+ ]
+}
