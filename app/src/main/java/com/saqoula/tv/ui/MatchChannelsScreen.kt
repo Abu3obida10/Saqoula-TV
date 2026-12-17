@@ -153,6 +153,7 @@ fun MatchChannelsScreen(
 
 @Composable
 private fun MatchChannelCard(index: Int, channel: MatchChannel) {
+    val isApp = channel.kind == "app"
     val label = channelArabicLabel(channel.name) ?: channel.nameAr ?: cleanName(channel.nameEn)
     val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
@@ -172,7 +173,7 @@ private fun MatchChannelCard(index: Int, channel: MatchChannel) {
         }
         val details = listOfNotNull(
             cleanName(channel.commentator)?.let { "المعلق: $it" },
-            cleanName(channel.platform)?.let { "المنصة: $it" },
+            cleanName(channel.platform)?.let { "المنصة: $it" } ?: if (isApp) "منصة" else null,
         ).joinToString(" · ")
         if (details.isNotBlank()) {
             Text(
@@ -197,7 +198,7 @@ private fun MatchChannelCard(index: Int, channel: MatchChannel) {
                 )
             }
         }
-        if (channel.satellites.isEmpty() && details.isBlank()) {
+        if (channel.satellites.isEmpty() && details.isBlank() && !isApp) {
             Text(
                 text = "القمر والتردد لسه مش معلنين",
                 color = Muted,

@@ -99,7 +99,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4789397,
@@ -160,7 +160,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4906049,
@@ -210,7 +210,7 @@
       "commentators": [
         "عبد العزيز الزيد"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4906050,
@@ -272,6 +272,31 @@
           "sources": [
             "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
           ]
+        },
+        {
+          "name": "شاهد",
+          "name_ar": "إم بي سي شاهد رياضة",
+          "name_en": "MBC Shahid",
+          "channel_id": "shahid",
+          "platform": "MBC Shahid",
+          "commentator": "عبدالله المحيسن",
+          "kind": "app",
+          "satellites": [
+            {
+              "satellite": "Thor 7",
+              "position": "0.8W",
+              "frequency": 12149.8,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": "3/4",
+              "standard": "DVB-S2",
+              "encryption": "ConaxCryptoworksIrdeto 2Nagravision 3",
+              "service_name": null,
+              "transponder_id": "thor-7-121498v",
+              "primary": true
+            }
+          ],
+          "sources": []
         },
         {
           "name": "Arena Premium 3 BIH",
@@ -352,17 +377,6 @@
           ]
         },
         {
-          "name": "شاهد",
-          "name_ar": "إم بي سي شاهد رياضة",
-          "name_en": "MBC Shahid",
-          "channel_id": "shahid",
-          "platform": "MBC Shahid",
-          "commentator": "عبدالله المحيسن",
-          "kind": "app",
-          "satellites": [],
-          "sources": []
-        },
-        {
           "name": "MBC شاهد",
           "name_ar": "إم بي سي شاهد رياضة",
           "name_en": null,
@@ -379,7 +393,7 @@
       "commentators": [
         "عبدالله المحيسن"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "satellites": [
         {
           "satellite": "Thor 7",
@@ -970,7 +984,7 @@
       "commentators": [
         "حسن العيدروس"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4828835,
@@ -1002,7 +1016,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4828836,
@@ -1235,7 +1249,7 @@
       "commentators": [
         "سمير اليعقوبي"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4828837,
@@ -1330,7 +1344,7 @@
       "commentators": [
         "محمد نضال"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "commentator_ar": "محمد نضال",
       "commentator_ar_source": "commentator"
     },
@@ -1427,7 +1441,7 @@
       "commentators": [
         "بكر علوان"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "commentator_ar": "بكر علوان",
       "commentator_ar_source": "commentator"
     },
@@ -1524,7 +1538,7 @@
       "commentators": [
         "عامر الخوذيري"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "commentator_ar": "عامر الخوذيري",
       "commentator_ar_source": "commentator"
     },
@@ -1621,7 +1635,7 @@
       "commentators": [
         "أحمد سوكو"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "commentator_ar": "أحمد سوكو",
       "commentator_ar_source": "commentator"
     },
@@ -1717,7 +1731,7 @@
       "commentators": [
         "أحمد عبده"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4828842,
@@ -1749,7 +1763,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4828843,
@@ -1852,7 +1866,7 @@
       "commentators": [
         "علي محمد علي"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4828844,
@@ -1941,7 +1955,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4828845,
@@ -1998,7 +2012,7 @@
       "commentators": [
         "تعليق انجليزي"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4828846,
@@ -2093,7 +2107,7 @@
       "commentators": [
         "أحمد البلوشي"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "commentator_ar": "أحمد البلوشي",
       "commentator_ar_source": "commentator"
     },
@@ -2190,7 +2204,7 @@
       "commentators": [
         "أحمد فؤاد"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "commentator_ar": "أحمد فؤاد",
       "commentator_ar_source": "commentator"
     },
@@ -2287,7 +2301,7 @@
       "commentators": [
         "باسم الزير"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "commentator_ar": "باسم الزير",
       "commentator_ar_source": "commentator"
     },
@@ -2644,7 +2658,7 @@
       "commentators": [
         "عبدالله الغامدي"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4828850,
@@ -2747,7 +2761,7 @@
       "commentators": [
         "منتصر الأزهري"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4828851,
@@ -2841,7 +2855,7 @@
       "commentators": [
         "جواد بدة"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4887227,
@@ -2908,7 +2922,7 @@
       "commentators": [
         "محمد بركات"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4906028,
@@ -2958,7 +2972,164 @@
           "platform": "MBC Shahid",
           "commentator": "عصام عبده",
           "kind": null,
-          "satellites": [],
+          "satellites": [
+            {
+              "satellite": "Hispasat 30W-5",
+              "position": "30.0W",
+              "frequency": 12398.8,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "3/4",
+              "standard": "DVB-S2",
+              "encryption": "Nagravision 3",
+              "service_name": null,
+              "transponder_id": "hispasat-30w-5-123988h",
+              "primary": true
+            },
+            {
+              "satellite": "Thor 6",
+              "position": "0.8W",
+              "frequency": 12687.3,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "3/4",
+              "standard": "DVB-S",
+              "encryption": "encrypted",
+              "service_name": "Digi Sport 2",
+              "transponder_id": "intelsat-10-02-126873h",
+              "primary": true
+            },
+            {
+              "satellite": "Hot Bird 13F",
+              "position": "13.0E",
+              "frequency": 10796.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": "5/6",
+              "standard": null,
+              "encryption": "Conax Irdeto 2 Mediaguard 3 Nagravision 3 Viaccess 3.0",
+              "service_name": "Eleven Sports 1 HD",
+              "transponder_id": "hot-bird-13g-107958v",
+              "primary": false
+            },
+            {
+              "satellite": "Türksat 4A",
+              "position": "42.0E",
+              "frequency": 11845.1,
+              "polarity": "V",
+              "symbol_rate": 10833,
+              "fec": "2/3",
+              "standard": "DVB-S2",
+              "encryption": "clear",
+              "service_name": "HT Spor HD",
+              "transponder_id": "t-rksat-4a-118450v",
+              "primary": true
+            },
+            {
+              "satellite": "Hellas Sat 3",
+              "position": "39.0E",
+              "frequency": 12156.3,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": "5/6",
+              "standard": "DVB-S2",
+              "encryption": "encrypted",
+              "service_name": null,
+              "transponder_id": null,
+              "primary": false
+            },
+            {
+              "satellite": "Hot Bird 13G",
+              "position": "13.0E",
+              "frequency": 12713.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": "5/6",
+              "standard": "DVB-S2",
+              "encryption": "encrypted",
+              "service_name": "MAX Sport 4 HD",
+              "transponder_id": "hot-bird-13f-127130v",
+              "primary": false
+            },
+            {
+              "satellite": "Hellas Sat 3",
+              "position": "39.0E",
+              "frequency": 12565.6,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": "7/8",
+              "standard": "DVB-S",
+              "encryption": "encrypted",
+              "service_name": null,
+              "transponder_id": null,
+              "primary": false
+            },
+            {
+              "satellite": "Thor 6",
+              "position": "0.8W",
+              "frequency": 12723.3,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "3/4",
+              "standard": "DVB-S",
+              "encryption": "encrypted",
+              "service_name": "Prima Sport 2",
+              "transponder_id": "intelsat-10-02-127233h",
+              "primary": false
+            },
+            {
+              "satellite": "Thor 7",
+              "position": "0.8W",
+              "frequency": 12149.8,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": "3/4",
+              "standard": "DVB-S2",
+              "encryption": "ConaxCryptoworksIrdeto 2Nagravision 3",
+              "service_name": null,
+              "transponder_id": "thor-7-121498v",
+              "primary": true
+            },
+            {
+              "satellite": "Hispasat 30W-5",
+              "position": "30.0W",
+              "frequency": 12360.3,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": "3/4",
+              "standard": "DVB-S2",
+              "encryption": "encrypted",
+              "service_name": "Sport TV 3 HD",
+              "transponder_id": "hispasat-30w-5-123603h",
+              "primary": true
+            },
+            {
+              "satellite": "Hellas Sat 4",
+              "position": "39.0E",
+              "frequency": 10930.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": "5/6",
+              "standard": "DVB-S2",
+              "encryption": "Conax",
+              "service_name": null,
+              "transponder_id": null,
+              "primary": true
+            },
+            {
+              "satellite": "Eutelsat 16D",
+              "position": "16.0E",
+              "frequency": 10845.5,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": "3/5",
+              "standard": "DVB-S2",
+              "encryption": "Conax",
+              "service_name": "SuperSport HD-1",
+              "transponder_id": "eutelsat-16d-108455h",
+              "primary": false
+            }
+          ],
           "sources": []
         },
         {
@@ -3480,7 +3651,7 @@
       "commentators": [
         "عصام عبده"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "satellites": [
         {
           "satellite": "Hispasat 30W-5",
@@ -3735,6 +3906,44 @@
           ]
         },
         {
+          "name": "شاهد",
+          "name_ar": "إم بي سي شاهد رياضة",
+          "name_en": "MBC Shahid",
+          "channel_id": "shahid",
+          "platform": "MBC Shahid",
+          "commentator": "فهد عريشي",
+          "kind": "app",
+          "satellites": [
+            {
+              "satellite": "Hot Bird 13F",
+              "position": "13.0E",
+              "frequency": 10796.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": "5/6",
+              "standard": null,
+              "encryption": "Conax Irdeto 2 Mediaguard 3 Nagravision 3 Viaccess 3.0",
+              "service_name": "Eleven Sports 2 HD",
+              "transponder_id": "hot-bird-13g-107958v",
+              "primary": false
+            },
+            {
+              "satellite": "Hot Bird 13F",
+              "position": "13.0E",
+              "frequency": 11996.0,
+              "polarity": "V",
+              "symbol_rate": 29900,
+              "fec": "5/6",
+              "standard": null,
+              "encryption": "VideoGuard",
+              "service_name": "Sky Sport Arena",
+              "transponder_id": "hot-bird-13f-119959v",
+              "primary": false
+            }
+          ],
+          "sources": []
+        },
+        {
           "name": "M+ LaLiga 2",
           "name_ar": "M+ LaLiga 2",
           "name_en": null,
@@ -3746,17 +3955,6 @@
           "sources": [
             "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
           ]
-        },
-        {
-          "name": "شاهد",
-          "name_ar": "إم بي سي شاهد رياضة",
-          "name_en": "MBC Shahid",
-          "channel_id": "shahid",
-          "platform": "MBC Shahid",
-          "commentator": "فهد عريشي",
-          "kind": "app",
-          "satellites": [],
-          "sources": []
         },
         {
           "name": "MBC شاهد",
@@ -3775,7 +3973,7 @@
       "commentators": [
         "فهد عريشي"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "satellites": [
         {
           "satellite": "Hot Bird 13F",
@@ -3835,7 +4033,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4789393,
@@ -3867,7 +4065,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4886669,
@@ -3981,7 +4179,7 @@
       "commentators": [
         "جواد بدة"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "commentator_ar": "جواد بدة",
       "commentator_ar_source": "commentator"
     },
@@ -4027,7 +4225,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "channel_source": "ys:ysscores"
     },
     {
@@ -4145,7 +4343,7 @@
       "commentators": [
         "عصام الشوالي"
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "commentator_ar": "عصام الشوالي",
       "commentator_ar_source": "commentator"
     },
@@ -4176,7 +4374,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4755309,
@@ -4221,7 +4419,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "channel_source": "ys:ysscores",
       "commentator_ar": "عصام عبده",
       "commentator_ar_source": "commentator",
@@ -4271,7 +4469,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "channel_source": "ys:ysscores"
     },
     {
@@ -4304,7 +4502,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4750743,
@@ -4455,7 +4653,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4886717,
@@ -4484,7 +4682,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4732583,
@@ -4516,7 +4714,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4755300,
@@ -4548,7 +4746,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4755303,
@@ -4580,7 +4778,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4755304,
@@ -4612,7 +4810,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4755306,
@@ -4644,7 +4842,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4741944,
@@ -4676,7 +4874,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4741946,
@@ -4708,7 +4906,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4741951,
@@ -4859,7 +5057,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4750742,
@@ -4958,7 +5156,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4876356,
@@ -4990,7 +5188,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4886674,
@@ -5022,7 +5220,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4886675,
@@ -5054,7 +5252,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4886719,
@@ -5078,7 +5276,7 @@
       "goals": [],
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4886721,
@@ -5107,7 +5305,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4732585,
@@ -5139,7 +5337,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4741945,
@@ -5290,7 +5488,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4750745,
@@ -5389,7 +5587,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4755307,
@@ -5421,7 +5619,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4886671,
@@ -5453,7 +5651,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4886672,
@@ -5485,7 +5683,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4886718,
@@ -5509,7 +5707,7 @@
       "goals": [],
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4732584,
@@ -5541,7 +5739,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4750747,
@@ -5692,7 +5890,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4732589,
@@ -5724,7 +5922,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4750744,
@@ -5817,7 +6015,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4886720,
@@ -5840,7 +6038,7 @@
       "lineups_available": null,
       "goals": [],
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4741950,
@@ -5863,7 +6061,7 @@
       "lineups_available": true,
       "goals": [],
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4750748,
@@ -5886,7 +6084,7 @@
       "lineups_available": true,
       "goals": [],
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4804814,
@@ -5910,7 +6108,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4804815,
@@ -5934,7 +6132,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -5959,7 +6157,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -5984,7 +6182,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -6004,7 +6202,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4804818,
@@ -6028,7 +6226,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -6048,7 +6246,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4804819,
@@ -6067,7 +6265,7 @@
       "channel_ar": null,
       "venue_ar": "ستاد برج العرب",
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -6087,7 +6285,7 @@
       "channel_ar": null,
       "venue_ar": "استاد هيئة قناة السويس",
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z",
+      "channels_updated_at": "2026-12-17T09:14:27Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -6107,7 +6305,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4804821,
@@ -6126,7 +6324,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4804822,
@@ -6145,7 +6343,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     },
     {
       "game_id": 4804823,
@@ -6169,7 +6367,7 @@
       "goals": [],
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T08:56:07Z"
+      "channels_updated_at": "2026-12-17T09:14:27Z"
     }
   ],
   "results": [

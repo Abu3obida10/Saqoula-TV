@@ -131,6 +131,7 @@ data class MatchChannel(
     val nameEn: String? = null,
     val platform: String? = null,
     val commentator: String? = null,
+    val kind: String? = null,
     val satellites: List<FixtureSatellite> = emptyList(),
 )
 
@@ -156,7 +157,9 @@ private fun channelsFrom(item: JSONObject): List<MatchChannel> {
                     if (frequency.isNotEmpty()) {
                         val polarity = satEntry.optString("polarity").trim()
                         val symbolRate = satEntry.optString("symbol_rate").trim()
-                        tp = listOf(frequency, polarity, symbolRate)
+                        val modulation = satEntry.optString("modulation").trim()
+                            .ifEmpty { satEntry.optString("standard").trim() }
+                        tp = listOf(frequency, polarity, symbolRate, modulation)
                             .filter { it.isNotEmpty() }
                             .joinToString(" ")
                     }
@@ -172,6 +175,7 @@ private fun channelsFrom(item: JSONObject): List<MatchChannel> {
             nameEn = nameEn,
             platform = textOrNull(entry, "platform"),
             commentator = textOrNull(entry, "commentator", "commentator_ar"),
+            kind = textOrNull(entry, "kind"),
             satellites = satellites,
         )
     }
