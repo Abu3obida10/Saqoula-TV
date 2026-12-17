@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T09:14:27Z",
+  "generated_at_utc": "2026-12-17T09:19:58Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -27,11 +27,11 @@
     }
   },
   "catalog": {
-    "channels": 942,
-    "kind_discovered": 195,
-    "with_frequency": 753,
-    "frequency_lines": 944,
-    "kind_tv": 676,
+    "channels": 945,
+    "kind_discovered": 197,
+    "with_frequency": 754,
+    "frequency_lines": 945,
+    "kind_tv": 677,
     "kind_both": 3,
     "kind_terrestrial": 3,
     "app_only": 8,

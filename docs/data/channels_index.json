@@ -1,10 +1,10 @@
 {
   "schema": "saqoula-channels-index/1",
-  "generated_at_utc": "2026-12-17T09:14:27Z",
+  "generated_at_utc": "2026-12-17T09:19:58Z",
   "note": "خريطة اسم القناة → كل أقمارها وتردداتها. by_name مفتاحه الاسم بعد التنضيف (من غير تشكيل ولا مسافات، والهمزات متوحدة) والقيمة معرّف القناة في channels.json.",
   "counts": {
-    "channels": 942,
-    "names": 1078
+    "channels": 945,
+    "names": 1079
   },
   "channels": {
     "vamos": {
@@ -261,6 +261,13 @@
         }
       ]
     },
+    "abudhabisports1": {
+      "name_ar": "Abu Dhabi Sports 1",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
     "abudhabitv": {
       "name_ar": null,
       "name_en": "Abu Dhabi TV",
@@ -338,6 +345,28 @@
           "transponder_id": "nilesat-201-119191h",
           "primary": true,
           "verified": false
+        }
+      ]
+    },
+    "alkassone2": {
+      "name_ar": "Al Kass One",
+      "name_en": null,
+      "platform": null,
+      "kind": "tv",
+      "satellites": [
+        {
+          "satellite": "Arabsat Badr 8",
+          "position": "26.0E",
+          "frequency": 12246.3,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Clear",
+          "service_name": null,
+          "transponder_id": "badr-8-122463v",
+          "primary": true,
+          "verified": true
         }
       ]
     },
@@ -11579,7 +11608,7 @@
       ]
     },
     "saudisport1": {
-      "name_ar": null,
+      "name_ar": "Saudi Sport 1",
       "name_en": "Saudi Sport 1",
       "platform": null,
       "kind": "tv",
@@ -11615,7 +11644,7 @@
       ]
     },
     "saudisport2": {
-      "name_ar": null,
+      "name_ar": "Saudi Sport 2",
       "name_en": "Saudi Sport 2",
       "platform": null,
       "kind": "tv",
@@ -11651,7 +11680,7 @@
       ]
     },
     "saudisport3": {
-      "name_ar": null,
+      "name_ar": "Saudi Sport 3",
       "name_en": "Saudi Sport 3",
       "platform": null,
       "kind": "tv",
@@ -14028,6 +14057,13 @@
           "verified": true
         }
       ]
+    },
+    "sporttv1tv1": {
+      "name_ar": "Sport TV 1 (Å TV 1)",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
     },
     "sporttv2": {
       "name_ar": "Sport TV 2",
@@ -20588,9 +20624,11 @@
     "ant1": "ant1",
     "abudhabiadhan": "abudhabiadhan",
     "abudhabifm": "abudhabifm",
+    "abudhabisports1": "abudhabisports1",
     "abudhabitv": "abudhabitv",
     "alahlylibya": "alahlylibya",
     "alkass": "alkass",
+    "alkassone": "alkassone2",
     "alhayat": "alhayat",
     "alhayatwealnas": "alhayatwealnas",
     "alkassradio01": "alkassradio01",
@@ -21238,7 +21276,8 @@
     "sportplusalgeria": "sportplusalgeria",
     "sporttv": "sporttv",
     "sporttv1": "sporttv1",
-    "sporttv1tv1": "sporttv1",
+    "sporttv1tv1": "sporttv1tv1",
+    "tv1": "sporttv1tv1",
     "sporttv2": "sporttv2",
     "sporttv2tv2": "sporttv2atv2",
     "tv2": "sporttv2atv2",
@@ -21445,7 +21484,6 @@
     "ابوظبيالرياضيه1": "abudhabisports",
     "abudhabisports": "abudhabisports",
     "ابوظبي1": "abudhabisports",
-    "abudhabisports1": "abudhabisports",
     "adsports1": "abudhabisports",
     "ابوظبيالرياضيه2": "abudhabisports2",
     "abudhabisports2": "abudhabisports2",
@@ -21485,7 +21523,6 @@
     "القناهالارضيهالجزائريه": "algeria-terrestrial",
     "الكاس1": "alkassone",
     "alkass1": "alkassone",
-    "alkassone": "alkassone",
     "قنواتالكاس": "alkassone",
     "الكاس2": "alkasstwo",
     "alkass2": "alkasstwo",

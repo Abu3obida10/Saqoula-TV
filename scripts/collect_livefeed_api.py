@@ -89,10 +89,12 @@ def main():
     challenge = resp.headers.get("x-gallery-challenge")
     rev_m = re.search(r'let revision="([0-9a-f]+)"', page) or re.search(r'x-gallery-revision[^0-9a-f]+([0-9a-f]{12,})', page)
     revision = rev_m.group(1) if rev_m else ((resp.headers.get("etag") or "").strip('"'))
-    if not challenge:
-        mm = re.search(r'id="fk-challenge"[^>]*content="([^"]+)"', page)
-        if mm:
-            challenge = mm.group(1)
+    tag = re.search(r'<meta[^>]*id="fk-challenge"[^>]*>', page)
+    if tag:
+        cm = re.search(r'content="([^"]+)"', tag.group(0))
+        if cm:
+            challenge = cm.group(1)
+    print("challenge page", (challenge or "")[:16])
     init_m = re.search(r'<script[^>]*id="initial"[^>]*>(.*?)</script>', page, re.S)
     if not init_m:
         print("no initial script")
@@ -117,10 +119,24 @@ def main():
             ids.append(scope.group(1))
     idmap = {}
     if ids:
-        body = json.dumps({"mode": "details", "matches": list(dict.fromkeys(ids)), "revision": revision}).encode()
-        req = urllib.request.Request("https://live-feed.net/api/gallery/guide/channels", data=body, headers={"User-Agent": UA, "Content-Type": "application/json"}, method="POST")
-        raw = opener.open(req, timeout=45).read().decode("utf-8", "replace")
-        idmap = json.loads(raw)
+        print("ids", len(ids), ids[:5])
+        idmap = {}
+        done = False
+        for mode in ("details", "preview"):
+            for cast in (str, int):
+                if done:
+                    break
+                payload = {"mode": mode, "matches": [cast(x) for x in list(dict.fromkeys(ids))], "revision": revision}
+                body = json.dumps(payload).encode()
+                hdrs = {"User-Agent": UA, "Content-Type": "application/json", "Accept": "*/*", "Origin": "https://live-feed.net", "Referer": URL}
+                req = urllib.request.Request("https://live-feed.net/api/gallery/guide/channels", data=body, headers=hdrs, method="POST")
+                try:
+                    raw = opener.open(req, timeout=45).read().decode("utf-8", "replace")
+                    idmap = json.loads(raw)
+                    print("channels ok", mode, cast.__name__, len(raw))
+                    done = True
+                except urllib.error.HTTPError as error:
+                    print("channels http", mode, cast.__name__, error.code, error.read().decode("utf-8", "replace")[:200])
     fx = json.loads(FIXTURES.read_text(encoding="utf-8"))
     matches = fx.get("matches") or []
     rows_report = []

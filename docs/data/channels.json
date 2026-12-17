@@ -1,14 +1,14 @@
 {
   "schema": "saqoula-channels/1",
-  "generated_at_utc": "2026-12-17T09:14:27Z",
+  "generated_at_utc": "2026-12-17T09:19:58Z",
   "source": "madrid-live worker: channels_frequencies.json + channel_sat_map.json + sat_frequencies.json + satellites.json",
   "note": "صف واحد لكل قناة. كل سطر قمر جاي من المصدر بنصه: التردد بالميجاهرتز، القطبية، معدل الرمز بالكيلو، FEC، والتشفير. الحقل الناقص null مش مخمّن. verified=false معناها السطر من مصدر واحد غير متحقق، وapp_only=true معناها منصة من غير بث قمر.",
   "counts": {
-    "channels": 942,
-    "kind_discovered": 195,
-    "with_frequency": 753,
-    "frequency_lines": 944,
-    "kind_tv": 676,
+    "channels": 945,
+    "kind_discovered": 197,
+    "with_frequency": 754,
+    "frequency_lines": 945,
+    "kind_tv": 677,
     "kind_both": 3,
     "kind_terrestrial": 3,
     "app_only": 8,
@@ -101,7 +101,7 @@
     {
       "satellite": "Arabsat Badr 8",
       "position": "26.0E",
-      "channels": 29
+      "channels": 30
     },
     {
       "satellite": "Badr 7",
@@ -658,6 +658,23 @@
       ]
     },
     {
+      "channel_id": "abudhabisports1",
+      "name_ar": "Abu Dhabi Sports 1",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Abu Dhabi Sports 1",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
       "channel_id": "abudhabitv",
       "name_ar": null,
       "name_en": "Abu Dhabi TV",
@@ -762,6 +779,37 @@
       ],
       "sources": [
         "channel_sat_map"
+      ]
+    },
+    {
+      "channel_id": "alkassone2",
+      "name_ar": "Al Kass One",
+      "name_en": null,
+      "platform": null,
+      "kind": "tv",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Al Kass One"
+      ],
+      "satellites": [
+        {
+          "satellite": "Arabsat Badr 8",
+          "position": "26.0E",
+          "frequency": 12246.3,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Clear",
+          "service_name": null,
+          "transponder_id": "badr-8-122463v",
+          "primary": true,
+          "verified": true
+        }
+      ],
+      "sources": [
+        "channels_frequencies"
       ]
     },
     {
@@ -16821,7 +16869,7 @@
     },
     {
       "channel_id": "saudisport1",
-      "name_ar": null,
+      "name_ar": "Saudi Sport 1",
       "name_en": "Saudi Sport 1",
       "platform": null,
       "kind": "tv",
@@ -16869,7 +16917,7 @@
     },
     {
       "channel_id": "saudisport2",
-      "name_ar": null,
+      "name_ar": "Saudi Sport 2",
       "name_en": "Saudi Sport 2",
       "platform": null,
       "kind": "tv",
@@ -16917,7 +16965,7 @@
     },
     {
       "channel_id": "saudisport3",
-      "name_ar": null,
+      "name_ar": "Saudi Sport 3",
       "name_en": "Saudi Sport 3",
       "platform": null,
       "kind": "tv",
@@ -20468,8 +20516,7 @@
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Sport TV 1",
-        "Sport TV 1 (Å TV 1)"
+        "Sport TV 1"
       ],
       "satellites": [
         {
@@ -20503,6 +20550,24 @@
       ],
       "sources": [
         "channel_sat_map",
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "sporttv1tv1",
+      "name_ar": "Sport TV 1 (Å TV 1)",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Sport TV 1 (Å TV 1)",
+        "unknown",
+        "Å TV 1"
+      ],
+      "satellites": [],
+      "sources": [
         "channels_frequencies"
       ]
     },
@@ -26496,7 +26561,6 @@
         "أبو ظبي الرياضية 1",
         "Abu Dhabi Sports",
         "أبوظبي HD1",
-        "Abu Dhabi Sports 1",
         "AD Sports 1"
       ],
       "satellites": [
@@ -27083,10 +27147,9 @@
       "aliases": [
         "الكأس 1",
         "Alkass 1",
-        "Al Kass One",
-        "Alkass One",
         "Al Kass 1",
-        "قنوات الكأس"
+        "قنوات الكأس",
+        "Alkass One"
       ],
       "satellites": [
         {
