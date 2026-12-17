@@ -9,7 +9,7 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,6 +20,23 @@ jobs:
           pip install playwright
           python -m playwright install --with-deps chromium
           sudo apt-get install -y xvfb
-      - name: Probe live-feed DOM and network
+      - name: Collect live-feed channels with real browser
         run: |
-          xvfb-run -a python scripts/_lf_diag.py
+          xvfb-run -a python scripts/collect_livefeed_browser.py --headed \
+            --first "Real Ávila=28" \
+            --expect "Cadiz=8" \
+            --expect "Andorra=2" \
+            --expect "Granada=4"
+      - name: Commit and push
+        run: |
+          git config user.name saqoula-bot
+          git config user.email actions@users.noreply.github.com
+          git rm -f scripts/_lf_diag.py || true
+          git add docs/data/livefeed_channels.json docs/data/fixtures.json docs/data/livefeed_channels_report.json scripts/collect_livefeed_browser.py
+          git commit -m "livefeed: collect all match channels with real Chromium browser (today+tomorrow)" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs || true
+            if git push; then exit 0; fi
+            sleep 6
+          done
+          exit 1

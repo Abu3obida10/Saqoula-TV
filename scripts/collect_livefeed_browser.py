@@ -2,10 +2,10 @@
 """collect_livefeed_browser.py — قنوات كل مباراة من live-feed.net بمتصفح حقيقي (Playwright).
 
 - Chromium عادي (Playwright) بقياس موبايل 390×844، من غير هيدرز مخصوصة ولا طلبات API مباشرة.
-- يفتح https://live-feed.net/tv-guide بهدوء، scroll عادي، ويستنى جافاسكريبت الموقع نفسه
-  يكشف أسماء القنوات (بدل ••••••).
-- جلسة واحدة لكل التشغيل: يبدأ بمباراة ريال أفيلا × ريال مدريد ويتأكد إنها 28،
-  وبعدين يكمل باقي مباريات الصفحة بمهلات عشوائية قصيرة.
+- يفتح https://live-feed.net/tv-guide بهدوء، scroll عادي، ويضغط زرار «N channels» لكل مباراة
+  عشان يفتح نافذة التفاصيل اللي جافاسكريبت الموقع نفسه كشف فيها أسماء القنوات والأقمار والترددات.
+- جلسة واحدة لكل التشغيل، مهلات عشوائية قصيرة بين المباريات، وبيجمع النهاردة وبكرة (يومين).
+- يبدأ بمباراة ريال أفيلا × ريال مدريد ويتأكد إنها 28 قبل ما يكمل.
 - يحفظ docs/data/livefeed_channels.json ويدمج في docs/data/fixtures.json → channels[]
   من غير دمج: نفس القناة على قمرين = صفين.
 """
@@ -34,80 +34,33 @@ UA = ("Mozilla/5.0 (Linux; Android 11; SM-A515F) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36")
 SOURCE = "live-feed.net/tv-guide"
 
-EXTRACT_JS = r"""
+SAT_RE = re.compile(r"^.+?\s+\d{1,2}\.\d[EW]$")
+TP_RE = re.compile(r"^\d{4,5}(?:\.\d+)?\s+[VH]\s+\d{4,5}$")
+ONLINE_WORDS = {"Online", "online", "أونلاين", "اونلاين", "منصة"}
+MONTHS = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+          "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12}
+
+LIST_JS = r"""
 () => {
   const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
   const out = [];
-  document.querySelectorAll('article.sch-match').forEach((art, idx) => {
-    const teamEls = [...art.querySelectorAll('[data-i18n-en][data-i18n-ar]')].slice(0, 2);
-    const teams = teamEls.map((el) => ({
-      en: clean(el.getAttribute('data-i18n-en')),
-      ar: clean(el.getAttribute('data-i18n-ar')),
-    }));
-    const attrs = {};
-    for (const at of art.attributes) attrs[at.name] = at.value;
-    const rows = [];
-    art.querySelectorAll('.sch-ch-row').forEach((ch) => {
-      const nmEl = ch.querySelector('.sch-chm')
-        || ch.querySelector('.sch-ch-name strong')
-        || ch.querySelector('.sch-ch-name');
-      const name = clean(nmEl ? (nmEl.textContent || '') : '');
-      const tokEl = ch.hasAttribute('data-chm') ? ch : ch.querySelector('[data-chm]');
-      const token = tokEl ? tokEl.getAttribute('data-chm') : null;
-      const commEl = ch.querySelector('.sch-ch-commentator');
-      const commentator = clean(commEl ? commEl.textContent : '');
-      const online = !!ch.querySelector('.sch-online-badge, .sch-channel-link-online, .sch-ch-online')
-        || /sch-ch-online/.test(ch.className || '');
-      const covs = [];
-      ch.querySelectorAll('.sch-ch-coverage').forEach((cov) => {
-        const sat = clean((cov.querySelector('.sch-ch-sat-name') || {}).textContent || '');
-        const tp = clean((cov.querySelector('.sch-ch-tp') || {}).textContent || '');
-        const modEl = cov.querySelector('.sch-ch-mod, .sch-ch-modulation, .sch-ch-standard');
-        let mod = clean(modEl ? modEl.textContent : '');
-        const txt = clean(cov.textContent || '');
-        if (!mod) {
-          const m = txt.match(/DVB-[A-Za-z0-9]+(?:\s*(?:8PSK|QPSK))?|(?:8PSK|QPSK)/i);
-          if (m) mod = m[0];
-        }
-        if (sat || tp || mod) covs.push({ sat, tp, mod, text: txt });
-      });
-      if (!covs.length) {
-        const sat = clean((ch.querySelector('.sch-ch-sat-name') || {}).textContent || '');
-        const tp = clean((ch.querySelector('.sch-ch-tp') || {}).textContent || '');
-        const tEl = ch.querySelector('.sch-ch-tp');
-        let mod = '';
-        if (tEl) {
-          const m = clean(tEl.textContent || '').match(/DVB-[A-Za-z0-9]+(?:\s*(?:8PSK|QPSK))?|(?:8PSK|QPSK)/i);
-          if (m) mod = m[0];
-        }
-        if (sat || tp || mod) covs.push({ sat, tp, mod, text: clean(ch.textContent || '') });
-      }
-      rows.push({ name, token, commentator, online, satellites: covs, text: clean(ch.textContent || '').slice(0, 500) });
-    });
+  document.querySelectorAll('button.fixture-button').forEach((b, idx) => {
+    const teams = [...b.querySelectorAll('.match-pair .club bdi')].map(e => clean(e.textContent));
+    const tm = b.querySelector('time');
+    const st = b.querySelector('.station bdi');
+    const vo = b.querySelector('.voice bdi');
     out.push({
-      index: idx,
-      id: art.getAttribute('data-reveal-scope') || art.getAttribute('data-match-id') || String(idx),
-      attrs, teams, rows,
-      text: clean(art.textContent || '').slice(0, 6000),
+      idx,
+      id: b.getAttribute('data-select-match') || String(idx),
+      count: parseInt(b.getAttribute('data-channel-count') || '0', 10),
+      teams,
+      time: clean(tm ? tm.textContent : ''),
+      station: clean(st ? st.textContent : ''),
+      voice: clean(vo ? vo.textContent : ''),
+      total_text: clean((b.querySelector('.channel-total') || {}).textContent || ''),
     });
   });
   return out;
-}
-"""
-
-NUDGE_JS = r"""
-(idx) => {
-  const art = document.querySelectorAll('article.sch-match')[idx];
-  if (!art) return 'no-article';
-  const clickable = [...art.querySelectorAll('button, [role="button"], a')];
-  for (const el of clickable) {
-    const t = (el.textContent || '').trim();
-    const c = (el.className || '').toString();
-    if (/قنوات|القنوات|قناة|channels?|show|more|toggle/i.test(t + ' ' + c) && !/يوتيوب|واتساب|تويتر|facebook|x\.com/i.test(c)) {
-      try { el.click(); return 'clicked:' + t.slice(0, 30); } catch (e) {}
-    }
-  }
-  return 'none';
 }
 """
 
@@ -120,95 +73,12 @@ def pause(a=1.0, b=2.5):
     time.sleep(random.uniform(a, b))
 
 
-def is_masked(name):
-    if not name:
-        return True
-    if "•" in name or "\u2022" in name:
-        return True
-    return bool(re.fullmatch(r"[.\s\u2022•]+", name))
-
-
-def human_scroll(page, steps=4):
-    for _ in range(steps):
-        page.mouse.wheel(0, random.randint(180, 420))
-        pause(0.4, 1.1)
-
-
-def extract(page):
-    return page.evaluate(EXTRACT_JS)
-
-
-def masked_count(art):
-    return sum(1 for r in art.get("rows", []) if is_masked(r.get("name")))
-
-
-def all_names(art):
-    return [r.get("name", "") for r in art.get("rows", [])]
-
-
-def wait_reveal_page(page, timeout=110.0):
-    start = time.time()
-    nudged = set()
-    last_count = -1
-    while time.time() - start < timeout:
-        data = extract(page)
-        if not data:
-            pause(1.5, 3.0)
-            continue
-        total_rows = sum(len(a.get("rows", [])) for a in data)
-        masked = sum(masked_count(a) for a in data)
-        if total_rows and masked == 0:
-            return data
-        if total_rows != last_count:
-            log(f"reveal: rows={total_rows} masked={masked}")
-            last_count = total_rows
-        for a in data:
-            idx = a["index"]
-            if idx not in nudged and (not a.get("rows") or masked_count(a)):
-                res = page.evaluate(NUDGE_JS, idx)
-                if res.startswith("clicked"):
-                    nudged.add(idx)
-                    log("nudge", idx, res)
-                    pause(2.0, 3.5)
-        elapsed = time.time() - start
-        if elapsed > 20 and not nudged:
-            page.mouse.wheel(0, random.randint(200, 400))
-        pause(2.0, 3.5)
-        if int(elapsed) % 25 in range(0, 4):
-            page.evaluate("() => window.scrollBy(0, -220)")
-    return extract(page)
-
-
-def wait_reveal_article(page, art_index, timeout=55.0):
-    start = time.time()
-    nudged = False
-    while time.time() - start < timeout:
-        data = extract(page)
-        art = next((a for a in data if a["index"] == art_index), None)
-        if art and art.get("rows") and masked_count(art) == 0:
-            return art
-        if not nudged and time.time() - start > 12:
-            res = page.evaluate(NUDGE_JS, art_index)
-            nudged = True
-            if res.startswith("clicked"):
-                log("nudge", art_index, res)
-                pause(2.0, 3.5)
-        pause(2.0, 3.2)
-    data = extract(page)
-    return next((a for a in data if a["index"] == art_index), None) or {"index": art_index, "rows": [], "teams": [], "attrs": {}, "text": ""}
-
-
 def parse_tp(tp_text):
     out = {"frequency": None, "polarity": None, "symbol_rate": None}
     if not tp_text:
         return out
     m = re.search(r"(\d{4,5}(?:\.\d+)?)\s*([VvHh])\s*(\d{4,5})", tp_text)
     if not m:
-        m = re.search(r"(\d{4,5}(?:\.\d+)?)\s*([VvHh])", tp_text)
-        if not m:
-            return out
-        out["frequency"] = float(m.group(1)) if "." in m.group(1) else int(m.group(1))
-        out["polarity"] = m.group(2).upper()
         return out
     out["frequency"] = float(m.group(1)) if "." in m.group(1) else int(m.group(1))
     out["polarity"] = m.group(2).upper()
@@ -216,77 +86,170 @@ def parse_tp(tp_text):
     return out
 
 
-def norm_modulation(mod, tp_text=""):
-    text = (mod or "") + " " + (tp_text or "")
-    m = re.search(r"DVB-[A-Za-z0-9]+(?:\s*(?:8PSK|QPSK))?", text, re.I)
-    if m:
-        return m.group(0).strip().upper().replace("  ", " ")
-    m2 = re.search(r"\b(8PSK|QPSK)\b", text, re.I)
-    return m2.group(0).upper() if m2 else (mod.strip() or None)
-
-
 def clean_text(value):
     return cl.clean_name(value) or ""
 
 
-def build_match(art, offset, page_date):
-    teams = art.get("teams") or []
-    home_en = teams[0].get("en") if len(teams) > 0 else ""
-    away_en = teams[1].get("en") if len(teams) > 1 else ""
-    home_ar = teams[0].get("ar") if len(teams) > 0 else ""
-    away_ar = teams[1].get("ar") if len(teams) > 1 else ""
-    attrs = art.get("attrs", {})
-    day = attrs.get("data-server-date", "")
-    clock = attrs.get("data-server-time", "")
-    kickoff = cl.kickoff_cairo(day, clock, offset) if (day and clock) else None
+def parse_dialog(text, expected_total):
+    """يستخرج القنوات من نص نافذة التفاصيل (dialog.guide-detail) اللي الموقع كشف أسماءها."""
+    lines = [l.strip() for l in (text or "").splitlines() if l.strip()]
+    start = None
+    total = None
+    for i, line in enumerate(lines):
+        m = re.match(r"^(?:TV channels|القنوات)\s*[·:]\s*(\d+)", line, re.I)
+        if m:
+            start = i + 1
+            total = int(m.group(1))
+            break
+    if start is None:
+        return [], None
     channels = []
-    for r in art.get("rows", []):
-        name = clean_text(r.get("name"))
-        if not name or is_masked(name):
+    cur = None
+    coverage_seen = False
+    i = start
+    while i < len(lines):
+        line = lines[i]
+        if re.match(r"^(Close|إغلاق)$", line, re.I):
+            break
+        if TP_RE.match(line):
+            if cur is not None and cur["satellites"] and cur["satellites"][-1].get("tp") is None:
+                sat = cur["satellites"][-1]
+                sat["tp"] = line
+                parts = parse_tp(line)
+                sat["frequency"] = parts["frequency"]
+                sat["polarity"] = parts["polarity"]
+                sat["symbol_rate"] = parts["symbol_rate"]
+                sat["modulation"] = None
+            coverage_seen = True
+            i += 1
+            continue
+        if SAT_RE.match(line):
+            if cur is not None:
+                cur["satellites"].append({
+                    "sat": clean_text(line), "tp": None, "frequency": None,
+                    "polarity": None, "symbol_rate": None, "modulation": None,
+                })
+            coverage_seen = True
+            i += 1
+            continue
+        if line in ONLINE_WORDS:
+            if cur is not None:
+                cur["online"] = True
+            coverage_seen = True
+            i += 1
+            continue
+        if cur is None:
+            cur = {"name": clean_text(line), "commentator": None, "online": False, "satellites": []}
+            channels.append(cur)
+            coverage_seen = False
+        else:
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            if (not coverage_seen and cur.get("commentator") is None
+                    and (SAT_RE.match(nxt) or TP_RE.match(nxt) or nxt in ONLINE_WORDS)):
+                cur["commentator"] = clean_text(line) or None
+            else:
+                cur = {"name": clean_text(line), "commentator": None, "online": False, "satellites": []}
+                channels.append(cur)
+                coverage_seen = False
+        i += 1
+    out = []
+    for c in channels:
+        if not c.get("name") or c["name"] in ONLINE_WORDS:
             continue
         sats = []
-        for cov in r.get("satellites") or []:
-            sat = clean_text(cov.get("sat"))
-            tp = clean_text(cov.get("tp"))
-            mod = norm_modulation(cov.get("mod"), tp or cov.get("text"))
-            parts = parse_tp(tp)
-            if not (sat or tp or mod):
+        for s in c.get("satellites") or []:
+            if not (s.get("sat") or s.get("tp")):
                 continue
-            sats.append({
-                "sat": sat or None,
-                "tp": tp or None,
-                "frequency": parts["frequency"],
-                "polarity": parts["polarity"],
-                "symbol_rate": parts["symbol_rate"],
-                "modulation": mod,
-            })
-        comm = clean_text(r.get("commentator"))
-        online = bool(r.get("online"))
-        first_sat = next((s for s in sats if s.get("sat") or s.get("tp")), None)
-        channels.append({
-            "name": name,
-            "name_ar": cl.channel_ar_for(cl.bare_name(name)) or (name if cl.has_arabic(name) else None),
-            "sat": (first_sat or {}).get("sat"),
-            "freq": (first_sat or {}).get("tp"),
-            "modulation": (first_sat or {}).get("modulation") or next((s.get("modulation") for s in sats if s.get("modulation")), None),
-            "commentator": comm or None,
-            "online": online,
+            sats.append(s)
+        first = next((s for s in sats if s.get("sat") or s.get("tp")), None)
+        out.append({
+            "name": c["name"],
+            "name_ar": cl.channel_ar_for(cl.bare_name(c["name"])) or (c["name"] if cl.has_arabic(c["name"]) else None),
+            "sat": (first or {}).get("sat"),
+            "freq": (first or {}).get("tp"),
+            "modulation": None,
+            "commentator": c.get("commentator"),
+            "online": bool(c.get("online")) or (not sats),
             "satellites": sats,
         })
-    return {
-        "id": str(art.get("id")),
-        "page_index": art.get("index"),
-        "home": home_en,
-        "away": away_en,
-        "home_ar": home_ar,
-        "away_ar": away_ar,
-        "date": day or page_date or None,
-        "kickoff": kickoff.isoformat() if kickoff else None,
-        "channels_count": len(channels),
-        "channels": channels,
-        "masked_left": masked_count(art),
-        "rows_in_dom": len(art.get("rows") or []),
-    }
+    return out, total
+
+
+def parse_dialog_meta(text):
+    flat = re.sub(r"\s+", " ", text or "")
+    m = re.search(r"Kickoff\s+(\d{1,2}:\d{2})\s*·\s*\w+\s+(\d{1,2})\s+(\w{3})", flat)
+    if not m:
+        return None, None
+    clock = m.group(1)
+    day = int(m.group(2))
+    mon = MONTHS.get(m.group(3)[:3].title())
+    if not mon:
+        return None, None
+    now = dt.datetime.now(dt.timezone.utc)
+    year = now.year
+    if mon < now.month - 6:
+        year += 1
+    date_iso = f"{year:04d}-{mon:02d}-{day:02d}"
+    kick = cl.kickoff_cairo(date_iso, clock, 3.0)
+    return date_iso, (kick.isoformat() if kick else None)
+
+
+def norm_side(value):
+    if not value:
+        return ""
+    return cl.norm_free(value)
+
+
+def side_ok(site_name, fx_name):
+    a, b = norm_side(site_name), norm_side(fx_name)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    if len(a) >= 3 and len(b) >= 3 and (a in b or b in a):
+        return True
+    ta = [t for t in a.split() if t not in {"fc", "cf", "sc", "cd", "club", "the", "of"}]
+    tb = [t for t in b.split() if t not in {"fc", "cf", "sc", "cd", "club", "the", "of"}]
+    if ta and tb and set(ta) & set(tb):
+        return True
+    return False
+
+
+def match_fixture(lf, fixtures, used):
+    row = {"home": lf["home"], "away": lf["away"], "home_ar": lf.get("home_ar"), "away_ar": lf.get("away_ar")}
+    lf_dt = None
+    try:
+        lf_dt = dt.datetime.fromisoformat(lf["kickoff"]) if lf.get("kickoff") else None
+    except Exception:
+        lf_dt = None
+    best = None
+    for i, m in enumerate(fixtures):
+        if i in used:
+            continue
+        orient = cl.row_matches_fixture(row, m)
+        if orient is None:
+            same = side_ok(lf["home"], m.get("home")) and side_ok(lf["away"], m.get("away"))
+            swap = side_ok(lf["home"], m.get("away")) and side_ok(lf["away"], m.get("home"))
+            if not same and not swap:
+                same = side_ok(lf.get("home_ar"), m.get("home_ar")) and side_ok(lf.get("away_ar"), m.get("away_ar"))
+                if not same:
+                    continue
+            orient = "same" if same else "swapped"
+        gap = 9999
+        try:
+            if lf_dt is not None:
+                mdt = dt.datetime.fromisoformat(m.get("kickoff"))
+                gap = abs(int((mdt - lf_dt).total_seconds() / 60))
+        except Exception:
+            gap = 9999
+        if gap > 300:
+            continue
+        cand = (gap, i, orient)
+        if best is None or cand < best:
+            best = cand
+    if best is None:
+        return None, None
+    return fixtures[best[1]], best[2]
 
 
 def slug_id(name):
@@ -296,7 +259,6 @@ def slug_id(name):
 
 
 def fixture_channels_rows(lf_channels, match_commentator):
-    """كل قناة على قمر = صف لوحده، من غير دمج."""
     rows = []
     for ch in lf_channels:
         name = ch.get("name") or ""
@@ -341,49 +303,34 @@ def write_json(path, payload):
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def match_fixture(lf, fixtures, used):
-    row = {"home": lf["home"], "away": lf["away"], "home_ar": lf.get("home_ar"), "away_ar": lf.get("away_ar")}
-    lf_dt = None
+def read_dialog(page):
     try:
-        lf_dt = dt.datetime.fromisoformat(lf["kickoff"]) if lf.get("kickoff") else None
+        page.wait_for_selector("dialog.guide-detail", state="visible", timeout=12000)
     except Exception:
-        lf_dt = None
-    best = None
-    for i, m in enumerate(fixtures):
-        if i in used:
-            continue
-        orientation = cl.row_matches_fixture(row, m)
-        if orientation is None:
-            continue
-        gap = 9999
+        return ""
+    start = time.time()
+    text = ""
+    while time.time() - start < 25:
         try:
-            if lf_dt is not None:
-                mdt = dt.datetime.fromisoformat(m.get("kickoff"))
-                gap = abs(int((mdt - lf_dt).total_seconds() / 60))
+            text = page.locator("dialog.guide-detail").inner_text()
         except Exception:
-            gap = 9999
-        if gap > 300:
-            continue
-        cand = (gap, i, orientation)
-        if best is None or cand < best:
-            best = cand
-    if best is None:
-        return None, None
-    return fixtures[best[1]], best[2]
+            text = ""
+        if re.search(r"TV channels\s*·\s*\d+", text):
+            break
+        pause(0.7, 1.4)
+    return text
 
 
-def find_target(data, needle):
-    needle_n = cl.norm_free(needle)
-    for a in data:
-        teams = a.get("teams") or []
-        en = " ".join((t.get("en") or "") for t in teams)
-        ar = " ".join((t.get("ar") or "") for t in teams)
-        text = en + " " + ar
-        if needle_n and needle_n in cl.norm_free(text):
-            return a["index"]
-        if needle.lower() in text.lower():
-            return a["index"]
-    return None
+def close_dialog(page):
+    try:
+        page.keyboard.press("Escape")
+        pause(0.4, 0.8)
+        dlg = page.locator("dialog.guide-detail")
+        if dlg.count() and dlg.first.is_visible():
+            page.locator("dialog.guide-detail .close, dialog.guide-detail button:has-text('Close')").first.click()
+            pause(0.4, 0.8)
+    except Exception:
+        pass
 
 
 def main():
@@ -391,7 +338,6 @@ def main():
     ap.add_argument("--headed", action="store_true")
     ap.add_argument("--first", default=None)
     ap.add_argument("--expect", action="append", default=[])
-    ap.add_argument("--reveal-timeout", type=float, default=110.0)
     ap.add_argument("--no-write", action="store_true")
     args = ap.parse_args()
 
@@ -402,7 +348,6 @@ def main():
             first_expect = int(n.strip())
         else:
             first_needle = args.first
-
     expectations = []
     for item in args.expect:
         if "=" not in item:
@@ -422,13 +367,10 @@ def main():
     fx_payload = json.loads(FIXTURES.read_text(encoding="utf-8"))
     fixtures = fx_payload.get("matches") or []
     used_fixtures = set()
-    all_arts = []
+    collected = []
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=not args.headed,
-            args=["--disable-dev-shm-usage", "--no-sandbox"],
-        )
+        browser = p.chromium.launch(headless=not args.headed, args=["--disable-dev-shm-usage", "--no-sandbox"])
         context = browser.new_context(
             viewport={"width": 390, "height": 844},
             device_scale_factor=2,
@@ -442,95 +384,141 @@ def main():
         page = context.new_page()
         log("فتح الصفحة:", URL)
         page.goto(URL, wait_until="domcontentloaded", timeout=90000)
-        pause(3.0, 5.5)
-        probe_js = """() => ({
-          title: document.title, url: location.href,
-          articles: document.querySelectorAll('article').length,
-          sch: document.querySelectorAll('article.sch-match').length,
-          chRows: document.querySelectorAll('.sch-ch-row').length,
-          initial: (document.getElementById('initial') ? (document.getElementById('initial').textContent || '').length : 0),
-          text: (document.body.innerText || '').replace(/\\s+/g, ' ').slice(0, 500),
-          classes: [...new Set([...document.querySelectorAll('[class*="sch"]')].slice(0, 80).map(e => (e.className || '').toString()))].slice(0, 12)
-        })"""
-        loaded = False
-        wstart = time.time()
-        last_probe = 0
-        while time.time() - wstart < 95:
-            pr = page.evaluate(probe_js)
-            if pr.get("sch", 0) > 0:
-                loaded = True
-                log("الصفحة فيها صفوف مباريات:", pr.get("sch"), "| chRows:", pr.get("chRows"), "| initial:", pr.get("initial"))
-                break
-            if time.time() - last_probe > 8:
-                last_probe = time.time()
-                log("probe:", json.dumps(pr, ensure_ascii=False)[:700])
-            pause(1.8, 2.8)
-        if not loaded:
-            pr = page.evaluate(probe_js)
-            log("الصفحة ما حمّلتش صفوف مباريات:", json.dumps(pr, ensure_ascii=False)[:1200])
-            log("html_len", len(page.content()), "title", page.title())
+        pause(3.0, 5.0)
+        try:
+            page.wait_for_selector("button.fixture-button", state="attached", timeout=60000)
+        except Exception as err:
+            log("الصفحة ما حمّلتش زراير المباريات:", err)
             browser.close()
             return 1
-        page_html = page.content()
-        offset = cl.server_offset(page_html)
-        page_date_m = re.search(r'data-server-date-value="([^"]+)"', page_html)
-        page_date = page_date_m.group(1) if page_date_m else None
-        log(f"الصفحة فتحت: offset=+{offset:g} page_date={page_date}")
-        pause(1.5, 3.0)
-        human_scroll(page, 3)
-        page.evaluate("() => window.scrollTo(0, 0)")
+        log("الصفحة فتحت")
         pause(1.0, 2.0)
+        page.mouse.wheel(0, 420)
+        pause(1.0, 1.8)
+        page.evaluate("() => window.scrollTo(0, 0)")
+        pause(0.8, 1.4)
 
-        data = wait_reveal_page(page, timeout=args.reveal_timeout)
-        log("مباريات في الصفحة:", len(data), "| rows:", sum(len(a.get("rows", [])) for a in data),
-            "| masked:", sum(masked_count(a) for a in data))
+        day_labels = page.evaluate("""() => {
+          const btns = [...document.querySelectorAll('button')];
+          return btns.map(b => (b.innerText || '').trim())
+            .filter(t => /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\s+\\d{1,2}\\s+\\w{3}$/.test(t));
+        }""")
+        log("الأيام في الصفحة:", day_labels)
+        if not day_labels:
+            day_labels = ["Thu 17 Dec"]
+        days = day_labels[:2]
 
-        order = [a["index"] for a in data]
-        first_idx = find_target(data, first_needle) if first_needle else find_target(data, "Real Ávila")
-        if first_needle and first_idx is None:
-            log("الأولى مش موجودة في الصفحة:", first_needle)
-            log("الفرق:", [" x ".join((t.get("en") or "") for t in (a.get("teams") or [])) for a in data])
-            browser.close()
-            return 1
-        if first_idx is not None and first_idx in order:
-            order.remove(first_idx)
-            order.insert(0, first_idx)
+        first_done = False
+        for day_label in days:
+            if first_done:
+                res = page.evaluate("""(label) => {
+                  const b = [...document.querySelectorAll('button')].find(x => (x.innerText || '').trim() === label);
+                  if (b) { b.click(); return true; }
+                  return false;
+                }""", day_label)
+                log("تبويب اليوم:", day_label, res)
+                pause(2.0, 3.0)
+                try:
+                    page.wait_for_selector("button.fixture-button", state="attached", timeout=20000)
+                except Exception:
+                    pass
+                pause(1.0, 2.0)
+            for _ in range(3):
+                page.mouse.wheel(0, random.randint(250, 420))
+                pause(0.4, 1.0)
+            page.evaluate("() => window.scrollTo(0, 0)")
+            pause(0.8, 1.5)
 
-        for pos, idx in enumerate(order):
-            art0 = next((a for a in data if a["index"] == idx), None)
-            if art0 is None:
+            items = page.evaluate(LIST_JS)
+            log(f"يوم {day_label}: {len(items)} مباراة")
+            if not items:
                 continue
-            page.evaluate("(idx) => { const a=document.querySelectorAll('article.sch-match')[idx]; if(a) a.scrollIntoView({block:'center'}); }", idx)
-            pause(1.2, 2.4)
-            if masked_count(art0) or not art0.get("rows"):
-                art = wait_reveal_article(page, idx)
-            else:
-                art = art0
-            lf = build_match(art, offset, page_date)
-            lf["id"] = str(art.get("id"))
-            fx_m, orient = match_fixture(lf, fixtures, used_fixtures)
-            if fx_m is not None:
-                used_fixtures.add(fixtures.index(fx_m))
-                lf["game_id"] = fx_m.get("game_id")
-                lf["fixture"] = f"{fx_m.get('home')} x {fx_m.get('away')}"
-                lf["orientation"] = orient
-            else:
-                lf["game_id"] = None
-                lf["fixture"] = None
-            all_arts.append((art, lf))
-            log(f"MATCH {pos + 1}/{len(order)}: {lf['home']} x {lf['away']} | channels={lf['channels_count']} "
-                f"| rows={lf['rows_in_dom']} | masked={lf['masked_left']} | fixture={lf.get('fixture')} | id={lf['id']}")
-            if idx == first_idx and first_expect is not None:
-                ok = lf["channels_count"] == first_expect and lf["masked_left"] == 0
-                log(f"VERIFY-FIRST {lf['home']} x {lf['away']}: channels={lf['channels_count']} "
-                    f"expected={first_expect} masked={lf['masked_left']} -> {'OK' if ok else 'FAIL'}")
-                if not ok:
-                    log("أسماء القنوات:", all_names(art))
-                    log("rows_in_dom:", lf["rows_in_dom"])
-                    log("نص المباراة:", (art.get("text") or "")[:1500])
+
+            order = [it["idx"] for it in items]
+            target_idx = None
+            if not first_done:
+                needle = first_needle or "Real Ávila"
+                nn = cl.norm_free(needle)
+                for it in items:
+                    joined = " ".join(it.get("teams") or [])
+                    if (nn and nn in cl.norm_free(joined)) or needle.lower() in joined.lower():
+                        target_idx = it["idx"]
+                        break
+                if first_needle and target_idx is None:
+                    log("الأولى مش موجودة:", first_needle, "| الفرق:", [" / ".join(x["teams"]) for x in items])
                     browser.close()
                     return 1
-            pause(1.6, 3.8)
+                if target_idx is not None:
+                    order.remove(target_idx)
+                    order.insert(0, target_idx)
+
+            for pos, idx in enumerate(order):
+                it = next((x for x in items if x["idx"] == idx), None)
+                if it is None:
+                    continue
+                match_id = it["id"]
+                sel = f'button.fixture-button[data-select-match="{match_id}"]'
+                loc = page.locator(sel).first
+                try:
+                    loc.scroll_into_view_if_needed(timeout=8000)
+                except Exception:
+                    page.evaluate("(mid) => { const b=document.querySelector(`button.fixture-button[data-select-match=\"${mid}\"]`); if(b) b.scrollIntoView({block:'center'}); }", match_id)
+                pause(1.2, 2.4)
+                try:
+                    loc.click(timeout=8000)
+                except Exception:
+                    page.evaluate("(mid) => { const b=document.querySelector(`button.fixture-button[data-select-match=\"${mid}\"]`); if(b) b.click(); }", match_id)
+                text = read_dialog(page)
+                close_dialog(page)
+                channels, detail_count = parse_dialog(text, it["count"])
+                date_iso, kickoff = parse_dialog_meta(text)
+                teams = it.get("teams") or ["", ""]
+                home = teams[0] if len(teams) > 0 else ""
+                away = teams[1] if len(teams) > 1 else ""
+                lf = {
+                    "id": f"{date_iso or day_label}:{match_id}",
+                    "match_id": match_id,
+                    "home": home,
+                    "away": away,
+                    "home_ar": None,
+                    "away_ar": None,
+                    "date": date_iso,
+                    "time_riyadh": it.get("time"),
+                    "kickoff": kickoff,
+                    "primary_channel": it.get("station"),
+                    "primary_commentator": it.get("voice"),
+                    "list_count": it.get("count"),
+                    "detail_count": detail_count,
+                    "channels_count": len(channels),
+                    "channels": channels,
+                }
+                fx_m, orient = match_fixture(lf, fixtures, used_fixtures)
+                if fx_m is not None:
+                    used_fixtures.add(fixtures.index(fx_m))
+                    lf["game_id"] = fx_m.get("game_id")
+                    lf["fixture"] = f"{fx_m.get('home')} x {fx_m.get('away')}"
+                    lf["orientation"] = orient
+                else:
+                    lf["game_id"] = None
+                    lf["fixture"] = None
+                lf["day_label"] = day_label
+                collected.append(lf)
+                log(f"MATCH {day_label} {pos + 1}/{len(order)}: {home} x {away} | channels={len(channels)} "
+                    f"| list={it.get('count')} detail={detail_count} | fixture={lf.get('fixture')} | id={lf['id']}")
+
+                if not first_done and idx == target_idx:
+                    exp = first_expect if first_expect is not None else it.get("count")
+                    ok = len(channels) == exp and (detail_count in (None, exp))
+                    log(f"VERIFY-FIRST {home} x {away}: channels={len(channels)} expected={exp} "
+                        f"list={it.get('count')} detail={detail_count} -> {'OK' if ok else 'FAIL'}")
+                    if not ok:
+                        log("أسماء القنوات:", [c["name"] for c in channels])
+                        log("DIALOG_TEXT:", (text or "")[:1800])
+                        browser.close()
+                        return 1
+                    first_done = True
+                pause(1.4, 3.2)
+            first_done = True
 
         try:
             browser.close()
@@ -540,17 +528,18 @@ def main():
     verify_fail = False
     for needle, expected in expectations:
         hit = None
-        for _, lf in all_arts:
+        nn = cl.norm_free(needle)
+        for lf in collected:
             text = f"{lf['home']} {lf['away']} {lf.get('home_ar') or ''} {lf.get('away_ar') or ''}"
-            if cl.norm_free(needle) in cl.norm_free(text) or needle.lower() in text.lower():
+            if (nn and nn in cl.norm_free(text)) or needle.lower() in text.lower():
                 hit = lf
                 break
         if hit is None:
             log(f"VERIFY {needle}: NOT ON PAGE (expected {expected})")
             continue
-        ok = hit["channels_count"] == expected and hit["masked_left"] == 0
+        ok = hit["channels_count"] == expected
         log(f"VERIFY {needle}: {hit['home']} x {hit['away']} channels={hit['channels_count']} "
-            f"expected={expected} masked={hit['masked_left']} -> {'OK' if ok else 'FAIL'}")
+            f"expected={expected} list={hit.get('list_count')} -> {'OK' if ok else 'FAIL'}")
         if not ok:
             verify_fail = True
     if verify_fail:
@@ -563,43 +552,45 @@ def main():
 
     out_matches = []
     report_rows = []
-    for art, lf in all_arts:
+    for lf in collected:
         out_matches.append({
             "id": lf["id"],
             "game_id": lf.get("game_id"),
             "home": lf["home"],
             "away": lf["away"],
-            "home_ar": lf.get("home_ar"),
-            "away_ar": lf.get("away_ar"),
             "teams": f"{lf['home']} x {lf['away']}",
             "date": lf.get("date"),
+            "day_label": lf.get("day_label"),
             "kickoff": lf.get("kickoff"),
+            "primary_channel": lf.get("primary_channel"),
+            "primary_commentator": lf.get("primary_commentator"),
             "channels_count": lf["channels_count"],
             "channels": lf["channels"],
         })
         report_rows.append({
             "match": f"{lf['home']} x {lf['away']}",
+            "day": lf.get("day_label"),
             "id": lf["id"],
             "channels": lf["channels_count"],
             "channel_rows": len(fixture_channels_rows(lf["channels"], None)),
-            "masked_left": lf["masked_left"],
-            "rows_in_dom": lf["rows_in_dom"],
+            "list_count": lf.get("list_count"),
+            "detail_count": lf.get("detail_count"),
             "matched": lf.get("fixture"),
             "game_id": lf.get("game_id"),
         })
 
+    merged = 0
     if not args.no_write:
         write_json(OUT, {
             "updated_at": now_iso,
             "source": URL,
-            "page_date": page_date,
             "method": "playwright-chromium-mobile-single-session",
+            "days": days,
             "count": len(out_matches),
             "matches": out_matches,
         })
 
-        merged = 0
-        for art, lf in all_arts:
+        for lf in collected:
             fx_m = None
             if lf.get("game_id") is not None:
                 fx_m = next((m for m in fixtures if m.get("game_id") == lf.get("game_id")), None)
@@ -608,7 +599,7 @@ def main():
             channels = lf.get("channels") or []
             if not channels:
                 continue
-            match_comm = fx_m.get("commentator") or fx_m.get("commentator_ar")
+            match_comm = lf.get("primary_commentator") or fx_m.get("commentator") or fx_m.get("commentator_ar")
             comm_names = []
             for c in channels:
                 c_comm = c.get("commentator")
@@ -631,6 +622,10 @@ def main():
                 fx_m["commentators"] = comm_names
                 if not fx_m.get("commentator"):
                     fx_m["commentator"] = comm_names[0]
+                if not fx_m.get("commentator_ar"):
+                    fx_m["commentator_ar"] = comm_names[0]
+            if not fx_m.get("channel") and lf.get("primary_channel"):
+                fx_m["channel"] = lf.get("primary_channel")
             fx_m.setdefault("livefeed", {})["source"] = SOURCE
             fx_m["livefeed"]["fetched_at"] = now_iso
             fx_m["livefeed"]["method"] = "browser-playwright"
@@ -641,18 +636,18 @@ def main():
         write_json(REPORT, {
             "updated_at": now_iso,
             "source": URL,
-            "page_date": page_date,
+            "days": days,
             "matches_on_page": len(out_matches),
             "merged_into_fixtures": merged,
             "rows": report_rows,
-            "first_verified": ({"match": first_needle, "expected": first_expect} if first_expect is not None else None),
-            "expectations": [{"needle": k, "expected": v} for k, v in expectations],
         })
-        log("SUMMARY " + json.dumps({"matches": len(out_matches), "merged": merged,
-                                      "first": (all_arts[0][1]["channels_count"] if all_arts else 0)}, ensure_ascii=False))
-    else:
-        log("SUMMARY " + json.dumps({"matches": len(out_matches), "merged": 0,
-                                      "first": (all_arts[0][1]["channels_count"] if all_arts else 0)}, ensure_ascii=False))
+
+    log("SUMMARY " + json.dumps({
+        "matches": len(out_matches),
+        "merged": merged if not args.no_write else 0,
+        "days": days,
+        "first": (collected[0]["channels_count"] if collected else 0),
+    }, ensure_ascii=False))
     return 0
 
 
