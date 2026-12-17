@@ -11873,6 +11873,20 @@
      "sources": [
       "browser-elbotola"
      ]
+    },
+    {
+     "name": "المزيد من ريال افيلا",
+     "name_ar": "المزيد من ريال افيلا",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "online": false,
+     "satellites": [],
+     "sources": [
+      "browser-goal"
+     ]
     }
    ],
    "commentators": [
@@ -13518,7 +13532,7 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
+   "channel_ar": "ستارزبلاي",
    "channels": [
     {
      "name": "StarzPlay",
@@ -13530,6 +13544,20 @@
      "kind": "app",
      "satellites": [],
      "sources": []
+    },
+    {
+     "name": "فروسينوني",
+     "name_ar": "فروسينوني",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "online": false,
+     "satellites": [],
+     "sources": [
+      "browser-goal"
+     ]
     }
    ],
    "channels_updated_at": "2026-12-17T09:26:51Z",
