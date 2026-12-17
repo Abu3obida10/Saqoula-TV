@@ -14,18 +14,9 @@ jobs:
           import urllib.request, re
           req = urllib.request.Request('https://live-feed.net/tv-guide', headers={'User-Agent': 'Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 Chrome/120 Safari/537.36'})
           page = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
-          print('NAMES', {k: page.count(k) for k in ['MBC', 'Shahid', 'Eleven', 'Arena', 'DAZN', 'chm-', 'sch-ch-name', 'data-name', 'title=']})
-          pos = [m.start() for m in re.finditer('d89d2788c969', page)]
-          print('POS', pos)
-          for p in pos[1:8]:
-              print('P', p, page[max(0,p-150):p+250].replace('\n', ' '))
-          print('INLINE SCRIPTS')
           for m in re.finditer(r'<script([^>]*)>(.*?)</script>', page, re.S):
-              attrs, body = m.group(1), m.group(2)
-              if body.strip():
-                  print('SCRIPT len', len(body), 'attrs', attrs[:100], 'head', body[:160].replace('\n', ' '))
-                  for k in ['chm', '•••', 'u2022', 'atob', 'fetch(']:
-                      if k in body:
-                          i = body.find(k)
-                          print('  HIT', k, body[max(0,i-120):i+220].replace('\n', ' '))
+              body = m.group(2)
+              if 'gallery' in body or 'challenge' in body:
+                  print('=====SCRIPT ', len(body))
+                  print(body.replace('\n', ' '))
           PY
