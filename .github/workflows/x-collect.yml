@@ -45,7 +45,7 @@ jobs:
           MAX_AGE_HOURS: ${{ github.event.inputs.max_age_hours || '72' }}
           TIME_BUDGET_MINUTES: ${{ github.event.inputs.time_budget_minutes || '30' }}
         run: |
-          timeout 2500 xvfb-run -a python scripts/collect_x.py --max-age-hours "$MAX_AGE_HOURS" --time-budget-minutes "$TIME_BUDGET_MINUTES" || echo "collect_x exited rc=$?"
+          timeout 2500 xvfb-run -a python scripts/collect_x.py --max-age-hours "$MAX_AGE_HOURS" --time-budget-minutes "$TIME_BUDGET_MINUTES"
       - name: Link X goals to matches
         continue-on-error: true
         run: |
@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name "saqoula-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/data/twitter_sources.json docs/data/goal_clips.json docs/data/goal_clips_by_match.json docs/data/goals_x.json docs/data/news_x.json docs/data/x_summaries.json docs/data/x_report.json docs/data/news.json docs/data/results_recent.json docs/data/fixtures.json docs/data/.translate_cache.json 2>/dev/null || true
+          git add docs/data 2>/dev/null || true
           git add docs/assets/x docs/assets/goals 2>/dev/null || true
           if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
           git commit -m "x-collect: goals + news from X ($(date -u +%FT%TZ))"
