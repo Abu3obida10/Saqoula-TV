@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-17T09:00:11+02:00",
+  "updated_at": "2026-12-17T10:20:53+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "mymemory": 31
+    "google": 33
   },
   "providers_order": [
     "google_unofficial",
@@ -17,38 +17,38 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 353,
-    "translated_now": 31,
-    "from_cache": 322,
+    "texts_considered": 339,
+    "translated_now": 33,
+    "from_cache": 306,
     "from_official_names": 13,
-    "skipped_already_arabic": 312,
+    "skipped_already_arabic": 305,
     "failed": 0,
-    "http_requests": 42,
-    "cache_entries": 1164,
-    "seconds": 194.1
+    "http_requests": 36,
+    "cache_entries": 1197,
+    "seconds": 49.1
   },
   "files": {
     "news.json": {
-      "translated": 31,
-      "from_cache": 320,
+      "translated": 33,
+      "from_cache": 304,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 218,
+      "skipped_arabic": 216,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {
-        "title_ar": 171,
-        "summary_ar": 169,
-        "body_ar": 11
+        "title_ar": 164,
+        "summary_ar": 161,
+        "body_ar": 12
       },
-      "items": 400,
+      "items": 398,
       "items_before_filter": 400,
-      "non_sport_removed": 0,
+      "non_sport_removed": 2,
       "dupes_removed": 0,
       "langs": {
-        "en": 85,
-        "es": 266,
-        "ar": 218
+        "ar": 216,
+        "es": 256,
+        "en": 81
       }
     },
     "news_telegram.json": {
@@ -56,16 +56,16 @@
       "from_cache": 0,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 94,
+      "skipped_arabic": 89,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {},
-      "items": 94,
-      "items_before_filter": 298,
-      "non_sport_removed": 204,
+      "items": 89,
+      "items_before_filter": 89,
+      "non_sport_removed": 0,
       "dupes_removed": 0,
       "langs": {
-        "ar": 94
+        "ar": 89
       }
     },
     "match_previews.json": {

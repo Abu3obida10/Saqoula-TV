@@ -1,47 +1,51 @@
 {
- "updated_at": "2026-12-17T08:56:39+02:00",
+ "updated_at": "2026-12-17T10:19:47+02:00",
  "window_hours": 72,
- "raw_before_sport_filter": 891,
- "non_sport_removed": 112,
+ "raw_before_sport_filter": 1035,
+ "non_sport_removed": 122,
  "removed_per_source": {
-  "اليوم السابع": 76,
+  "اليوم السابع": 78,
   "بي بي سي عربي": 13,
-  "AS": 11,
-  "في الجول": 5,
+  "AS": 10,
+  "d_s29": 5,
+  "في الجول": 4,
   "يلا كورة": 3,
-  "Marca": 2,
-  "Sky Sports": 1,
-  "Fabrizio Romano": 1
+  "Marca": 3,
+  "كووورة": 2,
+  "Fabrizio Romano": 1,
+  "onsidear2": 1,
+  "PSG_Arabic_3": 1,
+  "Arsenal_Arabic_Channel": 1
  },
- "existing_reused": 275,
- "raw_in_window": 779,
- "telegram_in_window": 132,
- "telegram_after_filter": 132,
+ "existing_reused": 422,
+ "raw_in_window": 913,
+ "telegram_in_window": 153,
+ "telegram_after_filter": 153,
  "telegram_removed": 0,
- "telegram_complete": 68,
- "after_dedupe": 524,
+ "telegram_complete": 67,
+ "after_dedupe": 545,
  "selected": 400,
- "with_full_text": 104,
- "teams_with_news": 90,
+ "with_full_text": 114,
+ "teams_with_news": 92,
  "per_source": {
-  "AS": 75,
-  "Marca": 72,
-  "تيليجرام": 72,
-  "في الجول": 64,
-  "يلا كورة": 44,
-  "Sky Sports": 21,
-  "كووورة": 20,
+  "AS": 80,
+  "تيليجرام": 71,
+  "Marca": 68,
+  "في الجول": 59,
+  "يلا كورة": 41,
+  "كووورة": 27,
+  "Sky Sports": 25,
   "اليوم السابع": 14,
-  "Fabrizio Romano": 14,
-  "الجزيرة نت": 4
+  "Fabrizio Romano": 9,
+  "الجزيرة نت": 6
  },
  "per_category": {
   "خبر": 183,
   "مباراة": 148,
-  "ميركاتو": 27,
-  "تصريح": 17,
-  "إصابة": 14,
-  "تحليل": 11
+  "ميركاتو": 26,
+  "تصريح": 18,
+  "إصابة": 13,
+  "تحليل": 12
  },
  "source_status": [
   {
@@ -72,33 +76,33 @@
   {
    "source": "في الجول",
    "status": "ok",
-   "items": 100,
+   "items": 99,
    "url": "https://news.google.com/rss/search?q=site:filgoal.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://www.filgoal.com/rss/news",
     "https://news.google.com/rss/search?q=site:filgoal.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
    "error": "HTTPError: HTTP Error 403: Forbidden",
-   "skipped_old": 0,
+   "skipped_old": 1,
    "skipped_undated": 0
   },
   {
    "source": "اليوم السابع",
    "status": "ok",
-   "items": 78,
+   "items": 80,
    "url": "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://youm7.com/rss/SectionRss?SectionID=298",
     "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
    "error": null,
-   "skipped_old": 22,
+   "skipped_old": 20,
    "skipped_undated": 20
   },
   {
    "source": "الجزيرة نت",
    "status": "ok",
-   "items": 4,
+   "items": 3,
    "url": "https://www.aljazeera.net/rss",
    "tried": [
     "https://www.aljazeera.net/rss"
@@ -185,14 +189,14 @@
   {
    "source": "Fabrizio Romano",
    "status": "ok",
-   "items": 29,
+   "items": 31,
    "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
    "tried": [
     "https://nitter.net/FabrizioRomano/rss",
     "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
    ],
    "error": "HTTPError: HTTP Error 410: Gone",
-   "skipped_old": 71,
+   "skipped_old": 69,
    "skipped_undated": 0
   }
  ]
