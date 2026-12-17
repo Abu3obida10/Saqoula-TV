@@ -1,0 +1,125 @@
+name: x-fix2
+on:
+  push:
+    paths:
+      - .github/workflows/x-fix2.yml
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Patch X collector + workflow, self-test, commit
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('scripts/collect_x.py')
+          s = p.read_text(encoding='utf-8')
+
+          s = s.replace("document.querySelectorAll('article[data-testid=\"tweet\"]')", "document.querySelectorAll('article[data-testid=\"tweet\"], article[role=\"article\"], article')")
+          s = s.replace("const textEl = a.querySelector('div[data-testid=\"tweetText\"]');", "const textEl = a.querySelector('div[data-testid=\"tweetText\"]') || a.querySelector('[lang]');")
+
+          old_goto = 'page.goto(f"https://x.com/{handle}", wait_until="domcontentloaded", timeout=45000)'
+          new_goto = old_goto + '\n        try:\n            page.wait_for_selector("article", timeout=12000)\n        except Exception:\n            pass'
+          assert old_goto in s
+          s = s.replace(old_goto, new_goto, 1)
+
+          old_leg = 'legacy = node.get("legacy")'
+          new_leg = 'legacy = node.get("legacy") if isinstance(node.get("legacy"), dict) else (node if ("full_text" in node or "id_str" in node) else None)'
+          assert old_leg in s
+          s = s.replace(old_leg, new_leg, 1)
+
+          old_use = 'use_browser = (not args.no_browser) and elapsed < budget_s * 0.8'
+          new_use = 'use_browser = (not args.no_browser) and bool(entry.get("priority")) and elapsed < budget_s * 0.8'
+          assert old_use in s
+          s = s.replace(old_use, new_use, 1)
+
+          s = s.replace('return [], f"playwright_missing:{exc}"', 'return [], "error", f"playwright_missing:{exc}"', 1)
+
+          old_sum = 'if summaries:'
+          new_sum = 'if not summaries:\n        save_json(DATA_DIR / "x_summaries.json", {"updated_at": iso(now_cairo()), "count": 0, "items": []})\n    if summaries:'
+          assert old_sum in s
+          s = s.replace(old_sum, new_sum, 1)
+
+          # http_get: curl first (browser-like TLS), urllib fallback
+          m = re.search(r'def http_get\(url: str, timeout: int = 25, accept_json: bool = False\) -> tuple\[int, str\]:\n(?:.*\n)*?def download\(', s)
+          assert m, 'http_get block not found'
+          new_http = '''def http_get(url: str, timeout: int = 25, accept_json: bool = False) -> tuple[int, str]:
+    import subprocess
+    accept = "application/json,text/html;q=0.9,*/*;q=0.8" if accept_json else (
+        "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    )
+    ua = random.choice([UA_DESKTOP, UA_MOBILE])
+    cmd = [
+        "curl", "-sS", "-L", "--max-time", str(timeout), "--compressed",
+        "-A", ua,
+        "-H", f"Accept: {accept}",
+        "-H", "Accept-Language: ar,en-US;q=0.8,en;q=0.6",
+        "-H", "Cache-Control: no-cache",
+        "-w", "\\n__HTTP_STATUS__%{http_code}",
+        url,
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, timeout=timeout + 10)
+        out = proc.stdout.decode("utf-8", errors="replace")
+        mm = re.search(r"__HTTP_STATUS__(\\d{3})$", out.strip())
+        if mm:
+            code = int(mm.group(1))
+            body = out[: mm.start()].rstrip("\\n")
+            if code:
+                return code, body
+    except Exception:
+        pass
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": UA_DESKTOP,
+            "Accept": accept,
+            "Accept-Language": "ar,en-US;q=0.8,en;q=0.6",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read()
+            charset = resp.headers.get_content_charset() or "utf-8"
+            return resp.status, raw.decode(charset, errors="replace")
+    except urllib.error.HTTPError as exc:
+        try:
+            body = exc.read().decode("utf-8", errors="replace")
+        except Exception:
+            body = ""
+        return exc.code, body
+    except Exception as exc:
+        return 0, f"ERR {exc}"
+
+
+def download('''
+          s = s[:m.start()] + new_http + s[m.end():]
+          p.write_text(s, encoding='utf-8')
+
+          w = pathlib.Path('.github/workflows/x-collect.yml')
+          ws = w.read_text(encoding='utf-8')
+          ws = re.sub(r'git add docs/data/twitter_sources\.json[^\n]*', 'git add docs/data', ws)
+          w.write_text(ws, encoding='utf-8')
+          PY
+          python3 scripts/collect_x.py --self-test
+          git config user.name "saqoula-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add scripts/collect_x.py .github/workflows/x-collect.yml
+          git rm -f .github/workflows/x-fix2.yml
+          git commit -m "x: browser selector + curl syndication fallback + faster priority pass + fix commit add"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then echo pushed; exit 0; fi
+            else
+              git rebase --abort || true
+              git fetch origin main || true
+              if git merge --no-edit -X theirs origin/main && git push origin HEAD:main; then echo merged-pushed; exit 0; fi
+              git merge --abort || true
+            fi
+            sleep 10
+          done
+          exit 1
