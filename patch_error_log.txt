@@ -1,0 +1,9 @@
+decode=1 patch=1
+
+gzip: stdin: invalid compressed data--crc error
+
+gzip: stdin: invalid compressed data--length error
+  File "/tmp/patch.py", line 922
+    val�ت النوم",
+       ^
+SyntaxError: Non-UTF-8 code starting with '\x82' in file /tmp/patch.py on line 922, but no encoding declared; see https://peps.python.org/pep-0263/ for details
