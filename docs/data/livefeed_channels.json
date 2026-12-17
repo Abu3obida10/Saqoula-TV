@@ -1,0 +1,3995 @@
+{
+ "updated_at": "2026-12-17T10:50:53.082497+00:00",
+ "source": "https://live-feed.net/tv-guide",
+ "method": "playwright-chromium-mobile-single-session",
+ "days": [
+  "Thu 17 Dec",
+  "Fri 18 Dec"
+ ],
+ "count": 18,
+ "matches": [
+  {
+   "id": "2026-12-17:match-3",
+   "game_id": 4906028,
+   "home": "Real Ávila",
+   "away": "Real Madrid",
+   "teams": "Real Ávila x Real Madrid",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "MBC Shahid منصة شاهد",
+   "primary_commentator": "عصام عبده",
+   "channels_count": 28,
+   "channels": [
+    {
+     "name": "MBC Shahid منصة شاهد",
+     "name_ar": "شاهد",
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": "عصام عبده",
+     "online": true,
+     "satellites": []
+    },
+    {
+     "name": "Eleven Sports 1",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "10796 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "10796 V 27500",
+       "frequency": 10796,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11117 V 27500",
+       "frequency": 11117,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Eleven Sports 1 4K",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11117 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11117 V 27500",
+       "frequency": 11117,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Premium 3 BIH",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11231 V 42000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11231 V 42000",
+       "frequency": 11231,
+       "polarity": "V",
+       "symbol_rate": 42000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 1 SLO",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11678 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11678 V 30000",
+       "frequency": 11678,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 2 SRB",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11429 V 28330",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11429 V 28330",
+       "frequency": 11429,
+       "polarity": "V",
+       "symbol_rate": 28330,
+       "modulation": null
+      },
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11595 V 30000",
+       "frequency": 11595,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 9 HRV",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11678 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11678 H 30000",
+       "frequency": 11678,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Super Sport 1",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "10845 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "10845 H 30000",
+       "frequency": 10845,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "DAZN 1 GER",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "12382 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "12382 H 27500",
+       "frequency": 12382,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ LaLiga",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10818 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10818 V 22000",
+       "frequency": 10818,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "IRIB Varzesh",
+     "name_ar": null,
+     "sat": "Badr 26.0E",
+     "freq": "11881 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "11881 H 27500",
+       "frequency": 11881,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Express 40.0E",
+       "tp": "11640 H 30000",
+       "frequency": 11640,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Thaicom 78.5E",
+       "tp": "11640 H 30000",
+       "frequency": 11640,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport TV 3",
+     "name_ar": null,
+     "sat": "Hispasat 30.0W",
+     "freq": "12360 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hispasat 30.0W",
+       "tp": "12360 H 27500",
+       "frequency": 12360,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport 4 [Amos]",
+     "name_ar": null,
+     "sat": "Dror 4.0W",
+     "freq": "11259 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Dror 4.0W",
+       "tp": "11259 V 30000",
+       "frequency": 11259,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Digi Sport 2",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "11823 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "11823 H 30000",
+       "frequency": 11823,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Prima Sport 2",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "12723 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12723 H 27500",
+       "frequency": 12723,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Hellas Sat 39.0E",
+       "tp": "12290 V 30000",
+       "frequency": 12290,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport 2 HD HUN",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "12111 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12111 V 30000",
+       "frequency": 12111,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Max Sport 4",
+     "name_ar": null,
+     "sat": "BulgariaSat 1.9E",
+     "freq": "12303 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "BulgariaSat 1.9E",
+       "tp": "12303 H 30000",
+       "frequency": 12303,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Go 3 Sport 3",
+     "name_ar": null,
+     "sat": "Astra 4.8E",
+     "freq": "11938 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 4.8E",
+       "tp": "11938 V 27500",
+       "frequency": 11938,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Premier Sports 1",
+     "name_ar": null,
+     "sat": "Astra 28.2E",
+     "freq": "12188 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 28.2E",
+       "tp": "12188 H 27500",
+       "frequency": 12188,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Premier Sports 1 UK",
+     "name_ar": null,
+     "sat": "Astra 28.2E",
+     "freq": "11671 H 23000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 28.2E",
+       "tp": "11671 H 23000",
+       "frequency": 11671,
+       "polarity": "H",
+       "symbol_rate": 23000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "HT Spor",
+     "name_ar": null,
+     "sat": "Türksat 42.0E",
+     "freq": "11837 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Türksat 42.0E",
+       "tp": "11837 V 30000",
+       "frequency": 11837,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Türksat 42.0E",
+       "tp": "12303 V 27500",
+       "frequency": 12303,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Meraj TV",
+     "name_ar": null,
+     "sat": "TurkmenÄlem 52.0E",
+     "freq": "11221 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "TurkmenÄlem 52.0E",
+       "tp": "11221 V 27500",
+       "frequency": 11221,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Al Yah 52.5E",
+       "tp": "11977 H 27500",
+       "frequency": 11977,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Solhsports",
+     "name_ar": null,
+     "sat": "TurkmenÄlem 52.0E",
+     "freq": "10845 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "TurkmenÄlem 52.0E",
+       "tp": "10845 V 27500",
+       "frequency": 10845,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "AF Sports",
+     "name_ar": null,
+     "sat": "Al Yah 52.5E",
+     "freq": "11938 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Al Yah 52.5E",
+       "tp": "11938 H 27500",
+       "frequency": 11938,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Persiana Sports 1",
+     "name_ar": null,
+     "sat": "Al Yah 52.5E",
+     "freq": "11343 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Al Yah 52.5E",
+       "tp": "11343 H 27500",
+       "frequency": 11343,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Match! Futbol 2",
+     "name_ar": null,
+     "sat": "Express 80.0E",
+     "freq": "11044 V 45000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Express 80.0E",
+       "tp": "11044 V 45000",
+       "frequency": 11044,
+       "polarity": "V",
+       "symbol_rate": 45000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Match! TV",
+     "name_ar": null,
+     "sat": "Express 80.0E",
+     "freq": "11044 V 45000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Express 80.0E",
+       "tp": "11044 V 45000",
+       "frequency": 11044,
+       "polarity": "V",
+       "symbol_rate": 45000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "ESPN Deportes US",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-0",
+   "game_id": 4906050,
+   "home": "Cádiz",
+   "away": "Sporting",
+   "teams": "Cádiz x Sporting",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T20:00:00+02:00",
+   "primary_channel": "MBC Shahid منصة شاهد",
+   "primary_commentator": "عبدالله المحيسن",
+   "channels_count": 8,
+   "channels": [
+    {
+     "name": "MBC Shahid منصة شاهد",
+     "name_ar": "شاهد",
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": "عبدالله المحيسن",
+     "online": true,
+     "satellites": []
+    },
+    {
+     "name": "Arena Premium 3 BIH",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11231 V 42000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11231 V 42000",
+       "frequency": 11231,
+       "polarity": "V",
+       "symbol_rate": 42000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 9 HRV",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11678 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11678 H 30000",
+       "frequency": 11678,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ LaLiga 3",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10758 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10758 V 22000",
+       "frequency": 10758,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport 4 [Amos]",
+     "name_ar": null,
+     "sat": "Dror 4.0W",
+     "freq": "11259 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Dror 4.0W",
+       "tp": "11259 V 30000",
+       "frequency": 11259,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport 2 HD HUN",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "12111 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12111 V 30000",
+       "frequency": 12111,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Persiana Sports 1",
+     "name_ar": null,
+     "sat": "Al Yah 52.5E",
+     "freq": "11343 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Al Yah 52.5E",
+       "tp": "11343 H 27500",
+       "frequency": 11343,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Match! TV",
+     "name_ar": null,
+     "sat": "Express 80.0E",
+     "freq": "11044 V 45000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Express 80.0E",
+       "tp": "11044 V 45000",
+       "frequency": 11044,
+       "polarity": "V",
+       "symbol_rate": 45000,
+       "modulation": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-1",
+   "game_id": 4906049,
+   "home": "Andorra",
+   "away": "Tenerife",
+   "teams": "Andorra x Tenerife",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T20:00:00+02:00",
+   "primary_channel": "MBC Shahid منصة شاهد",
+   "primary_commentator": "عبد العزيز الزيد",
+   "channels_count": 2,
+   "channels": [
+    {
+     "name": "MBC Shahid منصة شاهد",
+     "name_ar": "شاهد",
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": "عبد العزيز الزيد",
+     "online": true,
+     "satellites": []
+    },
+    {
+     "name": "M+ LaLiga 4",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "11127 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "11127 V 22000",
+       "frequency": 11127,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-2",
+   "game_id": 4906037,
+   "home": "Granada",
+   "away": "Athletic Club",
+   "teams": "Granada x Athletic Club",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "MBC Shahid منصة شاهد",
+   "primary_commentator": "فهد عريشي",
+   "channels_count": 4,
+   "channels": [
+    {
+     "name": "MBC Shahid منصة شاهد",
+     "name_ar": "شاهد",
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": "فهد عريشي",
+     "online": true,
+     "satellites": []
+    },
+    {
+     "name": "Eleven Sports 2",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "10796 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "10796 V 27500",
+       "frequency": 10796,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11117 V 27500",
+       "frequency": 11117,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport Arena",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11996 V 29900",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11996 V 29900",
+       "frequency": 11996,
+       "polarity": "V",
+       "symbol_rate": 29900,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ LaLiga 2",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10818 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10818 V 22000",
+       "frequency": 10818,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-4",
+   "game_id": 4828851,
+   "home": "Ajax",
+   "away": "Getafe",
+   "teams": "Ajax x Getafe",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "Bein Sport 4",
+   "primary_commentator": "جواد بدة",
+   "channels_count": 24,
+   "channels": [
+    {
+     "name": "Bein Sport 4",
+     "name_ar": "beIN SPORTS 4",
+     "sat": "Badr 26.0E",
+     "freq": "11390 V 27500",
+     "modulation": null,
+     "commentator": "جواد بدة",
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "11390 V 27500",
+       "frequency": 11390,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "11054 H 27500",
+       "frequency": 11054,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Magenta Sport 3",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "12169 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "12169 H 30000",
+       "frequency": 12169,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Polsat Sport Extra 1",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "12265 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "12265 V 27500",
+       "frequency": 12265,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport 254",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "12073 V 29900",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "12073 V 29900",
+       "frequency": 12073,
+       "polarity": "V",
+       "symbol_rate": 29900,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 3 SRB",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "10721 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "10721 H 30000",
+       "frequency": 10721,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 4 HRV",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11554 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11554 V 30000",
+       "frequency": 11554,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Joj Sport",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11324 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11324 V 30000",
+       "frequency": 11324,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12149 V 30000",
+       "frequency": 12149,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Astra 23.5E",
+       "tp": "12266 H 29900",
+       "frequency": 12266,
+       "polarity": "H",
+       "symbol_rate": 29900,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "NW Sport 1",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "12562 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "12562 H 30000",
+       "frequency": 12562,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport 1 CZE",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11055 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11055 V 27500",
+       "frequency": 11055,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12149 V 30000",
+       "frequency": 12149,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Astra 23.5E",
+       "tp": "12070 H 27500",
+       "frequency": 12070,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Super Sport 4",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "10845 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "10845 H 30000",
+       "frequency": 10845,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ Liga de Campeones",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "11259 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "11259 V 22000",
+       "frequency": 11259,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ Liga de Campeones 3",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10758 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10758 V 22000",
+       "frequency": 10758,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ Vamos 2",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10758 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10758 V 22000",
+       "frequency": 10758,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport 2",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "11798 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "11798 H 27500",
+       "frequency": 11798,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport Austria 1",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "12032 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "12032 H 27500",
+       "frequency": 12032,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport Austria 3",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "11758 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "11758 H 27500",
+       "frequency": 11758,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "DAZN 1 POR",
+     "name_ar": null,
+     "sat": "Hispasat 30.0W",
+     "freq": "12399 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hispasat 30.0W",
+       "tp": "12399 H 27500",
+       "frequency": 12399,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport 2 [Amos]",
+     "name_ar": null,
+     "sat": "Dror 4.0W",
+     "freq": "11259 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Dror 4.0W",
+       "tp": "11259 V 30000",
+       "frequency": 11259,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Digi Sport 4",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "12687 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12687 H 27500",
+       "frequency": 12687,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "TNT Sports 3",
+     "name_ar": null,
+     "sat": "Astra 28.2E",
+     "freq": "11582 H 23000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 28.2E",
+       "tp": "11582 H 23000",
+       "frequency": 11582,
+       "polarity": "H",
+       "symbol_rate": 23000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "SuperSport LaLiga",
+     "name_ar": null,
+     "sat": "Eutelsat 36.0E",
+     "freq": "12169 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 36.0E",
+       "tp": "12169 H 27500",
+       "frequency": 12169,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Prima Sport 4",
+     "name_ar": null,
+     "sat": "Hellas Sat 39.0E",
+     "freq": "12290 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hellas Sat 39.0E",
+       "tp": "12290 V 30000",
+       "frequency": 12290,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Persiana Sports 3",
+     "name_ar": null,
+     "sat": "Al Yah 52.5E",
+     "freq": "11343 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Al Yah 52.5E",
+       "tp": "11343 H 27500",
+       "frequency": 11343,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sony Sports Ten 1",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": "SES 108.3E",
+     "online": true,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-5",
+   "game_id": 4828850,
+   "home": "AS Monaco",
+   "away": "Lincoln RI",
+   "teams": "AS Monaco x Lincoln RI",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "Bein Sport 2",
+   "primary_commentator": "منتصر الأزهري",
+   "channels_count": 9,
+   "channels": [
+    {
+     "name": "Bein Sport 2",
+     "name_ar": "beIN SPORTS 2",
+     "sat": "Badr 26.0E",
+     "freq": "10810 H 27500",
+     "modulation": null,
+     "commentator": "منتصر الأزهري",
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "10810 H 27500",
+       "frequency": 10810,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "11013 H 27500",
+       "frequency": 11013,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Magenta Sport 9",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "12130 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "12130 H 30000",
+       "frequency": 12130,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Polsat Sport Extra 2",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "12265 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "12265 V 27500",
+       "frequency": 12265,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport 255",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "12341 V 29900",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "12341 V 29900",
+       "frequency": 12341,
+       "polarity": "V",
+       "symbol_rate": 29900,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 4 SRB",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11366 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11366 V 30000",
+       "frequency": 11366,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 8 HRV",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11554 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11554 V 30000",
+       "frequency": 11554,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ Liga de Campeones 5",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10979 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10979 V 22000",
+       "frequency": 10979,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport 4",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "12032 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "12032 H 27500",
+       "frequency": 12032,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport Austria 5",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "12382 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "12382 H 27500",
+       "frequency": 12382,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-6",
+   "game_id": 4828849,
+   "home": "Atalanta",
+   "away": "Mjällby",
+   "teams": "Atalanta x Mjällby",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "عبدالله الغامدي",
+   "channels_count": 11,
+   "channels": [
+    {
+     "name": "Bein Sport 5",
+     "name_ar": "beIN SPORTS 5",
+     "sat": "Badr 26.0E",
+     "freq": "10810 H 27500",
+     "modulation": null,
+     "commentator": "عبدالله الغامدي",
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "10810 H 27500",
+       "frequency": 10810,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "12188 H 27500",
+       "frequency": 12188,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Magenta Sport 4",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11938 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11938 H 30000",
+       "frequency": 11938,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Polsat Sport Premium 1",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11117 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11117 V 27500",
+       "frequency": 11117,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport 252",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "12341 V 29900",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "12341 V 29900",
+       "frequency": 12341,
+       "polarity": "V",
+       "symbol_rate": 29900,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport Uno",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11958 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11958 V 27500",
+       "frequency": 11958,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 6 SRB",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "10721 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "10721 H 30000",
+       "frequency": 10721,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 7 HRV",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11595 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11595 H 30000",
+       "frequency": 11595,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport 1 CZE",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11055 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11055 V 27500",
+       "frequency": 11055,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12149 V 30000",
+       "frequency": 12149,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Astra 23.5E",
+       "tp": "12070 H 27500",
+       "frequency": 12070,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport 3",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "12304 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "12304 H 27500",
+       "frequency": 12304,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport Austria 4",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "12382 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "12382 H 27500",
+       "frequency": 12382,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "DAZN 3 POR",
+     "name_ar": null,
+     "sat": "Hispasat 30.0W",
+     "freq": "12399 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hispasat 30.0W",
+       "tp": "12399 H 27500",
+       "frequency": 12399,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-7",
+   "game_id": 4828844,
+   "home": "Twente",
+   "away": "Kairat",
+   "teams": "Twente x Kairat",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "",
+   "channels_count": 4,
+   "channels": [
+    {
+     "name": "BeIn Sports Xtra 8",
+     "name_ar": null,
+     "sat": "Badr 26.0E",
+     "freq": "10810 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "10810 H 27500",
+       "frequency": 10810,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "12604 H 27500",
+       "frequency": 12604,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Polsat Sport Extra 4",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "10911 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "10911 V 27500",
+       "frequency": 10911,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Ziggo Sport 2",
+     "name_ar": null,
+     "sat": "Astra 23.5E",
+     "freq": "12129 V 29900",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 23.5E",
+       "tp": "12129 V 29900",
+       "frequency": 12129,
+       "polarity": "V",
+       "symbol_rate": 29900,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "QazSport",
+     "name_ar": null,
+     "sat": "KazSat 58.5E",
+     "freq": "12657 V 45000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "KazSat 58.5E",
+       "tp": "12657 V 45000",
+       "frequency": 12657,
+       "polarity": "V",
+       "symbol_rate": 45000,
+       "modulation": null
+      },
+      {
+       "sat": "KazSat 58.5E",
+       "tp": "10846 H 30000",
+       "frequency": 10846,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "KazSat 58.5E",
+       "tp": "10804 H 30000",
+       "frequency": 10804,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-8",
+   "game_id": 4828843,
+   "home": "Crvena zvezda",
+   "away": "Trabzonspor",
+   "teams": "Crvena zvezda x Trabzonspor",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "علي محمد علي",
+   "channels_count": 14,
+   "channels": [
+    {
+     "name": "Bein Sport 1",
+     "name_ar": "beIN SPORTS 1",
+     "sat": "Badr 26.0E",
+     "freq": "10810 H 27500",
+     "modulation": null,
+     "commentator": "علي محمد علي",
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "10810 H 27500",
+       "frequency": 10810,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "11013 H 27500",
+       "frequency": 11013,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Premium 1 SRB",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11366 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11366 V 30000",
+       "frequency": 11366,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 1 BIH",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11678 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11678 V 30000",
+       "frequency": 11678,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 3 HRV",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11512 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11512 H 30000",
+       "frequency": 11512,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "RTS 1 SRB",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11554 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11554 H 30000",
+       "frequency": 11554,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Super Sport 5",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "10804 H 29950",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "10804 H 29950",
+       "frequency": 10804,
+       "polarity": "H",
+       "symbol_rate": 29950,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ Liga de Campeones 8",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10936 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10936 V 22000",
+       "frequency": 10936,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Servus TV",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "11303 H 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "11303 H 22000",
+       "frequency": 11303,
+       "polarity": "H",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport Austria 6",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "11798 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "11798 H 27500",
+       "frequency": 11798,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "DAZN 4 POR",
+     "name_ar": null,
+     "sat": "Hispasat 30.0W",
+     "freq": "12399 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hispasat 30.0W",
+       "tp": "12399 H 27500",
+       "frequency": 12399,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport 6 [Amos]",
+     "name_ar": null,
+     "sat": "Dror 4.0W",
+     "freq": "11259 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Dror 4.0W",
+       "tp": "11259 V 30000",
+       "frequency": 11259,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "BTV Action",
+     "name_ar": null,
+     "sat": "BulgariaSat 1.9E",
+     "freq": "12341 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "BulgariaSat 1.9E",
+       "tp": "12341 H 30000",
+       "frequency": 12341,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "TRT 1",
+     "name_ar": null,
+     "sat": "Türksat 42.0E",
+     "freq": "11794 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Türksat 42.0E",
+       "tp": "11794 V 30000",
+       "frequency": 11794,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Persiana Sports 2",
+     "name_ar": null,
+     "sat": "Al Yah 52.5E",
+     "freq": "11343 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Al Yah 52.5E",
+       "tp": "11343 H 27500",
+       "frequency": 11343,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-9",
+   "game_id": 4828841,
+   "home": "Kauno Žalgiris",
+   "away": "Freiburg",
+   "teams": "Kauno Žalgiris x Freiburg",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "أحمد عبده",
+   "channels_count": 6,
+   "channels": [
+    {
+     "name": "Bein Sport 8",
+     "name_ar": "beIN SPORTS 8",
+     "sat": "Badr 26.0E",
+     "freq": "10810 V 27500",
+     "modulation": null,
+     "commentator": "أحمد عبده",
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "10810 V 27500",
+       "frequency": 10810,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "11054 H 27500",
+       "frequency": 11054,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Magenta Sport 8",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "12130 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "12130 H 30000",
+       "frequency": 12130,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ Liga de Campeones 6",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10936 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10936 V 22000",
+       "frequency": 10936,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "RTL Deutschland",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10832 H 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10832 H 22000",
+       "frequency": 10832,
+       "polarity": "H",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport Austria 2",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "11992 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "11992 H 27500",
+       "frequency": 11992,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sony Sports Ten 3",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": "SES 108.3E",
+     "online": true,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-10",
+   "game_id": 4828836,
+   "home": "Pafos",
+   "away": "Hearts",
+   "teams": "Pafos x Hearts",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "سمير اليعقوبي",
+   "channels_count": 5,
+   "channels": [
+    {
+     "name": "BeIn Sports Xtra 2",
+     "name_ar": null,
+     "sat": "Badr 26.0E",
+     "freq": "10850 H 27500",
+     "modulation": null,
+     "commentator": "سمير اليعقوبي",
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "10850 H 27500",
+       "frequency": 10850,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "12188 H 27500",
+       "frequency": 12188,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Magenta Sport 6",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11938 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11938 H 30000",
+       "frequency": 11938,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ Liga de Campeones 13",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10936 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10936 V 22000",
+       "frequency": 10936,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Megogo Sport",
+     "name_ar": null,
+     "sat": "Astra 23.5E",
+     "freq": "12285 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 23.5E",
+       "tp": "12285 V 30000",
+       "frequency": 12285,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "TNT Sports 2",
+     "name_ar": null,
+     "sat": "Astra 28.2E",
+     "freq": "11582 H 23000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 28.2E",
+       "tp": "11582 H 23000",
+       "frequency": 11582,
+       "polarity": "H",
+       "symbol_rate": 23000,
+       "modulation": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-11",
+   "game_id": 4828834,
+   "home": "Panathinaikos",
+   "away": "Brighton",
+   "teams": "Panathinaikos x Brighton",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "حسن العيدروس",
+   "channels_count": 20,
+   "channels": [
+    {
+     "name": "Bein Sport 3",
+     "name_ar": "beIN SPORTS 3",
+     "sat": "Badr 26.0E",
+     "freq": "10810 H 27500",
+     "modulation": null,
+     "commentator": "حسن العيدروس",
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "10810 H 27500",
+       "frequency": 10810,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "12245 V 27500",
+       "frequency": 12245,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "ANT 1",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11823 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11823 H 27500",
+       "frequency": 11823,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Hellas Sat 39.0E",
+       "tp": "12338 H 11568",
+       "frequency": 12338,
+       "polarity": "H",
+       "symbol_rate": 11568,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Magenta Sport 2",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11938 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11938 H 30000",
+       "frequency": 11938,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Polsat Sport Premium 2",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11117 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11117 V 27500",
+       "frequency": 11117,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport 253",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "12073 V 29900",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "12073 V 29900",
+       "frequency": 12073,
+       "polarity": "V",
+       "symbol_rate": 29900,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport Calcio",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11958 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11958 V 27500",
+       "frequency": 11958,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Premium 2 SRB",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11429 V 28330",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11429 V 28330",
+       "frequency": 11429,
+       "polarity": "V",
+       "symbol_rate": 28330,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Premium 4 BIH",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11471 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11471 H 30000",
+       "frequency": 11471,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 2 HRV",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11554 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11554 V 30000",
+       "frequency": 11554,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Super Sport 3",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "10845 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "10845 H 30000",
+       "frequency": 10845,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ Liga de Campeones 2",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10758 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10758 V 22000",
+       "frequency": 10758,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "DAZN 2 POR",
+     "name_ar": null,
+     "sat": "Hispasat 30.0W",
+     "freq": "12399 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hispasat 30.0W",
+       "tp": "12399 H 27500",
+       "frequency": 12399,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Digi Sport 3",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "12687 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12687 H 27500",
+       "frequency": 12687,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M4 Sport",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "12188 V 28000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12188 V 28000",
+       "frequency": 12188,
+       "polarity": "V",
+       "symbol_rate": 28000,
+       "modulation": null
+      },
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12149 V 30000",
+       "frequency": 12149,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Eutelsat 9.0E",
+       "tp": "11958 V 27500",
+       "frequency": 11958,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Astra 23.5E",
+       "tp": "11739 V 29900",
+       "frequency": 11739,
+       "polarity": "V",
+       "symbol_rate": 29900,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Ring",
+     "name_ar": null,
+     "sat": "BulgariaSat 1.9E",
+     "freq": "12322 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "BulgariaSat 1.9E",
+       "tp": "12322 V 30000",
+       "frequency": 12322,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "TNT Sports 1",
+     "name_ar": null,
+     "sat": "Astra 28.2E",
+     "freq": "11582 H 23000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 28.2E",
+       "tp": "11582 H 23000",
+       "frequency": 11582,
+       "polarity": "H",
+       "symbol_rate": 23000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "SuperSport Máximo 3",
+     "name_ar": null,
+     "sat": "Eutelsat 36.0E",
+     "freq": "12169 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 36.0E",
+       "tp": "12169 H 27500",
+       "frequency": 12169,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Prima Sport 3",
+     "name_ar": null,
+     "sat": "Hellas Sat 39.0E",
+     "freq": "12251 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hellas Sat 39.0E",
+       "tp": "12251 V 30000",
+       "frequency": 12251,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Fast Sports",
+     "name_ar": null,
+     "sat": "Eutelsat 70.5E",
+     "freq": "11050 H 17670",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 70.5E",
+       "tp": "11050 H 17670",
+       "frequency": 11050,
+       "polarity": "H",
+       "symbol_rate": 17670,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "CBS Sports Network",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-12",
+   "game_id": 4828845,
+   "home": "Nordsjælland",
+   "away": "KuPS",
+   "teams": "Nordsjælland x KuPS",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "تعليق انجليزي",
+   "channels_count": 2,
+   "channels": [
+    {
+     "name": "TOD",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": "تعليق انجليزي",
+     "online": true,
+     "satellites": []
+    },
+    {
+     "name": "M+ Liga de Campeones 3",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10758 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10758 V 22000",
+       "frequency": 10758,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-13",
+   "game_id": 4887227,
+   "home": "Fleetwood",
+   "away": "Everton",
+   "teams": "Fleetwood x Everton",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "محمد بركات",
+   "channels_count": 19,
+   "channels": [
+    {
+     "name": "Bein Sport 9",
+     "name_ar": "beIN SPORTS 9",
+     "sat": "Badr 26.0E",
+     "freq": "10850 V 27500",
+     "modulation": null,
+     "commentator": "محمد بركات",
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "10850 V 27500",
+       "frequency": 10850,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "12188 H 27500",
+       "frequency": 12188,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Diema Sport 2",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "12673 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "12673 V 30000",
+       "frequency": 12673,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Premium 1 SLO",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11678 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11678 V 30000",
+       "frequency": 11678,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 1 SLO",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11678 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11678 V 30000",
+       "frequency": 11678,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 1 SRB",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11366 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11366 V 30000",
+       "frequency": 11366,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11678 V 30000",
+       "frequency": 11678,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Arena Sport 5 HRV",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11678 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11678 H 30000",
+       "frequency": 11678,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Nova Sport 1 CZ",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11055 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11055 V 27500",
+       "frequency": 11055,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12456 V 30000",
+       "frequency": 12456,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Astra 23.5E",
+       "tp": "12266 H 29900",
+       "frequency": 12266,
+       "polarity": "H",
+       "symbol_rate": 29900,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sport Premier League",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "12032 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "12032 H 27500",
+       "frequency": 12032,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport TV 3",
+     "name_ar": null,
+     "sat": "Hispasat 30.0W",
+     "freq": "12360 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hispasat 30.0W",
+       "tp": "12360 H 27500",
+       "frequency": 12360,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport 3 [Amos]",
+     "name_ar": null,
+     "sat": "Dror 4.0W",
+     "freq": "11259 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Dror 4.0W",
+       "tp": "11259 V 30000",
+       "frequency": 11259,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Match 4",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "12188 V 28000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12188 V 28000",
+       "frequency": 12188,
+       "polarity": "V",
+       "symbol_rate": 28000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "V Sport 2",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "10809 V 25000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "10809 V 25000",
+       "frequency": 10809,
+       "polarity": "V",
+       "symbol_rate": 25000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "V Sport Premium",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "10903 V 25000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "10903 V 25000",
+       "frequency": 10903,
+       "polarity": "V",
+       "symbol_rate": 25000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "ITV 1",
+     "name_ar": null,
+     "sat": "Astra 28.2E",
+     "freq": "11386 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 28.2E",
+       "tp": "11386 H 27500",
+       "frequency": 11386,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sky Sports Main Event",
+     "name_ar": null,
+     "sat": "Astra 28.2E",
+     "freq": "12012 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 28.2E",
+       "tp": "12012 V 27500",
+       "frequency": 12012,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "SuperSport Premier League",
+     "name_ar": null,
+     "sat": "Eutelsat 36.0E",
+     "freq": "12169 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 36.0E",
+       "tp": "12169 H 27500",
+       "frequency": 12169,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Setanta Sports 1",
+     "name_ar": null,
+     "sat": "TurkmenÄlem 52.0E",
+     "freq": "11958 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "TurkmenÄlem 52.0E",
+       "tp": "11958 H 27500",
+       "frequency": 11958,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "KazSat 58.5E",
+       "tp": "12657 V 45000",
+       "frequency": 12657,
+       "polarity": "V",
+       "symbol_rate": 45000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "CBS Sports Golazo",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    },
+    {
+     "name": "Kayo Sports",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-14",
+   "game_id": 4789395,
+   "home": "Al-Riyadh",
+   "away": "Al-Ittihad",
+   "teams": "Al-Riyadh x Al-Ittihad",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T16:45:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "",
+   "channels_count": 5,
+   "channels": [
+    {
+     "name": "Thmanyah 1",
+     "name_ar": "ثمانية 1",
+     "sat": "Badr 26.0E",
+     "freq": "11919 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "11919 H 27500",
+       "frequency": 11919,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Thmanyah App منصة ثمانية",
+     "name_ar": "Thmanyah App منصة ثمانية",
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    },
+    {
+     "name": "Solo Calcio",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11179 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11179 H 27500",
+       "frequency": 11179,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport Klub 1 HRV",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11471 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11471 H 30000",
+       "frequency": 11471,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport Klub 1 SLO",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11471 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11471 H 30000",
+       "frequency": 11471,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-15",
+   "game_id": 4789397,
+   "home": "Al-Hilal",
+   "away": "Abha",
+   "teams": "Al-Hilal x Abha",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T18:00:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "",
+   "channels_count": 17,
+   "channels": [
+    {
+     "name": "Thmanyah 1",
+     "name_ar": "ثمانية 1",
+     "sat": "Badr 26.0E",
+     "freq": "11919 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "11919 H 27500",
+       "frequency": 11919,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Thmanyah App منصة ثمانية",
+     "name_ar": "Thmanyah App منصة ثمانية",
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    },
+    {
+     "name": "Sport Klub 1 HRV",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11471 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11471 H 30000",
+       "frequency": 11471,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport Klub 1 SLO",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11471 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11471 H 30000",
+       "frequency": 11471,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Super Sport 2",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "10845 H 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "10845 H 30000",
+       "frequency": 10845,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ Liga de Campeones",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "11259 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "11259 V 22000",
+       "frequency": 11259,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "M+ Vamos 2",
+     "name_ar": null,
+     "sat": "Astra 19.2E",
+     "freq": "10758 V 22000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Astra 19.2E",
+       "tp": "10758 V 22000",
+       "frequency": 10758,
+       "polarity": "V",
+       "symbol_rate": 22000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport TV 2",
+     "name_ar": null,
+     "sat": "Hispasat 30.0W",
+     "freq": "12360 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hispasat 30.0W",
+       "tp": "12360 H 27500",
+       "frequency": 12360,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Prima Sport 2",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "12723 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12723 H 27500",
+       "frequency": 12723,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Hellas Sat 39.0E",
+       "tp": "12290 V 30000",
+       "frequency": 12290,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Spiler TV 1",
+     "name_ar": null,
+     "sat": "Thor 0.8W",
+     "freq": "12130 H 28000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12130 H 28000",
+       "frequency": 12130,
+       "polarity": "H",
+       "symbol_rate": 28000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sportitalia HD",
+     "name_ar": null,
+     "sat": "Eutelsat 9.0E",
+     "freq": "12341 V 31400",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 9.0E",
+       "tp": "12341 V 31400",
+       "frequency": 12341,
+       "polarity": "V",
+       "symbol_rate": 31400,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "ESPN South Africa",
+     "name_ar": null,
+     "sat": "Eutelsat 36.0E",
+     "freq": "12476 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 36.0E",
+       "tp": "12476 H 27500",
+       "frequency": 12476,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Eutelsat 36.0E",
+       "tp": "11263 V 30000",
+       "frequency": 11263,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "HT Spor",
+     "name_ar": null,
+     "sat": "Türksat 42.0E",
+     "freq": "11837 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Türksat 42.0E",
+       "tp": "11837 V 30000",
+       "frequency": 11837,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Türksat 42.0E",
+       "tp": "12303 V 27500",
+       "frequency": 12303,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "FOX Deportes",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    },
+    {
+     "name": "Fox Soccer Plus",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    },
+    {
+     "name": "Kayo Sports",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    },
+    {
+     "name": "SPOTV",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-16",
+   "game_id": null,
+   "home": "Leiria",
+   "away": "Porto",
+   "teams": "Leiria x Porto",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T21:00:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "",
+   "channels_count": 3,
+   "channels": [
+    {
+     "name": "TVP Sport",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11449 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11449 H 27500",
+       "frequency": 11449,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport TV 1",
+     "name_ar": null,
+     "sat": "Hispasat 30.0W",
+     "freq": "12360 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hispasat 30.0W",
+       "tp": "12360 H 27500",
+       "frequency": 12360,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "TV Start Triumph",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17:match-17",
+   "game_id": null,
+   "home": "Benfica",
+   "away": "Tondela",
+   "teams": "Benfica x Tondela",
+   "date": "2026-12-17",
+   "day_label": "Thu 17 Dec",
+   "kickoff": "2026-12-17T22:45:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "",
+   "channels_count": 7,
+   "channels": [
+    {
+     "name": "RTP Internacional",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "12111 V 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "12111 V 27500",
+       "frequency": 12111,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "TVP Sport",
+     "name_ar": null,
+     "sat": "Hotbird 13.0E",
+     "freq": "11449 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hotbird 13.0E",
+       "tp": "11449 H 27500",
+       "frequency": 11449,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "JOJ Sport 2",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11471 V 30000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11471 V 30000",
+       "frequency": 11471,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Thor 0.8W",
+       "tp": "12456 V 30000",
+       "frequency": 12456,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Astra 23.5E",
+       "tp": "12090 V 29900",
+       "frequency": 12090,
+       "polarity": "V",
+       "symbol_rate": 29900,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport Klub 3 HRV",
+     "name_ar": null,
+     "sat": "Eutelsat 16.0E",
+     "freq": "11387 H 32000",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Eutelsat 16.0E",
+       "tp": "11387 H 32000",
+       "frequency": 11387,
+       "polarity": "H",
+       "symbol_rate": 32000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "RTP 1",
+     "name_ar": null,
+     "sat": "Hispasat 30.0W",
+     "freq": "12130 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hispasat 30.0W",
+       "tp": "12130 H 27500",
+       "frequency": 12130,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Hispasat 30.0W",
+       "tp": "12360 H 27500",
+       "frequency": 12360,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Sport TV 2",
+     "name_ar": null,
+     "sat": "Hispasat 30.0W",
+     "freq": "12360 H 27500",
+     "modulation": null,
+     "commentator": null,
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Hispasat 30.0W",
+       "tp": "12360 H 27500",
+       "frequency": 12360,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "TV Start Triumph",
+     "name_ar": null,
+     "sat": null,
+     "freq": null,
+     "modulation": null,
+     "commentator": null,
+     "online": true,
+     "satellites": []
+    }
+   ]
+  }
+ ]
+}
