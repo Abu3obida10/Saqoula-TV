@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-17T07:16:12+02:00",
+  "updated_at": "2026-12-17T08:53:10+02:00",
   "window_hours": 72,
   "max_items": 400,
   "count": 400,
-  "with_full_text": 146,
+  "with_full_text": 148,
   "sources": [
     {
       "source": "كووورة",
@@ -20,14 +20,14 @@
     {
       "source": "يلا كورة",
       "status": "ok",
-      "items": 67,
+      "items": 68,
       "url": "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar",
       "tried": [
         "https://www.yallakora.com/rss/1.0/news.aspx",
         "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar"
       ],
       "error": "ParseError: not well-formed (invalid token): line 8, column 18",
-      "skipped_old": 33,
+      "skipped_old": 32,
       "skipped_undated": 0
     },
     {
@@ -52,14 +52,14 @@
         "https://youm7.com/rss/SectionRss?SectionID=298",
         "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar"
       ],
-      "error": null,
+      "error": "HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
       "skipped_old": 22,
-      "skipped_undated": 20
+      "skipped_undated": 0
     },
     {
       "source": "الجزيرة نت",
       "status": "ok",
-      "items": 3,
+      "items": 4,
       "url": "https://www.aljazeera.net/rss",
       "tried": [
         "https://www.aljazeera.net/rss"
@@ -109,14 +109,14 @@
     {
       "source": "AS",
       "status": "ok",
-      "items": 100,
+      "items": 99,
       "url": "https://news.google.com/rss/search?q=site:as.com&hl=es&gl=ES&ceid=ES:es",
       "tried": [
         "https://feeds.as.com/as/portada",
         "https://news.google.com/rss/search?q=site:as.com&hl=es&gl=ES&ceid=ES:es"
       ],
       "error": "HTTPError: HTTP Error 403: Forbidden",
-      "skipped_old": 0,
+      "skipped_old": 1,
       "skipped_undated": 0
     },
     {
@@ -146,68 +146,288 @@
     {
       "source": "Fabrizio Romano",
       "status": "ok",
-      "items": 34,
+      "items": 33,
       "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
       "tried": [
         "https://nitter.net/FabrizioRomano/rss",
         "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
       ],
       "error": "HTTPError: HTTP Error 410: Gone",
-      "skipped_old": 66,
+      "skipped_old": 67,
       "skipped_undated": 0
     }
   ],
   "categories": {
-    "خبر": 169,
-    "مباراة": 160,
-    "ميركاتو": 28,
-    "تصريح": 18,
+    "خبر": 174,
+    "مباراة": 158,
+    "ميركاتو": 29,
+    "تصريح": 15,
     "تحليل": 13,
-    "إصابة": 12
+    "إصابة": 11
   },
   "items": [
     {
-      "title": "التعاون الخليجى يرحب بالدور الإماراتى فى تبادل أسرى روسيا وأوكرانيا",
-      "summary": "التعاون الخليجى يرحب بالدور الإماراتى فى تبادل أسرى روسيا وأوكرانيا اليوم السابع",
+      "title": "Los Lakers brillan con la luz de Doncic",
+      "summary": "Los Lakers brillan con la luz de Doncic Diario AS",
       "full_text": "",
       "full_text_chars": 0,
       "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMitwRBVV95cUxQVVpISm1HWDVGX2JGeW9RM2hwWUloaFUyTDRYVkVOUmJOdzJFNHJqNDJlMlNPd0dPbHdRN3MzRmRlWUhyU0l0TGg2b0wyWG96ZDh2eFB1N05KanVIWTVYTVgxRzAwMlJpaXBUa3FaSlVSSktyQVVUdXBlY2Z3b1l0X0tIalRmb2cwcjhRUXMyOHFNeElyZlp3UU9OUWJSejctamFVMXRRWEo4aldITzdvMi1VM3ctVkgwNjladFlaOGp6Y2Zsck11SGphNEI3VDJnT0Zuam9OQXBtT0F5TDg1T0ZQWFEtWENvVXh2dGNHdDVIWEVlUlpCZ2Rwd3FHYXFfTm1HOFowa2xVWU1acjZIb3NuNzZ2bEtUc3plM2gtLXk5UDlyaG5HMG1wWXlZWHNVT1ZfRjVNbG1oTHA3dUpRMDRiZ01ubDFhU3FtWlZmb2VIUURlWGlBUXRwS0ZtNjZ3bXdTTFBUc0hCQzV4N0NFLUYzd3EwOVRsWkF1ckpCYmE1WlhFNzNRRHVJczUxTnVjejVjSnFXNEViS2J3MlZVaHlIOWRBSm1LMTdKMzdqWFZjUFVNQVNmWHJQclpGVklZYVlOdHRBRzF2ekJQQjBkRnpGczVYV0lwaXlIWldybDdyV1ZFY0RhUlZhOC0wQ0FNMGhEUGQ5bUJXbEpnSWhOM0ZUYWZDelRKUWZIVEdRa050ZWxJN19tdFJXRFBGN2hIenBZZ2xPYlVucFJqYzRCb1cwRHJRR03SAbIEQVVfeXFMUEQ4ako0aXFyejFNYW52ZkJLcFNjNHd2V1ltWW5lb0pKdkFCcDFrQzE2R3RIWFN4ejNTbFJZTFlGdnFlRmFCdGJRb090ZkRIRllxdlpqWlc2NDdGV2RmU1NhakxXajFzMnJpNmlaS3BPMWRiNUlFa21naG9PeVAweEg3MkhVbDM4RFFOdE9taEw5OGR1S1VYMkFyc3M3cGd1TDFaX1FyajVvbmNNSXAtVGhPRnJUX0Y1ZVk0a2o1SF9hYlZ3NkJDQ3ZLSWxRZVkxUG1kMzR5VXNRNlBKY3VhWnlDUEd4UUxNTW02SGFKdFpWX2N2LVlJVW1BTDZkZk9zY3FPSkVYb196RHozT0dEZjZvTUZfMnl3RlNMMENKMm9IN2U5bWhGeXFnalRuODcycWIzb3hndGtLaUQwTl9QcHlLNjhEUE9SUUNOTnhtaVBzRnZFV3pJalBxN1psMnNJRXRZRUVJYVNRb3RSazlOSjdTY3c4bDl4alB0djh3Rkdzd3JsTGhDODc3aUVNalA0dWlPeGpVcmFHd2VDYVhaSjJHcHRvTzN2akdxQXl6ZWJ0ZlZwSWdvX3U2cVRUWktISDVBY3h0UGVyYlliV09jVmhCYThjbEU3a1RSalJXc2ZhTlVwajQ1ZUlpbGdyT0lEblc4QVZNMXBPbzFrM1hjYmJOaWZpcXNnSnZCNmJ1ZGRJdjlKRDRMMGZSV3JTaUdFc3lDRlA3WGF1SUo5YzVQTkt0dw?oc=5",
-      "published_at": "2026-12-17T07:02:59+02:00",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOellJZU9OSzZNMmtVVlRSTl9wV3lLUnNnN2hCT3F1Xy1SeHlUUk1pOFlQLURyMGhpSG4tTWlfX05pdnpFM01GTHJLbHpjbTMtd3pEZjNtRVk1OHBFSUE5V1FBSUxtLWZYMDZfbEhacUFnUV9KTzFMRm1QUU0xS2ZTM0RBZE1TNXPSAZsBQVVfeXFMTTNhYVBEWFpkUzQwR3dIcjVkcWRUNnlIeUFBcjZxb3F6N2JRLTlZaDAxR21jNFpGS3UweWZ4NnBFdWdyMFNkd0RkTTRaTWtPVU1MUDBaMGwzSTd6U2dFRVpxTjRLalpSVUk3cE1CTnMyUmEzQ083UjF4TklSMzdEQnFhVU8wMTNCRmlPd1hxMHU0V1hmN1A3Nkh5akk?oc=5",
+      "published_at": "2026-12-17T08:40:13+02:00",
       "category": "خبر",
-      "teams": [
-        "التعاون"
-      ],
-      "hash": "936778d927e3fb14",
-      "fingerprint": "0b1752e5b7ce96a2",
+      "teams": [],
+      "hash": "acb582d1e2997036",
+      "fingerprint": "606e0f61e08ebe9e",
       "source_kind": "",
-      "lang": "ar",
-      "title_ar": "التعاون الخليجى يرحب بالدور الإماراتى فى تبادل أسرى روسيا وأوكرانيا",
-      "summary_ar": "التعاون الخليجى يرحب بالدور الإماراتى فى تبادل أسرى روسيا وأوكرانيا اليوم السابع",
-      "body_ar": "التعاون الخليجى يرحب بالدور الإماراتى فى تبادل أسرى روسيا وأوكرانيا اليوم السابع"
+      "title_ar": "يُضيء فريق لوس أنجلوس ليكرز بنور دونتشيتش",
+      "summary_ar": "يتألق فريق لوس أنجلوس ليكرز بفضل دونتشيتش صحيفة آس",
+      "body_ar": "يتألق فريق لوس أنجلوس ليكرز بفضل دونتشيتش صحيفة آس",
+      "lang": "es"
     },
     {
-      "title": "مسار يواجه سموحة اليوم في الجولة 14 من دوري الكرة النسائية",
-      "summary": "مسار يواجه سموحة اليوم في الجولة 14 من دوري الكرة النسائية اليوم السابع",
+      "title": "Crosby, Clemente and the Immaculate Reception",
+      "summary": "\"Have I missed something? What's the secret?\" quizzed a man passing by, who had paused his bike ride at the sight of a queue spilling out into the street.",
+      "full_text": "Visit Pittsburgh hosted Sky Sports' Cam Hogwood to showcase the sporting iconicity deep-rooted in southwestern Pennsylvania, home to some of the most successful franchises and athletes in North American history; follow the Steelers over the remainder of the 2026 NFL season live on Sky\n\"Have I missed something? What's the secret?\" quizzed a man passing by, who had paused his bike ride at the sight of a queue spilling out into the street.\nThe answer? Italian-style coffee from La Prima Espresso Company, founded in 1988. Outstanding, for the coffee-lovers among you.\nBut the real answer may well have been Pittsburgh , for the secret is very much out as a humble powerhouse among North America's most versatile sporting destinations.\nThis is Steel City, where Sidney Crosby is king and where Franco Harris' Immaculate Reception is bible scripture and where Roberto Clemente's legacy is immortalised. You can only hope to be brandished a 'Jagoff', only wish to pant under the duress of the city's gruesome inclines, only dream of indulging in hotcakes at Pamela's Diner on the morning of a Steelers game. Conquer the trifecta and you shall be inducted into Black and Gold culture.\nWitnessing Steelers fans wave their Terrible Towels to 'Renegade' alone is a bucket list sporting venture worth the flight across from Heathrow. The UK has Giggs; Pittsburgh has Styx, whose own anthem talks pretty hard.\nPlease use Chrome browser for a more accessible video player\nTales of blue-collar grit, relentless work ethic and no-nonsense resilience fuelled by its industrial and immigrant roots are salient in the history of Pittsburgh , but while as much rings true for its proud collection of neighbourhoods, it too is a city that has unearthed a complementary flair for technology, art, education and a purring food scene.\nIt is pick-your-poison run and pass offense, from smash heaven at Burghers Beer Southside and teeth-gliding short rib at Scratch & Co to gophic beauty at the 42-story Cathedral of Learning centrepiece and French Impressionism at the Carnegie Museum of Art. Their playbook has a wrinkle for everything. Including countless tributes Pittsburgh-based Mister Rogers' Neighbourhood - not that Mr Rodgers, not anymore.\nWith grit comes grace as a champion for its own vast diversity that lays out the red carpet for visitors from across the world, while with generous hospitality comes fierce sporting loyalty and hostility by way of fandom that dictates midweek conversations, that rules weekend plans and that visibly plays a role on gamedays, be it on ice or grass.\nI watched a stadium full of Steelers fans manifest Darnell Washington's steamrolling, defender-swatting catch and run against the Houston Texans, and in turn harness such raucous noise and such momentum to drive a crucial home win during Sunday Night Football.\nIn the same serving I watched as they hurled T-shirts above their heads in freezing rain, before playing their own games of football on the grass along North Shore riverfront during the late-night walk home. They build them different in Pennsylvania. When the Steelers win, the city wins.\nOn this occasion, said biker was merely out for a leisurely ride through the Strip District, where the black and gold of countless sports merchandise shops lined the road on a bustling Saturday morning ahead of Crosby's Pittsburgh Penguins facing the New Jersey Devils in the NHL.\nOn other occasions, bikers from across the world travel to Pittsburgh to compete in the iconic Dirty Dozen, a one-day road race staged annually on the Saturday before Halloween that sees competitors race over 50 miles including 13 of the steepest hills in the city.\nThey take their sport serious, as much amplified at the Franco Harris Sports Museum in the Heinze History Center, where the greatness of Mario Lemieux and 'Mean' Joe Greene is matched by stories of marbles triumphs and Gaelic football success indicative of the region's Irish connections. If they won - and they have won a lo",
+      "full_text_chars": 4000,
+      "image": "https://e0.365dm.com/26/12/1920x1080/skysports-pittsburgh-acrisure-stadium_7433720.jpg?20261215124118",
+      "source": "Sky Sports",
+      "link": "https://www.skysports.com/nfl/news/12040/13624053/the-pittsburgh-steelers-sidney-crosby-roberto-clemente-and-aaron-rodgers-fallout-inside-pittsburghs-sporting-powerhouse",
+      "published_at": "2026-12-17T08:00:00+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "d9a09a056a553af0",
+      "fingerprint": "dfef8b297e174967",
+      "source_kind": "",
+      "title_ar": "كروسبي، كليمنتي والاستقبال المثالي",
+      "summary_ar": "\"هل فاتني شيء؟ ما السر؟\" سأل رجلًا كان يمرّ، وكان قد توقف عن ركوب دراجته عند رؤية طابور يمتد إلى الشارع.",
+      "body_ar": "استضافت Visit Pittsburgh كام هوجوود من سكاي سبورتس لعرض الأيقونية الرياضية المتجذرة في جنوب غرب بنسلفانيا، موطن بعض الفرق الرياضية والرياضيين الأكثر نجاحًا في تاريخ أمريكا الشمالية؛ تابعوا فريق ستيلرز خلال الفترة المتبقية من موسم اتحاد كرة القدم الأمريكية 2026 مباشرة على سكاي \"هل فاتني شيء؟ ما السر؟\" سأل رجلًا عابرًا، كان قد توقف عن ركوب دراجته عند رؤية طابور يمتد إلى الشارع. الإجابة؟ قهوة على الطريقة الإيطالية من شركة لا بريما إسبريسو، التي تأسست في عام 1988. رائع، لعشاق القهوة من بينكم. لكن الإجابة الحقيقية ربما كانت بيتسبرغ، لأن السر أصبح معروفًا جدًا كقوة متواضعة بين الوجهات الرياضية الأكثر تنوعًا في أمريكا الشمالية. هذه هي مدينة الصلب، حيث سيدني كروسبي هو الملك وحيث الاستقبال المثالي لفرانكو هاريس هو نص مقدس وحيث إرث روبرتو كليمنتي هو مخلّدًا. لا يمكنك سوى أن تأمل في أن يُطلق عليك لقب \"جاغوف\"، ولا تتمنى سوى أن تلهث تحت ضغط المنحدرات الرهيبة في المدينة، ولا تحلم سوى بالاستمتاع بتناول الفطائر الساخنة في مطعم باميلا داينر صباح يوم مباراة ستيلرز. حقق الفوز الثلاثي وستنضم إلى ثقافة الأسود والذهبي. إن مشاهدة مشجعي فريق ستيلرز وهم يلوحون بمناشفهم \"الرهيبة\" على أنغام أغنية \"Renegade\" وحدها تعد تجربة رياضية تستحق أن تكون على قائمة الأمنيات التي تستحق رحلة جوية من مطار هيثرو. المملكة المتحدة لديه جيجز؛ بيتسبرغ لديها ستايكس، التي تتحدث أغنيتها الخاصة بقوة كبيرة. يرجى استخدام متصفح Chrome للحصول على مشغل فيديو أكثر سهولة في الوصول. تُعدّ حكايات العمال ذوي الياقات الزرقاء وأخلاقيات العمل الدؤوبة والمرونة العملية التي تغذيها جذورها الصناعية والهجرة بارزة في تاريخ بيتسبرغ، ولكن في حين أن هذا ينطبق إلى حد كبير على مجموعتها الفخورة من الأحياء، فهي أيضًا مدينة اكتشفت موهبة تكميلية في مجال التكنولوجيا والفن، التعليم ومشهد طعام مبهج. إنها هجوم \"اختر ما تريد\" من الجري والتمرير، من الجنة الرائعة في بورغرز بير ساوثسايد وضلع قصير يذوب في الفم في سكراتش آند كو إلى الجمال القوطي في المبنى الرئيسي المكون من 42 طابقًا لكاتدرائية التعلم والانطباعية الفرنسية في متحف كارنيجي للفنون. يحتوي دليلهم على حل لكل شيء. بما في ذلك عدد لا يحصى من الإشادات ببرنامج \"حي السيد روجرز\" الذي يُعرض في بيتسبرغ - ليس ذلك السيد روجرز، لم يعد كذلك. مع العزيمة تأتي الرقي كبطل لتنوعها الواسع الذي يفرش السجادة الحمراء للزوار من جميع أنحاء العالم، بينما مع الكرم تأتي الولاء الرياضي الشديد والعداء من خلال التعصب الذي يملي محادثات منتصف الأسبوع، والذي يحكم خطط عطلة نهاية الأسبوع والذي يلعب دورًا واضحًا في أيام المباريات، سواء على الجليد أو العشب. شاهدت ملعبًا مليئًا بمشجعي فريق ستيلرز يعبّرون عن إعجابهم بأداء دارنيل واشنطن الساحق، الاستحواذ والركض مع إبعاد المدافعين ضد هيوستن تكسانز، ومن ثم تسخير هذه الضوضاء الصاخبة وهذا الزخم لتحقيق فوز حاسم على أرضهم خلال مباراة ليلة الأحد لكرة القدم الأمريكية. في نفس الوقت، شاهدتُهم وهم يرمون القمصان فوق رؤوسهم تحت المطر المتجمد، قبل أن يلعبوا مباريات كرة القدم الخاصة بهم على العشب على طول ضفة نهر نورث شور خلال عودتهم إلى المنزل في وقت متأخر من الليل. إنهم يصنعونهم بشكل مختلف في بنسلفانيا. عندما يفوز فريق ستيلرز، تفوز المدينة. في هذه المناسبة، كان راكب الدراجة المذكور في نزهة هادئة عبر منطقة الستريب، حيث اصطف اللونان الأسود والذهبي لعدد لا يحصى من متاجر السلع الرياضية على جانب الطريق في صباح يوم سبت مزدحم قبل مواجهة فريق بيتسبرغ بينغوينز بقيادة كروسبي لفريق نيو جيرسي ديفلز في دوري الهوكي الوطني. وفي مناسبات أخرى، يسافر راكبو الدراجات من جميع أنحاء العالم إلى بيتسبرغ للمشاركة في سباق \"ديرتي دوزن\" الشهير، وهو سباق طرق يستمر ليوم واحد يُنظّم سنويًا في السبت الذي يسبق عيد الهالوين والذي يشهد تنافس المتسابقين على مسافة تزيد عن 50 ميلًا بما في ذلك 13 من أكثر التلال انحدارًا في المدينة. إنهم يأخذون رياضتهم على محمل الجد، وهو ما يتضح بشكل أكبر في متحف فرانكو هاريس الرياضي في مركز هاينز للتاريخ، حيث تتوازى عظمة ماريو ليميو و\"مين\" جو غرين مع قصص انتصارات لعبة البلي والنجاح في كرة القدم الغيلية التي تشير إلى الروابط الأيرلندية للمنطقة. إذا فازوا - وقد فازوا كثيرًا",
+      "lang": "en"
+    },
+    {
+      "title": "المغرب في كأس العالم 2030",
+      "summary": "المغرب في كأس العالم 2030 اليوم السابع",
       "full_text": "",
       "full_text_chars": 0,
       "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
       "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMimgNBVV95cUxPbXI5S1FnMmwtRHpBbkJGQmNrcjd1OGd5REs1MXN5TVdHOUdNZzdHZlBxWnRMZEFxcVNlcEVZTEo2QmxvaHB4M0NITnNZMU9fT2Fwc0k2d0lWb3Q3YW1fLTJueGxOWjlUQkZhLW9FX1I5X2YxZS1aUGtMVGEwSzV0LThady1XX1cyNnluQlZ0YzU2cFNmbWM2LVZjSUVqeGZqRjFoQ0RzNmtxTTFJWU1GM2FlU3NRQXVIbk0yLVpvekZ5Q05IcnBlbEhSNV9nbF85VkhJU3ZqbXNoRU0zQm9HTlZxOVNRVEhqRkR2Nk1DbEpadHRfNHZWZGpKU1RUUmNGTUR4aFlOYlJGUlZiT3liM0NlbERUTnZ6M0tFMTdZdVctVklCSGFzaGc2alhmVEVOUXBYcFBKX3ZHcl8yRFA4S0FxeWt5SVIzbGFUYmNOdVBNbmJ5WHo1T0xoX1FVQ2JkRmhnRk5KcDdaUm5md3lSN3d6N0JGczJvQmhDeFRMdGxJV1lJMGxrTHFJczM3Z3hYMzZkbkhfWXFxd9IBlANBVV95cUxQMXVwbE5XLXhRb0RJWXRVdkFoLUk5U3JwZDFhR2dEN3kzVWt6NHlWbi1Db1V5bnlHNFFPU1NmREx0cVRVMHJXNE51TjZFWno3VlhRTDcydmdySWVOU3JBVzJmVFhRVzFBM3JoTWd3Sy11WUlCZ2w1ZmptUUNpMHNOazZXZXJ3UmlsdmhwN2liRnA3Z2YtTkJhWmNfczFhdXUyY0JoOFpIYTBqU202QmRkYjVDdXNmRkx4N2MtWXlLZm82cWZrRmE2Y3hCYXNBcEJTTHV0Ym9UdHJaNk5PRGhKb09LQTM1cjRUR3BLNHFVcG5YWXZhWjVrS0laTVFKc0JWWmdxVEFXNDlsLXVoaDZnLXpWS2U1Q19Ka1ZHN19pQkVDejNaYW5XcEZvT0c0bUF2WlVKVHdONUlRLW1maHE2dXhEMG8tUFc2alluMlpQc2hRR281SmJLekRVTklQcFZkZUl4bVZCeEpiOTIyR2JOU05nbWl1YVh0VzAyVXlQdDFGVUJGQ1R0dXZNcGRVUklxeGJDdQ?oc=5",
-      "published_at": "2026-12-17T07:02:59+02:00",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPOVJEdzljcWJuSzVtbW9kZ3hERWxYNGQ3MW9jMkdrVTRCUVBheWJxYlRQMDBuNW1ULTFnSFk5djB3TGxtOUNYVnVJODYybHRaaEZGT0VwdDRzUnpQdGFrNDdydVg3WXdMOUo3VW1McnhYcVBRazVSQVFXSEhEVFUwOTAzeFMwZG92RzVVdW56SUFIbXhGMHFBYzFnMkNBM2pnTUpsdlphTFQySDN2emFJUFJrRUhtdkdBYlYzZ0tHYnVTa01JNkM1V1ZVNU03ekhRdDViU1lEWS04RXJxNTVrM2xmcVMwdVhRSllHV252Yw?oc=5",
+      "published_at": "2026-12-17T07:53:54+02:00",
       "category": "مباراة",
       "teams": [
-        "سموحة",
-        "مسار"
+        "المغرب"
       ],
-      "hash": "d0ba93e2c93b1d4f",
-      "fingerprint": "85280da830f434c5",
+      "hash": "be13697e62f43a4c",
+      "fingerprint": "0c9287fdd1492624",
       "source_kind": "",
       "lang": "ar",
-      "title_ar": "مسار يواجه سموحة اليوم في الجولة 14 من دوري الكرة النسائية",
-      "summary_ar": "مسار يواجه سموحة اليوم في الجولة 14 من دوري الكرة النسائية اليوم السابع",
-      "body_ar": "مسار يواجه سموحة اليوم في الجولة 14 من دوري الكرة النسائية اليوم السابع"
+      "title_ar": "المغرب في كأس العالم 2030",
+      "summary_ar": "المغرب في كأس العالم 2030 اليوم السابع",
+      "body_ar": "المغرب في كأس العالم 2030 اليوم السابع"
+    },
+    {
+      "title": "اللاعب يوسف حسن كامل",
+      "summary": "اللاعب يوسف حسن كامل اليوم السابع",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "اليوم السابع",
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNU1VPaWVsb0FvRFlabl9nR04tcFFYVDNMeTQtSHVmMFdGQWEtQU51VDJvRGVlcU00OHRtVnlyZ292WTc5YlhWdWVmWXpFU2l6Z1lVSHY4R3NKcU9udlB4bmNDbjRyLWpnT0ZHYUNjNWVxV1MyY19pVnAxLTQwa1FMeHVfbWt4WkF1cGRBSkNkM2VWRlAzeEFuWV80MHRRWDl4eDVsS3ZyTzVWUVBPSXdxY0hmNjdiRjF2and4NFRIOGpscHRMQk91LVl2bU8tc0FQUHFGRjdEaWJna3hTMHI4SFpCcmV5N0hi?oc=5",
+      "published_at": "2026-12-17T07:53:52+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "da80058c7840acee",
+      "fingerprint": "08a001edd5f4f350",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "اللاعب يوسف حسن كامل",
+      "summary_ar": "اللاعب يوسف حسن كامل اليوم السابع",
+      "body_ar": "اللاعب يوسف حسن كامل اليوم السابع"
+    },
+    {
+      "title": "الدكتور محمود ابوزيد رئيس المجلس العربي للمياه",
+      "summary": "الدكتور محمود ابوزيد رئيس المجلس العربي للمياه اليوم السابع",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "اليوم السابع",
+      "link": "https://news.google.com/rss/articles/CBMipANBVV95cUxQUmhLN3FneUxveVJNNV80OUQwbDhaUVJuZHQtSEtGOHJSZjYtNkZZNlFWTmtWYVFqSUVzVTBQYzNQWm5yWHpiZWFINThSbWRnSllsUUFiMDRvanlKcXkzaDJtZGdoQl81dFR0SlE4ZnJFVG00VUNkU1pDMDdlSV9leUFBYloxY2dYNURXVWt4NEtLX0xRS19MSTY0VjQtNTRPZFNtaHJuZVI3WUxrLW9ES0huazVKQkp6cFVESm51UmFwTmNXNWF2aGdMY1VHWGZaM1EwZXMzQmdVTDRjT2RvZWdkdjNka21uZl9GYjJYaWI1YWd6dHdmZThBTnVMVVhXNTlseDJCWGlDMjAwZm9WamJEMG5XRExFOWl0aXRQLWJjWlFJSDdEbVd4LWh2RldIQUtnNnFCS2RuLWZLZm9jTTJraGlGTG1udmVoWHhEajZsV1l1Q0xkMHBmLVJEcG0tQi1YeDdSWmNHSGpwd3R1NEp0T3hvc3R6cEd0YlhBekZyN1AweVlGdFZJY0t4bTczaThmc3gxdV9ySzlWb0wtUGxYUXA?oc=5",
+      "published_at": "2026-12-17T07:53:51+02:00",
+      "category": "خبر",
+      "teams": [
+        "العربي"
+      ],
+      "hash": "255ebbb211fb34b2",
+      "fingerprint": "d758d5b71971379c",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "الدكتور محمود ابوزيد رئيس المجلس العربي للمياه",
+      "summary_ar": "الدكتور محمود ابوزيد رئيس المجلس العربي للمياه اليوم السابع",
+      "body_ar": "الدكتور محمود ابوزيد رئيس المجلس العربي للمياه اليوم السابع"
+    },
+    {
+      "title": "اهداف كريستيانو رونالدو حتى الان",
+      "summary": "اهداف كريستيانو رونالدو حتى الان اليوم السابع",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "اليوم السابع",
+      "link": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxQZ2dwdDRjUGZGY19MYXIzeGZ4NVAtUTRwTGJPNnRBa1g4MTdpNGRPNXQ2U3lmNHZ4dnBIb3NoZk5TVUNDbkoxWC02Z2RHUlEtQl9BMFdJcU5NeDZCalQ5NldSQmczbExyRDkxYmp5aVprVC16RmtReUhQYVpTLVEwUWdjdmYycjlpeElVQ05TcmlWeVB0d3ZueGNzTlVBVi1ieGRJY3RRZmZMUGdlQWdnMkpxREZ5ZjNZYmJxempOU1dlbC1BeGlmVlpmQk5QSlBJR3hHSFVsNWpuTDhGellJMVowNFhIQjIycG1vWGNKaVlpS0ptQzUtZVNMSVhOQzFGbzlKX0NWQjhSYXFJNDZONDFNenBXQWZFeUZWcHhtcXNIRlpKdmFlSk56YUU2Tlp5VmtIMnJ1UXVvVUN5SnVvSVRR?oc=5",
+      "published_at": "2026-12-17T07:53:51+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "cc877c165b26af5f",
+      "fingerprint": "d2a8a8da333f4b9d",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "اهداف كريستيانو رونالدو حتى الان",
+      "summary_ar": "اهداف كريستيانو رونالدو حتى الان اليوم السابع",
+      "body_ar": "اهداف كريستيانو رونالدو حتى الان اليوم السابع"
+    },
+    {
+      "title": "تشكيل النصر الرسمي",
+      "summary": "تشكيل النصر الرسمي اليوم السابع",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "اليوم السابع",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQd21NSkpMRXoyekViRHNsS0s3YXpEZ3YxT1drcExjajAzZjJFTFpTNnNOR1p0UUZGNVQ3c25hMWR0Z0kzSHZOWXVaREstdVZQRGtUZmtheVRTaHJjTmNYUUFaWEVOdVA4LVVJSzhnWUhNaUc0UVYyaW1ES0hVbm1rRzd0Uk5vbVJ1VVZYQVcwVndkajVIN2tyblgxM0NiZDVtRExESnNOQ3RlRlBFQkRtRlNnUnVNTk1SRzlya1c0Y0k3Y3pjclF6cllNRENYQVd1dU5VejFyZEVFWi1LZkw0?oc=5",
+      "published_at": "2026-12-17T07:53:48+02:00",
+      "category": "مباراة",
+      "teams": [
+        "النصر"
+      ],
+      "hash": "75d7e837a34b1a07",
+      "fingerprint": "f84102067bb4a185",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "تشكيل النصر الرسمي",
+      "summary_ar": "تشكيل النصر الرسمي اليوم السابع",
+      "body_ar": "تشكيل النصر الرسمي اليوم السابع"
+    },
+    {
+      "title": "باريس سان جيرمان – صن داونز",
+      "summary": "باريس سان جيرمان – صن داونز اليوم السابع",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "اليوم السابع",
+      "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQakh0MHRhQlZrajlQalJxaGhsY1k3TDN2WGwyMlBsa00zSkd4cmpabkRlR1FPRkVNamYteGprVWtCYWctc2NSdTM0X3RVU2VHaFRpRVBtUjR0cTRYVlJYSTRndGc5TmRZLTNLQ3p4N0VVYWFza1NJUC1iLXZVNGJlaDVlLVJpZVAzS3FHdEZoWmE3bVE4RTVPVWVlS2Z4OE05aUZYMFNUUTNxUExQY3NTNTZERFVsQ3hSRDBCdWFkSGVKWVl1TUF1WlF5UVdoQTN3dzVNd1FuQ2o2T3pFWHBpVURiZDl6ZW16eU1DN1BvSXZMYzlIcG55aUJJbGhqcE41WkNwTXpvM0NlYXpUcDVsZVpNLV9jWEk?oc=5",
+      "published_at": "2026-12-17T07:53:48+02:00",
+      "category": "خبر",
+      "teams": [
+        "باريس سان جيرمان",
+        "صن داونز"
+      ],
+      "hash": "2158b56f47790b8b",
+      "fingerprint": "290263812f653674",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "باريس سان جيرمان – صن داونز",
+      "summary_ar": "باريس سان جيرمان – صن داونز اليوم السابع",
+      "body_ar": "باريس سان جيرمان – صن داونز اليوم السابع"
+    },
+    {
+      "title": "تخارج تكافل وكرامة",
+      "summary": "تخارج تكافل وكرامة اليوم السابع",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "اليوم السابع",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPaXZ6X1BCb2djaHd4eWlndzF1bk01bUxkd1puTWYwa2pVdVMwZGgxZnZhMnlpX1lCQk1kWEtWcXRaMkJnZmV5Yjl4a2JfcjVYT1cwM3ozWFZGMG9oNVhvZVVEeGRqOXp1SjMySnMzNlR2RmRXUVFhVVJHOVZoRldnSThOMEdBejh0NWF2bHFjOWhjRm1kdmJkN1RRUmpkSGNNWDE0cGw1Q2tuLWVSaU9DeFQyRldmNVJDZkl5MmxPU2VpUzNwai1NanYtR0R6OHI4QktXbXpybGExdmhRbGVB?oc=5",
+      "published_at": "2026-12-17T07:53:48+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "319f359fa443a46a",
+      "fingerprint": "4965967f8eb0c26c",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "تخارج تكافل وكرامة",
+      "summary_ar": "تخارج تكافل وكرامة اليوم السابع",
+      "body_ar": "تخارج تكافل وكرامة اليوم السابع"
+    },
+    {
+      "title": "Más confianza de OKC en Aday Mara",
+      "summary": "Más confianza de OKC en Aday Mara Diario AS",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1NdllZUlZBNVNBNGdsSkxoZVl2U2xMa1l5Ti04S3VXblJ1VlNPdENubEQxWDZvakNnVXNlY3lGS3NWaGQ4aHFIQUN0Q2N6NFFtNWJWODNOTkU5Z3ZRNjVfY241elo0OVJhTldsbGhneGhsS0I5Tzk2SnZjMjB5ekXSAZMBQVVfeXFMTVdsb29HYkF6anh2dWRJV0hDM18zVUJfX2EwS3o3M0dWSWpmMldoUG1SalNaUTBGWUVCNFdpeW1Md1VJRVV3VEloVVlrU0haZmVrYktDM1F5WHV3WUN6aDF0TGRVUTJPS0wwXy1BZ2paZFo0d1lYbmc3emVsYXBZQ3Y1ZnBDNUlTdmpoY0poOUl6R0I0?oc=5",
+      "published_at": "2026-12-17T07:31:56+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "5d4b3c2f53c7f6a7",
+      "fingerprint": "cdf8932c10eaf8a9",
+      "source_kind": "",
+      "title_ar": "ثقة أوكلاهوما سيتي ثاندر أكبر في أداي مارا",
+      "summary_ar": "ثقة أوكلاهوما سيتي ثاندر أكبر في أداي مارا صحيفة آس",
+      "body_ar": "ثقة أوكلاهوما سيتي ثاندر أكبر في أداي مارا صحيفة آس",
+      "lang": "es"
+    },
+    {
+      "title": "Míchel: “No motivaré a mis jugadores hablándoles mal del Getafe”",
+      "summary": "Míchel: “No motivaré a mis jugadores hablándoles mal del Getafe” Diario AS",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdFFjMGJCWWh4Nmw1ckoxRTJFNWRlYl9iM0tsbWlFeEJ4RlAzelI0SW1SN2FGZHdIX2gxYi1NT2hWUjJ0NlNhRENVQ2psM1pPYTdDVW9qbVlUZWE3RHE5aXFHWjVVSDNkVHF5MDJlMXlaN2lHX1ZzU3dvdllITDc2Ml9TVzJrOTlKQklVSHAtUGE3SVRFM0o3UklnLWV6NGhz0gG0AUFVX3lxTFBKYXdKM3dYbGJfS2RqcGt2Q1hjZjZIaE9sMXdoM2hnc1NXd3plZE1iNldEQk5peWw2UWhsSC1rc2dHWHYwM1ZTaGgyZTNneE85RWtNMmFxa1gzRzVOTTRGTDB4ZTFnM2tLb0hxdGVITFZuMlFuUk9weEQ2ckhEcWJUMzlPQ3pRbUY5R3RPSmdxbWthM0IwTUtORmtHNUlDc2dKY2NjaGFucEgybUpLck1mTzFBZQ?oc=5",
+      "published_at": "2026-12-17T07:27:10+02:00",
+      "category": "خبر",
+      "teams": [
+        "خيتافي"
+      ],
+      "hash": "64705e8a887300e0",
+      "fingerprint": "0c4eba2201fd01d6",
+      "source_kind": "",
+      "title_ar": "ميشيل: \"لن أحفز لاعبيّ بالتحدث عن خيتافي بشكل سيء\"",
+      "summary_ar": "ميشيل: \"لن أحفز لاعبيّ بالتحدث عن خيتافي بشكل سيء\" صحيفة آس",
+      "body_ar": "ميشيل: \"لن أحفز لاعبيّ بالتحدث عن خيتافي بشكل سيء\" صحيفة آس",
+      "lang": "es"
+    },
+    {
+      "title": "\"Siempre que hemos pedido ayuda al Real Madrid, nos ha correspondido como el club señor que es\"",
+      "summary": "\"Siempre que hemos pedido ayuda al Real Madrid, nos ha correspondido como el club señor que es\" MARCA",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "Marca",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPT2tDUXlyUGVPaWpKbkQ5NWtiTlhHbFpBZDIzNU9zdzBhWXM2MklRNlhNdUVZWG1RMHZJVlFHOENYS1p4aFBnLXdjbE9FQTZaRGZsTTlqS29ZYnJISVczWWhYWmM4ZTQ1c0szRWJXRDZGN1lsbWVaU3I3WkZQRzBmSHluMzFCM01nLTV2NEZ2bF82Zmd4azBneUVlbVpPWGVSem5VZGpDTl9LRU5NWmdiZlJyVU1HV1JzZE1kNNIBvAFBVV95cUxOOU9OUFdSZGp0aC00TU1EVlVWWHlBM2ZGN1R3NG9LY2JialRPUE84SnRmbHJhSjR3LTU1ay1SX1VSMElGUU1WWkhrWUZNSl9BT1VDUVJYNjAzQmUyeXBQYXNaTjRjaVFPVFRBci1Wd3JaYklhZzg3eUFGQWlfX19hVzkxMUpVR0lZYXVkZE9zdFo5Q0VwTk9GSC1VNlJYMVcxWjZLTFZVS2wwWEM0RkJuOHptU3lvNWstQzkyRA?oc=5",
+      "published_at": "2026-12-17T07:16:17+02:00",
+      "category": "خبر",
+      "teams": [
+        "ريال مدريد",
+        "كومو"
+      ],
+      "hash": "dcbb32b263199078",
+      "fingerprint": "4938ddd665ed5bc6",
+      "source_kind": "",
+      "title_ar": "\"كلما طلبنا المساعدة من ريال مدريد، استجاب لنا بوصفه النادي المحترم الذي نعرفه\"",
+      "summary_ar": "\"Siempre que hemos pedido ayuda al Real Madrid, nos ha correspondido como el club señor que es\" ماركا",
+      "body_ar": "\"Siempre que hemos pedido ayuda al Real Madrid, nos ha correspondido como el club señor que es\" ماركا",
+      "lang": "es"
+    },
+    {
+      "title": "Zubieta como nueva oportunidad",
+      "summary": "Zubieta como nueva oportunidad Diario AS",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9Cd0c5S0dFRWplQ3dMRHJ3cmNYVlc5QjR6d1BPWTZ6enRwT0gxeDR3VzQzYzcxTlZTNTFMempReERsUFJ5c05LUzVRdzBoZW10UGQtUFc2dGtURVM0anFJUDc2WjNXMVl6OV9acXFlMDdyd2RNdFRodHJlRdIBjwFBVV95cUxQOEhablA4ZUJwYzRpaXdhSXU4b0dOdnhXVDhhaTBtQTlFZVkwWXdqTlRyWS1mWkctX2tNZ3p4a1NseXpac1NOa3lveDlHRU0tc0hhV2g3M3NyVktPRDBaZGtJQjRjbjY0anlCVDExT3JNelVZLUZyOUVYUzlsSklocGpFRzVRMUVDcXZQd21iTQ?oc=5",
+      "published_at": "2026-12-17T07:12:45+02:00",
+      "category": "خبر",
+      "teams": [
+        "كومو"
+      ],
+      "hash": "dc29e025442051f6",
+      "fingerprint": "89a09891b8ac3e62",
+      "source_kind": "",
+      "title_ar": "زوبييتا كفرصة جديدة",
+      "summary_ar": "زوبييتا كفرصة جديدة صحيفة آس",
+      "body_ar": "زوبييتا كفرصة جديدة صحيفة آس",
+      "lang": "en"
     },
     {
       "title": "December 17th - Open door seventeen of the Sky Sports Advent Calendar",
@@ -248,10 +468,29 @@
       "lang": "ar"
     },
     {
-      "title": "التحالف يعترض صاروخين باتجاه شرق السعودية واستهداف محطة كهرباء في جازان بـ \"مقذوف حوثي\"",
+      "title": "Albert: “¿Pedro Martínez? La vida son ciclos y este se acabó”",
+      "summary": "Albert: “¿Pedro Martínez? La vida son ciclos y este se acabó” Diario AS",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRVBBVzFjWVZxSS1rdHBTQ0puUkJQTXlaa3pzRXlhY3lkYjV5NUxIZi1mMnNlRTV1WWJlMmNMTmxfaVhfLW9vLVkyVENjQ0hhQ0xaUW1zUmtvZ3ZKbmNGS3FTckh5djd0Z01iVDJJTzBacG9LTWg2UVh4QUtvZU5vWTgzR3NXWmNFY3BUT1Z0ZDhZVjRTOC1ndG5NTW1raGEzWFJmWNIBuAFBVV95cUxNMXVrb0FwU3dUck5Ec0RWWV9GSjQtX2wwV2dBNHUyX0I0b1Y1REQzZzc5aW95VTFNX1ZOSW5KMm4zZF9fc2xPUmsybXlEUkdsZTFkbzctOUdEeWxPelgtMXZ6Y3llRktDeVZ4VXNTbmtxR1dpbjEwUjRneGhlVWxvV0wyejlEa2VpQ2oyaldPdFgzbXR0NHZ4d2hsQWJBZnBpZS1nMy1tZDJhbENnLVhsR25ubno0WURK?oc=5",
+      "published_at": "2026-12-17T06:45:50+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "55db2dc4f6e38fdc",
+      "fingerprint": "e1ff7d30be2708ad",
+      "source_kind": "",
+      "title_ar": "ألبرت: \"بيدرو مارتينيز؟ الحياة عبارة عن دورات وهذه انتهت\"",
+      "summary_ar": "ألبرت: \"بيدرو مارتينيز؟ الحياة عبارة عن دورات وهذه انتهت\" صحيفة آس",
+      "body_ar": "ألبرت: \"بيدرو مارتينيز؟ الحياة عبارة عن دورات وهذه انتهت\" صحيفة آس",
+      "lang": "es"
+    },
+    {
+      "title": "التحالف يعترض صاروخين باتجاه شرق السعودية واستهداف محطة كهرباء في جازان بـ\"مقذوف حوثي\"",
       "summary": "قال مصدر بوزارة الطاقة السعودية إن الهجوم تسبب في انقطاع التيار الكهربائي عن عدد محدود من المشتركين بالمنطقة.",
-      "full_text": "أعلن التحالف الذي تقوده السعودية، الخميس، إسقاط صاروخَين بالستيَين أطلقهما جماعة أنصار الله \"الحوثيون\" باتجاه شرق المملكة.\nوكتب المتحدث باسم التحالف تركي المالكي عبر منصة إكس \"الدفاع الجوي اعترض ودمر صاروخين بالستيين أطلقتهما الميليشيا الحوثية الإرهابية باتجاه شرق المملكة\".\nكما أعلن التحالف بقيادة السعودية، الأربعاء، عن تعرض محطة لتوليد الكهرباء بمنطقة جازان جنوب غربي السعودية لهجوم بمقذوف أطلقه الحوثيون، متوعداً بالرد.\nوقال المتحدث باسم التحالف، في بيان عبر منصة \"إكس\": \"تعرضت محطة لتوليد الكهرباء بجازان لاعتداء بمقذوف أطلقته الميليشيا الحوثية الإرهابية\".\nوتوعد التحالف بالرد على ما وصفه بـ\"الاعتداءات الممنهجة\" للحوثيين على المدنيين والأعيان المدنية.\nولم يحدد التحالف طبيعة المقذوف أو حجم الأضرار الناجمة عن الهجوم، أو ما إذا كان أسفر عن إصابات بشرية.\nوفي وقت سابق الأربعاء، أعلن الدفاع المدني (الحماية المدنية) السعودي زوال الخطر عن منطقة جازان، بعد نحو 4 دقائق من إطلاق إنذار مبكر، دون الكشف عن طبيعة الخطر.\nوفي 5 ديسمبر/ كانون الأول، أعلن التحالف بدء عملية \"رد عسكري حازم\" ضد الحوثيين، ردا على استهدافهم المدنيين والأعيان المدنية بالسعودية.\nتحتوي هذه الصفحة على محتوى من موقع X. موافقتكم مطلوبة قبل عرض أي مواد لأنها قد تتضمن ملفات ارتباط (كوكيز) وغيرها من الأدوات التقنية. قد تفضلون الاطلاع على سياسة ملفات الارتباط الخاصة بموقع X وسياسة الخصوصية قبل الموافقة. لعرض المحتوى، اختر \"موافقة وإكمال\"\nصرّح مصدر مسؤول في وزارة الطاقة السعودية بأن محطة توليد الكهرباء في منطقة جازان تعرضت، الأربعاء، لاستهداف من مقذوف جوي معادٍ، دون وقوع إصابات.\nوأوضح المصدر في تصريحات نقلتها وكالة الأنباء السعودية، أن \"الاستهداف أدى إلى تأثر الخدمة الكهربائية لعدد محدود من المشتركين في المنطقة، وقد باشرت فرق الطوارئ والفرق الفنية المختصة أعمالها فور وقوع الحادثة، وجرى إعادة الخدمة لمعظم المشتركين المتأثرين، فيما يجري العمل على إعادة الخدمة الكهربائية تدريجيًا لبقية المشتركين المتأثرين خلال الساعات القادمة\".\nوأكد المصدر أن العمل جارٍ على استكمال تقييم الأضرار والتحقق من سلامة المنشأة، واتخاذ الإجراءات اللازمة لضمان سلامة العاملين واستمرارية العمليات التشغيلية، وذلك بالتنسيق مع الجهات ذات العلاقة.\nقُتل 15 شخصا على الأقل، بينهم تسعة أطفال، في \"غارة سعودية استهدفت خياما تؤوي بدوا ونازحين في جنوب غرب اليمن\"، وفق ما أفادت وسائل إعلام تابعة للحوثيين الأربعاء.\nواستؤنف القتال بين الحوثيين والقوات الحكومية اليمنية في يوليو/تموز على وقع الحرب في الشرق الأوسط، بعد هدنة سادت منذ العام 2022.\nونقلت وكالة سبأ عن وزارة الصحة التابعة لهم قولها إن \"طيران العدو السعودي\" استهدف \"خيام البدو والنازحين (ما) أدى إلى استشهاد 15 مواطنا، بينهم تسعة أطفال وخمس نساء\".\nووقعت الغارة في منطقة بيت الحيدري بمحافظة الضالع في جنوب غرب اليمن، بحسب الوكالة.\nولم تتمكّن فرانس برس من التحقّق بشكل مستقل من هذه المعلومات.\nوأفاد الحوثيون أيضا بسقوط قتلى في \"غارات سعودية على محافظتي تعز وإب\"، فيما أعلنت قناة \"المسيرة\" التابعة لهم في وقت متأخر الأربعاء أن غارة سعودية استهدفت مزرعة للدواجن في العاصمة صنعاء.",
-      "full_text_chars": 2774,
+      "full_text": "أعلن التحالف الذي تقوده السعودية، الخميس، إسقاط صاروخَين باليستيَين أطلقتهما جماعة أنصار الله \"الحوثيون\" باتجاه شرق المملكة.\nوكتب المتحدث باسم التحالف تركي المالكي عبر منصة إكس \"الدفاع الجوي اعترض ودمر صاروخين باليستيين أطلقتهما الميليشيا الحوثية الإرهابية باتجاه شرق المملكة\".\nكما أعلن التحالف بقيادة السعودية، الأربعاء، عن تعرّض محطة لتوليد الكهرباء بمنطقة جازان جنوب غربي السعودية لهجوم بمقذوف أطلقه الحوثيون، متوعداً بالرد.\nوقال المتحدث باسم التحالف، في بيان عبر منصة \"إكس\": \"تعرضت محطة لتوليد الكهرباء بجازان لاعتداء بمقذوف أطلقته الميليشيا الحوثية الإرهابية\".\nوتوعد التحالف بالرد على ما وصفه بـ\"الاعتداءات الممنهجة\" للحوثيين على المدنيين والأعيان المدنية.\nولم يحدد التحالف طبيعة المقذوف أو حجم الأضرار الناجمة عن الهجوم، أو ما إذا كان أسفر عن إصابات بشرية.\nوفي وقت سابق الأربعاء، أعلن الدفاع المدني (الحماية المدنية) السعودي زوال الخطر عن منطقة جازان، بعد نحو أربع دقائق من إطلاق إنذار مبكر، دون الكشف عن طبيعة الخطر.\nوفي 5 ديسمبر/كانون الأول، أعلن التحالف بدء عملية \"رد عسكري حازم\" ضد الحوثيين، على خلفية استهدافهم المدنيين والأعيان المدنية بالسعودية.\nتحتوي هذه الصفحة على محتوى من موقع X. موافقتكم مطلوبة قبل عرض أي مواد لأنها قد تتضمن ملفات ارتباط (كوكيز) وغيرها من الأدوات التقنية. قد تفضلون الاطلاع على سياسة ملفات الارتباط الخاصة بموقع X وسياسة الخصوصية قبل الموافقة. لعرض المحتوى، اختر \"موافقة وإكمال\"\nصرّح مصدر مسؤول في وزارة الطاقة السعودية بأن محطة توليد الكهرباء في منطقة جازان تعرضت، الأربعاء، لاستهداف من مقذوف جوي معادٍ، دون وقوع إصابات.\nوأوضح المصدر في تصريحات نقلتها وكالة الأنباء السعودية، أن \"الاستهداف أدى إلى تأثر الخدمة الكهربائية لعدد محدود من المشتركين في المنطقة، وقد باشرت فرق الطوارئ والفرق الفنية المختصة أعمالها فور وقوع الحادثة، وتمّت إعادة الخدمة لمعظم المشتركين المتأثرين، بينما يجري العمل على إعادة الخدمة الكهربائية تدريجياً لبقية المشتركين المتأثرين خلال الساعات القادمة\".\nوأكد المصدر أن العمل جارٍ على استكمال تقييم الأضرار والتحقق من سلامة المنشأة، واتخاذ الإجراءات اللازمة لضمان سلامة العاملين واستمرارية العمليات التشغيلية، وذلك بالتنسيق مع الجهات ذات العلاقة.\nقُتل 15 شخصا على الأقل، بينهم تسعة أطفال، في \"غارة سعودية استهدفت خياماً تؤوي بدواً ونازحين في جنوب غرب اليمن\"، وفق ما أفادت وسائل إعلام تابعة للحوثيين الأربعاء.\nواستؤنف القتال بين الحوثيين والقوات الحكومية اليمنية في يوليو/تموز على وقع الحرب في الشرق الأوسط، بعد هدنة سادت منذ العام 2022.\nونقلت وكالة سبأ عن وزارة الصحة التابعة لهم قولها إن \"طيران العدو السعودي\" استهدف \"خيام البدو والنازحين (ما) أدى إلى استشهاد 15 مواطناً، بينهم تسعة أطفال وخمس نساء\".\nووقعت الغارة في منطقة بيت الحيدري بمحافظة الضالع في جنوب غرب اليمن، بحسب الوكالة.\nولم تتمكّن فرانس برس من التحقّق بشكل مستقل من هذه المعلومات.\nوأفاد الحوثيون أيضاً بسقوط قتلى في \"غارات سعودية على محافظتَي تعز وإب\"، في حين أعلنت قناة \"المسيرة\" التابعة لهم في وقت متأخر الأربعاء أن غارة سعودية استهدفت مزرعة للدواجن في العاصمة صنعاء.",
+      "full_text_chars": 2791,
       "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5951/live/d02136f0-f99f-11f1-8b80-f3cfe103793d.jpg",
       "source": "بي بي سي عربي",
       "link": "https://www.bbc.com/arabic/articles/c804wwp7dg62o?at_medium=RSS&at_campaign=rss",
@@ -264,9 +503,9 @@
       "fingerprint": "f32b83b989d5a8f5",
       "source_kind": "",
       "lang": "ar",
-      "title_ar": "التحالف يعترض صاروخين باتجاه شرق السعودية واستهداف محطة كهرباء في جازان بـ \"مقذوف حوثي\"",
+      "title_ar": "التحالف يعترض صاروخين باتجاه شرق السعودية واستهداف محطة كهرباء في جازان بـ\"مقذوف حوثي\"",
       "summary_ar": "قال مصدر بوزارة الطاقة السعودية إن الهجوم تسبب في انقطاع التيار الكهربائي عن عدد محدود من المشتركين بالمنطقة.",
-      "body_ar": "أعلن التحالف الذي تقوده السعودية، الخميس، إسقاط صاروخَين بالستيَين أطلقهما جماعة أنصار الله \"الحوثيون\" باتجاه شرق المملكة.\nوكتب المتحدث باسم التحالف تركي المالكي عبر منصة إكس \"الدفاع الجوي اعترض ودمر صاروخين بالستيين أطلقتهما الميليشيا الحوثية الإرهابية باتجاه شرق المملكة\".\nكما أعلن التحالف بقيادة السعودية، الأربعاء، عن تعرض محطة لتوليد الكهرباء بمنطقة جازان جنوب غربي السعودية لهجوم بمقذوف أطلقه الحوثيون، متوعداً بالرد.\nوقال المتحدث باسم التحالف، في بيان عبر منصة \"إكس\": \"تعرضت محطة لتوليد الكهرباء بجازان لاعتداء بمقذوف أطلقته الميليشيا الحوثية الإرهابية\".\nوتوعد التحالف بالرد على ما وصفه بـ\"الاعتداءات الممنهجة\" للحوثيين على المدنيين والأعيان المدنية.\nولم يحدد التحالف طبيعة المقذوف أو حجم الأضرار الناجمة عن الهجوم، أو ما إذا كان أسفر عن إصابات بشرية.\nوفي وقت سابق الأربعاء، أعلن الدفاع المدني (الحماية المدنية) السعودي زوال الخطر عن منطقة جازان، بعد نحو 4 دقائق من إطلاق إنذار مبكر، دون الكشف عن طبيعة الخطر.\nوفي 5 ديسمبر/ كانون الأول، أعلن التحالف بدء عملية \"رد عسكري حازم\" ضد الحوثيين، ردا على استهدافهم المدنيين والأعيان المدنية بالسعودية.\nتحتوي هذه الصفحة على محتوى من موقع X. موافقتكم مطلوبة قبل عرض أي مواد لأنها قد تتضمن ملفات ارتباط (كوكيز) وغيرها من الأدوات التقنية. قد تفضلون الاطلاع على سياسة ملفات الارتباط الخاصة بموقع X وسياسة الخصوصية قبل الموافقة. لعرض المحتوى، اختر \"موافقة وإكمال\"\nصرّح مصدر مسؤول في وزارة الطاقة السعودية بأن محطة توليد الكهرباء في منطقة جازان تعرضت، الأربعاء، لاستهداف من مقذوف جوي معادٍ، دون وقوع إصابات.\nوأوضح المصدر في تصريحات نقلتها وكالة الأنباء السعودية، أن \"الاستهداف أدى إلى تأثر الخدمة الكهربائية لعدد محدود من المشتركين في المنطقة، وقد باشرت فرق الطوارئ والفرق الفنية المختصة أعمالها فور وقوع الحادثة، وجرى إعادة الخدمة لمعظم المشتركين المتأثرين، فيما يجري العمل على إعادة الخدمة الكهربائية تدريجيًا لبقية المشتركين المتأثرين خلال الساعات القادمة\".\nوأكد المصدر أن العمل جارٍ على استكمال تقييم الأضرار والتحقق من سلامة المنشأة، واتخاذ الإجراءات اللازمة لضمان سلامة العاملين واستمرارية العمليات التشغيلية، وذلك بالتنسيق مع الجهات ذات العلاقة.\nقُتل 15 شخصا على الأقل، بينهم تسعة أطفال، في \"غارة سعودية استهدفت خياما تؤوي بدوا ونازحين في جنوب غرب اليمن\"، وفق ما أفادت وسائل إعلام تابعة للحوثيين الأربعاء.\nواستؤنف القتال بين الحوثيين والقوات الحكومية اليمنية في يوليو/تموز على وقع الحرب في الشرق الأوسط، بعد هدنة سادت منذ العام 2022.\nونقلت وكالة سبأ عن وزارة الصحة التابعة لهم قولها إن \"طيران العدو السعودي\" استهدف \"خيام البدو والنازحين (ما) أدى إلى استشهاد 15 مواطنا، بينهم تسعة أطفال وخمس نساء\".\nووقعت الغارة في منطقة بيت الحيدري بمحافظة الضالع في جنوب غرب اليمن، بحسب الوكالة.\nولم تتمكّن فرانس برس من التحقّق بشكل مستقل من هذه المعلومات.\nوأفاد الحوثيون أيضا بسقوط قتلى في \"غارات سعودية على محافظتي تعز وإب\"، فيما أعلنت قناة \"المسيرة\" التابعة لهم في وقت متأخر الأربعاء أن غارة سعودية استهدفت مزرعة للدواجن في العاصمة صنعاء."
+      "body_ar": "أعلن التحالف الذي تقوده السعودية، الخميس، إسقاط صاروخَين باليستيَين أطلقتهما جماعة أنصار الله \"الحوثيون\" باتجاه شرق المملكة.\nوكتب المتحدث باسم التحالف تركي المالكي عبر منصة إكس \"الدفاع الجوي اعترض ودمر صاروخين باليستيين أطلقتهما الميليشيا الحوثية الإرهابية باتجاه شرق المملكة\".\nكما أعلن التحالف بقيادة السعودية، الأربعاء، عن تعرّض محطة لتوليد الكهرباء بمنطقة جازان جنوب غربي السعودية لهجوم بمقذوف أطلقه الحوثيون، متوعداً بالرد.\nوقال المتحدث باسم التحالف، في بيان عبر منصة \"إكس\": \"تعرضت محطة لتوليد الكهرباء بجازان لاعتداء بمقذوف أطلقته الميليشيا الحوثية الإرهابية\".\nوتوعد التحالف بالرد على ما وصفه بـ\"الاعتداءات الممنهجة\" للحوثيين على المدنيين والأعيان المدنية.\nولم يحدد التحالف طبيعة المقذوف أو حجم الأضرار الناجمة عن الهجوم، أو ما إذا كان أسفر عن إصابات بشرية.\nوفي وقت سابق الأربعاء، أعلن الدفاع المدني (الحماية المدنية) السعودي زوال الخطر عن منطقة جازان، بعد نحو أربع دقائق من إطلاق إنذار مبكر، دون الكشف عن طبيعة الخطر.\nوفي 5 ديسمبر/كانون الأول، أعلن التحالف بدء عملية \"رد عسكري حازم\" ضد الحوثيين، على خلفية استهدافهم المدنيين والأعيان المدنية بالسعودية.\nتحتوي هذه الصفحة على محتوى من موقع X. موافقتكم مطلوبة قبل عرض أي مواد لأنها قد تتضمن ملفات ارتباط (كوكيز) وغيرها من الأدوات التقنية. قد تفضلون الاطلاع على سياسة ملفات الارتباط الخاصة بموقع X وسياسة الخصوصية قبل الموافقة. لعرض المحتوى، اختر \"موافقة وإكمال\"\nصرّح مصدر مسؤول في وزارة الطاقة السعودية بأن محطة توليد الكهرباء في منطقة جازان تعرضت، الأربعاء، لاستهداف من مقذوف جوي معادٍ، دون وقوع إصابات.\nوأوضح المصدر في تصريحات نقلتها وكالة الأنباء السعودية، أن \"الاستهداف أدى إلى تأثر الخدمة الكهربائية لعدد محدود من المشتركين في المنطقة، وقد باشرت فرق الطوارئ والفرق الفنية المختصة أعمالها فور وقوع الحادثة، وتمّت إعادة الخدمة لمعظم المشتركين المتأثرين، بينما يجري العمل على إعادة الخدمة الكهربائية تدريجياً لبقية المشتركين المتأثرين خلال الساعات القادمة\".\nوأكد المصدر أن العمل جارٍ على استكمال تقييم الأضرار والتحقق من سلامة المنشأة، واتخاذ الإجراءات اللازمة لضمان سلامة العاملين واستمرارية العمليات التشغيلية، وذلك بالتنسيق مع الجهات ذات العلاقة.\nقُتل 15 شخصا على الأقل، بينهم تسعة أطفال، في \"غارة سعودية استهدفت خياماً تؤوي بدواً ونازحين في جنوب غرب اليمن\"، وفق ما أفادت وسائل إعلام تابعة للحوثيين الأربعاء.\nواستؤنف القتال بين الحوثيين والقوات الحكومية اليمنية في يوليو/تموز على وقع الحرب في الشرق الأوسط، بعد هدنة سادت منذ العام 2022.\nونقلت وكالة سبأ عن وزارة الصحة التابعة لهم قولها إن \"طيران العدو السعودي\" استهدف \"خيام البدو والنازحين (ما) أدى إلى استشهاد 15 مواطناً، بينهم تسعة أطفال وخمس نساء\".\nووقعت الغارة في منطقة بيت الحيدري بمحافظة الضالع في جنوب غرب اليمن، بحسب الوكالة.\nولم تتمكّن فرانس برس من التحقّق بشكل مستقل من هذه المعلومات.\nوأفاد الحوثيون أيضاً بسقوط قتلى في \"غارات سعودية على محافظتَي تعز وإب\"، في حين أعلنت قناة \"المسيرة\" التابعة لهم في وقت متأخر الأربعاء أن غارة سعودية استهدفت مزرعة للدواجن في العاصمة صنعاء."
     },
     {
       "title": "Los Cavs capean el temporal sin Hezonja",
@@ -332,67 +571,6 @@
       "lang": "ar"
     },
     {
-      "title": "منظمة التعاون الإسلامي تدين هجومين إرهابيين في باكستان",
-      "summary": "منظمة التعاون الإسلامي تدين هجومين إرهابيين في باكستان اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi3ANBVV95cUxNTTRabHk0eE1yT25fUkk1ZGx5M1VxdnY3LWwyTUZ4Z1cxcElrNkp5THh0V3hteUlWUXM3WW53T1dBUGlPY0x6TFIyR1djLTN3bXBta2VrZVo3ZkZ4NGxDR3NEUzJDQkpWMndrb3A0aWVGc2hwcl90TjF0MXJpLU9LNzdxMUJydWw0SnBPdmNnMmpOblpmVmhPRm81dm1vNEhoc3N4RlpucWNMemlOUUpaZklwZm9TZGJQZXFHcW5mSVFVbTFnbFFLQ3gyZmV3TmVRRWh6OE16NlROQmNueUJMWWR4UHBsUXJMTWpxVG9wWDloUTNzck1wQklrNkdKalRIWWh1eUZTU1Z2OGdMRDNncFFBcEhZUjk2VkEyUllKRkQwa2JXR3Rmb0Q5S1drSFVCVVdfS3lmYm1rMTQ2VzQxVzF0MTdQSGlRSHhVcXhXR0FIYkkxN01sTm9aSk5zVGwtUFlvU0NHRWRrUUI4RjZic1MtYUZ4WUt3LUt5d1ZMZDlnNkw1ZHJxWWhyRkNfN1pZaGtJSUwwWFBGbDhMRk9pSG52anVNRV9fR0RRTzQwTHpUMENKWDNKVFVjUlhSUC03YnVlWTVPU2VJQ3JOVXVZUldrLV9tX3ZmYVIyZdIB1wNBVV95cUxNS09PTkVhMUhhOVVaTXpOd1ZuSEtZMmlTRk5xSFFhbl9qYm1Ia3phR1ZkbkR5Z3RCR1pGWHRVRHNEaURTcWpwdkFQV2Q1Zk92WWpzT21ZR1dqOGFRYkpHRE1jS2JYQlhhaWR1V0NTdkNFMV85WGJsR1BtVkI2aWFlUGtTZHh6UllQU3Z3ZmVJT25uOGNESUNaYnNSZWxrbkp3SWxJekQxd3o5SVJQaDVNSWYyZC15Rzgtc2pVdlM1SE1JX05pVlptTWxfMGhOU3FJUTJFTmJsVzMwWV8zeXcyTTJtSUh2OTZqZXZCVUpkT3Fyei1wckljV3hWOU1Hb1JJc0ExNXhxeUlRWVBVYU5HRHU0ZkpVSVgwNnRzMnQzdlRTRXVOU1pPbG9MTlhVcU1zNWthRXU4dXhsNnMzLVlfYXRJR1NWdTVFSHhHUElidzJVOEFpNHh3ZF94MHBkV3l6WEphOHFrVWtUNE9JTDc3YzZGWDh6cXM1cWkydTFEQTlpTkNzQXNMNklZdHdWQUNUU2daUkNjY1lxUXhvaDRPUl9EM1hlcHdkaFZhYS1RSFIwQ2o0aWdBREdBb0xOdHJIY0JBOHBscTBBSmpPeF9EV3ZtYWJiWW8?oc=5",
-      "published_at": "2026-12-17T06:00:00+02:00",
-      "category": "خبر",
-      "teams": [
-        "التعاون"
-      ],
-      "hash": "0120c2252507c562",
-      "fingerprint": "fd8b1327c4ca0640",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "منظمة التعاون الإسلامي تدين هجومين إرهابيين في باكستان",
-      "summary_ar": "منظمة التعاون الإسلامي تدين هجومين إرهابيين في باكستان اليوم السابع",
-      "body_ar": "منظمة التعاون الإسلامي تدين هجومين إرهابيين في باكستان اليوم السابع"
-    },
-    {
-      "title": "كأس القارات للأندية يذهب لباريس سان جيرمان بعد ثنائية في شباك صن داونز.. فيديو",
-      "summary": "كأس القارات للأندية يذهب لباريس سان جيرمان بعد ثنائية في شباك صن داونز.. فيديو اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi3wNBVV95cUxQb3hMZ01WazNGSmt4d3ZUbFBncFlQdEttOU5seThURHFCR1Z3VHNHemZ4eFVOQy1ELUFqOVUycjZGYm03RnJpbVdIR0VaVVZNb2ZFV3NZRkl2T0dydmtadTNxd20zSXVBQXBmLXNxbzRFbXJGV3Q4LXZzdk9VaUpKN0J4QmZhUlpYZjZLWTlPNTAxc1IxM2QwMmVqeGlsZFFWWE84T1dORGFlZHN6MXhJZktjSEdUWXpHRlRtMjFxR184MHpMVEdjeDBQMUFvWmVpY1NOZTZaTkNJeTI1cVpiSWlHX1V3OUlGdmpSWWVySUNPeDcwUU1hOXdvU2ZWUG9lUzZ6UFRoVW9qR0R4dFNBdjBQYTQzZ3Nfd19SXzdheXE2MHo1a3J6ZWlLWUhnWlBnWlZpZ1BxOFQ0aEE2TmZyU1I3RUl3akF4VWlKajFFVEU4TG9XZXlQRzVJcGFmdGN5WUNZZW5hS0p4RjJsbU4tN2QzdGpCRWNheDhEbEhOZGhJbGZGNUxHbXg1VnBab0hPNU1jTUVOSi0tLXF4X0FKbnJOQUlDQ0ZxMEk0Z2Qtc3ZmZ182c0c0OVdhc0dteW03LS1GRmxYUFVmUDhXLWJlREV2aWFhNDB0aEF5UVQ2WdIB2gNBVV95cUxPeGQzMzMtZEVMMFZXbjF1a1A5eEwwRWNOVnlOeGpnNjJxa2VkMGpueVZqbjRYWHdvcXVXa1dmeGFseGtDTnYwdEI3WjYyVno1YmwtSHEzT1BqWW1yZ1lzb1NXYkRJY29HSWlES19pM21qMUZIeXh0LUt1akd4LVVMb2I2clR5M3ZQUWlqT2I0WnBURVFITjRJT0RlN0laUnA2MjJacDBVdTBFR2p0NG44VGJabUQ0NUZHNWVSZEI3STcwVXd3bTJTZklxaGJtUmtwY0tpS0p3RW93NEpqM1R3dG5udy02UWFtUWkzYVVmblhTS0VWSEYtbEE0elJRcU9qNlpEQmNyaER3a0lKYTUxY2NNOVA3M3dDT2t6TGxJVjJia0cyV0doRzg5MzJlcVAyUHZRR3hSU3FYeTVDbnNoeTBtQ09VWmRTbVJxS3FueVVnNGpqNVpuejNKenlzVEpZU29tdkpNbFR5YktFcVhVcEJwNWZOcWc5VU1xRGlBdEtJU0xvbVlPNVMxak43SXFwTHNKemh3U2RQcjJCU0FSU3V4eFJLTEpxLWN3ek0zdnIwN1lFZXpmV1BRb3o1amNJaWp0VFZOOUc3Tk1nbEpycUNRTE5UODhvUWc?oc=5",
-      "published_at": "2026-12-17T06:00:00+02:00",
-      "category": "مباراة",
-      "teams": [
-        "صن داونز"
-      ],
-      "hash": "edd81fa54ad0a0a6",
-      "fingerprint": "d14ea6cc0d09b2df",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "كأس القارات للأندية يذهب لباريس سان جيرمان بعد ثنائية في شباك صن داونز.. فيديو",
-      "summary_ar": "كأس القارات للأندية يذهب لباريس سان جيرمان بعد ثنائية في شباك صن داونز.. فيديو اليوم السابع",
-      "body_ar": "كأس القارات للأندية يذهب لباريس سان جيرمان بعد ثنائية في شباك صن داونز.. فيديو اليوم السابع"
-    },
-    {
-      "title": "Jerry Jones finalmente abre la puerta al despido de Brian Schottenheimer",
-      "summary": "Jerry Jones finalmente abre la puerta al despido de Brian Schottenheimer marca usa",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "Marca",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTTRQemw4RVExZDZlR254MUI5b2FMZzF5RXJjRTJtUVF3ZUhxYkFuWlN6YTM3SXo3RGIxel8tRVh5RlN6RE5oVGwyaXB0Qk9WcWI2dEs5aDRWbDNyb1lSaFR6TnBoTkliM1BhY0FIcVdqTnVZSzB3TFhLVWFTbkc0ZHA3WjRaWWtxUUxIU1hPOXViTDlPcTJKSDV4dGZkcDBkQzJJbGlPWmNYaUxtNW1rU1Bma9IBuAFBVV95cUxON2wwaGJZWm52Tk1EUTc1T29lUlRPVk1VMDhFeVZhZUNHbTdBRmtxaElVSjRFSDJLdERycmI3T01lQklEVGVUaEhTVDZvbFlSQTN5WUJkdFY4QW9aaEVrZGJKMXF6UU9TS3J4a0FBOXBLSm9tOGRpc1hjRVZBVGo3LWl2cm9KOURfY3hxRTQxbVgtTTk4d0wyRk43ZVozaEJBSU5GRENJREYwUTZSbXBEX21aOU1YMXE3?oc=5",
-      "published_at": "2026-12-17T05:58:00+02:00",
-      "category": "مباراة",
-      "teams": [],
-      "hash": "679755f81facfd60",
-      "fingerprint": "5fd677b19619c0d5",
-      "source_kind": "",
-      "title_ar": "أخيرًا يفتح جيري جونز الباب أمام طرد بريان شوتنهايمر",
-      "summary_ar": "أخيرًا يفتح جيري جونز الباب أمام طرد براين شوتينهايمر من العلامة التجارية الأمريكية",
-      "body_ar": "أخيرًا يفتح جيري جونز الباب أمام طرد براين شوتينهايمر من العلامة التجارية الأمريكية",
-      "lang": "es"
-    },
-    {
       "title": "نجم مباراة نهائية من كأس انتركونتيننتال (بنسختيها قديمه و الجديدة)",
       "summary": "نجم مباراة نهائية من كأس انتركونتيننتال (بنسختيها قديمه و الجديدة) 𝟮𝟬𝟬𝟬 - 🇧🇷 إديلسون (كورينثيانز) 𝟮𝟬𝟬𝟱 - 🇧🇷 روجيريو سيني (ساو باولو) 𝟮𝟬𝟬𝟲 - 🇵🇹 ديكو (برشلونة) 𝟮𝟬𝟬𝟳 - 🇧🇷 كاكا (ميلان) واين روني (مانشستر يونايتد) 𝟮𝟬𝟬𝟵 - 🇦🇷 ليونيل ميسي (برشلونة) 𝟮𝟬𝟭𝟬 - 🇨🇲 صامويل إيتو (إنتر) 𝟮𝟬𝟭𝟭 - 🇦🇷 ليونيل ميسي (برشلونة",
       "full_text": "نجم مباراة نهائية من كأس انتركونتيننتال (بنسختيها قديمه و الجديدة) 𝟮𝟬𝟬𝟬 - 🇧🇷 إديلسون (كورينثيانز) 𝟮𝟬𝟬𝟱 - 🇧🇷 روجيريو سيني (ساو باولو) 𝟮𝟬𝟬𝟲 - 🇵🇹 ديكو (برشلونة) 𝟮𝟬𝟬𝟳 - 🇧🇷 كاكا (ميلان) واين روني (مانشستر يونايتد) 𝟮𝟬𝟬𝟵 - 🇦🇷 ليونيل ميسي (برشلونة) 𝟮𝟬𝟭𝟬 - 🇨🇲 صامويل إيتو (إنتر) 𝟮𝟬𝟭𝟭 - 🇦🇷 ليونيل ميسي (برشلونة) 𝟮𝟬𝟭𝟮 - 🇧🇷 كاسيو (كورنثيانز) 𝟮𝟬𝟭𝟯 - 🇫🇷 فرانك ريبيري (بايرن ميونخ) 𝟮𝟬𝟭𝟰 - 🇪🇸 سيرجيو راموس (ريال مدريد) 𝟮𝟬𝟭𝟱 - 🇺🇾 لويس سواريز (برشلونة) 𝟮𝟬𝟭𝟲 - 🇵🇹 كريستيانو رونالدو (ريال مدريد) 𝟮𝟬𝟭𝟳 - 🇭🇷 لوكا مودريتش (ريال مدريد) غاريث بيل (ريال مدريد) 𝟮𝟬𝟭𝟵 - 🇪🇬 محمد صلاح (ليفربول) 𝟮𝟬𝟮𝟬 - 🇵🇱 روبرت ليفاندوفسكي (بايرن ميونخ) 𝟮𝟬𝟮𝟭 - 🇧🇷 تياجو سيلفا (تشيلسي) 𝟮𝟬𝟮𝟮 - 🇧🇷 فينيسيوس جونيور (ريال مدريد) 𝟮𝟬𝟮𝟯 - 🇪🇸 رودري هيرنانديز (مانشستر سيتي) 𝟮𝟬𝟮𝟰 - 🇧🇷 فينيسيوس جونيور (ريال مدريد) 𝟮𝟬𝟮𝟱 - 🇵🇹 فيتينها (باريس سان جيرمان) 𝟮𝟬𝟮𝟲 - 🇵🇹 فيتينها (باريس سان جيرمان) 🆙 🔵 •••★ @PSG_Arabic_3 ★••• ⚪ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━",
@@ -436,6 +614,27 @@
       "summary_ar": "يقول ابن عثيمين رحمه الله عليه : أذكار الصباح والمساء أشد من سور يأجوج و مأجوج في التحصن لمن قالها بحضور قلب. 🤍 وإن أصابكم ماتكرهونه فسترضون و تتيقنون بأنه خير من ربكم لأنكم قد تحصنتم بالله. 🤲🏻",
       "body_ar": "يقول ابن عثيمين رحمه الله عليه : أذكار الصباح والمساء أشد من سور يأجوج و مأجوج في التحصن لمن قالها بحضور قلب. 🤍 وإن أصابكم ماتكرهونه فسترضون و تتيقنون بأنه خير من ربكم لأنكم قد تحصنتم بالله. 🤲🏻",
       "lang": "ar"
+    },
+    {
+      "title": "\"قصير وسمين\".. رونالدو يواجه اتهامات بالتنمر على عامل تنظيم في الدوري السعودي (فيديو)",
+      "summary": "أثار مقطع متداول من مباراة النصر والفيحاء جدلا واسعا، بعدما اتهم أحد أفراد التنظيم النجم البرتغالي بالسخرية من مظهره الجسدي، معربا عن صدمته من تصرف لاعب يُعَدّ من معجبيه.",
+      "full_text": "أثار مقطع فيديو متداول قبل مباراة النصر والفيحاء في دوري روشن السعودي جدلا واسعا حول اتهام كريستيانو رونالدو بالتنمر على أحد عناصر التنظيم.\nوفاز النصر على الفيحاء بنتيجة 4-2، خلال المباراة التي جمعت بينهما، اليوم الأربعاء، على ملعب مدينة المجمعة الرياضية، في الجولة السادسة عشرة من منافسات دوري روشن السعودي.\nبدأت تفاصيل الواقعة مع تداول مقاطع مصورة نشرها صحفيون سعوديون، وثّقت وصول بعثة النصر إلى ملعب مدينة المجمعة الرياضية استعدادا للمباراة، وكان رونالدو من أوائل اللاعبين الذين ظهروا أمام الكاميرات.\nوفي أحد المقاطع، ظهر قائد النصر وهو يصافح أحد أفراد التنظيم عند مدخل الملعب، قبل أن يلتفت إليه مبتسما ويتبادل معه الضحكات.\nلكن المشهد اتخذ منحى آخر عندما أشار النجم البرتغالي بيديه إلى البنية الجسدية للرجل، قبل أن يلتفت إلى مرافقيه ويتبادل الحديث والضحك معهم، ثم يقول لمدربه الأسترالي أنجي بوستيكوجلو عبارة \"إنه قصير وسمين\"، بحسب ما يُسمع ويظهر في التسجيل المتداول.\nفي المقابل، ظهرت رواية أخرى تدافع عن النجم البرتغالي وتنفي أن يكون قد تعمد السخرية من أحد أفراد التنظيم.\nونشر الإعلامي السعودي عبد العزيز المريسل مقطع فيديو للواقعة، ظهر فيه رونالدو وهو يصافح أحد الأطفال، قبل أن يدخل في مزاح مع المرافق الشخصي للنادي.\nوقال المريسل إن قائد النصر لم يتنمر على عامل التنظيم، موضحا أن حديثه كان موجها إلى المرافق الشخصي، وليس إلى الشخص الذي ظهر في المقطع الأول.\nوأضاف: \"رونالدو لم يتنمر على المنظم, بل كان يمزح مع صديقه والمرافق الشخصي للنادي، وكان يقول له إنه مثلك لكنه قصير\".\nلم يمر المقطع مرور الكرام، إذ سرعان ما أثار ردود فعل غاضبة بين عدد من الجماهير، خصوصا بعد تداول مقطع آخر عقب المباراة، ظهر فيه أحد أفراد التنظيم وهو يروي ما حدث من وجهة نظره، معتبرا أن ما صدر عن رونالدو يمثل إساءة شخصية وتنمرا عليه بسبب مظهره الجسدي.\nوبدا الشاب، الذي عرّف نفسه باسم مهند، مستاء من الواقعة، لا سيما أنه لم يكن يتوقع مثل هذا التصرف من لاعب يحظى بإعجابه، على حد قوله.\nوقال في المقطع المتداول: \"اسمي مهند، تعرضت للمضايقة والتنمر من كريستيانو رونالدو، بقوله عني إني قصير وسمين\".\nولم يخف الشاب خيبة أمله من تصرف قائد النصر، مشيرا إلى أنه من مشجعيه، وأن ما حدث كان بعيدا عن الصورة التي يحملها عنه، مضيفا: \"أنا من معجبيه، ولم أكن أتوقع منه هذا التصرف\".\nوتجاوز حديث مهند حدود العتاب على ما تعرض له، إذ كشف جانبا من ظروفه الشخصية، موضحا أنه يعمل في تنظيم المباريات من أجل مساعدة عائلته، وهو ما أضفى بعدا إنسانيا على الواقعة، وأثار تفاعلا واسعا مع روايته.\nوأضاف: \"خصوصا أنني أعمل في مجال التنظيم من أجل مساعدة عائلتي\".\nوأعاد المقطع فتح النقاش حول حدود المزاح والسخرية من المظهر الجسدي، خصوصا عندما تصدر عن شخصيات رياضية تحظى بشعبية وتأثير كبيرين، في وقت لم يصدر فيه، وفق المعلومات الواردة في المقاطع المتداولة، توضيح من رونالدو بشأن الواقعة.\nوجاءت هذه الضجة في وقت واصل فيه النجم البرتغالي كريستيانو رونالدو كتابة فصول جديدة في سجله التهديفي الاستثنائي، بعدما رفع رصيده الإجمالي إلى 991 هدفا رسميا في مسيرته الاحترافية، ليصبح على بعد 9 أهداف فقط من بلوغ الحاجز التاريخي غير المسبوق المتمثل في ألف هدف.\nوجاءت هذه المحطة الرقمية الجديدة خلال قيادته فريقه النصر لتحقيق فوز مثير على مضيفه الفيحاء بنتيجة (4-2)، في لقاء شهد تسجيل القائد البرتغالي ثنائية حاسمة عند الدقيقتين 66 و82 من زمن المواجهة.\nوعلى صعيد ترتيب الدوري، منح الانتصار النصر صدارة دوري روشن السعودي مؤقتا برصيد 40 نقطة، متقدما بفارق 3 نقاط على الهلال والقادسية، اللذين يحتلان المركزين الثاني والثالث تواليا.",
+      "full_text_chars": 3151,
+      "image": "https://www.aljazeera.net/wp-content/uploads/2026/12/getty_6b2376d0a7-1797486288.jpg?resize=1920%2C1440",
+      "source": "الجزيرة نت",
+      "link": "https://www.aljazeera.net/sport/2026/12/17/%d9%83%d8%b1%d9%8a%d8%b3%d8%aa%d9%8a%d8%a7%d9%88-%d8%b1%d9%88%d9%86%d8%a7%d9%84%d8%af%d9%88-%d9%81%d9%8a%d8%af%d9%8a%d9%88-%d8%aa%d9%86%d9%85%d8%b1-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9?traffic_source=rss",
+      "published_at": "2026-12-17T05:23:02+02:00",
+      "category": "مباراة",
+      "teams": [
+        "النصر"
+      ],
+      "hash": "909cb61617fb3838",
+      "fingerprint": "4095cbe25c5e956f",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "\"قصير وسمين\".. رونالدو يواجه اتهامات بالتنمر على عامل تنظيم في الدوري السعودي (فيديو)",
+      "summary_ar": "أثار مقطع متداول من مباراة النصر والفيحاء جدلا واسعا، بعدما اتهم أحد أفراد التنظيم النجم البرتغالي بالسخرية من مظهره الجسدي، معربا عن صدمته من تصرف لاعب يُعَدّ من معجبيه.",
+      "body_ar": "أثار مقطع فيديو متداول قبل مباراة النصر والفيحاء في دوري روشن السعودي جدلا واسعا حول اتهام كريستيانو رونالدو بالتنمر على أحد عناصر التنظيم.\nوفاز النصر على الفيحاء بنتيجة 4-2، خلال المباراة التي جمعت بينهما، اليوم الأربعاء، على ملعب مدينة المجمعة الرياضية، في الجولة السادسة عشرة من منافسات دوري روشن السعودي.\nبدأت تفاصيل الواقعة مع تداول مقاطع مصورة نشرها صحفيون سعوديون، وثّقت وصول بعثة النصر إلى ملعب مدينة المجمعة الرياضية استعدادا للمباراة، وكان رونالدو من أوائل اللاعبين الذين ظهروا أمام الكاميرات.\nوفي أحد المقاطع، ظهر قائد النصر وهو يصافح أحد أفراد التنظيم عند مدخل الملعب، قبل أن يلتفت إليه مبتسما ويتبادل معه الضحكات.\nلكن المشهد اتخذ منحى آخر عندما أشار النجم البرتغالي بيديه إلى البنية الجسدية للرجل، قبل أن يلتفت إلى مرافقيه ويتبادل الحديث والضحك معهم، ثم يقول لمدربه الأسترالي أنجي بوستيكوجلو عبارة \"إنه قصير وسمين\"، بحسب ما يُسمع ويظهر في التسجيل المتداول.\nفي المقابل، ظهرت رواية أخرى تدافع عن النجم البرتغالي وتنفي أن يكون قد تعمد السخرية من أحد أفراد التنظيم.\nونشر الإعلامي السعودي عبد العزيز المريسل مقطع فيديو للواقعة، ظهر فيه رونالدو وهو يصافح أحد الأطفال، قبل أن يدخل في مزاح مع المرافق الشخصي للنادي.\nوقال المريسل إن قائد النصر لم يتنمر على عامل التنظيم، موضحا أن حديثه كان موجها إلى المرافق الشخصي، وليس إلى الشخص الذي ظهر في المقطع الأول.\nوأضاف: \"رونالدو لم يتنمر على المنظم, بل كان يمزح مع صديقه والمرافق الشخصي للنادي، وكان يقول له إنه مثلك لكنه قصير\".\nلم يمر المقطع مرور الكرام، إذ سرعان ما أثار ردود فعل غاضبة بين عدد من الجماهير، خصوصا بعد تداول مقطع آخر عقب المباراة، ظهر فيه أحد أفراد التنظيم وهو يروي ما حدث من وجهة نظره، معتبرا أن ما صدر عن رونالدو يمثل إساءة شخصية وتنمرا عليه بسبب مظهره الجسدي.\nوبدا الشاب، الذي عرّف نفسه باسم مهند، مستاء من الواقعة، لا سيما أنه لم يكن يتوقع مثل هذا التصرف من لاعب يحظى بإعجابه، على حد قوله.\nوقال في المقطع المتداول: \"اسمي مهند، تعرضت للمضايقة والتنمر من كريستيانو رونالدو، بقوله عني إني قصير وسمين\".\nولم يخف الشاب خيبة أمله من تصرف قائد النصر، مشيرا إلى أنه من مشجعيه، وأن ما حدث كان بعيدا عن الصورة التي يحملها عنه، مضيفا: \"أنا من معجبيه، ولم أكن أتوقع منه هذا التصرف\".\nوتجاوز حديث مهند حدود العتاب على ما تعرض له، إذ كشف جانبا من ظروفه الشخصية، موضحا أنه يعمل في تنظيم المباريات من أجل مساعدة عائلته، وهو ما أضفى بعدا إنسانيا على الواقعة، وأثار تفاعلا واسعا مع روايته.\nوأضاف: \"خصوصا أنني أعمل في مجال التنظيم من أجل مساعدة عائلتي\".\nوأعاد المقطع فتح النقاش حول حدود المزاح والسخرية من المظهر الجسدي، خصوصا عندما تصدر عن شخصيات رياضية تحظى بشعبية وتأثير كبيرين، في وقت لم يصدر فيه، وفق المعلومات الواردة في المقاطع المتداولة، توضيح من رونالدو بشأن الواقعة.\nوجاءت هذه الضجة في وقت واصل فيه النجم البرتغالي كريستيانو رونالدو كتابة فصول جديدة في سجله التهديفي الاستثنائي، بعدما رفع رصيده الإجمالي إلى 991 هدفا رسميا في مسيرته الاحترافية، ليصبح على بعد 9 أهداف فقط من بلوغ الحاجز التاريخي غير المسبوق المتمثل في ألف هدف.\nوجاءت هذه المحطة الرقمية الجديدة خلال قيادته فريقه النصر لتحقيق فوز مثير على مضيفه الفيحاء بنتيجة (4-2)، في لقاء شهد تسجيل القائد البرتغالي ثنائية حاسمة عند الدقيقتين 66 و82 من زمن المواجهة.\nوعلى صعيد ترتيب الدوري، منح الانتصار النصر صدارة دوري روشن السعودي مؤقتا برصيد 40 نقطة، متقدما بفارق 3 نقاط على الهلال والقادسية، اللذين يحتلان المركزين الثاني والثالث تواليا."
     },
     {
       "title": "📊 | إحصائيات فيتينيا في مواجهة ماميلودي صنداونز:",
@@ -578,25 +777,6 @@
       "summary_ar": "🚨 الأندية الأكثر تتويجاً في كأس الإنتركونتيننتال! 🏆 4 🇪🇸 ريال مدريد 3 🇮🇹 إيه سي ميلان 3 🇦🇷 بوكا جونيورز 3 🇺🇾 بينيارول 3 🇺🇾 ناسيونال 2 🇫🇷 باريس سان جيرمان 🆕 2 🇩🇪 بايرن ميونخ 2 🇮🇹 إنتر ميلان 2 🇮🇹 يوفنتوس 2 🇳🇱 أياكس 2 🇵🇹 بورتو 2 🇧🇷 سانتوس 2 🇧🇷 ساو باولو 2 🇦🇷 إنديبندينتي تشمل الإحصائية النسخ القديمة وال",
       "body_ar": "🚨 الأندية الأكثر تتويجاً في كأس الإنتركونتيننتال! 🏆 4 🇪🇸 ريال مدريد 3 🇮🇹 إيه سي ميلان 3 🇦🇷 بوكا جونيورز 3 🇺🇾 بينيارول 3 🇺🇾 ناسيونال 2 🇫🇷 باريس سان جيرمان 🆕 2 🇩🇪 بايرن ميونخ 2 🇮🇹 إنتر ميلان 2 🇮🇹 يوفنتوس 2 🇳🇱 أياكس 2 🇵🇹 بورتو 2 🇧🇷 سانتوس 2 🇧🇷 ساو باولو 2 🇦🇷 إنديبندينتي تشمل الإحصائية النسخ القديمة والجديدة مجتمعة. 🔵 •••★ @PSG_Arabic_3 ★••• ⚪ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━",
       "lang": "ar"
-    },
-    {
-      "title": "مادة استخدمتها المحكمة لمد أجل الحكم على متهم بنشر أخبار كاذبة",
-      "summary": "مادة استخدمتها المحكمة لمد أجل الحكم على متهم بنشر أخبار كاذبة اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi3wNBVV95cUxPZWNmOHB0V3ZiYXRtNzU1cDlmSzN3ZFAxX0I3WENSdW02UDFNcEp3TFpIekRsa3A2RlgxZ0ZoRzVNTVJabXltVElTZ0F2dlpVUC11TW11S0RzcVltNktvXzBKSTdkWDFtUjYzM083NDJWbFJTa3M4d3Z3SnI0dGcyVUxHVVBKS0szdkZvSFllY0ZjMlprOUlxLV9aZmM5NWVGcUNXNjJYMnJocldtT3d1RTd5bXV6NUFuOWlvUEQ0WkltLXVYdjBfeWpCMS1QcE9YdmUtaTFpdW5zTXpUcjVLZHhsN2t3bWFSSU5YREVNXy1GcWVDU1BadlVEWVlyNUotbnVMWk5YR1kyRUVseE1BSFdwZVQ5cUZreFNOVHdpT25zWk10ZEZSUjZYV1kzOWViZERYUjgyNkhOOFViblNQQlZsVk5BSTRYR3hvdmNnWTlpTWgyZnA3R0h0c0tabmxPWlkwQTBxOG90TE90UDRsREdsbjFoQmhsVURFNkR5ek5uM3NVV0wyMFJtejU0WWN6N0JZWDlQNGVfMnhQTmdQaHBfOVJkbFMtVEtqYmVwWHQ0V3diTTREcEppZ3plSzVLbm41QVRjRU45a0pjOVM2bklzb1lXb1djVnktMUdrMNIB2gNBVV95cUxPcjVYRnVxX2ZHalNSOTRJX2xHLUdtQ2pEY05QM1REVFRVajc1d0RUMWJ1bV9jdjJqNXhGeHpXc2IxcFFJckZySjhnR3VzWjF0aTFlX3pxT0IxNzVlanlpZ3JVUVlKWC1QUXJIdHJaSldiSkpPU1pwV0Y2NVQ2dHphUUs1Zzd0cjM2aTBsbFpXVklOTHRkbS13OWttb0lLSzVLa21hQXhyX3RCbndvdlMyeklWZGRRVjVLdmZBQlhlNVNZVkstamZYOEU4Zkl3NVZhWVJFUk16Z1hIc3hOU0x2cFhCYllJVVE2N3pSdzZyNFREd3N4djlqWFE1azRGX2h6WmV2QjVjZlo0YmFyU2wyb0pUNGFzUWZqUElzeDFzcHZkNVd4Q1hpZmlnZmU2Q1FlcU1RSmk2Z1VMU05TbHpkUzdqUlprUnJoaVBBaG9WT3JfZUJfSGJJdVRKLXEyR0xid1dlbFB2bUI0QlUzckc4M1ZPWGdUd08wX2FGX3NwYUV2N1pPZFQzVUw4RFhiLVgzME5VS2FxS1ZaNHZxdVVMRkQ2X1ROOGNhUkhvSFNSZFA0R3ZfdlBzOXZiV3o1cUd1cmRyemRCVWp0UzZkLXZ5LWkybl9ndm9XZ0E?oc=5",
-      "published_at": "2026-12-17T04:00:00+02:00",
-      "category": "خبر",
-      "teams": [],
-      "hash": "080828fc941b5c4b",
-      "fingerprint": "ea940a04cea61522",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "مادة استخدمتها المحكمة لمد أجل الحكم على متهم بنشر أخبار كاذبة",
-      "summary_ar": "مادة استخدمتها المحكمة لمد أجل الحكم على متهم بنشر أخبار كاذبة اليوم السابع",
-      "body_ar": "مادة استخدمتها المحكمة لمد أجل الحكم على متهم بنشر أخبار كاذبة اليوم السابع"
     },
     {
       "title": "🚨 كوينتين ندجانتو فاز بالفعل بـ5 ألقاب مع باريس سان جيرمان وعمره 19 عامًا فقط! 🤯 🇫🇷",
@@ -837,27 +1017,6 @@
       "lang": "ar"
     },
     {
-      "title": "باشينيان وماكرون يبحثان تعزيز العلاقات بين أرمينيا وفرنسا",
-      "summary": "باشينيان وماكرون يبحثان تعزيز العلاقات بين أرمينيا وفرنسا اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi9ANBVV95cUxOaG9PYzlHcFZaY2lVRTBobGJmTG9OYXdNakVPMTYyTlVLS19MSnl2UlY1X1BkT2RQNXUtV3o2LWRaR0FYaXlNSzBBTGxFVzZOcldYLTZMc2NsU2JINGpxdmpoeDZfemItV18yWXBRZEJGR0lZMGNlelhWc3BIRUZSenp4d3BIaEcxSVFuc3ctTkpVSWI1LXFEUjB3dktBV09CRENvR21VbkRGNGU1TURaNWJ3RTF1cTJPeVBCMmdGVlZXc0o0Vkk3R013a05YckhWTFo2TGFoZVQydlFFNjB0VXlvWVlqeHUxRnBnYlpkMnNfR01QQi1oMUc4Y0EteHBSTXVUNTRjNWZMWXF0ZTR3UWJXLWZQdllWWXAxV2xNeE5aenBLaVJtNG91QUt6WFFlQlYyd1NyOTN3dnh0VFFmZDRwY0EzaVJ6YXRtdWN5VjhxQ2d1ODctdTktRkw1MktiTHBTYVlXRkpBcDVhdkJsZzJocmJVWnNHeGhtV0dDWUY4U2F3SGJCVmxodjUtUGVlZzdEUXEwNVNXVzhQYjcwNEpFREtNTmlSWWYzOV9DMXU1c1VwWWRlWHVLOGh1VDAwVVVZZjlndmcwSVQ1Q2d4RlNLNUJweWhtSjgwcTFIYWhKUVd2R3lkWVhudlBJMDBQbFFsONIB7wNBVV95cUxQSHRSLUxaLWxpb3NPOXdldEU1aG5adzBLQTMzeUdid2ZpM2ozaGhBNlBsQkRlRk44NmQ5eDgtQWtiaU5tR3dZMmdpbkVOR1lOQUx5cHVOM3hrOFdQRG0xMUcxT25NUHFwOFRuNVZGMUt3Sm5oYmRKYU9qbDNDWTk3UGtQcXZBQkNTZEsxRThpd2hINEo5ZUMwWDN0N2hjZC1HeXZGdDVaMlowRWNzVHZrTmZTa3lGLTdjNHVEbGdENl9tSWhfbU5LTk04RU15VnFucXVoU1g3NzFLNTZsNWV2cUloaC1Tbm1EU056VHRGTHhoUnpYMVJTMERxNjBNYXJ5MVVQaTEwUHRBemFNZHZfSzRIbDRnaE1ZRFdrcmxZVEtLSXgwcjU5cTl6TTZJcm8wam5hWHAwSUZZOHNILWZTZEpFQVFOZ0RVdy1keVA0bEpncFpSSF9vMUZWQkU4SUNBVUxra1ZncHBaWThXTDBvUWFVa1BXQWc2TlVtM040YW1lUWVXYnJUNXgtZ00yanVsaVgxeGRjLTJmNFM0VkVtUXVkWkxJTUg4YlJMTFdKTTVmZ2kwSkhqSmlJQ29laXozZEx5aGUyNVZTR0tfdU5rUkQzU0t5ODNnMmJuOWlCNFVGNVk5SVlCNGtfQmkxYXM?oc=5",
-      "published_at": "2026-12-17T03:00:00+02:00",
-      "category": "خبر",
-      "teams": [
-        "أرمينيا"
-      ],
-      "hash": "aa0b2b06cd80324b",
-      "fingerprint": "8878ab833828395b",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "باشينيان وماكرون يبحثان تعزيز العلاقات بين أرمينيا وفرنسا",
-      "summary_ar": "باشينيان وماكرون يبحثان تعزيز العلاقات بين أرمينيا وفرنسا اليوم السابع",
-      "body_ar": "باشينيان وماكرون يبحثان تعزيز العلاقات بين أرمينيا وفرنسا اليوم السابع"
-    },
-    {
       "title": "🚨 🚨 خـبـــر » ESPN ||",
       "summary": "🚨 🚨 خـبـــر » ESPN || 📔 👤 سيكون اللاعب التالي هو جيرارد مارتين. 🔥 🔥 📝 برشلونة يرغب في تمديد سنوات عقده، إلى جانب مكافأته بزيادة كبيرة في راتبه 💸",
       "full_text": "🚨 🚨 خـبـــر » ESPN || 📔 👤 سيكون اللاعب التالي هو جيرارد مارتين. 🔥 🔥 📝 برشلونة يرغب في تمديد سنوات عقده، إلى جانب مكافأته بزيادة كبيرة في راتبه 💸",
@@ -1010,6 +1169,25 @@
       "lang": "ar"
     },
     {
+      "title": "Transfer: Fabrizio Hails Osimhen’s Response to Speculations",
+      "summary": "Transfer: Fabrizio Hails Osimhen’s Response to Speculations THISDAYLIVE",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "Fabrizio Romano",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNmVvYzYzYTI2cC1NeFJLUGZvTmw3VW5SNFFPNnZIenJySTlmRjBoRjFKZlBfeWF1U0NwdUVQbkJZUnFxbFlQVnFTNGxNUzBabzJlTHlYMkVlUUlXSk8wcFJPUUhqa3FPcGk4ODdkbjR5MEdRdUdUZXlkZm5DTVRudlpZRjdHVjRVazdMSmkyM2Jiajg0dFJTd1ZsaVNLZw?oc=5",
+      "published_at": "2026-12-17T02:29:11+02:00",
+      "category": "ميركاتو",
+      "teams": [],
+      "hash": "faf171c6951ae3c4",
+      "fingerprint": "eae2056e0779f600",
+      "source_kind": "",
+      "title_ar": "نقل: فابريزيو يشيد برد أوسيمين على التكهنات",
+      "summary_ar": "نقل: فابريزيو يشيد برد أوسيمين على التكهنات هذا اليوم على الهواء مباشرة",
+      "body_ar": "نقل: فابريزيو يشيد برد أوسيمين على التكهنات هذا اليوم على الهواء مباشرة",
+      "lang": "en"
+    },
+    {
       "title": "Un cambio para revolucionar el Brasileirao",
       "summary": "Un cambio para revolucionar el Brasileirao Diario AS",
       "full_text": "",
@@ -1067,23 +1245,23 @@
       "lang": "es"
     },
     {
-      "title": "Transfer: Fabrizio Hails Osimhen’s Response to Speculations",
-      "summary": "Transfer: Fabrizio Hails Osimhen’s Response to Speculations THISDAYLIVE",
+      "title": "Las caras, las caras",
+      "summary": "Las caras, las caras Diario AS",
       "full_text": "",
       "full_text_chars": 0,
       "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "Fabrizio Romano",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNmVvYzYzYTI2cC1NeFJLUGZvTmw3VW5SNFFPNnZIenJySTlmRjBoRjFKZlBfeWF1U0NwdUVQbkJZUnFxbFlQVnFTNGxNUzBabzJlTHlYMkVlUUlXSk8wcFJPUUhqa3FPcGk4ODdkbjR5MEdRdUdUZXlkZm5DTVRudlpZRjdHVjRVazdMSmkyM2Jiajg0dFJTd1ZsaVNLZw?oc=5",
-      "published_at": "2026-12-17T02:08:48+02:00",
-      "category": "ميركاتو",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1saU1qNVZURkZXWGJsdWdBZWZsa2pEcmtISkF3T19KakxNam5WTTVZb2xQWlhldmNYUkxLTkY5TUhVQ2loQWFfMXhhcV9JNlBDMUFCc0c1dkE2N0dtSzAwZEVSc9IBd0FVX3lxTFB4VVBBbm1SbVRwVE93NWFjMzJJd3BaMkRVSC1JZWpTVGt0cTFZRngwVHZKUUZtMU5DRmJ5dUt5WmIwZGttXy1EdjYwYjRyOXI4Yml4RllpR0ZOU0Zic3RGU1FOR21JaDQ4VDd2cG5fQlJLSU5wWEM4?oc=5",
+      "published_at": "2026-12-17T02:06:22+02:00",
+      "category": "خبر",
       "teams": [],
-      "hash": "faf171c6951ae3c4",
-      "fingerprint": "eae2056e0779f600",
+      "hash": "5d050de17dce321f",
+      "fingerprint": "a48f1d5707b57cc6",
       "source_kind": "",
-      "title_ar": "نقل: فابريزيو يشيد برد أوسيمين على التكهنات",
-      "summary_ar": "نقل: فابريزيو يشيد برد أوسيمين على التكهنات هذا اليوم على الهواء مباشرة",
-      "body_ar": "نقل: فابريزيو يشيد برد أوسيمين على التكهنات هذا اليوم على الهواء مباشرة",
-      "lang": "en"
+      "title_ar": "الوجوه، الوجوه",
+      "summary_ar": "الصور، الصور صحيفة آس",
+      "body_ar": "الصور، الصور صحيفة آس",
+      "lang": "es"
     },
     {
       "title": "Ávila derribó la muralla",
@@ -1124,27 +1302,6 @@
       "body_ar": "هل يجوز تعويض العامل حال سبق له الحصول على تعويض إصابة العمل؟.. القانون يجيب اليوم السابع"
     },
     {
-      "title": "ترامب: شي يريد إنهاء الحرب مع إيران وعدم امتلاك طهران سلاحاً نووياً",
-      "summary": "ترامب: شي يريد إنهاء الحرب مع إيران وعدم امتلاك طهران سلاحاً نووياً اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMivwNBVV95cUxQTVlIS0tYVWFhQUs1MlJLSGJsT01ZY1U4YmpsaXpjWkZ2MGtWWFhRczFWV3RvODJBbzBOcGMtZS1HN3M3UndlSFRXRHN2QlV5Z0JobnV1dlRVeW1LNVVvTnVZaXJtU29WVHM1ODU3Q3k1S3YzWlZoLVJOdE1HRjRrMnRrSzVCTUd4NUM1YUlvRURmTXJRTW9jZmUxRWV1S1VZd29NV3JMREVKTENvWWowOE94MTNjWm9FRFVMZWlfdHVYRWRVNmpRRzI3UUFDdkgyOWFpcjBFenljcDNYdEJWUFVxRC00UndjQ0RzZlI4M2JKUy1HT1JQVTBraWlZZmRqdDZyUHpGTFhyN0thWEJoRE90amVIeWdLNXhOcDZheDVHQzh4WFQwZjl4bnNjTk5ENXhvNmhrNU5ObV9PbFlmdHRjb1JNWGpXWnEyT2pIcGUzY24tcDBQckQzSzdIT1RsS05jRUcyZWdUbFcxb0tlVXB5TngwUzl4QnhORlFMQWJpRHZCV3NTWGtrMzBNR0F3RTIxVEpEVDNDRVU0d01uSFJDdDU2dTN6dXpFcFRBSWR2M2lGVmVaVktiYWdBN03SAboDQVVfeXFMT25vMTB2Z1JhNUlDdFp2WVQ1SkwyVWhtRTBfVWZNRDRtQ0hVSjdMdlFLXzBVeGtGTXNqc01tUFdhcndzdzFXdWJJblJ6NGpMUE5OdzJ2M3ZNYlhCOTVSRzhwejAzdlQteW4zMzZVVzNLMWxmQnZtOHk1b2JSVVNPWlVfRE9nLW1FclJpY1UtQmViR3VVbXNvdnJTTEdtX3JFNlpjX21tMzM3RzU3eVNaNUNzc3ZZM0tFTmh2N3owSk9NMTY3TVFTbVlTUGNZRjQ2TzRFWEVucmlBT2pVanBJVHVTTk1fZ1gwZ2RTLWlMU2RUVFlNaGZGMG80ZkFCay1WMXVuZm10czdaRUNieVJ1YXNTZk9PRjlrWTdQTUowQV90NG1lakxQQUZfTnpaMGN4UkJfM3RkSzJJdVBzMm5VcDloSVNVVkhYaTc1VEN4RXFLMk1oSEwtNnl3cFZBMVdhc0FtNklNQUtIaUZuUkVEZHg2MktTRDFJbUhkSW5DMFNWQUtzSnlYc1BqSXNDYjVCcWlWODduSVRMNmZsTndMcGs4ZDNIX3ZsOWlYZ3dWS0l3RTNCX29YUkUyZw?oc=5",
-      "published_at": "2026-12-17T02:01:00+02:00",
-      "category": "خبر",
-      "teams": [
-        "إيران"
-      ],
-      "hash": "2e00cb59a5783349",
-      "fingerprint": "097e2f26bccd202e",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "ترامب: شي يريد إنهاء الحرب مع إيران وعدم امتلاك طهران سلاحاً نووياً",
-      "summary_ar": "ترامب: شي يريد إنهاء الحرب مع إيران وعدم امتلاك طهران سلاحاً نووياً اليوم السابع",
-      "body_ar": "ترامب: شي يريد إنهاء الحرب مع إيران وعدم امتلاك طهران سلاحاً نووياً اليوم السابع"
-    },
-    {
       "title": "طائرة تزويد بالوقود أمريكية تطلق إشارة استغاثة فوق إسرائيل",
       "summary": "طائرة تزويد بالوقود أمريكية تطلق إشارة استغاثة فوق إسرائيل اليوم السابع",
       "full_text": "",
@@ -1165,25 +1322,6 @@
       "title_ar": "طائرة تزويد بالوقود أمريكية تطلق إشارة استغاثة فوق إسرائيل",
       "summary_ar": "طائرة تزويد بالوقود أمريكية تطلق إشارة استغاثة فوق إسرائيل اليوم السابع",
       "body_ar": "طائرة تزويد بالوقود أمريكية تطلق إشارة استغاثة فوق إسرائيل اليوم السابع"
-    },
-    {
-      "title": "مواعيد مباريات اليوم الخميس 17-12-2026 والقنوات الناقلة",
-      "summary": "مواعيد مباريات اليوم الخميس 17-12-2026 والقنوات الناقلة اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMiqANBVV95cUxNRTJsbTlkSDJsRzdmVDVoazlmclZMR2Q3VGNtRk1QeDF0eFBRMzRkQl9OY1lWX1UzMWFLbldGLW04M2wzVHQxc0s2VE1Ud19jXzJCdHZzWnUzemk4YkFfczVsUGZzT3dQZW04VWpZRmpibTJOd3d1UHBLbmV3VWJkSHdyNzBuMnVMcXFuaDJvR3c2eWwxVkxvNEVWZ0tDTEM5cDU1ZGVOV3hwNERlNmhITlMzNk5zZTl5OG5oR2oyc205aG1UaE42clg5cFpVZnhDbGppeXpGQzhlWmtKUlg5a2VVNjIwa2ZVREdobW5NeXBCWmdkaEE1TENWN09wRXU2MGZ2VElfWjJzb0RrR2xwTzZqV1J0UjgyRDBIZXZMU1pKeU96cWM0SFlxUGRvcE1TM0YyM0FjdVF1bUNaZUlkd3dmVWdDdDNfMWtTTlBQTVl3OThtTEpiZ3hESlJtTXVKdUpoOWF5ZEdGVXZVQ09wMXdjOVVBcWlvR1FoVEt2M2NHaW9IZWFGZXVhcTVrTmxKOU1RTWNhZm53ZVVqdVBtWjFib0x1STA50gGjA0FVX3lxTE1oTldiY0MxdDA2N2xaNjhDbHJWZ0kyNlZ5UGpZTHEzdnlCZ1gyZ0NMMXZ3d1NzbnlKMG5CazlwdVRiTGZtcHJxb2VseWxlOVEyNFd5anhFUld6cS1QWXBoWnpwWVp0bnJ6ZlpPTTNzODN5VmkxdUV6c19oTDJ1c1FBYUMwdkFwN01ZSDZqekxfVmdqMUtPREZ0UXVGMzRYN0NVWWdxWUtXcWNlcUthVTh1dGJhdnNSd2xZUVp4VDlDNUo0UUxOaHR3MFFqMmFzQUdiTWVmSi13MWUteVJhTzRmOHhQaXhzNmlBemFYdDBSUWxoQnlBTkhmZjJGUWJWUlUyTjQwRkFySndhcmkwU0lvOFZlQ2FSX3MzNDZhTjd2ZzFreTlBaGVHVEVHNnp1UEtmQmd6NWV6VVFYR2g2WTZQOGxjV0FUa09VeWpxWVR5MmVHcFEzd1VoTkJiQU1taEVjZGM1LUdJUHByLW1JYm1zQW41dEVwUTI5M3lkd3NkZlpMdkdRQWY3OUtzQUplQWNIN3RBSDFLczNVTnp3VFN2cVZj?oc=5",
-      "published_at": "2026-12-17T02:00:00+02:00",
-      "category": "خبر",
-      "teams": [],
-      "hash": "967c6efa27903c11",
-      "fingerprint": "40bd94d5e4e1b82d",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "مواعيد مباريات اليوم الخميس 17-12-2026 والقنوات الناقلة",
-      "summary_ar": "مواعيد مباريات اليوم الخميس 17-12-2026 والقنوات الناقلة اليوم السابع",
-      "body_ar": "مواعيد مباريات اليوم الخميس 17-12-2026 والقنوات الناقلة اليوم السابع"
     },
     {
       "title": "Real Ávila - Real Madrid: Alineaciones probables",
@@ -1212,7 +1350,7 @@
       "summary": "Kike Salas dispara su valor Diario AS",
       "full_text": "",
       "full_text_chars": 0,
-      "image": "",
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
       "source": "AS",
       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1HaVZ3TThTY0dlRmRyZXB0Um9WMFBnN0RrcHJtS0pfQmI0MjRSbTlhSVgzV2xvTEFTQ0doR0pNSXRNc0xQbnF5OTMycklGQzlYcE9FazR6YlM3cTFwZDZmSWJhaVgzeDhBUV8wQ05KRFl6R0ZXZXY00gGLAUFVX3lxTE16ZDdmdlhjMko2YTMzMks0MG9NV2diZEFkR3ZEZ0dXWmRsTEpWYUtrcmlMdHFkS0twU0ZLS3pEMmNleGhwY3BNLWhjb0FUZ2c4ZUV5MVNHbXRxa1BmSHctTW5nLXo2MXBJVzJ0TWQxdUNFY0ZTcHdpMzJHM3I4SzBGaGhrMk1RMDRQRms?oc=5",
       "published_at": "2026-12-17T01:56:52+02:00",
@@ -1489,6 +1627,25 @@
       "lang": "ar"
     },
     {
+      "title": "El plan navideño de Mou: rotaciones en Ávila, parón de 9 días, puertas abiertas...",
+      "summary": "El plan navideño de Mou: rotaciones en Ávila, parón de 9 días, puertas abiertas... Diario AS",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUGJZWnFZN21SSWxtamZZazdSVHZ3MmZ5akl5QVNIVm1hbUNDdEVOWUhnbDNEQUc3c0ZGX0xhWGZzZjctTVpkeEJxRXRXb25QbWF1bkgyQUtWakJTMXNiajN5RElHQmRlb2tIOS1JRzB5MWh1bkREQmg1alVKSElvZnViSXZyWGpoUE9UamVILS1VR0JaeUpQSEtoeHNJNHRXeVB4RHcxMmJJTnhZSzFTN3VUdWNJdjUz0gHMAUFVX3lxTE9jSUR3Z2lIckR4VlZUZFRIMUFZTVlvbl9zSjA5WktXOVVRYjQyLWg1ZWZXLUZZeTFPNWxFN1EzbHBNai1CcVZpaHY4WWk5ZGM2VTZ4OGpmby1BdXptTmlNeU5CN0JjdElwVzV2a1BlVkp6TnFqaHBSb0tUaGVzNXJKQm5QV083TnZlR0swOE0zYjlOWnR5OVhrLW5EZlo3clBuUlZfMWI4OVJxVE83LWNTd05qMEV4bFl4dWhKdm1aeEt2WDVmQWRVUExHbQ?oc=5",
+      "published_at": "2026-12-17T01:04:50+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "db4713d5262ab2f6",
+      "fingerprint": "d3b5af8a02938463",
+      "source_kind": "",
+      "title_ar": "خطة مورينيو لعيد الميلاد: التناوب في أفيلار، توقف لمدة 9 أيام، أبواب مفتوحة...",
+      "summary_ar": "خطة مورينيو لعيد الميلاد: تناوب اللاعبين في أفيلّا، توقف لمدة 9 أيام، أبواب مفتوحة... صحيفة آس",
+      "body_ar": "خطة مورينيو لعيد الميلاد: تناوب اللاعبين في أفيلّا، توقف لمدة 9 أيام، أبواب مفتوحة... صحيفة آس",
+      "lang": "es"
+    },
+    {
       "title": "✅ 🤩 - أرناو أورتيز يصنع التاريخ بكونه أول لاعب في تاريخ أتلتيكو مدريد يسجل أربعة أهداف في كأس ملك إسبانيا منذ ماكسي رودريغيز، الذي سجل رباعي",
       "summary": "✅ 🤩 - أرناو أورتيز يصنع التاريخ بكونه أول لاعب في تاريخ أتلتيكو مدريد يسجل أربعة أهداف في كأس ملك إسبانيا منذ ماكسي رودريغيز، الذي سجل رباعية أمام ماربيا عام 2009.",
       "full_text": "✅ 🤩 - أرناو أورتيز يصنع التاريخ بكونه أول لاعب في تاريخ أتلتيكو مدريد يسجل أربعة أهداف في كأس ملك إسبانيا منذ ماكسي رودريغيز، الذي سجل رباعية أمام ماربيا عام 2009.",
@@ -1608,7 +1765,7 @@
         "ليفربول"
       ],
       "hash": "7811df29b7fcbd07",
-      "fingerprint": "0767a80ca0f3f736",
+      "fingerprint": "a2c7e9f7d2102003",
       "source_kind": "",
       "lang": "ar",
       "title_ar": "تطور جديد بشأن رحيل فان دايك إلى برشلونة في الشتاء",
@@ -1698,23 +1855,25 @@
       "lang": "ar"
     },
     {
-      "title": "السيطرة على حريق سيارة داخل جراج بأبو النمرس دون إصابات",
-      "summary": "السيطرة على حريق سيارة داخل جراج بأبو النمرس دون إصابات اليوم السابع",
+      "title": "Majadahonda 2-1 Osasuna | Copa del Rey",
+      "summary": "Majadahonda 2-1 Osasuna | Copa del Rey MARCA",
       "full_text": "",
       "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxOUmtpdHlEU3pzSWswQnIyZ0syemUxQkxmUFF0LXo1OXJrMVRxaHlCdzhKeW1vRFZDUU5BQXVsb3NrNVppcGlLYlBkOW9WdVpRb3NlRTdjQjEzMHJtX2NTNkVIUVViQVJqbVhUWGNUb0ZzMm9iREtXXy15dzBITHkwMVBDRHBnRXRObzBRZndmZWd1VzlQTzdqNHZMeXR3V0EyOHoyaEQzT3ZEYUVjNzd4YkNsa0xFS0djQlNNWnZGMUN3WFY5azZkd0JjUlJ4OHEzS3hrTUtaeWx5dEF4bWZlTEFUNEk1dk9iN0lELUpMMUZPVEVvcHpDTzJIY1A1ZERTdjF4ZjltTmpLaUtUSEp5UC1rTnhPWHA2cDRINC13MUltbl9jb0JvNldxdTE5Xzg3RU9CczE0ZFRFRTlQdmV3aUNZejJnV2F5Z2FHX3BMMGNyZ2xfVlplR19vRmNJS2lONVYwOGJnd21tSXJSZlhNd3VjSUtzTEV0UEhqNkNWWkhoZWJkMFRSSHZOU0g0QmlUaHEwY3Nfb2NJVy1NSXlXSkF6V3FrdVhkQ2wyWHExbURLdXJFdlA2MTJremNISmRFRFFfS2dTSXZ0S2hUT0JTOEh6VkNOQ3fSAdIDQVVfeXFMUDVsWFFjcnF5TGhfbzdRM3RBS29PZ05pNUx2S0V5TlRHYWdXR2FPSG1GX09pWEQ1ZWJGTE1mRmVQc0o5ekdDUWRnWkZOWTI4UHBpRk9CMllTUFhid1o4cmpVRXVpRENVRThMM0NGeHRWcTdMQmp0WE5sVTQyUW4wS0JGN0dNRkdxRTFqdzNTd1o1WnFVbTgtVkdiX0RuX1BmcmtpSmdmMHN1TjNtdlZRNGlWMUNaWFkwQVQ3WTB3RGFteFhEMlJidk9sYW0zT1plbDVtZDExeF9faUYwZFNYY3h2UFVCU2hsTGw1MTJ5cWE4U19hbmYtVERuZXU0TS1NNFpNVnltVXJ4ejdnRjBmR0F2UEw0Z2tpMl9xZ2k3UmgtMHN1dEl1eVhGVlBCLURoN0ZkdDNCc29mbUJreUlTU0VuYWVXdHFsUmhEOFpqSHpBV2FsVS1kT1JtMk9WRV9CeVZObW9OWlBqdklKdmpHNV9taDQybkxfYVk3cm0yMDhhclhyRDhxc1dMbmR2ZG80Y3gwZEZ5SGNsZ0JDSllRMC10QVIzWXRtU3ZFakgzWUpSMVpHX3kxWXM4eFQtNlpfMFo2enAwYWtMbE5hSW9GZ2YyQQ?oc=5",
-      "published_at": "2026-12-17T00:44:00+02:00",
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "Marca",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQ0ZJYldLdEtmamJWMTZGNXAtVGhfR2dZdEd6dTBiSWluZ1lqQUxVYTVnV1J1b2dRNmVhVzVsQUp1bjdVVTRhTVRQU3B5NWl6T1RkX1NVUDV5Y29vajBJMk1BNEZBa2YyWVdGZFdSWnl1VUQ5elBXYTVMTTYzbk5hT1VLdUZfZ3VEeGJ30gGLAUFVX3lxTE81Si1GbVhVVXhaakZoOGNUUG1fOWRydmZxQlN0dzNfSk9yQ3ZZdTU1SGZrRUVha29FRVpYZW12Z1Q0WEhyWnFOZGpOQzNmY0dmUEtPVHVjT09teTVoM3ZCd0JmU081ekkwWjB5MVNQTnNvckg1bDJQQ1hkZEdPZEpxa3E2eEhSVEZ4eG8?oc=5",
+      "published_at": "2026-12-17T00:43:54+02:00",
       "category": "خبر",
-      "teams": [],
-      "hash": "72bffbf39109b84c",
-      "fingerprint": "334778a888e160c3",
+      "teams": [
+        "أوساسونا"
+      ],
+      "hash": "568091e726dc9cb5",
+      "fingerprint": "ca4c97b8f91fc97c",
       "source_kind": "",
-      "lang": "ar",
-      "title_ar": "السيطرة على حريق سيارة داخل جراج بأبو النمرس دون إصابات",
-      "summary_ar": "السيطرة على حريق سيارة داخل جراج بأبو النمرس دون إصابات اليوم السابع",
-      "body_ar": "السيطرة على حريق سيارة داخل جراج بأبو النمرس دون إصابات اليوم السابع"
+      "title_ar": "ماخاداهوندا 2-1 أوساسونا | كأس الملك",
+      "summary_ar": "ماخاداهوندا 2-1 أوساسونا | كأس الملك MARCA",
+      "body_ar": "ماخاداهوندا 2-1 أوساسونا | كأس الملك MARCA",
+      "lang": "es"
     },
     {
       "title": "Athletico Paranaense, revelación desde la base",
@@ -1882,25 +2041,6 @@
       "body_ar": "أهداف مباراة المصري وغزل المحلة يلاكورة"
     },
     {
-      "title": "انهيار جزء من سور عقار بعزبة صقر في السنبلاوين دون إصابات.. وتلفيات بتوك توك",
-      "summary": "انهيار جزء من سور عقار بعزبة صقر في السنبلاوين دون إصابات.. وتلفيات بتوك توك اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMirwNBVV95cUxPSG1mV2VPSHpLaWJ6UHNjcTVjMmRnZG9YRGxKemdqZVZBa2F6MnV6N3MyQ2lBUTRhOTBfeU4xQi0yRHE3Nkl2eGdpN3NNc2lZU21pN0Y5Z2JveTdITk5JWEZ4NXhaaGd6N0g5Z0JMMkJvTlBCblBXbFYwWXhpYnRqQldLbC0zcmw2ZE9BRl9sbVVWYTJtREx4cXFEZ2cwRmVmY0ktSnJFX0NJVnZuYlhxT0VXMU8wSVRHNWRWTnhGZjJkU0lLSklfSmRmdHNpUzZ3dWo2bi1lWTVGTE5WM3ZfbHNZSXo1QklTT0dFcmYzZlJjR1paZU9kTW1DYVZXbVRTQjllbDY4OHBlbjdBczU2Vjh2RGtuOVpRQWZKbjVKVWFlal9PX1NXMUJDRWVvR3RKSHdFakJqT0hidFBFS2Z6cTBBRWhlaDhzemh6VF9VWmxCbWkySDBTT1h0b05QSFhkblNzVDQtVXdnNEVVaW5PakMzYnhTNGxvUjVFN3YwYnVaMEV3NU5wT0N3ZnBQdE81aHNoVk15ZjBXNkFKSUo5MTEwT2VuTkgzbW9jTi1sONIBqgNBVV95cUxPdHBudUFTN3hIUXhkdlpldkJRS21ZQWp4Y0N6MEJ0aEllT3FpeVFCREpLUk9PczJ2bkNEbkpDWExtWWEwOC1pV3VNbko2cXRGRmlDLXFFMXFvRmdpblV5dThDdXFPSVNnSHdicFVDWklUZkdYZ0hjelNJQ00wV0IyXzYySHhpYkdQWm5YZHBwRjVmV0dOeUxTYWUwUExtM3FFZ3JJTnZRdXN6RGpkbVdvX0QxbnBIMHlaYlZRMjUwS1V4aEZ4N3hHOThaNV9Sb1B0Y3hpYzBYWE5uVTlJM0dWV2hCajdWemlGcTdtbFdpNko1akY2S0MwMnhKR2x3TzliNGNYVmR2aUx1Z29pLUlnN2NSV1VXMXBTZVBOeEl0SlhHNElZb2lEVmtrazg4N3hYbENrLTFxajdWNGxJVWxCQ0k3bmNpY3dDM3JyamVyd2owUW9JSkEtMnVoMjdKSUJJZC1zWDdEZ3pXb0N1b2VZanp6eThUN3M3TTRFckVhd1cwa21Fd2Vzc1F1SklCZnJBQ3FWMHpDcVJKbTF5R1NHdUZNaTBHc2p4blE?oc=5",
-      "published_at": "2026-12-17T00:31:00+02:00",
-      "category": "خبر",
-      "teams": [],
-      "hash": "819ccac4661dd14f",
-      "fingerprint": "08cf13208ef9034d",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "انهيار جزء من سور عقار بعزبة صقر في السنبلاوين دون إصابات.. وتلفيات بتوك توك",
-      "summary_ar": "انهيار جزء من سور عقار بعزبة صقر في السنبلاوين دون إصابات.. وتلفيات بتوك توك اليوم السابع",
-      "body_ar": "انهيار جزء من سور عقار بعزبة صقر في السنبلاوين دون إصابات.. وتلفيات بتوك توك اليوم السابع"
-    },
-    {
       "title": "عبدالحكيم أبو علم:",
       "summary": "عبدالحكيم أبو علم: ياسر ابراهيم لسه محتار في قراره وعنده تواصل مع نادٍ في ليبيا ونادٍ تاني في أحد الدوريات الآسيوية، وحتى دلوقتي ما وقّعش لأي نادٍ. والنصيحة اللي بيسمعها من المقربين منه واضحة: الأهلي هو الاختيار الأضمن ليك من كل النواحي. ممكن تسيب جزء من المقابل المادي، لكن هتكسب الصورة كاملة من استقرار وتقدير ومكانة بنيتها على مدار سنين. الأهلي بيحترم رغبة ياسر وبيقدّر إخلاصه للنادي، وعنده عرض وا",
       "full_text": "عبدالحكيم أبو علم: ياسر ابراهيم لسه محتار في قراره وعنده تواصل مع نادٍ في ليبيا ونادٍ تاني في أحد الدوريات الآسيوية، وحتى دلوقتي ما وقّعش لأي نادٍ. والنصيحة اللي بيسمعها من المقربين منه واضحة: الأهلي هو الاختيار الأضمن ليك من كل النواحي. ممكن تسيب جزء من المقابل المادي، لكن هتكسب الصورة كاملة من استقرار وتقدير ومكانة بنيتها على مدار سنين. الأهلي بيحترم رغبة ياسر وبيقدّر إخلاصه للنادي، وعنده عرض واضح للتجديد. لو ياسر قرر يكمل، الأهلي بيرحب باستمراره. والقرار في النهاية عند اللاعب",
@@ -1980,25 +2120,6 @@
       "summary_ar": "أغيري يراهن على هوغو دورو: “إنه لاعب مفيد للغاية ويجب أن نستغله” دياريو AS",
       "body_ar": "أغيري يراهن على هوغو دورو: “إنه لاعب مفيد للغاية ويجب أن نستغله” دياريو AS",
       "lang": "es"
-    },
-    {
-      "title": "إخماد حريق اندلع داخل مخزن فى الحوامدية دون إصابات",
-      "summary": "إخماد حريق اندلع داخل مخزن فى الحوامدية دون إصابات اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMitgNBVV95cUxOUWhJRHIxQXBLeDhmOTdtSV9tdGZaMUdVN29iMkltWDVTUzJLeG0yVlcxSDFSQlNpenZ5QjA4VmFHdFAwTjMzWGhmRGVJbnJzbXE4NUQwc3JMU3dNRDMxYzg5M2E3WnZzekJuSy1SaGxJTnFKb0dWdmZvYWp5UnZVWDdDcVBFQ1lxTWhvRTBrSWlwci1uUUI0cVBZd09ja0l1QVFNZE4wWnJIZ3JWc09JalBtRkNwbUYwUWR2SWZhTjBjcmVSMllab2VfdGcwb0NTeURGeS0xUXBJS0NieFBuYkhXN1VTa1BobVRDNnFUYWR2d0lUcnlrZG16eEoyeVUwZGV1eFBPRThOdktZWm16MDBNTm9JNm14NDVuYkIwd0JxczZHRXBRc1kzaHVzR3k3cHE5NldPTmRTLURmV0RfenptOXE2LWk0cGhURHowWXAzLTZwZTEwNkV3VHJBcWQ2WDNoVHBVbW5IUFVKbzVZdUpwR24xbjkzVXp5Y2xWM28xR0JrV2tKUHg2TWVTWlFtaGtlUTFQTWpQYVU1MlJOYmdoS29zSURjNW5fZXBpeUQ4OFhiVnfSAbADQVVfeXFMUG9JYUdqVmtiNnhmamhnMGpDNVZ6al9LQWpEZnVzUkxKTFM1bm5RMEx1eE9HbVBtenlNdUFONmZqdnlYRmtzMkVabTFyMkZpZkZHWmVxLW9EVWo2a1otcUpyVF9EeW05TnJyRHZ0X2FqUDdFUm9adDVVdVoxaGZJcWNaWVJMNHEtOVZ5Q3p5SUY1SUNUN2xpVjBiZ2Fxb2toZGk3dXZoaWFaYkYxdENEdmNXQXp2eU13bXE2VXlDTnJMM25UbXdSbmdoSUdKeC1ERkotd1JEUzRGWnNmODVoYXdDcXcyZngzZkp3aXlRS3BsSjlZdHpINzd3Y3I4T0wwZF93d3BXSTRWYWlIb2hDZGtJaC1KMDFNSDZOZnY5ckNWTnJBN19TZDVNWHhIRlQ4aWFReENiVkF2bVJRSTEyMmowZ0hmQ0x4RjJ6S3lvaFhCV2JEbjUzenFNMlA4TV9GY05sTGFabWlDUXNXMkxnUi1TZjFZc2tpVjZWQ0xvYjdYVUd6Mm5OTGw5QVdON0VVcWVER29IbWRTQUYwYUtsUnNDRVExV2p0bU1WWWh3WU92?oc=5",
-      "published_at": "2026-12-17T00:28:00+02:00",
-      "category": "خبر",
-      "teams": [],
-      "hash": "f657614f750c8ec8",
-      "fingerprint": "f5d864714309d25a",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "إخماد حريق اندلع داخل مخزن فى الحوامدية دون إصابات",
-      "summary_ar": "إخماد حريق اندلع داخل مخزن فى الحوامدية دون إصابات اليوم السابع",
-      "body_ar": "إخماد حريق اندلع داخل مخزن فى الحوامدية دون إصابات اليوم السابع"
     },
     {
       "title": "إصابة شخص بسبب انقلاب سيارة بالطريق الدائرى فى منطقة المريوطية",
@@ -2395,27 +2516,6 @@
       "lang": "ar"
     },
     {
-      "title": "علاء ميهوب: الروح عادت للاعبي الأهلي مع قمصان.. وتخلصوا من حالة الكآبة",
-      "summary": "علاء ميهوب: الروح عادت للاعبي الأهلي مع قمصان.. وتخلصوا من حالة الكآبة اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxPODE3bTdDQ1FtQVQwbG1NeFlsNzVXc0QzOXdTSHpCNGU0TUxndHdTYW5ldWFxbmZWQ3RlVDFOTW5XR1dUMWdTdHZMbGh3X3pvY19ieDBTeXByck93b3FqTG1QN0tweVY4Q2pVazhBYk1mWTNObEdJTE01NXRHUndKT1FiRWlDZlVUejI2WExySEp4TGRaWVVkR3p5ZzhsbVk0WjAtTC0tMnZRdGlFT2M5UXBKek1ESWVPOHA5dThrTmhzVDh6RVpsajRtaWI2UXRzVjUxcEJLRjFrX0Z1cnpTNllLN1AtV0ZNQ3hiV04xTTBmbWVlQXBEa1l1d2VaSnJDSTFLelhKaDl5T0JtSVZLWGRHaWNWdzdZcWhBc0gwTi1BMkw2ZzZQV210U1hIVjlSVG1iMm4xczFpdURfSDJxa19uRjhhMkpXSWFOT09vamVOeU1ydS1oWHBOd0s0RldDcmV1eVIyY1NOam80azQtMlZYeGcwc1BWdUJfc3R1TmVCUEFOYzRZTDVxNEtWQmRzTXR0aDduNUtZU3hNaE9DRS1RRTJjRVBGSEZDVFRhTk44WUwyeGpoWXRiYUxodUs2clNfYmFORHZpeVdlRVRhTnhaMUx4TDTSAdIDQVVfeXFMT0FULUwwVFhKa2FUX1ZaM29IMTFxdkE2MmZEZ0U4eU02Tk5FOTFEWFVSNnlIU3BHWDF4NVhzYVdwWlk1dEVUVVdmZ3ZDcm5lQU5VS1dXQnUzVW14Z2R4WFZ5akF3LUY0RF9NR2lDaXhhYWlTaS1qYW50aXVLSWZnb19aQXk2LS1UUFBDWERCdmYwVkFrOElJMkVaOHhZbEctSk9vUS0ySkw2eF9LcFYtMkVaVkZlczBUdUlOTXBQN2JaMnBPZ1FWSWdQQlVZZVZoRnc4REhCUkNjaXRQemFCVjhVZ0VRYjk2eU15aldFZWtrQXpGc19zY2NnQWc2aXNOYmlUT25wem1hVFBKZkZsbjA5bXNkR2U1SzhLYlF2X211QW5Lc00zYWRfaWliZE94bmhhaFprUHRucXZRaEQ3MmgzTm5PYUphdjRwRDY3REQtTmI0dzlVSGpSNEx1bGEydjhzYUZnRy02eDROdV9Ib3A2Mi1vVUZNTGd1bjM2cVBEODVsUGRrdWhrbWR4UldiU2ZOTC1tRzEzNGNENkFpUS01WXQzemo3c1NQQUFSOHA4d2kxdzE1RlAybENzaEtsREJUblRaaVFVUGdSOFBEbjRCUQ?oc=5",
-      "published_at": "2026-12-17T00:10:00+02:00",
-      "category": "خبر",
-      "teams": [
-        "الأهلي"
-      ],
-      "hash": "5dfd1cf985929dcb",
-      "fingerprint": "535ef032ae487022",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "علاء ميهوب: الروح عادت للاعبي الأهلي مع قمصان.. وتخلصوا من حالة الكآبة",
-      "summary_ar": "علاء ميهوب: الروح عادت للاعبي الأهلي مع قمصان.. وتخلصوا من حالة الكآبة اليوم السابع",
-      "body_ar": "علاء ميهوب: الروح عادت للاعبي الأهلي مع قمصان.. وتخلصوا من حالة الكآبة اليوم السابع"
-    },
-    {
       "title": "Osasuna, décimo Primera que cae",
       "summary": "Osasuna, décimo Primera que cae Diario AS",
       "full_text": "",
@@ -2724,25 +2824,6 @@
       "body_ar": "جدول مباريات اليوم - 17 ديسمبر 2026 - بطولة كأس مصر 2022 FilGoal"
     },
     {
-      "title": "جدول مباريات اليوم - 17 ديسمبر 2026 - بطولة كأس الأمم الإفريقية",
-      "summary": "جدول مباريات اليوم - 17 ديسمبر 2026 - بطولة كأس الأمم الإفريقية FilGoal",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "في الجول",
-      "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOdTBjSVo0VWh6Q3BwVXZrbzgxaDVUSXQ3Rm13V3llVXRlZ1B6UWp6RW9FYmFKMFNLUnF3ZTRjcXc5T0xDLVJ0Q0EzbVRKdmVYSEZTVFJoYjY4TDFORUpNNy1wZUFRLXFDMDdFek90LS13RWZGeDBnemI2M21uZklOYzByeDhTM3hpRUtRZy14TnJQSXlOQ3RZREplVnd6MEJ2bko2VlBoWW9ibkpiSWRGU3RYQWNQZXJEUkxoS0I1SldZYmJsWUN1TWpUTXRMeGhmcmhqSThFSGpzeWhDaE9DTDF4M3M1THlzaVl6VzZ3Y0dqaUh5dTMwOEVrN3YxNF82UG1INmpKcWNkS3NFcmxVSjdSRnBCOEJXSHJHNA?oc=5",
-      "published_at": "2026-12-17T00:00:26+02:00",
-      "category": "مباراة",
-      "teams": [],
-      "hash": "7713ae1e31f4d3d9",
-      "fingerprint": "903d8f33c3eec19f",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "جدول مباريات اليوم - 17 ديسمبر 2026 - بطولة كأس الأمم الإفريقية",
-      "summary_ar": "جدول مباريات اليوم - 17 ديسمبر 2026 - بطولة كأس الأمم الإفريقية FilGoal",
-      "body_ar": "جدول مباريات اليوم - 17 ديسمبر 2026 - بطولة كأس الأمم الإفريقية FilGoal"
-    },
-    {
       "title": "جدول مباريات اليوم - 17 ديسمبر 2026 - بطولة كأس السوبر الإفريقي",
       "summary": "جدول مباريات اليوم - 17 ديسمبر 2026 - بطولة كأس السوبر الإفريقي FilGoal",
       "full_text": "",
@@ -2845,7 +2926,7 @@
         "بلجيكا"
       ],
       "hash": "336ec74c0336e1d4",
-      "fingerprint": "d8465ba37cd5b60c",
+      "fingerprint": "a0211d11fae0078b",
       "source_kind": "",
       "title_ar": "ضمن تشيلسي مكانه في ربع نهائي دوري أبطال أوروبا بفوز كبير في بلجيكا",
       "summary_ar": "حسم تشيلسي مكانه تلقائيًا في ربع نهائي دوري أبطال أوروبا للسيدات بفوزه الكبير 4-0 على أوهاي لوفين ليحتل المركز الثالث في ترتيب مرحلة الدوري.",
@@ -2961,27 +3042,6 @@
       "summary_ar": "🚨 🇮🇹 | نهاية الوقت الأصلي [كأس إيطاليا - دور الـ16]: • [ 🇮🇹 ] نابولي 1-1 فيورنتينا [ 🇮🇹 ] 🇮🇹 ⚽️ كونستانتينو فافاسولي. 🏴󠁧󠁢󠁳󠁣󠁴󠁿 🔴 سكوت ماكتوميناي. ⚽️ ⚽️ أليو نجاي 🅰️ بيتو. ⚽️ 🔴 فييري فيرنانديز.",
       "body_ar": "🚨 🇮🇹 | نهاية الوقت الأصلي [كأس إيطاليا - دور الـ16]: • [ 🇮🇹 ] نابولي 1-1 فيورنتينا [ 🇮🇹 ] 🇮🇹 ⚽️ كونستانتينو فافاسولي. 🏴󠁧󠁢󠁳󠁣󠁴󠁿 🔴 سكوت ماكتوميناي. ⚽️ ⚽️ أليو نجاي 🅰️ بيتو. ⚽️ 🔴 فييري فيرنانديز.",
       "lang": "ar"
-    },
-    {
-      "title": "عامر عامر: دخلنا مباراة المصرى بهدف التعويض وحصد النقاط الثلاث",
-      "summary": "عامر عامر: دخلنا مباراة المصرى بهدف التعويض وحصد النقاط الثلاث اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMihwRBVV95cUxPLXlfYkdSYVZKTWFaWU8yU0RTcWIyS1ZvdUlWZzBzdkpSbmNjZFd3cG1wOTFKNklZRjdicl9DQnM4SXBZUTRIaC1PY05zZTZMNkl2d3poNDZTbWM3dFJobV81OXlqRk5mTi1RdF9ZWTR2dUVPWXM5YWo4RGFqVjU5QW5QWTN4RWUwaDJlQjZmcTd4VHRqamdzaVd1UEFibkxUR1lkRlVBQzZsN2pjOWFPU2laT3M5VE81NDM1N1UtVmN2TWR0SFlCcGxPSkZrZzFEOWU4ZHhLc0hacnNqMEo0MFF6OU5MRXREcjZFUEdQN1JjdEIwWkN0dEpJMGFhd0NJVlpQMFgtVkVLM1VkbENpX1lQdkdwdGhWOGIzX0xXM0l1R1NUWkFMRGNFU2k2RnkxMmYwTmNnT0ZjaDZuM1dpbHNhOUxONWhDSlhhdmNoc2t1dzVnQjNzY0stalpucmNubVV4XzU4cEc0NER5RGpHUjBmWXZEcU13YkhHWVcyenBGeXFMQnE3WTF1ZHEyYUYwdEs5cW5wczdlWC02MzB5NU5GejVlMzhfSHktX21ManRwWjVEZ093Um9aMUdrQVBVVklUSzFlcnhadnIxWjNEN2VvUUN2RG5kZ3RUMGdaWmxpaGsyTFZIR0VGOVVhOEZpa0c3LW9CU2pHbXBEX2NsNnFGeXc1WnPSAYIEQVVfeXFMTUw3eXh4WHlyTEdsMkllRDlRZHBsNU9DOGVwckNGdXUxS0pRN2tiSHJyQThDUU50d2Y1cHV4YUgwTXJLM19NNnAwZ0NzT19kWV81ZGlIZjAwN2k1QmxsT0VkbWxMNlBPTnVzTGlTbUpFR3JfTzhJZ1lvOVBpTkRQQzlWZ1lUOGQtZDl3VE8tODlRSnI5NTljcDF3QUotaGttUmNTSUxmMWtvNDdOamNkYW5DTUlYZU5jTnNmaWw2dUdBZWpDcmpKblQwbk5pZU1nOHBDby14WGZwNnZ4aGhmOEUzaE90cFNTY1AzTmpNQXVpNGkyX2J4dkxsZWc2LTNmSmZlTXVyZGdwZGgxUWx2LTdQUFJ1MTlJaTcwekVRNU16OTkzNnFmVmF6aWF6RzBJR2NxTEd2MUx2aTNoLW42R2NVTzRhcDN2S3lwMUtHTkZJamptaFRIcDRzUlRwdUxYRW55aW0tVDZqODZCNnFsVzhSYmNJWDN0UW9wX1JJQ1Z5eVE4OThvb1lqd3A2TjFsSXdBRFd2Z0k4cW9kVXMtNTVNUU95TEdhWElsbU51czV4QjBuYktIYjNMRVh6UEtVeGs1c1hZbHliZmlmMzFqMmZGUjRXcG0wOHlpUFpJbzNNWE5rVktXbWx4Q2p2djQ5OTF0RWR0cmpKRF9WUUR3OE01UQ?oc=5",
-      "published_at": "2026-12-16T23:59:00+02:00",
-      "category": "مباراة",
-      "teams": [
-        "المصري"
-      ],
-      "hash": "cc3d7ed85ad7c5cf",
-      "fingerprint": "5062fe009595ad15",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "عامر عامر: دخلنا مباراة المصرى بهدف التعويض وحصد النقاط الثلاث",
-      "summary_ar": "عامر عامر: دخلنا مباراة المصرى بهدف التعويض وحصد النقاط الثلاث اليوم السابع",
-      "body_ar": "عامر عامر: دخلنا مباراة المصرى بهدف التعويض وحصد النقاط الثلاث اليوم السابع"
     },
     {
       "title": "ميركاتو - Mercato pinned a photo",
@@ -3154,6 +3214,25 @@
       "lang": "ar"
     },
     {
+      "title": "Surrealista vídeo de Ibrahimovic: las redes, alucinando",
+      "summary": "Surrealista vídeo de Ibrahimovic: las redes, alucinando Diario AS",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQlM2eTlQRDlCWHNUSlNQNUZRaEVuVFFlMDFMLTFIdnlHZ1k2TV9idS1nb2p6WnRTZUFWOWJxdEQ4b3pEVTVQU0NQUzNZVUhtalhPclk2Qk96dFltNkVueDdYY1lKeFd0VkFYdS1OdzdRUXFGTTAyaC11YUpSWi10MmhYeVNsa1ZxUm5halNONUNqdWJmdnh6TdIBrAFBVV95cUxQaENLcktFYlNjWHFsblR5RmVLeEZhUkVOTlVtYnl4NEJoRVZlQ1lBT1NCOEY0VGZld3M3QWNOc0FIODltZ0JlbTRMMXZzWmxzNmhySlNaRjBzYnBLSTVJS3BTZUl0V1djYW1rU29oUnhhTjVmUGFQSzliZm9Tbmx6dm9EMkZfMU5mTW91UnRFNXJSNU16bm9PSlZGRnYtU29SQ2x1RDFmM3hueXRJ?oc=5",
+      "published_at": "2026-12-16T23:55:35+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "06a89f5ffaeb2ac4",
+      "fingerprint": "b6bd48fa15f0904e",
+      "source_kind": "",
+      "title_ar": "فيديو سريالي لإبراهيموفيتش: مواقع التواصل الاجتماعي، في حالة ذهول",
+      "summary_ar": "فيديو سريالي لإبراهيموفيتش: مواقع التواصل الاجتماعي، في حالة ذهول صحيفة آس",
+      "body_ar": "فيديو سريالي لإبراهيموفيتش: مواقع التواصل الاجتماعي، في حالة ذهول صحيفة آس",
+      "lang": "es"
+    },
+    {
       "title": "✅ ⚽️ | نهاية المُباراة [ كأس الرابطة الإنجليزية - دور الربع نهائي ]: [ ⚽️ ] ليفربول 4-2 بورنموث [ ⚽️ ] ⚽️ ⚽️ ماكونيل 🅰 مونيز",
       "summary": "✅ ⚽️ | نهاية المُباراة [ كأس الرابطة الإنجليزية - دور الربع نهائي ]: [ ⚽️ ] ليفربول 4-2 بورنموث [ ⚽️ ] ⚽️ ⚽️ ماكونيل 🅰 مونيز. ⚽️ ⚽️ مونيز 🅰 ماكونيل. ⚽️ ⚽️ مونيز 🅰 ماكا اليستر. ⚽️ ⚽️ تري نيوني. ⚽️ ⚽️ بافودي دياكيتيه. ⚽️ ⚽️ أمين عدلي.",
       "full_text": "✅ ⚽️ | نهاية المُباراة [ كأس الرابطة الإنجليزية - دور الربع نهائي ]: [ ⚽️ ] ليفربول 4-2 بورنموث [ ⚽️ ] ⚽️ ⚽️ ماكونيل 🅰 مونيز. ⚽️ ⚽️ مونيز 🅰 ماكونيل. ⚽️ ⚽️ مونيز 🅰 ماكا اليستر. ⚽️ ⚽️ تري نيوني. ⚽️ ⚽️ بافودي دياكيتيه. ⚽️ ⚽️ أمين عدلي.",
@@ -3180,7 +3259,7 @@
       "summary": "El Baskonia de Perasovic sigue en racha Diario AS",
       "full_text": "",
       "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "image": "",
       "source": "AS",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZEI4NG5ydUU4dTRmN2ZTal9naFhwZkREQVhBQWxwMDgyMjdsUWxzMGdrUFhQNGFKdk1MdHJiZjI0NEZNekphRlA2bW9GTjJBd0YzazVNLWU1blk3UW5WdUx5aEVUdGloeTdSeWFRRXlqUGZiZGJydjFfYzA4Y1I2cUFKYTd4eXM3Tzg1UnlR0gGiAUFVX3lxTFBXdnFtUHdsRHZxb1lSVDZMYW5hay14SXpETEJSS1l3UUF1TGZPRHVUUFZtTndKUk9sMGR2Y2Fra3ZsM0VHUlJwQ3UzR0V6UXI1NTZwWGxSdDg5V2NZU0JqUmVubkFhYlE5ZVdCMC1WdFdGZmt3WkNlNmxrOHZCSXZTUFlleXhMS3lRaDVuQU1IRG5NcmpadXpxRzRRamNoX3JVUQ?oc=5",
       "published_at": "2026-12-16T23:54:53+02:00",
@@ -3199,7 +3278,7 @@
       "summary": "El Barça naufraga en Múnich Diario AS",
       "full_text": "",
       "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "image": "",
       "source": "AS",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5qOVVkZVNsMktKRWlsWFBLSVlvSEx2ZEF6QXdWMmNTMUNkSlVtcFdEWE1wTEZhVEg5Ql9mc3dhMy1XaV9zT0Q4bTBzY1RLOEsxZVZpcTg3ckNfbVQzSXRSbXUzWXg3RGRyYU5rMtIBgAFBVV95cUxOOUxyNEJVeXU4M0pfOGwtTzd2OXhrMlFUVkxBMnlGS2FEMjJ5clNRVlJWNGdxRW02b1NrenpqY1hCVnhhREM2eUdjbTA5anowc0x4LUQ2RmRfdTU0YmZiRXFUcE1RYndQN2ZzbTIwc3pUQTR5MXppaHhETkRHdnNJdw?oc=5",
       "published_at": "2026-12-16T23:53:17+02:00",
@@ -3240,7 +3319,7 @@
       "summary": "Arnau pone en un brete a Simeone Diario AS",
       "full_text": "",
       "full_text_chars": 0,
-      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "image": "",
       "source": "AS",
       "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBKTTkyeTYwck11QTB0Zk1XT184VktNdGNiNmdyNjdNcDBqeGEyNGNJZ0tkY2I1UnRuT0VwSk1rUXh4ZkQ0TlZnbTlzOWo4bnREUEs2bzEwOGhfeGp4ejQyckd6bjJQUFZPMkpCekFHR1piRHNp0gGIAUFVX3lxTE5SRlhqTG0zT2J3ckxBLUdERU52cmNodGxDYVN2Tm8zamVpZWFfNWQ3NnZrMXcxQlpRa2RDeWhVZV9Zd3hqTGNtdnJaejJzZ2xQZ1ZIWFdzcm8ycmw5Nk5KMUViRWZtZ3NtbjA4bUdzbXkya3JuakhLdE9tSC1ZWFNBbGJwakppbWc?oc=5",
       "published_at": "2026-12-16T23:51:55+02:00",
@@ -3397,25 +3476,6 @@
       "summary_ar": "دوارتي ويوكسيموفيتش يطيلان السقوط الحر لبرشلونة وسيكوليتش يبدأ في الخطر",
       "body_ar": "دوارتي ويوكسيموفيتش يطيلان السقوط الحر لبرشلونة وسيكوليتش يبدأ في الخطر",
       "lang": "es"
-    },
-    {
-      "title": "إصابة فتاة بطعنة بآلة حادة والمتهم فى الواقعة شقيقها بقنا",
-      "summary": "إصابة فتاة بطعنة بآلة حادة والمتهم فى الواقعة شقيقها بقنا اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi5wNBVV95cUxQVm9zRnhxYXVnVERJUVRKWV9aNmRtREFuekRPdlE3NUg3ZGRRWngzSEFwLXRkS2lwMThhVHY1N2taQ0JDazBwcFRjTzFVakpzM3lMSUFtQ2tsOTY0QjM2S0gxVzh1anA3Q1RVYkJ0b3JXZ0NLamlJS1NkTzRFVURhRVhlanBtdUJ1RDJOSUgzUmFyU1JXUFZ3NFFRZ1p2cjdSOUJkd0VfcDdNYlV6cDFQQUJ1MENPdk92bEE1aUNCX3BuMTZEaXhxa0pEUjlpUHlMNUtLMEoxVUt1eGhZdW9zS0ZsWHdja1EwQUtjcEczT2JkRVU0NEp3SG55NzlaOE5rODNJNnk4THQyc0pUQXl2RjBPTEtEVEd6N0ozb1BkamljOWtOSkFwcHZoNVNneHFjRk5WOV9DbWQtNUZiVkRmNGNkdG0wb3lEbEl0RnFEcmRRaDQyUHVZWl9vSFRfdW1MYVhRcjJhVUdNemwxLUhzendfWTI4SUNLVXNuZnkyS3E5MEhEQ3ByY1hVQ19vVEs1LUtvY19rYmRpTmlCcUs0UnJGaFlscjdqMGxwVl9IdnJvQnBNUFZFbkN6aUV2U0wza1N1OUJiczZvZ09yTGh6YTlCZHlKcGdKSzgxOTB2b0FsS3VtV0pR0gHiA0FVX3lxTE9veUJNYndQb1l3cUNyNEFuVWdZeHV3LXc2ZEZQRVBwWnU5WTN4YkM1cW44TkI2RXlHbDM3U0FMc3ZBc3VITjNobWNJY0o2NUJ2VUpUR3hmenlPeGY5b3dXLXRPNzE4UHFRNXhaRF9uV3Z1VDh0VE10dXZrdEtwU3A3cFZ1SlJlcVlybmJ1YmJBTEl5ZkRRYVAzZEZYTU8teTJ5akpwcFk2ODdGZFNOQ1Q2VURVa3RhVjdsQWh4ZW1DQ2taZzNTNmJjbmhMeG9uS3Fpcy1fUGszR3Rqd3g0ekpYYm5YUWJ6bngweC1SZkhGU2gyZEU2Yi1MNjJ0V0Y3Sndzc2JWUjkxTE52QkZxT2otNFppX1NKaU5BTkl3RWxMeTZMSU5XbTN5N1g1QjViQVBIUHRma0lEY05xMS0yWG1sNDdKZmNmZ21EQ1hIWVpXZWltYWNJVDdnSUJUa2FjVTF5XzZxRWxOcTFyb1RCSFdON3gzTlBQdGNiOHdsYk43anBuUVRwMXZnY25hZUl1ZHdBRzlCbzZlYmhoYjdBM0RiVFNqWk9PSXVuaXdFcGxxVDJQMHh1VkM1dmQ5YlBEY1ZvQVd1UkNCY2dIRWxhRW9WY3hnWjR4cGZRbW9ZeGZLd3pn?oc=5",
-      "published_at": "2026-12-16T23:46:00+02:00",
-      "category": "إصابة",
-      "teams": [],
-      "hash": "54d8831d91342055",
-      "fingerprint": "1604421f4708c12f",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "إصابة فتاة بطعنة بآلة حادة والمتهم فى الواقعة شقيقها بقنا",
-      "summary_ar": "إصابة فتاة بطعنة بآلة حادة والمتهم فى الواقعة شقيقها بقنا اليوم السابع",
-      "body_ar": "إصابة فتاة بطعنة بآلة حادة والمتهم فى الواقعة شقيقها بقنا اليوم السابع"
     },
     {
       "title": "ريال مدريد يفاجئ الخليفي وإنريكي بعد التتويج بكأس إنتركونتيننتال",
@@ -3627,27 +3687,6 @@
       "lang": "en"
     },
     {
-      "title": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية",
-      "summary": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية يلاكورة",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "يلا كورة",
-      "link": "https://news.google.com/rss/articles/CBMixgRBVV95cUxNNXN2N0oyNHpFVjBIVUNhZG1kRWZiRFNvNkhVbUxVT3FXc2pxZnhKWnlZSFNhZm1IWVRKeThacW1MNjZYQWtCdGxFMmMwSHkxVzlIZXdvUlc3djgzQ3AzNEN3eXBrbWVCUVd3cC00X3F4S1hJTWFaV2hONXM1R0d0LWkyQXJxaWRsTE9TbkFTMVU0TTlzc1BZR0pnc3JhXzZVYnlfbHlteFZYS3hObVpJazlCdXhLTlE3Q3QzaHNJZGdyQkdGaGktYWRXVl9ybk5wSnNGVGI2MmJWTV9zT3pULW4wZW05cHJybzZhR3FfdDQ5Y1liZklTY2wzbGE2clI4RTJWTE00bUk1V181UlRDR2pVNFpQdVVHT08wd1ItYktOcUNqbGdBZjFXUVczSF9mWUYtQ1I0ZUtSbEZKaHRobUtCWW5wY0RnbnRaY2Q2dTN6SXo3Q2djd0s0ajB3QnQzTzVnbzV1em10NnhhYXloX1RHMThkRzU2SEU5S1ZaX3JjcUFERHU5UWdKVWhoQ1V0LUd0SkRBSnZ1bmdqM0tIS29EYkpZZlh1eFRQNk1fUTNXSXJCR1BfS0ZWa0dYMzYtZnhzWV8xaE9Lb1BhZDNpVzRyRUptMXNpbHYzRGVSaWpVY2ROMDgyZ1Eyekp5Qy02QXZhNlIzc2ZnWTZlZjVUM3REQUZtZS1VYVVVbmZQWXplMUxROFBOU0JlYmZuUHY1ZXRZbWFFaThBVjkzOXJWLXBYN1I5d2p3TXpCVUNJV2xhNnJKZ1HSAcsEQVVfeXFMTnlEM2hDa1lEV0pFbXZ1Vk9jZVlIUzF1b21NVnRjQ1BMUzhQdlNlUGF4U0MxczJTS3FjWHA5enhQMlpSU2MybDQySXdKaGdGSndhMEhzTE5YU0V6UU83aWItcVR5YXBlNEdoa3cxZTNsalAybWFnMzk5bHpIbmV4cEpHWS1aQV91ZXl0bE5kZm0xc1ZudG5QaU5sMVpKR193UGlxVjJPSGM1MWtvTHhmakJEMHRmTkNNVnZJcXRVcFFZVHl5eFBjODNhbnB0RTlmMFNNSGNiSThjX1YzNnlsUDVUR2d0SUhCckxPOVJ1WG4wUFJOQkV3RGRvYU9LQ0Zub3I0WXl4dW9mMFFzeHdQQldReExqUjlpSEJwVXZCZkpBd1MwOVhFUmRhNkFlRFVzeXQxSjBoNEd0Qzg5VTRjSEJQWm1zblg0dVRIazE4WmY5MHNINFE5dm9kTy1YbGdrTzFHeEdKT0RHeVNpOXpwUlNkcGdORlJUMnhNU0N4d0kwbWhiaGd1SVR4TDlVVnV0NVEzNU80NGRqeHN0di1rdC1NU3pYN2F0OXhnRnBEUGJvcHpMWG9tZHJRR3hXX3JQTmlGalRQMGhLSVhwLTc2MHdpN3BUUGQweF9pa0dMTE1Ib2NrblV5TmJGc3FFa3hkaGlVdUt2SmpHZ1YtamhDQng4eFc5YjdzZk1aaE1NcTV4UTJPcUltTWxKYy04NzVNVTFkczQ1T3RWY2o5SWk4Y002MTlpa2laYlRJLUV1dUV5b2FveFg5ekhIMjA?oc=5",
-      "published_at": "2026-12-16T23:35:00+02:00",
-      "category": "خبر",
-      "teams": [
-        "الأهلي"
-      ],
-      "hash": "181f135aebc477e9",
-      "fingerprint": "3b2f8f88ddb664b6",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية",
-      "summary_ar": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية يلاكورة",
-      "body_ar": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية يلاكورة"
-    },
-    {
       "title": "جلال: التعادل مع المصري بطعم الهزيمة.. واللاعبون لم ينفذوا تعليماتي",
       "summary": "جلال: التعادل مع المصري بطعم الهزيمة.. واللاعبون لم ينفذوا تعليماتي يلاكورة",
       "full_text": "",
@@ -3667,6 +3706,27 @@
       "title_ar": "جلال: التعادل مع المصري بطعم الهزيمة.. واللاعبون لم ينفذوا تعليماتي",
       "summary_ar": "جلال: التعادل مع المصري بطعم الهزيمة.. واللاعبون لم ينفذوا تعليماتي يلاكورة",
       "body_ar": "جلال: التعادل مع المصري بطعم الهزيمة.. واللاعبون لم ينفذوا تعليماتي يلاكورة"
+    },
+    {
+      "title": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية",
+      "summary": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية يلاكورة",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "يلا كورة",
+      "link": "https://news.google.com/rss/articles/CBMixgRBVV95cUxNNXN2N0oyNHpFVjBIVUNhZG1kRWZiRFNvNkhVbUxVT3FXc2pxZnhKWnlZSFNhZm1IWVRKeThacW1MNjZYQWtCdGxFMmMwSHkxVzlIZXdvUlc3djgzQ3AzNEN3eXBrbWVCUVd3cC00X3F4S1hJTWFaV2hONXM1R0d0LWkyQXJxaWRsTE9TbkFTMVU0TTlzc1BZR0pnc3JhXzZVYnlfbHlteFZYS3hObVpJazlCdXhLTlE3Q3QzaHNJZGdyQkdGaGktYWRXVl9ybk5wSnNGVGI2MmJWTV9zT3pULW4wZW05cHJybzZhR3FfdDQ5Y1liZklTY2wzbGE2clI4RTJWTE00bUk1V181UlRDR2pVNFpQdVVHT08wd1ItYktOcUNqbGdBZjFXUVczSF9mWUYtQ1I0ZUtSbEZKaHRobUtCWW5wY0RnbnRaY2Q2dTN6SXo3Q2djd0s0ajB3QnQzTzVnbzV1em10NnhhYXloX1RHMThkRzU2SEU5S1ZaX3JjcUFERHU5UWdKVWhoQ1V0LUd0SkRBSnZ1bmdqM0tIS29EYkpZZlh1eFRQNk1fUTNXSXJCR1BfS0ZWa0dYMzYtZnhzWV8xaE9Lb1BhZDNpVzRyRUptMXNpbHYzRGVSaWpVY2ROMDgyZ1Eyekp5Qy02QXZhNlIzc2ZnWTZlZjVUM3REQUZtZS1VYVVVbmZQWXplMUxROFBOU0JlYmZuUHY1ZXRZbWFFaThBVjkzOXJWLXBYN1I5d2p3TXpCVUNJV2xhNnJKZ1HSAcsEQVVfeXFMTnlEM2hDa1lEV0pFbXZ1Vk9jZVlIUzF1b21NVnRjQ1BMUzhQdlNlUGF4U0MxczJTS3FjWHA5enhQMlpSU2MybDQySXdKaGdGSndhMEhzTE5YU0V6UU83aWItcVR5YXBlNEdoa3cxZTNsalAybWFnMzk5bHpIbmV4cEpHWS1aQV91ZXl0bE5kZm0xc1ZudG5QaU5sMVpKR193UGlxVjJPSGM1MWtvTHhmakJEMHRmTkNNVnZJcXRVcFFZVHl5eFBjODNhbnB0RTlmMFNNSGNiSThjX1YzNnlsUDVUR2d0SUhCckxPOVJ1WG4wUFJOQkV3RGRvYU9LQ0Zub3I0WXl4dW9mMFFzeHdQQldReExqUjlpSEJwVXZCZkpBd1MwOVhFUmRhNkFlRFVzeXQxSjBoNEd0Qzg5VTRjSEJQWm1zblg0dVRIazE4WmY5MHNINFE5dm9kTy1YbGdrTzFHeEdKT0RHeVNpOXpwUlNkcGdORlJUMnhNU0N4d0kwbWhiaGd1SVR4TDlVVnV0NVEzNU80NGRqeHN0di1rdC1NU3pYN2F0OXhnRnBEUGJvcHpMWG9tZHJRR3hXX3JQTmlGalRQMGhLSVhwLTc2MHdpN3BUUGQweF9pa0dMTE1Ib2NrblV5TmJGc3FFa3hkaGlVdUt2SmpHZ1YtamhDQng4eFc5YjdzZk1aaE1NcTV4UTJPcUltTWxKYy04NzVNVTFkczQ1T3RWY2o5SWk4Y002MTlpa2laYlRJLUV1dUV5b2FveFg5ekhIMjA?oc=5",
+      "published_at": "2026-12-16T23:35:00+02:00",
+      "category": "خبر",
+      "teams": [
+        "الأهلي"
+      ],
+      "hash": "181f135aebc477e9",
+      "fingerprint": "3b2f8f88ddb664b6",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية",
+      "summary_ar": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية يلاكورة",
+      "body_ar": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية يلاكورة"
     },
     {
       "title": "جدول ترتيب الدوري بعد الجولة 11 - بيراميدز في الصدارة.. وصراع للحاق بمجموعة البطولة",
@@ -3710,27 +3770,6 @@
       "summary_ar": "4-2 بورنموث ضد ليفربول | امين عدلي",
       "body_ar": "4-2 بورنموث ضد ليفربول | امين عدلي",
       "lang": "ar"
-    },
-    {
-      "title": "الولايات المتحدة تنهى وضع الحماية المؤقتة للسودانيين بعد 29 عاماً",
-      "summary": "الولايات المتحدة تنهى وضع الحماية المؤقتة للسودانيين بعد 29 عاماً اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMimgRBVV95cUxPc1JxVG9DM2VRZFRsdWxocnVHTURaTVI2Q2k1Uk9fdmFuX2FqQWxBM0I5M19Ed2pnOWY3NVdIREktTGV3N0RmdFlMTWx3bkJnTm55UXRqUjloT3lYUjY3SHg4UWZlLVJsVjZFMlRmT0V3QUNXMzBleTkyLVR3cmNreVN4dTB4bUx1NDVxWEt1dU1VWnhTUlVzaHkzQTNUWndWazhydmVsODN6bzJhN3JqNjVreVBmdEdOMWs5UnZuYUVXS1IzUHhEWGVsWFVqVHc0TDFQSTRxV25sSFhEajU4cXoyZG1lM244WlhkWkhEeHREb2hDMFM0WDBKTDFLUlNKSXNZSzNuWTBYRnVpOXNKc2FSZjlST1gwa2tjRi1XbFMta3pMci1aZ1dhN0diSlNUUi1EVEh6M2RaVkhrSFB5RzFTd1hLa1BpZWZ3TGlMaVZENl9yaVZJMGhnd2FyYy1HVmRPM0kzQmtJU3hDMDctVHZqZHdwRURmZVo1OERBMzZqX0h5QVBGdDBNTjY2enpOVHhMQ0I1UV8xc1pJUzZjZUhPZUFHSzZUcGpPSmlyZjgyV3ZOWHVtY2wyYTd6WEcwdkhOaDRZbnd5UldPbEs4MmV6d3EwbjhPWjZhZ2JxWk50aXlXQWNndWZ1QWROQlVGU1JkSC1pbmlYT001ajh3eWlZcmpoTUVNZXVHb1RaSVZaWm9SOWpBUlpB0gGUBEFVX3lxTE52aE5xUmR4VHFOLXV0YUFEb2dPYnBpZU51UXJqMDBncThBSkNFbHhQeS1OVUJZaVpNSHRCdTNHN3Q5Vmttc0o4STF6MTNJQ1RsY0FJZ3M2aXZvN25CaWY3RDBOLVhMRlpYaWRaQmdLVHJaTUt3ZUpFSEZCc2JJYWpwdVE1clNkeUY2S3ZQZWdRcEFZR05XZXluVHpsT1ZUZEVLUzdQaVBYaWp1VW1pcWx0VUdHd2szNXZydkJaamhrTnl2VHpzN2NNZ0JXR3JCYXJZcjliMWFXU2JuVWg1YWdGbEtrRVlpYTNmLUpQd1E4Y0JEbVpQVl9DbEFmMWs5Rzd2MnkzaTJqUjVZX25HUWg4b0RWdm5qc0J3WGZoTWdCczYwbkN2T2hvX0tLMTQzNjY4STZVTWhLMEZrMnJNakVQVEt5Z3haQVg3SFdaVVpEZC16S25DY0NXWFpHUlg4SkVuZWZNeWUyZ1RwS2p5ckxxTENlYm5SaG5fNUFKQmpNeUVwWXE2XzFMMnhxb243LWlGbHdyZkVmMEh5cXJaU1d1cktsYkRxZEI4TUtxUi0wWUh2ZVVPd0JYWGJxdU9DZUk4MWJOUl9kTDQwaGlfT1gySHVWREtNS3lRU1A3WHJEMUIwNVVGUml1OEhYNzVNaXBzeDBXdU1Pc2U3Sk1IRlJrc3hrN25lc1VaMTV3TjN2bjZYaE8?oc=5",
-      "published_at": "2026-12-16T23:32:00+02:00",
-      "category": "خبر",
-      "teams": [
-        "الولايات المتحدة"
-      ],
-      "hash": "ff042b99fcac5355",
-      "fingerprint": "44f4b6289a33fcbe",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "الولايات المتحدة تنهى وضع الحماية المؤقتة للسودانيين بعد 29 عاماً",
-      "summary_ar": "الولايات المتحدة تنهى وضع الحماية المؤقتة للسودانيين بعد 29 عاماً اليوم السابع",
-      "body_ar": "الولايات المتحدة تنهى وضع الحماية المؤقتة للسودانيين بعد 29 عاماً اليوم السابع"
     },
     {
       "title": "El Hapoel no da opción al Burgos",
@@ -3958,46 +3997,6 @@
       "body_ar": "الاتحاد السوري يعلن عبر في الجول رحيل خوسيه لانا المدير الفني للمنتخب FilGoal"
     },
     {
-      "title": "الكشف عن حكام مباراة مسار وسموحة فى دورى الكرة النسائية غدًا",
-      "summary": "الكشف عن حكام مباراة مسار وسموحة فى دورى الكرة النسائية غدًا اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxNZTRybGtzRzIxQnRnSUl4VnE3cjNqUWM3RThvUlNuN2ZJb05nbDlsa0g3dkpKOF95ODJxZDlXbGd5MlFVamRfc2J0dmlSTGxJVVg4UkRWbEJpYWhIZGhLdFFGWUFuQ3dkWEZwMi1yaF9uODlZQ1hUeG1heEJUSmxFZG90RGlwTDVnOUFhVzRNRmFQWGlfYmVOekpuQVMxOWU5UEQ1bl9FNWJwMmpLNE1NNW1ad2pCYjFFWFY5cXVPWWJSLXhlM01Ibk43ZEU3YjJtUFJZTEFzZVFCMGN6dmVUNXQtV1lEbC13U2hLSkxmN3hYLXRmSU1sbTVsRkRSU1hkNndYRzBoRldETjVoRVpMXzlpS1hrZ0RuRFk1aTE5aTg2VkJEbnprNTJ3NHdpZkRDWHNHbUxZWW00b3NyTzdib2NvSkw5aG1uSmNYS3l5MXRlc3QtOW4zZzVaOWR4MXBHUTFTM1g4T0NtZmo5d2RUR29rQ0RXMmFLYmpNdzdkanFwVk53YmtxSWJkYmF6emVMUnVYWnd1M2tYZEJsNWpKc3JTZ0xNakRLWHo3N2Y2aFlBTlI1eU1hN0RsM09hTUZ5STFKNVJ5aDM3dWEtRHNFNGl6STNicW_SAdIDQVVfeXFMUDVyTDZGVFQ4Q3RzZGd3TmlyemZhYkNkNUVjWXk4dHZld09QTS1uX3h0OWFnWTdiRTlmZVRYVnpaRlpKZE9CU2Z6TlRQY2NfYjNoSFdFOEhiRUxxVlo0akowSi11YkZRQ0RGWkRuYVd0b2FpT2cybU9KV2ZmWWFhSmJnX2xHNUw1UmtqcFRVeGpQYlBNVzBXTjZqeVppU2tlV084VHhudWhHbFhPbkdKOUQzSUYwVFNtRjdZV1VTdnFXRzY5YUY4QmdXV0dDUk9wOEZrNkV0d0wzUGxrUzhNN2doc0hoUVQ2Zm8wOTRON0g1VlYzTmVNN1VFa0laZ0FhUHNnMFBvMlROLXZyZFZBOHVwM2lrVndkV1dVM05DYi01WDVlZjQ4YVZSMmZKTDQyeU53c3VJSW9ONDFvcVJNamxER2hzX2owX2FNZF9oWE5CT1VQTnI2eTNNdnd1cHdzOVBabDlHbm90Mmx2SmplOEVWNUNYajhncUdtR2pSZHBZRHN3RzNOVHhPd0hkaHBpR09JcGVFdmgzRlNZbzN3d25lUHU1LWE0QTBrbU02UmtVZS1vVTJ4MjA1T2M3N29aWWhjUVRUQUx2SHRXVHBmVGNLUQ?oc=5",
-      "published_at": "2026-12-16T23:17:00+02:00",
-      "category": "تصريح",
-      "teams": [
-        "مسار"
-      ],
-      "hash": "57ba1737bdba0c3b",
-      "fingerprint": "6f1271c635814ec3",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "الكشف عن حكام مباراة مسار وسموحة فى دورى الكرة النسائية غدًا",
-      "summary_ar": "الكشف عن حكام مباراة مسار وسموحة فى دورى الكرة النسائية غدًا اليوم السابع",
-      "body_ar": "الكشف عن حكام مباراة مسار وسموحة فى دورى الكرة النسائية غدًا اليوم السابع"
-    },
-    {
-      "title": "شوقى غريب يعيد ترتيب الإدارة الفنية استعدادًا لروزنامة المنتخبات في 2027",
-      "summary": "شوقى غريب يعيد ترتيب الإدارة الفنية استعدادًا لروزنامة المنتخبات في 2027 اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMitwRBVV95cUxNR2MtSE5Ldlo5c3FTaUNnQlhrekJOZGJocTVsMHNXUUpMQ3JRRENZVERWR0RoVjhldjA2MWZtU0dIS0pjMW55cHdGSDREZVpqZUhHS3Z4OXk2YkZwa0JGelN3NXVjZk55UlhKZFdTQjM1NEJfMmRTcmhNLU55TWJWcnE2U3U5SHZFV2Jjb2Q3QS1lVjBQN0pCdkw1LTF2Y2NxVTd6REYxR3ZidTBNUDFmYzNPdXZZbjk4blhnZkVUTmluOVFnWGFscUFobEM5UnZBRGt5Q1hqamdxNHFDdVJaR3hVZVhNT0ZsOW9renpYd1N1X1c4N1k5NGxhdXFmc3YwUUhGc0RmS2NtWGVxRXJPY200VERsUHNmYVNlRG50WVB2SklXOW5YQ1llQkcxcWpaYm8wVU1IMDNxZUxxczlCRXFGMFVVUEZoOWdaWEUxbXNTZmF0OTdiU0YwVDItWHJvWFFKVURheUNPeXNPVmRCdTQ4WW0xRFdqOGRiaFZVbXJVMk1wTVdwbkl4TjdKOFZsVHIzeVI1VEIzdzVPLWE2Vk1LMmh0dDQ3SHU2aGV6TVNBZW9LMGg5R2Z4eEM2MDltRVQxV1Qzd3o2aTBodGJIejhWUEFoMGxab2ZrUTRIMC1KeUxjRzc0dV9yczVIRUtJZ3Z0LWtRaEU3TmFHVDdfaVpVSlE3dWpJMjFlaW84b1ZYbDU4NnNudWgtUjJzUGpSWkd6NWhFclYySDJuTTNteDNCY1d5NUnSAbIEQVVfeXFMTm92YjZleG1fTnlTNkJSc3FQbHNOS080TklfY1M1Ml8yVWNpRU96RlVDUm9aQmRBUFVyc1VHTm5FTXQxUkJMVzZwS21tZG8zZHo0Sy1lc1BsVVF5ejNSOVFqeWhTbjVzeEV2VlRSNTMyZ29ncndzcjVnMWVpR0g4dHpsTkMzN0tVNzZxd1Rxc0V6TmtWSWc3X1JKRnhMOXFDcG9pVDhpeUFpS3JCRVpLNXdMX2hwZ3g3aXRmTUZPSFJ2OGRock4zTHluWjVNRHVGSFhsRjFRVUowd0lZdHlFR0tzamdYTVl5MVFpYm9abjJLZXRZREFPd1dDQ1hIcC1iR0FaVlV4YkFwRUZ6NU44N3JTblN2eEVSSkhscC1ieHF0WXFqclNLT1FzOXRlYjlWb0pkdEhERGVZREhhZnVlX1hEV0dLX2JXUVhtSFdMdGZObmYwd0tscmNHYVYySzJpREwyb2dZSUNXNGhSMzh4UVRhSWFWRWJ3Q0d6SWZGOUhyYndTbVd2OWxSSGdiWUNEWk9HOFZZanVSMWxhM1lFMEROZEF2T0dmOFhKY0ZlS2ZLRWhyME01Z21lSkRvZC05bS1KZGNpbGVlM3EzTEo5QWdLUTFpWUNOTUJYaWlLTnRFMzgzTExMdGg1ZFdjeWt5TFRPZkFucGpQVXRfMjMxeXhjdnJBMTI1NDVMdFd3VnRWYnpsckR4bllJbTVfWTFDMEtoNUpNQ19BWVIxRzhBc2hnQQ?oc=5",
-      "published_at": "2026-12-16T23:15:00+02:00",
-      "category": "خبر",
-      "teams": [],
-      "hash": "82ab78efa227d53a",
-      "fingerprint": "d68387095204f1b7",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "شوقى غريب يعيد ترتيب الإدارة الفنية استعدادًا لروزنامة المنتخبات في 2027",
-      "summary_ar": "شوقى غريب يعيد ترتيب الإدارة الفنية استعدادًا لروزنامة المنتخبات في 2027 اليوم السابع",
-      "body_ar": "شوقى غريب يعيد ترتيب الإدارة الفنية استعدادًا لروزنامة المنتخبات في 2027 اليوم السابع"
-    },
-    {
       "title": "ليفاندوفسكي يجيب.. ماذا لو تلقى عرضا للعودة إلى بايرن ميونخ؟",
       "summary": "تحدث البولندي، روبرت ليفاندوفسكي، نجم شيكاغو فاير، عن موقفه من العودة لبايرن ميونخ، لو كان النادي قد عرض عليه الأمر. وتسببت الإصابة الخطيرة التي تعرض لها المهاجم الإنجليزي هاري كين، والتي ستبعده عن الملاعب حتى عام 2027، في فتح باب النقاش داخل بايرن ميونخ حول إمكانية التعاقد مع مهاجم جديد خلال فترة الانتقالات الشتوية المقبلة. وارتبط اسم عدد من اللاعبين بالانتقال إلى النادي الألماني لتعويض غياب كين،",
       "full_text": "",
@@ -4164,25 +4163,6 @@
       "lang": "ar"
     },
     {
-      "title": "Ramírez: “La guerra híbrida que nos ha querido montar algunos aficionados va en detrimento de nuestra masa sal",
-      "summary": "Ramírez: “La guerra híbrida que nos ha querido montar algunos aficionados va en detrimento de nuestra masa sal Diario AS",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "AS",
-      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNOGUzRHZ0MW9BVW5Xakt3UU5SUmtsQmR4YUEwRzJZTEJQQmwtbWlmbE1uYWhlSzJscmpSREFkSlBBejFuazJhbnlscG9jNlNNY0lxTjdiTkUyRmFkc1dmMzRPX3hXLWdXT01lWWVlRmh1UXd2WEpWTDNaSW9tbG4zZFFIMTAtbTlOaXlJdWNEY2xnNUR1YTFKSkJqVXl0TU1hSEhyYlBRellMTFV5QzJ1eW05SU8zYkFFS1pCTHp5RnFRLWlzbjdJZHZsLV82TmFDa3MxcGZsTEM4SmQ1Z2FuUWJnblJWM2ZpM2fSAf4BQVVfeXFMUHdQUG1rYVVVUVlRNHNTaHMzd2lXX3hDU3VjZlkyTjhPbi1TMlprUXBBekpoM2dueEhBZi1pdzJOdDNuYkFJdnF0TGFNM2J5RDVVZTZiMW5fOUlUajhERF93T3A1azhmZ2E2anJ5cjR1c3ZER0JNVVFSTmVTbi1qNE1GOU1sVTJDVF80X3ZqQzd1aUp4VnBHeEpFSjlhZnNiNWVoRmdxQml4Y053OWxFcVo1UXA3bmRWYkVYTHNWMV9pR2o3MEVmRWJsbENaQlZHaFBEWjVxbDY5OXFuRVVBTFNGd1BwcHU2cW5QN1BOWWp4RGE1SmNEbFhGSWVpY2c?oc=5",
-      "published_at": "2026-12-16T23:01:14+02:00",
-      "category": "خبر",
-      "teams": [],
-      "hash": "f8066591a6582c7b",
-      "fingerprint": "1a2992391f5cddad",
-      "source_kind": "",
-      "title_ar": "راميريز: \"الحرب الهجينة التي أراد بعض المشجعين شنها ضدنا تضر بكتلتنا الملحية",
-      "summary_ar": "راميريز: \"الحرب الهجينة التي أراد بعض المشجعين شنها ضدنا تضر بجماهيرنا Diario AS\"",
-      "body_ar": "راميريز: \"الحرب الهجينة التي أراد بعض المشجعين شنها ضدنا تضر بجماهيرنا Diario AS\"",
-      "lang": "es"
-    },
-    {
       "title": "مدحت شلبي: الأهلي بيدرس ومنفتح على فكرة رحيل يوسف بلعمري، هو مصاب الان بالصليبي، بس هيبيعوه إزاي وهو مبيلعبش، أنا شايف إن الأخبار دي سابقة ل",
       "summary": "مدحت شلبي: الأهلي بيدرس ومنفتح على فكرة رحيل يوسف بلعمري، هو مصاب الان بالصليبي، بس هيبيعوه إزاي وهو مبيلعبش، أنا شايف إن الأخبار دي سابقة لأوانها.",
       "full_text": "مدحت شلبي: الأهلي بيدرس ومنفتح على فكرة رحيل يوسف بلعمري، هو مصاب الان بالصليبي، بس هيبيعوه إزاي وهو مبيلعبش، أنا شايف إن الأخبار دي سابقة لأوانها.",
@@ -4223,25 +4203,6 @@
       "title_ar": "جدول مباريات اليوم الخميس 17 ديسمبر 2026 .. القنوات الناقلة والمعلقين",
       "summary_ar": "تعرف على مباريات اليوم والقنوات الناقلة وجدول المعلقين يشهد اليوم الخميس 17 ديسمبر 2026 إقامة مجموعة من المباريات الهامة في المسابقات العربية والعالمية. وتستمر مباريات جولة جديدة في دوري المؤتمر الأوروبي وتقام مباريات جولة جديدة في دوري روشن السعودي إضافة إلى مباريات جولة جديدة في كأس ملك إسبانيا. وفي هذا التقرير، نستعرض معكم جدول مباريات اليوم الخميس 17 ديسمبر 2026، إلى جانب القنوات الناقلة لهذه ",
       "body_ar": "تعرف على مباريات اليوم والقنوات الناقلة وجدول المعلقين يشهد اليوم الخميس 17 ديسمبر 2026 إقامة مجموعة من المباريات الهامة في المسابقات العربية والعالمية. وتستمر مباريات جولة جديدة في دوري المؤتمر الأوروبي وتقام مباريات جولة جديدة في دوري روشن السعودي إضافة إلى مباريات جولة جديدة في كأس ملك إسبانيا. وفي هذا التقرير، نستعرض معكم جدول مباريات اليوم الخميس 17 ديسمبر 2026، إلى جانب القنوات الناقلة لهذه "
-    },
-    {
-      "title": "ليست مجرد فاتورة مدرسة.. كيف تقدر محكمة الأسرة مصروفات تعليم الصغير؟",
-      "summary": "ليست مجرد فاتورة مدرسة.. كيف تقدر محكمة الأسرة مصروفات تعليم الصغير؟ اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi7wNBVV95cUxQcjgyeDRLVDlvdFdOSkN0enVhTnhGcFdCRFBEOW1SbUdzUGZfMzVtNGl2OWdWTmk0TmctZy1nUFZTQ0hkN043czlQekUycTN3S2k3YTVxSlBrdkF0NUctYl8tdnMtWEVRNDcwajk1QkktYTNMaUdvTzFHcDgzYXM5VjRfcGJXTU0ydjhVZThKalRaZ1pUdVFxOG9LR1FEWlZZZUVnWFNESEIwOXdjYTF3YW1EOWpZVjF3RVNncVNzRk5PSTUtMHdwcTZRM3hrbTA3emN4cUJ1Z3BfZkhpbzliZ1VUd2ZSa084bldhdmQ2WnF3XzJQVVh1ZjFBRUpiM243QWM1TG5zLWdvZ2xDWEJYdGRTSjQ2cGwxbjZFVl92djFpbjRVOVJoWEVSVG4xUmJ4VmN1ZUVvTE1qVnhwNHd3ZHZWX3EyczRBbGdRVmVtY1VOWFlhVmR6cDM5dWN2VE5JLVM0UGJvWjNRZFM4Q0JIdjFZU19WSTdjb0FvYXdULUdqcTM5UWp3WGJLdlVCblllTXN1alZYYkIzWV9aM01fZ1lEanJhazhiSGkzTTlSN281Nnk2MXNXV3E1R1VhaC04Ql9YX3pWaXYzUUp1MlZDNkVIWVBiMGVuakdacUk0b2dGSU91VG5xancxNGJSQlHSAeoDQVVfeXFMTWRQaEZHXzNvcUdmQzN6M0ZQdWdqTEt0UE1tRGhEbDlmY09OcVlwWjZBX0lZQ2RqQlBINUhiNnpjeFNtVmhyWThmRFJ0TWpVNnowQlhKU3NDcUhwenhocV9XbUxMT1lWWmN6aFM0WGhMVWU2UWFmaTNCak1Jd3ZwZEdxWU5QNkhwRXMzMldEcVFJS1p2VUhYV1I2UDFpZElySUptS1lGR0sta2VEdFpQM2M3QXJKeS0zUmZ2UURzOXdTWDdfMmRDT0N6aVo0TVdNMXo5U0IwYjNNVktHTEQ4MnV5ZjJ5c1B2c1pINHd2ZmFxVkJUOHFubVdCdmkwWTl4VFVNdE1WUk9zd3NVcUdmMGxYTlR2Y3FaVGIyNDltSjNWakZTSnJ2b1I1Y25XRGVzNTYwSE42Q3hka1ltNnp3S2pyRTlhMVN5UEZWZnVZY3FtcndZS3FTSHU5N25RS3VtejV4dnhVYkVDZXhSMUNBWUlLTFlhQ1JXR1RLMjZhZldueklSMjI2bl9zdUxJZTFKMC1HV3dJeW8waVNkU1VvTHBJQ2Ftc1l2bzVWTmpVQ0dBa1A1QmJ3SkNWVjRYb0RrM09ic0ROanI5bUxEV2VCRWRBLWo1YXFrdWxxeVNWYUhnQVBPc0wzMDFFdw?oc=5",
-      "published_at": "2026-12-16T23:00:00+02:00",
-      "category": "تحليل",
-      "teams": [],
-      "hash": "f1e780f36b6068de",
-      "fingerprint": "86dd2eb390deaa32",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "ليست مجرد فاتورة مدرسة.. كيف تقدر محكمة الأسرة مصروفات تعليم الصغير؟",
-      "summary_ar": "ليست مجرد فاتورة مدرسة.. كيف تقدر محكمة الأسرة مصروفات تعليم الصغير؟ اليوم السابع",
-      "body_ar": "ليست مجرد فاتورة مدرسة.. كيف تقدر محكمة الأسرة مصروفات تعليم الصغير؟ اليوم السابع"
     },
     {
       "title": "Ronaldo reaches 990 career goals in Al Nassr win",
@@ -4514,27 +4475,6 @@
       "body_ar": "اتساع الفارق بين القطبين.. جدول ترتيب الدوري المصري بعد ختام الجولة الـ 11 يلاكورة"
     },
     {
-      "title": "غدًا.. فصل الكهرباء عن قريتي الضبعة وبقلولة وتوابعهما بالرياض",
-      "summary": "غدًا.. فصل الكهرباء عن قريتي الضبعة وبقلولة وتوابعهما بالرياض اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi_gNBVV95cUxPdFNqV01nbWhrNWRObmI5ZUk5YXRTM216RUU0NmVUWEFGenJ2SHprY2haZ0E2NGZOZjhjckJhWmdSYXNyVF9WTlZPZGM0MWFadFN5WE5GaFlrVm9Hckhwa2c2cThuNjNHMU1VRDJZNEtnbkh0R2JlbGlJb1VnWlpHbWZfU3RValJCUDZMVndpVzFOOHBmT2E1OTVXdjRncldaT1g0eE11bHk2WDRYNENmQVo2NVllb2NRNXphbm0tNzY0ZVd0ZTBsbjZESnRSRzA0ME9vSnJNVTlfa2xIWlFtSWRhVUEyQldLMk5DUFloMk5qbnJMdmdCZEJjRjBsRjRSRWtkM2haeTNlSWVGZG9CbFJkSTdMdENCbUFXMVk2aDM2djR4NE1qNjNyMEE1UXRYMkpuc1duZ3VOR2Y1RnRVaFpsUUU3SFNjQlU0LW9hLXp2bHp6Z2dDbTcyUWVXM3hWMFZOMUpoMjNWQjRYYTJYWEsyMnRaaEVRVTFHNWp2ZVZnNUNGcHFVWFE3YWd1dnBpZ3VwYXlmYVpoU3FiYlU2UUkxdjhhQ0FFRzc5eV8yUWpQYXNNMTQ0QUdQM2ZTNzRYY3IzUkdfRzZQMW1Famgxb19Pd2s1WjJSQXhaZHZDZzBBTlc4SjQ4dmI1NmZkTzZsRzlKQ1pVUXJlZURWNXfSAfgDQVVfeXFMTTRsclhDWHFWRGNsS09mdkdsUkxZdUZTaFhDUHVla0lDUU14bHdvdC1QU1lqejI5VVd5Sk4tVjdhUDhpSTB3RTNlem44X0tKNGFfaHpQYk41a2VicEFqXzJTNFo2SEw2bGstRXI2d1RRekZjTG00eDM2OU9YM1RSSVJoS3BUT2dsQjJsSDBPVTh2SGU3cXZISXVoV3lBbWNfeGhBUU9BR3NSXzVjMlN4TDF2YnRKWk92cF8tcFBKNEJzWFg4Z1g1X2htLXNJRzh3R1pWVlRCVnRkSzRuUWNDYVZkeWdJYTNpQTY0NFJJLU5jSllpb2t6RnY0VlRrcWFHMEdaRXNVOFhkZnVoQjd4RjlRZjZONzYwTllrdEtkTGRqZ1VLalRaOTRuNmRRTGRYYVlfd0hta0FmSVVGSjk1cGh1YTdWbE1NeDd4OFN3TWlFY0ptcTRUMzZpTGgwdHVGQVpXNmdPSDY3X3htdHdFUy1KNFQxTm1FblZkVUFCUF9NN3B6OExybzI4SXB2NGs3UXdNLXJoZnVrZV8weVN4TGdFbnItdXgwUmdaM01xWjZpMWloTTFERnFaN0YtbmN1SGFMcl9uYTZod0dPRnpITGFTNnA4bTZQZkM1RmE2MEdNeEZfTE9rOHp0OURvM1MweTFHcGQ1YTZL?oc=5",
-      "published_at": "2026-12-16T22:35:00+02:00",
-      "category": "خبر",
-      "teams": [
-        "الكهرباء"
-      ],
-      "hash": "e525a362b047705f",
-      "fingerprint": "33b102555d4f2b08",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "غدًا.. فصل الكهرباء عن قريتي الضبعة وبقلولة وتوابعهما بالرياض",
-      "summary_ar": "غدًا.. فصل الكهرباء عن قريتي الضبعة وبقلولة وتوابعهما بالرياض اليوم السابع",
-      "body_ar": "غدًا.. فصل الكهرباء عن قريتي الضبعة وبقلولة وتوابعهما بالرياض اليوم السابع"
-    },
-    {
       "title": "'A bolt from the blue!' - Hayter stuns Barney with spectacular 135 checkout",
       "summary": "Gemma Hayter's stunning 135 finish saw her take the lead in the second set against Raymond van Barneveld.",
       "full_text": "",
@@ -4659,27 +4599,6 @@
       "body_ar": "كل ما تريد ان تعرف عن مقاعد إفريقيا FilGoal"
     },
     {
-      "title": "مراسم تتويج باريس سان جيرمان بكأس القارات للأندية.. فيديو",
-      "summary": "مراسم تتويج باريس سان جيرمان بكأس القارات للأندية.. فيديو اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi3gNBVV95cUxNZE5YRnZZdGsxemdYbktTY090ckxQdzNZeXZYZVFkQ1ZqTkdyTW11Z0xqR1JzdTRvSEJjRzVjM1JCTGFVVm9zS1VPQ3FSU29Ic2cxb1UtdGQ2ZVR4czFDUWFvRXh1WnNncmFnNnUzV3BRbC1zcUs4RzBzRDFFQW93MVpvT0hjOVVwUWQzS0xKaGR4dUJ4TGNiUnpsTF9IUFZNeVNxNEVSRVZQajZ2SENsM29PN19WcFBabFNlM1lDM2xtVzRwX29fMGJfbVJ6bEh4V1czTl9iQU51bFhsYlZ5azg4dVB4TTNuZURGaW1zQm5hWFdZUlNyWkJRRGFtNVhmcVh4UXVyTkFYQTVvWmRENHdUZGg1VVRZTS1NVnUwQzVIR0tuR0tLbTRIblNycU9ZT1VUUVp2TWl6YlN1WlhVTjByRDNRNEdIR0JSc19qTzk0M3ZXS0ZxcFBRR2RvWXh5ZWdwdW5aNFBzeEkyMkRadjVZa1l5YnF2MWdhRHdfMkVnb3ZwdF9KcHNlLXdTOEFDUzR3dHo5eGVkei1GanV6eHY3d2R3eDhrM195WHVqUE16ZVdEZ01LanpELTlNOVZFb1g2NzBtWGY5MjBjUjZXaERmM3pRWnF2dHVPbllB?oc=5",
-      "published_at": "2026-12-16T22:19:00+02:00",
-      "category": "مباراة",
-      "teams": [
-        "باريس سان جيرمان"
-      ],
-      "hash": "819265f7565608e8",
-      "fingerprint": "645d52e0094126ef",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "مراسم تتويج باريس سان جيرمان بكأس القارات للأندية.. فيديو",
-      "summary_ar": "مراسم تتويج باريس سان جيرمان بكأس القارات للأندية.. فيديو اليوم السابع",
-      "body_ar": "مراسم تتويج باريس سان جيرمان بكأس القارات للأندية.. فيديو اليوم السابع"
-    },
-    {
       "title": "🏆 | دوري المؤتمر الأوروبي",
       "summary": "🏆 | دوري المؤتمر الأوروبي – الجولة السادسة ⚽️ | أياكس أمستردام 𝐕 خيتافي 🏟 | ملعب يوهان كرويف أرينا 📅 | الخميس 17 ديسمبر 2026 ⏰ | 20:00 بتوقيت غرينتش 23:00 بتوقيت مكة المكرمة 🕋 #أياكس_خيتافي #ConferenceLeague #SportsDesigns #تصاميم_رياضية",
       "full_text": "🏆 | دوري المؤتمر الأوروبي – الجولة السادسة ⚽️ | أياكس أمستردام 𝐕 خيتافي 🏟 | ملعب يوهان كرويف أرينا 📅 | الخميس 17 ديسمبر 2026 ⏰ | 20:00 بتوقيت غرينتش 23:00 بتوقيت مكة المكرمة 🕋 #أياكس_خيتافي #ConferenceLeague #SportsDesigns #تصاميم_رياضية",
@@ -4764,25 +4683,6 @@
       "summary_ar": "⚽️ هدف كريستال بالاس الأول كريستال بالاس [1] - 0 سندرلاند",
       "body_ar": "⚽️ هدف كريستال بالاس الأول كريستال بالاس [1] - 0 سندرلاند",
       "lang": "ar"
-    },
-    {
-      "title": "لجنة الحكام تعلن أطقم تحكيم 4 مباريات غداً فى الجولة 17 لدوري المحترفين",
-      "summary": "لجنة الحكام تعلن أطقم تحكيم 4 مباريات غداً فى الجولة 17 لدوري المحترفين اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMiuANBVV95cUxNQ0t0UGdRV3NjNkc0SkpYSFl2ZTRoeXdjTnNBVlR1d1BFaWtuV1RLbGp0dC1zYUR6RU52TUlQUklFdTVvSGp4R2Zoc0p5M0k2alMwUGYwakZTd1BicmtZUEVrbDJKUG4wclI1QXBxdFJWeUpaUUNrdktYUHRBU2Z0dzVILUxTWTBiNmtHVFd5UmZQYkVtYWtPT1NNbGw1WFI0T216bG5oNk1jaC1BbXVKeTFxY0Z5SHVrdzdGcjY1NXFwWUxyRFh2UU40akU5UzJpdW9Ma0N0MWM2VHA1TjlCRWIxdW5odVFqM2NyWDVzbGE0ZFhmT1JqTGdKcUcyQk9JaWRXbzNucjd4WXNLVXJCUFR6QmdlejF1VXNyNGg4TDFhOVR5WDRBeVJTMWpiekFTOEhialYwalFrcFQ4T1pMeHF2b3BMMEp4c1htUzVZOUV3LTMwWF9CaXBiczF0YlNMaDBJS3pBX0lYVlRIWkd1LWRJY0JEMGpNX0lrc0tMVDBFdkRIRHE3M2xaejdhb0RQZjZTWU14UjA0eE42RjJ4RHhRZWNUMmpQQ2Q2cWctUjcxRzF3U1AzSQ?oc=5",
-      "published_at": "2026-12-16T22:14:00+02:00",
-      "category": "مباراة",
-      "teams": [],
-      "hash": "fc416c9c10a5d94e",
-      "fingerprint": "c0142fdc0f7f2842",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "لجنة الحكام تعلن أطقم تحكيم 4 مباريات غداً فى الجولة 17 لدوري المحترفين",
-      "summary_ar": "لجنة الحكام تعلن أطقم تحكيم 4 مباريات غداً فى الجولة 17 لدوري المحترفين اليوم السابع",
-      "body_ar": "لجنة الحكام تعلن أطقم تحكيم 4 مباريات غداً فى الجولة 17 لدوري المحترفين اليوم السابع"
     },
     {
       "title": "Oficial: Sergio Pellicer, nuevo entrenador de Universidad Católica de Ecuador",
@@ -4910,27 +4810,6 @@
       "lang": "ar"
     },
     {
-      "title": "الأهلي يعلن تطورات الحالة الصحية لمحمود الخطيب",
-      "summary": "الأهلي يعلن تطورات الحالة الصحية لمحمود الخطيب اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMiowNBVV95cUxOc1ZUZUh1c3B4b3hkSTRTMW9uZUxlZkZwSFRvNUtuX2dUbzJNc1d3STNJcHJGcFdtcktwNDFnNmZBVWNTS2k1YVVjQk1vQW5TVVJHdlUzWnhKN21BM2QxUkhBZDBCdm1odXVtWFpyTi1xSEtQM2FkLXNFMTJUbFh0OHc4OXFmX0xoQXROZnhkUURmUEVPdW1qd1JNVzZXVGlNd1JIUDV4Yjc5SkYybEFocmhHb25nS0xHUTloOWxvdFBQR00xTHlrcU5EOXRDdWNPZzhlOGd0T2dlM2piTWgzSVhXczdDQVJuQVRVOWFHUjloYVIyTl8tcTlsbUFBbGU0MER1b1VFODBTQkJXU2NuTmJhRktWblhiZWRJTThZVVJLaDBDTURDUGhnNU0zd2djbWJMNW9HaEpxaFl0aExhdW45bDVtLVFfdjBQLU5NcUZtQVJFT09FaFRiREs5SlJNWkpmZWwzWGVPNXY5TjJsSHFYQ1ZZLTBDQmtkRkNWSEdxY2V1OXNZbGpNd2pVaHFPWDdhSEpUZ3NzUVpsOWNUV1VnUdIBngNBVV95cUxNOWRubzNvVUtrcWdZWVQ2US1peUpwaGtiLXF1YWtneVJva1BwRU1WVjVyekhlc2s5WENCQVp6MDRDM3JzeEwtTkVUXzJZenNQQjVLS05mRnF2blZmREx6N0h6N3pvOFdLWGhCRktPMEd5VHRXRzl1QjRXRkQ1TWZKd3JKd0ZPV0o4Vi1oNjl6Uzh5Q3JEUms2a1JfMmVfVm5wRWhISlByekljS3hNVEJvd3Z1VFplZTVtVU9NS3NZeXdJLVlPdkt2T21UWENYNDE5N1M0N215Wi0taXVrLVFmS2R6QnEzOW9DY1ZUWGN0UHFPYXRnTEc5ZGNoNU5nMHdCREpvRUthbzBwUXZQNjIzb0tGMmN3MUpKOXhTUWU1cWplWHpQT0xjRUN2ZWswZHNLenNraWd4dDJNN0k5aUVhNlVNcG9VUHJmRk95V1JpYjVvdGRXcWU4ZWFaT0lhdGpab2NrMnhYQkpzQjVMZHpOTG1FQWFXMnBVdlA1aDZRUHgzU3p1dllReFZFWnRKZjdkSFo0Qm5Eb3FydHZkQmc?oc=5",
-      "published_at": "2026-12-16T22:11:00+02:00",
-      "category": "خبر",
-      "teams": [
-        "الأهلي"
-      ],
-      "hash": "5ec9c8a3921a1935",
-      "fingerprint": "920fdab9de1f67d6",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "الأهلي يعلن تطورات الحالة الصحية لمحمود الخطيب",
-      "summary_ar": "الأهلي يعلن تطورات الحالة الصحية لمحمود الخطيب اليوم السابع",
-      "body_ar": "الأهلي يعلن تطورات الحالة الصحية لمحمود الخطيب اليوم السابع"
-    },
-    {
       "title": "• 🗞 #خــبــر »»° كارلوس مونفورت :",
       "summary": "• 🗞 #خــبــر »»° كارلوس مونفورت : 💬 مصادر من داخل غرفة الملابس تؤكد أن غابرييل جيسوس اندمج سريعًا مع الفريق 💬 وأظهر موقفًا إيجابيًا للغاية خلال التدريبات 💬 كما تأقلم بشكل طبيعي مع الروتين اليومي للفريق 💬 وهو أمر يحظى بتقدير الجميع داخل النادي ❤️ .",
       "full_text": "• 🗞 #خــبــر »»° كارلوس مونفورت : 💬 مصادر من داخل غرفة الملابس تؤكد أن غابرييل جيسوس اندمج سريعًا مع الفريق 💬 وأظهر موقفًا إيجابيًا للغاية خلال التدريبات 💬 كما تأقلم بشكل طبيعي مع الروتين اليومي للفريق 💬 وهو أمر يحظى بتقدير الجميع داخل النادي ❤️ .",
@@ -4948,49 +4827,6 @@
       "summary_ar": "• 🗞 #خــبــر »»° كارلوس مونفورت : 💬 مصادر من داخل غرفة الملابس تؤكد أن غابرييل جيسوس اندمج سريعًا مع الفريق 💬 وأظهر موقفًا إيجابيًا للغاية خلال التدريبات 💬 كما تأقلم بشكل طبيعي مع الروتين اليومي للفريق 💬 وهو أمر يحظى بتقدير الجميع داخل النادي ❤️ .",
       "body_ar": "• 🗞 #خــبــر »»° كارلوس مونفورت : 💬 مصادر من داخل غرفة الملابس تؤكد أن غابرييل جيسوس اندمج سريعًا مع الفريق 💬 وأظهر موقفًا إيجابيًا للغاية خلال التدريبات 💬 كما تأقلم بشكل طبيعي مع الروتين اليومي للفريق 💬 وهو أمر يحظى بتقدير الجميع داخل النادي ❤️ .",
       "lang": "ar"
-    },
-    {
-      "title": "4 نيباليين استهدفتهم إسرائيل.. قوات حفظ السلام تكشف عن ضحايا العدوان بسوريا",
-      "summary": "4 نيباليين استهدفتهم إسرائيل.. قوات حفظ السلام تكشف عن ضحايا العدوان بسوريا اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi6ANBVV95cUxNZXltYUJiMmFSOFh1M2RNRkNfbUo5SW9WeFN0RTJoQ2xyV0s5bkhNUkdYMFFrb3hTRkVMS0FVUWJRTDZoc0ZTZFhkc1VVNDVvMlRQODJvX3pCUXBqOG44VUxOYWZFbGQ5dzRXRXJwT3VvUkZSVVBBbU1EZG41Sk9mcHBEcU5ZTFlLWTRtdmE3UXlTTXFOei02N2c4aDRwVVBENEJDRG1OdUtFX3FyT2w1SEZ1YzJzYjJ6TlhsQmh0QlpZM1pjdEkxMmw0UlhjVTBPb3E2YkU5MnlFTGVDRlo1cVc2QTdLbUpIZkdaSW04eWdtbGdMbGoxQThsTFp6UkFNSFczSUk2UW43bk5hNDE1akppTnZhMW84OUR2dUVlM3huOXZIWDlQM3hsYVFMenRhSlFhZ3RZZ01ER1FpX0ZiaWJZd0NUVkstSnFvdUtjWmR0OXUxeWVEcmpaTnlvV3p2Y1I3TERfYmhtVzFDLVptbUMtYnh1RER5X0FOZXd2SDh5bENON1JPVE81NFhjZllJc2p1SEExUnp3YmJuTTY1alhFMlV1WWk4YUcwQnNjTC1XQmFlX0xIY1M4NTlMNEFsUjFVOUFVQ1Rnek4xYUVKaklrOXMtaEtKOGZybXFXdXhiaWl3aFdsatIB4wNBVV95cUxNTzg0MFBTcXlINDJpQTZ4WjZmMmVfX0ZWTjBMbk5mekVFMVZ1MnlPa0Nna0J5Y3UwMzRSQ1QxNDhNYTlLUVZLT3lHRVE2ek5vcm52LU10RDQzMGszS1pFU1g4TmN0SnI3VG9YTEE3Y3FaU1FEb3BQVnhfVVk1TTQ4LV9JdDNPeVl4aVFIcU1DOEhyaFJ5NmJqZldnWDFmRjlhSmtFTFJMbGd2NmtfemdSSGlWWWVYTzJPaFdiLUZFM3dreFpyXzBTWVdPd1B4TFRmQWh2TDBrdWhLemE5RlI4S2RKNkNfR3plSGplZEtlcXhkVy1uMnpscVh6RFZnU0tBT3VvcjcxWnZSXy1NaEcta1dteHVLWVd5LWtOTGg2bUtRc3h1b0tKa1RxNjhlR25rUFNGWGN5M2h2YndNWDI4WHRyZ3E3clFKZi1kVTU3VWZVeVA3MEdwQ2VydktjbjB6LVdWWXdldG1hNjAzMm4xdEwyQ2xvaHdCYkpIYXo2a0J0SWtMb1psNVczUVV5eGtPVlNhQ3NHdFBSRl9yYWJ2MWlrLWUwUDk5QXR6VVg2dEVudXBKRGFJSFlHQm5PMHUwekxtdHJaWENFdTQ1VEFYaTZ6WUIzWXJLZXNxZFczUlFvN1E?oc=5",
-      "published_at": "2026-12-16T22:09:00+02:00",
-      "category": "تصريح",
-      "teams": [
-        "إسرائيل",
-        "اسرائيل"
-      ],
-      "hash": "ec2927f66ebe7a1e",
-      "fingerprint": "afe8f80b7b9cef3e",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "4 نيباليين استهدفتهم إسرائيل.. قوات حفظ السلام تكشف عن ضحايا العدوان بسوريا",
-      "summary_ar": "4 نيباليين استهدفتهم إسرائيل.. قوات حفظ السلام تكشف عن ضحايا العدوان بسوريا اليوم السابع",
-      "body_ar": "4 نيباليين استهدفتهم إسرائيل.. قوات حفظ السلام تكشف عن ضحايا العدوان بسوريا اليوم السابع"
-    },
-    {
-      "title": "الداخلية تكشف ملابسات فيديو إتلاف كاميرات مراقبة بسبب خلافات جيرة بالبحيرة",
-      "summary": "الداخلية تكشف ملابسات فيديو إتلاف كاميرات مراقبة بسبب خلافات جيرة بالبحيرة اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMipwRBVV95cUxQMTN0ZGtGNE5maDBqei0wOFVBSkZmMGVzbWFaVmczTXBsbE0tdWM4bVBlODhJSGZmc3RMbnNDUTExeWR2WkQ2amxwbXRXcHMyMzlqbENIcl9vZGQweHpHMlRvLUZVdjRxelRndFdLUG5UMExGSWxKNnR3blhEbnl5eHBCNUlQcHdyUUZBMkZRWDA3UEdXcm5IdURsTTgtNmtmTzFha21XaW1SRVFzQXMwUFg0b3NNZnNhZjdQS2dFQkJ3UFdUaDl6ZE5hbC01VFdDYWNnNjRTcE5zWHFQZUhjd1lJdkVwWlhYckJEbHNxRVBIelowb2pIcWN5ak00YTl0M2F0c1dfYUhlSklheFdEUGt3RV9kS0VKNFVuLWd4Z3BfSlVQUldJeHpjanhPUGRlNGx6dFRaYUZ3UHdnR3pDRlJXdWRwX3lfMjRJU2ZfNko0eFNJNy12XzVxWF96RzRYT1kydEY0Q1RXY2lqRTgtcEl2ZHZqeDN3MFRQOG5GTW01OGxfVVIwUVBkS09yY3MxOUQ1MFVNNDdhTmNYdnozUF8zZHMwU0R3T3p2QUM5TjdTMHp6ZnoyOUFBZHBsLUZOY01DX2JpSVdvTURzbHRQWVFoWEt0MGZhSEdZbl9PeTNKSHV1LWlnX2pIbFo1MVUzOXktOHU0elFYWEJCWmdEZ3Zhd2FNdjQyd29ZWmRGdW0tcXJWbjZ4SHJlV0RVUjhPck9oZmtSSdIBogRBVV95cUxOTVExRDQ5VlVxdUh2bElJcm0xWmd6aWc5ekh1ODFXMWdVRlpMejlQd1liTzVJVzJuMEU5eDA0aGM2VTk2Y09LRTlEZndKeHhlUDcwdGFreS15ZHlBMXdKSnVYMTdZRlhRV3Q1SUVDZWhVMTI5dXVsV1hCdDJpTjc5VXVnUmxqeEdFTnlLd25ES0VKeUR2bWxsUWZyRXFXeE5zR3pKQkt2RkNYLVRvMjUxcTE3amdIUnJVZWxJazl0Nm1pbmlXRjV4RHNOQkdLc2U5cmt4RlNnTHpySUktSGw1cFFOUHoxcXlaSUwwVnZsVWtzVlJPZTVIZ29sU1BTd2NrYktfcmRWRWlhNkgwX0MybHpSc3ZGN0IyRmt2cktWWjhQSWFhVG5CQXBOa1BYem04ekprTGV0TlZDUDlCTkxTYXl6VVRnbVBPLXdhVF9qbXh6UVA2VS02ZUdtYnowSUN3YnFVNDMxVzVJa2k5blJqQXpqQ0l2emhHSVUyc09BVkJ4T2hVTnJsYlh6eFpNNm0zOWJlODJkVmREbl9iU2FGd0xmdHEtZzFYT3FaSFN1ZWdyazk3WjZsSmhUcU45WkRBOUQtVkt1VlRWS0ZjOC1iVTk2d2ZLUjY3c2ZDSW1Bd1A1Sml0blBycTllZTQwQ213SldVbFBqOXhLQzJCdENCSjhRTF9zYVR4dG80N0xHU3ZlTmpvZmFSX3p6Ti1teGpKWGc?oc=5",
-      "published_at": "2026-12-16T22:08:00+02:00",
-      "category": "تصريح",
-      "teams": [
-        "الداخلية"
-      ],
-      "hash": "a5e326ed98a7d7d5",
-      "fingerprint": "c71871eb535ed6fc",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "الداخلية تكشف ملابسات فيديو إتلاف كاميرات مراقبة بسبب خلافات جيرة بالبحيرة",
-      "summary_ar": "الداخلية تكشف ملابسات فيديو إتلاف كاميرات مراقبة بسبب خلافات جيرة بالبحيرة اليوم السابع",
-      "body_ar": "الداخلية تكشف ملابسات فيديو إتلاف كاميرات مراقبة بسبب خلافات جيرة بالبحيرة اليوم السابع"
     },
     {
       "title": "🚨 🚨 فاز ماركينيوس بلقبه الـ41 مع باريس سان جيرمان",
@@ -5473,25 +5309,6 @@
       "lang": "ar"
     },
     {
-      "title": "اتحاد الطائرة يسمح بتصعيد لاعبتين من مواليد 2011 لدعم أندية «الممتاز أ» للسيدات.",
-      "summary": "اتحاد الطائرة يسمح بتصعيد لاعبتين من مواليد 2011 لدعم أندية «الممتاز أ» للسيدات. اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi3ANBVV95cUxPX05iN2NuaUVGR053Um9UQXRESGQxcDFpUW1uc29GN2I0U0pJQWF3c2FaNF90M3BybWQ4dEhYLXJ2YUNSZHVpc1pVTDFXbU1zaUZDMnFxSkVOLXc0MFJsaWNUOE8yNURCT05wdkdnakRlYnR1SS03VzlFT3N2VGdYZkxvVm01aUpIelBEeC1lSnl0bFA2WnlndFZCMGRqUUplVVBLa0NIV1lkemVSRF92LVc1T0RXWVJIQTZ4ODBYd2hLWkZxU1hTSlVpTjBqajFoVnExMG14ZmhZcXl2dlBHRWVOX0hIZ1FBQ3lWak9jR0wzb2NUYVhjY1lPTTRuU3d4UVozX1U3QnFtTnZTSlptVlR4eGVzR1FuV0YyblpoOGRYTkN5Q3NkN0xyVlJfUS1uSmUtU1lpamlHT0lQNVBvbFUybXcxMFRiTkhETVJfODdXZmRUNkFiX2JnMlF6bGg1VWllYVhuM0JYb2NRbExTazlWR1VaeVpJOHdSNDljZTQ1eEw5aGNjN0VaRkxpMFlrVncyTXg3ZS0wQURJejlMUlN0dVJSZlFGTFhfVTk3cW02dVhGNUxGX0E5X3F6cTM0WjVXbUJBUlZ0VlpmSUotUnlOa0t5anVXWVh4ONIB1wNBVV95cUxQZjNka2VrblRia1hMMl9VYVZNaFdSUnd2XzZFQ3pLVzBlV1NOeHktc1R3dU1Xa3Zmd1FsZWp1T2ljVmNheklHcXo3VExfWnVXVm1XSHJvTXVWazNXcWVOeThFaWw0XzZTSjMzU1hlMVJCblkwaTN6eERDX3VteUJoT19JVTJGbmRsU2RaQTNQVDllejhvTURPcjl0aFp3bERTUEhMMkt0d211ZjZCc3g5OF9hMGM3cll5Vk5jRnF0dFYyTGJDV1Vza3owckhfeU5obVJfRmVhWW9qcVAtTURiUVFobHhKaGlQLWNFN0U0dDI5dlcxelMzbG51aklua0QzUVBJUUJJb2ZpSUJIWDJnTHZnanBLQlJzdzdzd0l3b056cHBKYUZwZ3ZxRy1lZVFKZFk3YlN0TUh1LUk5dWotT2RTQ09GcTJ1aGlwN1hiSWhadVYzbmVLRTZqSXo4Z3VoZmRmUWg0YnRkYWd1UjNrZzJjdEpUQmd3ZGF3Z1ZmSVBiVG9WMXVvZllMX2dDaWQ5WWdIZzVrbU4tY3MyQ3MwSVU0M1BwSGFhQi1YWXQtZGpXUm9MOUR4ckM2YmJkVC1aNDNGcnZITm5vZHRlQXlsVmJ5akpob3c?oc=5",
-      "published_at": "2026-12-16T21:47:00+02:00",
-      "category": "خبر",
-      "teams": [],
-      "hash": "07aecc1171102c2e",
-      "fingerprint": "01a22bd7845befb7",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "اتحاد الطائرة يسمح بتصعيد لاعبتين من مواليد 2011 لدعم أندية «الممتاز أ» للسيدات.",
-      "summary_ar": "اتحاد الطائرة يسمح بتصعيد لاعبتين من مواليد 2011 لدعم أندية «الممتاز أ» للسيدات. اليوم السابع",
-      "body_ar": "اتحاد الطائرة يسمح بتصعيد لاعبتين من مواليد 2011 لدعم أندية «الممتاز أ» للسيدات. اليوم السابع"
-    },
-    {
       "title": "بعثة الرجاء المغربي تصل القاهرة لمواجهة الاهلي الاحد القادم في الجولة الثالثة من مجموعات بطولة الكونفدرالية ✈️",
       "summary": "بعثة الرجاء المغربي تصل القاهرة لمواجهة الاهلي الاحد القادم في الجولة الثالثة من مجموعات بطولة الكونفدرالية ✈️",
       "full_text": "بعثة الرجاء المغربي تصل القاهرة لمواجهة الاهلي الاحد القادم في الجولة الثالثة من مجموعات بطولة الكونفدرالية ✈️",
@@ -5532,25 +5349,6 @@
       "summary_ar": "• 🗞 #خــبــر »»° مويسيس لورينس (ESPN) : 🚨 ديكو، بناءً على طلب صريح من لابورتا وفليك، حسم استمرار بيرنال، وسيبدأ قريباً العمل على تجديد عقد مارتن 🔺 داخل برشلونة هناك قناعة كاملة بضرورة استمرار مارتن 🔺 مارتن مُقتنع بالبقاء، رغم تلقيه عروضاً وخيارات للانتقال إلى الدوري الإنجليزي والدوري الإيطالي",
       "body_ar": "• 🗞 #خــبــر »»° مويسيس لورينس (ESPN) : 🚨 ديكو، بناءً على طلب صريح من لابورتا وفليك، حسم استمرار بيرنال، وسيبدأ قريباً العمل على تجديد عقد مارتن 🔺 داخل برشلونة هناك قناعة كاملة بضرورة استمرار مارتن 🔺 مارتن مُقتنع بالبقاء، رغم تلقيه عروضاً وخيارات للانتقال إلى الدوري الإنجليزي والدوري الإيطالي",
       "lang": "ar"
-    },
-    {
-      "title": "فيفا يعلن زيادة عوائد الاتحادات إلى 25 مليون دولار حتى 2030",
-      "summary": "فيفا يعلن زيادة عوائد الاتحادات إلى 25 مليون دولار حتى 2030 FilGoal",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "في الجول",
-      "link": "https://news.google.com/rss/articles/CBMivwNBVV95cUxQbUltVTNBbFprWTdfbE96ZGxPcHcxZ1MzTlBvSTkxWlFRbVFBdzc5dGZzazFLUHEwbURtWlMtUnNTb1lva1Nha1dHSUFLeVJGSWswMTdRMmxja1lESzNIZWRYeXlLVEZaQjZSN1U5ZE03SEIyTHJZOUxfNmRPcV8zNTlxZ3pCb0xNRnk1WG1UbmVCZHBFUGp1OEJhbGxsY18tNGo0c2lBVEpfMzZNaFZUQ1l3elo2dS1NN19tbl91T3c0d2lMRzVycFBISDFCSE1aa3NmRldDVTFJNktNQ0hzMHhRelI2QzlWc1lxeHhmYUs3d25FMFNtMzlBcXlJNTMyQ0dyakwxNDViT2puUW1nT2JJUHd3ZnpJSTJELUtOV0hPMHZjWnllX0hUVDVJWjFCeE5obXRubDl3TGRROGh2S0JmZVhGZzdNWlFMeU8tSFVOc1Zfd2VfZnNadExFYVJ2UXBIVURTSTFQd2R0S0tBNGxINndLS1h4MGhUT2ZWejlEVUZ3R3pFVy1lVV9YTUo4c1hfdUd0Y1V5RTNOVFUyN3F5a2hIVThMWVUzVVhjQldQcjJ6WlBqMlQ4Vko1b2_SAcQDQVVfeXFMTkVmRDFLcEJta0FQdmhQdmVOekhvaXFfME4yaVBMTkJZRmRra3BfSU5sQ01vdjJnbDU4bk9KczdTNlhjTHFYRHNWV2FGcUxFcDFmRGJ5aDQ5M2pwbS1EQTNiWFFSam9UalFtV2dHT0N5QWNKbTdXdHRqOTU3VFR5T0UxMHRUQXU3aXpfbHBxOVVvcG1ObjI5ZVFQU1RIam9LTkNnYU4xVWVqRGpmM0pXTmN2clBsUUZXLTA2TFlnQ3Uzc2toUmZrYWlpRFIzVjE1UHhBLXdmVWhQYWktNjVtR2kwX3cwVFIteUprc2FmUlhfQUJFU2xyZDlhQk56dkdXaEhSN2ExS1RhSkZGQjl3V2VCN2g4MjRsUG9ERlRQUW9FcUdtX3BfdGVaZWF1TUIyS2pGX3NDa3A5LWwyWEstS0V4amNfMlNEV082MWhOSFFQWmRrYlRSS3BWWmZfNEEwMDlsQ2FRaF8xdUNCRDdacDM3WVVuWE1pOHpDQjJNaTBLVENicVdVNUtEUTZ2RDlRN1RJUFlfa25KczBYeU1nX1dQU1pVZ1dlaVBXNVBPb3RsckVUcThIQ21iWUpZTjdzQk9tcUs?oc=5",
-      "published_at": "2026-12-16T21:41:00+02:00",
-      "category": "مباراة",
-      "teams": [],
-      "hash": "9dc749aa4600b4df",
-      "fingerprint": "87dae569034d1e27",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "فيفا يعلن زيادة عوائد الاتحادات إلى 25 مليون دولار حتى 2030",
-      "summary_ar": "فيفا يعلن زيادة عوائد الاتحادات إلى 25 مليون دولار حتى 2030 FilGoal",
-      "body_ar": "فيفا يعلن زيادة عوائد الاتحادات إلى 25 مليون دولار حتى 2030 FilGoal"
     },
     {
       "title": "نيو لوك لـ لاعبنا منصف بقرار وتمرينات خاصة في الجيم",
@@ -5775,25 +5573,6 @@
       "lang": "es"
     },
     {
-      "title": "España derriba el primer muro para estar en Los Ángeles 2028",
-      "summary": "España derriba el primer muro para estar en Los Ángeles 2028 Diario AS",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "AS",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOSTFUVUtJbml6NzZFbzE1a1lUWW8xRnBiS1EwRU8yWFo4dnpQRXRTdUJYaC1vRGxzN0JlUi1abzc2Um1PLXcwU285clNjZzFnczk1NlNFZFlGbzhTZ1k3UmlzMzhfeVRfMlZBMnVXMjNPRGZzLXhxVWtBai1qSzA1ZjV4d1RiZkVOOEgzZl9SU2stcTZqMkIyTWY0OGUxNlo1MF8wdW44WlZVU3dzVzF5bNIBxAFBVV95cUxNQWpwNXN0T2xmSkxRbEZFcTdMNUhZVUszQThoWlJwY1FzODR6MFIzZ295MlJ4N2EzN0wtRmZZSXJfeHJ3RldNZ2dZNmtDc1RrZU9JQUZmSHhoeUExV0VBWVZ1bDUtdkR6QkEzY3BoS2s2cGZyaVhMekhvcExlVC0zTlFXNmxUZGtMX2ZUWEhfdmpZNGEwNVRGUmZzTGVkNFZyX0xYaDQxbE12b3REVS0zNXdLS2luRHl0NGE3MEJmODQ2Q1A1?oc=5",
-      "published_at": "2026-12-16T21:21:00+02:00",
-      "category": "خبر",
-      "teams": [],
-      "hash": "02c4949b20f63444",
-      "fingerprint": "74367a360117f7e2",
-      "source_kind": "",
-      "title_ar": "إسبانيا تهدم أول جدار ليكون في لوس أنجلوس 2028",
-      "summary_ar": "إسبانيا تهدم أول جدار ليكون في لوس أنجلوس 2028 Diario AS",
-      "body_ar": "إسبانيا تهدم أول جدار ليكون في لوس أنجلوس 2028 Diario AS",
-      "lang": "es"
-    },
-    {
       "title": "LaLiga denuncia gritos de \"asesino\" contra Marcos Alonso en el RCDE Stadium",
       "summary": "LaLiga denuncia gritos de \"asesino\" contra Marcos Alonso en el RCDE Stadium MARCA",
       "full_text": "",
@@ -5811,6 +5590,25 @@
       "summary_ar": "رابطة الدوري الإسباني تستنكر صيحات \"القاتل\" ضد ماركوس ألونسو في ملعب آر سي دي إي - ماركا",
       "body_ar": "رابطة الدوري الإسباني تستنكر صيحات \"القاتل\" ضد ماركوس ألونسو في ملعب آر سي دي إي - ماركا",
       "lang": "es"
+    },
+    {
+      "title": "Pau Cabanes revive su pesadilla",
+      "summary": "Pau Cabanes revive su pesadilla Diario AS",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9xemZyTEFlRWlHdUtOOWtoUURoY1NZQ3pPUEM3OVRuUWkyVjdDMTIya2UzQ0xqeTROWkM1YVcwbTBTYlJLX01mVHY1UkRoNndOU3N1TDUzNm9DdTBjMkl1YWhaakdzM3dFWmJtYmJiUlowTTd5bjdlcS15dDTSAZABQVVfeXFMTmtYcVk5V09RNWhDeW1ycjdWSnFfREdsMW9naUN2SGVFZWJ6N2ozQnprMmxaMGFXWjdmNVM5YXlZVkIxTkxyVzYtUzJYakRJY2VlQWJTWmpzTVU5MmxJS3lXLW1xQ3VCYjJzQzc3dzludjVjM1pCQzBFQzE0LWozalZyeUNGNFpQZ0VFcHM5RzlN?oc=5",
+      "published_at": "2026-12-16T21:16:59+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "8aec710805411e41",
+      "fingerprint": "ca8bea99c4984d7e",
+      "source_kind": "",
+      "title_ar": "باو كابانيس يستعيد كابوسه",
+      "summary_ar": "يستعيد Pau Cabanes كابوسه Diario AS",
+      "body_ar": "يستعيد Pau Cabanes كابوسه Diario AS",
+      "lang": "en"
     },
     {
       "title": "Batalla, más cerca de dar batalla",
@@ -5832,25 +5630,6 @@
       "lang": "es"
     },
     {
-      "title": "يوسف بلعمري يبدأ ثالث مراحل التأهيل من إصابة الرباط الصليبي بالمغرب",
-      "summary": "يوسف بلعمري يبدأ ثالث مراحل التأهيل من إصابة الرباط الصليبي بالمغرب اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi9wNBVV95cUxNckJSVFZfNGlCQmxnQngzbzdhR0J1NHR1czB2Ymg0Q2xzaURxLUt6cFJFUGFXLWZTRWZIQi1qMnlVS1BMbjhsVWVla0w5blRWbjlZVDh1cHgwQXNEa1EyMXdWZVF4aXB0ekhlUURDUEo3Sk9WZkZhSmhBMTNrNWlXWWU1ZGVXUkdtcElzM1o4WV94b2pMVVhvTmluV3RBSzc0RGZtdThPZnlFZ3dlekV2R05GWHR2YWtQd1RlVzNhemVtUVZuNkdzcVgxYThSS0U2NnRfXzlVbVQ5bkRfX2lqRTlUbXZJaEVqamkyajF5OFA3MnNEREFsaU1BbXN6ZW1ZTmNpbElyakVpUTQ4WEZJanI3VGlhbTJKVU9wTHFrT0lBODhPRUJIVlJ4bUMtMnlFMGtJaGE5elJCLUx0bjNCcllYXzlSUC0tTTJQTk9zX201SGdiZXlocHJoVkJWOV9ZNHBNWGVCWTdzOTltdGxELTA0ME1IRUVNV2kxRXBkVHM3VHJSYk9neTVEeU9ISUFnZ1JORnNYNTVzSDVsRUFYSG9paF9qUDRUNmRzN3NhZ3lnZmU5RGZnMEFMNldJdExrcGNON2xGMl9PdFViRTc1NUU3YXlOX1AwM1ZTSS1DZGdwbW5qdEZtR2lWdFB4ZDJkcUN5NzQxVdIB8gNBVV95cUxNZERHLUdtQmFuc3pBU3RIeDZYeGY3ZEhSTEdrZTgydG00d3ZYNV9iQTlVc1p3MWhYQ05uWTJGV1lwRDR2S1kzMlBmZFphQXlvQllJSmhtNFN3OVhBMWxINVpCU3N4MnFwR0hWcnlnWW52aXdnWlEyOE9iSy1JWmU5VDVXVFJZWk5DTS02Yjh5QmdYS3RXUnNuWlFQWmhYTW52NTBOc0tDcFZhSmFFN1I1RTI2cTZ1YjNPR054bmhZUk5iMXBIVzBRV3B1WlRWX3lJRjdRRDctRndFdjR4NUlJSHUtMXhyLXozZHhWWjV5VXhQdlBIWWo3dEh5VWxTczB5MDlvX3ZsNHZNV29HaFBNOHc3aGtnNTNqbFhQNzQ5eUMwWXE4NC1SLTdfMEhUZER2VHFQUEZYRXdVOTBUSHduX1YyY0xhS0FiLXpqZ1dKcHlKbzVxeXVVRnVUNk5CS3lVUDg4c2IyOEpFNC1CZ3hvQWxibDRDU2ZhZ2p6RUdMTGMwNHVkeDBJc1VuWjFSMWp5c2UxX0xYcjNWd3o3OGlRcnNJVzh5N21YRE1pOG54aXNDYk9MUnE1aVZ3amVZRG85all3OElFb0dUM3E5Zkg4MWhEUGxOMXhmelJSUGtYVjRWNGg3ZGRnZVg3X2gtay1sUXc?oc=5",
-      "published_at": "2026-12-16T21:15:00+02:00",
-      "category": "إصابة",
-      "teams": [],
-      "hash": "f92c0e2dc2604e12",
-      "fingerprint": "ffbc5592b0144b60",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "يوسف بلعمري يبدأ ثالث مراحل التأهيل من إصابة الرباط الصليبي بالمغرب",
-      "summary_ar": "يوسف بلعمري يبدأ ثالث مراحل التأهيل من إصابة الرباط الصليبي بالمغرب اليوم السابع",
-      "body_ar": "يوسف بلعمري يبدأ ثالث مراحل التأهيل من إصابة الرباط الصليبي بالمغرب اليوم السابع"
-    },
-    {
       "title": "Larcamón dirigió en Cádiz el último entrenamiento previo al duelo copero",
       "summary": "Larcamón dirigió en Cádiz el último entrenamiento previo al duelo copero Diario AS",
       "full_text": "",
@@ -5870,27 +5649,6 @@
       "lang": "es"
     },
     {
-      "title": "هيئة بحرية بريطانية تعلن غرق ناقلة قبالة جيبوتي بعد إصابتها بمقذوف",
-      "summary": "هيئة بحرية بريطانية تعلن غرق ناقلة قبالة جيبوتي بعد إصابتها بمقذوف اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi9wNBVV95cUxNc0YySkNNd1RYZTZRN213cEtyQ2taaS1tNGhfNjZ1QWNRRjVEVjM4X0xuN3ZURGl0aUl6aGstLU5NMlB2QmlCNlhpT3ZEYjFyelBkR2drNFJpeWpxaTg4OExNZFoyZUhUZEdtZXlobkt0WUxEM2pONUkxV2FabEhMamV1REVlbS1Cd05IdXZsVDdUWExPYUZuQWdXS3RfeDBfSEpxTFNmeHcxYzZUSjF2cDRPbGwteU1raVRYcGxlWmtSZXlpSzRMcnViNzFJOUVlM3lMUnZTd0k4bmQxRmVFUXh5LVRoZWYwSnNtMU9KN1NITGROZ3BObWphUmZDcHBkWmdkanJLT3EyRHh0VWR2dllqdEZvY05vT3pFa2xHZEFIUk1TZm5vODhWZFZPb0ZwTGVEWnptRWg0blg3ckVPSnl5azgzRHFXMlRVbWpxUFV0S2RCQU5kbnZhV205cHhYUUs3V2tlZWt5RUpIRkR6M3V2MUgzQlhyQ0ZZbWJ4Q0g5WjVSQ0I1OGRNNFdlTUlyb1dXdlBYdklMRmYwVUs3X0JDZW9TS3hST3JFZUZMVUN2NmxFLTg3bjZjcFgzN1BrRFc1V0RJMEE2QVJ4V0RQOFVOdzhxZVR5TWl3aDV5UmcxbnNGamFfLV9TQko5Qnc5WkRHbTZ5c9IB8gNBVV95cUxOcjZNdTlkeUdLQXFOV3cwZXBOX3owWGxITUU1NDhpTlRuamFxdXN3QTY4NkZjYXlIRlRHZUtheTFHcm02QTJOLWN4ZkZad01zZTE0UDBoSEhRY2dfTGlid2VZU2RrVW5YX2ZlYTZSdWlVWTE1LVJ3Q25TVWRzeWJFNHlMblVSeDhCUTBKT3dqclhyWm1MYTE1ajFZMFpHNXhUMU4yT2NNSHhyeXUtU0syNGh5NWotSDV2Z0pHTWNvT1FWVjQzSWV6YnQ1Qlc4TWR0ZjdDY2lzRUhDSC1vblVPR0dUUHhEMDloaUhoQXRfRk1xcHRiRlhQcWpsZTB4WXpOMlVFYjN6WG1wNmhMdVZrZUQxY0xCX0VocnlpNzdCeEdPMWJUVW51dGFxdmNQMm1OclVxbjBBQXRuNXAzcE00TXVUZ0JIeDhzQlpNRURaTVI4UlpMZ3J5TWRNLUpQZTEwRU5PYjhnOUZfd3l3VGJTbXZxekNxS3JKdGhfVUM1UVhlSWI0SkJHbHZiSWk5TzdzMVJkR2thRzFIOXppR0JkTlZXU2JoUnRzNWx3NzJ6SjgzVWpmWFYtUjcyZWVLMU51NC1XdlVEc3loSVJhNzJtSE1KUDA5R1FQQ3N0d19EbzE1VFJSVnpQX0I1ZU5TM1lWTlE?oc=5",
-      "published_at": "2026-12-16T21:11:00+02:00",
-      "category": "خبر",
-      "teams": [
-        "جيبوتي"
-      ],
-      "hash": "0bcacdcf61b868e2",
-      "fingerprint": "899f314e87384e71",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "هيئة بحرية بريطانية تعلن غرق ناقلة قبالة جيبوتي بعد إصابتها بمقذوف",
-      "summary_ar": "هيئة بحرية بريطانية تعلن غرق ناقلة قبالة جيبوتي بعد إصابتها بمقذوف اليوم السابع",
-      "body_ar": "هيئة بحرية بريطانية تعلن غرق ناقلة قبالة جيبوتي بعد إصابتها بمقذوف اليوم السابع"
-    },
-    {
       "title": "Bri cotiza al alza",
       "summary": "Bri cotiza al alza Diario AS",
       "full_text": "",
@@ -5908,28 +5666,6 @@
       "summary_ar": "ارتفاع أسعار البري Diario AS",
       "body_ar": "ارتفاع أسعار البري Diario AS",
       "lang": "en"
-    },
-    {
-      "title": "غزل المحلة يتقدم على المصرى بهدفين نظيفين فى الشوط الأول",
-      "summary": "غزل المحلة يتقدم على المصرى بهدفين نظيفين فى الشوط الأول اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi3wNBVV95cUxOdUxfRWZ0RWcxQkxYd2dETEV5ZklGZkkybWNBREdzQ0l2dllRMHk2M1c5ZHNUSDg0MmQtNWpYMHFxVzlaLTdGOC1wQzJSZXFXM0VIRUw1eG5IYWdDSmZUNkJ4NWZ1NUpDTlVrd3BEdExSZnFGQVo0ZXVLVlZhYXNjZEpnVllMWHAwOTFRM2pPS3lsUVBJZkl5NzBDUHBjVzJyZHRWQWdRcFdjaE5ULWE5RHpEdkVUV2wzeHItcXlQNVE3OUEtd3ZlaGlaT25NcndKVDlfLVhGNDBCZURYTGt1N2pSQTRHOEFPWVo1QWRBOW1qcnIzd0JWUEZNZlFqdy1hU0Y2OW1EU05nRk1yVk1WLVJXc0RkTXEwVzhlQWFaSlVRMXlDU0tyaGtkZGdQRkViM2tCMnpYbDAwZmFLRng4LUcxQ2NOeTJVRTRqTGh4b29sT3YyWmJhV2xLZXhLb1Ixa2FKVlg3VFFpREJwYUlWUjNwZnFLaTB3MkIyeDRGYU5wd05kY0tFLXhvOVdBR0txYk9EREh1ajUzb21kYVFVekVDdERRWkdqSmM2c0hqZ2hXNF9IcnJkcWNwXy1MQjRwQmdQSXFUUkVMMTBLeFJtUXM0NHpSWHROOFhlWWtRONIB2gNBVV95cUxOU2VrRGVUbUJiclVCLUNwQWszdnJjQ0xTUG1qVktJSUFHRGxrMG1SQmg2dnN6Wk80SG16Wk9LOHI3Y3RIWXZJZHpibHZEM2xkMHZobmh4ellwSXJoU1BVNVZNdlVMYi1FMHphTlk1cEw0QlhPck9nQ3FRa2gtR0Fxc0tUUTVMU0ZGQzM4TUFvQy1xbE5wWUpTd3JmcXh0dTBDa3YzY2JOaUxuMERFRFlDclFUZ1R5X1U0TXRhaVBIdUlCOUdiM1FURVFsOHI2MGJIeklhX25UalVpbW5NWE5la2w3QkpWbklzUkxVOUdiSTFIeUJDcVZ3Ry1KQlYyUzhBRy1uLVdaWjN0d2tBcllyOGJJOW5kMnI4WjdfU1R1eUVrSWJIT3RFQXRJZGU0b2tmbHpicHBremk0OENGSUVpZklqcVE2cGJVUE5hQW5MYnd3Y0E2X0hlTEhKdTlaczNFNnBHLVh3NDlzTW5oaURLZFRpWmtkT0pMQjRXa0xMOWRoY0YzZm9zNGZGc3NIdWI2Z3ZtdVNoUGEzZmNVNmZMN1AzMUI2NUdFTjFwTFVfbkxRYmNaZEdpVmJyTUI3LVJNX0FRakxxRktmS3VvWnNIT2hkLXgtdTlJbkE?oc=5",
-      "published_at": "2026-12-16T21:04:00+02:00",
-      "category": "مباراة",
-      "teams": [
-        "غزل المحلة",
-        "المصري"
-      ],
-      "hash": "43c7cb18dee34c7c",
-      "fingerprint": "b58939a4ae43d47b",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "غزل المحلة يتقدم على المصرى بهدفين نظيفين فى الشوط الأول",
-      "summary_ar": "غزل المحلة يتقدم على المصرى بهدفين نظيفين فى الشوط الأول اليوم السابع",
-      "body_ar": "غزل المحلة يتقدم على المصرى بهدفين نظيفين فى الشوط الأول اليوم السابع"
     },
     {
       "title": "PSG se corona bicampeón de la Copa Intercontinental 2026",
@@ -6363,27 +6099,6 @@
       "lang": "es"
     },
     {
-      "title": "موعد قمة الأهلي والزمالك في نهائيات الدوري المرتبط لسيدات الطائرة",
-      "summary": "موعد قمة الأهلي والزمالك في نهائيات الدوري المرتبط لسيدات الطائرة اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMipwRBVV95cUxOLVB6ald3dnhDYWNaUnNOVGE2WklScDZkYWFNWWFKbFYxTmtyUnY1eDFwTGxUS3ZMQ0VvYWRoQTRTSXR4bHVWbzZVdG5acXNhazlHQ19BVi1WUVllZDRLRXV6ZW9xUEs2dGpUdVFJS3RYdUR1THJkbVhxVElZSGV3QUxQZjlTR3J2OEdkRHRhYWswOUZLaXVfZE1hWDhjOTVaUy0tS0ZNeHc5RWZHUTd1VXZOcTlPeDlCZ01ibTFmNDN4TmRVQmJVcV9UanF0OExka2d5YlhWX1RQX0dzNmNObjlqVURBczltY3lYNGFjTEpNeFdXLWo5WW1qOVg3eTNDOEFqVUZqYnJIR1Mwb3VZeTFEQm1KdDYwMkZqMFBNNThrZ3ZoREJ6SmQ3dU1kY3VtQjdQc2RHNGFFcmIwallWODNIRFRUZDVIN0M5cmNpVl9HOVBXa0xTdE14S0NCYXF5NUxOSzN0bHd1RVV5UG1pS2IzeUZDQnllYXY2dmdrOUw3b05Ibm9OTlMzXzZ6b0FaaHJNWjR1b0hnQTNTYU9fTU5ZZ0NRMGJONFd6a0JGSXF2aWN5dHFaQW94OEZWVG9QN3JuOFBFUzZkaTNvOG9nRk53alkzVW14UVA5aFgwOTZQcXRBanR2MkpNcGc5T0t1elNpMlhGN0FsNnhKWmlPbU56c3Rib21OMEw5VHBaS0xBVTdlTk16X1BwSW9rel9DV3hINlBwc9IBogRBVV95cUxPZkxqWmpnNlY0SjV5SnRGbkNaeTNqd21TNUpGSjU4dzNxZXJkZU02RVVmY2FPSDQxVVVLbmtmbEJkMkw1cWo4eTJFNkhONmJLcHdQYmQ5bHVlbTEzcDVOMW1Icy12MzQtNWRPdEhUSHBfbnFRZUUzeUdKQ1JMWTNzeUtXRjZ3Z2lCZDIzVzd5UkU5UlpfQUhOTWlpRlhuVl94MmxXM0Q2X0xrQUlRWkwwM2wzWWw4OS0xZ3VnNE9heEV6WkVtR1RHT18xZzFTcWlIS2xCWVRFRE1fX2VZT2lFeDRuMGozVnNkY2xzRng1Q3Rfem0zbl9fZVpLeXM5SlJ2QXZCcDFxdzNQX3hXeGRUc254THdzbC1TYktVMGpDWDBOelRZcTJRTDdnYUVhc0pCYTBlZ2lhUGZPeFNvNi1nMWowNDZEcXBOQTdkd2Vsc3F1aU1oMWhOMk5Bd0lvV3VjVk81VjFzX2JRaENLUWxIQmNsRjRLZTZiMXNUV2JpcmRUS1h0TF92TXBtSXQzRVloUVlocE9HdXRvVVpBTURsMUNxenJxTy1XOS1mUHA3Z1pjZlFMR1FTN3ZiYnFKTkxwMzR6U1RuWkJ6QUZ3Z0FLSzV4UlNERFkyUFFqR3NNbTZfZkllMElXcUlGV01JVzdaVFp0ZDFlUzZPUVdXcll4aXYwWHJ4V1NlTFc0ek1JaUNQWTV2Zmo4RHhoSGpCOUtyLXc?oc=5",
-      "published_at": "2026-12-16T20:30:00+02:00",
-      "category": "مباراة",
-      "teams": [
-        "الأهلي"
-      ],
-      "hash": "66e18158101e0e43",
-      "fingerprint": "0c7f2eb8ee9703a8",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "موعد قمة الأهلي والزمالك في نهائيات الدوري المرتبط لسيدات الطائرة",
-      "summary_ar": "موعد قمة الأهلي والزمالك في نهائيات الدوري المرتبط لسيدات الطائرة اليوم السابع",
-      "body_ar": "موعد قمة الأهلي والزمالك في نهائيات الدوري المرتبط لسيدات الطائرة اليوم السابع"
-    },
-    {
       "title": "كأس إنتركونتيننتال - سان جيرمان يفوز على صنداونز بثنائية ويتوج للمرة الثانية",
       "summary": "كأس إنتركونتيننتال - سان جيرمان يفوز على صنداونز بثنائية ويتوج للمرة الثانية FilGoal",
       "full_text": "",
@@ -6605,6 +6320,25 @@
       "lang": "es"
     },
     {
+      "title": "Doblete de Cristiano Ronaldo, 991 goles... y liderato para Al Nassr",
+      "summary": "Doblete de Cristiano Ronaldo, 991 goles... y liderato para Al Nassr MARCA",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "Marca",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQc3NWUjU0TmNLV0dPLUlMaUNOWlpuSjN5M3ZRc0J3eW9Ua2JXcTZSQTNxUzFabkhIOTRUNHpGamsyN0o5QldBT19XV3RZZExnVHR3cFd2bEh1bUpJdEU2aG5Da3pMV0hIOC1GQXVsVkdVd0tnUk45SUVpM29zWVF1czFKZ0NodnNQd1VpeXcyUWRjSlFqQVh4a3Y0dVVFMzFFa1U1YVBXRG1iNFRQT1lMNFpjQnVrNGpmTk1KMWd30gG-AUFVX3lxTE5xWHVBVkViYXRLMHVVWFgzdDBGeXRiTEpyS0RZdU9rS3hVRVBNVDFkM2NuWVFFaUV6Q0Y5bnVhdmdCd3JRaGxPbjZDUXk4dFJTWkw2cGJPN3JoRTFaZ3BlclZ6YVJMeW9VeHhBazh2VnJQRmZmc1NDUVFZZ285WVA0OVhlTTlxS1A5Q0NwRC10cWVPYnVOZjg0cFZHVW92VTE0UjVNZ29nMjFGaFJvREp2VXNFVU9wbGdVSDYxRXc?oc=5",
+      "published_at": "2026-12-16T19:57:01+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "2d336f091be9e97d",
+      "fingerprint": "15cd02280557df46",
+      "source_kind": "",
+      "title_ar": "ثنائية كريستيانو رونالدو و991 هدفاً.. وقيادة النصر",
+      "summary_ar": "ثنائية كريستيانو رونالدو و991 هدفاً.. ويتصدر النصر. ماركا",
+      "body_ar": "ثنائية كريستيانو رونالدو و991 هدفاً.. ويتصدر النصر. ماركا",
+      "lang": "es"
+    },
+    {
       "title": "Cristiano lo va a conseguir",
       "summary": "Cristiano lo va a conseguir Diario AS",
       "full_text": "",
@@ -6660,27 +6394,6 @@
       "summary_ar": "Filgoal برو FilGoal",
       "body_ar": "Filgoal برو FilGoal",
       "lang": "en"
-    },
-    {
-      "title": "ارتفاع قتلى القصف الإسرائيلى على موقع أممى جنوبى سوريا إلى 4 جنود",
-      "summary": "ارتفاع قتلى القصف الإسرائيلى على موقع أممى جنوبى سوريا إلى 4 جنود اليوم السابع",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi7wNBVV95cUxNMTVaV2NoZ1M0Sk5nT0RhVmZvMUZSamtTUlFYb1Frem9zczNwcmJuZnpNQi1ocHFoUkx1d1YybWkzVFpqWVBBd0lFQ2Z4R1pYS1NPQ3BtcW9XZVdYdm94YTRvbjFLQk1YV0JMUXpmVWpvengtZlp2a3lpeFhBVlo5eGtXdVY3NlI0WlBLOXhENzhnd3V6Yk9nNWlrbS15QVh1NzdXUExPUEdjQ2FBb2xieEhORTdTdTZxcURFMURBN1h5c2hTTVBram45eFlaMU1rZzU0WXA4TzNLMjB2VkJ0ZWFwT2FnNWU0REhCQklyOGh0X1NrbGp1NkdDRDBtQmEtUkhpM3Z3Y2xlSC1uTUNpQmlidlJjR0dOX1BaXzRHY1dfVUtpakJQbTdWOFF2MU5YYWcxMG1EMmxmRnc5eWFBN0dLT0FLTzRicWlvX2FwWjVJeXlzWWRKZVEyQkktRnBkc3BZWWltVk90RW5GVW13aFNjQV9VSlBBZkFPU2JGRTB2VXh1MVdjV0VSZWlYQlVmWk5iT3NHMVNlU0hfQ0FRSDFqelVjbTNOQTF2N2stV3F4NmNSVEp0OUZwVHJUQTJnZnVVTHRVUUFXTVNKaUg0ZkxJYjFQUTRwOTR6MV9oTlNzdEUyQi1pSWJxbzFrTWPSAeoDQVVfeXFMTTVvTHRFcHA1eG5FSzYwMVV4X0swZ2RQNk1hYXBDdXVjeUtucjBZcDlJTHRKZDFxY2FjaEo4cmJMd1dZTkJySURDYUpjcmJRX0RhQTlmckxVLVdGeHJLdW5UdEJuN2lVQ0Z0a3RPSTRGUDFaeUdBanQ2dFVwNmtPWXB1eDR4Yk1rT1ZIaGNORHhiLVpaeklneFRlLUJ3T2JNZEtZTWVwazB3ZkFJWWxkNkowemUzRFZuZ2dRZ2UxZVpZRnpsNE9KcDZVUWN5WF91OVRlZWFEWTRhVU54VE9qZ3FWWkpyS21ZdDZObDllNjZYODlPS1BoOXJ4bm40Q1B6ZWJ2Y1UzUGp4MEJDWkxPRW9PeGt2STF3bzRiSTZac09VSTA2SlU2eHRzdndVTlppVWZRM1ZsanZBTFJIV1ZhTDFMeTBoampFLW9waDBtQnJyUmcxWGlwWElmSktQRVliaW9TVEJHMnJoLUZkcnluUlhtank3WDExS3Zodk9pVkdhamxDZzZ6aFJhY3N6YWVURk5HV1lyNlVkUWRtOExtVm1oRlhHaWNqYTNmQW1jQ2lLbldBVEdSZzB3c2NBb0hzMk02ZlJTWTZzaFZ2TU5aNWw2U19VZF9rMC1mN3pjb1lYaDR4dDAycU9odw?oc=5",
-      "published_at": "2026-12-16T19:46:00+02:00",
-      "category": "خبر",
-      "teams": [
-        "سوريا"
-      ],
-      "hash": "626fc6edf700a9e8",
-      "fingerprint": "683b26f510a4eebf",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "ارتفاع قتلى القصف الإسرائيلى على موقع أممى جنوبى سوريا إلى 4 جنود",
-      "summary_ar": "ارتفاع قتلى القصف الإسرائيلى على موقع أممى جنوبى سوريا إلى 4 جنود اليوم السابع",
-      "body_ar": "ارتفاع قتلى القصف الإسرائيلى على موقع أممى جنوبى سوريا إلى 4 جنود اليوم السابع"
     },
     {
       "title": "بانون يقود قائمة الرجاء المسافرة لمواجهة الأهلي",
@@ -7799,6 +7512,27 @@
       "body_ar": "الأهلي: معلول معشوق جماهيرنا.. وحفر اسمه في تاريخ النادي يلاكورة"
     },
     {
+      "title": "الدوري الممتاز.. المقاولون 0-0 مودرن سبورت.. بداية المباراة",
+      "summary": "الدوري الممتاز.. المقاولون 0-0 مودرن سبورت.. بداية المباراة يلاكورة",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "يلا كورة",
+      "link": "https://news.google.com/rss/articles/CBMi4ANBVV95cUxNak5KOG5CNWFpYXFrMkdJNi14MnFmc2N2WExkb0VLNjEtMkYxdHd6aGpJdEtsY2YtUlNEM2xOcW5LTFZoM0ZUdDlWblZyalFHblhRSnVkcG5pUFNrbW9LVzFFUXZ6ZHo2cExqWjUySk9kdWxLeUg0eTdTT3JROUtxUjNqdDJCQmM3NW1FLU9odXI2MkFSd2hjaDBZeFQxVUVwNnZCSFAzaURycmlkQnZvQW9XbnVHTjNPQWZDNlBVd0JGSmxoVDh5OHpWMUJHNWh0cnc4Z1pSOEI4SVNlS1JTaExzLXFxTUZ4NDVQdXBMNjNhN2JYTHBkLW5HTEZFUnB1cXJ6X2EySHBCaGhhN2YxYjI4eFpoa1ladnQ0NEd5UU1kYzNyQUxMZjh0MVVrVWF2NVh5Uk1US0FtRHNKRVlKbE1kTE9Sa1NSaTlOWk9lXzVpeEdlWXRQazJvMk1xdTdMTkF4NXlveTB6b3Nva1g2bHVVV05OVGQ0S2VDRTdUbXFURHNwWEp1a0FrX1RrQlZBWEpzS1MwOW5mR1BsT3R2Y3lKWEswZTZMc1M5ZjJCRlVpYWZTYWh5X2ZPVmZiRUtRYWlsYzRzWVZSRFE3TkdhOVdxWkIxU0pvQ2dON0gzSDjSAeYDQVVfeXFMUHdpQXp2eEZ3bkVkVmxjX0JhOFdyUnBULTdRNDJDQXljMGp2MjF3djFwemtMMEptM1N1V01hUHlXU0JoWHNCdnJmVTZpYkE0Mkt3MUEzbEFkTmZWRE16MWFsbU50RXZLeU1jQVI5VUZjc0xpUmNDOWpZNTlWbDdSbGZraEhzUUNMWFlGU1N4bTBMR0Y5Y0hZQVV6NTNwTlhkVXpVVXlpODJVa0dSUmUzVWhnZTNobVZEM0IzOUpkcVlXRjlWYmJUNnJUdDNidDJ4OVEyQURnSngwaTNTMjcyUUJzdTlUSnpYUkhWY0lCT1hnTWVSQi1IWlp1NDFEYm5LWUlvSjBvRUFqWnQ5enhSSE5UTjFLc3FGaDN3eUgzdWdpRGxqQS1DRzEtclpQaVRVZUMtZFB6dmVUd1ltbXEwbVM4YnotNkxtcV9BSFlSN2hUdDlGX09Eb3NhSjYzQzBmcUR3cThxQUViWUVFVkFaVlFpN0sxQWFBSFNlaUNRUnBRLUtZOThQNmhPc3VsZ0JBWWdqNy1yemZZLUMxNzlmaTNvaGp0SVNhckdQaVdjbXZiTjVoYXlJM1c1akhNZG9IejlNU3BRTVpiNFltZnZIVXZXbzNqbG5nZEkyNlN1dlZIR0pRTEdn?oc=5",
+      "published_at": "2026-12-16T16:53:00+02:00",
+      "category": "مباراة",
+      "teams": [
+        "مودرن سبورت"
+      ],
+      "hash": "08ceb90086ba283f",
+      "fingerprint": "cd988792605ed5b2",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "الدوري الممتاز.. المقاولون 0-0 مودرن سبورت.. بداية المباراة",
+      "summary_ar": "الدوري الممتاز.. المقاولون 0-0 مودرن سبورت.. بداية المباراة يلاكورة",
+      "body_ar": "الدوري الممتاز.. المقاولون 0-0 مودرن سبورت.. بداية المباراة يلاكورة"
+    },
+    {
       "title": "الدوري المصري.. مودرن سبورت يحول تأخره إلى فوز على المقاولون بثلاثية",
       "summary": "الدوري المصري.. مودرن سبورت يحول تأخره إلى فوز على المقاولون بثلاثية يلاكورة",
       "full_text": "",
@@ -7819,27 +7553,6 @@
       "title_ar": "الدوري المصري.. مودرن سبورت يحول تأخره إلى فوز على المقاولون بثلاثية",
       "summary_ar": "الدوري المصري.. مودرن سبورت يحول تأخره إلى فوز على المقاولون بثلاثية يلاكورة",
       "body_ar": "الدوري المصري.. مودرن سبورت يحول تأخره إلى فوز على المقاولون بثلاثية يلاكورة"
-    },
-    {
-      "title": "الدوري الممتاز.. المقاولون 0-0 مودرن سبورت.. بداية المباراة",
-      "summary": "الدوري الممتاز.. المقاولون 0-0 مودرن سبورت.. بداية المباراة يلاكورة",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "",
-      "source": "يلا كورة",
-      "link": "https://news.google.com/rss/articles/CBMi4ANBVV95cUxNak5KOG5CNWFpYXFrMkdJNi14MnFmc2N2WExkb0VLNjEtMkYxdHd6aGpJdEtsY2YtUlNEM2xOcW5LTFZoM0ZUdDlWblZyalFHblhRSnVkcG5pUFNrbW9LVzFFUXZ6ZHo2cExqWjUySk9kdWxLeUg0eTdTT3JROUtxUjNqdDJCQmM3NW1FLU9odXI2MkFSd2hjaDBZeFQxVUVwNnZCSFAzaURycmlkQnZvQW9XbnVHTjNPQWZDNlBVd0JGSmxoVDh5OHpWMUJHNWh0cnc4Z1pSOEI4SVNlS1JTaExzLXFxTUZ4NDVQdXBMNjNhN2JYTHBkLW5HTEZFUnB1cXJ6X2EySHBCaGhhN2YxYjI4eFpoa1ladnQ0NEd5UU1kYzNyQUxMZjh0MVVrVWF2NVh5Uk1US0FtRHNKRVlKbE1kTE9Sa1NSaTlOWk9lXzVpeEdlWXRQazJvMk1xdTdMTkF4NXlveTB6b3Nva1g2bHVVV05OVGQ0S2VDRTdUbXFURHNwWEp1a0FrX1RrQlZBWEpzS1MwOW5mR1BsT3R2Y3lKWEswZTZMc1M5ZjJCRlVpYWZTYWh5X2ZPVmZiRUtRYWlsYzRzWVZSRFE3TkdhOVdxWkIxU0pvQ2dON0gzSDjSAeYDQVVfeXFMUHdpQXp2eEZ3bkVkVmxjX0JhOFdyUnBULTdRNDJDQXljMGp2MjF3djFwemtMMEptM1N1V01hUHlXU0JoWHNCdnJmVTZpYkE0Mkt3MUEzbEFkTmZWRE16MWFsbU50RXZLeU1jQVI5VUZjc0xpUmNDOWpZNTlWbDdSbGZraEhzUUNMWFlGU1N4bTBMR0Y5Y0hZQVV6NTNwTlhkVXpVVXlpODJVa0dSUmUzVWhnZTNobVZEM0IzOUpkcVlXRjlWYmJUNnJUdDNidDJ4OVEyQURnSngwaTNTMjcyUUJzdTlUSnpYUkhWY0lCT1hnTWVSQi1IWlp1NDFEYm5LWUlvSjBvRUFqWnQ5enhSSE5UTjFLc3FGaDN3eUgzdWdpRGxqQS1DRzEtclpQaVRVZUMtZFB6dmVUd1ltbXEwbVM4YnotNkxtcV9BSFlSN2hUdDlGX09Eb3NhSjYzQzBmcUR3cThxQUViWUVFVkFaVlFpN0sxQWFBSFNlaUNRUnBRLUtZOThQNmhPc3VsZ0JBWWdqNy1yemZZLUMxNzlmaTNvaGp0SVNhckdQaVdjbXZiTjVoYXlJM1c1akhNZG9IejlNU3BRTVpiNFltZnZIVXZXbzNqbG5nZEkyNlN1dlZIR0pRTEdn?oc=5",
-      "published_at": "2026-12-16T16:53:00+02:00",
-      "category": "مباراة",
-      "teams": [
-        "مودرن سبورت"
-      ],
-      "hash": "08ceb90086ba283f",
-      "fingerprint": "cd988792605ed5b2",
-      "source_kind": "",
-      "lang": "ar",
-      "title_ar": "الدوري الممتاز.. المقاولون 0-0 مودرن سبورت.. بداية المباراة",
-      "summary_ar": "الدوري الممتاز.. المقاولون 0-0 مودرن سبورت.. بداية المباراة يلاكورة",
-      "body_ar": "الدوري الممتاز.. المقاولون 0-0 مودرن سبورت.. بداية المباراة يلاكورة"
     },
     {
       "title": "تقارير: خلاف بين الأهلي وبنشرقي حول تجديد العقد",
@@ -8020,6 +7733,29 @@
       "summary_ar": "تيباس: \"روبياليس وراء هذا؟ لا أعرف، لكنه قادر على ذلك وأكثر...\" ماركا",
       "body_ar": "تيباس: \"روبياليس وراء هذا؟ لا أعرف، لكنه قادر على ذلك وأكثر...\" ماركا",
       "lang": "es"
+    },
+    {
+      "title": "انتصار وحيد على الأرضي المصرية.. ماذا ينتظر بيراميدز أمام الهلال السوداني؟",
+      "summary": "انتصار وحيد على الأرضي المصرية.. ماذا ينتظر بيراميدز أمام الهلال السوداني؟ يلاكورة",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "يلا كورة",
+      "link": "https://news.google.com/rss/articles/CBMi7gRBVV95cUxPTW05VTBPMTlqRUpQTHlyU3pMNWhUeTdzdmVCdWRPV0F2NEQ5VlIzZnRnRHBGVHAyMDduT0YtS0VFbnRHZUtScE1MM0VDeDN4T0ZPZEFSQjYyM3ZobG44c3ZuVGJOM2pTWktQWU5OSUpGbVVVVDJOQmpvZHlBRExlbXU1QmNRX05jYlMwNjBXSjJCTmZXdWwtY1lGbE5rX2UtZGx3VjBxTjkzSHkwOVo4M3NfQzNybzNvRy1nbW03em1BVTVjVkd4ZjNvR1hlSTYyWDNhTGp1NnJPNGtrNEFsQjJYa0ZXbDMzblN3QlJnM1JRRW01TTZLSTAxZlZXTml1XzltbXcyS000M0JUUUlPdjVxcGVQNGp2eVhpQ3RUY184dTAyREQzUW1EaWpmb2x6anpEaldWTXpOMWk3ZWlUZ1NidFc4ODM5TjBJdDJVMlE4bDM4UGVKYnFQVVMxOG0zd3A5OUhlaFgzb3NIMllyNENWTThNeTd0ZkpwRERDd2VYdkg4T0s5SWQ4am8tZE01bWlaX3JpWkFabzFDMWZIY2pzVWJHaUpfX3FCZnBLZ2wzOHlhRE1DUWFYeHRWbXVTMkVRVGlUUlZ1RnhnOEVfRWlDTHM5WldmOGJ1R01uSG5uS3lHdHc0QkpvUm41ZGN0SnEwbDZTMVNtVlV3Q1YzRzRTMk16cXExWkliTTV3b0NiekEtSlNjdXA4N3A3MGJkNFZ6Y0lRc3pQckM3TmlDbjFtQzhHNkxxX195c0RfbTVTMmVPMVBQQWxjZWNfVDRwWkZYMnJKa1E4WWMyNHB6QTk0YS1FSGtwRjNjcUpR0gHzBEFVX3lxTFBEbjlvTklLbjFUUVZHc0h4b3Njb3VSdXIzZUhBc01wa1J4OEdOekJKRTA3ZlZhSi02a2M0QmtFYjV5cTNQaE1HUzJMcFg4VGhUbzM3b3lBYXhfX1RqVV94b2Q0Q0Vmcmlrb1pwM1E2QnBxUDBub0ZDTkVsMmZQTWNlYWdkZGk5VHVmSjJrWG1hS1ZkY1lzQnpwYUJaZWl3YTN2eUNNUFA3WTFUcFVpd1NvNDF0Q1I5cW5nQjFJcnVoWmNBSVNqX3NxSHJyRmVUcXkxZFlWak9PR0hiZERNdXAxZ0xfaUtYVHhPUkNTMmpOWXc0anZEOGpxSWh6eWhJWnduWWF5NDRpclg0SndySEFTN1U2cXNUT200djBBd3gtY2FjWmw0bzRrSzhxNThQMUtHazVGTkZYT3pmTnVMLUFENGRIZTV3MDF6X3B2eEZGc0piMk5BbEtqMzhGSGtTUWQtU0tySmpxb0FuNTlpeGlZN1R2OWJvSzZ2SEpCLV9hMl9CLTZtMmY4aXRkRFRWeW5pMTRJYjJQNHgzVjdrbndLenlaN1NueXNxUkhtUkRfQy1hbXZsTWdrRG5vMEV3MUVJNDVZazl3MEIwSzlnbkcwSWUwcHFzR2RyVjJpWmxzTjlMMWUzRjRSY0NKdGZIYWQxSElwRTBldlhyUzJkRGxkNkRhcE1LSmI5SWU1WnhlaGV0bXFSNFNBYW0tazZCWHpjOV9tMWNLM2VoSU9XN3gwd09yemgwRmZxQ0VOZG9tX2ZJd1hEeWdVSHpRVWFQNFdkdWVLcklqTXVxcU5pdGdDNjN4aVVEa3VLZm14WGhTbzFSMA?oc=5",
+      "published_at": "2026-12-16T16:21:00+02:00",
+      "category": "خبر",
+      "teams": [
+        "الهلال السوداني",
+        "بيراميدز",
+        "الهلال"
+      ],
+      "hash": "ed84bd2a18d40f83",
+      "fingerprint": "1ad5bd66fb90d1b7",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "انتصار وحيد على الأرضي المصرية.. ماذا ينتظر بيراميدز أمام الهلال السوداني؟",
+      "summary_ar": "انتصار وحيد على الأرضي المصرية.. ماذا ينتظر بيراميدز أمام الهلال السوداني؟ يلاكورة",
+      "body_ar": "انتصار وحيد على الأرضي المصرية.. ماذا ينتظر بيراميدز أمام الهلال السوداني؟ يلاكورة"
     },
     {
       "title": "سيد مسعد لـ في الجول: الزمالك كان سيصبح كالإسماعيلي لولا جون إدوارد",
@@ -8243,25 +7979,6 @@
       "lang": "es"
     },
     {
-      "title": "Scheffler wins fifth-straight PGA Tour Player of the Year award",
-      "summary": "Scottie Scheffler been crowned the PGA Tour's Player of the Year for the fifth season in a row, matching Tiger Woods' streak between 1999 and 2003.",
-      "full_text": "",
-      "full_text_chars": 0,
-      "image": "https://e0.365dm.com/26/08/1920x1080/skysports-scottie-scheffler_7336094.jpg?20260830201009",
-      "source": "Sky Sports",
-      "link": "https://www.skysports.com/golf/news/12040/13624469/scottie-scheffler-crowned-pga-tours-player-of-the-year-for-2026-as-world-no-1-edges-out-rory-mcilroy-to-win-fifth-straight-award",
-      "published_at": "2026-12-16T15:34:00+02:00",
-      "category": "مباراة",
-      "teams": [],
-      "hash": "3e942b4937711f6d",
-      "fingerprint": "7c84925f475e034c",
-      "source_kind": "",
-      "title_ar": "حصل شيفلر على جائزة أفضل لاعب في جولة PGA للمرة الخامسة على التوالي",
-      "summary_ar": "توج سكوتي شيفلر بجائزة أفضل لاعب في جولة PGA للموسم الخامس على التوالي، وهو ما يعادل خط تايجر وودز بين عامي 1999 و 2003.",
-      "body_ar": "توج سكوتي شيفلر بجائزة أفضل لاعب في جولة PGA للموسم الخامس على التوالي، وهو ما يعادل خط تايجر وودز بين عامي 1999 و 2003.",
-      "lang": "en"
-    },
-    {
       "title": "مباراة فريقي الزوراء و الكرمة في بطولة دوري نجوم العراق - الأسبوع 18",
       "summary": "مباراة فريقي الزوراء و الكرمة في بطولة دوري نجوم العراق - الأسبوع 18 FilGoal",
       "full_text": "",
@@ -8323,6 +8040,283 @@
       "title_ar": "كوفاسيتش: جودة بوعدي ظهرت منذ الحصة التدريبية الأولى",
       "summary_ar": "كوفاسيتش: جودة بوعدي ظهرت منذ الحصة التدريبية الأولى FilGoal",
       "body_ar": "كوفاسيتش: جودة بوعدي ظهرت منذ الحصة التدريبية الأولى FilGoal"
+    },
+    {
+      "title": "Menéndez: “Del Madrid me preocupa todo, hasta el escudo”",
+      "summary": "Menéndez: “Del Madrid me preocupa todo, hasta el escudo” Diario AS",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQa2ZPZExPdUF2M2pyd1NEYUNQd2YzTmRjb2plX2xBTTdPdU9iYUNlZFNHOE5lMjU0MGtfZ1NWcGQ2SnM0QVlManVvVk5GdzJfbkx0QjFlT0trSUVOOFRBcXgyT0RNbVNERWV2cWNJWDVQbWh2bnRWc1pCd3ljOG5CYUp6ZGoyR0pFaG9tdWVuamZkTzJodTl0eFVNLVVEX2fSAbMBQVVfeXFMTmhGRzZXUEtvckxSZXlzRVdMRGpWS19CcUZ1cndaejNLZ0pmc21tdndXZGxDdnJ4M09MRmZWRXRwdDdmSVJ4eWJ6VEdnaGJOQjlfcFBjZFd0cWFGQ1planlKdTNVUlBpYk5lNVVEZHJzRHkwUTcwN3cyUnNYM3NyTDNmYkRUU2VIRmNRS1hzNWczeFpXYlcxbEpXVndoaGtoYXJOSWxjcjEzVHlmTGk2LWhGNnc?oc=5",
+      "published_at": "2026-12-16T15:15:46+02:00",
+      "category": "مباراة",
+      "teams": [],
+      "hash": "1fbe0681c9a6970b",
+      "fingerprint": "29607e349b17f63c",
+      "source_kind": "",
+      "title_ar": "مينينديز: \"كل شيء يقلقني في مدريد حتى الدرع\"",
+      "summary_ar": "مينينديز: \"كل شيء يقلقني بشأن مدريد، حتى الدرع\" دياريو AS",
+      "body_ar": "مينينديز: \"كل شيء يقلقني بشأن مدريد، حتى الدرع\" دياريو AS",
+      "lang": "es"
+    },
+    {
+      "title": "Terzic, en guardia para la Copa",
+      "summary": "Terzic, en guardia para la Copa Diario AS",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4wa25EOExGZm9pOXQyS0VEMThsN3VMNGFfakkxWWU4X0JrN1VCZ0stYkNRLXd4Y1ZTSm5Qb1Q1U3hFRDhqd2hOV3FkRUxVQWJxWDFqT3FES1VZVVVLZDZFSHYxRmJQbnY4U0FIbm4wcTPSAYQBQVVfeXFMTUlXTXhvQThzaGFFajBjTkxxWW5zTUdiUDR6TXY0dmM0MWJjamF6Q3dXdXdRRjdwQl9WbUxCUndkQWtwM2ZwQzQ2eWJGVEtGcEpweW5YVi1TZUVjUV9DVTZScnE2aF8yMV9jelFTV0FndFVyZ2RJNkZ6bzNrOXg3MWdPZUtr?oc=5",
+      "published_at": "2026-12-16T15:12:03+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "7ac1ee5e1b5043ee",
+      "fingerprint": "78d2f5e2831ae52f",
+      "source_kind": "",
+      "title_ar": "تيرزيتش، في حراسة الكأس",
+      "summary_ar": "ترزيتش، في حراسة كأس كوبا دياريو AS",
+      "body_ar": "ترزيتش، في حراسة كأس كوبا دياريو AS",
+      "lang": "es"
+    },
+    {
+      "title": "عميد هدافي الدوري المصري.. كيف كسر \"نور السيد\" رقم حسام حسن في عمر الـ 42؟",
+      "summary": "عميد هدافي الدوري المصري.. كيف كسر \"نور السيد\" رقم حسام حسن في عمر الـ 42؟ يلاكورة",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "يلا كورة",
+      "link": "https://news.google.com/rss/articles/CBMiqgRBVV95cUxNalRlbmpIM3c0V1RBME9xTVR3VWtNUW9OMjJpQnZQbHpGaG1ZdVdSX0xVeEw5QnBKNGtlME1XNzJQZm4zQzJYaUlLQkthUmFhUkVMb05XUjNoT01ELW85bUdMdEJEVmJ1MXFIWm15cHBobmxhYUhiejNRZ0RTSWt6em5ncld4ajhlR2ZFXzR3VUE4U2hkV0NhSG5UTDZobVp1VEs0NDNyX3RGbGItNEhtaE5WYXc5cWVKWngyMmU4c0Z0TmU2YW5JMWtqSVVoRUdscklGUDBBYzhlRVdtQjdzYkw1WF9ROVJQUXYwZVBNaEo5OEx6T3dIM1p2bG1JamJGTmduS3JWOGZOa3FjcVBMWGZHemVmLXlEckpXVnVNenBqbVQ4VkRQRVQtNXIwbVBxV1V4WTZZZWd2NFkwQzVocTI4UnB2a09HTXRDQTlqUEhEU2N2RGF3MHdHd0lyT2I3NW1WMThlU0JHTUl0NVE1cUQ1Zm0wbkVkRWx2c0k2TGZTcEsyWUc5dHVZZnhxVjdlSHpsdnB6bmZ4VVhkSlhOcjhJd2JZUVdNejFIUWJzS0xJbWg5aEJ1MWxRZ0NpY1UwYTBTY3ZFREVla0d0YVlHenVpZjY0TkdMdzdwRFN6NzVYbXc5UWdVWGl5NVZjUUwwT3lpTms0YVFMdkZDNGFHLWYyeThMc0dxVU55TWNZOGJEQ2R0emllcmxsdUZpMG5rbFp5cFhmWm5kUdIBrwRBVV95cUxQN3NPeUtac25neDFoeGFNZmxrMWV5Ykt1VmxFTTJXc2dqcm1NSXJzNGdmcGdRWmdnaTM0X0ZwS2hqVlZDVWgtRmJjTXoybFcwNFJuVDk0WmdoWVo1RzBaRmhZQ0UxYV9rUTZLWlRXMEFQX1ZrNUtoQ0pmbjJuNllQVnpuN0VIRmtCSWU4NWwtU0ZYVHVNamlkZExaMmNMNUF3aEYyTWpWam9VdkxHZV9KSW1JTzZiMllKMW9uYWRPd2YxZ19LWTN3WDJRUFhCaTR0VFNkeENIMEVmZTVVNXUtaXJXV24yby03aTA0X3oxYmRGT3JDZXJFN1FiZjdxdTdBZk5aOEF5bU5vYXliTEppNlhWNWhMeF9CR21uSm9nT2g2VHN1RUZQbXprRWpXZ1hYYTdmc01KanpzZFpaT3FmOV92akpTUndnbXAwWXR5R0dkMDJvSld3aEVOTWVzM1R0NmMtRjd2OVZ6RTRoUUpneFhjdW82Zks4bWtsOXRGTm9ET3BMRE1nbzhxN1dWd0xxeHpjR2NET1U4NVNCS3M1aEJVRExXcHZrdS10WURaR29aR3pVVGtWNTE5V2lpejBncGVLRGVTT2d2ODBSYm1BWVRZeDFUU3piTzVVNDBPRUFMVjM1WmJVcWs2NmxUVHAyTk13bXJqWkxpVWtIcUFlZ1BuNEZKTHQ3QzFCei1CUHNaOVZBVDJnWEgtTEswa1lXSEk1dE1LYXBDcnRJRTVr?oc=5",
+      "published_at": "2026-12-16T15:12:00+02:00",
+      "category": "إصابة",
+      "teams": [
+        "المصري"
+      ],
+      "hash": "34b56ff86c56422f",
+      "fingerprint": "c614b278805f3fce",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "عميد هدافي الدوري المصري.. كيف كسر \"نور السيد\" رقم حسام حسن في عمر الـ 42؟",
+      "summary_ar": "عميد هدافي الدوري المصري.. كيف كسر \"نور السيد\" رقم حسام حسن في عمر الـ 42؟ يلاكورة",
+      "body_ar": "عميد هدافي الدوري المصري.. كيف كسر \"نور السيد\" رقم حسام حسن في عمر الـ 42؟ يلاكورة"
+    },
+    {
+      "title": "حسين عبد اللطيف: راتبي في منتخب الناشئين كان 54 ألف جنيه شهريا",
+      "summary": "حسين عبد اللطيف: راتبي في منتخب الناشئين كان 54 ألف جنيه شهريا FilGoal",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "في الجول",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBaMVFMa2R5RDZVengzUHVIWEl6bTFUQWdJU3IwaDI0ZWZuTW91bzJEVlZ5U1JaQkN2NG1HdDJIdzB1Q0JYclZOVm1aRmw3dWlH0gHoA0FVX3lxTFBlZTdYYzduc3JLNmlJT2NkWDA0LVFsSHN1WXdJTHZQUFFwNFp0VjYtMF9qT2hadE9JYmwyOS1xbFJ0eHktTVVXVTZCRGEtTERJTEFXMVNmUWwydGVaSV9QdGYwX19VSmljYVZfTWhzS01xOE9VdlBrNTY4ZV9ETHpFcDJkWGcyTGplZUpndEVDOTVCT1hHLVFKeVRtMVFJUk5aWXZMY1ZrM3NMU0ZPTDFjcUxRTzRuRkpRc212blNzUWFlb3JZcTRvdkZuMUtvSUN5QXp4S1c4QllnSkFMZ21xV2xCbEhPS21SWlE4ZzlZTU40UmZrektHZF9vRkFvSmhnWmVpOGJINU1WSmRKRDExVWdxdnZmZmNXbGsxYWtUWEc2QVA2Yng4VEFJNXRfUVo2UGlrU195al92NUF2YzBaeWZXSzVyY2dYWHZpa0c3VGx6MGp0dDlVTXlSQ3BpcE5kX2FmZ1BWVXotd3pUaVZ2Mm1hTUpGUVJiTmNMQUFtQ3pxdm1Va1FHa2RjOHVEeXNheU9hWmVodW5KaEN1OGl4LVRjOU5sX2ZCekxOQ0g4RndhMzJWaEhRTHJyd1Q2VG8wUjkwdWdWNk1UWUw4Z1BGTkRQdHJvOHNVZXppVlJaczJ1SnJyWjJk?oc=5",
+      "published_at": "2026-12-16T15:02:00+02:00",
+      "category": "مباراة",
+      "teams": [],
+      "hash": "13348a1a4c8264ae",
+      "fingerprint": "233c51e65108c5d7",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "حسين عبد اللطيف: راتبي في منتخب الناشئين كان 54 ألف جنيه شهريا",
+      "summary_ar": "حسين عبد اللطيف: راتبي في منتخب الناشئين كان 54 ألف جنيه شهريا FilGoal",
+      "body_ar": "حسين عبد اللطيف: راتبي في منتخب الناشئين كان 54 ألف جنيه شهريا FilGoal"
+    },
+    {
+      "title": "مدرب سرقسطة: أشعر بالإحباط لعدم تأهلنا على حساب برشلونة",
+      "summary": "مدرب سرقسطة: أشعر بالإحباط لعدم تأهلنا على حساب برشلونة FilGoal",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "في الجول",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB5RHVJYzBEWXlQWTZJVmxNVHR6MVEyOXUzYkVBVllaSU9SRW9lRllwbHhaMnFSd3hqM1VYVDJPNE1wU2FYXzRFbHlKRzNuX3Bs0gHSA0FVX3lxTFBlUDBkbnRZY3NRQzdWZUJwUkE2SEJJWWkzZGs2Zmp5TWd3NVlPeVQyRGRTWVRNN0tnVGFVLTNpQzJjR205TnZMLU1vMjFXeEdxMEJXVk5GcXNhMElPWVdvYkVVamtmcUFwZUN4Y3RiQ1UyX3FJTlFmSF9qRldDclRNalNOMVhLN3lYSDIzTG9NVkRpV3hxcHFiWmk2UVc0Q0ZpTXBaVDlkclJxaDJway1jOTZOY0VBVFhfT2hlQW9ZVlRKUEpoLTRNNkdRZ2ZUY1lNY1NzV3RJTHBRaUhUUHJXWGRpVW5Lb1ZiTEJTN2VmVlNWWXV4ZzVqUXg3bk94ZGhDRWZBMExrajM5NVFPQkhvM3AwOENuU2t6UmhBR1NqcC1scVJzMlNyeDk5aGhpbm80U1dhSXltTzY0anpabXZLNTVLM3J4Q2RJMXY1Z2dhSmZ0NDQxRVdsNW40RURiZW02MzVncmxSMjhJOXA3d1dyaFRjUVpzcnhDTnZDdlZzaGdSSG5kVTVjZGtkejZqeExhYjRmRHl0Zmpyajk3Y1BNUkJhWjBlUDJVVzV3NzR3WV83M1hwbThxSnVjQzNsejZ6RWl2elQwTmhnMy1IYUxLZ3c?oc=5",
+      "published_at": "2026-12-16T15:02:00+02:00",
+      "category": "مباراة",
+      "teams": [
+        "برشلونة"
+      ],
+      "hash": "516bb05f5f2b2056",
+      "fingerprint": "04813eec37a9a728",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "مدرب سرقسطة: أشعر بالإحباط لعدم تأهلنا على حساب برشلونة",
+      "summary_ar": "مدرب سرقسطة: أشعر بالإحباط لعدم تأهلنا على حساب برشلونة FilGoal",
+      "body_ar": "مدرب سرقسطة: أشعر بالإحباط لعدم تأهلنا على حساب برشلونة FilGoal"
+    },
+    {
+      "title": "Terzic: \"Hemos visto qué pasa con la Copa...y necesitaremos de una buena actuación en un campo complicado\"",
+      "summary": "Terzic: \"Hemos visto qué pasa con la Copa...y necesitaremos de una buena actuación en un campo complicado\" MARCA",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "Marca",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNWGRZMVFSYU1EeFB2dGphQ25PbjdSQ1J6aUhRWFp5TkxObHU2UnR4dnMwcnpNeUh6aERMVWQtSXdxTUJiMVhnSkt1dlhLNDA0VXpBM0VucFoyLTFwVFkwZEo2cGE5ZFhvNUtabjlPM09zMS12R21SakhfMzk5NkYyV2pWNGppNEhwVUhCdnh4UUU3T1NtZ09lTEJodmpjVmIzbUtCb090ZEhJZ2kyR2VRY19SbXJtYWs4dzU4RHhaQ3kzSUhIQ2p6RNIByAFBVV95cUxNTVFMY2t3VWU5NDk4WEc0Q3NWdTNlSE5admtUWE96M0d6WEJVOUlqYTNteHlCaURSdThhUEYxV0pKOVlueW5nb1FuYkFLNEtDVFNWaGJrelNjM3lxTldOQ1FKaUFCYldLbnJLU0pGaUJiWUt0a3ctWmxqTC1aLWlDamlReGRpal9EMmNQeXFPLW1iZ3ppYmtJMHVXN25yZjBSZ0ltWHpoTF9xSjVUd0dYRld1c0ZDbVZXQjIxNWZWVXBHVVhzRFlSNA?oc=5",
+      "published_at": "2026-12-16T14:57:34+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "d3100bf2e30fdda9",
+      "fingerprint": "a181637617853df3",
+      "source_kind": "",
+      "title_ar": "ترزيتش: \"لقد رأينا ما سيحدث مع الكأس.. وسنحتاج إلى أداء جيد في ملعب معقد\"",
+      "summary_ar": "ترزيتش: \"لقد رأينا ما سيحدث مع الكأس.. وسنحتاج إلى أداء جيد في ملعب معقد\" ماركا",
+      "body_ar": "ترزيتش: \"لقد رأينا ما سيحدث مع الكأس.. وسنحتاج إلى أداء جيد في ملعب معقد\" ماركا",
+      "lang": "es"
+    },
+    {
+      "title": "اسكواش - نور الشربيني: التتويج ببطولة هونج كونج يعيدني للمنافسة على كل الألقاب",
+      "summary": "اسكواش - نور الشربيني: التتويج ببطولة هونج كونج يعيدني للمنافسة على كل الألقاب FilGoal",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "في الجول",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBRbXhNd1h5S0NucW1HYVlPTVljRXFEOUdPWVdPanhmcHZ4T0lFWGNlZ09qbFBvLXZldGxoSU1Rb29fX2g0ci0zVnJBN3pRMWw40gHmBEFVX3lxTE9HREIyLXBadEpyazlsZ1gza2dtakJTOHIwWDQweEJtTVViTnE1VTRIR2FEQVBXWmZENmdNTjQ5MmxkbmxfQnR2VDJhTXdqRWppbTRpOEUtOTRHMWdUcldBOE9oUEJmMXE5VmlIMmdNYTJSUm5qOG4ySDl3bkZwLWVnZFZiZk1IMkZpZWlQOG5wT202Zk1xa09rc0c4WE5PYlE0bXBTZVo1VGZYZGFjQkxkbDhhWTBVQzVwdkpRVW1JZlNRc0hSUWhxdFFCV0I5R3NaR25FNFVhMFJVbi1ta2w4dkhpdy1tQkdOQUcwWWVIVUI5dGM2am0zYzJuS1FZMTdWRGhHUTY2cXE2ZmJnQmRHR0dnNlQzaTYwQldIck5xd3RZb2xwNWh6WU9aNmRQVFdCY2VuQU5RTnJWMEZWRC0ta01vRzN2bGI1cXZOdjllMUdGcF9EU3VLZ3NPWDI1VnJKVmVLN2N5ODY2ZkNCTmFDTEFzckRZRk9BTWI5SW8zclhfVVN2YV9hMHppSE1vUTNHQUVFYy1qQTdjZTA5bnFvekRtUFVKbFlfRUlTQWE4aG5ITWxIaU1NbDJHbmRHV0F5X0YtQ3NFWjJnUGdCMEl2VUl5LVJqYl83a3VBNnZ2Ri1qbzZUZFk1bVpmdlRzYTZScEV2cnZlRnVkeEtjUUlJU3pWR0phTVhlM0UydmhBbGlGb3gzOW1hd2JPN2FwaGxHS2Z4TU9ZZjVRU1FnaFd3Y1gwdFJOVkxNeXJ3WXNUWW9FdElqUkc5cTJjQ1dSZlB4M2RYdmpaU3VOTXNuYkJvLXl4Y1JR?oc=5",
+      "published_at": "2026-12-16T14:50:00+02:00",
+      "category": "مباراة",
+      "teams": [],
+      "hash": "f9b8c91e054f2ef0",
+      "fingerprint": "cef31bbacccb0e0e",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "اسكواش - نور الشربيني: التتويج ببطولة هونج كونج يعيدني للمنافسة على كل الألقاب",
+      "summary_ar": "اسكواش - نور الشربيني: التتويج ببطولة هونج كونج يعيدني للمنافسة على كل الألقاب FilGoal",
+      "body_ar": "اسكواش - نور الشربيني: التتويج ببطولة هونج كونج يعيدني للمنافسة على كل الألقاب FilGoal"
+    },
+    {
+      "title": "Fabrizio Romano Transfer News: Barcelona and Man Utd swap deal, Endrick and Osimhen latest",
+      "summary": "Fabrizio Romano Transfer News: Barcelona and Man Utd swap deal, Endrick and Osimhen latest FootballTransfers.com",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "Fabrizio Romano",
+      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPNXRPU3Z4aC1mZ2NNZDNudGZ3UTZGTmVBS2RuelZPR3hPYXRXSjBUT1hTaE94X1ltRy1aa0JDaTdQRU0yd3FSc2VteFJZNkJIeHQyYjRqazNxSmxzYjNsTFFUcS1hVVNRbGduYlpMN29NRExyWXJCcFBLMENXWU9uSzRSRzM0NTQxejBSVHRWY0d4ejVxa1EwMTMtS2V1V1FNcXF1UzYzMnp0amJvTm5reGdNekRWNXdQR3AxUHhBaVdpVGJ3OXRoYmZoSVJjdU1XV292MmV0bzY5ZnlYOHU3eFN2ZkNuMFE2d2xrcDM2RzhZd1k?oc=5",
+      "published_at": "2026-12-16T14:48:00+02:00",
+      "category": "ميركاتو",
+      "teams": [],
+      "hash": "c2c6c3b75cdb64e8",
+      "fingerprint": "02495828aa02c61b",
+      "source_kind": "",
+      "title_ar": "أخبار نقل فابريزيو رومانو: صفقة تبادلية بين برشلونة ومانشستر يونايتد، وآخرها إندريك وأوسيمين",
+      "summary_ar": "Fabrizio Romano Transfer News: Barcelona and Man Utd swap deal, Endrick and Osimhen latest FootballTransfers.com",
+      "body_ar": "Fabrizio Romano Transfer News: Barcelona and Man Utd swap deal, Endrick and Osimhen latest FootballTransfers.com",
+      "lang": "en"
+    },
+    {
+      "title": "تقرير مغربي: عرض الأهلي لبنشرقي توقف عند مليون دولار.. واللاعب يدرس الخيارات المطروحة",
+      "summary": "تقرير مغربي: عرض الأهلي لبنشرقي توقف عند مليون دولار.. واللاعب يدرس الخيارات المطروحة FilGoal",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "في الجول",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9kazMtUXR2dmt0RTF4R095TndHMk1DMzJKblhRb2tDYTM4Q2RUUnk3eHlFN0hvdHVhbm05Q0ZtRm5GWG5meW92aUdVcTlGNUdn0gGXBUFVX3lxTE9rSUpfQVVHZ0VGV3o5UG5vTmJFWEZ2bFV3X011cmNNOUJLc0xJN0VKTkpmblktRTdoRDh4RWpWd1hXbUhyUlFWREp4Y0loejZQSVVQc0I4ek1lNUxDNV9uaExxX0s4bl9jVzBmSFpFaGxLaFNDZ3AzbVMwWnI3SmZicFBOM0kxbXkwWFpoZlUxTERyejQ5ZVJCUWN4MGNvcDBDTlJFZURhb3A0czRHNnljTUg4aTN1VVVwSHBkOXBsd29MRmlFSHZ0bFh6ZlBZU0JwWVJQYWUyWXJuWkZhY3lGT2hkSGR1VnZwbkVDRk0xUmcxS3NlTERhbmdDbk1ab1Uxc2FPQnplMlE3dS0xR3ZKOXFOVG5naWliN3Vfc3hyb1pNbktkSFR3WW42NDVIRXA2STVyMnZ2TzFmX1A1RXVjYU85OTRoTFBod2RaSFhtcmVrdks5THhCYTllbk9Bc0FYVjdycktuZEVZTFpzMHAwajZ4Q1RwNFBKNXNzcnNOdXpSQldmd00tdU9YWG1RRERIYTc5RTR6aC0zamE1Wlc2RndXUEt4VnhEWnhsWmkzdjBkVVl0V3VsWG1NTnlMWUwwUXVja1pZaURzQXRmeUF4LUJCRmx2dWctOTctZ1dqT2R3a3pUU0ROZWg2NF9TU25EeGE1Y0t2ZWhrbzhURlRPd3k0bUZ4X09GMDFGd0dwVUpteTBRd3BfZ3hKUGpaNU1xUFgwS3kzMEN6RFVRczdjM2dkR2NDLU9qUFRRNlBscTJ6SjV2X3ZYenQwUWNxTTdjd3RaSVA2R3JfMWhheUhhTXB0bVg0ZHktTHZ3eVByZnRjLWxhM3NJMlFmSUJaVENSUDB0NzRYcWVnaXVCd0s1Y1ZJWmhLMA?oc=5",
+      "published_at": "2026-12-16T14:44:00+02:00",
+      "category": "تحليل",
+      "teams": [
+        "الأهلي"
+      ],
+      "hash": "b5a7e5f67b4dac93",
+      "fingerprint": "67045a3f35d7c0a3",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "تقرير مغربي: عرض الأهلي لبنشرقي توقف عند مليون دولار.. واللاعب يدرس الخيارات المطروحة",
+      "summary_ar": "تقرير مغربي: عرض الأهلي لبنشرقي توقف عند مليون دولار.. واللاعب يدرس الخيارات المطروحة FilGoal",
+      "body_ar": "تقرير مغربي: عرض الأهلي لبنشرقي توقف عند مليون دولار.. واللاعب يدرس الخيارات المطروحة FilGoal"
+    },
+    {
+      "title": "كوكوريا: خفت من الطرد في نهائي كأس العالم عندما تحدثت مع ميسي",
+      "summary": "كوكوريا: خفت من الطرد في نهائي كأس العالم عندما تحدثت مع ميسي FilGoal",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "في الجول",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE12OHJ0YWVFRGtuRFhiTTkteGQ0U2hvNTJ5SmpGQWdpclhsT1p6OF9NQzY4b2JCSjV0UXd4dlNWN25XZnJUc2dMWFhZQl9fdVFk0gHuA0FVX3lxTE9ubGlCMWFzUFRDdHJCLWxVaGFfdG02UExmYllfX1lUNURiMXFLUWU5ZFRSd2RmQjE3Q01MRWk1QUxXdTQ3dkRrb0o4U2g3aS1wY2JxcEIyeUJGc3dyZFdiQlVtbXlJZDZoaEN2M2dvbENZcWFidXVDSTZDOU9lWTVubGtDNzF1T1JkSlo3anNRMUktU0lMYTliZTk5ZFdJZWQ5OHNkS3daUzBYeFdvN2VCanROdGZJanpQYk1vb3RIVkFERk1YbF9xbVNoN1I2VEhwcGhlMlNKcGlOTkZwYnJZTXFDUF9BcXRrLTNBNWhSOXRxVmFZN1JDVXlHU1JNVjkzbGFMc3Y5a1JIbWw3MWdwVjhxX1Z1LTEtUHI2dFlQYWVjUjBtZ3V3NkhwVUxCcG5ORTlEWjFBa3NwamVRU0xVUjBhRU0wY0RSa1pYanJZNjNsSUMwTTZYamJMUDJjVmpIUElIQjRiYmJzSXRZNVBNbWt5SDZZRmNmWnRuUGttQ1F5WkpuNlYwOHdWN0ZUNnZ3bzZEV1lIWEtSbmRIeDZaaWNYdjgxSzQwWjVPSVlsbGdTNVhzMjM5QnBLekVvNG9WcDlHNVRjUVBtZjhUc0N5WE82Y1JlMWxrWTV0Wld3WDY5c1c4Yl8xWlpGYVZB?oc=5",
+      "published_at": "2026-12-16T14:37:00+02:00",
+      "category": "مباراة",
+      "teams": [],
+      "hash": "936aff318e785ec3",
+      "fingerprint": "9152595311c92b59",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "كوكوريا: خفت من الطرد في نهائي كأس العالم عندما تحدثت مع ميسي",
+      "summary_ar": "كوكوريا: خفت من الطرد في نهائي كأس العالم عندما تحدثت مع ميسي FilGoal",
+      "body_ar": "كوكوريا: خفت من الطرد في نهائي كأس العالم عندما تحدثت مع ميسي FilGoal"
+    },
+    {
+      "title": "Bordalás tira de la cantera en una lista sin Djené, Mangala y Terrats",
+      "summary": "Bordalás tira de la cantera en una lista sin Djené, Mangala y Terrats MARCA",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "Marca",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOU0lQSUEzNjhiUW5kRzlDTnQ3TFQ2T3FJNVRjMC00T0hCSWNVdWVqVHZwQ3ZJSTlWOGNkWVVxMVQ4eFN6TkQ0Z2lQc3Nuc1diQjNJdmJKTUFJa3l1Y3AxYUQtR0N4VzhTeS1lMnlCSEduM1M1Vm9NV2VLb093Tkp3cTYtdTVvSEVjYkEtTGg4Sm1ib0piamlQZXBGYVh0ZHkx0gGgAUFVX3lxTE9PbThTN01xWUIyQTRDOGJ3Q2FaVG9VM3h4OGNBelNvRUN1T0VCb0lxdTBXbHhYU2Y1SGxtQWplTjllc0VUd0xjSkVXa3hBU2RXcF96ZkFLUHJRN1U3VHZJRFlBNlNmVERVVlBpOHdlYXd6bnRrcDBHLWRfUkY5Y0FBWk1ZSFZFaVUtaEs0TWFqdE1EQ3g4SF92TG43ekMwQXM?oc=5",
+      "published_at": "2026-12-16T14:35:55+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "03e5c486f511ec45",
+      "fingerprint": "5fac6184412fd9fe",
+      "source_kind": "",
+      "title_ar": "ينسحب بوردالاس من المحجر في قائمة بدون جينيه ومانغالا وتيراتس",
+      "summary_ar": "بوردالاس ينسحب من المحجر في قائمة خالية من جينيه ومانجالا وتيراتس",
+      "body_ar": "بوردالاس ينسحب من المحجر في قائمة خالية من جينيه ومانجالا وتيراتس",
+      "lang": "es"
+    },
+    {
+      "title": "Fiebre por el derbi gallego: sin entradas para el Obradoiro-Leyma",
+      "summary": "Fiebre por el derbi gallego: sin entradas para el Obradoiro-Leyma Diario AS",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWFpzN0Z5Q3pwM0hHaTQ0NW9RLWd0V1hpWHNVWGhKX3A0NFI1RVRUYmRid0tlV1lLVTFPemg4d0ptSVNoXzVZcmEzQkFicXpKOUZ1MHNfdGJFeHhtYlc2X2tINUQzMVdqMW91V2tBOG01ZFN0M1dqM1dleFE3LXZzMW1nSjg1ak5CNHMyMzRLN09nR1J4ZDlHUkxWQVVDM296UEFMNmFsMHTSAbwBQVVfeXFMT0Njb2JWT0tkbE1mMFhTOXdkNDVUSzRsaXJnNkpudkZvR3Q5NnRUd0VsZlRjbjlPMUMyTWxyd3Q4Y2VaS2Y1VGZLc0Y0SFoxSUxlbFBRY0xiS2FrV25UTFd1akdYazRfamdlSEppcHZESDJ6QS03cFdtRG5pRTZjaElzb1BoTzFKOTNNcUNJd09vanNaQ2ZwYXVnN2dONnVGZmtrZ1M0YmNvUDRIcENWUHQ4TkRWTWJRNm53ek0?oc=5",
+      "published_at": "2026-12-16T14:34:29+02:00",
+      "category": "خبر",
+      "teams": [],
+      "hash": "54592499f7584a3e",
+      "fingerprint": "04f803416d4fdcb2",
+      "source_kind": "",
+      "title_ar": "حمى الديربي الجاليكي: لا توجد تذاكر لـ Obradoiro-Leyma",
+      "summary_ar": "حمى الديربي الجاليكي: لا توجد تذاكر لـ Obradoiro-Leyma Diario AS",
+      "body_ar": "حمى الديربي الجاليكي: لا توجد تذاكر لـ Obradoiro-Leyma Diario AS",
+      "lang": "es"
+    },
+    {
+      "title": "طارق قنديل: أشكر رئيس الترجي على دعم الخطيب في مرضه.. ومعلول معشوق الأهلي",
+      "summary": "طارق قنديل: أشكر رئيس الترجي على دعم الخطيب في مرضه.. ومعلول معشوق الأهلي FilGoal",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "في الجول",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE04eW1nOXZwZkFHRW93aExVbW5TMHd2YW1tb2djNHIzaGdpWTJ4NFBqNE13TXFGZHJJTkdRRHRyQ2FDc0pKd1hiOGtzcXZ0QXMy0gG3BEFVX3lxTE9mUktGX2d1WkN4SUsyNm9wTnBISEJOOHg4Tk5VZ3Z5UWdFYk5iX2hnMGZnelFwMkVDZmNXc1NhdHpRTnFPdTQwTmY1V1pWMFRLWGpocXVpLWVqZkVScE9CRy1BN3VHSnQ0MTluRUlrT0J2TjVPSjQ1NjA3Z0s0N0VyTnVSZi1zQXdYRTNGSWxBdXdEbUlxNE5VbEtKbkVjaXU5REFEdnR3Z3hmT29naHpkalJJTFlVSkdvcEJ1QWcxVmtjM09HREtsZnBtdGhmR0ZMVFdzQnpXMFlDclN2LXhVM3NaZjNiTVBtMkkyWC1WbG9RaEdoRXJGbGtseXFWX2RJaXU5bkZBTjllR0g0ZGt6bFpHUFNqYkxVdkJJNF9jc1pZMkp6X0s5bFZDdU9hek5IVlBPemRlcGJ4bXgwUWY4cHhjQUV3WE1nOVdsam1pVnFNeENLZzhIZkNpb0hFc0JxVnBaTDlySGtXa293bGc4bFVvYVhhVG91RlNTM1AyeE5RY0R1a09JVXFUeXNzU3NBVXotc0l2WDhjVWZnRDUzRmdwMXJ6cGJqMmpsajFKemFiYzUwZG5lMmU2VDJyNUZySTBCLURzbUFwbHh5OFA1cU1KU29DTXFyUDJVU2Rhd1VyVUdubzMyOFJpdktUVXk0ajVZYlF2aEh2Ukg1ZGpKSnBoS2tWLXliLUFLUlRnWjBUbXYwQjhNUzBNX0FwRzFreUk2S2Z3dVdYOFBVaklMcGpZZmNZSQ?oc=5",
+      "published_at": "2026-12-16T14:19:00+02:00",
+      "category": "مباراة",
+      "teams": [
+        "الأهلي",
+        "الترجي"
+      ],
+      "hash": "c9a9782538af15a5",
+      "fingerprint": "a74ae44974af6296",
+      "source_kind": "",
+      "lang": "ar",
+      "title_ar": "طارق قنديل: أشكر رئيس الترجي على دعم الخطيب في مرضه.. ومعلول معشوق الأهلي",
+      "summary_ar": "طارق قنديل: أشكر رئيس الترجي على دعم الخطيب في مرضه.. ومعلول معشوق الأهلي FilGoal",
+      "body_ar": "طارق قنديل: أشكر رئيس الترجي على دعم الخطيب في مرضه.. ومعلول معشوق الأهلي FilGoal"
+    },
+    {
+      "title": "El Real Madrid, en la encrucijada",
+      "summary": "El Real Madrid, en la encrucijada Diario AS",
+      "full_text": "",
+      "full_text_chars": 0,
+      "image": "",
+      "source": "AS",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOcThkRmNpWUFfc0lMS1BoSVZ3aEFYN2hVTTdWbXNnRXBPY0hENHRSNG5lVkhnWFNTVTF6dGtBSWg1OGt4UldOMzl4RE5oWHpSdTFRN2pfZ1lfN1ZwZEZRSmpNc1BCaWpHUHR4NG1NNmxTY0V4TlJWV2s3eWJla1pVc0txNm7SAZgBQVVfeXFMTnVQa2xTWTBVNkJXc0xzTDZHM21DQXFEaElIM3BCZU4yTTB2SmJtcUNzampWZHhzcGdkbFZ2X2VIbTlNeUxZNEI3UkNzOVdFd2NwN1VKYnpFdDdYbzBHUTVCbGNLcE1udDRmR0ZjVy1zb2FleS14T2xQRkk1RmxEVUwzdEUyQ1NxZUpiVTdrWlkyVGVROHJDSTU?oc=5",
+      "published_at": "2026-12-16T14:18:47+02:00",
+      "category": "خبر",
+      "teams": [
+        "ريال مدريد"
+      ],
+      "hash": "3be283334a745425",
+      "fingerprint": "df89b611a7aa3898",
+      "source_kind": "",
+      "title_ar": "ريال مدريد، على مفترق الطرق",
+      "summary_ar": "ريال مدريد، على مفترق الطرق دياريو AS",
+      "body_ar": "ريال مدريد، على مفترق الطرق دياريو AS",
+      "lang": "es"
     },
     {
       "title": "3 ___— جدول مباريات atl + 10",

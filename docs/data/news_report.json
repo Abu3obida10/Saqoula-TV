@@ -1,36 +1,36 @@
 {
- "updated_at": "2026-12-17T07:16:12+02:00",
+ "updated_at": "2026-12-17T08:53:10+02:00",
  "window_hours": 72,
  "raw_before_sport_filter": 824,
- "non_sport_removed": 41,
- "raw_in_window": 783,
+ "non_sport_removed": 66,
+ "raw_in_window": 758,
  "telegram_in_window": 290,
  "telegram_after_filter": 290,
  "telegram_complete": 117,
- "after_dedupe": 755,
+ "after_dedupe": 730,
  "selected": 400,
- "with_full_text": 146,
- "teams_with_news": 99,
+ "with_full_text": 148,
+ "teams_with_news": 98,
  "per_source": {
   "تيليجرام": 126,
-  "في الجول": 52,
-  "AS": 50,
-  "Marca": 49,
-  "اليوم السابع": 37,
-  "يلا كورة": 32,
+  "AS": 61,
+  "في الجول": 56,
+  "Marca": 53,
+  "يلا كورة": 34,
   "Sky Sports": 20,
   "كووورة": 20,
-  "Fabrizio Romano": 6,
+  "اليوم السابع": 14,
+  "Fabrizio Romano": 7,
   "بي بي سي عربي": 5,
-  "الجزيرة نت": 3
+  "الجزيرة نت": 4
  },
  "per_category": {
-  "خبر": 169,
-  "مباراة": 160,
-  "ميركاتو": 28,
-  "تصريح": 18,
+  "خبر": 174,
+  "مباراة": 158,
+  "ميركاتو": 29,
+  "تصريح": 15,
   "تحليل": 13,
-  "إصابة": 12
+  "إصابة": 11
  },
  "source_status": [
   {
@@ -48,14 +48,14 @@
   {
    "source": "يلا كورة",
    "status": "ok",
-   "items": 67,
+   "items": 68,
    "url": "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://www.yallakora.com/rss/1.0/news.aspx",
     "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
    "error": "ParseError: not well-formed (invalid token): line 8, column 18",
-   "skipped_old": 33,
+   "skipped_old": 32,
    "skipped_undated": 0
   },
   {
@@ -80,14 +80,14 @@
     "https://youm7.com/rss/SectionRss?SectionID=298",
     "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
-   "error": null,
+   "error": "HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
    "skipped_old": 22,
-   "skipped_undated": 20
+   "skipped_undated": 0
   },
   {
    "source": "الجزيرة نت",
    "status": "ok",
-   "items": 3,
+   "items": 4,
    "url": "https://www.aljazeera.net/rss",
    "tried": [
     "https://www.aljazeera.net/rss"
@@ -137,14 +137,14 @@
   {
    "source": "AS",
    "status": "ok",
-   "items": 100,
+   "items": 99,
    "url": "https://news.google.com/rss/search?q=site:as.com&hl=es&gl=ES&ceid=ES:es",
    "tried": [
     "https://feeds.as.com/as/portada",
     "https://news.google.com/rss/search?q=site:as.com&hl=es&gl=ES&ceid=ES:es"
    ],
    "error": "HTTPError: HTTP Error 403: Forbidden",
-   "skipped_old": 0,
+   "skipped_old": 1,
    "skipped_undated": 0
   },
   {
@@ -174,14 +174,14 @@
   {
    "source": "Fabrizio Romano",
    "status": "ok",
-   "items": 34,
+   "items": 33,
    "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
    "tried": [
     "https://nitter.net/FabrizioRomano/rss",
     "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
    ],
    "error": "HTTPError: HTTP Error 410: Gone",
-   "skipped_old": 66,
+   "skipped_old": 67,
    "skipped_undated": 0
   }
  ]

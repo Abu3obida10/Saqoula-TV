@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-17T07:16:36+02:00",
+  "updated_at": "2026-12-17T08:55:48+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "google": 4
+    "mymemory": 23
   },
   "providers_order": [
     "google_unofficial",
@@ -17,38 +17,38 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 258,
-    "translated_now": 4,
-    "from_cache": 254,
+    "texts_considered": 290,
+    "translated_now": 23,
+    "from_cache": 267,
     "from_official_names": 13,
-    "skipped_already_arabic": 557,
+    "skipped_already_arabic": 541,
     "failed": 0,
-    "http_requests": 4,
-    "cache_entries": 1110,
-    "seconds": 7.4
+    "http_requests": 31,
+    "cache_entries": 1133,
+    "seconds": 139.0
   },
   "files": {
     "news.json": {
-      "translated": 4,
-      "from_cache": 252,
+      "translated": 23,
+      "from_cache": 265,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 269,
+      "skipped_arabic": 253,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {
-        "title_ar": 126,
-        "summary_ar": 122,
-        "body_ar": 8
+        "title_ar": 142,
+        "summary_ar": 137,
+        "body_ar": 9
       },
       "items": 400,
       "items_before_filter": 400,
       "non_sport_removed": 0,
       "dupes_removed": 0,
       "langs": {
-        "ar": 268,
-        "en": 76,
-        "es": 180,
+        "es": 206,
+        "en": 82,
+        "ar": 252,
         "unknown": 1
       }
     },
