@@ -25,6 +25,14 @@ on:
         description: "كود التحقق من تيليجرام (سيبه فاضي — الـrun هيستنى الكود من ملف tg_code.txt)"
         required: false
         default: ""
+      folder:
+        description: "اسم فولدر تيليجرام اللي يتسحب منه (افتراضي Gool ⚽). سيبه فاضي عشان يسحب من كل الشاتات"
+        required: false
+        default: "Gool"
+      folder_id:
+        description: "folder id احتياطي لو اسم الفولدر مش مطابق"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -49,6 +57,8 @@ jobs:
       TG_CODE_URL: "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/tg-code/tg_code.txt"
       TG_CODE_WAIT: "900"
       TG_CODE_POLL: "10"
+      TG_USERBOT_FOLDER: ${{ inputs.folder }}
+      TG_USERBOT_FOLDER_ID: ${{ inputs.folder_id }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -78,7 +88,7 @@ jobs:
           if [ -n "$TG_CODE" ]; then
             python scripts/tg_userbot_goals.py login --code "$TG_CODE"
           else
-            python scripts/tg_wait_login.py
+            python scripts/tg_wait_login.py --folder "$TG_USERBOT_FOLDER" --folder-id "$TG_USERBOT_FOLDER_ID"
           fi
       - name: Debug auth state after login
         if: always()
@@ -90,7 +100,7 @@ jobs:
           fi
       - name: Scrape goals (userbot)
         if: steps.login.outputs.status == 'login_ok' || steps.login.outputs.status == 'session_ok'
-        run: python scripts/tg_userbot_goals.py scrape
+        run: python scripts/tg_userbot_goals.py scrape --folder "$TG_USERBOT_FOLDER" --folder-id "$TG_USERBOT_FOLDER_ID"
       - name: Save Telegram auth state (cache only)
         if: always() && hashFiles('.tg-auth/**') != ''
         uses: actions/cache/save@v4
