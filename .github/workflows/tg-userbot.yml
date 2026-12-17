@@ -13,9 +13,14 @@ name: Telegram userbot (goals)
 #   الكود القديم اللي في tg_code.txt قبل بداية الرن يتجاهل والملف يتفضّى بعد القراءة.
 #   أي dispatch بعد كده من غير code = يسحب تاني بالجلسة المحفوظة.
 #   لو فيه input code وقت الـdispatch (وضع احتياطي) -> login مباشرة بالكود ده.
+#   رقم الحساب (phone) يتحدد من input phone — مش ثابت في الوركفلو.
 on:
   workflow_dispatch:
     inputs:
+      phone:
+        description: "رقم تيليجرام اللي هيتبعت له كود التحقق (افتراضي: الحساب الجديد للسحب)"
+        required: false
+        default: "+201062131015"
       code:
         description: "كود التحقق من تيليجرام (سيبه فاضي — الـrun هيستنى الكود من ملف tg_code.txt)"
         required: false
@@ -33,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
-      TG_PHONE: "+201150467361"
+      TG_PHONE: "${{ inputs.phone || '+201062131015' }}"
       TG_API_ID: ${{ secrets.TG_API_ID }}
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
       TG_2FA_PASSWORD: ${{ secrets.TG_2FA_PASSWORD }}
