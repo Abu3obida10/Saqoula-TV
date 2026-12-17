@@ -1,10 +1,33 @@
 {
-  "updated_at": "2026-12-17T04:45:32.034128+02:00",
+  "updated_at": "2026-12-17T17:59:21.113101+02:00",
   "source": "espn.com",
   "leagues": {
     "egy.1": {
       "name_ar": "egy.1",
       "fixtures_matched": []
+    },
+    "eng.1": {
+      "name_ar": "الدوري الإنجليزي",
+      "fixtures_matched": [
+        {
+          "event": "401878738",
+          "home": "Sunderland",
+          "away": "Crystal Palace",
+          "fixture": "Sunderland × Crystal Palace"
+        },
+        {
+          "event": "401879198",
+          "home": "Nottingham Forest",
+          "away": "Everton",
+          "fixture": "Nottingham Forest × Everton"
+        },
+        {
+          "event": "401879202",
+          "home": "Chelsea",
+          "away": "Aston Villa",
+          "fixture": "Chelsea × Aston Villa"
+        }
+      ]
     },
     "eng.league_cup": {
       "name_ar": "eng.league_cup",
@@ -25,6 +48,30 @@
           "home": "Rayo Vallecano",
           "away": "Málaga",
           "fixture": "Rayo Vallecano × Malaga"
+        },
+        {
+          "event": "401882764",
+          "home": "Celta Vigo",
+          "away": "Atlético Madrid",
+          "fixture": "Celta Vigo × Atletico Madrid"
+        },
+        {
+          "event": "401882761",
+          "home": "Getafe",
+          "away": "Levante",
+          "fixture": "Getafe × Levante"
+        },
+        {
+          "event": "401882766",
+          "home": "Alavés",
+          "away": "Elche",
+          "fixture": "Alaves × Elche"
+        },
+        {
+          "event": "401882765",
+          "home": "Athletic Club",
+          "away": "Real Betis",
+          "fixture": "Athletic Bilbao × Real Betis"
         }
       ]
     },
@@ -50,6 +97,50 @@
           "fixture": "Granada × Athletic Bilbao"
         }
       ]
+    },
+    "ger.1": {
+      "name_ar": "الدوري الألماني",
+      "fixtures_matched": [
+        {
+          "event": "401884693",
+          "home": "Schalke 04",
+          "away": "Borussia Mönchengladbach",
+          "fixture": "Schalke 04 × Borussia Mönchengladbach"
+        }
+      ]
+    },
+    "ita.1": {
+      "name_ar": "الدوري الإيطالي",
+      "fixtures_matched": [
+        {
+          "event": "401875118",
+          "home": "Venezia",
+          "away": "Monza",
+          "fixture": "Venezia × Monza"
+        },
+        {
+          "event": "401874785",
+          "home": "Torino",
+          "away": "Cagliari",
+          "fixture": "Torino × Cagliari"
+        },
+        {
+          "event": "401875045",
+          "home": "Genoa",
+          "away": "Udinese",
+          "fixture": "Genoa × Udinese"
+        },
+        {
+          "event": "401874777",
+          "home": "Atalanta",
+          "away": "Napoli",
+          "fixture": "Atalanta × Napoli"
+        }
+      ]
+    },
+    "ksa.1": {
+      "name_ar": "ksa.1",
+      "fixtures_matched": []
     },
     "uefa.champions": {
       "name_ar": "دوري أبطال أوروبا",

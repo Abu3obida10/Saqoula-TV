@@ -3,16 +3,16 @@
   "latitude": 28.4993,
   "longitude": 30.7996,
   "source": "open-meteo.com",
-  "fetched_at": "2026-12-17T04:44:10.888728+02:00",
+  "fetched_at": "2026-12-17T17:57:38.803352+02:00",
   "now": {
-    "temp_c": 9,
-    "condition": "صافي"
+    "temp_c": 16,
+    "condition": "صافي إلى حد كبير"
   },
   "forecast": [
     {
       "day": "النهاردة",
       "high": 19,
-      "low": 8
+      "low": 9
     },
     {
       "day": "الجمعة",
@@ -21,18 +21,18 @@
     },
     {
       "day": "السبت",
-      "high": 21,
+      "high": 22,
       "low": 9
     },
     {
       "day": "الحد",
       "high": 21,
-      "low": 8
+      "low": 7
     },
     {
       "day": "الاتنين",
-      "high": 22,
-      "low": 7
+      "high": 23,
+      "low": 8
     }
   ]
 }

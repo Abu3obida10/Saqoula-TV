@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T04:45:18.037968+02:00",
+  "updated_at": "2026-12-17T17:59:07.185128+02:00",
   "source": "fotmob",
   "window_days": {
     "back": 1,
@@ -7,9 +7,9 @@
   },
   "signing": {
     "ready": true,
-    "foo": "production:3dd542a09026c54035379be3dbd821e047dd2dc0",
+    "foo": "production:0c6ea251deb968b0e59ca436c8d17506390adfa6",
     "secret_chars": 34303,
-    "chunk": "https://static.fotmob.com/_next/static/chunks/pages/_app-2ceb27ae748a92d6.js",
+    "chunk": "https://static.fotmob.com/_next/static/chunks/pages/_app-1582b52aaabe8a2a.js",
     "problem": null
   },
   "endpoints": [
@@ -367,7 +367,7 @@
   "days_ok": 0,
   "days_asked": 8,
   "fotmob_matches_seen": 0,
-  "fixtures_total": 74,
+  "fixtures_total": 99,
   "matched": 0,
   "match_rate_pct": 0.0,
   "details_fetched": 0,
@@ -375,9 +375,9 @@
   "details_failed": 0,
   "lineups_any": 0,
   "lineups_complete": 0,
-  "referees": 40,
-  "venues": 61,
-  "venues_ar": 41,
+  "referees": 43,
+  "venues": 64,
+  "venues_ar": 44,
   "channels": 0,
   "attendance": 0,
   "var": 0,
@@ -813,96 +813,138 @@
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Petrol Asyut",
-      "away": "ENPPI",
-      "kickoff": "2026-12-22T17:00:00+02:00",
+      "home": "Venezia",
+      "away": "Monza",
+      "kickoff": "2026-12-20T16:00:00+02:00",
+      "competition": "Serie A",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Torino",
+      "away": "Cagliari",
+      "kickoff": "2026-12-20T16:00:00+02:00",
+      "competition": "Serie A",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Sunderland",
+      "away": "Crystal Palace",
+      "kickoff": "2026-12-20T16:00:00+02:00",
       "competition": "Premier League",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Abo Qir Semad",
-      "away": "Wadi Degla",
-      "kickoff": "2026-12-22T17:00:00+02:00",
+      "home": "Nottingham Forest",
+      "away": "Everton",
+      "kickoff": "2026-12-20T16:00:00+02:00",
       "competition": "Premier League",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Ghazl El-Mehalla",
-      "away": "Al Mokawloon Al Arab",
-      "kickoff": "2026-12-22T20:00:00+02:00",
+      "home": "Brighton",
+      "away": "Ipswich",
+      "kickoff": "2026-12-20T16:00:00+02:00",
       "competition": "Premier League",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "National Bank Of Egypt",
-      "away": "El Qanah FC",
-      "kickoff": "2026-12-22T20:00:00+02:00",
+      "home": "Freiburg",
+      "away": "Stuttgart",
+      "kickoff": "2026-12-20T16:30:00+02:00",
+      "competition": "Bundesliga",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Celta Vigo",
+      "away": "Atletico Madrid",
+      "kickoff": "2026-12-20T17:15:00+02:00",
+      "competition": "LaLiga",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Al Nassr FC Riyadh",
+      "away": "Al-Kholood",
+      "kickoff": "2026-12-20T18:00:00+02:00",
+      "competition": "Super Cup - Semi Finals",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Colombe",
+      "away": "Orlando Pirates",
+      "kickoff": "2026-12-20T18:00:00+02:00",
+      "competition": "CAF Champions League - Group Stage",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Wiliete Sc",
+      "away": "FC Nouadhibou",
+      "kickoff": "2026-12-20T18:00:00+02:00",
+      "competition": "CAF Champions League - Group Stage",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "AS Real Bamako",
+      "away": "Black Bulls Maputo",
+      "kickoff": "2026-12-20T18:00:00+02:00",
+      "competition": "CAF Confederation Cup",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Al Ahly SC",
+      "away": "Raja Casablanca",
+      "kickoff": "2026-12-20T18:00:00+02:00",
+      "competition": "CAF Confederation Cup",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Arsenal",
+      "away": "Manchester United",
+      "kickoff": "2026-12-20T18:30:00+02:00",
       "competition": "Premier League",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Al Salt",
-      "away": "Doqarah",
-      "kickoff": "2026-12-23T15:00:00+02:00",
-      "competition": "Pro League",
+      "home": "Union Berlin",
+      "away": "Hoffenheim",
+      "kickoff": "2026-12-20T18:30:00+02:00",
+      "competition": "Bundesliga",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Al Masry",
-      "away": "El Gounah",
-      "kickoff": "2026-12-23T17:00:00+02:00",
-      "competition": "Premier League",
+      "home": "Genoa",
+      "away": "Udinese",
+      "kickoff": "2026-12-20T19:00:00+02:00",
+      "competition": "Serie A",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Al Hussein",
-      "away": "Shabab Al Urdon",
-      "kickoff": "2026-12-23T18:00:00+02:00",
-      "competition": "Pro League",
+      "home": "Getafe",
+      "away": "Levante",
+      "kickoff": "2026-12-20T19:30:00+02:00",
+      "competition": "LaLiga",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Smouha",
-      "away": "Pyramids",
-      "kickoff": "2026-12-23T20:00:00+02:00",
-      "competition": "Premier League",
+      "home": "Alaves",
+      "away": "Elche",
+      "kickoff": "2026-12-20T19:30:00+02:00",
+      "competition": "LaLiga",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Zamalek SC",
-      "away": "El Geish",
-      "kickoff": "2026-12-23T20:00:00+02:00",
-      "competition": "Premier League",
+      "home": "Schalke 04",
+      "away": "Borussia Mönchengladbach",
+      "kickoff": "2026-12-20T20:30:00+02:00",
+      "competition": "Bundesliga",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Al Jazeera",
-      "away": "Al Arabi",
-      "kickoff": "2026-12-24T14:00:00+02:00",
-      "competition": "Pro League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Al Ittehad",
-      "away": "Zed FC",
-      "kickoff": "2026-12-24T17:00:00+02:00",
-      "competition": "Premier League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Petrojet",
-      "away": "Modern Sport FC",
-      "kickoff": "2026-12-24T20:00:00+02:00",
-      "competition": "Premier League",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
-      "home": "Ceramica Cleopatra",
-      "away": "Al Ahly SC",
-      "kickoff": "2026-12-24T20:00:00+02:00",
-      "competition": "Premier League",
+      "home": "USM Alger",
+      "away": "CS Sfaxien",
+      "kickoff": "2026-12-20T21:00:00+02:00",
+      "competition": "CAF Confederation Cup",
       "reason": "اليوم مش في نافذة فوتموب"
     }
   ],
-  "unmatched_count": 74
+  "unmatched_count": 99
 }

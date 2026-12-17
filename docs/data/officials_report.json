@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-17T04:50:23.886785+02:00",
-  "matches_total": 74,
+  "updated_at": "2026-12-17T18:03:39.154501+02:00",
+  "matches_total": 99,
   "commentator_before": 0,
   "commentator_after": 2,
-  "referee_before": 40,
-  "referee_after": 42,
+  "referee_before": 43,
+  "referee_after": 43,
   "referee_arabic_before": 0,
-  "referee_arabic_after": 3,
-  "venue_before": 62,
-  "venue_after": 62,
-  "venue_arabic_before": 41,
-  "venue_arabic_after": 41,
+  "referee_arabic_after": 11,
+  "venue_before": 77,
+  "venue_after": 77,
+  "venue_arabic_before": 46,
+  "venue_arabic_after": 51,
   "arabic_names_filled": 0,
-  "matches_json_cards_linked": 1,
-  "game_details_fields_filled": 9,
+  "matches_json_cards_linked": 2,
+  "game_details_fields_filled": 15,
   "added_this_run": {
     "commentator_ar": 2,
-    "referee_ar": 1,
+    "referee_ar": 0,
     "venue_ar": 0
   },
   "conflicts_skipped": [],
@@ -34,36 +34,12 @@
   ],
   "telegram_samples": [
     {
-      "channel": "RealMadrIdArabic18",
-      "post": "https://t.me/RealMadrIdArabic18/386470",
-      "name": "عصام عبده",
+      "channel": "Ahly_News72",
+      "post": "https://t.me/Ahly_News72/175685",
+      "name": "التونسي رؤوف خليف",
       "field": "commentator",
-      "matched": true,
-      "text": "📆 #يـــــــوم_الــمــبـــاراة : #𝐌𝐀𝐓𝐂𝐇𝐃𝐀𝐘 🔥 🇪🇸 ريـال مـدريـد 𝐕𝐒 ريـال أفـيـلا 🤩 • 🏆 #الــبــطــولــة : - كـاس مـلـك إسـب"
-    },
-    {
-      "channel": "RealMadridWorldHD",
-      "post": "https://t.me/RealMadridWorldHD/74677",
-      "name": "عصام عبده",
-      "field": "commentator",
-      "matched": true,
-      "text": "📆   #يــوم_الــمـبـاراة | #NEXT_MATCH [ ⚽️ ] ريال مدريد 🆚 ريال افيلا [ 🇪🇸 ].                      • 🇪🇸 #كــاس_الــمــلــ"
-    },
-    {
-      "channel": "RealMadridNewsHD",
-      "post": "https://t.me/RealMadridNewsHD/30281",
-      "name": "عصام عبده",
-      "field": "commentator",
-      "matched": true,
-      "text": "المباراة القادمة : 𝐍𝐄𝐗𝐓 𝐌𝐀𝐓𝐂𝐇 💙 ريال أفيلا 🆚 ريال مدريد 🤍 🏆 كأس ملك إسبانيا ( دور الـ 32 ) 🏟 ملعب أدولفو سواريز - أفيلا "
-    },
-    {
-      "channel": "Arsenal_Arabic_Channel",
-      "post": "https://t.me/Arsenal_Arabic_Channel/115011",
-      "name": "المسافة قريبة جدا",
-      "field": "referee",
       "matched": false,
-      "text": "تم الكشف عن التسجيل الصوتي لحكام تقنية الڤيديو بشأن لمسة يد فيكتور غيوكيريس أمام مانشستر سيتي • جون بروكس، حكم المباراة:"
+      "text": "المعلق التونسي رؤوف خليف عبر منصة X ❤"
     }
   ],
   "sources": [
@@ -84,7 +60,7 @@
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "26 قناة، 469 بوست، 6 فيهم كلمة معلق/حكم، 4 فيهم اسم، 3 اتطبقوا"
+      "note": "26 قناة، 440 بوست، 11 فيهم كلمة معلق/حكم، 1 فيهم اسم، 0 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
@@ -111,15 +87,6 @@
       "value": "عصام عبده",
       "source": "kooora.com",
       "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt92d984020d41620d"
-    },
-    {
-      "game_id": 4906028,
-      "match": "Real Ávila x Real Madrid",
-      "kickoff": "2026-12-17T22:00:00+02:00",
-      "field": "referee_ar",
-      "value": "مانويل خيسوس أوريانا سيدير",
-      "source": "telegram:@RealMadridWorldHD",
-      "proof": "https://t.me/RealMadridWorldHD/74677"
     }
   ],
   "blocked_sources": [
@@ -147,6 +114,11 @@
       "name": "ml3bcom1",
       "kind": "telegram",
       "status": "empty"
+    },
+    {
+      "name": "live-feed.net",
+      "kind": "site",
+      "status": "blocked"
     },
     {
       "name": "mobile.btolat.com",

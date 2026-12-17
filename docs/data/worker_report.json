@@ -1,26 +1,26 @@
 {
-  "started_at": "2026-12-17T04:50:49.901282+02:00",
+  "started_at": "2026-12-17T18:04:46.926495+02:00",
   "base": "https://madrid-live.mostafahassan1582000.workers.dev",
   "files": {
     "match_center.json": {
       "ok": true,
-      "bytes": 1159400,
+      "bytes": 1212501,
       "error": null,
-      "items": 872,
+      "items": 880,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_center.json"
     },
     "live_ticks.json": {
       "ok": true,
-      "bytes": 427508,
+      "bytes": 444606,
       "error": null,
-      "items": 18,
+      "items": 24,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/live_ticks.json"
     },
     "lineups_index.json": {
       "ok": true,
-      "bytes": 280585,
+      "bytes": 298083,
       "error": null,
-      "items": 535,
+      "items": 572,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/lineups_index.json"
     },
     "ys_lineups_history.json": {
@@ -32,21 +32,21 @@
     },
     "expected_lineups.json": {
       "ok": true,
-      "bytes": 2835818,
+      "bytes": 2723840,
       "error": null,
-      "items": 130,
+      "items": 120,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/expected_lineups.json"
     },
     "competition_standings.json": {
       "ok": true,
-      "bytes": 1135963,
+      "bytes": 1133764,
       "error": null,
       "items": 85,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/competition_standings.json"
     },
     "competition_scorers.json": {
       "ok": true,
-      "bytes": 1001697,
+      "bytes": 1001514,
       "error": null,
       "items": 40,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/competition_scorers.json"
@@ -60,16 +60,16 @@
     },
     "match_channels.json": {
       "ok": true,
-      "bytes": 6390066,
+      "bytes": 6861256,
       "error": null,
-      "items": 1254,
+      "items": 1285,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json"
     },
     "channels_frequencies.json": {
       "ok": true,
-      "bytes": 502375,
+      "bytes": 521069,
       "error": null,
-      "items": 371,
+      "items": 401,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/channels_frequencies.json"
     },
     "match_satellite.json": {
@@ -88,35 +88,35 @@
     },
     "team_name_map.json": {
       "ok": true,
-      "bytes": 130075,
+      "bytes": 129863,
       "error": null,
       "items": 438,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/team_name_map.json"
     },
     "player_names_ar.json": {
       "ok": true,
-      "bytes": 4142968,
+      "bytes": 4143148,
       "error": null,
       "items": 7734,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/player_names_ar.json"
     },
     "match_stats.json": {
       "ok": true,
-      "bytes": 7575281,
+      "bytes": 7582586,
       "error": null,
-      "items": 452,
+      "items": 453,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_stats.json"
     },
     "match_goals.json": {
       "ok": true,
-      "bytes": 218048,
+      "bytes": 224689,
       "error": null,
-      "items": 629,
+      "items": 647,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_goals.json"
     },
     "match_events.json": {
       "ok": true,
-      "bytes": 8243173,
+      "bytes": 8531962,
       "error": null,
       "items": 417,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_events.json"
@@ -130,14 +130,14 @@
     },
     "match_h2h.json": {
       "ok": true,
-      "bytes": 1722750,
+      "bytes": 1711323,
       "error": null,
-      "items": 443,
+      "items": 447,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_h2h.json"
     },
     "team_blocks_index.json": {
       "ok": true,
-      "bytes": 45643,
+      "bytes": 45853,
       "error": null,
       "items": 410,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/team_blocks_index.json"
@@ -164,8 +164,8 @@
     "live_digest.json": {
       "ok": true,
       "error": null,
-      "bytes": 1096,
-      "items": 0
+      "bytes": 1528,
+      "items": 2
     }
   },
   "files_rejected": [
@@ -185,25 +185,25 @@
     "match_goals.json"
   ],
   "join": {
-    "by_365_id": 131,
-    "channel_rows": 32,
-    "fixtures": 74
+    "by_365_id": 129,
+    "channel_rows": 31,
+    "fixtures": 99
   },
   "live": {
-    "rows": 0,
-    "matched_to_our_game_id": 0,
-    "served_at_utc": "2026-12-17T02:51:00.089Z",
-    "fixtures_touched": 0
+    "rows": 2,
+    "matched_to_our_game_id": 1,
+    "served_at_utc": "2026-12-17T16:04:58.669Z",
+    "fixtures_touched": 1
   },
   "fixtures_channels": {
-    "fixtures": 74,
-    "matched": 64,
-    "channel_filled": 6,
+    "fixtures": 99,
+    "matched": 92,
+    "channel_filled": 11,
     "commentator_filled": 10,
     "venue_filled": 0,
-    "satellites_filled": 9,
-    "satellites_kept_separate": 8,
-    "unmatched": 10
+    "satellites_filled": 13,
+    "satellites_kept_separate": 9,
+    "unmatched": 7
   },
   "standings": {
     "tables": 23,
@@ -221,23 +221,23 @@
     "files": 28,
     "rows": 375,
     "name_filled": 160,
-    "value_filled": 0,
+    "value_filled": 1,
     "files_matched": 20
   },
   "lineups": {
-    "candidates": 130,
-    "with_xi": 121,
-    "written": 63,
+    "candidates": 120,
+    "with_xi": 113,
+    "written": 88,
     "name_ar_added": 1,
     "unmapped": 1,
     "skipped_existing": 0,
-    "not_ours": 57
+    "not_ours": 24
   },
   "match_details": {
-    "queued": 74,
+    "queued": 99,
     "fetched": 0,
     "from_cache": 0,
-    "failed": 64,
+    "failed": 92,
     "budget": 120,
     "venue": 0,
     "referee": 0,
@@ -247,8 +247,8 @@
     "table": 0,
     "fixture_venue": 0,
     "errors": {
-      "2026-12-17|14:45|ys:582739|ys:8577": "http_404",
       "2026-12-17|17:30|ys:2529|ys:150414": "http_404",
+      "2026-12-17|14:45|ys:582739|ys:8577": "http_404",
       "2026-12-17|18:00|ys:494050|ys:9867": "http_404",
       "2026-12-17|18:00|ys:8385|ys:9869": "http_404",
       "2026-12-17|20:00|ys:10200|ys:10204": "http_404",
@@ -306,11 +306,39 @@
       "2026-12-19|20:00|ys:8634|ys:8560": "http_404",
       "2026-12-20|11:30|ys:8535|ys:9857": "http_404",
       "2026-12-20|13:00|ys:8370|ys:9864": "http_404",
+      "2026-12-20|14:00|ys:7881|ys:6504": "http_404",
+      "2026-12-20|14:00|ys:9804|ys:8529": "http_404",
+      "2026-12-20|14:00|ys:8472|ys:9826": "http_404",
+      "2026-12-20|14:00|ys:10203|ys:8668": "http_404",
+      "2026-12-20|14:00|ys:10204|ys:9902": "http_404",
+      "2026-12-20|14:30|ys:8358|ys:10269": "http_404",
+      "2026-12-20|15:15|ys:9910|ys:9906": "http_404",
+      "2026-12-20|17:00|ys:101918|ys:1523706": "http_404",
+      "2026-12-20|16:00|ys:822400|ys:7866": "http_404",
+      "2026-12-20|16:00|ys:1799393|ys:1111245": "http_404",
+      "2026-12-20|16:00|ys:1426272|ys:1379116": "http_404",
+      "2026-12-20|16:00|ys:101745|ys:102049": "http_404",
+      "2026-12-20|16:30|ys:9825|ys:10260": "http_404",
+      "2026-12-20|16:30|ys:8149|ys:8226": "http_404",
+      "2026-12-20|17:00|ys:10233|ys:8600": "http_404",
+      "2026-12-20|17:30|ys:8305|ys:8581": "http_404",
+      "2026-12-20|17:30|ys:9866|ys:10268": "http_404",
+      "2026-12-20|18:30|ys:10189|ys:9788": "http_404",
+      "2026-12-20|19:00|ys:101628|ys:102106": "http_404",
+      "2026-12-20|19:45|ys:8524|ys:9875": "http_404",
+      "2026-12-20|20:00|ys:9783|ys:8633": "http_404",
+      "2026-12-21|14:45|ys:582739|ys:2529": "http_404",
+      "2026-12-21|17:30|ys:8577|ys:101916": "http_404",
+      "2026-12-21|20:00|ys:8455|ys:10252": "http_404",
+      "2026-12-21|20:00|ys:8315|ys:8603": "http_404",
       "2026-12-22|15:00|ys:139526|ys:101754": "http_404",
       "2026-12-22|15:00|ys:316504|ys:205190": "http_404",
       "2026-12-22|18:00|ys:101752|ys:101757": "http_404",
       "2026-12-22|18:00|ys:687954|ys:316488": "http_404",
-      "2026-12-23|15:00|ys:101762|ys:178268": "http_404"
+      "2026-12-23|15:00|ys:101762|ys:178268": "http_404",
+      "2026-12-23|18:00|ys:205189|ys:517894": "http_404",
+      "2026-12-23|18:00|ys:80591|ys:101747": "http_404",
+      "2026-12-24|15:00|ys:101766|ys:585662": "http_404"
     }
   },
   "crests": {
@@ -321,7 +349,7 @@
   },
   "team_blocks": {
     "indexed": 410,
-    "wanted": 99,
+    "wanted": 142,
     "fetched": 0,
     "cached": 0,
     "failed": 40,
@@ -337,13 +365,13 @@
     "to": "2027-06-11"
   },
   "coverage_after": {
-    "fixtures": 74,
-    "channel": 32,
+    "fixtures": 99,
+    "channel": 43,
     "commentator": 23,
-    "venue_ar": 41,
-    "satellites": 20,
-    "lineups": 61
+    "venue_ar": 51,
+    "satellites": 24,
+    "lineups": 89
   },
-  "finished_at": "2026-12-17T04:51:23.608796+02:00",
-  "seconds": 33.7
+  "finished_at": "2026-12-17T18:06:23.218378+02:00",
+  "seconds": 96.3
 }

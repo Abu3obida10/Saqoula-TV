@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-17T04:49:53.941108+02:00",
+  "updated_at": "2026-12-17T18:02:37.892519+02:00",
   "source": "scripts/player_names.py",
   "note": "أسماء اللاعبين من مصادر عربية (filgoal / btolat / youm7 / kooora / 365Scores العربي / koraplus / jadwallive / winwin / goal عربي / الموقع الرسمي للأهلي). أي اسم مش متأكدين منه = null، مفيش ترجمة حرفية.",
   "players": {
-    "distinct": 335,
+    "distinct": 336,
     "arabized": 94,
     "unknown": [
       "Abbosbek Fayzullaev",
@@ -229,6 +229,7 @@
       "Seif Darwish",
       "Serhou Guirassy",
       "Shady Hussein",
+      "Steven Bergwijn",
       "Taxiarchis Fountas",
       "Tiago Alves",
       "Tiago Azulão",
@@ -249,12 +250,12 @@
       "Ángel Pérez"
     ],
     "scorer_rows": 375,
-    "goal_entries": 52,
-    "assist_entries": 39
+    "goal_entries": 56,
+    "assist_entries": 43
   },
   "channels": {
-    "distinct": 14,
-    "arabized": 14,
+    "distinct": 15,
+    "arabized": 15,
     "unknown": [],
     "map": {
       "Shahid": "شاهد",
@@ -266,6 +267,7 @@
       "beIN SPORTS 9": "بي إن سبورت 9",
       "بى ان سبورت 1HD": "بي إن سبورت 1 HD",
       "بى ان سبورت 3 HD": "بي إن سبورت 3 HD",
+      "بى ان سبورت 8 HD": "بي إن سبورت 8 HD",
       "بى ان سبورت اكسترا 3": "بي إن سبورت 3",
       "بى ان سبورت اكسترا 6": "بي إن سبورت 6",
       "بى ان سبورت اكسترا 7": "بي إن سبورت 7",
