@@ -17,6 +17,7 @@ jobs:
       - name: Apply patch
         run: |
           sed -i 's|path = ROOT / rel|path = ROOT / (rel if "/" in rel else "scripts/" + rel)|' scripts/_apply_news_filter.py
+          sed -i 's|for rel, replacements in pairs.items():|for rel, replacements in [(k, v) for k, v in pairs.items() if not k.startswith(".github/")]:|' scripts/_apply_news_filter.py
           python scripts/_apply_news_filter.py
       - name: Commit and push
         run: |
