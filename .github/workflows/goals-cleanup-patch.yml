@@ -1,0 +1,30 @@
+name: Goals cleanup patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Clean dead channels
+        run: python3 scripts/_cleanup_dead_tg.py
+      - name: Commit and push
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git rm -q scripts/_cleanup_dead_tg.py .github/workflows/goals-cleanup-patch.yml
+          git add scripts/collect_telegram.py docs/data/telegram_sources.json
+          git commit -m "chore(goals): drop empty telegram goal channels (44 channels)"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+            sleep 8
+          done
+          exit 1
