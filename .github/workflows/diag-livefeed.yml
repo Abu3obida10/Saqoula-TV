@@ -1,0 +1,29 @@
+name: diag livefeed
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch page and inspect
+        run: |
+          python3 - <<'PY'
+          import urllib.request, re
+          for url in ['https://live-feed.net/tv-guide', 'https://live-feed.net/tv-guide?lang=ar', 'https://live-feed.net/tv-guide?lang=en']:
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 Chrome/120 Safari/537.36', 'Accept': 'text/html,application/xhtml+xml'})
+              try:
+                  r = urllib.request.urlopen(req, timeout=30)
+                  page = r.read().decode('utf-8', 'replace')
+                  print('URL', url, 'status', r.status, 'len', len(page))
+                  print(' markers:', {k: page.count(k) for k in ['sch-match', 'sch-ch-row', 'Arvila', 'vila', 'Real', 'full-channels', 'data-sats', 'channels']})
+                  i = page.find('Real')
+                  print(' sample:', page[max(0,i-500):i+1500].replace('\n', ' ')[:2000])
+              except Exception as e:
+                  print('ERR', url, type(e).__name__, str(e)[:200])
+          PY
