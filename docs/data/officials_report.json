@@ -1,37 +1,26 @@
 {
-  "updated_at": "2026-12-17T22:32:31.514993+02:00",
-  "matches_total": 99,
+  "updated_at": "2026-12-18T01:50:32.806467+02:00",
+  "matches_total": 75,
   "commentator_before": 0,
-  "commentator_after": 2,
-  "referee_before": 43,
-  "referee_after": 43,
+  "commentator_after": 0,
+  "referee_before": 29,
+  "referee_after": 29,
   "referee_arabic_before": 0,
-  "referee_arabic_after": 11,
-  "venue_before": 77,
-  "venue_after": 77,
-  "venue_arabic_before": 46,
-  "venue_arabic_after": 51,
+  "referee_arabic_after": 0,
+  "venue_before": 62,
+  "venue_after": 62,
+  "venue_arabic_before": 23,
+  "venue_arabic_after": 28,
   "arabic_names_filled": 0,
   "matches_json_cards_linked": 3,
-  "game_details_fields_filled": 15,
+  "game_details_fields_filled": 0,
   "added_this_run": {
-    "commentator_ar": 2,
+    "commentator_ar": 0,
     "referee_ar": 0,
     "venue_ar": 0
   },
   "conflicts_skipped": [],
-  "skipped_unmatched": [
-    {
-      "source": "kooora.com",
-      "match": "أندورا - تينيريفي",
-      "reason": "مفيش مباراة مطابقة"
-    },
-    {
-      "source": "kooora.com",
-      "match": "غرناطة - أتلتيكو بيلباو",
-      "reason": "مفيش مباراة مطابقة"
-    }
-  ],
+  "skipped_unmatched": [],
   "telegram_samples": [],
   "sources": [
     {
@@ -41,17 +30,17 @@
       "note": "1 مقالة"
     },
     {
-      "name": "kooora.com: القنوات الناقلة جدول مباريات اليوم الخميس 17 ديسمبر 2026 .. القنوات الناقلة والم",
+      "name": "kooora.com: القنوات الناقلة جدول مباريات اليوم الجمعة 18 ديسمبر 2026 .. القنوات الناقلة والم",
       "kind": "site",
-      "status": "ok",
-      "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt92d984020d41620d",
-      "note": "4 مباراة في الجدول، 4 بمعلق، تاريخ (17, 12)"
+      "status": "empty",
+      "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-18-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltf23b3f587e04f0da",
+      "note": "مفيش جدول مقروء"
     },
     {
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "26 قناة، 456 بوست، 9 فيهم كلمة معلق/حكم، 0 فيهم اسم، 0 اتطبقوا"
+      "note": "26 قناة، 443 بوست، 1 فيهم كلمة معلق/حكم، 0 فيهم اسم، 0 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
@@ -60,26 +49,7 @@
       "note": "0 صفحة، 0 فيها بيانات، 0 فشلت"
     }
   ],
-  "evidence": [
-    {
-      "game_id": 4906050,
-      "match": "Cadiz CF x Sporting Gijon",
-      "kickoff": "2026-12-17T20:00:00+02:00",
-      "field": "commentator_ar",
-      "value": "عبدالله المحيسن",
-      "source": "kooora.com",
-      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt92d984020d41620d"
-    },
-    {
-      "game_id": 4906028,
-      "match": "Real Ávila x Real Madrid",
-      "kickoff": "2026-12-17T22:00:00+02:00",
-      "field": "commentator_ar",
-      "value": "عصام عبده",
-      "source": "kooora.com",
-      "proof": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/blt92d984020d41620d"
-    }
-  ],
+  "evidence": [],
   "blocked_sources": [
     {
       "name": "matches_today2317260",
@@ -122,12 +92,82 @@
       "status": "error"
     },
     {
+      "name": "mi2040mim",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "mj_aldamkhi",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "TOSPORTHD",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "kuwaity__10",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "euroAS2020",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "Fotball_Today",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "ASK_JEDDAH2018",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "7ASRI_SPORTS",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "MOCODE11",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "eisa_news",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
       "name": "Saad_iQ7",
       "kind": "x",
       "status": "blocked"
     },
     {
+      "name": "Siiros2",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "SfrSport_",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "Khzammm",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
       "name": "Goal_X2",
+      "kind": "x",
+      "status": "blocked"
+    },
+    {
+      "name": "ml3b_football",
       "kind": "x",
       "status": "blocked"
     }

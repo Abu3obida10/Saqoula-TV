@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-17T22:25:57.530282+02:00",
+  "generated_at": "2026-12-18T01:45:55.870928+02:00",
   "duration_sec": 16.3,
   "mode": "auto",
-  "group": 0,
+  "group": 1,
   "stopped_early": false,
   "competitions_total": 23,
   "processed": 23,
-  "written": 20,
-  "players_total": 300,
-  "no_stats_count": 3,
+  "written": 22,
+  "players_total": 330,
+  "no_stats_count": 1,
   "failed_count": 0,
   "competitions": [
     {
@@ -207,10 +207,18 @@
       "name_ar": "تصفيات كأس أمم أفريقيا",
       "season": 12,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_588.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 0,
+        "with_penalties": 15,
+        "with_cards": 1,
+        "with_assists": 0,
+        "with_image": 14,
+        "with_name_ar": 1
+      }
     },
     {
       "competition_id": 623,
@@ -280,10 +288,10 @@
       "file": "scorers_649.json",
       "coverage": {
         "players": 15,
-        "with_rating": 8,
+        "with_rating": 10,
         "with_penalties": 15,
         "with_cards": 1,
-        "with_assists": 5,
+        "with_assists": 4,
         "with_image": 15,
         "with_name_ar": 0
       }
@@ -405,10 +413,10 @@
       "file": "scorers_7685.json",
       "coverage": {
         "players": 15,
-        "with_rating": 4,
+        "with_rating": 5,
         "with_penalties": 15,
-        "with_cards": 0,
-        "with_assists": 4,
+        "with_cards": 1,
+        "with_assists": 3,
         "with_image": 15,
         "with_name_ar": 0
       }
@@ -419,10 +427,18 @@
       "name_ar": "كأس أندية مصر",
       "season": 6,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_7808.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 0,
+        "with_penalties": 15,
+        "with_cards": 3,
+        "with_assists": 2,
+        "with_image": 15,
+        "with_name_ar": 2
+      }
     }
   ]
 }
