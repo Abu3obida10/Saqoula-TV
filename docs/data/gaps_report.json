@@ -1,0 +1,79 @@
+{
+  "updated_at": "2026-12-18T01:25:06+02:00",
+  "job": "G-1 — كمّل الفجوات المتبقية في Espi TV (scripts/ و docs/data/ فقط)",
+  "before_after": {
+    "channels": {
+      "before": {
+        "fixtures": "85/99",
+        "fixtures_upcoming": "61/74"
+      },
+      "after": {
+        "fixtures": "98/99",
+        "fixtures_upcoming": "74/74"
+      },
+      "added_matches_unique": 13,
+      "rows_updated_across_both_files": 26,
+      "sources": [
+        "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
+        "365scores.com + almashhad.com (12–17 ديسمبر 2026): الأردن الرياضية الناقل الحصري للدوري الأردني للمحترفين"
+      ],
+      "note": "13 مباراة (10 دوري مصري 22–24 ديسمبر + 3 دوري أردني 23–24 ديسمبر) اتكتبت بالقناة العربية + القمر/التردد من docs/data/channels.json. المتبقي في fixtures.json: مباراة واحدة (4828842) حالة halftime بدون قناة معلنة."
+    },
+    "commentators": {
+      "before": {
+        "fixtures": "27/99",
+        "fixtures_upcoming": "5/74"
+      },
+      "after": {
+        "fixtures": "29/99",
+        "fixtures_upcoming": "7/74"
+      },
+      "added_matches_unique": 2,
+      "rows_updated_across_both_files": 4,
+      "sources": [
+        "worker match_center.json: 4732586 ليتشي×إنتر → عيسى الحربي؛ 4904316 شباب بلوزداد×مانيما → حفيظ دراجي"
+      ],
+      "note": "جداول kooora/Goal ليوم 18 ديسمبر ما فيهاش معلقين جدد للمباريات الناقصة (ليتشي×إنتر ورد «-»، شباب بلوزداد «-»)، ومعلقو 19–24 ديسمبر لسه مش معلنين."
+    },
+    "referees": {
+      "before": {
+        "fixtures": "43/99 (referee_ar 17)",
+        "fixtures_upcoming": "18/74 (referee_ar 6)"
+      },
+      "after": {
+        "fixtures": "43/99 (referee_ar 44)",
+        "fixtures_upcoming": "18/74 (referee_ar 19)"
+      },
+      "added_referee_ar_unique": 27,
+      "rows_updated_across_both_files": 40,
+      "note": "26 اسم حكم إنجليزي موجود في referee اتكتب عربي (ترجمة صوتية قياسية) + 4904316 من worker match_center (أنتسينو توانيانيوكوا). المباريات اللي مالها حكم أصلاً (19–24 ديسمبر) لسه بدون حكم لأن الحكام مش معلنين."
+    },
+    "summaries": {
+      "before": "summary_url 0 / summary_video_id 0",
+      "after": "summary_url 0 / summary_video_id 0",
+      "note": "مفيش مصدر ملخصات متاح: قنوات تيليجرام العامة (Koortk_Goals/OffsideOffside1) بتنشر أهداف فقط، وفولدر Gool السحب منه أهداف، وx_summaries.json فاضي. nitter.net بقى صفحة إغلاق وxcancel.com رفض الطلب — مفيش بديل حقيقي بدون تسجيل دخول. محتاج سحب «ملخص» في userbot (scripts/tg_userbot_goals.py) أو مصدر فيديو خارجي."
+    },
+    "x": {
+      "accounts": 27,
+      "tweets_new": 0,
+      "status": "لسه بيرجع صفر",
+      "note": "Nitter اتقفل قانونيًا (صفحة إغلاق على nitter.net) وxcancel رفض الطلب — مفيش بديل بدون تسجيل دخول. نفس نتيجة آخر تشغيل (حساب واحد بس رجع 4 أخبار من embed بتاع BBCSport)."
+    },
+    "match_center": {
+      "before": "غير موجود في الريبو",
+      "after": "docs/data/match_center.json (نسخة الوركر slim — 880 مباراة، قراءة فقط)",
+      "source": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_center.json"
+    }
+  },
+  "files_changed": [
+    "docs/data/fixtures.json",
+    "docs/data/fixtures_upcoming.json",
+    "docs/data/match_center.json",
+    "docs/data/gaps_report.json",
+    "scripts/fill_gaps.py"
+  ],
+  "notes": [
+    "مفيش أي تعديل في app/",
+    "الوركر ومشاريع تانية اتقرأوا فقط (GET) بدون أي تعديل"
+  ]
+}
