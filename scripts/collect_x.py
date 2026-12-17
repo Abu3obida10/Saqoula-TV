@@ -1,13 +1,17 @@
+#!/usr/bin/env python3
 """collect_x.py — سحب أهداف وملخصات وأخبار حسابات X الرياضية لـ Espi TV.
+
 الطريق الأساسي: متصفح بشري حقيقي (Playwright/Chromium موبايل 390×844) —
 جلسة واحدة لكل حساب، مهلات عشوائية 2–5 ثواني، سكرول تدريجي، ومن غير أي
 طلبات API مباشرة. اللي بيتقرا هو الصفحة نفسها والردود اللي الصفحة بتحمّلها
 طبيعي وهي بتفتح.
+
 لو X حجب الطرف (login wall / 0 تغريدات / تحدي): الحالة تتسجل في التقرير
 وبنكمّل ببدائل راقية بسلوك بشري:
   1) syndication timeline-profile (cdn.syndication.twimg.com / syndication.twitter.com)
   2) nitter instances (RSS ثم HTML) بواحد ورا التاني بمهلات
   3) public embed (publish.twitter.com/oembed) للـtweet ids المعروفة
+
 اللي بيتكتب:
   docs/data/goals_x.json            — بوستات الأهداف الخام من X (مصدر دائم)
   docs/data/goal_clips.json         — دمج الأهداف في مشغل التطبيق (نفس شكل تيليجرام)
@@ -18,12 +22,15 @@
   docs/data/x_report.json           — الأرقام والحالات وطريقة كل حساب
   docs/assets/x/<handle>/<id>.jpg   — صور الأخبار
   docs/assets/goals/x-<id>.jpg      — صور مصغّرة للأهداف
+
 أوامر:
   python scripts/collect_x.py
   python scripts/collect_x.py --self-test
   python scripts/collect_x.py --max-age-hours 72 --time-budget-minutes 30
 """
+
 from __future__ import annotations
+
 import argparse
 import datetime as dt
 import difflib
@@ -39,19 +46,23 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
 from sport_filter import (  # noqa: E402
     fingerprint as news_fingerprint,
     is_sports,
     looks_like_news,
     primary_team,
 )
+
 DATA_DIR = ROOT / "docs" / "data"
 ASSETS_DIR = ROOT / "docs" / "assets"
 GOAL_DIR = ASSETS_DIR / "goals"
 X_DIR = ASSETS_DIR / "x"
 SOURCES_PATH = DATA_DIR / "twitter_sources.json"
+
 CAIRO = dt.timezone(dt.timedelta(hours=2))
 UA_MOBILE = (
     "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 "
@@ -67,6 +78,7 @@ MAX_NEWS_IMAGE_BYTES = 4 * 1024 * 1024
 MAX_DOWNLOADS_PER_ACCOUNT = 8
 MAX_DOWNLOADS_PER_RUN = 70
 BROWSER_ACCOUNT_BUDGET_S = 55
+
 NITTER_INSTANCES = [
     "https://xcancel.com",
     "https://nitter.net",
@@ -75,10 +87,18 @@ NITTER_INSTANCES = [
     "https://nitter.tiekoetter.com",
     "https://lightbrd.com",
 ]
+
+# ------------------------------------------------------------------ helpers
+
+
 def now_cairo() -> dt.datetime:
     return dt.datetime.now(CAIRO)
+
+
 def iso(value: dt.datetime) -> str:
     return value.astimezone(CAIRO).isoformat(timespec="seconds")
+
+
 def parse_iso(value) -> dt.datetime | None:
     if not value:
         return None
@@ -92,12 +112,16 @@ def parse_iso(value) -> dt.datetime | None:
         return parsed.astimezone(CAIRO)
     except Exception:  # noqa: BLE001
         return None
+
+
 def tweet_time_from_id(tweet_id: str) -> dt.datetime | None:
     try:
         ms = (int(tweet_id) >> 22) + 1288834974657
         return dt.datetime.fromtimestamp(ms / 1000, tz=dt.timezone.utc).astimezone(CAIRO)
     except Exception:  # noqa: BLE001
         return None
+
+
 def parse_twitter_date(raw: str | None) -> dt.datetime | None:
     if not raw:
         return None
@@ -108,23 +132,32 @@ def parse_twitter_date(raw: str | None) -> dt.datetime | None:
             continue
     try:
         from email.utils import parsedate_to_datetime
+
         return parsedate_to_datetime(raw).astimezone(CAIRO)
     except Exception:  # noqa: BLE001
         return None
+
+
 def load_json(path: pathlib.Path, default):
     try:
         with path.open(encoding="utf-8") as fh:
             return json.load(fh)
     except Exception:  # noqa: BLE001
         return default
+
+
 def save_json(path: pathlib.Path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     with tmp.open("w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=1)
     tmp.replace(path)
+
+
 def pause(a: float = 2.0, b: float = 5.0) -> None:
     time.sleep(random.uniform(a, b))
+
+
 def clean_text(raw: str | None) -> str:
     text = html_lib.unescape(raw or "")
     text = text.replace("\u200f", "").replace("\u200e", "").replace("\ufeff", "")
@@ -134,19 +167,27 @@ def clean_text(raw: str | None) -> str:
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
+
+
 def strip_html(fragment: str) -> str:
     fragment = re.sub(r"<br\s*/?>", "\n", fragment or "", flags=re.I)
     fragment = re.sub(r"</p>", "\n", fragment, flags=re.I)
     text = re.sub(r"<[^>]+>", " ", fragment)
     return clean_text(text)
+
+
 EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d\u2B50\u2B55]+")
 HASHTAG_RE = re.compile(r"#[^\s#]+")
 TCO_RE = re.compile(r"https?://\S+")
+
+
 def strip_noise(text: str) -> str:
     out = EMOJI_RE.sub(" ", text or "")
     out = TCO_RE.sub(" ", out)
     out = HASHTAG_RE.sub(" ", out)
     return re.sub(r"\s+", " ", out).strip()
+
+
 def norm_ar(value: str | None) -> str:
     if not value:
         return ""
@@ -157,6 +198,8 @@ def norm_ar(value: str | None) -> str:
     s = re.sub(r"[^\w\u0600-\u06FF ]", " ", s)
     toks = [t[2:] if t.startswith("ال") and len(t) > 3 else t for t in s.split()]
     return " ".join(toks).strip().lower()
+
+
 def sim(a: str | None, b: str | None) -> float:
     na, nb = norm_ar(a), norm_ar(b)
     if not na or not nb:
@@ -166,25 +209,37 @@ def sim(a: str | None, b: str | None) -> float:
     if na in nb or nb in na:
         return 0.92
     return difflib.SequenceMatcher(None, na, nb).ratio()
+
+
 def day_idx(d: str) -> int:
     try:
         return int(d[:4]) * 372 + int(d[5:7]) * 31 + int(d[8:10])
     except Exception:  # noqa: BLE001
         return 0
+
+
+# ------------------------------------------------------------------ HTTP (fallbacks)
+
+
 def http_get(url: str, timeout: int = 25, accept_json: bool = False) -> tuple[int, str]:
-    accept = "application/json,text/html;q=0.9,*/*;q=0.8" if accept_json else (
-        "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
-    )
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": random.choice([UA_DESKTOP, UA_MOBILE]),
-            "Accept": accept,
-            "Accept-Language": "ar,en-US;q=0.8,en;q=0.6",
-            "Cache-Control": "no-cache",
-            "Pragma": "no-cache",
-        },
-    )
+    import subprocess
+    accept = "application/json,text/html;q=0.9,*/*;q=0.8" if accept_json else "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    ua = random.choice([UA_DESKTOP, UA_MOBILE])
+    cmd = ["curl","-sS","-L","--max-time",str(timeout),"--compressed","-A",ua,
+           "-H",f"Accept: {accept}","-H","Accept-Language: ar,en-US;q=0.8,en;q=0.6",
+           "-H","Cache-Control: no-cache","-w","\n__HTTP_STATUS__%{http_code}",url]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, timeout=timeout + 10)
+        out = proc.stdout.decode("utf-8", errors="replace")
+        mm = re.search(r"__HTTP_STATUS__(\d{3})$", out.strip())
+        if mm:
+            code = int(mm.group(1))
+            body = out[: mm.start()].rstrip("\n")
+            if code:
+                return code, body
+    except Exception:
+        pass
+    req = urllib.request.Request(url, headers={"User-Agent": UA_DESKTOP, "Accept": accept, "Accept-Language": "ar,en-US;q=0.8,en;q=0.6"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             raw = resp.read()
@@ -193,11 +248,13 @@ def http_get(url: str, timeout: int = 25, accept_json: bool = False) -> tuple[in
     except urllib.error.HTTPError as exc:
         try:
             body = exc.read().decode("utf-8", errors="replace")
-        except Exception:  # noqa: BLE001
+        except Exception:
             body = ""
         return exc.code, body
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         return 0, f"ERR {exc}"
+
+
 def download(url: str, dest: pathlib.Path, max_bytes: int) -> tuple[bool, int, str | None]:
     if not url or not url.startswith("http"):
         return False, 0, "bad_url"
@@ -214,6 +271,11 @@ def download(url: str, dest: pathlib.Path, max_bytes: int) -> tuple[bool, int, s
             return True, len(data), None
     except Exception as exc:  # noqa: BLE001
         return False, 0, str(exc)[:120]
+
+
+# ------------------------------------------------------------------ tweet extraction
+
+
 def media_from_legacy(legacy: dict) -> dict:
     photos: list[str] = []
     video_url: str | None = None
@@ -247,6 +309,8 @@ def media_from_legacy(legacy: dict) -> dict:
             if best:
                 video_url = best[1]
     return {"photos": photos, "video_url": video_url, "thumb": thumb}
+
+
 def _screen_name_of(node: dict) -> str | None:
     try:
         core = node.get("core") or {}
@@ -255,6 +319,8 @@ def _screen_name_of(node: dict) -> str | None:
                 or (res.get("core") or {}).get("screen_name"))
     except Exception:  # noqa: BLE001
         return None
+
+
 def extract_tweets_from_json(payload, handle: str, method: str, out: dict[str, dict]) -> None:
     """بيلف على أي رد JSON خاص بـX ويطلّع منه التغريدات (Tweet legacy)."""
     stack = [payload]
@@ -263,7 +329,7 @@ def extract_tweets_from_json(payload, handle: str, method: str, out: dict[str, d
         guard += 1
         node = stack.pop()
         if isinstance(node, dict):
-            legacy = node.get("legacy")
+            legacy = node.get("legacy") if isinstance(node.get("legacy"), dict) else (node if ("full_text" in node or "id_str" in node) else None)
             if isinstance(legacy, dict) and ("full_text" in legacy or "id_str" in legacy):
                 tid = str(node.get("rest_id") or legacy.get("id_str") or "")
                 text = clean_text(legacy.get("full_text") or "")
@@ -294,15 +360,20 @@ def extract_tweets_from_json(payload, handle: str, method: str, out: dict[str, d
             for item in node:
                 if isinstance(item, (dict, list)):
                     stack.append(item)
+
+
+# ------------------------------------------------------------------ browser (human)
+
+
 DOM_SCRIPT = """
 () => {
   const out = [];
-  document.querySelectorAll('article[data-testid="tweet"]').forEach(a => {
+  document.querySelectorAll('article[data-testid="tweet"], article[role="article"], article').forEach(a => {
     const links = Array.from(a.querySelectorAll('a[href*="/status/"]'))
       .map(x => x.getAttribute('href'))
       .filter(h => h && /^\\/[^/]+\\/status\\/\\d+/.test(h));
     const timeEl = a.querySelector('time');
-    const textEl = a.querySelector('div[data-testid="tweetText"]');
+    const textEl = a.querySelector('div[data-testid="tweetText"]') || a.querySelector('[lang]');
     const imgs = Array.from(a.querySelectorAll('img[src*="pbs.twimg.com/media"]')).map(i => i.src);
     const videos = Array.from(a.querySelectorAll('video')).map(v => v.poster || null).filter(Boolean);
     const hasVideo = !!a.querySelector('video')
@@ -320,12 +391,15 @@ DOM_SCRIPT = """
   return out;
 }
 """
+
+
 def browser_fetch_account(handle: str, reports: dict) -> tuple[list[dict], str | None]:
     """فتح بروفايل الحساب بمتصفح بشري حقيقي. بيرجع (تغريدات، حالة)."""
     try:
         from playwright.sync_api import sync_playwright
     except Exception as exc:  # noqa: BLE001
-        return [], f"playwright_missing:{exc}"
+        return [], "error", f"playwright_missing:{exc}"
+
     tweets: dict[str, dict] = {}
     network_payloads: list = []
     status = "ok"
@@ -352,6 +426,7 @@ def browser_fetch_account(handle: str, reports: dict) -> tuple[list[dict], str |
             extra_http_headers={"Accept-Language": "ar,en;q=0.85"},
         )
         page = ctx.new_page()
+
         def on_response(resp):
             try:
                 url = resp.url
@@ -361,8 +436,13 @@ def browser_fetch_account(handle: str, reports: dict) -> tuple[list[dict], str |
                     network_payloads.append(resp.json())
             except Exception:  # noqa: BLE001
                 pass
+
         page.on("response", on_response)
         page.goto(f"https://x.com/{handle}", wait_until="domcontentloaded", timeout=45000)
+        try:
+            page.wait_for_selector("article", timeout=12000)
+        except Exception:
+            pass
         pause(3.0, 6.0)
         blocked_markers = ("Log in to X", "Sign in to X", "تسجيل الدخول إلى X", "انضم إلى X",
                            "Something went wrong", "Rate limit exceeded", "Try again")
@@ -374,6 +454,8 @@ def browser_fetch_account(handle: str, reports: dict) -> tuple[list[dict], str |
             status, blocked_reason = "blocked", "rate_limit"
         elif any(m in html for m in blocked_markers[:4]) and page.locator('article[data-testid="tweet"]').count() == 0:
             status, blocked_reason = "login_wall", "login_text"
+
+        # تصفّح بشري: سكرول تدريجي مع وقفات
         dom_rows: list[dict] = []
         for step in range(4):
             try:
@@ -387,6 +469,7 @@ def browser_fetch_account(handle: str, reports: dict) -> tuple[list[dict], str |
             dom_rows.extend(page.evaluate(DOM_SCRIPT) or [])
         except Exception:  # noqa: BLE001
             pass
+
         for row in dom_rows:
             links = row.get("links") or []
             chosen = None
@@ -406,6 +489,7 @@ def browser_fetch_account(handle: str, reports: dict) -> tuple[list[dict], str |
             posters = row.get("posters") or []
             imgs = row.get("imgs") or []
             if tid in tweets:
+                # DOM مالوش رابط الفيديو الحقيقي؛ الأفضل من ردود الشبكة لو موجودة
                 if row.get("hasVideo"):
                     tweets[tid]["is_video"] = True
                 continue
@@ -423,8 +507,11 @@ def browser_fetch_account(handle: str, reports: dict) -> tuple[list[dict], str |
                 "is_video": bool(row.get("hasVideo")),
                 "method": "dom",
             }
+
+        # ردود الشبكة اللي الصفحة حمّلتها طبيعي (فيها لينكات الفيديو)
         for payload in network_payloads:
             extract_tweets_from_json(payload, handle, "browser-net", tweets)
+        # لو الصفحة رجعت 0 مقالة بعد الانتظار والسكرول = حجب
         if not tweets and status == "ok":
             status, blocked_reason = ("login_wall" if "Log in" in html or "Sign in" in html else "empty"), "no_tweets_dom"
         if status == "login_wall" and not tweets:
@@ -443,6 +530,11 @@ def browser_fetch_account(handle: str, reports: dict) -> tuple[list[dict], str |
         except Exception:  # noqa: BLE001
             pass
         return list(tweets.values()), "error", str(exc)[:160]
+
+
+# ------------------------------------------------------------------ syndication fallback
+
+
 def syndication_fetch(handle: str, reports: dict) -> tuple[list[dict], str | None]:
     tweets: dict[str, dict] = {}
     errors: list[str] = []
@@ -470,6 +562,7 @@ def syndication_fetch(handle: str, reports: dict) -> tuple[list[dict], str | Non
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"json:{str(exc)[:60]}")
         if not tweets:
+            # بعض الردود بترجع HTML/JSON جواه سكربت فيه التغريدات
             try:
                 extract_tweets_from_json(body, handle, "syndication", tweets)
             except Exception:  # noqa: BLE001
@@ -477,6 +570,11 @@ def syndication_fetch(handle: str, reports: dict) -> tuple[list[dict], str | Non
         if tweets:
             return list(tweets.values()), None
     return [], ("syndication_failed:" + ",".join(errors[-2:])) if errors else "syndication_empty"
+
+
+# ------------------------------------------------------------------ nitter fallback
+
+
 def parse_nitter_rss(handle: str, xml_text: str) -> list[dict]:
     out: dict[str, dict] = {}
     try:
@@ -517,6 +615,8 @@ def parse_nitter_rss(handle: str, xml_text: str) -> list[dict]:
             "method": "nitter-rss",
         }
     return list(out.values())
+
+
 def nitter_fetch(handle: str, reports: dict) -> tuple[list[dict], str | None]:
     errors: list[str] = []
     for base in NITTER_INSTANCES:
@@ -530,6 +630,11 @@ def nitter_fetch(handle: str, reports: dict) -> tuple[list[dict], str | None]:
         else:
             errors.append(f"{base}:{code}")
     return [], "nitter_failed:" + ",".join(errors[-3:])
+
+
+# ------------------------------------------------------------------ embed fallback
+
+
 def embed_fetch(handle: str, known_ids: list[str], reports: dict) -> tuple[list[dict], str | None]:
     tweets: list[dict] = []
     tried = 0
@@ -567,6 +672,11 @@ def embed_fetch(handle: str, known_ids: list[str], reports: dict) -> tuple[list[
     if tweets:
         return tweets, None
     return [], "embed_empty" if tried else "embed_no_ids"
+
+
+# ------------------------------------------------------------------ goal parsing
+
+
 MINUTE_PATTERNS = [
     re.compile(r"(?:الدقيقة|الدقيقه|دقيقة|د)\s*[.:]?\s*(\d{1,3})(?:\s*\+\s*(\d{1,2}))?", re.I),
     re.compile(r"(?:^|[\s|(\-–—·•])\(?(\d{1,3})(?:\s*\+\s*(\d{1,2}))?\s*['’′‘]", re.I),
@@ -581,6 +691,7 @@ SUMMARY_CUES = ("ملخص", "ملخصات", "هايلايت", "أبرز لقطا
 PENALTY_RE = re.compile(r"(?:ركلة جزاء|ضربة جزاء|ض\.ج|penalty|pen\.?)", re.I)
 OWN_GOAL_RE = re.compile(r"(?:هدف عكسي|هدف في مرماه|own goal)", re.I)
 ASSIST_RE = re.compile(r"(?:بصناعة|بتمريرة|صناعة|assist(?:\s+by)?|assisted by)\s*[:\-]?\s*([^\n|•·,،]{2,35})", re.I)
+
 BAD_TEAM_TOKENS = {
     "هدف", "هدف اول", "هدف ثاني", "هدف ثالث", "اول", "تاني", "ثاني", "ثالث", "رابع",
     "الدقيقة", "دقيقة", "ملخص", "ملخصات", "مباراة", "المباراة", "لقاء", "اللقاء",
@@ -588,6 +699,8 @@ BAD_TEAM_TOKENS = {
     "highlights", "summary", "الهدف", "الاهداف", "اهداف", "أهداف", "score", "نتيجة",
     "الدوري", "كاس", "كأس", "بطولة", "شاهد", "الان", "الآن", "عاجل", "breaking",
 }
+
+
 def clean_team_candidate(raw: str) -> str:
     s = strip_noise(raw or "")
     s = re.sub(r"^[\s\-–—:|\]\[()»«\"'.,،]+", "", s)
@@ -608,6 +721,8 @@ def clean_team_candidate(raw: str) -> str:
     s = re.sub(r"\s*\((?:\d{1,2}[-–:]\d{1,2})\)\s*", " ", s)
     s = re.sub(r"\s+", " ", s).strip(" .،:|-–—()")
     return s
+
+
 def valid_team(name: str) -> bool:
     if not name or len(name) < 2 or len(name) > 32:
         return False
@@ -621,6 +736,8 @@ def valid_team(name: str) -> bool:
     if any(w in flat for w in ("الدقيقة", "دقيقة", "minute", "رابط", "تابع", "اشترك")):
         return False
     return bool(re.search(r"[A-Za-z\u0621-\u064A]", name))
+
+
 VS_RE = re.compile(
     r"([A-Za-z\u0621-\u064A][A-Za-z\u0621-\u064A0-9 .'’&\-]{1,30}?)\s*"
     r"(?:\bvs\.?\b|\bv\b|×|\bضد\b|\bضدّ\b|\bيلاقي\b|\bيواجه\b|\bagainst\b)\s*"
@@ -632,8 +749,11 @@ SCORE_TEAMS_RE = re.compile(
     r"\(?(\d{1,2})\)?\s*[-–—:]\s*\(?(\d{1,2})\)?\s*"
     r"([A-Za-z\u0621-\u064A][A-Za-z\u0621-\u064A0-9 .'’&\-]{2,28})"
 )
+
+
 class KnownTeams:
     """أسماء الفرق من fixtures/results عشان استخراج الفريقين يبقى أدق."""
+
     def __init__(self, matches: list[dict]):
         self.by_norm: dict[str, str] = {}
         for m in matches:
@@ -652,6 +772,7 @@ class KnownTeams:
                     key = norm_ar(en_name)
                     if key and key not in self.by_norm:
                         self.by_norm[key] = en_name.strip()
+
     def find(self, text: str) -> list[tuple[int, str]]:
         flat = " " + norm_ar(text) + " "
         found: list[tuple[int, str]] = []
@@ -664,6 +785,7 @@ class KnownTeams:
             if idx >= 0:
                 found.append((idx, display))
         found.sort(key=lambda x: (x[0], -len(x[1])))
+        # شيل أي اسم فريق جزء من اسم أطول اتلقى في نفس المكان
         result: list[tuple[int, str]] = []
         for idx, display in found:
             if any(abs(idx - i) <= 1 and len(d) > len(display) for i, d in result):
@@ -672,11 +794,14 @@ class KnownTeams:
                 continue
             result.append((idx, display))
         return result
+
     def pair(self, text: str) -> tuple[str, str] | None:
         hits = self.find(text)
         if len(hits) >= 2:
             return hits[0][1], hits[1][1]
         return None
+
+
 def parse_minute(text: str) -> tuple[int, int | None, str] | None:
     cleaned = EMOJI_RE.sub(" ", text or "")
     for pat in MINUTE_PATTERNS:
@@ -690,6 +815,8 @@ def parse_minute(text: str) -> tuple[int, int | None, str] | None:
             label = f"{minute}+{extra_i}" if extra_i else str(minute)
             return minute, extra_i, label
     return None
+
+
 def extract_teams(text: str, known: KnownTeams) -> tuple[str, str] | None:
     known_pair = known.pair(text)
     if known_pair:
@@ -712,6 +839,8 @@ def extract_teams(text: str, known: KnownTeams) -> tuple[str, str] | None:
             if valid_team(a) and valid_team(b) and sim(a, b) < 0.9:
                 return a, b
     return None
+
+
 def extract_player(text: str, teams: tuple[str, str] | None, minute_label: str | None = None) -> str | None:
     raw = EMOJI_RE.sub(" ", text or "")
     candidates: list[str] = []
@@ -731,6 +860,7 @@ def extract_player(text: str, teams: tuple[str, str] | None, minute_label: str |
         raw, re.I,
     ):
         candidates.append(m.group(1))
+    # سطر لوحده شكلُه اسم لاعب
     for seg in re.split(r"[\n|•·]", raw):
         seg = re.sub(r"(?:الدقيقة|الدقيقه|دقيقة|د)\s*\.?\s*\d{1,3}(?:\s*\+\s*\d{1,2})?", " ", seg, flags=re.I)
         seg = re.sub(r"\d{1,3}\s*(?:'|’|′)", " ", seg)
@@ -738,6 +868,7 @@ def extract_player(text: str, teams: tuple[str, str] | None, minute_label: str |
         words = seg.split()
         if 1 <= len(words) <= 5 and 3 <= len(seg) <= 34:
             candidates.append(seg)
+
     stop = {
         "هدف", "أول", "اول", "ثاني", "تاني", "ثالث", "تالت", "رابع", "الدقيقة", "دقيقة",
         "ضربة جزاء", "ركلة جزاء", "هدف عكسي", "في مرماه", "goal", "goals", "penalty",
@@ -767,6 +898,8 @@ def extract_player(text: str, teams: tuple[str, str] | None, minute_label: str |
             s = " ".join(s.split()[:4])
         return s
     return None
+
+
 def parse_goal_post(text: str, known: KnownTeams) -> dict | None:
     if not text:
         return None
@@ -779,6 +912,7 @@ def parse_goal_post(text: str, known: KnownTeams) -> dict | None:
         return None
     teams = extract_teams(text, known)
     minute_info = parse_minute(text)
+    # محتاج دقيقة أو على الأقل فريقين + كلمة هدف
     if not teams or not minute_info:
         return None
     minute, extra, label = minute_info
@@ -804,6 +938,7 @@ def parse_goal_post(text: str, known: KnownTeams) -> dict | None:
     if assist and len(assist) > 34:
         assist = None
     scoring_team = home_ar
+    # لو الفريق صاحب الهدف مكتوب «هدف لـ X» والفريقين معروفين
     lead = re.search(r"هدف\s+(?:أول|اول|ثاني|تاني|ثالث|تالت)?\s*ل\s*[ـ\-]?\s*(.{2,28})", text)
     if lead:
         cand = clean_team_candidate(lead.group(1))
@@ -828,6 +963,8 @@ def parse_goal_post(text: str, known: KnownTeams) -> dict | None:
         "penalty": bool(PENALTY_RE.search(text)),
         "own_goal": bool(OWN_GOAL_RE.search(text)),
     }
+
+
 def parse_summary_post(text: str, known: KnownTeams) -> dict | None:
     low = (text or "").lower()
     if not any(cue in low for cue in SUMMARY_CUES):
@@ -836,12 +973,18 @@ def parse_summary_post(text: str, known: KnownTeams) -> dict | None:
     if not teams:
         return None
     return {"home_ar": teams[0], "away_ar": teams[1]}
+
+
+# ------------------------------------------------------------------ match linking
+
+
 class Fixtures:
     def __init__(self, matches: list[dict]):
         self.matches: dict = {}
         for m in matches:
             if isinstance(m, dict) and m.get("game_id") is not None:
                 self.matches[m["game_id"]] = m
+
     def link(self, home_ar: str, away_ar: str, date: str | None, minute: int | None = None,
              player: str | None = None) -> tuple[dict | None, float]:
         best = None
@@ -868,16 +1011,23 @@ class Fixtures:
                     if player and gp and sim(player, gp) >= 0.65:
                         bonus = 0.05
                     break
+            # ترتيب مباراة فيها نفس الفريقين بالضبط
             s = min(1.0, s + bonus)
             if best is None or s > best[0]:
                 best = (s, mid, m)
         if not best:
             return None, 0.0
         return best[2], round(best[0], 2)
+
+
+# ------------------------------------------------------------------ translation (optional)
+
+
 class LazyTranslator:
     def __init__(self):
         self.engine = None
         self.failed = False
+
     def arabic(self, text: str) -> str | None:
         if not text or self.failed:
             return None
@@ -894,12 +1044,18 @@ class LazyTranslator:
             self.failed = True
             print(f"  translate skipped: {exc}")
         return None
+
     def save(self):
         try:
             if self.engine is not None:
                 self.engine.save_cache()
         except Exception:  # noqa: BLE001
             pass
+
+
+# ------------------------------------------------------------------ main pipeline
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="سحب حسابات X الرياضية لـ Espi TV")
     parser.add_argument("--self-test", action="store_true")
@@ -908,8 +1064,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-accounts", type=int, default=0)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args(argv)
+
     if args.self_test:
         return self_test()
+
     started = time.time()
     budget_s = max(120, args.time_budget_minutes * 60)
     now = now_cairo()
@@ -918,9 +1076,11 @@ def main(argv: list[str] | None = None) -> int:
     if not accounts:
         print("no X accounts in twitter_sources.json")
         return 1
-    accounts.sort(key=lambda a: (0 if a.get("priority") else 1))
+    # الأولوية للحسابات الجديدة (priority=true) وبعدها الباقي
+    accounts.sort(key=lambda a: (0 if a.get("priority") else 1, accounts.index(a)))
     if args.max_accounts > 0:
         accounts = accounts[: args.max_accounts]
+
     fixtures_payload = load_json(DATA_DIR / "fixtures.json", {})
     results_payload = load_json(DATA_DIR / "results_recent.json", {})
     all_matches = []
@@ -929,6 +1089,7 @@ def main(argv: list[str] | None = None) -> int:
             all_matches.append(m)
     fx = Fixtures(all_matches)
     known = KnownTeams(all_matches)
+
     prev_goals_x = load_json(DATA_DIR / "goals_x.json", {})
     raw_goal_posts: list[dict] = [p for p in (prev_goals_x.get("items") or []) if isinstance(p, dict)]
     seen_goal_urls = {p.get("post_url") for p in raw_goal_posts}
@@ -937,6 +1098,7 @@ def main(argv: list[str] | None = None) -> int:
     prev_summaries = load_json(DATA_DIR / "x_summaries.json", {})
     summaries: list[dict] = [s for s in (prev_summaries.get("items") or []) if isinstance(s, dict)]
     seen_summary_urls = {s.get("url") for s in summaries}
+
     report = {
         "updated_at": iso(now),
         "accounts_before": len(accounts),
@@ -950,6 +1112,7 @@ def main(argv: list[str] | None = None) -> int:
     goal_posts_new = 0
     news_new_raw = 0
     summaries_new = 0
+
     for idx, entry in enumerate(accounts):
         handle = str(entry["handle"]).strip()
         kind = entry.get("kind") or "news"
@@ -960,7 +1123,7 @@ def main(argv: list[str] | None = None) -> int:
         }
         tweets: dict[str, dict] = {}
         elapsed = time.time() - started
-        use_browser = (not args.no_browser) and elapsed < budget_s * 0.8
+        use_browser = (not args.no_browser) and bool(entry.get("priority")) and elapsed < budget_s * 0.8
         statuses = []
         if use_browser:
             dom_tweets, st, reason = browser_fetch_account(handle, report)
@@ -992,6 +1155,7 @@ def main(argv: list[str] | None = None) -> int:
             elif nit_err:
                 statuses.append(nit_err)
         if not tweets:
+            # embed بمحاولة على ids معروفة من runs قديمة لنفس الحساب
             known_ids = [p.get("tweet_id") for p in raw_goal_posts if p.get("account") == handle and p.get("tweet_id")]
             known_ids += [n.get("tweet_id") for n in raw_news_x if n.get("account") == handle and n.get("tweet_id")]
             if known_ids:
@@ -1008,6 +1172,8 @@ def main(argv: list[str] | None = None) -> int:
             report["accounts"].append(acc_rep)
             print(f"  X {handle:18} {acc_rep['status']:8} 0 tweets ({'; '.join(acc_rep.get('notes') or [])})")
             continue
+
+        # فلترة العمر
         cutoff = now - dt.timedelta(hours=args.max_age_hours)
         kept_tweets: list[dict] = []
         for tw in tweets.values():
@@ -1029,11 +1195,14 @@ def main(argv: list[str] | None = None) -> int:
             report["methods"][m0] = report["methods"].get(m0, 0) + 1
         acc_rep["status"] = "ok" if kept_tweets else "empty_after_filter"
         tweets_by_account[handle] = {"kind": kind, "tweets": kept_tweets, "rep": acc_rep}
+
+        # ---- استخراج الأهداف والملخصات والأخبار
         acc_downloads = 0
         for tw in kept_tweets:
             text = tw["text"]
             goal = parse_goal_post(text, known)
             if goal:
+                # تنزيل صورة مصغرة للهدف
                 thumb_local = None
                 thumb_src = tw.get("thumb") or (tw.get("photos") or [None])[0]
                 if thumb_src and downloads < MAX_DOWNLOADS_PER_RUN and acc_downloads < MAX_DOWNLOADS_PER_ACCOUNT:
@@ -1063,6 +1232,7 @@ def main(argv: list[str] | None = None) -> int:
                     goal_posts_new += 1
                 acc_rep["goals"] += 1
                 continue
+
             summary = parse_summary_post(text, known)
             if summary and (tw.get("is_video") or tw.get("video_url")):
                 if tw["url"] not in seen_summary_urls:
@@ -1080,6 +1250,8 @@ def main(argv: list[str] | None = None) -> int:
                     summaries_new += 1
                 acc_rep["summaries"] += 1
                 continue
+
+            # ---- أخبار: رياضية بس، ومن غير أي حاجة مش رياضية
             body = clean_text(text)
             if len(body) < 45:
                 continue
@@ -1092,6 +1264,7 @@ def main(argv: list[str] | None = None) -> int:
                     cut = cut.rsplit(" ", 1)[0]
                 title = cut
             if not looks_like_news(title):
+                # جرّب أول جملتين كعنوان
                 alt_title = " ".join(body.split()[:16])
                 if not looks_like_news(alt_title):
                     continue
@@ -1151,13 +1324,18 @@ def main(argv: list[str] | None = None) -> int:
             f"method={acc_rep.get('method') or acc_rep.get('fallback') or '-'}"
             + (f" [{','.join(acc_rep.get('notes') or [])}]" if acc_rep.get("notes") else "")
         )
+        # مهلة بين الحسابات
         if idx < len(accounts) - 1:
             pause(2.0, 5.0)
+
     translator.save()
+
+    # ------------------------------------------------------------------ merge goals into goal_clips.json
     gc = load_json(DATA_DIR / "goal_clips.json", {})
     clips: list[dict] = [c for c in (gc.get("items") or []) if isinstance(c, dict)]
     goals_new = 0
     goals_merged = 0
+
     def find_existing(goal_post: dict, match: dict | None) -> dict | None:
         date = (goal_post.get("published_at") or "")[:10]
         minute = goal_post.get("minute")
@@ -1165,6 +1343,7 @@ def main(argv: list[str] | None = None) -> int:
         for clip in clips:
             if clip.get("source_kind") != "x" and clip.get("date") and date:
                 if abs(day_idx(clip["date"][:10]) - day_idx(date)) > 1:
+                    # ممكن يكون نفس الهدف بعد منتصف الليل؟ سيب ±1 يوم
                     continue
             if clip.get("minute") is not None and minute is not None and abs(clip["minute"] - minute) > 1:
                 continue
@@ -1183,6 +1362,7 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             return clip
         return None
+
     def merge_source(existing: dict, post: dict, match: dict | None, conf: float) -> None:
         url = post["post_url"]
         sources = list(existing.get("sources") or [])
@@ -1228,6 +1408,8 @@ def main(argv: list[str] | None = None) -> int:
             existing["match_home_ar"] = match.get("home_ar")
             existing["match_away_ar"] = match.get("away_ar")
             existing["match_kickoff"] = match.get("kickoff")
+
+    # نعالج الأهداف الجديدة/المحدّثة من X (اللي في raw_goal_posts ومسجّلة بحسابات X)
     x_posts_sorted = sorted(
         [p for p in raw_goal_posts if p.get("source_kind") == "x" and p.get("post_url")],
         key=lambda p: p.get("published_at") or "", reverse=True,
@@ -1252,6 +1434,7 @@ def main(argv: list[str] | None = None) -> int:
         away_ar = match.get("away_ar") if match else post.get("away_ar")
         team = post.get("team") or home_ar
         opponent = post.get("opponent") or away_ar
+        # لو المطابقة عكست الاتجاه، خلي الفريقين زي الـfixture
         if match:
             if sim(team, away_ar) >= 0.85 and not (sim(team, home_ar) >= 0.85):
                 pass
@@ -1310,6 +1493,8 @@ def main(argv: list[str] | None = None) -> int:
         }
         clips.append(clip)
         goals_new += 1
+
+    # عدد الأهداف اللي اتضاف ليها مصدر X (في وجودها أصلًا)
     merged_count = sum(
         1 for c in clips
         if c.get("has_x") and c.get("source_kind") != "x"
@@ -1325,6 +1510,8 @@ def main(argv: list[str] | None = None) -> int:
     })
     gc.setdefault("note", "أهداف موحّدة (مفتاح: الفريقين + الدقيقة + اللاعب) — الأحدث الأول")
     save_json(DATA_DIR / "goal_clips.json", gc)
+
+    # إعادة تجميع الأهداف على المباريات
     by_match: dict[str, list[dict]] = {}
     for clip in gc_items:
         by_match.setdefault(str(clip.get("match_key") or clip.get("match_id") or clip["id"]), []).append(clip)
@@ -1334,6 +1521,10 @@ def main(argv: list[str] | None = None) -> int:
         "clips_count": len(gc_items),
         "by_match": by_match,
     })
+
+    # ------------------------------------------------------------------ summaries -> attach to match
+    if not summaries:
+        save_json(DATA_DIR / "x_summaries.json", {"updated_at": iso(now_cairo()), "count": 0, "items": []})
     if summaries:
         summary_by_match: dict = {}
         for s in summaries:
@@ -1365,6 +1556,8 @@ def main(argv: list[str] | None = None) -> int:
         save_json(DATA_DIR / "x_summaries.json", {
             "updated_at": iso(now_cairo()), "count": len(summaries), "items": summaries[-300:],
         })
+
+    # ------------------------------------------------------------------ news merge into news.json
     raw_news_x = raw_news_x[-600:]
     save_json(DATA_DIR / "news_x.json", {
         "updated_at": iso(now_cairo()), "count": len(raw_news_x),
@@ -1420,18 +1613,22 @@ def main(argv: list[str] | None = None) -> int:
             fps.add(item["fingerprint"])
             news_added += 1
         existing_items.sort(key=lambda i: (i.get("published_at") or "") if isinstance(i, dict) else "", reverse=True)
+        # حد أقصى معقول للحجم
         if len(existing_items) > 700:
             existing_items = existing_items[:700]
         news_payload["items"] = existing_items
         news_payload["count"] = len(existing_items)
         news_payload["updated_at"] = iso(now_cairo())
         save_json(DATA_DIR / "news.json", news_payload)
+
+    # ------------------------------------------------------------------ raw goals_x + report
     raw_goal_posts = raw_goal_posts[-800:]
     save_json(DATA_DIR / "goals_x.json", {
         "updated_at": iso(now_cairo()), "count": len(raw_goal_posts),
         "note": "بوستات أهداف X الخام (source_kind=x) — الأحدث الأول",
         "items": raw_goal_posts,
     })
+
     report["accounts_after"] = len(accounts)
     report["summary"] = {
         "accounts_total": len(accounts),
@@ -1457,6 +1654,11 @@ def main(argv: list[str] | None = None) -> int:
     save_json(DATA_DIR / "x_report.json", report)
     print("X_REPORT " + json.dumps(report["summary"], ensure_ascii=False))
     return 0
+
+
+# ------------------------------------------------------------------ self-test
+
+
 def self_test() -> int:
     matches = [
         {"game_id": 100, "home_ar": "ليفربول", "away_ar": "أرسنال", "home": "Liverpool", "away": "Arsenal", "kickoff": "2026-12-17T20:00:00+02:00"},
@@ -1478,6 +1680,7 @@ def self_test() -> int:
         fix, conf = fx.link(parsed["home_ar"], parsed["away_ar"], "2026-12-17", parsed["minute"], parsed["player_ar"])
         assert fix and fix["game_id"] == expected, (text, fix, conf)
     assert parse_goal_post("خبر عادي عن الانتقالات في الدوري", known) is None
+    # اختبار استخراج من JSON
     payload = {"data": {"tweetResult": {"result": {
         "rest_id": "1234567890123456789",
         "core": {"user_results": {"result": {"legacy": {"screen_name": "KoraPlusEG"}}}},
@@ -1496,5 +1699,7 @@ def self_test() -> int:
     assert tw["date"] == "2026-12-17"
     print("self-test ok")
     return 0
+
+
 if __name__ == "__main__":
     sys.exit(main())
