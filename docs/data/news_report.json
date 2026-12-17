@@ -1,47 +1,199 @@
 {
- "updated_at": "2026-12-17T08:54:57+02:00",
+ "updated_at": "2026-12-17T08:56:39+02:00",
  "window_hours": 72,
- "raw_before_sport_filter": 400,
- "non_sport_removed": 117,
+ "raw_before_sport_filter": 891,
+ "non_sport_removed": 112,
  "removed_per_source": {
-  "تيليجرام": 80,
-  "اليوم السابع": 24,
-  "بي بي سي عربي": 5,
-  "AS": 3,
+  "اليوم السابع": 76,
+  "بي بي سي عربي": 13,
+  "AS": 11,
+  "في الجول": 5,
+  "يلا كورة": 3,
   "Marca": 2,
   "Sky Sports": 1,
-  "في الجول": 1,
-  "يلا كورة": 1
+  "Fabrizio Romano": 1
  },
- "existing_reused": 400,
- "raw_in_window": 283,
- "telegram_in_window": 126,
- "telegram_after_filter": 46,
- "telegram_removed": 80,
- "telegram_complete": 45,
- "after_dedupe": 275,
- "selected": 275,
- "with_full_text": 71,
- "teams_with_news": 79,
+ "existing_reused": 275,
+ "raw_in_window": 779,
+ "telegram_in_window": 132,
+ "telegram_after_filter": 132,
+ "telegram_removed": 0,
+ "telegram_complete": 68,
+ "after_dedupe": 524,
+ "selected": 400,
+ "with_full_text": 104,
+ "teams_with_news": 90,
  "per_source": {
-  "AS": 47,
-  "Marca": 47,
-  "تيليجرام": 46,
-  "في الجول": 43,
-  "يلا كورة": 31,
+  "AS": 75,
+  "Marca": 72,
+  "تيليجرام": 72,
+  "في الجول": 64,
+  "يلا كورة": 44,
+  "Sky Sports": 21,
   "كووورة": 20,
-  "Sky Sports": 19,
-  "اليوم السابع": 13,
-  "Fabrizio Romano": 6,
-  "الجزيرة نت": 3
+  "اليوم السابع": 14,
+  "Fabrizio Romano": 14,
+  "الجزيرة نت": 4
  },
  "per_category": {
-  "خبر": 117,
-  "مباراة": 113,
-  "ميركاتو": 19,
-  "تصريح": 9,
-  "تحليل": 9,
-  "إصابة": 8
+  "خبر": 183,
+  "مباراة": 148,
+  "ميركاتو": 27,
+  "تصريح": 17,
+  "إصابة": 14,
+  "تحليل": 11
  },
- "source_status": []
+ "source_status": [
+  {
+   "source": "كووورة",
+   "status": "ok",
+   "items": 20,
+   "url": "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick",
+   "tried": [
+    "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick"
+   ],
+   "error": null,
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "يلا كورة",
+   "status": "ok",
+   "items": 68,
+   "url": "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar",
+   "tried": [
+    "https://www.yallakora.com/rss/1.0/news.aspx",
+    "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar"
+   ],
+   "error": "ParseError: not well-formed (invalid token): line 8, column 18",
+   "skipped_old": 32,
+   "skipped_undated": 0
+  },
+  {
+   "source": "في الجول",
+   "status": "ok",
+   "items": 100,
+   "url": "https://news.google.com/rss/search?q=site:filgoal.com&hl=ar&gl=EG&ceid=EG:ar",
+   "tried": [
+    "https://www.filgoal.com/rss/news",
+    "https://news.google.com/rss/search?q=site:filgoal.com&hl=ar&gl=EG&ceid=EG:ar"
+   ],
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "اليوم السابع",
+   "status": "ok",
+   "items": 78,
+   "url": "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar",
+   "tried": [
+    "https://youm7.com/rss/SectionRss?SectionID=298",
+    "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar"
+   ],
+   "error": null,
+   "skipped_old": 22,
+   "skipped_undated": 20
+  },
+  {
+   "source": "الجزيرة نت",
+   "status": "ok",
+   "items": 4,
+   "url": "https://www.aljazeera.net/rss",
+   "tried": [
+    "https://www.aljazeera.net/rss"
+   ],
+   "error": null,
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "بي بي سي عربي",
+   "status": "ok",
+   "items": 13,
+   "url": "https://feeds.bbci.co.uk/arabic/sport/rss.xml",
+   "tried": [
+    "https://feeds.bbci.co.uk/arabic/sport/rss.xml"
+   ],
+   "error": null,
+   "skipped_old": 12,
+   "skipped_undated": 0
+  },
+  {
+   "source": "سكاي سبورت عربي",
+   "status": "failed",
+   "items": 0,
+   "url": "https://news.google.com/rss/search?q=site:skysportsarabic.com&hl=ar&gl=EG&ceid=EG:ar",
+   "tried": [
+    "https://www.skysportsarabic.com/feed/",
+    "https://news.google.com/rss/search?q=site:skysportsarabic.com&hl=ar&gl=EG&ceid=EG:ar"
+   ],
+   "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "Marca",
+   "status": "ok",
+   "items": 99,
+   "url": "https://news.google.com/rss/search?q=site:marca.com&hl=es&gl=ES&ceid=ES:es",
+   "tried": [
+    "https://e00-marca.uecdn.es/rss/portada.xml",
+    "https://news.google.com/rss/search?q=site:marca.com&hl=es&gl=ES&ceid=ES:es"
+   ],
+   "error": null,
+   "skipped_old": 77,
+   "skipped_undated": 0
+  },
+  {
+   "source": "AS",
+   "status": "ok",
+   "items": 99,
+   "url": "https://news.google.com/rss/search?q=site:as.com&hl=es&gl=ES&ceid=ES:es",
+   "tried": [
+    "https://feeds.as.com/as/portada",
+    "https://news.google.com/rss/search?q=site:as.com&hl=es&gl=ES&ceid=ES:es"
+   ],
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "skipped_old": 1,
+   "skipped_undated": 0
+  },
+  {
+   "source": "ESPN",
+   "status": "failed",
+   "items": 0,
+   "url": null,
+   "tried": [
+    "https://www.espn.com/espn/rss/news"
+   ],
+   "error": "ParseError: mismatched tag: line 21, column 2",
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "Sky Sports",
+   "status": "ok",
+   "items": 20,
+   "url": "https://www.skysports.com/rss/12040",
+   "tried": [
+    "https://www.skysports.com/rss/12040"
+   ],
+   "error": null,
+   "skipped_old": 0,
+   "skipped_undated": 0
+  },
+  {
+   "source": "Fabrizio Romano",
+   "status": "ok",
+   "items": 29,
+   "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
+   "tried": [
+    "https://nitter.net/FabrizioRomano/rss",
+    "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
+   ],
+   "error": "HTTPError: HTTP Error 410: Gone",
+   "skipped_old": 71,
+   "skipped_undated": 0
+  }
+ ]
 }

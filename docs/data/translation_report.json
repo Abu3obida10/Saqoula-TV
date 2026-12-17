@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-17T08:55:48+02:00",
+  "updated_at": "2026-12-17T09:00:11+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "mymemory": 23
+    "mymemory": 31
   },
   "providers_order": [
     "google_unofficial",
@@ -17,39 +17,38 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 290,
-    "translated_now": 23,
-    "from_cache": 267,
+    "texts_considered": 353,
+    "translated_now": 31,
+    "from_cache": 322,
     "from_official_names": 13,
-    "skipped_already_arabic": 541,
+    "skipped_already_arabic": 312,
     "failed": 0,
-    "http_requests": 31,
-    "cache_entries": 1133,
-    "seconds": 139.0
+    "http_requests": 42,
+    "cache_entries": 1164,
+    "seconds": 194.1
   },
   "files": {
     "news.json": {
-      "translated": 23,
-      "from_cache": 265,
+      "translated": 31,
+      "from_cache": 320,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 253,
+      "skipped_arabic": 218,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {
-        "title_ar": 142,
-        "summary_ar": 137,
-        "body_ar": 9
+        "title_ar": 171,
+        "summary_ar": 169,
+        "body_ar": 11
       },
       "items": 400,
       "items_before_filter": 400,
       "non_sport_removed": 0,
       "dupes_removed": 0,
       "langs": {
-        "es": 206,
-        "en": 82,
-        "ar": 252,
-        "unknown": 1
+        "en": 85,
+        "es": 266,
+        "ar": 218
       }
     },
     "news_telegram.json": {
@@ -57,17 +56,16 @@
       "from_cache": 0,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 288,
+      "skipped_arabic": 94,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {},
-      "items": 298,
+      "items": 94,
       "items_before_filter": 298,
-      "non_sport_removed": 0,
+      "non_sport_removed": 204,
       "dupes_removed": 0,
       "langs": {
-        "ar": 287,
-        "unknown": 1
+        "ar": 94
       }
     },
     "match_previews.json": {
