@@ -67,7 +67,7 @@
  "favorites": [],
  "tracked_matches": [],
  "last_tick": {
-  "at": "2026-12-17T11:57:40Z",
+  "at": "2026-12-17T11:57:41Z",
   "tracked": 0,
   "live": 0,
   "favorites": 0,
@@ -81,5 +81,7 @@
    "livefeed": 1
   }
  },
- "elapsed_s": 6.8
+ "elapsed_s": 8.6,
+ "pushes": 1,
+ "exit_reason": "idle_no_matches"
 }
