@@ -18,8 +18,9 @@ jobs:
 
       - name: Restore originals and patch
         run: |
-          git show 552a095c58128db61be21ecdf3706bcb54a94c3a:scripts/collect_livefeed.py > scripts/collect_livefeed.py
-          git show 552a095c58128db61be21ecdf3706bcb54a94c3a:scripts/build_channels_catalog.py > scripts/build_channels_catalog.py
+          git fetch --depth=1 origin 552a095c58128db61be21ecdf3706bcb54a94c3a
+          git show FETCH_HEAD:scripts/collect_livefeed.py > scripts/collect_livefeed.py
+          git show FETCH_HEAD:scripts/build_channels_catalog.py > scripts/build_channels_catalog.py
           python3 scripts/_patch_livefeed_full.py
           python3 -m py_compile scripts/collect_livefeed.py scripts/build_channels_catalog.py
 
