@@ -1,5 +1,13 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -131,7 +139,12 @@ fun SettingsScreen(
                 .padding(horizontal = 8.dp),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().height(46.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(46.dp)
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
@@ -158,7 +171,8 @@ fun SettingsScreen(
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
                 LazyColumn(
-                    modifier = Modifier.weight(0.62f).fillMaxHeight(),
+                    modifier = Modifier.weight(0.62f).fillMaxHeight().clipToBounds(),
+                    contentPadding = PaddingValues(top = 0.dp),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
                 ) {
                     items(SECTIONS) { section ->
@@ -174,7 +188,8 @@ fun SettingsScreen(
                 }
 
                 LazyColumn(
-                    modifier = Modifier.weight(1.45f).fillMaxHeight(),
+                    modifier = Modifier.weight(1.45f).fillMaxHeight().clipToBounds(),
+                    contentPadding = PaddingValues(top = 0.dp),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
                     item {

@@ -1,5 +1,11 @@
 package com.saqoula.tv.ui
 
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
@@ -157,7 +163,12 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .zIndex(1f)
+                        .clipToBounds()
+                        .background(DeepNavy)
+                        .padding(vertical = 2.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
@@ -206,9 +217,9 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                     else -> {
                         val current = page
                         LazyColumn(
-                            modifier = Modifier.fillMaxWidth().weight(1f),
+                            modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-                            contentPadding = PaddingValues(vertical = 2.dp),
+                            contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
                         ) {
                             item(key = "headline") {
                                 Column(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {

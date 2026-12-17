@@ -1,5 +1,7 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.ui.draw.clipToBounds
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -97,9 +99,9 @@ fun EbtihalatScreen(
                 )
             } else {
                 LazyColumn(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
-                    contentPadding = PaddingValues(top = 2.dp, bottom = 2.dp),
+                    contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
                 ) {
                     itemsIndexed(items = shown) { index, track ->
                         val playing = AudioPlayback.isPlaying(track.url)

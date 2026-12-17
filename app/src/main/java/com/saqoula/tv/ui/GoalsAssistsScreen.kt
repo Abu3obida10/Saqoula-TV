@@ -1,5 +1,9 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+
+import androidx.compose.ui.zIndex
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -204,7 +208,7 @@ fun GoalsAssistsScreen(onBack: () -> Unit) {
                             .weight(1f)
                             .clipToBounds()
                             .background(
-                                DeepNavy.copy(alpha = 0.80f),
+                                DeepNavy,
                                 RoundedCornerShape(SaqoulaRadius.S),
                             ),
                     ) {
@@ -219,6 +223,7 @@ fun GoalsAssistsScreen(onBack: () -> Unit) {
                                     .fillMaxWidth()
                                     .weight(1f)
                                     .clipToBounds(),
+                                contentPadding = PaddingValues(top = 0.dp),
                                 verticalArrangement = Arrangement.spacedBy(2.dp),
                             ) {
                                 itemsIndexed(items = rows) { index, row ->
@@ -240,7 +245,9 @@ private fun ScreenHeader(onBack: () -> Unit, onRefresh: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .height(HEADER_HEIGHT.dp)
-            .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
+            .zIndex(1f)
+            .clipToBounds()
+            .background(DeepNavy)
             .padding(horizontal = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -296,7 +303,10 @@ private fun CompetitionTabs(
     LazyRow(
         modifier = Modifier
             .fillMaxWidth()
-            .height(TABS_HEIGHT.dp),
+            .height(TABS_HEIGHT.dp)
+            .zIndex(1f)
+            .clipToBounds()
+            .background(DeepNavy),
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
         verticalAlignment = Alignment.CenterVertically,
     ) {

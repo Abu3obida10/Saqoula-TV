@@ -1,5 +1,11 @@
 package com.saqoula.tv.ui
 
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -72,7 +78,10 @@ fun AthkarScreen(onBack: () -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(FAITH_HEADER_DP.dp),
+                    .height(FAITH_HEADER_DP.dp)
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -99,7 +108,10 @@ fun AthkarScreen(onBack: () -> Unit) {
             LazyRow(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(FAITH_CHIP_DP.dp),
+                    .height(FAITH_CHIP_DP.dp)
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -131,9 +143,9 @@ fun AthkarScreen(onBack: () -> Unit) {
                 )
             } else {
                 LazyColumn(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
-                    contentPadding = PaddingValues(vertical = 2.dp),
+                    contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
                 ) {
                     itemsIndexed(items = group.lines) { index, line ->
                         val key = "$selected|$index"

@@ -1,5 +1,9 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+
+import androidx.compose.ui.zIndex
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -232,7 +236,9 @@ fun FixtureDetailsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(DetailsHeaderHeight)
-                    .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy)
                     .padding(horizontal = SaqoulaSpace.S8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
@@ -393,6 +399,7 @@ private fun FixtureDetailsBody(
 
     LazyColumn(
         modifier = modifier.clipToBounds(),
+        contentPadding = PaddingValues(top = 0.dp),
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         item(key = "banner") {

@@ -1,5 +1,11 @@
 package com.saqoula.tv.ui
 
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -86,7 +92,10 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(FAITH_HEADER_DP.dp),
+                        .height(FAITH_HEADER_DP.dp)
+                        .zIndex(1f)
+                        .clipToBounds()
+                        .background(DeepNavy),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
@@ -115,9 +124,9 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
 
                 when {
                     items.isNotEmpty() -> LazyColumn(
-                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
-                        contentPadding = PaddingValues(vertical = 2.dp),
+                        contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
                     ) {
                         itemsIndexed(items = items) { index, item ->
                             NewsRow(

@@ -1,5 +1,7 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.ui.draw.clipToBounds
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -192,9 +194,9 @@ fun RecitersScreen(
                 )
 
                 else -> LazyColumn(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
-                    contentPadding = PaddingValues(top = 2.dp, bottom = 2.dp),
+                    contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
                 ) {
                     itemsIndexed(items = shown) { index, reciter ->
                         val moshaf = reciter.moshafs.firstOrNull()
@@ -309,7 +311,7 @@ private fun SurahPicker(
                 FaithChip(label = "قفل", selected = false, onAction = onClose)
             }
             LazyColumn(
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 itemsIndexed(items = suwar) { index, surah ->

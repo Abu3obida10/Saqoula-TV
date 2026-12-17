@@ -1,5 +1,11 @@
 package com.saqoula.tv.ui
 
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -70,7 +76,10 @@ fun AllAppsScreen(onBack: () -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(FAITH_HEADER_DP.dp),
+                    .height(FAITH_HEADER_DP.dp)
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             ) {
@@ -105,8 +114,8 @@ fun AllAppsScreen(onBack: () -> Unit) {
             } else {
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(8),
-                    modifier = Modifier.fillMaxWidth().weight(1f),
-                    contentPadding = PaddingValues(vertical = 2.dp),
+                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                    contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
                     horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {

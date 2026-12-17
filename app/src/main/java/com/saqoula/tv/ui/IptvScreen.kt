@@ -1,5 +1,11 @@
 package com.saqoula.tv.ui
 
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import android.content.ClipboardManager
 import android.content.Context
 import android.net.Uri
@@ -761,7 +767,11 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                     IptvMode.Browser -> {
                         val current = sources.firstOrNull { it.id == selectedId }
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .zIndex(1f)
+                                .clipToBounds()
+                                .background(DeepNavy),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
@@ -844,7 +854,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                     .padding(3.dp),
                             ) {
                                 val groups = groupSummary?.groups.orEmpty()
-                                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                                LazyColumn(modifier = Modifier.fillMaxSize().clipToBounds()) {
                                     item(key = "src:all") {
                                         GroupRow(
                                             name = "كل القوايم",
@@ -914,7 +924,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                             ) {
                                 LazyColumn(
                                     state = listState,
-                                    modifier = Modifier.fillMaxWidth().fillMaxHeight(),
+                                    modifier = Modifier.fillMaxWidth().fillMaxHeight().clipToBounds(),
                                 ) {
                                     if (rows.isEmpty()) {
                                         item(key = "state") {

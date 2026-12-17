@@ -1,5 +1,13 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -148,7 +156,11 @@ fun TeamScreen(
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
@@ -205,7 +217,8 @@ fun TeamScreen(
             }
 
             LazyColumn(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                contentPadding = PaddingValues(top = 0.dp),
                 verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             ) {
                 if (loading) {

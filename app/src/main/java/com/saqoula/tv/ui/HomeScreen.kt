@@ -938,7 +938,8 @@ private fun SearchOverlay(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 300.dp),
+                    .heightIn(max = 300.dp)
+                    .clipToBounds(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 items(items = results) { item ->
@@ -1056,7 +1057,7 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
                     .padding(horizontal = 8.dp, vertical = 3.dp),
             )
             LazyColumn(
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 items(items = menuItems) { item ->

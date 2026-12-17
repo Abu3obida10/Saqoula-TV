@@ -1,5 +1,9 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+
+import androidx.compose.ui.zIndex
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -117,7 +121,9 @@ fun FavoritesScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(HEADER_HEIGHT_DP.dp)
-                    .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy)
                     .padding(horizontal = SaqoulaSpace.S8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
@@ -171,6 +177,7 @@ fun FavoritesScreen(
                 ) {
                     LazyColumn(
                         modifier = Modifier.width(340.dp).fillMaxHeight().clipToBounds(),
+                        contentPadding = PaddingValues(top = 0.dp),
                         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                     ) {
                         itemsIndexed(items = favorites) { index, team ->
@@ -207,7 +214,11 @@ fun FavoritesScreen(
                         }
 
                         if (upcoming.isNotEmpty()) {
-                            LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                            LazyColumn(
+                                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                                contentPadding = PaddingValues(top = 0.dp),
+                                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                            ) {
                                 itemsIndexed(items = upcoming) { index, match ->
                                     FavoriteMatchCard(
                                         match = match,

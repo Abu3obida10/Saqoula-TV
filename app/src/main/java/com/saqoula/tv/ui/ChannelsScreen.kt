@@ -1,5 +1,11 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import android.content.Context
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
@@ -187,7 +193,9 @@ fun ChannelsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(ChannelsHeaderHeight)
-                    .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy)
                     .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -213,7 +221,12 @@ fun ChannelsScreen(
 
             if (filters.isNotEmpty()) {
                 LazyRow(
-                    modifier = Modifier.fillMaxWidth().height(ChannelsBarHeight),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(ChannelsBarHeight)
+                        .zIndex(1f)
+                        .clipToBounds()
+                        .background(DeepNavy),
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -268,7 +281,8 @@ fun ChannelsScreen(
                 )
 
                 else -> LazyColumn(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                    contentPadding = PaddingValues(top = 0.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     items(visible, key = { it.id }) { channel ->
@@ -638,7 +652,7 @@ private fun ChannelsPicker(
                 )
                 if (state.hits.isNotEmpty()) {
                     LazyColumn(
-                        modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp),
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp).clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         items(state.hits) { hit ->

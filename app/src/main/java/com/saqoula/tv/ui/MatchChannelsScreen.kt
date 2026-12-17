@@ -1,5 +1,11 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -87,7 +93,9 @@ fun MatchChannelsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(46.dp)
-                    .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy)
                     .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
@@ -130,7 +138,8 @@ fun MatchChannelsScreen(
                 )
 
                 else -> LazyColumn(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                    contentPadding = PaddingValues(top = 0.dp),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
                     itemsIndexed(channels) { index, channel ->

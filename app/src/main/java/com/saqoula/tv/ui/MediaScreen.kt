@@ -1,5 +1,13 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.BackHandler
@@ -136,7 +144,11 @@ fun MediaScreen(onBack: () -> Unit) {
                     .padding(horizontal = 8.dp),
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .zIndex(1f)
+                        .clipToBounds()
+                        .background(DeepNavy),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
@@ -197,7 +209,7 @@ fun MediaScreen(onBack: () -> Unit) {
                     Spacer(Modifier.height(SaqoulaSpace.S8))
                 }
 
-                Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+                Box(modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds()) {
                     when {
                         folder == null -> EmptyMediaCard(
                             icon = "📁",
@@ -222,6 +234,8 @@ fun MediaScreen(onBack: () -> Unit) {
                         )
 
                         else -> LazyColumn(
+                            modifier = Modifier.fillMaxSize().clipToBounds(),
+                            contentPadding = PaddingValues(top = 0.dp),
                             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                         ) {
                             itemsIndexed(items = files) { index, file ->

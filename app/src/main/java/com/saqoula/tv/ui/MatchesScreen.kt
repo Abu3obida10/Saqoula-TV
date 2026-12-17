@@ -434,7 +434,7 @@ fun MatchesScreen(
                         modifier = Modifier.fillMaxSize().clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                         // 0.61.2: 4dp بس من فوق، والقايمة مقصوصة تحت الهيدر
-                        contentPadding = PaddingValues(top = 4.dp, bottom = SaqoulaSpace.S4),
+                        contentPadding = PaddingValues(top = 0.dp, bottom = SaqoulaSpace.S4),
                     ) {
                         itemsIndexed(
                             items = rows,

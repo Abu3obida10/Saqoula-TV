@@ -1,5 +1,7 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.ui.draw.clipToBounds
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -87,7 +89,7 @@ fun TvSafeScroll(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        modifier = modifier.verticalScroll(rememberScrollState()),
+        modifier = modifier.clipToBounds().verticalScroll(rememberScrollState()),
         verticalArrangement = verticalArrangement,
         content = content,
     )

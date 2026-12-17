@@ -1,5 +1,13 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -138,7 +146,14 @@ internal fun IptvPlaylistsPanel(
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .zIndex(1f)
+                .clipToBounds()
+                .background(DeepNavy),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "القوايم",
@@ -244,7 +259,8 @@ internal fun IptvPlaylistsPanel(
             EmptyHint(modifier = Modifier.weight(1f))
         } else {
             LazyColumn(
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                contentPadding = PaddingValues(top = 0.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 if (accounts.isNotEmpty()) {
@@ -916,7 +932,8 @@ internal fun IptvImportPanel(
                 maxLines = 1,
             )
             LazyColumn(
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                contentPadding = PaddingValues(top = 0.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 items(items = result.added, key = { line -> "ok:$line" }) { line ->

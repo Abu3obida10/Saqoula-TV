@@ -1,5 +1,13 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.compose.ui.zIndex
+
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -73,7 +81,11 @@ fun PlatformsScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
@@ -103,7 +115,8 @@ fun PlatformsScreen(onBack: () -> Unit) {
                 )
             } else {
                 LazyColumn(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                    contentPadding = PaddingValues(top = 0.dp),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
                 ) {
                     items(items = platforms, key = { platform -> platform.id }) { platform ->

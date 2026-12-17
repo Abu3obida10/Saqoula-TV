@@ -1,5 +1,11 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.ui.draw.clipToBounds
+
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.zIndex
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -75,7 +81,9 @@ fun AboutScreen(onBack: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(HEADER_HEIGHT_DP.dp)
-                    .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy)
                     .padding(horizontal = SaqoulaSpace.S8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),

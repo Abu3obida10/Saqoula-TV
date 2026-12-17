@@ -1,5 +1,9 @@
 package com.saqoula.tv.ui
 
+import com.saqoula.tv.ui.theme.DeepNavy
+
+import androidx.compose.ui.zIndex
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -105,7 +109,8 @@ fun FaithHeader(
             .fillMaxWidth()
             .height(FAITH_HEADER_DP.dp)
             .clipToBounds()
-            .background(Color(0xF20B1220)),
+            .zIndex(1f)
+            .background(DeepNavy),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -202,7 +207,10 @@ fun FaithTabStrip(
     LazyRow(
         modifier = modifier
             .fillMaxWidth()
-            .height(FAITH_CHIP_DP.dp),
+            .height(FAITH_CHIP_DP.dp)
+            .clipToBounds()
+            .zIndex(1f)
+            .background(DeepNavy),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -234,7 +242,10 @@ fun FaithChips(
     LazyRow(
         modifier = modifier
             .fillMaxWidth()
-            .height(FAITH_CHIP_DP.dp),
+            .height(FAITH_CHIP_DP.dp)
+            .clipToBounds()
+            .zIndex(1f)
+            .background(DeepNavy),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
