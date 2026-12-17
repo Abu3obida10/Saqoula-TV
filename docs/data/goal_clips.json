@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T13:50:00+02:00",
+ "updated_at": "2026-12-17T14:05:00+02:00",
  "window_hours": 48,
  "note": "أهداف تيليجرام موحّدة (مفتاح: الفريقين + الدقيقة + اللاعب) — الأحدث الأول",
  "count": 52,
@@ -933,8 +933,8 @@
   {
    "id": "cd0d64e2d5ea",
    "merge_base": "باريس سان جيرمان|صن داونز|87",
-   "match_id": "tg-da83744a04",
-   "match_in_fixtures": false,
+   "match_id": 4921306,
+   "match_in_fixtures": true,
    "team": "باريس سان جيرمان",
    "opponent": "صن داونز",
    "home_ar": "باريس سان جيرمان",
@@ -970,8 +970,11 @@
    "thumb_local": "docs/assets/goals/tg-da83744a04/7198.jpg",
    "raw_text": "د87' | هدف ثانٍ لـ باريس سان جيرمان ضد صن داونز. [2-0] ⚽ كوينتين ندجانتو. 🎯 ميكا غوتس.",
    "media_kind": "thumb",
-   "match_key": "tg-da83744a04",
-   "match_confidence": 0.0
+   "match_key": "365-4921306",
+   "match_confidence": 0.95,
+   "match_home_ar": "باريس سان جيرمان",
+   "match_away_ar": "ماميلودي صن داونز",
+   "match_kickoff": "2026-12-16T18:00:00+02:00"
   },
   {
    "id": "7a91122e0364",
@@ -1386,8 +1389,8 @@
   {
    "id": "f4aa2d61fc5e",
    "merge_base": "باريس سان جيرمان|ضن داونز|44",
-   "match_id": "tg-552d8b88be",
-   "match_in_fixtures": false,
+   "match_id": 4921306,
+   "match_in_fixtures": true,
    "team": "باريس سان جيرمان",
    "opponent": "ضن داونز",
    "home_ar": "باريس سان جيرمان",
@@ -1423,8 +1426,11 @@
    "thumb_local": "docs/assets/goals/tg-552d8b88be/7187.jpg",
    "raw_text": "د44' | هدف أول لـ باريس سان جيرمان ضد ضن داونز. [1-0] ⚽ فيران توريس. 🎯 عثمان ديمبيلي.",
    "media_kind": "video",
-   "match_key": "tg-552d8b88be",
-   "match_confidence": 0.0
+   "match_key": "365-4921306",
+   "match_confidence": 0.95,
+   "match_home_ar": "باريس سان جيرمان",
+   "match_away_ar": "ماميلودي صن داونز",
+   "match_kickoff": "2026-12-16T18:00:00+02:00"
   },
   {
    "id": "c32301ad6522",
@@ -2373,6 +2379,6 @@
    "match_kickoff": "2026-12-15T17:00:00+02:00"
   }
  ],
- "linked_count": 50,
- "unlinked_count": 2
+ "linked_count": 52,
+ "unlinked_count": 0
 }

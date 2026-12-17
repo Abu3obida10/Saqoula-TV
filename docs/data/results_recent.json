@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-17T04:51:26.785479+02:00",
+ "updated_at": "2026-12-17T14:05:00+02:00",
  "window_days": 4,
  "window_from": "2026-12-13",
  "window_to": "2026-12-17",
  "source": "365scores.com + madrid-live worker + 365scores (details) + yallakora.com + live-feed.net + madrid-live worker (channels)",
- "count": 59,
+ "count": 60,
  "competitions": [
   "كأس إيطاليا",
   "كأس الرابطة الإنجليزية",
@@ -18,7 +18,8 @@
   "الدوري الفرنسي",
   "الدوري الألماني",
   "كأس العالم تحت 17",
-  "الدوري الأردني"
+  "الدوري الأردني",
+  "كأس الإنتركونتيننتال للأندية"
  ],
  "by_competition": [
   {
@@ -101,6 +102,11 @@
    "rounds": [
     11
    ]
+  },
+  {
+   "competition_ar": "كأس الإنتركونتيننتال للأندية",
+   "count": 1,
+   "rounds": []
   }
  ],
  "matches": [
@@ -15809,6 +15815,66 @@
     }
    ],
    "summary_text": "فاز لاتسيو على روما 2-1 — الأهداف: Tijanni Noslin (4') لاتسيو، Donyell Malen (31') روما، Mattia Zaccagni (73' ض.ج) لاتسيو"
+  },
+  {
+   "game_id": 4921306,
+   "competition": "Intercontinental Cup - Final",
+   "competition_ar": "كأس الإنتركونتيننتال للأندية",
+   "country_ar": "دولي",
+   "round": null,
+   "stage": "Final",
+   "home": "PSG",
+   "away": "Mamelodi Sundowns",
+   "home_ar": "باريس سان جيرمان",
+   "away_ar": "ماميلودي صن داونز",
+   "home_logo": null,
+   "away_logo": null,
+   "kickoff": "2026-12-16T18:00:00+02:00",
+   "status": "finished",
+   "home_score": 2,
+   "away_score": 0,
+   "venue": null,
+   "venue_ar": "ملعب أحمد بن علي بمدينة الريان القطرية",
+   "referee": null,
+   "referee_ar": null,
+   "attendance": null,
+   "channel": null,
+   "channel_ar": null,
+   "channel_en": null,
+   "commentator": null,
+   "commentator_ar": null,
+   "satellites": [],
+   "goals": [
+    {
+     "minute": 44,
+     "added_time": 0,
+     "team": "home",
+     "player": "Ferran Torres",
+     "player_ar": "فيران توريس",
+     "assist": null,
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "minute": 87,
+     "added_time": 0,
+     "team": "home",
+     "player": "Quentin Ndjantou",
+     "player_ar": "كوينتين ندجانتو",
+     "assist": null,
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "cards": [],
+   "substitutions": [],
+   "statistics": null,
+   "lineup": null,
+   "source": "365scores.com",
+   "details_source": "365scores.com + news (kooora) + Telegram goals",
+   "details_checked_at": "2026-12-17T14:05:00+02:00",
+   "channels": [],
+   "summary_text": "فاز باريس سان جيرمان على ماميلودي صن داونز 2-0 — الأهداف: Ferran Torres (44') باريس سان جيرمان، Quentin Ndjantou (87') باريس سان جيرمان"
   }
  ]
 }

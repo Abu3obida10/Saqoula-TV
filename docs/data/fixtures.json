@@ -37,7 +37,8 @@
   "كأس العالم",
   "كأس العالم تحت 17",
   "كأس العالم للأندية",
-  "مباريات ودية دولية"
+  "مباريات ودية دولية",
+  "كأس الإنتركونتيننتال للأندية"
  ],
  "matches": [
   {
@@ -28171,11 +28172,52 @@
    "venue_ar": "الملعب الأولمبي (روما)",
    "referee_ar": "واو ماريسكا",
    "summary_text": "فاز لاتسيو على روما 2-1 — الأهداف: Tijanni Noslin (4') لاتسيو، Donyell Malen (31') روما، Mattia Zaccagni (73' ض.ج) لاتسيو"
+  },
+  {
+   "game_id": 4921306,
+   "competition_ar": "كأس الإنتركونتيننتال للأندية",
+   "round": null,
+   "home": "PSG",
+   "away": "Mamelodi Sundowns",
+   "home_ar": "باريس سان جيرمان",
+   "away_ar": "ماميلودي صن داونز",
+   "home_logo": null,
+   "away_logo": null,
+   "kickoff": "2026-12-16T18:00:00+02:00",
+   "status": "finished",
+   "home_score": 2,
+   "away_score": 0,
+   "channel": null,
+   "channel_ar": null,
+   "commentator": null,
+   "goals": [
+    {
+     "minute": 44,
+     "team": "home",
+     "player": "Ferran Torres",
+     "player_ar": "فيران توريس"
+    },
+    {
+     "minute": 87,
+     "team": "home",
+     "player": "Quentin Ndjantou",
+     "player_ar": "كوينتين ندجانتو"
+    }
+   ],
+   "cards_count": 0,
+   "substitutions_count": 0,
+   "has_statistics": false,
+   "venue": null,
+   "referee": null,
+   "details_file": "docs/data/results_recent.json",
+   "venue_ar": "ملعب أحمد بن علي بمدينة الريان القطرية",
+   "referee_ar": null,
+   "summary_text": "فاز باريس سان جيرمان على ماميلودي صن داونز 2-0 — الأهداف: Ferran Torres (44') باريس سان جيرمان، Quentin Ndjantou (87') باريس سان جيرمان"
   }
  ],
- "results_count": 59,
+ "results_count": 60,
  "results_window_days": 4,
- "results_updated_at": "2026-12-17T04:51:28.103738+02:00",
+ "results_updated_at": "2026-12-17T14:05:00+02:00",
  "results_full_file": "docs/data/results_recent.json",
  "upcoming_7d_count": 52,
  "upcoming_7d_from": "2026-12-18",
