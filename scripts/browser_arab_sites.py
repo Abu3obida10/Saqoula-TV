@@ -55,6 +55,8 @@ STOP_TOKENS = {
     "نادي", "نادى", "فريق", "إف", "اف", "سي", "اس", "club", "fc", "sc", "cd", "ac", "cf", "afc",
 }
 
+BAD_PAGE_PATH = re.compile(r"/(news|team|teams|player|players|article|articles|author|tag|tags|video|videos)/", re.I)
+
 
 # ------------------------------------------------------------------ helpers
 
@@ -145,10 +147,10 @@ def is_person_name(value: str) -> bool:
     if any(word in norm_ar(v) for word in [norm_ar(b) for b in bad]):
         return False
     words = v.split()
-    if not (1 <= len(words) <= 5):
+    if not (2 <= len(words) <= 5):
         return False
     if re.search(r"[\u0600-\u06FF]", v):
-        return True
+        return len(v) >= 6
     return 2 <= len(words) <= 4 and all(re.match(r"^[A-Za-z][A-Za-z.'\-]*$", w) for w in words)
 
 
@@ -487,6 +489,13 @@ def pick_candidates(anchors: list[dict], targets: list[dict], href_filter, used_
     return picked
 
 
+def is_match_url(href: str) -> bool:
+    path = re.sub(r"^https?://[^/]+", "", href or "")
+    if BAD_PAGE_PATH.search(path):
+        return False
+    return bool(re.search(r"/(match|matches|match-center)(/|$)", path, re.I))
+
+
 def scrape_match_pages(page, site: str, start_urls: list[str], href_filter, targets: list[dict],
                        results: dict, stats: dict, deadline: float, used_urls: set,
                        max_pages: int = MAX_PAGES_PER_SITE) -> None:
@@ -515,6 +524,9 @@ def scrape_match_pages(page, site: str, start_urls: list[str], href_filter, targ
             st["errors"].append(f"open_failed:{href[:80]}")
             continue
         st["pages"] += 1
+        if not is_match_url(page.url or href):
+            # اتوجّهت لصفحة فريق/خبر مش صفحة مباراة
+            continue
         page_text = ""
         try:
             page_text = page.inner_text("body", timeout=15000)
@@ -637,7 +649,7 @@ def scrape_kooora(page, targets: list[dict], results: dict, stats: dict, deadlin
         human_pause(page)
 
     # لينكات صفحات الماتشات من كووورة لو موجودة
-    match_anchors = [a for a in anchors if "kooora.com" in (a.get("href") or "") and re.search(r"(match|\?m=|/m/|/matches/)", a.get("href") or "")]
+    match_anchors = [a for a in anchors if "kooora.com" in (a.get("href") or "") and ("/match" in (a.get("href") or "") or "?m=" in (a.get("href") or "")) and not BAD_PAGE_PATH.search(a.get("href") or "")]
     candidates = pick_candidates(match_anchors, targets, lambda h: "kooora.com" in h, used_urls)
     opened = 0
     for href, target in candidates:
@@ -664,19 +676,19 @@ def scrape_kooora(page, targets: list[dict], results: dict, stats: dict, deadlin
 
 def scrape_yallakora(page, targets: list[dict], results: dict, stats: dict, deadline: float, used_urls: set) -> None:
     starts = ["https://www.yallakora.com/matches", "https://www.yallakora.com/match-center"]
-    href_filter = lambda h: ("yallakora.com" in h) and bool(re.search(r"(/match|match-center|/\d{5,})", h))
+    href_filter = lambda h: ("yallakora.com" in h) and is_match_url(h)
     scrape_match_pages(page, "yallakora.com", starts, href_filter, targets, results, stats, deadline, used_urls)
 
 
 def scrape_filgoal(page, targets: list[dict], results: dict, stats: dict, deadline: float, used_urls: set) -> None:
     starts = ["https://www.filgoal.com/matches", "https://www.filgoal.com/"]
-    href_filter = lambda h: ("filgoal.com" in h) and bool(re.search(r"(/match|/matches/\d+|/\d{5,})", h))
+    href_filter = lambda h: ("filgoal.com" in h) and is_match_url(h)
     scrape_match_pages(page, "filgoal.com", starts, href_filter, targets, results, stats, deadline, used_urls)
 
 
 def scrape_btolat(page, targets: list[dict], results: dict, stats: dict, deadline: float, used_urls: set) -> None:
     starts = ["https://www.btolat.com/matches", "https://www.btolat.com/"]
-    href_filter = lambda h: ("btolat.com" in h) and bool(re.search(r"(/match|/matches/\d+|/\d{5,})", h))
+    href_filter = lambda h: ("btolat.com" in h) and is_match_url(h)
     scrape_match_pages(page, "btolat.com", starts, href_filter, targets, results, stats, deadline, used_urls)
 
 
