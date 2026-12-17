@@ -274,7 +274,9 @@
      ]
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "commentator_ar": "جواد بدة",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4732588,
@@ -290,11 +292,25 @@
    "kickoff": "2026-12-18T19:30:00+02:00",
    "status": "scheduled",
    "countdown_seconds": 139111,
-   "channel": null,
+   "channel": "StarzPlay",
    "channel_ar": null,
    "commentator": null,
    "satellites": [],
-   "channels": [],
+   "channels": [
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": null,
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
    "venue": "Stadio Benito Stirpe",
    "venue_ar": "ملعب بينيتو ستيربي",
    "referee": "Simone Sozza",
@@ -311,7 +327,10 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "channel_source": "ys:ysscores",
+   "referee_ar": "سيموني سوزا",
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886676,
@@ -435,7 +454,9 @@
      ]
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "commentator_ar": "عصام الشوالي",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4904316,
@@ -495,11 +516,25 @@
    "kickoff": "2026-12-18T21:30:00+02:00",
    "status": "scheduled",
    "countdown_seconds": 146311,
-   "channel": null,
+   "channel": "MBC شاهد",
    "channel_ar": null,
    "commentator": "عصام عبده",
    "satellites": [],
-   "channels": [],
+   "channels": [
+    {
+     "name": "MBC شاهد",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عصام عبده",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
    "venue": "Allianz Arena",
    "venue_ar": "أليانز أرينا",
    "referee": "T. Gerach",
@@ -516,7 +551,12 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "channel_source": "ys:ysscores",
+   "commentator_ar": "عصام عبده",
+   "commentator_ar_source": "commentator",
+   "referee_ar": "تيمو جيراش",
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4732586,
@@ -532,13 +572,27 @@
    "kickoff": "2026-12-18T21:45:00+02:00",
    "status": "scheduled",
    "countdown_seconds": 147211,
-   "channel": null,
+   "channel": "StarzPlay",
    "channel_ar": null,
    "commentator": null,
    "satellites": [],
-   "channels": [],
+   "channels": [
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": null,
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
    "venue": "Stadio Ettore Giardiniero - Via del Mare",
-   "venue_ar": null,
+   "venue_ar": "Stadio Ettore Giardiniero - Via del Mare",
    "referee": "Juan Luca Sacchi",
    "lineups_available": true,
    "expected_lineups": {
@@ -553,7 +607,9 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "channel_source": "ys:ysscores",
+   "venue_ar_source": "match_previews.json"
   },
   {
    "game_id": 4741949,
@@ -734,7 +790,7 @@
     }
    ],
    "venue": "Estadio Ramón Sánchez Pizjuán",
-   "venue_ar": null,
+   "venue_ar": "ملعب رامون سانشيز بيزخوان",
    "referee": "90",
    "lineups_available": true,
    "expected_lineups": {
@@ -749,7 +805,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "same_venue:existing_row"
   },
   {
    "game_id": 4886717,
@@ -771,7 +828,7 @@
    "satellites": [],
    "channels": [],
    "venue": "National Heroes Stadium",
-   "venue_ar": null,
+   "venue_ar": "ملعب الأبطال الوطنيين",
    "referee": null,
    "lineups_available": null,
    "expected_lineups": {
@@ -793,7 +850,8 @@
      ]
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "same_venue:existing_row"
   },
   {
    "game_id": 4732583,
@@ -815,7 +873,7 @@
    "satellites": [],
    "channels": [],
    "venue": "MAPEI Stadium - Città del Tricolore",
-   "venue_ar": null,
+   "venue_ar": "استاد مابي",
    "referee": "Rosario Abisso",
    "lineups_available": true,
    "expected_lineups": {
@@ -830,7 +888,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4755300,
@@ -852,7 +911,7 @@
    "satellites": [],
    "channels": [],
    "venue": "URSAPHARM-Arena an der Kaiserlinde",
-   "venue_ar": null,
+   "venue_ar": "ساحة URSAPHARM في Kaiserlinde",
    "referee": "Daniel Schlager",
    "lineups_available": true,
    "expected_lineups": {
@@ -867,7 +926,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "same_venue:existing_row"
   },
   {
    "game_id": 4755303,
@@ -889,7 +949,7 @@
    "satellites": [],
    "channels": [],
    "venue": "MEWA ARENA",
-   "venue_ar": null,
+   "venue_ar": "ساحة ميوا",
    "referee": "Max Burda",
    "lineups_available": true,
    "expected_lineups": {
@@ -904,7 +964,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "same_venue:existing_row"
   },
   {
    "game_id": 4755304,
@@ -926,7 +987,7 @@
    "satellites": [],
    "channels": [],
    "venue": "WWK Arena",
-   "venue_ar": null,
+   "venue_ar": "ساحة WWK",
    "referee": "Harm Osmers",
    "lineups_available": true,
    "expected_lineups": {
@@ -941,7 +1002,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "same_venue:existing_row"
   },
   {
    "game_id": 4755306,
@@ -963,7 +1025,7 @@
    "satellites": [],
    "channels": [],
    "venue": "BayArena",
-   "venue_ar": null,
+   "venue_ar": "باي ارينا",
    "referee": "Daniel Siebert",
    "lineups_available": true,
    "expected_lineups": {
@@ -978,7 +1040,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4741944,
@@ -1301,7 +1364,7 @@
     }
    ],
    "venue": "Estadio de Mestalla",
-   "venue_ar": null,
+   "venue_ar": "ميستايا",
    "referee": "90",
    "lineups_available": true,
    "expected_lineups": {
@@ -1316,7 +1379,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4876356,
@@ -1338,7 +1402,7 @@
    "satellites": [],
    "channels": [],
    "venue": "Jaber Al-Ahmad International Stadium",
-   "venue_ar": null,
+   "venue_ar": "استاد جابر الأحمد الدولي",
    "referee": null,
    "lineups_available": true,
    "expected_lineups": {
@@ -1353,7 +1417,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "same_venue:existing_row"
   },
   {
    "game_id": 4886674,
@@ -1449,11 +1514,12 @@
    "satellites": [],
    "channels": [],
    "venue": "11 June Stadium",
-   "venue_ar": null,
+   "venue_ar": "ملعب 11 يونيو",
    "referee": null,
    "lineups_available": null,
    "expected_lineups": null,
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "same_venue:existing_row"
   },
   {
    "game_id": 4886721,
@@ -1475,7 +1541,7 @@
    "satellites": [],
    "channels": [],
    "venue": "Estádio 11 de Novembro",
-   "venue_ar": null,
+   "venue_ar": "ملعب 11 نوفمبر",
    "referee": null,
    "lineups_available": null,
    "expected_lineups": {
@@ -1497,7 +1563,8 @@
      ]
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "same_venue:existing_row"
   },
   {
    "game_id": 4732585,
@@ -1519,7 +1586,7 @@
    "satellites": [],
    "channels": [],
    "venue": "San Siro Stadium",
-   "venue_ar": null,
+   "venue_ar": "جوزيبي مياتزا",
    "referee": "Livio Marinelli",
    "lineups_available": true,
    "expected_lineups": {
@@ -1534,7 +1601,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4741945,
@@ -1783,7 +1851,7 @@
     }
    ],
    "venue": "Estadio El Sadar",
-   "venue_ar": null,
+   "venue_ar": "السادار",
    "referee": null,
    "lineups_available": true,
    "expected_lineups": {
@@ -1798,7 +1866,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4755307,
@@ -1820,7 +1889,7 @@
    "satellites": [],
    "channels": [],
    "venue": "Red Bull Arena (Wals-Siezenheim)",
-   "venue_ar": null,
+   "venue_ar": "ملعب ريد بول أرينا",
    "referee": "Robert Schröder",
    "lineups_available": true,
    "expected_lineups": {
@@ -1835,7 +1904,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886671,
@@ -1857,7 +1927,7 @@
    "satellites": [],
    "channels": [],
    "venue": "Stade d'Honneur",
-   "venue_ar": null,
+   "venue_ar": "الملعب الفخري",
    "referee": null,
    "lineups_available": true,
    "expected_lineups": {
@@ -1872,7 +1942,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "same_venue:existing_row"
   },
   {
    "game_id": 4886672,
@@ -1894,7 +1965,7 @@
    "satellites": [],
    "channels": [],
    "venue": "Stade Municipal de Berkane",
-   "venue_ar": null,
+   "venue_ar": "الملعب البلدي بركان",
    "referee": null,
    "lineups_available": true,
    "expected_lineups": {
@@ -1909,7 +1980,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886718,
@@ -1931,11 +2003,12 @@
    "satellites": [],
    "channels": [],
    "venue": "Stade Prince Moulay Abdallah",
-   "venue_ar": null,
+   "venue_ar": "ملعب الأمير مولاي عبد الله",
    "referee": null,
    "lineups_available": null,
    "expected_lineups": null,
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "same_venue:existing_row"
   },
   {
    "game_id": 4732584,
@@ -1957,7 +2030,7 @@
    "satellites": [],
    "channels": [],
    "venue": "Stadio Olimpico (Rome)",
-   "venue_ar": null,
+   "venue_ar": "روم",
    "referee": "Andrea Colombo",
    "lineups_available": true,
    "expected_lineups": {
@@ -1972,7 +2045,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4750747,
@@ -2153,7 +2227,7 @@
    "satellites": [],
    "channels": [],
    "venue": "Stadio Artemio Franchi",
-   "venue_ar": null,
+   "venue_ar": "أرتيميو فرانكي",
    "referee": "Daniele Chiffi",
    "lineups_available": true,
    "expected_lineups": {
@@ -2168,7 +2242,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4750744,
@@ -2258,7 +2333,7 @@
     }
    ],
    "venue": "Estadio de Vallecas",
-   "venue_ar": null,
+   "venue_ar": "ملعب فاييكاس",
    "referee": null,
    "lineups_available": null,
    "expected_lineups": {
@@ -2273,7 +2348,8 @@
      "starters": []
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886720,
@@ -2420,7 +2496,7 @@
    "satellites": [],
    "channels": [],
    "venue": null,
-   "venue_ar": null,
+   "venue_ar": "استاد الإسكندرية",
    "referee": null,
    "lineups_available": null,
    "expected_lineups": {
@@ -2448,7 +2524,8 @@
      ]
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4804816,
@@ -2470,7 +2547,7 @@
    "satellites": [],
    "channels": [],
    "venue": null,
-   "venue_ar": null,
+   "venue_ar": "استاد غزل المحلة",
    "referee": null,
    "lineups_available": null,
    "expected_lineups": {
@@ -2495,7 +2572,8 @@
      ]
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4804817,
@@ -2517,7 +2595,7 @@
    "satellites": [],
    "channels": [],
    "venue": null,
-   "venue_ar": null,
+   "venue_ar": "استاد السلام",
    "referee": null,
    "lineups_available": null,
    "expected_lineups": {
@@ -2554,7 +2632,8 @@
      ]
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4892083,
@@ -2602,7 +2681,7 @@
    "satellites": [],
    "channels": [],
    "venue": null,
-   "venue_ar": null,
+   "venue_ar": "استاد السويس",
    "referee": null,
    "lineups_available": null,
    "expected_lineups": {
@@ -2622,7 +2701,8 @@
      ]
     }
    },
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4892089,
@@ -2670,11 +2750,12 @@
    "satellites": [],
    "channels": [],
    "venue": null,
-   "venue_ar": null,
+   "venue_ar": "ستاد برج العرب",
    "referee": null,
    "lineups_available": null,
    "expected_lineups": null,
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4804820,
@@ -2696,11 +2777,12 @@
    "satellites": [],
    "channels": [],
    "venue": null,
-   "venue_ar": null,
+   "venue_ar": "استاد هيئة قناة السويس",
    "referee": null,
    "lineups_available": null,
    "expected_lineups": null,
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4892090,

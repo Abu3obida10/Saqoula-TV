@@ -2,7 +2,7 @@
  "updated_at": "2026-12-17T04:44:13.500701+02:00",
  "window_days": 7,
  "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
- "count": 77,
+ "count": 59,
  "competitions": [
   "الدوري المصري",
   "الدوري الإنجليزي",
@@ -744,7 +744,9 @@
    "commentators": [
     "محمد نضال"
    ],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "commentator_ar": "محمد نضال",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4828838,
@@ -881,7 +883,9 @@
    "commentators": [
     "بكر علوان"
    ],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "commentator_ar": "بكر علوان",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4828839,
@@ -976,7 +980,9 @@
    "commentators": [
     "عامر الخوذيري"
    ],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "commentator_ar": "عامر الخوذيري",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4828840,
@@ -1071,7 +1077,9 @@
    "commentators": [
     "أحمد سوكو"
    ],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "commentator_ar": "أحمد سوكو",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4828841,
@@ -1541,7 +1549,9 @@
    "commentators": [
     "أحمد البلوشي"
    ],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "commentator_ar": "أحمد البلوشي",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4828847,
@@ -1636,7 +1646,9 @@
    "commentators": [
     "أحمد فؤاد"
    ],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "commentator_ar": "أحمد فؤاد",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4828848,
@@ -1731,7 +1743,9 @@
    "commentators": [
     "باسم الزير"
    ],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "commentator_ar": "باسم الزير",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4828849,
@@ -2191,10 +2205,10 @@
      "name": "Shahid",
      "name_ar": "شاهد",
      "name_en": "MBC Shahid",
-     "channel_id": null,
+     "channel_id": "shahid",
      "platform": "MBC Shahid",
      "commentator": "عصام عبده",
-     "kind": null,
+     "kind": "app",
      "satellites": [],
      "sources": [],
      "platform_ar": "إم بي سي"
@@ -2463,7 +2477,9 @@
    "commentators": [
     "جواد بدة"
    ],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "commentator_ar": "جواد بدة",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4732588,
@@ -2478,7 +2494,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "StarzPlay",
    "venue": "Stadio Benito Stirpe",
    "venue_ar": "ملعب بينيتو ستيربي",
    "referee": "Simone Sozza",
@@ -2494,8 +2510,23 @@
    },
    "lineup_source": "365scores.com",
    "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels": [
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": null,
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "channel_source": "ys:ysscores"
   },
   {
    "game_id": 4886676,
@@ -2612,7 +2643,9 @@
    "commentators": [
     "عصام الشوالي"
    ],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "commentator_ar": "عصام الشوالي",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4904316,
@@ -2656,7 +2689,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "MBC شاهد",
    "venue": "Allianz Arena",
    "venue_ar": "أليانز أرينا",
    "referee": "T. Gerach",
@@ -2673,8 +2706,25 @@
    "lineup_source": "365scores.com",
    "channel_ar": null,
    "commentator": "عصام عبده",
-   "channels": [],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels": [
+    {
+     "name": "MBC شاهد",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عصام عبده",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "channel_source": "ys:ysscores",
+   "commentator_ar": "عصام عبده",
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4732586,
@@ -2689,7 +2739,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "StarzPlay",
    "venue": "Stadio Ettore Giardiniero - Via del Mare",
    "venue_ar": "ملعب إيتوري جياردينيرو - فيا ديل ماري",
    "referee": "Juan Luca Sacchi",
@@ -2705,8 +2755,23 @@
    },
    "lineup_source": "365scores.com",
    "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels": [
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": null,
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "channel_source": "ys:ysscores"
   },
   {
    "game_id": 4741949,
@@ -4377,14 +4442,15 @@
    "away_score": null,
    "channel": null,
    "channel_ar": null,
-   "venue_ar": null,
+   "venue_ar": "استاد الإسكندرية",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
    "channels": [],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4804816,
@@ -4401,14 +4467,15 @@
    "away_score": null,
    "channel": null,
    "channel_ar": null,
-   "venue_ar": null,
+   "venue_ar": "استاد غزل المحلة",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
    "channels": [],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4804817,
@@ -4425,14 +4492,15 @@
    "away_score": null,
    "channel": null,
    "channel_ar": null,
-   "venue_ar": null,
+   "venue_ar": "استاد السلام",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
    "channels": [],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4892083,
@@ -4468,14 +4536,15 @@
    "away_score": null,
    "channel": null,
    "channel_ar": null,
-   "venue_ar": null,
+   "venue_ar": "استاد السويس",
    "lineups_worker": {
     "home": 0,
     "away": 11,
     "source": "worker:expected_lineups"
    },
    "channels": [],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4892089,
@@ -4511,9 +4580,10 @@
    "away_score": null,
    "channel": null,
    "channel_ar": null,
-   "venue_ar": null,
+   "venue_ar": "ستاد برج العرب",
    "channels": [],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4804820,
@@ -4530,9 +4600,10 @@
    "away_score": null,
    "channel": null,
    "channel_ar": null,
-   "venue_ar": null,
+   "venue_ar": "استاد هيئة قناة السويس",
    "channels": [],
-   "channels_updated_at": "2026-12-17T02:51:25Z"
+   "channels_updated_at": "2026-12-17T02:51:25Z",
+   "venue_ar_source": "worker:match_center"
   },
   {
    "game_id": 4892090,

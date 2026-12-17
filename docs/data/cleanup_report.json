@@ -1,18 +1,18 @@
 {
- "updated_at": "2026-12-17T04:51:51+02:00",
+ "updated_at": "2026-12-17T06:49:49+02:00",
  "rule": "التنظيف بيشيل اللي ميت بس: صف مكرر، حقل تزييني فاضي في كل الصفوف (SAFE_STRIP)، ورابط بيرجع 404/410. حقول التطبيق الأساسية ما بتتشالش. مفيش حقل بيتملى بقيمة مخترعة.",
  "files": {
   "fixtures.json#matches": {
-   "rows_before": 74,
-   "rows_after": 74
+   "rows_before": 77,
+   "rows_after": 77
   },
   "fixtures.json#results": {
    "rows_before": 59,
    "rows_after": 59
   },
   "fixtures_upcoming.json#matches": {
-   "rows_before": 49,
-   "rows_after": 49
+   "rows_before": 52,
+   "rows_after": 52
   },
   "results_recent.json#matches": {
    "rows_before": 59,
@@ -30,32 +30,8 @@
  "duplicates": [],
  "duplicates_merged": 0,
  "fields_merged": 0,
- "fields_removed": [
-  {
-   "file": "fixtures_upcoming.json#matches",
-   "fields": [
-    "channel_en",
-    "commentator_ar",
-    "platform",
-    "platform_ar",
-    "referee_ar"
-   ]
-  },
-  {
-   "file": "results_recent.json#matches",
-   "fields": [
-    "platform",
-    "platform_ar"
-   ]
-  },
-  {
-   "file": "matches.json",
-   "fields": [
-    "referee_ar"
-   ]
-  }
- ],
- "fields_removed_count": 8,
+ "fields_removed": [],
+ "fields_removed_count": 0,
  "links_checked": 300,
  "links_dead": [],
  "links_removed": 0,
@@ -63,11 +39,11 @@
  "assets_removed": 0,
  "errors": [],
  "totals": {
-  "rows_before": 303,
-  "rows_after": 303,
+  "rows_before": 309,
+  "rows_after": 309,
   "duplicates_merged": 0,
   "fields_merged": 0,
-  "fields_removed": 8,
+  "fields_removed": 0,
   "links_checked": 300,
   "links_removed": 0,
   "assets_removed": 0

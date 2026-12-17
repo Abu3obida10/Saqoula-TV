@@ -422,7 +422,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channels": [
+    {
+     "name": "إم بي سي شاهد رياضة",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "غازي العمري",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4886861,
@@ -709,7 +724,79 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 2",
+     "name_ar": "بي إن سبورت 2",
+     "name_en": "beIN Sports MENA 2",
+     "channel_id": "beinsports2",
+     "platform": null,
+     "commentator": "عبدالله الغامدي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1P",
+       "position": "19.2E",
+       "frequency": 11856.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "astra-1p-118567v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906027,
@@ -733,11 +820,11 @@
    "referee": "Miguel Sesma",
    "referee_ar": "ميغيل سيسما",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "محمد حسين",
    "satellites": [],
    "goals": [
     {
@@ -917,7 +1004,24 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "محمد حسين",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "commentator_ar_source": "kooora.com"
   },
   {
    "game_id": 4906031,
@@ -1178,11 +1282,11 @@
    "referee": "José Luis Munuera Montero",
    "referee_ar": "خوسيه لويس مونويرا مونتيرو",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "عائد العصيمي",
    "satellites": [],
    "goals": [
     {
@@ -1342,7 +1446,24 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عائد العصيمي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "commentator_ar_source": "kooora.com"
   },
   {
    "game_id": 4906034,
@@ -1366,11 +1487,11 @@
    "referee": "Adrián Cordero",
    "referee_ar": "أدريان كورديرو",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "محمد الخامسي",
    "satellites": [],
    "goals": [
     {
@@ -1571,7 +1692,24 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "محمد الخامسي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "commentator_ar_source": "kooora.com"
   },
   {
    "game_id": 4886863,
@@ -1799,7 +1937,51 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 3",
+     "name_ar": "بي إن سبورت 3",
+     "name_en": "beIN Sports MENA 3",
+     "channel_id": "beinsports3",
+     "platform": null,
+     "commentator": "محمد المبروكي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4804799,
@@ -1823,11 +2005,11 @@
    "referee": "Abdel Salah",
    "referee_ar": "عبد صلاح",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ON Sport MAX",
+   "channel_ar": "ON Sport MAX",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "محمد الغياتي",
    "satellites": [],
    "goals": [
     {
@@ -1984,7 +2166,39 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "ON Sport MAX",
+     "name_ar": "ON Sport MAX",
+     "name_en": "ON Sport Max",
+     "channel_id": "onsportmax",
+     "platform": null,
+     "commentator": "محمد الغياتي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport Max HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "commentator_ar_source": "kooora.com"
   },
   {
    "game_id": 4804805,
@@ -2232,7 +2446,37 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channels": [
+    {
+     "name": "ON Sport",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": "محمد مصطفى عفيفي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906029,
@@ -2256,11 +2500,11 @@
    "referee": "Miguel Ortiz",
    "referee_ar": "ميغيل أورتيز",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "عبد العزيز الزيد",
    "satellites": [],
    "goals": [
     {
@@ -2436,7 +2680,24 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عبد العزيز الزيد",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "commentator_ar_source": "kooora.com"
   },
   {
    "game_id": 4906036,
@@ -2667,7 +2928,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channels": [
+    {
+     "name": "MBC شاهد",
+     "name_ar": "MBC شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عبدالعزيز السبر",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906051,
@@ -2914,7 +3190,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channels": [
+    {
+     "name": "MBC شاهد",
+     "name_ar": "MBC شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "أحمد إبراهيم",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4789399,
@@ -2938,8 +3229,8 @@
    "referee": "Abdullah Al Owaydan",
    "referee_ar": "عبد الله العويدان",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ثمانية 1",
+   "channel_ar": "ثمانية 1",
    "channel_en": null,
    "commentator": null,
    "commentator_ar": null,
@@ -3121,7 +3412,52 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "ثمانية 1",
+     "name_ar": "ثمانية 1",
+     "name_en": "Thmanyah.1",
+     "channel_id": "thmanyah1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12016.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "Thmanyah 1",
+       "transponder_id": "badr-8-120162v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4804806,
@@ -3394,7 +3730,37 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channels": [
+    {
+     "name": "ON Sport",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": "طارق الأدور",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4789394,
@@ -3418,8 +3784,8 @@
    "referee": "Abdullah Al-Kharbosh",
    "referee_ar": "عبد الله الخربوش",
    "attendance": 4107,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ثمانية 2",
+   "channel_ar": "ثمانية 2",
    "channel_en": null,
    "commentator": null,
    "commentator_ar": null,
@@ -3619,7 +3985,38 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "ثمانية 2",
+     "name_ar": "ثمانية 2",
+     "name_en": "Thmanyah.2",
+     "channel_id": "thmanyah2",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4789400,
@@ -3847,7 +4244,37 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
+   "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
+   "channels": [
+    {
+     "name": "ثمانية 3",
+     "name_ar": "ثمانية 3",
+     "name_en": "Thmanyah.3",
+     "channel_id": "thmanyah3",
+     "platform": null,
+     "commentator": "محمد معنوزة",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4845723,
@@ -4107,7 +4534,51 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "MBC Action",
+     "name_ar": "إم بي سي أكشن",
+     "name_en": "MBC Action",
+     "channel_id": "mbcaction",
+     "platform": null,
+     "commentator": "محمد أبو كبده",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 11559.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 12399.7,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "MBC Action HD",
+       "transponder_id": "badr-8-123997v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4886862,
@@ -4343,7 +4814,79 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 1",
+     "name_ar": "بي إن سبورت 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
+     "platform": null,
+     "commentator": "حسن العيدروس",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906030,
@@ -4367,11 +4910,11 @@
    "referee": "Alejandro Quintero",
    "referee_ar": "أليخاندرو كوينتيرو",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "أحمد النفيسة",
    "satellites": [],
    "goals": [
     {
@@ -4588,7 +5131,24 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "أحمد النفيسة",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "commentator_ar_source": "kooora.com"
   },
   {
    "game_id": 4906033,
@@ -4612,11 +5172,11 @@
    "referee": "Isidro Díaz de Mera Escuderos",
    "referee_ar": "إيسيدرو دياز دي ميرا إسكوديروس",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "عبدالله الشهري",
    "satellites": [],
    "goals": [
     {
@@ -4860,7 +5420,24 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T05:10:09.610813+02:00"
+   "details_checked_at": "2026-12-16T05:10:09.610813+02:00",
+   "channel_source": "worker:match_center",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عبدالله الشهري",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "commentator_ar_source": "kooora.com"
   },
   {
    "game_id": 4906039,
@@ -4884,11 +5461,11 @@
    "referee": "José Sánchez",
    "referee_ar": "خوسيه سانشيز",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "نور الدين آيت علي",
    "satellites": [],
    "goals": [
     {
@@ -5165,7 +5742,24 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:42:24.878429+02:00"
+   "details_checked_at": "2026-12-16T00:42:24.878429+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "نور الدين آيت علي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "commentator_ar_source": "kooora.com"
   },
   {
    "game_id": 4804787,
@@ -5189,11 +5783,11 @@
    "referee": "Mohamed Al Kalawy",
    "referee_ar": "محمد القلاوي",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ON Sport",
+   "channel_ar": "ON Sport",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "بلال علام",
    "satellites": [],
    "goals": [
     {
@@ -5367,7 +5961,39 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "ON Sport",
+     "name_ar": "ON Sport",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": "بلال علام",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "commentator_ar_source": "kooora.com"
   },
   {
    "game_id": 4804789,
@@ -5571,7 +6197,37 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "On Sport Max",
+     "name_ar": "أون سبورت ماكس",
+     "name_en": "On Sport Max",
+     "channel_id": "onsportmax",
+     "platform": null,
+     "commentator": "هشام معمر",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport Max HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906035,
@@ -5595,11 +6251,11 @@
    "referee": "Mateo Busquets",
    "referee_ar": "ماتيو بوسكيتس",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "فهد الدريبي",
    "satellites": [],
    "goals": [
     {
@@ -5784,7 +6440,24 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "فهد الدريبي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "commentator_ar_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4906038,
@@ -5993,7 +6666,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "MBC شاهد",
+     "name_ar": "MBC شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عبدالعزيز السبر",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4789401,
@@ -6017,11 +6705,11 @@
    "referee": "Ali Al Qahtani",
    "referee_ar": "ريم علي القحطاني",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "منصة ثمانية",
+   "channel_ar": "منصة ثمانية",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "جعفر الصليح",
    "satellites": [],
    "goals": [
     {
@@ -6222,7 +6910,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "منصة ثمانية",
+     "name_ar": "منصة ثمانية",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": "جعفر الصليح",
+     "kind": null,
+     "satellites": [],
+     "sources": []
+    }
+   ],
+   "commentator_ar_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4804785,
@@ -6458,7 +7161,37 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "ON Sport",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": "محمد محمود عفيفي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4789398,
@@ -6482,11 +7215,11 @@
    "referee": "Shukri Al Hanfosh",
    "referee_ar": "شكري الحنفوش",
    "attendance": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ثمانية 2",
+   "channel_ar": "ثمانية 2",
    "channel_en": null,
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "ماهر المصطفى",
    "satellites": [],
    "goals": [
     {
@@ -6695,7 +7428,39 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channel_source": "live-feed.net/tv-guide",
+   "channels": [
+    {
+     "name": "ثمانية 2",
+     "name_ar": "ثمانية 2",
+     "name_en": "Thmanyah.2",
+     "channel_id": "thmanyah2",
+     "platform": null,
+     "commentator": "ماهر المصطفى",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "commentator_ar_source": "kooora.com"
   },
   {
    "game_id": 4741956,
@@ -7194,7 +7959,79 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 2",
+     "name_ar": "بي إن سبورت 2",
+     "name_en": "beIN Sports MENA 2",
+     "channel_id": "beinsports2",
+     "platform": null,
+     "commentator": "عامر الخوذيري",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1P",
+       "position": "19.2E",
+       "frequency": 11856.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "astra-1p-118567v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4732596,
@@ -7425,7 +8262,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "StarzPlay",
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": "حازم عبدالسلام",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4804783,
@@ -7646,7 +8498,37 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "On Sport Max",
+     "name_ar": "أون سبورت ماكس",
+     "name_en": "On Sport Max",
+     "channel_id": "onsportmax",
+     "platform": null,
+     "commentator": "محمد الشاذلي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport Max HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4804786,
@@ -8096,7 +8978,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "StarzPlay",
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": "أحمد خير",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4804782,
@@ -8298,7 +9195,37 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "On Sport Plus",
+     "name_ar": "أون سبورت",
+     "name_en": "On Sport Plus",
+     "channel_id": "onsportplus",
+     "platform": null,
+     "commentator": "أيمن الكاشف",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport Plus HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4804784,
@@ -9121,7 +10048,79 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "game_details.json",
-   "details_checked_at": "2026-12-15T11:37:28.623111+02:00"
+   "details_checked_at": "2026-12-15T11:37:28.623111+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 2",
+     "name_ar": "بي إن سبورت 2",
+     "name_en": "beIN Sports MENA 2",
+     "channel_id": "beinsports2",
+     "platform": null,
+     "commentator": "علي محمد علي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1P",
+       "position": "19.2E",
+       "frequency": 11856.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "astra-1p-118567v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4732593,
@@ -9325,7 +10324,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "StarzPlay",
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": "عامر عبدالله",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4735173,
@@ -9505,7 +10519,51 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 3",
+     "name_ar": "بي إن سبورت 3",
+     "name_en": "beIN Sports MENA 3",
+     "channel_id": "beinsports3",
+     "platform": null,
+     "commentator": "جواد بدة",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4741958,
@@ -9731,7 +10789,79 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "game_details.json",
-   "details_checked_at": "2026-12-15T11:37:28.623111+02:00"
+   "details_checked_at": "2026-12-15T11:37:28.623111+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 1",
+     "name_ar": "بي إن سبورت 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
+     "platform": null,
+     "commentator": "خليل البلوشي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4755310,
@@ -9961,7 +11091,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "إم بي سي شاهد رياضة",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عبدالله الشهري",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4750753,
@@ -10239,7 +11384,79 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 2",
+     "name_ar": "بي إن سبورت 2",
+     "name_en": "beIN Sports MENA 2",
+     "channel_id": "beinsports2",
+     "platform": null,
+     "commentator": "محمد نضال",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1P",
+       "position": "19.2E",
+       "frequency": 11856.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "astra-1p-118567v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4732592,
@@ -10465,7 +11682,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "إس تي سي تي في",
+     "name_ar": "إس تي سي تي في",
+     "name_en": null,
+     "channel_id": "stc-tv",
+     "platform": "stc tv",
+     "commentator": "حازم عبدالسلام",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4741959,
@@ -10735,7 +11967,79 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 1",
+     "name_ar": "بي إن سبورت 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
+     "platform": null,
+     "commentator": "عبدالله الغامدي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4755315,
@@ -10959,7 +12263,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "إم بي سي شاهد رياضة",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "فهد عريشي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4735174,
@@ -11220,7 +12539,51 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 3",
+     "name_ar": "بي إن سبورت 3",
+     "name_en": "beIN Sports MENA 3",
+     "channel_id": "beinsports3",
+     "platform": null,
+     "commentator": "أحمد البلوشي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4918988,
@@ -11474,7 +12837,51 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت HD",
+     "name_ar": "بي إن سبورت HD",
+     "name_en": "beIN Sports",
+     "channel_id": "beinsports",
+     "platform": null,
+     "commentator": "عامر الخوذيري",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "beIN Sports HD",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": null,
+       "encryption": "Clear",
+       "service_name": "beIN Sports HD",
+       "transponder_id": "es-hail-2-108500h",
+       "primary": false,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4750759,
@@ -12275,7 +13682,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "StarzPlay",
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": "عبدالله السعدي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4735177,
@@ -12505,7 +13927,51 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 3",
+     "name_ar": "بي إن سبورت 3",
+     "name_en": "beIN Sports MENA 3",
+     "channel_id": "beinsports3",
+     "platform": null,
+     "commentator": "سمير اليعقوبي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4741952,
@@ -12727,7 +14193,65 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 5",
+     "name_ar": "بي إن سبورت 5",
+     "name_en": "beIN Sports MENA 5",
+     "channel_id": "beinsports5",
+     "platform": null,
+     "commentator": "نوفل باشي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports 5",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4741960,
@@ -12966,7 +14490,65 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 4",
+     "name_ar": "بي إن سبورت 4",
+     "name_en": "beIN Sports MENA 4",
+     "channel_id": "beinsports4",
+     "platform": null,
+     "commentator": "محمد المبروكي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 11386.5,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "es-hail-2-113865v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 11390.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4741961,
@@ -13211,7 +14793,79 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 1",
+     "name_ar": "بي إن سبورت 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
+     "platform": null,
+     "commentator": "حفيظ دراجي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4750761,
@@ -13478,7 +15132,79 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "بي إن سبورت 2",
+     "name_ar": "بي إن سبورت 2",
+     "name_en": "beIN Sports MENA 2",
+     "channel_id": "beinsports2",
+     "platform": null,
+     "commentator": "محمد بركات",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1P",
+       "position": "19.2E",
+       "frequency": 11856.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "astra-1p-118567v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4918989,
@@ -13663,7 +15389,65 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "قنوات الكأس",
+     "name_ar": "قنوات الكأس",
+     "name_en": "Alkass 1",
+     "channel_id": "alkassone",
+     "platform": null,
+     "commentator": "سمير اليعقوبي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12246.3,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "Alkass One",
+       "transponder_id": "badr-8-122463v",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10770.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": "es-hail-2-107700v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4732595,
@@ -13950,7 +15734,22 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "channels": [
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "StarzPlay",
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": "فارس عوض",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   }
  ]
 }

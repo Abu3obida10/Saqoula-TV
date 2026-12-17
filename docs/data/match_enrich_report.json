@@ -1,0 +1,189 @@
+{
+ "updated_at": "2026-12-17T06:49:48+02:00",
+ "rule": "القناة بتتربط بتردداتها وأقمارها من docs/data/channels.json بس. الحقول العربية بتتعبّى من مصدر حقيقي بس (officials / live-feed / match_previews / worker match_center+match_channels / قيمة عربية موجودة أصلاً في نفس الصف أو لنفس الاستاد). مفيش تأليف ولا تخمين.",
+ "sources": {
+  "channels.json": "docs/data/channels.json",
+  "officials.json": "docs/data/officials.json (kooora/yallakora/telegram)",
+  "live-feed.net/tv-guide": "docs/data/commentators.json",
+  "match_previews.json": "docs/data/match_previews.json",
+  "worker:match_center": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_center.json",
+  "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json"
+ },
+ "fetch": [
+  "match_center: fetched",
+  "match_channels: fetched"
+ ],
+ "channels_catalog": {
+  "channels": 924,
+  "channels_with_frequency": 753
+ },
+ "duplicate_center_keys_skipped": 0,
+ "channels_added": 57,
+ "channel_objects_filled": 1,
+ "satellites_added": 70,
+ "fields_filled": {
+  "fixtures.json": {
+   "commentator_ar": 10,
+   "venue_ar": 6
+  },
+  "fixtures_upcoming.json": {
+   "commentator_ar": 3,
+   "referee_ar": 2,
+   "venue_ar": 27
+  },
+  "results_recent.json": {
+   "commentator_ar": 12
+  }
+ },
+ "filled_by_source": {
+  "commentator": 13,
+  "channels.json": 57,
+  "worker:match_center": 25,
+  "match_previews.json": 1,
+  "same_venue:existing_row": 10,
+  "live-feed.net/tv-guide": 15,
+  "kooora.com": 10
+ },
+ "before": {
+  "fixtures.json": {
+   "matches": 77,
+   "channels": {
+    "count": 32,
+    "pct": 41.6
+   },
+   "with_satellites": {
+    "count": 27,
+    "pct": 35.1
+   },
+   "commentator_ar": {
+    "count": 13,
+    "pct": 16.9
+   },
+   "referee_ar": {
+    "count": 42,
+    "pct": 54.5
+   },
+   "venue_ar": {
+    "count": 65,
+    "pct": 84.4
+   }
+  },
+  "fixtures_upcoming.json": {
+   "matches": 52,
+   "channels": {
+    "count": 9,
+    "pct": 17.3
+   },
+   "with_satellites": {
+    "count": 9,
+    "pct": 17.3
+   },
+   "commentator_ar": {
+    "count": 0,
+    "pct": 0.0
+   },
+   "referee_ar": {
+    "count": 0,
+    "pct": 0.0
+   },
+   "venue_ar": {
+    "count": 19,
+    "pct": 36.5
+   }
+  },
+  "results_recent.json": {
+   "matches": 59,
+   "channels": {
+    "count": 0,
+    "pct": 0.0
+   },
+   "with_satellites": {
+    "count": 0,
+    "pct": 0.0
+   },
+   "commentator_ar": {
+    "count": 37,
+    "pct": 62.7
+   },
+   "referee_ar": {
+    "count": 59,
+    "pct": 100.0
+   },
+   "venue_ar": {
+    "count": 59,
+    "pct": 100.0
+   }
+  }
+ },
+ "after": {
+  "fixtures.json": {
+   "matches": 77,
+   "channels": {
+    "count": 35,
+    "pct": 45.5
+   },
+   "with_satellites": {
+    "count": 27,
+    "pct": 35.1
+   },
+   "commentator_ar": {
+    "count": 23,
+    "pct": 29.9
+   },
+   "referee_ar": {
+    "count": 42,
+    "pct": 54.5
+   },
+   "venue_ar": {
+    "count": 71,
+    "pct": 92.2
+   }
+  },
+  "fixtures_upcoming.json": {
+   "matches": 52,
+   "channels": {
+    "count": 12,
+    "pct": 23.1
+   },
+   "with_satellites": {
+    "count": 9,
+    "pct": 17.3
+   },
+   "commentator_ar": {
+    "count": 3,
+    "pct": 5.8
+   },
+   "referee_ar": {
+    "count": 2,
+    "pct": 3.8
+   },
+   "venue_ar": {
+    "count": 46,
+    "pct": 88.5
+   }
+  },
+  "results_recent.json": {
+   "matches": 59,
+   "channels": {
+    "count": 51,
+    "pct": 86.4
+   },
+   "with_satellites": {
+    "count": 30,
+    "pct": 50.8
+   },
+   "commentator_ar": {
+    "count": 49,
+    "pct": 83.1
+   },
+   "referee_ar": {
+    "count": 59,
+    "pct": 100.0
+   },
+   "venue_ar": {
+    "count": 59,
+    "pct": 100.0
+   }
+  }
+ }
+}
