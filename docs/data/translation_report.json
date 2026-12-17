@@ -1,10 +1,7 @@
 {
-  "updated_at": "2026-12-17T00:40:45+02:00",
+  "updated_at": "2026-12-17T04:51:28+02:00",
   "engine": "scripts/translate.py",
-  "sources_used": {
-    "google": 127,
-    "mymemory": 4
-  },
+  "sources_used": {},
   "providers_order": [
     "google_unofficial",
     "mymemory",
@@ -19,44 +16,47 @@
   ],
   "totals": {
     "texts_considered": 239,
-    "translated_now": 131,
-    "from_cache": 108,
-    "from_official_names": 75,
+    "translated_now": 0,
+    "from_cache": 239,
+    "from_official_names": 92,
     "skipped_already_arabic": 0,
     "failed": 0,
-    "http_requests": 143,
+    "http_requests": 0,
     "cache_entries": 959,
-    "seconds": 181.6
+    "seconds": 0.1
   },
   "files": {
     "match_previews.json": {
       "translated": 0,
       "from_cache": 0,
-      "official": 0,
+      "official": 11,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
       "ar_fields_left": 1,
-      "fields": {},
-      "items": 235
+      "fields": {
+        "channel_ar": 11
+      },
+      "items": 236
     },
     "fixtures.json": {
-      "translated": 131,
-      "from_cache": 20,
-      "official": 56,
+      "translated": 0,
+      "from_cache": 151,
+      "official": 62,
       "failed": 0,
       "skipped_arabic": 0,
-      "ar_fields_fixed": 1,
+      "ar_fields_fixed": 3,
       "ar_fields_left": 0,
       "fields": {
         "home_ar": 8,
         "referee_ar": 98,
-        "channel_ar": 17,
+        "platform_ar": 4,
+        "channel_ar": 19,
         "away_ar": 3,
         "name_ar": 1,
         "venue_ar": 80
       },
-      "items": 645
+      "items": 624
     },
     "results_recent.json": {
       "translated": 0,
@@ -78,9 +78,21 @@
     }
   },
   "arabic_fields_fixed": {
-    "count": 1,
-    "samples_count": 1,
+    "count": 3,
+    "samples_count": 3,
     "samples": [
+      {
+        "file": "fixtures.json",
+        "field": "channel_ar",
+        "before": "beIN SPORTS 1",
+        "after": "بي إن سبورت 1"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "channel_ar",
+        "before": "beIN SPORTS 4",
+        "after": "بي إن سبورت 4"
+      },
       {
         "file": "fixtures.json",
         "field": "name_ar",

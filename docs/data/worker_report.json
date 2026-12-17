@@ -1,17 +1,17 @@
 {
-  "started_at": "2026-12-17T00:37:08.122426+02:00",
+  "started_at": "2026-12-17T04:50:49.901282+02:00",
   "base": "https://madrid-live.mostafahassan1582000.workers.dev",
   "files": {
     "match_center.json": {
       "ok": true,
-      "bytes": 1159510,
+      "bytes": 1159400,
       "error": null,
       "items": 872,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_center.json"
     },
     "live_ticks.json": {
       "ok": true,
-      "bytes": 428145,
+      "bytes": 427508,
       "error": null,
       "items": 18,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/live_ticks.json"
@@ -53,7 +53,7 @@
     },
     "league_scorers_ar.json": {
       "ok": true,
-      "bytes": 277322,
+      "bytes": 277591,
       "error": null,
       "items": 22,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/league_scorers_ar.json"
@@ -88,7 +88,7 @@
     },
     "team_name_map.json": {
       "ok": true,
-      "bytes": 130035,
+      "bytes": 130075,
       "error": null,
       "items": 438,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/team_name_map.json"
@@ -102,7 +102,7 @@
     },
     "match_stats.json": {
       "ok": true,
-      "bytes": 7568131,
+      "bytes": 7575281,
       "error": null,
       "items": 452,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_stats.json"
@@ -116,7 +116,7 @@
     },
     "match_events.json": {
       "ok": true,
-      "bytes": 8216371,
+      "bytes": 8243173,
       "error": null,
       "items": 417,
       "url": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_events.json"
@@ -164,7 +164,7 @@
     "live_digest.json": {
       "ok": true,
       "error": null,
-      "bytes": 1095,
+      "bytes": 1096,
       "items": 0
     }
   },
@@ -192,17 +192,17 @@
   "live": {
     "rows": 0,
     "matched_to_our_game_id": 0,
-    "served_at_utc": "2026-12-16T22:37:17.932Z",
+    "served_at_utc": "2026-12-17T02:51:00.089Z",
     "fixtures_touched": 0
   },
   "fixtures_channels": {
     "fixtures": 74,
     "matched": 64,
-    "channel_filled": 13,
-    "commentator_filled": 19,
+    "channel_filled": 6,
+    "commentator_filled": 10,
     "venue_filled": 0,
-    "satellites_filled": 0,
-    "satellites_kept_separate": 17,
+    "satellites_filled": 9,
+    "satellites_kept_separate": 8,
     "unmatched": 10
   },
   "standings": {
@@ -338,12 +338,12 @@
   },
   "coverage_after": {
     "fixtures": 74,
-    "channel": 31,
-    "commentator": 21,
+    "channel": 32,
+    "commentator": 23,
     "venue_ar": 41,
-    "satellites": 0,
+    "satellites": 20,
     "lineups": 61
   },
-  "finished_at": "2026-12-17T00:37:36.615077+02:00",
-  "seconds": 28.5
+  "finished_at": "2026-12-17T04:51:23.608796+02:00",
+  "seconds": 33.7
 }

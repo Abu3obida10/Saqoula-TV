@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T00:37:06.593966+02:00",
+  "updated_at": "2026-12-17T04:50:48.471805+02:00",
   "note": "قنوات ومنصات ومعلقي live-feed.net لكل مباراة اتطابقت — الكاش بيفضل بعد ما fixtures.json يتبني من جديد",
   "source": "https://live-feed.net/tv-guide",
   "entries": {
@@ -547,6 +547,369 @@
       "minute_gap": 0,
       "proof": "El Sharkia Enppi x El-Gaish — 2026-12-16 20:00 القاهرة",
       "fetched_at": "2026-12-16T16:49:48.897014+02:00"
+    },
+    "4906050": {
+      "channel_en": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "عبدالله المحيسن",
+      "satellites": [],
+      "league": "Copa Del Rey",
+      "league_ar": "كأس ملك إسبانيا",
+      "kickoff": "2026-12-17T20:00:00+02:00",
+      "home": "Cádiz",
+      "away": "Sporting",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Cádiz x Sporting — 2026-12-17 20:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4906049": {
+      "channel_en": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "عبد العزيز الزيد",
+      "satellites": [],
+      "league": "Copa Del Rey",
+      "league_ar": "كأس ملك إسبانيا",
+      "kickoff": "2026-12-17T20:00:00+02:00",
+      "home": "Andorra",
+      "away": "Tenerife",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Andorra x Tenerife — 2026-12-17 20:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4906037": {
+      "channel_en": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "فهد عريشي",
+      "satellites": [],
+      "league": "Copa Del Rey",
+      "league_ar": "كأس ملك إسبانيا",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "Granada",
+      "away": "Athletic Club",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Granada x Athletic Club — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4906028": {
+      "channel_en": "MBC Shahid",
+      "channel_ar": "شاهد",
+      "platform": "MBC Shahid",
+      "platform_ar": "منصة شاهد",
+      "commentator": "عصام عبده",
+      "satellites": [],
+      "league": "Copa Del Rey",
+      "league_ar": "كأس ملك إسبانيا",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "Real Ávila",
+      "away": "Real Madrid",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Real Ávila x Real Madrid — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4828851": {
+      "channel_en": "Bein Sport 4",
+      "channel_ar": "beIN SPORTS 4",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "جواد بدة",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "11390 V 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11054 H 27500"
+        }
+      ],
+      "league": "Uefa Europa Conference League",
+      "league_ar": "دوري مؤتمرات الإتحاد الأوروبي",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "Ajax",
+      "away": "Getafe",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Ajax x Getafe — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4828850": {
+      "channel_en": "Bein Sport 2",
+      "channel_ar": "beIN SPORTS 2",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "منتصر الأزهري",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10810 H 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11013 H 27500"
+        }
+      ],
+      "league": "Uefa Europa Conference League",
+      "league_ar": "دوري مؤتمرات الإتحاد الأوروبي",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "AS Monaco",
+      "away": "Lincoln RI",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "AS Monaco x Lincoln RI — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4828849": {
+      "channel_en": "Bein Sport 5",
+      "channel_ar": "beIN SPORTS 5",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "عبدالله الغامدي",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10810 H 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "12188 H 27500"
+        }
+      ],
+      "league": "Uefa Europa Conference League",
+      "league_ar": "دوري مؤتمرات الإتحاد الأوروبي",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "Atalanta",
+      "away": "Mjällby",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Atalanta x Mjällby — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4828844": {
+      "channel_en": "BeIn Sports Xtra 8",
+      "channel_ar": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": null,
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10810 H 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "12604 H 27500"
+        }
+      ],
+      "league": "Uefa Europa Conference League",
+      "league_ar": "دوري مؤتمرات الإتحاد الأوروبي",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "Twente",
+      "away": "Kairat",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Twente x Kairat — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4828843": {
+      "channel_en": "Bein Sport 1",
+      "channel_ar": "beIN SPORTS 1",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "علي محمد علي",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10810 H 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11013 H 27500"
+        }
+      ],
+      "league": "Uefa Europa Conference League",
+      "league_ar": "دوري مؤتمرات الإتحاد الأوروبي",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "Crvena zvezda",
+      "away": "Trabzonspor",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Crvena zvezda x Trabzonspor — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4828841": {
+      "channel_en": "Bein Sport 8",
+      "channel_ar": "beIN SPORTS 8",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "أحمد عبده",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10810 V 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "11054 H 27500"
+        }
+      ],
+      "league": "Uefa Europa Conference League",
+      "league_ar": "دوري مؤتمرات الإتحاد الأوروبي",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "Kauno Žalgiris",
+      "away": "Freiburg",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Kauno Žalgiris x Freiburg — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4828836": {
+      "channel_en": "BeIn Sports Xtra 2",
+      "channel_ar": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "سمير اليعقوبي",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10850 H 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "12188 H 27500"
+        }
+      ],
+      "league": "Uefa Europa Conference League",
+      "league_ar": "دوري مؤتمرات الإتحاد الأوروبي",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "Pafos",
+      "away": "Hearts",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Pafos x Hearts — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4828834": {
+      "channel_en": "Bein Sport 3",
+      "channel_ar": "beIN SPORTS 3",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "حسن العيدروس",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10810 H 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "12245 V 27500"
+        }
+      ],
+      "league": "Uefa Europa Conference League",
+      "league_ar": "دوري مؤتمرات الإتحاد الأوروبي",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "Panathinaikos",
+      "away": "Brighton",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Panathinaikos x Brighton — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4828845": {
+      "channel_en": "TOD",
+      "channel_ar": "منصة TOD",
+      "platform": "TOD",
+      "platform_ar": "منصة TOD",
+      "commentator": "تعليق انجليزي",
+      "satellites": [],
+      "league": "Uefa Europa Conference League",
+      "league_ar": "دوري مؤتمرات الإتحاد الأوروبي",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "Nordsjælland",
+      "away": "KuPS",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Nordsjælland x KuPS — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4887227": {
+      "channel_en": "Bein Sport 9",
+      "channel_ar": "beIN SPORTS 9",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "محمد بركات",
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "10850 V 27500"
+        },
+        {
+          "sat": "Nilesat 7.0W",
+          "tp": "12188 H 27500"
+        }
+      ],
+      "league": "Efl Cup",
+      "league_ar": "كأس رابطة الدوري الإنجليزي",
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "home": "Fleetwood",
+      "away": "Everton",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Fleetwood x Everton — 2026-12-17 22:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4789395": {
+      "channel_en": "Thmanyah 1",
+      "channel_ar": "ثمانية 1",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": null,
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "11919 H 27500"
+        }
+      ],
+      "league": "Saudi Pro League",
+      "league_ar": "دوري روشن السعودي",
+      "kickoff": "2026-12-17T16:45:00+02:00",
+      "home": "Al-Riyadh",
+      "away": "Al-Ittihad",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Al-Riyadh x Al-Ittihad — 2026-12-17 16:45 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+    },
+    "4789397": {
+      "channel_en": "Thmanyah 1",
+      "channel_ar": "ثمانية 1",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": null,
+      "satellites": [
+        {
+          "sat": "Badrsat 26.0E",
+          "tp": "11919 H 27500"
+        }
+      ],
+      "league": "Saudi Pro League",
+      "league_ar": "دوري روشن السعودي",
+      "kickoff": "2026-12-17T18:00:00+02:00",
+      "home": "Al-Hilal",
+      "away": "Abha",
+      "orientation": "same",
+      "minute_gap": 0,
+      "proof": "Al-Hilal x Abha — 2026-12-17 18:00 القاهرة",
+      "fetched_at": "2026-12-17T04:50:48.471805+02:00"
     }
   }
 }

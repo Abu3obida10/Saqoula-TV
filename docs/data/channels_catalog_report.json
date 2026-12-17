@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T22:37:38Z",
+  "generated_at_utc": "2026-12-17T02:51:25Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -40,22 +40,22 @@
   "satellites_covered": 32,
   "fixtures": {
     "total": 74,
-    "with_channels": 31,
+    "with_channels": 32,
     "with_satellites": 27,
-    "without_channels": 43,
-    "channel_entries": 36,
+    "without_channels": 42,
+    "channel_entries": 40,
     "matched_by_worker": {
       "unmatched": 37,
       "fuzzy": 4,
       "exact": 33
     },
     "without_channel_reasons": {
-      "no_worker_row": 19,
+      "no_worker_row": 18,
       "worker_row_without_pairs": 24
     }
   },
   "channels_resolution": {
-    "exact": 35,
+    "exact": 39,
     "none": 1
   },
   "without_channel": [
@@ -69,13 +69,6 @@
     {
       "home": "يابلونيتس",
       "away": "FC Iberia 1999",
-      "kickoff": "2026-12-17T22:00:00+02:00",
-      "competition": "دوري المؤتمر الأوروبي",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "نوردشيلاند",
-      "away": "كوبس",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "competition": "دوري المؤتمر الأوروبي",
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"

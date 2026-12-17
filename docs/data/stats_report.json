@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-17T00:40:45.894374+02:00",
+  "updated_at": "2026-12-17T04:51:28.320477+02:00",
   "fixtures_total": 74,
-  "lineups_complete": 49,
-  "lineups_complete_pct": 66.2,
+  "lineups_complete": 50,
+  "lineups_complete_pct": 67.6,
   "lineups_partial": 0,
   "lineups_available_flag": 50,
   "lineups_complete_by_source": {
-    "365scores.com": 49
+    "365scores.com": 50
   },
-  "lineups_365_games": 49,
-  "lineups_starters_total": 1078,
+  "lineups_365_games": 50,
+  "lineups_starters_total": 1100,
   "referee": 42,
   "referee_ar": 42,
   "venue": 62,
   "venue_ar": 62,
   "attendance": 5,
-  "channel": 31,
-  "channels_list": 31,
+  "channel": 32,
+  "channels_list": 32,
   "var_referees": 0,
-  "commentator": 23,
+  "commentator": 36,
   "fotmob_id": 0,
   "espn_id": 0,
   "per_competition": {
@@ -27,7 +27,7 @@
       "lineups_complete": 18,
       "referee": 18,
       "venue": 18,
-      "channel": 15
+      "channel": 16
     },
     "الدوري المصري": {
       "total": 10,
@@ -45,7 +45,7 @@
     },
     "الدوري الإيطالي": {
       "total": 6,
-      "lineups_complete": 5,
+      "lineups_complete": 6,
       "referee": 6,
       "venue": 6,
       "channel": 0
