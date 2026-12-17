@@ -9,7 +9,8 @@ Google News للموقع نفسه، فالمصدر ما يغيبش من الشر
 
 لكل خبر: عنوان، ملخص، نص كامل من الصفحة، صورة، مصدر، تاريخ، تصنيف، وفرق.
 سقف ٤٠٠ خبر، آخر ٧٢ ساعة، من غير تكرار (بصمة على العنوان المتطبع).
-بيدمج كمان اللي وكيل تيليجرام سحبه (news_telegram.json / goals_telegram.json).
+بيدمج كمان اللي وكيل تيليجرام سحبه (news_telegram.json / goals_telegram.json)
+وبيعيد فلترة الأخبار الموجودة في news.json بالفلتر الرياضي الصارم.
 
 بيكتب: docs/data/news.json · news_by_team.json · news_report.json
 مكتبات: urllib + xml.etree + html.parser بس (مفيش تبعيات خارجية).
@@ -456,6 +457,52 @@ def load_telegram_items(now: dt.datetime) -> list[dict]:
     return items
 
 
+def load_existing_items(now: dt.datetime) -> list[dict]:
+    """الأخبار الموجودة في news.json (آخر 72 ساعة) — بتتعاد فلترتها بالفلتر الجديد."""
+    path = NEWS_FILE
+    if not path.exists():
+        return []
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return []
+    rows = payload.get("items") if isinstance(payload, dict) else payload
+    if not isinstance(rows, list):
+        return []
+    cutoff = now - dt.timedelta(hours=WINDOW_HOURS)
+    items: list[dict] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        title = tidy_title(clean_text(row.get("title") or ""))
+        link = clean_text(row.get("link") or "")
+        if not title:
+            continue
+        published = parse_date(row.get("published_at")) or now
+        if published < cutoff:
+            continue
+        summary = clean_text(row.get("summary") or "")
+        full_text = clean_text(row.get("full_text") or "")
+        items.append({
+            "title": title[:220],
+            "label": clean_text(row.get("source") or "") or "?",
+            "link": link,
+            "published": published,
+            "summary": summary[:400],
+            "image": row.get("image") or "",
+            "categories": [],
+            "category": row.get("category"),
+            "full_text": full_text[:FULLTEXT_MAX_CHARS],
+            "title_ar": row.get("title_ar") or "",
+            "summary_ar": row.get("summary_ar") or "",
+            "body_ar": row.get("body_ar") or "",
+            "fingerprint": row.get("fingerprint") or "",
+            "ocr": bool(row.get("ocr")),
+            "source_kind": row.get("source_kind") or "",
+        })
+    return items
+
+
 def collect_source(name: str, urls: tuple[str, ...], category: str | None,
                    now: dt.datetime) -> tuple[list[dict], dict]:
     """بيجرّب روابط المصدر بالترتيب لحد ما واحد يرجّع أخبار."""
@@ -530,13 +577,21 @@ def main() -> int:
         print(f"  {name}: {status['status']} — {len(items)} خبر في النافذة")
 
     raw_items.extend(load_telegram_items(now))
+    existing_items = load_existing_items(now)
+    existing_before_filter = len(existing_items)
+    raw_items.extend(existing_items)
     raw_before_filter = len(raw_items)
     telegram_before = sum(1 for item in raw_items if item.get("label") == "تيليجرام")
-    raw_items = [
-        item for item in raw_items
+    removed_per_source: dict[str, int] = {}
+    kept_raw: list[dict] = []
+    for item in raw_items:
         if is_sports(item.get("title") or "", item.get("summary") or "",
-                     item.get("full_text") or "", item.get("label") or "")
-    ]
+                     item.get("full_text") or "", item.get("label") or ""):
+            kept_raw.append(item)
+        else:
+            label = item.get("label") or "?"
+            removed_per_source[label] = removed_per_source.get(label, 0) + 1
+    raw_items = kept_raw
     non_sport_removed = raw_before_filter - len(raw_items)
     telegram_after = sum(1 for item in raw_items if item.get("label") == "تيليجرام")
 
@@ -592,9 +647,14 @@ def main() -> int:
         full_text = (item.get("full_text") or "")[:FULLTEXT_MAX_CHARS]
         teams_found = teams.find(f"{item['title']} {item.get('summary','')}")
         day = item["published"].astimezone(TZ).date().isoformat()
+        summary_text = (item.get("summary") or "").strip()
+        if not summary_text:
+            summary_text = (full_text[:240] if full_text else item["title"])[:400]
+        if not (item.get("title") or "").strip():
+            continue
         entry = {
             "title": item["title"],
-            "summary": (item.get("summary") or "")[:400],
+            "summary": summary_text[:400],
             "full_text": full_text,
             "full_text_chars": len(full_text),
             "image": item.get("image") or "",
@@ -657,9 +717,12 @@ def main() -> int:
         "window_hours": WINDOW_HOURS,
         "raw_before_sport_filter": raw_before_filter,
         "non_sport_removed": non_sport_removed,
+        "removed_per_source": dict(sorted(removed_per_source.items(), key=lambda pair: -pair[1])),
+        "existing_reused": existing_before_filter,
         "raw_in_window": len(raw_items),
         "telegram_in_window": telegram_before,
         "telegram_after_filter": telegram_after,
+        "telegram_removed": telegram_before - telegram_after,
         "telegram_complete": sum(
             1 for item in enriched
             if item["source"] == "تيليجرام"
