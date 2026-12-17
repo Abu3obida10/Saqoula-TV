@@ -240,10 +240,6 @@ fun AthkarScreen(onBack: () -> Unit) {
                 }
             }
 
-            if (SaqoulaAudio.state != null) {
-                Spacer(Modifier.height(SaqoulaSpace.S8))
-                NowPlayingBar()
-            }
         }
     }
 }
