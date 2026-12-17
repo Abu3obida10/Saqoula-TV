@@ -15,7 +15,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Apply patch
-        run: python scripts/_apply_news_filter.py
+        run: |
+          sed -i 's|path = ROOT / rel|path = ROOT / (rel if "/" in rel else "scripts/" + rel)|' scripts/_apply_news_filter.py
+          python scripts/_apply_news_filter.py
       - name: Commit and push
         run: |
           rm -f scripts/_apply_news_filter.py .github/workflows/_apply-news-filter.yml
