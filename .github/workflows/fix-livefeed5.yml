@@ -1,0 +1,78 @@
+name: fix livefeed5
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Patch api
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('scripts/collect_livefeed_api.py')
+          s = p.read_text(encoding='utf-8')
+          block = re.compile(r'    if ids:.*?\n    fx = json\.loads', re.S)
+          new_block = '\n'.join([
+              '    if ids:',
+              '        idmap = {}',
+              '        hdrs = {"User-Agent": UA, "Content-Type": "application/json", "Accept": "*/*", "Origin": "https://live-feed.net", "Referer": URL}',
+              '        for scope_id in ids:',
+              '            payload = {"mode": "details", "matches": [str(scope_id)], "revision": revision}',
+              '            body = json.dumps(payload).encode()',
+              '            req = urllib.request.Request("https://live-feed.net/api/gallery/guide/channels", data=body, headers=hdrs, method="POST")',
+              '            try:',
+              '                raw = opener.open(req, timeout=45).read().decode("utf-8", "replace")',
+              '                part = json.loads(raw)',
+              '                if isinstance(part, dict):',
+              '                    idmap.update(part)',
+              '                print("ok", scope_id, len(raw))',
+              '            except urllib.error.HTTPError as error:',
+              '                print("http", scope_id, error.code, error.read().decode("utf-8", "replace")[:80])',
+              '    fx = json.loads',
+          ])
+          s, n = block.subn(new_block, s, count=1)
+          assert n == 1
+          p.write_text(s, encoding='utf-8')
+          print('patched v5')
+          PY
+          python3 -m py_compile scripts/collect_livefeed_api.py
+
+      - name: Run collect
+        run: |
+          set +e
+          python3 scripts/collect_livefeed_api.py
+          echo "api_exit=$?"
+          python3 scripts/build_channels_catalog.py
+          echo "catalog_exit=$?"
+          python3 - <<'PY'
+          import json
+          fx = json.load(open('docs/data/fixtures.json', encoding='utf-8'))
+          for m in fx.get('matches', []):
+              if m.get('home') == 'Real Ávila':
+                  print('AVILA channels:', len(m.get('channels') or []), 'livefeed:', m.get('livefeed_channels_count'))
+                  for c in (m.get('channels') or []):
+                      print(' -', c.get('name'), '|', c.get('name_ar'), '|', c.get('kind'), '|', [(s.get('satellite'), s.get('tp')) for s in (c.get('satellites') or [])])
+          PY
+
+      - name: Commit and push
+        run: |
+          git rm -f .github/workflows/fix-livefeed5.yml || true
+          git config user.name saqoula-bot
+          git config user.email actions@users.noreply.github.com
+          git add -A
+          git commit -m "livefeed: channels per match scope (28 channels) + data" || true
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git pull --rebase -X theirs || true
+            sleep 5
+          done
+          exit 1
