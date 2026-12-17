@@ -1,10 +1,10 @@
-name: Audio Player Patch v4
+name: Audio Player Patch v5
 
 on:
   push:
     branches: [ main ]
     paths:
-      - '.github/workflows/_audio-player.yml'
+      - '.github/workflows/_audio-player.py'
 
 permissions:
   contents: write
@@ -21,21 +21,18 @@ jobs:
           git config user.name saqoula-bot
           git config user.email saqoula-bot@users.noreply.github.com
           set +e
-          git show 7fba5e9c2576c2f996e3397a3d8dd75d4dd0d34c:.github/workflows/_audio-player.yml \
-            | awk '/base64 -d <<.B64EOF./{f=1;next} /^B64EOF$/{f=0} f' \
-            | tr -d ' \n' | base64 -d | gunzip > /tmp/patch.py 2>/tmp/decode.log
-          DEC=$?
-          python3 /tmp/patch.py > /tmp/patch.log 2>&1
+          python3 .github/workflows/_audio-player.py > /tmp/patch.log 2>&1
           PATCH=$?
-          if [ $DEC -ne 0 ] || [ $PATCH -ne 0 ]; then
-            { echo "decode=$DEC patch=$PATCH"; cat /tmp/decode.log; cat /tmp/patch.log; } > patch_error_log.txt
+          if [ $PATCH -ne 0 ]; then
+            { echo "patch=$PATCH"; cat /tmp/patch.log; } > patch_error_log.txt
             git add -f patch_error_log.txt
             git commit -m "log: audio player patch failure"
             git push -f origin HEAD:refs/heads/audio-patch-log
             exit 1
           fi
+          cat /tmp/patch.log
           git add -A
-          git commit -m "0.88.0: مشغل صوتي موحّد كامل (قرآن/ابتهالات/إذاعات) + MediaSession وخلفية"
+          git commit -m "0.88.x: مشغل صوتي موحّد كامل (قرآن/ابتهالات/إذاعات) + MediaSession وخلفية"
           for i in 1 2 3 4 5; do
             if git push origin HEAD:main; then
               echo pushed
@@ -47,9 +44,8 @@ jobs:
             else
               git rebase --abort
               git reset --hard origin/main
-              python3 /tmp/patch.py
-              git add -A
-              git commit -m "0.88.0: مشغل صوتي موحّد كامل (قرآن/ابتهالات/إذاعات) + MediaSession وخلفية"
+              python3 /tmp/keep_script.py 2>/dev/null || true
+              exit 1
             fi
             sleep 2
           done
