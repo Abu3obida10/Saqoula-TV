@@ -1,31 +1,32 @@
 {
- "updated_at": "2026-12-16T22:59:01+02:00",
+ "updated_at": "2026-12-17T03:45:27+02:00",
  "window_hours": 72,
- "raw_in_window": 861,
- "after_dedupe": 795,
+ "raw_in_window": 895,
+ "after_dedupe": 830,
  "selected": 400,
- "with_full_text": 25,
- "teams_with_news": 88,
+ "with_full_text": 60,
+ "teams_with_news": 77,
  "per_source": {
-  "تيليجرام": 120,
-  "اليوم السابع": 74,
-  "AS": 45,
-  "Marca": 42,
-  "في الجول": 33,
-  "يلا كورة": 26,
+  "تيليجرام": 119,
+  "اليوم السابع": 63,
+  "AS": 43,
+  "في الجول": 38,
+  "ESPN": 36,
+  "Marca": 32,
+  "يلا كورة": 22,
   "كووورة": 20,
-  "Sky Sports": 19,
-  "Fabrizio Romano": 9,
-  "بي بي سي عربي": 7,
-  "الجزيرة نت": 5
+  "Sky Sports": 18,
+  "بي بي سي عربي": 4,
+  "الجزيرة نت": 4,
+  "Fabrizio Romano": 1
  },
  "per_category": {
-  "خبر": 243,
-  "مباراة": 95,
-  "ميركاتو": 19,
-  "إصابة": 16,
-  "تصريح": 14,
-  "تحليل": 13
+  "خبر": 218,
+  "مباراة": 112,
+  "ميركاتو": 21,
+  "تصريح": 18,
+  "تحليل": 16,
+  "إصابة": 15
  },
  "source_status": [
   {
@@ -43,14 +44,14 @@
   {
    "source": "يلا كورة",
    "status": "ok",
-   "items": 63,
+   "items": 64,
    "url": "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://www.yallakora.com/rss/1.0/news.aspx",
     "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
-   "error": "ParseError: not well-formed (invalid token): line 8, column 18",
-   "skipped_old": 37,
+   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "skipped_old": 36,
    "skipped_undated": 0
   },
   {
@@ -82,7 +83,7 @@
   {
    "source": "الجزيرة نت",
    "status": "ok",
-   "items": 5,
+   "items": 4,
    "url": "https://www.aljazeera.net/rss",
    "tried": [
     "https://www.aljazeera.net/rss"
@@ -144,13 +145,13 @@
   },
   {
    "source": "ESPN",
-   "status": "failed",
-   "items": 0,
-   "url": null,
+   "status": "ok",
+   "items": 40,
+   "url": "https://www.espn.com/espn/rss/news",
    "tried": [
     "https://www.espn.com/espn/rss/news"
    ],
-   "error": "ParseError: mismatched tag: line 21, column 2",
+   "error": null,
    "skipped_old": 0,
    "skipped_undated": 0
   },
@@ -169,14 +170,14 @@
   {
    "source": "Fabrizio Romano",
    "status": "ok",
-   "items": 35,
+   "items": 32,
    "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
    "tried": [
     "https://nitter.net/FabrizioRomano/rss",
     "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
    ],
    "error": "HTTPError: HTTP Error 410: Gone",
-   "skipped_old": 65,
+   "skipped_old": 68,
    "skipped_undated": 0
   }
  ]
