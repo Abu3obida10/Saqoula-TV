@@ -1723,9 +1723,119 @@
     "last5": 77,
     "standings": 71
    }
+  },
+  "flashscore": {
+   "status": "ok",
+   "url": "https://www.flashscore.com/",
+   "matched": 18,
+   "pages_visited": 18,
+   "fields_added": 15,
+   "channels_added": 0,
+   "notes": [],
+   "http_status": 200,
+   "blocked": false,
+   "headed": false,
+   "challenge_passed": null,
+   "link_count": 649,
+   "matched_links": 18,
+   "link_samples": [
+    {
+     "href": "https://www.flashscore.com/",
+     "text": "ALL"
+    },
+    {
+     "href": "https://www.flashscore.com/news/",
+     "text": "Flashscore News"
+    },
+    {
+     "href": "https://www.flashscore.com/favorites/",
+     "text": "0"
+    },
+    {
+     "href": "https://www.flashscore.com/tennis/",
+     "text": "tennis live"
+    },
+    {
+     "href": "https://www.flashscore.com/basketball/",
+     "text": "basketball scores"
+    },
+    {
+     "href": "https://www.flashscore.com/hockey/",
+     "text": "HOCKEY"
+    },
+    {
+     "href": "https://www.flashscore.com/darts/",
+     "text": "DARTS"
+    },
+    {
+     "href": "https://www.flashscore.com/snooker/",
+     "text": "SNOOKER"
+    },
+    {
+     "href": "https://www.flashscore.com/handball/",
+     "text": "HANDBALL"
+    },
+    {
+     "href": "https://www.flashscore.com/golf/",
+     "text": "GOLF"
+    },
+    {
+     "href": "https://www.buwei.de/",
+     "text": "buwei.de"
+    },
+    {
+     "href": "https://www.flashscore.com/live/",
+     "text": "LIVE"
+    },
+    {
+     "href": "https://www.flashscore.com/odds/",
+     "text": "Odds"
+    },
+    {
+     "href": "https://www.flashscore.com/finished/",
+     "text": "FINISHED"
+    },
+    {
+     "href": "https://www.flashscore.com/scheduled/",
+     "text": "SCHEDULED"
+    },
+    {
+     "href": "https://www.flashscore.com/football/asia/asean-club-championship/",
+     "text": "ASEAN Club Championship"
+    },
+    {
+     "href": "https://www.flashscore.com/match/football/port-fc-Yov9ooRk/shan-united-6qJd7YZk/?mid=vetP5Xx0",
+     "text": "Click for details!"
+    },
+    {
+     "href": "https://www.flashscore.com/match/football/johor-dt-AVV6BGlb/persib-bandung-KpBjbPK1/?mid=8x5jwGc2",
+     "text": "Click for details!"
+    },
+    {
+     "href": "https://www.flashscore.com/match/football/lion-city-sailors-OnKeiOGI/svay-rieng-IHTx6E4O/?mid=xCqzoSG8",
+     "text": "Click for details!"
+    },
+    {
+     "href": "https://www.flashscore.com/football/europe/conference-league/",
+     "text": "Conference League"
+    }
+   ],
+   "source": "browser-flashscore",
+   "elapsed_s": 114.2,
+   "finished_at": "2026-12-17T13:58:37.770049+02:00",
+   "window_after": {
+    "channels": 35,
+    "satellites": 31,
+    "commentator": 23,
+    "referee": 43,
+    "venue": 77,
+    "lineups": 52,
+    "last5": 77,
+    "standings": 71
+   }
   }
  },
- "updated_at": "2026-12-17T13:56:41.611611+02:00",
+ "updated_at": "2026-12-17T13:58:37.770365+02:00",
  "window": {
   "back_days": 4,
   "ahead_days": 7,

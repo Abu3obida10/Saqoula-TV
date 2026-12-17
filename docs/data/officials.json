@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T13:56:41.631787+02:00",
+ "updated_at": "2026-12-17T13:58:37.793398+02:00",
  "note": "أسماء المعلقين والحكام والملاعب من مصادر نصية — مفيش تخمين",
  "entries": {
   "4886862": {
@@ -306,10 +306,13 @@
    "venue": "Stadion Rajko Mitić",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4828843",
-   "checked_at": "2026-12-17T13:50:13.652882+02:00",
+   "checked_at": "2026-12-17T13:57:02.668152+02:00",
    "venue_ar": "ملعب رايكو ميتيتش",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828843"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828843",
+   "referee": "Branco Godinho L. M.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/crvena-zvezda-ncRzHK14/trabzonspor-MmsYDc03/"
   },
   "4828844": {
    "venue": "De Grolsch Veste",
@@ -432,10 +435,13 @@
    "venue": "Stadio Benito Stirpe",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4732588",
-   "checked_at": "2026-12-17T13:50:33.311707+02:00",
+   "checked_at": "2026-12-17T13:57:07.314443+02:00",
    "venue_ar": "ملعب بينيتو ستيربي",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4732588"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4732588",
+   "referee": "Sozza S.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/frosinone-pfo9H1Wp/lazio-URcSl02h/"
   },
   "4886676": {
    "venue": "Stade Olympique Hammadi Agrebi",
@@ -459,25 +465,34 @@
    "venue": "Allianz Arena",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4755309",
-   "checked_at": "2026-12-17T13:50:36.958609+02:00",
+   "checked_at": "2026-12-17T13:57:12.232795+02:00",
    "venue_ar": "أليانز أرينا",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4755309"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4755309",
+   "referee": "Gerach T.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/bayern-munich-nVp0wiqd/werder-bremen-Ig1f1fy3/"
   },
   "4732586": {
    "venue": "Stadio Ettore Giardiniero - Via del Mare",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4732586",
-   "checked_at": "2026-12-17T13:50:37.772895+02:00"
+   "checked_at": "2026-12-17T13:57:17.777218+02:00",
+   "referee": "Sacchi J. L.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/inter-Iw7eKK25/lecce-G8lYsMgU/"
   },
   "4741949": {
    "venue": "Gtech Community Stadium",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4741949",
-   "checked_at": "2026-12-17T13:50:38.561863+02:00",
+   "checked_at": "2026-12-17T13:57:23.541772+02:00",
    "venue_ar": "جيتك كوميونيتي ستاديوم",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741949"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741949",
+   "referee": "Bramall T.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/brentford-xYe7DwID/newcastle-utd-p6ahwuwJ/"
   },
   "4886717": {
    "venue": "National Heroes Stadium",
@@ -513,34 +528,46 @@
    "venue": "BayArena",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4755306",
-   "checked_at": "2026-12-17T13:50:47.410831+02:00"
+   "checked_at": "2026-12-17T13:57:36.040778+02:00",
+   "referee": "Siebert D.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/bayer-leverkusen-4jcj2zMd/eintracht-frankfurt-8vndvXTk/"
   },
   "4741944": {
    "venue": "Etihad Stadium",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4741944",
-   "checked_at": "2026-12-17T13:50:48.713679+02:00",
+   "checked_at": "2026-12-17T13:57:42.444307+02:00",
    "venue_ar": "ملعب الاتحاد",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741944"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741944",
+   "referee": "Hooper S.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/hull-city-S66R0t75/manchester-city-Wtn9Stg0/"
   },
   "4741946": {
    "venue": "Elland Road",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4741946",
-   "checked_at": "2026-12-17T13:50:49.709637+02:00",
+   "checked_at": "2026-12-17T13:57:48.505351+02:00",
    "venue_ar": "إيلاند رود",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741946"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741946",
+   "referee": "Bankes P.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/fulham-69ZiU2Om/leeds-tUxUbLR2/"
   },
   "4741951": {
    "venue": "Vitality Stadium",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4741951",
-   "checked_at": "2026-12-17T13:50:51.173517+02:00",
+   "checked_at": "2026-12-17T13:57:53.456876+02:00",
    "venue_ar": "فيتاليتي ستاديوم",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741951"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741951",
+   "referee": "Pawson C.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/bournemouth-OtpNdwrc/coventry-GOvB22xg/"
   },
   "4876356": {
    "venue": "Jaber Al-Ahmad International Stadium",
@@ -582,16 +609,22 @@
    "venue": "San Siro Stadium",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4732585",
-   "checked_at": "2026-12-17T13:50:59.351314+02:00"
+   "checked_at": "2026-12-17T13:58:00.141050+02:00",
+   "referee": "Marinelli L.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/ac-milan-8Sa8HInO/como-ttyLthOA/"
   },
   "4741945": {
    "venue": "Anfield",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4741945",
-   "checked_at": "2026-12-17T13:51:00.550907+02:00",
+   "checked_at": "2026-12-17T13:58:05.772828+02:00",
    "venue_ar": "أنفيلد",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741945"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741945",
+   "referee": "Kavanagh C.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/liverpool-lId4TMwf/tottenham-UDg08Ohm/"
   },
   "4750745": {
    "venue": "Estadio El Sadar",
@@ -603,7 +636,10 @@
    "venue": "Red Bull Arena (Wals-Siezenheim)",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4755307",
-   "checked_at": "2026-12-17T13:51:02.902233+02:00"
+   "checked_at": "2026-12-17T13:58:15.157815+02:00",
+   "referee": "Schroder R.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/dortmund-nP1i5US1/rb-leipzig-KbS1suSm/"
   },
   "4886671": {
    "venue": "Stade d'Honneur",
@@ -627,7 +663,10 @@
    "venue": "Stadio Olimpico (Rome)",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4732584",
-   "checked_at": "2026-12-17T13:51:07.463084+02:00"
+   "checked_at": "2026-12-17T13:58:20.321488+02:00",
+   "referee": "Colombo A.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/as-roma-zVqqL0ma/juventus-C06aJvIB/"
   },
   "4750747": {
    "venue": "Spotify Camp Nou",
@@ -642,7 +681,10 @@
    "venue": "Stadio Artemio Franchi",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4732589",
-   "checked_at": "2026-12-17T13:51:10.057517+02:00"
+   "checked_at": "2026-12-17T13:58:31.665938+02:00",
+   "referee": "Chiffi D.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/bologna-0M9xNN8N/fiorentina-Q3A3IbXH/"
   },
   "4750744": {
    "venue": "Estadio de Vallecas",
@@ -663,10 +705,13 @@
    "venue": "Emirates Stadium",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4741950",
-   "checked_at": "2026-12-17T13:51:13.693246+02:00",
+   "checked_at": "2026-12-17T13:58:36.103059+02:00",
    "venue_ar": "ملعب الإمارات",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741950"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4741950",
+   "referee": "Gillett J.",
+   "referee_source": "browser-flashscore",
+   "referee_proof": "https://www.flashscore.com/match/football/arsenal-hA1Zm19f/manchester-united-ppjDR086/"
   },
   "4750748": {
    "venue": "Estadio Abanca-Riazor",
