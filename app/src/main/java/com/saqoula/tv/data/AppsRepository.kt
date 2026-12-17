@@ -7,9 +7,11 @@ import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import java.text.Collator
+import java.util.Locale
 
 /**
- * التطبيقات المثبتة اللي ليها مدخل على شاشة TV. الصور بتتحول لصور كامبوز عند الطلب
+ * تطبيق متثبت فعلًا على الجهاز. الصور بتتحول لصور كامبوز عند الطلب
  * وبحجم صغير عشان الذاكرة (الجهاز 1 جيجا).
  */
 data class DeviceApp(
@@ -22,30 +24,88 @@ object AppsRepository {
 
     private const val ICON_SIZE_PX = 96
 
+    /**
+     * 0.87.0: ترتيب التطبيقات المعروفة/الأكثر استخدامًا على شاشة TV — دول بياخدوا
+     * أول الصف، وباقي تطبيقات الجهاز بعدهم بالاسم. الترتيب ده للترتيب بس: مفيش أي
+     * تطبيق بيتعرض إلا لو هو متثبت فعلًا على الجهاز.
+     */
+    private val knownOrder = listOf(
+        "com.google.android.youtube.tv",
+        "com.google.android.youtube",
+        "com.netflix.ninja",
+        "com.shahid.mbc.androidtv",
+        "com.starzplay.tv",
+        "com.tod.tv",
+        "com.beinsports.androidtv",
+        "com.thmanyah.tv",
+        "com.ssc.tv",
+        "com.amazon.amazonvideo.factory.tv",
+        "com.google.android.apps.youtube.music",
+        "com.spotify.tv.android",
+        "com.android.vending",
+    )
+
+    /**
+     * 0.87.0: كل التطبيقات المتثبتة على الجهاز اللي ليها مدخل — سواء مدخل TV
+     * (CATEGORY_LEANBACK_LAUNCHER) أو مدخل لانشر عادي (CATEGORY_LAUNCHER) — من
+     * PackageManager نفسه، من غير تطبيقنا (com.saqoula.tv)، ومن غير أي قايمة ثابتة.
+     */
     fun launchableApps(context: Context): List<DeviceApp> {
         val manager = context.packageManager
-        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
-        val resolved = try {
-            manager.queryIntentActivities(intent, 0)
-        } catch (error: Exception) {
-            emptyList()
-        }
-        return resolved
-            .filter { it.activityInfo.packageName != context.packageName }
-            .map { info ->
-                DeviceApp(
-                    packageName = info.activityInfo.packageName,
-                    label = info.loadLabel(manager).toString(),
-                    icon = loadIcon(manager, info.activityInfo.packageName),
+        val own = setOf(context.packageName, "com.saqoula.tv")
+        val found = LinkedHashMap<String, DeviceApp>()
+        val categories = listOf(
+            Intent.CATEGORY_LEANBACK_LAUNCHER,
+            Intent.CATEGORY_LAUNCHER,
+        )
+        for (category in categories) {
+            val intent = Intent(Intent.ACTION_MAIN).addCategory(category)
+            val resolved = try {
+                manager.queryIntentActivities(intent, 0)
+            } catch (error: Exception) {
+                emptyList()
+            }
+            resolved.forEach { info ->
+                val pkg = info.activityInfo?.packageName ?: return@forEach
+                if (pkg in own || found.containsKey(pkg)) return@forEach
+                val label = try {
+                    info.loadLabel(manager).toString().trim()
+                } catch (error: Exception) {
+                    ""
+                }
+                found[pkg] = DeviceApp(
+                    packageName = pkg,
+                    label = label.ifBlank { pkg },
+                    icon = loadIcon(manager, pkg),
                 )
             }
-            .distinctBy { it.packageName }
-            .sortedBy { it.label }
+        }
+        val order = knownOrder.withIndex().associate { (index, pkg) -> pkg to index }
+        val collator = try {
+            Collator.getInstance(Locale("ar", "EG"))
+        } catch (error: Exception) {
+            Collator.getInstance()
+        }
+        return found.values.sortedWith { a, b ->
+            val ka = order[a.packageName]
+            val kb = order[b.packageName]
+            when {
+                ka != null && kb != null -> ka.compareTo(kb)
+                ka != null -> -1
+                kb != null -> 1
+                else -> collator.compare(a.label, b.label)
+            }
+        }
     }
 
+    /**
+     * 0.87.0: يفتح التطبيق بـ getLaunchIntentForPackage الأول، وبالاحتياطي مدخل
+     * الـleanback لو التطبيق TV ما عندوش launch intent عادي.
+     */
     fun launch(context: Context, packageName: String) {
-        val intent = context.packageManager.getLeanbackLaunchIntentForPackage(packageName)
-            ?: context.packageManager.getLaunchIntentForPackage(packageName)
+        val manager = context.packageManager
+        val intent = manager.getLaunchIntentForPackage(packageName)
+            ?: manager.getLeanbackLaunchIntentForPackage(packageName)
             ?: return
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         try {

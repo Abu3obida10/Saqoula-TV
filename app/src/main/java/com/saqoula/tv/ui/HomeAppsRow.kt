@@ -1,34 +1,36 @@
 package com.saqoula.tv.ui
 
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
-import android.widget.Toast
+import android.content.IntentFilter
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -37,6 +39,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.AppsRepository
 import com.saqoula.tv.data.DeviceApp
@@ -49,94 +55,98 @@ import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * صف تطبيقات الرئيسية 0.79.0 — تطبيقات الجهاز بس، والخانات على عرض الباند كله.
+ * صف تطبيقات الرئيسية 0.87.0 — تطبيقات الجهاز المثبتة فعلًا بس.
  *
- * الصف ده مكانه صف التطبيقات المثبتة على الشاشة/اللانشر فقط. القسم الديني مكانه
- * الدرج الجانبي، مش هنا. اللي مش متثبت من التطبيقات المعروفة بيظهر باهت ومعاه
- * «تثبيت» في آخر الصف، فما ياخدش خانة من المثبّت.
- */
-
-/** تطبيق معروف بيظهر في صف الرئيسية حتى لو لسه مش متثبت على الجهاز. */
-private data class KnownApp(val label: String, val glyph: String, val packageName: String)
-
-// التطبيقات المعروفة بأسمائها العربية وبنفس الترتيب دايًا. المثبّت منها بياخد أول
-// الصف، واللي مش متثبت في آخر الصف باهت ومعاه «تثبيت».
-private val knownApps = listOf(
-    KnownApp("يوتيوب", "▶", "com.google.android.youtube.tv"),
-    KnownApp("نتفليكس", "🎬", "com.netflix.ninja"),
-    KnownApp("شاهد", "🎥", "com.shahid.mbc.androidtv"),
-    KnownApp("ستارزبلاي", "★", "com.starzplay.tv"),
-    KnownApp("تود", "⚽", "com.tod.tv"),
-    KnownApp("بي إن", "🏆", "com.beinsports.androidtv"),
-    KnownApp("ثمانية", "🎙", "com.thmanyah.tv"),
-    KnownApp("إس إس سي", "⚑", "com.ssc.tv"),
-    KnownApp("برايم", "🎞", "com.amazon.amazonvideo.factory.tv"),
-)
-
-/** خانة في صف التطبيقات: تطبيق مثبّت على الجهاز، أو معروف لسه مش متثبت. */
-private data class AppSlot(
-    val label: String,
-    val glyph: String,
-    val packageName: String,
-    val installed: DeviceApp?,
-) {
-    val key: String get() = "slot:$packageName"
-}
-
-/**
- * ترتيب الصف:
- * 1) المعروفين المثبتين على الجهاز، بترتيب knownApps.
- * 2) أي تطبيق تاني متثبت وليه مدخل TV — بيتقرا من PackageManager (LEANBACK_LAUNCHER).
- * 3) المعروفين اللي مش متثبتين: آخر الصف، باهتين ومعاهم «تثبيت».
- */
-private fun appSlots(installed: List<DeviceApp>): List<AppSlot> {
-    val byPackage = installed.associateBy { it.packageName }
-    val ready = knownApps.mapNotNull { known ->
-        byPackage[known.packageName]?.let { app ->
-            AppSlot(known.label, known.glyph, known.packageName, app)
-        }
-    }
-    val knownPackages = knownApps.map { it.packageName }.toSet()
-    val others = installed
-        .filter { it.packageName !in knownPackages }
-        .map { app -> AppSlot(app.label.ifBlank { app.packageName }, "", app.packageName, app) }
-    val missing = knownApps
-        .filter { it.packageName !in byPackage }
-        .map { known -> AppSlot(known.label, known.glyph, known.packageName, null) }
-    return ready + others + missing
-}
-
-/**
- * صف التطبيقات: الخانات بتتقسم على عرض الباند كله بالتساوي — weight(1f) لكل خانة
- * ومن غير أي فواصل بينها — وكل خانة بارتفاع الباند كامل، فمفيش فراغ على اليمين ولا
- * تحت الصف.
+ * مفيش قايمة مبدئية ثابتة (برايم/شاهد/نتفليكس…): الصف بيتقرا من PackageManager
+ * (LEANBACK_LAUNCHER + LAUNCHER)، والمتثبت المعروف/الأكثر استخدامًا بياخد أول
+ * الصف وباقي تطبيقات الجهاز بعده. لو مفيش تطبيقات مثبتة بتظهر «مفيش تطبيقات
+ * مثبتة». اللي بيتشال/يتثبت بيحدّث الصف على طول (ON_RESUME + بثّ الباكدجات).
  */
 @Composable
 internal fun HomeAppsRow(
     apps: List<DeviceApp>,
     context: Context,
 ) {
-    val slots = remember(apps) { appSlots(apps) }
-    Row(
-        modifier = Modifier.fillMaxSize(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        slots.forEach { slot ->
-            key(slot.key) {
-                val app = slot.installed
+    var installed by remember { mutableStateOf(apps) }
+
+    LaunchedEffect(apps) {
+        installed = apps
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                installed = AppsRepository.launchableApps(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    DisposableEffect(context) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(ctx: Context?, intent: Intent?) {
+                installed = AppsRepository.launchableApps(context)
+            }
+        }
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_PACKAGE_ADDED)
+            addAction(Intent.ACTION_PACKAGE_REMOVED)
+            addAction(Intent.ACTION_PACKAGE_CHANGED)
+            addAction(Intent.ACTION_PACKAGE_REPLACED)
+            addDataScheme("package")
+        }
+        try {
+            ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        } catch (error: Exception) {
+            context.registerReceiver(receiver, filter)
+        }
+        onDispose {
+            try {
+                context.unregisterReceiver(receiver)
+            } catch (error: Exception) {
+                // مش مسجل
+            }
+        }
+    }
+
+    // AppPrefs مافيهاش قايمة تطبيقات مبدئية، فلو الجهاز رجّع صفر بنعرض رسالة بس.
+    if (installed.isEmpty()) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text(
+                text = "مفيش تطبيقات مثبتة",
+                color = Muted,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
+        return
+    }
+
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val count = installed.size
+        val gap = 12.dp
+        val preferredWidth = 104.dp
+        val totalNeeded = preferredWidth * count.toFloat() + gap * (count - 1).toFloat()
+        val tileWidth = if (totalNeeded <= maxWidth) {
+            ((maxWidth - gap * (count - 1).toFloat()) / count.toFloat()).coerceAtLeast(56.dp)
+        } else {
+            preferredWidth
+        }
+        LazyRow(
+            modifier = Modifier.fillMaxSize(),
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            items(items = installed, key = { app -> app.packageName }) { app ->
                 AppTile(
-                    label = slot.label,
-                    glyph = slot.glyph,
-                    icon = app?.icon,
-                    installed = app != null,
-                    onOpen = {
-                        if (app != null) {
-                            AppsRepository.launch(context, app.packageName)
-                        } else {
-                            openStore(context, slot.packageName, slot.label)
-                        }
-                    },
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                    label = app.label,
+                    icon = app.icon,
+                    onOpen = { AppsRepository.launch(context, app.packageName) },
+                    modifier = Modifier.width(tileWidth).fillParentMaxHeight(),
                 )
             }
         }
@@ -144,40 +154,13 @@ internal fun HomeAppsRow(
 }
 
 /**
- * بيفتح متجر بلاي على صفحة التطبيق نفسه (وبالاحتياطي على نتايج البحث باسمه)،
- * ولو المتجر مش متاح خالص رسالة عربية بدل الكراش.
- */
-private fun openStore(context: Context, packageName: String, label: String) {
-    val search = Uri.encode(label)
-    val attempts = listOf(
-        "market://details?id=$packageName",
-        "https://play.google.com/store/apps/details?id=$packageName",
-        "market://search?q=$search",
-        "https://play.google.com/store/search?q=$search",
-    )
-    for (url in attempts) {
-        try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-            return
-        } catch (error: Exception) {
-            // بنجرب اللي بعده
-        }
-    }
-    Toast.makeText(context, "المتجر مش متاح", Toast.LENGTH_SHORT).show()
-}
-
-/**
- * خانة تطبيق: خلفية زي كروت الرئيسية بالظبط، وإطار 2dp جوّه الخانة بيتلوّن ذهبي
- * بالفوكس من غير أي تكبير للخانة ولا زقّ للصف. الأيقونة 34dp والاسم عربي 14sp في
- * سطر واحد (ellipsis لو طال). اللي مش متثبت: الأيقونة باهتة وتحته «تثبيت»، والضغط
- * بيفتح المتجر.
+ * خانة تطبيق مثبّت: خلفية زي كروت الرئيسية، وإطار 2dp جوّه الخانة بيتلوّن ذهبي
+ * بالفوكس من غير أي تكبير للخانة. الأيقونة 34dp والاسم عربي 14sp في سطر واحد.
  */
 @Composable
 private fun AppTile(
     label: String,
-    glyph: String,
     icon: ImageBitmap?,
-    installed: Boolean,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -206,14 +189,12 @@ private fun AppTile(
                         bitmap = icon,
                         contentDescription = label,
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier
-                            .size(HomeMetrics.APPS_ICON_DP.dp)
-                            .alpha(if (installed) 1f else 0.45f),
+                        modifier = Modifier.size(HomeMetrics.APPS_ICON_DP.dp),
                     )
                 } else {
                     Text(
-                        text = glyph.ifBlank { label.take(1) },
-                        color = if (installed) Gold else Muted.copy(alpha = 0.6f),
+                        text = label.take(1),
+                        color = Gold,
                         fontSize = 24.sp,
                         maxLines = 1,
                         softWrap = false,
@@ -231,19 +212,6 @@ private fun AppTile(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            if (!installed) {
-                Text(
-                    text = "تثبيت",
-                    color = Gold.copy(alpha = 0.75f),
-                    fontSize = 10.sp,
-                    maxLines = 1,
-                    softWrap = false,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 1.dp),
-                )
-            }
         }
     }
 }
