@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T10:21:21+02:00",
+  "updated_at": "2026-12-17T15:48:26+02:00",
   "note": "قنوات تيليجرام اللي collector بيلف عليها كل رن. زوّد handle + kind (goals/news/channels) وهو يشتغل تلقائي. الروابط الخاصة بتتسجل هنا كـprivate_skipped.",
-  "channels_count": 33,
+  "channels_count": 47,
   "channels": [
     {
       "handle": "Koortk_Goals",
@@ -200,6 +200,90 @@
       "kind": "news",
       "seed": true,
       "added_at": "2026-12-16T00:57:47+02:00"
+    },
+    {
+      "handle": "worldsport2",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "vid0goal",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "YSMSPRZ",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "soccer_gooal",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "efoot_vids",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "fajersport",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "mo_gool",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "mulakhasatkora",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "alfatihie",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "koora4news",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "eplzgoals",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "TheGoalsZone",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "thepremiersleague",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
+    },
+    {
+      "handle": "worldcupsgoalz",
+      "kind": "goals",
+      "seed": true,
+      "added_at": "2026-12-17T15:48:26+02:00"
     }
   ],
   "private": [
