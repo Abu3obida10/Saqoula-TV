@@ -48,10 +48,65 @@ import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * 0.84.0: «قنوات المباراة» — كل القنوات اللي بتنقل الماتش ده بس (من fixtures.json -> channels)،
+ * 0.88.6: «قنوات المباراة» — كل القنوات اللي بتنقل الماتش ده بس (من fixtures.json -> channels)،
  * بالقمر والتردد والمعلق والمنصة، ومعاها زر «شاهد» لكل قناة (ChannelWatchRow).
- * لو الماتش مالوش غير قناة واحدة في القناة الأساسية، بتظهر هي بالترددات بتاعتها.
+ * اتشالت منها صفوف التنقّل الغلط اللي المتصفح سحبها من صفحات المواقع (المباريات ·
+ * الفيديوهات · الأخبار · الترتيب · الانتقالات · الإعدادات …) والعدّاد بقى العدد الحقيقي.
  */
+
+/** عناوين أقسام وتنقّل وحاجات مش قنوات خالص — مستخدمة في الشاشة والسكريبتات. */
+internal val BlockedChannelLabels = setOf(
+    "المباريات", "مباريات", "الفيديوهات", "فيديوهات", "الأخبار", "أخبار",
+    "الترتيب", "ترتيب", "الانتقالات", "انتقالات", "البث المباشر", "من نحن",
+    "اتصل بنا", "الرئيسية", "الإعدادات", "الأندية", "الأهداف", "النقاط",
+    "فاز", "تعادل", "اكتشاف المزيد", "اشتر خرائط", "اقرأ أخبار الرياضة",
+    "استكشف المدن", "اقرأ أدلة السفر", "اكتشف الثقافة", "آخر لقاءات جمعت الفريقين",
+    "آخر 5 مباريات لكل فريق",
+    "من اليمين: آخر مباراة · اضغط على الحرف لعرض التفاصيل",
+    "Do Not Sell or Share My Personal Information", "Discover more", "More",
+    "settings", "Settings",
+)
+
+internal fun isBlockedChannelLabel(raw: String?): Boolean {
+    val text = raw?.trim().orEmpty()
+    if (text.isEmpty()) return false
+    if (text in BlockedChannelLabels) return true
+    if (text.lowercase() in BlockedChannelLabels.map { it.lowercase() }) return true
+    if (text.length <= 1) return true
+    if (text.all { it.isDigit() || it == '.' || it == '-' || it == '/' || it == ' ' }) return true
+    if (Regex("""\d{4}-\d{2}-\d{2}""").matches(text)) return true
+    if (text.contains('·')) return true
+    if (text.length > 60) return true
+    if (text.startsWith("تقام مباراة")) return true
+    return false
+}
+
+/** قنوات الماتش الحقيقية بس: صفوف التنقّل والأرقام والتواريخ بتتشال قبل العرض. */
+internal fun cleanMatchChannels(fixture: Fixture): List<MatchChannel> {
+    val direct = fixture.channels.filter { channel ->
+        val name = channel.name ?: channel.nameAr ?: channel.nameEn
+        !name.isNullOrBlank() &&
+            !isBlockedChannelLabel(name) &&
+            !isBlockedChannelLabel(channel.nameAr) &&
+            !isBlockedChannelLabel(channel.nameEn) &&
+            !isBlockedChannelLabel(channel.commentator)
+    }
+    if (direct.isNotEmpty()) return direct
+    val singleLabel = channelArabicLabel(fixture.channel) ?: cleanName(fixture.channelEn)
+    if (isBlockedChannelLabel(fixture.channel) || isBlockedChannelLabel(singleLabel)) return emptyList()
+    if (singleLabel.isNullOrBlank() && fixture.satellites.isEmpty()) return emptyList()
+    return listOf(
+        MatchChannel(
+            name = fixture.channel ?: singleLabel,
+            nameAr = singleLabel,
+            nameEn = fixture.channelEn,
+            platform = fixture.platformAr ?: fixture.platform,
+            commentator = fixture.commentator,
+            satellites = fixture.satellites,
+        )
+    )
+}
+
 @Composable
 fun MatchChannelsScreen(
     fixtureKey: String,
@@ -73,8 +128,8 @@ fun MatchChannelsScreen(
     }
 
     val current = fixture
-    val channels = remember(current?.gameId, current?.channel) {
-        current?.let { channelsOf(it) }.orEmpty()
+    val channels = remember(current?.gameId, current?.channel, current?.channels) {
+        current?.let { cleanMatchChannels(it) }.orEmpty()
     }
     val matchTitle = current?.let { fx ->
         val home = cleanName(fx.homeAr) ?: fx.home
@@ -207,24 +262,4 @@ private fun MatchChannelCard(index: Int, channel: MatchChannel) {
             )
         }
     }
-}
-
-/** كل قنوات الماتش: قايمة channels من الداتا، أو القناة الأساسية وتردداتها لو القايمة فاضية. */
-private fun channelsOf(fixture: Fixture): List<MatchChannel> {
-    val direct = fixture.channels.filter { channel ->
-        !channel.name.isNullOrBlank() || !channel.nameAr.isNullOrBlank() || !channel.nameEn.isNullOrBlank()
-    }
-    if (direct.isNotEmpty()) return direct
-    val singleLabel = channelArabicLabel(fixture.channel) ?: cleanName(fixture.channelEn)
-    if (singleLabel.isNullOrBlank() && fixture.satellites.isEmpty()) return emptyList()
-    return listOf(
-        MatchChannel(
-            name = fixture.channel ?: singleLabel,
-            nameAr = singleLabel,
-            nameEn = fixture.channelEn,
-            platform = fixture.platformAr ?: fixture.platform,
-            commentator = fixture.commentator,
-            satellites = fixture.satellites,
-        )
-    )
 }
