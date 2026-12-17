@@ -1,10 +1,9 @@
 package com.saqoula.tv.ui
 
 import androidx.compose.foundation.layout.PaddingValues
-
-import com.saqoula.tv.ui.theme.DeepNavy
-
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.zIndex
+import com.saqoula.tv.ui.theme.DeepNavy
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -13,7 +12,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -65,9 +63,18 @@ import kotlinx.coroutines.withContext
  * بتنزل صف صف وهي بترجع. «نسخ التقرير» بيحفظ ملف txt في filesDir/reports
  * وبيعرض مساره وبيحط نصه على الحافظة، وفي الآخر سجل الأخطاء بآخر 20 سطر
  * وزرار «امسح السجل».
+ *
+ * 0.88.0 — زرار «الفحص الذاتي» بيفتح شاشة SelfCheckScreen: فحص كل ملفات
+ * البيانات بالتفصيل (تغطية الحقول + مقارنة fixtures بـ match_center + جدول
+ * بكل مباراة فيها نقص + تصدير JSON و CSV).
  */
 @Composable
 fun DiagnosticsScreen(onBack: () -> Unit) {
+    var showSelfCheck by remember { mutableStateOf(false) }
+    if (showSelfCheck) {
+        SelfCheckScreen(onBack = { showSelfCheck = false })
+        return
+    }
     BackHandler { onBack() }
 
     val context = LocalContext.current
@@ -191,6 +198,7 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
                     label = if (scanning) "بيفحص…" else "فحص شامل",
                     onAction = { startScan() },
                 )
+                ChipButton(label = "الفحص الذاتي", onAction = { showSelfCheck = true })
                 ChipButton(label = "نسخ التقرير", onAction = { saveReport() })
                 ChipButton(label = "امسح السجل", onAction = { clearLog() })
                 Text(

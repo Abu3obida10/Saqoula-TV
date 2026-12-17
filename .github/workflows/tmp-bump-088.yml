@@ -1,0 +1,33 @@
+name: Bump 0.88.0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Bump version and remove this workflow
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path('app/build.gradle.kts')
+          s = p.read_text()
+          s = re.sub(r'versionCode\s*=\s*\d+', 'versionCode = 110', s, count=1)
+          s = re.sub(r'versionName\s*=\s*"[^"]*"', 'versionName = "0.88.0"', s, count=1)
+          p.write_text(s)
+          w = pathlib.Path('.github/workflows/tmp-bump-088.yml')
+          if w.exists():
+              w.unlink()
+          PY
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "0.88.0: الفحص الذاتي للبيانات + رفع النسخة"
+          git push origin main
