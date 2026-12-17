@@ -1,0 +1,41 @@
+name: probe chm
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: |
+          python3 - <<'PY'
+          import urllib.request, re, html, json
+          req = urllib.request.Request('https://live-feed.net/tv-guide', headers={'User-Agent': 'Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 Chrome/120 Safari/537.36'})
+          page = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+          print('LEN', len(page), 'counts', {k: page.count(k) for k in ['data-chm', 'sch-chm', 'chm', 'd89d2788c969', 'data-full-channels']})
+          for marker in ['d89d2788c969', 'data-chm=', 'full-channels', 'const chm', 'channelsMap', 'chmMap']:
+              i = page.find(marker)
+              print('MARK', marker, 'at', i)
+              if i >= 0:
+                  print('CTX', page[max(0, i-300):i+500].replace('\n', ' ')[:800])
+          srcs = re.findall(r'<script[^>]+src="([^"]+)"', page)
+          print('SCRIPTS', len(srcs), srcs[:20])
+          for src in srcs[:20]:
+              if src.startswith('/'):
+                  src = 'https://live-feed.net' + src
+              elif not src.startswith('http'):
+                  src = 'https://live-feed.net/' + src
+              try:
+                  js = urllib.request.urlopen(urllib.request.Request(src, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20).read().decode('utf-8', 'replace')
+              except Exception as e:
+                  print('JSERR', src, type(e).__name__)
+                  continue
+              hits = [k for k in ['d89d2788c969', 'data-chm', 'sch-chm', 'sch-chm-icon'] if k in js]
+              if hits:
+                  print('JS', src, len(js), hits)
+                  for k in hits[:1]:
+                      i2 = js.find(k)
+                      print('JSCTX', js[max(0,i2-400):i2+800].replace('\n', ' ')[:1200])
+          PY
