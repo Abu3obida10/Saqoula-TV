@@ -1476,9 +1476,36 @@
     "last5": 77,
     "standings": 71
    }
+  },
+  "livefeed": {
+   "status": "ok_no_match",
+   "url": "https://live-feed.net/tv-guide",
+   "matched": 0,
+   "channels_added": 0,
+   "fields_added": 0,
+   "notes": [
+    "مفيش article.sch-match في الصفحة"
+   ],
+   "http_status": 200,
+   "blocked": false,
+   "headed": false,
+   "challenge_passed": null,
+   "source": "browser-live-feed",
+   "elapsed_s": 94.2,
+   "finished_at": "2026-12-17T13:53:08.704325+02:00",
+   "window_after": {
+    "channels": 35,
+    "satellites": 31,
+    "commentator": 23,
+    "referee": 43,
+    "venue": 77,
+    "lineups": 52,
+    "last5": 77,
+    "standings": 71
+   }
   }
  },
- "updated_at": "2026-12-17T13:51:32.505665+02:00",
+ "updated_at": "2026-12-17T13:53:08.704700+02:00",
  "window": {
   "back_days": 4,
   "ahead_days": 7,
@@ -1491,10 +1518,10 @@
    "satellites": 31,
    "commentator": 23,
    "referee": 43,
-   "venue": 71,
+   "venue": 77,
    "lineups": 52,
-   "last5": 0,
-   "standings": 0
+   "last5": 77,
+   "standings": 71
   },
   "all": {
    "channel": 35,
@@ -1503,13 +1530,13 @@
    "commentator_ar": 23,
    "referee": 43,
    "referee_ar": 42,
-   "venue": 65,
-   "venue_ar": 71,
+   "venue": 77,
+   "venue_ar": 72,
    "lineups": 0,
-   "last5_home": 0,
-   "last5_away": 0,
-   "standings_home": 0,
-   "standings_away": 0
+   "last5_home": 77,
+   "last5_away": 77,
+   "standings_home": 71,
+   "standings_away": 71
   }
  },
  "after": {
