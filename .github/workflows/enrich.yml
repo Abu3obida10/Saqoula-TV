@@ -44,6 +44,13 @@ jobs:
         timeout-minutes: 4
         run: python scripts/fill_channels_from_cache.py
 
+      # ربط القنوات بتردداتها وأقمارها من channels.json + تعبئة الحقول العربية الناقصة
+      # (commentator_ar / referee_ar / venue_ar) من official/worker/live-feed — بدون تأليف
+      - name: Enrich match channels and Arabic fields
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/enrich_match_channels.py
+
       # توسيع الترتيب ببطولات الوركر اللي فيها جدول (زيادة بس)
       - name: Enrich standings from worker
         continue-on-error: true
