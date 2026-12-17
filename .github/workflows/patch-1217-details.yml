@@ -1,0 +1,23 @@
+name: Patch 1217 details
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply 1217 patch
+        run: |
+          set -e
+          python3 tools/apply_1217_details.py
+          git config user.name "saqoula-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "0.88.6: مشغل الأهداف ملء الشاشة + تنظيف قنوات المباراة + آخر 5 مباريات وقص تلقائي"
+          git pull --rebase origin main
+          git push
