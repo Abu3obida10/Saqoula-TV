@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-17T10:20:53+02:00",
+  "updated_at": "2026-12-17T17:49:54+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "google": 33
+    "google": 212
   },
   "providers_order": [
     "google_unofficial",
@@ -17,55 +17,59 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 339,
-    "translated_now": 33,
-    "from_cache": 306,
+    "texts_considered": 298,
+    "translated_now": 212,
+    "from_cache": 86,
     "from_official_names": 13,
-    "skipped_already_arabic": 305,
+    "skipped_already_arabic": 324,
     "failed": 0,
-    "http_requests": 36,
-    "cache_entries": 1197,
-    "seconds": 49.1
+    "http_requests": 226,
+    "cache_entries": 1469,
+    "seconds": 258.5
   },
   "files": {
     "news.json": {
-      "translated": 33,
-      "from_cache": 304,
+      "translated": 208,
+      "from_cache": 81,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 216,
+      "skipped_arabic": 199,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {
-        "title_ar": 164,
-        "summary_ar": 161,
-        "body_ar": 12
+        "title_ar": 139,
+        "summary_ar": 136,
+        "body_ar": 14
       },
-      "items": 398,
+      "items": 397,
       "items_before_filter": 400,
-      "non_sport_removed": 2,
+      "non_sport_removed": 3,
       "dupes_removed": 0,
       "langs": {
-        "ar": 216,
-        "es": 256,
-        "en": 81
+        "ar": 199,
+        "en": 81,
+        "es": 208
       }
     },
     "news_telegram.json": {
-      "translated": 0,
-      "from_cache": 0,
+      "translated": 4,
+      "from_cache": 3,
       "official": 0,
       "failed": 0,
-      "skipped_arabic": 89,
+      "skipped_arabic": 125,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
-      "fields": {},
-      "items": 89,
-      "items_before_filter": 89,
+      "fields": {
+        "title_ar": 7
+      },
+      "items": 132,
+      "items_before_filter": 132,
       "non_sport_removed": 0,
       "dupes_removed": 0,
       "langs": {
-        "ar": 89
+        "ar": 125,
+        "en": 6,
+        "es": 1
       }
     },
     "match_previews.json": {
@@ -79,7 +83,7 @@
       "fields": {
         "channel_ar": 15
       },
-      "items": 236
+      "items": 341
     }
   },
   "arabic_fields_fixed": {

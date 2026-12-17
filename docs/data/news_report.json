@@ -1,51 +1,52 @@
 {
- "updated_at": "2026-12-17T10:19:47+02:00",
+ "updated_at": "2026-12-17T17:45:10+02:00",
  "window_hours": 72,
- "raw_before_sport_filter": 1035,
- "non_sport_removed": 122,
+ "raw_before_sport_filter": 1169,
+ "non_sport_removed": 129,
  "removed_per_source": {
-  "اليوم السابع": 78,
+  "اليوم السابع": 75,
   "بي بي سي عربي": 13,
-  "AS": 10,
+  "AS": 12,
+  "في الجول": 8,
+  "يلا كورة": 6,
+  "Marca": 5,
   "d_s29": 5,
-  "في الجول": 4,
-  "يلا كورة": 3,
-  "Marca": 3,
-  "كووورة": 2,
-  "Fabrizio Romano": 1,
+  "الجزيرة نت": 2,
   "onsidear2": 1,
   "PSG_Arabic_3": 1,
   "Arsenal_Arabic_Channel": 1
  },
- "existing_reused": 422,
- "raw_in_window": 913,
- "telegram_in_window": 153,
- "telegram_after_filter": 153,
+ "existing_reused": 512,
+ "raw_in_window": 1040,
+ "telegram_in_window": 195,
+ "telegram_after_filter": 195,
  "telegram_removed": 0,
- "telegram_complete": 67,
- "after_dedupe": 545,
+ "telegram_complete": 68,
+ "after_dedupe": 745,
  "selected": 400,
- "with_full_text": 114,
- "teams_with_news": 92,
+ "with_full_text": 164,
+ "teams_with_news": 104,
  "per_source": {
-  "AS": 80,
+  "AS": 75,
   "تيليجرام": 71,
-  "Marca": 68,
-  "في الجول": 59,
-  "يلا كورة": 41,
-  "كووورة": 27,
-  "Sky Sports": 25,
-  "اليوم السابع": 14,
-  "Fabrizio Romano": 9,
-  "الجزيرة نت": 6
+  "Marca": 62,
+  "Sky Sports": 42,
+  "كووورة": 41,
+  "في الجول": 35,
+  "يلا كورة": 28,
+  "الجزيرة نت": 17,
+  "اليوم السابع": 13,
+  "ريال مدريد الرسمي": 7,
+  "Fabrizio Romano": 5,
+  "مانشستر يونايتد الرسمي": 4
  },
  "per_category": {
-  "خبر": 183,
-  "مباراة": 148,
-  "ميركاتو": 26,
-  "تصريح": 18,
-  "إصابة": 13,
-  "تحليل": 12
+  "خبر": 197,
+  "مباراة": 123,
+  "ميركاتو": 36,
+  "تصريح": 22,
+  "إصابة": 15,
+  "تحليل": 7
  },
  "source_status": [
   {
@@ -63,14 +64,14 @@
   {
    "source": "يلا كورة",
    "status": "ok",
-   "items": 68,
+   "items": 66,
    "url": "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://www.yallakora.com/rss/1.0/news.aspx",
     "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
    "error": "ParseError: not well-formed (invalid token): line 8, column 18",
-   "skipped_old": 32,
+   "skipped_old": 34,
    "skipped_undated": 0
   },
   {
@@ -89,14 +90,14 @@
   {
    "source": "اليوم السابع",
    "status": "ok",
-   "items": 80,
+   "items": 83,
    "url": "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://youm7.com/rss/SectionRss?SectionID=298",
     "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
    "error": null,
-   "skipped_old": 20,
+   "skipped_old": 17,
    "skipped_undated": 20
   },
   {
@@ -152,14 +153,14 @@
   {
    "source": "AS",
    "status": "ok",
-   "items": 99,
+   "items": 100,
    "url": "https://news.google.com/rss/search?q=site:as.com&hl=es&gl=ES&ceid=ES:es",
    "tried": [
     "https://feeds.as.com/as/portada",
     "https://news.google.com/rss/search?q=site:as.com&hl=es&gl=ES&ceid=ES:es"
    ],
    "error": "HTTPError: HTTP Error 403: Forbidden",
-   "skipped_old": 1,
+   "skipped_old": 0,
    "skipped_undated": 0
   },
   {
@@ -189,191 +190,15 @@
   {
    "source": "Fabrizio Romano",
    "status": "ok",
-   "items": 31,
+   "items": 30,
    "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
    "tried": [
     "https://nitter.net/FabrizioRomano/rss",
     "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
    ],
    "error": "HTTPError: HTTP Error 410: Gone",
-   "skipped_old": 69,
+   "skipped_old": 70,
    "skipped_undated": 0
   }
- ],
- "browser_sites": [
-  {
-   "source": "Marca",
-   "status": "ok",
-   "url": "https://www.marca.com/futbol.html",
-   "rows": 136,
-   "kept": 69,
-   "tried": [
-    "https://www.marca.com/futbol.html"
-   ],
-   "errors": [],
-   "via": "strict",
-   "new": 15
-  },
-  {
-   "source": "AS",
-   "status": "failed",
-   "url": "https://as.com/",
-   "rows": 0,
-   "kept": 0,
-   "tried": [
-    "https://as.com/futbol/",
-    "https://as.com/"
-   ],
-   "errors": [
-    "no article rows matched"
-   ],
-   "via": "strict",
-   "new": 0
-  },
-  {
-   "source": "Sky Sports",
-   "status": "ok",
-   "url": "https://www.skysports.com/football",
-   "rows": 94,
-   "kept": 49,
-   "tried": [
-    "https://www.skysports.com/football/news",
-    "https://www.skysports.com/football"
-   ],
-   "errors": [],
-   "via": "relaxed",
-   "new": 15
-  },
-  {
-   "source": "Fabrizio Romano",
-   "status": "ok",
-   "url": "https://www.fabrizioromano.com/",
-   "rows": 9,
-   "kept": 3,
-   "tried": [
-    "https://fabrizioromano.com/",
-    "https://fabrizioromano.com/news",
-    "https://www.fabrizioromano.com/"
-   ],
-   "errors": [],
-   "via": "strict",
-   "new": 3
-  },
-  {
-   "source": "الجزيرة نت",
-   "status": "ok",
-   "url": "https://www.aljazeera.net/sport",
-   "rows": 64,
-   "kept": 39,
-   "tried": [
-    "https://www.aljazeera.net/sport"
-   ],
-   "errors": [],
-   "via": "strict",
-   "new": 15
-  },
-  {
-   "source": "ريال مدريد الرسمي",
-   "status": "ok",
-   "url": "https://www.realmadrid.com/en-US",
-   "rows": 38,
-   "kept": 22,
-   "tried": [
-    "https://www.realmadrid.com/en-US/news",
-    "https://www.realmadrid.com/en-US/football/first-team/news",
-    "https://www.realmadrid.com/en-US"
-   ],
-   "errors": [],
-   "via": "strict",
-   "new": 15
-  },
-  {
-   "source": "مانشستر يونايتد الرسمي",
-   "status": "ok",
-   "url": "https://www.manutd.com/",
-   "rows": 86,
-   "kept": 43,
-   "tried": [
-    "https://www.manutd.com/en/news",
-    "https://www.manutd.com/en-US/news",
-    "https://www.manutd.com/"
-   ],
-   "errors": [],
-   "via": "strict",
-   "new": 15
-  },
-  {
-   "source": "الأهلي الرسمي",
-   "status": "failed",
-   "url": "https://www.alahly.com/en/news",
-   "rows": 0,
-   "kept": 0,
-   "tried": [
-    "https://www.alahly.com/",
-    "https://www.alahly.com/ar/news",
-    "https://www.alahly.com/en/news"
-   ],
-   "errors": [
-    "no article rows matched"
-   ],
-   "via": "strict",
-   "new": 0
-  }
- ],
- "browser_last_run": "2026-12-17T13:27:11+02:00",
- "browser_added_items": 78,
- "browser_added_team_entries": 57,
- "browser_before_count": 510,
- "browser_after_count": 498,
- "browser_before_sources": {
-  "Marca": 83,
-  "AS": 80,
-  "تيليجرام": 71,
-  "في الجول": 59,
-  "يلا كورة": 41,
-  "Sky Sports": 40,
-  "كووورة": 27,
-  "الجزيرة نت": 19,
-  "ريال مدريد الرسمي": 15,
-  "مانشستر يونايتد الرسمي": 15,
-  "اليوم السابع": 14,
-  "Fabrizio Romano": 12,
-  "d_s29": 8,
-  "PSG_Arabic_3": 5,
-  "Arsenal_Arabic_Channel": 4,
-  "Ahly_News72": 3,
-  "Milan_Arabic": 3,
-  "GOOL53": 3,
-  "YSMSPRZ72": 2,
-  "onsidear2": 2,
-  "RealMadrIdArabic18": 2,
-  "mercato077": 1,
-  "fastergoal30": 1
- },
- "browser_after_sources": {
-  "AS": 80,
-  "Marca": 78,
-  "تيليجرام": 71,
-  "في الجول": 59,
-  "يلا كورة": 41,
-  "Sky Sports": 37,
-  "كووورة": 27,
-  "الجزيرة نت": 19,
-  "مانشستر يونايتد الرسمي": 15,
-  "ريال مدريد الرسمي": 14,
-  "اليوم السابع": 14,
-  "Fabrizio Romano": 9,
-  "d_s29": 8,
-  "PSG_Arabic_3": 5,
-  "Arsenal_Arabic_Channel": 4,
-  "Ahly_News72": 3,
-  "Milan_Arabic": 3,
-  "GOOL53": 3,
-  "YSMSPRZ72": 2,
-  "onsidear2": 2,
-  "RealMadrIdArabic18": 2,
-  "mercato077": 1,
-  "fastergoal30": 1
- },
- "browser_removed_items": 12
+ ]
 }
