@@ -18,9 +18,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -109,9 +109,10 @@ fun QuranScreen(
         }
     }
     // 0.88.7: قائمة السور كلها في المشغّل الموحّد — «التالي/السابق» والمتابعة التلقائية.
-    val surahListState = remember(surahs) {
+    val surahListState = rememberLazyListState()
+    LaunchedEffect(surahs) {
         val savedIndex = surahs.indexOfFirst { it.id == lastPickedSurah }
-        LazyListState(initialFirstVisibleItemIndex = if (savedIndex > 0) savedIndex - 1 else 0)
+        if (savedIndex > 0) surahListState.scrollToItem(savedIndex - 1)
     }
     val queue = remember(surahs, moshaf, reciter) {
         val target = moshaf
