@@ -1,0 +1,27 @@
+{
+  "updated_at": "2026-12-17T13:50:00+02:00",
+  "note": "حسابات X الرياضية اللي collector بيلف عليها للأهداف والملخصات. زوّد handle + kind.",
+  "accounts_count": 20,
+  "accounts": [
+    {"handle": "FabrizioRomano", "kind": "news"},
+    {"handle": "David_Ornstein", "kind": "news"},
+    {"handle": "SkySportsNews", "kind": "news"},
+    {"handle": "BBCSport", "kind": "news"},
+    {"handle": "ESPNFC", "kind": "news"},
+    {"handle": "goal", "kind": "goals"},
+    {"handle": "433", "kind": "goals"},
+    {"handle": "Transfermarkt", "kind": "news"},
+    {"handle": "Yallakora", "kind": "goals"},
+    {"handle": "FilGoal", "kind": "goals"},
+    {"handle": "KingFut", "kind": "news"},
+    {"handle": "AhlyNews", "kind": "goals"},
+    {"handle": "ZamalekNews", "kind": "goals"},
+    {"handle": "AlNassrFC_EN", "kind": "goals"},
+    {"handle": "realmadriden", "kind": "goals"},
+    {"handle": "ManUtd", "kind": "goals"},
+    {"handle": "LFC", "kind": "goals"},
+    {"handle": "Arsenal", "kind": "goals"},
+    {"handle": "PSG_inside", "kind": "goals"},
+    {"handle": "FCBarcelona", "kind": "goals"}
+  ]
+}
