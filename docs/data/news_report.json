@@ -1,52 +1,55 @@
 {
- "updated_at": "2026-12-17T17:45:10+02:00",
+ "updated_at": "2026-12-17T22:29:22+02:00",
  "window_hours": 72,
- "raw_before_sport_filter": 1169,
- "non_sport_removed": 129,
+ "raw_before_sport_filter": 1130,
+ "non_sport_removed": 132,
  "removed_per_source": {
-  "اليوم السابع": 75,
-  "بي بي سي عربي": 13,
-  "AS": 12,
+  "اليوم السابع": 70,
+  "بي بي سي عربي": 12,
+  "AS": 11,
+  "يلا كورة": 10,
   "في الجول": 8,
-  "يلا كورة": 6,
-  "Marca": 5,
   "d_s29": 5,
-  "الجزيرة نت": 2,
+  "كووورة": 4,
+  "Marca": 4,
+  "BBCSport": 4,
+  "Sky Sports": 1,
   "onsidear2": 1,
   "PSG_Arabic_3": 1,
   "Arsenal_Arabic_Channel": 1
  },
- "existing_reused": 512,
- "raw_in_window": 1040,
- "telegram_in_window": 195,
- "telegram_after_filter": 195,
+ "existing_reused": 449,
+ "raw_in_window": 998,
+ "telegram_in_window": 211,
+ "telegram_after_filter": 211,
  "telegram_removed": 0,
- "telegram_complete": 68,
- "after_dedupe": 745,
+ "telegram_complete": 52,
+ "after_dedupe": 741,
  "selected": 400,
- "with_full_text": 164,
- "teams_with_news": 104,
+ "with_full_text": 146,
+ "teams_with_news": 103,
  "per_source": {
-  "AS": 75,
-  "تيليجرام": 71,
-  "Marca": 62,
-  "Sky Sports": 42,
-  "كووورة": 41,
-  "في الجول": 35,
-  "يلا كورة": 28,
-  "الجزيرة نت": 17,
-  "اليوم السابع": 13,
+  "Marca": 71,
+  "AS": 68,
+  "تيليجرام": 54,
+  "Sky Sports": 47,
+  "يلا كورة": 37,
+  "في الجول": 36,
+  "كووورة": 31,
+  "الجزيرة نت": 21,
+  "اليوم السابع": 16,
   "ريال مدريد الرسمي": 7,
-  "Fabrizio Romano": 5,
-  "مانشستر يونايتد الرسمي": 4
+  "Fabrizio Romano": 6,
+  "مانشستر يونايتد الرسمي": 4,
+  "BBCSport": 2
  },
  "per_category": {
-  "خبر": 197,
-  "مباراة": 123,
-  "ميركاتو": 36,
-  "تصريح": 22,
-  "إصابة": 15,
-  "تحليل": 7
+  "خبر": 209,
+  "مباراة": 100,
+  "ميركاتو": 37,
+  "تصريح": 25,
+  "إصابة": 20,
+  "تحليل": 9
  },
  "source_status": [
   {
@@ -64,14 +67,14 @@
   {
    "source": "يلا كورة",
    "status": "ok",
-   "items": 66,
+   "items": 71,
    "url": "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://www.yallakora.com/rss/1.0/news.aspx",
     "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
    "error": "ParseError: not well-formed (invalid token): line 8, column 18",
-   "skipped_old": 34,
+   "skipped_old": 29,
    "skipped_undated": 0
   },
   {
@@ -90,20 +93,20 @@
   {
    "source": "اليوم السابع",
    "status": "ok",
-   "items": 83,
+   "items": 84,
    "url": "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://youm7.com/rss/SectionRss?SectionID=298",
     "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
    "error": null,
-   "skipped_old": 17,
+   "skipped_old": 16,
    "skipped_undated": 20
   },
   {
    "source": "الجزيرة نت",
    "status": "ok",
-   "items": 3,
+   "items": 6,
    "url": "https://www.aljazeera.net/rss",
    "tried": [
     "https://www.aljazeera.net/rss"
@@ -115,13 +118,13 @@
   {
    "source": "بي بي سي عربي",
    "status": "ok",
-   "items": 13,
+   "items": 12,
    "url": "https://feeds.bbci.co.uk/arabic/sport/rss.xml",
    "tried": [
     "https://feeds.bbci.co.uk/arabic/sport/rss.xml"
    ],
    "error": null,
-   "skipped_old": 12,
+   "skipped_old": 11,
    "skipped_undated": 0
   },
   {
@@ -140,14 +143,14 @@
   {
    "source": "Marca",
    "status": "ok",
-   "items": 99,
+   "items": 100,
    "url": "https://news.google.com/rss/search?q=site:marca.com&hl=es&gl=ES&ceid=ES:es",
    "tried": [
     "https://e00-marca.uecdn.es/rss/portada.xml",
     "https://news.google.com/rss/search?q=site:marca.com&hl=es&gl=ES&ceid=ES:es"
    ],
    "error": null,
-   "skipped_old": 77,
+   "skipped_old": 76,
    "skipped_undated": 0
   },
   {
@@ -190,14 +193,14 @@
   {
    "source": "Fabrizio Romano",
    "status": "ok",
-   "items": 30,
+   "items": 29,
    "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
    "tried": [
     "https://nitter.net/FabrizioRomano/rss",
     "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
    ],
    "error": "HTTPError: HTTP Error 410: Gone",
-   "skipped_old": 70,
+   "skipped_old": 71,
    "skipped_undated": 0
   }
  ]
