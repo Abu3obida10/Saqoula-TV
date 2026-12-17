@@ -1,0 +1,24 @@
+name: _tmp lftv patch
+on:
+  push:
+    branches: [data/lftv-channels-1218]
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data/lftv-channels-1218
+          fetch-depth: 0
+      - name: Apply lftv channels and commit
+        run: |
+          set -e
+          python3 scripts/_tmp_lftv_patch.py | tail -1
+          git config user.name "saqoula-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/data/fixtures.json docs/data/fixtures_upcoming.json
+          git rm .github/workflows/_tmp_lftv_patch.yml scripts/_tmp_lftv_patch.py
+          git commit -m "data(lftv): merge livefootballtv channels 18-24 Dec + Arsenal x Man Utd [skip ci]"
+          git push
