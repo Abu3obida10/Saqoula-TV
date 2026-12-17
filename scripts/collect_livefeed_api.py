@@ -17,6 +17,7 @@ import json
 import pathlib
 import re
 import sys
+import time
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -134,19 +135,38 @@ def main():
     idmap = {}
     if ids:
         idmap = {}
-        hdrs = {"User-Agent": UA, "Content-Type": "application/json", "Accept": "*/*", "Origin": "https://live-feed.net", "Referer": URL}
         for scope_id in ids:
-            payload = {"mode": "details", "matches": [str(scope_id)], "revision": revision}
-            body = json.dumps(payload).encode()
-            req = urllib.request.Request("https://live-feed.net/api/gallery/guide/channels", data=body, headers=hdrs, method="POST")
+            time.sleep(2)
+            jar2 = http.cookiejar.CookieJar()
+            op2 = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar2))
             try:
-                raw = opener.open(req, timeout=45).read().decode("utf-8", "replace")
+                pg = get(URL, op2).read().decode("utf-8", "replace")
+                m2 = re.search(r'<meta[^>]*id="fk-challenge"[^>]*>', pg)
+                ch = None
+                if m2:
+                    cm = re.search(r'content="([^"]+)"', m2.group(0))
+                    ch = cm.group(1) if cm else None
+                g2 = get("https://live-feed.net/api/gallery/guide", op2, {"If-None-Match": "\"" + revision + "\""})
+                rev2 = g2.headers.get("x-gallery-revision") or revision
+                if g2.headers.get("x-gallery-challenge"):
+                    ch = g2.headers.get("x-gallery-challenge")
+                g2.read()
+                if not ch:
+                    print("no challenge", scope_id)
+                    continue
+                sreq = urllib.request.Request("https://live-feed.net/api/key/session", data=ch.encode(), headers={"User-Agent": UA, "Content-Type": "text/plain;charset=UTF-8", "Origin": "https://live-feed.net", "Referer": URL}, method="POST")
+                op2.open(sreq, timeout=45).read()
+                payload = {"mode": "details", "matches": [str(scope_id)], "revision": rev2}
+                body = json.dumps(payload).encode()
+                hdrs = {"User-Agent": UA, "Content-Type": "application/json", "Accept": "*/*", "Origin": "https://live-feed.net", "Referer": URL}
+                req = urllib.request.Request("https://live-feed.net/api/gallery/guide/channels", data=body, headers=hdrs, method="POST")
+                raw = op2.open(req, timeout=45).read().decode("utf-8", "replace")
                 part = json.loads(raw)
                 if isinstance(part, dict):
                     idmap.update(part)
-                print("ok", scope_id, len(raw))
-            except urllib.error.HTTPError as error:
-                print("http", scope_id, error.code, error.read().decode("utf-8", "replace")[:80])
+                print("ok", scope_id, len(raw), list(part.keys())[:2] if isinstance(part, dict) else None)
+            except Exception as error:
+                print("err", scope_id, type(error).__name__, str(error)[:80])
     fx = json.loads(FIXTURES.read_text(encoding="utf-8"))
     matches = fx.get("matches") or []
     rows_report = []
