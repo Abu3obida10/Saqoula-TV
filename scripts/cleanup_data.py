@@ -23,7 +23,6 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
-from sanitize_fixtures import sanitize_fixture_doc  # noqa: E402
 
 CAIRO = timezone(timedelta(hours=2))
 DATA = "docs/data"
@@ -264,7 +263,6 @@ def main():
         "fields_removed": [], "fields_removed_count": 0,
         "links_checked": 0, "links_dead": [], "links_removed": 0,
         "assets_missing": [], "assets_removed": 0, "errors": [],
-        "bad_names_cleaned": [],
     }
     loaded, all_rows = [], []
     for name in ("fixtures.json", "fixtures_upcoming.json", "results_recent.json",
@@ -273,10 +271,6 @@ def main():
         obj = read_json(path)
         if obj is None:
             continue
-        if name == "fixtures.json":
-            cleaned_names = sanitize_fixture_doc(obj)
-            if cleaned_names:
-                report["bad_names_cleaned"] = cleaned_names
         lists = [("", obj)] if isinstance(obj, list) else \
             [(k, obj[k]) for k in ("matches", "results", "rows") if isinstance(obj.get(k), list)]
         for k, rows in lists:
