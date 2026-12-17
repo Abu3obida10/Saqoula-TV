@@ -13422,7 +13422,7 @@
    "home_score": 1,
    "away_score": 4,
    "venue": "MEWA ARENA",
-   "venue_ar": null,
+   "venue_ar": "ساحة ميوا",
    "referee": "Sascha Stegemann",
    "referee_ar": null,
    "attendance": 32200,
@@ -13651,7 +13651,8 @@
    "lineup": null,
    "source": "365scores.com",
    "details_source": "madrid-live worker + 365scores (details)",
-   "details_checked_at": "2026-12-16T00:28:33.714349+02:00"
+   "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
+   "venue_ar_source": "same_venue:match_previews.json"
   },
   {
    "game_id": 4732597,

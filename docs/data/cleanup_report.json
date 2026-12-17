@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T22:46:25+02:00",
+ "updated_at": "2026-12-17T23:11:52+02:00",
  "rule": "التنظيف بيشيل اللي ميت بس: صف مكرر، حقل تزييني فاضي في كل الصفوف (SAFE_STRIP)، ورابط بيرجع 404/410. حقول التطبيق الأساسية ما بتتشالش. مفيش حقل بيتملى بقيمة مخترعة.",
  "files": {
   "fixtures.json#matches": {
@@ -30,24 +30,8 @@
  "duplicates": [],
  "duplicates_merged": 0,
  "fields_merged": 0,
- "fields_removed": [
-  {
-   "file": "fixtures_upcoming.json#matches",
-   "fields": [
-    "channel_en",
-    "platform",
-    "platform_ar"
-   ]
-  },
-  {
-   "file": "results_recent.json#matches",
-   "fields": [
-    "platform",
-    "platform_ar"
-   ]
-  }
- ],
- "fields_removed_count": 5,
+ "fields_removed": [],
+ "fields_removed_count": 0,
  "links_checked": 300,
  "links_dead": [],
  "links_removed": 0,
@@ -55,14 +39,6 @@
  "assets_removed": 0,
  "errors": [],
  "bad_names_cleaned": [
-  {
-   "scope": "matches",
-   "game_id": 4828845,
-   "field": "commentator",
-   "old": "تعليق انجليزي",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
   {
    "scope": "matches",
    "game_id": 4828845,
@@ -78,30 +54,6 @@
    "old": "تعليق انجليزي",
    "new": null,
    "why": "اسم معلق مشوه"
-  },
-  {
-   "scope": "matches",
-   "game_id": 4828845,
-   "field": "commentators[]",
-   "old": "تعليق انجليزي",
-   "new": null,
-   "why": "اسم معلق مشوه"
-  },
-  {
-   "scope": "results",
-   "game_id": 4906033,
-   "field": "referee",
-   "old": "Isidro Díaz de Mera Escuderos",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "results",
-   "game_id": 4750761,
-   "field": "referee",
-   "old": "Isidro Díaz de Mera Escuderos",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
   }
  ],
  "totals": {
@@ -109,7 +61,7 @@
   "rows_after": 357,
   "duplicates_merged": 0,
   "fields_merged": 0,
-  "fields_removed": 5,
+  "fields_removed": 0,
   "links_checked": 300,
   "links_removed": 0,
   "assets_removed": 0
