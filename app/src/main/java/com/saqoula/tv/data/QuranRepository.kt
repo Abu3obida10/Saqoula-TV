@@ -4,14 +4,14 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** رواية لقارئ: اسم الرواية + سيرفر الصوت + أرقام السور المتاحة. */
+/** رواية لقارئ: اسم الرواية + سيرفر السور + قايمة السور المتاحة. */
 data class Moshaf(
     val name: String,
     val server: String,
     val surahs: List<Int>,
 )
 
-/** قارئ واحد بكل رواياته. */
+/** قارئ وأحد بكل رواياته. */
 data class Reciter(
     val id: Int,
     val name: String,
@@ -20,22 +20,37 @@ data class Reciter(
     val firstMoshaf: Moshaf? get() = moshafs.firstOrNull()
 }
 
-data class Surah(val id: Int, val name: String)
+data class Surah(
+    val id: Int,
+    val name: String,
+    val place: String = "",
+    val ayahCount: Int = 0,
+)
 
 data class RadioStation(val id: Long, val name: String, val url: String)
 
-data class AthkarLine(val text: String, val repeat: Int)
+/** ذكر واحد من حصن المسلم: النص + عدد التكرار + التخريج + رابط الصوت. */
+data class AthkarLine(
+    val text: String,
+    val repeat: Int = 1,
+    val reference: String = "",
+    val audioUrl: String = "",
+)
 
+/** باب من أبواب حصن المسلم. */
 data class AthkarGroup(val title: String, val lines: List<AthkarLine>)
 
+/** سورة كاملة بنصها العثماني المشكّل لعرض المصحف. */
+data class MushafSurah(
+    val id: Int,
+    val name: String,
+    val place: String,
+    val ayahs: List<String>,
+)
+
 /**
- * بيانات «القرآن والإذاعات والأذكار». المصادر كلها مجانية وما بتحتاجش مفتاح:
- * - القراء والإذاعات: mp3quran.net API v3، وبتتجمّع في docs/data بواسطة scripts/collect_quran.py
- *   (الإذاعات بتتختبر قبل النشر، واللي بيرجع غير 200 بيتشال).
- *   الرواية اللي فيها السور الـ114 كاملة ما بتتخزنش أرقامها (بتوفر حجم على جهاز 1 جيجا).
- * - أسماء السور: mp3quran.net/api/v3/suwar محفوظة في assets/suwar.json.
- * - الأذكار: حصن المسلم (hisnmuslim.com) محفوظة في assets/athkar.json.
- * كل قراءة آمنة: لو الملف مش موجود أو باظ بترجع قايمة فاضية والشاشة بتقول كده.
+ * بيانات «القرآن والأذكار والأذكار»: قايمة القرّاء + سيرفر الصوت + أسماء السور +
+ * نص المصحف العثماني الكامل (verses.json) + حصن المسلم الكامل (athkar.json).
  */
 object QuranRepository {
 
@@ -43,6 +58,7 @@ object QuranRepository {
     private const val RADIOS_ASSET = "quran_radios.json"
     private const val SUWAR_ASSET = "suwar.json"
     private const val ATHKAR_ASSET = "athkar.json"
+    private const val VERSES_ASSET = "verses.json"
     private const val TOTAL_SURAHS = 114
 
     fun recitersFromAsset(context: Context): List<Reciter> =
@@ -54,6 +70,8 @@ object QuranRepository {
     fun suwar(context: Context): List<Surah> = suwarFrom(assetText(context, SUWAR_ASSET))
 
     fun athkar(context: Context): List<AthkarGroup> = athkarFrom(assetText(context, ATHKAR_ASSET))
+
+    fun mushaf(context: Context): List<MushafSurah> = mushafFrom(assetText(context, VERSES_ASSET))
 
     /** رابط صوت سورة: سيرفر القارئ + رقم السورة بثلاث خانات + mp3. */
     fun surahUrl(moshaf: Moshaf, surahId: Int): String {
@@ -99,22 +117,28 @@ object QuranRepository {
     fun suwarFrom(text: String): List<Surah> {
         if (text.isBlank()) return emptyList()
         val root = runCatching { JSONObject(text.trim()) }.getOrNull() ?: return emptyList()
-        val names = root.optJSONArray("names")
-        if (names != null) {
-            val suwar = ArrayList<Surah>(names.length())
-            for (index in 0 until names.length()) {
-                val name = names.optString(index).trim()
-                if (name.isNotEmpty()) suwar += Surah(index + 1, name)
+        val objects = root.optJSONArray("surahs") ?: root.optJSONArray("suwar")
+        if (objects != null) {
+            val suwar = ArrayList<Surah>(objects.length())
+            for (index in 0 until objects.length()) {
+                val item = objects.optJSONObject(index) ?: continue
+                val name = item.optString("name").trim()
+                if (name.isEmpty()) continue
+                val count = item.optInt("ayahs", item.optInt("ayah_count", 0))
+                suwar += Surah(
+                    id = item.optInt("id", index + 1),
+                    name = name,
+                    place = item.optString("place").trim(),
+                    ayahCount = count,
+                )
             }
-            return suwar
+            if (suwar.isNotEmpty()) return suwar
         }
-        val objects = root.optJSONArray("suwar") ?: return emptyList()
-        val suwar = ArrayList<Surah>(objects.length())
-        for (index in 0 until objects.length()) {
-            val item = objects.optJSONObject(index) ?: continue
-            val name = item.optString("name").trim()
-            if (name.isEmpty()) continue
-            suwar += Surah(item.optInt("id", index + 1), name)
+        val names = root.optJSONArray("names") ?: return emptyList()
+        val suwar = ArrayList<Surah>(names.length())
+        for (index in 0 until names.length()) {
+            val name = names.optString(index).trim()
+            if (name.isNotEmpty()) suwar += Surah(index + 1, name)
         }
         return suwar
     }
@@ -122,22 +146,53 @@ object QuranRepository {
     fun athkarFrom(text: String): List<AthkarGroup> {
         if (text.isBlank()) return emptyList()
         val root = runCatching { JSONObject(text.trim()) }.getOrNull() ?: return emptyList()
-        val sections = root.optJSONArray("sections") ?: return emptyList()
-        val groups = ArrayList<AthkarGroup>(sections.length())
-        for (index in 0 until sections.length()) {
-            val section = sections.optJSONObject(index) ?: continue
-            val items = section.optJSONArray("items") ?: continue
-            val lines = ArrayList<AthkarLine>(items.length())
-            for (itemIndex in 0 until items.length()) {
-                val item = items.optJSONObject(itemIndex) ?: continue
-                val body = item.optString("text").trim()
-                if (body.isEmpty()) continue
-                lines += AthkarLine(body, item.optInt("repeat", 1).coerceAtLeast(1))
+        val groups = ArrayList<AthkarGroup>()
+        val chapters = root.optJSONArray("chapters") ?: root.optJSONArray("sections")
+        if (chapters != null) {
+            for (index in 0 until chapters.length()) {
+                val chapter = chapters.optJSONObject(index) ?: continue
+                val rawItems = chapter.optJSONArray("items") ?: continue
+                val lines = ArrayList<AthkarLine>(rawItems.length())
+                for (itemIndex in 0 until rawItems.length()) {
+                    val item = rawItems.optJSONObject(itemIndex) ?: continue
+                    val body = item.optString("text").trim()
+                    if (body.isEmpty()) continue
+                    lines += AthkarLine(
+                        text = body,
+                        repeat = item.optInt("repeat", 1).coerceAtLeast(1),
+                        reference = item.optString("reference", item.optString("source", "")).trim(),
+                        audioUrl = item.optString("audioUrl", item.optString("audio", "")).trim(),
+                    )
+                }
+                val title = chapter.optString("title").trim()
+                if (lines.isNotEmpty() && title.isNotEmpty()) groups += AthkarGroup(title, lines)
             }
-            val title = section.optString("title").trim()
-            if (lines.isNotEmpty() && title.isNotEmpty()) groups += AthkarGroup(title, lines)
         }
         return groups
+    }
+
+    fun mushafFrom(text: String): List<MushafSurah> {
+        if (text.isBlank()) return emptyList()
+        val root = runCatching { JSONObject(text.trim()) }.getOrNull() ?: return emptyList()
+        val array = root.optJSONArray("surahs") ?: return emptyList()
+        val result = ArrayList<MushafSurah>(array.length())
+        for (index in 0 until array.length()) {
+            val item = array.optJSONObject(index) ?: continue
+            val ayahsArray = item.optJSONArray("ayahs") ?: continue
+            val ayahs = ArrayList<String>(ayahsArray.length())
+            for (a in 0 until ayahsArray.length()) {
+                val verse = ayahsArray.optString(a).trim()
+                if (verse.isNotEmpty()) ayahs += verse
+            }
+            if (ayahs.isEmpty()) continue
+            result += MushafSurah(
+                id = item.optInt("id", index + 1),
+                name = item.optString("name").trim().ifEmpty { "سورة ${index + 1}" },
+                place = item.optString("place").trim(),
+                ayahs = ayahs,
+            )
+        }
+        return result
     }
 
     private fun JSONArray?.toMoshafList(): List<Moshaf> {

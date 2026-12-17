@@ -1,11 +1,5 @@
 package com.saqoula.tv.ui
 
-import com.saqoula.tv.ui.theme.DeepNavy
-
-import androidx.compose.ui.draw.clipToBounds
-
-import androidx.compose.ui.zIndex
-
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -29,6 +23,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,12 +36,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.audio.SaqoulaAudio
-import com.saqoula.tv.data.AudioKind
-import com.saqoula.tv.data.AudioPlayback
-import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.Moshaf
 import com.saqoula.tv.data.QuranRepository
 import com.saqoula.tv.data.Reciter
@@ -55,40 +46,56 @@ import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
+import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
+import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * شاشة «القرآن الكريم»: قايمة القرّاء على اليمين، وسور القارئ المختار على الشمال.
- *
- * 0.67.0 — من الحافة للحافة: هامش 8dp أفقي وبلا حشو رأسي، الهيدر 44dp والتبويبات
- * في سطره، والعمودين weight(1f) بيملوا باقي الشاشة، والصفوف 44dp بخط 15sp.
+ * شاشة «القرآن الكريم»: تفتح على «المصحف» (قراءة السورة كاملة ملء الشاشة
+ * على ورق فاتح) ومعاها تبويب «التلاوة» لقايمة القرّاء والاستماع، وتبويب الإذاعات.
  */
 @Composable
 fun QuranScreen(
     onBack: () -> Unit,
     onOpenRadios: () -> Unit,
 ) {
-    BackHandler { onBack() }
+    var mode by remember { mutableStateOf("mushaf") }
+    BackHandler(enabled = mode == "listen") { mode = "mushaf" }
+
+    if (mode == "mushaf") {
+        MushafScreen(
+            onBack = onBack,
+            onOpenAudio = { mode = "listen" },
+            onOpenRadios = onOpenRadios,
+        )
+        return
+    }
 
     val context = LocalContext.current
     var reciters by remember { mutableStateOf(QuranRepository.recitersFromAsset(context)) }
     val suwar = remember { QuranRepository.suwar(context) }
     var loading by remember { mutableStateOf(reciters.isEmpty()) }
-    var attempt by remember { mutableStateOf(0) }
     var reciterIndex by remember { mutableStateOf(0) }
     var moshafIndex by remember { mutableStateOf(0) }
 
-    // القايمة الجديدة من طبقة البيانات بتحل مكان النسخة المضمّنة لو الإنترنت شغال.
-    LaunchedEffect(attempt) {
-        if (reciters.isNotEmpty() && attempt == 0) return@LaunchedEffect
+    LaunchedEffect(Unit) {
+        if (reciters.isNotEmpty() && reciters.first().name.isNotEmpty()) {
+            // لو القايمة المحلية فيها أسماء حقيقية خلاص
+            loading = false
+            return@LaunchedEffect
+        }
         val fresh = RemoteData.reciters()
         if (!fresh.isNullOrEmpty()) reciters = fresh
         loading = false
+    }
+
+    DisposableEffect(Unit) {
+        onDispose { SaqoulaAudio.stop() }
     }
 
     val reciter: Reciter? = reciters.getOrNull(reciterIndex) ?: reciters.firstOrNull()
@@ -96,27 +103,8 @@ fun QuranScreen(
     val surahs = remember(moshaf, suwar) {
         val names = suwar.associateBy { it.id }
         moshaf?.surahs.orEmpty().distinct().sorted().mapNotNull { id ->
-            val name = names[id]?.name ?: return@mapNotNull null
-            Surah(id, name)
-        }
-    }
-    // 0.88.0: قايمة سور القارئ كلها في المشغّل الموحّد (قائمة تشغيل جاهزة).
-    val queue = remember(moshaf, surahs, reciter) {
-        val target = moshaf
-        val reciterName = reciter?.name.orEmpty()
-        if (target == null) {
-            emptyList()
-        } else {
-            surahs.map { item ->
-                val url = QuranRepository.surahUrl(target, item.id)
-                AudioTrack(
-                    key = url,
-                    title = "سورة ${item.name}",
-                    subtitle = reciterName,
-                    url = url,
-                    kind = AudioKind.QURAN,
-                )
-            }
+            val s = names[id] ?: return@mapNotNull null
+            Surah(id, s.name, s.place, s.ayahCount)
         }
     }
 
@@ -124,43 +112,48 @@ fun QuranScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
+                .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(FAITH_HEADER_DP.dp)
-                    .zIndex(1f)
-                    .clipToBounds()
-                    .background(DeepNavy),
+                    .height(HEADER_HEIGHT_DP.dp)
+                    .background(DeepNavy)
+                    .padding(horizontal = SaqoulaSpace.S8),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "القرآن الكريم",
-                        color = Gold,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                    )
-                    Text(
-                        text = "${reciters.size} قارئ • ${suwar.size} سورة",
-                        color = Muted,
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+                ) {
+                    ChipButton(label = "رجوع", onAction = onBack)
+                    Column {
+                        Text(
+                            text = "القرآن الكريم",
+                            color = Gold,
+                            fontSize = SaqoulaType.title,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = "${reciters.size} قارئ • ${suwar.size} سورة",
+                            color = Muted,
+                            fontSize = SaqoulaType.caption,
+                        )
+                    }
                 }
-                // التبويبات في نفس سطر الهيدر — مفيش سطر زيادة.
-                FaithChip(label = "القرآن", selected = true, onAction = {})
-                FaithChip(label = "الإذاعات", selected = false, onAction = onOpenRadios)
-                FaithBackButton(onBack = onBack)
+                Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+                    ChipButton(label = "المصحف", selected = false, onAction = { mode = "mushaf" })
+                    ChipButton(label = "التلاوة", selected = true, onAction = {})
+                    ChipButton(label = "الإذاعات", selected = false, onAction = onOpenRadios)
+                }
             }
+
+            Spacer(Modifier.height(SaqoulaSpace.S8))
 
             Row(
                 modifier = Modifier.fillMaxWidth().weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             ) {
                 RecitersColumn(
                     reciters = reciters,
@@ -176,10 +169,10 @@ fun QuranScreen(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
-                        .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.S))
-                        .padding(SaqoulaSpace.S8),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                        .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
+                        .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
+                        .padding(SaqoulaSpace.S12),
+                    verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -189,7 +182,7 @@ fun QuranScreen(
                         Text(
                             text = reciter?.name ?: "اختار قارئ من القايمة",
                             color = Gold,
-                            fontSize = 15.sp,
+                            fontSize = SaqoulaType.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -197,24 +190,17 @@ fun QuranScreen(
                         Text(
                             text = "${surahs.size} سورة متاحة",
                             color = Muted,
-                            fontSize = 12.sp,
-                            maxLines = 1,
+                            fontSize = SaqoulaType.caption,
                         )
                     }
 
                     val moshafs = reciter?.moshafs.orEmpty()
                     if (moshafs.size > 1) {
-                        LazyRow(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(FAITH_CHIP_DP.dp),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
                             itemsIndexed(items = moshafs) { index, item ->
-                                FaithChip(
+                                ChipButton(
                                     label = item.name.ifBlank { "رواية ${index + 1}" },
-                                    selected = moshaf?.server == item.server,
+                                    selected = (moshaf?.server == item.server),
                                     onAction = { moshafIndex = index },
                                 )
                             }
@@ -222,33 +208,27 @@ fun QuranScreen(
                     }
 
                     when {
-                        loading -> TvLoadingState(
-                            label = "بنجيب قايمة القرّاء…",
-                            rows = 6,
-                            modifier = Modifier.fillMaxWidth().weight(1f),
+                        loading -> Text(
+                            text = "بنجيب قايمة القرّاء…",
+                            color = Muted,
+                            fontSize = SaqoulaType.body,
                         )
 
-                        reciter == null -> TvEmptyState(
-                            icon = "📖",
-                            title = "مفيش قرّاء متاحين لسه",
-                            hint = "قايمة القرّاء محتاجة إنترنت أول مرة — حاول تاني بعد شوية.",
-                            actionLabel = "حاول تاني",
-                            onAction = { attempt += 1 },
-                            tech = "reciters.json • 0 قارئ",
-                            modifier = Modifier.fillMaxWidth().weight(1f),
+                        reciter == null -> Text(
+                            text = "قايمة القرّاء محتاجة إنترنت أول مرة، جرّب تاني بعد شوية",
+                            color = Muted,
+                            fontSize = SaqoulaType.body,
                         )
 
-                        surahs.isEmpty() -> TvEmptyState(
-                            icon = "📖",
-                            title = "مفيش سور لسه للقارئ ده",
-                            hint = "ملف الرواية ممكن يكون ناقص — جرّب رواية تانية من فوق.",
-                            modifier = Modifier.fillMaxWidth().weight(1f),
+                        surahs.isEmpty() -> Text(
+                            text = "القارئ ده لسه مفيش له سور متاحة",
+                            color = Muted,
+                            fontSize = SaqoulaType.body,
                         )
 
                         else -> LazyColumn(
-                            modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                            contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
+                            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+                            contentPadding = PaddingValues(bottom = 4.dp),
                         ) {
                             itemsIndexed(items = surahs) { index, surah ->
                                 val target = moshaf
@@ -257,10 +237,14 @@ fun QuranScreen(
                                     SurahRow(
                                         index = index,
                                         surah = surah,
-                                        playing = AudioPlayback.isPlaying(url),
+                                        playing = SaqoulaAudio.isPlaying(url),
                                         onPlay = {
-                                            AudioPlayback.playList(queue, index)
-                                            AudioPlayback.requestOpenPlayer()
+                                            SaqoulaAudio.toggle(
+                                                key = url,
+                                                title = "سورة ${surah.name}",
+                                                subtitle = reciter.name,
+                                                url = url,
+                                            )
                                         },
                                     )
                                 }
@@ -270,8 +254,10 @@ fun QuranScreen(
                 }
             }
 
-            Spacer(Modifier.height(2.dp))
-            AudioBar()
+            if (SaqoulaAudio.state != null) {
+                Spacer(Modifier.height(SaqoulaSpace.S8))
+                NowPlayingBar()
+            }
         }
     }
 }
@@ -285,32 +271,28 @@ private fun RecitersColumn(
 ) {
     Column(
         modifier = Modifier
-            .width(360.dp)
+            .width(320.dp)
             .fillMaxHeight()
-            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
-            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.S))
+            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
+            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
             .padding(SaqoulaSpace.S8),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
         Text(
             text = "القرّاء",
             color = Gold,
-            fontSize = 15.sp,
+            fontSize = SaqoulaType.bodyLarge,
             fontWeight = FontWeight.Bold,
         )
         if (loading && reciters.isEmpty()) {
             Text(
                 text = "بنحضّر القايمة…",
                 color = Muted,
-                fontSize = 13.sp,
+                fontSize = SaqoulaType.body,
             )
             return@Column
         }
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
-        ) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
             itemsIndexed(items = reciters) { index, reciter ->
                 ReciterRow(
                     index = index,
@@ -335,8 +317,9 @@ private fun ReciterRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(FAITH_ROW_DP.dp)
             .entranceStagger(index.coerceAtMost(6))
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
             .background(
                 color = when {
                     selected -> Gold.copy(alpha = 0.16f)
@@ -345,27 +328,26 @@ private fun ReciterRow(
                 },
                 shape = shape,
             )
-            .border(if (selected || focused) 2.dp else 1.dp, if (selected || focused) Gold else Line, shape)
+            .border(1.dp, if (selected || focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onSelect() }
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = SaqoulaSpace.S8, vertical = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
-        RemoteImage(url = null, size = 30.dp, letter = reciter.name)
+        RemoteImage(url = null, size = 32.dp, letter = reciter.name)
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = reciter.name,
                 color = if (selected) Gold else SoftWhite,
-                fontSize = 15.sp,
+                fontSize = SaqoulaType.body,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = "${reciter.moshafs.size} رواية",
                 color = Muted,
-                fontSize = 12.sp,
-                maxLines = 1,
+                fontSize = SaqoulaType.caption,
             )
         }
     }
@@ -383,8 +365,9 @@ private fun SurahRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(FAITH_ROW_DP.dp)
             .entranceStagger(index.coerceAtMost(6))
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
             .background(
                 color = when {
                     playing -> Gold.copy(alpha = 0.14f)
@@ -393,40 +376,49 @@ private fun SurahRow(
                 },
                 shape = shape,
             )
-            .border(if (playing || focused) 2.dp else 1.dp, if (playing || focused) Gold else Line, shape)
+            .border(1.dp, if (playing || focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onPlay() }
-            .padding(horizontal = 10.dp),
+            .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
     ) {
         Box(
             modifier = Modifier
-                .size(30.dp)
+                .size(32.dp)
                 .background(Gold.copy(alpha = 0.18f), CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = surah.id.toString(),
                 color = Gold,
-                fontSize = 12.sp,
+                fontSize = SaqoulaType.caption,
                 fontWeight = FontWeight.Bold,
             )
         }
-        Text(
-            text = "سورة ${surah.name}",
-            color = SoftWhite,
-            fontSize = 15.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = "سورة ${surah.name}",
+                color = SoftWhite,
+                fontSize = SaqoulaType.body,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (surah.place.isNotEmpty() || surah.ayahCount > 0) {
+                Text(
+                    text = listOf(surah.place, if (surah.ayahCount > 0) "${surah.ayahCount} آية" else "").filter { it.isNotBlank() }.joinToString(" • "),
+                    color = Muted,
+                    fontSize = SaqoulaType.caption,
+                    maxLines = 1,
+                )
+            }
+        }
         if (playing) {
             PulseDot(dotSize = 8.dp)
             Text(
                 text = "بيشتغل",
                 color = Gold,
-                fontSize = 12.sp,
+                fontSize = SaqoulaType.caption,
                 fontWeight = FontWeight.Bold,
             )
         }
