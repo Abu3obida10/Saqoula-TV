@@ -135,11 +135,8 @@ SEED_CHANNELS: list[dict] = [
     {"handle": "mo_gool", "kind": "goals"},
     {"handle": "mulakhasatkora", "kind": "goals"},
     {"handle": "alfatihie", "kind": "goals"},
-    {"handle": "koora4news", "kind": "goals"},
     {"handle": "eplzgoals", "kind": "goals"},
     {"handle": "TheGoalsZone", "kind": "goals"},
-    {"handle": "thepremiersleague", "kind": "goals"},
-    {"handle": "worldcupsgoalz", "kind": "goals"},
 ]
 
 # روابط مجموعات خاصة (invite) — مش بتتقرا من الويب العام، بنسجّلها وخلاص

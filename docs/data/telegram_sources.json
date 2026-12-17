@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T15:48:26+02:00",
+  "updated_at": "2026-12-17T15:56:26+02:00",
   "note": "قنوات تيليجرام اللي collector بيلف عليها كل رن. زوّد handle + kind (goals/news/channels) وهو يشتغل تلقائي. الروابط الخاصة بتتسجل هنا كـprivate_skipped.",
-  "channels_count": 47,
+  "channels_count": 44,
   "channels": [
     {
       "handle": "Koortk_Goals",
@@ -256,12 +256,6 @@
       "added_at": "2026-12-17T15:48:26+02:00"
     },
     {
-      "handle": "koora4news",
-      "kind": "goals",
-      "seed": true,
-      "added_at": "2026-12-17T15:48:26+02:00"
-    },
-    {
       "handle": "eplzgoals",
       "kind": "goals",
       "seed": true,
@@ -269,18 +263,6 @@
     },
     {
       "handle": "TheGoalsZone",
-      "kind": "goals",
-      "seed": true,
-      "added_at": "2026-12-17T15:48:26+02:00"
-    },
-    {
-      "handle": "thepremiersleague",
-      "kind": "goals",
-      "seed": true,
-      "added_at": "2026-12-17T15:48:26+02:00"
-    },
-    {
-      "handle": "worldcupsgoalz",
       "kind": "goals",
       "seed": true,
       "added_at": "2026-12-17T15:48:26+02:00"
