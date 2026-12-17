@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T13:50:00+02:00",
-  "note": "حسابات X الرياضية اللي collector بيلف عليها للأهداف والملخصات. زوّد handle + kind.",
-  "accounts_count": 20,
+  "updated_at": "2026-12-17T17:05:00+02:00",
+  "note": "حسابات X الرياضية اللي collector بيلف عليها للأهداف والملخصات والأخبار. زوّد handle + kind + url. priority=true يعني الحسابات اللي صاحب المشروع طلبها ويتسحب منها الأول.",
+  "accounts_count": 27,
   "accounts": [
     {"handle": "FabrizioRomano", "kind": "news"},
     {"handle": "David_Ornstein", "kind": "news"},
@@ -22,6 +22,13 @@
     {"handle": "LFC", "kind": "goals"},
     {"handle": "Arsenal", "kind": "goals"},
     {"handle": "PSG_inside", "kind": "goals"},
-    {"handle": "FCBarcelona", "kind": "goals"}
+    {"handle": "FCBarcelona", "kind": "goals"},
+    {"handle": "KoraPlusEG", "kind": "goals", "url": "https://x.com/KoraPlusEG", "priority": true, "label": "كورة بلس"},
+    {"handle": "beINSPORTS", "kind": "goals", "url": "https://x.com/beINSPORTS", "priority": true, "label": "beIN SPORTS"},
+    {"handle": "ADSportsTV", "kind": "goals", "url": "https://x.com/ADSportsTV", "priority": true, "label": "أبوظبي الرياضية"},
+    {"handle": "thmanyahsports", "kind": "news", "url": "https://x.com/thmanyahsports", "priority": true, "label": "ثمانية"},
+    {"handle": "JawlaSport", "kind": "news", "url": "https://x.com/JawlaSport", "priority": true, "label": "الجولة"},
+    {"handle": "Fieldleague1", "kind": "goals", "url": "https://x.com/Fieldleague1", "priority": true, "label": "Field League"},
+    {"handle": "arbhdd", "kind": "goals", "url": "https://x.com/arbhdd", "priority": true, "label": "عرب HD"}
   ]
 }

@@ -1,0 +1,72 @@
+name: X collect (goals + summaries + news)
+
+on:
+  schedule:
+    - cron: "35 * * * *"
+  workflow_dispatch:
+    inputs:
+      max_age_hours:
+        description: "أقصى عمر للبوستات بالساعات"
+        default: "72"
+      time_budget_minutes:
+        description: "ميزة الوقت للمتصفح البشري (باقي الحسابات تروح للبدائل)"
+        default: "30"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    name: X goals + news
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    concurrency:
+      group: x-collect-data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright + Chromium + xvfb
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y xvfb
+      - name: Check script syntax + self-test
+        run: |
+          python -m py_compile scripts/collect_x.py scripts/sport_filter.py scripts/translate.py
+          python scripts/collect_x.py --self-test
+      - name: Collect X (human browser + syndication/nitter fallbacks)
+        timeout-minutes: 45
+        env:
+          MAX_AGE_HOURS: ${{ github.event.inputs.max_age_hours || '72' }}
+          TIME_BUDGET_MINUTES: ${{ github.event.inputs.time_budget_minutes || '30' }}
+        run: |
+          timeout 2500 xvfb-run -a python scripts/collect_x.py --max-age-hours "$MAX_AGE_HOURS" --time-budget-minutes "$TIME_BUDGET_MINUTES" || echo "collect_x exited rc=$?"
+      - name: Link X goals to matches
+        continue-on-error: true
+        run: |
+          python scripts/link_goal_clips.py || true
+      - name: Commit and push X data
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data/twitter_sources.json docs/data/goal_clips.json docs/data/goal_clips_by_match.json docs/data/goals_x.json docs/data/news_x.json docs/data/x_summaries.json docs/data/x_report.json docs/data/news.json docs/data/results_recent.json docs/data/fixtures.json docs/data/.translate_cache.json 2>/dev/null || true
+          git add docs/assets/x docs/assets/goals 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
+          git commit -m "x-collect: goals + news from X ($(date -u +%FT%TZ))"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then echo "pushed on attempt $attempt"; exit 0; fi
+            else
+              git rebase --abort || true
+              git fetch origin main || true
+              if git merge --no-edit -X theirs origin/main && git push origin HEAD:main; then echo "merged+pushed on attempt $attempt"; exit 0; fi
+              git merge --abort || true
+            fi
+            sleep 12
+          done
+          echo "push failed after 5 attempts"; exit 1
