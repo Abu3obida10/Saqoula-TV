@@ -1,6 +1,6 @@
 {
   "schema": "saqoula-channels-index/1",
-  "generated_at_utc": "2026-12-17T09:21:58Z",
+  "generated_at_utc": "2026-12-17T09:23:58Z",
   "note": "خريطة اسم القناة → كل أقمارها وتردداتها. by_name مفتاحه الاسم بعد التنضيف (من غير تشكيل ولا مسافات، والهمزات متوحدة) والقيمة معرّف القناة في channels.json.",
   "counts": {
     "channels": 945,

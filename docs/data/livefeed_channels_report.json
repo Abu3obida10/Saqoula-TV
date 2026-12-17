@@ -9,43 +9,43 @@
     {
       "match": "Andorra x Tenerife",
       "scope": "1",
-      "channels": 0,
+      "channels": 2,
       "matched": "Andorra CF"
     },
     {
       "match": "Granada x Athletic Club",
       "scope": "2",
-      "channels": 0,
+      "channels": 4,
       "matched": "Granada"
     },
     {
       "match": "Real Ávila x Real Madrid",
       "scope": "3",
-      "channels": 0,
+      "channels": 28,
       "matched": "Real Ávila"
     },
     {
       "match": "Ajax x Getafe",
       "scope": "4",
-      "channels": 0,
+      "channels": 24,
       "matched": "Ajax"
     },
     {
       "match": "AS Monaco x Lincoln RI",
       "scope": "5",
-      "channels": 0,
+      "channels": 9,
       "matched": "Monaco"
     },
     {
       "match": "Atalanta x Mjällby",
       "scope": "6",
-      "channels": 0,
+      "channels": 11,
       "matched": "Atalanta"
     },
     {
       "match": "Twente x Kairat",
       "scope": "7",
-      "channels": 0,
+      "channels": 4,
       "matched": "Twente"
     },
     {
@@ -109,6 +109,6 @@
       "matched": null
     }
   ],
-  "updated": 1,
+  "updated": 8,
   "revision": "572100aeaa0859e61272e587"
 }

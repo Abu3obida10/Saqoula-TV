@@ -99,7 +99,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4789397,
@@ -160,7 +160,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4906049,
@@ -192,25 +192,90 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Andorra x Tenerife — 2026-12-17 20:00 القاهرة",
-        "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+        "fetched_at": "2026-12-17T09:23:56.748475+00:00"
       },
       "channels": [
         {
-          "name": "شاهد",
-          "name_ar": "إم بي سي شاهد رياضة",
-          "name_en": "MBC Shahid",
-          "channel_id": "shahid",
-          "platform": "MBC Shahid",
+          "name": "MBC Shahid منصة شاهد",
+          "name_ar": "MBC Shahid منصة شاهد",
+          "name_en": "MBC Shahid منصة شاهد",
+          "channel_id": null,
+          "platform": null,
           "commentator": "عبد العزيز الزيد",
           "kind": "app",
+          "online": true,
           "satellites": [],
-          "sources": []
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "M+ LaLiga 4",
+          "name_ar": "M+ LaLiga 4",
+          "name_en": "M+ LaLiga 4",
+          "channel_id": "mlaliga4",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 11127.0,
+              "polarity": "V",
+              "symbol_rate": 22000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11127 V 22000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
         }
       ],
       "commentators": [
         "عبد العزيز الزيد"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z",
+      "livefeed_channels": [
+        {
+          "name": "MBC Shahid منصة شاهد",
+          "name_ar": null,
+          "name_en": "MBC Shahid منصة شاهد",
+          "online": true,
+          "commentator": "عبد العزيز الزيد",
+          "satellites": []
+        },
+        {
+          "name": "M+ LaLiga 4",
+          "name_ar": null,
+          "name_en": "M+ LaLiga 4",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "11127 V 22000"
+            }
+          ]
+        }
+      ],
+      "livefeed_channels_count": 2,
+      "satellites": [
+        {
+          "satellite": "Astra 19.2E",
+          "position": "19.2E",
+          "frequency": 11127.0,
+          "polarity": "V",
+          "symbol_rate": 22000,
+          "fec": null,
+          "modulation": null,
+          "tp": "11127 V 22000"
+        }
+      ]
     },
     {
       "game_id": 4906050,
@@ -242,7 +307,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Cádiz x Sporting — 2026-12-17 20:00 القاهرة",
-        "fetched_at": "2026-12-17T09:21:55.239021+00:00"
+        "fetched_at": "2026-12-17T09:23:56.747973+00:00"
       },
       "channels": [
         {
@@ -445,7 +510,7 @@
       "commentators": [
         "عبدالله المحيسن"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "satellites": [
         {
           "satellite": "Thor 7",
@@ -1138,7 +1203,7 @@
       "commentators": [
         "حسن العيدروس"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4828835,
@@ -1170,7 +1235,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4828836,
@@ -1403,7 +1468,7 @@
       "commentators": [
         "سمير اليعقوبي"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4828837,
@@ -1498,7 +1563,7 @@
       "commentators": [
         "محمد نضال"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "commentator_ar": "محمد نضال",
       "commentator_ar_source": "commentator"
     },
@@ -1595,7 +1660,7 @@
       "commentators": [
         "بكر علوان"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "commentator_ar": "بكر علوان",
       "commentator_ar_source": "commentator"
     },
@@ -1692,7 +1757,7 @@
       "commentators": [
         "عامر الخوذيري"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "commentator_ar": "عامر الخوذيري",
       "commentator_ar_source": "commentator"
     },
@@ -1789,7 +1854,7 @@
       "commentators": [
         "أحمد سوكو"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "commentator_ar": "أحمد سوكو",
       "commentator_ar_source": "commentator"
     },
@@ -1885,7 +1950,7 @@
       "commentators": [
         "أحمد عبده"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4828842,
@@ -1917,7 +1982,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4828843,
@@ -2020,7 +2085,7 @@
       "commentators": [
         "علي محمد علي"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4828844,
@@ -2065,7 +2130,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Twente x Kairat — 2026-12-17 22:00 القاهرة",
-        "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+        "fetched_at": "2026-12-17T09:23:56.763752+00:00"
       },
       "satellites_worker": [
         {
@@ -2096,20 +2161,204 @@
           "platform": null,
           "commentator": null,
           "kind": "tv",
+          "online": false,
           "satellites": [
             {
-              "sat": "Badrsat 26.0E",
+              "satellite": "Badr 26.0E",
+              "position": "26.0E",
+              "frequency": 10810.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "10810 H 27500",
+              "verified": true
+            },
+            {
+              "satellite": "Nilesat 7.0W",
+              "position": "7.0W",
+              "frequency": 12604.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12604 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Polsat Sport Extra 4",
+          "name_ar": "Polsat Sport Extra 4",
+          "name_en": "PolsatSport Extra 4",
+          "channel_id": "polsatsportextra4",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hotbird 13.0E",
+              "position": "13.0E",
+              "frequency": 10911.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "10911 V 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Ziggo Sport 2",
+          "name_ar": "Ziggo Sport 2",
+          "name_en": "Ziggo Sport 2",
+          "channel_id": "ziggosport2",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 23.5E",
+              "position": "23.5E",
+              "frequency": 12129.0,
+              "polarity": "V",
+              "symbol_rate": 29900,
+              "fec": null,
+              "modulation": null,
+              "tp": "12129 V 29900",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "QazSport",
+          "name_ar": "QazSport",
+          "name_en": "QazSport",
+          "channel_id": "qazsport",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "KazSat 58.5E",
+              "position": "58.5E",
+              "frequency": 12657.0,
+              "polarity": "V",
+              "symbol_rate": 45000,
+              "fec": null,
+              "modulation": null,
+              "tp": "12657 V 45000",
+              "verified": true
+            },
+            {
+              "satellite": "KazSat 58.5E",
+              "position": "58.5E",
+              "frequency": 10846.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "10846 H 30000",
+              "verified": true
+            },
+            {
+              "satellite": "KazSat 58.5E",
+              "position": "58.5E",
+              "frequency": 10804.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "10804 H 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        }
+      ],
+      "channels_updated_at": "2026-12-17T09:23:58Z",
+      "livefeed_channels": [
+        {
+          "name": "BeIn Sports Xtra 8",
+          "name_ar": null,
+          "name_en": "BeIn Sports Xtra 8",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Badr 26.0E",
               "tp": "10810 H 27500"
             },
             {
               "sat": "Nilesat 7.0W",
               "tp": "12604 H 27500"
             }
-          ],
-          "sources": []
+          ]
+        },
+        {
+          "name": "Polsat Sport Extra 4",
+          "name_ar": null,
+          "name_en": "Polsat Sport Extra 4",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "10911 V 27500"
+            }
+          ]
+        },
+        {
+          "name": "Ziggo Sport 2",
+          "name_ar": null,
+          "name_en": "Ziggo Sport 2",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 23.5E",
+              "tp": "12129 V 29900"
+            }
+          ]
+        },
+        {
+          "name": "QazSport",
+          "name_ar": null,
+          "name_en": "QazSport",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "KazSat 58.5E",
+              "tp": "12657 V 45000"
+            },
+            {
+              "sat": "KazSat 58.5E",
+              "tp": "10846 H 30000"
+            },
+            {
+              "sat": "KazSat 58.5E",
+              "tp": "10804 H 30000"
+            }
+          ]
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "livefeed_channels_count": 4
     },
     {
       "game_id": 4828845,
@@ -2166,7 +2415,7 @@
       "commentators": [
         "تعليق انجليزي"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4828846,
@@ -2261,7 +2510,7 @@
       "commentators": [
         "أحمد البلوشي"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "commentator_ar": "أحمد البلوشي",
       "commentator_ar_source": "commentator"
     },
@@ -2358,7 +2607,7 @@
       "commentators": [
         "أحمد فؤاد"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "commentator_ar": "أحمد فؤاد",
       "commentator_ar_source": "commentator"
     },
@@ -2455,7 +2704,7 @@
       "commentators": [
         "باسم الزير"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "commentator_ar": "باسم الزير",
       "commentator_ar_source": "commentator"
     },
@@ -2504,7 +2753,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Atalanta x Mjällby — 2026-12-17 22:00 القاهرة",
-        "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+        "fetched_at": "2026-12-17T09:23:56.762563+00:00"
       },
       "satellites_worker": [
         {
@@ -2528,59 +2777,40 @@
       ],
       "channels": [
         {
-          "name": "Arena Sport 7 HRV",
-          "name_ar": "Arena Sport 7 HRV",
-          "name_en": null,
-          "channel_id": "arenasport7hrv",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "tv",
+          "name": "Bein Sport 5",
+          "name_ar": "Bein Sport 5",
+          "name_en": "Bein Sport 5",
+          "channel_id": null,
+          "platform": null,
+          "commentator": "عبدالله الغامدي",
+          "kind": null,
+          "online": false,
           "satellites": [
             {
-              "satellite": "Eutelsat 16D",
-              "position": "16.0E",
-              "frequency": 11366.3,
-              "polarity": "V",
-              "symbol_rate": 30000,
-              "fec": "3/4",
-              "standard": "DVB-S2",
-              "encryption": "Irdeto 2VideoGuard",
-              "service_name": null,
-              "transponder_id": "eutelsat-16d-113663v",
-              "primary": true,
-              "verified": true
-            }
-          ],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "DAZN 3 POR",
-          "name_ar": "DAZN 3 POR",
-          "name_en": null,
-          "channel_id": "dazn3por",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "tv",
-          "satellites": [
-            {
-              "satellite": "Hispasat 30W-5",
-              "position": "30.0W",
-              "frequency": 12398.8,
+              "satellite": "Badr 26.0E",
+              "position": "26.0E",
+              "frequency": 10810.0,
               "polarity": "H",
               "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S2",
-              "encryption": "Nagravision 3",
-              "service_name": null,
-              "transponder_id": "hispasat-30w-5-123988h",
-              "primary": true,
+              "fec": null,
+              "modulation": null,
+              "tp": "10810 H 27500",
+              "verified": true
+            },
+            {
+              "satellite": "Nilesat 7.0W",
+              "position": "7.0W",
+              "frequency": 12188.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12188 H 27500",
               "verified": true
             }
           ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
@@ -2591,24 +2821,22 @@
           "platform": "unknown",
           "commentator": null,
           "kind": "discovered",
+          "online": false,
           "satellites": [
             {
-              "satellite": "Hot Bird 13F",
+              "satellite": "Hotbird 13.0E",
               "position": "13.0E",
-              "frequency": 11938.4,
+              "frequency": 11938.0,
               "polarity": "H",
               "symbol_rate": 30000,
-              "fec": "5/6",
-              "standard": "DVB-S2",
-              "encryption": "Irdeto 2",
-              "service_name": "Magenta Sport 4",
-              "transponder_id": "hot-bird-13f-119384h",
-              "primary": true,
-              "verified": false
+              "fec": null,
+              "modulation": null,
+              "tp": "11938 H 30000",
+              "verified": true
             }
           ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
@@ -2619,24 +2847,200 @@
           "platform": "unknown",
           "commentator": null,
           "kind": "discovered",
+          "online": false,
           "satellites": [
             {
-              "satellite": "Hot Bird 13G",
+              "satellite": "Hotbird 13.0E",
               "position": "13.0E",
-              "frequency": 11116.5,
+              "frequency": 11117.0,
               "polarity": "V",
               "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S2",
-              "encryption": "Irdeto 2 Nagravision 3",
-              "service_name": "Polsat Sport Premium 1",
-              "transponder_id": "hot-bird-13g-111165v",
-              "primary": true,
-              "verified": false
+              "fec": null,
+              "modulation": null,
+              "tp": "11117 V 27500",
+              "verified": true
             }
           ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sky Sport 252",
+          "name_ar": "Sky Sport 252",
+          "name_en": "Sky Sport 252",
+          "channel_id": "skysport252",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hotbird 13.0E",
+              "position": "13.0E",
+              "frequency": 12341.0,
+              "polarity": "V",
+              "symbol_rate": 29900,
+              "fec": null,
+              "modulation": null,
+              "tp": "12341 V 29900",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sky Sport Uno",
+          "name_ar": "Sky Sport Uno",
+          "name_en": "Sky Sport Uno",
+          "channel_id": "skysportuno",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hotbird 13.0E",
+              "position": "13.0E",
+              "frequency": 11958.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11958 V 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Arena Sport 6 SRB",
+          "name_ar": "Arena Sport 6 SRB",
+          "name_en": "Arena Sport 6 SRB",
+          "channel_id": "arenasport6srb",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 10721.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "10721 H 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Arena Sport 7 HRV",
+          "name_ar": "Arena Sport 7 HRV",
+          "name_en": "Arena Sport 7 HRV",
+          "channel_id": "arenasport7hrv",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11595.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11595 H 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sport 1 CZE",
+          "name_ar": "Sport 1 CZE",
+          "name_en": "Sport 1 CZE",
+          "channel_id": "sport1cze",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11055.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11055 V 27500",
+              "verified": true
+            },
+            {
+              "satellite": "Thor 0.8W",
+              "position": "0.8W",
+              "frequency": 12149.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "12149 V 30000",
+              "verified": true
+            },
+            {
+              "satellite": "Astra 23.5E",
+              "position": "23.5E",
+              "frequency": 12070.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12070 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sky Sport 3",
+          "name_ar": "Sky Sport 3",
+          "name_en": "Sky Sport 3",
+          "channel_id": "skysport3",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 12304.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12304 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
           ]
         },
         {
@@ -2644,175 +3048,216 @@
           "name_ar": "Sky Sport Austria 4",
           "name_en": "Sky Sport Austria 4",
           "channel_id": "skysportaustria4",
-          "platform": "unknown",
+          "platform": null,
           "commentator": null,
           "kind": "tv",
+          "online": false,
           "satellites": [
             {
-              "satellite": "Astra 1P",
+              "satellite": "Astra 19.2E",
               "position": "19.2E",
-              "frequency": 12383.2,
+              "frequency": 12382.0,
               "polarity": "H",
               "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S2",
-              "encryption": "encrypted",
-              "service_name": "Sky Sport Austria 4",
-              "transponder_id": "astra-1n-123832h",
-              "primary": true,
+              "fec": null,
+              "modulation": null,
+              "tp": "12382 H 27500",
               "verified": true
             }
           ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
-          "name": "beIN SPORTS 5",
-          "name_ar": "بي إن سبورت 5",
-          "name_en": "beIN Sports MENA 5",
-          "channel_id": "beinsports5",
+          "name": "DAZN 3 POR",
+          "name_ar": "DAZN 3 POR",
+          "name_en": "DAZN 3 POR",
+          "channel_id": "dazn3por",
           "platform": null,
-          "commentator": "عبدالله الغامدي",
+          "commentator": null,
           "kind": "tv",
+          "online": false,
           "satellites": [
             {
-              "sat": "Badrsat 26.0E",
-              "tp": "10810 H 27500"
-            },
-            {
-              "sat": "Nilesat 7.0W",
-              "tp": "12188 H 27500"
-            }
-          ],
-          "sources": []
-        },
-        {
-          "name": "بي إن سبورت 5",
-          "name_ar": "بي إن سبورت 5",
-          "name_en": "beIN Sports MENA 5",
-          "channel_id": "beinsports5",
-          "platform": null,
-          "commentator": "عبدالله الغامدي",
-          "kind": "tv",
-          "satellites": [
-            {
-              "satellite": "Es'hail-2",
-              "position": "26.0E",
-              "frequency": 10810.0,
+              "satellite": "Hispasat 30.0W",
+              "position": "30.0W",
+              "frequency": 12399.0,
               "polarity": "H",
               "symbol_rate": 27500,
-              "fec": "2/3",
-              "standard": "DVB-S2 8PSK",
-              "encryption": "encrypted",
-              "service_name": "beIN Sports 5 HD",
-              "transponder_id": "es-hail-2-108100h",
-              "primary": true,
-              "verified": true
-            },
-            {
-              "satellite": "Eutelsat 8 West B",
-              "position": "8.0W",
-              "frequency": 11054.2,
-              "polarity": "H",
-              "symbol_rate": 27500,
-              "fec": "2/3",
-              "standard": "DVB-S2",
-              "encryption": null,
-              "service_name": "beIN Sports 5",
-              "transponder_id": "eutelsat-8-west-b-110542h",
-              "primary": true,
-              "verified": true
-            },
-            {
-              "satellite": "Eutelsat 7 West A",
-              "position": "7.3W",
-              "frequency": 12245.0,
-              "polarity": "V",
-              "symbol_rate": 27500,
-              "fec": "2/3",
-              "standard": "DVB-S2 8PSK",
-              "encryption": "encrypted",
-              "service_name": "beIN Sports 5 HD",
-              "transponder_id": "eutelsat-7-west-a-122452v",
-              "primary": false,
+              "fec": null,
+              "modulation": null,
+              "tp": "12399 H 27500",
               "verified": true
             }
           ],
           "sources": [
-            "ysscores page"
-          ]
-        },
-        {
-          "name": "Arena Sport 6 SRB",
-          "name_ar": "Arena Sport 6 SRB",
-          "name_en": null,
-          "channel_id": "arenasport6srb",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Sky Sport 252",
-          "name_ar": "Sky Sport 252",
-          "name_en": null,
-          "channel_id": "skysport252",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Sky Sport 3",
-          "name_ar": "Sky Sport 3",
-          "name_en": null,
-          "channel_id": "skysport3",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Sky Sport Uno",
-          "name_ar": "Sky Sport Uno",
-          "name_en": null,
-          "channel_id": "skysportuno",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Sport 1 CZE",
-          "name_ar": "Sport 1 CZE",
-          "name_en": null,
-          "channel_id": "sport1cze",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         }
       ],
       "commentators": [
         "عبدالله الغامدي"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z",
+      "livefeed_channels": [
+        {
+          "name": "Bein Sport 5",
+          "name_ar": null,
+          "name_en": "Bein Sport 5",
+          "online": false,
+          "commentator": "عبدالله الغامدي",
+          "satellites": [
+            {
+              "sat": "Badr 26.0E",
+              "tp": "10810 H 27500"
+            },
+            {
+              "sat": "Nilesat 7.0W",
+              "tp": "12188 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Magenta Sport 4",
+          "name_ar": null,
+          "name_en": "Magenta Sport 4",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "11938 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "Polsat Sport Premium 1",
+          "name_ar": null,
+          "name_en": "Polsat Sport Premium 1",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "11117 V 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport 252",
+          "name_ar": null,
+          "name_en": "Sky Sport 252",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "12341 V 29900"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport Uno",
+          "name_ar": null,
+          "name_en": "Sky Sport Uno",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "11958 V 27500"
+            }
+          ]
+        },
+        {
+          "name": "Arena Sport 6 SRB",
+          "name_ar": null,
+          "name_en": "Arena Sport 6 SRB",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "10721 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "Arena Sport 7 HRV",
+          "name_ar": null,
+          "name_en": "Arena Sport 7 HRV",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11595 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "Sport 1 CZE",
+          "name_ar": null,
+          "name_en": "Sport 1 CZE",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11055 V 27500"
+            },
+            {
+              "sat": "Thor 0.8W",
+              "tp": "12149 V 30000"
+            },
+            {
+              "sat": "Astra 23.5E",
+              "tp": "12070 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport 3",
+          "name_ar": null,
+          "name_en": "Sky Sport 3",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "12304 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport Austria 4",
+          "name_ar": null,
+          "name_en": "Sky Sport Austria 4",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "12382 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "DAZN 3 POR",
+          "name_ar": null,
+          "name_en": "DAZN 3 POR",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hispasat 30.0W",
+              "tp": "12399 H 27500"
+            }
+          ]
+        }
+      ],
+      "livefeed_channels_count": 11
     },
     {
       "game_id": 4828850,
@@ -2859,7 +3304,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "AS Monaco x Lincoln RI — 2026-12-17 22:00 القاهرة",
-        "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+        "fetched_at": "2026-12-17T09:23:56.760301+00:00"
       },
       "satellites_worker": [
         {
@@ -2892,30 +3337,379 @@
       ],
       "channels": [
         {
-          "name": "beIN SPORTS 2",
+          "name": "Bein Sport 2",
           "name_ar": "بي إن سبورت 2",
           "name_en": "beIN Sports MENA 2",
           "channel_id": "beinsports2",
           "platform": null,
           "commentator": "منتصر الأزهري",
           "kind": "tv",
+          "online": false,
           "satellites": [
             {
-              "sat": "Badrsat 26.0E",
+              "satellite": "Badr 26.0E",
+              "position": "26.0E",
+              "frequency": 10810.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "10810 H 27500",
+              "verified": true
+            },
+            {
+              "satellite": "Nilesat 7.0W",
+              "position": "7.0W",
+              "frequency": 11013.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11013 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Magenta Sport 9",
+          "name_ar": "Magenta Sport 9",
+          "name_en": "Magenta Sport 9",
+          "channel_id": "magentasport9",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hotbird 13.0E",
+              "position": "13.0E",
+              "frequency": 12130.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "12130 H 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Polsat Sport Extra 2",
+          "name_ar": "Polsat Sport Extra 2",
+          "name_en": "Polsat Sport Extra 2",
+          "channel_id": "polsatsportextra2",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hotbird 13.0E",
+              "position": "13.0E",
+              "frequency": 12265.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12265 V 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sky Sport 255",
+          "name_ar": "Sky Sport 255",
+          "name_en": "Sky Sport 255",
+          "channel_id": "skysport255",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hotbird 13.0E",
+              "position": "13.0E",
+              "frequency": 12341.0,
+              "polarity": "V",
+              "symbol_rate": 29900,
+              "fec": null,
+              "modulation": null,
+              "tp": "12341 V 29900",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Arena Sport 4 SRB",
+          "name_ar": "Arena Sport 4 SRB",
+          "name_en": "Arena Sport 4 SRB",
+          "channel_id": "arenasport4srb",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11366.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11366 V 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Arena Sport 8 HRV",
+          "name_ar": "Arena Sport 8 HRV",
+          "name_en": "Arena Sport 8 HRV",
+          "channel_id": "arenasport8hrv",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11554.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11554 V 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "M+ Liga de Campeones 5",
+          "name_ar": "M+ Liga de Campeones 5",
+          "name_en": "M+ Liga de Campeones 5",
+          "channel_id": "mligadecampeones5",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 10979.0,
+              "polarity": "V",
+              "symbol_rate": 22000,
+              "fec": null,
+              "modulation": null,
+              "tp": "10979 V 22000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sky Sport 4",
+          "name_ar": "Sky Sport 4",
+          "name_en": "Sky Sport 4",
+          "channel_id": "skysport4",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 12032.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12032 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sky Sport Austria 5",
+          "name_ar": "Sky Sport Austria 5",
+          "name_en": "Sky Sport Austria 5",
+          "channel_id": "skysportaustria5",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 12382.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12382 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        }
+      ],
+      "commentators": [
+        "منتصر الأزهري"
+      ],
+      "channels_updated_at": "2026-12-17T09:23:58Z",
+      "livefeed_channels": [
+        {
+          "name": "Bein Sport 2",
+          "name_ar": null,
+          "name_en": "Bein Sport 2",
+          "online": false,
+          "commentator": "منتصر الأزهري",
+          "satellites": [
+            {
+              "sat": "Badr 26.0E",
               "tp": "10810 H 27500"
             },
             {
               "sat": "Nilesat 7.0W",
               "tp": "11013 H 27500"
             }
-          ],
-          "sources": []
+          ]
+        },
+        {
+          "name": "Magenta Sport 9",
+          "name_ar": null,
+          "name_en": "Magenta Sport 9",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "12130 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "Polsat Sport Extra 2",
+          "name_ar": null,
+          "name_en": "Polsat Sport Extra 2",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "12265 V 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport 255",
+          "name_ar": null,
+          "name_en": "Sky Sport 255",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "12341 V 29900"
+            }
+          ]
+        },
+        {
+          "name": "Arena Sport 4 SRB",
+          "name_ar": null,
+          "name_en": "Arena Sport 4 SRB",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11366 V 30000"
+            }
+          ]
+        },
+        {
+          "name": "Arena Sport 8 HRV",
+          "name_ar": null,
+          "name_en": "Arena Sport 8 HRV",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11554 V 30000"
+            }
+          ]
+        },
+        {
+          "name": "M+ Liga de Campeones 5",
+          "name_ar": null,
+          "name_en": "M+ Liga de Campeones 5",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "10979 V 22000"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport 4",
+          "name_ar": null,
+          "name_en": "Sky Sport 4",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "12032 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport Austria 5",
+          "name_ar": null,
+          "name_en": "Sky Sport Austria 5",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "12382 H 27500"
+            }
+          ]
         }
       ],
-      "commentators": [
-        "منتصر الأزهري"
-      ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "livefeed_channels_count": 9
     },
     {
       "game_id": 4828851,
@@ -2962,7 +3756,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Ajax x Getafe — 2026-12-17 22:00 القاهرة",
-        "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+        "fetched_at": "2026-12-17T09:23:56.758356+00:00"
       },
       "satellites_worker": [
         {
@@ -2986,30 +3780,1024 @@
       ],
       "channels": [
         {
-          "name": "beIN SPORTS 4",
-          "name_ar": "بي إن سبورت 4",
-          "name_en": "beIN Sports MENA 4",
-          "channel_id": "beinsports4",
+          "name": "Bein Sport 4",
+          "name_ar": "Bein Sport 4",
+          "name_en": "Bein Sport 4",
+          "channel_id": null,
           "platform": null,
           "commentator": "جواد بدة",
-          "kind": "tv",
+          "kind": null,
+          "online": false,
           "satellites": [
             {
-              "sat": "Badrsat 26.0E",
+              "satellite": "Badr 26.0E",
+              "position": "26.0E",
+              "frequency": 11390.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11390 V 27500",
+              "verified": true
+            },
+            {
+              "satellite": "Nilesat 7.0W",
+              "position": "7.0W",
+              "frequency": 11054.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11054 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Magenta Sport 3",
+          "name_ar": "Magenta Sport 3",
+          "name_en": "Magenta Sport 3",
+          "channel_id": "magentasport3",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hotbird 13.0E",
+              "position": "13.0E",
+              "frequency": 12169.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "12169 H 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Polsat Sport Extra 1",
+          "name_ar": "Polsat Sport Extra 1",
+          "name_en": "Polsat Sport Extra 1",
+          "channel_id": "polsatsportextra1",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hotbird 13.0E",
+              "position": "13.0E",
+              "frequency": 12265.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12265 V 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sky Sport 254",
+          "name_ar": "Sky Sport 254",
+          "name_en": "Sky Sport 254",
+          "channel_id": "skysport254",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hotbird 13.0E",
+              "position": "13.0E",
+              "frequency": 12073.0,
+              "polarity": "V",
+              "symbol_rate": 29900,
+              "fec": null,
+              "modulation": null,
+              "tp": "12073 V 29900",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Arena Sport 3 SRB",
+          "name_ar": "Arena Sport 3 SRB",
+          "name_en": "Arena Sport 3 SRB",
+          "channel_id": "arenasport3srb",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 10721.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "10721 H 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Arena Sport 4 HRV",
+          "name_ar": "Arena Sport 4 HRV",
+          "name_en": "Arena Sport 4 HRV",
+          "channel_id": "arenasport4hrv",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11554.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11554 V 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Joj Sport",
+          "name_ar": "Joj Sport",
+          "name_en": "JOJ Sport",
+          "channel_id": "jojsport",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11324.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11324 V 30000",
+              "verified": true
+            },
+            {
+              "satellite": "Thor 0.8W",
+              "position": "0.8W",
+              "frequency": 12149.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "12149 V 30000",
+              "verified": true
+            },
+            {
+              "satellite": "Astra 23.5E",
+              "position": "23.5E",
+              "frequency": 12266.0,
+              "polarity": "H",
+              "symbol_rate": 29900,
+              "fec": null,
+              "modulation": null,
+              "tp": "12266 H 29900",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "NW Sport 1",
+          "name_ar": "NW Sport 1",
+          "name_en": "NW Sport 1",
+          "channel_id": "nwsport1",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 12562.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "12562 H 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sport 1 CZE",
+          "name_ar": "Sport 1 CZE",
+          "name_en": "Sport 1 CZE",
+          "channel_id": "sport1cze",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11055.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11055 V 27500",
+              "verified": true
+            },
+            {
+              "satellite": "Thor 0.8W",
+              "position": "0.8W",
+              "frequency": 12149.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "12149 V 30000",
+              "verified": true
+            },
+            {
+              "satellite": "Astra 23.5E",
+              "position": "23.5E",
+              "frequency": 12070.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12070 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Super Sport 4",
+          "name_ar": "Super Sport 4",
+          "name_en": "SuperSport -4",
+          "channel_id": "supersport4",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 10845.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "10845 H 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "M+ Liga de Campeones",
+          "name_ar": "M+ Liga de Campeones",
+          "name_en": "M+ Liga de Campeones",
+          "channel_id": "mligadecampeones",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 11259.0,
+              "polarity": "V",
+              "symbol_rate": 22000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11259 V 22000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "M+ Liga de Campeones 3",
+          "name_ar": "M+ Liga de Campeones 3",
+          "name_en": "M+ Liga de Campeones 3",
+          "channel_id": "mligadecampeones3",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 10758.0,
+              "polarity": "V",
+              "symbol_rate": 22000,
+              "fec": null,
+              "modulation": null,
+              "tp": "10758 V 22000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "M+ Vamos 2",
+          "name_ar": "M+ Vamos 2",
+          "name_en": "M+ Vamos 2",
+          "channel_id": "mvamos2",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 10758.0,
+              "polarity": "V",
+              "symbol_rate": 22000,
+              "fec": null,
+              "modulation": null,
+              "tp": "10758 V 22000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sky Sport 2",
+          "name_ar": "Sky Sport 2",
+          "name_en": "Sky Sport 2",
+          "channel_id": "skysport2",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 11798.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11798 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sky Sport Austria 1",
+          "name_ar": "Sky Sport Austria 1",
+          "name_en": "Sky Sport Austria 1",
+          "channel_id": "skysportaustria1",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 12032.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12032 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sky Sport Austria 3",
+          "name_ar": "Sky Sport Austria 3",
+          "name_en": "Sky Sport Austria 3",
+          "channel_id": "skysportaustria3",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 11758.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11758 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "DAZN 1 POR",
+          "name_ar": "DAZN 1 POR",
+          "name_en": "DAZN 1 POR",
+          "channel_id": "dazn1por",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hispasat 30.0W",
+              "position": "30.0W",
+              "frequency": 12399.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12399 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sport 2 [Amos]",
+          "name_ar": "Sport 2 [Amos]",
+          "name_en": "Sport 2 [Amos]",
+          "channel_id": "sport2amos",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Dror 4.0W",
+              "position": "4.0W",
+              "frequency": 11259.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11259 V 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Digi Sport 4",
+          "name_ar": "Digi Sport 4",
+          "name_en": "Digi Sport 4",
+          "channel_id": "digisport4",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Thor 0.8W",
+              "position": "0.8W",
+              "frequency": 12687.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12687 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "TNT Sports 3",
+          "name_ar": "TNT Sports 3",
+          "name_en": "TNT Sports 3",
+          "channel_id": "tntsports3",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 28.2E",
+              "position": "28.2E",
+              "frequency": 11582.0,
+              "polarity": "H",
+              "symbol_rate": 23000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11582 H 23000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "SuperSport LaLiga",
+          "name_ar": "SuperSport LaLiga",
+          "name_en": "SuperSport LaLiga",
+          "channel_id": "supersportlaliga",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 36.0E",
+              "position": "36.0E",
+              "frequency": 12169.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12169 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Prima Sport 4",
+          "name_ar": "Prima Sport 4",
+          "name_en": "Prima Sport 4",
+          "channel_id": "primasport4",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hellas Sat 39.0E",
+              "position": "39.0E",
+              "frequency": 12290.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "12290 V 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Persiana Sports 3",
+          "name_ar": "Persiana Sports 3",
+          "name_en": "Persiana Sports 3",
+          "channel_id": "persianasports3",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Al Yah 52.5E",
+              "position": "52.5E",
+              "frequency": 11343.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11343 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sony Sports Ten 1",
+          "name_ar": "Sony Sports Ten 1",
+          "name_en": "Sony Sports Ten 1",
+          "channel_id": "sonysportsten1",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "SES 108.3E",
+              "position": "108.3E",
+              "frequency": 11483.0,
+              "polarity": "H",
+              "symbol_rate": 29000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11483 H 29000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        }
+      ],
+      "commentators": [
+        "جواد بدة"
+      ],
+      "channels_updated_at": "2026-12-17T09:23:58Z",
+      "livefeed_channels": [
+        {
+          "name": "Bein Sport 4",
+          "name_ar": null,
+          "name_en": "Bein Sport 4",
+          "online": false,
+          "commentator": "جواد بدة",
+          "satellites": [
+            {
+              "sat": "Badr 26.0E",
               "tp": "11390 V 27500"
             },
             {
               "sat": "Nilesat 7.0W",
               "tp": "11054 H 27500"
             }
-          ],
-          "sources": []
+          ]
+        },
+        {
+          "name": "Magenta Sport 3",
+          "name_ar": null,
+          "name_en": "Magenta Sport 3",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "12169 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "Polsat Sport Extra 1",
+          "name_ar": null,
+          "name_en": "Polsat Sport Extra 1",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "12265 V 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport 254",
+          "name_ar": null,
+          "name_en": "Sky Sport 254",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "12073 V 29900"
+            }
+          ]
+        },
+        {
+          "name": "Arena Sport 3 SRB",
+          "name_ar": null,
+          "name_en": "Arena Sport 3 SRB",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "10721 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "Arena Sport 4 HRV",
+          "name_ar": null,
+          "name_en": "Arena Sport 4 HRV",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11554 V 30000"
+            }
+          ]
+        },
+        {
+          "name": "Joj Sport",
+          "name_ar": null,
+          "name_en": "Joj Sport",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11324 V 30000"
+            },
+            {
+              "sat": "Thor 0.8W",
+              "tp": "12149 V 30000"
+            },
+            {
+              "sat": "Astra 23.5E",
+              "tp": "12266 H 29900"
+            }
+          ]
+        },
+        {
+          "name": "NW Sport 1",
+          "name_ar": null,
+          "name_en": "NW Sport 1",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "12562 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "Sport 1 CZE",
+          "name_ar": null,
+          "name_en": "Sport 1 CZE",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11055 V 27500"
+            },
+            {
+              "sat": "Thor 0.8W",
+              "tp": "12149 V 30000"
+            },
+            {
+              "sat": "Astra 23.5E",
+              "tp": "12070 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Super Sport 4",
+          "name_ar": null,
+          "name_en": "Super Sport 4",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "10845 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "M+ Liga de Campeones",
+          "name_ar": null,
+          "name_en": "M+ Liga de Campeones",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "11259 V 22000"
+            }
+          ]
+        },
+        {
+          "name": "M+ Liga de Campeones 3",
+          "name_ar": null,
+          "name_en": "M+ Liga de Campeones 3",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "10758 V 22000"
+            }
+          ]
+        },
+        {
+          "name": "M+ Vamos 2",
+          "name_ar": null,
+          "name_en": "M+ Vamos 2",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "10758 V 22000"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport 2",
+          "name_ar": null,
+          "name_en": "Sky Sport 2",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "11798 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport Austria 1",
+          "name_ar": null,
+          "name_en": "Sky Sport Austria 1",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "12032 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport Austria 3",
+          "name_ar": null,
+          "name_en": "Sky Sport Austria 3",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "11758 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "DAZN 1 POR",
+          "name_ar": null,
+          "name_en": "DAZN 1 POR",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hispasat 30.0W",
+              "tp": "12399 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sport 2 [Amos]",
+          "name_ar": null,
+          "name_en": "Sport 2 [Amos]",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Dror 4.0W",
+              "tp": "11259 V 30000"
+            }
+          ]
+        },
+        {
+          "name": "Digi Sport 4",
+          "name_ar": null,
+          "name_en": "Digi Sport 4",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Thor 0.8W",
+              "tp": "12687 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "TNT Sports 3",
+          "name_ar": null,
+          "name_en": "TNT Sports 3",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 28.2E",
+              "tp": "11582 H 23000"
+            }
+          ]
+        },
+        {
+          "name": "SuperSport LaLiga",
+          "name_ar": null,
+          "name_en": "SuperSport LaLiga",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 36.0E",
+              "tp": "12169 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Prima Sport 4",
+          "name_ar": null,
+          "name_en": "Prima Sport 4",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hellas Sat 39.0E",
+              "tp": "12290 V 30000"
+            }
+          ]
+        },
+        {
+          "name": "Persiana Sports 3",
+          "name_ar": null,
+          "name_en": "Persiana Sports 3",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Al Yah 52.5E",
+              "tp": "11343 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sony Sports Ten 1",
+          "name_ar": null,
+          "name_en": "Sony Sports Ten 1",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "SES 108.3E",
+              "tp": "11483 H 29000"
+            }
+          ]
         }
       ],
-      "commentators": [
-        "جواد بدة"
-      ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "livefeed_channels_count": 24
     },
     {
       "game_id": 4887227,
@@ -3076,7 +4864,7 @@
       "commentators": [
         "محمد بركات"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4906028,
@@ -3115,231 +4903,21 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Real Ávila x Real Madrid — 2026-12-17 22:00 القاهرة",
-        "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+        "fetched_at": "2026-12-17T09:23:56.754643+00:00"
       },
       "channels": [
         {
-          "name": "Shahid",
-          "name_ar": "Shahid",
-          "name_en": "MBC Shahid",
+          "name": "MBC Shahid منصة شاهد",
+          "name_ar": "MBC Shahid منصة شاهد",
+          "name_en": "MBC Shahid منصة شاهد",
           "channel_id": null,
-          "platform": "MBC Shahid",
+          "platform": null,
           "commentator": "عصام عبده",
-          "kind": null,
-          "satellites": [
-            {
-              "satellite": "Hispasat 30W-5",
-              "position": "30.0W",
-              "frequency": 12398.8,
-              "polarity": "H",
-              "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S2",
-              "encryption": "Nagravision 3",
-              "service_name": null,
-              "transponder_id": "hispasat-30w-5-123988h",
-              "primary": true
-            },
-            {
-              "satellite": "Thor 6",
-              "position": "0.8W",
-              "frequency": 12687.3,
-              "polarity": "H",
-              "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S",
-              "encryption": "encrypted",
-              "service_name": "Digi Sport 2",
-              "transponder_id": "intelsat-10-02-126873h",
-              "primary": true
-            },
-            {
-              "satellite": "Hot Bird 13F",
-              "position": "13.0E",
-              "frequency": 10796.0,
-              "polarity": "V",
-              "symbol_rate": 27500,
-              "fec": "5/6",
-              "standard": null,
-              "encryption": "Conax Irdeto 2 Mediaguard 3 Nagravision 3 Viaccess 3.0",
-              "service_name": "Eleven Sports 1 HD",
-              "transponder_id": "hot-bird-13g-107958v",
-              "primary": false
-            },
-            {
-              "satellite": "Türksat 4A",
-              "position": "42.0E",
-              "frequency": 11845.1,
-              "polarity": "V",
-              "symbol_rate": 10833,
-              "fec": "2/3",
-              "standard": "DVB-S2",
-              "encryption": "clear",
-              "service_name": "HT Spor HD",
-              "transponder_id": "t-rksat-4a-118450v",
-              "primary": true
-            },
-            {
-              "satellite": "Hellas Sat 3",
-              "position": "39.0E",
-              "frequency": 12156.3,
-              "polarity": "H",
-              "symbol_rate": 30000,
-              "fec": "5/6",
-              "standard": "DVB-S2",
-              "encryption": "encrypted",
-              "service_name": null,
-              "transponder_id": null,
-              "primary": false
-            },
-            {
-              "satellite": "Hot Bird 13G",
-              "position": "13.0E",
-              "frequency": 12713.0,
-              "polarity": "V",
-              "symbol_rate": 30000,
-              "fec": "5/6",
-              "standard": "DVB-S2",
-              "encryption": "encrypted",
-              "service_name": "MAX Sport 4 HD",
-              "transponder_id": "hot-bird-13f-127130v",
-              "primary": false
-            },
-            {
-              "satellite": "Hellas Sat 3",
-              "position": "39.0E",
-              "frequency": 12565.6,
-              "polarity": "V",
-              "symbol_rate": 30000,
-              "fec": "7/8",
-              "standard": "DVB-S",
-              "encryption": "encrypted",
-              "service_name": null,
-              "transponder_id": null,
-              "primary": false
-            },
-            {
-              "satellite": "Thor 6",
-              "position": "0.8W",
-              "frequency": 12723.3,
-              "polarity": "H",
-              "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S",
-              "encryption": "encrypted",
-              "service_name": "Prima Sport 2",
-              "transponder_id": "intelsat-10-02-127233h",
-              "primary": false
-            },
-            {
-              "satellite": "Thor 7",
-              "position": "0.8W",
-              "frequency": 12149.8,
-              "polarity": "V",
-              "symbol_rate": 30000,
-              "fec": "3/4",
-              "standard": "DVB-S2",
-              "encryption": "ConaxCryptoworksIrdeto 2Nagravision 3",
-              "service_name": null,
-              "transponder_id": "thor-7-121498v",
-              "primary": true
-            },
-            {
-              "satellite": "Hispasat 30W-5",
-              "position": "30.0W",
-              "frequency": 12360.3,
-              "polarity": "H",
-              "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S2",
-              "encryption": "encrypted",
-              "service_name": "Sport TV 3 HD",
-              "transponder_id": "hispasat-30w-5-123603h",
-              "primary": true
-            },
-            {
-              "satellite": "Hellas Sat 4",
-              "position": "39.0E",
-              "frequency": 10930.0,
-              "polarity": "H",
-              "symbol_rate": 30000,
-              "fec": "5/6",
-              "standard": "DVB-S2",
-              "encryption": "Conax",
-              "service_name": null,
-              "transponder_id": null,
-              "primary": true
-            },
-            {
-              "satellite": "Eutelsat 16D",
-              "position": "16.0E",
-              "frequency": 10845.5,
-              "polarity": "H",
-              "symbol_rate": 30000,
-              "fec": "3/5",
-              "standard": "DVB-S2",
-              "encryption": "Conax",
-              "service_name": "SuperSport HD-1",
-              "transponder_id": "eutelsat-16d-108455h",
-              "primary": false
-            }
-          ],
-          "sources": []
-        },
-        {
-          "name": "DAZN 1 GER",
-          "name_ar": "DAZN 1 GER",
-          "name_en": null,
-          "channel_id": "dazn1ger",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "tv",
-          "satellites": [
-            {
-              "satellite": "Hispasat 30W-5",
-              "position": "30.0W",
-              "frequency": 12398.8,
-              "polarity": "H",
-              "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S2",
-              "encryption": "Nagravision 3",
-              "service_name": null,
-              "transponder_id": "hispasat-30w-5-123988h",
-              "primary": true,
-              "verified": true
-            }
-          ],
+          "kind": "app",
+          "online": true,
+          "satellites": [],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Digi Sport 2",
-          "name_ar": "Digi Sport 2",
-          "name_en": "Digi Sport 2",
-          "channel_id": "digisport2",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "tv",
-          "satellites": [
-            {
-              "satellite": "Thor 6",
-              "position": "0.8W",
-              "frequency": 12687.3,
-              "polarity": "H",
-              "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S",
-              "encryption": "encrypted",
-              "service_name": "Digi Sport 2",
-              "transponder_id": "intelsat-10-02-126873h",
-              "primary": true,
-              "verified": true
-            }
-          ],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
@@ -3347,195 +4925,177 @@
           "name_ar": "Eleven Sports 1",
           "name_en": "Eleven Sports 1",
           "channel_id": "elevensports1",
-          "platform": "unknown",
+          "platform": null,
           "commentator": null,
           "kind": "tv",
+          "online": false,
           "satellites": [
             {
-              "satellite": "Hot Bird 13F",
+              "satellite": "Hotbird 13.0E",
               "position": "13.0E",
               "frequency": 10796.0,
               "polarity": "V",
               "symbol_rate": 27500,
-              "fec": "5/6",
-              "standard": null,
-              "encryption": "Conax Irdeto 2 Mediaguard 3 Nagravision 3 Viaccess 3.0",
-              "service_name": "Eleven Sports 1 HD",
-              "transponder_id": "hot-bird-13g-107958v",
-              "primary": false,
-              "verified": false
-            }
-          ],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "HT Spor",
-          "name_ar": "HT Spor",
-          "name_en": "HT Spor",
-          "channel_id": "htspor",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "tv",
-          "satellites": [
-            {
-              "satellite": "Türksat 4A",
-              "position": "42.0E",
-              "frequency": 11845.1,
-              "polarity": "V",
-              "symbol_rate": 10833,
-              "fec": "2/3",
-              "standard": "DVB-S2",
-              "encryption": "clear",
-              "service_name": "HT Spor HD",
-              "transponder_id": "t-rksat-4a-118450v",
-              "primary": true,
-              "verified": true
-            }
-          ],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Max Sport 4",
-          "name_ar": "Max Sport 4",
-          "name_en": "MAX Sport 4",
-          "channel_id": "maxsport4",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "tv",
-          "satellites": [
-            {
-              "satellite": "Hellas Sat 3",
-              "position": "39.0E",
-              "frequency": 12156.3,
-              "polarity": "H",
-              "symbol_rate": 30000,
-              "fec": "5/6",
-              "standard": "DVB-S2",
-              "encryption": "encrypted",
-              "service_name": null,
-              "transponder_id": null,
-              "primary": false,
+              "fec": null,
+              "modulation": null,
+              "tp": "10796 V 27500",
               "verified": true
             },
             {
-              "satellite": "Hot Bird 13G",
+              "satellite": "Hotbird 13.0E",
               "position": "13.0E",
-              "frequency": 12713.0,
+              "frequency": 11117.0,
               "polarity": "V",
-              "symbol_rate": 30000,
-              "fec": "5/6",
-              "standard": "DVB-S2",
-              "encryption": "encrypted",
-              "service_name": "MAX Sport 4 HD",
-              "transponder_id": "hot-bird-13f-127130v",
-              "primary": false,
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11117 V 27500",
               "verified": true
             }
           ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
-          "name": "Prima Sport 2",
-          "name_ar": "Prima Sport 2",
-          "name_en": "Prima Sport 2",
-          "channel_id": "primasport2",
-          "platform": "unknown",
+          "name": "Eleven Sports 1 4K",
+          "name_ar": "Eleven Sports 1",
+          "name_en": "Eleven Sports 1",
+          "channel_id": "elevensports1",
+          "platform": null,
           "commentator": null,
           "kind": "tv",
+          "online": false,
           "satellites": [
             {
-              "satellite": "Hellas Sat 3",
-              "position": "39.0E",
-              "frequency": 12565.6,
+              "satellite": "Hotbird 13.0E",
+              "position": "13.0E",
+              "frequency": 11117.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11117 V 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Arena Premium 3 BIH",
+          "name_ar": "Arena Premium 3 BIH",
+          "name_en": "Arena Premium 3 BIH",
+          "channel_id": "arenapremium3bih",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11231.0,
+              "polarity": "V",
+              "symbol_rate": 42000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11231 V 42000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Arena Sport 1 SLO",
+          "name_ar": "Arena Sport 1 SLO",
+          "name_en": "Arena Sport 1 SLO",
+          "channel_id": "arenasport1slo",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11678.0,
               "polarity": "V",
               "symbol_rate": 30000,
-              "fec": "7/8",
-              "standard": "DVB-S",
-              "encryption": "encrypted",
-              "service_name": null,
-              "transponder_id": null,
-              "primary": false,
+              "fec": null,
+              "modulation": null,
+              "tp": "11678 V 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Arena Sport 2 SRB",
+          "name_ar": "Arena Sport 2 SRB",
+          "name_en": "Arena Sport 2 SRB",
+          "channel_id": "arenasport2srb",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11429.0,
+              "polarity": "V",
+              "symbol_rate": 28330,
+              "fec": null,
+              "modulation": null,
+              "tp": "11429 V 28330",
               "verified": true
             },
             {
-              "satellite": "Thor 6",
-              "position": "0.8W",
-              "frequency": 12723.3,
-              "polarity": "H",
-              "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S",
-              "encryption": "encrypted",
-              "service_name": "Prima Sport 2",
-              "transponder_id": "intelsat-10-02-127233h",
-              "primary": false,
-              "verified": true
-            }
-          ],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Sport 2 HD HUN",
-          "name_ar": "Sport 2 HD HUN",
-          "name_en": null,
-          "channel_id": "sport2hdhun",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "tv",
-          "satellites": [
-            {
-              "satellite": "Thor 7",
-              "position": "0.8W",
-              "frequency": 12149.8,
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11595.0,
               "polarity": "V",
               "symbol_rate": 30000,
-              "fec": "3/4",
-              "standard": "DVB-S2",
-              "encryption": "ConaxCryptoworksIrdeto 2Nagravision 3",
-              "service_name": null,
-              "transponder_id": "thor-7-121498v",
-              "primary": true,
+              "fec": null,
+              "modulation": null,
+              "tp": "11595 V 30000",
               "verified": true
             }
           ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
-          "name": "Sport TV 3",
-          "name_ar": "Sport TV 3",
-          "name_en": "Sport TV 3",
-          "channel_id": "sporttv3",
+          "name": "Arena Sport 9 HRV",
+          "name_ar": "Arena Sport 9 HRV",
+          "name_en": "Arena Sport 9 HRV",
+          "channel_id": "arenasport9hrv",
           "platform": "unknown",
           "commentator": null,
-          "kind": "tv",
+          "kind": "discovered",
+          "online": false,
           "satellites": [
             {
-              "satellite": "Hispasat 30W-5",
-              "position": "30.0W",
-              "frequency": 12360.3,
+              "satellite": "Eutelsat 16.0E",
+              "position": "16.0E",
+              "frequency": 11678.0,
               "polarity": "H",
-              "symbol_rate": 27500,
-              "fec": "3/4",
-              "standard": "DVB-S2",
-              "encryption": "encrypted",
-              "service_name": "Sport TV 3 HD",
-              "transponder_id": "hispasat-30w-5-123603h",
-              "primary": true,
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11678 H 30000",
               "verified": true
             }
           ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
@@ -3543,269 +5103,595 @@
           "name_ar": "Super Sport 1",
           "name_en": "SuperSport -1",
           "channel_id": "supersport1",
-          "platform": "unknown",
+          "platform": null,
           "commentator": null,
           "kind": "tv",
+          "online": false,
           "satellites": [
             {
-              "satellite": "Hellas Sat 4",
-              "position": "39.0E",
-              "frequency": 10930.0,
-              "polarity": "H",
-              "symbol_rate": 30000,
-              "fec": "5/6",
-              "standard": "DVB-S2",
-              "encryption": "Conax",
-              "service_name": null,
-              "transponder_id": null,
-              "primary": true,
-              "verified": true
-            },
-            {
-              "satellite": "Eutelsat 16D",
+              "satellite": "Eutelsat 16.0E",
               "position": "16.0E",
-              "frequency": 10845.5,
+              "frequency": 10845.0,
               "polarity": "H",
               "symbol_rate": 30000,
-              "fec": "3/5",
-              "standard": "DVB-S2",
-              "encryption": "Conax",
-              "service_name": "SuperSport HD-1",
-              "transponder_id": "eutelsat-16d-108455h",
-              "primary": false,
+              "fec": null,
+              "modulation": null,
+              "tp": "10845 H 30000",
               "verified": true
             }
           ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
-          "name": "AF Sports",
-          "name_ar": "AF Sports",
-          "name_en": null,
-          "channel_id": "afsports",
-          "platform": "unknown",
+          "name": "DAZN 1 GER",
+          "name_ar": "DAZN 1 GER",
+          "name_en": "DAZN 1 GER",
+          "channel_id": "dazn1ger",
+          "platform": null,
           "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 12382.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12382 H 27500",
+              "verified": true
+            }
+          ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Arena Premium 3 BIH",
-          "name_ar": "Arena Premium 3 BIH",
-          "name_en": null,
-          "channel_id": "arenapremium3bih",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Arena Sport 1 SLO",
-          "name_ar": "Arena Sport 1 SLO",
-          "name_en": null,
-          "channel_id": "arenasport1slo",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Arena Sport 2 SRB",
-          "name_ar": "Arena Sport 2 SRB",
-          "name_en": null,
-          "channel_id": "arenasport2srb",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Arena Sport 9 HRV",
-          "name_ar": "Arena Sport 9 HRV",
-          "name_en": null,
-          "channel_id": "arenasport9hrv",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "ESPN Deportes US",
-          "name_ar": "ESPN Deportes US",
-          "name_en": null,
-          "channel_id": "espndeportesus",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Go 3 Sport 3",
-          "name_ar": "Go 3 Sport 3",
-          "name_en": null,
-          "channel_id": "go3sport3",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "IRIB Varzesh",
-          "name_ar": "IRIB Varzesh",
-          "name_en": null,
-          "channel_id": "iribvarzesh",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
           "name": "M+ LaLiga",
           "name_ar": "M+ LaLiga",
-          "name_en": null,
+          "name_en": "M+ LaLiga",
           "channel_id": "mlaliga",
           "platform": "unknown",
           "commentator": null,
           "kind": "discovered",
-          "satellites": [],
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 10818.0,
+              "polarity": "V",
+              "symbol_rate": 22000,
+              "fec": null,
+              "modulation": null,
+              "tp": "10818 V 22000",
+              "verified": true
+            }
+          ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
-          "name": "Match! Futbol 2",
-          "name_ar": "Match! Futbol 2",
-          "name_en": null,
-          "channel_id": "matchfutbol2",
+          "name": "IRIB Varzesh",
+          "name_ar": "IRIB Varzesh",
+          "name_en": "IRIB Varzesh",
+          "channel_id": "iribvarzesh",
           "platform": "unknown",
           "commentator": null,
           "kind": "discovered",
-          "satellites": [],
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Badr 26.0E",
+              "position": "26.0E",
+              "frequency": 11881.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11881 H 27500",
+              "verified": true
+            },
+            {
+              "satellite": "Express 40.0E",
+              "position": "40.0E",
+              "frequency": 11640.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11640 H 30000",
+              "verified": true
+            },
+            {
+              "satellite": "Thaicom 78.5E",
+              "position": "78.5E",
+              "frequency": 11640.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11640 H 30000",
+              "verified": true
+            }
+          ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
-          "name": "Match! TV",
-          "name_ar": "Match! TV",
-          "name_en": null,
-          "channel_id": "matchtv",
-          "platform": "unknown",
+          "name": "Sport TV 3",
+          "name_ar": "Sport TV 3",
+          "name_en": "Sport TV 3",
+          "channel_id": "sporttv3",
+          "platform": null,
           "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Hispasat 30.0W",
+              "position": "30.0W",
+              "frequency": 12360.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12360 H 27500",
+              "verified": true
+            }
+          ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Meraj TV",
-          "name_ar": "Meraj TV",
-          "name_en": null,
-          "channel_id": "merajtv",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Persiana Sports 1",
-          "name_ar": "Persiana Sports 1",
-          "name_en": null,
-          "channel_id": "persianasports1",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Premier Sports 1",
-          "name_ar": "Premier Sports 1 UK",
-          "name_en": null,
-          "channel_id": "premiersports1uk",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "Solhsports",
-          "name_ar": "Solhsports",
-          "name_en": null,
-          "channel_id": "solhsports",
-          "platform": "unknown",
-          "commentator": null,
-          "kind": "discovered",
-          "satellites": [],
-          "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
           "name": "Sport 4 [Amos]",
           "name_ar": "Sport 4 [Amos]",
-          "name_en": null,
+          "name_en": "Sport 4 [Amos]",
           "channel_id": "sport4amos",
           "platform": "unknown",
           "commentator": null,
           "kind": "discovered",
-          "satellites": [],
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Dror 4.0W",
+              "position": "4.0W",
+              "frequency": 11259.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11259 V 30000",
+              "verified": true
+            }
+          ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
-          "name": "MBC شاهد",
-          "name_ar": "إم بي سي شاهد رياضة",
-          "name_en": null,
-          "channel_id": "shahid",
-          "platform": "شاهد",
-          "commentator": "عصام عبده",
+          "name": "Digi Sport 2",
+          "name_ar": "Digi Sport 2",
+          "name_en": "Digi Sport 2",
+          "channel_id": "digisport2",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Thor 0.8W",
+              "position": "0.8W",
+              "frequency": 11823.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11823 H 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Prima Sport 2",
+          "name_ar": "Prima Sport 2",
+          "name_en": "Prima Sport 2",
+          "channel_id": "primasport2",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Thor 0.8W",
+              "position": "0.8W",
+              "frequency": 12723.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12723 H 27500",
+              "verified": true
+            },
+            {
+              "satellite": "Hellas Sat 39.0E",
+              "position": "39.0E",
+              "frequency": 12290.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "12290 V 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Sport 2 HD HUN",
+          "name_ar": "Sport 2 HD HUN",
+          "name_en": "Sport 2 HD HUN",
+          "channel_id": "sport2hdhun",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Thor 0.8W",
+              "position": "0.8W",
+              "frequency": 12111.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "12111 V 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Max Sport 4",
+          "name_ar": "Max Sport 4",
+          "name_en": "MAX Sport 4",
+          "channel_id": "maxsport4",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "BulgariaSat 1.9E",
+              "position": "1.9E",
+              "frequency": 12303.0,
+              "polarity": "H",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "12303 H 30000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Go 3 Sport 3",
+          "name_ar": "Go 3 Sport 3",
+          "name_en": "Go 3 Sport 3",
+          "channel_id": "go3sport3",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 4.8E",
+              "position": "4.8E",
+              "frequency": 11938.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11938 V 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Premier Sports 1",
+          "name_ar": "Premier Sports 1 UK",
+          "name_en": "Premier Sports 1",
+          "channel_id": "premiersports1uk",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 28.2E",
+              "position": "28.2E",
+              "frequency": 12188.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12188 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Premier Sports 1 UK",
+          "name_ar": "Premier Sports 1 UK",
+          "name_en": "Premier Sports 1 UK",
+          "channel_id": "premiersports1uk",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 28.2E",
+              "position": "28.2E",
+              "frequency": 11671.0,
+              "polarity": "H",
+              "symbol_rate": 23000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11671 H 23000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "HT Spor",
+          "name_ar": "HT Spor",
+          "name_en": "HT Spor",
+          "channel_id": "htspor",
+          "platform": null,
+          "commentator": null,
+          "kind": "tv",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Türksat 42.0E",
+              "position": "42.0E",
+              "frequency": 11837.0,
+              "polarity": "V",
+              "symbol_rate": 30000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11837 V 30000",
+              "verified": true
+            },
+            {
+              "satellite": "Türksat 42.0E",
+              "position": "42.0E",
+              "frequency": 12303.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "12303 V 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Meraj TV",
+          "name_ar": "Meraj TV",
+          "name_en": "Meraj TV",
+          "channel_id": "merajtv",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "TurkmenÄlem 52.0E",
+              "position": "52.0E",
+              "frequency": 11221.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11221 V 27500",
+              "verified": true
+            },
+            {
+              "satellite": "Al Yah 52.5E",
+              "position": "52.5E",
+              "frequency": 11977.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11977 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Solhsports",
+          "name_ar": "Solhsports",
+          "name_en": "Solhsports",
+          "channel_id": "solhsports",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "TurkmenÄlem 52.0E",
+              "position": "52.0E",
+              "frequency": 10845.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "10845 V 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "AF Sports",
+          "name_ar": "AF Sports",
+          "name_en": "AF Sports",
+          "channel_id": "afsports",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Al Yah 52.5E",
+              "position": "52.5E",
+              "frequency": 11938.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11938 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Persiana Sports 1",
+          "name_ar": "Persiana Sports 1",
+          "name_en": "Persiana Sports 1",
+          "channel_id": "persianasports1",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Al Yah 52.5E",
+              "position": "52.5E",
+              "frequency": 11343.0,
+              "polarity": "H",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11343 H 27500",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Match! Futbol 2",
+          "name_ar": "Match! Futbol 2",
+          "name_en": "Match! Futbol 2",
+          "channel_id": "matchfutbol2",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Express 80.0E",
+              "position": "80.0E",
+              "frequency": 11044.0,
+              "polarity": "V",
+              "symbol_rate": 45000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11044 V 45000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "Match! TV",
+          "name_ar": "Match! TV",
+          "name_en": "Match! TV",
+          "channel_id": "matchtv",
+          "platform": "unknown",
+          "commentator": null,
+          "kind": "discovered",
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Express 80.0E",
+              "position": "80.0E",
+              "frequency": 11044.0,
+              "polarity": "V",
+              "symbol_rate": 45000,
+              "fec": null,
+              "modulation": null,
+              "tp": "11044 V 45000",
+              "verified": true
+            }
+          ],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
+          "name": "ESPN Deportes US",
+          "name_ar": "ESPN Deportes US",
+          "name_en": "ESPN Deportes US",
+          "channel_id": "espndeportesus",
+          "platform": "unknown",
+          "commentator": null,
           "kind": "app",
+          "online": true,
           "satellites": [],
           "sources": [
-            "ysscores"
+            "live-feed.net"
           ]
         }
       ],
       "commentators": [
         "عصام عبده"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "satellites": [
         {
           "satellite": "Hispasat 30W-5",
@@ -3963,7 +5849,392 @@
           "transponder_id": "eutelsat-16d-108455h",
           "primary": false
         }
-      ]
+      ],
+      "livefeed_channels": [
+        {
+          "name": "MBC Shahid منصة شاهد",
+          "name_ar": null,
+          "name_en": "MBC Shahid منصة شاهد",
+          "online": true,
+          "commentator": "عصام عبده",
+          "satellites": []
+        },
+        {
+          "name": "Eleven Sports 1",
+          "name_ar": null,
+          "name_en": "Eleven Sports 1",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "10796 V 27500"
+            },
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "11117 V 27500"
+            }
+          ]
+        },
+        {
+          "name": "Eleven Sports 1 4K",
+          "name_ar": null,
+          "name_en": "Eleven Sports 1 4K",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "11117 V 27500"
+            }
+          ]
+        },
+        {
+          "name": "Arena Premium 3 BIH",
+          "name_ar": null,
+          "name_en": "Arena Premium 3 BIH",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11231 V 42000"
+            }
+          ]
+        },
+        {
+          "name": "Arena Sport 1 SLO",
+          "name_ar": null,
+          "name_en": "Arena Sport 1 SLO",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11678 V 30000"
+            }
+          ]
+        },
+        {
+          "name": "Arena Sport 2 SRB",
+          "name_ar": null,
+          "name_en": "Arena Sport 2 SRB",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11429 V 28330"
+            },
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11595 V 30000"
+            }
+          ]
+        },
+        {
+          "name": "Arena Sport 9 HRV",
+          "name_ar": null,
+          "name_en": "Arena Sport 9 HRV",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "11678 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "Super Sport 1",
+          "name_ar": null,
+          "name_en": "Super Sport 1",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Eutelsat 16.0E",
+              "tp": "10845 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "DAZN 1 GER",
+          "name_ar": null,
+          "name_en": "DAZN 1 GER",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "12382 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "M+ LaLiga",
+          "name_ar": null,
+          "name_en": "M+ LaLiga",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "10818 V 22000"
+            }
+          ]
+        },
+        {
+          "name": "IRIB Varzesh",
+          "name_ar": null,
+          "name_en": "IRIB Varzesh",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Badr 26.0E",
+              "tp": "11881 H 27500"
+            },
+            {
+              "sat": "Express 40.0E",
+              "tp": "11640 H 30000"
+            },
+            {
+              "sat": "Thaicom 78.5E",
+              "tp": "11640 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "Sport TV 3",
+          "name_ar": null,
+          "name_en": "Sport TV 3",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hispasat 30.0W",
+              "tp": "12360 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sport 4 [Amos]",
+          "name_ar": null,
+          "name_en": "Sport 4 [Amos]",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Dror 4.0W",
+              "tp": "11259 V 30000"
+            }
+          ]
+        },
+        {
+          "name": "Digi Sport 2",
+          "name_ar": null,
+          "name_en": "Digi Sport 2",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Thor 0.8W",
+              "tp": "11823 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "Prima Sport 2",
+          "name_ar": null,
+          "name_en": "Prima Sport 2",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Thor 0.8W",
+              "tp": "12723 H 27500"
+            },
+            {
+              "sat": "Hellas Sat 39.0E",
+              "tp": "12290 V 30000"
+            }
+          ]
+        },
+        {
+          "name": "Sport 2 HD HUN",
+          "name_ar": null,
+          "name_en": "Sport 2 HD HUN",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Thor 0.8W",
+              "tp": "12111 V 30000"
+            }
+          ]
+        },
+        {
+          "name": "Max Sport 4",
+          "name_ar": null,
+          "name_en": "Max Sport 4",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "BulgariaSat 1.9E",
+              "tp": "12303 H 30000"
+            }
+          ]
+        },
+        {
+          "name": "Go 3 Sport 3",
+          "name_ar": null,
+          "name_en": "Go 3 Sport 3",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 4.8E",
+              "tp": "11938 V 27500"
+            }
+          ]
+        },
+        {
+          "name": "Premier Sports 1",
+          "name_ar": null,
+          "name_en": "Premier Sports 1",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 28.2E",
+              "tp": "12188 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Premier Sports 1 UK",
+          "name_ar": null,
+          "name_en": "Premier Sports 1 UK",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 28.2E",
+              "tp": "11671 H 23000"
+            }
+          ]
+        },
+        {
+          "name": "HT Spor",
+          "name_ar": null,
+          "name_en": "HT Spor",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Türksat 42.0E",
+              "tp": "11837 V 30000"
+            },
+            {
+              "sat": "Türksat 42.0E",
+              "tp": "12303 V 27500"
+            }
+          ]
+        },
+        {
+          "name": "Meraj TV",
+          "name_ar": null,
+          "name_en": "Meraj TV",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "TurkmenÄlem 52.0E",
+              "tp": "11221 V 27500"
+            },
+            {
+              "sat": "Al Yah 52.5E",
+              "tp": "11977 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Solhsports",
+          "name_ar": null,
+          "name_en": "Solhsports",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "TurkmenÄlem 52.0E",
+              "tp": "10845 V 27500"
+            }
+          ]
+        },
+        {
+          "name": "AF Sports",
+          "name_ar": null,
+          "name_en": "AF Sports",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Al Yah 52.5E",
+              "tp": "11938 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Persiana Sports 1",
+          "name_ar": null,
+          "name_en": "Persiana Sports 1",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Al Yah 52.5E",
+              "tp": "11343 H 27500"
+            }
+          ]
+        },
+        {
+          "name": "Match! Futbol 2",
+          "name_ar": null,
+          "name_en": "Match! Futbol 2",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Express 80.0E",
+              "tp": "11044 V 45000"
+            }
+          ]
+        },
+        {
+          "name": "Match! TV",
+          "name_ar": null,
+          "name_en": "Match! TV",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Express 80.0E",
+              "tp": "11044 V 45000"
+            }
+          ]
+        },
+        {
+          "name": "ESPN Deportes US",
+          "name_ar": null,
+          "name_en": "ESPN Deportes US",
+          "online": true,
+          "commentator": null,
+          "satellites": []
+        }
+      ],
+      "livefeed_channels_count": 28
     },
     {
       "game_id": 4906037,
@@ -3995,7 +6266,7 @@
       "livefeed": {
         "source": "live-feed.net/tv-guide",
         "proof": "Granada x Athletic Club — 2026-12-17 22:00 القاهرة",
-        "fetched_at": "2026-12-17T04:50:48.471805+02:00"
+        "fetched_at": "2026-12-17T09:23:56.750032+00:00"
       },
       "lineups_worker": {
         "home": 0,
@@ -4004,31 +6275,54 @@
       },
       "channels": [
         {
+          "name": "MBC Shahid منصة شاهد",
+          "name_ar": "MBC Shahid منصة شاهد",
+          "name_en": "MBC Shahid منصة شاهد",
+          "channel_id": null,
+          "platform": null,
+          "commentator": "فهد عريشي",
+          "kind": "app",
+          "online": true,
+          "satellites": [],
+          "sources": [
+            "live-feed.net"
+          ]
+        },
+        {
           "name": "Eleven Sports 2",
           "name_ar": "Eleven Sports 2",
           "name_en": "Eleven Sports 2",
           "channel_id": "elevensports2",
-          "platform": "unknown",
+          "platform": null,
           "commentator": null,
           "kind": "tv",
+          "online": false,
           "satellites": [
             {
-              "satellite": "Hot Bird 13F",
+              "satellite": "Hotbird 13.0E",
               "position": "13.0E",
               "frequency": 10796.0,
               "polarity": "V",
               "symbol_rate": 27500,
-              "fec": "5/6",
-              "standard": null,
-              "encryption": "Conax Irdeto 2 Mediaguard 3 Nagravision 3 Viaccess 3.0",
-              "service_name": "Eleven Sports 2 HD",
-              "transponder_id": "hot-bird-13g-107958v",
-              "primary": false,
-              "verified": false
+              "fec": null,
+              "modulation": null,
+              "tp": "10796 V 27500",
+              "verified": true
+            },
+            {
+              "satellite": "Hotbird 13.0E",
+              "position": "13.0E",
+              "frequency": 11117.0,
+              "polarity": "V",
+              "symbol_rate": 27500,
+              "fec": null,
+              "modulation": null,
+              "tp": "11117 V 27500",
+              "verified": true
             }
           ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
         },
         {
@@ -4036,98 +6330,58 @@
           "name_ar": "Sky Sport Arena",
           "name_en": "Sky Sport Arena",
           "channel_id": "skysportarena",
-          "platform": "unknown",
+          "platform": null,
           "commentator": null,
           "kind": "tv",
+          "online": false,
           "satellites": [
             {
-              "satellite": "Hot Bird 13F",
+              "satellite": "Hotbird 13.0E",
               "position": "13.0E",
               "frequency": 11996.0,
               "polarity": "V",
               "symbol_rate": 29900,
-              "fec": "5/6",
-              "standard": null,
-              "encryption": "VideoGuard",
-              "service_name": "Sky Sport Arena",
-              "transponder_id": "hot-bird-13f-119959v",
-              "primary": false,
-              "verified": false
+              "fec": null,
+              "modulation": null,
+              "tp": "11996 V 29900",
+              "verified": true
             }
           ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
+            "live-feed.net"
           ]
-        },
-        {
-          "name": "شاهد",
-          "name_ar": "إم بي سي شاهد رياضة",
-          "name_en": "MBC Shahid",
-          "channel_id": "shahid",
-          "platform": "MBC Shahid",
-          "commentator": "فهد عريشي",
-          "kind": "app",
-          "satellites": [
-            {
-              "satellite": "Hot Bird 13F",
-              "position": "13.0E",
-              "frequency": 10796.0,
-              "polarity": "V",
-              "symbol_rate": 27500,
-              "fec": "5/6",
-              "standard": null,
-              "encryption": "Conax Irdeto 2 Mediaguard 3 Nagravision 3 Viaccess 3.0",
-              "service_name": "Eleven Sports 2 HD",
-              "transponder_id": "hot-bird-13g-107958v",
-              "primary": false
-            },
-            {
-              "satellite": "Hot Bird 13F",
-              "position": "13.0E",
-              "frequency": 11996.0,
-              "polarity": "V",
-              "symbol_rate": 29900,
-              "fec": "5/6",
-              "standard": null,
-              "encryption": "VideoGuard",
-              "service_name": "Sky Sport Arena",
-              "transponder_id": "hot-bird-13f-119959v",
-              "primary": false
-            }
-          ],
-          "sources": []
         },
         {
           "name": "M+ LaLiga 2",
           "name_ar": "M+ LaLiga 2",
-          "name_en": null,
+          "name_en": "M+ LaLiga 2",
           "channel_id": "mlaliga2",
           "platform": "unknown",
           "commentator": null,
           "kind": "discovered",
-          "satellites": [],
+          "online": false,
+          "satellites": [
+            {
+              "satellite": "Astra 19.2E",
+              "position": "19.2E",
+              "frequency": 10818.0,
+              "polarity": "V",
+              "symbol_rate": 22000,
+              "fec": null,
+              "modulation": null,
+              "tp": "10818 V 22000",
+              "verified": true
+            }
+          ],
           "sources": [
-            "live-feed.net/tv-guide (read 2026-12-17T04:28:26Z)"
-          ]
-        },
-        {
-          "name": "MBC شاهد",
-          "name_ar": "إم بي سي شاهد رياضة",
-          "name_en": null,
-          "channel_id": "shahid",
-          "platform": "شاهد",
-          "commentator": "فهد عريشي",
-          "kind": "app",
-          "satellites": [],
-          "sources": [
-            "ysscores"
+            "live-feed.net"
           ]
         }
       ],
       "commentators": [
         "فهد عريشي"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "satellites": [
         {
           "satellite": "Hot Bird 13F",
@@ -4155,7 +6409,61 @@
           "transponder_id": "hot-bird-13f-119959v",
           "primary": false
         }
-      ]
+      ],
+      "livefeed_channels": [
+        {
+          "name": "MBC Shahid منصة شاهد",
+          "name_ar": null,
+          "name_en": "MBC Shahid منصة شاهد",
+          "online": true,
+          "commentator": "فهد عريشي",
+          "satellites": []
+        },
+        {
+          "name": "Eleven Sports 2",
+          "name_ar": null,
+          "name_en": "Eleven Sports 2",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "10796 V 27500"
+            },
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "11117 V 27500"
+            }
+          ]
+        },
+        {
+          "name": "Sky Sport Arena",
+          "name_ar": null,
+          "name_en": "Sky Sport Arena",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Hotbird 13.0E",
+              "tp": "11996 V 29900"
+            }
+          ]
+        },
+        {
+          "name": "M+ LaLiga 2",
+          "name_ar": null,
+          "name_en": "M+ LaLiga 2",
+          "online": false,
+          "commentator": null,
+          "satellites": [
+            {
+              "sat": "Astra 19.2E",
+              "tp": "10818 V 22000"
+            }
+          ]
+        }
+      ],
+      "livefeed_channels_count": 4
     },
     {
       "game_id": 4789396,
@@ -4187,7 +6495,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4789393,
@@ -4219,7 +6527,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4886669,
@@ -4333,7 +6641,7 @@
       "commentators": [
         "جواد بدة"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "commentator_ar": "جواد بدة",
       "commentator_ar_source": "commentator"
     },
@@ -4379,7 +6687,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "channel_source": "ys:ysscores"
     },
     {
@@ -4497,7 +6805,7 @@
       "commentators": [
         "عصام الشوالي"
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "commentator_ar": "عصام الشوالي",
       "commentator_ar_source": "commentator"
     },
@@ -4528,7 +6836,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4755309,
@@ -4573,7 +6881,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "channel_source": "ys:ysscores",
       "commentator_ar": "عصام عبده",
       "commentator_ar_source": "commentator",
@@ -4623,7 +6931,7 @@
           "sources": []
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "channel_source": "ys:ysscores"
     },
     {
@@ -4656,7 +6964,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4750743,
@@ -4807,7 +7115,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4886717,
@@ -4836,7 +7144,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4732583,
@@ -4868,7 +7176,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4755300,
@@ -4900,7 +7208,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4755303,
@@ -4932,7 +7240,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4755304,
@@ -4964,7 +7272,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4755306,
@@ -4996,7 +7304,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4741944,
@@ -5028,7 +7336,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4741946,
@@ -5060,7 +7368,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4741951,
@@ -5211,7 +7519,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4750742,
@@ -5310,7 +7618,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4876356,
@@ -5342,7 +7650,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4886674,
@@ -5374,7 +7682,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4886675,
@@ -5406,7 +7714,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4886719,
@@ -5430,7 +7738,7 @@
       "goals": [],
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4886721,
@@ -5459,7 +7767,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4732585,
@@ -5491,7 +7799,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4741945,
@@ -5642,7 +7950,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4750745,
@@ -5741,7 +8049,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4755307,
@@ -5773,7 +8081,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4886671,
@@ -5805,7 +8113,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4886672,
@@ -5837,7 +8145,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4886718,
@@ -5861,7 +8169,7 @@
       "goals": [],
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4732584,
@@ -5893,7 +8201,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4750747,
@@ -6044,7 +8352,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4732589,
@@ -6076,7 +8384,7 @@
       "lineup_source": "365scores.com",
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4750744,
@@ -6169,7 +8477,7 @@
           "primary": false
         }
       ],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4886720,
@@ -6192,7 +8500,7 @@
       "lineups_available": null,
       "goals": [],
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4741950,
@@ -6215,7 +8523,7 @@
       "lineups_available": true,
       "goals": [],
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4750748,
@@ -6238,7 +8546,7 @@
       "lineups_available": true,
       "goals": [],
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4804814,
@@ -6262,7 +8570,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4804815,
@@ -6286,7 +8594,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -6311,7 +8619,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -6336,7 +8644,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -6356,7 +8664,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4804818,
@@ -6380,7 +8688,7 @@
         "source": "worker:expected_lineups"
       },
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -6400,7 +8708,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4804819,
@@ -6419,7 +8727,7 @@
       "channel_ar": null,
       "venue_ar": "ستاد برج العرب",
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -6439,7 +8747,7 @@
       "channel_ar": null,
       "venue_ar": "استاد هيئة قناة السويس",
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z",
+      "channels_updated_at": "2026-12-17T09:23:58Z",
       "venue_ar_source": "worker:match_center"
     },
     {
@@ -6459,7 +8767,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4804821,
@@ -6478,7 +8786,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4804822,
@@ -6497,7 +8805,7 @@
       "channel_ar": null,
       "venue_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     },
     {
       "game_id": 4804823,
@@ -6521,7 +8829,7 @@
       "goals": [],
       "channel_ar": null,
       "channels": [],
-      "channels_updated_at": "2026-12-17T09:21:58Z"
+      "channels_updated_at": "2026-12-17T09:23:58Z"
     }
   ],
   "results": [

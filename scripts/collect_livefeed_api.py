@@ -133,27 +133,20 @@ def main():
             ids.append(scope.group(1))
     idmap = {}
     if ids:
-        print("ids", len(ids), ids[:5])
         idmap = {}
-        done = False
-        trials = []
-        for mode in ("details", "preview"):
-            for matches in ([str(ids[0])], [int(ids[0])], list(ids), [int(x) for x in ids]):
-                trials.append((mode, matches))
-        for mode, matches in trials:
-            if done:
-                break
-            payload = {"mode": mode, "matches": matches, "revision": revision}
+        hdrs = {"User-Agent": UA, "Content-Type": "application/json", "Accept": "*/*", "Origin": "https://live-feed.net", "Referer": URL}
+        for scope_id in ids:
+            payload = {"mode": "details", "matches": [str(scope_id)], "revision": revision}
             body = json.dumps(payload).encode()
-            hdrs = {"User-Agent": UA, "Content-Type": "application/json", "Accept": "*/*", "Origin": "https://live-feed.net", "Referer": URL}
             req = urllib.request.Request("https://live-feed.net/api/gallery/guide/channels", data=body, headers=hdrs, method="POST")
             try:
                 raw = opener.open(req, timeout=45).read().decode("utf-8", "replace")
-                idmap = json.loads(raw)
-                print("channels ok", mode, str(matches[:2]), len(raw))
-                done = True
+                part = json.loads(raw)
+                if isinstance(part, dict):
+                    idmap.update(part)
+                print("ok", scope_id, len(raw))
             except urllib.error.HTTPError as error:
-                print("channels http", mode, str(matches[:2]), error.code, error.read().decode("utf-8", "replace")[:120])
+                print("http", scope_id, error.code, error.read().decode("utf-8", "replace")[:80])
     fx = json.loads(FIXTURES.read_text(encoding="utf-8"))
     matches = fx.get("matches") or []
     rows_report = []
