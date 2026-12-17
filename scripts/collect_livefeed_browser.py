@@ -90,7 +90,7 @@ def clean_text(value):
     return cl.clean_name(value) or ""
 
 
-def parse_dialog(text, expected_total):
+def parse_dialog(text, expected_total=None):
     """يستخرج القنوات من نص نافذة التفاصيل (dialog.guide-detail) اللي الموقع كشف أسماءها."""
     lines = [l.strip() for l in (text or "").splitlines() if l.strip()]
     start = None
@@ -154,7 +154,7 @@ def parse_dialog(text, expected_total):
         i += 1
     out = []
     for c in channels:
-        if not c.get("name") or c["name"] in ONLINE_WORDS:
+        if not c.get("name") or c["name"] in ONLINE_WORDS or "Loading channels" in c["name"]:
             continue
         sats = []
         for s in c.get("satellites") or []:
@@ -310,14 +310,16 @@ def read_dialog(page):
         return ""
     start = time.time()
     text = ""
-    while time.time() - start < 25:
+    while time.time() - start < 30:
         try:
             text = page.locator("dialog.guide-detail").inner_text()
         except Exception:
             text = ""
-        if re.search(r"TV channels\s*·\s*\d+", text):
-            break
-        pause(0.7, 1.4)
+        if "Loading channels" not in text:
+            chans, total = parse_dialog(text, 0)
+            if total is not None and (total == 0 or len(chans) == total):
+                break
+        pause(0.8, 1.5)
     return text
 
 
