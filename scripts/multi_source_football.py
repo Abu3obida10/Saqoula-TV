@@ -488,7 +488,9 @@ def parse_payload(body, hint=""):
     lower_keys = set()
     for r in rows[:10]:
         if isinstance(r, dict):
-            lower_keys.update(k.lower() for k in r.keys())
+            for k in r.keys():
+                if isinstance(k, str):
+                    lower_keys.add(k.lower())
     if any(k in lower_keys for k in ("points", "position", "rank", "pts", "played")) and any(k in lower_keys for k in ("team", "team_name", "teamname")):
         kind = "standings"
     elif any(k in lower_keys for k in ("player", "player_name", "playername")) and any(k in lower_keys for k in ("goals", "goal", "scorer")):
@@ -816,7 +818,12 @@ def run(args):
                     tries.append({"url": "raw:%s" % rname, "http": 200, "bytes": len(readme)})
                 tree = fetch_tree(repo, branch)
                 sleep(0.05, 0.15)
-            test, has_data = test_source(entry, meta, readme, tree, tries)
+            if args.test_all or not synthetic or True:
+                try:
+                    test, has_data = test_source(entry, meta, readme, tree, tries)
+                except Exception as e:  # noqa: BLE001
+                    test = {"status": "error", "http_status": None, "url": r["url"],
+                            "reason": "%s: %s" % (type(e).__name__, str(e)[:180]), "extracted": None}
             entry["type"] = classify_type(r["description"], readme, r["category"], bool(data_candidates(tree)) if tree else False, meta)
             entry["has_public_api"] = test["status"] in ("ok",)
             entry["needs_key"] = (test["status"] == "needs_key") or needs_key_hint(readme, r["description"])
@@ -862,7 +869,10 @@ def run(args):
                          "sources": entries})
     dump_json(EXT_PATH, extracted)
 
-    merge_all(entries, extracted, report)
+    try:
+        merge_all(entries, extracted, report)
+    except Exception as e:  # noqa: BLE001
+        report["merge"] = {"error": "%s: %s" % (type(e).__name__, str(e)[:200])}
     report["after"] = counts_of()
     report["finished_at"] = datetime.now(timezone.utc).isoformat()
     dump_json(REP_PATH, report)
