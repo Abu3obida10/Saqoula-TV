@@ -1,10 +1,22 @@
 {
- "updated_at": "2026-12-17T10:19:47+02:00",
+ "updated_at": "2026-12-17T13:06:51+02:00",
  "window_hours": 72,
  "per_team": 10,
- "count": 92,
+ "count": 100,
  "teams": {
   "باريس سان جيرمان": [
+   {
+    "title": "شاهد ملخص وهدفي مباراة باريس سان جيرمان وصن داونز في نهائي كأس القارات للأندية",
+    "summary": "شاهد ملخص وهدفي مباراة باريس سان جيرمان وصن داونز في نهائي كأس القارات للأندية",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d8%b4%d8%a7%d9%87%d8%af-%d9%85%d9%84%d8%ae%d8%b5-%d9%88%d9%87%d8%af%d9%81%d9%8a-%d9%85%d8%a8%d8%a7%d8%b1%d8%a7%d8%a9-%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3-%d8%b3%d8%a7%d9%86",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "مباراة",
+    "has_full_text": false,
+    "title_ar": "شاهد ملخص وهدفي مباراة باريس سان جيرمان وصن داونز في نهائي كأس القارات للأندية",
+    "summary_ar": "شاهد ملخص وهدفي مباراة باريس سان جيرمان وصن داونز في نهائي كأس القارات للأندية"
+   },
    {
     "title": "21 مقابل 2.. هيمنة سان جيرمان تفتح ملف الفوارق بين أوروبا وأفريقيا وتساؤلات حول عدالة إنتركونتيننتال",
     "summary": "نتيجة 2-0 لم تكشف وحدها الفارق بين باريس سان جيرمان وماميلودي صنداونز في نهائي كأس إنتركونتيننتال، فالأرقام التي صاحبت المواجهة رسمت صورة أكثر وضوحًا عن المسافة التي تفصل بطل أوروبا عن نظيره الأفريقي، بعدما فرض الفريق ال",
@@ -93,16 +105,6 @@
     "image": "https://cdn4.telesco.pe/file/C82F1nrmasqu7SZumebOvq7hS7k0jCBJyrGhhvKFr32aoY7z0bMY5_Uw7u4BTJJwzR5SfueeEnCEALt-DJWFJqqTLJhzaJl6QmfoMYokdkmkNbr9iAHpFXsbwkwBrxYtB5wIQEknrQEUkUIoxGMy4VbQQ2XJYGKB1bv3M09uKP_9ymJ-LIAfvNbTxg-rah5mrUuwQRpfXAW_w3qPnUMfOQ2-ZVDYsZFTy6gr3NC6GR3ppb5CKuFudJa6KZYCTyozNYWMIg5wbScqhgW0_TYPf7BZyMSpehAnBNWh9hhbZ3tREboDqaNOB9mMIgmV-03UMY8uNmlLUgfHGZC1MNMaBw.jpg",
     "published_at": "2026-12-17T02:42:53+02:00",
     "category": "مباراة",
-    "has_full_text": true
-   },
-   {
-    "title": "ريال مدريد يفاجئ الخليفي وإنريكي بعد التتويج بكأس إنتركونتيننتال",
-    "summary": "حرص ريال مدريد على تهنئة باريس سان جيرمان ورئيسه ومدربه، عقب تتويج الفريق بلقب كأس إنتركونتيننتال للمرة الثانية تواليًا، بعد فوزه على ماميلودي صنداونز الجنوب أفريقي بنتيجة 2-0، مساء الأربعاء، في المباراة النهائية التي أق",
-    "source": "كووورة",
-    "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D9%8A%D9%81%D8%A7%D8%AC%D9%8A%D9%94-%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D9%81%D9%8A-%D9%88%D8%A7%D9%95%D9%86%D8%B1%D9%8A%D9%83%D9%8A-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%AA%D8%AA%D9%88%D9%8A%D8%AC-%D8%A8%D9%83%D8%A7%D9%94%D8%B3-%D8%A7%D9%95%D9%86%D8%AA%D8%B1%D9%83%D9%88%D9%86%D8%AA%D9%8A%D9%86%D9%86%D8%AA%D8%A7%D9%84/bltdba411aebc4fb692?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-    "image": "https://www.kooora.com/assets/images/kooora_logo.svg?v=1.112.1",
-    "published_at": "2026-12-16T23:45:42+02:00",
-    "category": "تصريح",
     "has_full_text": true
    }
   ],
@@ -210,104 +212,124 @@
   ],
   "ريال مدريد": [
    {
-    "title": "بعد لقب \"إنتركونتيننتال\".. إنريكي يرد على مقارنته بأنشيلوتي وجوارديولا",
-    "summary": "رد الإسباني لويس إنريكي، المدير الفني لباريس سان جيرمان، على مقارنته بالمدربين الكبيرين، مواطنه بيب جوارديولا، مدرب مانشستر سيتي السابق، والإيطالي كارلو أنشيلوتي، مدرب ريال مدريد السابق ومنتخب البرازيل الحالي. ونجح باريس",
-    "source": "كووورة",
-    "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D8%B9%D8%AF-%D9%84%D9%82%D8%A8-%D8%A7%D9%95%D9%86%D8%AA%D8%B1%D9%83%D9%88%D9%86%D8%AA%D9%8A%D9%86%D9%86%D8%AA%D8%A7%D9%84--%D8%A7%D9%95%D9%86%D8%B1%D9%8A%D9%83%D9%8A-%D9%8A%D8%B1%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%AA%D9%87-%D8%A8%D8%A7%D9%94%D9%86%D8%B4%D9%8A%D9%84%D9%88%D8%AA%D9%8A-%D9%88%D8%AC%D9%88%D8%A7%D8%B1%D8%AF%D9%8A%D9%88%D9%84%D8%A7/bltf404ee3d1df58ef3?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-    "image": "https://www.kooora.com/assets/images/kooora_logo.svg?v=1.112.1",
-    "published_at": "2026-12-17T09:34:57+02:00",
-    "category": "تصريح",
-    "has_full_text": true
-   },
-   {
-    "title": "\"Siempre que hemos pedido ayuda al Real Madrid, nos ha correspondido como el club señor que es\"",
-    "summary": "\"Siempre que hemos pedido ayuda al Real Madrid, nos ha correspondido como el club señor que es\" MARCA",
-    "source": "Marca",
-    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPT2tDUXlyUGVPaWpKbkQ5NWtiTlhHbFpBZDIzNU9zdzBhWXM2MklRNlhNdUVZWG1RMHZJVlFHOENYS1p4aFBnLXdjbE9FQTZaRGZsTTlqS29ZYnJISVczWWhYWmM4ZTQ1c0szRWJXRDZGN1lsbWVaU3I3WkZQRzBmSHluMzFCM01nLTV2NEZ2bF82Zmd4azBneUVlbVpPWGVSem5VZGpDTl9LRU5NWmdiZlJyVU1HV1JzZE1kNNIBvAFBVV95cUxOOU9OUFdSZGp0aC00TU1EVlVWWHlBM2ZGN1R3NG9LY2JialRPUE84SnRmbHJhSjR3LTU1ay1SX1VSMElGUU1WWkhrWUZNSl9BT1VDUVJYNjAzQmUyeXBQYXNaTjRjaVFPVFRBci1Wd3JaYklhZzg3eUFGQWlfX19hVzkxMUpVR0lZYXVkZE9zdFo5Q0VwTk9GSC1VNlJYMVcxWjZLTFZVS2wwWEM0RkJuOHptU3lvNWstQzkyRA?oc=5",
-    "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-    "published_at": "2026-12-17T07:16:17+02:00",
-    "category": "خبر",
-    "has_full_text": false
-   },
-   {
-    "title": "🚨 الأندية الأكثر تتويجاً في كأس الإنتركونتيننتال! 🏆",
-    "summary": "🚨 الأندية الأكثر تتويجاً في كأس الإنتركونتيننتال! 🏆 4 🇪🇸 ريال مدريد 3 🇮🇹 إيه سي ميلان 3 🇦🇷 بوكا جونيورز 3 🇺🇾 بينيارول 3 🇺🇾 ناسيونال 2 🇫🇷 باريس سان جيرمان 🆕 2 🇩🇪 بايرن ميونخ 2 🇮🇹 إنتر ميلان 2 🇮🇹 يوفنتوس 2 🇳🇱 أياكس 2 🇵🇹 بو",
-    "source": "تيليجرام",
-    "link": "https://t.me/PSG_Arabic_3/210524",
-    "image": "https://cdn4.telesco.pe/file/oVFekFhx2QBr_FSnYUauUAoDbxvA8e9FooP734xCyddCarf0Jg8Ik76nB6JTrDSTQmGV_1HOw7Gm34OBxB4IhgFYDeQaZAuO3eEqq_WdNYh1-jACPh7w8F2woS_MrOo1DuPaHWkdyb9nBEzJsi_ZmeB0ihXGawaOgE8RIQVBk1t53BVYOrxtjsonk6pGRi7YmTp0qOfHFgY4-5gIN7mBfCcH5dDuXQvgmXt8b1RK5qeOPB4FAwYEP4u13qtDM_dOWjTAQwEj8o0RXUsC3UQDl3VhIFZhV_3rYnoySUXZzJnn9QyAz6GfXSZBBkxMhrdBK_dxP03sImEAWHj_bzSKEw.jpg",
-    "published_at": "2026-12-17T04:00:27+02:00",
+    "title": "\"لا يمكن أن نخرج على أيديهم\".. مورينيو يرفض الاستهانة بمنافس ريال مدريد في كأس الملك",
+    "summary": "\"لا يمكن أن نخرج على أيديهم\".. مورينيو يرفض الاستهانة بمنافس ريال مدريد في كأس الملك",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d9%84%d8%a7-%d9%8a%d9%85%d9%83%d9%86-%d8%a3%d9%86-%d9%86%d8%ae%d8%b1%d8%ac-%d8%b9%d9%84%d9%89-%d8%a3%d9%8a%d8%af%d9%8a%d9%87%d9%85-%d9%85%d9%88%d8%b1%d9%8a%d9%86%d9%8a%d9%88",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
     "category": "مباراة",
-    "has_full_text": true
+    "has_full_text": false,
+    "title_ar": "\"لا يمكن أن نخرج على أيديهم\".. مورينيو يرفض الاستهانة بمنافس ريال مدريد في كأس الملك",
+    "summary_ar": "\"لا يمكن أن نخرج على أيديهم\".. مورينيو يرفض الاستهانة بمنافس ريال مدريد في كأس الملك"
    },
    {
-    "title": "🚨 - باريس سان جيرمان هو النادي صاحب أكبر عدد من الألقاب بين أندية الدوريات الخمسة الكبرى منذ قدوم لويس إنريكي",
-    "summary": "🚨 - باريس سان جيرمان هو النادي صاحب أكبر عدد من الألقاب بين أندية الدوريات الخمسة الكبرى منذ قدوم لويس إنريكي. 🇫🇷 باريس سان جيرمان: 14 ⬆️ 🏴󠁧󠁢󠁥󠁮󠁧󠁿 مانشستر سيتي: 6 🇪🇸 برشلونة: 5 🇪🇸 ريال مدريد: 5 🇩🇪 بايرن: 5 🔵 •••★ @PSG_Ara",
-    "source": "تيليجرام",
-    "link": "https://t.me/PSG_Arabic_3/210500",
-    "image": "https://cdn4.telesco.pe/file/C82F1nrmasqu7SZumebOvq7hS7k0jCBJyrGhhvKFr32aoY7z0bMY5_Uw7u4BTJJwzR5SfueeEnCEALt-DJWFJqqTLJhzaJl6QmfoMYokdkmkNbr9iAHpFXsbwkwBrxYtB5wIQEknrQEUkUIoxGMy4VbQQ2XJYGKB1bv3M09uKP_9ymJ-LIAfvNbTxg-rah5mrUuwQRpfXAW_w3qPnUMfOQ2-ZVDYsZFTy6gr3NC6GR3ppb5CKuFudJa6KZYCTyozNYWMIg5wbScqhgW0_TYPf7BZyMSpehAnBNWh9hhbZ3tREboDqaNOB9mMIgmV-03UMY8uNmlLUgfHGZC1MNMaBw.jpg",
-    "published_at": "2026-12-17T02:42:53+02:00",
+    "title": "Real Madrid Squad for the Match Against Ávila",
+    "summary": "Real Madrid Squad for the Match Against Ávila",
+    "source": "ريال مدريد الرسمي",
+    "link": "https://www.realmadrid.com/en-US/news/football/first-team/squad-call/convocatoria-del-real-madrid-para-el-debut-en-la-copa-del-rey-16-12-2026",
+    "image": "https://assets.realmadrid.com/is/image/realmadrid/ND-LIGA-J16-RM-OSASUNA-ENDRICK_DB15650?$Desktop$&fit=wrap&wid=350",
+    "published_at": "2026-12-17T13:06:51+02:00",
     "category": "مباراة",
-    "has_full_text": true
+    "has_full_text": false,
+    "title_ar": "تشكيلة ريال مدريد للمباراة ضد آفيلا",
+    "summary_ar": "Real Madrid Squad for the Match Against Ávila"
    },
    {
-    "title": "Real Ávila - Real Madrid: Alineaciones probables",
-    "summary": "Real Ávila - Real Madrid: Alineaciones probables MARCA",
-    "source": "Marca",
-    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSjNBOUU5ZnczRVRpZ2M5RWRaelpaal9QZHRXQXJob0VvNEptdkZ6RkIwN3ltS2p3ZEJXY3hubUFVX0JZOFp5dlR2VnQwcWtyMUZLeFBNc1R2aGFrdkFWU0QtVHpBUnJvSkFaWEZ5R0hxdHdTNDhVZzhuVXlXeDBVMnBhTlhkZnlPTFRhSC13TTVxU2VhWWtvVElvOUxvTXBs0gGgAUFVX3lxTE9ZWTU4ZGsweG5mQ0VMVVRqMTVxZmlVaXBXc2p4MzFvQlktRVdwdnNCcmlEZFRKX2hPa3dZVnZaemJua0pkQm5CdzhSRmlHQUNadGRONWpkcWx1YzFib2ZDSXZHcHZjLVpMT1R2cElyTE8zMW03Y0Nmd0o4RDVHTllWeVUwOXhHb0o5dTI2N25DdklVQVBpSGl0bmQ3VjNuODI?oc=5",
-    "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-    "published_at": "2026-12-17T01:58:00+02:00",
-    "category": "خبر",
-    "has_full_text": false
-   },
-   {
-    "title": "\"ريال مدريد استثنائي\".. أفكار مورينيو تمهد لتشكيلة غير مسبوقة أمام أفيلا",
-    "summary": "تحدث تقرير صحفي، اليوم الأربعاء، عن تشكيلة ريال مدريد المحتملة ضد ريال أفيلا، في المباراة التي ستجمعهما غدا الخميس، في دور الـ32 من كأس ملك إسبانيا، في ظل لجوء المدير الفني جوزيه مورينيو، لإراحة عدد من لاعبيه. وأكد مورين",
-    "source": "كووورة",
-    "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D8%A7%D8%B3%D8%AA%D8%AB%D9%86%D8%A7%D9%8A%D9%94%D9%8A--%D8%A7%D9%94%D9%81%D9%83%D8%A7%D8%B1-%D9%85%D9%88%D8%B1%D9%8A%D9%86%D9%8A%D9%88-%D8%AA%D9%85%D9%87%D8%AF-%D9%84%D8%AA%D8%B4%D9%83%D9%8A%D9%84%D8%A9-%D8%BA%D9%8A%D8%B1-%D9%85%D8%B3%D8%A8%D9%88%D9%82%D8%A9-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D8%A7%D9%94%D9%81%D9%8A%D9%84%D8%A7/blt0d2ea0a5d8b47243?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-    "image": "https://www.kooora.com/assets/images/kooora_logo.svg?v=1.112.1",
-    "published_at": "2026-12-17T00:32:59+02:00",
-    "category": "تصريح",
-    "has_full_text": true
-   },
-   {
-    "title": "بيريز يدرس قرارًا مهمًا بشأن مبابي وبيلينجهام",
-    "summary": "يعمل ريال مدريد دائمًا، وفق رؤية طويلة الأمد، وهذا ما يرغب فلورنتينو بيريز رئيس النادي، في تطبيقه مع كيليان مبابي وجود بيلينجهام. وذكرت شبكة ديفينسا سنترال أن فلورنتينو بيريز يريد تحصين مبابي وبيلينجهام، بعقد جديد. وينته",
-    "source": "كووورة",
-    "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D9%8A%D8%B1%D9%8A%D8%B2-%D9%8A%D8%AF%D8%B1%D8%B3-%D9%82%D8%B1%D8%A7%D8%B1%D9%8B%D8%A7-%D9%85%D9%87%D9%85%D9%8B%D8%A7-%D8%A8%D8%B4%D8%A7%D9%94%D9%86-%D9%85%D8%A8%D8%A7%D8%A8%D9%8A-%D9%88%D8%A8%D9%8A%D9%84%D9%8A%D9%86%D8%AC%D9%87%D8%A7%D9%85/blt2fabeaed035d7245?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-    "image": "https://www.kooora.com/assets/images/kooora_logo.svg?v=1.112.1",
-    "published_at": "2026-12-16T23:50:11+02:00",
-    "category": "ميركاتو",
-    "has_full_text": true
-   },
-   {
-    "title": "Posible alineación del Real Madrid contra el Real Ávila en Copa del Rey",
-    "summary": "Posible alineación del Real Madrid contra el Real Ávila en Copa del Rey Diario AS",
-    "source": "AS",
-    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcnZmWU9jMkVjSlUydDR5bl9BYXZyNmxGS1NpdUdUTmt5cDQzQmxRbkdzWURnSmE1QnBHWW5QTWs1REplUkJob1IyODViSENqMW02aTVuWlBfOVowdnJ2LXFJMGJVT0I3MUg5Y2VjZnNEMlBKZ1Bya1J3U1lwSWctX3FiZ0hwYkNXWUtoR3VwYTRGQnhlWEhBaVVES2llZWxZcVl4TnNNd1ZsU0Q2TERQWm1COVVYeVct0gHMAUFVX3lxTE80cE50ZjZGU2tickxGQURIcjdoNl9MckVZUGZ0VkhpTHBBQklqQ2FWTVVWZ0ROanpSbVhiZ1pTMldrWUUzcm5FY09ZYUJsalpnd0Q2cC1fVEcxbTRTT1RZUllEak9JTkdONEh4dHUtc2tXNTN1MDQxOVc5WDZjSFVxS1JtTG1Xb2hlS1Z4STNNTnlhbDZkaE8tOUl0RUotVEdoRzVXakM5d3RJUDNWWi1ZVjhJWFJJalB4cEduVDQwOW1mU0RRbzc2cWxhag?oc=5",
-    "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-    "published_at": "2026-12-16T23:48:05+02:00",
-    "category": "خبر",
-    "has_full_text": false
-   },
-   {
-    "title": "ريال مدريد يفاجئ الخليفي وإنريكي بعد التتويج بكأس إنتركونتيننتال",
-    "summary": "حرص ريال مدريد على تهنئة باريس سان جيرمان ورئيسه ومدربه، عقب تتويج الفريق بلقب كأس إنتركونتيننتال للمرة الثانية تواليًا، بعد فوزه على ماميلودي صنداونز الجنوب أفريقي بنتيجة 2-0، مساء الأربعاء، في المباراة النهائية التي أق",
-    "source": "كووورة",
-    "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D9%8A%D9%81%D8%A7%D8%AC%D9%8A%D9%94-%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D9%81%D9%8A-%D9%88%D8%A7%D9%95%D9%86%D8%B1%D9%8A%D9%83%D9%8A-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%AA%D8%AA%D9%88%D9%8A%D8%AC-%D8%A8%D9%83%D8%A7%D9%94%D8%B3-%D8%A7%D9%95%D9%86%D8%AA%D8%B1%D9%83%D9%88%D9%86%D8%AA%D9%8A%D9%86%D9%86%D8%AA%D8%A7%D9%84/bltdba411aebc4fb692?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-    "image": "https://www.kooora.com/assets/images/kooora_logo.svg?v=1.112.1",
-    "published_at": "2026-12-16T23:45:42+02:00",
-    "category": "تصريح",
-    "has_full_text": true
-   },
-   {
-    "title": "إنجاز ريال مدريد تحت التهديد.. فيتينيا ونيفيز يرفعان سقف الطموح بعد لقب \"إنتركونتيننتال\"",
-    "summary": "رفع ثنائي باريس سان جيرمان، سقف الطموحات بعد الفوز بكأس القارات للأندية \"الإنتركونتيننتال\"، مساء اليوم الأربعاء، حيث بات إنجاز ريال مدريد التاريخي هو الهدف الجديد. وقالت صحيفة \" ماركا \"، إن ريال مدريد، يواجه منافسًا جديد",
-    "source": "كووورة",
-    "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%95%D9%86%D8%AC%D8%A7%D8%B2-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%AA%D9%87%D8%AF%D9%8A%D8%AF--%D9%81%D9%8A%D8%AA%D9%8A%D9%86%D9%8A%D8%A7-%D9%88%D9%86%D9%8A%D9%81%D9%8A%D8%B2-%D9%8A%D8%B1%D9%81%D8%B9%D8%A7%D9%86-%D8%B3%D9%82%D9%81-%D8%A7%D9%84%D8%B7%D9%85%D9%88%D8%AD-%D8%A8%D8%B9%D8%AF-%D9%84%D9%82%D8%A8-%D8%A7%D9%95%D9%86%D8%AA%D8%B1%D9%83%D9%88%D9%86%D8%AA%D9%8A%D9%86%D9%86%D8%AA%D8%A7%D9%84/bltd04b50d439fe3533?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-    "image": "https://www.kooora.com/assets/images/kooora_logo.svg?v=1.112.1",
-    "published_at": "2026-12-16T22:45:38+02:00",
+    "title": "Mourinho: “I approach the Copa with seriousness because these matches are never easy”",
+    "summary": "Mourinho: “I approach the Copa with seriousness because these matches are never easy”",
+    "source": "ريال مدريد الرسمي",
+    "link": "https://www.realmadrid.com/en-US/news/football/first-team/press-conference/mourinho-16-12-2026",
+    "image": "https://assets.realmadrid.com/is/image/realmadrid/RP-MOURINHO-01_DB10448?$Desktop$&fit=wrap&wid=350",
+    "published_at": "2026-12-17T13:06:51+02:00",
     "category": "مباراة",
-    "has_full_text": false
+    "has_full_text": false,
+    "title_ar": "مورينيو: \"أتعامل مع كأس الملك بكل جدية لأن هذه المباريات ليست سهلة أبدًا\"",
+    "summary_ar": "Mourinho: “I approach the Copa with seriousness because these matches are never easy”"
+   },
+   {
+    "title": "Real Madrid continues preparing for their Copa del Rey debut",
+    "summary": "Real Madrid continues preparing for their Copa del Rey debut",
+    "source": "ريال مدريد الرسمي",
+    "link": "https://www.realmadrid.com/en-US/news/football/first-team/trainings/el-equipo-se-esta-entrenando-16-12-2026",
+    "image": "https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-03_DB13154?$Desktop$&fit=wrap&wid=350",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "مباراة",
+    "has_full_text": false,
+    "title_ar": "يواصل ريال مدريد الاستعداد لأولى مبارياته في كأس الملك",
+    "summary_ar": "Real Madrid continues preparing for their Copa del Rey debut"
+   },
+   {
+    "title": "Maledon: “Against Valencia, we must impose our defensive intensity”",
+    "summary": "Maledon: “Against Valencia, we must impose our defensive intensity”",
+    "source": "ريال مدريد الرسمي",
+    "link": "https://www.realmadrid.com/en-US/news/basket/first-team/press-conference/maledon-tenemos-que-imponer-nuestra-intensidad-e-identidad-defensiva-16-12-2026",
+    "image": "https://assets.realmadrid.com/is/image/realmadrid/ND-J09-EUROLIGA-RM-FENERBAHCE-MALEDON_SG14199?$Desktop$&fit=wrap&wid=400",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "ماليدون: \"ضد فالنسيا، يجب أن نفرض قوتنا الدفاعية\"",
+    "summary_ar": "Maledon: “Against Valencia, we must impose our defensive intensity”"
+   },
+   {
+    "title": "1-6: Real Madrid dominates in Rome and qualifies for the playoff as a seeded team",
+    "summary": "1-6: Real Madrid dominates in Rome and qualifies for the playoff as a seeded team",
+    "source": "ريال مدريد الرسمي",
+    "link": "https://www.realmadrid.com/en-US/news/football/womens-team/reports/cronica-roma-real-madrid-j6-wcl-16-12-2026",
+    "image": "https://assets.realmadrid.com/is/image/realmadrid/ND-J06-UWCL-ROMA-RM-ALEGRIA-GRUPO-05_JT13992?$Desktop$&fit=wrap&wid=400",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "1-6: ريال مدريد يهيمن على روما ويتأهل إلى التصفيات كفريق مصنف",
+    "summary_ar": "1-6: Real Madrid dominates in Rome and qualifies for the playoff as a seeded team"
+   },
+   {
+    "title": "Campazzo: “We need to do things right and secure the victory”",
+    "summary": "Campazzo: “We need to do things right and secure the victory”",
+    "source": "ريال مدريد الرسمي",
+    "link": "https://www.realmadrid.com/en-US/news/basket/first-team/press-conference/declaraciones-valencia-basket-16-12-2026",
+    "image": "https://assets.realmadrid.com/is/image/realmadrid/ND-EUROLIGA-J04-RM-PARTIZAN-CAMPAZZO_SG12158?$Desktop$&fit=wrap&wid=350",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "كامباتسو: \"علينا أن نفعل الأشياء بشكل صحيح ونضمن الفوز\"",
+    "summary_ar": "Campazzo: “We need to do things right and secure the victory”"
+   },
+   {
+    "title": "Official Statement: Passing of Jim Fox",
+    "summary": "Official Statement: Passing of Jim Fox",
+    "source": "ريال مدريد الرسمي",
+    "link": "https://www.realmadrid.com/en-US/news/club/announcements/comunicado-oficial-16-12-2026",
+    "image": "https://assets.realmadrid.com/is/image/realmadrid/ND-JIM-FOX?$Desktop$&fit=wrap&wid=350",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "بيان رسمي: وفاة جيم فوكس",
+    "summary_ar": "Official Statement: Passing of Jim Fox"
+   },
+   {
+    "title": "Real Madrid will hold an open-door training session exclusively for members on December 31.",
+    "summary": "Real Madrid will hold an open-door training session exclusively for members on December 31.",
+    "source": "ريال مدريد الرسمي",
+    "link": "https://www.realmadrid.com/en-US/news/club/latest-news/anuncio-entrenamiento-puertas-abiertas-socios-14-12-2026",
+    "image": "https://assets.realmadrid.com/is/image/realmadrid/ND-ENTRENAMIENTO-03_HE17141?$Desktop$&fit=wrap&wid=350",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "سيقيم ريال مدريد جلسة تدريب مفتوحة للأعضاء فقط في 31 ديسمبر.",
+    "summary_ar": "Real Madrid will hold an open-door training session exclusively for members on December 31."
+   },
+   {
+    "title": "The Real Madrid-Levante match will be played on Saturday, January 9, at 9:00 pm CEST",
+    "summary": "The Real Madrid-Levante match will be played on Saturday, January 9, at 9:00 pm CEST",
+    "source": "ريال مدريد الرسمي",
+    "link": "https://www.realmadrid.com/en-US/news/football/first-team/latest-news/el-real-madrid-levante-se-jugara-el-sabado-9-de-enero-a-las-21-00-h-16-12-2026",
+    "image": "https://publish.realmadrid.com/adobe/dynamicmedia/deliver/dm-aid--08d7b8b4-9535-4119-9b2b-d479fb77dafa/ND_LIGA_J16_RM_OSASUNA_ALEGRIA_GRUPO_HE18487.webp?preferwebp=true?$Desktop$&fit=wrap&width=400",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "مباراة",
+    "has_full_text": false,
+    "title_ar": "ستُقام مباراة ريال مدريد وليفانتي يوم السبت 9 يناير الساعة 9:00 مساءً بتوقيت وسط أوروبا الصيفي",
+    "summary_ar": "The Real Madrid-Levante match will be played on Saturday, January 9, at 9:00 pm CEST"
    }
   ],
   "برشلونة": [
@@ -414,6 +436,18 @@
   ],
   "الأهلي": [
    {
+    "title": "الأهلي والرجاء.. تاريخ من الصدامات قبل مواجهة الكونفدرالية الأولى",
+    "summary": "الأهلي والرجاء.. تاريخ من الصدامات قبل مواجهة الكونفدرالية الأولى",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d8%aa%d8%a7%d8%b1%d9%8a%d8%ad-%d9%85%d9%88%d8%a7%d8%ac%d9%87%d8%a7%d8%aa-%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%8a-%d9%88%d8%a7%d9%84%d8%b1%d8%ac%d8%a7%d8%a1",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "الأهلي والرجاء.. تاريخ من الصدامات قبل مواجهة الكونفدرالية الأولى",
+    "summary_ar": "الأهلي والرجاء.. تاريخ من الصدامات قبل مواجهة الكونفدرالية الأولى"
+   },
+   {
     "title": "الأهلي المصري يعلن تطورات الحالة الصحية لرئيسه محمود الخطيب",
     "summary": "أعلن النادي الأهلي المصري آخر المستجدات المتعلقة بالحالة الصحية لرئيسه محمود الخطيب، عقب خضوعه لجراحة دقيقة في أحد المستشفيات الألمانية.",
     "source": "الجزيرة نت",
@@ -502,16 +536,6 @@
     "published_at": "2026-12-16T23:56:00+02:00",
     "category": "ميركاتو",
     "has_full_text": true
-   },
-   {
-    "title": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية",
-    "summary": "كرة طائرة.. الأهلي يخسر أمام بيروجيا الإيطالي في مونديال الأندية يلاكورة",
-    "source": "يلا كورة",
-    "link": "https://news.google.com/rss/articles/CBMixgRBVV95cUxNNXN2N0oyNHpFVjBIVUNhZG1kRWZiRFNvNkhVbUxVT3FXc2pxZnhKWnlZSFNhZm1IWVRKeThacW1MNjZYQWtCdGxFMmMwSHkxVzlIZXdvUlc3djgzQ3AzNEN3eXBrbWVCUVd3cC00X3F4S1hJTWFaV2hONXM1R0d0LWkyQXJxaWRsTE9TbkFTMVU0TTlzc1BZR0pnc3JhXzZVYnlfbHlteFZYS3hObVpJazlCdXhLTlE3Q3QzaHNJZGdyQkdGaGktYWRXVl9ybk5wSnNGVGI2MmJWTV9zT3pULW4wZW05cHJybzZhR3FfdDQ5Y1liZklTY2wzbGE2clI4RTJWTE00bUk1V181UlRDR2pVNFpQdVVHT08wd1ItYktOcUNqbGdBZjFXUVczSF9mWUYtQ1I0ZUtSbEZKaHRobUtCWW5wY0RnbnRaY2Q2dTN6SXo3Q2djd0s0ajB3QnQzTzVnbzV1em10NnhhYXloX1RHMThkRzU2SEU5S1ZaX3JjcUFERHU5UWdKVWhoQ1V0LUd0SkRBSnZ1bmdqM0tIS29EYkpZZlh1eFRQNk1fUTNXSXJCR1BfS0ZWa0dYMzYtZnhzWV8xaE9Lb1BhZDNpVzRyRUptMXNpbHYzRGVSaWpVY2ROMDgyZ1Eyekp5Qy02QXZhNlIzc2ZnWTZlZjVUM3REQUZtZS1VYVVVbmZQWXplMUxROFBOU0JlYmZuUHY1ZXRZbWFFaThBVjkzOXJWLXBYN1I5d2p3TXpCVUNJV2xhNnJKZ1HSAcsEQVVfeXFMTnlEM2hDa1lEV0pFbXZ1Vk9jZVlIUzF1b21NVnRjQ1BMUzhQdlNlUGF4U0MxczJTS3FjWHA5enhQMlpSU2MybDQySXdKaGdGSndhMEhzTE5YU0V6UU83aWItcVR5YXBlNEdoa3cxZTNsalAybWFnMzk5bHpIbmV4cEpHWS1aQV91ZXl0bE5kZm0xc1ZudG5QaU5sMVpKR193UGlxVjJPSGM1MWtvTHhmakJEMHRmTkNNVnZJcXRVcFFZVHl5eFBjODNhbnB0RTlmMFNNSGNiSThjX1YzNnlsUDVUR2d0SUhCckxPOVJ1WG4wUFJOQkV3RGRvYU9LQ0Zub3I0WXl4dW9mMFFzeHdQQldReExqUjlpSEJwVXZCZkpBd1MwOVhFUmRhNkFlRFVzeXQxSjBoNEd0Qzg5VTRjSEJQWm1zblg0dVRIazE4WmY5MHNINFE5dm9kTy1YbGdrTzFHeEdKT0RHeVNpOXpwUlNkcGdORlJUMnhNU0N4d0kwbWhiaGd1SVR4TDlVVnV0NVEzNU80NGRqeHN0di1rdC1NU3pYN2F0OXhnRnBEUGJvcHpMWG9tZHJRR3hXX3JQTmlGalRQMGhLSVhwLTc2MHdpN3BUUGQweF9pa0dMTE1Ib2NrblV5TmJGc3FFa3hkaGlVdUt2SmpHZ1YtamhDQng4eFc5YjdzZk1aaE1NcTV4UTJPcUltTWxKYy04NzVNVTFkczQ1T3RWY2o5SWk4Y002MTlpa2laYlRJLUV1dUV5b2FveFg5ekhIMjA?oc=5",
-    "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-    "published_at": "2026-12-16T23:35:00+02:00",
-    "category": "خبر",
-    "has_full_text": false
    }
   ],
   "المصري": [
@@ -718,7 +742,141 @@
     "has_full_text": false
    }
   ],
+  "مانشستر يونايتد": [
+   {
+    "title": "\"أمر مخجل\".. أوسيمين يرد بغضب على شائعات انتقاله إلى مانشستر يونايتد",
+    "summary": "\"أمر مخجل\".. أوسيمين يرد بغضب على شائعات انتقاله إلى مانشستر يونايتد",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d9%81%d9%8a%d9%83%d8%aa%d9%88%d8%b1-%d8%a3%d9%88%d8%b3%d9%8a%d9%85%d9%8a%d9%86-%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d9%8a%d9%88%d9%86%d8%a7%d9%8a%d8%aa%d8%af-%d8%ba%d8%a7%d8%b6%d8%a8",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "ميركاتو",
+    "has_full_text": false,
+    "title_ar": "\"أمر مخجل\".. أوسيمين يرد بغضب على شائعات انتقاله إلى مانشستر يونايتد",
+    "summary_ar": "\"أمر مخجل\".. أوسيمين يرد بغضب على شائعات انتقاله إلى مانشستر يونايتد"
+   },
+   {
+    "title": "How to watch and follow Arsenal v United",
+    "summary": "Welcoming our disabled supporters to Carrington",
+    "source": "مانشستر يونايتد الرسمي",
+    "link": "https://www.manutd.com/en/news/how-to-watch-and-follow-arsenal-v-manchester-united-20-dec-2026",
+    "image": "https://dynamic-crop-cdn.scoreplay.io/472/8319318/media_138632404_138293205_compressed.jpg?fmt=webp&f=center&w=1920&h=1280",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "تحليل",
+    "has_full_text": false,
+    "title_ar": "كيفية مشاهدة مباراة أرسنال ضد مانشستر يونايتد ومتابعتها",
+    "summary_ar": "الترحيب بجماهيرنا من ذوي الاحتياجات الخاصة في كارينغتون"
+   },
+   {
+    "title": "Ugarte steps up recovery bid",
+    "summary": "Ugarte steps up recovery bid",
+    "source": "مانشستر يونايتد الرسمي",
+    "link": "https://www.manutd.com/en/news/manuel-ugarte-steps-up-recovery-bid-14-december-2026",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "ميركاتو",
+    "has_full_text": false,
+    "title_ar": "أوغارته يرفع من عرض الاسترداد",
+    "summary_ar": "Ugarte steps up recovery bid"
+   },
+   {
+    "title": "Welcoming our disabled supporters to Carrington",
+    "summary": "Welcoming our disabled supporters to Carrington",
+    "source": "مانشستر يونايتد الرسمي",
+    "link": "https://www.manutd.com/en/news/disabled-man-utd-supporters-meet-players-december-2026",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "الترحيب بجماهيرنا من ذوي الاحتياجات الخاصة في كارينغتون",
+    "summary_ar": "Welcoming our disabled supporters to Carrington"
+   },
+   {
+    "title": "Enter our competition to be an Old Trafford mascot",
+    "summary": "Enter our competition to be an Old Trafford mascot",
+    "source": "مانشستر يونايتد الرسمي",
+    "link": "https://www.manutd.com/en/news/enter-our-competition-to-be-an-old-trafford-mascot",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "اشترك في مسابقتنا لتكون تميمة أولد ترافورد",
+    "summary_ar": "Enter our competition to be an Old Trafford mascot"
+   },
+   {
+    "title": "Mount impressed with Lacey's impact",
+    "summary": "Mount impressed with Lacey's impact",
+    "source": "مانشستر يونايتد الرسمي",
+    "link": "https://www.manutd.com/en/news/mason-mount-impressed-with-shea-lacey-impact",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "ماونت معجب بتأثير لاسي",
+    "summary_ar": "Mount impressed with Lacey's impact"
+   },
+   {
+    "title": "Test yourself on our record at the Emirates Stadium",
+    "summary": "Test yourself on our record at the Emirates Stadium",
+    "source": "مانشستر يونايتد الرسمي",
+    "link": "https://www.manutd.com/en/news/test-yourself-on-our-record-at-the-emirates-stadium-quiz",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "اختبر نفسك في سجلنا في ملعب الإمارات",
+    "summary_ar": "Test yourself on our record at the Emirates Stadium"
+   },
+   {
+    "title": "Mbeumo close to top of speed rankings",
+    "summary": "Mbeumo close to top of speed rankings",
+    "source": "مانشستر يونايتد الرسمي",
+    "link": "https://www.manutd.com/en/news/bryan-mbeumo-close-to-top-of-speed-rankings-december-2026",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "مبيومو قريب من قمة تصنيفات السرعة",
+    "summary_ar": "Mbeumo close to top of speed rankings"
+   },
+   {
+    "title": "United Voices: Pat 'The Bomber' Brown",
+    "summary": "United Voices: Pat 'The Bomber' Brown",
+    "source": "مانشستر يونايتد الرسمي",
+    "link": "https://www.manutd.com/en/news/united-voices-pat-the-bomber-brown",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "الأصوات المتحدة: بات \"ذا بومبر\" براون",
+    "summary_ar": "United Voices: Pat 'The Bomber' Brown"
+   },
+   {
+    "title": "How we celebrated Chanukah",
+    "summary": "How we celebrated Chanukah",
+    "source": "مانشستر يونايتد الرسمي",
+    "link": "https://www.manutd.com/en/news/how-we-celebrated-chanukah",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "تحليل",
+    "has_full_text": false,
+    "title_ar": "كيف احتفلنا بعيد الأنوار",
+    "summary_ar": "How we celebrated Chanukah"
+   }
+  ],
   "الفيحاء": [
+   {
+    "title": "ثنائية الفيحاء تقرب رونالدو من الألفية.. 9 أهداف تفصل \"الدون\" عن المجد التاريخي",
+    "summary": "ثنائية الفيحاء تقرب رونالدو من الألفية.. 9 أهداف تفصل \"الدون\" عن المجد التاريخي",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d8%b1%d9%88%d9%86%d8%a7%d9%84%d8%af%d9%88-%d8%a3%d9%87%d8%af%d8%a7%d9%81-991",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "مباراة",
+    "has_full_text": false,
+    "title_ar": "ثنائية الفيحاء تقرب رونالدو من الألفية.. 9 أهداف تفصل \"الدون\" عن المجد التاريخي",
+    "summary_ar": "ثنائية الفيحاء تقرب رونالدو من الألفية.. 9 أهداف تفصل \"الدون\" عن المجد التاريخي"
+   },
    {
     "title": "لاعب النصر ينفجر ضد حكم الفيحاء: اعترف بضربي في الرأس ورفض \"الفار\"",
     "summary": "رغم خروج النصر بانتصار ثمين على الفيحاء، فإن إحدى اللقطات التي شهدتها المواجهة ظلت حاضرة بقوة بعد صافرة النهاية، بعدما كشف نواف بوشل عن تفاصيل مثيرة تتعلق بقرار تحكيمي أثار غضب لاعبي \"العالمي\"، متحدثًا عن حوار جمعه بحكم ",
@@ -1122,6 +1280,18 @@
   ],
   "الاتحاد": [
    {
+    "title": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030",
+    "summary": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d9%84%d9%88%d8%b2%d8%a7%d9%86-%d9%81%d9%8a%d9%81%d8%a7-%d8%aa%d9%8a%d8%a8%d8%a7%d8%b3-%d9%86%d9%87%d8%a7%d8%a6%d9%8a-%d9%85%d9%88%d9%86%d8%af%d9%8a%d8%a7%d9%84-2030",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "مباراة",
+    "has_full_text": false,
+    "title_ar": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030",
+    "summary_ar": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030"
+   },
+   {
     "title": "\"لا أريد تصفية حسابات\".. ديشامب يحسم الجدل حول خلافه مع زيدان بكلمات واضحة",
     "summary": "تحدث ديدييه ديشامب، مدرب فرنسا السابق، عن حقيقة التقارير التي تشير إلى توتر علاقته بخليفته في هذا المنصب، زين الدين زيدان. ومنذ أن سلّم ديدييه ديشامب زمام تدريب المنتخب الفرنسي إلى زين الدين زيدان الصيف الماضي، لم تهدأ ا",
     "source": "كووورة",
@@ -1173,6 +1343,18 @@
    }
   ],
   "الإتحاد": [
+   {
+    "title": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030",
+    "summary": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d9%84%d9%88%d8%b2%d8%a7%d9%86-%d9%81%d9%8a%d9%81%d8%a7-%d8%aa%d9%8a%d8%a8%d8%a7%d8%b3-%d9%86%d9%87%d8%a7%d8%a6%d9%8a-%d9%85%d9%88%d9%86%d8%af%d9%8a%d8%a7%d9%84-2030",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "مباراة",
+    "has_full_text": false,
+    "title_ar": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030",
+    "summary_ar": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030"
+   },
    {
     "title": "\"لا أريد تصفية حسابات\".. ديشامب يحسم الجدل حول خلافه مع زيدان بكلمات واضحة",
     "summary": "تحدث ديدييه ديشامب، مدرب فرنسا السابق، عن حقيقة التقارير التي تشير إلى توتر علاقته بخليفته في هذا المنصب، زين الدين زيدان. ومنذ أن سلّم ديدييه ديشامب زمام تدريب المنتخب الفرنسي إلى زين الدين زيدان الصيف الماضي، لم تهدأ ا",
@@ -1226,6 +1408,18 @@
   ],
   "ليفربول": [
    {
+    "title": "Liverpool eye Monaco midfielder previously targeted by Chelsea",
+    "summary": "Liverpool eye Monaco midfielder previously targeted by Chelsea",
+    "source": "Sky Sports",
+    "link": "https://www.skysports.com/football/news/13624483/liverpool-transfer-news-club-interested-in-monaco-midfielder-lamine-camara-ahead-of-january-window",
+    "image": "https://e0.365dm.com/26/09/768x432/skysports-lamine-camara-monaco_7338521.jpg?20260902095102",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "ليفربول يضع عينه على لاعب وسط موناكو الذي كان تشيلسي يستهدفه سابقًا",
+    "summary_ar": "Liverpool eye Monaco midfielder previously targeted by Chelsea"
+   },
+   {
     "title": "Redknapp: Nyoni could be Liverpool's No 6 for next decade",
     "summary": "Jamie Redknapp believes Trey Nyoni is already making himself \"almost indispensable\" in the Liverpool midfield and has tipped the teenager to establish himself as the club's No 6 for the next decade.",
     "source": "Sky Sports",
@@ -1272,6 +1466,72 @@
     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9MQlJVekJ1T1RQWWRWS3JKbG5SYmVkSHZ6eDFkWFAySjBySWpsM0haR29FLWxRbFBxSlZxMGYyUnoxMThYYUliTTFwemx6c1NZ0gHeAkFVX3lxTE1EN0EzdVJGaEpTbXFIYTBxbGlLUWFsWUdtRnZCWV96Ni1rT3EwVDQyTE5WWTdKcGpUY25ZYkNyb09mYXBkMldlOEZqeFBCRzFaUXFxblVlaGtfZHNKdHNxYjhZaHkyQ0ZBRTZLYTBlOVJmVzU3UVpPQkJQd29kWGxnQjBJQ0F2MUYxN1d6NnJHYVNMbFEyaEl2WVhGQjRZeEJlYmo2c19LSzE0bjI0ZEtfUVotb3pnUU9CNVhkemhRdEZrVnp2MGtBbGZ4QWRnWDJJZUlzWF9vdzBrUkx5SDRHUGRwUC1LQWg0eDNWNDQxV1FjTU13UWxGZnB2bWZQcEhRblozSzFsZmtFa2ctZlZQOWpWRlp4WVp0V21vQklOQmlBRTFXRVNuUkEtc1FMUS14eDlDdEZuaEx1TVZrMU92MTljRGZ4YWdqZ0xFWHJpeWdoV3pwRERhUlA2ZkNB?oc=5",
     "image": "",
     "published_at": "2026-12-16T16:50:00+02:00",
+    "category": "مباراة",
+    "has_full_text": false
+   }
+  ],
+  "أرسنال": [
+   {
+    "title": "واحد من أبرز مدافعي أوروبا في عمره.. أرسنال جاد في الحصول على موهبة الجزائر",
+    "summary": "واحد من أبرز مدافعي أوروبا في عمره.. أرسنال جاد في الحصول على موهبة الجزائر",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d9%88%d8%a7%d8%ad%d8%af-%d9%85%d9%86-%d8%a3%d8%a8%d8%b1%d8%b2-%d9%85%d8%af%d8%a7%d9%81%d8%b9%d9%8a-%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d8%a7-%d9%81%d9%8a-%d8%b9%d9%85%d8%b1%d9%87",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "واحد من أبرز مدافعي أوروبا في عمره.. أرسنال جاد في الحصول على موهبة الجزائر",
+    "summary_ar": "واحد من أبرز مدافعي أوروبا في عمره.. أرسنال جاد في الحصول على موهبة الجزائر"
+   },
+   {
+    "title": "How to watch and follow Arsenal v United",
+    "summary": "Welcoming our disabled supporters to Carrington",
+    "source": "مانشستر يونايتد الرسمي",
+    "link": "https://www.manutd.com/en/news/how-to-watch-and-follow-arsenal-v-manchester-united-20-dec-2026",
+    "image": "https://dynamic-crop-cdn.scoreplay.io/472/8319318/media_138632404_138293205_compressed.jpg?fmt=webp&f=center&w=1920&h=1280",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "تحليل",
+    "has_full_text": false,
+    "title_ar": "كيفية مشاهدة مباراة أرسنال ضد مانشستر يونايتد ومتابعتها",
+    "summary_ar": "الترحيب بجماهيرنا من ذوي الاحتياجات الخاصة في كارينغتون"
+   },
+   {
+    "title": "Russo nets hat-trick as Arsenal earn place in WCL knockout play-offs",
+    "summary": "Alessia Russo scored a hat-trick as Arsenal ended the league phase of the Women's Champions League in style with a 6-1 win at Inter Milan.",
+    "source": "Sky Sports",
+    "link": "https://www.skysports.com/football/inter-milan-women-vs-arsenal-women/report/578279",
+    "image": "https://e0.365dm.com/26/12/1920x1080/skysports-alessia-russo-arsenal-women_7435054.jpg?20261216223120",
+    "published_at": "2026-12-17T00:00:00+02:00",
+    "category": "مباراة",
+    "has_full_text": true
+   },
+   {
+    "title": "Cunha: Mindset is holding Man Utd back",
+    "summary": "Manchester United forward Matheus Cunha believes self-doubt is behind the club's nightmare season but insists they are \"completely capable\" of upsetting Premier League leaders Arsenal at the Emirates on Sunday.",
+    "source": "Sky Sports",
+    "link": "https://www.skysports.com/football/news/12040/13624523/matheus-cunha-confidence-issues-behind-man-utds-nightmare-season-but-we-can-win-at-arsenal",
+    "image": "https://e0.365dm.com/26/12/1920x1080/skysports-matheus-cunha-man-utd_7425291.jpg?20261205164856",
+    "published_at": "2026-12-16T18:20:00+02:00",
+    "category": "تصريح",
+    "has_full_text": false
+   },
+   {
+    "title": "Fabrizio Romano tells Arsenal their chance of signing Pio Esposito next month",
+    "summary": "Fabrizio Romano tells Arsenal their chance of signing Pio Esposito next month Just Arsenal News",
+    "source": "Fabrizio Romano",
+    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcW9sSng3TTY3cGllWTJacmZhODROeWxpeF9nbWt3Tkl2dnJNZDFvLWoydFd3QTM2cGZuc3hibkJVNGd5bUUtTXFNTy0yZ2xlaUI5UHVDYWJQcjJPTjlHWEx1RlBCYTRTcjE4YkZPUlJoUjZOM2lRRUxnLWRCUFFNc2ZBa1FGQTVubTZTOGEwZEQ5aDlVcWF3SFUtbW1pd1E1RUtKWlJ6RmU2NzI2SEc4Q2Fn0gG3AUFVX3lxTE4xOURYcDdGSEhJbzhRVHNWNE1Wc1pPazltakNsU2p6NV9jTFVqZnhnWjFsTV9PRnBhV254S1g2UFBlaWdwbXdkOUczUmhHQTgxTHp3a05UUENSeW9kYUNCeldIOGlncjJhalVtWG9sTWdMT2dEckg1MEx3RDRISzEwR0QwcGxMb3hMelowT004OUV1VllkSC1MRGtRN3otRFhqdDQ0b3dlZEJpdnRDTVQzZ3lGTEFTdw?oc=5",
+    "image": "",
+    "published_at": "2026-12-16T16:00:00+02:00",
+    "category": "ميركاتو",
+    "has_full_text": false
+   },
+   {
+    "title": "أرسنال يؤمن تيمبر بعقد طويل الأمد",
+    "summary": "أرسنال يؤمن تيمبر بعقد طويل الأمد FilGoal",
+    "source": "في الجول",
+    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WdFQ1MUV1QlFUSjhldWJ4clpMd0FtcE9CXzgwV25JUE1FOTc4cFAtVnoxQXRNSVBYT1dqUTJ5ZWU1YU9vY3hFeXM2YU90UlUy0gG-AkFVX3lxTE5PbEU0UGlPMEpBZ2MzejYwXzJtTmZPQ21mZUFKYmtaVVVnTTVQZFV1X0NSTE9qNFYyQUIwQkhLMjF2VjB2d3ltVVdiVENMbkhpb2o5Vmp3dFh1cE1zZmpmNWxwai1CbzlfVmZNcnBoUDFOVFhyVDdxMGZIWWstekNMZmVmZWxaelo2MjY1WHpYMHIyOVRIZ2ZydUJ3bkZnMk9oQWZlQl9Dc1ZlcEZ6cERDeHFfWXJsYVBOc1ZJNUkwWHdJRzA1c0pObEhnd2NpS0ZtWU5BOFJqSjdnal9jVVh0SlN1dnJ0NDY4Si0tcmFXNThMU1EwWU5saHBQMURZVVRoeldaN3hGS2hDN2k4NERlZXFPaGpTWXdHSWlFT0JFb2N1V1hHUklEOVhCMDB2THN6QkctZFNXUjNJSTB6QQ?oc=5",
+    "image": "",
+    "published_at": "2026-12-16T12:47:00+02:00",
     "category": "مباراة",
     "has_full_text": false
    }
@@ -1622,48 +1882,6 @@
     "has_full_text": true
    }
   ],
-  "أرسنال": [
-   {
-    "title": "Russo nets hat-trick as Arsenal earn place in WCL knockout play-offs",
-    "summary": "Alessia Russo scored a hat-trick as Arsenal ended the league phase of the Women's Champions League in style with a 6-1 win at Inter Milan.",
-    "source": "Sky Sports",
-    "link": "https://www.skysports.com/football/inter-milan-women-vs-arsenal-women/report/578279",
-    "image": "https://e0.365dm.com/26/12/1920x1080/skysports-alessia-russo-arsenal-women_7435054.jpg?20261216223120",
-    "published_at": "2026-12-17T00:00:00+02:00",
-    "category": "مباراة",
-    "has_full_text": true
-   },
-   {
-    "title": "Cunha: Mindset is holding Man Utd back",
-    "summary": "Manchester United forward Matheus Cunha believes self-doubt is behind the club's nightmare season but insists they are \"completely capable\" of upsetting Premier League leaders Arsenal at the Emirates on Sunday.",
-    "source": "Sky Sports",
-    "link": "https://www.skysports.com/football/news/12040/13624523/matheus-cunha-confidence-issues-behind-man-utds-nightmare-season-but-we-can-win-at-arsenal",
-    "image": "https://e0.365dm.com/26/12/1920x1080/skysports-matheus-cunha-man-utd_7425291.jpg?20261205164856",
-    "published_at": "2026-12-16T18:20:00+02:00",
-    "category": "تصريح",
-    "has_full_text": false
-   },
-   {
-    "title": "Fabrizio Romano tells Arsenal their chance of signing Pio Esposito next month",
-    "summary": "Fabrizio Romano tells Arsenal their chance of signing Pio Esposito next month Just Arsenal News",
-    "source": "Fabrizio Romano",
-    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcW9sSng3TTY3cGllWTJacmZhODROeWxpeF9nbWt3Tkl2dnJNZDFvLWoydFd3QTM2cGZuc3hibkJVNGd5bUUtTXFNTy0yZ2xlaUI5UHVDYWJQcjJPTjlHWEx1RlBCYTRTcjE4YkZPUlJoUjZOM2lRRUxnLWRCUFFNc2ZBa1FGQTVubTZTOGEwZEQ5aDlVcWF3SFUtbW1pd1E1RUtKWlJ6RmU2NzI2SEc4Q2Fn0gG3AUFVX3lxTE4xOURYcDdGSEhJbzhRVHNWNE1Wc1pPazltakNsU2p6NV9jTFVqZnhnWjFsTV9PRnBhV254S1g2UFBlaWdwbXdkOUczUmhHQTgxTHp3a05UUENSeW9kYUNCeldIOGlncjJhalVtWG9sTWdMT2dEckg1MEx3RDRISzEwR0QwcGxMb3hMelowT004OUV1VllkSC1MRGtRN3otRFhqdDQ0b3dlZEJpdnRDTVQzZ3lGTEFTdw?oc=5",
-    "image": "",
-    "published_at": "2026-12-16T16:00:00+02:00",
-    "category": "ميركاتو",
-    "has_full_text": false
-   },
-   {
-    "title": "أرسنال يؤمن تيمبر بعقد طويل الأمد",
-    "summary": "أرسنال يؤمن تيمبر بعقد طويل الأمد FilGoal",
-    "source": "في الجول",
-    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WdFQ1MUV1QlFUSjhldWJ4clpMd0FtcE9CXzgwV25JUE1FOTc4cFAtVnoxQXRNSVBYT1dqUTJ5ZWU1YU9vY3hFeXM2YU90UlUy0gG-AkFVX3lxTE5PbEU0UGlPMEpBZ2MzejYwXzJtTmZPQ21mZUFKYmtaVVVnTTVQZFV1X0NSTE9qNFYyQUIwQkhLMjF2VjB2d3ltVVdiVENMbkhpb2o5Vmp3dFh1cE1zZmpmNWxwai1CbzlfVmZNcnBoUDFOVFhyVDdxMGZIWWstekNMZmVmZWxaelo2MjY1WHpYMHIyOVRIZ2ZydUJ3bkZnMk9oQWZlQl9Dc1ZlcEZ6cERDeHFfWXJsYVBOc1ZJNUkwWHdJRzA1c0pObEhnd2NpS0ZtWU5BOFJqSjdnal9jVVh0SlN1dnJ0NDY4Si0tcmFXNThMU1EwWU5saHBQMURZVVRoeldaN3hGS2hDN2k4NERlZXFPaGpTWXdHSWlFT0JFb2N1V1hHUklEOVhCMDB2THN6QkctZFNXUjNJSTB6QQ?oc=5",
-    "image": "",
-    "published_at": "2026-12-16T12:47:00+02:00",
-    "category": "مباراة",
-    "has_full_text": false
-   }
-  ],
   "التعاون": [
    {
     "title": "مدحت شلبي: حصل تواصل بين مسؤول في نادي التعاون السعودي ووكيل إمام عاشور، لبحث إمكانية انتقال اللاعب على سبيل الإعارة.",
@@ -1745,6 +1963,98 @@
     "image": "",
     "published_at": "2026-12-16T19:17:00+02:00",
     "category": "مباراة",
+    "has_full_text": false
+   }
+  ],
+  "فالنسيا": [
+   {
+    "title": "Pasó en Mestalla... un 17 de diciembre de 1980: otro título europeo del Valencia, el primero de un club español",
+    "summary": "Pasó en Mestalla... un 17 de diciembre de 1980: otro título europeo del Valencia, el primero de un club español",
+    "source": "Marca",
+    "link": "https://www.marca.com/futbol/valencia/2026/12/17/paso-mestalla-17-diciembre-1980-titulo-europeo-valencia-primero-club-espanol.html",
+    "image": "https://objetos-xlk.estaticos-marca.com/files/ad_416_webp/uploads/2026/12/15/6b2123987484e.webp",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "حدث ذلك في ميستايا... في 17 ديسمبر 1980: لقب أوروبي آخر لفالنسيا، وهو الأول لنادٍ إسباني",
+    "summary_ar": "Pasó en Mestalla... un 17 de diciembre de 1980: otro título europeo del Valencia, el primero de un club español"
+   },
+   {
+    "title": "Maledon: “Against Valencia, we must impose our defensive intensity”",
+    "summary": "Maledon: “Against Valencia, we must impose our defensive intensity”",
+    "source": "ريال مدريد الرسمي",
+    "link": "https://www.realmadrid.com/en-US/news/basket/first-team/press-conference/maledon-tenemos-que-imponer-nuestra-intensidad-e-identidad-defensiva-16-12-2026",
+    "image": "https://assets.realmadrid.com/is/image/realmadrid/ND-J09-EUROLIGA-RM-FENERBAHCE-MALEDON_SG14199?$Desktop$&fit=wrap&wid=400",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "ماليدون: \"ضد فالنسيا، يجب أن نفرض قوتنا الدفاعية\"",
+    "summary_ar": "Maledon: “Against Valencia, we must impose our defensive intensity”"
+   },
+   {
+    "title": "El Valencia Basket pasa por encima del Emlak Konut para empezar la segunda ronda (88-64)",
+    "summary": "El Valencia Basket pasa por encima del Emlak Konut para empezar la segunda ronda (88-64) MARCA",
+    "source": "Marca",
+    "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQeWZXcEZ6azFyQmIxSzFvdXRFREtJblpNbEQzdEk1UnJuZGJJcm5uU29USTdBc3N6UGVNNUNyeGFOc0xUWjBuSzVYSXFUSGIzOGxZdV9fbUFNRjBzYjFCS1luc2R6UFFqcTdGZWQ5cGFSQTIyV0RQOWQxcmlraFJfMVRnNG1QZTRqaWJfNTRMWnYxVHo4UUxhQzVNTXNKLTlONUZwSnRFLTZraTJUWnhEcDBEdnBSMmFUSndYdVVveHdoSXlK?oc=5",
+    "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+    "published_at": "2026-12-17T00:53:09+02:00",
+    "category": "خبر",
+    "has_full_text": false
+   },
+   {
+    "title": "Detienen a Nacho Vidal en Valencia por una supuesta agresión sexual",
+    "summary": "Detienen a Nacho Vidal en Valencia por una supuesta agresión sexual MARCA",
+    "source": "Marca",
+    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORTJOUjB4YVNVaGFZek85TTd6SHJJQm1CZVF0bFhSN21rT1hUSm1aZHlZNmY3ZGdpS192Q2NmN1Jod1BLSzcxY2h4cXFpQWpiZVdmX2NGdmdSSnAwRWxFLUJpcUFIYXlwOFQ1YjcyMndoMXZvQk03R3U0d2ZHUkpYT0g5OTJuTHRxYW1RbGFJQ05mNVN1XzRZUHhmX0lLVDczYXF5dTc3MU5ObEVnTGdNNU5n0gGyAUFVX3lxTE14Z3laTkpPT3A3TEJQU0sxVG5leEE4bUYzOXlXNWFEWGI3R0Nua01FWXgybDFheExIc3FuTmd4RklzUXhPTUJhcUEybjNjX1BJd3pGeUxVcUJORUhIUDMwbmE5c1hJc2lxODhwX2FwcTRvX2xoaEhVYWxka3ZZcTdqb2lXV2VzamFZQzNDMFN2UHR2X1ZkTVpaUHhneUhEeFU2WENpTFVwZndWd1JqOU1FYXc?oc=5",
+    "image": "",
+    "published_at": "2026-12-16T17:56:54+02:00",
+    "category": "خبر",
+    "has_full_text": false
+   }
+  ],
+  "تشيلسي": [
+   {
+    "title": "Kirby: Would I celebrate against Chelsea? We've got to get past them first!",
+    "summary": "Kirby: Would I celebrate against Chelsea? We've got to get past them first!",
+    "source": "Sky Sports",
+    "link": "https://www.skysports.com/football/news/13624532/fran-kirby-brighton-women-midfielder-on-chelsea-women-career-and-seagulls-progress-ahead-of-wsl-clash",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "كيربي: هل سأحتفل ضد تشيلسي؟ علينا أن نتجاوزهم أولاً!",
+    "summary_ar": "Kirby: Would I celebrate against Chelsea? We've got to get past them first!"
+   },
+   {
+    "title": "Liverpool eye Monaco midfielder previously targeted by Chelsea",
+    "summary": "Liverpool eye Monaco midfielder previously targeted by Chelsea",
+    "source": "Sky Sports",
+    "link": "https://www.skysports.com/football/news/13624483/liverpool-transfer-news-club-interested-in-monaco-midfielder-lamine-camara-ahead-of-january-window",
+    "image": "https://e0.365dm.com/26/09/768x432/skysports-lamine-camara-monaco_7338521.jpg?20260902095102",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "ليفربول يضع عينه على لاعب وسط موناكو الذي كان تشيلسي يستهدفه سابقًا",
+    "summary_ar": "Liverpool eye Monaco midfielder previously targeted by Chelsea"
+   },
+   {
+    "title": "Chelsea emphatically secure WCL quarters spot with big win in Belgium",
+    "summary": "Chelsea sealed an automatic spot in the Women's Champions League quarter-finals with an emphatic 4-0 win at OH Leuven to finish third in the league phase standings.",
+    "source": "Sky Sports",
+    "link": "https://www.skysports.com/football/oud-heverlee-leuven-ladies-vs-chelsea-women/report/578281",
+    "image": "https://e2.365dm.com/26/12/1920x1080/skysports-lola-brown-chelsea_7435036.jpg?20261216215851",
+    "published_at": "2026-12-17T00:00:00+02:00",
+    "category": "مباراة",
+    "has_full_text": true
+   },
+   {
+    "title": "“There is movement” – Fabrizio Romano provides update on Man United & Chelsea transfer target",
+    "summary": "“There is movement” – Fabrizio Romano provides update on Man United & Chelsea transfer target CaughtOffside",
+    "source": "Fabrizio Romano",
+    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOYXNmN1I1OGo4U2p2SUtQdE02bXFpakkxOWp5ZTBUYXd5c0pCLUFpRVRmX1dFMjZVOTl3YlU3Tktfb25QV1E3bUk1MEE4eHBfaENaSUx0YlczMDZyeURkQXo5SDVjSGJYZmQ2UGVKNHhzRnNwbXU1NGpSQmhDUFFSMjJwWVd0V3pLTjk4a1VBcGQxdTMwaFpoLVN30gGfAUFVX3lxTE1UZGl5Tk91aTEzdUl4OF82bmdNaWZQbl9BTXRXVWF0M2hCeEIwdXRVa1JFczR6UEh4NUFaUm1odWdBZENnWXk0VTU4YTNYaV93dmNZUzNmNXQ1cjRCczlYQkQ1LWdBaFNlYkNGX3hKd3VLTDAxZGxqUkpUcTQya2lKSDNTdFhLc2FZdFlEcjVMMWV2ZkxYLUtZblRzeGNYMA?oc=5",
+    "image": "",
+    "published_at": "2026-12-16T15:45:35+02:00",
+    "category": "ميركاتو",
     "has_full_text": false
    }
   ],
@@ -2004,6 +2314,74 @@
     "has_full_text": false
    }
   ],
+  "إسبانيول": [
+   {
+    "title": "Unai Núñez podría dejar el Espanyol",
+    "summary": "Unai Núñez podría dejar el Espanyol",
+    "source": "Marca",
+    "link": "https://www.marca.com/futbol/espanyol/2026/12/17/unai-nunez-podria-dejar-espanyol.html",
+    "image": "https://objetos-xlk.estaticos-marca.com/files/ad_644_webp/uploads/2026/12/17/6b23a3d798af2.webp",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "قد يغادر أوناي نونيز إسبانيول",
+    "summary_ar": "Unai Núñez podría dejar el Espanyol"
+   },
+   {
+    "title": "• 🚨 🗞️ #صــحــيــفــة °» الـ AS 🔴 ⚪ — إسبـي أصبح سلاحًا حاسمًا لريال مدريد في الدقائق الأخيرة، وجميع أهدافه الخمسة جاءت بعد الدقيقة 80 : - ر",
+    "summary": "• 🚨 🗞️ #صــحــيــفــة °» الـ AS 🔴 ⚪ — إسبـي أصبح سلاحًا حاسمًا لريال مدريد في الدقائق الأخيرة، وجميع أهدافه الخمسة جاءت بعد الدقيقة 80 : - روما : الدقيقة 83 . - سيلتا فيغو : الدقيقة 85، هدف الفوز 2-1 . - أوساسونا : الدقي",
+    "source": "تيليجرام",
+    "link": "https://t.me/RealMadrIdArabic18/386462",
+    "image": "docs/assets/telegram/RealMadrIdArabic18/386462.jpg",
+    "published_at": "2026-12-16T21:23:16+02:00",
+    "category": "مباراة",
+    "has_full_text": true
+   },
+   {
+    "title": "😰 ‼️ كرة القدم في إسبانيا شبه انتهت وما في اي فريق يقترب من مستوى ريال مدريد وبرشلونة اندية الليغا حاليا هي الأضعف بالدوريات الخمس الكبرى ان",
+    "summary": "😰 ‼️ كرة القدم في إسبانيا شبه انتهت وما في اي فريق يقترب من مستوى ريال مدريد وبرشلونة اندية الليغا حاليا هي الأضعف بالدوريات الخمس الكبرى اندية الليغا حاليا ما تفرق شيء عن اندية الدرجة الثانية والثالثة : 🚨 🚨 | معلومة تم ",
+    "source": "تيليجرام",
+    "link": "https://t.me/RealMadridWorldHD/74657",
+    "image": "",
+    "published_at": "2026-12-16T18:51:44+02:00",
+    "category": "مباراة",
+    "has_full_text": true
+   }
+  ],
+  "فياريال": [
+   {
+    "title": "El expediente X del Villarreal en la Copa",
+    "summary": "El expediente X del Villarreal en la Copa",
+    "source": "Marca",
+    "link": "https://www.marca.com/futbol/villarreal/2026/12/16/expediente-x-villarreal-copa.html",
+    "image": "https://objetos-xlk.estaticos-marca.com/files/ad_list_416_webp/uploads/2026/12/16/6b2251f3dbdf2.webp",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "مباراة",
+    "has_full_text": false,
+    "title_ar": "ملف X لفياريال في الكأس",
+    "summary_ar": "El expediente X del Villarreal en la Copa"
+   },
+   {
+    "title": "😰 ‼️ كرة القدم في إسبانيا شبه انتهت وما في اي فريق يقترب من مستوى ريال مدريد وبرشلونة اندية الليغا حاليا هي الأضعف بالدوريات الخمس الكبرى ان",
+    "summary": "😰 ‼️ كرة القدم في إسبانيا شبه انتهت وما في اي فريق يقترب من مستوى ريال مدريد وبرشلونة اندية الليغا حاليا هي الأضعف بالدوريات الخمس الكبرى اندية الليغا حاليا ما تفرق شيء عن اندية الدرجة الثانية والثالثة : 🚨 🚨 | معلومة تم ",
+    "source": "تيليجرام",
+    "link": "https://t.me/RealMadridWorldHD/74657",
+    "image": "",
+    "published_at": "2026-12-16T18:51:44+02:00",
+    "category": "مباراة",
+    "has_full_text": true
+   },
+   {
+    "title": "El Villarreal sigue eligiendo la Copa envenenada",
+    "summary": "El Villarreal sigue eligiendo la Copa envenenada Diario AS",
+    "source": "AS",
+    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNzctYXNCd2oxbmUtbFNMSVoxRzBnRmtsb3VvOFBNNkQtUTVjWFV1V2U1Y0Z5MVFPRUhpQ01xX0ozcGdIRFZVLTBQNG1Gb2VMNExIS0NEejJ3TFM1RXJFRTlueHB3OFpLc1V5b2ZXUUdJZGduNTA0QVF1c0FfeXo3bmRFVjBuaURPRF9vU3VCTXV3MTTSAacBQVVfeXFMTWw3X3NxQVFRYmhnWDE3ZFNtN2FzaWh1Ql91TVlpWjQ4NmNjcTRhQUVFSnN3Y1VPenc5NVEwd0NabVhIYk9aVV8yNVhmX2ZxNWUxT0hHUDlBcml0ZUNyZEg5ZFhtU3J3ek91TGlwdnFfWk1kTDNUNW1TMjVGNEJ6cG9LMXdkWHFVaUV1TEFoVG5TcmtXd3VxSjVrRnhjb0c4SnhVQmw1U00?oc=5",
+    "image": "",
+    "published_at": "2026-12-16T13:31:54+02:00",
+    "category": "خبر",
+    "has_full_text": false
+   }
+  ],
   "ماميلودي صن داونز": [
    {
     "title": "بعد لقب \"إنتركونتيننتال\".. إنريكي يرد على مقارنته بأنشيلوتي وجوارديولا",
@@ -2114,28 +2492,6 @@
     "has_full_text": true
    }
   ],
-  "مانشستر يونايتد": [
-   {
-    "title": "نجم مباراة نهائية من كأس انتركونتيننتال (بنسختيها قديمه و الجديدة)",
-    "summary": "نجم مباراة نهائية من كأس انتركونتيننتال (بنسختيها قديمه و الجديدة) 𝟮𝟬𝟬𝟬 - 🇧🇷 إديلسون (كورينثيانز) 𝟮𝟬𝟬𝟱 - 🇧🇷 روجيريو سيني (ساو باولو) 𝟮𝟬𝟬𝟲 - 🇵🇹 ديكو (برشلونة) 𝟮𝟬𝟬𝟳 - 🇧🇷 كاكا (ميلان) واين روني (مانشستر يونايتد) 𝟮𝟬𝟬𝟵 - 🇦🇷 ل",
-    "source": "تيليجرام",
-    "link": "https://t.me/PSG_Arabic_3/210535",
-    "image": "https://cdn4.telesco.pe/file/uqNFImuOo9bhlCOH_-q2il1jkK1s4PnetwNsMp-jXYaNQOEtEd0mPLCd96bzBJPdoqx-3Qw3Y6L9Gm0rCKjcD5UBWBJT-3aE1NHwEzTIUt8l-nFm4sQ7Qk_MiB2O1wnvUVs85XOTiz8KvWd0cXGuiJyNasRs2SVw8gCAXxkbO9hIjhSNUiU88mu_3uxXWIt4eR6XSbDWqStxeeam4Db7nUIJz06_mqpl2h35HeoI2pmNGppjZW6McH3E9TIVJ4-R5R_lGFfNPhY-FcUK38OvBAzVFmgwoBUobfOvnpM64Lq8wwTD96tyZwV3tNFA-MiSmmUVsghTjW9qNlN5MfvRpw.jpg",
-    "published_at": "2026-12-17T05:39:41+02:00",
-    "category": "مباراة",
-    "has_full_text": true
-   },
-   {
-    "title": "Cunha: Mindset is holding Man Utd back",
-    "summary": "Manchester United forward Matheus Cunha believes self-doubt is behind the club's nightmare season but insists they are \"completely capable\" of upsetting Premier League leaders Arsenal at the Emirates on Sunday.",
-    "source": "Sky Sports",
-    "link": "https://www.skysports.com/football/news/12040/13624523/matheus-cunha-confidence-issues-behind-man-utds-nightmare-season-but-we-can-win-at-arsenal",
-    "image": "https://e0.365dm.com/26/12/1920x1080/skysports-matheus-cunha-man-utd_7425291.jpg?20261205164856",
-    "published_at": "2026-12-16T18:20:00+02:00",
-    "category": "تصريح",
-    "has_full_text": false
-   }
-  ],
   "أتلتيكو مدريد": [
    {
     "title": "✅ 🤩 - أرناو أورتيز يصنع التاريخ بكونه أول لاعب في تاريخ أتلتيكو مدريد يسجل أربعة أهداف في كأس ملك إسبانيا منذ ماكسي رودريغيز، الذي سجل رباعي",
@@ -2156,28 +2512,6 @@
     "published_at": "2026-12-17T00:07:00+02:00",
     "category": "مباراة",
     "has_full_text": true
-   }
-  ],
-  "فالنسيا": [
-   {
-    "title": "El Valencia Basket pasa por encima del Emlak Konut para empezar la segunda ronda (88-64)",
-    "summary": "El Valencia Basket pasa por encima del Emlak Konut para empezar la segunda ronda (88-64) MARCA",
-    "source": "Marca",
-    "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQeWZXcEZ6azFyQmIxSzFvdXRFREtJblpNbEQzdEk1UnJuZGJJcm5uU29USTdBc3N6UGVNNUNyeGFOc0xUWjBuSzVYSXFUSGIzOGxZdV9fbUFNRjBzYjFCS1luc2R6UFFqcTdGZWQ5cGFSQTIyV0RQOWQxcmlraFJfMVRnNG1QZTRqaWJfNTRMWnYxVHo4UUxhQzVNTXNKLTlONUZwSnRFLTZraTJUWnhEcDBEdnBSMmFUSndYdVVveHdoSXlK?oc=5",
-    "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
-    "published_at": "2026-12-17T00:53:09+02:00",
-    "category": "خبر",
-    "has_full_text": false
-   },
-   {
-    "title": "Detienen a Nacho Vidal en Valencia por una supuesta agresión sexual",
-    "summary": "Detienen a Nacho Vidal en Valencia por una supuesta agresión sexual MARCA",
-    "source": "Marca",
-    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORTJOUjB4YVNVaGFZek85TTd6SHJJQm1CZVF0bFhSN21rT1hUSm1aZHlZNmY3ZGdpS192Q2NmN1Jod1BLSzcxY2h4cXFpQWpiZVdmX2NGdmdSSnAwRWxFLUJpcUFIYXlwOFQ1YjcyMndoMXZvQk03R3U0d2ZHUkpYT0g5OTJuTHRxYW1RbGFJQ05mNVN1XzRZUHhmX0lLVDczYXF5dTc3MU5ObEVnTGdNNU5n0gGyAUFVX3lxTE14Z3laTkpPT3A3TEJQU0sxVG5leEE4bUYzOXlXNWFEWGI3R0Nua01FWXgybDFheExIc3FuTmd4RklzUXhPTUJhcUEybjNjX1BJd3pGeUxVcUJORUhIUDMwbmE5c1hJc2lxODhwX2FwcTRvX2xoaEhVYWxka3ZZcTdqb2lXV2VzamFZQzNDMFN2UHR2X1ZkTVpaUHhneUhEeFU2WENpTFVwZndWd1JqOU1FYXc?oc=5",
-    "image": "",
-    "published_at": "2026-12-16T17:56:54+02:00",
-    "category": "خبر",
-    "has_full_text": false
    }
   ],
   "أبها": [
@@ -2224,28 +2558,6 @@
     "has_full_text": true
    }
   ],
-  "تشيلسي": [
-   {
-    "title": "Chelsea emphatically secure WCL quarters spot with big win in Belgium",
-    "summary": "Chelsea sealed an automatic spot in the Women's Champions League quarter-finals with an emphatic 4-0 win at OH Leuven to finish third in the league phase standings.",
-    "source": "Sky Sports",
-    "link": "https://www.skysports.com/football/oud-heverlee-leuven-ladies-vs-chelsea-women/report/578281",
-    "image": "https://e2.365dm.com/26/12/1920x1080/skysports-lola-brown-chelsea_7435036.jpg?20261216215851",
-    "published_at": "2026-12-17T00:00:00+02:00",
-    "category": "مباراة",
-    "has_full_text": true
-   },
-   {
-    "title": "“There is movement” – Fabrizio Romano provides update on Man United & Chelsea transfer target",
-    "summary": "“There is movement” – Fabrizio Romano provides update on Man United & Chelsea transfer target CaughtOffside",
-    "source": "Fabrizio Romano",
-    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOYXNmN1I1OGo4U2p2SUtQdE02bXFpakkxOWp5ZTBUYXd5c0pCLUFpRVRmX1dFMjZVOTl3YlU3Tktfb25QV1E3bUk1MEE4eHBfaENaSUx0YlczMDZyeURkQXo5SDVjSGJYZmQ2UGVKNHhzRnNwbXU1NGpSQmhDUFFSMjJwWVd0V3pLTjk4a1VBcGQxdTMwaFpoLVN30gGfAUFVX3lxTE1UZGl5Tk91aTEzdUl4OF82bmdNaWZQbl9BTXRXVWF0M2hCeEIwdXRVa1JFczR6UEh4NUFaUm1odWdBZENnWXk0VTU4YTNYaV93dmNZUzNmNXQ1cjRCczlYQkQ1LWdBaFNlYkNGX3hKd3VLTDAxZGxqUkpUcTQya2lKSDNTdFhLc2FZdFlEcjVMMWV2ZkxYLUtZblRzeGNYMA?oc=5",
-    "image": "",
-    "published_at": "2026-12-16T15:45:35+02:00",
-    "category": "ميركاتو",
-    "has_full_text": false
-   }
-  ],
   "كريستال بالاس": [
    {
     "title": "بالفيديو: ليلة تألق مونيوز.. ليفربول يلحق بمانشستر سيتي في كأس الرابطة",
@@ -2264,28 +2576,6 @@
     "link": "https://www.skysports.com/football/crystal-palace-vs-sunderland/report/579048",
     "image": "https://e1.365dm.com/26/12/1920x1080/skysports-quinten-timber-crystal-palace_7435027.jpg?20261216214650",
     "published_at": "2026-12-16T23:36:00+02:00",
-    "category": "مباراة",
-    "has_full_text": true
-   }
-  ],
-  "إسبانيول": [
-   {
-    "title": "• 🚨 🗞️ #صــحــيــفــة °» الـ AS 🔴 ⚪ — إسبـي أصبح سلاحًا حاسمًا لريال مدريد في الدقائق الأخيرة، وجميع أهدافه الخمسة جاءت بعد الدقيقة 80 : - ر",
-    "summary": "• 🚨 🗞️ #صــحــيــفــة °» الـ AS 🔴 ⚪ — إسبـي أصبح سلاحًا حاسمًا لريال مدريد في الدقائق الأخيرة، وجميع أهدافه الخمسة جاءت بعد الدقيقة 80 : - روما : الدقيقة 83 . - سيلتا فيغو : الدقيقة 85، هدف الفوز 2-1 . - أوساسونا : الدقي",
-    "source": "تيليجرام",
-    "link": "https://t.me/RealMadrIdArabic18/386462",
-    "image": "docs/assets/telegram/RealMadrIdArabic18/386462.jpg",
-    "published_at": "2026-12-16T21:23:16+02:00",
-    "category": "مباراة",
-    "has_full_text": true
-   },
-   {
-    "title": "😰 ‼️ كرة القدم في إسبانيا شبه انتهت وما في اي فريق يقترب من مستوى ريال مدريد وبرشلونة اندية الليغا حاليا هي الأضعف بالدوريات الخمس الكبرى ان",
-    "summary": "😰 ‼️ كرة القدم في إسبانيا شبه انتهت وما في اي فريق يقترب من مستوى ريال مدريد وبرشلونة اندية الليغا حاليا هي الأضعف بالدوريات الخمس الكبرى اندية الليغا حاليا ما تفرق شيء عن اندية الدرجة الثانية والثالثة : 🚨 🚨 | معلومة تم ",
-    "source": "تيليجرام",
-    "link": "https://t.me/RealMadridWorldHD/74657",
-    "image": "",
-    "published_at": "2026-12-16T18:51:44+02:00",
     "category": "مباراة",
     "has_full_text": true
    }
@@ -2334,28 +2624,6 @@
     "has_full_text": false
    }
   ],
-  "فياريال": [
-   {
-    "title": "😰 ‼️ كرة القدم في إسبانيا شبه انتهت وما في اي فريق يقترب من مستوى ريال مدريد وبرشلونة اندية الليغا حاليا هي الأضعف بالدوريات الخمس الكبرى ان",
-    "summary": "😰 ‼️ كرة القدم في إسبانيا شبه انتهت وما في اي فريق يقترب من مستوى ريال مدريد وبرشلونة اندية الليغا حاليا هي الأضعف بالدوريات الخمس الكبرى اندية الليغا حاليا ما تفرق شيء عن اندية الدرجة الثانية والثالثة : 🚨 🚨 | معلومة تم ",
-    "source": "تيليجرام",
-    "link": "https://t.me/RealMadridWorldHD/74657",
-    "image": "",
-    "published_at": "2026-12-16T18:51:44+02:00",
-    "category": "مباراة",
-    "has_full_text": true
-   },
-   {
-    "title": "El Villarreal sigue eligiendo la Copa envenenada",
-    "summary": "El Villarreal sigue eligiendo la Copa envenenada Diario AS",
-    "source": "AS",
-    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNzctYXNCd2oxbmUtbFNMSVoxRzBnRmtsb3VvOFBNNkQtUTVjWFV1V2U1Y0Z5MVFPRUhpQ01xX0ozcGdIRFZVLTBQNG1Gb2VMNExIS0NEejJ3TFM1RXJFRTlueHB3OFpLc1V5b2ZXUUdJZGduNTA0QVF1c0FfeXo3bmRFVjBuaURPRF9vU3VCTXV3MTTSAacBQVVfeXFMTWw3X3NxQVFRYmhnWDE3ZFNtN2FzaWh1Ql91TVlpWjQ4NmNjcTRhQUVFSnN3Y1VPenc5NVEwd0NabVhIYk9aVV8yNVhmX2ZxNWUxT0hHUDlBcml0ZUNyZEg5ZFhtU3J3ek91TGlwdnFfWk1kTDNUNW1TMjVGNEJ6cG9LMXdkWHFVaUV1TEFoVG5TcmtXd3VxSjVrRnhjb0c4SnhVQmw1U00?oc=5",
-    "image": "",
-    "published_at": "2026-12-16T13:31:54+02:00",
-    "category": "خبر",
-    "has_full_text": false
-   }
-  ],
   "إشبيلية": [
    {
     "title": "El alcalde de Sevilla abre la puerta a que Betis y Sevilla compartan La Cartuja",
@@ -2396,6 +2664,78 @@
     "link": "https://news.google.com/rss/articles/CBMiigRBVV95cUxNNnJaWGM1Y3R2cGRqOHBMeHQtVmVTenpQZFp4R0UySFpwN1JMQ3AtVjhJWm9ZeFhkV05ONU1zaDdRS3J2WkpkVUJOZmF6cmtUWmVRcWJ6LUlOTWlBZEg0X2d0SXJWR0V1Vm9oSjdEaGFoVTlhSUZfUTNVdHpQV0I5SXdoSDZ5T2dLQ2NoUFdpR3ZPX1lpYVlXUnZnemlfOE5yUXJWY044QnBRd19QalFlalRScU9PQ25mZFV6STlZVDBobFVlNFpWVzdLS0c1WEY4NXMza2xiRHlsYW44LUtlYzZnSEx4UURLMWQtUGhnZ3VERGFsWkNsX1VacUZ4TnAtdFZCWEd4SG1NZWE4a0tSakc2SElwMXUyQ0J5cHRZaVh1bGk0YmlnLXlIRFZKdTltWHB1S0w1dlVrTmlCZEVuNEswMzUxcTF5bEd4Mi1XdlFtamxiYmdvSndjcldQZ0FBNU9yXzhybm1ZY1FMQWg3OVUtTDJpZUVwaWpQVFAyOEhCTmcycVIyWEt3RXVMbEJyUDRYVWE2VUtuOWZFdjE0b0NhT2lsOVVWejVTX3hYT0VxM3dSUnBBX1U5dUhCcXNXb1FHekYxbEZYMlZGc3FFSldNTHh4ajNSa0VyTkxtTE1yVFZWWk1LbExoYWIyVlhSUk44TmNVN3hRRWN2SmZCN3FPNU94R250SFHSAY8EQVVfeXFMT1VURnFqcEYtYjJzNU1zSVlldHduTVlqNHMwaTcxRWZtX19xaTlFUzM3WE52YXM5SHUtQzhtV29kUVVFYXUxTXlhMkpxVXRPTWxJNndISzdPcWlacUwyZUM3VW9VQ1EyVmJkVEd4eEl1c1psa3A5X0RibnhjcXRKOHFhVmItbld4TnhHUWVBTnBFQlV2TGI4X0NWbDJlUjBLOTdqR3Y5Nl9GQXN5TEVERVZZSGRUdG5hc0wzUlBfQ0pkVzhSX3ZrZXJERTFjcGxPMHJMTm5lT1ZWMy1BNUJhdDV5MEVhS3AzSXB0eVZrd2ZRVm9GZkYtSDN4ckFCUHJETVpYdWlPamk2UjVSTzQ1amlPUldSekVSM1ZJa2F4QXBnZU5CNUNsYzBzUk5MWTlKNzBYSjFkT3NrU09mN1VMQUZWd0ticDFiY09zb1ItSEpyTVhXYzd6OWZES0Z0V1FwUXNxam1yZ1FSWC1iVFhXVjNEY1l4SW9DZWhoVWJMUzNFQ19MdC1RTUZ0ZEExZ2FiQ2F3ZUlrSnd4dVN6NnVOX3RHREx3ZDRoZFBUMzVyQlA4NVBEVVB6NjZ3b2hGTVAtXzhyR244ZDFSb0JjMWhuTFlHMFIwNUhlQ1VpZy11MFJZQW5fX1czMERCczdYR1g3MjdhbVJsY3RMdlFIS2pqQnJNT2hXVVpRSUJVVlI4NEk?oc=5",
     "image": "",
     "published_at": "2026-12-16T13:40:00+02:00",
+    "category": "خبر",
+    "has_full_text": false
+   }
+  ],
+  "المجد": [
+   {
+    "title": "ثنائية الفيحاء تقرب رونالدو من الألفية.. 9 أهداف تفصل \"الدون\" عن المجد التاريخي",
+    "summary": "ثنائية الفيحاء تقرب رونالدو من الألفية.. 9 أهداف تفصل \"الدون\" عن المجد التاريخي",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d8%b1%d9%88%d9%86%d8%a7%d9%84%d8%af%d9%88-%d8%a3%d9%87%d8%af%d8%a7%d9%81-991",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "مباراة",
+    "has_full_text": false,
+    "title_ar": "ثنائية الفيحاء تقرب رونالدو من الألفية.. 9 أهداف تفصل \"الدون\" عن المجد التاريخي",
+    "summary_ar": "ثنائية الفيحاء تقرب رونالدو من الألفية.. 9 أهداف تفصل \"الدون\" عن المجد التاريخي"
+   },
+   {
+    "title": "• 📆 #فـي_مـثـل_هـذا_الـيـوم ↫ من عام 1899 ⤹",
+    "summary": "• 📆 #فـي_مـثـل_هـذا_الـيـوم ↫ من عام 1899 ⤹ • 🇮🇹 تأسس أعظم وَ أرقى وَ أكبر نادي في تاريخ كُرة القدم ! كبير أوروبا وَ إيطاليا الروسونيري البيغ ميلان على يد الإنجليزي هيربرت كيلبن 🇮🇹 . • 🎞 127 عام من المَجد وَ العطاء وَ ال",
+    "source": "تيليجرام",
+    "link": "https://t.me/Milan_Arabic/92569",
+    "image": "docs/assets/telegram/Milan_Arabic/92569.jpg",
+    "published_at": "2026-12-16T21:48:53+02:00",
+    "category": "مباراة",
+    "has_full_text": true
+   }
+  ],
+  "الجزائر": [
+   {
+    "title": "واحد من أبرز مدافعي أوروبا في عمره.. أرسنال جاد في الحصول على موهبة الجزائر",
+    "summary": "واحد من أبرز مدافعي أوروبا في عمره.. أرسنال جاد في الحصول على موهبة الجزائر",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d9%88%d8%a7%d8%ad%d8%af-%d9%85%d9%86-%d8%a3%d8%a8%d8%b1%d8%b2-%d9%85%d8%af%d8%a7%d9%81%d8%b9%d9%8a-%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d8%a7-%d9%81%d9%8a-%d8%b9%d9%85%d8%b1%d9%87",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "واحد من أبرز مدافعي أوروبا في عمره.. أرسنال جاد في الحصول على موهبة الجزائر",
+    "summary_ar": "واحد من أبرز مدافعي أوروبا في عمره.. أرسنال جاد في الحصول على موهبة الجزائر"
+   },
+   {
+    "title": "رئيس الجزائر: لن نستضيف أمم إفريقيا للرجال أو السيدات",
+    "summary": "رئيس الجزائر: لن نستضيف أمم إفريقيا للرجال أو السيدات FilGoal",
+    "source": "في الجول",
+    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBBXy14YWNlVkhIREhJOV9FN0tYWlVSeVpJdGFBTDVGdGxXUHZMemxPakFXY1RoQkItX2ZYb1NRWWZnV0pVbm5uejc4eUFmdUhz0gHCA0FVX3lxTE16SGxGSTU4bko0SEx4UUFYbkdMWkVfYW9LVXd5VHJBdU1kSThrczNldkxjcE1tV1JVUllCbDBPZXlVTWxDc2xRTS16Mk9YSHBsRmxINXotMkkxQU9sMmJaOFhmQ0FfRkp4bXc1Y2QxMGRtTlhJVWl2N3JXeG5CM3dDMUJRMVZVajhsakFSN3laRnhBMzFmSUdUOW9Uck91Z1lMbmhGZ2dWQjI4WkRTSmpRR0xQYUVfb21JZ2Q5eWlGZ1p5NEtLdTJIWHN6eENfQ2M5eHVtVDJobzRIaDRTdG52UjZ0X3p0ck1OeW5GRWNkX2xFX3lGS3dkU3ExNzFvOElaRzJ5VFVUN2MzdWYyWVd4bjlnR293STkwZjJKQzQwWm5STUN0clFwV1pBX01SNVhJNlExcldDSFZXRXN5QzZCUVJfemV2Vmxtd1ZuTW5YVTVUdEpZRkkwa2F0bXZ2YmFYa19MNlhkZmgxbE5uR2hBd3Y2NFNJSjR0ekViR2xGNVBJNk1MNGZXcVBZMVJLaUk4Ul9Lb0x4S3E1R1ZWbk50Mm5tNnVDTzgyQ1RnMFEyd1cwc1h2VC1yS1hwTHFfVkNHZw?oc=5",
+    "image": "",
+    "published_at": "2026-12-16T16:48:00+02:00",
+    "category": "مباراة",
+    "has_full_text": false
+   }
+  ],
+  "ليفانتي": [
+   {
+    "title": "The Real Madrid-Levante match will be played on Saturday, January 9, at 9:00 pm CEST",
+    "summary": "The Real Madrid-Levante match will be played on Saturday, January 9, at 9:00 pm CEST",
+    "source": "ريال مدريد الرسمي",
+    "link": "https://www.realmadrid.com/en-US/news/football/first-team/latest-news/el-real-madrid-levante-se-jugara-el-sabado-9-de-enero-a-las-21-00-h-16-12-2026",
+    "image": "https://publish.realmadrid.com/adobe/dynamicmedia/deliver/dm-aid--08d7b8b4-9535-4119-9b2b-d479fb77dafa/ND_LIGA_J16_RM_OSASUNA_ALEGRIA_GRUPO_HE18487.webp?preferwebp=true?$Desktop$&fit=wrap&width=400",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "مباراة",
+    "has_full_text": false,
+    "title_ar": "ستُقام مباراة ريال مدريد وليفانتي يوم السبت 9 يناير الساعة 9:00 مساءً بتوقيت وسط أوروبا الصيفي",
+    "summary_ar": "The Real Madrid-Levante match will be played on Saturday, January 9, at 9:00 pm CEST"
+   },
+   {
+    "title": "LaLiga ya tiene horarios para cerrar la primera vuelta: el Barça, a El Sadar y el Real Madrid, ante el Levante",
+    "summary": "LaLiga ya tiene horarios para cerrar la primera vuelta: el Barça, a El Sadar y el Real Madrid, ante el Levante MARCA",
+    "source": "Marca",
+    "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQTFaUjc3NXN6dU80TWo2VWJFd3JmSlVDdGdHRXFMR0NRSEUtN21BMzJvOGNzSWtPN05ldHFKeXRaeUZxS1ZtMGZaUmpNaEc2QlJHbHRlQnlwTWJsYjVLZXZlYllGS1Q3Wk5NX2FfcWZlYTh4Mng4eTRnb2NTSWp3UUFiNnItaWNXeVViT0VCd25ZaHI1anlTX0xCZHRTZTluQk5nMkluRXo4Wl91VEpieTFiSXhwaHNvSzEwQXZMS0lqNEEzQ2sxM3VEb9IBywFBVV95cUxOYzRNdU9YUjZxci0xWkt3SEFaSWlQSHh0eFVuOWZGUExYOWhud3VHaEdjZlcyeUs3bzNRT0JSWDM5U2NxbW0yMnFmQWlXQ2x0SGNUTlhYRGxubTZUdHVFbnFsa09odGRHdGFwNWV6RHNBdlFUZllYa1lXOHkwa3pyQlBPT2JjTmcxXzlNa25adGNEOHlmQloyUmhneXBnSHVIQTFwTUFMYXlZRDNnLUZNcDhQWmJ2WG05cVR1NHBXY2dZdmZRN1hxbmRFYw?oc=5",
+    "image": "",
+    "published_at": "2026-12-16T13:50:05+02:00",
     "category": "خبر",
     "has_full_text": false
    }
@@ -2664,18 +3004,6 @@
     "has_full_text": false
    }
   ],
-  "المجد": [
-   {
-    "title": "• 📆 #فـي_مـثـل_هـذا_الـيـوم ↫ من عام 1899 ⤹",
-    "summary": "• 📆 #فـي_مـثـل_هـذا_الـيـوم ↫ من عام 1899 ⤹ • 🇮🇹 تأسس أعظم وَ أرقى وَ أكبر نادي في تاريخ كُرة القدم ! كبير أوروبا وَ إيطاليا الروسونيري البيغ ميلان على يد الإنجليزي هيربرت كيلبن 🇮🇹 . • 🎞 127 عام من المَجد وَ العطاء وَ ال",
-    "source": "تيليجرام",
-    "link": "https://t.me/Milan_Arabic/92569",
-    "image": "docs/assets/telegram/Milan_Arabic/92569.jpg",
-    "published_at": "2026-12-16T21:48:53+02:00",
-    "category": "مباراة",
-    "has_full_text": true
-   }
-  ],
   "روما": [
    {
     "title": "• 🚨 🗞️ #صــحــيــفــة °» الـ AS 🔴 ⚪ — إسبـي أصبح سلاحًا حاسمًا لريال مدريد في الدقائق الأخيرة، وجميع أهدافه الخمسة جاءت بعد الدقيقة 80 : - ر",
@@ -2772,18 +3100,6 @@
     "has_full_text": false
    }
   ],
-  "الجزائر": [
-   {
-    "title": "رئيس الجزائر: لن نستضيف أمم إفريقيا للرجال أو السيدات",
-    "summary": "رئيس الجزائر: لن نستضيف أمم إفريقيا للرجال أو السيدات FilGoal",
-    "source": "في الجول",
-    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBBXy14YWNlVkhIREhJOV9FN0tYWlVSeVpJdGFBTDVGdGxXUHZMemxPakFXY1RoQkItX2ZYb1NRWWZnV0pVbm5uejc4eUFmdUhz0gHCA0FVX3lxTE16SGxGSTU4bko0SEx4UUFYbkdMWkVfYW9LVXd5VHJBdU1kSThrczNldkxjcE1tV1JVUllCbDBPZXlVTWxDc2xRTS16Mk9YSHBsRmxINXotMkkxQU9sMmJaOFhmQ0FfRkp4bXc1Y2QxMGRtTlhJVWl2N3JXeG5CM3dDMUJRMVZVajhsakFSN3laRnhBMzFmSUdUOW9Uck91Z1lMbmhGZ2dWQjI4WkRTSmpRR0xQYUVfb21JZ2Q5eWlGZ1p5NEtLdTJIWHN6eENfQ2M5eHVtVDJobzRIaDRTdG52UjZ0X3p0ck1OeW5GRWNkX2xFX3lGS3dkU3ExNzFvOElaRzJ5VFVUN2MzdWYyWVd4bjlnR293STkwZjJKQzQwWm5STUN0clFwV1pBX01SNVhJNlExcldDSFZXRXN5QzZCUVJfemV2Vmxtd1ZuTW5YVTVUdEpZRkkwa2F0bXZ2YmFYa19MNlhkZmgxbE5uR2hBd3Y2NFNJSjR0ekViR2xGNVBJNk1MNGZXcVBZMVJLaUk4Ul9Lb0x4S3E1R1ZWbk50Mm5tNnVDTzgyQ1RnMFEyd1cwc1h2VC1yS1hwTHFfVkNHZw?oc=5",
-    "image": "",
-    "published_at": "2026-12-16T16:48:00+02:00",
-    "category": "مباراة",
-    "has_full_text": false
-   }
-  ],
   "حرس الحدود": [
    {
     "title": "حرس الحدود يتقاسم صدارة دوري المحترفين مع مسار بفوز ثمين على تيم",
@@ -2844,18 +3160,6 @@
     "has_full_text": false
    }
   ],
-  "ليفانتي": [
-   {
-    "title": "LaLiga ya tiene horarios para cerrar la primera vuelta: el Barça, a El Sadar y el Real Madrid, ante el Levante",
-    "summary": "LaLiga ya tiene horarios para cerrar la primera vuelta: el Barça, a El Sadar y el Real Madrid, ante el Levante MARCA",
-    "source": "Marca",
-    "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQTFaUjc3NXN6dU80TWo2VWJFd3JmSlVDdGdHRXFMR0NRSEUtN21BMzJvOGNzSWtPN05ldHFKeXRaeUZxS1ZtMGZaUmpNaEc2QlJHbHRlQnlwTWJsYjVLZXZlYllGS1Q3Wk5NX2FfcWZlYTh4Mng4eTRnb2NTSWp3UUFiNnItaWNXeVViT0VCd25ZaHI1anlTX0xCZHRTZTluQk5nMkluRXo4Wl91VEpieTFiSXhwaHNvSzEwQXZMS0lqNEEzQ2sxM3VEb9IBywFBVV95cUxOYzRNdU9YUjZxci0xWkt3SEFaSWlQSHh0eFVuOWZGUExYOWhud3VHaEdjZlcyeUs3bzNRT0JSWDM5U2NxbW0yMnFmQWlXQ2x0SGNUTlhYRGxubTZUdHVFbnFsa09odGRHdGFwNWV6RHNBdlFUZllYa1lXOHkwa3pyQlBPT2JjTmcxXzlNa25adGNEOHlmQloyUmhneXBnSHVIQTFwTUFMYXlZRDNnLUZNcDhQWmJ2WG05cVR1NHBXY2dZdmZRN1hxbmRFYw?oc=5",
-    "image": "",
-    "published_at": "2026-12-16T13:50:05+02:00",
-    "category": "خبر",
-    "has_full_text": false
-   }
-  ],
   "الاتفاق": [
    {
     "title": "ل د جدول مباريات الغد دب ب",
@@ -2866,6 +3170,118 @@
     "published_at": "2026-12-14T22:32:49+02:00",
     "category": "خبر",
     "has_full_text": true
+   }
+  ],
+  "إلتشي": [
+   {
+    "title": "Marc Aguado y su renovación: “Soy muy feliz en el Elche, ya veremos qué pasa”",
+    "summary": "Marc Aguado y su renovación: “Soy muy feliz en el Elche, ya veremos qué pasa”",
+    "source": "Marca",
+    "link": "https://www.marca.com/futbol/elche/2026/12/16/marc-aguado-renovacion-feliz-elche-veremos-pasa.html",
+    "image": "https://objetos-xlk.estaticos-marca.com/files/ad_list_416_webp/uploads/2026/12/16/6b226a60ec083.webp",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "ميركاتو",
+    "has_full_text": false,
+    "title_ar": "مارك أجوادو وتجديده: \"أنا سعيد جدًا في إلتشي، سنرى ما سيحدث\"",
+    "summary_ar": "Marc Aguado y su renovación: “Soy muy feliz en el Elche, ya veremos qué pasa”"
+   }
+  ],
+  "برايتون": [
+   {
+    "title": "Brighton And Hove Albion Women",
+    "summary": "Brighton And Hove Albion Women",
+    "source": "Sky Sports",
+    "link": "https://www.skysports.com/brighton-and-hove-albion-women",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "برايتون وهوف ألبيون للسيدات",
+    "summary_ar": "Brighton And Hove Albion Women"
+   }
+  ],
+  "إبسويتش": [
+   {
+    "title": "Ipswich latest: O'Neil future in doubt ahead of crucial week",
+    "summary": "Ipswich latest: O'Neil future in doubt ahead of crucial week",
+    "source": "Sky Sports",
+    "link": "https://www.skysports.com/football/live-blog/13279317/ipswich-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "آخر أخبار إبسويتش: مستقبل أونيل محل شك قبل الأسبوع الحاسم",
+    "summary_ar": "Ipswich latest: O'Neil future in doubt ahead of crucial week"
+   }
+  ],
+  "إيفرتون": [
+   {
+    "title": "Everton latest: Carabao Cup is Toffees' best chance to end unwanted record",
+    "summary": "Everton latest: Carabao Cup is Toffees' best chance to end unwanted record",
+    "source": "Sky Sports",
+    "link": "https://www.skysports.com/football/live-blog/13279303/everton-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "مباراة",
+    "has_full_text": false,
+    "title_ar": "آخر أخبار إيفرتون: كأس كاراباو هي أفضل فرصة للتوण्डीز لإنهاء الرقم القياسي غير المرغوب فيه",
+    "summary_ar": "Everton latest: Carabao Cup is Toffees' best chance to end unwanted record"
+   }
+  ],
+  "موناكو": [
+   {
+    "title": "Liverpool eye Monaco midfielder previously targeted by Chelsea",
+    "summary": "Liverpool eye Monaco midfielder previously targeted by Chelsea",
+    "source": "Sky Sports",
+    "link": "https://www.skysports.com/football/news/13624483/liverpool-transfer-news-club-interested-in-monaco-midfielder-lamine-camara-ahead-of-january-window",
+    "image": "https://e0.365dm.com/26/09/768x432/skysports-lamine-camara-monaco_7338521.jpg?20260902095102",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "ليفربول يضع عينه على لاعب وسط موناكو الذي كان تشيلسي يستهدفه سابقًا",
+    "summary_ar": "Liverpool eye Monaco midfielder previously targeted by Chelsea"
+   }
+  ],
+  "ألمانيا": [
+   {
+    "title": "أبطال بلا صعود.. ألمانيا تستعد لإنهاء \"ظلم\" كروي عمره عقود لأندية الشرق",
+    "summary": "أبطال بلا صعود.. ألمانيا تستعد لإنهاء \"ظلم\" كروي عمره عقود لأندية الشرق",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/17/%d8%aa%d8%b5%d9%88%d9%8a%d8%aa-%d8%a7%d9%86%d9%82%d8%b3%d8%a7%d9%85-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a3%d9%84%d9%85%d8%a7%d9%86%d9%8a-%d9%83%d8%b1%d8%a9",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "خبر",
+    "has_full_text": false,
+    "title_ar": "أبطال بلا صعود.. ألمانيا تستعد لإنهاء \"ظلم\" كروي عمره عقود لأندية الشرق",
+    "summary_ar": "أبطال بلا صعود.. ألمانيا تستعد لإنهاء \"ظلم\" كروي عمره عقود لأندية الشرق"
+   }
+  ],
+  "المغرب": [
+   {
+    "title": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030",
+    "summary": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d9%84%d9%88%d8%b2%d8%a7%d9%86-%d9%81%d9%8a%d9%81%d8%a7-%d8%aa%d9%8a%d8%a8%d8%a7%d8%b3-%d9%86%d9%87%d8%a7%d8%a6%d9%8a-%d9%85%d9%88%d9%86%d8%af%d9%8a%d8%a7%d9%84-2030",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "مباراة",
+    "has_full_text": false,
+    "title_ar": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030",
+    "summary_ar": "رئيس الاتحاد الإسباني يواصل تحدي المغرب بشأن نهائي 2030"
+   }
+  ],
+  "يونايتد": [
+   {
+    "title": "\"أمر مخجل\".. أوسيمين يرد بغضب على شائعات انتقاله إلى مانشستر يونايتد",
+    "summary": "\"أمر مخجل\".. أوسيمين يرد بغضب على شائعات انتقاله إلى مانشستر يونايتد",
+    "source": "الجزيرة نت",
+    "link": "https://www.aljazeera.net/sport/2026/12/16/%d9%81%d9%8a%d9%83%d8%aa%d9%88%d8%b1-%d8%a3%d9%88%d8%b3%d9%8a%d9%85%d9%8a%d9%86-%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d9%8a%d9%88%d9%86%d8%a7%d9%8a%d8%aa%d8%af-%d8%ba%d8%a7%d8%b6%d8%a8",
+    "image": "",
+    "published_at": "2026-12-17T13:06:51+02:00",
+    "category": "ميركاتو",
+    "has_full_text": false,
+    "title_ar": "\"أمر مخجل\".. أوسيمين يرد بغضب على شائعات انتقاله إلى مانشستر يونايتد",
+    "summary_ar": "\"أمر مخجل\".. أوسيمين يرد بغضب على شائعات انتقاله إلى مانشستر يونايتد"
    }
   ]
  }
