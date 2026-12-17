@@ -1,0 +1,54 @@
+name: Football sources 300
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: football-sources
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Catalog, test and merge 300 GitHub football sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m py_compile scripts/multi_source_football.py
+          python scripts/multi_source_football.py --all --max-seconds 2100
+
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name "saqoula-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          git diff --staged --quiet || git commit -m "data: 300 github football sources catalog + test + merge"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main; then
+              if git push; then exit 0; fi
+            else
+              git rebase --abort || true
+              git fetch origin main
+              if git merge --no-edit -X theirs origin/main; then
+                if git push; then exit 0; fi
+              else
+                git merge --abort || true
+              fi
+            fi
+            sleep 10
+          done
+          echo "تعذر الدفع بعد 3 محاولات"
+          exit 1
