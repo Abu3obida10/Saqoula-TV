@@ -1,0 +1,42 @@
+name: fix-ref-sanity
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply fix on latest main
+        run: |
+          set -e
+          mkdir -p /tmp/p
+          curl -fsSL "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/fix-ref-sanity/scripts/apply_fix_tmp.py" -o /tmp/p/apply_patch.py
+          curl -fsSL "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/fix-ref-sanity/scripts/sanitize_fixtures.py" -o /tmp/p/sanitize_fixtures.py
+          ok=0
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -f -B work origin/main
+            cp /tmp/p/sanitize_fixtures.py scripts/sanitize_fixtures.py
+            python3 -m py_compile scripts/sanitize_fixtures.py
+            python3 /tmp/p/apply_patch.py
+            python3 -m py_compile scripts/sanitize_fixtures.py scripts/collect_officials.py scripts/collect_fixtures.py scripts/cleanup_data.py
+            git add -A
+            if git diff --cached --quiet; then ok=1; break; fi
+            git -c user.name='Pally' -c user.email='pally@users.noreply.github.com' commit -m "data(fixtures): clean bad referee/commentator/channel names + validation"
+            if git push origin HEAD:main; then ok=1; break; fi
+            sleep 5
+          done
+          test "$ok" = 1
+          git --no-pager show --stat --oneline HEAD
+
+      - name: Delete temp branch
+        if: always()
+        run: git push origin --delete fix-ref-sanity || true
