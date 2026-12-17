@@ -3,18 +3,19 @@ name: Telegram userbot (goals)
 # تسجيل دخول حساب تيليجرام صاحب المشروع (userbot) وسحب الأهداف من كل القنوات
 # اللي هو عضو فيها (العامة + الخاصة) مع الفيديو الكامل.
 #
-# الاستخدام:
-#   1) dispatch من غير code  -> يبعت كود التحقق لتليجرام الحساب
-#   2) dispatch ومعاه code   -> يكمّل الدخول ويحفظ الجلسة (مشفّرة) في Actions
-#                                cache — مش في الريبو لأن الريبو عام — وبعدها
-#                                يسحب الأهداف ويكتب docs/data/telegram_userbot_goals.json
-#                                ويدمج في docs/data/goal_clips.json
+# الطريقة الموثوقة (نفس الجلسة في نفس الـrun):
+#   dispatch من غير code -> يبعت الكود، يفضل شغال يستنى الكود في نفس الجلسة
+#   من ملف tg_code.txt على فرع tg-code (TG_CODE_URL) كل 10 ثواني لحد 8 دقايق،
+#   أول ما الكود يوصل يسجّل الدخول ويحفظ الجلسة مشفّرة في Actions cache (مش في
+#   الريبو لأن الريبو عام) وبعدها يسحب الأهداف ويكتب docs/data/telegram_userbot_goals.json
+#   ويدمج في docs/data/goal_clips.json.
 #   أي dispatch بعد كده من غير code = يسحب تاني بالجلسة المحفوظة.
+#   لو فيه input code وقت الـdispatch (وضع احتياطي) -> login مباشرة بالكود ده.
 on:
   workflow_dispatch:
     inputs:
       code:
-        description: "كود التحقق من تيليجرام (سيبه فاضي أول مرة عشان الكود يتبعت)"
+        description: "كود التحقق من تيليجرام (سيبه فاضي — الـrun هيستنى الكود من ملف tg_code.txt)"
         required: false
         default: ""
 
@@ -35,6 +36,9 @@ jobs:
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
       TG_AUTH_FILE: ".tg-auth/state.enc"
       TG_CODE: ${{ inputs.code }}
+      TG_CODE_URL: "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/tg-code/tg_code.txt"
+      TG_CODE_WAIT: "480"
+      TG_CODE_POLL: "10"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,15 +53,33 @@ jobs:
           key: tg-auth-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             tg-auth-
-      - name: Send code / check session
-        id: send
-        if: inputs.code == ''
-        run: python scripts/tg_userbot_goals.py send_code
-      - name: Login with code
-        if: inputs.code != ''
-        run: python scripts/tg_userbot_goals.py login --code "$TG_CODE"
+      - name: Debug auth state
+        run: |
+          mkdir -p .tg-auth
+          ls -la .tg-auth
+          if [ -f "$TG_AUTH_FILE" ]; then
+            echo "state_file=yes size=$(wc -c < "$TG_AUTH_FILE")"
+          else
+            echo "state_file=no"
+          fi
+      - name: Login (same session waits for code)
+        id: login
+        run: |
+          if [ -n "$TG_CODE" ]; then
+            python scripts/tg_userbot_goals.py login --code "$TG_CODE"
+          else
+            python scripts/tg_wait_login.py
+          fi
+      - name: Debug auth state after login
+        if: always()
+        run: |
+          if [ -f "$TG_AUTH_FILE" ]; then
+            echo "state_file=yes size=$(wc -c < "$TG_AUTH_FILE")"
+          else
+            echo "state_file=no"
+          fi
       - name: Scrape goals (userbot)
-        if: inputs.code != '' || steps.send.outputs.status == 'session_ok'
+        if: steps.login.outputs.status == 'login_ok' || steps.login.outputs.status == 'session_ok'
         run: python scripts/tg_userbot_goals.py scrape
       - name: Save Telegram auth state (cache only)
         if: always() && hashFiles('.tg-auth/**') != ''
@@ -66,7 +88,7 @@ jobs:
           path: .tg-auth
           key: tg-auth-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Commit
-        if: inputs.code != '' || steps.send.outputs.status == 'session_ok'
+        if: steps.login.outputs.status == 'login_ok' || steps.login.outputs.status == 'session_ok'
         run: |
           git config user.name "saqoula-telegram"
           git config user.email "actions@users.noreply.github.com"
