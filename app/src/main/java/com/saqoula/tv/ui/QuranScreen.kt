@@ -144,7 +144,7 @@ fun QuranScreen(
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
                     ChipButton(label = "المصحف", selected = false, onAction = { mode = "mushaf" })
-                    ChipButton(label = "التلاوة", selected = true, onAction = {})
+                    ChipButton(label = "التلاوة", selected = true, onAction = { mode = "listen" })
                     ChipButton(label = "الإذاعات", selected = false, onAction = onOpenRadios)
                 }
             }

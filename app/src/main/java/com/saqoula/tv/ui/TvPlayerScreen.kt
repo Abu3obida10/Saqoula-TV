@@ -21,6 +21,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,6 +60,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
@@ -1135,6 +1137,26 @@ fun TvPlayerScreen(
             },
             modifier = Modifier.fillMaxSize(),
             update = {},
+        )
+
+        // 0.88.4: الضغط باللمس على الشاشة يظهر/يخفي الشرايط بس — المشغل ما يتلمسش.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .pointerInput(Unit) {
+                    detectTapGestures(
+                        onTap = {
+                            if (errorText == null && !timerMenuOpen && !seekMenuOpen && !subsOpen && resumeAskMs <= 0L) {
+                                if (chromeVisible) {
+                                    chromeVisible = false
+                                    selectedBar = -1
+                                } else {
+                                    chromeKey += 1
+                                }
+                            }
+                        },
+                    )
+                },
         )
 
         // 0.81.0: ربط المشغل بالعرض مرة واحدة لكل مشغل — من غير update.

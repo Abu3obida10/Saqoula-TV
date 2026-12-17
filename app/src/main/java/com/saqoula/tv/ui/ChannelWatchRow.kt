@@ -516,7 +516,7 @@ private fun QualityBadge(hit: ChannelHit, focused: Boolean) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = label.ifBlank { "—" },
+            text = label,
             color = if (label.isBlank()) Muted else Gold,
             fontSize = 8.sp,
             fontWeight = FontWeight.Bold,

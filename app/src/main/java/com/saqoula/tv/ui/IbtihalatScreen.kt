@@ -164,7 +164,7 @@ fun IbtihalatScreen(onBack: () -> Unit) {
 
             Spacer(Modifier.height(2.dp))
             AudioBar()
-            FaithStatus(text = "${active?.name ?: "—"} • ${active?.tracks?.size ?: 0} ابتهال")
+            FaithStatus(text = active?.name?.let { "$it • ${active.tracks.size} ابتهال" } ?: "اختار ابتهال من القايمة")
         }
     }
 }

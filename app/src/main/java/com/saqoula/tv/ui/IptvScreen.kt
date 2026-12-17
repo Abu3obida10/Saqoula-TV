@@ -1007,7 +1007,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                         Text(
                             text = when {
                                 busyId != null -> {
-                                    "بيتم تحميل القنوات… ${if (percent >= 0) "$percent%" else "—"}"
+                                    "بيتم تحميل القنوات…" + if (percent >= 0) " $percent%" else ""
                                 }
 
                                 loadingFirst || loadingMore -> "بيتم تحميل القنوات…"
