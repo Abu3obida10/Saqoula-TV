@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -40,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.content.Context
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.AudioKind
 import com.saqoula.tv.data.AudioPlayback
@@ -72,12 +74,23 @@ fun RecitersScreen(
     onOpenRoute: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences(MUSHAF_PREFS, Context.MODE_PRIVATE) }
     val suwar = remember { QuranRepository.suwar(context) }
     var reciters by remember { mutableStateOf<List<Reciter>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
     var attempt by remember { mutableStateOf(0) }
     var filter by remember { mutableStateOf(0) }
-    var surahId by remember { mutableStateOf(suwar.firstOrNull()?.id ?: 1) }
+    // نفتح على آخر سورة اتسمعت/اتقريت (محفوظة) بدل الفاتحة، ولو مفيش حاجة
+    // محفوظة نبدأ بالبقرة.
+    var surahId by remember {
+        mutableStateOf(
+            prefs.getInt(KEY_LAST_SURAH, -1)
+                .takeIf { id -> id > 0 && suwar.any { it.id == id } }
+                ?: suwar.firstOrNull { it.id == 2 }?.id
+                ?: suwar.firstOrNull()?.id
+                ?: 2
+        )
+    }
     var pickerOpen by remember { mutableStateOf(false) }
     var searchOpen by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
@@ -114,7 +127,7 @@ fun RecitersScreen(
             }
             .filter { reciter -> trimmed.isEmpty() || repairArabicText(reciter.name).contains(trimmed) }
     }
-    val surahName = suwar.firstOrNull { it.id == surahId }?.name ?: "الفاتحة"
+    val surahName = suwar.firstOrNull { it.id == surahId }?.name ?: "البقرة"
 
     // 0.64.0: قايمة القرّاء اللي على الشاشة هي قايمة المشغّل المشترك، وكل قارئ
     // بيقرأ السورة المختارة — الضغطة على أي صف بتشغّل على طول.
@@ -214,6 +227,7 @@ fun RecitersScreen(
                             playing = playing,
                             onPlay = {
                                 if (url != null) {
+                                    prefs.edit().putInt(KEY_LAST_SURAH, surahId).apply()
                                     AudioPlayback.playList(queue, index)
                                     AudioPlayback.requestOpenPlayer()
                                 }
@@ -236,6 +250,7 @@ fun RecitersScreen(
             focusRequester = pickerFocus,
             onPick = {
                 surahId = it.id
+                prefs.edit().putInt(KEY_LAST_SURAH, it.id).apply()
                 pickerOpen = false
             },
             onClose = { pickerOpen = false },
@@ -308,14 +323,19 @@ private fun SurahPicker(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "اختار السورة",
+                    text = "اختار السورة · ${suwar.size} سورة",
                     color = Gold,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                 )
                 FaithChip(label = "قفل", selected = false, onAction = onClose)
             }
+            val currentIndex = suwar.indexOfFirst { it.id == current }.coerceAtLeast(0)
+            val pickerState = rememberLazyListState(
+                initialFirstVisibleItemIndex = (currentIndex - 2).coerceAtLeast(0),
+            )
             LazyColumn(
+                state = pickerState,
                 modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
@@ -327,7 +347,7 @@ private fun SurahPicker(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(34.dp)
-                            .then(if (index == 0) Modifier.focusRequester(focusRequester) else Modifier)
+                            .then(if (index == currentIndex) Modifier.focusRequester(focusRequester) else Modifier)
                             .background(
                                 when {
                                     focused -> CardNavyHigh

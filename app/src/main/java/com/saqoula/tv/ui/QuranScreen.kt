@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
@@ -35,6 +36,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import android.content.Context
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.AudioKind
 import com.saqoula.tv.data.AudioPlayback
@@ -78,8 +80,10 @@ fun QuranScreen(
     }
 
     val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences(MUSHAF_PREFS, Context.MODE_PRIVATE) }
     var reciters by remember { mutableStateOf(QuranRepository.recitersFromAsset(context)) }
     val suwar = remember { QuranRepository.suwar(context) }
+    var lastPickedSurah by remember { mutableStateOf(prefs.getInt(KEY_LAST_SURAH, -1)) }
     var loading by remember { mutableStateOf(reciters.isEmpty()) }
     var reciterIndex by remember { mutableStateOf(0) }
     var moshafIndex by remember { mutableStateOf(0) }
@@ -105,6 +109,10 @@ fun QuranScreen(
         }
     }
     // 0.88.7: قائمة السور كلها في المشغّل الموحّد — «التالي/السابق» والمتابعة التلقائية.
+    val surahListState = remember(surahs) {
+        val savedIndex = surahs.indexOfFirst { it.id == lastPickedSurah }
+        LazyListState(initialFirstVisibleItemIndex = if (savedIndex > 0) savedIndex - 1 else 0)
+    }
     val queue = remember(surahs, moshaf, reciter) {
         val target = moshaf
         val reciterName = reciter?.name
@@ -243,6 +251,7 @@ fun QuranScreen(
                         )
 
                         else -> LazyColumn(
+                            state = surahListState,
                             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
                             contentPadding = PaddingValues(bottom = 4.dp),
                         ) {
@@ -253,7 +262,10 @@ fun QuranScreen(
                                         index = index,
                                         surah = surah,
                                         playing = AudioPlayback.isPlaying(track.url),
+                                        marked = surah.id == lastPickedSurah,
                                         onPlay = {
+                                            lastPickedSurah = surah.id
+                                            prefs.edit().putInt(KEY_LAST_SURAH, surah.id).apply()
                                             AudioPlayback.playList(queue, index)
                                             AudioPlayback.requestOpenPlayer()
                                         },
@@ -367,6 +379,7 @@ private fun SurahRow(
     index: Int,
     surah: Surah,
     playing: Boolean,
+    marked: Boolean,
     onPlay: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -381,11 +394,12 @@ private fun SurahRow(
                 color = when {
                     playing -> Gold.copy(alpha = 0.14f)
                     focused -> CardNavyHigh
+                    marked -> Gold.copy(alpha = 0.08f)
                     else -> CardNavy
                 },
                 shape = shape,
             )
-            .border(1.dp, if (playing || focused) Gold else Line, shape)
+            .border(1.dp, if (playing || focused || marked) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onPlay() }
             .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
@@ -426,6 +440,13 @@ private fun SurahRow(
             PulseDot(dotSize = 8.dp)
             Text(
                 text = "بيشتغل",
+                color = Gold,
+                fontSize = SaqoulaType.caption,
+                fontWeight = FontWeight.Bold,
+            )
+        } else if (marked) {
+            Text(
+                text = "آخر قراءة",
                 color = Gold,
                 fontSize = SaqoulaType.caption,
                 fontWeight = FontWeight.Bold,

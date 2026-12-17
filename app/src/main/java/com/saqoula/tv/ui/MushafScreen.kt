@@ -20,9 +20,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items as gridItems
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -38,6 +42,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -68,6 +73,7 @@ import com.saqoula.tv.data.MushafSurah
 import com.saqoula.tv.data.QuranRepository
 import com.saqoula.tv.ui.theme.SaqoulaFonts
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.cos
@@ -90,7 +96,9 @@ private val MutedNight = Color(0xFF9AA3B2)
 private val BorderNight = Color(0xFF2B3340)
 private val GoldNight = Color(0xFFD9B46A)
 
-private const val MUSHAF_PREFS = "mushaf_reader"
+internal const val MUSHAF_PREFS = "mushaf_reader"
+internal const val KEY_LAST_SURAH = "last_surah"
+internal const val KEY_LAST_AYAH = "last_ayah"
 
 /** خيارات الخطوط في شاشة المصحف (أميري قرآن · نجدول · نسخ · خط النظام). */
 private data class MushafFontOption(val id: String, val label: String, val resName: String)
@@ -130,7 +138,15 @@ fun MushafScreen(
     var fontId by remember { mutableStateOf(prefs.getString("font", "amiri_quran") ?: "amiri_quran") }
     var night by remember { mutableStateOf(prefs.getBoolean("night", false)) }
     var fontSize by remember { mutableIntStateOf(prefs.getInt("font_size", 30)) }
-    var openSurahId by remember { mutableStateOf<Int?>(null) }
+    // نفتح على آخر سورة اتقريت (محفوظة) بدل الفاتحة، ولو مفيش حاجة محفوظة
+    // بنفتح فهرس الـ114 سورة.
+    val savedSurahId = remember {
+        prefs.getInt(KEY_LAST_SURAH, -1).takeIf { id -> surahs.any { it.id == id } }
+    }
+    val savedAyah = remember { prefs.getInt(KEY_LAST_AYAH, 1).coerceAtLeast(1) }
+    var openSurahId by remember { mutableStateOf<Int?>(savedSurahId) }
+    var lastReadSurah by remember { mutableStateOf<Int?>(savedSurahId) }
+    var lastReadAyah by remember { mutableIntStateOf(if (savedSurahId != null) savedAyah else 1) }
 
     val paper = if (night) PaperNight else PaperDay
     val ink = if (night) InkNight else InkDay
@@ -152,6 +168,8 @@ fun MushafScreen(
             if (current == null) {
                 SurahListScreen(
                     surahs = surahs,
+                    lastSurahId = lastReadSurah,
+                    lastAyah = lastReadAyah,
                     paper = paper,
                     card = card,
                     ink = ink,
@@ -170,7 +188,9 @@ fun MushafScreen(
                     },
                     onOpenSurah = { id ->
                         openSurahId = id
-                        prefs.edit().putInt("last_surah", id).apply()
+                        lastReadSurah = id
+                        lastReadAyah = prefs.getInt("ayah_$id", 1).coerceAtLeast(1)
+                        prefs.edit().putInt(KEY_LAST_SURAH, id).apply()
                     },
                     onBack = onBack,
                     onOpenAudio = onOpenAudio,
@@ -202,9 +222,16 @@ fun MushafScreen(
                     },
                     onSwitchSurah = { id ->
                         openSurahId = id
-                        prefs.edit().putInt("last_surah", id).apply()
+                        lastReadSurah = id
+                        lastReadAyah = prefs.getInt("ayah_$id", 1).coerceAtLeast(1)
+                        prefs.edit().putInt(KEY_LAST_SURAH, id).apply()
                     },
-                    onBackToList = { openSurahId = null },
+                    onBackToList = {
+                        openSurahId = null
+                        val saved = prefs.getInt(KEY_LAST_SURAH, -1)
+                        lastReadSurah = saved.takeIf { id -> surahs.any { it.id == id } }
+                        lastReadAyah = prefs.getInt(KEY_LAST_AYAH, 1).coerceAtLeast(1)
+                    },
                 )
                 }
             }
@@ -215,6 +242,8 @@ fun MushafScreen(
 @Composable
 private fun SurahListScreen(
     surahs: List<MushafSurah>,
+    lastSurahId: Int?,
+    lastAyah: Int,
     paper: Color,
     card: Color,
     ink: Color,
@@ -230,6 +259,18 @@ private fun SurahListScreen(
     onOpenAudio: () -> Unit,
     onOpenRadios: () -> Unit,
 ) {
+    val lastSurah = surahs.firstOrNull { it.id == lastSurahId }
+    val lastIndex = surahs.indexOfFirst { it.id == lastSurahId }
+    val targetIndex = if (lastIndex >= 0) lastIndex else 0
+    val targetId = surahs.getOrNull(targetIndex)?.id
+    val gridState = rememberLazyGridState(
+        initialFirstVisibleItemIndex = ((targetIndex / 8) * 8).coerceAtLeast(0),
+    )
+    val targetFocus = remember { FocusRequester() }
+    LaunchedEffect(targetId) {
+        delay(140)
+        runCatching { targetFocus.requestFocus() }
+    }
     Column(modifier = Modifier.fillMaxSize().background(paper)) {
         // الشريط العلوي
         Row(
@@ -247,10 +288,25 @@ private fun SurahListScreen(
                     maxLines = 1,
                 )
                 Text(
-                    text = "${arabicDigits(surahs.size)} سورة",
+                    text = if (lastSurah != null) {
+                        "${arabicDigits(surahs.size)} سورة · آخر قراءة: ${lastSurah.name} · آية ${arabicDigits(lastAyah.coerceIn(1, lastSurah.ayahs.size.coerceAtLeast(1)))}"
+                    } else {
+                        "${arabicDigits(surahs.size)} سورة · اختار سورة عشان تبدأ القراءة"
+                    },
                     color = muted,
                     fontSize = 12.sp,
                     maxLines = 1,
+                )
+            }
+            if (lastSurah != null) {
+                LightChip(
+                    label = "متابعة ${lastSurah.name} · آية ${arabicDigits(lastAyah.coerceIn(1, lastSurah.ayahs.size.coerceAtLeast(1)))}",
+                    selected = true,
+                    ink = ink,
+                    gold = gold,
+                    border = border,
+                    card = card,
+                    onAction = { onOpenSurah(lastSurah.id) },
                 )
             }
             LightChip(label = "استماع", selected = false, ink = ink, gold = gold, border = border, card = card, onAction = onOpenAudio)
@@ -260,6 +316,7 @@ private fun SurahListScreen(
         // شبكة السور: 8 أعمدة كروت بيضا
         LazyVerticalGrid(
             columns = GridCells.Fixed(8),
+            state = gridState,
             modifier = Modifier.fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -268,6 +325,9 @@ private fun SurahListScreen(
             gridItems(items = surahs, key = { it.id }) { surah ->
                 SurahCard(
                     surah = surah,
+                    isLast = surah.id == lastSurahId,
+                    lastAyah = lastAyah,
+                    modifier = if (surah.id == targetId) Modifier.focusRequester(targetFocus) else Modifier,
                     card = card,
                     ink = ink,
                     muted = muted,
@@ -311,6 +371,9 @@ private fun SurahListScreen(
 @Composable
 private fun SurahCard(
     surah: MushafSurah,
+    isLast: Boolean,
+    lastAyah: Int,
+    modifier: Modifier = Modifier,
     card: Color,
     ink: Color,
     muted: Color,
@@ -321,11 +384,16 @@ private fun SurahCard(
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(10.dp)
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(150.dp)
             .background(card, shape)
-            .border(if (focused) 2.dp else 1.dp, if (focused) gold else border, shape)
+            .then(if (isLast) Modifier.background(gold.copy(alpha = 0.12f), shape) else Modifier)
+            .border(
+                width = if (focused || isLast) 2.dp else 1.dp,
+                color = if (focused || isLast) gold else border,
+                shape = shape,
+            )
             .onFocusChanged { focused = it.isFocused }
             .focusLift(focused, cornerRadius = 10.dp)
             .clickable { onClick() }
@@ -353,9 +421,14 @@ private fun SurahCard(
             textAlign = TextAlign.Center,
         )
         Text(
-            text = "${arabicDigits(surah.ayahs.size)} آية",
-            color = muted,
+            text = if (isLast) {
+                "آخر قراءة · آية ${arabicDigits(lastAyah.coerceIn(1, surah.ayahs.size.coerceAtLeast(1)))}"
+            } else {
+                "${arabicDigits(surah.ayahs.size)} آية"
+            },
+            color = if (isLast) gold else muted,
             fontSize = 12.sp,
+            fontWeight = if (isLast) FontWeight.Bold else FontWeight.Normal,
             maxLines = 1,
         )
     }
@@ -419,35 +492,75 @@ private fun MushafReaderScreen(
     onSwitchSurah: (Int) -> Unit,
     onBackToList: () -> Unit,
 ) {
-    val context = LocalContext.current
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
-    val scroll = rememberScrollState(initial = prefs.getInt("scroll_${surah.id}", 0))
+    val showBasmala = surah.id != 1 && surah.id != 9
+    val headerCount = if (showBasmala) 1 else 0
+
+    val savedAyah = remember(surah.id) {
+        val own = prefs.getInt("ayah_${surah.id}", 0)
+        when {
+            own in 1..surah.ayahs.size -> own
+            prefs.getInt(KEY_LAST_SURAH, -1) == surah.id ->
+                prefs.getInt(KEY_LAST_AYAH, 1).coerceIn(1, surah.ayahs.size)
+            else -> 1
+        }
+    }
+    val savedOffset = remember(surah.id) {
+        val hasSaved = prefs.getInt("ayah_${surah.id}", 0) in 1..surah.ayahs.size ||
+            prefs.getInt(KEY_LAST_SURAH, -1) == surah.id
+        if (hasSaved) prefs.getInt("offset_${surah.id}", 0).coerceIn(0, 6000) else 0
+    }
+    val listState = rememberLazyListState(
+        initialFirstVisibleItemIndex = (savedAyah - 1).coerceIn(0, surah.ayahs.size - 1) + headerCount,
+        initialFirstVisibleItemScrollOffset = savedOffset,
+    )
+
     var showChrome by remember { mutableStateOf(true) }
+    var chipFocus by remember { mutableIntStateOf(0) }
+    var currentAyah by remember { mutableIntStateOf(savedAyah) }
+    var interaction by remember { mutableIntStateOf(0) }
     val focusRequester = remember { FocusRequester() }
 
     val index = surahs.indexOfFirst { it.id == surah.id }.coerceAtLeast(0)
     val previous = surahs.getOrNull((index - 1 + surahs.size) % surahs.size)
     val next = surahs.getOrNull((index + 1) % surahs.size)
 
-    LaunchedEffect(surah.id) {
-        focusRequester.requestFocus()
-        delay(2600)
-        showChrome = false
-    }
-    LaunchedEffect(scroll.value, surah.id) {
-        val total = (scroll.maxValue + 1).coerceAtLeast(1)
-        val ayahIndex = ((scroll.value.toFloat() / total) * surah.ayahs.size).toInt().coerceIn(0, surah.ayahs.size - 1)
-        prefs.edit()
-            .putInt("scroll_${surah.id}", scroll.value)
-            .putInt("last_surah", surah.id)
-            .putInt("last_ayah", ayahIndex + 1)
-            .apply()
-    }
-    DisposableEffect(surah.id) {
-        onDispose {
-            prefs.edit().putInt("scroll_${surah.id}", scroll.value).apply()
+    val chipLabels = listOf("السور", "السابقة", "التالية", "أ-", "أ+", if (night) "نهاري" else "ليلي")
+
+    val activateChip: (Int) -> Unit = { which ->
+        when (which) {
+            0 -> onBackToList()
+            1 -> previous?.let { onSwitchSurah(it.id) }
+            2 -> next?.let { onSwitchSurah(it.id) }
+            3 -> onFontSize(fontSize - 2)
+            4 -> onFontSize(fontSize + 2)
+            5 -> onNight()
         }
+    }
+
+    LaunchedEffect(surah.id) {
+        runCatching { focusRequester.requestFocus() }
+    }
+    LaunchedEffect(surah.id, showChrome, chipFocus, interaction) {
+        if (!showChrome) return@LaunchedEffect
+        delay(if (chipFocus < 0) 3500 else 6000)
+        showChrome = false
+        chipFocus = -1
+    }
+    LaunchedEffect(surah.id, listState) {
+        snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }
+            .distinctUntilChanged()
+            .collect { (first, offset) ->
+                val ayahNo = (first - headerCount).coerceIn(0, surah.ayahs.size - 1) + 1
+                currentAyah = ayahNo
+                prefs.edit()
+                    .putInt(KEY_LAST_SURAH, surah.id)
+                    .putInt(KEY_LAST_AYAH, ayahNo)
+                    .putInt("ayah_${surah.id}", ayahNo)
+                    .putInt("offset_${surah.id}", offset)
+                    .apply()
+            }
     }
 
     val pageDelta = with(density) { 160.dp.toPx() }
@@ -462,37 +575,64 @@ private fun MushafReaderScreen(
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 when (event.key) {
                     Key.DirectionDown -> {
-                        scope.launch { scroll.scrollBy(pageDelta) }
+                        interaction += 1
+                        scope.launch { listState.scrollBy(pageDelta) }
                         true
                     }
                     Key.DirectionUp -> {
-                        scope.launch { scroll.scrollBy(-pageDelta) }
+                        interaction += 1
+                        scope.launch { listState.scrollBy(-pageDelta) }
                         true
                     }
                     Key.DirectionLeft -> {
-                        next?.let { onSwitchSurah(it.id) }
+                        interaction += 1
+                        if (showChrome && chipFocus >= 0) {
+                            chipFocus = (chipFocus - 1 + chipLabels.size) % chipLabels.size
+                        } else {
+                            previous?.let { onSwitchSurah(it.id) }
+                        }
                         true
                     }
                     Key.DirectionRight -> {
-                        previous?.let { onSwitchSurah(it.id) }
+                        interaction += 1
+                        if (showChrome && chipFocus >= 0) {
+                            chipFocus = (chipFocus + 1) % chipLabels.size
+                        } else {
+                            next?.let { onSwitchSurah(it.id) }
+                        }
                         true
                     }
                     Key.DirectionCenter, Key.Enter -> {
+                        interaction += 1
+                        when {
+                            !showChrome -> {
+                                showChrome = true
+                                chipFocus = 0
+                            }
+                            chipFocus < 0 -> {
+                                showChrome = true
+                                chipFocus = 0
+                            }
+                            else -> activateChip(chipFocus)
+                        }
+                        true
+                    }
+                    Key.Menu -> {
+                        interaction += 1
                         showChrome = !showChrome
+                        chipFocus = if (showChrome) 0 else -1
                         true
                     }
                     Key.MediaFastForward, Key.ChannelUp -> {
+                        interaction += 1
                         onFontSize(fontSize + 2)
                         showChrome = true
                         true
                     }
                     Key.MediaRewind, Key.ChannelDown -> {
+                        interaction += 1
                         onFontSize(fontSize - 2)
                         showChrome = true
-                        true
-                    }
-                    Key.Menu -> {
-                        showChrome = !showChrome
                         true
                     }
                     else -> false
@@ -500,25 +640,30 @@ private fun MushafReaderScreen(
             },
     ) {
         // نص السورة: من الحرف للحرف، من غير أي حواف سودا
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(scroll)
-                .padding(horizontal = 10.dp, vertical = 6.dp),
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            if (surah.id != 1 && surah.id != 9) {
-                Text(
-                    text = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
-                    color = ink,
-                    fontFamily = family,
-                    fontSize = (fontSize + 2).sp,
-                    lineHeight = ((fontSize + 2) * 1.7f).sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
-                )
+            if (showBasmala) {
+                item(key = "basmala_${surah.id}") {
+                    Text(
+                        text = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+                        color = ink,
+                        fontFamily = family,
+                        fontSize = (fontSize + 2).sp,
+                        lineHeight = ((fontSize + 2) * 1.7f).sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+                    )
+                }
             }
-            surah.ayahs.forEachIndexed { ayahIndex, ayah ->
+            itemsIndexed(
+                items = surah.ayahs,
+                key = { ayahIndex, _ -> "ayah_${surah.id}_$ayahIndex" },
+            ) { ayahIndex, ayah ->
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(vertical = if (fontSize < 26) 2.dp else 1.dp),
                     verticalAlignment = Alignment.Bottom,
@@ -540,13 +685,16 @@ private fun MushafReaderScreen(
                     )
                 }
             }
-            Spacer(Modifier.height(90.dp))
+            item(key = "tail_${surah.id}") {
+                Spacer(Modifier.height(90.dp))
+            }
         }
 
-        // شريط المعلومات اللي يظهر ويختفي بالضغط على الوسط
+        // شريط المعلومات والأزرار: وسط يظهره ويختار «السور»، ووسط برضه يفتح الفهرس
         if (showChrome) {
             Row(
                 modifier = Modifier
+                    .align(Alignment.TopCenter)
                     .fillMaxWidth()
                     .background(if (night) Color(0xE6151A22) else Color(0xEEF7F1E4))
                     .border(1.dp, border)
@@ -554,7 +702,21 @@ private fun MushafReaderScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                LightChip(label = "الفهرس", selected = false, ink = ink, gold = gold, border = border, card = card, onAction = onBackToList)
+                chipLabels.forEachIndexed { chipIndex, label ->
+                    LightChip(
+                        label = label,
+                        selected = chipFocus == chipIndex,
+                        ink = ink,
+                        gold = gold,
+                        border = border,
+                        card = card,
+                        onAction = {
+                            interaction += 1
+                            chipFocus = chipIndex
+                            activateChip(chipIndex)
+                        },
+                    )
+                }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "سورة ${surah.name}",
@@ -564,16 +726,13 @@ private fun MushafReaderScreen(
                         maxLines = 1,
                     )
                     Text(
-                        text = "${arabicDigits(surah.ayahs.size)} آية · ${arabicDigits(index + 1)} من ${arabicDigits(surahs.size)} · يمين/شمال للسورة · فوق/تحت للتمرير",
+                        text = "آية ${arabicDigits(currentAyah)} من ${arabicDigits(surah.ayahs.size)} · ${arabicDigits(index + 1)} من ${arabicDigits(surahs.size)} · وسط للأزرار · فوق/تحت للتمرير",
                         color = muted,
                         fontSize = 11.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                LightChip(label = "أ-", selected = false, ink = ink, gold = gold, border = border, card = card, onAction = { onFontSize(fontSize - 2) })
-                LightChip(label = "أ+", selected = false, ink = ink, gold = gold, border = border, card = card, onAction = { onFontSize(fontSize + 2) })
-                LightChip(label = if (night) "نهاري" else "ليلي", selected = false, ink = ink, gold = gold, border = border, card = card, onAction = onNight)
             }
         }
     }

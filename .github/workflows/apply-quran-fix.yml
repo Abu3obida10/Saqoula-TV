@@ -1,0 +1,45 @@
+name: Apply quran resume fix
+on:
+  push:
+    branches: [ fix/quran-resume-0892 ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge fix to main and bump version
+        run: |
+          git config user.name "saqoula-fix"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            git checkout origin/fix/quran-resume-0892 -- app/src/main/java/com/saqoula/tv/ui/MushafScreen.kt app/src/main/java/com/saqoula/tv/ui/RecitersScreen.kt app/src/main/java/com/saqoula/tv/ui/QuranScreen.kt
+            python3 - <<'PY'
+          import re
+          p='app/build.gradle.kts'
+          s=open(p,encoding='utf-8').read()
+          m=re.search(r'versionCode\s*=\s*(\d+)', s)
+          code=int(m.group(1))+1
+          n=re.search(r'versionName\s*=\s*"([^"]+)"', s)
+          name=n.group(1)
+          parts=name.split('.')
+          parts[-1]=str(int(parts[-1])+1)
+          newname='.'.join(parts)
+          s=re.sub(r'versionCode\s*=\s*\d+', f'versionCode = {code}', s, count=1)
+          s=re.sub(r'versionName\s*=\s*"[^"]+"', f'versionName = "{newname}"', s, count=1)
+          open(p,'w',encoding='utf-8').write(s)
+          print(code, newname)
+          PY
+            git add app/src/main/java/com/saqoula/tv/ui/MushafScreen.kt app/src/main/java/com/saqoula/tv/ui/RecitersScreen.kt app/src/main/java/com/saqoula/tv/ui/QuranScreen.kt app/build.gradle.kts
+            if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+            git commit -m "0.89.2: المصحف يستعيد آخر سورة/آية + زر السور وفهرس 114 سورة + التلاوة تفتح على آخر سورة"
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 6
+          done
+          exit 1
