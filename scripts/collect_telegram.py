@@ -47,11 +47,20 @@ import html as html_lib
 import json
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from sport_filter import (  # noqa: E402
+    fingerprint as news_fingerprint,
+    is_sports,
+    looks_like_news,
+    primary_team,
+)
 DATA_DIR = ROOT / "docs" / "data"
 ASSETS_DIR = ROOT / "docs" / "assets"
 GOAL_DIR = ASSETS_DIR / "goals"
@@ -76,6 +85,9 @@ MAX_MEDIA_CLIPS = 120
 MAX_NEWS_ITEMS = 400
 MAX_DOWNLOADS_PER_RUN = 90
 MAX_EMBED_LOOKUPS = 90
+MAX_OCR_PER_RUN = 40
+MIN_OCR_CHARS = 40
+OCR_TIMEOUT = 30
 
 # ------------------------------------------------------------------ القنوات
 
@@ -684,7 +696,41 @@ def load_player_names() -> set[str]:
     return names
 
 
+# ------------------------------------------------------------------ OCR للصور
+
+
+def ocr_available() -> bool:
+    return shutil.which("tesseract") is not None
+
+
+def ocr_file(path: pathlib.Path) -> str:
+    """يقرأ نص من صورة (بوست تيليجرام بصورة ونص قصير/فاضي)."""
+    if not ocr_available() or not path.exists():
+        return ""
+    for lang in ("ara+eng", "ara", "eng"):
+        try:
+            proc = subprocess.run(
+                ["tesseract", str(path), "stdout", "-l", lang, "--psm", "6"],
+                capture_output=True, text=True, timeout=OCR_TIMEOUT,
+            )
+        except Exception:  # noqa: BLE001 — OCR يقع ما يوقفش التشغيلة
+            continue
+        if proc.returncode != 0:
+            continue
+        text = proc.stdout or ""
+        lines = []
+        for line in text.splitlines():
+            cleaned = re.sub(r"\s+", " ", line).strip(" |_~-•")
+            if len(cleaned) >= 2 and sum(1 for ch in cleaned if ch.isalnum() or has_arabic(ch)) >= 2:
+                lines.append(cleaned)
+        result = "\n".join(lines).strip()
+        if len(norm_ar(result)) >= 10:
+            return result
+    return ""
+
+
 # ------------------------------------------------------------------ التجميع
+
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -726,7 +772,32 @@ def main(argv: list[str] | None = None) -> int:
     matches_prev = load_json(DATA_DIR / "telegram_matches.json", {})
 
     goal_posts = [p for p in goal_posts if isinstance(p, dict)]
-    news_items = [i for i in (news_prev.get("items") or []) if isinstance(i, dict)] if isinstance(news_prev, dict) else []
+    raw_news = [i for i in (news_prev.get("items") or []) if isinstance(i, dict)] if isinstance(news_prev, dict) else []
+    news_items: list[dict] = []
+    seen_news_fps: set[str] = set()
+    news_before_cleanup = len(raw_news)
+    news_dropped_prev = 0
+    news_dupes_prev = 0
+    for item in raw_news:
+        title = item.get("title") or ""
+        body = item.get("body") or item.get("summary") or ""
+        if not (
+            is_sports(title, item.get("summary") or body, item.get("full_text") or body,
+                      item.get("source") or "", trusted_source=False)
+            and looks_like_news(f"{title}\n{body}")
+        ):
+            news_dropped_prev += 1
+            continue
+        day = (item.get("published_at") or "")[:10]
+        fp = item.get("fingerprint") or news_fingerprint(
+            title, primary_team(f"{title} {body}"), day
+        )
+        if fp in seen_news_fps:
+            news_dupes_prev += 1
+            continue
+        item["fingerprint"] = fp
+        seen_news_fps.add(fp)
+        news_items.append(item)
     lineups = [i for i in (lineups_prev.get("items") or []) if isinstance(i, dict)] if isinstance(lineups_prev, dict) else []
     channel_items = [i for i in (channels_prev.get("items") or []) if isinstance(i, dict)] if isinstance(channels_prev, dict) else []
     tg_matches: dict[str, dict] = {
@@ -760,6 +831,11 @@ def main(argv: list[str] | None = None) -> int:
     downloaded_videos = 0
     downloaded_images = 0
     skipped_big = 0
+    ocr_attempted = 0
+    ocr_text_found = 0
+    ocr_news_added = 0
+    news_dropped = 0
+    news_dupes = 0
     embed_lookups = 0
     downloads = 0
     per_channel: dict[str, dict] = {}
@@ -783,11 +859,37 @@ def main(argv: list[str] | None = None) -> int:
             if not text and not (post.get("video") or post.get("photo")):
                 continue
             category = classify(text) if text else "other"
-            stats["cats"][category] = stats["cats"].get(category, 0) + 1
             published = parse_iso(post.get("published_at"))
 
             if args.goals_only and category not in ("goal", "result"):
                 continue
+
+            # ---- OCR: صورة بس أو نص قصير جدًا → اقرأ الصورة واستخرج الخبر ----
+            if (
+                not args.goals_only
+                and post.get("photo")
+                and category not in ("goal", "result", "lineup", "channel")
+                and len(clean_excerpt(text)) < 60
+                and ocr_attempted < MAX_OCR_PER_RUN
+            ):
+                dest = NEWS_DIR / handle / f"{post['number']}.jpg"
+                ok = dest.exists()
+                if not ok and downloads < MAX_DOWNLOADS_PER_RUN:
+                    ok, _size, _reason = download(post["photo"], dest, MAX_NEWS_IMAGE_BYTES)
+                    downloads += 1
+                    if ok:
+                        downloaded_images += 1
+                if ok:
+                    ocr_attempted += 1
+                    recognized = ocr_file(dest)
+                    if recognized and len(norm_ar(recognized)) >= MIN_OCR_CHARS:
+                        ocr_text_found += 1
+                        text = recognized
+                        category = classify(text)
+                        if category not in ("news", "transfer", "lineup", "channel"):
+                            category = "news"
+                        post["ocr"] = True
+            stats["cats"][category] = stats["cats"].get(category, 0) + 1
 
             # ---- أهداف ----
             if category == "goal":
@@ -991,22 +1093,36 @@ def main(argv: list[str] | None = None) -> int:
 
             # ---- أخبار/انتقالات ----
             elif category in ("news", "transfer") and text:
-                if post["url"] not in seen_news_urls and len(text) >= 25:
+                if post["url"] not in seen_news_urls and looks_like_news(text):
                     if published and published < cutoff:
                         continue
                     title = re.split(r"\n|\.\s", text)[0].strip()
-                    news_items.append(
-                        {
-                            "title": clean_excerpt(title, 140),
-                            "body": clean_excerpt(text, 600),
-                            "image": None,
-                            "source": handle,
-                            "url": post["url"],
-                            "published_at": post.get("published_at"),
-                            "cat": category,
-                        }
-                    )
+                    if not is_sports(title, clean_excerpt(text, 300), text[:800], handle, trusted_source=False):
+                        news_dropped += 1
+                        continue
+                    day = (published or now).astimezone(CAIRO).date().isoformat()
+                    fp = news_fingerprint(title, primary_team(f"{title} {text}"), day)
+                    if fp in seen_news_fps:
+                        news_dupes += 1
+                        continue
+                    item = {
+                        "title": clean_excerpt(title, 140),
+                        "summary": clean_excerpt(text, 300),
+                        "body": clean_excerpt(text, 900),
+                        "full_text": clean_excerpt(text, 900),
+                        "image": None,
+                        "source": handle,
+                        "url": post["url"],
+                        "published_at": post.get("published_at"),
+                        "cat": category,
+                        "fingerprint": fp,
+                    }
+                    if post.get("ocr"):
+                        item["ocr"] = True
+                        ocr_news_added += 1
+                    news_items.append(item)
                     seen_news_urls.add(post["url"])
+                    seen_news_fps.add(fp)
                     new_news += 1
                     stats["added_news"] += 1
 
@@ -1207,11 +1323,27 @@ def main(argv: list[str] | None = None) -> int:
             key: sum(s["cats"].get(key, 0) for s in per_channel.values())
             for key in ("goal", "result", "news", "lineup", "channel", "transfer", "other")
         },
+        "news_cleanup": {
+            "before": news_before_cleanup,
+            "after": len(news_items),
+            "non_sport_or_junk_removed": news_dropped_prev + news_dropped,
+            "previous_removed": news_dropped_prev,
+            "duplicates_merged_previous": news_dupes_prev,
+            "duplicates_merged": news_dupes,
+        },
+        "ocr": {
+            "available": ocr_available(),
+            "attempted": ocr_attempted,
+            "text_found": ocr_text_found,
+            "news_added": ocr_news_added,
+        },
         "new": {
             "goal_posts": new_goals,
             "goal_clips": new_clips,
             "merged_duplicates": merged_duplicates,
             "news": new_news,
+            "news_dropped": news_dropped,
+            "ocr_news": ocr_news_added,
             "lineups": new_lineups,
             "channels": new_channels,
             "telegram_matches": len(matches_list),
@@ -1222,6 +1354,10 @@ def main(argv: list[str] | None = None) -> int:
             "dropped_older_than_window": dropped_old,
             "trimmed_for_size": trimmed_for_size,
             "news": len(news_items),
+            "news_complete": sum(
+                1 for i in news_items
+                if i.get("title") and len(clean_excerpt(i.get("body") or "")) >= MIN_NEWS_CHARS
+            ),
             "lineups": len(lineups),
             "channels": len(channel_items),
             "telegram_matches": len(matches_list),
@@ -1251,7 +1387,8 @@ def main(argv: list[str] | None = None) -> int:
         f"RESULT: {len(channels_ok)}/{len(handles)} قناة | {report['posts_read']} بوست | "
         f"أهداف جديدة {new_goals} | اتوحّدت {merged_duplicates} | كليبات {len(kept)} | "
         f"فيديو {downloaded_videos} | CDN {report['totals']['clips_cdn_only']} | "
-        f"صور {downloaded_images} | أخبار {new_news} | تشكيلات {new_lineups}"
+        f"صور {downloaded_images} | أخبار {new_news} | تشكيلات {new_lineups} | "
+        f"OCR {ocr_attempted} صورة → {ocr_news_added} خبر"
     )
     broken = [f for f in failed if f["status"] in ("blocked", "error")]
     empty = [f for f in failed if f["status"] == "empty"]
@@ -1263,34 +1400,63 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def merge_news_into_main(news_items: list[dict]) -> None:
-    """news.json بيتكتب من collect_news كل نص ساعة — فبندمج بوستات تيليجرام فيه كل مرة."""
+    """news.json بيتكتب من collect_news كل ساعة — فبندمج بوستات تيليجرام فيه كل مرة
+    بعد فلتر الرياضة والتوحيد، ونشيل أي خبر مش رياضي كان قديم."""
     path = DATA_DIR / "news.json"
     payload = load_json(path, None)
     if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
         return
-    existing = [item for item in payload["items"] if isinstance(item, dict)]
-    urls = {item.get("url") or item.get("link") for item in existing}
+    existing: list[dict] = []
+    seen_fps: set[str] = set()
+    urls: set[str] = set()
+    dropped = 0
+    for item in payload["items"]:
+        if not isinstance(item, dict):
+            continue
+        title = item.get("title") or ""
+        body = item.get("summary") or item.get("full_text") or item.get("body") or ""
+        if not is_sports(title, body, item.get("full_text") or body, item.get("source") or ""):
+            dropped += 1
+            continue
+        day = (item.get("published_at") or "")[:10]
+        fp = item.get("fingerprint") or news_fingerprint(
+            title, primary_team(f"{title} {body}"), day
+        )
+        if fp in seen_fps:
+            continue
+        seen_fps.add(fp)
+        urls.add(item.get("url") or item.get("link"))
+        existing.append(item)
     added = 0
     for item in news_items:
         if item.get("url") in urls:
             continue
-        existing.append(
-            {
-                "title": item["title"],
-                "body": item.get("body"),
-                "image": item.get("image"),
-                "source": item["source"],
-                "source_kind": "telegram",
-                "link": item["url"],
-                "url": item["url"],
-                "published_at": item["published_at"],
-                "cat": item.get("cat"),
-            }
+        day = (item.get("published_at") or "")[:10]
+        fp = item.get("fingerprint") or news_fingerprint(
+            item["title"], primary_team(item["title"] + " " + (item.get("body") or "")), day
         )
+        if fp in seen_fps:
+            continue
+        seen_fps.add(fp)
+        entry = {
+            "title": item["title"],
+            "summary": item.get("summary") or clean_excerpt(item.get("body") or "", 300),
+            "body": item.get("body"),
+            "full_text": item.get("full_text") or item.get("body"),
+            "image": item.get("image"),
+            "source": item["source"],
+            "source_kind": "telegram",
+            "link": item["url"],
+            "url": item["url"],
+            "published_at": item["published_at"],
+            "cat": item.get("cat"),
+            "fingerprint": fp,
+        }
+        if item.get("ocr"):
+            entry["ocr"] = True
+        existing.append(entry)
         urls.add(item["url"])
         added += 1
-    if not added:
-        return
     existing.sort(key=lambda i: i.get("published_at") or "", reverse=True)
     payload["items"] = existing
     payload["count"] = len(existing)

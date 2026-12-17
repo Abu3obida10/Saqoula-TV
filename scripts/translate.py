@@ -42,6 +42,12 @@ import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from sport_filter import (  # noqa: E402
+    fingerprint as news_fingerprint,
+    is_sports,
+    primary_team,
+)
 DATA_DIR = ROOT / "docs" / "data"
 SCRIPTS_DIR = ROOT / "scripts"
 CACHE_PATH = DATA_DIR / ".translate_cache.json"
@@ -561,11 +567,42 @@ class Runner:
             self._file_stats(filename)["missing"] = 1
             return
         stats = self._file_stats(filename)
-        stats["items"] = len(items)
-        stats.setdefault("langs", {})
+        before_count = len(items)
+        kept: list[dict] = []
+        seen_fps: set[str] = set()
+        removed_non_sport = 0
+        removed_dupes = 0
+        telegram_file = filename == "news_telegram.json"
         for item in items:
             if not isinstance(item, dict):
                 continue
+            title = item.get("title") or ""
+            summary = item.get("summary") or item.get("body") or item.get("full_text") or ""
+            full_text = item.get("full_text") or item.get("body") or ""
+            if not is_sports(title, summary, full_text, item.get("source") or ""):
+                removed_non_sport += 1
+                continue
+            if telegram_file or item.get("source_kind") == "telegram":
+                day = (item.get("published_at") or "")[:10]
+                fp = item.get("fingerprint") or news_fingerprint(
+                    title, primary_team(f"{title} {summary}"), day
+                )
+                if fp in seen_fps:
+                    removed_dupes += 1
+                    continue
+                seen_fps.add(fp)
+                item["fingerprint"] = fp
+            kept.append(item)
+        items = kept
+        stats["items"] = len(items)
+        stats["items_before_filter"] = before_count
+        stats["non_sport_removed"] = removed_non_sport
+        stats["dupes_removed"] = removed_dupes
+        if isinstance(payload, dict):
+            payload["items"] = items
+            payload["count"] = len(items)
+        stats.setdefault("langs", {})
+        for item in items:
             present = [
                 item.get(source_key) for source_key, _ in NEWS_FIELDS
                 if isinstance(item.get(source_key), str)
@@ -573,6 +610,14 @@ class Runner:
             if all(not looks_translatable(value) for value in present):
                 lang = detect_lang(clean_text(item.get("title") or item.get("text") or ""))
                 item.setdefault("lang", lang)
+                if isinstance(item.get("title"), str) and item.get("title"):
+                    item.setdefault("title_ar", item["title"])
+                summary_value = item.get("summary") if isinstance(item.get("summary"), str) else item.get("body")
+                if isinstance(summary_value, str) and summary_value:
+                    item.setdefault("summary_ar", summary_value[:400])
+                body_value = item.get("full_text") or item.get("body") or item.get("text") or item.get("summary")
+                if isinstance(body_value, str) and body_value:
+                    item.setdefault("body_ar", body_value)
                 stats["skipped_arabic"] += 1
                 self.engine.stats["skipped_arabic"] += 1
                 stats["langs"][lang] = stats["langs"].get(lang, 0) + 1
@@ -590,6 +635,14 @@ class Runner:
                     item[target_key] = arabic
                     self._note_field(filename, target_key)
                     stats["langs"][detected] = stats["langs"].get(detected, 0) + 1
+            if not item.get("summary_ar"):
+                body_ar = item.get("body_ar") or item.get("summary") or item.get("body")
+                if isinstance(body_ar, str) and body_ar:
+                    item["summary_ar"] = body_ar[:400]
+            if not item.get("body_ar"):
+                body_src = item.get("full_text") or item.get("body") or item.get("summary")
+                if isinstance(body_src, str) and body_src and not looks_translatable(body_src):
+                    item["body_ar"] = body_src
             item["lang"] = detected or detect_lang(clean_text(item.get("title") or ""))
         write_json(path, payload)
 
@@ -807,7 +860,8 @@ def main(argv: list[str] | None = None) -> int:
             f"  {filename}: ترجم {stats['translated']} · كاش {stats['from_cache']} · "
             f"رسمي {stats['official']} · فشل {stats['failed']} · "
             f"عربي أصلًا {stats['skipped_arabic']} · _ar اتصلح {stats['ar_fields_fixed']} · "
-            f"_ar اتساب {stats['ar_fields_left']}"
+            f"_ar اتساب {stats['ar_fields_left']} · "
+            f"شال مش رياضي {stats.get('non_sport_removed', 0)} · مكرر {stats.get('dupes_removed', 0)}"
         )
     if report["issues"]:
         print("مشاكل:")

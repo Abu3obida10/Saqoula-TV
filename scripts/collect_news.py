@@ -34,6 +34,13 @@ import urllib.request
 from html.parser import HTMLParser
 from xml.etree import ElementTree
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from sport_filter import (  # noqa: E402
+    fingerprint as news_fingerprint,
+    is_sports,
+    primary_team,
+)
+
 DATA_DIR = pathlib.Path("docs/data")
 NEWS_FILE = DATA_DIR / "news.json"
 BY_TEAM_FILE = DATA_DIR / "news_by_team.json"
@@ -421,21 +428,29 @@ def load_telegram_items(now: dt.datetime) -> list[dict]:
             rows = [row for row in payload if isinstance(row, dict)]
         for row in rows:
             title = tidy_title(clean_text(row.get("title") or row.get("text") or row.get("caption") or ""))
-            if len(title) < 20:
+            if len(title) < 12:
                 continue
             published = parse_date(row.get("date") or row.get("published_at") or row.get("time")) or now
             if published < now - dt.timedelta(hours=WINDOW_HOURS):
+                continue
+            telegram_body = clean_text(row.get("body") or row.get("summary") or row.get("full_text") or "")
+            if not is_sports(title, telegram_body, telegram_body, "تيليجرام", trusted_source=False):
                 continue
             items.append({
                 "title": title[:220],
                 "label": "تيليجرام",
                 "link": row.get("link") or row.get("url") or "",
                 "published": published,
-                "summary": clean_text(row.get("summary") or "")[:400],
+                "summary": (clean_text(row.get("summary") or "") or telegram_body)[:400],
                 "image": row.get("image") or "",
                 "categories": [],
-                "category": "مباراة" if name.startswith("goals") else None,
-                "full_text": clean_text(row.get("full_text") or "")[:FULLTEXT_MAX_CHARS],
+                "category": row.get("cat") if row.get("cat") in ("مباراة", "ميركاتو", "إصابة", "تصريح", "تحليل") else ("مباراة" if name.startswith("goals") else None),
+                "full_text": clean_text(row.get("full_text") or row.get("body") or "")[:FULLTEXT_MAX_CHARS],
+                "title_ar": row.get("title_ar") or "",
+                "summary_ar": row.get("summary_ar") or "",
+                "body_ar": row.get("body_ar") or "",
+                "fingerprint": row.get("fingerprint") or "",
+                "source_kind": "telegram",
             })
     return items
 
@@ -514,6 +529,15 @@ def main() -> int:
         print(f"  {name}: {status['status']} — {len(items)} خبر في النافذة")
 
     raw_items.extend(load_telegram_items(now))
+    raw_before_filter = len(raw_items)
+    telegram_before = sum(1 for item in raw_items if item.get("label") == "تيليجرام")
+    raw_items = [
+        item for item in raw_items
+        if is_sports(item.get("title") or "", item.get("summary") or "",
+                     item.get("full_text") or "", item.get("label") or "")
+    ]
+    non_sport_removed = raw_before_filter - len(raw_items)
+    telegram_after = sum(1 for item in raw_items if item.get("label") == "تيليجرام")
 
     seen: dict[str, dict] = {}
     for item in sorted(raw_items, key=lambda row: row["published"], reverse=True):
@@ -522,6 +546,19 @@ def main() -> int:
         if current is None or len(item.get("summary") or "") > len(current.get("summary") or ""):
             seen[key] = item
     unique_items = list(seen.values())
+    seen_fps: set[str] = set()
+    fp_unique: list[dict] = []
+    for item in unique_items:
+        day = item["published"].astimezone(TZ).date().isoformat()
+        fp = item.get("fingerprint") or news_fingerprint(
+            item["title"], primary_team(f"{item['title']} {item.get('summary', '')}"), day
+        )
+        if fp in seen_fps:
+            continue
+        seen_fps.add(fp)
+        item["fingerprint"] = fp
+        fp_unique.append(item)
+    unique_items = fp_unique
 
     per_source: dict[str, int] = {}
     bounded: list[dict] = []
@@ -549,7 +586,9 @@ def main() -> int:
     enriched: list[dict] = []
     for item in selected:
         full_text = (item.get("full_text") or "")[:FULLTEXT_MAX_CHARS]
-        enriched.append({
+        teams_found = teams.find(f"{item['title']} {item.get('summary','')}")
+        day = item["published"].astimezone(TZ).date().isoformat()
+        entry = {
             "title": item["title"],
             "summary": (item.get("summary") or "")[:400],
             "full_text": full_text,
@@ -560,9 +599,19 @@ def main() -> int:
             "published_at": item["published"].astimezone(TZ).isoformat(timespec="seconds"),
             "category": item.get("category") or classify(
                 item["title"], f"{item.get('summary','')} {full_text[:600]}"),
-            "teams": teams.find(f"{item['title']} {item.get('summary','')}"),
+            "teams": teams_found,
             "hash": title_hash(item["title"]),
-        })
+            "fingerprint": item.get("fingerprint") or news_fingerprint(
+                item["title"], teams_found[0] if teams_found else "", day),
+            "source_kind": item.get("source_kind") or "",
+        }
+        for key in ("title_ar", "summary_ar", "body_ar"):
+            if item.get(key):
+                entry[key] = item[key]
+        for key in ("ocr",):
+            if item.get(key):
+                entry[key] = item[key]
+        enriched.append(entry)
 
     payload = {
         "updated_at": now.astimezone(TZ).isoformat(timespec="seconds"),
@@ -602,7 +651,16 @@ def main() -> int:
     report = {
         "updated_at": now.astimezone(TZ).isoformat(timespec="seconds"),
         "window_hours": WINDOW_HOURS,
+        "raw_before_sport_filter": raw_before_filter,
+        "non_sport_removed": non_sport_removed,
         "raw_in_window": len(raw_items),
+        "telegram_in_window": telegram_before,
+        "telegram_after_filter": telegram_after,
+        "telegram_complete": sum(
+            1 for item in enriched
+            if item["source"] == "تيليجرام"
+            and item["title"] and len(item["summary"] or item["full_text"] or "") >= 40
+        ),
         "after_dedupe": len(unique_items),
         "selected": len(enriched),
         "with_full_text": payload["with_full_text"],
@@ -614,7 +672,8 @@ def main() -> int:
     write_json(REPORT_FILE, report)
 
     print(f"news: {len(enriched)} خبر — {payload['with_full_text']} بنص كامل — "
-          f"{len(by_team)} فريق ليه أخبار")
+          f"{len(by_team)} فريق ليه أخبار | فلتر رياضي شال {non_sport_removed} من {raw_before_filter} "
+          f"| تيليجرام {telegram_before} → {telegram_after}")
     for label, count in sorted(report["per_source"].items(), key=lambda pair: -pair[1]):
         print(f"  {label}: {count}")
     return 0
