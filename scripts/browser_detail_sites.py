@@ -787,13 +787,14 @@ def site_ysscores(b: Browser, entries: list[dict], indices: list[int], cache: di
         stats["status"] = "blocked" if res.get("blocked") else "error"
         stats["notes"].append(res.get("error") or "الصفحة اتحجبت")
         return stats
+    links_seen: list[tuple[str, str]] = []
     links_by_text: dict[str, str] = {}
     def harvest(page):
         try:
             hrefs = page.evaluate("""() => [...document.querySelectorAll('a[href]')].map(a => ({
                 href: a.href,
                 text: ((a.innerText || a.getAttribute('title') || '') + '').replace(/\\s+/g, ' ').trim()
-            })).filter(x => x.href && x.text && (x.href.includes('/match') || x.text.length > 5))""")
+            })).filter(x => x.href && x.href.startsWith('http') && x.text && x.text.length >= 4 && x.text.length < 160)""")
         except Exception:                
             hrefs = []
         added = 0
@@ -801,7 +802,9 @@ def site_ysscores(b: Browser, entries: list[dict], indices: list[int], cache: di
             href, text = item.get("href"), item.get("text")
             if not href or not text:
                 continue
-            if href not in links_by_text.values():
+            pair = (text, href)
+            if pair not in links_seen:
+                links_seen.append(pair)
                 added += 1
             links_by_text[text] = href
         return added
@@ -824,24 +827,49 @@ def site_ysscores(b: Browser, entries: list[dict], indices: list[int], cache: di
             moves += 1
             if len(links_by_text) == len(after_texts) and b.page.url == before:
                 pass
-        stats["links_by_day"][label] = moves
+            stats["links_by_day"][label] = moves
         pause(1.0, 2.0)
-    stats["link_count"] = len(links_by_text)
+    stats["link_count"] = len(links_seen)
+    stats["link_samples"] = [{"text": t[:90], "href": h[:160]} for t, h in links_seen[:25]]
     matched: dict[int, str] = {}
+    missing_team_samples = []
     for idx in indices:
         entry = entries[idx]
-        kickoff = parse_iso(entry.get("kickoff"))
-        day = in_cairo(kickoff, current_now.tzinfo).date() if kickoff else None
-        for text, href in links_by_text.items():
-            names = [entry.get("home_ar"), entry.get("away_ar"), entry.get("home"), entry.get("away")]
-            home_ok = any(side_ok([n], [text]) for n in names[:2] if n) or any(
-                norm_name(n) and norm_name(n) in norm_name(text) for n in names[:2] if n)
-            away_ok = any(side_ok([n], [text]) for n in names[2:] if n) or any(
-                norm_name(n) and norm_name(n) in norm_name(text) for n in names[2:] if n)
-            if home_ok and away_ok and "/match" in href:
-                matched[idx] = href
-                break
+        names = [entry.get("home_ar"), entry.get("away_ar"), entry.get("home"), entry.get("away")]
+        home_names = [n for n in names[:2] if n]
+        away_names = [n for n in names[2:] if n]
+        cands = []
+        for text, href in links_seen:
+            nt = norm_name(text)
+            if not nt or href == b.page.url:
+                continue
+            home_ok = side_ok(home_names, [text]) or any(norm_name(n) and norm_name(n) in nt for n in home_names)
+            away_ok = side_ok(away_names, [text]) or any(norm_name(n) and norm_name(n) in nt for n in away_names)
+            if not (home_ok and away_ok):
+                continue
+            score = 0
+            if "/match" in href:
+                score += 3
+            if any(k in href.lower() for k in ("game", "fixture", "live")):
+                score += 2
+            if re.search(r"\d{4,}", href):
+                score += 1
+            if len(text) < 90:
+                score += 1
+            cands.append((score, href, text))
+        if cands:
+            cands.sort(key=lambda x: -x[0])
+            matched[idx] = cands[0][1]
+        elif len(missing_team_samples) < 12:
+            for text, href in links_seen:
+                nt = norm_name(text)
+                if any(norm_name(n) and norm_name(n) in nt for n in (home_names + away_names)):
+                    missing_team_samples.append({"fixture": f"{entry.get('home')} x {entry.get('away')}",
+                                                 "text": text[:90], "href": href[:160]})
+                    break
     stats["matched_links"] = len(matched)
+    if missing_team_samples:
+        stats["unmatched_team_links"] = missing_team_samples
     if not matched:
         stats["notes"].append("مفيش لينكات مباريات مطابقة — الموقع غالبًا غيّر شكل اللينك")
         stats["status"] = "ok_no_match"
@@ -1012,6 +1040,10 @@ def site_livefeed(b: Browser, entries: list[dict], indices: list[int], cache: di
     except Exception as error:                
         stats["notes"].append(f"reveal:{type(error).__name__}")
         data = []
+    stats["articles_data"] = len(data)
+    stats["rows_total"] = sum(len(a.get("rows", [])) for a in data)
+    stats["rows_masked"] = sum(lfb.masked_count(a) for a in data)
+    stats["team_samples"] = [" x ".join((t.get("en") or "") for t in (a.get("teams") or [])) for a in data[:8]]
     used = set()
     total_ch = 0
     for art in data:
@@ -1028,6 +1060,9 @@ def site_livefeed(b: Browser, entries: list[dict], indices: list[int], cache: di
         lf = lfb.build_match(art, offset, page_date)
         fx_m, orient = lfb.match_fixture(lf, entries, used)
         if fx_m is None:
+            stats.setdefault("unmatched", [])
+            if len(stats["unmatched"]) < 10:
+                stats["unmatched"].append(f"{lf.get('home')} x {lf.get('away')} | {lf.get('kickoff')}")
             continue
         idx = entries.index(fx_m)
         if idx not in set(indices):
@@ -1068,73 +1103,95 @@ def site_fotmob(b: Browser, entries: list[dict], indices: list[int], cache: dict
                 args) -> dict:
     source = SITE_LABEL["fotmob"]
     stats = {"status": "empty", "url": SITE_URL["fotmob"], "matched": 0, "details": 0,
-             "fields_added": 0, "channels_added": 0, "notes": [], "http": []}
-    res = b.goto("https://www.fotmob.com/")
-    stats.update({"http_status": res.get("status"), "blocked": res.get("blocked"),
-                  "headed": res.get("headed"), "challenge_passed": res.get("challenge_passed")})
+             "fields_added": 0, "channels_added": 0, "notes": [], "captured": 0,
+             "next_data": 0, "days_ok": 0}
     try:
         import collect_fotmob as cf
     except Exception as error:                
         stats["status"] = "error"
         stats["notes"].append(f"import:{error}")
         return stats
-    signer = None
-    try:
-        signer = cf.Signer()
-        signer.load()
-        stats["signer"] = {"ready": bool(getattr(signer, "ready", False)),
-                           "problem": getattr(signer, "problem", None)}
-    except Exception as error:                
-        stats["notes"].append(f"signer:{type(error).__name__}")
-        signer = None
-    def fm_request(path: str, params: dict):
-        query = "&".join(f"{k}={v}" for k, v in params.items())
-        url = f"https://www.fotmob.com{path}?{query}"
-        headers = {}
-        if signer is not None and getattr(signer, "ready", False):
+    captured = []
+    def attach_capture():
+        def on_response(resp):
             try:
-                headers = signer.headers(f"{path}?{query}")
+                url = resp.url
+                ct = (resp.headers or {}).get("content-type", "")
+                if "json" in (ct or "").lower() or "/api/" in (url or ""):
+                    body = resp.text()
+                    if body and len(body) < 6000000:
+                        captured.append((url, json.loads(body)))
             except Exception:                
-                headers = {}
-        out = b.request_json(url, headers=headers)
-        stats["http"].append({"endpoint": path, "status": out.get("status"), "json": out.get("json") is not None})
-        return out.get("json")
-    now = current_now
-    tz = now.tzinfo
-    days = [now.date() + dt.timedelta(days=delta) for delta in range(-4, 8)]
-    explicit_days = set()
-    for idx in indices:
-        kickoff = parse_iso(entries[idx].get("kickoff"))
-        if kickoff:
-            explicit_days.add(in_cairo(kickoff, tz).date())
-    days = sorted(explicit_days | set(days))
-    fm_by_day: dict[str, list[dict]] = {}
-    seen_any = False
-    for day in days:
-        payload = fm_request("/api/data/matches",
-                             {"date": day.strftime("%Y%m%d"), "timezone": "Africa/Cairo", "ccode3": "EGY"})
-        found: list[dict] = []
-        if payload is not None:
+                pass
+        try:
+            b.page.on("response", on_response)
+        except Exception:                
+            pass
+    def page_next_data(page):
+        try:
+            return page.evaluate("""() => {
+              const el = document.getElementById('__NEXT_DATA__');
+              if (!el) return null;
+              try { return JSON.parse(el.textContent || 'null'); } catch (e) { return null; }
+            }""")
+        except Exception:                
+            return None
+    def harvest_from(start_idx):
+        found = []
+        for url, payload in captured[start_idx:]:
             try:
                 cf.walk_matches(payload, found)
             except Exception:                
-                found = []
+                pass
+        nd = page_next_data(b.page)
+        if nd is not None:
+            stats["next_data"] += 1
+            try:
+                cf.walk_matches(nd, found)
+            except Exception:                
+                pass
+        return found
+    res = b.goto("https://www.fotmob.com/")
+    stats.update({"http_status": res.get("status"), "blocked": res.get("blocked"),
+                  "headed": res.get("headed"), "challenge_passed": res.get("challenge_passed")})
+    attach_capture()
+    if res.get("blocked"):
+        stats["notes"].append("home_page_blocked")
+    now = current_now
+    tz = now.tzinfo
+    needed_days = sorted({in_cairo(parse_iso(entries[i].get("kickoff")), tz).date()
+                          for i in indices if parse_iso(entries[i].get("kickoff"))})
+    fm_nodes = {}
+    for day in needed_days:
+        mark = len(captured)
+        day_url = f"https://www.fotmob.com/matches/{day.isoformat()}"
+        r = b.goto(day_url)
+        if r.get("blocked") or r.get("error"):
+            stats["notes"].append(f"blocked_day:{day.isoformat()}:{r.get('status')}")
+            continue
+        pause(1.5, 3.0)
+        b.human(b.page, 1)
+        found = harvest_from(mark)
         if found:
-            seen_any = True
-        fm_by_day[day.isoformat()] = found
-    if not seen_any and not any(x.get("json") for x in stats["http"]):
-        stats["status"] = "blocked" if res.get("blocked") else "empty"
-        stats["notes"].append("فوتموب رجع من غير بيانات (تحقق/403)")
-        return stats
-    pairs: dict[int, dict] = {}
+            stats["days_ok"] += 1
+        for node in found:
+            nid = node.get("id")
+            if nid is not None and str(nid) not in fm_nodes:
+                fm_nodes[str(nid)] = node
+        pause(1.0, 2.0)
+    stats["captured"] = len(captured)
+    stats["fotmob_matches_seen"] = len(fm_nodes)
+    pairs = {}
     for idx in indices:
         entry = entries[idx]
         kickoff = parse_iso(entry.get("kickoff"))
         if not kickoff:
             continue
-        day = in_cairo(kickoff, tz).date().isoformat()
-        candidates = fm_by_day.get(day, [])
-        for node in candidates:
+        day = in_cairo(kickoff, tz).date()
+        for node in fm_nodes.values():
+            nk = cf.match_kickoff(node)
+            if nk is None or in_cairo(nk, tz).date() != day:
+                continue
             home = cf.match_name(node.get("home"))
             away = cf.match_name(node.get("away"))
             if team_matches(entry, home, away):
@@ -1142,7 +1199,11 @@ def site_fotmob(b: Browser, entries: list[dict], indices: list[int], cache: dict
                 break
     stats["matched"] = len(pairs)
     if not pairs:
-        stats["status"] = "ok_no_match"
+        stats["status"] = "blocked" if (res.get("blocked") and not fm_nodes) else "ok_no_match"
+        stats["match_samples"] = [
+            {"home": cf.match_name(n.get("home")), "away": cf.match_name(n.get("away")),
+             "id": str(n.get("id"))} for n in list(fm_nodes.values())[:12]
+        ]
         return stats
     cached_matches = cache.setdefault("matches", {}).setdefault(source, {})
     referee_lookup = cf.referee_arabic_lookup(load_json(OFFICIALS, {}))
@@ -1150,8 +1211,51 @@ def site_fotmob(b: Browser, entries: list[dict], indices: list[int], cache: dict
     for idx, node in list(pairs.items())[: args.max_matches]:
         entry = entries[idx]
         fm_id = str(node.get("id"))
-        payload = fm_request("/api/data/matchDetails", {"matchId": fm_id})
+        mark = len(captured)
+        match_url = f"https://www.fotmob.com/match/{fm_id}"
+        r = b.goto(match_url)
+        if r.get("blocked") or r.get("error"):
+            stats["notes"].append(f"blocked_match:{fm_id}")
+            continue
+        pause(1.5, 3.0)
+        b.human(b.page, 1)
+        payload = None
+        for url, data in captured[mark:]:
+            if isinstance(data, dict) and any(k in data for k in ("content", "general")):
+                payload = data
+                break
         if payload is None:
+            nd = page_next_data(b.page)
+            if isinstance(nd, dict):
+                def find_detail(obj, depth=0):
+                    if depth > 5:
+                        return None
+                    if isinstance(obj, dict):
+                        if isinstance(obj.get("content"), dict) and len(obj.get("content") or {}) > 2:
+                            return obj
+                        for v in obj.values():
+                            hit = find_detail(v, depth + 1)
+                            if hit is not None:
+                                return hit
+                    elif isinstance(obj, list):
+                        for v in obj[:30]:
+                            hit = find_detail(v, depth + 1)
+                            if hit is not None:
+                                return hit
+                    return None
+                payload = find_detail(nd)
+        if payload is None:
+            try:
+                signer = cf.Signer()
+                signer.load()
+                headers = signer.headers(f"/api/data/matchDetails?matchId={fm_id}") if signer.ready else {}
+                out = b.request_json(f"https://www.fotmob.com/api/data/matchDetails?matchId={fm_id}", headers=headers)
+                if isinstance(out.get("json"), dict):
+                    payload = out.get("json")
+            except Exception:                
+                pass
+        if payload is None:
+            stats["notes"].append(f"no_detail_payload:{fm_id}")
             continue
         try:
             detail = cf.extract_details(payload, referee_lookup)
@@ -1160,9 +1264,7 @@ def site_fotmob(b: Browser, entries: list[dict], indices: list[int], cache: dict
             continue
         fetched += 1
         added = 0
-        url = f"https://www.fotmob.com/match/{fm_id}"
-        home_names = [entry.get("home"), entry.get("home_ar")]
-        away_names = [entry.get("away"), entry.get("away_ar")]
+        url = match_url
         if detail.get("referee"):
             merge_official(entry, "referee", detail["referee"], source, url, officials_entries, entry.get("game_id"))
             added += 1
@@ -1185,31 +1287,25 @@ def site_fotmob(b: Browser, entries: list[dict], indices: list[int], cache: dict
             entry["attendance_source"] = source
             added += 1
         ch_names = detail.get("channels") or []
-        rows = []
-        for name in ch_names:
-            row = make_channel_row(name, source=source)
-            if row:
-                rows.append(row)
+        rows = [make_channel_row(nm, source=source) for nm in ch_names]
+        rows = [r for r in rows if r]
         added_ch = merge_channels(entry, rows, source)
         stats["channels_added"] += added_ch
         added += added_ch
         content = payload.get("content") if isinstance(payload, dict) else {}
-        h2h = (content or {}).get("h2h") if isinstance(content, dict) else None
+        h2h = content.get("h2h") if isinstance(content, dict) else None
         if isinstance(h2h, dict):
-            matches_list = h2h.get("matches") or []
             parsed = []
-            for item in matches_list[:20]:
+            for item in (h2h.get("matches") or [])[:20]:
                 if not isinstance(item, dict):
                     continue
                 st = item.get("status") if isinstance(item.get("status"), dict) else {}
                 score = st.get("scoreStr") or item.get("scoreStr")
-                parsed.append({
-                    "raw": clean(f"{item.get('home', {}).get('name', '') if isinstance(item.get('home'), dict) else ''} "
-                                 f"{score or ''} "
-                                 f"{item.get('away', {}).get('name', '') if isinstance(item.get('away'), dict) else ''}"),
-                    "date": st.get("utcTime") or item.get("utcTime"),
-                })
-            parsed = [p for p in parsed if p.get("raw")]
+                hn = item.get("home") if isinstance(item.get("home"), dict) else {}
+                an = item.get("away") if isinstance(item.get("away"), dict) else {}
+                raw = clean(f"{hn.get('name', '')} {score or ''} {an.get('name', '')}")
+                if raw:
+                    parsed.append({"raw": raw, "date": st.get("utcTime") or item.get("utcTime")})
             if parsed:
                 apply_results(entry, "last5_home", parsed[:5], source, url)
                 apply_results(entry, "last5_away", parsed[:5], source, url)
@@ -1430,7 +1526,7 @@ def site_365scores(b: Browser, entries: list[dict], indices: list[int], cache: d
         stats["matched"] += 1
         cache.setdefault("matches", {}).setdefault(source, {})[str(game_id)] = {
             "url": url, "referee": referee, "venue": venue, "scanned_at": current_now.isoformat(),
-            "channels": len(ch_rows), "results_found": last_results_count,
+            "channels": len(ch_rows), "results_found": locals().get("last_results_count", 0),
         }
         if stats["matched"] % 8 == 0:
             log(f"  365scores: {stats['matched']} مباراة، حقول +{stats['fields_added']}")
@@ -1495,7 +1591,7 @@ def site_text_site(b: Browser, entries: list[dict], indices: list[int], cache: d
             href, text = item.get("href"), item.get("text")
             if not href or not text:
                 continue
-            if href.startswith("http") and any(k in href.lower() for k in ("match", "game", "fixture", "rencontre", "live")):
+            if href.startswith("http") and "#" not in href and text and len(text) < 140:
                 links[href] = text
     matched: dict[int, str] = {}
     for idx in indices:
@@ -1504,12 +1600,19 @@ def site_text_site(b: Browser, entries: list[dict], indices: list[int], cache: d
         home_names = names[:2] if entry.get("home") else names
         home_candidates = [entry.get("home"), entry.get("home_ar")]
         away_candidates = [entry.get("away"), entry.get("away_ar")]
+        cands = []
         for href, text in links.items():
             if side_ok(home_candidates, [text]) and side_ok(away_candidates, [text]):
-                matched[idx] = href
-                break
+                sc = 2 if "match" in href.lower() or "game" in href.lower() else 0
+                if re.search(r"\d{4,}", href):
+                    sc += 1
+                cands.append((sc, href))
+        if cands:
+            cands.sort(key=lambda x: -x[0])
+            matched[idx] = cands[0][1]
     stats["link_count"] = len(links)
     stats["matched_links"] = len(matched)
+    stats["link_samples"] = [{"href": h[:150], "text": t[:90]} for h, t in list(links.items())[:20]]
     if not matched:
         stats["status"] = "ok_no_match"
         return stats
@@ -1619,7 +1722,7 @@ def main() -> int:
                                            ["https://www.elbotola.com/ar/", "https://www.elbotola.com/matches/"])
                 elif site == "goal":
                     stats = site_text_site(b, entries, indices, cache_payload, officials_entries, args, "goal",
-                                           ["https://www.goal.com/ar/live-scores"])
+                                           ["https://www.goal.com/ar/live-scores", "https://www.goal.com/en/live-scores", "https://www.goal.com/ar/%D9%86%D8%AA%D8%A7%D8%A6%D8%AC-%D9%88%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8%D8%A7%D8%AA"])
                 else:
                     stats = site_text_site(b, entries, indices, cache_payload, officials_entries, args, "flashscore",
                                            ["https://www.flashscore.com/football/", "https://m.flashscore.com/"])
