@@ -1,0 +1,21 @@
+{
+ "updated_at": "2026-12-17T21:16:47+02:00",
+ "goals": 62,
+ "posts_pool": 221,
+ "web_pool": 0,
+ "sources_total": 299,
+ "goals_with_more_than_one_source": 58,
+ "average_sources_per_goal": 4.82,
+ "goals_with_direct_video": 44,
+ "goals_with_local_video": 28,
+ "telegram_only_goals": 18,
+ "goals_with_cdn": 39,
+ "cdn_goals_with_alternative": 39,
+ "goals_needing_fallback": 11,
+ "source_types": {
+  "cdn": 39,
+  "telegram": 232,
+  "local": 28
+ },
+ "max_sources": 9
+}
