@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T13:58:37.793398+02:00",
+ "updated_at": "2026-12-17T14:03:17.528125+02:00",
  "note": "أسماء المعلقين والحكام والملاعب من مصادر نصية — مفيش تخمين",
  "entries": {
   "4886862": {
@@ -98,10 +98,13 @@
    "venue": "Estadio Municipal Adolfo Suárez",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4906028",
-   "checked_at": "2026-12-17T13:50:26.273618+02:00",
+   "checked_at": "2026-12-17T14:03:04.385221+02:00",
    "venue_ar": "ملعب أدولفو سواريث البلدي",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4906028"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4906028",
+   "referee": "مانويل خيسوس أوريانا",
+   "referee_source": "browser-ysscores",
+   "referee_proof": "https://www.ysscores.com/ar/match/6844006/Real-%C3%81vila-CF-vs-Real-Madrid"
   },
   "4750742": {
    "venue_ar": null,
@@ -189,10 +192,16 @@
    "venue": "Estadio Nuevo Mirandilla",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4906050",
-   "checked_at": "2026-12-17T13:50:00.613816+02:00",
+   "checked_at": "2026-12-17T14:01:14.759320+02:00",
    "venue_ar": "ملعب نويفو ميرانديا",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4906050"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4906050",
+   "referee_ar": "داماسو أرسيديانو",
+   "referee_ar_source": "browser-ysscores",
+   "referee_ar_proof": "https://www.ysscores.com/ar/match/6844017/C%C3%A1diz-CF-vs-Sporting-Gij%C3%B3n",
+   "referee": "داماسو أرسيديانو",
+   "referee_source": "browser-ysscores",
+   "referee_proof": "https://www.ysscores.com/ar/match/6844017/C%C3%A1diz-CF-vs-Sporting-Gij%C3%B3n"
   },
   "4789395": {
    "venue": "Prince Faisal bin Fahd Stadium",
@@ -225,10 +234,16 @@
    "venue": "Olympiako Stadio Spyros Louis",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4828834",
-   "checked_at": "2026-12-17T13:50:01.972159+02:00",
+   "checked_at": "2026-12-17T14:01:25.608624+02:00",
    "venue_ar": "الملعب الأولمبي سبيروس لويس",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828834"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828834",
+   "referee_ar": "ميلوس ميلانوفيتش",
+   "referee_ar_source": "browser-ysscores",
+   "referee_ar_proof": "https://www.ysscores.com/ar/match/6112414/Panathinaikos-vs-Brighton-Hove-Albion",
+   "referee": "ميلوس ميلانوفيتش",
+   "referee_source": "browser-ysscores",
+   "referee_proof": "https://www.ysscores.com/ar/match/6112414/Panathinaikos-vs-Brighton-Hove-Albion"
   },
   "4828835": {
    "venue": "Estádio Municipal de Braga",
@@ -243,10 +258,16 @@
    "venue": "Alphamega Stadium",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4828836",
-   "checked_at": "2026-12-17T13:50:04.081082+02:00",
+   "checked_at": "2026-12-17T14:01:38.340868+02:00",
    "venue_ar": "ألفاميغا ستاديوم",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828836"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828836",
+   "referee_ar": "خوان مارتينيز مونويرا",
+   "referee_ar_source": "browser-ysscores",
+   "referee_ar_proof": "https://www.ysscores.com/ar/match/6112418/Pafos-FC-vs-Heart-of-Midlothian-FC",
+   "referee": "خوان مارتينيز مونويرا",
+   "referee_source": "browser-ysscores",
+   "referee_proof": "https://www.ysscores.com/ar/match/6112418/Pafos-FC-vs-Heart-of-Midlothian-FC"
   },
   "4828837": {
    "venue": "Complex Sportiv Craiova",
@@ -261,10 +282,16 @@
    "venue": "Stadion Bâlgarska Armija",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4828838",
-   "checked_at": "2026-12-17T13:50:07.027591+02:00",
+   "checked_at": "2026-12-17T14:01:50.484442+02:00",
    "venue_ar": "ملعب الجيش البلغاري",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828838"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828838",
+   "referee_ar": "توبياس ستيلر",
+   "referee_ar_source": "browser-ysscores",
+   "referee_ar_proof": "https://www.ysscores.com/ar/match/6112543/CSKA-Sofia-vs-FC-Thun",
+   "referee": "توبياس ستيلر",
+   "referee_source": "browser-ysscores",
+   "referee_proof": "https://www.ysscores.com/ar/match/6112543/CSKA-Sofia-vs-FC-Thun"
   },
   "4828839": {
    "venue": "Planet Group Arena",
@@ -354,55 +381,91 @@
    "venue": "AIL Arena",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4828848",
-   "checked_at": "2026-12-17T13:50:20.126151+02:00",
+   "checked_at": "2026-12-17T14:01:59.093297+02:00",
    "venue_ar": "إيه آي إل أرينا",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828848"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828848",
+   "referee_ar": "فاسيليوس فوتياس",
+   "referee_ar_source": "browser-ysscores",
+   "referee_ar_proof": "https://www.ysscores.com/ar/match/6112472/FC-Lugano-vs-Sint-Truidense-VV",
+   "referee": "فاسيليوس فوتياس",
+   "referee_source": "browser-ysscores",
+   "referee_proof": "https://www.ysscores.com/ar/match/6112472/FC-Lugano-vs-Sint-Truidense-VV"
   },
   "4828849": {
    "venue": "New Balance Arena",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4828849",
-   "checked_at": "2026-12-17T13:50:21.086062+02:00",
+   "checked_at": "2026-12-17T14:02:09.874077+02:00",
    "venue_ar": "نيو بالانس أرينا",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828849"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828849",
+   "referee_ar": "مانفريداس لوكجانكوكاس",
+   "referee_ar_source": "browser-ysscores",
+   "referee_ar_proof": "https://www.ysscores.com/ar/match/6112389/Atalanta-BC-vs-Mj%C3%A4llby-AIF",
+   "referee": "مانفريداس لوكجانكوكاس",
+   "referee_source": "browser-ysscores",
+   "referee_proof": "https://www.ysscores.com/ar/match/6112389/Atalanta-BC-vs-Mj%C3%A4llby-AIF"
   },
   "4828850": {
    "venue": "Stade Louis II",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4828850",
-   "checked_at": "2026-12-17T13:50:22.347618+02:00",
+   "checked_at": "2026-12-17T14:02:22.107231+02:00",
    "venue_ar": "ملعب لويس الثاني",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828850"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828850",
+   "referee_ar": "أوليفر ريتالا",
+   "referee_ar_source": "browser-ysscores",
+   "referee_ar_proof": "https://www.ysscores.com/ar/match/6112400/AS-Monaco-vs-Lincoln-Red-Imps-FC",
+   "referee": "أوليفر ريتالا",
+   "referee_source": "browser-ysscores",
+   "referee_proof": "https://www.ysscores.com/ar/match/6112400/AS-Monaco-vs-Lincoln-Red-Imps-FC"
   },
   "4828851": {
    "venue": "Johan Cruijff Arena",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4828851",
-   "checked_at": "2026-12-17T13:50:23.259123+02:00",
+   "checked_at": "2026-12-17T14:02:34.267470+02:00",
    "venue_ar": "يوهان كرويف أرينا",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828851"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4828851",
+   "referee_ar": "أنتوني بانديتش",
+   "referee_ar_source": "browser-ysscores",
+   "referee_ar_proof": "https://www.ysscores.com/ar/match/6112394/Ajax-Amsterdam-vs-Getafe-CF",
+   "referee": "أنتوني بانديتش",
+   "referee_source": "browser-ysscores",
+   "referee_proof": "https://www.ysscores.com/ar/match/6112394/Ajax-Amsterdam-vs-Getafe-CF"
   },
   "4887227": {
    "venue": "Highbury Stadium",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4887227",
-   "checked_at": "2026-12-17T13:50:24.633786+02:00",
+   "checked_at": "2026-12-17T14:02:56.142885+02:00",
    "venue_ar": "هايبري ستاديوم",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4887227"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4887227",
+   "referee_ar": "روبين ريكاردو",
+   "referee_ar_source": "browser-ysscores",
+   "referee_ar_proof": "https://www.ysscores.com/ar/match/6532337/Fleetwood-Town-vs-Everton-FC",
+   "referee": "روبين ريكاردو",
+   "referee_source": "browser-ysscores",
+   "referee_proof": "https://www.ysscores.com/ar/match/6532337/Fleetwood-Town-vs-Everton-FC"
   },
   "4906037": {
    "venue": "Estadio Nuevo Los Cármenes",
    "venue_source": "browser-365scores",
    "venue_proof": "https://www.365scores.com/ar/football/game/4906037",
-   "checked_at": "2026-12-17T13:50:27.899858+02:00",
+   "checked_at": "2026-12-17T14:03:14.343558+02:00",
    "venue_ar": "ملعب لوس كارمينيس",
    "venue_ar_source": "browser-365scores",
-   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4906037"
+   "venue_ar_proof": "https://www.365scores.com/ar/football/game/4906037",
+   "referee_ar": "فرنسيسكو خوسيه هيرنانديز",
+   "referee_ar_source": "browser-ysscores",
+   "referee_ar_proof": "https://www.ysscores.com/ar/match/6844015/Granada-CF-vs-Athletic-Bilbao",
+   "referee": "فرنسيسكو خوسيه هيرنانديز",
+   "referee_source": "browser-ysscores",
+   "referee_proof": "https://www.ysscores.com/ar/match/6844015/Granada-CF-vs-Athletic-Bilbao"
   },
   "4789396": {
    "venue": "Prince Mohammed Bin Fahd Stadium",

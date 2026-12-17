@@ -1,24 +1,22 @@
 {
  "sites": {
   "ysscores": {
-   "status": "ok_no_match",
+   "status": "ok",
    "url": "https://www.ysscores.com/ar/",
-   "matched": 0,
-   "pages_visited": 0,
-   "channels_added": 0,
-   "fields_added": 0,
+   "matched": 13,
+   "pages_visited": 13,
+   "channels_added": 161,
+   "fields_added": 171,
    "links_by_day": {
     "ahead": 7,
     "past": 4
    },
-   "notes": [
-    "مفيش لينكات مباريات مطابقة — الموقع غالبًا غيّر شكل اللينك"
-   ],
+   "notes": [],
    "http_status": 200,
    "blocked": false,
    "headed": false,
    "challenge_passed": null,
-   "link_count": 125,
+   "link_count": 114,
    "link_samples": [
     {
      "text": "الرئيسية",
@@ -89,7 +87,7 @@
      "href": "https://www.ysscores.com/ar/championship/47742/EFL-Cup"
     },
     {
-     "text": "فليتوود تاون 03:00 م إيفرتون",
+     "text": "فليتوود تاون 02:00 م إيفرتون",
      "href": "https://www.ysscores.com/ar/match/6532337/Fleetwood-Town-vs-Everton-FC"
     },
     {
@@ -97,105 +95,105 @@
      "href": "https://www.ysscores.com/ar/championship/31250/UEFA-Europa-Conference-League"
     },
     {
-     "text": "يابلونك 03:00 م إيبيريا",
+     "text": "يابلونك 02:00 م إيبيريا",
      "href": "https://www.ysscores.com/ar/match/6112528/FK-Jablonec-vs-Iberia-1999-Tbilisi"
     },
     {
-     "text": "نوردشيلاند 03:00 م بالوسيور",
+     "text": "نوردشيلاند 02:00 م بالوسيور",
      "href": "https://www.ysscores.com/ar/match/6112530/FC-Nordsj%C3%A6lland-vs-Kuopion-Palloseura"
     },
     {
-     "text": "ديسكالديز 03:00 م اوروس",
+     "text": "ديسكالديز 02:00 م اوروس",
      "href": "https://www.ysscores.com/ar/match/6112537/Inter-Club-dEscaldes-vs-Aarhus-GF"
     },
     {
-     "text": "سسكا صوفيا 03:00 م ثون",
+     "text": "سسكا صوفيا 02:00 م ثون",
      "href": "https://www.ysscores.com/ar/match/6112543/CSKA-Sofia-vs-FC-Thun"
     },
     {
-     "text": "زالجيريس 03:00 م فرايبورغ",
+     "text": "زالجيريس 02:00 م فرايبورغ",
      "href": "https://www.ysscores.com/ar/match/6112544/FK-Kauno-%C5%BDalgiris-vs-SC-Freiburg"
     },
     {
-     "text": "أتالانتا 03:00 م ميالبي",
+     "text": "أتالانتا 02:00 م ميالبي",
      "href": "https://www.ysscores.com/ar/match/6112389/Atalanta-BC-vs-Mj%C3%A4llby-AIF"
     }
    ],
-   "matched_links": 0,
+   "matched_links": 13,
    "unmatched_team_links": [
     {
-     "fixture": "Al Riyadh SC x Ittihad Jeddah",
-     "text": "الرياض 09:45 ص الاتحاد",
-     "href": "https://www.ysscores.com/ar/match/5970230/Al-Riyadh-SC-vs-Al-Ittihad-Club"
-    },
-    {
-     "fixture": "Al Hilal Riyadh x Abha Club",
-     "text": "الهلال 11:00 ص أبها",
-     "href": "https://www.ysscores.com/ar/match/5970228/Al-Hilal-SFC-vs-Abha-Club"
-    },
-    {
-     "fixture": "Cadiz CF x Sporting Gijon",
-     "text": "قادش 01:00 م سبورتينغ خيخون",
-     "href": "https://www.ysscores.com/ar/match/6844017/C%C3%A1diz-CF-vs-Sporting-Gij%C3%B3n"
-    },
-    {
-     "fixture": "Panathinaikos x Brighton",
-     "text": "باناثينايكوس 03:00 م برايتون",
-     "href": "https://www.ysscores.com/ar/match/6112414/Panathinaikos-vs-Brighton-Hove-Albion"
-    },
-    {
      "fixture": "SC Braga x KF Egnatia",
-     "text": "سبورتينغ براغا 03:00 م إيجناتيا",
+     "text": "سبورتينغ براغا 02:00 م إيجناتيا",
      "href": "https://www.ysscores.com/ar/match/6112392/SC-Braga-vs-KF-Egnatia"
     },
     {
-     "fixture": "Pafos FC x Hearts",
-     "text": "بافوس 03:00 م هارتس",
-     "href": "https://www.ysscores.com/ar/match/6112418/Pafos-FC-vs-Heart-of-Midlothian-FC"
-    },
-    {
      "fixture": "CS Universitatea Craiova x FC Copenhagen",
-     "text": "كرايوفا 03:00 م كوبنهاغن",
+     "text": "كرايوفا 02:00 م كوبنهاغن",
      "href": "https://www.ysscores.com/ar/match/6112504/Universitatea-Craiova-vs-FC-Copenhagen"
     },
     {
-     "fixture": "CSKA Sofia x FC Thun",
-     "text": "سسكا صوفيا 03:00 م ثون",
-     "href": "https://www.ysscores.com/ar/match/6112543/CSKA-Sofia-vs-FC-Thun"
-    },
-    {
      "fixture": "KAA Gent x Brann",
-     "text": "جينت 03:00 م بران",
+     "text": "جينت 02:00 م بران",
      "href": "https://www.ysscores.com/ar/match/6112412/KAA-Gent-vs-SK-Brann"
     },
     {
      "fixture": "FK Crvena zvezda x Trabzonspor",
-     "text": "ريد ستار بلغراد 03:00 م طرابزون سبور",
+     "text": "ريد ستار بلغراد 02:00 م طرابزون سبور",
      "href": "https://www.ysscores.com/ar/match/6112409/Red-Star-Belgrade-vs-Trabzonspor"
     },
     {
      "fixture": "Twente x Kairat Almaty",
-     "text": "تفينتي أنشخيده 03:00 م كيرات",
+     "text": "تفينتي أنشخيده 02:00 م كيرات",
      "href": "https://www.ysscores.com/ar/match/6112481/FC-Twente-Enschede-vs-Kairat-Almaty"
     },
     {
      "fixture": "FC Nordsjælland x KuPS",
-     "text": "نوردشيلاند 03:00 م بالوسيور",
+     "text": "نوردشيلاند 02:00 م بالوسيور",
      "href": "https://www.ysscores.com/ar/match/6112530/FC-Nordsj%C3%A6lland-vs-Kuopion-Palloseura"
+    },
+    {
+     "fixture": "FC Midtjylland x HNK Hajduk Split",
+     "text": "ميتييلاند 02:00 م هايدوك سبليت",
+     "href": "https://www.ysscores.com/ar/match/6112407/FC-Midtjylland-vs-HNK-Hajduk-Split"
+    },
+    {
+     "fixture": "Mainz 05 x 1. FC Köln",
+     "text": "موناكو 02:00 م لينكولن ريد",
+     "href": "https://www.ysscores.com/ar/match/6112400/AS-Monaco-vs-Lincoln-Red-Imps-FC"
+    },
+    {
+     "fixture": "Manchester City x Hull City",
+     "text": "مانشستر سيتي",
+     "href": "https://www.ysscores.com/ar/team/8456/Manchester-City"
+    },
+    {
+     "fixture": "Liverpool x Tottenham",
+     "text": "ليفربول",
+     "href": "https://www.ysscores.com/ar/team/8650/Liverpool-FC"
+    },
+    {
+     "fixture": "FC Barcelona x Real Sociedad",
+     "text": "برشلونة",
+     "href": "https://www.ysscores.com/ar/team/8634/FC-Barcelona"
+    },
+    {
+     "fixture": "Al Ahly SC x Raja Casablanca",
+     "text": "الشمال 10:00 ص شباب الأهلي",
+     "href": "https://www.ysscores.com/ar/match/19052775/Al-Shamal-SC-vs-Shabab-Al-Ahli-Club"
     }
    ],
    "source": "browser-ysscores",
-   "elapsed_s": 44.4,
-   "finished_at": "2026-12-17T13:47:55.788014+02:00",
+   "elapsed_s": 226.2,
+   "finished_at": "2026-12-17T14:03:17.502934+02:00",
    "window_after": {
     "channels": 35,
     "satellites": 31,
-    "commentator": 23,
-    "referee": 43,
-    "venue": 71,
+    "commentator": 25,
+    "referee": 44,
+    "venue": 77,
     "lineups": 52,
-    "last5": 0,
-    "standings": 0
+    "last5": 77,
+    "standings": 71
    }
   },
   "fotmob": {
@@ -1835,7 +1833,7 @@
    }
   }
  },
- "updated_at": "2026-12-17T13:58:37.770365+02:00",
+ "updated_at": "2026-12-17T14:03:17.503291+02:00",
  "window": {
   "back_days": 4,
   "ahead_days": 7,
@@ -1847,7 +1845,7 @@
    "channels": 35,
    "satellites": 31,
    "commentator": 23,
-   "referee": 43,
+   "referee": 44,
    "venue": 77,
    "lineups": 52,
    "last5": 77,
@@ -1858,7 +1856,7 @@
    "channels": 35,
    "commentator": 23,
    "commentator_ar": 23,
-   "referee": 43,
+   "referee": 44,
    "referee_ar": 42,
    "venue": 77,
    "venue_ar": 72,
@@ -1873,8 +1871,8 @@
   "window": {
    "channels": 35,
    "satellites": 31,
-   "commentator": 23,
-   "referee": 43,
+   "commentator": 25,
+   "referee": 44,
    "venue": 77,
    "lineups": 52,
    "last5": 77,
@@ -1883,9 +1881,9 @@
   "all": {
    "channel": 35,
    "channels": 35,
-   "commentator": 23,
-   "commentator_ar": 23,
-   "referee": 43,
+   "commentator": 25,
+   "commentator_ar": 25,
+   "referee": 44,
    "referee_ar": 42,
    "venue": 77,
    "venue_ar": 72,
