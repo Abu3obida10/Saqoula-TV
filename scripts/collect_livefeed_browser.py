@@ -90,6 +90,26 @@ def clean_text(value):
     return cl.clean_name(value) or ""
 
 
+NAV_LABELS = ['Discover more', 'Do Not Sell or Share My Personal Information', 'More', 'Settings', 'settings', 'آخر 5 مباريات لكل فريق', 'آخر لقاءات جمعت الفريقين', 'أخبار', 'اتصل بنا', 'استكشف المدن', 'اشتر خرائط', 'اقرأ أخبار الرياضة', 'اقرأ أدلة السفر', 'اكتشاف المزيد', 'اكتشف الثقافة', 'الأخبار', 'الأندية', 'الأهداف', 'الإعدادات', 'الانتقالات', 'البث المباشر', 'الترتيب', 'الرئيسية', 'الفيديوهات', 'المباريات', 'النقاط', 'انتقالات', 'ترتيب', 'تعادل', 'فاز', 'فيديوهات', 'مباريات', 'من اليمين: آخر مباراة · اضغط على الحرف لعرض التفاصيل', 'من نحن']
+
+def is_nav_label(value):
+    text = (value or "").strip()
+    if not text:
+        return True
+    if text in NAV_LABELS or text.lower() in {x.lower() for x in NAV_LABELS}:
+        return True
+    if len(text) <= 1:
+        return True
+    if all(ch.isdigit() or ch in " .-/" for ch in text):
+        return True
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return True
+    if "·" in text or len(text) > 60:
+        return True
+    if text.startswith("تقام مباراة"):
+        return True
+    return False
+
 def parse_dialog(text, expected_total=None):
     """يستخرج القنوات من نص نافذة التفاصيل (dialog.guide-detail) اللي الموقع كشف أسماءها."""
     lines = [l.strip() for l in (text or "").splitlines() if l.strip()]
@@ -155,6 +175,8 @@ def parse_dialog(text, expected_total=None):
     out = []
     for c in channels:
         if not c.get("name") or c["name"] in ONLINE_WORDS or "Loading channels" in c["name"]:
+            continue
+        if is_nav_label(c["name"]) or is_nav_label(c.get("commentator")):
             continue
         sats = []
         for s in c.get("satellites") or []:
@@ -263,6 +285,8 @@ def fixture_channels_rows(lf_channels, match_commentator):
     for ch in lf_channels:
         name = ch.get("name") or ""
         bare = cl.bare_name(name) or name
+        if is_nav_label(bare) or is_nav_label(name):
+            continue
         online = bool(ch.get("online")) or cl.is_platform({"name": name, "online": bool(ch.get("online"))})
         name_ar = cl.channel_ar_for(bare) or (cl.platform_ar_for(name) if online else None) or (bare if cl.has_arabic(bare) else None)
         comm = ch.get("commentator") or match_commentator

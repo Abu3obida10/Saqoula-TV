@@ -379,10 +379,34 @@ def slug_id(name: str | None):
     s = re.sub(r"[^a-z0-9]+", "", s)
     return s or None
 PLATFORM_HINTS = ("app", "play", "shahid", "stc", "starz", "tod", "osn", "watch", "online", "web", "vip", "we", "youtube")
+def is_junk_channel(value) -> bool:
+    if not isinstance(value, str):
+        return False
+    text = value.strip()
+    if not text:
+        return False
+    if text in ['Discover more', 'Do Not Sell or Share My Personal Information', 'More', 'Settings', 'settings', 'آخر 5 مباريات لكل فريق', 'آخر لقاءات جمعت الفريقين', 'أخبار', 'اتصل بنا', 'استكشف المدن', 'اشتر خرائط', 'اقرأ أخبار الرياضة', 'اقرأ أدلة السفر', 'اكتشاف المزيد', 'اكتشف الثقافة', 'الأخبار', 'الأندية', 'الأهداف', 'الإعدادات', 'الانتقالات', 'البث المباشر', 'الترتيب', 'الرئيسية', 'الفيديوهات', 'المباريات', 'النقاط', 'انتقالات', 'ترتيب', 'تعادل', 'فاز', 'فيديوهات', 'مباريات', 'من اليمين: آخر مباراة · اضغط على الحرف لعرض التفاصيل', 'من نحن'] or text.lower() in {x.lower() for x in ['Discover more', 'Do Not Sell or Share My Personal Information', 'More', 'Settings', 'settings', 'آخر 5 مباريات لكل فريق', 'آخر لقاءات جمعت الفريقين', 'أخبار', 'اتصل بنا', 'استكشف المدن', 'اشتر خرائط', 'اقرأ أخبار الرياضة', 'اقرأ أدلة السفر', 'اكتشاف المزيد', 'اكتشف الثقافة', 'الأخبار', 'الأندية', 'الأهداف', 'الإعدادات', 'الانتقالات', 'البث المباشر', 'الترتيب', 'الرئيسية', 'الفيديوهات', 'المباريات', 'النقاط', 'انتقالات', 'ترتيب', 'تعادل', 'فاز', 'فيديوهات', 'مباريات', 'من اليمين: آخر مباراة · اضغط على الحرف لعرض التفاصيل', 'من نحن']}:
+        return True
+    if len(text) <= 1:
+        return True
+    if all(ch.isdigit() or ch in " .-/" for ch in text):
+        return True
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return True
+    if "·" in text or len(text) > 60:
+        return True
+    if text.startswith("تقام مباراة"):
+        return True
+    return False
+
 def make_channel_row(name, name_ar=None, commentator=None, satellites=None, online=False, source=""):
     name = clean(name)
-    if not name:
+    if not name or is_junk_channel(name):
         return None
+    if is_junk_channel(name_ar):
+        name_ar = None
+    if is_junk_channel(commentator):
+        commentator = None
     sats = satellites or []
     bare = name
     en = bare if re.search(r"[A-Za-z]", bare) else None
@@ -913,7 +937,7 @@ def site_ysscores(b: Browser, entries: list[dict], indices: list[int], cache: di
                     if i + 1 < len(lines):
                         ch = clean(lines[i])
                         cm = clean(lines[i + 1]) if i + 1 < len(lines) else None
-                        if ch and len(ch) < 60 and not ch.startswith(("http", "More")):
+                        if ch and len(ch) < 60 and not ch.startswith(("http", "More")) and not is_junk_channel(ch) and not is_junk_channel(cm):
                             ch_pairs.append({"name": ch, "commentator": cm})
         seen_ch = set()
         rows = []

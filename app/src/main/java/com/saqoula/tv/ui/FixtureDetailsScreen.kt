@@ -43,6 +43,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +60,7 @@ import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.CompetitionTable
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.FixtureSatellite
+import com.saqoula.tv.data.MatchChannel
 import com.saqoula.tv.data.GameCard
 import com.saqoula.tv.data.GameDetails
 import com.saqoula.tv.data.GameDetailsSource
@@ -85,6 +87,7 @@ import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.StandingRow
 import com.saqoula.tv.data.TeamMatch
 import com.saqoula.tv.data.TeamProfile
+import com.saqoula.tv.data.TeamProfiles
 import com.saqoula.tv.data.cleanName
 import com.saqoula.tv.data.findTick
 import com.saqoula.tv.data.hasArabicLetters
@@ -204,8 +207,20 @@ fun FixtureDetailsScreen(
         if (found != null) {
             val tables = RemoteData.standings().orEmpty()
             val followed = runCatching { SeedRepository.matches(context) }.getOrDefault(emptyList())
-            homeProfile = profileFor(followed, found.home, found.homeAr)
-            awayProfile = profileFor(followed, found.away, found.awayAr)
+            val formTable = runCatching { TeamProfiles.teamForm() }.getOrNull().orEmpty()
+            val recentResults = runCatching { TeamProfiles.recentResults() }.getOrNull().orEmpty()
+            homeProfile = withFallbackMatches(
+                profileFor(followed, found.home, found.homeAr),
+                listOfNotNull(found.home, found.homeAr),
+                formTable,
+                recentResults,
+            )
+            awayProfile = withFallbackMatches(
+                profileFor(followed, found.away, found.awayAr),
+                listOfNotNull(found.away, found.awayAr),
+                formTable,
+                recentResults,
+            )
             homeStanding = standingRowFor(tables, found.home, found.homeAr)
             awayStanding = standingRowFor(tables, found.away, found.awayAr)
             // 0.74.0: game_id الأول، وإلا الفريق + نفس اليوم ± يوم (GoalLink).
@@ -421,6 +436,7 @@ private fun FixtureDetailsBody(
                 platform = platform,
                 homeName = homeName,
                 awayName = awayName,
+                channels = cleanMatchChannels(fixture),
                 homeProfile = homeProfile,
                 awayProfile = awayProfile,
                 onOpenChannels = onOpenChannels,
@@ -754,6 +770,7 @@ private fun DetailsGrid(
     satLines: List<String>,
     commentator: String?,
     platform: String?,
+    channels: List<MatchChannel> = emptyList(),
     homeName: String,
     awayName: String,
     homeProfile: TeamProfile?,
@@ -765,73 +782,67 @@ private fun DetailsGrid(
         venueLine?.let { "الملعب" to it },
         referee?.let { "الحكم" to refLtr(it) },
         attendance?.let { "الحضور" to refLtr(it.toString()) },
-        channel?.let { "القناة" to refLtr(it) },
-        commentator?.let { "المعلق" to refLtr(it) },
         platform?.let { "المنصة" to refLtr(it) },
     )
     val homeLast = homeProfile?.lastMatches.orEmpty()
     val awayLast = awayProfile?.lastMatches.orEmpty()
+    val showLast = homeLast.isNotEmpty() || awayLast.isNotEmpty()
+    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+    val gridHeight = (screenHeight * 0.60f).let { if (it < 340.dp) 340.dp else it }
+    val channelRows = channels.ifEmpty {
+        if (channel != null) {
+            listOf(
+                MatchChannel(
+                    name = channel,
+                    nameAr = channel,
+                    nameEn = channelEn,
+                    commentator = commentator,
+                    satellites = satLines.map { FixtureSatellite(sat = it, tp = null) },
+                ),
+            )
+        } else {
+            emptyList()
+        }
+    }
 
     Row(
-        modifier = Modifier.fillMaxWidth().height(GridHeight),
+        modifier = Modifier.fillMaxWidth().height(gridHeight),
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
+        // الكارت الجانبي على اليمين: معلومات المباراة + قنوات الماتش + زر «قنوات المباراة».
         DetailSection(
             title = "معلومات المباراة",
-            modifier = Modifier.weight(1f).fillMaxHeight(),
+            modifier = Modifier.weight(if (showLast) 1.2f else 1f).fillMaxHeight(),
         ) {
             infoRows.forEach { row -> InfoRow(row.first, row.second) }
             if (venueEn != null) {
-                Text(
+                ShrinkText(
                     text = refLtr(venueEn),
                     color = Muted,
-                    fontSize = 8.sp,
-                    lineHeight = 10.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(start = 62.dp),
+                    maxFontSize = 8.sp,
+                    minFontSize = 7.sp,
+                    modifier = Modifier.fillMaxWidth().padding(start = 62.dp),
                 )
             }
-        }
-
-        DetailSection(
-            title = "القنوات الناقلة",
-            modifier = Modifier.weight(1.2f).fillMaxHeight(),
-            focusable = false,
-        ) {
-            if (channel != null) {
-                ChannelWatchRow(
-                    name = channel,
-                    nameEn = channelEn,
-                    satellite = satLines.firstOrNull(),
-                )
-            }
-            satLines.forEach { line ->
-                Text(
-                    text = refLtr(line),
-                    color = if (channel != null) Muted else SoftWhite,
-                    fontSize = MetaSize,
-                    lineHeight = MetaLine,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            if (channel == null && satLines.isEmpty()) {
-                Text(
+            Spacer(Modifier.height(3.dp))
+            if (channelRows.isEmpty()) {
+                ShrinkText(
                     text = "القناة لسه مش معلنة",
                     color = Muted,
-                    fontSize = MetaSize,
-                    maxLines = 1,
+                    maxFontSize = MetaSize,
+                    modifier = Modifier.fillMaxWidth(),
                 )
+            } else {
+                channelRows.forEach { row -> ChannelInfoBlock(row) }
             }
-            Spacer(Modifier.height(2.dp))
+            Spacer(Modifier.height(3.dp))
             OpenChannelsRow(onOpen = { onOpenChannels(channel) })
         }
 
-        if (homeLast.isNotEmpty() || awayLast.isNotEmpty()) {
+        if (showLast) {
             DetailSection(
                 title = "آخر 5 مباريات",
-                modifier = Modifier.weight(1.3f).fillMaxHeight(),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
             ) {
                 LastFiveColumn(
                     teamName = homeName,
@@ -848,6 +859,50 @@ private fun DetailsGrid(
     }
 }
 
+/** قناة واحدة في الكارت الجانبي: الاسم + المعلق/المنصة + كل قمر وتردد. */
+@Composable
+private fun ChannelInfoBlock(channel: MatchChannel) {
+    val label = channel.nameAr ?: cleanName(channel.name) ?: cleanName(channel.nameEn)
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+        verticalArrangement = Arrangement.spacedBy(1.dp),
+    ) {
+        if (!label.isNullOrBlank()) {
+            ShrinkText(
+                text = refLtr(label),
+                color = SoftWhite,
+                maxFontSize = MetaSize,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        val detail = cleanName(channel.commentator)?.let { "المعلق: $it" }
+            ?: cleanName(channel.platform)
+        if (!detail.isNullOrBlank()) {
+            ShrinkText(
+                text = refLtr(detail),
+                color = SoftWhite,
+                maxFontSize = 11.sp,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        channel.satellites.forEach { satellite ->
+            val line = listOfNotNull(satellite.sat, satellite.tp)
+                .filter { it.isNotBlank() }
+                .joinToString(" · ")
+            if (line.isNotBlank()) {
+                ShrinkText(
+                    text = refLtr(line),
+                    color = Muted,
+                    maxFontSize = 11.sp,
+                    minFontSize = 8.sp,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun InfoRow(label: String, value: String) {
     Row(
@@ -855,24 +910,56 @@ private fun InfoRow(label: String, value: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(
+        ShrinkText(
             text = label,
             color = Muted,
-            fontSize = LabelSize,
-            maxLines = 1,
+            maxFontSize = LabelSize,
+            minFontSize = 8.sp,
             modifier = Modifier.width(58.dp),
         )
-        Text(
+        ShrinkText(
             text = value,
             color = SoftWhite,
-            fontSize = MetaSize,
-            lineHeight = MetaLine,
+            maxFontSize = MetaSize,
+            minFontSize = 8.sp,
             fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
     }
+}
+
+/** سطر واحد بيصغر خطه لوحده بدل «...» — مفيش نص مقطوع في صفحة التفاصيل. */
+@Composable
+private fun ShrinkText(
+    text: String,
+    color: Color,
+    maxFontSize: androidx.compose.ui.unit.TextUnit,
+    minFontSize: androidx.compose.ui.unit.TextUnit = 8.sp,
+    fontWeight: FontWeight = FontWeight.Normal,
+    textAlign: TextAlign? = null,
+    modifier: Modifier = Modifier,
+) {
+    val length = text.length
+    val factor = when {
+        length <= 16 -> 1f
+        length <= 22 -> 0.90f
+        length <= 30 -> 0.80f
+        length <= 40 -> 0.72f
+        length <= 52 -> 0.64f
+        else -> 0.56f
+    }
+    val size = (maxFontSize.value * factor).coerceAtLeast(minFontSize.value).sp
+    Text(
+        text = text,
+        color = color,
+        fontSize = size,
+        lineHeight = (size.value + 2f).sp,
+        fontWeight = fontWeight,
+        maxLines = 1,
+        overflow = TextOverflow.Clip,
+        textAlign = textAlign,
+        modifier = modifier,
+    )
 }
 
 /** زر «قنوات» — بيفتح شاشة القنوات على قناة الماتش. */
@@ -1271,47 +1358,42 @@ private fun percentSuffix(stat: GameStatLine): String =
 
 @Composable
 private fun LastFiveColumn(teamName: String, matches: List<TeamMatch>, modifier: Modifier = Modifier) {
+    if (matches.isEmpty()) return
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(1.dp)) {
-        Text(
+        ShrinkText(
             text = refLtr(teamName),
             color = Gold,
-            fontSize = MetaSize,
+            maxFontSize = MetaSize,
             fontWeight = FontWeight.Bold,
-            maxLines = 1,
+            modifier = Modifier.fillMaxWidth(),
         )
-        if (matches.isEmpty()) {
-            Text(text = "مفيش نتائج محفوظة", color = Muted, fontSize = LabelSize, maxLines = 1)
-            return@Column
-        }
         matches.take(5).forEach { match ->
             val line = teamMatchLine(match, teamName)
             Row(
-                modifier = Modifier.fillMaxWidth().height(26.dp),
+                modifier = Modifier.fillMaxWidth().height(24.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Text(
+                ShrinkText(
                     text = refLtr(line.date),
                     color = Muted,
-                    fontSize = LabelSize,
-                    maxLines = 1,
-                    modifier = Modifier.width(56.dp),
+                    maxFontSize = LabelSize,
+                    minFontSize = 7.sp,
+                    modifier = Modifier.width(50.dp),
                 )
-                Text(
+                ShrinkText(
                     text = line.text,
                     color = SoftWhite,
-                    fontSize = MetaSize,
-                    lineHeight = MetaLine,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    maxFontSize = MetaSize,
+                    minFontSize = 8.sp,
                     modifier = Modifier.weight(1f),
                 )
-                Text(
+                ShrinkText(
                     text = line.result,
                     color = line.color,
-                    fontSize = MetaSize,
+                    maxFontSize = MetaSize,
+                    minFontSize = 9.sp,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
                 )
             }
         }
@@ -1974,6 +2056,42 @@ private fun goalTypeLabel(goal: GameGoal): String? {
         raw.contains("free") -> "ضربة حرة"
         raw.contains("volley") -> "تسديدة طايرة"
         else -> null
+    }
+}
+
+/** آخر 5 مباريات بديلة من team_form.json أو results_recent.json لو ملف الفريق فاضي. */
+private fun withFallbackMatches(
+    profile: TeamProfile?,
+    names: List<String>,
+    form: Map<String, List<TeamMatch>>,
+    recent: List<TeamMatch>,
+): TeamProfile? {
+    if (profile != null && profile.lastMatches.isNotEmpty()) return profile
+    val wanted = names.map { it.trim().lowercase() }.filter { it.isNotEmpty() }.distinct()
+    if (wanted.isEmpty()) return profile
+    val fromForm = form.entries
+        .firstOrNull { wanted.any { name -> name == it.key.trim().lowercase() } }
+        ?.value
+        .orEmpty()
+        .sortedByDescending { it.kickoff ?: "" }
+    val extras = fromForm.ifEmpty {
+        recent.filter { match ->
+            val pool = listOfNotNull(match.home, match.away, match.homeNameAr, match.awayNameAr)
+                .map { it.trim().lowercase() }
+            wanted.any { it in pool }
+        }.sortedByDescending { it.kickoff ?: "" }
+    }.take(5)
+    if (extras.isEmpty()) return profile
+    return if (profile != null) {
+        profile.copy(lastMatches = extras)
+    } else {
+        TeamProfile(
+            clubName = names.firstOrNull().orEmpty(),
+            competition = null,
+            standing = null,
+            lastMatches = extras,
+            nextMatches = emptyList(),
+        )
     }
 }
 

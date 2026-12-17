@@ -176,6 +176,27 @@ def clean_name(raw: str | None) -> str | None:
     return text or None
 
 
+def is_nav_label(value) -> bool:
+    if not isinstance(value, str):
+        return False
+    text = value.strip()
+    if not text:
+        return False
+    if text in ['Discover more', 'Do Not Sell or Share My Personal Information', 'More', 'Settings', 'settings', 'آخر 5 مباريات لكل فريق', 'آخر لقاءات جمعت الفريقين', 'أخبار', 'اتصل بنا', 'استكشف المدن', 'اشتر خرائط', 'اقرأ أخبار الرياضة', 'اقرأ أدلة السفر', 'اكتشاف المزيد', 'اكتشف الثقافة', 'الأخبار', 'الأندية', 'الأهداف', 'الإعدادات', 'الانتقالات', 'البث المباشر', 'الترتيب', 'الرئيسية', 'الفيديوهات', 'المباريات', 'النقاط', 'انتقالات', 'ترتيب', 'تعادل', 'فاز', 'فيديوهات', 'مباريات', 'من اليمين: آخر مباراة · اضغط على الحرف لعرض التفاصيل', 'من نحن'] or text.lower() in {x.lower() for x in ['Discover more', 'Do Not Sell or Share My Personal Information', 'More', 'Settings', 'settings', 'آخر 5 مباريات لكل فريق', 'آخر لقاءات جمعت الفريقين', 'أخبار', 'اتصل بنا', 'استكشف المدن', 'اشتر خرائط', 'اقرأ أخبار الرياضة', 'اقرأ أدلة السفر', 'اكتشاف المزيد', 'اكتشف الثقافة', 'الأخبار', 'الأندية', 'الأهداف', 'الإعدادات', 'الانتقالات', 'البث المباشر', 'الترتيب', 'الرئيسية', 'الفيديوهات', 'المباريات', 'النقاط', 'انتقالات', 'ترتيب', 'تعادل', 'فاز', 'فيديوهات', 'مباريات', 'من اليمين: آخر مباراة · اضغط على الحرف لعرض التفاصيل', 'من نحن']}:
+        return True
+    if len(text) <= 1:
+        return True
+    if all(ch.isdigit() or ch in " .-/" for ch in text):
+        return True
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return True
+    if "·" in text or len(text) > 60:
+        return True
+    if text.startswith("تقام مباراة"):
+        return True
+    return False
+
+
 def cairo_zone():
     if ZoneInfo is None:
         return CAIRO_FALLBACK
@@ -304,7 +325,7 @@ def parse_rows(page: str) -> tuple[list[dict], float]:
         channels: list[dict] = []
         for chunk in body.split('<div class="sch-ch-row">')[1:]:
             name = clean_name(CH_NAME_RE.search(chunk).group(1)) if CH_NAME_RE.search(chunk) else None
-            if not name:
+            if not name or is_nav_label(name):
                 continue
             online = bool(CH_ONLINE_RE.search(chunk))
             sats = [clean_name(item) for item in CH_SAT_RE.findall(chunk)]
@@ -363,13 +384,13 @@ def parse_full_channels(raw):
         for entry in data:
             if isinstance(entry, str):
                 name = clean_name(entry)
-                if name:
+                if name and not is_nav_label(name):
                     out.append({"name": name, "online": False, "satellites": [], "commentator": None})
                 continue
             if not isinstance(entry, dict):
                 continue
             name = clean_name(text_of(entry.get("name") or entry.get("channel") or entry.get("channel_name") or ""))
-            if not name:
+            if not name or is_nav_label(name):
                 continue
             sats = []
             raw_sats = entry.get("satellites") or []

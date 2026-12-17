@@ -1381,7 +1381,7 @@
      "sat": null,
      "freq": null,
      "modulation": null,
-     "commentator": "SES 108.3E",
+     "commentator": null,
      "online": true,
      "satellites": []
     }
@@ -2355,7 +2355,7 @@
      "sat": null,
      "freq": null,
      "modulation": null,
-     "commentator": "SES 108.3E",
+     "commentator": null,
      "online": true,
      "satellites": []
     }
