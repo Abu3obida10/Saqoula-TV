@@ -1,0 +1,99 @@
+name: fix livefeed6
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Patch api
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('scripts/collect_livefeed_api.py')
+          s = p.read_text(encoding='utf-8')
+          if 'import time' not in s:
+              s = s.replace('import sys', 'import sys\nimport time', 1)
+          block = re.compile(r'    if ids:.*?\n    fx = json\.loads', re.S)
+          new_block = '\n'.join([
+              '    if ids:',
+              '        idmap = {}',
+              '        for scope_id in ids:',
+              '            time.sleep(2)',
+              '            jar2 = http.cookiejar.CookieJar()',
+              '            op2 = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar2))',
+              '            try:',
+              '                pg = get(URL, op2).read().decode("utf-8", "replace")',
+              '                m2 = re.search(r\'<meta[^>]*id="fk-challenge"[^>]*>\', pg)',
+              '                ch = None',
+              '                if m2:',
+              '                    cm = re.search(r\'content="([^"]+)"\', m2.group(0))',
+              '                    ch = cm.group(1) if cm else None',
+              '                g2 = get("https://live-feed.net/api/gallery/guide", op2, {"If-None-Match": "\\"" + revision + "\\""})',
+              '                rev2 = g2.headers.get("x-gallery-revision") or revision',
+              '                if g2.headers.get("x-gallery-challenge"):',
+              '                    ch = g2.headers.get("x-gallery-challenge")',
+              '                g2.read()',
+              '                if not ch:',
+              '                    print("no challenge", scope_id)',
+              '                    continue',
+              '                sreq = urllib.request.Request("https://live-feed.net/api/key/session", data=ch.encode(), headers={"User-Agent": UA, "Content-Type": "text/plain;charset=UTF-8", "Origin": "https://live-feed.net", "Referer": URL}, method="POST")',
+              '                op2.open(sreq, timeout=45).read()',
+              '                payload = {"mode": "details", "matches": [str(scope_id)], "revision": rev2}',
+              '                body = json.dumps(payload).encode()',
+              '                hdrs = {"User-Agent": UA, "Content-Type": "application/json", "Accept": "*/*", "Origin": "https://live-feed.net", "Referer": URL}',
+              '                req = urllib.request.Request("https://live-feed.net/api/gallery/guide/channels", data=body, headers=hdrs, method="POST")',
+              '                raw = op2.open(req, timeout=45).read().decode("utf-8", "replace")',
+              '                part = json.loads(raw)',
+              '                if isinstance(part, dict):',
+              '                    idmap.update(part)',
+              '                print("ok", scope_id, len(raw), list(part.keys())[:2] if isinstance(part, dict) else None)',
+              '            except Exception as error:',
+              '                print("err", scope_id, type(error).__name__, str(error)[:80])',
+              '    fx = json.loads',
+          ])
+          s, n = block.subn(new_block, s, count=1)
+          assert n == 1
+          p.write_text(s, encoding='utf-8')
+          print('patched v6')
+          PY
+          python3 -m py_compile scripts/collect_livefeed_api.py
+
+      - name: Run collect
+        run: |
+          set +e
+          python3 scripts/collect_livefeed_api.py
+          echo "api_exit=$?"
+          python3 scripts/build_channels_catalog.py
+          echo "catalog_exit=$?"
+          python3 - <<'PY'
+          import json
+          fx = json.load(open('docs/data/fixtures.json', encoding='utf-8'))
+          for m in fx.get('matches', []):
+              if m.get('home') == 'Real Ávila':
+                  print('AVILA channels:', len(m.get('channels') or []), 'livefeed:', m.get('livefeed_channels_count'))
+                  for c in (m.get('channels') or []):
+                      print(' -', c.get('name'), '|', c.get('name_ar'), '|', c.get('kind'), '|', [(s.get('satellite'), s.get('tp')) for s in (c.get('satellites') or [])])
+          PY
+
+      - name: Commit and push
+        run: |
+          git rm -f .github/workflows/fix-livefeed6.yml || true
+          git config user.name saqoula-bot
+          git config user.email actions@users.noreply.github.com
+          git add -A
+          git commit -m "livefeed: fresh session per scope + sleep 2s + data" || true
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git pull --rebase -X theirs || true
+            sleep 5
+          done
+          exit 1
