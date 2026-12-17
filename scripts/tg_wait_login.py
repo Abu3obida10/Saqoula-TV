@@ -263,5 +263,26 @@ async def wait_login() -> int:
             pass
 
 
+def _parse_folder_args() -> tuple[str, str]:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="يبعت كود تيليجرام ويسجّل الدخول في نفس الجلسة")
+    parser.add_argument(
+        "--folder",
+        default=os.environ.get("TG_USERBOT_FOLDER") or "",
+        help="اسم فولدر تيليجرام اللي السحب هيشتغل عليه بعد الدخول (مثلاً Gool)",
+    )
+    parser.add_argument(
+        "--folder-id",
+        default=os.environ.get("TG_USERBOT_FOLDER_ID") or "",
+        help="folder id احتياطي لو اسم الفولدر مش مطابق",
+    )
+    args, _unknown = parser.parse_known_args()
+    return (args.folder or "", args.folder_id or "")
+
+
 if __name__ == "__main__":
+    _folder, _folder_id = _parse_folder_args()
+    if _folder or _folder_id:
+        print(f"folder_target: {_folder or _folder_id}")
     sys.exit(asyncio.run(wait_login()))

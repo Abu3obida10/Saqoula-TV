@@ -9,7 +9,8 @@
 الأوامر:
   python scripts/tg_userbot_goals.py send_code            # يبعت كود التحقق (أو يقول session_ok لو الجلسة موجودة)
   python scripts/tg_userbot_goals.py login --code 12345   # يكمّل الدخول ويحفظ الجلسة مشفّرة
-  python scripts/tg_userbot_goals.py scrape               # يسحب الأهداف ويدمجها في goal_clips.json
+  python scripts/tg_userbot_goals.py scrape               # يسحب الأهداف من كل الشاتات
+  python scripts/tg_userbot_goals.py scrape --folder Gool # يسحب شاتات فولدر «Gool» بس (المصدر الرئيسي)
 
 السرية: الريبو عام. جلسة تيليجرام و phone_code_hash بيتخزنوا مشفّرين في ملف
 حالة (TG_AUTH_FILE، الافتراضي .tg-auth/state.enc) بمفتاح مشتق من TG_API_HASH،
@@ -18,7 +19,7 @@
 
 متغيرات البيئة: TG_API_ID · TG_API_HASH · TG_PHONE · TG_CODE · TG_PASSWORD (لو
 الحساب عليه كلمة سر خطوتين) · TG_AUTH_FILE · TG_USERBOT_MSG_LIMIT ·
-TG_USERBOT_MAX_DOWNLOADS · TG_USERBOT_MAX_MB.
+TG_USERBOT_MAX_DOWNLOADS · TG_USERBOT_MAX_MB · TG_USERBOT_FOLDER · TG_USERBOT_FOLDER_ID.
 """
 
 from __future__ import annotations
@@ -372,7 +373,120 @@ def merge_clip(clips: dict, loose_index: dict, candidate: dict, handle: str, pos
     return False
 
 
-async def cmd_scrape() -> int:
+def _folder_title(folder) -> str:
+    title = getattr(folder, "title", "") or ""
+    if hasattr(title, "text"):
+        title = title.text or ""
+    return str(title).strip()
+
+
+def _folder_peer_ids(folder, attr: str) -> list[int]:
+    ids: list[int] = []
+    for peer in getattr(folder, attr, None) or []:
+        pid = None
+        for name in ("channel_id", "chat_id", "user_id"):
+            pid = getattr(peer, name, None)
+            if pid:
+                break
+        if pid:
+            ids.append(int(pid))
+    return ids
+
+
+async def _resolve_folder(client, name: str, folder_id: int | None, errors: list[dict]):
+    """يدور على فولدر تيليجرام بالاسم (Gool) وبعدها بالـfolder id كـfallback."""
+    from telethon.tl.functions.messages import GetDialogFiltersRequest
+
+    filters = []
+    try:
+        result = await client(GetDialogFiltersRequest())
+        raw_filters = getattr(result, "filters", None)
+        if raw_filters is None:
+            raw_filters = result if isinstance(result, list) else []
+        filters = list(raw_filters or [])
+    except Exception as error:  # noqa: BLE001
+        errors.append({"channel": "folder_filters", "error": type(error).__name__})
+        print(f"dialog_filters_failed: {type(error).__name__}")
+
+    wanted = (name or "").strip().lower()
+    chosen = None
+    if wanted:
+        for folder in filters:
+            if _folder_title(folder).lower() == wanted:
+                chosen = folder
+                break
+        if chosen is None:
+            for folder in filters:
+                if wanted in _folder_title(folder).lower():
+                    chosen = folder
+                    break
+        if chosen is None and wanted.isdigit():
+            for folder in filters:
+                if int(getattr(folder, "id", -1)) == int(wanted):
+                    chosen = folder
+                    break
+    if chosen is None and folder_id is not None:
+        for folder in filters:
+            if int(getattr(folder, "id", -1)) == int(folder_id):
+                chosen = folder
+                break
+    titles = [f"{_folder_title(f)}({getattr(f, 'id', '?')})" for f in filters]
+    return chosen, titles
+
+
+async def _folder_entities(client, folder, errors: list[dict]):
+    """قنوات/جروبات الفولدر — من include_peers/pinned_peers وبعدها fallback بالـdialogs."""
+    fid = int(getattr(folder, "id", 0) or 0)
+    excluded = set(_folder_peer_ids(folder, "exclude_peers"))
+    entities: list[object] = []
+    seen: set[int] = set()
+
+    for attr in ("include_peers", "pinned_peers"):
+        for peer in getattr(folder, attr, None) or []:
+            if getattr(peer, "user_id", None):
+                continue  # الفولدر ده قنوات أهداف — الحسابات الشخصية مش هدف
+            try:
+                entity = await client.get_entity(peer)
+            except Exception as error:  # noqa: BLE001
+                errors.append({"channel": "folder_peer", "error": type(error).__name__})
+                continue
+            pid = int(getattr(entity, "id", 0) or 0)
+            if not pid or pid in seen or pid in excluded:
+                continue
+            if not (getattr(entity, "title", None) or getattr(entity, "username", None)):
+                continue
+            seen.add(pid)
+            entities.append(entity)
+
+    # fallback: أي dialog واخد نفس folder id (لو نسخة تيليجرام ما رجّعتش peers)
+    try:
+        async for dialog in client.iter_dialogs():
+            entity = dialog.entity
+            pid = int(getattr(entity, "id", 0) or 0)
+            if not pid or pid in seen or pid in excluded:
+                continue
+            if not (getattr(dialog, "is_channel", False) or getattr(dialog, "is_group", False)):
+                continue
+            d_folder = getattr(dialog, "folder_id", None)
+            if d_folder is None:
+                d_folder = getattr(dialog, "folder", None)
+            if d_folder is None:
+                continue
+            if hasattr(d_folder, "id"):
+                d_folder = d_folder.id
+            try:
+                if int(d_folder) != fid:
+                    continue
+            except (TypeError, ValueError):
+                continue
+            seen.add(pid)
+            entities.append(entity)
+    except Exception as error:  # noqa: BLE001
+        errors.append({"channel": "dialogs", "error": type(error).__name__})
+    return entities
+
+
+async def cmd_scrape(folder_name: str = "", folder_id: int | None = None) -> int:
     from telethon import TelegramClient
     from telethon.sessions import StringSession
 
@@ -401,47 +515,83 @@ async def cmd_scrape() -> int:
         now = dt.datetime.now(CAIRO)
         cutoff = now - dt.timedelta(hours=CUTOFF_HOURS)
 
-        # 1) القنوات العامة من فهرس collect_telegram
-        sources = load_json(SOURCES_PATH, {})
-        handles: list[str] = []
-        if isinstance(sources, dict):
-            for item in sources.get("channels") or []:
-                if isinstance(item, dict) and item.get("handle") and item.get("kind") != "private":
-                    handles.append(item["handle"])
-        if not handles:
-            handles = [seed["handle"] for seed in SEED_CHANNELS]
-
         targets: list[tuple[object, str, bool]] = []
         seen_ids: set[int] = set()
         errors: list[dict] = []
+        folder_mode = bool((folder_name or "").strip()) or folder_id is not None
+        folder_info = None
 
-        for handle in handles:
-            try:
-                entity = await client.get_entity(handle)
-            except Exception as error:  # noqa: BLE001
-                errors.append({"channel": handle, "error": type(error).__name__})
-                continue
-            pid = int(entity.id)
-            if pid in seen_ids:
-                continue
-            seen_ids.add(pid)
-            targets.append((entity, handle, False))
+        if folder_mode:
+            # وضع الفولدر: شاتات فولدر «Gool» هي قايمة المصادر الرئيسية بدل كل الـdialogs
+            chosen, titles = await _resolve_folder(client, (folder_name or "").strip(), folder_id, errors)
+            if chosen is None:
+                print("folder_not_found: " + (", ".join(titles[:20]) or "مفيش فولدرز"))
+                print(f"folder_wanted: name={folder_name!r} id={folder_id!r}")
+                return 4
+            folder_entities = await _folder_entities(client, chosen, errors)
+            folder_info = {
+                "name": _folder_title(chosen),
+                "id": int(getattr(chosen, "id", 0) or 0),
+                "channels": [],
+            }
+            for entity in folder_entities:
+                pid = int(entity.id)
+                if pid in seen_ids:
+                    continue
+                seen_ids.add(pid)
+                handle = _channel_label(entity)
+                is_private = not bool(getattr(entity, "username", None))
+                targets.append((entity, handle, is_private))
+                folder_info["channels"].append(
+                    {
+                        "label": handle,
+                        "username": getattr(entity, "username", None),
+                        "id": pid,
+                        "is_private": is_private,
+                    }
+                )
+            print(
+                f"folder_ok: {folder_info['name']} (id={folder_info['id']}) | "
+                f"{len(targets)} شات في الفولدر"
+            )
+        else:
+            # 1) القنوات العامة من فهرس collect_telegram
+            sources = load_json(SOURCES_PATH, {})
+            handles: list[str] = []
+            if isinstance(sources, dict):
+                for item in sources.get("channels") or []:
+                    if isinstance(item, dict) and item.get("handle") and item.get("kind") != "private":
+                        handles.append(item["handle"])
+            if not handles:
+                handles = [seed["handle"] for seed in SEED_CHANNELS]
 
-        # 2) كل قنوات ومجموعات الحساب (منها اللي مش ليها username = خاصة)
-        try:
-            async for dialog in client.iter_dialogs():
-                entity = dialog.entity
-                if not (dialog.is_channel or dialog.is_group):
+            for handle in handles:
+                try:
+                    entity = await client.get_entity(handle)
+                except Exception as error:  # noqa: BLE001
+                    errors.append({"channel": handle, "error": type(error).__name__})
                     continue
                 pid = int(entity.id)
                 if pid in seen_ids:
                     continue
                 seen_ids.add(pid)
-                targets.append(
-                    (entity, _channel_label(entity), not bool(getattr(entity, "username", None)))
-                )
-        except Exception as error:  # noqa: BLE001
-            errors.append({"channel": "dialogs", "error": type(error).__name__})
+                targets.append((entity, handle, False))
+
+            # 2) كل قنوات ومجموعات الحساب (منها اللي مش ليها username = خاصة)
+            try:
+                async for dialog in client.iter_dialogs():
+                    entity = dialog.entity
+                    if not (dialog.is_channel or dialog.is_group):
+                        continue
+                    pid = int(entity.id)
+                    if pid in seen_ids:
+                        continue
+                    seen_ids.add(pid)
+                    targets.append(
+                        (entity, _channel_label(entity), not bool(getattr(entity, "username", None)))
+                    )
+            except Exception as error:  # noqa: BLE001
+                errors.append({"channel": "dialogs", "error": type(error).__name__})
 
         fixtures_payload = load_json(DATA_DIR / "fixtures.json", {})
         fixtures_matches = fixtures_payload.get("matches") if isinstance(fixtures_payload, dict) else None
@@ -652,9 +802,23 @@ async def cmd_scrape() -> int:
         save_json(DATA_DIR / "goal_clips.json", payload_for(kept))
 
         private_targets = sum(1 for _, _, is_private in targets if is_private)
+        if folder_info is not None:
+            save_json(
+                DATA_DIR / "telegram_goal_folder.json",
+                {
+                    "updated_at": iso(now),
+                    "note": "شاتات فولدر الأهداف في تيليجرام — قايمة المصادر الرئيسية للسحب",
+                    "folder": folder_info["name"],
+                    "folder_id": folder_info["id"],
+                    "channels_count": len(folder_info["channels"]),
+                    "channels": folder_info["channels"],
+                },
+            )
         payload = {
             "updated_at": iso(now),
             "mode": "userbot",
+            "scrape_mode": "folder" if folder_mode else "all",
+            "folder": folder_info,
             "note": "أهداف سحبها حساب تيليجرام صاحب المشروع (Telethon) — قنوات عامة وخاصة، "
                     "بالفيديو الكامل. الدمج في goal_clips.json على مفتاح (الفريقين + الدقيقة + اللاعب).",
             "channels_scanned": scanned,
@@ -697,7 +861,17 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("send_code", help="يبعت كود التحقق (أو يقول session_ok لو الجلسة موجودة)")
     login_parser = sub.add_parser("login", help="يكمّل الدخول بكود التحقق ويحفظ الجلسة مشفّرة")
     login_parser.add_argument("--code", default="", help="كود التحقق")
-    sub.add_parser("scrape", help="يسحب الأهداف من القنوات العامة والخاصة ويدمجها")
+    scrape_parser = sub.add_parser("scrape", help="يسحب الأهداف من القنوات العامة والخاصة ويدمجها")
+    scrape_parser.add_argument(
+        "--folder",
+        default=os.environ.get("TG_USERBOT_FOLDER") or "",
+        help="اسم فولدر تيليجرام (مثلاً Gool) — يسحب شاتاته بس بدل كل الـdialogs",
+    )
+    scrape_parser.add_argument(
+        "--folder-id",
+        default=os.environ.get("TG_USERBOT_FOLDER_ID") or "",
+        help="folder id احتياطي لو اسم الفولدر مش مطابق",
+    )
     args = parser.parse_args(argv)
 
     if args.command == "send_code":
@@ -706,7 +880,15 @@ def main(argv: list[str] | None = None) -> int:
         code = (args.code or os.environ.get("TG_CODE") or "").strip().replace(" ", "")
         return asyncio.run(cmd_login(code))
     if args.command == "scrape":
-        return asyncio.run(cmd_scrape())
+        folder_id = None
+        raw_fid = str(getattr(args, "folder_id", "") or "").strip()
+        if raw_fid:
+            try:
+                folder_id = int(raw_fid)
+            except ValueError:
+                print(f"folder_id_invalid: {raw_fid}")
+                return 2
+        return asyncio.run(cmd_scrape(getattr(args, "folder", "") or "", folder_id))
     parser.print_help()
     return 1
 
