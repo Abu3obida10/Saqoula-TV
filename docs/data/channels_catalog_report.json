@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T09:19:58Z",
+  "generated_at_utc": "2026-12-17T09:21:58Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -43,7 +43,7 @@
     "with_channels": 35,
     "with_satellites": 30,
     "without_channels": 42,
-    "channel_entries": 109,
+    "channel_entries": 108,
     "matched_by_worker": {
       "unmatched": 38,
       "fuzzy": 4,
@@ -56,6 +56,8 @@
   },
   "channels_resolution": {
     "exact": 108,
+    "livefeed:none": 1,
+    "livefeed:exact": 7,
     "none": 1
   },
   "without_channel": [

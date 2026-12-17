@@ -3,7 +3,7 @@
     {
       "match": "Cádiz x Sporting",
       "scope": "0",
-      "channels": 0,
+      "channels": 8,
       "matched": "Cadiz CF"
     },
     {
@@ -109,6 +109,6 @@
       "matched": null
     }
   ],
-  "updated": 0,
+  "updated": 1,
   "revision": "572100aeaa0859e61272e587"
 }
