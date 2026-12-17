@@ -1,0 +1,27 @@
+name: Header clip patch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch on latest main
+        run: |
+          git config user.name "saqoula-fix"
+          git config user.email "actions@users.noreply.github.com"
+          echo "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" | base64 -d | gunzip > /tmp/p.py
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 /tmp/p.py .
+            git rm -q .github/workflows/hdr-fix.yml
+            git add app/src/main/java/com/saqoula/tv/ui app/build.gradle.kts
+            if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+            git commit -m "fix(ui): solid header band + clipped scroll in every screen"
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 5
+          done
+          exit 1
