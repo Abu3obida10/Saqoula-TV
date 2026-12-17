@@ -450,6 +450,7 @@ def load_telegram_items(now: dt.datetime) -> list[dict]:
                 "summary_ar": row.get("summary_ar") or "",
                 "body_ar": row.get("body_ar") or "",
                 "fingerprint": row.get("fingerprint") or "",
+                "ocr": bool(row.get("ocr")),
                 "source_kind": "telegram",
             })
     return items
@@ -564,13 +565,16 @@ def main() -> int:
     bounded: list[dict] = []
     for item in unique_items:
         label = item.get("label") or "?"
-        if per_source.get(label, 0) >= MAX_PER_SOURCE:
+        if per_source.get(label, 0) >= MAX_PER_SOURCE and not item.get("ocr"):
             continue
         per_source[label] = per_source.get(label, 0) + 1
         bounded.append(item)
 
     bounded.sort(key=lambda row: row["published"], reverse=True)
-    selected = bounded[:MAX_ITEMS]
+    ocr_items = [item for item in bounded if item.get("ocr")]
+    other_items = [item for item in bounded if not item.get("ocr")]
+    selected = sorted(ocr_items + other_items[: max(0, MAX_ITEMS - len(ocr_items))],
+                      key=lambda row: row["published"], reverse=True)
 
     if not args.no_fulltext:
         targets = [item for item in selected if item["link"].startswith("http")][: args.max_fulltext]

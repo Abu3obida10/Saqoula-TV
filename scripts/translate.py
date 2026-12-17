@@ -635,14 +635,15 @@ class Runner:
                     item[target_key] = arabic
                     self._note_field(filename, target_key)
                     stats["langs"][detected] = stats["langs"].get(detected, 0) + 1
+            if not item.get("title_ar"):
+                item["title_ar"] = item.get("title") or ""
             if not item.get("summary_ar"):
-                body_ar = item.get("body_ar") or item.get("summary") or item.get("body")
-                if isinstance(body_ar, str) and body_ar:
-                    item["summary_ar"] = body_ar[:400]
+                fallback = (item.get("body_ar") or item.get("summary") or item.get("body")
+                            or item.get("title_ar") or item.get("title"))
+                if isinstance(fallback, str) and fallback:
+                    item["summary_ar"] = fallback[:400]
             if not item.get("body_ar"):
-                body_src = item.get("full_text") or item.get("body") or item.get("summary")
-                if isinstance(body_src, str) and body_src and not looks_translatable(body_src):
-                    item["body_ar"] = body_src
+                item["body_ar"] = item.get("summary_ar") or item.get("title_ar") or item.get("title") or ""
             item["lang"] = detected or detect_lang(clean_text(item.get("title") or ""))
         write_json(path, payload)
 
