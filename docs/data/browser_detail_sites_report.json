@@ -197,34 +197,43 @@
    }
   },
   "fotmob": {
-   "status": "ok_no_match",
+   "status": "blocked",
    "url": "https://www.fotmob.com/",
    "matched": 0,
    "details": 0,
    "fields_added": 0,
    "channels_added": 0,
-   "notes": [],
-   "captured": 24,
-   "next_data": 7,
+   "notes": [
+    "home_page_blocked",
+    "blocked_day:2026-12-17:404",
+    "blocked_day:2026-12-18:404",
+    "blocked_day:2026-12-19:404",
+    "blocked_day:2026-12-20:404",
+    "blocked_day:2026-12-22:404",
+    "blocked_day:2026-12-23:404",
+    "blocked_day:2026-12-24:404"
+   ],
+   "captured": 42,
+   "next_data": 0,
    "days_ok": 0,
    "http_status": 200,
-   "blocked": false,
-   "headed": false,
-   "challenge_passed": null,
+   "blocked": true,
+   "headed": true,
+   "challenge_passed": false,
    "fotmob_matches_seen": 0,
    "match_samples": [],
    "source": "browser-fotmob",
-   "elapsed_s": 101.2,
-   "finished_at": "2026-12-17T13:49:45.434738+02:00",
+   "elapsed_s": 552.6,
+   "finished_at": "2026-12-17T14:12:32.190641+02:00",
    "window_after": {
     "channels": 35,
     "satellites": 31,
-    "commentator": 23,
-    "referee": 43,
-    "venue": 71,
+    "commentator": 25,
+    "referee": 44,
+    "venue": 77,
     "lineups": 52,
-    "last5": 0,
-    "standings": 0
+    "last5": 77,
+    "standings": 71
    }
   },
   "365scores": {
@@ -1833,7 +1842,7 @@
    }
   }
  },
- "updated_at": "2026-12-17T14:03:17.503291+02:00",
+ "updated_at": "2026-12-17T14:12:32.190872+02:00",
  "window": {
   "back_days": 4,
   "ahead_days": 7,
@@ -1844,7 +1853,7 @@
   "window": {
    "channels": 35,
    "satellites": 31,
-   "commentator": 23,
+   "commentator": 25,
    "referee": 44,
    "venue": 77,
    "lineups": 52,
@@ -1854,8 +1863,8 @@
   "all": {
    "channel": 35,
    "channels": 35,
-   "commentator": 23,
-   "commentator_ar": 23,
+   "commentator": 25,
+   "commentator_ar": 25,
    "referee": 44,
    "referee_ar": 42,
    "venue": 77,
