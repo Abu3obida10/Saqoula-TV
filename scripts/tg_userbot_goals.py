@@ -145,6 +145,7 @@ def _api() -> tuple[int, str, str]:
 
 async def cmd_send_code() -> int:
     from telethon import TelegramClient
+    from telethon.errors import ApiIdInvalidError, FloodWaitError
     from telethon.sessions import StringSession
 
     api_id, api_hash, phone = _api()
@@ -172,10 +173,22 @@ async def cmd_send_code() -> int:
     try:
         sent = await client.send_code_request(phone)
         phone_code_hash = sent.phone_code_hash
+        pending_session = client.session.save()
+    except FloodWaitError as error:
+        print(f"flood_wait: {error.seconds}s")
+        gh_output(status=f"flood_wait:{error.seconds}")
+        return 5
+    except ApiIdInvalidError:
+        print("api_id_invalid")
+        gh_output(status="api_id_invalid")
+        return 6
+    except Exception as error:  # noqa: BLE001
+        print(f"send_code_failed: {type(error).__name__}")
+        return 7
     finally:
         await client.disconnect()
 
-    save_state({"phone": phone, "phone_code_hash": phone_code_hash})
+    save_state({"phone": phone, "phone_code_hash": phone_code_hash, "pending_session": pending_session})
     print("code_sent")
     gh_output(status="code_sent")
     return 0
@@ -184,6 +197,8 @@ async def cmd_send_code() -> int:
 async def cmd_login(code: str) -> int:
     from telethon import TelegramClient
     from telethon.errors import (
+        ApiIdInvalidError,
+        FloodWaitError,
         PhoneCodeExpiredError,
         PhoneCodeInvalidError,
         SessionPasswordNeededError,
@@ -200,7 +215,8 @@ async def cmd_login(code: str) -> int:
         print("no_pending_code: شغّل send_code الأول")
         return 2
 
-    client = TelegramClient(StringSession(), api_id, api_hash, connection_retries=3, timeout=30)
+    pending_session = state.get("pending_session") or ""
+    client = TelegramClient(StringSession(pending_session), api_id, api_hash, connection_retries=3, timeout=30)
     await client.connect()
     try:
         try:
@@ -208,12 +224,22 @@ async def cmd_login(code: str) -> int:
         except SessionPasswordNeededError:
             password = os.environ.get("TG_PASSWORD") or ""
             if not password:
+                try:  # نكمّل من نفس الجلسة لو كلمة السر اتكتبت بعدين
+                    save_state({"phone": phone, "pending_session": client.session.save()})
+                except Exception:  # noqa: BLE001
+                    pass
                 print("needs_2fa: الحساب عليه كلمة سر خطوتين — محتاج TG_PASSWORD")
                 return 4
             await client.sign_in(password=password)
         except (PhoneCodeInvalidError, PhoneCodeExpiredError) as error:
             print(f"code_rejected: {type(error).__name__}")
             return 3
+        except FloodWaitError as error:
+            print(f"flood_wait: {error.seconds}s")
+            return 5
+        except ApiIdInvalidError:
+            print("api_id_invalid")
+            return 6
         if not await client.is_user_authorized():
             print("login_failed")
             return 3
