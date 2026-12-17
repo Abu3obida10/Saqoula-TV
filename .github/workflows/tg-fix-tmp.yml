@@ -17,19 +17,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Apply fix
+      - name: Apply script fix
         run: |
           python3 scripts/_tg_fix_tmp.py
           python3 -m py_compile scripts/tg_userbot_goals.py
-      - name: Commit and push
+      - name: Commit and push script
         run: |
           git config user.name "saqoula-telegram"
           git config user.email "actions@users.noreply.github.com"
-          rm -f scripts/_tg_fix_tmp.py .github/workflows/tg-fix-tmp.yml
           for attempt in 1 2 3; do
             git fetch origin main
             git reset origin/main
-            git add -A scripts/tg_userbot_goals.py .github/workflows/tg-userbot.yml scripts/_tg_fix_tmp.py .github/workflows/tg-fix-tmp.yml
+            git add -A scripts/tg_userbot_goals.py
             git commit -m "telegram userbot: save pending session with phone_code_hash + FloodWait/2FA/API_ID_INVALID handling"
             if git push origin HEAD:main; then exit 0; fi
             sleep 12

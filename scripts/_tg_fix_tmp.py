@@ -129,16 +129,4 @@ s = rep(s,
 ''', "login body")
 
 p.write_text(s, encoding="utf-8")
-
-w = pathlib.Path(".github/workflows/tg-userbot.yml")
-y = w.read_text(encoding="utf-8")
-y = rep(y,
-'''      TG_AUTH_FILE: ".tg-auth/state.enc"
-      TG_CODE: ${{ inputs.code }}
-''',
-'''      TG_AUTH_FILE: ".tg-auth/state.enc"
-      TG_CODE: ${{ inputs.code }}
-      TG_PASSWORD: ${{ secrets.TG_PASSWORD }}
-''', "workflow env")
-w.write_text(y, encoding="utf-8")
 print("patched ok")
