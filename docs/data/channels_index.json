@@ -1,10 +1,10 @@
 {
   "schema": "saqoula-channels-index/1",
-  "generated_at_utc": "2026-12-17T02:51:25Z",
+  "generated_at_utc": "2026-12-17T08:56:07Z",
   "note": "خريطة اسم القناة → كل أقمارها وتردداتها. by_name مفتاحه الاسم بعد التنضيف (من غير تشكيل ولا مسافات، والهمزات متوحدة) والقيمة معرّف القناة في channels.json.",
   "counts": {
-    "channels": 924,
-    "names": 1060
+    "channels": 942,
+    "names": 1078
   },
   "channels": {
     "vamos": {
@@ -205,6 +205,13 @@
     },
     "afsports": {
       "name_ar": "AF Sports",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
+    "ant1": {
+      "name_ar": "ANT 1",
       "name_en": null,
       "platform": "unknown",
       "kind": "discovered",
@@ -1891,6 +1898,13 @@
           "verified": false
         }
       ]
+    },
+    "arenasport9hrv": {
+      "name_ar": "Arena Sport 9 HRV",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
     },
     "arenatenis": {
       "name_ar": null,
@@ -6785,56 +6799,6 @@
         }
       ]
     },
-    "jojsport": {
-      "name_ar": null,
-      "name_en": "JOJ Sport",
-      "platform": null,
-      "kind": null,
-      "satellites": [
-        {
-          "satellite": "Thor 7",
-          "position": "0.8W",
-          "frequency": 12149.8,
-          "polarity": "V",
-          "symbol_rate": 30000,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Conax Irdeto 2",
-          "service_name": "JOJ Sport HD",
-          "transponder_id": "thor-7-121498v",
-          "primary": true,
-          "verified": false
-        },
-        {
-          "satellite": "Astra 3C",
-          "position": "23.5E",
-          "frequency": 12265.6,
-          "polarity": "H",
-          "symbol_rate": 29900,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Conax Irdeto 2 Nagravision 3 Viaccess 5.0",
-          "service_name": "JOJ Sport HD",
-          "transponder_id": "astra-3c-122656h",
-          "primary": false,
-          "verified": false
-        },
-        {
-          "satellite": "Eutelsat 16D",
-          "position": "16.0E",
-          "frequency": 11324.8,
-          "polarity": "V",
-          "symbol_rate": 30000,
-          "fec": "2/3",
-          "standard": "DVB-S2",
-          "encryption": "Conax",
-          "service_name": "JOJ Sport HD",
-          "transponder_id": "eutelsat-16d-113248v",
-          "primary": false,
-          "verified": false
-        }
-      ]
-    },
     "jojsport2": {
       "name_ar": null,
       "name_en": "JOJ Sport 2",
@@ -6880,6 +6844,56 @@
           "encryption": "Conax",
           "service_name": "JOJ Sport 2 HD",
           "transponder_id": "eutelsat-16d-114710v",
+          "primary": false,
+          "verified": false
+        }
+      ]
+    },
+    "jojsport": {
+      "name_ar": "Joj Sport",
+      "name_en": "JOJ Sport",
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": [
+        {
+          "satellite": "Thor 7",
+          "position": "0.8W",
+          "frequency": 12149.8,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Conax Irdeto 2",
+          "service_name": "JOJ Sport HD",
+          "transponder_id": "thor-7-121498v",
+          "primary": true,
+          "verified": false
+        },
+        {
+          "satellite": "Astra 3C",
+          "position": "23.5E",
+          "frequency": 12265.6,
+          "polarity": "H",
+          "symbol_rate": 29900,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Conax Irdeto 2 Nagravision 3 Viaccess 5.0",
+          "service_name": "JOJ Sport HD",
+          "transponder_id": "astra-3c-122656h",
+          "primary": false,
+          "verified": false
+        },
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11324.8,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "2/3",
+          "standard": "DVB-S2",
+          "encryption": "Conax",
+          "service_name": "JOJ Sport HD",
+          "transponder_id": "eutelsat-16d-113248v",
           "primary": false,
           "verified": false
         }
@@ -7494,6 +7508,13 @@
       "kind": "discovered",
       "satellites": []
     },
+    "mligadecampeones13": {
+      "name_ar": "M+ Liga de Campeones 13",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
     "mligadecampeones2": {
       "name_ar": "M+ Liga de Campeones 2",
       "name_en": null,
@@ -7503,6 +7524,20 @@
     },
     "mligadecampeones3": {
       "name_ar": "M+ Liga de Campeones 3",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
+    "mligadecampeones5": {
+      "name_ar": "M+ Liga de Campeones 5",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
+    "mligadecampeones6": {
+      "name_ar": "M+ Liga de Campeones 6",
       "name_en": null,
       "platform": "unknown",
       "kind": "discovered",
@@ -7530,11 +7565,18 @@
         }
       ]
     },
+    "mvamos2": {
+      "name_ar": "M+ Vamos 2",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
     "m4sport": {
-      "name_ar": null,
+      "name_ar": "M4 Sport",
       "name_en": "M4 Sport",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Thor 7",
@@ -7844,10 +7886,10 @@
       ]
     },
     "magentasport4": {
-      "name_ar": null,
+      "name_ar": "Magenta Sport 4",
       "name_en": "Magenta Sport 4",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Hot Bird 13F",
@@ -7910,10 +7952,10 @@
       ]
     },
     "magentasport6": {
-      "name_ar": null,
+      "name_ar": "Magenta Sport 6",
       "name_en": "Magenta Sport 6",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Hot Bird 13F",
@@ -7930,6 +7972,20 @@
           "verified": false
         }
       ]
+    },
+    "magentasport8": {
+      "name_ar": "Magenta Sport 8",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
+    "magentasport9": {
+      "name_ar": "Magenta Sport 9",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
     },
     "magentasporthighlights": {
       "name_ar": null,
@@ -10627,10 +10683,10 @@
       ]
     },
     "polsatsportextra2": {
-      "name_ar": null,
+      "name_ar": "Polsat Sport Extra 2",
       "name_en": "Polsat Sport Extra 2",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Hot Bird 13G",
@@ -10670,6 +10726,28 @@
         }
       ]
     },
+    "polsatsportextra4": {
+      "name_ar": "Polsat Sport Extra 4",
+      "name_en": "PolsatSport Extra 4",
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13G",
+          "position": "13.0E",
+          "frequency": 10910.9,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2 Nagravision 3",
+          "service_name": "PolsatSport Extra 4",
+          "transponder_id": "hot-bird-13g-109109v",
+          "primary": true,
+          "verified": false
+        }
+      ]
+    },
     "polsatsportfight": {
       "name_ar": null,
       "name_en": "Polsat Sport Fight",
@@ -10693,10 +10771,10 @@
       ]
     },
     "polsatsportpremium1": {
-      "name_ar": null,
+      "name_ar": "Polsat Sport Premium 1",
       "name_en": "Polsat Sport Premium 1",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Hot Bird 13G",
@@ -10733,28 +10811,6 @@
           "transponder_id": "hot-bird-13g-111165v",
           "primary": true,
           "verified": true
-        }
-      ]
-    },
-    "polsatsportextra4": {
-      "name_ar": null,
-      "name_en": "PolsatSport Extra 4",
-      "platform": null,
-      "kind": "tv",
-      "satellites": [
-        {
-          "satellite": "Hot Bird 13G",
-          "position": "13.0E",
-          "frequency": 10910.9,
-          "polarity": "V",
-          "symbol_rate": 27500,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Irdeto 2 Nagravision 3",
-          "service_name": "PolsatSport Extra 4",
-          "transponder_id": "hot-bird-13g-109109v",
-          "primary": true,
-          "verified": false
         }
       ]
     },
@@ -11347,6 +11403,13 @@
         }
       ]
     },
+    "ring": {
+      "name_ar": "Ring",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
     "ssport": {
       "name_ar": "S Sport",
       "name_en": null,
@@ -11689,6 +11752,13 @@
         }
       ]
     },
+    "skysport2": {
+      "name_ar": "Sky Sport 2",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
     "skysport2germany": {
       "name_ar": null,
       "name_en": "Sky Sport 2 Germany",
@@ -11740,8 +11810,43 @@
       "kind": "discovered",
       "satellites": []
     },
+    "skysport252": {
+      "name_ar": "Sky Sport 252",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
+    "skysport253": {
+      "name_ar": "Sky Sport 253",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
+    "skysport254": {
+      "name_ar": "Sky Sport 254",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
+    "skysport255": {
+      "name_ar": "Sky Sport 255",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
     "skysport257": {
       "name_ar": "Sky Sport 257",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
+    "skysport3": {
+      "name_ar": "Sky Sport 3",
       "name_en": null,
       "platform": "unknown",
       "kind": "discovered",
@@ -11768,6 +11873,13 @@
           "verified": false
         }
       ]
+    },
+    "skysport4": {
+      "name_ar": "Sky Sport 4",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
     },
     "skysport4germany": {
       "name_ar": null,
@@ -11931,10 +12043,10 @@
       ]
     },
     "skysportaustria1": {
-      "name_ar": null,
+      "name_ar": "Sky Sport Austria 1",
       "name_en": "Sky Sport Austria 1",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Astra 1P",
@@ -11953,10 +12065,10 @@
       ]
     },
     "skysportaustria2": {
-      "name_ar": null,
+      "name_ar": "Sky Sport Austria 2",
       "name_en": "Sky Sport Austria 2",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Astra 1P",
@@ -11975,10 +12087,10 @@
       ]
     },
     "skysportaustria3": {
-      "name_ar": null,
+      "name_ar": "Sky Sport Austria 3",
       "name_en": "Sky Sport Austria 3",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Astra 1P",
@@ -12019,10 +12131,10 @@
       ]
     },
     "skysportaustria5": {
-      "name_ar": null,
+      "name_ar": "Sky Sport Austria 5",
       "name_en": "Sky Sport Austria 5",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Astra 1N",
@@ -13297,10 +13409,10 @@
       "satellites": []
     },
     "solocalcio": {
-      "name_ar": null,
+      "name_ar": "Solo Calcio",
       "name_en": "SoloCalcio",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "satellites": [
         {
           "satellite": "Hot Bird 13G",
@@ -13317,6 +13429,20 @@
           "verified": false
         }
       ]
+    },
+    "sonysportsten1": {
+      "name_ar": "Sony Sports Ten 1",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
+    },
+    "sonysportsten3": {
+      "name_ar": "Sony Sports Ten 3",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "satellites": []
     },
     "spilertv1": {
       "name_ar": "Spiler TV 1",
@@ -20459,6 +20585,7 @@
     "abolatv": "abolatv",
     "acisporttv": "acisporttv",
     "afsports": "afsports",
+    "ant1": "ant1",
     "abudhabiadhan": "abudhabiadhan",
     "abudhabifm": "abudhabifm",
     "abudhabitv": "abudhabitv",
@@ -20533,6 +20660,7 @@
     "arenasport8hrv": "arenasport8hrv",
     "arenasport8srb": "arenasport8srb",
     "arenasport9": "arenasport9",
+    "arenasport9hrv": "arenasport9hrv",
     "arenatenis": "arenatenis",
     "arriadia": "arriadia",
     "astroarenabola": "astroarenabola",
@@ -20754,8 +20882,8 @@
     "idmantv": "idmantv",
     "infosport": "infosport",
     "italia1": "italia1",
-    "jojsport": "jojsport",
     "jojsport2": "jojsport2",
+    "jojsport": "jojsport",
     "jordansport": "jordansport",
     "ksasports3": "ksasports3",
     "ksasports4": "ksasports4",
@@ -20786,9 +20914,13 @@
     "mlaliga3": "mlaliga3",
     "mlaliga4": "mlaliga4",
     "mligadecampeones": "mligadecampeones",
+    "mligadecampeones13": "mligadecampeones13",
     "mligadecampeones2": "mligadecampeones2",
     "mligadecampeones3": "mligadecampeones3",
+    "mligadecampeones5": "mligadecampeones5",
+    "mligadecampeones6": "mligadecampeones6",
     "mvamos": "mvamos",
+    "mvamos2": "mvamos2",
     "m4sport": "m4sport",
     "m4sportparttime": "m4sportparttime",
     "maxsport1": "maxsport1",
@@ -20806,6 +20938,8 @@
     "magentasport4league": "magentasport4league",
     "magentasport5": "magentasport5",
     "magentasport6": "magentasport6",
+    "magentasport8": "magentasport8",
+    "magentasport9": "magentasport9",
     "magentasporthighlights": "magentasporthighlights",
     "match4": "match4",
     "matchfutbol1": "matchfutbol1",
@@ -20932,10 +21066,10 @@
     "polsatsportextra1": "polsatsportextra1",
     "polsatsportextra2": "polsatsportextra2",
     "polsatsportextra3": "polsatsportextra3",
+    "polsatsportextra4": "polsatsportextra4",
     "polsatsportfight": "polsatsportfight",
     "polsatsportpremium1": "polsatsportpremium1",
     "polsatsportpremium2": "polsatsportpremium2",
-    "polsatsportextra4": "polsatsportextra4",
     "premier2": "premier2",
     "premierleague": "premierleague",
     "premiersport1": "premiersport1",
@@ -20964,6 +21098,7 @@
     "raisport": "raisport",
     "realmadridtv": "realmadridtv",
     "redbulltv": "redbulltv",
+    "ring": "ring",
     "ssport": "ssport",
     "sk4": "sk4",
     "skesports": "skesports",
@@ -20982,11 +21117,18 @@
     "skysport1germany": "skysport1germany",
     "skysport1italia": "skysport1italia",
     "skysport10": "skysport10",
+    "skysport2": "skysport2",
     "skysport2germany": "skysport2germany",
     "skysport24": "skysport24",
     "skysport251": "skysport251",
+    "skysport252": "skysport252",
+    "skysport253": "skysport253",
+    "skysport254": "skysport254",
+    "skysport255": "skysport255",
     "skysport257": "skysport257",
+    "skysport3": "skysport3",
     "skysport3germany": "skysport3germany",
+    "skysport4": "skysport4",
     "skysport4germany": "skysport4germany",
     "skysport5germany": "skysport5germany",
     "skysport6": "skysport6",
@@ -21061,6 +21203,8 @@
     "smartspor": "smartspor",
     "solhsports": "solhsports",
     "solocalcio": "solocalcio",
+    "sonysportsten1": "sonysportsten1",
+    "sonysportsten3": "sonysportsten3",
     "spilertv1": "spilertv1",
     "spilertv2": "spilertv2",
     "sportv": "sportv",

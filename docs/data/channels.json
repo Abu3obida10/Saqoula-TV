@@ -1,14 +1,14 @@
 {
   "schema": "saqoula-channels/1",
-  "generated_at_utc": "2026-12-17T02:51:25Z",
+  "generated_at_utc": "2026-12-17T08:56:07Z",
   "source": "madrid-live worker: channels_frequencies.json + channel_sat_map.json + sat_frequencies.json + satellites.json",
   "note": "صف واحد لكل قناة. كل سطر قمر جاي من المصدر بنصه: التردد بالميجاهرتز، القطبية، معدل الرمز بالكيلو، FEC، والتشفير. الحقل الناقص null مش مخمّن. verified=false معناها السطر من مصدر واحد غير متحقق، وapp_only=true معناها منصة من غير بث قمر.",
   "counts": {
-    "channels": 924,
-    "kind_discovered": 165,
+    "channels": 942,
+    "kind_discovered": 195,
     "with_frequency": 753,
     "frequency_lines": 944,
-    "kind_tv": 687,
+    "kind_tv": 676,
     "kind_both": 3,
     "kind_terrestrial": 3,
     "app_only": 8,
@@ -571,6 +571,23 @@
       "in_our_data": false,
       "aliases": [
         "AF Sports",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "ant1",
+      "name_ar": "ANT 1",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "ANT 1",
         "unknown"
       ],
       "satellites": [],
@@ -2942,6 +2959,23 @@
       ],
       "sources": [
         "channel_sat_map"
+      ]
+    },
+    {
+      "channel_id": "arenasport9hrv",
+      "name_ar": "Arena Sport 9 HRV",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Arena Sport 9 HRV",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
       ]
     },
     {
@@ -9891,65 +9925,6 @@
       ]
     },
     {
-      "channel_id": "jojsport",
-      "name_ar": null,
-      "name_en": "JOJ Sport",
-      "platform": null,
-      "kind": null,
-      "app_only": false,
-      "in_our_data": false,
-      "aliases": [
-        "JOJ Sport"
-      ],
-      "satellites": [
-        {
-          "satellite": "Thor 7",
-          "position": "0.8W",
-          "frequency": 12149.8,
-          "polarity": "V",
-          "symbol_rate": 30000,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Conax Irdeto 2",
-          "service_name": "JOJ Sport HD",
-          "transponder_id": "thor-7-121498v",
-          "primary": true,
-          "verified": false
-        },
-        {
-          "satellite": "Astra 3C",
-          "position": "23.5E",
-          "frequency": 12265.6,
-          "polarity": "H",
-          "symbol_rate": 29900,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Conax Irdeto 2 Nagravision 3 Viaccess 5.0",
-          "service_name": "JOJ Sport HD",
-          "transponder_id": "astra-3c-122656h",
-          "primary": false,
-          "verified": false
-        },
-        {
-          "satellite": "Eutelsat 16D",
-          "position": "16.0E",
-          "frequency": 11324.8,
-          "polarity": "V",
-          "symbol_rate": 30000,
-          "fec": "2/3",
-          "standard": "DVB-S2",
-          "encryption": "Conax",
-          "service_name": "JOJ Sport HD",
-          "transponder_id": "eutelsat-16d-113248v",
-          "primary": false,
-          "verified": false
-        }
-      ],
-      "sources": [
-        "channel_sat_map"
-      ]
-    },
-    {
       "channel_id": "jojsport2",
       "name_ar": null,
       "name_en": "JOJ Sport 2",
@@ -10006,6 +9981,68 @@
       ],
       "sources": [
         "channel_sat_map"
+      ]
+    },
+    {
+      "channel_id": "jojsport",
+      "name_ar": "Joj Sport",
+      "name_en": "JOJ Sport",
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Joj Sport",
+        "unknown",
+        "JOJ Sport"
+      ],
+      "satellites": [
+        {
+          "satellite": "Thor 7",
+          "position": "0.8W",
+          "frequency": 12149.8,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Conax Irdeto 2",
+          "service_name": "JOJ Sport HD",
+          "transponder_id": "thor-7-121498v",
+          "primary": true,
+          "verified": false
+        },
+        {
+          "satellite": "Astra 3C",
+          "position": "23.5E",
+          "frequency": 12265.6,
+          "polarity": "H",
+          "symbol_rate": 29900,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Conax Irdeto 2 Nagravision 3 Viaccess 5.0",
+          "service_name": "JOJ Sport HD",
+          "transponder_id": "astra-3c-122656h",
+          "primary": false,
+          "verified": false
+        },
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11324.8,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "2/3",
+          "standard": "DVB-S2",
+          "encryption": "Conax",
+          "service_name": "JOJ Sport HD",
+          "transponder_id": "eutelsat-16d-113248v",
+          "primary": false,
+          "verified": false
+        }
+      ],
+      "sources": [
+        "channel_sat_map",
+        "channels_frequencies"
       ]
     },
     {
@@ -10898,6 +10935,23 @@
       ]
     },
     {
+      "channel_id": "mligadecampeones13",
+      "name_ar": "M+ Liga de Campeones 13",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "M+ Liga de Campeones 13",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
       "channel_id": "mligadecampeones2",
       "name_ar": "M+ Liga de Campeones 2",
       "name_en": null,
@@ -10924,6 +10978,40 @@
       "in_our_data": false,
       "aliases": [
         "M+ Liga de Campeones 3",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "mligadecampeones5",
+      "name_ar": "M+ Liga de Campeones 5",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "M+ Liga de Campeones 5",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "mligadecampeones6",
+      "name_ar": "M+ Liga de Campeones 6",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "M+ Liga de Campeones 6",
         "unknown"
       ],
       "satellites": [],
@@ -10963,15 +11051,33 @@
       ]
     },
     {
-      "channel_id": "m4sport",
-      "name_ar": null,
-      "name_en": "M4 Sport",
-      "platform": null,
-      "kind": "tv",
+      "channel_id": "mvamos2",
+      "name_ar": "M+ Vamos 2",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "M4 Sport"
+        "M+ Vamos 2",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "m4sport",
+      "name_ar": "M4 Sport",
+      "name_en": "M4 Sport",
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "M4 Sport",
+        "unknown"
       ],
       "satellites": [
         {
@@ -11004,7 +11110,8 @@
         }
       ],
       "sources": [
-        "channel_sat_map"
+        "channel_sat_map",
+        "channels_frequencies"
       ]
     },
     {
@@ -11397,14 +11504,15 @@
     },
     {
       "channel_id": "magentasport4",
-      "name_ar": null,
+      "name_ar": "Magenta Sport 4",
       "name_en": "Magenta Sport 4",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Magenta Sport 4"
+        "Magenta Sport 4",
+        "unknown"
       ],
       "satellites": [
         {
@@ -11423,7 +11531,8 @@
         }
       ],
       "sources": [
-        "channel_sat_map"
+        "channel_sat_map",
+        "channels_frequencies"
       ]
     },
     {
@@ -11491,14 +11600,15 @@
     },
     {
       "channel_id": "magentasport6",
-      "name_ar": null,
+      "name_ar": "Magenta Sport 6",
       "name_en": "Magenta Sport 6",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Magenta Sport 6"
+        "Magenta Sport 6",
+        "unknown"
       ],
       "satellites": [
         {
@@ -11517,7 +11627,42 @@
         }
       ],
       "sources": [
-        "channel_sat_map"
+        "channel_sat_map",
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "magentasport8",
+      "name_ar": "Magenta Sport 8",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Magenta Sport 8",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "magentasport9",
+      "name_ar": "Magenta Sport 9",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Magenta Sport 9",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
       ]
     },
     {
@@ -15394,14 +15539,15 @@
     },
     {
       "channel_id": "polsatsportextra2",
-      "name_ar": null,
+      "name_ar": "Polsat Sport Extra 2",
       "name_en": "Polsat Sport Extra 2",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Polsat Sport Extra 2"
+        "Polsat Sport Extra 2",
+        "unknown"
       ],
       "satellites": [
         {
@@ -15420,7 +15566,8 @@
         }
       ],
       "sources": [
-        "channel_sat_map"
+        "channel_sat_map",
+        "channels_frequencies"
       ]
     },
     {
@@ -15452,6 +15599,40 @@
       ],
       "sources": [
         "channel_sat_map"
+      ]
+    },
+    {
+      "channel_id": "polsatsportextra4",
+      "name_ar": "Polsat Sport Extra 4",
+      "name_en": "PolsatSport Extra 4",
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Polsat Sport Extra 4",
+        "unknown",
+        "PolsatSport Extra 4"
+      ],
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13G",
+          "position": "13.0E",
+          "frequency": 10910.9,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2 Nagravision 3",
+          "service_name": "PolsatSport Extra 4",
+          "transponder_id": "hot-bird-13g-109109v",
+          "primary": true,
+          "verified": false
+        }
+      ],
+      "sources": [
+        "channel_sat_map",
+        "channels_frequencies"
       ]
     },
     {
@@ -15487,14 +15668,15 @@
     },
     {
       "channel_id": "polsatsportpremium1",
-      "name_ar": null,
+      "name_ar": "Polsat Sport Premium 1",
       "name_en": "Polsat Sport Premium 1",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Polsat Sport Premium 1"
+        "Polsat Sport Premium 1",
+        "unknown"
       ],
       "satellites": [
         {
@@ -15513,7 +15695,8 @@
         }
       ],
       "sources": [
-        "channel_sat_map"
+        "channel_sat_map",
+        "channels_frequencies"
       ]
     },
     {
@@ -15546,37 +15729,6 @@
       "sources": [
         "channel_sat_map",
         "channels_frequencies"
-      ]
-    },
-    {
-      "channel_id": "polsatsportextra4",
-      "name_ar": null,
-      "name_en": "PolsatSport Extra 4",
-      "platform": null,
-      "kind": "tv",
-      "app_only": false,
-      "in_our_data": false,
-      "aliases": [
-        "PolsatSport Extra 4"
-      ],
-      "satellites": [
-        {
-          "satellite": "Hot Bird 13G",
-          "position": "13.0E",
-          "frequency": 10910.9,
-          "polarity": "V",
-          "symbol_rate": 27500,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Irdeto 2 Nagravision 3",
-          "service_name": "PolsatSport Extra 4",
-          "transponder_id": "hot-bird-13g-109109v",
-          "primary": true,
-          "verified": false
-        }
-      ],
-      "sources": [
-        "channel_sat_map"
       ]
     },
     {
@@ -16420,6 +16572,23 @@
       ]
     },
     {
+      "channel_id": "ring",
+      "name_ar": "Ring",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Ring",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
       "channel_id": "ssport",
       "name_ar": "S Sport",
       "name_en": null,
@@ -16908,6 +17077,23 @@
       ]
     },
     {
+      "channel_id": "skysport2",
+      "name_ar": "Sky Sport 2",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Sky Sport 2",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
       "channel_id": "skysport2germany",
       "name_ar": null,
       "name_en": "Sky Sport 2 Germany",
@@ -16987,6 +17173,74 @@
       ]
     },
     {
+      "channel_id": "skysport252",
+      "name_ar": "Sky Sport 252",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Sky Sport 252",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "skysport253",
+      "name_ar": "Sky Sport 253",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Sky Sport 253",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "skysport254",
+      "name_ar": "Sky Sport 254",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Sky Sport 254",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "skysport255",
+      "name_ar": "Sky Sport 255",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Sky Sport 255",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
       "channel_id": "skysport257",
       "name_ar": "Sky Sport 257",
       "name_en": null,
@@ -16996,6 +17250,23 @@
       "in_our_data": false,
       "aliases": [
         "Sky Sport 257",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "skysport3",
+      "name_ar": "Sky Sport 3",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Sky Sport 3",
         "unknown"
       ],
       "satellites": [],
@@ -17032,6 +17303,23 @@
       ],
       "sources": [
         "channel_sat_map"
+      ]
+    },
+    {
+      "channel_id": "skysport4",
+      "name_ar": "Sky Sport 4",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Sky Sport 4",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
       ]
     },
     {
@@ -17271,14 +17559,15 @@
     },
     {
       "channel_id": "skysportaustria1",
-      "name_ar": null,
+      "name_ar": "Sky Sport Austria 1",
       "name_en": "Sky Sport Austria 1",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Sky Sport Austria 1"
+        "Sky Sport Austria 1",
+        "unknown"
       ],
       "satellites": [
         {
@@ -17297,19 +17586,21 @@
         }
       ],
       "sources": [
-        "channel_sat_map"
+        "channel_sat_map",
+        "channels_frequencies"
       ]
     },
     {
       "channel_id": "skysportaustria2",
-      "name_ar": null,
+      "name_ar": "Sky Sport Austria 2",
       "name_en": "Sky Sport Austria 2",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Sky Sport Austria 2"
+        "Sky Sport Austria 2",
+        "unknown"
       ],
       "satellites": [
         {
@@ -17328,19 +17619,21 @@
         }
       ],
       "sources": [
-        "channel_sat_map"
+        "channel_sat_map",
+        "channels_frequencies"
       ]
     },
     {
       "channel_id": "skysportaustria3",
-      "name_ar": null,
+      "name_ar": "Sky Sport Austria 3",
       "name_en": "Sky Sport Austria 3",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Sky Sport Austria 3"
+        "Sky Sport Austria 3",
+        "unknown"
       ],
       "satellites": [
         {
@@ -17359,7 +17652,8 @@
         }
       ],
       "sources": [
-        "channel_sat_map"
+        "channel_sat_map",
+        "channels_frequencies"
       ]
     },
     {
@@ -17396,14 +17690,15 @@
     },
     {
       "channel_id": "skysportaustria5",
-      "name_ar": null,
+      "name_ar": "Sky Sport Austria 5",
       "name_en": "Sky Sport Austria 5",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
-        "Sky Sport Austria 5"
+        "Sky Sport Austria 5",
+        "unknown"
       ],
       "satellites": [
         {
@@ -17422,7 +17717,8 @@
         }
       ],
       "sources": [
-        "channel_sat_map"
+        "channel_sat_map",
+        "channels_frequencies"
       ]
     },
     {
@@ -19245,13 +19541,15 @@
     },
     {
       "channel_id": "solocalcio",
-      "name_ar": null,
+      "name_ar": "Solo Calcio",
       "name_en": "SoloCalcio",
-      "platform": null,
-      "kind": "tv",
+      "platform": "unknown",
+      "kind": "discovered",
       "app_only": false,
       "in_our_data": false,
       "aliases": [
+        "Solo Calcio",
+        "unknown",
         "SoloCalcio"
       ],
       "satellites": [
@@ -19271,7 +19569,42 @@
         }
       ],
       "sources": [
-        "channel_sat_map"
+        "channel_sat_map",
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "sonysportsten1",
+      "name_ar": "Sony Sports Ten 1",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Sony Sports Ten 1",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "sonysportsten3",
+      "name_ar": "Sony Sports Ten 3",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "Sony Sports Ten 3",
+        "unknown"
+      ],
+      "satellites": [],
+      "sources": [
+        "channels_frequencies"
       ]
     },
     {

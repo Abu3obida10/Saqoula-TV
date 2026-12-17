@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T02:51:25Z",
+  "generated_at_utc": "2026-12-17T08:56:07Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -27,11 +27,11 @@
     }
   },
   "catalog": {
-    "channels": 924,
-    "kind_discovered": 165,
+    "channels": 942,
+    "kind_discovered": 195,
     "with_frequency": 753,
     "frequency_lines": 944,
-    "kind_tv": 687,
+    "kind_tv": 676,
     "kind_both": 3,
     "kind_terrestrial": 3,
     "app_only": 8,
@@ -39,23 +39,23 @@
   },
   "satellites_covered": 32,
   "fixtures": {
-    "total": 74,
-    "with_channels": 32,
-    "with_satellites": 27,
+    "total": 77,
+    "with_channels": 35,
+    "with_satellites": 30,
     "without_channels": 42,
-    "channel_entries": 40,
+    "channel_entries": 109,
     "matched_by_worker": {
-      "unmatched": 37,
+      "unmatched": 38,
       "fuzzy": 4,
-      "exact": 33
+      "exact": 35
     },
     "without_channel_reasons": {
-      "no_worker_row": 18,
-      "worker_row_without_pairs": 24
+      "no_worker_row": 19,
+      "worker_row_without_pairs": 23
     }
   },
   "channels_resolution": {
-    "exact": 39,
+    "exact": 108,
     "none": 1
   },
   "without_channel": [
@@ -68,7 +68,7 @@
     },
     {
       "home": "يابلونيتس",
-      "away": "FC Iberia 1999",
+      "away": "نادي ايبيريا 1999",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "competition": "دوري المؤتمر الأوروبي",
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
@@ -88,32 +88,11 @@
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
     },
     {
-      "home": "فروزينوني",
-      "away": "لاتسيو",
-      "kickoff": "2026-12-18T19:30:00+02:00",
-      "competition": "الدوري الإيطالي",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
-    {
       "home": "شباب بلوزداد",
       "away": "أس مانيما يونيون",
       "kickoff": "2026-12-18T21:00:00+02:00",
       "competition": "كأس الكونفدرالية الأفريقية",
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "بايرن ميونخ",
-      "away": "فيردر بريمن",
-      "kickoff": "2026-12-18T21:30:00+02:00",
-      "competition": "الدوري الألماني",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
-    {
-      "home": "ليتشي",
-      "away": "إنتر ميلان",
-      "kickoff": "2026-12-18T21:45:00+02:00",
-      "competition": "الدوري الإيطالي",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {
       "home": "برينتفورد",
@@ -263,6 +242,27 @@
       "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {
+      "home": "الأهلي",
+      "away": "الرجاء البيضاوي",
+      "kickoff": "2026-12-20T18:00:00+02:00",
+      "competition": "كأس الكونفدرالية الأفريقية",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
+    {
+      "home": "أرسنال",
+      "away": "مانشستر يونايتد",
+      "kickoff": "2026-12-20T18:30:00+02:00",
+      "competition": "الدوري الإنجليزي",
+      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
+    },
+    {
+      "home": "ديبورتيفو لاكورونيا",
+      "away": "ريال مدريد",
+      "kickoff": "2026-12-20T22:00:00+02:00",
+      "competition": "الدوري الإسباني",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
+    {
       "home": "بترول أسيوط",
       "away": "إنبي",
       "kickoff": "2026-12-22T17:00:00+02:00",
@@ -327,10 +327,10 @@
     },
     {
       "home": "الجزيرة",
-      "away": "Al Arabi",
+      "away": "العربي",
       "kickoff": "2026-12-24T14:00:00+02:00",
       "competition": "الدوري الأردني",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {
       "home": "الاتحاد",
