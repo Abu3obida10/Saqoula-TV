@@ -1,0 +1,99 @@
+{
+ "sites": {
+  "ysscores": {
+   "status": "ok_no_match",
+   "url": "https://www.ysscores.com/ar/",
+   "matched": 0,
+   "pages_visited": 0,
+   "channels_added": 0,
+   "fields_added": 0,
+   "links_by_day": {
+    "ahead": 7,
+    "past": 4
+   },
+   "notes": [
+    "مفيش لينكات مباريات مطابقة — الموقع غالبًا غيّر شكل اللينك"
+   ],
+   "http_status": 200,
+   "blocked": false,
+   "headed": false,
+   "challenge_passed": null,
+   "link_count": 101,
+   "matched_links": 0,
+   "source": "browser-ysscores",
+   "elapsed_s": 44.4,
+   "finished_at": "2026-12-17T13:05:27.795184+02:00",
+   "window_after": {
+    "channels": 35,
+    "satellites": 31,
+    "commentator": 23,
+    "referee": 43,
+    "venue": 71,
+    "lineups": 52,
+    "last5": 0,
+    "standings": 0
+   }
+  }
+ },
+ "updated_at": "2026-12-17T13:05:27.795395+02:00",
+ "window": {
+  "back_days": 4,
+  "ahead_days": 7,
+  "fixtures_total": 77,
+  "window_indices": 77
+ },
+ "before": {
+  "window": {
+   "channels": 35,
+   "satellites": 31,
+   "commentator": 23,
+   "referee": 43,
+   "venue": 71,
+   "lineups": 52,
+   "last5": 0,
+   "standings": 0
+  },
+  "all": {
+   "channel": 35,
+   "channels": 35,
+   "commentator": 23,
+   "commentator_ar": 23,
+   "referee": 43,
+   "referee_ar": 42,
+   "venue": 65,
+   "venue_ar": 71,
+   "lineups": 0,
+   "last5_home": 0,
+   "last5_away": 0,
+   "standings_home": 0,
+   "standings_away": 0
+  }
+ },
+ "after": {
+  "window": {
+   "channels": 35,
+   "satellites": 31,
+   "commentator": 23,
+   "referee": 43,
+   "venue": 71,
+   "lineups": 52,
+   "last5": 0,
+   "standings": 0
+  },
+  "all": {
+   "channel": 35,
+   "channels": 35,
+   "commentator": 23,
+   "commentator_ar": 23,
+   "referee": 43,
+   "referee_ar": 42,
+   "venue": 65,
+   "venue_ar": 71,
+   "lineups": 0,
+   "last5_home": 0,
+   "last5_away": 0,
+   "standings_home": 0,
+   "standings_away": 0
+  }
+ }
+}
