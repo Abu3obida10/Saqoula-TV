@@ -1,8 +1,4 @@
-name: Browser news sites (temporary)
-
-# وكيل متصفح #3: الأخبار والفرق واللاعبين — Marca · AS · Sky Sports ·
-# Fabrizio Romano · الجزيرة نت · مواقع الأندية الرسمية.
-# مؤقت: بيتشغّل مرة ويتشال بعد نجاحه، و scripts/browser_news_sites.py بيفضل.
+name: Browser news sites cleanup (temporary)
 
 on:
   workflow_dispatch:
@@ -15,27 +11,197 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  browser-news:
+  cleanup:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install Playwright + Chromium
+      - name: Patch script + clean junk browser items
         run: |
-          pip install playwright
-          python -m playwright install --with-deps chromium
-      - name: Collect new sports news with a real browser
-        timeout-minutes: 22
-        run: python scripts/browser_news_sites.py --max-per-site 15 --max-translate 300
-      - name: Commit data
+          python - <<'PY'
+          import pathlib, sys
+          p = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "scripts/browser_news_sites.py")
+          s = p.read_text(encoding="utf-8")
+
+          def rep(old, new):
+              global s
+              if old not in s:
+                  raise SystemExit("MISSING: " + old[:120])
+              s = s.replace(old, new, 1)
+
+          rep(
+          '''    r"schedule|calendar|membership|members|socios|stadium|tour|museum|foundation|"''',
+          '''    r"schedule|calendar|calendario|calendarios|clasificacion|clasificaciones|"
+              r"horarios|plantillas|estadisticas|membership|members|socios|stadium|tour|museum|foundation|"''',
+          )
+
+          rep(
+          '''    {
+                  "name": "Fabrizio Romano",
+                  "domain": "fabrizioromano.com",
+                  "locale": "en-GB",
+                  "accept_lang": "en-GB,en;q=0.9",
+                  "urls": (
+                      "https://fabrizioromano.com/",
+                      "https://fabrizioromano.com/news",
+                      "https://www.fabrizioromano.com/",
+                  ),
+                  "link_re": r"fabrizioromano\\.com/(?!.*(?:about|contact|privacy|terms|podcast|shop|store|advertise|newsletter))[a-z0-9\\-]+[^?#]*",
+                  "trusted": None,
+                  "team_hint": "",
+              },''',
+          '''    {
+                  "name": "Fabrizio Romano",
+                  "domain": "thedailybriefing.io",
+                  "locale": "en-GB",
+                  "accept_lang": "en-GB,en;q=0.9",
+                  "urls": (
+                      "https://thedailybriefing.io/archive",
+                      "https://www.thedailybriefing.io/archive",
+                      "https://thedailybriefing.io/",
+                  ),
+                  "link_re": r"thedailybriefing\\.io/p/[^?#]+",
+                  "trusted": False,
+                  "team_hint": "",
+              },''',
+          )
+
+          rep(
+          '''def merge_into_news(new_items: list[dict], now: dt.datetime,
+                              statuses: list[dict]) -> tuple[int, int, int]:''',
+          '''KNOWN_DOMAINS = tuple(site["domain"] for site in SITES)
+
+
+          def browser_item_is_junk(item: dict) -> bool:
+              if item.get("source_kind") != "browser":
+                  return False
+              link = clean_url(item.get("link") or "")
+              if not link:
+                  return True
+              host = urllib.parse.urlsplit(link).netloc.lower()
+              if host.startswith("www."):
+                  host = host[4:]
+              if not any(host == domain or host.endswith("." + domain) for domain in KNOWN_DOMAINS):
+                  return True
+              path = urllib.parse.urlsplit(link).path or "/"
+              if BAD_PATHS.search(path):
+                  return True
+              segments = [part for part in path.split("/") if part]
+              if len(segments) < 2:
+                  return True
+              return False
+
+
+          def cleanup_browser_items(existing: list[dict]) -> tuple[list[dict], list[dict]]:
+              kept: list[dict] = []
+              removed: list[dict] = []
+              for item in existing:
+                  if isinstance(item, dict) and browser_item_is_junk(item):
+                      removed.append(item)
+                  else:
+                      kept.append(item)
+              return kept, removed
+
+
+          def merge_into_news(new_items: list[dict], now: dt.datetime,
+                              statuses: list[dict]) -> tuple[int, int, int]:''',
+          )
+
+          rep(
+          '''    existing = payload.get("items") if isinstance(payload.get("items"), list) else []
+              before_count = len(existing)
+              before_sources = count_by(existing, "source")
+              merged = list(existing) + list(new_items)''',
+          '''    existing = payload.get("items") if isinstance(payload.get("items"), list) else []
+              before_count = len(existing)
+              before_sources = count_by(existing, "source")
+              existing, removed_items = cleanup_browser_items(existing)
+              removed_links = {base_link(i.get("link") or "") for i in removed_items}
+              removed_titles = {norm_key(i.get("title") or "") for i in removed_items}
+              merged = list(existing) + list(new_items)''',
+          )
+
+          rep(
+          '''    teams_map = by_payload.get("teams") if isinstance(by_payload.get("teams"), dict) else {}
+              added_team_entries = 0''',
+          '''    teams_map = by_payload.get("teams") if isinstance(by_payload.get("teams"), dict) else {}
+              if removed_links or removed_titles:
+                  for team in list(teams_map.keys()):
+                      bucket = teams_map.get(team)
+                      if isinstance(bucket, list):
+                          teams_map[team] = [
+                              row for row in bucket
+                              if base_link(row.get("link") or "") not in removed_links
+                              and norm_key(row.get("title") or "") not in removed_titles
+                          ]
+              added_team_entries = 0''',
+          )
+
+          rep(
+          '''    report["browser_sites"] = statuses
+              report["browser_last_run"] = now.astimezone(TZ).isoformat(timespec="seconds")
+              report["browser_added_items"] = len(new_items)
+              report["browser_added_team_entries"] = added_team_entries''',
+          '''    if statuses:
+                  report["browser_sites"] = statuses
+              report["browser_last_run"] = now.astimezone(TZ).isoformat(timespec="seconds")
+              if new_items:
+                  report["browser_added_items"] = len(new_items)
+                  report["browser_added_team_entries"] = added_team_entries
+              report["browser_removed_items"] = int(report.get("browser_removed_items") or 0) + len(removed_items)''',
+          )
+
+          rep(
+          '''    parser.add_argument("--sites", default="", help="comma separated site names (debug)")
+              args = parser.parse_args()''',
+          '''    parser.add_argument("--sites", default="", help="comma separated site names (debug)")
+              parser.add_argument("--cleanup-only", action="store_true")
+              args = parser.parse_args()''',
+          )
+
+          rep(
+          '''    existing = payload.get("items") if isinstance(payload, dict) and isinstance(payload.get("items"), list) else []
+              dedupe = DedupeIndex(existing)
+              before_count = len(existing)
+
+              wanted = [name.strip() for name in args.sites.split(",") if name.strip()]''',
+          '''    existing = payload.get("items") if isinstance(payload, dict) and isinstance(payload.get("items"), list) else []
+              existing_clean, removed_preview = cleanup_browser_items(existing)
+              dedupe = DedupeIndex(existing_clean)
+              before_count = len(existing)
+
+              if args.cleanup_only:
+                  _, after_count, _ = merge_into_news([], now, [])
+                  print(
+                      f"browser news cleanup: قبل {before_count} → بعد {after_count} | "
+                      f"اتشال {len(removed_preview)}"
+                  )
+                  for item in removed_preview:
+                      print(f"  - {item.get('source')}: {str(item.get('title'))[:90]}")
+                  return 0
+
+              wanted = [name.strip() for name in args.sites.split(",") if name.strip()]''',
+          )
+
+
+          rep(
+          '''r"academy|apps?|faq|help|careers|legal)(?:/|$)",''',
+          '''r"academy|apps?|faq|help|careers|legal)(?:[-_/]|\\.|$)",''',
+          )
+
+          p.write_text(s, encoding="utf-8")
+          print("PATCHED", len(s))
+          PY
+          python scripts/browser_news_sites.py --cleanup-only
+      - name: Commit script + data
         run: |
           git config user.name "saqoula-data"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/data
-          git diff --staged --quiet || git commit -m "news(browser): refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          git add scripts/browser_news_sites.py docs/data
+          git diff --staged --quiet || git commit -m "news(browser): fix Fabrizio source + drop listing pages $(date -u +%Y-%m-%dT%H:%MZ)"
           for attempt in 1 2 3; do
             if git pull --rebase --autostash origin main; then
               if git push; then exit 0; fi
