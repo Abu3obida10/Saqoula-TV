@@ -406,11 +406,7 @@
    "standings_away_proof": "https://www.365scores.com/ar/football/game/4789395",
    "commentators": [
     "سعد يحيى",
-    "تطبيق ثمانية",
-    "مشعل الشمري",
-    "ف.أ",
-    "الاتحاد",
-    "الرياض"
+    "مشعل الشمري"
    ],
    "commentator": "سعد يحيى",
    "commentator_ar": "سعد يحيى"
@@ -431,7 +427,7 @@
    "channel": "ثمانية 1",
    "venue": "Kingdom Arena",
    "venue_ar": "كينغدم أرينا",
-   "referee": "بقدر ما كان محاولة لح",
+   "referee": null,
    "referee_ar": null,
    "lineups_available": true,
    "goals": [],
@@ -1247,11 +1243,7 @@
    "standings_away_proof": "https://www.365scores.com/ar/football/game/4789397",
    "commentators": [
     "خالد المديفر",
-    "تطبيق ثمانية",
-    "فهد العتيبي",
-    "ف.أ",
-    "الهلال",
-    "أبها"
+    "فهد العتيبي"
    ],
    "commentator": "خالد المديفر",
    "commentator_ar": "خالد المديفر"
@@ -1273,7 +1265,7 @@
    "venue": "Estadi Nacional",
    "venue_ar": "الملعب الوطني",
    "referee": "Germán Cid",
-   "referee_ar": "سيد الألماني",
+   "referee_ar": null,
    "lineups_available": null,
    "goals": [],
    "attendance": 0,
@@ -4830,8 +4822,7 @@
     }
    ],
    "commentators": [
-    "أحمد عبده",
-    "SES 108.3E"
+    "أحمد عبده"
    ],
    "channels_updated_at": "2026-12-17T11:53:57Z",
    "livefeed_channels": [
@@ -4909,7 +4900,7 @@
      "name_ar": null,
      "name_en": "Sony Sports Ten 3",
      "online": true,
-     "commentator": "SES 108.3E",
+     "commentator": null,
      "satellites": []
     }
    ],
@@ -6493,8 +6484,8 @@
    "channel_en": "TOD",
    "platform": "TOD",
    "platform_ar": "منصة TOD",
-   "commentator": "تعليق انجليزي",
-   "commentator_ar": "تعليق انجليزي",
+   "commentator": null,
+   "commentator_ar": null,
    "livefeed": {
     "source": "live-feed.net/tv-guide",
     "proof": "Nordsjælland x KuPS — 2026-12-17 22:00 القاهرة",
@@ -6508,7 +6499,7 @@
      "name_en": "TOD",
      "channel_id": "tod",
      "platform": null,
-     "commentator": "تعليق انجليزي",
+     "commentator": null,
      "kind": "app",
      "online": true,
      "sources": [
@@ -6522,7 +6513,7 @@
      "name_en": "M+ Liga de Campeones 3",
      "channel_id": "mplusligadecampeones3",
      "platform": null,
-     "commentator": "تعليق انجليزي",
+     "commentator": null,
      "kind": "tv",
      "online": false,
      "sources": [
@@ -6541,9 +6532,7 @@
      ]
     }
    ],
-   "commentators": [
-    "تعليق انجليزي"
-   ],
+   "commentators": [],
    "channels_updated_at": "2026-12-17T11:53:57Z",
    "livefeed_channels": [
     {
@@ -6551,7 +6540,7 @@
      "name_ar": null,
      "name_en": "TOD",
      "online": true,
-     "commentator": "تعليق انجليزي",
+     "commentator": null,
      "satellites": []
     },
     {
@@ -9514,8 +9503,7 @@
     }
    ],
    "commentators": [
-    "جواد بدة",
-    "SES 108.3E"
+    "جواد بدة"
    ],
    "channels_updated_at": "2026-12-17T11:53:57Z",
    "livefeed_channels": [
@@ -9843,7 +9831,7 @@
      "name_ar": null,
      "name_en": "Sony Sports Ten 1",
      "online": true,
-     "commentator": "SES 108.3E",
+     "commentator": null,
      "satellites": []
     }
    ],
@@ -14727,8 +14715,8 @@
    "channel": "بى ان سبورت 1HD",
    "venue": "Estadio Ramón Sánchez Pizjuán",
    "venue_ar": "ملعب رامون سانشيز بيزخوان",
-   "referee": "90",
-   "referee_ar": "90",
+   "referee": null,
+   "referee_ar": null,
    "lineups_available": true,
    "goals": [],
    "lineups_365": {
@@ -15196,7 +15184,7 @@
    "venue": "MAPEI Stadium - Città del Tricolore",
    "venue_ar": "ملعب مابي - مدينة التريكولور",
    "referee": "Rosario Abisso",
-   "referee_ar": "روزاريو الهاوية",
+   "referee_ar": null,
    "lineups_available": true,
    "goals": [],
    "lineups_365": {
@@ -15548,7 +15536,7 @@
    "venue": "MEWA ARENA",
    "venue_ar": "ساحة ميوا",
    "referee": "Max Burda",
-   "referee_ar": "ماكس هنا",
+   "referee_ar": null,
    "lineups_available": true,
    "goals": [],
    "lineups_365": {
@@ -15724,7 +15712,7 @@
    "venue": "WWK Arena",
    "venue_ar": "ساحة WWK",
    "referee": "Harm Osmers",
-   "referee_ar": "ضرر أوسمرز",
+   "referee_ar": null,
    "lineups_available": true,
    "goals": [],
    "lineups_365": {
@@ -16722,8 +16710,8 @@
    "channel": "بى ان سبورت 3 HD",
    "venue": "Estadio de Mestalla",
    "venue_ar": "ملعب ميستايا",
-   "referee": "90",
-   "referee_ar": "90",
+   "referee": null,
+   "referee_ar": null,
    "lineups_available": true,
    "goals": [],
    "lineups_365": {
@@ -23844,10 +23832,10 @@
    "substitutions_count": 11,
    "has_statistics": true,
    "venue": "Estadio Municipal Cartagonova",
-   "referee": "Isidro Díaz de Mera Escuderos",
+   "referee": null,
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب كارتاخونوفا",
-   "referee_ar": "إيسيدرو دياز دي ميرا إسكوديروس",
+   "referee_ar": null,
    "summary_text": "تعادل قرطاجنة مع إشبيلية 1-1 — الأهداف: Manu Bueno (42') إشبيلية، Iban Ribeiro (85') قرطاجنة"
   },
   {
@@ -25703,10 +25691,10 @@
    "substitutions_count": 10,
    "has_statistics": true,
    "venue": "Riyadh Air Metropolitano",
-   "referee": "Isidro Díaz de Mera Escuderos",
+   "referee": null,
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب متروبوليتانو",
-   "referee_ar": "إيسيدرو دياز دي ميرا إسكوديروس",
+   "referee_ar": null,
    "summary_text": "تعادل أتلتيكو مدريد مع فالنسيا 2-2 — الأهداف: Copete (18') أتلتيكو مدريد، Umar Sadiq (29') فالنسيا، Alex Grimaldo (34') أتلتيكو مدريد، Arnaut Danjuma (44') فالنسيا"
   },
   {
