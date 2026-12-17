@@ -1,4 +1,4 @@
-name: Audio Player Patch v3
+name: Audio Player Patch v4
 
 on:
   push:
@@ -28,11 +28,10 @@ jobs:
           python3 /tmp/patch.py > /tmp/patch.log 2>&1
           PATCH=$?
           if [ $DEC -ne 0 ] || [ $PATCH -ne 0 ]; then
-            { echo "decode=$DEC patch=$PATCH"; cat /tmp/decode.log; cat /tmp/patch.log; } > audio_patch_log.txt
-            git checkout -b audio-patch-log
-            git add audio_patch_log.txt
+            { echo "decode=$DEC patch=$PATCH"; cat /tmp/decode.log; cat /tmp/patch.log; } > patch_error_log.txt
+            git add -f patch_error_log.txt
             git commit -m "log: audio player patch failure"
-            git push -f origin HEAD:audio-patch-log
+            git push -f origin HEAD:refs/heads/audio-patch-log
             exit 1
           fi
           git add -A
