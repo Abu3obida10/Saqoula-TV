@@ -5,10 +5,12 @@ name: Telegram userbot (goals)
 #
 # الطريقة الموثوقة (نفس الجلسة في نفس الـrun):
 #   dispatch من غير code -> يبعت الكود، يفضل شغال يستنى الكود في نفس الجلسة
-#   من ملف tg_code.txt على فرع tg-code (TG_CODE_URL) كل 10 ثواني لحد 8 دقايق،
-#   أول ما الكود يوصل يسجّل الدخول ويحفظ الجلسة مشفّرة في Actions cache (مش في
-#   الريبو لأن الريبو عام) وبعدها يسحب الأهداف ويكتب docs/data/telegram_userbot_goals.json
-#   ويدمج في docs/data/goal_clips.json.
+#   من ملف tg_code.txt على فرع tg-code (TG_CODE_URL) كل 10 ثواني لحد 15 دقيقة،
+#   أول ما الكود يوصل يسجّل الدخول (وبعده التحقق بخطوتين من TG_2FA_PASSWORD لو
+#   الحساب عليه 2FA) ويحفظ الجلسة مشفّرة في Actions cache (مش في الريبو لأن الريبو
+#   عام) وبعدها يسحب الأهداف ويكتب docs/data/telegram_userbot_goals.json ويدمج في
+#   docs/data/goal_clips.json.
+#   الكود القديم اللي في tg_code.txt قبل بداية الرن يتجاهل والملف يتفضّى بعد القراءة.
 #   أي dispatch بعد كده من غير code = يسحب تاني بالجلسة المحفوظة.
 #   لو فيه input code وقت الـdispatch (وضع احتياطي) -> login مباشرة بالكود ده.
 on:
@@ -34,10 +36,13 @@ jobs:
       TG_PHONE: "+201150467361"
       TG_API_ID: ${{ secrets.TG_API_ID }}
       TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      TG_2FA_PASSWORD: ${{ secrets.TG_2FA_PASSWORD }}
+      TG_PASSWORD: ${{ secrets.TG_2FA_PASSWORD }}
+      GITHUB_TOKEN: ${{ github.token }}
       TG_AUTH_FILE: ".tg-auth/state.enc"
       TG_CODE: ${{ inputs.code }}
       TG_CODE_URL: "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/tg-code/tg_code.txt"
-      TG_CODE_WAIT: "480"
+      TG_CODE_WAIT: "900"
       TG_CODE_POLL: "10"
     steps:
       - uses: actions/checkout@v4
