@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T03:13:18+02:00",
-  "mode": "goals-only",
+  "updated_at": "2026-12-17T03:46:05+02:00",
+  "mode": "full",
   "channels_total": 33,
   "channels_ok": 28,
   "channels_failed": [
@@ -43,23 +43,23 @@
       "note": "لينك دعوة لمجموعة خاصة — محتاج حساب منضم، مش بتتقرا من t.me/s"
     }
   ],
-  "posts_read": 518,
+  "posts_read": 515,
   "classified": {
     "goal": 81,
     "result": 4,
-    "news": 291,
+    "news": 290,
     "lineup": 19,
     "channel": 6,
-    "transfer": 26,
-    "other": 90
+    "transfer": 25,
+    "other": 89
   },
   "new": {
-    "goal_posts": 30,
-    "goal_clips": 16,
-    "merged_duplicates": 39,
-    "news": 0,
-    "lineups": 0,
-    "channels": 0,
+    "goal_posts": 0,
+    "goal_clips": 0,
+    "merged_duplicates": 55,
+    "news": 161,
+    "lineups": 1,
+    "channels": 2,
     "telegram_matches": 27
   },
   "totals": {
@@ -68,8 +68,8 @@
     "dropped_older_than_window": 0,
     "trimmed_for_size": 0,
     "news": 400,
-    "lineups": 2,
-    "channels": 26,
+    "lineups": 3,
+    "channels": 28,
     "telegram_matches": 27,
     "clips_linked_to_fixtures": 12,
     "clips_with_local_media": 0,
@@ -156,9 +156,9 @@
   },
   "media": {
     "videos_downloaded": 0,
-    "images_downloaded": 19,
-    "skipped_too_big": 15,
-    "embed_lookups": 62,
+    "images_downloaded": 90,
+    "skipped_too_big": 0,
+    "embed_lookups": 0,
     "pruned_files": 0,
     "max_video_mb": 8,
     "max_news_image_mb": 6
@@ -173,10 +173,10 @@
         "other": 4,
         "transfer": 3
       },
-      "added_news": 0,
-      "added_goals": 4,
+      "added_news": 12,
+      "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 7,
       "videos": 0,
       "status": "ok"
     },
@@ -188,10 +188,10 @@
         "goal": 11,
         "news": 1
       },
-      "added_news": 0,
-      "added_goals": 9,
+      "added_news": 1,
+      "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 1,
       "videos": 0,
       "status": "ok"
     },
@@ -202,7 +202,7 @@
         "goal": 14,
         "news": 6
       },
-      "added_news": 0,
+      "added_news": 6,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -217,8 +217,8 @@
         "goal": 14,
         "news": 3
       },
-      "added_news": 0,
-      "added_goals": 10,
+      "added_news": 1,
+      "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
       "videos": 0,
@@ -245,10 +245,10 @@
       "cats": {
         "news": 20
       },
-      "added_news": 0,
+      "added_news": 15,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 4,
       "videos": 0,
       "status": "ok"
     },
@@ -285,10 +285,10 @@
         "other": 14,
         "news": 6
       },
-      "added_news": 0,
+      "added_news": 6,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 2,
       "videos": 0,
       "status": "ok"
     },
@@ -296,15 +296,14 @@
       "handle": "YSMSPRZ72",
       "posts": 20,
       "cats": {
-        "news": 15,
-        "transfer": 1,
+        "news": 16,
         "other": 3,
         "channel": 1
       },
-      "added_news": 0,
+      "added_news": 16,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 5,
       "videos": 0,
       "status": "ok"
     },
@@ -315,10 +314,10 @@
         "news": 19,
         "result": 1
       },
-      "added_news": 0,
+      "added_news": 19,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 4,
       "videos": 0,
       "status": "ok"
     },
@@ -331,10 +330,10 @@
         "goal": 4,
         "transfer": 2
       },
-      "added_news": 0,
-      "added_goals": 1,
+      "added_news": 14,
+      "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 10,
       "videos": 0,
       "status": "ok"
     },
@@ -346,10 +345,10 @@
         "lineup": 4,
         "other": 1
       },
-      "added_news": 0,
+      "added_news": 6,
       "added_goals": 0,
-      "added_lineups": 0,
-      "images": 0,
+      "added_lineups": 1,
+      "images": 11,
       "videos": 0,
       "status": "ok"
     },
@@ -362,10 +361,10 @@
         "channel": 1,
         "lineup": 1
       },
-      "added_news": 0,
+      "added_news": 3,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 14,
       "videos": 0,
       "status": "ok"
     },
@@ -379,7 +378,7 @@
       "added_news": 0,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 12,
       "videos": 0,
       "status": "ok"
     },
@@ -390,7 +389,7 @@
         "news": 18,
         "transfer": 2
       },
-      "added_news": 0,
+      "added_news": 6,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -405,7 +404,7 @@
         "news": 16,
         "lineup": 1
       },
-      "added_news": 0,
+      "added_news": 18,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -421,7 +420,7 @@
         "lineup": 3,
         "other": 3
       },
-      "added_news": 0,
+      "added_news": 10,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -438,10 +437,10 @@
         "other": 1,
         "transfer": 1
       },
-      "added_news": 0,
+      "added_news": 4,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 5,
       "videos": 0,
       "status": "ok"
     },
@@ -455,10 +454,10 @@
         "transfer": 1,
         "channel": 1
       },
-      "added_news": 0,
+      "added_news": 3,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 14,
       "videos": 0,
       "status": "ok"
     },
@@ -488,10 +487,10 @@
         "channel": 1,
         "result": 1
       },
-      "added_news": 0,
-      "added_goals": 1,
+      "added_news": 2,
+      "added_goals": 0,
       "added_lineups": 0,
-      "images": 0,
+      "images": 1,
       "videos": 0,
       "status": "ok"
     },
@@ -518,21 +517,7 @@
         "news": 5,
         "goal": 11
       },
-      "added_news": 0,
-      "added_goals": 5,
-      "added_lineups": 0,
-      "images": 0,
-      "videos": 0,
-      "status": "ok"
-    },
-    {
-      "handle": "PSG_Arabic_3",
-      "posts": 17,
-      "cats": {
-        "news": 14,
-        "other": 3
-      },
-      "added_news": 0,
+      "added_news": 1,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -546,7 +531,7 @@
         "news": 14,
         "transfer": 1
       },
-      "added_news": 0,
+      "added_news": 2,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
@@ -561,7 +546,21 @@
         "other": 2,
         "channel": 1
       },
-      "added_news": 0,
+      "added_news": 4,
+      "added_goals": 0,
+      "added_lineups": 0,
+      "images": 0,
+      "videos": 0,
+      "status": "ok"
+    },
+    {
+      "handle": "PSG_Arabic_3",
+      "posts": 14,
+      "cats": {
+        "other": 2,
+        "news": 12
+      },
+      "added_news": 12,
       "added_goals": 0,
       "added_lineups": 0,
       "images": 0,
