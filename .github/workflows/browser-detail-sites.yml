@@ -28,21 +28,21 @@ jobs:
           pip install playwright
           python -m playwright install --with-deps chromium
           sudo apt-get install -y xvfb
-      - name: Decode browser_detail_sites.py and commit
+      - name: Apply patch to browser_detail_sites.py and commit
         run: |
           git config user.name "saqoula-bot"
           git config user.email "actions@users.noreply.github.com"
           python -B - <<'PY'
           import base64, gzip, pathlib
-          b64 = pathlib.Path("scripts/_bd_seed2.b64").read_text().strip()
-          pathlib.Path("scripts/browser_detail_sites.py").write_bytes(gzip.decompress(base64.b64decode(b64)))
-          pathlib.Path("scripts/_bd_seed2.b64").unlink()
+          b64 = pathlib.Path("scripts/_bd.patch.gz.b64").read_text().strip()
+          pathlib.Path("/tmp/bd.patch").write_bytes(gzip.decompress(base64.b64decode(b64, validate=True)))
           PY
+          git apply --verbose /tmp/bd.patch
           python -B -c "import py_compile; py_compile.compile('scripts/browser_detail_sites.py', doraise=True, cfile='/tmp/x.pyc')"
+          git rm -f scripts/_bd.patch.gz.b64 scripts/_bd_seed2.b64 || true
           git add scripts/browser_detail_sites.py
-          git rm -q scripts/_bd_seed2.b64
           git checkout -- . || true
-          git commit -m "browser-detail: update script (ysscores links, fotmob browser capture, diagnostics)"
+          git commit -m "browser-detail: update script (ysscores link match, fotmob browser capture, diagnostics)"
           for i in 1 2 3 4 5; do
             git checkout -- . || true
             git pull --rebase -X theirs origin main || { git rebase --abort || true; }
