@@ -1,0 +1,180 @@
+{
+ "updated_at": "2026-12-17T11:54:00Z",
+ "count": 28,
+ "builtin_count": 23,
+ "discovered": [
+  {
+   "id": "liveonsat_com",
+   "name": "liveonsat.com",
+   "url": "https://liveonsat.com/",
+   "origin": "sources.json"
+  },
+  {
+   "id": "live_feed_net",
+   "name": "live-feed.net",
+   "url": "https://live-feed.net/",
+   "origin": "sources.json"
+  },
+  {
+   "id": "mobile_btolat_com",
+   "name": "mobile.btolat.com",
+   "url": "https://mobile.btolat.com/",
+   "origin": "sources.json"
+  },
+  {
+   "id": "www_7arif_com",
+   "name": "www.7arif.com",
+   "url": "https://www.7arif.com/",
+   "origin": "sources.json"
+  },
+  {
+   "id": "alithamer900_github_io",
+   "name": "alithamer900.github.io",
+   "url": "https://alithamer900.github.io/",
+   "origin": "sources.json"
+  }
+ ],
+ "new_this_run": [],
+ "sites": [
+  {
+   "id": "365scores",
+   "url": "https://www.365scores.com/ar/football",
+   "kind": "api"
+  },
+  {
+   "id": "fotmob",
+   "url": "https://www.fotmob.com/ar",
+   "kind": "api"
+  },
+  {
+   "id": "ysscores",
+   "url": "https://www.ysscores.com/ar/",
+   "kind": "html"
+  },
+  {
+   "id": "livefeed",
+   "url": "https://live-feed.net/",
+   "kind": "html"
+  },
+  {
+   "id": "flashscore",
+   "url": "https://www.flashscore.com/",
+   "kind": "html"
+  },
+  {
+   "id": "sofascore",
+   "url": "https://www.sofascore.com/",
+   "kind": "html"
+  },
+  {
+   "id": "kooora",
+   "url": "https://www.kooora.com/",
+   "kind": "html"
+  },
+  {
+   "id": "yallakora",
+   "url": "https://www.yallakora.com/",
+   "kind": "html"
+  },
+  {
+   "id": "filgoal",
+   "url": "https://www.filgoal.com/",
+   "kind": "html"
+  },
+  {
+   "id": "btolat",
+   "url": "https://www.btolat.com/",
+   "kind": "html"
+  },
+  {
+   "id": "elbotola",
+   "url": "https://www.elbotola.com/",
+   "kind": "html"
+  },
+  {
+   "id": "goal",
+   "url": "https://www.goal.com/ar",
+   "kind": "html"
+  },
+  {
+   "id": "soccerway",
+   "url": "https://int.soccerway.com/",
+   "kind": "html"
+  },
+  {
+   "id": "besoccer",
+   "url": "https://www.besoccer.com/",
+   "kind": "html"
+  },
+  {
+   "id": "worldfootball",
+   "url": "https://www.worldfootball.net/",
+   "kind": "html"
+  },
+  {
+   "id": "livescore",
+   "url": "https://www.livescore.com/",
+   "kind": "html"
+  },
+  {
+   "id": "espn",
+   "url": "https://www.espn.com/soccer/scoreboard",
+   "kind": "html"
+  },
+  {
+   "id": "bbc",
+   "url": "https://www.bbc.com/sport/football/scores-fixtures",
+   "kind": "html"
+  },
+  {
+   "id": "skysports",
+   "url": "https://www.skysports.com/football/scores-fixtures",
+   "kind": "html"
+  },
+  {
+   "id": "whoscored",
+   "url": "https://www.whoscored.com/",
+   "kind": "html"
+  },
+  {
+   "id": "transfermarkt",
+   "url": "https://www.transfermarkt.com/",
+   "kind": "html"
+  },
+  {
+   "id": "liveonsat",
+   "url": "https://liveonsat.com/",
+   "kind": "html"
+  },
+  {
+   "id": "7arif",
+   "url": "https://www.7arif.com/",
+   "kind": "html"
+  },
+  {
+   "id": "liveonsat_com",
+   "url": "https://liveonsat.com/",
+   "kind": "html"
+  },
+  {
+   "id": "live_feed_net",
+   "url": "https://live-feed.net/",
+   "kind": "html"
+  },
+  {
+   "id": "mobile_btolat_com",
+   "url": "https://mobile.btolat.com/",
+   "kind": "html"
+  },
+  {
+   "id": "www_7arif_com",
+   "url": "https://www.7arif.com/",
+   "kind": "html"
+  },
+  {
+   "id": "alithamer900_github_io",
+   "url": "https://alithamer900.github.io/",
+   "kind": "html"
+  }
+ ]
+}

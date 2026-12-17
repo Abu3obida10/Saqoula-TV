@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T10:50:53.082497+00:00",
+ "updated_at": "2026-12-17T11:53:57.577109+00:00",
  "source": "https://live-feed.net/tv-guide",
  "method": "playwright-chromium-mobile-single-session",
  "days": [
@@ -1590,7 +1590,7 @@
    "date": "2026-12-17",
    "day_label": "Thu 17 Dec",
    "kickoff": "2026-12-17T22:00:00+02:00",
-   "primary_channel": "",
+   "primary_channel": "Bein Sport 5",
    "primary_commentator": "عبدالله الغامدي",
    "channels_count": 11,
    "channels": [
