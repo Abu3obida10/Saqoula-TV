@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Link Telegram goal clips to match fixtures (teams + date + minute) and add match summaries."""
-import json, re, difflib, collections, os
+import json, re, difflib, collections, os, datetime
 
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "data")
 
@@ -99,6 +99,7 @@ def main():
             c["match_key"] = f"365-{mid}"
             c["match_in_fixtures"] = True
             c["match_confidence"] = round(score, 2)
+            c["confidence"] = round(score, 2)
             c["match_home_ar"] = m.get("home_ar")
             c["match_away_ar"] = m.get("away_ar")
             c["match_kickoff"] = m.get("kickoff")
@@ -107,12 +108,27 @@ def main():
             c["match_key"] = c.get("match_id") or f"tg-{c.get('merge_base','x')}"
             c["match_in_fixtures"] = False
             c["match_confidence"] = 0.0
+            c["confidence"] = 0.0
         by[str(c.get("match_key"))].append(c["id"])
     gc["items"] = clips
     gc["count"] = len(clips)
     gc["linked_count"] = linked
     gc["unlinked_count"] = len(clips) - linked
-    gc["updated_at"] = "2026-12-17T13:50:00+02:00"
+    gc["updated_at"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).isoformat(timespec="seconds")
+    for c in clips:
+        if not c.get("telegram_link"):
+            c["telegram_link"] = c.get("post_url")
+        srcs = []
+        for u in [c.get("post_url")] + list(c.get("alt_posts") or []) + list(c.get("sources") or []):
+            if u and u not in srcs:
+                srcs.append(u)
+        c["sources"] = srcs[:12]
+        c["sources_count"] = len(c["sources"])
+        if not c.get("fingerprint"):
+            c["fingerprint"] = c.get("id")
+    gc["linked_count"] = linked
+    gc["unlinked_count"] = len(clips) - linked
+    gc["count"] = len(clips)
     save("goal_clips.json", gc)
     idmap = {c["id"]: c for c in clips}
     save("goal_clips_by_match.json", {"updated_at": gc["updated_at"], "matches_count": len(by), "clips_count": len(clips), "by_match": {k: [idmap[i] for i in v] for k, v in by.items()}})

@@ -126,6 +126,20 @@ SEED_CHANNELS: list[dict] = [
     {"handle": "Arsenal_Arabic_Channel", "kind": "news"},
     {"handle": "Ahly_News72", "kind": "news"},
     {"handle": "PSG_Arabic_3", "kind": "news"},
+    {"handle": "worldsport2", "kind": "goals"},
+    {"handle": "vid0goal", "kind": "goals"},
+    {"handle": "YSMSPRZ", "kind": "goals"},
+    {"handle": "soccer_gooal", "kind": "goals"},
+    {"handle": "efoot_vids", "kind": "goals"},
+    {"handle": "fajersport", "kind": "goals"},
+    {"handle": "mo_gool", "kind": "goals"},
+    {"handle": "mulakhasatkora", "kind": "goals"},
+    {"handle": "alfatihie", "kind": "goals"},
+    {"handle": "koora4news", "kind": "goals"},
+    {"handle": "eplzgoals", "kind": "goals"},
+    {"handle": "TheGoalsZone", "kind": "goals"},
+    {"handle": "thepremiersleague", "kind": "goals"},
+    {"handle": "worldcupsgoalz", "kind": "goals"},
 ]
 
 # روابط مجموعات خاصة (invite) — مش بتتقرا من الويب العام، بنسجّلها وخلاص
@@ -171,15 +185,20 @@ NON_WORD_RE = re.compile(r"[^\w\u0600-\u06ff ]+", re.U)
 
 # الهدف
 MINUTE_RE = re.compile(r"د\s*(\d{1,3})\s*(?:\+\s*(\d{1,2}))?\s*['’′]")
-ORDINAL_RE = re.compile(r"هدف\s+([\u0621-\u064A\u064B-\u0652]+)\s*ل")
+ORDINAL_RE = re.compile(r"هدف\s+([\u0621-\u064A\u064B-\u0652]+)")
 # «لـ الأهلي ضد الاتفاق» — لازم اللام تبقى أول كلمة (مش لام جوه «أول»)
 TEAMS_RE = re.compile(
     r"(?<![\u0621-\u064A\u064B-\u0652])ل\s*ـ?\s*(?P<one>[^.\n\[]{2,40}?)\s+ضد\s"
     r"(?P<two>[^.\n\[]{2,40}?)\s*(?=[.\[(\n]|$)"
 )
 SCORE_RE = re.compile(r"\[\s*(\d{1,2})\s*[-–—:]\s*(\d{1,2})\s*\]")
+# «هدف أول ريال مدريد في مرمى أرسنال» — صياغة قنوات تانية (الرياضة عالمنا الأول)
+TEAMS_IN_MARMA_RE = re.compile(
+    r"هدف\s+(?:[\u0621-\u064A\u064B-\u0652]+\s+)?(?P<one>[^.\n\[\(]{2,40}?)\s+في\s+مرمى\s+"
+    r"(?P<two>[^.\n\[\(]{2,40}?)\s*(?=[.\[(\n]|$)"
+)
 PLAYER_RE = re.compile(r"⚽\ufe0f?\s*([^.\n\[\(]+)")
-ASSIST_RE = re.compile(r"🎯\ufe0f?\s*([^.\n\[\(]+)")
+ASSIST_RE = re.compile(r"(?:🎯|🅰)\ufe0f?\s*([^.\n\[\(]+)")
 PENALTY_RE = re.compile(r"\[P\]|\(ج\)|ركلة\s*جزاء|من\s*ركلة\s*جزاء", re.I)
 OWN_GOAL_RE = re.compile(r"هدف\s*عكسي|في\s*مرماه|خطأ\s*في\s*مرماه")
 RESULT_HINT_RE = re.compile(r"نهاية\s*المباراة|انتهت\s*المباراة|النتيجة\s*النهائية")
@@ -419,17 +438,19 @@ def parse_goal(text: str) -> dict | None:
         return None
     minute = MINUTE_RE.search(text)
     teams = TEAMS_RE.search(text)
+    in_marma = None if teams else TEAMS_IN_MARMA_RE.search(text)
     score = SCORE_RE.search(text)
-    if not (minute and teams):
+    if not (minute and (teams or in_marma)):
         return None
+    picked = teams or in_marma
     ordinal = ORDINAL_RE.search(text)
     goal_no = None
     if ordinal:
         goal_no = ORDINALS.get(norm_ar(ordinal.group(1)))
     player = PLAYER_RE.search(text)
     assist = ASSIST_RE.search(text)
-    home = re.sub(r"^ل\s*ـ?\s*", "", teams.group("one").strip(" .،:|-"))
-    away = re.sub(r"^ل\s*ـ?\s*", "", teams.group("two").strip(" .،:|-"))
+    home = re.sub(r"^ل\s*ـ?\s*", "", picked.group("one").strip(" .،:|-"))
+    away = re.sub(r"^ل\s*ـ?\s*", "", picked.group("two").strip(" .،:|-"))
     if not home or not away:
         return None
     extra = (minute.group(2) or "").strip()
@@ -946,8 +967,11 @@ def main(argv: list[str] | None = None) -> int:
                     "penalty": goal.get("penalty", False),
                     "own_goal": goal.get("own_goal", False),
                     "post_url": post["url"],
+                    "telegram_link": post["url"],
+                    "fingerprint": key,
                     "channel": handle,
                     "channels": [handle],
+                    "sources": [post["url"]],
                     "sources_count": 1,
                     "alt_posts": [post["url"]],
                     "published_at": post.get("published_at"),
@@ -972,11 +996,15 @@ def main(argv: list[str] | None = None) -> int:
                     if handle not in channels:
                         channels.append(handle)
                     existing["channels"] = channels
-                    existing["sources_count"] = len([c for c in channels if c])
+                    sources = list(existing.get("sources") or existing.get("alt_posts") or [existing.get("post_url")])
+                    if post["url"] and post["url"] not in sources:
+                        sources.append(post["url"])
+                    existing["sources"] = sources[:12]
+                    existing["sources_count"] = len(existing["sources"])
                     alts = list(existing.get("alt_posts") or [existing.get("post_url")])
                     if post["url"] not in alts:
                         alts.append(post["url"])
-                    existing["alt_posts"] = alts[:8]
+                    existing["alt_posts"] = alts[:12]
                     for field in ("assist_ar", "player_ar", "score_home", "score_away", "goal_no", "published_at"):
                         if existing.get(field) in (None, "") and candidate.get(field) not in (None, ""):
                             existing[field] = candidate[field]
@@ -985,12 +1013,14 @@ def main(argv: list[str] | None = None) -> int:
                     if quality(candidate) > quality(existing):
                         for field, value in candidate.items():
                             if field in ("channels", "sources_count", "merge_base", "id", "media_local",
-                                         "media_url", "media_status", "media_size", "alt_posts"):
+                                         "media_url", "media_status", "media_size", "alt_posts",
+                                         "sources", "fingerprint", "telegram_link"):
                                 continue
                             if value not in (None, ""):
                                 existing[field] = value
                         existing["channels"] = channels
-                        existing["sources_count"] = len([c for c in channels if c])
+                        existing["sources"] = sources[:12]
+                        existing["sources_count"] = len(existing["sources"])
 
                 if not in_fixtures and target_id not in tg_matches:
                     tg_matches[target_id] = {
@@ -1221,6 +1251,17 @@ def main(argv: list[str] | None = None) -> int:
             clip["media_status"] = "local"
         if clip.get("media_url") and not clip.get("media_kind"):
             clip["media_kind"] = "video"
+        # المتطلبات: sources[] بروابط بديلة + telegram_link + بصمة
+        if not clip.get("telegram_link"):
+            clip["telegram_link"] = clip.get("post_url")
+        merged_sources: list[str] = []
+        for u in [clip.get("post_url")] + list(clip.get("alt_posts") or []) + list(clip.get("sources") or []):
+            if u and u not in merged_sources:
+                merged_sources.append(u)
+        clip["sources"] = merged_sources[:12]
+        clip["sources_count"] = len(clip["sources"])
+        if not clip.get("fingerprint"):
+            clip["fingerprint"] = clip.get("id")
 
     # ---------------------------------------------------------- الاحتفاظ
     window_start = now - dt.timedelta(hours=GOAL_WINDOW_HOURS)
