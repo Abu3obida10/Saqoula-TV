@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T18:08:32+02:00",
+ "updated_at": "2026-12-17T18:32:02+02:00",
  "note": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "entries_count": 586,
  "entries": {
@@ -21,7 +21,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "udinese calcio|acf fiorentina|2026-11-29": {
    "home_ar": "Udinese Calcio",
@@ -41,7 +41,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايفرتون|ليفربول|2026-11-29": {
    "home_ar": "إيفرتون",
@@ -65,7 +65,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "everton f c|liverpool f c|2026-11-29": {
    "home_ar": "Everton F.C.",
@@ -89,7 +89,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فالنسيا|اوساسونا|2026-11-29": {
    "home_ar": "فالنسيا",
@@ -109,7 +109,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "valencia cf|club atl tico osasuna|2026-11-29": {
    "home_ar": "Valencia CF",
@@ -129,7 +129,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مانيما|سينجيدا|2026-11-29": {
    "home_ar": "مانيما",
@@ -147,7 +147,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفيدرالية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "as maniema union|singida black stars sports club|2026-11-29": {
    "home_ar": "AS Maniema Union",
@@ -165,7 +165,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفيدرالية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سيمبا|اورلاندو بايرتس|2026-11-29": {
    "home_ar": "سيمبا",
@@ -183,7 +183,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "simba sports club|orlando pirates f c|2026-11-29": {
    "home_ar": "Simba Sports Club",
@@ -201,7 +201,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ساسولو|نابولي|2026-11-29": {
    "home_ar": "ساسولو",
@@ -223,7 +223,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "us sassuolo calcio|ssc napoli|2026-11-29": {
    "home_ar": "US Sassuolo Calcio",
@@ -245,7 +245,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اوكسير|مارسيليا|2026-11-29": {
    "home_ar": "أوكسير",
@@ -265,7 +265,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "aj auxerre|olympique de marseille|2026-11-29": {
    "home_ar": "AJ Auxerre",
@@ -285,7 +285,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "برايتون|نيوكاسل يونايتد|2026-11-29": {
    "home_ar": "برايتون",
@@ -307,7 +307,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "brighton hove albion f c|newcastle united f c|2026-11-29": {
    "home_ar": "Brighton & Hove Albion F.C.",
@@ -329,7 +329,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سندرلاند|توتنهام هوتسبر|2026-11-29": {
    "home_ar": "سندرلاند",
@@ -353,7 +353,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "sunderland a f c|tottenham hotspur f c|2026-11-29": {
    "home_ar": "Sunderland A.F.C.",
@@ -377,7 +377,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كريستال بالاس|هال سيتي|2026-11-29": {
    "home_ar": "كريستال بالاس",
@@ -397,7 +397,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "crystal palace f c|hull city a f c|2026-11-29": {
    "home_ar": "Crystal Palace F.C.",
@@ -417,7 +417,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فولهام|بورنموث|2026-11-29": {
    "home_ar": "فولهام",
@@ -441,7 +441,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "fulham f c|afc bournemouth|2026-11-29": {
    "home_ar": "Fulham F.C.",
@@ -465,7 +465,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فرايبورج|لايبزيج|2026-11-29": {
    "home_ar": "فرايبورج",
@@ -483,7 +483,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "sc freiburg|rb leipzig|2026-11-29": {
    "home_ar": "SC Freiburg",
@@ -501,7 +501,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لاكورونيا|برشلونه|2026-11-29": {
    "home_ar": "لاكورونيا",
@@ -525,7 +525,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "deportivo de a coru a|fc barcelona|2026-11-29": {
    "home_ar": "Deportivo de A Coruña",
@@ -549,7 +549,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بترو اتليتكو|اف سي نواذيبو|2026-11-29": {
    "home_ar": "بترو اتليتكو",
@@ -569,7 +569,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "atl tico petr leos luanda|nauticos|2026-11-29": {
    "home_ar": "Atlético Petróleos Luanda",
@@ -589,7 +589,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الاهلي المصري|بريميرو دي اوجوستو|2026-11-29": {
    "home_ar": "الأهلي المصري",
@@ -609,7 +609,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "al ahly sc|primeiro de agosto|2026-11-29": {
    "home_ar": "Al Ahly SC",
@@ -629,7 +629,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بريميرو دي اوجوستو|الاهلي المصري|2027-01-15": {
    "home_ar": "بريميرو دي اوجوستو",
@@ -649,7 +649,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "primeiro de agosto|al ahly sc|2027-01-15": {
    "home_ar": "Primeiro de Agosto",
@@ -669,7 +669,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الصفاقسي|بلاك بولز|2026-11-29": {
    "home_ar": "الصفاقسي",
@@ -689,7 +689,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "black bulls|cs sfaxien|2026-11-29": {
    "home_ar": "Black Bulls",
@@ -709,7 +709,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "تولوز|رين|2026-11-29": {
    "home_ar": "تولوز",
@@ -731,7 +731,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "toulouse fc|stade rennais f c|2026-11-29": {
    "home_ar": "Toulouse FC",
@@ -753,7 +753,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "هوفنهايم|اوغسبورغ|2026-11-29": {
    "home_ar": "هوفنهايم",
@@ -769,7 +769,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "tsg 1899 hoffenheim|fc augsburg|2026-11-29": {
    "home_ar": "TSG 1899 Hoffenheim",
@@ -785,7 +785,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ارسنال|مانشستر سيتي|2026-11-29": {
    "home_ar": "أرسنال",
@@ -809,7 +809,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "arsenal f c|manchester city f c|2026-11-29": {
    "home_ar": "Arsenal F.C.",
@@ -833,7 +833,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "روما|مونزا|2026-11-29": {
    "home_ar": "روما",
@@ -855,7 +855,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "as roma|ac monza|2026-11-29": {
    "home_ar": "AS Roma",
@@ -877,7 +877,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سيلتا فيجو|فياريال|2026-11-29": {
    "home_ar": "سيلتا فيجو",
@@ -897,7 +897,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "rc celta de vigo|villarreal cf|2026-11-29": {
    "home_ar": "RC Celta de Vigo",
@@ -917,7 +917,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بوروسيا دورتموند|باير ليفركوزن|2026-11-29": {
    "home_ar": "بوروسيا دورتموند",
@@ -940,7 +940,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "borussia dortmund|bayer 04 leverkusen|2026-11-29": {
    "home_ar": "Borussia Dortmund",
@@ -963,7 +963,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اتحاد العاصمه|ريال باماكو|2026-11-29": {
    "home_ar": "اتحاد العاصمة",
@@ -981,7 +981,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "as real bamako|usm alger|2026-11-29": {
    "home_ar": "AS Real Bamako",
@@ -999,7 +999,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الهلال السوداني|حوريا|2026-11-29": {
    "home_ar": "الهلال السوداني",
@@ -1021,7 +1021,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "al hilal sfc|horoya ac|2026-11-29": {
    "home_ar": "Al Hilal SFC",
@@ -1043,7 +1043,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كومو|يوفنتوس|2026-11-29": {
    "home_ar": "كومو",
@@ -1063,7 +1063,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "como 1907|juventus fc|2026-11-29": {
    "home_ar": "Como 1907",
@@ -1083,7 +1083,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليون|موناكو|2026-11-29": {
    "home_ar": "ليون",
@@ -1105,7 +1105,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "olympique lyonnais|as monaco fc|2026-11-29": {
    "home_ar": "Olympique Lyonnais",
@@ -1127,7 +1127,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال سوسيداد|اشبيليه|2026-11-29": {
    "home_ar": "ريال سوسيداد",
@@ -1147,7 +1147,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "real sociedad|sevilla fc|2026-11-29": {
    "home_ar": "Real Sociedad",
@@ -1167,7 +1167,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايطاليا تحت 17|طاجيكستان تحت 17|2026-11-30": {
    "home_ar": "إيطاليا تحت 17",
@@ -1183,7 +1183,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "italy u17|tajikistan u17|2026-11-30": {
    "home_ar": "Italy U17",
@@ -1199,7 +1199,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كرواتيا تحت 17|اوروغواي تحت 17|2026-11-30": {
    "home_ar": "كرواتيا تحت 17",
@@ -1215,7 +1215,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "croatia u17|uruguay u17|2026-11-30": {
    "home_ar": "Croatia U17",
@@ -1231,7 +1231,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "البرازيل تحت 17|موزمبيق تحت 17|2026-11-30": {
    "home_ar": "البرازيل تحت 17",
@@ -1247,7 +1247,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "brazil u17|mozambique u17|2026-11-30": {
    "home_ar": "Brazil U17",
@@ -1263,7 +1263,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بلجيكا تحت 17|السعوديه تحت 17|2026-11-30": {
    "home_ar": "بلجيكا تحت 17",
@@ -1279,7 +1279,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "belgium u17|saudi arabia u17|2026-11-30": {
    "home_ar": "Belgium U17",
@@ -1295,7 +1295,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايرلندا تحت 17|ساحل العاج تحت 17|2026-11-30": {
    "home_ar": "أيرلندا تحت 17",
@@ -1311,7 +1311,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ireland u17|c te d ivoire u17|2026-11-30": {
    "home_ar": "Ireland U17",
@@ -1327,7 +1327,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "المكسيك تحت 17|الارجنتين تحت 17|2026-11-30": {
    "home_ar": "المكسيك تحت 17",
@@ -1343,7 +1343,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "mexico u17|argentina u17|2026-11-30": {
    "home_ar": "Mexico U17",
@@ -1359,7 +1359,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "تشيلي|المغرب|2026-11-30": {
    "home_ar": "تشيلي",
@@ -1375,7 +1375,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "chile u17|morocco u17|2026-11-30": {
    "home_ar": "Chile U17",
@@ -1391,7 +1391,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اسبانيا تحت 17|اوزبكستان تحت 17|2026-11-30": {
    "home_ar": "إسبانيا تحت 17",
@@ -1407,7 +1407,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "spain u17|uzbekistan u17|2026-11-30": {
    "home_ar": "Spain U17",
@@ -1423,7 +1423,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليتشي|اتالانتا|2026-11-30": {
    "home_ar": "ليتشي",
@@ -1441,7 +1441,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "lecce|atalanta bc|2026-11-30": {
    "home_ar": "Lecce",
@@ -1459,7 +1459,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كالياري|ميلان|2026-11-30": {
    "home_ar": "كالياري",
@@ -1475,7 +1475,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "cagliari calcio|ac milan|2026-11-30": {
    "home_ar": "Cagliari Calcio",
@@ -1491,7 +1491,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اسبانيول|خيتافي|2026-11-30": {
    "home_ar": "إسبانيول",
@@ -1511,7 +1511,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "rcd espanyol de barcelona|getafe cf|2026-11-30": {
    "home_ar": "RCD Espanyol de Barcelona",
@@ -1531,7 +1531,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بوهانج ستيلرز|شنجهاي بورت|2026-12-01": {
    "home_ar": "بوهانج ستيلرز",
@@ -1549,7 +1549,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "pohang steelers|shanghai port|2026-12-01": {
    "home_ar": "Pohang Steelers",
@@ -1567,7 +1567,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فيسيل كوبي|نيوكاسل جيتس|2026-12-01": {
    "home_ar": "فيسيل كوبي",
@@ -1585,7 +1585,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "vissel kobe|newcastle united jets|2026-12-01": {
    "home_ar": "Vissel Kobe",
@@ -1603,7 +1603,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كاشيوا ريسول|كونغ ان هانوي|2026-12-01": {
    "home_ar": "كاشيوا ريسول",
@@ -1621,7 +1621,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "kashiwa reysol|cong an ha noi fc|2026-12-01": {
    "home_ar": "Kashiwa Reysol",
@@ -1639,7 +1639,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "جوهور دار التعظيم|دايجون هانا سيتزن|2026-12-01": {
    "home_ar": "جوهور دار التعظيم",
@@ -1657,7 +1657,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "johor darul tazim|daejeon hana citizen|2026-12-01": {
    "home_ar": "Johor Darul Tazim",
@@ -1675,7 +1675,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بوريرام يونايتد|كيوتو سانجا|2026-12-01": {
    "home_ar": "بوريرام يونايتد",
@@ -1693,7 +1693,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "buriram united|kyoto sanga|2026-12-01": {
    "home_ar": "Buriram United",
@@ -1711,7 +1711,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بكين جوان|راتشابوري|2026-12-01": {
    "home_ar": "بكين جوان",
@@ -1729,7 +1729,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "beijing guoan|ratchaburi fc|2026-12-01": {
    "home_ar": "Beijing Guoan",
@@ -1747,7 +1747,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "استراليا تحت 17|السنغال تحت 17|2026-12-01": {
    "home_ar": "أستراليا تحت 17",
@@ -1765,7 +1765,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "australia u17|senegal u17|2026-12-01": {
    "home_ar": "Australia U17",
@@ -1783,7 +1783,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مالي تحت 17|الدومينيكان تحت 17|2026-12-01": {
    "home_ar": "مالي تحت 17",
@@ -1801,7 +1801,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "mali u17|dominican republic u17|2026-12-01": {
    "home_ar": "Mali U17",
@@ -1819,7 +1819,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كوريا الجنوبيه تحت 17|اليابان تحت 17|2026-12-01": {
    "home_ar": "كوريا الجنوبية تحت 17",
@@ -1837,7 +1837,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "south korea u17|japan u17|2026-12-01": {
    "home_ar": "South Korea U17",
@@ -1855,7 +1855,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "صربيا تحت 17|الصين تحت 17|2026-12-01": {
    "home_ar": "صربيا تحت 17",
@@ -1873,7 +1873,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "serbia u17|china u17|2026-12-01": {
    "home_ar": "Serbia U17",
@@ -1891,7 +1891,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اليونان تحت 17|الاكوادور تحت 17|2026-12-01": {
    "home_ar": "اليونان تحت 17",
@@ -1909,7 +1909,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "greece u17|ecuador u17|2026-12-01": {
    "home_ar": "Greece U17",
@@ -1927,7 +1927,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مصر تحت 17|كولومبيا تحت 17|2026-12-01": {
    "home_ar": "مصر تحت 17",
@@ -1945,7 +1945,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "egypt u17|colombia u17|2026-12-01": {
    "home_ar": "Egypt U17",
@@ -1963,7 +1963,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "البنك الاهلي|سموحه|2026-12-01": {
    "home_ar": "البنك الأهلي",
@@ -1981,7 +1981,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة المصرية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "bank el ahly|smouha sc|2026-12-01": {
    "home_ar": "Bank El Ahly",
@@ -1999,7 +1999,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة المصرية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فنزويلا تحت 17|الجزاير تحت 17|2026-12-01": {
    "home_ar": "فنزويلا تحت 17",
@@ -2017,7 +2017,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "venezuela u17|algeria u17|2026-12-01": {
    "home_ar": "Venezuela U17",
@@ -2035,7 +2035,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فرنسا تحت 17|اوغندا تحت 17|2026-12-01": {
    "home_ar": "فرنسا تحت 17",
@@ -2053,7 +2053,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "france u17|uganda u17|2026-12-01": {
    "home_ar": "France U17",
@@ -2071,7 +2071,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "شتوتجارت|دينامو دريسدين|2026-12-01": {
    "home_ar": "شتوتجارت",
@@ -2091,7 +2091,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "vfb stuttgart|dynamo dresden|2026-12-01": {
    "home_ar": "VfB Stuttgart",
@@ -2111,7 +2111,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "هولشتاين كيل|كولن|2026-12-01": {
    "home_ar": "هولشتاين كيل",
@@ -2131,7 +2131,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "holstein kiel|fc koln|2026-12-01": {
    "home_ar": "Holstein Kiel",
@@ -2151,7 +2151,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "انتقيره|ليفانتي|2026-12-01": {
    "home_ar": "أنتقيرة",
@@ -2169,7 +2169,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "antequera|levante|2026-12-01": {
    "home_ar": "Antequera",
@@ -2187,7 +2187,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بيراميدز|مودرن سبورت|2026-12-01": {
    "home_ar": "بيراميدز",
@@ -2205,7 +2205,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة المصرية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "pyramids fc|modern sport club|2026-12-01": {
    "home_ar": "Pyramids FC",
@@ -2223,7 +2223,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة المصرية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريوس ريديس|راسينغ|2026-12-01": {
    "home_ar": "ريوس ريديس",
@@ -2241,7 +2241,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "reus fc reddis|racing santander|2026-12-01": {
    "home_ar": "Reus FC Reddis",
@@ -2259,7 +2259,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "شباب بلوزداد|الجمارك|2026-12-01": {
    "home_ar": "شباب بلوزداد",
@@ -2276,7 +2276,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "cr belouizdad|as douanes|2026-12-01": {
    "home_ar": "CR Belouizdad",
@@ -2293,7 +2293,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مونشنغلادباخ|دارمشتات|2026-12-01": {
    "home_ar": "مونشنغلادباخ",
@@ -2313,7 +2313,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "borussia monchengladbach|darmstadt 98|2026-12-01": {
    "home_ar": "Borussia Monchengladbach",
@@ -2333,7 +2333,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بايرن ميونخ|هيرتا برلين|2026-12-01": {
    "home_ar": "بايرن ميونخ",
@@ -2355,7 +2355,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "bayern munchen|hertha bsc|2026-12-01": {
    "home_ar": "bayern munchen",
@@ -2377,7 +2377,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايكستريمادورا|ريال بيتيس|2026-12-01": {
    "home_ar": "ايكستريمادورا",
@@ -2395,7 +2395,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "cd extremadura 1924|real betis|2026-12-01": {
    "home_ar": "CD Extremadura 1924",
@@ -2413,7 +2413,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اوروبا|رايو فاييكانو|2026-12-01": {
    "home_ar": "أوروبا",
@@ -2437,7 +2437,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ce europa|rayo vallecano|2026-12-01": {
    "home_ar": "CE Europa",
@@ -2461,7 +2461,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "توريلابيغا|الافيس|2026-12-01": {
    "home_ar": "توريلابيغا",
@@ -2479,7 +2479,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "gimn stica de torrelavega|deportivo alav s|2026-12-01": {
    "home_ar": "Gimnástica de Torrelavega",
@@ -2497,7 +2497,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نومانسيا|اتلتيك بلباو|2026-12-01": {
    "home_ar": "نومانسيا",
@@ -2515,7 +2515,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "cd numancia|athletic club|2026-12-01": {
    "home_ar": "CD Numancia",
@@ -2533,7 +2533,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "قرطاجنه|التشي|2026-12-01": {
    "home_ar": "قرطاجنة",
@@ -2551,7 +2551,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "fc cartagena|elche|2026-12-01": {
    "home_ar": "FC Cartagena",
@@ -2569,7 +2569,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "انتر ميلان|جنوي|2026-12-01": {
    "home_ar": "إنتر ميلان",
@@ -2589,7 +2589,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس إيطاليا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "inter|genoa|2026-12-01": {
    "home_ar": "Inter",
@@ -2609,7 +2609,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس إيطاليا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كوفنتري|ابسويتش تاون|2026-12-01": {
    "home_ar": "كوفنتري",
@@ -2627,7 +2627,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "coventry city|ipswich town|2026-12-01": {
    "home_ar": "Coventry City",
@@ -2645,7 +2645,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "جونبوك|غامبا اوساكا|2026-12-02": {
    "home_ar": "جونبوك",
@@ -2661,7 +2661,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فيتيل|بيرسيب باندونغ|2026-12-02": {
    "home_ar": "فيتيل",
@@ -2677,7 +2677,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سيول|ملبورن|2026-12-02": {
    "home_ar": "سيول",
@@ -2693,7 +2693,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "تاي بورت|كاشيما انتلرز|2026-12-02": {
    "home_ar": "تاي بورت",
@@ -2709,7 +2709,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الجونه|الشرقيه انبي|2026-12-02": {
    "home_ar": "الجونة",
@@ -2725,7 +2725,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة المصرية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سيراميكا كليوباترا|غزل المحله|2026-12-02": {
    "home_ar": "سيراميكا كليوباترا",
@@ -2741,7 +2741,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة المصرية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "باير ليفركوزن|لايبزيج|2026-12-02": {
    "home_ar": "باير ليفركوزن",
@@ -2761,7 +2761,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كايزرسلاوترن|فرايبورج|2026-12-02": {
    "home_ar": "كايزرسلاوترن",
@@ -2781,7 +2781,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "السويس بتروجيت|ابو قير للاسمده|2026-12-02": {
    "home_ar": "السويس بتروجيت",
@@ -2797,7 +2797,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة المصرية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بورتوجاليتي|لاكورونيا|2026-12-02": {
    "home_ar": "بورتوجاليتي",
@@ -2813,7 +2813,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "زد|وادي دجله|2026-12-02": {
    "home_ar": "زد",
@@ -2829,7 +2829,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة المصرية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سانت اندرو|ايبار|2026-12-02": {
    "home_ar": "سانت اندرو",
@@ -2845,7 +2845,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال سوسيداد|ريال مدريد|2026-12-02": {
    "home_ar": "ريال سوسيداد",
@@ -2861,7 +2861,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الميريا|غرناطه|2026-12-02": {
    "home_ar": "ألميريا",
@@ -2877,7 +2877,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "تشيلسي|كريستال بالاس|2026-12-02": {
    "home_ar": "تشيلسي",
@@ -2893,7 +2893,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مانشستر سيتي|ليدز يونايتد|2026-12-02": {
    "home_ar": "مانشستر سيتي",
@@ -2909,7 +2909,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليفربول|سندرلاند|2026-12-02": {
    "home_ar": "ليفربول",
@@ -2925,7 +2925,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "هال سيتي|نوتنجهام فورست|2026-12-02": {
    "home_ar": "هال سيتي",
@@ -2941,7 +2941,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اينتراخت فرانكفورت|بوروسيا دورتموند|2026-12-02": {
    "home_ar": "آينتراخت فرانكفورت",
@@ -2957,7 +2957,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بوخوم|اوغسبورغ|2026-12-02": {
    "home_ar": "بوخوم",
@@ -2977,7 +2977,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ألمانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كومو|كريمونيسي|2026-12-02": {
    "home_ar": "كومو",
@@ -2997,7 +2997,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس إيطاليا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "como|cremonese|2026-12-02": {
    "home_ar": "Como",
@@ -3017,7 +3017,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس إيطاليا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اروسا|سيلتا فيجو|2026-12-02": {
    "home_ar": "أروسا",
@@ -3033,7 +3033,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سيستاو ريفر|فياريال|2026-12-02": {
    "home_ar": "سيستاو ريفر",
@@ -3049,7 +3049,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "استون فيلا|ايفرتون|2026-12-02": {
    "home_ar": "أستون فيلا",
@@ -3065,7 +3065,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نيوكاسل يونايتد|مانشستر يونايتد|2026-12-02": {
    "home_ar": "نيوكاسل يونايتد",
@@ -3081,7 +3081,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بورنموث|برايتون|2026-12-02": {
    "home_ar": "بورنموث",
@@ -3097,7 +3097,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "برينتفورد|ارسنال|2026-12-02": {
    "home_ar": "برينتفورد",
@@ -3113,7 +3113,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "برشلونه|اتلتيكو مدريد|2026-12-02": {
    "home_ar": "برشلونة",
@@ -3129,7 +3129,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ماتشيدا زيلفيا|تامبينس|2026-12-03": {
    "home_ar": "ماتشيدا زيلفيا",
@@ -3151,7 +3151,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "شانغهاي|سفاي راينج|2026-12-03": {
    "home_ar": "شانغهاي",
@@ -3173,7 +3173,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليون سيتي|تاي بو|2026-12-03": {
    "home_ar": "ليون سيتي",
@@ -3193,7 +3193,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اديلايد|باثوم يونايتد|2026-12-03": {
    "home_ar": "أديلايد",
@@ -3213,7 +3213,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كيتشي|كوتشينغ|2026-12-03": {
    "home_ar": "كيتشي",
@@ -3233,7 +3233,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بنوم بنه|غانغون|2026-12-03": {
    "home_ar": "بنوم بنه",
@@ -3251,7 +3251,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايطاليا تحت 17|بلجيكا تحت 17|2026-12-03": {
    "home_ar": "إيطاليا تحت 17",
@@ -3273,7 +3273,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كرواتيا تحت 17|الارجنتين تحت 17|2026-12-03": {
    "home_ar": "كرواتيا تحت 17",
@@ -3295,7 +3295,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الشباب السعودي|الاتفاق السعودي|2026-12-03": {
    "home_ar": "الشباب السعودي",
@@ -3316,7 +3316,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "التعاون السعودي|ابها|2026-12-03": {
    "home_ar": "التعاون السعودي",
@@ -3337,7 +3337,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بترول اسيوط|المقاولون العرب|2026-12-03": {
    "home_ar": "بترول أسيوط",
@@ -3359,7 +3359,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة المصرية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "البرازيل تحت 17|المغرب تحت 17|2026-12-03": {
    "home_ar": "البرازيل تحت 17",
@@ -3381,7 +3381,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اسبانيا تحت 17|ايرلندا تحت 17|2026-12-03": {
    "home_ar": "إسبانيا تحت 17",
@@ -3403,7 +3403,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الهلال السعودي|الدرعيه|2026-12-03": {
    "home_ar": "الهلال السعودي",
@@ -3427,7 +3427,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "طلايع الجيش|الاتحاد السكندري|2026-12-03": {
    "home_ar": "طلائع الجيش",
@@ -3449,7 +3449,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة المصرية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اتلتيكو باسو|اشبيليه|2026-12-03": {
    "home_ar": "أتلتيكو باسو",
@@ -3471,7 +3471,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال افيلا|خيتافي|2026-12-03": {
    "home_ar": "ريال أفيلا",
@@ -3491,7 +3491,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اموريبييتا|اوساسونا|2026-12-03": {
    "home_ar": "أموريبييتا",
@@ -3511,7 +3511,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كوريا|مالقا|2026-12-03": {
    "home_ar": "كوريا",
@@ -3531,7 +3531,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال خايين|فالنسيا|2026-12-03": {
    "home_ar": "ريال خايين",
@@ -3553,7 +3553,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال سرقسطه|بورغوس|2026-12-03": {
    "home_ar": "ريال سرقسطة",
@@ -3574,7 +3574,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "توتنهام هوتسبر|فولهام|2026-12-03": {
    "home_ar": "توتنهام هوتسبر",
@@ -3596,7 +3596,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "يوفنتوس|ساسولو|2026-12-03": {
    "home_ar": "يوفنتوس",
@@ -3621,7 +3621,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس إيطاليا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نيوم|الخلود|2026-12-04": {
    "home_ar": "نيوم",
@@ -3638,7 +3638,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري روشن السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الخليج السعودي|الاتحاد السعودي|2026-12-04": {
    "home_ar": "الخليج السعودي",
@@ -3655,7 +3655,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري روشن السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مالي تحت 17|فنزويلا تحت 17|2026-12-04": {
    "home_ar": "مالي تحت 17",
@@ -3671,7 +3671,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اليونان تحت 17|السنغال تحت 17|2026-12-04": {
    "home_ar": "اليونان تحت 17",
@@ -3689,7 +3689,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "صربيا تحت 17|فرنسا تحت 17|2026-12-04": {
    "home_ar": "صربيا تحت 17",
@@ -3705,7 +3705,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الاهلي السعودي|الفيصلي السعودي|2026-12-04": {
    "home_ar": "الأهلي السعودي",
@@ -3722,7 +3722,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري روشن السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ديربان سيتي|عزام يونايتد|2026-12-04": {
    "home_ar": "ديربان سيتي",
@@ -3739,7 +3739,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفيدرالية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اليابان تحت 17|كولومبيا تحت 17|2026-12-04": {
    "home_ar": "اليابان تحت 17",
@@ -3757,7 +3757,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "النصر السعودي|القادسيه السعودي|2026-12-04": {
    "home_ar": "النصر السعودي",
@@ -3774,7 +3774,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري روشن السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مولوديه الجزاير|الزمالك|2026-12-04": {
    "home_ar": "مولودية الجزائر",
@@ -3792,7 +3792,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بايرن ميونخ|بادربورن|2026-12-04": {
    "home_ar": "بايرن ميونخ",
@@ -3809,7 +3809,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "bayern munchen|paderborn|2026-12-04": {
    "home_ar": "bayern munchen",
@@ -3826,7 +3826,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بولونيا|روما|2026-12-04": {
    "home_ar": "بولونيا",
@@ -3845,7 +3845,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "bologna|as roma|2026-12-04": {
    "home_ar": "Bologna",
@@ -3864,7 +3864,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "تولوز|باريس سان جيرمان|2026-12-04": {
    "home_ar": "تولوز",
@@ -3897,7 +3897,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "شيفيلد يونايتد|وست هام يونايتد|2026-12-04": {
    "home_ar": "شيفيلد يونايتد",
@@ -3913,7 +3913,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الافيس|اسبانيول|2026-12-04": {
    "home_ar": "ألافيس",
@@ -3931,7 +3931,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "deportivo alav s|rcd espanyol de barcelona|2026-12-04": {
    "home_ar": "Deportivo Alavés",
@@ -3949,7 +3949,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الفيحاء|الفتح|2026-12-05": {
    "home_ar": "الفيحاء",
@@ -3967,7 +3967,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "تشيلسي|ليفربول|2026-12-05": {
    "home_ar": "تشيلسي",
@@ -3985,7 +3985,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بولتون وانديررز|بلاكبيرن روفرز|2026-12-05": {
    "home_ar": "بولتون وانديررز",
@@ -4003,7 +4003,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريد اروس|مانيما|2026-12-05": {
    "home_ar": "ريد أروس",
@@ -4021,7 +4021,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفيدرالية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سينجيدا|شباب بلوزداد|2026-12-05": {
    "home_ar": "سينجيدا",
@@ -4039,7 +4039,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفيدرالية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اورلاندو بايرتس|نهضه بركان|2026-12-05": {
    "home_ar": "أورلاندو بايرتس",
@@ -4057,7 +4057,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "راسينغ|لاكورونيا|2026-12-05": {
    "home_ar": "راسينغ",
@@ -4075,7 +4075,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مونزا|كومو|2026-12-05": {
    "home_ar": "مونزا",
@@ -4097,7 +4097,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لايبزيج|ماينتس|2026-12-05": {
    "home_ar": "لايبزيج",
@@ -4117,7 +4117,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "يونيون برلين|هامبورج|2026-12-05": {
    "home_ar": "يونيون برلين",
@@ -4137,7 +4137,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "باير ليفركوزن|مونشنغلادباخ|2026-12-05": {
    "home_ar": "باير ليفركوزن",
@@ -4155,7 +4155,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "bayer 04 leverkusen|borussia monchengladbach|2026-12-05": {
    "home_ar": "Bayer 04 Leverkusen",
@@ -4173,7 +4173,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فرايبورج|هوفنهايم|2026-12-05": {
    "home_ar": "فرايبورج",
@@ -4193,7 +4193,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اوغسبورغ|كولن|2026-12-05": {
    "home_ar": "أوغسبورغ",
@@ -4213,7 +4213,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الرياض|الحزم|2026-12-05": {
    "home_ar": "الرياض",
@@ -4231,7 +4231,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ستوك سيتي|كوينز بارك رينجرز|2026-12-05": {
    "home_ar": "ستوك سيتي",
@@ -4247,7 +4247,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "استون فيلا|كريستال بالاس|2026-12-05": {
    "home_ar": "أستون فيلا",
@@ -4265,7 +4265,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مانشستر يونايتد|كوفنتري|2026-12-05": {
    "home_ar": "مانشستر يونايتد",
@@ -4286,7 +4286,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "manchester united|coventry city|2026-12-05": {
    "home_ar": "Manchester United",
@@ -4307,7 +4307,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليدز يونايتد|ابسويتش تاون|2026-12-05": {
    "home_ar": "ليدز يونايتد",
@@ -4325,7 +4325,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بورنموث|هال سيتي|2026-12-05": {
    "home_ar": "بورنموث",
@@ -4343,7 +4343,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "رايو فاييكانو|ليفانتي|2026-12-05": {
    "home_ar": "رايو فاييكانو",
@@ -4361,7 +4361,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بريميرو دي اوجوستو|الرجاء الرياضي|2026-12-05": {
    "home_ar": "بريميرو دي اوجوستو",
@@ -4381,7 +4381,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "primeiro de agosto|raja casablanca|2026-12-05": {
    "home_ar": "Primeiro de Agosto",
@@ -4401,7 +4401,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "النادي الافريقي|يانج افريكانز|2026-12-05": {
    "home_ar": "النادي الإفريقي",
@@ -4419,7 +4419,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليل|اوكسير|2026-12-05": {
    "home_ar": "ليل",
@@ -4437,7 +4437,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فروزينوني|انتر ميلان|2026-12-05": {
    "home_ar": "فروزينوني",
@@ -4455,7 +4455,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نوتنجهام فورست|برايتون|2026-12-05": {
    "home_ar": "نوتنجهام فورست",
@@ -4473,7 +4473,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فياريال|ريال سوسيداد|2026-12-05": {
    "home_ar": "فياريال",
@@ -4491,7 +4491,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اينتراخت فرانكفورت|فيردر بريمن|2026-12-05": {
    "home_ar": "آينتراخت فرانكفورت",
@@ -4511,7 +4511,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "المغرب الفاسي|الهلال السوداني|2026-12-05": {
    "home_ar": "المغرب الفاسي",
@@ -4529,7 +4529,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الاهلي طرابلس|الجيش الملكي|2026-12-05": {
    "home_ar": "الأهلي طرابلس",
@@ -4547,7 +4547,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نادي باريس|لو مان|2026-12-05": {
    "home_ar": "نادي باريس",
@@ -4565,7 +4565,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لانس|لو هافر|2026-12-05": {
    "home_ar": "لانس",
@@ -4585,7 +4585,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "موناكو|انجيه|2026-12-05": {
    "home_ar": "موناكو",
@@ -4603,7 +4603,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ستراسبورج|لوريان|2026-12-05": {
    "home_ar": "ستراسبورج",
@@ -4621,7 +4621,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نابولي|ليتشي|2026-12-05": {
    "home_ar": "نابولي",
@@ -4639,7 +4639,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "برشلونه|سيلتا فيجو|2026-12-05": {
    "home_ar": "برشلونة",
@@ -4659,7 +4659,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "برينتفورد|مانشستر سيتي|2026-12-05": {
    "home_ar": "برينتفورد",
@@ -4679,7 +4679,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "جنوي|تورينو|2026-12-06": {
    "home_ar": "جنوى",
@@ -4697,7 +4697,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "genoa|torino|2026-12-06": {
    "home_ar": "Genoa",
@@ -4715,7 +4715,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بيرنلي|بريستون|2026-12-06": {
    "home_ar": "بيرنلي",
@@ -4731,7 +4731,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بلاك بولز|اتحاد العاصمه|2026-12-06": {
    "home_ar": "بلاك بولز",
@@ -4749,7 +4749,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "black bulls maputo|usm alger|2026-12-06": {
    "home_ar": "Black Bulls Maputo",
@@ -4767,7 +4767,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اوساسونا|التشي|2026-12-06": {
    "home_ar": "أوساسونا",
@@ -4785,7 +4785,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "osasuna|elche|2026-12-06": {
    "home_ar": "Osasuna",
@@ -4803,7 +4803,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "تروا|ليون|2026-12-06": {
    "home_ar": "تروا",
@@ -4823,7 +4823,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "troyes|lyon|2026-12-06": {
    "home_ar": "Troyes",
@@ -4843,7 +4843,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نيوكاسل يونايتد|سندرلاند|2026-12-06": {
    "home_ar": "نيوكاسل يونايتد",
@@ -4863,7 +4863,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "newcastle united|sunderland|2026-12-06": {
    "home_ar": "Newcastle United",
@@ -4883,7 +4883,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لاتسيو|اتالانتا|2026-12-06": {
    "home_ar": "لاتسيو",
@@ -4901,7 +4901,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "lazio|atalanta|2026-12-06": {
    "home_ar": "Lazio",
@@ -4919,7 +4919,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايفرتون|فولهام|2026-12-06": {
    "home_ar": "إيفرتون",
@@ -4939,7 +4939,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "everton|fulham|2026-12-06": {
    "home_ar": "Everton",
@@ -4959,7 +4959,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "شالكه|بوروسيا دورتموند|2026-12-06": {
    "home_ar": "شالكة",
@@ -4975,7 +4975,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اتلتيك بلباو|ريال مدريد|2026-12-06": {
    "home_ar": "أتلتيك بلباو",
@@ -4996,7 +4996,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "athletic club|real madrid|2026-12-06": {
    "home_ar": "Athletic Club",
@@ -5017,7 +5017,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ويليتي|بترو اتليتكو|2026-12-06": {
    "home_ar": "ويليتي",
@@ -5035,7 +5035,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "wiliete benguela|petro atl tico|2026-12-06": {
    "home_ar": "Wiliete Benguela",
@@ -5053,7 +5053,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال باماكو|الصفاقسي|2026-12-06": {
    "home_ar": "ريال باماكو",
@@ -5071,7 +5071,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "as r al bamako|cs sfaxien|2026-12-06": {
    "home_ar": "AS Réal Bamako",
@@ -5089,7 +5089,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفدرالية الإفريقية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "حوريا|بيراميدز|2026-12-06": {
    "home_ar": "حوريا",
@@ -5107,7 +5107,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "horoya ac|pyramids fc|2026-12-06": {
    "home_ar": "Horoya AC",
@@ -5125,7 +5125,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اسكو كارا|الاهلي المصري|2026-12-06": {
    "home_ar": "أسكو كارا",
@@ -5146,7 +5146,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفيدرالية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "asko kara|al ahly egypt|2026-12-06": {
    "home_ar": "ASKO Kara",
@@ -5167,7 +5167,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفيدرالية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كولومبي سبورتيف|سيمبا|2026-12-06": {
    "home_ar": "كولومبي سبورتيف",
@@ -5187,7 +5187,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "colombe|simba sc|2026-12-06": {
    "home_ar": "Colombe",
@@ -5207,7 +5207,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "رين|بريست|2026-12-06": {
    "home_ar": "رين",
@@ -5227,7 +5227,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "rennes|brest|2026-12-06": {
    "home_ar": "Rennes",
@@ -5247,7 +5247,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الفيرسبيرغ|شتوتجارت|2026-12-06": {
    "home_ar": "إلفيرسبيرغ",
@@ -5263,7 +5263,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "توتنهام هوتسبر|ارسنال|2026-12-06": {
    "home_ar": "توتنهام هوتسبر",
@@ -5283,7 +5283,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "tottenham hotspur|arsenal|2026-12-06": {
    "home_ar": "Tottenham Hotspur",
@@ -5303,7 +5303,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "يوفنتوس|اودينيزي|2026-12-06": {
    "home_ar": "يوفنتوس",
@@ -5321,7 +5321,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "juventus|udinese|2026-12-06": {
    "home_ar": "Juventus",
@@ -5339,7 +5339,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "خيتافي|فالنسيا|2026-12-06": {
    "home_ar": "خيتافي",
@@ -5357,7 +5357,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "getafe|valencia|2026-12-06": {
    "home_ar": "Getafe",
@@ -5375,7 +5375,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اف سي نواذيبو|الترجي|2026-12-06": {
    "home_ar": "إف سي نواذيبو",
@@ -5393,7 +5393,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "fc nouadhibou|esp rance|2026-12-06": {
    "home_ar": "FC Nouadhibou",
@@ -5411,7 +5411,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ميلان|بارما|2026-12-06": {
    "home_ar": "ميلان",
@@ -5431,7 +5431,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "milan|parma|2026-12-06": {
    "home_ar": "Milan",
@@ -5451,7 +5451,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مارسيليا|نيس|2026-12-06": {
    "home_ar": "مارسيليا",
@@ -5467,7 +5467,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "marseille|nice|2026-12-06": {
    "home_ar": "Marseille",
@@ -5483,7 +5483,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اتلتيكو مدريد|ريال بيتيس|2026-12-06": {
    "home_ar": "أتلتيكو مدريد",
@@ -5501,7 +5501,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "atl tico madrid|real betis|2026-12-06": {
    "home_ar": "Atlético Madrid",
@@ -5519,7 +5519,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ابها|الخلود|2026-12-07": {
    "home_ar": "أبها",
@@ -5542,7 +5542,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "باختاكور|تراکتورسازي|2026-12-07": {
    "home_ar": "باختاكور",
@@ -5560,7 +5560,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "القادسيه السعودي|الشمال|2026-12-07": {
    "home_ar": "القادسية السعودي",
@@ -5579,7 +5579,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الوصل|الاتحاد السعودي|2026-12-07": {
    "home_ar": "الوصل",
@@ -5597,7 +5597,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "استقلال|نيفتشي فرغانه|2026-12-07": {
    "home_ar": "استقلال",
@@ -5616,7 +5616,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فينيزيا|ساسولو|2026-12-07": {
    "home_ar": "فينيزيا",
@@ -5637,7 +5637,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "السد|القوه الجويه|2026-12-07": {
    "home_ar": "السد",
@@ -5656,7 +5656,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الهلال السعودي|العين|2026-12-07": {
    "home_ar": "الهلال السعودي",
@@ -5675,7 +5675,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فيورنتينا|كالياري|2026-12-07": {
    "home_ar": "فيورنتينا",
@@ -5696,7 +5696,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اشبيليه|مالقا|2026-12-07": {
    "home_ar": "إشبيلية",
@@ -5715,7 +5715,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "طلايع الجيش|وادي دجله|2026-12-08": {
    "home_ar": "طلائع الجيش",
@@ -5731,7 +5731,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "البنك الاهلي|الجونه|2026-12-08": {
    "home_ar": "البنك الأهلي",
@@ -5747,7 +5747,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سيراميكا كليوباترا|المقاولون العرب|2026-12-08": {
    "home_ar": "سيراميكا كليوباترا",
@@ -5763,7 +5763,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مانشستر يونايتد|لايبزيج|2026-12-08": {
    "home_ar": "مانشستر يونايتد",
@@ -5780,7 +5780,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "manchester united|rb leipzig|2026-12-08": {
    "home_ar": "Manchester United",
@@ -5797,7 +5797,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "السويس بتروجيت|بيراميدز|2026-12-10": {
    "home_ar": "السويس بتروجيت",
@@ -5813,7 +5813,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مودرن سبورت|القناه|2026-12-09": {
    "home_ar": "مودرن سبورت",
@@ -5829,7 +5829,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الزمالك|المصري|2026-12-09": {
    "home_ar": "الزمالك",
@@ -5845,7 +5845,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ارسنال|ريال مدريد|2026-12-09": {
    "home_ar": "أرسنال",
@@ -5862,7 +5862,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "arsenal f c|real madrid|2026-12-09": {
    "home_ar": "Arsenal F.C.",
@@ -5879,7 +5879,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "غزل المحله|الاهلي المصري|2026-12-10": {
    "home_ar": "غزل المحلة",
@@ -5900,7 +5900,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ghazl el mahalla|al ahly egypt|2026-12-10": {
    "home_ar": "Ghazl El Mahalla",
@@ -5921,7 +5921,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كريستال بالاس|مانشستر يونايتد|2026-12-13": {
    "home_ar": "كريستال بالاس",
@@ -5938,7 +5938,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال مدريد|اوساسونا|2026-12-13": {
    "home_ar": "ريال مدريد",
@@ -5955,7 +5955,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الاهلي المصري|بترول اسيوط|2026-12-14": {
    "home_ar": "الأهلي المصري",
@@ -5971,7 +5971,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فايكينج|فاينورد|2026-12-08": {
    "home_ar": "فايكينج",
@@ -5987,7 +5987,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فياريال|صباح باكو|2026-12-08": {
    "home_ar": "فياريال",
@@ -6003,7 +6003,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الاتحاد السكندري|الشرقيه انبي|2026-12-08": {
    "home_ar": "الاتحاد السكندري",
@@ -6019,7 +6019,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "وست بروميتش|كارديف سيتي|2026-12-08": {
    "home_ar": "وست بروميتش",
@@ -6035,7 +6035,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي | الدرجة الأولى",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "وست هام يونايتد|ميدلزبره|2026-12-08": {
    "home_ar": "وست هام يونايتد",
@@ -6051,7 +6051,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي | الدرجة الأولى",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "استون فيلا|باريس سان جيرمان|2026-12-08": {
    "home_ar": "أستون فيلا",
@@ -6067,7 +6067,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "روما|سبورتينغ لشبونه|2026-12-08": {
    "home_ar": "روما",
@@ -6083,7 +6083,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بايرن ميونخ|سلافيا براج|2026-12-08": {
    "home_ar": "بايرن ميونخ",
@@ -6099,7 +6099,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايك اثينا|غلطه سراي|2026-12-08": {
    "home_ar": "آيك أثينا",
@@ -6115,7 +6115,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "برشلونه|مانشستر سيتي|2026-12-08": {
    "home_ar": "برشلونة",
@@ -6131,7 +6131,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نابولي|كلوب بروج|2026-12-08": {
    "home_ar": "نابولي",
@@ -6147,7 +6147,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال بيتيس|كومو|2026-12-09": {
    "home_ar": "ريال بيتيس",
@@ -6163,7 +6163,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ساوثهامبتون|بيرنلي|2026-12-09": {
    "home_ar": "ساوثهامبتون",
@@ -6179,7 +6179,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي | الدرجة الأولى",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليفربول|بورتو|2026-12-09": {
    "home_ar": "ليفربول",
@@ -6195,7 +6195,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بوروسيا دورتموند|انتر ميلان|2026-12-09": {
    "home_ar": "بوروسيا دورتموند",
@@ -6211,7 +6211,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "شتوتجارت|ليل|2026-12-09": {
    "home_ar": "شتوتجارت",
@@ -6227,7 +6227,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايندهوفن|اتلتيكو مدريد|2026-12-09": {
    "home_ar": "آيندهوفن",
@@ -6243,7 +6243,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لانس|بودو غليمت|2026-12-09": {
    "home_ar": "لانس",
@@ -6259,7 +6259,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اليابان تحت 17|فرنسا تحت 17|2026-12-07": {
    "home_ar": "اليابان تحت 17",
@@ -6275,7 +6275,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايطاليا تحت 17|البرازيل تحت 17|2026-12-07": {
    "home_ar": "إيطاليا تحت 17",
@@ -6291,7 +6291,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مالي تحت 17|السنغال تحت 17|2026-12-07": {
    "home_ar": "مالي تحت 17",
@@ -6307,7 +6307,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اسبانيا تحت 17|الارجنتين تحت 17|2026-12-07": {
    "home_ar": "إسبانيا تحت 17",
@@ -6323,7 +6323,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بترول اسيوط|زد|2026-12-10": {
    "home_ar": "بترول أسيوط",
@@ -6339,7 +6339,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ابو قير للاسمده|سموحه|2026-12-10": {
    "home_ar": "أبو قير للأسمدة",
@@ -6355,7 +6355,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الغرافه|النصر السعودي|2026-12-08": {
    "home_ar": "الغرافة",
@@ -6371,7 +6371,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الاهلي السعودي|شباب الاهلي|2026-12-08": {
    "home_ar": "الأهلي السعودي",
@@ -6387,7 +6387,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا للنخبة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الحسين الاردني|السيب|2026-12-08": {
    "home_ar": "الحسين الأردني",
@@ -6403,7 +6403,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الشرطه العراقي|ايست بنغال|2026-12-08": {
    "home_ar": "الشرطة العراقي",
@@ -6419,7 +6419,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "براتيسلافا|شاختار دونيتسك|2026-12-09": {
    "home_ar": "براتيسلافا",
@@ -6435,7 +6435,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لاسك|فنربخشه|2026-12-09": {
    "home_ar": "لاسك",
@@ -6451,7 +6451,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أوروبا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "رايو فاييكانو|اتلتيك بلباو|2026-12-09": {
    "home_ar": "رايو فاييكانو",
@@ -6467,7 +6467,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اركاداغ|الجزيره الاماراتي|2026-12-09": {
    "home_ar": "أركاداغ",
@@ -6483,7 +6483,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "غل غهر سيرجان|المحرق|2026-12-09": {
    "home_ar": "غل غهر سيرجان",
@@ -6499,7 +6499,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "النهضه|الفيصلي الاردني|2026-12-09": {
    "home_ar": "النهضة",
@@ -6515,7 +6515,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الريان|التعاون السعودي|2026-12-09": {
    "home_ar": "الريان",
@@ -6531,7 +6531,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الخالديه|الكويت|2026-12-09": {
    "home_ar": "الخالدية",
@@ -6547,7 +6547,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الوحده الاماراتي|ناساف|2026-12-09": {
    "home_ar": "الوحدة الإماراتي",
@@ -6563,7 +6563,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال آسيا 2",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الكمار|شتورم غراتس|2026-12-10": {
    "home_ar": "ألكمار",
@@ -6579,7 +6579,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مارسيليا|سيلتا فيجو|2026-12-10": {
    "home_ar": "مارسيليا",
@@ -6595,7 +6595,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "رين|دينامو زغرب|2026-12-10": {
    "home_ar": "رين",
@@ -6611,7 +6611,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اندرلخت|هوفنهايم|2026-12-10": {
    "home_ar": "أندرلخت",
@@ -6627,7 +6627,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سيليي|اولمبياكوس|2026-12-10": {
    "home_ar": "سيليي",
@@ -6643,7 +6643,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بياليستوك|كريستال بالاس|2026-12-10": {
    "home_ar": "بياليستوك",
@@ -6659,7 +6659,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نيقوسيا|سيلتيك|2026-12-10": {
    "home_ar": "نيقوسيا",
@@ -6675,7 +6675,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بير السبع|يوفنتوس|2026-12-10": {
    "home_ar": "بئر السبع",
@@ -6693,7 +6693,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ارارات ارمينيا|نيميخين|2026-12-10": {
    "home_ar": "أرارات أرمينيا",
@@ -6709,7 +6709,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ميلان|سندرلاند|2026-12-10": {
    "home_ar": "ميلان",
@@ -6725,7 +6725,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليون|سان جيلواز|2026-12-10": {
    "home_ar": "ليون",
@@ -6741,7 +6741,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال سوسيداد|تورينسي|2026-12-10": {
    "home_ar": "ريال سوسيداد",
@@ -6757,7 +6757,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سالزبورج|سبارتا براغ|2026-12-10": {
    "home_ar": "سالزبورج",
@@ -6773,7 +6773,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليخ بوزنان|فيرينتسفاروشي|2026-12-10": {
    "home_ar": "ليخ بوزنان",
@@ -6789,7 +6789,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بورنموث|فيكتوريا بيلزن|2026-12-10": {
    "home_ar": "بورنموث",
@@ -6805,7 +6805,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليفسكي|ليلستروم|2026-12-10": {
    "home_ar": "ليفسكي",
@@ -6821,7 +6821,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "باير ليفركوزن|بشكتاش|2026-12-10": {
    "home_ar": "باير ليفركوزن",
@@ -6837,7 +6837,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بنفيكا|اوفي كريت|2026-12-10": {
    "home_ar": "بنفيكا",
@@ -6853,7 +6853,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كيرات|كرايوفا|2026-12-10": {
    "home_ar": "كيرات",
@@ -6869,7 +6869,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريغا|اتالانتا|2026-12-10": {
    "home_ar": "ريغا",
@@ -6885,7 +6885,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايبيريا|ريد ستار بلغراد|2026-12-10": {
    "home_ar": "إيبيريا",
@@ -6901,7 +6901,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فرايبورج|باناثينيكوس|2026-12-10": {
    "home_ar": "فرايبورج",
@@ -6917,7 +6917,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كوبنهاغن|لوغانو|2026-12-10": {
    "home_ar": "كوبنهاغن",
@@ -6933,7 +6933,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "خيتافي|ديسكالديز|2026-12-10": {
    "home_ar": "خيتافي",
@@ -6949,7 +6949,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بالوسيور|سسكا صوفيا|2026-12-10": {
    "home_ar": "بالوسيور",
@@ -6965,7 +6965,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لينكولن ريد|ميتييلاند|2026-12-10": {
    "home_ar": "لينكولن ريد",
@@ -6981,7 +6981,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بران|سبورتينج براغا|2026-12-10": {
    "home_ar": "بران",
@@ -6997,7 +6997,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "طرابزون سبور|يابلونك|2026-12-10": {
    "home_ar": "طرابزون سبور",
@@ -7013,7 +7013,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "هايدوك سبليت|نوردشيلاند|2026-12-10": {
    "home_ar": "هايدوك سبليت",
@@ -7029,7 +7029,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اوروس|تفينتي انشخيده|2026-12-10": {
    "home_ar": "اوروس",
@@ -7045,7 +7045,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ثون|جينت|2026-12-10": {
    "home_ar": "ثون",
@@ -7061,7 +7061,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ميالبي|بافوس|2026-12-10": {
    "home_ar": "ميالبي",
@@ -7077,7 +7077,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايجناتيا|كاوناس زالجيريس|2026-12-10": {
    "home_ar": "إيجناتيا",
@@ -7093,7 +7093,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "برايتون|موناكو|2026-12-10": {
    "home_ar": "برايتون",
@@ -7109,7 +7109,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سينت ترويدن|اياكس امستردام|2026-12-10": {
    "home_ar": "سينت ترويدن",
@@ -7125,7 +7125,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "هارتس|بوراك|2026-12-10": {
    "home_ar": "هارتس",
@@ -7141,7 +7141,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ابها|الرياض|2026-12-10": {
    "home_ar": "أبها",
@@ -7157,7 +7157,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الدرعيه|الفيحاء|2026-12-10": {
    "home_ar": "الدرعية",
@@ -7173,7 +7173,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اسبانيا تحت 17|السنغال تحت 17|2026-12-10": {
    "home_ar": "إسبانيا تحت 17",
@@ -7189,7 +7189,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فرنسا تحت 17|ايطاليا تحت 17|2026-12-10": {
    "home_ar": "فرنسا تحت 17",
@@ -7205,7 +7205,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "التشي|اشبيليه|2026-12-11": {
    "home_ar": "إلتشي",
@@ -7221,7 +7221,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اودينيزي|فروزينوني|2026-12-11": {
    "home_ar": "أودينيزي",
@@ -7239,7 +7239,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "هامبورج|شالكه|2026-12-11": {
    "home_ar": "هامبورج",
@@ -7257,7 +7257,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اوكسير|تولوز|2026-12-11": {
    "home_ar": "أوكسير",
@@ -7273,7 +7273,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "القادسيه السعودي|الفتح|2026-12-11": {
    "home_ar": "القادسية السعودي",
@@ -7289,7 +7289,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الخلود|الهلال السعودي|2026-12-11": {
    "home_ar": "الخلود",
@@ -7305,7 +7305,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الاتحاد السعودي|الاهلي السعودي|2026-12-11": {
    "home_ar": "الاتحاد السعودي",
@@ -7321,7 +7321,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بولتون وانديررز|ريكسهام|2026-12-11": {
    "home_ar": "بولتون وانديررز",
@@ -7337,7 +7337,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي | الدرجة الأولى",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فولهام|برينتفورد|2026-12-12": {
    "home_ar": "فولهام",
@@ -7354,7 +7354,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ابسويتش تاون|نيوكاسل يونايتد|2026-12-12": {
    "home_ar": "إبسويتش تاون",
@@ -7371,7 +7371,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليفربول|ليدز يونايتد|2026-12-12": {
    "home_ar": "ليفربول",
@@ -7388,7 +7388,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مانشستر سيتي|تشيلسي|2026-12-12": {
    "home_ar": "مانشستر سيتي",
@@ -7404,7 +7404,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليفانتي|الافيس|2026-12-12": {
    "home_ar": "ليفانتي",
@@ -7421,7 +7421,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فياريال|رايو فاييكانو|2026-12-12": {
    "home_ar": "فياريال",
@@ -7438,7 +7438,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مالقا|برشلونه|2026-12-12": {
    "home_ar": "مالقا",
@@ -7455,7 +7455,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال بيتيس|راسينغ|2026-12-12": {
    "home_ar": "ريال بيتيس",
@@ -7472,7 +7472,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كالياري|فينيزيا|2026-12-12": {
    "home_ar": "كالياري",
@@ -7488,7 +7488,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليتشي|ساسولو|2026-12-12": {
    "home_ar": "ليتشي",
@@ -7504,7 +7504,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كومو|بولونيا|2026-12-12": {
    "home_ar": "كومو",
@@ -7522,7 +7522,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بوروسيا دورتموند|اوغسبورغ|2026-12-12": {
    "home_ar": "بوروسيا دورتموند",
@@ -7541,7 +7541,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كولن|لايبزيج|2026-12-12": {
    "home_ar": "كولن",
@@ -7560,7 +7560,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بادربورن|الفيرسبيرغ|2026-12-12": {
    "home_ar": "بادربورن",
@@ -7579,7 +7579,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "شتوتجارت|يونيون برلين|2026-12-12": {
    "home_ar": "شتوتجارت",
@@ -7597,7 +7597,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مونشنغلادباخ|اينتراخت فرانكفورت|2026-12-12": {
    "home_ar": "مونشنغلادباخ",
@@ -7616,7 +7616,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "باريس سان جيرمان|نادي باريس|2026-12-12": {
    "home_ar": "باريس سان جيرمان",
@@ -7633,7 +7633,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "انجيه|ستراسبورج|2026-12-12": {
    "home_ar": "أنجيه",
@@ -7649,7 +7649,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بريست|تروا|2026-12-12": {
    "home_ar": "بريست",
@@ -7666,7 +7666,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لو هافر|لو مان|2026-12-12": {
    "home_ar": "لو هافر",
@@ -7683,7 +7683,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نيس|لانس|2026-12-12": {
    "home_ar": "نيس",
@@ -7700,7 +7700,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نيوم|التعاون السعودي|2026-12-12": {
    "home_ar": "نيوم",
@@ -7718,7 +7718,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الاتفاق السعودي|الحزم|2026-12-12": {
    "home_ar": "الاتفاق السعودي",
@@ -7734,7 +7734,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "النصر السعودي|الشباب السعودي|2026-12-12": {
    "home_ar": "النصر السعودي",
@@ -7750,7 +7750,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "شباب بلوزداد|ريد اروس|2026-12-12": {
    "home_ar": "شباب بلوزداد",
@@ -7767,7 +7767,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفيدرالية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ستوك سيتي|وست بروميتش|2026-12-12": {
    "home_ar": "ستوك سيتي",
@@ -7784,7 +7784,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي | الدرجة الأولى",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "تشارلتون اثلتيك|سوانزي سيتي|2026-12-12": {
    "home_ar": "تشارلتون اثلتيك",
@@ -7801,7 +7801,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي | الدرجة الأولى",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ارسنال|بورنموث|2026-12-13": {
    "home_ar": "أرسنال",
@@ -7817,7 +7817,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "برايتون|ايفرتون|2026-12-13": {
    "home_ar": "برايتون",
@@ -7833,7 +7833,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سندرلاند|نوتنجهام فورست|2026-12-13": {
    "home_ar": "سندرلاند",
@@ -7849,7 +7849,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كوفنتري|استون فيلا|2026-12-13": {
    "home_ar": "كوفنتري",
@@ -7866,7 +7866,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اتلتيكو مدريد|فالنسيا|2026-12-13": {
    "home_ar": "أتلتيكو مدريد",
@@ -7882,7 +7882,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لاكورونيا|اتلتيك بلباو|2026-12-13": {
    "home_ar": "لاكورونيا",
@@ -7898,7 +7898,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال سوسيداد|خيتافي|2026-12-13": {
    "home_ar": "ريال سوسيداد",
@@ -7915,7 +7915,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لاتسيو|روما|2026-12-13": {
    "home_ar": "لاتسيو",
@@ -7935,7 +7935,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "انتر ميلان|تورينو|2026-12-13": {
    "home_ar": "إنتر ميلان",
@@ -7951,7 +7951,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بارما|فيورنتينا|2026-12-13": {
    "home_ar": "بارما",
@@ -7969,7 +7969,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نابولي|ميلان|2026-12-13": {
    "home_ar": "نابولي",
@@ -7989,7 +7989,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ماينتس|فرايبورج|2026-12-13": {
    "home_ar": "ماينتس",
@@ -8005,7 +8005,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "هوفنهايم|بايرن ميونخ|2026-12-13": {
    "home_ar": "هوفنهايم",
@@ -8021,7 +8021,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فيردر بريمن|باير ليفركوزن|2026-12-13": {
    "home_ar": "فيردر بريمن",
@@ -8037,7 +8037,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لوريان|ليل|2026-12-13": {
    "home_ar": "لوريان",
@@ -8053,7 +8053,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "رين|موناكو|2026-12-13": {
    "home_ar": "رين",
@@ -8070,7 +8070,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليون|مارسيليا|2026-12-13": {
    "home_ar": "ليون",
@@ -8087,7 +8087,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الفرنسي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "هال سيتي|توتنهام هوتسبر|2026-12-14": {
    "home_ar": "هال سيتي",
@@ -8103,7 +8103,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اسبانيول|سيلتا فيجو|2026-12-14": {
    "home_ar": "إسبانيول",
@@ -8119,7 +8119,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإسباني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اتالانتا|جنوي|2026-12-14": {
    "home_ar": "أتالانتا",
@@ -8137,7 +8137,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "يوفنتوس|مونزا|2026-12-14": {
    "home_ar": "يوفنتوس",
@@ -8155,7 +8155,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سموحه|الزمالك|2026-12-14": {
    "home_ar": "سموحة",
@@ -8171,7 +8171,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بيراميدز|البنك الاهلي|2026-12-14": {
    "home_ar": "بيراميدز",
@@ -8187,7 +8187,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "زد|السويس بتروجيت|2026-12-14": {
    "home_ar": "زد",
@@ -8205,7 +8205,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "مانشستر سيتي|برادفورد سيتي|2026-12-15": {
    "home_ar": "مانشستر سيتي",
@@ -8221,7 +8221,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة الإنجليزية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الحزم|القادسيه السعودي|2026-12-15": {
    "home_ar": "الحزم",
@@ -8237,7 +8237,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الجونه|ابو قير للاسمده|2026-12-15": {
    "home_ar": "الجونة",
@@ -8253,7 +8253,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "القناه|الاتحاد السكندري|2026-12-15": {
    "home_ar": "القناة",
@@ -8270,7 +8270,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "وادي دجله|سيراميكا كليوباترا|2026-12-15": {
    "home_ar": "وادي دجلة",
@@ -8287,7 +8287,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اوروبا|مالقا|2026-12-15": {
    "home_ar": "أوروبا",
@@ -8304,7 +8304,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "زامورا|ريال بيتيس|2026-12-15": {
    "home_ar": "زامورا",
@@ -8321,7 +8321,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال سرقسطه|برشلونه|2026-12-15": {
    "home_ar": "ريال سرقسطة",
@@ -8338,7 +8338,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "قرطاجنه|اشبيليه|2026-12-15": {
    "home_ar": "قرطاجنة",
@@ -8355,7 +8355,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "انتقيره|فياريال|2026-12-15": {
    "home_ar": "أنتقيرة",
@@ -8372,7 +8372,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بولونيا|باليرمو|2026-12-15": {
    "home_ar": "بولونيا",
@@ -8388,7 +8388,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس إيطاليا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كريستال بالاس|سندرلاند|2026-12-16": {
    "home_ar": "كريستال بالاس",
@@ -8403,7 +8403,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة الإنجليزية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليفربول|بورنموث|2026-12-16": {
    "home_ar": "ليفربول",
@@ -8418,7 +8418,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الرابطة الإنجليزية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الفتح|الخلود|2026-12-16": {
    "home_ar": "الفتح",
@@ -8436,7 +8436,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الشباب السعودي|نيوم|2026-12-16": {
    "home_ar": "الشباب السعودي",
@@ -8454,7 +8454,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الفيحاء|النصر السعودي|2026-12-16": {
    "home_ar": "الفيحاء",
@@ -8470,7 +8470,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "المقاولون العرب|مودرن سبورت|2026-12-16": {
    "home_ar": "المقاولون العرب",
@@ -8488,7 +8488,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "المصري|غزل المحله|2026-12-16": {
    "home_ar": "المصري",
@@ -8505,7 +8505,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الشرقيه انبي|طلايع الجيش|2026-12-16": {
    "home_ar": "الشرقية إنبي",
@@ -8522,7 +8522,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المصري",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريوس ريديس|ريال سوسيداد|2026-12-16": {
    "home_ar": "ريوس ريديس",
@@ -8540,7 +8540,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "جيرونا|الافيس|2026-12-16": {
    "home_ar": "جيرونا",
@@ -8558,7 +8558,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كاستيون|الباسيتي|2026-12-16": {
    "home_ar": "كاستيون",
@@ -8576,7 +8576,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اروسا|اتلتيكو مدريد|2026-12-16": {
    "home_ar": "أروسا",
@@ -8594,7 +8594,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سانت اندرو|فالنسيا|2026-12-16": {
    "home_ar": "سانت اندرو",
@@ -8612,7 +8612,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ميرانديس|لاكورونيا|2026-12-16": {
    "home_ar": "ميرانديس",
@@ -8630,7 +8630,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ماخاداهوندا|اوساسونا|2026-12-16": {
    "home_ar": "ماخاداهوندا",
@@ -8648,7 +8648,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "نابولي|فيورنتينا|2026-12-16": {
    "home_ar": "نابولي",
@@ -8664,7 +8664,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس إيطاليا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ديسكالديز|اوروس|2026-12-17": {
    "home_ar": "ديسكالديز",
@@ -8681,7 +8681,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سسكا صوفيا|ثون|2026-12-17": {
    "home_ar": "سسكا صوفيا",
@@ -8698,7 +8698,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كاوناس زالجيريس|فرايبورج|2026-12-17": {
    "home_ar": "كاوناس زالجيريس",
@@ -8713,7 +8713,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اتالانتا|ميالبي|2026-12-17": {
    "home_ar": "أتالانتا",
@@ -8728,7 +8728,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "سبورتينج براغا|ايجناتيا|2026-12-17": {
    "home_ar": "سبورتينج براغا",
@@ -8743,7 +8743,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اياكس امستردام|خيتافي|2026-12-17": {
    "home_ar": "أياكس أمستردام",
@@ -8758,7 +8758,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "موناكو|لينكولن ريد|2026-12-17": {
    "home_ar": "موناكو",
@@ -8773,7 +8773,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ميتييلاند|هايدوك سبليت|2026-12-17": {
    "home_ar": "ميتييلاند",
@@ -8790,7 +8790,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريد ستار بلغراد|طرابزون سبور|2026-12-17": {
    "home_ar": "ريد ستار بلغراد",
@@ -8805,7 +8805,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "جينت|بران|2026-12-17": {
    "home_ar": "جينت",
@@ -8820,7 +8820,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "باناثينيكوس|برايتون|2026-12-17": {
    "home_ar": "باناثينيكوس",
@@ -8835,7 +8835,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بافوس|هارتس|2026-12-17": {
    "home_ar": "بافوس",
@@ -8852,7 +8852,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "لوغانو|سينت ترويدن|2026-12-17": {
    "home_ar": "لوغانو",
@@ -8869,7 +8869,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بوراك|ريغا|2026-12-17": {
    "home_ar": "بوراك",
@@ -8886,7 +8886,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كرايوفا|كوبنهاغن|2026-12-17": {
    "home_ar": "كرايوفا",
@@ -8903,7 +8903,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الرياض|الاتحاد السعودي|2026-12-17": {
    "home_ar": "الرياض",
@@ -8919,7 +8919,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بيراميدز|الهلال السوداني|2026-12-18": {
    "home_ar": "بيراميدز",
@@ -8934,7 +8934,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الترجي|بترو اتليتكو|2026-12-18": {
    "home_ar": "الترجي",
@@ -8949,7 +8949,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري أبطال أفريقيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "وست بروميتش|شيفيلد يونايتد|2026-12-18": {
    "home_ar": "وست بروميتش",
@@ -8964,7 +8964,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإنجليزي | الدرجة الأولى",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الكوكب المراكشي|المغرب التطواني|2026-12-11": {
    "home_ar": "الكوكب المراكشي",
@@ -8980,7 +8980,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المغربي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "وداد تماره|الفتح الرباطي|2026-12-11": {
    "home_ar": "وداد تمارة",
@@ -8996,7 +8996,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المغربي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الانوار|الاخدود|2026-12-11": {
    "home_ar": "الأنوار",
@@ -9012,7 +9012,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "العلا|الجيل|2026-12-11": {
    "home_ar": "العلا",
@@ -9028,7 +9028,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "هجر|العروبه|2026-12-11": {
    "home_ar": "هجر",
@@ -9044,7 +9044,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ايوب سبور|غلطه سراي|2026-12-12": {
    "home_ar": "أيوب سبور",
@@ -9060,7 +9060,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري التركي الممتاز",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الدفاع الجديدي|حسنيه اكادير|2026-12-12": {
    "home_ar": "الدفاع الجديدي",
@@ -9076,7 +9076,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المغربي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "العين|حتا|2026-12-12": {
    "home_ar": "العين",
@@ -9092,7 +9092,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإماراتي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بني ياس|شباب الاهلي|2026-12-12": {
    "home_ar": "بني ياس",
@@ -9108,7 +9108,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإماراتي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الوصل|الشارقه|2026-12-12": {
    "home_ar": "الوصل",
@@ -9124,7 +9124,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإماراتي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "روزاريو|ريفر بليت|2026-12-12": {
    "home_ar": "روزاريو",
@@ -9140,7 +9140,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى الأرجنتيني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فنربخشه|طرابزون سبور|2026-12-13": {
    "home_ar": "فنربخشة",
@@ -9156,7 +9156,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري التركي الممتاز",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بورتو|استريلا امادورا|2026-12-13": {
    "home_ar": "بورتو",
@@ -9172,7 +9172,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري البرتغالي الممتاز",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اتحاد طنجه|نهضه بركان|2026-12-13": {
    "home_ar": "إتحاد طنجة",
@@ -9188,7 +9188,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المغربي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اتحاد تواركه|الجيش الملكي|2026-12-13": {
    "home_ar": "إتحاد تواركة",
@@ -9204,7 +9204,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري المغربي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "كلباء|الوحده الاماراتي|2026-12-13": {
    "home_ar": "كلباء",
@@ -9220,7 +9220,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإماراتي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "خورفكان|عجمان|2026-12-13": {
    "home_ar": "خورفكان",
@@ -9236,7 +9236,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإماراتي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الظفره|النصر|2026-12-13": {
    "home_ar": "الظفرة",
@@ -9252,7 +9252,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإماراتي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "يونايتد|الجزيره الاماراتي|2026-12-13": {
    "home_ar": "يونايتد",
@@ -9269,7 +9269,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإماراتي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "السنغال تحت 17|فرنسا تحت 17|2026-12-13": {
    "home_ar": "السنغال تحت 17",
@@ -9287,7 +9287,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اسبانيا تحت 17|ايطاليا تحت 17|2026-12-13": {
    "home_ar": "إسبانيا تحت 17",
@@ -9303,7 +9303,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس العالم تحت 17 سنة",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "غازي عنتاب|بشكتاش|2026-12-14": {
    "home_ar": "غازي عنتاب",
@@ -9319,7 +9319,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري التركي الممتاز",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بنفيكا|سبورتينج براغا|2026-12-14": {
    "home_ar": "بنفيكا",
@@ -9335,7 +9335,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري البرتغالي الممتاز",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "السد|الريان|2026-12-14": {
    "home_ar": "السد",
@@ -9351,7 +9351,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس قطر",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الصقر|الزلفي|2026-12-14": {
    "home_ar": "الصقر",
@@ -9367,7 +9367,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الطايي|النجمه|2026-12-14": {
    "home_ar": "الطائي",
@@ -9383,7 +9383,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "البكيريه|جده|2026-12-15": {
    "home_ar": "البكيرية",
@@ -9399,7 +9399,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ضمك|الرايد|2026-12-15": {
    "home_ar": "ضمك",
@@ -9415,7 +9415,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الانوار|الجبلين|2026-12-16": {
    "home_ar": "الأنوار",
@@ -9431,7 +9431,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الجندل|العروبه|2026-12-16": {
    "home_ar": "الجندل",
@@ -9447,7 +9447,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الاخدود|الجيل|2026-12-16": {
    "home_ar": "الأخدود",
@@ -9463,7 +9463,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "العداله|هجر|2026-12-16": {
    "home_ar": "العدالة",
@@ -9479,7 +9479,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الوحده|العلا|2026-12-16": {
    "home_ar": "الوحدة",
@@ -9495,7 +9495,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري الدرجة الأولى السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "al hazem|al qadsiah|2026-12-15": {
    "home_ar": "Al-Hazem",
@@ -9510,7 +9510,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري روشن السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "al ahli|al ettifaq|2026-12-15": {
    "home_ar": "Al-Ahli",
@@ -9525,7 +9525,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري روشن السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "europa|m laga|2026-12-15": {
    "home_ar": "Europa",
@@ -9540,7 +9540,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "zamora|real betis|2026-12-15": {
    "home_ar": "Zamora",
@@ -9555,7 +9555,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "antequera|villarreal|2026-12-15": {
    "home_ar": "Antequera",
@@ -9570,7 +9570,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "cartagena|sevilla|2026-12-15": {
    "home_ar": "Cartagena",
@@ -9585,7 +9585,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "real zaragoza|barcelona|2026-12-15": {
    "home_ar": "Real Zaragoza",
@@ -9600,7 +9600,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "bologna|palermo|2026-12-15": {
    "home_ar": "Bologna",
@@ -9615,7 +9615,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس إيطاليا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "man city|bradford|2026-12-15": {
    "home_ar": "Man City",
@@ -9630,7 +9630,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس رابطة الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "el gouna|abu qir fertilizers|2026-12-15": {
    "home_ar": "El Gouna",
@@ -9645,7 +9645,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "الدوري المصري الممتاز",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "canal|al ittihad|2026-12-15": {
    "home_ar": "Canal",
@@ -9660,7 +9660,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "الدوري المصري الممتاز",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "wadi degla|cleopatra fc|2026-12-15": {
    "home_ar": "Wadi Degla",
@@ -9675,7 +9675,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "الدوري المصري الممتاز",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "اندورا|تنريفي|2026-12-17": {
    "home_ar": "أندورا",
@@ -9691,7 +9691,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الهلال السعودي|ابها|2026-12-17": {
    "home_ar": "الهلال السعودي",
@@ -9707,7 +9707,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "قادش|سبورتينغ خيخون|2026-12-17": {
    "home_ar": "قادش",
@@ -9723,7 +9723,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "crystal palace|sunderland|2026-12-16": {
    "home_ar": "Crystal Palace",
@@ -9738,7 +9738,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس رابطة الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "liverpool|bournemouth|2026-12-16": {
    "home_ar": "Liverpool",
@@ -9753,7 +9753,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس رابطة الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "castell n|albacete|2026-12-16": {
    "home_ar": "Castellón",
@@ -9768,7 +9768,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "girona|alav s|2026-12-16": {
    "home_ar": "Girona",
@@ -9783,7 +9783,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "reus|real sociedad|2026-12-16": {
    "home_ar": "Reus",
@@ -9798,7 +9798,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "arosa|atl tico madrid|2026-12-16": {
    "home_ar": "Arosa",
@@ -9813,7 +9813,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "mirand s|deportivo|2026-12-16": {
    "home_ar": "Mirandés",
@@ -9828,7 +9828,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "sant andreu|valencia|2026-12-16": {
    "home_ar": "Sant Andreu",
@@ -9843,7 +9843,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "al fateh|al kholood|2026-12-16": {
    "home_ar": "Al-Fateh",
@@ -9858,7 +9858,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري روشن السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "al shabab|neom|2026-12-16": {
    "home_ar": "Al-Shabab",
@@ -9873,7 +9873,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري روشن السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "al fayha|al nassr|2026-12-16": {
    "home_ar": "Al-Fayha",
@@ -9888,7 +9888,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري روشن السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "napoli|fiorentina|2026-12-16": {
    "home_ar": "Napoli",
@@ -9903,7 +9903,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس إيطاليا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "arab contractors|modern sport|2026-12-16": {
    "home_ar": "Arab Contractors",
@@ -9918,7 +9918,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "الدوري المصري الممتاز",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "al masry|ghazl el mahalla|2026-12-16": {
    "home_ar": "Al-Masry",
@@ -9933,7 +9933,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "الدوري المصري الممتاز",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "el sharkia enppi|el gaish|2026-12-16": {
    "home_ar": "El Sharkia Enppi",
@@ -9948,7 +9948,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "الدوري المصري الممتاز",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ريال افيلا|ريال مدريد|2026-12-17": {
    "home_ar": "ريال أفيلا",
@@ -9964,7 +9964,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "تفينتي انشخيده|كيرات|2026-12-17": {
    "home_ar": "تفينتي أنشخيده",
@@ -9980,7 +9980,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "دوري المؤتمر الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "غرناطه|اتلتيك بلباو|2026-12-17": {
    "home_ar": "غرناطة",
@@ -9996,7 +9996,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "c diz|sporting|2026-12-17": {
    "home_ar": "Cádiz",
@@ -10011,7 +10011,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "andorra|tenerife|2026-12-17": {
    "home_ar": "Andorra",
@@ -10026,7 +10026,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "granada|athletic club|2026-12-17": {
    "home_ar": "Granada",
@@ -10041,7 +10041,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "real vila|real madrid|2026-12-17": {
    "home_ar": "Real Ávila",
@@ -10056,7 +10056,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس ملك إسبانيا",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ajax|getafe|2026-12-17": {
    "home_ar": "Ajax",
@@ -10071,7 +10071,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري مؤتمرات الإتحاد الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "as monaco|lincoln ri|2026-12-17": {
    "home_ar": "AS Monaco",
@@ -10086,7 +10086,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري مؤتمرات الإتحاد الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "atalanta|mj llby|2026-12-17": {
    "home_ar": "Atalanta",
@@ -10101,7 +10101,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري مؤتمرات الإتحاد الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "twente|kairat|2026-12-17": {
    "home_ar": "Twente",
@@ -10116,7 +10116,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري مؤتمرات الإتحاد الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "crvena zvezda|trabzonspor|2026-12-17": {
    "home_ar": "Crvena zvezda",
@@ -10131,7 +10131,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري مؤتمرات الإتحاد الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "kauno algiris|freiburg|2026-12-17": {
    "home_ar": "Kauno Žalgiris",
@@ -10146,7 +10146,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري مؤتمرات الإتحاد الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "pafos|hearts|2026-12-17": {
    "home_ar": "Pafos",
@@ -10161,7 +10161,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري مؤتمرات الإتحاد الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "panathinaikos|brighton|2026-12-17": {
    "home_ar": "Panathinaikos",
@@ -10176,7 +10176,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري مؤتمرات الإتحاد الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "nordsj lland|kups|2026-12-17": {
    "home_ar": "Nordsjælland",
@@ -10191,7 +10191,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري مؤتمرات الإتحاد الأوروبي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "fleetwood|everton|2026-12-17": {
    "home_ar": "Fleetwood",
@@ -10206,7 +10206,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "كأس رابطة الدوري الإنجليزي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "al riyadh|al ittihad|2026-12-17": {
    "home_ar": "Al-Riyadh",
@@ -10221,7 +10221,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري روشن السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "al hilal|abha|2026-12-17": {
    "home_ar": "Al-Hilal",
@@ -10236,7 +10236,7 @@
    ],
    "feed": "live-feed.net/tv-guide",
    "competition_ar": "دوري روشن السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "فروزينوني|لاتسيو|2026-12-18": {
    "home_ar": "فروزينوني",
@@ -10252,7 +10252,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "ليتشي|انتر ميلان|2026-12-18": {
    "home_ar": "ليتشي",
@@ -10268,7 +10268,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الإيطالي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "بايرن ميونخ|فيردر بريمن|2026-12-18": {
    "home_ar": "بايرن ميونخ",
@@ -10284,7 +10284,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "الخليج السعودي|الدرعيه|2026-12-18": {
    "home_ar": "الخليج السعودي",
@@ -10300,7 +10300,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "الدوري السعودي",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   },
   "شباب بلوزداد|مانيما|2026-12-18": {
    "home_ar": "شباب بلوزداد",
@@ -10316,7 +10316,7 @@
    ],
    "feed": "worker:match_channels",
    "competition_ar": "كأس الكونفيدرالية",
-   "seen_at": "2026-12-17T18:08:32+02:00"
+   "seen_at": "2026-12-17T18:32:02+02:00"
   }
  }
 }
