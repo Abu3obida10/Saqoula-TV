@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-17T18:03:39.038370+02:00",
+  "updated_at": "2026-12-17T22:32:31.433766+02:00",
   "sources_total": 52,
-  "sources_ok": 28,
+  "sources_ok": 42,
   "matches_total": 99,
-  "channels_before": 23,
-  "channels_after": 24,
-  "channels_added": 1,
-  "claims_seen": 1,
+  "channels_before": 20,
+  "channels_after": 23,
+  "channels_added": 3,
+  "claims_seen": 3,
   "conflicts_skipped": 0,
-  "names_before": 94,
-  "names_after": 94,
+  "names_before": 92,
+  "names_after": 92,
   "names_map_added": 0,
   "names_fields_filled": 0
 }

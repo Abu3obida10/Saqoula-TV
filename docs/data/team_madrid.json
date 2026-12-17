@@ -26,10 +26,10 @@
     "game_id": 4906028,
     "home": "Real Ávila",
     "away": "Real Madrid",
-    "home_score": null,
-    "away_score": null,
+    "home_score": 0,
+    "away_score": 1,
     "kickoff": "2026-12-17T22:00:00+02:00",
-    "status": "scheduled",
+    "status": "halftime",
     "competition": "Copa del Rey - 3rd Round",
     "round": null,
     "stage": "3rd Round",
@@ -40,17 +40,28 @@
     "referee": "Manuel Orellana",
     "referee_ar": null,
     "lineups_available": true,
-    "goals": []
+    "goals": [
+      {
+        "minute": 5,
+        "team": "away",
+        "player": "Denzel Dumfries",
+        "player_id": 3083456,
+        "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42691",
+        "assist": "Brahim Diaz",
+        "own_goal": false,
+        "penalty": false
+      }
+    ]
   },
   "next_matches": [
     {
       "game_id": 4906028,
       "home": "Real Ávila",
       "away": "Real Madrid",
-      "home_score": null,
-      "away_score": null,
+      "home_score": 0,
+      "away_score": 1,
       "kickoff": "2026-12-17T22:00:00+02:00",
-      "status": "scheduled",
+      "status": "halftime",
       "competition": "Copa del Rey - 3rd Round",
       "round": null,
       "stage": "3rd Round",
@@ -61,7 +72,18 @@
       "referee": "Manuel Orellana",
       "referee_ar": null,
       "lineups_available": true,
-      "goals": []
+      "goals": [
+        {
+          "minute": 5,
+          "team": "away",
+          "player": "Denzel Dumfries",
+          "player_id": 3083456,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42691",
+          "assist": "Brahim Diaz",
+          "own_goal": false,
+          "penalty": false
+        }
+      ]
     },
     {
       "game_id": 4750748,
@@ -447,5 +469,5 @@
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-17T17:58:01.375867+02:00"
+  "fetched_at": "2026-12-17T22:26:13.943073+02:00"
 }

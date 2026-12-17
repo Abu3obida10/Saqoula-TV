@@ -1,18 +1,32 @@
 {
-  "updated_at": "2026-12-17T17:59:23.400385+02:00",
+  "updated_at": "2026-12-17T22:27:11.832544+02:00",
   "window_hours": {
     "before": 6.0,
     "after": 4.0
   },
-  "candidates": 4,
-  "matched": 2,
-  "summaries": 2,
-  "filled": 0,
-  "complete": 0,
+  "candidates": 25,
+  "matched": 13,
+  "summaries": 13,
+  "filled": 13,
+  "complete": 13,
   "http_statuses": [
     200
   ],
   "endpoints": [
+    {
+      "endpoint": "scoreboard:eng.league_cup:20261217",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard?dates=20261217",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"leagues\":[{\"id\":\"3920\",\"uid\":\"s:600~l:3920\",\"name\":\"English Carabao Cup\",\"abbreviation\":\"Carabao Cup\",\"midsizeName\":\"ENG.LEAGUE_CUP\",\"slug\":\"eng.league_cup\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 English Carabao Cup\",\"type\":{\"id\":"
+    },
+    {
+      "endpoint": "summary:eng.league_cup:401932186",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/summary?event=401932186",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"3891\",\"uid\":\"s:600~t:3891\",\"slug\":\"team.fleetwood_town.betbrain\",\"location\":\"Fleetwood Town\",\"name\":\"Fleetwood Town\",\"abbreviation\":\"FLE\",\"displayName\":\"Fleetwood Town\",\"shortDisplayName\":\"Fleetwood Town\",\"color\":\"C8142F\",\"alternateColor\":\"ffff00\",\"logo\":\"https:/"
+    },
     {
       "endpoint": "scoreboard:esp.copa_del_rey:20261217",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261217",
@@ -32,7 +46,21 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938068",
       "status": 200,
       "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"3842\",\"uid\":\"s:600~t:3842\",\"slug\":\"esp.cadiz\",\"location\":\"Cádiz\",\"name\":\"Cádiz\",\"abbreviation\":\"CAD\",\"displayName\":\"Cádiz\",\"shortDisplayName\":\"Cádiz\",\"color\":\"ffff00\",\"alternateColor\":\"1a1a1a\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/3842.png\"},\"s"
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"3842\",\"uid\":\"s:600~t:3842\",\"slug\":\"esp.cadiz\",\"location\":\"Cádiz\",\"name\":\"Cádiz\",\"abbreviation\":\"CAD\",\"displayName\":\"Cádiz\",\"shortDisplayName\":\"Cádiz\",\"color\":\"ffff00\",\"alternateColor\":\"1a1a1a\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/3842.png\",\"un"
+    },
+    {
+      "endpoint": "summary:esp.copa_del_rey:401938083",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938083",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"22439\",\"uid\":\"s:600~t:22439\",\"slug\":\"real_avila\",\"location\":\"Real Ávila\",\"name\":\"Real Ávila\",\"abbreviation\":\"AVI\",\"displayName\":\"Real Ávila\",\"shortDisplayName\":\"Real Ávila\",\"color\":\"000000\",\"alternateColor\":\"C60000\",\"logo\":\"https://a.espncdn.com/guid/181b12e8"
+    },
+    {
+      "endpoint": "summary:esp.copa_del_rey:401938070",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938070",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"3747\",\"uid\":\"s:600~t:3747\",\"slug\":\"esp.granada_cf\",\"location\":\"Granada\",\"name\":\"Granada\",\"abbreviation\":\"GRA\",\"displayName\":\"Granada\",\"shortDisplayName\":\"Granada\",\"color\":\"C8142F\",\"alternateColor\":\"3366CC\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/3747"
     },
     {
       "endpoint": "scoreboard:ksa.1:20261217",
@@ -40,6 +68,69 @@
       "status": 200,
       "json": true,
       "body_head": "{\"leagues\":[{\"id\":\"21231\",\"uid\":\"s:600~l:21231\",\"name\":\"Saudi Pro League\",\"abbreviation\":\"Saudi Pro League\",\"midsizeName\":\"KSA.1\",\"slug\":\"ksa.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Saudi Pro League\",\"type\":{\"id\":\"1\",\"type\":14436,"
+    },
+    {
+      "endpoint": "scoreboard:uefa.europa.conf:20261217",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates=20261217",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"leagues\":[{\"id\":\"20296\",\"uid\":\"s:600~l:20296\",\"name\":\"UEFA Conference League\",\"abbreviation\":\"UEFA Conference League\",\"midsizeName\":\"UEFA.EUROPA.CONF\",\"slug\":\"uefa.europa.conf\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 UEFA Conferenc"
+    },
+    {
+      "endpoint": "summary:uefa.europa.conf:401915616",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915616",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"443\",\"uid\":\"s:600~t:443\",\"slug\":\"gre.panathinaikos\",\"location\":\"Panathinaikos\",\"name\":\"Panathinaikos\",\"abbreviation\":\"PAO\",\"displayName\":\"Panathinaikos\",\"shortDisplayName\":\"Panathinaikos\",\"color\":\"2b6a36\",\"alternateColor\":\"ffffff\",\"logo\":\"https://a.espncdn.com/i/"
+    },
+    {
+      "endpoint": "summary:uefa.europa.conf:401915615",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915615",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"10834\",\"uid\":\"s:600~t:10834\",\"slug\":\"uefa.cska_sofia\",\"location\":\"CSKA Sofia\",\"name\":\"CSKA Sofia\",\"abbreviation\":\"CSKA\",\"displayName\":\"CSKA Sofia\",\"shortDisplayName\":\"CSKA Sofia\",\"color\":\"C60000\",\"alternateColor\":\"ffffff\",\"logo\":\"https://a.espncdn.com/i/teamlogos"
+    },
+    {
+      "endpoint": "summary:uefa.europa.conf:401915618",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915618",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"3611\",\"uid\":\"s:600~t:3611\",\"slug\":\"bel.kaa_gent\",\"location\":\"KAA Gent\",\"name\":\"KAA Gent\",\"abbreviation\":\"GENT\",\"displayName\":\"KAA Gent\",\"shortDisplayName\":\"KAA Gent\",\"color\":\"0000ff\",\"alternateColor\":\"ffffff\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/3"
+    },
+    {
+      "endpoint": "summary:uefa.europa.conf:401915620",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915620",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"20028\",\"uid\":\"s:600~t:20028\",\"slug\":\"kauno_zalgiris\",\"location\":\"Kauno Zalgiris\",\"name\":\"Kauno Zalgiris\",\"abbreviation\":\"ZAL\",\"displayName\":\"Kauno Zalgiris\",\"shortDisplayName\":\"Kauno Zalgiris\",\"color\":\"000000\",\"alternateColor\":\"C60000\",\"logo\":\"https://a.espncdn.c"
+    },
+    {
+      "endpoint": "summary:uefa.europa.conf:401915621",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915621",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"7922\",\"uid\":\"s:600~t:7922\",\"slug\":\"team.jablonec\",\"location\":\"Jablonec\",\"name\":\"Jablonec\",\"abbreviation\":\"JABL\",\"displayName\":\"Jablonec\",\"shortDisplayName\":\"Jablonec\",\"color\":\"025719\",\"alternateColor\":\"000000\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/"
+    },
+    {
+      "endpoint": "summary:uefa.europa.conf:401915624",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915624",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"152\",\"uid\":\"s:600~t:152\",\"slug\":\"ned.fc_twente\",\"location\":\"FC Twente\",\"name\":\"FC Twente\",\"abbreviation\":\"TWE\",\"displayName\":\"FC Twente\",\"shortDisplayName\":\"FC Twente\",\"color\":\"F31522\",\"alternateColor\":\"9df9f7\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500"
+    },
+    {
+      "endpoint": "summary:uefa.europa.conf:401915623",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915623",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"20710\",\"uid\":\"s:600~t:20710\",\"slug\":\"borac_banja_luka\",\"location\":\"Borac Banja Luka\",\"name\":\"Borac Banja Luka\",\"abbreviation\":\"BBL\",\"displayName\":\"Borac Banja Luka\",\"shortDisplayName\":\"Borac\",\"color\":\"C60000\",\"alternateColor\":\"ffffff\",\"logo\":\"https://a.espncdn.co"
+    },
+    {
+      "endpoint": "summary:uefa.europa.conf:401915626",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915626",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"105\",\"uid\":\"s:600~t:105\",\"slug\":\"ita.atalanta\",\"location\":\"Atalanta\",\"name\":\"Atalanta\",\"abbreviation\":\"ATA\",\"displayName\":\"Atalanta\",\"shortDisplayName\":\"Atalanta\",\"color\":\"1157bf\",\"alternateColor\":\"ffffff\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/105."
     }
   ]
 }

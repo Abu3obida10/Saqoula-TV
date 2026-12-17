@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T16:06:26Z",
+  "generated_at_utc": "2026-12-17T20:33:38Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -40,32 +40,24 @@
   "satellites_covered": 32,
   "fixtures": {
     "total": 99,
-    "with_channels": 43,
-    "with_satellites": 37,
-    "without_channels": 56,
-    "channel_entries": 117,
+    "with_channels": 44,
+    "with_satellites": 38,
+    "without_channels": 55,
+    "channel_entries": 118,
     "matched_by_worker": {
       "unmatched": 48,
       "fuzzy": 4,
       "exact": 47
     },
     "without_channel_reasons": {
-      "no_worker_row": 26,
+      "no_worker_row": 25,
       "worker_row_without_pairs": 30
     }
   },
   "channels_resolution": {
-    "exact": 116,
-    "none": 1
+    "exact": 118
   },
   "without_channel": [
-    {
-      "home": "براغا",
-      "away": "إغناتيا",
-      "kickoff": "2026-12-17T22:00:00+02:00",
-      "competition": "دوري المؤتمر الأوروبي",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
     {
       "home": "يابلونيتس",
       "away": "FC Iberia 1999",
@@ -452,7 +444,5 @@
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
     }
   ],
-  "unresolved_channel_names": [
-    "Shahid"
-  ]
+  "unresolved_channel_names": []
 }

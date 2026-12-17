@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T18:03:39.154501+02:00",
+  "updated_at": "2026-12-17T22:32:31.514993+02:00",
   "matches_total": 99,
   "commentator_before": 0,
   "commentator_after": 2,
@@ -12,7 +12,7 @@
   "venue_arabic_before": 46,
   "venue_arabic_after": 51,
   "arabic_names_filled": 0,
-  "matches_json_cards_linked": 2,
+  "matches_json_cards_linked": 3,
   "game_details_fields_filled": 15,
   "added_this_run": {
     "commentator_ar": 2,
@@ -32,16 +32,7 @@
       "reason": "مفيش مباراة مطابقة"
     }
   ],
-  "telegram_samples": [
-    {
-      "channel": "Ahly_News72",
-      "post": "https://t.me/Ahly_News72/175685",
-      "name": "التونسي رؤوف خليف",
-      "field": "commentator",
-      "matched": false,
-      "text": "المعلق التونسي رؤوف خليف عبر منصة X ❤"
-    }
-  ],
+  "telegram_samples": [],
   "sources": [
     {
       "name": "kooora.com (جدول مباريات اليوم والمعلقين)",
@@ -60,7 +51,7 @@
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "26 قناة، 440 بوست، 11 فيهم كلمة معلق/حكم، 1 فيهم اسم، 0 اتطبقوا"
+      "note": "26 قناة، 456 بوست، 9 فيهم كلمة معلق/حكم، 0 فيهم اسم، 0 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
@@ -131,82 +122,12 @@
       "status": "error"
     },
     {
-      "name": "mi2040mim",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "mj_aldamkhi",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "TOSPORTHD",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "kuwaity__10",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "euroAS2020",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "Fotball_Today",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "ASK_JEDDAH2018",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "7ASRI_SPORTS",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "MOCODE11",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "eisa_news",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
       "name": "Saad_iQ7",
       "kind": "x",
       "status": "blocked"
     },
     {
-      "name": "Siiros2",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "SfrSport_",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "Khzammm",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
       "name": "Goal_X2",
-      "kind": "x",
-      "status": "blocked"
-    },
-    {
-      "name": "ml3b_football",
       "kind": "x",
       "status": "blocked"
     }

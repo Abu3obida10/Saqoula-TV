@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-17T17:59:23.700189+02:00",
+  "updated_at": "2026-12-17T22:27:14.493276+02:00",
   "source": "365scores.com",
   "endpoint_used": "webws.365scores.com/web/game/?gameId=<id>&langId=27 (الأسماء الإنجليزية من langId=1)",
   "endpoint_missing": "webws.365scores.com/web/game/lineups/?gameId= → 404 (مش موجود في المصدر)",
   "fixtures_total": 99,
-  "targets": 52,
-  "fetched": 34,
-  "reused_from_cache": 0,
+  "targets": 56,
+  "fetched": 23,
+  "reused_from_cache": 33,
   "failed": 0,
   "calls_by_lang": {
-    "langId=27": 34,
-    "langId=1": 34
+    "langId=27": 23,
+    "langId=1": 23
   },
-  "games_with_full_lineup_11_11": 52,
+  "games_with_full_lineup_11_11": 56,
   "games_with_partial_lineup": 0,
-  "starters_total": 1144,
+  "starters_total": 1232,
   "complete_ids": [
     "4732583",
     "4732584",
@@ -67,14 +67,18 @@
     "4886674",
     "4886675",
     "4886676",
-    "4906028"
+    "4887227",
+    "4906028",
+    "4906037",
+    "4906049",
+    "4906050"
   ],
   "partial_ids": [],
   "refused": [],
-  "applied_to_game_details": 52,
-  "applied_to_fixtures": 52,
-  "fixtures_complete_after": 52,
-  "images_filled_this_run": 0,
-  "players_without_image": 68,
-  "image_budget_left": 617
+  "applied_to_game_details": 56,
+  "applied_to_fixtures": 56,
+  "fixtures_complete_after": 56,
+  "images_filled_this_run": 1,
+  "players_without_image": 98,
+  "image_budget_left": 373
 }

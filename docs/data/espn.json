@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T17:59:21.113101+02:00",
+  "updated_at": "2026-12-17T22:27:07.276970+02:00",
   "source": "espn.com",
   "leagues": {
     "egy.1": {
@@ -26,17 +26,6 @@
           "home": "Chelsea",
           "away": "Aston Villa",
           "fixture": "Chelsea × Aston Villa"
-        }
-      ]
-    },
-    "eng.league_cup": {
-      "name_ar": "eng.league_cup",
-      "fixtures_matched": [
-        {
-          "event": "401932186",
-          "home": "Fleetwood Town",
-          "away": "Everton",
-          "fixture": "Fleetwood Town × Everton"
         }
       ]
     },
@@ -72,29 +61,6 @@
           "home": "Athletic Club",
           "away": "Real Betis",
           "fixture": "Athletic Bilbao × Real Betis"
-        }
-      ]
-    },
-    "esp.copa_del_rey": {
-      "name_ar": "esp.copa_del_rey",
-      "fixtures_matched": [
-        {
-          "event": "401938073",
-          "home": "FC Andorra",
-          "away": "Tenerife",
-          "fixture": "Andorra CF × Tenerife"
-        },
-        {
-          "event": "401938068",
-          "home": "Cádiz",
-          "away": "Sporting Gijón",
-          "fixture": "Cadiz CF × Sporting Gijon"
-        },
-        {
-          "event": "401938070",
-          "home": "Granada",
-          "away": "Athletic Club",
-          "fixture": "Granada × Athletic Bilbao"
         }
       ]
     },

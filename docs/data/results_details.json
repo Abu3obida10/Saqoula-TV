@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T18:06:28.408527+02:00",
-  "count": 59,
+  "updated_at": "2026-12-17T22:33:39.081305+02:00",
+  "count": 61,
   "entries": {
     "4845723": {
       "venue": "Stadio Renato Dall'Ara",
@@ -16021,6 +16021,90 @@
             "symbol_rate": 27500,
             "fec": "3/4",
             "encryption": "clear"
+          }
+        ]
+      }
+    },
+    "4789397": {
+      "venue": "Kingdom Arena",
+      "venue_ar": "كينغدم أرينا",
+      "referee": "Sven Jablonski",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [],
+      "statistics": null,
+      "checked_at": "2026-12-17T22:26:38.148321+02:00",
+      "attempts": 0,
+      "legacy_goals": [
+        {
+          "minute": 88,
+          "team": "home",
+          "player": "Sergej Milinković-Savić",
+          "player_id": 484001,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1299",
+          "assist": "Sultan Mandash",
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": null
+        }
+      ],
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "ثمانية 1",
+        "commentator": "خالد المديفر",
+        "satellites": [
+          {
+            "sat": "Badrsat 26.0E",
+            "tp": "11919 H 27500"
+          }
+        ]
+      }
+    },
+    "4789395": {
+      "venue": "Prince Faisal bin Fahd Stadium",
+      "venue_ar": "استاد الأمير فيصل بن فهد",
+      "referee": "Abdullah Saleh Al Harbi",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [],
+      "statistics": null,
+      "checked_at": "2026-12-17T22:26:38.148321+02:00",
+      "attempts": 0,
+      "legacy_goals": [
+        {
+          "minute": 11,
+          "team": "away",
+          "player": "Youssef En-Nesyri",
+          "player_id": 3143125,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44866",
+          "assist": "Steven Bergwijn",
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": null
+        },
+        {
+          "minute": 23,
+          "team": "away",
+          "player": "Youssef En-Nesyri",
+          "player_id": 3143125,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44866",
+          "assist": "Steven Bergwijn",
+          "own_goal": false,
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": null
+        }
+      ],
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "ثمانية 2",
+        "commentator": "سعد يحيى",
+        "satellites": [
+          {
+            "sat": "Badrsat 26.0E",
+            "tp": "11919 H 27500"
           }
         ]
       }
