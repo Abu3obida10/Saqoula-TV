@@ -128,10 +128,8 @@ import kotlin.math.roundToInt
 private val arabicLocale = Locale("ar", "EG")
 
 /** 0.62.0: ساعة الهيدر بالثواني «12:22:35». */
-private val clockSecondsFormat = DateTimeFormatter.ofPattern("HH:mm:ss", arabicLocale)
-    .withDecimalStyle(DecimalStyle.STANDARD)
-private val prayerTimeFormat = DateTimeFormatter.ofPattern("h:mm", arabicLocale)
-    .withDecimalStyle(DecimalStyle.STANDARD)
+private val clockSecondsFormat = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.US)
+private val prayerTimeFormat = DateTimeFormatter.ofPattern("h:mm", Locale.US)
 private val dateFormat = DateTimeFormatter.ofPattern("EEEE d MMMM", arabicLocale)
     .withDecimalStyle(DecimalStyle.STANDARD)
 private val hijriFormat = DateTimeFormatter.ofPattern("d MMMM", arabicLocale)
@@ -722,7 +720,7 @@ private fun HeaderBar(
     val dateLine = remember(today) {
         val gregorian = dateFormat.format(today)
         val hijri = hijriFormat.format(HijrahDate.from(today))
-        "$gregorian • $hijri".isolated()
+        ltrNumbersIn("$gregorian • $hijri")
     }
     val progress = prayerProgress(prayer.times, now.toLocalTime())
 
@@ -738,7 +736,7 @@ private fun HeaderBar(
         PrayerCountdownBar(progress = progress)
         Spacer(Modifier.width(10.dp))
         OneLineText(
-            text = clockSecondsFormat.format(tick).isolated(),
+            text = remember(tick) { ltr(clockSecondsFormat.format(tick)) },
             color = SoftWhite,
             fontWeight = FontWeight.Bold,
             size = 26.sp,
@@ -759,7 +757,7 @@ private fun HeaderBar(
             ) {
                 OneLineText(text = dateLine, color = Muted, size = 13.sp)
                 if (notice != null) {
-                    OneLineText(text = notice.isolated(), color = Live, size = 12.sp)
+                    OneLineText(text = ltrNumbersIn(notice), color = Live, size = 12.sp)
                 }
             }
         }
@@ -858,7 +856,7 @@ private fun PrayerCountdownBar(progress: PrayerProgress?) {
             text = if (progress == null) {
                 "المواقيت لسه مش متاحة"
             } else {
-                "${progress.nextName} بعد ${countdownText(progress.minutesLeft)}".isolated()
+                "${progress.nextName} بعد ${ltrNumbersIn(countdownText(progress.minutesLeft))}"
             },
             color = SoftWhite,
             fontWeight = FontWeight.SemiBold,
@@ -1158,7 +1156,7 @@ private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = 
             )
             if (progress != null) {
                 OneLineText(
-                    text = "${progress.nextName} بعد ${minutesLeftText(progress.minutesLeft)}".isolated(),
+                    text = "${progress.nextName} بعد ${ltrNumbersIn(minutesLeftText(progress.minutesLeft))}",
                     color = Muted,
                     size = 15.sp,
                 )
@@ -1183,7 +1181,7 @@ private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = 
                         size = 16.sp,
                     )
                     OneLineText(
-                        text = prayerTimeFormat.format(time).isolated(),
+                        text = ltr(prayerTimeFormat.format(time)),
                         color = if (name == nextName) Gold else SoftWhite,
                         fontWeight = FontWeight.SemiBold,
                         size = 26.sp,
@@ -1237,7 +1235,7 @@ private fun WeatherCard(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "${weather.now.tempC}°",
+                text = ltr("${weather.now.tempC}°"),
                 color = Gold,
                 fontSize = 30.sp,
                 fontWeight = FontWeight.Bold,
@@ -1248,7 +1246,7 @@ private fun WeatherCard(
             Column {
                 OneLineText(text = weather.now.condition, color = SoftWhite, size = 18.sp)
                 OneLineText(
-                    text = (weather.now.feelsLikeC?.let { "بيحس زي $it°" } ?: weather.city).isolated(),
+                    text = ltrNumbersIn(weather.now.feelsLikeC?.let { "بيحس زي $it°" } ?: weather.city),
                     color = Muted,
                     size = 15.sp,
                 )
@@ -1260,8 +1258,8 @@ private fun WeatherCard(
         ) {
             weather.forecast.take(5).forEach { day ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    OneLineText(text = day.day, color = Muted, size = 15.sp)
-                    OneLineText(text = "${day.high}°".isolated(), color = SoftWhite, size = 20.sp)
+                    OneLineText(text = ltrNumbersIn(day.day), color = Muted, size = 15.sp)
+                    OneLineText(text = ltr("${day.high}°"), color = SoftWhite, size = 20.sp)
                 }
             }
         }
@@ -1585,7 +1583,7 @@ private fun HomeMatchCard(
                 // الوقت بيتعرض في سطر النتيجة الكبير تحت من غير تكرار.
                 if (hasScore) {
                     OneLineText(
-                        text = data.clockLine.orEmpty(),
+                        text = data.clockLine?.let { ltrNumbersIn(it) }.orEmpty(),
                         color = data.stateColor.copy(alpha = 0.85f),
                         size = HomeLayout.CARD_STATUS_SP.sp,
                     )
@@ -1703,7 +1701,7 @@ private fun HomeMatchCard(
 @Composable
 private fun MatchDetailLine(parts: List<String>, color: Color = Muted) {
     OneLineText(
-        text = parts.joinToString("  ·  ").isolated(),
+        text = ltrNumbersIn(parts.joinToString("  ·  ")),
         color = color,
         size = HomeLayout.CARD_DETAIL_SP.sp,
         textAlign = TextAlign.Center,
@@ -1801,7 +1799,7 @@ private fun HomeScoreLine(score: String?, timeFallback: String?) {
         } else {
             val fallback = timeFallback?.trim().orEmpty()
             Text(
-                text = if (fallback.isNotEmpty()) fallback.isolated() else "-",
+                text = if (fallback.isNotEmpty()) ltrNumbersIn(fallback) else "-",
                 color = if (fallback.isNotEmpty()) SoftWhite else Muted,
                 fontSize = HomeLayout.CARD_SCORE_SP.sp,
                 fontWeight = FontWeight.Bold,
@@ -1865,7 +1863,7 @@ private fun HomeGoalRow(goals: List<RefGoalChip>, onStart: Boolean) {
         }
         if (extra > 0) {
             Text(
-                text = " +$extra ",
+                text = " " + ltr("+$extra") + " ",
                 color = Gold.copy(alpha = 0.9f),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
@@ -1878,7 +1876,7 @@ private fun HomeGoalRow(goals: List<RefGoalChip>, onStart: Boolean) {
 
 private fun homeGoalLabel(chip: RefGoalChip): String =
     if (chip.minute != null) {
-        refLtr(chip.name) + " (" + chip.minute + ")"
+        refLtr(chip.name) + " " + ltr("(" + chip.minute + ")")
     } else {
         refLtr(chip.name)
     }
