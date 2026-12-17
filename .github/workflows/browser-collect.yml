@@ -1,0 +1,104 @@
+name: Browser collect
+
+on:
+  schedule:
+    - cron: "15 0-11,23 * * *"
+    - cron: "*/15 12-22 * * *"
+  workflow_dispatch:
+    inputs:
+      duration_minutes:
+        description: "Live ticks loop minutes (0 = skip)"
+        default: "50"
+      details_max:
+        description: "Max matches for details"
+        default: "12"
+      skip_channels:
+        description: "1 = skip live-feed channels step"
+        default: "0"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    name: channels + match details
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    concurrency:
+      group: browser-collect-data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright + Chromium + xvfb
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y xvfb
+      - name: Prepare scripts
+        run: python -m py_compile scripts/collect_livefeed_browser.py scripts/browser_sports_collect.py scripts/browser_sports_runner.py scripts/browser_collect_cli.py
+      - name: Channels today+tomorrow (live-feed browser)
+        if: ${{ github.event.inputs.skip_channels != '1' }}
+        timeout-minutes: 20
+        continue-on-error: true
+        run: |
+          timeout 900 xvfb-run -a python scripts/collect_livefeed_browser.py || echo "livefeed browser exited rc=$?"
+      - name: Match details + lineups + extras (all sites)
+        timeout-minutes: 35
+        run: |
+          xvfb-run -a python scripts/browser_collect_cli.py details --max-matches "${{ github.event.inputs.details_max || '12' }}" --time-budget-minutes 15
+      - name: Commit and push collect data
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data/fixtures.json docs/data/lineups.json docs/data/livefeed_channels.json docs/data/livefeed_channels_report.json docs/data/browser_sports_sites.json docs/data/browser_sports_cache.json docs/data/browser_sports_details_report.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
+          git commit -m "browser-collect: channels + details ($(date -u +%FT%TZ))"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then echo "pushed on attempt $attempt"; exit 0; fi
+            else
+              git rebase --abort || true
+              git fetch origin main || true
+              if git merge --no-edit -X theirs origin/main && git push origin HEAD:main; then echo "merged+pushed on attempt $attempt"; exit 0; fi
+              git merge --abort || true
+            fi
+            sleep 10
+          done
+          echo "push failed after 5 attempts"; exit 1
+
+  ticks:
+    name: live ticks (favorites 2-3s / others 10s)
+    needs: collect
+    if: ${{ github.event.inputs.duration_minutes != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency:
+      group: browser-collect-ticks
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright + Chromium + xvfb
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y xvfb
+      - name: Live ticks loop (all sites)
+        timeout-minutes: 110
+        env:
+          DURATION_MINUTES: ${{ github.event.inputs.duration_minutes || '50' }}
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
+          xvfb-run -a python scripts/browser_collect_cli.py ticks --duration-minutes "$DURATION_MINUTES" --favorite-interval 2.5 --others-interval 10 --push-every 30 --exit-when-idle
