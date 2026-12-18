@@ -1,7 +1,9 @@
 {
-  "updated_at": "2026-12-18T06:06:17+02:00",
+  "updated_at": "2026-12-18T08:33:04+02:00",
   "engine": "scripts/translate.py",
-  "sources_used": {},
+  "sources_used": {
+    "google": 239
+  },
   "providers_order": [
     "google_unofficial",
     "mymemory",
@@ -15,97 +17,87 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 237,
-    "translated_now": 0,
-    "from_cache": 237,
-    "from_official_names": 42,
-    "skipped_already_arabic": 0,
+    "texts_considered": 300,
+    "translated_now": 239,
+    "from_cache": 61,
+    "from_official_names": 4,
+    "skipped_already_arabic": 428,
     "failed": 0,
-    "http_requests": 0,
-    "cache_entries": 2001,
-    "seconds": 0.1
+    "http_requests": 249,
+    "cache_entries": 2242,
+    "seconds": 269.9
   },
   "files": {
+    "news.json": {
+      "translated": 239,
+      "from_cache": 54,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 220,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {
+        "title_ar": 141,
+        "summary_ar": 141,
+        "body_ar": 11
+      },
+      "items": 399,
+      "items_before_filter": 400,
+      "non_sport_removed": 1,
+      "dupes_removed": 0,
+      "langs": {
+        "ar": 220,
+        "en": 61,
+        "es": 228,
+        "fr": 4
+      }
+    },
+    "news_telegram.json": {
+      "translated": 0,
+      "from_cache": 4,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 208,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {
+        "title_ar": 2,
+        "summary_ar": 1,
+        "body_ar": 1
+      },
+      "items": 216,
+      "items_before_filter": 216,
+      "non_sport_removed": 0,
+      "dupes_removed": 0,
+      "langs": {
+        "ar": 208,
+        "en": 4
+      }
+    },
     "match_previews.json": {
       "translated": 0,
-      "from_cache": 2,
-      "official": 3,
+      "from_cache": 3,
+      "official": 4,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {
-        "channel_ar": 5
+        "channel_ar": 7
       },
-      "items": 308
-    },
-    "fixtures.json": {
-      "translated": 0,
-      "from_cache": 158,
-      "official": 17,
-      "failed": 0,
-      "skipped_arabic": 0,
-      "ar_fields_fixed": 2,
-      "ar_fields_left": 0,
-      "fields": {
-        "channel_ar": 22,
-        "referee_ar": 90,
-        "name_ar": 2,
-        "platform_ar": 5,
-        "venue_ar": 42,
-        "home_ar": 12,
-        "away_ar": 2
-      },
-      "items": 623
-    },
-    "results_recent.json": {
-      "translated": 0,
-      "from_cache": 77,
-      "official": 22,
-      "failed": 0,
-      "skipped_arabic": 0,
-      "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
-      "fields": {
-        "referee_ar": 61,
-        "channel_ar": 18,
-        "home_ar": 10,
-        "away_ar": 1,
-        "assist_ar": 6,
-        "venue_ar": 3
-      },
-      "items": 1341
+      "items": 305
     }
   },
   "arabic_fields_fixed": {
-    "count": 2,
-    "samples_count": 2,
-    "samples": [
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Starz Play App",
-        "after": "تطبيق ستارز بلاي"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Starz Play App",
-        "after": "تطبيق ستارز بلاي"
-      }
-    ]
+    "count": 0,
+    "samples_count": 0,
+    "samples": []
   },
   "arabic_fields_left_alone": {
     "count": 0,
     "samples": []
   },
-  "issues": [
-    {
-      "issue": "أسماء لاعبين مش في القواميس العربية — null بقرار المشروع (مفيش ترجمة آلية)",
-      "count": 949,
-      "detail": "A. Camara، Aaron Bouwman، Abbas Al Hassan، Abdalellah Hawsawi، Abdalkareem Darsi، Abdallah Bakri، Abde Rebbach، Abdel Abqar"
-    }
-  ],
+  "issues": [],
   "failures": [],
   "mode": "live"
 }

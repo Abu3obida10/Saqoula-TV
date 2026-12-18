@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T02:25:11+02:00",
+ "updated_at": "2026-12-18T08:28:34+02:00",
  "window_hours": 48,
  "fixtures_read": 75,
  "fixtures_without_time": 0,
@@ -9,6 +9,6 @@
  "with_head_to_head": 17,
  "with_absences": 6,
  "history_matches_available": 701,
- "news_teams_available": 94,
+ "news_teams_available": 91,
  "fixtures_source": "fixtures_upcoming.json + fixtures.json"
 }

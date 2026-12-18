@@ -1,54 +1,55 @@
 {
- "updated_at": "2026-12-18T02:24:52+02:00",
+ "updated_at": "2026-12-18T08:28:11+02:00",
  "window_hours": 72,
- "raw_before_sport_filter": 1236,
- "non_sport_removed": 121,
+ "raw_before_sport_filter": 1146,
+ "non_sport_removed": 137,
  "removed_per_source": {
-  "اليوم السابع": 58,
-  "AS": 14,
-  "بي بي سي عربي": 12,
-  "يلا كورة": 8,
-  "في الجول": 7,
-  "d_s29": 6,
+  "اليوم السابع": 74,
+  "AS": 16,
+  "بي بي سي عربي": 11,
+  "يلا كورة": 9,
+  "d_s29": 7,
   "BBCSport": 5,
+  "onsidear2": 5,
   "Marca": 4,
-  "ESPN": 2,
+  "Sky Sports": 2,
   "كووورة": 1,
-  "Sky Sports": 1,
-  "onsidear2": 1,
+  "الجزيرة نت": 1,
   "PSG_Arabic_3": 1,
   "Arsenal_Arabic_Channel": 1
  },
- "existing_reused": 478,
- "raw_in_window": 1115,
- "telegram_in_window": 236,
- "telegram_after_filter": 236,
+ "existing_reused": 529,
+ "raw_in_window": 1009,
+ "telegram_in_window": 266,
+ "telegram_after_filter": 266,
  "telegram_removed": 0,
- "telegram_complete": 57,
- "after_dedupe": 847,
+ "telegram_complete": 88,
+ "after_dedupe": 748,
  "selected": 400,
- "with_full_text": 141,
- "teams_with_news": 95,
+ "with_full_text": 194,
+ "teams_with_news": 92,
  "per_source": {
-  "تيليجرام": 67,
-  "AS": 57,
-  "Marca": 51,
-  "في الجول": 51,
-  "ESPN": 43,
-  "يلا كورة": 38,
-  "اليوم السابع": 29,
+  "تيليجرام": 100,
+  "Marca": 74,
+  "AS": 64,
+  "يلا كورة": 41,
+  "Sky Sports": 36,
   "كووورة": 27,
-  "Sky Sports": 25,
-  "الجزيرة نت": 10,
-  "BBCSport": 2
+  "beINSPORTS": 16,
+  "اليوم السابع": 15,
+  "الجزيرة نت": 15,
+  "في الجول": 8,
+  "BBCSport": 2,
+  "بي بي سي عربي": 1,
+  "Fabrizio Romano": 1
  },
  "per_category": {
-  "خبر": 176,
-  "مباراة": 130,
-  "ميركاتو": 40,
-  "إصابة": 30,
-  "تصريح": 13,
-  "تحليل": 11
+  "خبر": 212,
+  "مباراة": 109,
+  "ميركاتو": 29,
+  "إصابة": 23,
+  "تحليل": 15,
+  "تصريح": 12
  },
  "source_status": [
   {
@@ -66,27 +67,27 @@
   {
    "source": "يلا كورة",
    "status": "ok",
-   "items": 72,
+   "items": 75,
    "url": "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar",
    "tried": [
     "https://www.yallakora.com/rss/1.0/news.aspx",
     "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "skipped_old": 28,
+   "error": "ParseError: not well-formed (invalid token): line 8, column 18",
+   "skipped_old": 25,
    "skipped_undated": 0
   },
   {
    "source": "في الجول",
-   "status": "ok",
-   "items": 99,
-   "url": "https://news.google.com/rss/search?q=site:filgoal.com&hl=ar&gl=EG&ceid=EG:ar",
+   "status": "failed",
+   "items": 0,
+   "url": null,
    "tried": [
     "https://www.filgoal.com/rss/news",
     "https://news.google.com/rss/search?q=site:filgoal.com&hl=ar&gl=EG&ceid=EG:ar"
    ],
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "skipped_old": 1,
+   "error": "HTTPError: HTTP Error 403: Forbidden; HTTPError: HTTP Error 429: Too Many Requests",
+   "skipped_old": 0,
    "skipped_undated": 0
   },
   {
@@ -105,7 +106,7 @@
   {
    "source": "الجزيرة نت",
    "status": "ok",
-   "items": 9,
+   "items": 8,
    "url": "https://www.aljazeera.net/rss",
    "tried": [
     "https://www.aljazeera.net/rss"
@@ -167,13 +168,13 @@
   },
   {
    "source": "ESPN",
-   "status": "ok",
-   "items": 46,
-   "url": "https://www.espn.com/espn/rss/news",
+   "status": "failed",
+   "items": 0,
+   "url": null,
    "tried": [
     "https://www.espn.com/espn/rss/news"
    ],
-   "error": null,
+   "error": "ParseError: mismatched tag: line 21, column 2",
    "skipped_old": 0,
    "skipped_undated": 0
   },
@@ -191,15 +192,15 @@
   },
   {
    "source": "Fabrizio Romano",
-   "status": "ok",
-   "items": 28,
-   "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
+   "status": "failed",
+   "items": 0,
+   "url": null,
    "tried": [
     "https://nitter.net/FabrizioRomano/rss",
     "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
    ],
-   "error": "HTTPError: HTTP Error 410: Gone",
-   "skipped_old": 72,
+   "error": "HTTPError: HTTP Error 410: Gone; HTTPError: HTTP Error 429: Too Many Requests",
+   "skipped_old": 0,
    "skipped_undated": 0
   }
  ]
