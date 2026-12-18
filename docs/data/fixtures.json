@@ -2,7 +2,7 @@
  "updated_at": "2026-12-18T17:51:07.308674+02:00",
  "window_days": 7,
  "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
- "count": 79,
+ "count": 61,
  "competitions": [
   "الدوري المصري",
   "الدوري الإنجليزي",
@@ -634,7 +634,9 @@
     "goals_against": 31,
     "rows_in_table": 18
    },
-   "commentator": "ثمانية 1"
+   "commentator": null,
+   "commentator_ar": null,
+   "commentator_ar_source": "commentator"
   },
   {
    "game_id": 4886669,
@@ -792,7 +794,7 @@
     "source": "worker:expected_lineups"
    },
    "referee": "جان جاك نجامبو ندالا",
-   "referee_ar": null,
+   "referee_ar": "جان جاك نجامبو ندالا",
    "lineups_available": true,
    "goals": [],
    "channel_en": "beIN Sports MENA 1",
@@ -1099,7 +1101,8 @@
     "goals_for": 2,
     "goals_against": 3,
     "rows_in_table": 66
-   }
+   },
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4732588,
@@ -2266,7 +2269,7 @@
      "name_en": "beIN Sports MENA 5",
      "channel_id": "beinsports5",
      "platform": null,
-     "commentator": null,
+     "commentator": "حفيظ دراجي",
      "kind": "tv",
      "satellites": [
       {
@@ -2462,7 +2465,8 @@
     "goals_against": 1,
     "rows_in_table": 57
    },
-   "commentator": "حفيظ دراجي"
+   "commentator": "حفيظ دراجي",
+   "commentator_ar": "حفيظ دراجي"
   },
   {
    "game_id": 4755309,
@@ -2727,14 +2731,30 @@
      "name": "SAT.1",
      "name_ar": "SAT.1",
      "name_en": null,
-     "channel_id": null,
+     "channel_id": "sat1",
      "platform": "unknown",
      "commentator": "عصام عبده",
-     "kind": null,
-     "satellites": [],
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Astra 1P",
+       "position": "19.2E",
+       "frequency": 11464.2,
+       "polarity": "H",
+       "symbol_rate": 22000,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "MarlinNagravision 3VideoGuard",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      }
+     ],
      "sources": [
       "live-feed.net/tv-guide (read 2026-12-18T09:32:11Z)"
-     ]
+     ],
+     "satellites_source": "channels.json"
     },
     {
      "name": "Setanta Sports 1",
@@ -7190,7 +7210,7 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
    "referee": "ريكاردو دي بورغوس بينجوتكسيا",
-   "referee_ar": null,
+   "referee_ar": "ريكاردو دي بورغوس بينجوتكسيا",
    "goals": [],
    "channel_en": "beIN Sports MENA 3",
    "espn_id": "401882757",
@@ -7351,28 +7371,8 @@
     "goals_for": 17,
     "goals_against": 17,
     "rows_in_table": 20
-   }
-  },
-  {
-   "game_id": "espn-401879200",
-   "espn_id": "401879200",
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Liverpool",
-   "away": "Tottenham Hotspur",
-   "home_ar": "ليفربول",
-   "away_ar": "توتنهام",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-   "kickoff": "2026-12-19T17:30:00+00:00",
-   "status": "scheduled",
-   "home_score": 0,
-   "away_score": 0,
-   "venue": "Anfield",
-   "venue_ar": "أنفيلد",
-   "channel": null,
-   "source": "espn"
+   },
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4876356,
@@ -7977,8 +7977,8 @@
    "away_ar": "توتنهام",
    "kickoff": "2026-12-19T19:30:00+02:00",
    "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 0,
+   "away_score": 0,
    "channel": "beIN SPORTS 1",
    "channel_ar": "بي إن سبورت 1",
    "satellites": [
@@ -8346,7 +8346,10 @@
     "x:@mi2040mim",
     "x:@1SlM2"
    ],
-   "commentator_updated_at": "2026-12-18T15:10:00+02:00"
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+   "espn_id": "401879200",
+   "source": "espn",
+   "channel_source": "x:@mi2040mim (post 2133906320545685590)"
   },
   {
    "game_id": 4750745,
@@ -9226,7 +9229,7 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
    "referee": null,
-   "referee_ar": null,
+   "referee_ar": "خوسيه أنطونيو لوبيز",
    "goals": [],
    "channel_en": "beIN Sports MENA 1",
    "commentator": "علي سعيد الكعبي",
@@ -9241,7 +9244,8 @@
    "field_sources": {
     "commentator": "x:@mi2040mim (post 2133906836818370597)"
    },
-   "espn_id": "401882762"
+   "espn_id": "401882762",
+   "referee_ar_source": "telegram:@Akhbar_Alkora"
   },
   {
    "game_id": 4732589,
@@ -12450,9 +12454,10 @@
    "home_score": 0,
    "away_score": 0,
    "venue": "San Mamés",
-   "venue_ar": null,
+   "venue_ar": "سان ماميس",
    "channel": null,
-   "source": "espn"
+   "source": "espn",
+   "venue_ar_source": "same_venue:existing_row"
   },
   {
    "game_id": 4741947,

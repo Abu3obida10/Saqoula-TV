@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:50:20+02:00",
+ "updated_at": "2026-12-18T18:35:48+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -8,35 +8,35 @@
  "fetch": [
   "worker: fetched"
  ],
- "cache_entries": 622,
+ "cache_entries": 623,
  "cache": {
-  "worker_entries": 570,
+  "worker_entries": 572,
   "livefeed_entries": 43
  },
- "fixtures_rows": 75,
+ "fixtures_rows": 79,
  "upcoming_rows": 67,
  "coverage_week": {
   "before": {
    "window_from": "2026-12-18",
    "window_to": "2026-12-25",
-   "matches": 75,
-   "with_commentator": 18,
-   "percent": 24.0,
+   "matches": 79,
+   "with_commentator": 24,
+   "percent": 30.4,
    "by_day": {
     "2026-12-18": {
-     "matches": 8,
-     "with": 5
+     "matches": 9,
+     "with": 7
     },
     "2026-12-19": {
-     "matches": 26,
-     "with": 6
+     "matches": 28,
+     "with": 10
     },
     "2026-12-20": {
      "matches": 23,
      "with": 6
     },
     "2026-12-21": {
-     "matches": 4,
+     "matches": 5,
      "with": 1
     },
     "2026-12-22": {
@@ -60,24 +60,24 @@
   "after": {
    "window_from": "2026-12-18",
    "window_to": "2026-12-25",
-   "matches": 75,
-   "with_commentator": 21,
-   "percent": 28.0,
+   "matches": 79,
+   "with_commentator": 25,
+   "percent": 31.6,
    "by_day": {
     "2026-12-18": {
-     "matches": 8,
-     "with": 5
+     "matches": 9,
+     "with": 7
     },
     "2026-12-19": {
-     "matches": 26,
-     "with": 9
+     "matches": 28,
+     "with": 11
     },
     "2026-12-20": {
      "matches": 23,
      "with": 6
     },
     "2026-12-21": {
-     "matches": 4,
+     "matches": 5,
      "with": 1
     },
     "2026-12-22": {
@@ -99,31 +99,29 @@
    }
   }
  },
- "added": 6,
- "already_had": 26,
- "matched_rows": 48,
+ "added": 1,
+ "already_had": 32,
+ "matched_rows": 51,
  "conflicts": [],
  "added_by_source": {
-  "ys:ysscores": 6
+  "x:@mi2040mim (post 2133906320545685590)": 1
  },
  "per_file": {
   "fixtures": {
-   "added": 3,
-   "already": 14,
-   "matched": 26,
-   "unmatched": 49,
+   "added": 1,
+   "already": 17,
+   "matched": 28,
+   "unmatched": 51,
    "added_by_source": {
-    "ys:ysscores": 3
+    "x:@mi2040mim (post 2133906320545685590)": 1
    }
   },
   "upcoming": {
-   "added": 3,
-   "already": 12,
-   "matched": 22,
-   "unmatched": 45,
-   "added_by_source": {
-    "ys:ysscores": 3
-   }
+   "added": 0,
+   "already": 15,
+   "matched": 23,
+   "unmatched": 44,
+   "added_by_source": {}
   }
  }
 }
