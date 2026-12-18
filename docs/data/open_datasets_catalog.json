@@ -1,0 +1,546 @@
+{
+ "generated_at": "2026-12-18T11:09:31+02:00",
+ "sources": [
+  {
+   "id": "genius_sports",
+   "name": "Genius Sports",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "enterprise",
+   "runnable": false,
+   "url": "https://www.geniussports.com/sports-data/football/",
+   "status": "excluded_enterprise",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "Official Data/Push برخص enterprise"
+  },
+  {
+   "id": "opta_statsperform",
+   "name": "Stats Perform / Opta",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "enterprise",
+   "runnable": false,
+   "url": "https://www.statsperform.com/sports-data-feeds/",
+   "status": "excluded_enterprise",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "تغذيات Opta enterprise"
+  },
+  {
+   "id": "sportradar",
+   "name": "Sportradar Soccer Push API",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "enterprise",
+   "runnable": false,
+   "url": "https://developer.sportradar.com/",
+   "status": "excluded_enterprise",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "Push stream بعقد enterprise"
+  },
+  {
+   "id": "img_arena",
+   "name": "IMG ARENA",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "enterprise",
+   "runnable": false,
+   "url": "https://www.imgarena.com/",
+   "status": "excluded_enterprise",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "بيانات رسمية enterprise"
+  },
+  {
+   "id": "lsports",
+   "name": "LSports",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "enterprise",
+   "runnable": false,
+   "url": "https://www.lsports.eu/",
+   "status": "excluded_enterprise",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "RabbitMQ/Push enterprise"
+  },
+  {
+   "id": "feedconstruct",
+   "name": "FeedConstruct",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "enterprise",
+   "runnable": false,
+   "url": "https://www.feedconstruct.com/",
+   "status": "excluded_enterprise",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "Scouting feeds enterprise"
+  },
+  {
+   "id": "statscore",
+   "name": "STATSCORE",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "enterprise",
+   "runnable": false,
+   "url": "https://www.statscore.com/",
+   "status": "excluded_enterprise",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "ScoutsFeed enterprise"
+  },
+  {
+   "id": "gracenote",
+   "name": "Gracenote Sports",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "enterprise",
+   "runnable": false,
+   "url": "https://www.nielsen.com/solutions/content-metadata/gracenote-sports/",
+   "status": "excluded_enterprise",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "مرخص enterprise"
+  },
+  {
+   "id": "roanuz",
+   "name": "Roanuz Football API",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "free_key",
+   "runnable": false,
+   "url": "https://www.sports.roanuz.com/football-api/",
+   "status": "excluded_free_key",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "خطة مجانية بمفتاح API"
+  },
+  {
+   "id": "heimspiel",
+   "name": "Heimspiel Medien",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "paid",
+   "runnable": false,
+   "url": "https://www.heimspiel-medien.de/en/",
+   "status": "excluded_paid",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "تغذيات بعقد"
+  },
+  {
+   "id": "xmlsoccer",
+   "name": "XMLSoccer.com",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "free_key",
+   "runnable": false,
+   "url": "http://www.xmlsoccer.com/",
+   "status": "excluded_free_key",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "محتاج مفتاح/اشتراك"
+  },
+  {
+   "id": "sportmonks",
+   "name": "SportMonks v3",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "free_key",
+   "runnable": false,
+   "url": "https://docs.sportmonks.com/football/",
+   "status": "excluded_free_key",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "محتاج SPORTMONKS_TOKEN (لسه ما وصلش)"
+  },
+  {
+   "id": "open_football_project",
+   "name": "Open-Football-Project API (Kotlin)",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://github.com/Open-Football-Project/open-football-api",
+   "status": "ok",
+   "http": {
+    "repo_http": 200,
+    "readme_http": 200
+   },
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": null
+  },
+  {
+   "id": "openligadb",
+   "name": "OpenLigaDB",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://api.openligadb.de/",
+   "status": "ok",
+   "http": {
+    "leagues_http": 200,
+    "matches_http": 200,
+    "table_http": 200
+   },
+   "extracted": {
+    "matches_extracted": 306,
+    "goals_extracted": 409,
+    "table_extracted": 18,
+    "scorers_extracted": 186
+   },
+   "merged": {
+    "new_fixtures": 1,
+    "new_results": 18,
+    "matched_fixtures": 17,
+    "fields_added": 302,
+    "standings_fields_added": 4,
+    "skipped_outside_window": 288
+   },
+   "added_fields": 406,
+   "notes": null
+  },
+  {
+   "id": "football_data_topic",
+   "name": "Football-Data-API (GitHub topic)",
+   "list_file": "enterprise_and_high_performance_football_apis.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://github.com/topics/football-data",
+   "status": "ok",
+   "http": {
+    "search_http": 200
+   },
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": null
+  },
+  {
+   "id": "dsg",
+   "name": "Data Sports Group (DSG)",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "paid",
+   "runnable": false,
+   "url": "https://datasportsgroup.com/coverage/soccer/",
+   "status": "excluded_paid",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "تريال بتواصل مبيعات"
+  },
+  {
+   "id": "sportsdataio",
+   "name": "SportsDataIO",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "free_key",
+   "runnable": false,
+   "url": "https://sportsdata.io/soccer-api",
+   "status": "excluded_free_key",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "حساب تجريبي بمفتاح"
+  },
+  {
+   "id": "broadage",
+   "name": "Broadage Sports Data API",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "free_key",
+   "runnable": false,
+   "url": "https://www.broadage.com/developers/soccer-api/team-squad-statistics",
+   "status": "excluded_free_key",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "تريال بمفتاح"
+  },
+  {
+   "id": "enetpulse",
+   "name": "Enetpulse",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "enterprise",
+   "runnable": false,
+   "url": "https://enetpulse.com/products-solutions/",
+   "status": "excluded_enterprise",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "XML feeds بعقد"
+  },
+  {
+   "id": "api_ninjas",
+   "name": "API-Ninjas Football API",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "free_key",
+   "runnable": false,
+   "url": "https://api-ninjas.com/api/football",
+   "status": "excluded_free_key",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "باقة مجانية بمفتاح"
+  },
+  {
+   "id": "sports_open_data",
+   "name": "Sports Open Data API (RapidAPI)",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "free_key",
+   "runnable": false,
+   "url": "https://rapidapi.com/",
+   "status": "excluded_free_key",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "عبر RapidAPI بمفتاح"
+  },
+  {
+   "id": "fantasydata",
+   "name": "FantasyData Soccer API",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "paid",
+   "runnable": false,
+   "url": "https://datarade.ai/top-lists/best-soccer-apis",
+   "status": "excluded_paid",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "مدفوع"
+  },
+  {
+   "id": "sportsfirst",
+   "name": "SportsFirst Football APIs",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "paid",
+   "runnable": false,
+   "url": "https://www.sportsfirst.net/sportsapi/uefa-champions-league-api",
+   "status": "excluded_paid",
+   "http": {},
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": "تجاري"
+  },
+  {
+   "id": "worldcup26",
+   "name": "WorldCup26 Free Live Football API",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://worldcup26.ir/football-api",
+   "status": "ok",
+   "http": {
+    "leagues_http": 200,
+    "scoreboard_http": 200,
+    "standings_http": 200
+   },
+   "extracted": {
+    "matches_extracted": 0,
+    "standings_extracted": 1
+   },
+   "merged": {
+    "standings_fields_added": 1,
+    "standings_rows_added": 1
+   },
+   "added_fields": 1,
+   "notes": null
+  },
+  {
+   "id": "open_matchday",
+   "name": "Open-Matchday 2026/2027",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://github.com/oladeeayo/open-matchday",
+   "status": "ok",
+   "http": {
+    "contents_http": 200
+   },
+   "extracted": {
+    "league_folders": 148,
+    "csv_downloaded": 12,
+    "rows_extracted": 2139,
+    "rows_window_merged": 49
+   },
+   "merged": {
+    "new_fixtures": 98,
+    "fields_added": 784
+   },
+   "added_fields": 784,
+   "notes": null
+  },
+  {
+   "id": "openfootball",
+   "name": "OpenFootball World (CC0)",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://github.com/withqwerty/open-football",
+   "status": null,
+   "http": {
+    "openfootball_repo_http": 200,
+    "openfootball_readme_http": 200,
+    "openfootball_json_repo_http": 200,
+    "openfootball_json_readme_http": 200
+   },
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": null
+  },
+  {
+   "id": "openfootball_json",
+   "name": "OpenFootball football.json",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://github.com/openfootball/football.json",
+   "status": null,
+   "http": {
+    "openfootball_json_repo_http": 200,
+    "openfootball_json_readme_http": 200
+   },
+   "extracted": {},
+   "merged": {
+    "new_fixtures": 100,
+    "matched_fixtures": 22,
+    "fields_added": 800,
+    "skipped_outside_window": 1177
+   },
+   "added_fields": 800,
+   "notes": null
+  },
+  {
+   "id": "football_csv",
+   "name": "Football.csv (CC0)",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://footballcsv.github.io/",
+   "status": "index_only",
+   "http": {
+    "index_http": 200
+   },
+   "extracted": {
+    "files_ok": 0,
+    "rows_extracted": 0,
+    "rows_window_merged": 0
+   },
+   "merged": {},
+   "added_fields": 0,
+   "notes": null
+  },
+  {
+   "id": "datahub_football",
+   "name": "DataHub Football Datasets",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://github.com/datasets/football-datasets",
+   "status": "failed",
+   "http": {
+    "datapackage_http": 404
+   },
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": null
+  },
+  {
+   "id": "schochastics_mega",
+   "name": "Schochastics Mega Football Dataset",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://github.com/schochastics/football",
+   "status": "not_found",
+   "http": {
+    "search_http": 200
+   },
+   "extracted": {
+    "repos_found": 0
+   },
+   "merged": {},
+   "added_fields": 0,
+   "notes": null
+  },
+  {
+   "id": "statsbomb_open_data",
+   "name": "Hudl / StatsBomb Open Data",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://github.com/hudl/open-data",
+   "status": "ok",
+   "http": {
+    "competitions_http": 200,
+    "matches_http": 200
+   },
+   "extracted": {
+    "competitions_count": 80,
+    "matches_extracted": 34
+   },
+   "merged": {},
+   "added_fields": 0,
+   "notes": null
+  },
+  {
+   "id": "football_api_examples",
+   "name": "Abdulnasserh/football-api-examples",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://github.com/topics/soccer-api?l=html",
+   "status": "ok",
+   "http": {
+    "search_http": 200
+   },
+   "extracted": {
+    "repos_found": 30
+   },
+   "merged": {},
+   "added_fields": 0,
+   "notes": null
+  },
+  {
+   "id": "open_football_map",
+   "name": "Curated Map of Open Football Data",
+   "list_file": "additional_football_apis_and_open_datasets.txt",
+   "type": "open",
+   "runnable": true,
+   "url": "https://github.com/withqwerty/open-football",
+   "status": "ok",
+   "http": {
+    "repo_http": 200,
+    "readme_http": 200
+   },
+   "extracted": {},
+   "merged": {},
+   "added_fields": 0,
+   "notes": null
+  }
+ ]
+}

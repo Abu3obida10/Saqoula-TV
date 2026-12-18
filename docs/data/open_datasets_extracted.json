@@ -1,0 +1,5822 @@
+{
+ "generated_at": "2026-12-18T11:09:31+02:00",
+ "samples": {
+  "openligadb": {
+   "leagues": [
+    {
+     "leagueId": 3,
+     "leagueName": "1. Fußball-Bundesliga 2007/2008",
+     "leagueShortcut": "bl1",
+     "leagueSeason": "2007",
+     "sport": {
+      "sportId": 1,
+      "sportName": "Fußball"
+     }
+    },
+    {
+     "leagueId": 4,
+     "leagueName": "2. Fussball-Bundesliga 2007/2008",
+     "leagueShortcut": "bl2",
+     "leagueSeason": "2007",
+     "sport": {
+      "sportId": 1,
+      "sportName": "Fußball"
+     }
+    },
+    {
+     "leagueId": 5,
+     "leagueName": "Uefa EM 2008 ",
+     "leagueShortcut": "fem08",
+     "leagueSeason": "2008",
+     "sport": {
+      "sportId": 1,
+      "sportName": "Fußball"
+     }
+    }
+   ],
+   "matches": [
+    {
+     "competition": "Bundesliga",
+     "competition_ar": "الدوري الألماني",
+     "country_ar": "ألمانيا",
+     "home": "FC Bayern München",
+     "away": "VfB Stuttgart",
+     "home_ar": null,
+     "away_ar": null,
+     "home_logo": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Logo_FC_Bayern_M%C3%BCnchen_%282002%E2%80%932017%29.svg",
+     "away_logo": "https://i.imgur.com/v0tkpNx.png",
+     "kickoff": "2026-08-28T20:30:00+02:00",
+     "status": "finished",
+     "home_score": 5,
+     "away_score": 1,
+     "venue": null,
+     "source_id": 83156,
+     "goals": [
+      {
+       "minute": 21,
+       "team": "home",
+       "player": "D. Upamecano",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 52,
+       "team": "away",
+       "player": "J. Vagnoman",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 55,
+       "team": "home",
+       "player": "M. Olise",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 57,
+       "team": "home",
+       "player": "J. Vagnoman",
+       "penalty": false,
+       "own_goal": true
+      },
+      {
+       "minute": 82,
+       "team": "home",
+       "player": "Aleksandar Pavlovic",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 92,
+       "team": "home",
+       "player": "Luis Díaz",
+       "penalty": false,
+       "own_goal": false
+      }
+     ]
+    },
+    {
+     "competition": "Bundesliga",
+     "competition_ar": "الدوري الألماني",
+     "country_ar": "ألمانيا",
+     "home": "RB Leipzig",
+     "away": "Borussia Mönchengladbach",
+     "home_ar": null,
+     "away_ar": null,
+     "home_logo": "https://i.imgur.com/Rpwsjz1.png",
+     "away_logo": "https://i.imgur.com/KSIk0Eu.png",
+     "kickoff": "2026-08-29T15:30:00+02:00",
+     "status": "finished",
+     "home_score": 3,
+     "away_score": 0,
+     "venue": null,
+     "source_id": 83158,
+     "goals": [
+      {
+       "minute": 26,
+       "team": "home",
+       "player": "R. Baku",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 49,
+       "team": "home",
+       "player": "A. Nusa",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 66,
+       "team": "home",
+       "player": "R. Reitz",
+       "penalty": false,
+       "own_goal": false
+      }
+     ]
+    },
+    {
+     "competition": "Bundesliga",
+     "competition_ar": "الدوري الألماني",
+     "country_ar": "ألمانيا",
+     "home": "1. FSV Mainz 05",
+     "away": "SC Paderborn 07",
+     "home_ar": null,
+     "away_ar": null,
+     "home_logo": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Logo_Mainz_05.svg",
+     "away_logo": "https://upload.wikimedia.org/wikipedia/commons/e/e3/SC_Paderborn_07_Logo.svg",
+     "kickoff": "2026-08-29T15:30:00+02:00",
+     "status": "finished",
+     "home_score": 0,
+     "away_score": 0,
+     "venue": null,
+     "source_id": 83161
+    },
+    {
+     "competition": "Bundesliga",
+     "competition_ar": "الدوري الألماني",
+     "country_ar": "ألمانيا",
+     "home": "1. FC Union Berlin",
+     "away": "Eintracht Frankfurt",
+     "home_ar": null,
+     "away_ar": null,
+     "home_logo": "https://assets.dfb.de/uploads/000/018/232/small_union-Berlin.jpg",
+     "away_logo": "https://i.imgur.com/X8NFkOb.png",
+     "kickoff": "2026-08-29T15:30:00+02:00",
+     "status": "finished",
+     "home_score": 3,
+     "away_score": 3,
+     "venue": null,
+     "source_id": 83162,
+     "goals": [
+      {
+       "minute": 3,
+       "team": "home",
+       "player": "Emmanuel Latte Lath",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 10,
+       "team": "away",
+       "player": "Younes Ebnoutalib",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 11,
+       "team": "away",
+       "player": "Younes Ebnoutalib",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 67,
+       "team": "away",
+       "player": "Younes Ebnoutalib",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 79,
+       "team": "home",
+       "player": "L. Querfeld",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 92,
+       "team": "home",
+       "player": "T. Skarke",
+       "penalty": false,
+       "own_goal": false
+      }
+     ]
+    },
+    {
+     "competition": "Bundesliga",
+     "competition_ar": "الدوري الألماني",
+     "country_ar": "ألمانيا",
+     "home": "1. FC Köln",
+     "away": "TSG Hoffenheim",
+     "home_ar": null,
+     "away_ar": null,
+     "home_logo": "https://upload.wikimedia.org/wikipedia/commons/0/01/1._FC_Koeln_Logo_2014%E2%80%93.svg",
+     "away_logo": "https://i.imgur.com/gF0PfEl.png",
+     "kickoff": "2026-08-29T15:30:00+02:00",
+     "status": "finished",
+     "home_score": 3,
+     "away_score": 2,
+     "venue": null,
+     "source_id": 83163,
+     "goals": [
+      {
+       "minute": 27,
+       "team": "away",
+       "player": "A. Daghim",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 51,
+       "team": "home",
+       "player": "S. El Mala",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 67,
+       "team": "away",
+       "player": "O. Kabak",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 72,
+       "team": "home",
+       "player": "Thijs Dallinga",
+       "penalty": false,
+       "own_goal": false
+      },
+      {
+       "minute": 82,
+       "team": "home",
+       "player": "Thijs Dallinga",
+       "penalty": false,
+       "own_goal": false
+      }
+     ]
+    }
+   ]
+  },
+  "worldcup26": {
+   "leagues": {
+    "meta": {
+     "kind": "club",
+     "availableOnly": false,
+     "count": 35,
+     "generatedAt": "2026-12-18T09:09:36.030Z"
+    },
+    "leagues": [
+     {
+      "id": "700",
+      "uid": "s:600~l:700",
+      "name": "English Premier League",
+      "abbreviation": "Premier League",
+      "slug": "eng.1",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 English Premier League",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026-27 English Premier League"
+      },
+      "calendar": [
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-24T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-08-31T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-14T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-12T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-19T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-02T08:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-23T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-01T08:00Z",
+       "2026-12-02T08:00Z",
+       "2026-12-03T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-14T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2026-12-21T08:00Z",
+       "2026-12-26T08:00Z",
+       "2026-12-27T08:00Z",
+       "2026-12-29T08:00Z",
+       "2026-12-30T08:00Z",
+       "2027-01-01T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-03T08:00Z",
+       "2027-01-05T08:00Z",
+       "2027-01-06T08:00Z",
+       "2027-01-07T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-18T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-25T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-01T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-10T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-03-03T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-20T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-17T07:00Z",
+       "2027-04-24T07:00Z",
+       "2027-05-01T07:00Z",
+       "2027-05-08T07:00Z",
+       "2027-05-15T07:00Z",
+       "2027-05-23T07:00Z",
+       "2027-05-30T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:16.180Z",
+      "coverage": {
+       "matches": 380,
+       "clubs": 20,
+       "dedicatedClubs": 20,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "3914",
+      "uid": "s:600~l:3914",
+      "name": "English League Championship",
+      "abbreviation": "EFL Championship",
+      "slug": "eng.2",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 English League Championship",
+       "current": true,
+       "type_id": "1",
+       "type_name": "Regular Season"
+      },
+      "calendar": [
+       "2026-08-14T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-17T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-09-01T07:00Z",
+       "2026-09-02T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-08T07:00Z",
+       "2026-09-09T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-15T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-13T07:00Z",
+       "2026-10-14T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-20T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-03T08:00Z",
+       "2026-11-04T08:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-24T08:00Z",
+       "2026-11-25T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-08T08:00Z",
+       "2026-12-09T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-18T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-26T08:00Z",
+       "2026-12-29T08:00Z",
+       "2027-01-01T08:00Z",
+       "2027-01-15T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-22T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-26T08:00Z",
+       "2027-01-27T08:00Z",
+       "2027-01-29T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-05T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-12T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-14T08:00Z",
+       "2027-02-16T08:00Z",
+       "2027-02-17T08:00Z",
+       "2027-02-19T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-21T08:00Z",
+       "2027-02-26T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-02-28T08:00Z",
+       "2027-03-02T08:00Z",
+       "2027-03-03T08:00Z",
+       "2027-03-06T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-16T07:00Z",
+       "2027-03-17T07:00Z",
+       "2027-03-20T07:00Z",
+       "2027-04-03T07:00Z",
+       "2027-04-06T07:00Z",
+       "2027-04-07T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-17T07:00Z",
+       "2027-04-20T07:00Z",
+       "2027-04-21T07:00Z",
+       "2027-04-24T07:00Z",
+       "2027-05-01T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:16.227Z",
+      "coverage": {
+       "matches": 253,
+       "clubs": 24,
+       "dedicatedClubs": 24,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "3915",
+      "uid": "s:600~l:3915",
+      "name": "English League One",
+      "abbreviation": "EFL League One",
+      "slug": "eng.3",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 English League One",
+       "current": true,
+       "type_id": "1",
+       "type_name": "Regular Season"
+      },
+      "calendar": [
+       "2026-08-15T07:00Z",
+       "2026-08-20T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-09-01T07:00Z",
+       "2026-09-02T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-07T07:00Z",
+       "2026-09-10T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-17T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-26T07:00Z",
+       "2026-10-03T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-15T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-20T07:00Z",
+       "2026-10-21T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-27T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-03T08:00Z",
+       "2026-11-04T08:00Z",
+       "2026-11-14T08:00Z",
+       "2026-11-20T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-24T08:00Z",
+       "2026-11-26T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-12-01T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-10T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-15T08:00Z",
+       "2026-12-18T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-22T08:00Z",
+       "2026-12-26T08:00Z",
+       "2026-12-29T08:00Z",
+       "2027-01-01T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-09T08:00Z",
+       "2027-01-12T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-19T08:00Z",
+       "2027-01-20T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-25T08:00Z",
+       "2027-01-26T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-02-02T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-09T08:00Z",
+       "2027-02-10T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-03-02T08:00Z",
+       "2027-03-06T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-20T07:00Z",
+       "2027-03-26T07:00Z",
+       "2027-03-29T07:00Z",
+       "2027-04-03T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-13T07:00Z",
+       "2027-04-17T07:00Z",
+       "2027-04-24T07:00Z",
+       "2027-04-27T07:00Z",
+       "2027-05-01T07:00Z",
+       "2027-05-08T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.137Z",
+      "coverage": {
+       "matches": 229,
+       "clubs": 24,
+       "dedicatedClubs": 24,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "3916",
+      "uid": "s:600~l:3916",
+      "name": "English League Two",
+      "abbreviation": "EFL League Two",
+      "slug": "eng.4",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 English League Two",
+       "current": true,
+       "type_id": "1",
+       "type_name": "Regular Season"
+      },
+      "calendar": [
+       "2026-08-15T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-09-01T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-26T07:00Z",
+       "2026-10-03T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-20T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-26T07:00Z",
+       "2026-10-27T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-03T08:00Z",
+       "2026-11-14T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-24T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-12-01T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-15T08:00Z",
+       "2026-12-17T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2026-12-26T08:00Z",
+       "2026-12-29T08:00Z",
+       "2027-01-01T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-09T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-19T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-02-02T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-09T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-16T08:00Z",
+       "2027-02-18T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-03-06T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-20T07:00Z",
+       "2027-03-26T07:00Z",
+       "2027-03-29T07:00Z",
+       "2027-04-03T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-13T07:00Z",
+       "2027-04-17T07:00Z",
+       "2027-04-24T07:00Z",
+       "2027-04-27T07:00Z",
+       "2027-05-01T07:00Z",
+       "2027-05-08T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.185Z",
+      "coverage": {
+       "matches": 239,
+       "clubs": 24,
+       "dedicatedClubs": 24,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "3917",
+      "uid": "s:600~l:3917",
+      "name": "English National League",
+      "abbreviation": "National League",
+      "slug": "eng.5",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 English National League",
+       "current": true,
+       "type_id": "1",
+       "type_name": "Regular Season"
+      },
+      "calendar": [
+       "2026-08-08T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-27T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-31T07:00Z",
+       "2026-09-01T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-15T07:00Z",
+       "2026-09-16T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-26T07:00Z",
+       "2026-09-29T07:00Z",
+       "2026-09-30T07:00Z",
+       "2026-10-03T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-27T07:00Z",
+       "2026-10-28T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-14T08:00Z",
+       "2026-11-20T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-24T08:00Z",
+       "2026-11-25T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-08T08:00Z",
+       "2026-12-09T08:00Z",
+       "2026-12-15T08:00Z",
+       "2026-12-18T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2026-12-26T08:00Z",
+       "2026-12-28T08:00Z",
+       "2026-12-29T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-05T08:00Z",
+       "2027-01-08T08:00Z",
+       "2027-01-09T08:00Z",
+       "2027-01-12T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-19T08:00Z",
+       "2027-01-22T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-26T08:00Z",
+       "2027-01-27T08:00Z",
+       "2027-01-29T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-02-05T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-09T08:00Z",
+       "2027-02-12T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-16T08:00Z",
+       "2027-02-17T08:00Z",
+       "2027-02-19T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-23T08:00Z",
+       "2027-02-24T08:00Z",
+       "2027-02-26T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-03-05T08:00Z",
+       "2027-03-06T08:00Z",
+       "2027-03-09T08:00Z",
+       "2027-03-10T08:00Z",
+       "2027-03-12T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-20T07:00Z",
+       "2027-03-26T07:00Z",
+       "2027-03-29T07:00Z",
+       "2027-04-03T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-17T07:00Z",
+       "2027-04-24T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.213Z",
+      "coverage": {
+       "matches": 261,
+       "clubs": 24,
+       "dedicatedClubs": 24,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "3918",
+      "uid": "s:600~l:3918",
+      "name": "English FA Cup",
+      "abbreviation": "English FA Cup",
+      "slug": "eng.fa",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 English FA Cup",
+       "current": true,
+       "type_id": "2",
+       "type_name": "Second Round"
+      },
+      "calendar": [
+       {
+        "label": "English FA Cup",
+        "startDate": "2026-08-01T04:00Z",
+        "endDate": "2027-05-22T04:00Z",
+        "entries": [
+         {
+          "label": "First Round",
+          "detail": "Nov 6-9",
+          "value": "1",
+          "startDate": "2026-11-01T07:00Z",
+          "endDate": "2026-12-01T07:59Z"
+         },
+         {
+          "label": "Second Round",
+          "detail": "Dec 4-7",
+          "value": "2",
+          "startDate": "2026-12-01T08:00Z",
+          "endDate": "2027-01-03T07:59Z"
+         },
+         {
+          "label": "Third Round",
+          "detail": "Jan 8-11",
+          "value": "3",
+          "startDate": "2027-01-03T08:00Z",
+          "endDate": "2027-02-08T07:59Z"
+         },
+         {
+          "label": "Fourth Round",
+          "detail": "Feb 8-Mar 1",
+          "value": "4",
+          "startDate": "2027-02-08T08:00Z",
+          "endDate": "2027-03-02T07:59Z"
+         },
+         {
+          "label": "Fifth Round",
+          "detail": "Mar 2-31",
+          "value": "5",
+          "startDate": "2027-03-02T08:00Z",
+          "endDate": "2027-04-01T06:59Z"
+         },
+         {
+          "label": "Quarterfinals",
+          "detail": "Apr 1-20",
+          "value": "6",
+          "startDate": "2027-04-01T07:00Z",
+          "endDate": "2027-04-21T06:59Z"
+         },
+         {
+          "label": "Semifinals",
+          "detail": "Apr 21-May 15",
+          "value": "7",
+          "startDate": "2027-04-21T07:00Z",
+          "endDate": "2027-05-16T06:59Z"
+         },
+         {
+          "label": "Final",
+          "detail": "May 16-31",
+          "value": "8",
+          "startDate": "2027-05-16T07:00Z",
+          "endDate": "2027-06-01T06:59Z"
+         }
+        ]
+       }
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.198Z",
+      "coverage": {
+       "matches": 61,
+       "clubs": 145,
+       "dedicatedClubs": 145,
+       "standingsGroups": 0,
+       "hasData": true
+      }
+     },
+     {
+      "id": "3920",
+      "uid": "s:600~l:3920",
+      "name": "English Carabao Cup",
+      "abbreviation": "Carabao Cup",
+      "slug": "eng.league_cup",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 English Carabao Cup",
+       "current": true,
+       "type_id": "6",
+       "type_name": "Quarterfinals"
+      },
+      "calendar": [
+       {
+        "label": "English Carabao Cup",
+        "startDate": "2026-06-01T04:00Z",
+        "endDate": "2027-06-01T03:59Z",
+        "entries": [
+         {
+          "label": "Preliminary Round",
+          "detail": "Aug 1-3",
+          "value": "1",
+          "startDate": "2026-06-01T07:00Z",
+          "endDate": "2026-08-04T06:59Z"
+         },
+         {
+          "label": "First Round",
+          "detail": "Aug 6-10",
+          "value": "2",
+          "startDate": "2026-08-04T07:00Z",
+          "endDate": "2026-08-18T06:59Z"
+         },
+         {
+          "label": "Second Round",
+          "detail": "Aug 25-27",
+          "value": "3",
+          "startDate": "2026-08-18T07:00Z",
+          "endDate": "2026-09-01T06:59Z"
+         },
+         {
+          "label": "Third Round",
+          "detail": "Sep 8-17",
+          "value": "4",
+          "startDate": "2026-09-01T07:00Z",
+          "endDate": "2026-09-29T06:59Z"
+         },
+         {
+          "label": "Fourth Round",
+          "detail": "Oct 27-29",
+          "value": "5",
+          "startDate": "2026-09-29T07:00Z",
+          "endDate": "2026-11-03T07:59Z"
+         },
+         {
+          "label": "Quarterfinals",
+          "detail": "Dec 15-17",
+          "value": "6",
+          "startDate": "2026-11-03T08:00Z",
+          "endDate": "2026-12-29T07:59Z"
+         },
+         {
+          "label": "Semifinals",
+          "detail": "Jan 12-Feb 2",
+          "value": "7",
+          "startDate": "2026-12-29T08:00Z",
+          "endDate": "2027-02-09T07:59Z"
+         },
+         {
+          "label": "Final",
+          "detail": "Feb 9-May 31",
+          "value": "8",
+          "startDate": "2027-02-09T08:00Z",
+          "endDate": "2027-06-01T06:59Z"
+         }
+        ]
+       }
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.153Z",
+      "coverage": {
+       "matches": 85,
+       "clubs": 94,
+       "dedicatedClubs": 94,
+       "standingsGroups": 0,
+       "hasData": true
+      }
+     },
+     {
+      "id": "18481",
+      "uid": "s:600~l:18481",
+      "name": "English EFL Trophy",
+      "abbreviation": "EFL Trophy",
+      "slug": "eng.trophy",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 EFL Trophy",
+       "current": true,
+       "type_id": "2",
+       "type_name": "Round of 32"
+      },
+      "calendar": [
+       {
+        "label": "English EFL Trophy",
+        "startDate": "2026-07-01T04:00Z",
+        "endDate": "2027-07-01T03:59Z",
+        "entries": [
+         {
+          "label": "Group",
+          "detail": "Aug 18-Nov 25",
+          "value": "1",
+          "startDate": "2026-07-01T07:00Z",
+          "endDate": "2026-12-07T07:59Z"
+         },
+         {
+          "label": "Round of 32",
+          "detail": "Dec 8-Jan 5",
+          "value": "2",
+          "startDate": "2026-12-07T08:00Z",
+          "endDate": "2027-01-11T07:59Z"
+         },
+         {
+          "label": "Rd of 16",
+          "detail": "Jan 12",
+          "value": "3",
+          "startDate": "2027-01-11T08:00Z",
+          "endDate": "2027-02-15T07:59Z"
+         },
+         {
+          "label": "Quarterfinals",
+          "detail": "Feb 15-Mar 7",
+          "value": "4",
+          "startDate": "2027-02-15T08:00Z",
+          "endDate": "2027-03-08T07:59Z"
+         },
+         {
+          "label": "Semifinals",
+          "detail": "Mar 8-Apr 10",
+          "value": "5",
+          "startDate": "2027-03-08T08:00Z",
+          "endDate": "2027-04-11T06:59Z"
+         },
+         {
+          "label": "Final",
+          "detail": "Apr 11-Jun 30",
+          "value": "6",
+          "startDate": "2027-04-11T07:00Z",
+          "endDate": "2027-07-01T06:59Z"
+         }
+        ]
+       }
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.161Z",
+      "coverage": {
+       "matches": 112,
+       "clubs": 66,
+       "dedicatedClubs": 66,
+       "standingsGroups": 16,
+       "hasData": true
+      }
+     },
+     {
+      "id": "5329",
+      "uid": "s:600~l:5329",
+      "name": "English FA Community Shield",
+      "abbreviation": "Community Shield",
+      "slug": "eng.charity",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026 English FA Community Shield",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026 English FA Community Shield"
+      },
+      "calendar": [
+       "2026-08-16T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.294Z",
+      "coverage": {
+       "matches": 1,
+       "clubs": 2,
+       "dedicatedClubs": 2,
+       "standingsGroups": 0,
+       "hasData": true
+      }
+     },
+     {
+      "id": "17928",
+      "uid": "s:600~l:17928",
+      "name": "Premier League Asia Trophy",
+      "abbreviation": "Premier League Asia Trophy",
+      "slug": "eng.asia_trophy",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2019,
+       "display_name": "2019 Premier League Asia Trophy",
+       "current": true,
+       "type_id": "3",
+       "type_name": "Final"
+      },
+      "calendar": [
+       {
+        "label": "Premier League Asia Trophy",
+        "startDate": "2019-07-10T04:00Z",
+        "endDate": "2020-01-01T04:59Z",
+        "entries": [
+         {
+          "label": "Semifinals",
+          "detail": "Jul 17",
+          "value": "1",
+          "startDate": "2019-07-10T07:00Z",
+          "endDate": "2019-07-20T06:59Z"
+         },
+         {
+          "label": "Third Place Match",
+          "detail": "Jul 20",
+          "value": "2",
+          "startDate": "2019-07-20T07:00Z",
+          "endDate": "2020-01-01T07:59Z"
+         },
+         {
+          "label": "Final",
+          "detail": "Jul 20",
+          "value": "3",
+          "startDate": "2019-07-20T07:00Z",
+          "endDate": "2020-01-01T07:59Z"
+         }
+        ]
+       }
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.308Z",
+      "coverage": {
+       "matches": 2,
+       "clubs": 4,
+       "dedicatedClubs": 4,
+       "standingsGroups": 0,
+       "hasData": true
+      }
+     },
+     {
+      "id": "8097",
+      "uid": "s:600~l:8097",
+      "name": "English Women's Super League",
+      "abbreviation": "Women's Super League",
+      "slug": "eng.w.1",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 English Women's Super League",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026-27 English Women's Super League"
+      },
+      "calendar": [
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-09-26T07:00Z",
+       "2026-09-27T07:00Z",
+       "2026-10-03T07:00Z",
+       "2026-10-04T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-14T08:00Z",
+       "2026-11-15T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2027-01-09T08:00Z",
+       "2027-01-10T08:00Z",
+       "2027-01-20T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-29T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-14T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-14T08:00Z",
+       "2027-03-17T07:00Z",
+       "2027-03-27T07:00Z",
+       "2027-03-28T07:00Z",
+       "2027-04-04T07:00Z",
+       "2027-04-30T07:00Z",
+       "2027-05-02T07:00Z",
+       "2027-05-09T07:00Z",
+       "2027-05-22T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.299Z",
+      "coverage": {
+       "matches": 86,
+       "clubs": 14,
+       "dedicatedClubs": 14,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "20226",
+      "uid": "s:600~l:20226",
+      "name": "English Women's FA Cup",
+      "abbreviation": "Women's FA Cup",
+      "slug": "eng.w.fa",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 English Women's FA Cup",
+       "current": true,
+       "type_id": "3",
+       "type_name": "Third Round"
+      },
+      "calendar": [
+       {
+        "label": "English Women's FA Cup",
+        "startDate": "2026-09-01T04:00Z",
+        "endDate": "2027-07-01T03:59Z",
+        "entries": [
+         {
+          "label": "First Round",
+          "detail": "Oct 24-Nov 22",
+          "value": "1",
+          "startDate": "2026-10-01T07:00Z",
+          "endDate": "2026-11-19T07:59Z"
+         },
+         {
+          "label": "Second Round",
+          "detail": "Nov 14-29",
+          "value": "2",
+          "startDate": "2026-11-14T08:00Z",
+          "endDate": "2026-12-12T07:59Z"
+         },
+         {
+          "label": "Third Round",
+          "detail": "Dec 12-13",
+          "value": "3",
+          "startDate": "2026-12-12T08:00Z",
+          "endDate": "2027-01-16T07:59Z"
+         },
+         {
+          "label": "Fourth Round",
+          "detail": "Jan 17",
+          "value": "4",
+          "startDate": "2027-01-16T08:00Z",
+          "endDate": "2027-02-20T07:59Z"
+         },
+         {
+          "label": "Fifth Round",
+          "detail": "Feb 20-Mar 19",
+          "value": "5",
+          "startDate": "2027-02-20T08:00Z",
+          "endDate": "2027-03-20T06:59Z"
+         },
+         {
+          "label": "Quarterfinals",
+          "detail": "Mar 20-Apr 9",
+          "value": "6",
+          "startDate": "2027-03-20T07:00Z",
+          "endDate": "2027-04-10T06:59Z"
+         },
+         {
+          "label": "Semifinals",
+          "detail": "Apr 10-May 13",
+          "value": "7",
+          "startDate": "2027-04-10T07:00Z",
+          "endDate": "2027-05-14T06:59Z"
+         },
+         {
+          "label": "Final",
+          "detail": "May 14-Jun 30",
+          "value": "8",
+          "startDate": "2027-05-14T07:00Z",
+          "endDate": "2027-07-01T06:59Z"
+         }
+        ]
+       }
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.389Z",
+      "coverage": {
+       "matches": 99,
+       "clubs": 168,
+       "dedicatedClubs": 168,
+       "standingsGroups": 0,
+       "hasData": true
+      }
+     },
+     {
+      "id": "19907",
+      "uid": "s:600~l:19907",
+      "name": "English Women's FA Community Shield",
+      "abbreviation": "Women's FA Community Shield",
+      "slug": "eng.w.charity",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2020,
+       "display_name": "2020-21 English Women's FA Community Shield",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2020 English FA Women's Community Shield"
+      },
+      "calendar": [
+       {
+        "label": "English Women's FA Community Shield",
+        "startDate": "2020-07-01T04:00Z",
+        "endDate": "2021-07-01T03:59Z",
+        "entries": [
+         {
+          "label": "2020 English FA Women's Community Shield",
+          "detail": "Aug 29",
+          "value": "1",
+          "startDate": "2020-07-01T07:00Z",
+          "endDate": "2021-07-01T06:59Z"
+         }
+        ]
+       }
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.373Z",
+      "coverage": {
+       "matches": 1,
+       "clubs": 2,
+       "dedicatedClubs": 2,
+       "standingsGroups": 0,
+       "hasData": true
+      }
+     },
+     {
+      "id": "740",
+      "uid": "s:600~l:740",
+      "name": "Spanish LALIGA",
+      "abbreviation": "LALIGA",
+      "slug": "esp.1",
+      "country": "Spain",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Spanish LALIGA",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026-27 LALIGA"
+      },
+      "calendar": [
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-17T07:00Z",
+       "2026-08-19T07:00Z",
+       "2026-08-20T07:00Z",
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-24T07:00Z",
+       "2026-08-25T07:00Z",
+       "2026-08-26T07:00Z",
+       "2026-08-27T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-08-31T07:00Z",
+       "2026-09-03T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-07T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-14T07:00Z",
+       "2026-09-15T07:00Z",
+       "2026-09-16T07:00Z",
+       "2026-09-17T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-12T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-19T07:00Z",
+       "2026-10-21T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-26T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-02T08:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-20T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-23T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-11-30T08:00Z",
+       "2026-12-02T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-07T08:00Z",
+       "2026-12-09T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-14T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2026-12-21T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-03T08:00Z",
+       "2027-01-04T08:00Z",
+       "2027-01-08T08:00Z",
+       "2027-01-09T08:00Z",
+       "2027-01-10T08:00Z",
+       "2027-01-11T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-14T08:00Z",
+       "2027-02-21T08:00Z",
+       "2027-02-28T08:00Z",
+       "2027-03-07T08:00Z",
+       "2027-03-14T08:00Z",
+       "2027-03-21T07:00Z",
+       "2027-04-04T07:00Z",
+       "2027-04-11T07:00Z",
+       "2027-04-18T07:00Z",
+       "2027-04-21T07:00Z",
+       "2027-05-02T07:00Z",
+       "2027-05-09T07:00Z",
+       "2027-05-16T07:00Z",
+       "2027-05-23T07:00Z",
+       "2027-05-30T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:47.539Z",
+      "coverage": {
+       "matches": 380,
+       "clubs": 20,
+       "dedicatedClubs": 20,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "3921",
+      "uid": "s:600~l:3921",
+      "name": "Spanish LALIGA 2",
+      "abbreviation": "LALIGA 2",
+      "slug": "esp.2",
+      "country": "Spain",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Spanish LALIGA 2",
+       "current": true,
+       "type_id": "1",
+       "type_name": "Regular Season"
+      },
+      "calendar": [
+       "2026-08-14T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-17T07:00Z",
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-24T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-08-31T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-07T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-14T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-09-25T07:00Z",
+       "2026-09-26T07:00Z",
+       "2026-09-27T07:00Z",
+       "2026-09-28T07:00Z",
+       "2026-10-02T07:00Z",
+       "2026-10-03T07:00Z",
+       "2026-10-04T07:00Z",
+       "2026-10-05T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-12T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-19T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-26T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-02T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-09T08:00Z",
+       "2026-11-13T08:00Z",
+       "2026-11-14T08:00Z",
+       "2026-11-15T08:00Z",
+       "2026-11-16T08:00Z",
+       "2026-11-20T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-23T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-11-30T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-07T08:00Z",
+       "2026-12-09T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-14T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2026-12-21T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-03T08:00Z",
+       "2027-01-04T08:00Z",
+       "2027-01-10T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-14T08:00Z",
+       "2027-02-21T08:00Z",
+       "2027-02-28T08:00Z",
+       "2027-03-07T08:00Z",
+       "2027-03-14T08:00Z",
+       "2027-03-21T07:00Z",
+       "2027-03-28T07:00Z",
+       "2027-04-04T07:00Z",
+       "2027-04-11T07:00Z",
+       "2027-04-18T07:00Z",
+       "2027-04-25T07:00Z",
+       "2027-05-02T07:00Z",
+       "2027-05-09T07:00Z",
+       "2027-05-16T07:00Z",
+       "2027-05-23T07:00Z",
+       "2027-05-30T07:00Z",
+       "2027-06-06T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.151Z",
+      "coverage": {
+       "matches": 203,
+       "clubs": 22,
+       "dedicatedClubs": 22,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "3951",
+      "uid": "s:600~l:3951",
+      "name": "Spanish Copa del Rey",
+      "abbreviation": "Copa del Rey",
+      "slug": "esp.copa_del_rey",
+      "country": "Spain",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Spanish Copa del Rey",
+       "current": true,
+       "type_id": "4",
+       "type_name": "Round of 32"
+      },
+      "calendar": [
+       {
+        "label": "Spanish Copa del Rey",
+        "startDate": "2026-07-01T04:00Z",
+        "endDate": "2027-07-01T03:59Z",
+        "entries": [
+         {
+          "label": "Qualifying Round",
+          "detail": "Sep 26-Oct 11",
+          "value": "1",
+          "startDate": "2026-07-01T07:00Z",
+          "endDate": "2026-10-12T06:59Z"
+         },
+         {
+          "label": "First Round",
+          "detail": "Oct 27-Nov 18",
+          "value": "2",
+          "startDate": "2026-10-12T07:00Z",
+          "endDate": "2026-11-16T07:59Z"
+         },
+         {
+          "label": "Second Round",
+          "detail": "Dec 1-3",
+          "value": "3",
+          "startDate": "2026-11-16T08:00Z",
+          "endDate": "2026-12-16T07:59Z"
+         },
+         {
+          "label": "Round of 32",
+          "detail": "Dec 15-17",
+          "value": "4",
+          "startDate": "2026-12-16T08:00Z",
+          "endDate": "2027-01-01T07:59Z"
+         },
+         {
+          "label": "Rd of 16",
+          "detail": "Jan 1-12",
+          "value": "5",
+          "startDate": "2027-01-01T08:00Z",
+          "endDate": "2027-01-13T07:59Z"
+         },
+         {
+          "label": "Quarterfinals",
+          "detail": "Jan 13-31",
+          "value": "6",
+          "startDate": "2027-01-13T08:00Z",
+          "endDate": "2027-02-01T07:59Z"
+         },
+         {
+          "label": "Semifinals",
+          "detail": "Feb 1-Mar 31",
+          "value": "7",
+          "startDate": "2027-02-01T08:00Z",
+          "endDate": "2027-04-01T06:59Z"
+         },
+         {
+          "label": "Final",
+          "detail": "Apr 1-Jun 30",
+          "value": "8",
+          "startDate": "2027-04-01T07:00Z",
+          "endDate": "2027-07-01T06:59Z"
+         }
+        ]
+       }
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.185Z",
+      "coverage": {
+       "matches": 121,
+       "clubs": 183,
+       "dedicatedClubs": 183,
+       "standingsGroups": 0,
+       "hasData": true
+      }
+     },
+     {
+      "id": "8102",
+      "uid": "s:600~l:8102",
+      "name": "Spanish Supercopa",
+      "abbreviation": "Spanish Supercopa",
+      "slug": "esp.super_cup",
+      "country": "Spain",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Spanish Supercopa",
+       "current": true,
+       "type_id": "1",
+       "type_name": "Semifinals"
+      },
+      "calendar": [
+       {
+        "label": "Spanish Supercopa",
+        "startDate": "2026-07-01T04:00Z",
+        "endDate": "2027-02-01T04:59Z",
+        "entries": [
+         {
+          "label": "Semifinals",
+          "detail": "Feb 2-3",
+          "value": "1",
+          "startDate": "2026-07-01T07:00Z",
+          "endDate": "2027-02-04T07:59Z"
+         },
+         {
+          "label": "Final",
+          "detail": "Feb 4-Jun 30",
+          "value": "2",
+          "startDate": "2027-02-04T08:00Z",
+          "endDate": "2027-07-01T06:59Z"
+         }
+        ]
+       }
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.168Z",
+      "coverage": {
+       "matches": 2,
+       "clubs": 4,
+       "dedicatedClubs": 4,
+       "standingsGroups": 0,
+       "hasData": true
+      }
+     },
+     {
+      "id": "17929",
+      "uid": "s:600~l:17929",
+      "name": "Trofeo Joan Gamper",
+      "abbreviation": "Trofeo Joan Gamper",
+      "slug": "esp.joan_gamper",
+      "country": "Spain",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026 Trofeo Joan Gamper",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026 Trofeo Joan Gamper"
+      },
+      "calendar": [
+       "2026-08-19T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.221Z",
+      "coverage": {
+       "matches": 1,
+       "clubs": 2,
+       "dedicatedClubs": 2,
+       "standingsGroups": 0,
+       "hasData": true
+      }
+     },
+     {
+      "id": "20956",
+      "uid": "s:600~l:20956",
+      "name": "Spanish Liga F",
+      "abbreviation": "Liga F",
+      "slug": "esp.w.1",
+      "country": "Spain",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Spanish Liga F",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026-27 Spanish Liga F"
+      },
+      "calendar": [
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-07T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-09-26T07:00Z",
+       "2026-09-27T07:00Z",
+       "2026-10-03T07:00Z",
+       "2026-10-04T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-02T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-09T08:00Z",
+       "2026-11-14T08:00Z",
+       "2026-11-15T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-23T08:00Z",
+       "2026-12-08T08:00Z",
+       "2026-12-09T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-16T08:00Z",
+       "2027-01-10T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-14T08:00Z",
+       "2027-02-21T08:00Z",
+       "2027-03-14T08:00Z",
+       "2027-03-21T07:00Z",
+       "2027-03-28T07:00Z",
+       "2027-04-04T07:00Z",
+       "2027-04-11T07:00Z",
+       "2027-05-02T07:00Z",
+       "2027-05-09T07:00Z",
+       "2027-05-19T07:00Z",
+       "2027-05-23T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.200Z",
+      "coverage": {
+       "matches": 112,
+       "clubs": 16,
+       "dedicatedClubs": 16,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "20381",
+      "uid": "s:600~l:20381",
+      "name": "Spanish Copa de la Reina",
+      "abbreviation": "Copa de la Reina",
+      "slug": "esp.copa_de_la_reina",
+      "country": "Spain",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Spanish Copa de la Reina",
+       "current": true,
+       "type_id": "4",
+       "type_name": "Round of 16"
+      },
+      "calendar": [
+       {
+        "label": "Spanish Copa de la Reina",
+        "startDate": "2026-07-01T04:00Z",
+        "endDate": "2027-07-01T03:59Z",
+        "entries": [
+         {
+          "label": "First Round",
+          "detail": "Sep 8-9",
+          "value": "1",
+          "startDate": "2026-07-01T07:00Z",
+          "endDate": "2026-09-14T06:59Z"
+         },
+         {
+          "label": "Second Round",
+          "detail": "Sep 29-30",
+          "value": "2",
+          "startDate": "2026-09-14T07:00Z",
+          "endDate": "2026-10-03T06:59Z"
+         },
+         {
+          "label": "Third Round",
+          "detail": "Nov 12-25",
+          "value": "3",
+          "startDate": "2026-10-05T07:00Z",
+          "endDate": "2026-11-09T07:59Z"
+         },
+         {
+          "label": "Rd of 16",
+          "detail": "Dec 18-20",
+          "value": "4",
+          "startDate": "2026-11-09T08:00Z",
+          "endDate": "2027-01-01T07:59Z"
+         },
+         {
+          "label": "Quarterfinals",
+          "detail": "Jan 1-Feb 28",
+          "value": "5",
+          "startDate": "2027-01-01T08:00Z",
+          "endDate": "2027-03-01T07:59Z"
+         },
+         {
+          "label": "Semifinals",
+          "detail": "Mar 1-May 15",
+          "value": "6",
+          "startDate": "2027-03-01T08:00Z",
+          "endDate": "2027-05-16T06:59Z"
+         },
+         {
+          "label": "Final",
+          "detail": "May 17-Jun 30",
+          "value": "7",
+          "startDate": "2027-05-17T07:00Z",
+          "endDate": "2027-07-01T06:59Z"
+         }
+        ]
+       }
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.189Z",
+      "coverage": {
+       "matches": 35,
+       "clubs": 55,
+       "dedicatedClubs": 55,
+       "standingsGroups": 0,
+       "hasData": true
+      }
+     },
+     {
+      "id": "720",
+      "uid": "s:600~l:720",
+      "name": "German Bundesliga",
+      "abbreviation": "Bundesliga",
+      "slug": "ger.1",
+      "country": "Germany",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 German Bundesliga",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026-27 German Bundesliga"
+      },
+      "calendar": [
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-20T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-18T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2027-01-08T08:00Z",
+       "2027-01-09T08:00Z",
+       "2027-01-10T08:00Z",
+       "2027-01-12T08:00Z",
+       "2027-01-13T08:00Z",
+       "2027-01-14T08:00Z",
+       "2027-01-15T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-22T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-03-03T08:00Z",
+       "2027-03-06T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-20T07:00Z",
+       "2027-04-03T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-17T07:00Z",
+       "2027-04-24T07:00Z",
+       "2027-05-08T07:00Z",
+       "2027-05-15T07:00Z",
+       "2027-05-22T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.350Z",
+      "coverage": {
+       "matches": 93,
+       "clubs": 18,
+       "dedicatedClubs": 18,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "730",
+      "uid": "s:600~l:730",
+      "name": "Italian Serie A",
+      "abbreviation": "Serie A",
+      "slug": "ita.1",
+      "country": "Italy",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Italian Serie A",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026-27 Italian Serie A"
+      },
+      "calendar": [
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-24T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-08-31T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-07T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-14T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-12T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-19T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-27T07:00Z",
+       "2026-10-28T07:00Z",
+       "2026-10-29T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-02T08:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-23T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-11-30T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-07T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-14T08:00Z",
+       "2026-12-18T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-03T08:00Z",
+       "2027-01-05T08:00Z",
+       "2027-01-06T08:00Z",
+       "2027-01-07T08:00Z",
+       "2027-01-09T08:00Z",
+       "2027-01-10T08:00Z",
+       "2027-01-11T08:00Z",
+       "2027-01-15T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-18T08:00Z",
+       "2027-01-22T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-25T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-14T08:00Z",
+       "2027-02-21T08:00Z",
+       "2027-02-28T08:00Z",
+       "2027-03-07T08:00Z",
+       "2027-03-14T08:00Z",
+       "2027-03-21T07:00Z",
+       "2027-04-04T07:00Z",
+       "2027-04-11T07:00Z",
+       "2027-04-18T07:00Z",
+       "2027-04-25T07:00Z",
+       "2027-05-02T07:00Z",
+       "2027-05-09T07:00Z",
+       "2027-05-16T07:00Z",
+       "2027-05-23T07:00Z",
+       "2027-05-30T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.379Z",
+      "coverage": {
+       "matches": 115,
+       "clubs": 20,
+       "dedicatedClubs": 20,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "710",
+      "uid": "s:600~l:710",
+      "name": "French Ligue 1",
+      "abbreviation": "Ligue 1",
+      "slug": "fra.1",
+      "country": "France",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 French Ligue 1",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026-27 Ligue 1"
+      },
+      "calendar": [
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-09-03T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-26T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-02T08:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-20T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-03T08:00Z",
+       "2027-01-15T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-22T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-29T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-02-28T08:00Z",
+       "2027-03-06T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-20T07:00Z",
+       "2027-03-21T07:00Z",
+       "2027-04-03T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-17T07:00Z",
+       "2027-04-24T07:00Z",
+       "2027-05-01T07:00Z",
+       "2027-05-08T07:00Z",
+       "2027-05-09T07:00Z",
+       "2027-05-16T07:00Z",
+       "2027-05-22T07:00Z",
+       "2027-05-29T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.355Z",
+      "coverage": {
+       "matches": 93,
+       "clubs": 18,
+       "dedicatedClubs": 18,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "725",
+      "uid": "s:600~l:725",
+      "name": "Dutch Eredivisie",
+      "abbreviation": "Eredivisie",
+      "slug": "ned.1",
+      "country": "Netherlands",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Dutch Eredivisie",
+       "current": true,
+       "type_id": "1",
+       "type_name": "Regular Season"
+      },
+      "calendar": [
+       "2026-08-07T07:00Z",
+       "2026-08-08T07:00Z",
+       "2026-08-09T07:00Z",
+       "2026-08-14T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-08T07:00Z",
+       "2026-09-09T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-15T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-18T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2027-01-08T08:00Z",
+       "2027-01-09T08:00Z",
+       "2027-01-10T08:00Z",
+       "2027-01-15T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-22T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-29T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-03-06T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-20T07:00Z",
+       "2027-04-03T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-24T07:00Z",
+       "2027-05-01T07:00Z",
+       "2027-05-08T07:00Z",
+       "2027-05-16T07:00Z",
+       "2027-05-23T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.386Z",
+      "coverage": {
+       "matches": 91,
+       "clubs": 18,
+       "dedicatedClubs": 18,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "735",
+      "uid": "s:600~l:735",
+      "name": "Scottish Premiership",
+      "abbreviation": "SPFL Premiership",
+      "slug": "sco.1",
+      "country": "Scotland",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Scottish Premiership",
+       "current": true,
+       "type_id": "1",
+       "type_name": "First Phase"
+      },
+      "calendar": [
+       "2026-07-31T07:00Z",
+       "2026-08-01T07:00Z",
+       "2026-08-02T07:00Z",
+       "2026-08-03T07:00Z",
+       "2026-08-08T07:00Z",
+       "2026-08-09T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-09-02T07:00Z",
+       "2026-09-03T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-09T07:00Z",
+       "2026-09-15T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-28T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-24T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-02T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-07T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2026-12-26T08:00Z",
+       "2026-12-27T08:00Z",
+       "2026-12-30T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-03T08:00Z",
+       "2027-01-09T08:00Z",
+       "2027-01-12T08:00Z",
+       "2027-01-13T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-29T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-03T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-20T07:00Z",
+       "2027-04-03T07:00Z",
+       "2027-04-10T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.398Z",
+      "coverage": {
+       "matches": 77,
+       "clubs": 12,
+       "dedicatedClubs": 12,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "715",
+      "uid": "s:600~l:715",
+      "name": "Portuguese Primeira Liga",
+      "abbreviation": "Portuguese Liga",
+      "slug": "por.1",
+      "country": "Portugal",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Portuguese Primeira Liga",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026-27 Portuguese Primeira Liga"
+      },
+      "calendar": [
+       "2026-08-07T07:00Z",
+       "2026-08-08T07:00Z",
+       "2026-08-09T07:00Z",
+       "2026-08-10T07:00Z",
+       "2026-08-14T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-17T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-24T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-08-31T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-07T07:00Z",
+       "2026-09-09T07:00Z",
+       "2026-09-10T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-14T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-12T07:00Z",
+       "2026-10-19T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-26T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-02T08:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-11-30T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-07T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-14T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2026-12-21T08:00Z",
+       "2026-12-22T08:00Z",
+       "2026-12-27T08:00Z",
+       "2026-12-28T08:00Z",
+       "2026-12-29T08:00Z",
+       "2026-12-30T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-03T08:00Z",
+       "2027-01-04T08:00Z",
+       "2027-01-10T08:00Z",
+       "2027-01-11T08:00Z",
+       "2027-01-15T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-18T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-14T08:00Z",
+       "2027-02-21T08:00Z",
+       "2027-02-28T08:00Z",
+       "2027-03-07T08:00Z",
+       "2027-03-14T08:00Z",
+       "2027-03-21T07:00Z",
+       "2027-04-04T07:00Z",
+       "2027-04-11T07:00Z",
+       "2027-04-18T07:00Z",
+       "2027-04-25T07:00Z",
+       "2027-05-02T07:00Z",
+       "2027-05-09T07:00Z",
+       "2027-05-16T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:09:18.390Z",
+      "coverage": {
+       "matches": 78,
+       "clubs": 18,
+       "dedicatedClubs": 18,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "3901",
+      "uid": "s:600~l:3901",
+      "name": "Belgian Pro League",
+      "abbreviation": "Belgian Pro League",
+      "slug": "bel.1",
+      "country": "Belgium",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Belgian Pro League",
+       "current": true,
+       "type_id": "1",
+       "type_name": "Regular Season"
+      },
+      "calendar": [
+       "2026-08-07T07:00Z",
+       "2026-08-08T07:00Z",
+       "2026-08-09T07:00Z",
+       "2026-08-14T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-09-02T07:00Z",
+       "2026-09-03T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-04T08:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-20T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-18T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2026-12-26T08:00Z",
+       "2026-12-27T08:00Z",
+       "2027-01-15T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-22T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-29T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-05T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-09T08:00Z",
+       "2027-02-12T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-14T08:00Z",
+       "2027-02-19T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-21T08:00Z",
+       "2027-02-26T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-02-28T08:00Z",
+       "2027-03-05T08:00Z",
+       "2027-03-06T08:00Z",
+       "2027-03-07T08:00Z",
+       "2027-03-12T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-14T08:00Z",
+       "2027-03-19T07:00Z",
+       "2027-03-20T07:00Z",
+       "2027-03-21T07:00Z",
+       "2027-04-03T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-17T07:00Z",
+       "2027-04-24T07:00Z",
+       "2027-05-01T07:00Z",
+       "2027-05-08T07:00Z",
+       "2027-05-15T07:00Z",
+       "2027-05-22T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:15.943Z",
+      "coverage": {
+       "matches": 77,
+       "clubs": 18,
+       "dedicatedClubs": 18,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "3907",
+      "uid": "s:600~l:3907",
+      "name": "Austrian Bundesliga",
+      "abbreviation": "Austrian Bundesliga",
+      "slug": "aut.1",
+      "country": "Austria",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Austrian Bundesliga",
+       "current": true,
+       "type_id": "1",
+       "type_name": "Regular Season"
+      },
+      "calendar": [
+       "2026-07-31T07:00Z",
+       "2026-08-01T07:00Z",
+       "2026-08-02T07:00Z",
+       "2026-08-07T07:00Z",
+       "2026-08-08T07:00Z",
+       "2026-08-09T07:00Z",
+       "2026-08-14T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-09-01T07:00Z",
+       "2026-09-02T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2027-01-22T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-29T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-05T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-12T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-14T08:00Z",
+       "2027-02-21T08:00Z",
+       "2027-02-28T08:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:15.952Z",
+      "coverage": {
+       "matches": 63,
+       "clubs": 12,
+       "dedicatedClubs": 12,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "3946",
+      "uid": "s:600~l:3946",
+      "name": "Turkish Super Lig",
+      "abbreviation": "Turkish Super Lig",
+      "slug": "tur.1",
+      "country": "Turkey",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Turkish Super Lig",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026-27 Turkish Super Lig"
+      },
+      "calendar": [
+       "2026-08-14T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-17T07:00Z",
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-24T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-08-31T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-07T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-14T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-12T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-19T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-26T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-02T08:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-23T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-11-30T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-07T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-14T08:00Z",
+       "2026-12-18T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2026-12-21T08:00Z",
+       "2027-01-15T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-18T08:00Z",
+       "2027-01-22T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-25T08:00Z",
+       "2027-01-29T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-01T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-14T08:00Z",
+       "2027-02-21T08:00Z",
+       "2027-02-28T08:00Z",
+       "2027-03-07T08:00Z",
+       "2027-03-14T08:00Z",
+       "2027-03-21T07:00Z",
+       "2027-04-04T07:00Z",
+       "2027-04-11T07:00Z",
+       "2027-04-18T07:00Z",
+       "2027-04-25T07:00Z",
+       "2027-05-02T07:00Z",
+       "2027-05-09T07:00Z",
+       "2027-05-16T07:00Z",
+       "2027-05-23T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:15.992Z",
+      "coverage": {
+       "matches": 93,
+       "clubs": 18,
+       "dedicatedClubs": 18,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "770",
+      "uid": "s:600~l:770",
+      "name": "MLS",
+      "abbreviation": "MLS",
+      "slug": "usa.1",
+      "country": "United States",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026 MLS",
+       "current": true,
+       "type_id": "17",
+       "type_name": "MLS Cup"
+      },
+      "calendar": [
+       "2026-02-21T08:00Z",
+       "2026-02-22T08:00Z",
+       "2026-02-28T08:00Z",
+       "2026-03-01T08:00Z",
+       "2026-03-07T08:00Z",
+       "2026-03-08T08:00Z",
+       "2026-03-14T07:00Z",
+       "2026-03-15T07:00Z",
+       "2026-03-21T07:00Z",
+       "2026-03-22T07:00Z",
+       "2026-04-04T07:00Z",
+       "2026-04-11T07:00Z",
+       "2026-04-12T07:00Z",
+       "2026-04-17T07:00Z",
+       "2026-04-18T07:00Z",
+       "2026-04-19T07:00Z",
+       "2026-04-22T07:00Z",
+       "2026-04-25T07:00Z",
+       "2026-04-26T07:00Z",
+       "2026-05-02T07:00Z",
+       "2026-05-03T07:00Z",
+       "2026-05-09T07:00Z",
+       "2026-05-10T07:00Z",
+       "2026-05-13T07:00Z",
+       "2026-05-16T07:00Z",
+       "2026-05-17T07:00Z",
+       "2026-05-23T07:00Z",
+       "2026-05-24T07:00Z",
+       "2026-07-16T07:00Z",
+       "2026-07-17T07:00Z",
+       "2026-07-22T07:00Z",
+       "2026-07-25T07:00Z",
+       "2026-07-29T07:00Z",
+       "2026-07-31T07:00Z",
+       "2026-08-01T07:00Z",
+       "2026-08-08T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-19T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-09T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-09-23T07:00Z",
+       "2026-09-26T07:00Z",
+       "2026-09-27T07:00Z",
+       "2026-09-30T07:00Z",
+       "2026-10-01T07:00Z",
+       "2026-10-06T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-14T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-21T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-28T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-19T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-23T08:00Z",
+       "2026-11-24T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-12-02T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-18T08:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:15.999Z",
+      "coverage": {
+       "matches": 174,
+       "clubs": 32,
+       "dedicatedClubs": 32,
+       "standingsGroups": 2,
+       "hasData": true
+      }
+     },
+     {
+      "id": "760",
+      "uid": "s:600~l:760",
+      "name": "Mexican Liga BBVA MX",
+      "abbreviation": "Liga MX",
+      "slug": "mex.1",
+      "country": "Mexico",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Liga BBVA MX",
+       "current": true,
+       "type_id": "4",
+       "type_name": "Apertura - Finals"
+      },
+      "calendar": [
+       "2026-07-16T07:00Z",
+       "2026-07-17T07:00Z",
+       "2026-07-18T07:00Z",
+       "2026-07-21T07:00Z",
+       "2026-07-24T07:00Z",
+       "2026-07-25T07:00Z",
+       "2026-07-26T07:00Z",
+       "2026-07-31T07:00Z",
+       "2026-08-01T07:00Z",
+       "2026-08-02T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-17T07:00Z",
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-10T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-14T07:00Z",
+       "2026-09-15T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-09-25T07:00Z",
+       "2026-09-26T07:00Z",
+       "2026-09-27T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-20T07:00Z",
+       "2026-10-21T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-28T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-14T08:00Z",
+       "2026-11-20T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-25T08:00Z",
+       "2026-11-26T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-02T08:00Z",
+       "2026-12-03T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-10T08:00Z",
+       "2026-12-13T08:00Z",
+       "2027-01-08T08:00Z",
+       "2027-01-09T08:00Z",
+       "2027-01-10T08:00Z",
+       "2027-01-15T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-22T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-29T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-05T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-07T08:00Z",
+       "2027-02-11T08:00Z",
+       "2027-02-12T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-19T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-21T08:00Z",
+       "2027-02-26T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-02-28T08:00Z",
+       "2027-03-05T08:00Z",
+       "2027-03-06T08:00Z",
+       "2027-03-07T08:00Z",
+       "2027-03-12T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-14T08:00Z",
+       "2027-03-19T07:00Z",
+       "2027-03-20T07:00Z",
+       "2027-03-21T07:00Z",
+       "2027-04-02T07:00Z",
+       "2027-04-03T07:00Z",
+       "2027-04-04T07:00Z",
+       "2027-04-09T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-11T07:00Z",
+       "2027-04-16T07:00Z",
+       "2027-04-17T07:00Z",
+       "2027-04-18T07:00Z",
+       "2027-04-23T07:00Z",
+       "2027-04-24T07:00Z",
+       "2027-04-25T07:00Z",
+       "2027-04-30T07:00Z",
+       "2027-05-01T07:00Z",
+       "2027-05-02T07:00Z",
+       "2027-05-07T07:00Z",
+       "2027-05-08T07:00Z",
+       "2027-05-09T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:16.142Z",
+      "coverage": {
+       "matches": 99,
+       "clubs": 18,
+       "dedicatedClubs": 18,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "745",
+      "uid": "s:600~l:745",
+      "name": "Argentine Liga Profesional de Fútbol",
+      "abbreviation": "Argentine LPF",
+      "slug": "arg.1",
+      "country": "Argentina",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026 Argentine Liga Profesional de Fútbol",
+       "current": true,
+       "type_id": "10",
+       "type_name": "Clausura - Final"
+      },
+      "calendar": [
+       "2026-01-22T08:00Z",
+       "2026-01-23T08:00Z",
+       "2026-01-24T08:00Z",
+       "2026-01-25T08:00Z",
+       "2026-01-26T08:00Z",
+       "2026-01-27T08:00Z",
+       "2026-01-28T08:00Z",
+       "2026-01-29T08:00Z",
+       "2026-01-31T08:00Z",
+       "2026-02-01T08:00Z",
+       "2026-02-02T08:00Z",
+       "2026-02-03T08:00Z",
+       "2026-02-06T08:00Z",
+       "2026-02-07T08:00Z",
+       "2026-02-08T08:00Z",
+       "2026-02-09T08:00Z",
+       "2026-02-12T08:00Z",
+       "2026-02-13T08:00Z",
+       "2026-02-14T08:00Z",
+       "2026-02-15T08:00Z",
+       "2026-02-16T08:00Z",
+       "2026-02-20T08:00Z",
+       "2026-02-21T08:00Z",
+       "2026-02-22T08:00Z",
+       "2026-02-24T08:00Z",
+       "2026-02-25T08:00Z",
+       "2026-02-26T08:00Z",
+       "2026-02-28T08:00Z",
+       "2026-03-01T08:00Z",
+       "2026-03-02T08:00Z",
+       "2026-03-03T08:00Z",
+       "2026-03-04T08:00Z",
+       "2026-03-10T07:00Z",
+       "2026-03-11T07:00Z",
+       "2026-03-12T07:00Z",
+       "2026-03-13T07:00Z",
+       "2026-03-14T07:00Z",
+       "2026-03-15T07:00Z",
+       "2026-03-16T07:00Z",
+       "2026-03-17T07:00Z",
+       "2026-03-20T07:00Z",
+       "2026-03-21T07:00Z",
+       "2026-03-22T07:00Z",
+       "2026-03-23T07:00Z",
+       "2026-03-25T07:00Z",
+       "2026-03-26T07:00Z",
+       "2026-03-31T07:00Z",
+       "2026-04-01T07:00Z",
+       "2026-04-02T07:00Z",
+       "2026-04-03T07:00Z",
+       "2026-04-04T07:00Z",
+       "2026-04-05T07:00Z",
+       "2026-04-06T07:00Z",
+       "2026-04-10T07:00Z",
+       "2026-04-11T07:00Z",
+       "2026-04-12T07:00Z",
+       "2026-04-13T07:00Z",
+       "2026-04-17T07:00Z",
+       "2026-04-18T07:00Z",
+       "2026-04-19T07:00Z",
+       "2026-04-20T07:00Z",
+       "2026-04-23T07:00Z",
+       "2026-04-24T07:00Z",
+       "2026-04-25T07:00Z",
+       "2026-04-26T07:00Z",
+       "2026-04-27T07:00Z",
+       "2026-05-02T07:00Z",
+       "2026-05-03T07:00Z",
+       "2026-05-04T07:00Z",
+       "2026-05-09T07:00Z",
+       "2026-05-10T07:00Z",
+       "2026-05-12T07:00Z",
+       "2026-05-13T07:00Z",
+       "2026-05-16T07:00Z",
+       "2026-05-17T07:00Z",
+       "2026-05-24T07:00Z",
+       "2026-07-23T07:00Z",
+       "2026-07-24T07:00Z",
+       "2026-07-25T07:00Z",
+       "2026-07-26T07:00Z",
+       "2026-07-28T07:00Z",
+       "2026-07-29T07:00Z",
+       "2026-07-30T07:00Z",
+       "2026-08-01T07:00Z",
+       "2026-08-02T07:00Z",
+       "2026-08-03T07:00Z",
+       "2026-08-05T07:00Z",
+       "2026-08-06T07:00Z",
+       "2026-08-07T07:00Z",
+       "2026-08-08T07:00Z",
+       "2026-08-09T07:00Z",
+       "2026-08-10T07:00Z",
+       "2026-08-11T07:00Z",
+       "2026-08-14T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-17T07:00Z",
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-24T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-08-31T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-07T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-14T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-09-21T07:00Z",
+       "2026-10-02T07:00Z",
+       "2026-10-03T07:00Z",
+       "2026-10-04T07:00Z",
+       "2026-10-05T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-12T07:00Z",
+       "2026-10-14T07:00Z",
+       "2026-10-15T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-19T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-26T07:00Z",
+       "2026-10-27T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-02T08:00Z",
+       "2026-11-05T08:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-20T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-23T08:00Z",
+       "2026-11-25T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-12T08:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:16.163Z",
+      "coverage": {
+       "matches": 123,
+       "clubs": 30,
+       "dedicatedClubs": 30,
+       "standingsGroups": 2,
+       "hasData": true
+      }
+     },
+     {
+      "id": "630",
+      "uid": "s:600~l:630",
+      "name": "Brazilian Serie A",
+      "abbreviation": "Brazil Serie A",
+      "slug": "bra.1",
+      "country": "Brazil",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026 Futebol Brasileiro",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026 Brasileiro Serie A "
+      },
+      "calendar": [
+       "2026-01-28T08:00Z",
+       "2026-01-29T08:00Z",
+       "2026-02-04T08:00Z",
+       "2026-02-05T08:00Z",
+       "2026-02-10T08:00Z",
+       "2026-02-11T08:00Z",
+       "2026-02-12T08:00Z",
+       "2026-02-19T08:00Z",
+       "2026-02-25T08:00Z",
+       "2026-02-26T08:00Z",
+       "2026-03-10T07:00Z",
+       "2026-03-11T07:00Z",
+       "2026-03-12T07:00Z",
+       "2026-03-14T07:00Z",
+       "2026-03-15T07:00Z",
+       "2026-03-16T07:00Z",
+       "2026-03-18T07:00Z",
+       "2026-03-19T07:00Z",
+       "2026-03-21T07:00Z",
+       "2026-03-22T07:00Z",
+       "2026-03-29T07:00Z",
+       "2026-04-01T07:00Z",
+       "2026-04-02T07:00Z",
+       "2026-04-04T07:00Z",
+       "2026-04-05T07:00Z",
+       "2026-04-11T07:00Z",
+       "2026-04-12T07:00Z",
+       "2026-04-18T07:00Z",
+       "2026-04-19T07:00Z",
+       "2026-04-25T07:00Z",
+       "2026-04-26T07:00Z",
+       "2026-05-02T07:00Z",
+       "2026-05-03T07:00Z",
+       "2026-05-09T07:00Z",
+       "2026-05-10T07:00Z",
+       "2026-05-16T07:00Z",
+       "2026-05-17T07:00Z",
+       "2026-05-23T07:00Z",
+       "2026-05-24T07:00Z",
+       "2026-05-25T07:00Z",
+       "2026-05-30T07:00Z",
+       "2026-05-31T07:00Z",
+       "2026-07-16T07:00Z",
+       "2026-07-17T07:00Z",
+       "2026-07-21T07:00Z",
+       "2026-07-22T07:00Z",
+       "2026-07-23T07:00Z",
+       "2026-07-25T07:00Z",
+       "2026-07-26T07:00Z",
+       "2026-07-29T07:00Z",
+       "2026-07-30T07:00Z",
+       "2026-08-08T07:00Z",
+       "2026-08-09T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-16T07:00Z",
+       "2026-08-17T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-24T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-08-31T07:00Z",
+       "2026-09-02T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-07T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-14T07:00Z",
+       "2026-09-16T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-02T07:00Z",
+       "2026-10-03T07:00Z",
+       "2026-10-07T07:00Z",
+       "2026-10-08T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-12T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-19T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-26T07:00Z",
+       "2026-10-28T07:00Z",
+       "2026-10-29T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-02T08:00Z",
+       "2026-11-03T08:00Z",
+       "2026-11-04T08:00Z",
+       "2026-11-05T08:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-14T08:00Z",
+       "2026-11-18T08:00Z",
+       "2026-11-19T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-23T08:00Z",
+       "2026-11-24T08:00Z",
+       "2026-11-25T08:00Z",
+       "2026-11-26T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-02T08:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:16.193Z",
+      "coverage": {
+       "matches": 112,
+       "clubs": 20,
+       "dedicatedClubs": 20,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "21231",
+      "uid": "s:600~l:21231",
+      "name": "Saudi Pro League",
+      "abbreviation": "Saudi Pro League",
+      "slug": "ksa.1",
+      "country": "Saudi Arabia",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Saudi Pro League",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026-27 Saudi Pro League"
+      },
+      "calendar": [
+       "2026-08-13T07:00Z",
+       "2026-08-14T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-20T07:00Z",
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-24T07:00Z",
+       "2026-08-25T07:00Z",
+       "2026-08-26T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-09-01T07:00Z",
+       "2026-09-03T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-07T07:00Z",
+       "2026-09-08T07:00Z",
+       "2026-09-09T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-15T07:00Z",
+       "2026-10-16T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-19T07:00Z",
+       "2026-10-20T07:00Z",
+       "2026-10-22T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-27T07:00Z",
+       "2026-10-29T07:00Z",
+       "2026-10-30T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-20T08:00Z",
+       "2026-11-26T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-12-03T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-07T08:00Z",
+       "2026-12-10T08:00Z",
+       "2026-12-11T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-15T08:00Z",
+       "2026-12-16T08:00Z",
+       "2026-12-17T08:00Z",
+       "2026-12-18T08:00Z",
+       "2026-12-21T08:00Z",
+       "2026-12-31T08:00Z",
+       "2027-01-01T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-07T08:00Z",
+       "2027-01-08T08:00Z",
+       "2027-01-09T08:00Z",
+       "2027-01-14T08:00Z",
+       "2027-01-15T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-21T08:00Z",
+       "2027-01-22T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-28T08:00Z",
+       "2027-01-29T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-03-11T08:00Z",
+       "2027-03-18T07:00Z",
+       "2027-04-02T07:00Z",
+       "2027-04-08T07:00Z",
+       "2027-04-15T07:00Z",
+       "2027-04-18T07:00Z",
+       "2027-04-22T07:00Z",
+       "2027-04-29T07:00Z",
+       "2027-05-06T07:00Z",
+       "2027-05-12T07:00Z",
+       "2027-05-20T07:00Z",
+       "2027-05-24T07:00Z",
+       "2027-05-28T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:15.995Z",
+      "coverage": {
+       "matches": 82,
+       "clubs": 18,
+       "dedicatedClubs": 18,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     },
+     {
+      "id": "750",
+      "uid": "s:600~l:750",
+      "name": "Japanese J.League",
+      "abbreviation": "Japanese J1 League",
+      "slug": "jpn.1",
+      "country": "Japan",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 Japanese J1 League",
+       "current": true,
+       "type_id": "4",
+       "type_name": "Regular Season"
+      },
+      "calendar": [
+       "2026-02-06T08:00Z",
+       "2026-02-07T08:00Z",
+       "2026-02-08T08:00Z",
+       "2026-02-13T08:00Z",
+       "2026-02-14T08:00Z",
+       "2026-02-15T08:00Z",
+       "2026-02-21T08:00Z",
+       "2026-02-22T08:00Z",
+       "2026-02-27T08:00Z",
+       "2026-02-28T08:00Z",
+       "2026-03-01T08:00Z",
+       "2026-03-06T08:00Z",
+       "2026-03-07T08:00Z",
+       "2026-03-08T08:00Z",
+       "2026-03-14T07:00Z",
+       "2026-03-15T07:00Z",
+       "2026-03-18T07:00Z",
+       "2026-03-21T07:00Z",
+       "2026-03-22T07:00Z",
+       "2026-03-27T07:00Z",
+       "2026-03-28T07:00Z",
+       "2026-04-01T07:00Z",
+       "2026-04-04T07:00Z",
+       "2026-04-05T07:00Z",
+       "2026-04-11T07:00Z",
+       "2026-04-12T07:00Z",
+       "2026-04-18T07:00Z",
+       "2026-04-19T07:00Z",
+       "2026-04-22T07:00Z",
+       "2026-04-24T07:00Z",
+       "2026-04-25T07:00Z",
+       "2026-04-29T07:00Z",
+       "2026-05-01T07:00Z",
+       "2026-05-02T07:00Z",
+       "2026-05-03T07:00Z",
+       "2026-05-06T07:00Z",
+       "2026-05-09T07:00Z",
+       "2026-05-10T07:00Z",
+       "2026-05-13T07:00Z",
+       "2026-05-16T07:00Z",
+       "2026-05-17T07:00Z",
+       "2026-05-22T07:00Z",
+       "2026-05-23T07:00Z",
+       "2026-05-24T07:00Z",
+       "2026-05-30T07:00Z",
+       "2026-05-31T07:00Z",
+       "2026-06-06T07:00Z",
+       "2026-08-07T07:00Z",
+       "2026-08-08T07:00Z",
+       "2026-08-09T07:00Z",
+       "2026-08-14T07:00Z",
+       "2026-08-15T07:00Z",
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-09-02T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-11T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-09T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-21T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-20T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-25T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-04T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-16T08:00Z",
+       "2026-12-18T08:00Z",
+       "2026-12-19T08:00Z",
+       "2027-02-12T08:00Z",
+       "2027-02-13T08:00Z",
+       "2027-02-14T08:00Z",
+       "2027-02-19T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-21T08:00Z",
+       "2027-02-24T08:00Z",
+       "2027-02-26T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-02-28T08:00Z",
+       "2027-03-05T08:00Z",
+       "2027-03-06T08:00Z",
+       "2027-03-10T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-14T08:00Z",
+       "2027-03-20T07:00Z",
+       "2027-03-21T07:00Z",
+       "2027-04-02T07:00Z",
+       "2027-04-03T07:00Z",
+       "2027-04-04T07:00Z",
+       "2027-04-07T07:00Z",
+       "2027-04-09T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-11T07:00Z",
+       "2027-04-14T07:00Z",
+       "2027-04-16T07:00Z",
+       "2027-04-17T07:00Z",
+       "2027-04-18T07:00Z",
+       "2027-04-23T07:00Z",
+       "2027-04-24T07:00Z",
+       "2027-04-25T07:00Z",
+       "2027-04-29T07:00Z",
+       "2027-05-03T07:00Z",
+       "2027-05-04T07:00Z",
+       "2027-05-05T07:00Z",
+       "2027-05-09T07:00Z",
+       "2027-05-15T07:00Z",
+       "2027-05-16T07:00Z",
+       "2027-05-22T07:00Z",
+       "2027-05-23T07:00Z",
+       "2027-05-29T07:00Z",
+       "2027-05-30T07:00Z",
+       "2027-06-06T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:16.159Z",
+      "coverage": {
+       "matches": 108,
+       "clubs": 20,
+       "dedicatedClubs": 20,
+       "standingsGroups": 1,
+       "hasData": true
+      }
+     }
+    ]
+   },
+   "scoreboard": {
+    "leagues": [
+     {
+      "id": "700",
+      "uid": "s:600~l:700",
+      "name": "English Premier League",
+      "abbreviation": "Premier League",
+      "slug": "eng.1",
+      "country": "England",
+      "kind": "club",
+      "logo": "",
+      "season": {
+       "year": 2026,
+       "display_name": "2026-27 English Premier League",
+       "current": true,
+       "type_id": "1",
+       "type_name": "2026-27 English Premier League"
+      },
+      "calendar": [
+       "2026-08-21T07:00Z",
+       "2026-08-22T07:00Z",
+       "2026-08-23T07:00Z",
+       "2026-08-24T07:00Z",
+       "2026-08-28T07:00Z",
+       "2026-08-29T07:00Z",
+       "2026-08-30T07:00Z",
+       "2026-08-31T07:00Z",
+       "2026-09-04T07:00Z",
+       "2026-09-05T07:00Z",
+       "2026-09-06T07:00Z",
+       "2026-09-12T07:00Z",
+       "2026-09-13T07:00Z",
+       "2026-09-14T07:00Z",
+       "2026-09-18T07:00Z",
+       "2026-09-19T07:00Z",
+       "2026-09-20T07:00Z",
+       "2026-10-10T07:00Z",
+       "2026-10-11T07:00Z",
+       "2026-10-12T07:00Z",
+       "2026-10-17T07:00Z",
+       "2026-10-18T07:00Z",
+       "2026-10-19T07:00Z",
+       "2026-10-23T07:00Z",
+       "2026-10-24T07:00Z",
+       "2026-10-25T07:00Z",
+       "2026-10-31T07:00Z",
+       "2026-11-01T07:00Z",
+       "2026-11-02T08:00Z",
+       "2026-11-06T08:00Z",
+       "2026-11-07T08:00Z",
+       "2026-11-08T08:00Z",
+       "2026-11-21T08:00Z",
+       "2026-11-22T08:00Z",
+       "2026-11-23T08:00Z",
+       "2026-11-27T08:00Z",
+       "2026-11-28T08:00Z",
+       "2026-11-29T08:00Z",
+       "2026-12-01T08:00Z",
+       "2026-12-02T08:00Z",
+       "2026-12-03T08:00Z",
+       "2026-12-05T08:00Z",
+       "2026-12-06T08:00Z",
+       "2026-12-12T08:00Z",
+       "2026-12-13T08:00Z",
+       "2026-12-14T08:00Z",
+       "2026-12-19T08:00Z",
+       "2026-12-20T08:00Z",
+       "2026-12-21T08:00Z",
+       "2026-12-26T08:00Z",
+       "2026-12-27T08:00Z",
+       "2026-12-29T08:00Z",
+       "2026-12-30T08:00Z",
+       "2027-01-01T08:00Z",
+       "2027-01-02T08:00Z",
+       "2027-01-03T08:00Z",
+       "2027-01-05T08:00Z",
+       "2027-01-06T08:00Z",
+       "2027-01-07T08:00Z",
+       "2027-01-16T08:00Z",
+       "2027-01-17T08:00Z",
+       "2027-01-18T08:00Z",
+       "2027-01-23T08:00Z",
+       "2027-01-24T08:00Z",
+       "2027-01-25T08:00Z",
+       "2027-01-30T08:00Z",
+       "2027-01-31T08:00Z",
+       "2027-02-01T08:00Z",
+       "2027-02-06T08:00Z",
+       "2027-02-10T08:00Z",
+       "2027-02-20T08:00Z",
+       "2027-02-27T08:00Z",
+       "2027-03-03T08:00Z",
+       "2027-03-13T08:00Z",
+       "2027-03-20T07:00Z",
+       "2027-04-10T07:00Z",
+       "2027-04-17T07:00Z",
+       "2027-04-24T07:00Z",
+       "2027-05-01T07:00Z",
+       "2027-05-08T07:00Z",
+       "2027-05-15T07:00Z",
+       "2027-05-23T07:00Z",
+       "2027-05-30T07:00Z"
+      ],
+      "active": true,
+      "lastSyncedAt": "2026-12-18T09:08:16.180Z",
+      "coverage": {
+       "matches": 0,
+       "clubs": 0,
+       "dedicatedClubs": 0,
+       "standingsGroups": 0,
+       "hasData": false
+      }
+     }
+    ],
+    "events": []
+   },
+   "standings": {
+    "id": "700",
+    "name": "English Premier League",
+    "abbreviation": "Premier League",
+    "season": 2026,
+    "children": [
+     {
+      "id": "1",
+      "name": "2026-27 English Premier League",
+      "abbreviation": "2026-27 English Premier League",
+      "standings": {
+       "season": 2026,
+       "entries": [
+        {
+         "team": {
+          "id": "359",
+          "uid": "",
+          "slug": "",
+          "name": "Arsenal",
+          "displayName": "Arsenal",
+          "shortDisplayName": "Arsenal",
+          "abbreviation": "ARS",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/9ccb335946107299818e6e2c39c970c5941e70ba7c861595129b49086e82db79.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "1"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "13"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "34"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "12"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "25"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "4"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "10"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "1"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": {
+          "color": "#81D6AC",
+          "description": "Champions League",
+          "rank": 1
+         },
+         "rank": 1
+        },
+        {
+         "team": {
+          "id": "382",
+          "uid": "",
+          "slug": "",
+          "name": "Manchester City",
+          "displayName": "Manchester City",
+          "shortDisplayName": "Manchester City",
+          "abbreviation": "MNC",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/3e9f9da7593e8aa99216a4bc14803a632508cb323d3b7d010d2d7e72bdcf876d.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "3"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "10"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "28"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "20"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "30"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "4"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "8"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "2"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": {
+          "color": "#81D6AC",
+          "description": "Champions League",
+          "rank": 2
+         },
+         "rank": 2
+        },
+        {
+         "team": {
+          "id": "331",
+          "uid": "",
+          "slug": "",
+          "name": "Brighton & Hove Albion",
+          "displayName": "Brighton & Hove Albion",
+          "shortDisplayName": "Brighton & Hove Albion",
+          "abbreviation": "BHA",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/579aefa8cd8b24f6e283e5715bd28d2ac88d279f96053658e2c62b723c62e216.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "4"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "17"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "27"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "11"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "28"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "3"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "8"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "3"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": {
+          "color": "#81D6AC",
+          "description": "Champions League",
+          "rank": 3
+         },
+         "rank": 3
+        },
+        {
+         "team": {
+          "id": "364",
+          "uid": "",
+          "slug": "",
+          "name": "Liverpool",
+          "displayName": "Liverpool",
+          "shortDisplayName": "Liverpool",
+          "abbreviation": "LIV",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/500f02856e36a79ab0127ef0d1eeb269a34a33f2b01d9624808e2782b50b3b91.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "3"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "6"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "26"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "15"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "21"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "5"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "7"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "4"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": {
+          "color": "#81D6AC",
+          "description": "Champions League",
+          "rank": 4
+         },
+         "rank": 4
+        },
+        {
+         "team": {
+          "id": "337",
+          "uid": "",
+          "slug": "",
+          "name": "Brentford",
+          "displayName": "Brentford",
+          "shortDisplayName": "Brentford",
+          "abbreviation": "BRE",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/203c7c849efeee5453c93bf4c114dd55426600c53768945f7a1b10ab927fab8c.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "2"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "15"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "25"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "13"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "28"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "7"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "6"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "5"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": {
+          "color": "##B5E7CE",
+          "description": "Europa League",
+          "rank": 5
+         },
+         "rank": 5
+        },
+        {
+         "team": {
+          "id": "306",
+          "uid": "",
+          "slug": "",
+          "name": "Hull City",
+          "displayName": "Hull City",
+          "shortDisplayName": "Hull City",
+          "abbreviation": "HUL",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/c5a54139254286cc14083b8103a7789c3227b9cef12ee7ecfd2a6cc2a8203f11.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "3"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "7"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "24"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "14"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "21"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "6"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "6"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "6"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 6
+        },
+        {
+         "team": {
+          "id": "357",
+          "uid": "",
+          "slug": "",
+          "name": "Leeds United",
+          "displayName": "Leeds United",
+          "shortDisplayName": "Leeds United",
+          "abbreviation": "LEE",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/369e54f9761c1ee183d1a08ed4d6a4114d84d702014ab8c62dc538e39ee13f55.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "3"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "7"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "24"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "12"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "19"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "6"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "6"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "7"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 7
+        },
+        {
+         "team": {
+          "id": "363",
+          "uid": "",
+          "slug": "",
+          "name": "Chelsea",
+          "displayName": "Chelsea",
+          "shortDisplayName": "Chelsea",
+          "abbreviation": "CHE",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/eaabb3995384efc089bf9bd4489168c3aedbd7c2c23479ccec0d4591d0392bb3.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "6"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "3"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "23"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "27"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "30"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "2"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "7"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "8"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 8
+        },
+        {
+         "team": {
+          "id": "362",
+          "uid": "",
+          "slug": "",
+          "name": "Aston Villa",
+          "displayName": "Aston Villa",
+          "shortDisplayName": "Aston Villa",
+          "abbreviation": "AVL",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/c275d579f1b7a4d5ce0b892886ae336c5b726ef78aefa812ecaece0a03a4b495.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "3"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "4"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "22"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "23"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "27"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "7"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "5"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "9"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 9
+        },
+        {
+         "team": {
+          "id": "361",
+          "uid": "",
+          "slug": "",
+          "name": "Newcastle United",
+          "displayName": "Newcastle United",
+          "shortDisplayName": "Newcastle United",
+          "abbreviation": "NEW",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/062eabdac65b09d2b51edc480f26d48c83db2b309299c129d6d4ddc9a92c6725.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "5"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "1"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "22"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "20"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "21"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "4"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "6"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "10"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 10
+        },
+        {
+         "team": {
+          "id": "349",
+          "uid": "",
+          "slug": "",
+          "name": "AFC Bournemouth",
+          "displayName": "AFC Bournemouth",
+          "shortDisplayName": "AFC Bournemouth",
+          "abbreviation": "BOU",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/9755380ff022d7fdd9b1f58eac02c3f9ba75f9bd58e519da5df8339fb891bd26.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "5"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "0"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "22"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "21"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "21"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "4"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "6"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "11"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 11
+        },
+        {
+         "team": {
+          "id": "367",
+          "uid": "",
+          "slug": "",
+          "name": "Tottenham Hotspur",
+          "displayName": "Tottenham Hotspur",
+          "shortDisplayName": "Tottenham Hotspur",
+          "abbreviation": "TOT",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/9732b8bccc164215e1eb77e792d670dfc7528b5d050de5838a0ea552dad170b8.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "5"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "1"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "20"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "15"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "16"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "5"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "5"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "12"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 12
+        },
+        {
+         "team": {
+          "id": "368",
+          "uid": "",
+          "slug": "",
+          "name": "Everton",
+          "displayName": "Everton",
+          "shortDisplayName": "Everton",
+          "abbreviation": "EVE",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/9e98bf04b25c96dec9a8a79175cd6ef9674471acb42c0e42441df19fb2c12f79.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "5"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "-4"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "18"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "21"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "17"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "6"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "4"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "13"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 13
+        },
+        {
+         "team": {
+          "id": "393",
+          "uid": "",
+          "slug": "",
+          "name": "Nottingham Forest",
+          "displayName": "Nottingham Forest",
+          "shortDisplayName": "Nottingham Forest",
+          "abbreviation": "NFO",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/52828a7365f3d2f853be579b5789c014cc70c67776f083bb0281fd4597f457d2.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "6"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "-5"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "15"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "20"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "15"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "6"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "3"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "14"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 14
+        },
+        {
+         "team": {
+          "id": "388",
+          "uid": "",
+          "slug": "",
+          "name": "Coventry City",
+          "displayName": "Coventry City",
+          "shortDisplayName": "Coventry City",
+          "abbreviation": "COV",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/4100d528b6952b6fccbc0f75941f2363bb3490b563a57be1fa7cbf8ab1e02ff4.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "10"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "-17"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "15"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "33"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "16"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "0"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "5"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "15"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 15
+        },
+        {
+         "team": {
+          "id": "370",
+          "uid": "",
+          "slug": "",
+          "name": "Fulham",
+          "displayName": "Fulham",
+          "shortDisplayName": "Fulham",
+          "abbreviation": "FUL",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/dd4bf81d56f200e322d1ff8af141c848fbcaf3fec749a3fc298b056a4fba52c8.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "6"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "-5"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "13"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "20"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "15"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "7"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "2"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "16"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 16
+        },
+        {
+         "team": {
+          "id": "366",
+          "uid": "",
+          "slug": "",
+          "name": "Sunderland",
+          "displayName": "Sunderland",
+          "shortDisplayName": "Sunderland",
+          "abbreviation": "SUN",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/8e3cdeb9baad552f4433ab79f3c0a7a49a317dbfb0be19e1dea17f82298fdd01.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "8"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "-11"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "13"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "23"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "12"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "4"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "3"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "17"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": null,
+         "rank": 17
+        },
+        {
+         "team": {
+          "id": "373",
+          "uid": "",
+          "slug": "",
+          "name": "Ipswich Town",
+          "displayName": "Ipswich Town",
+          "shortDisplayName": "Ipswich Town",
+          "abbreviation": "IPS",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/3ae4d86323ba5323c7c610ee4dd79d06eae57c922beea09667b9e6a00af6e912.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "9"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "-13"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "12"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "31"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "18"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "3"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "3"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "18"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": {
+          "color": "#FF7F84",
+          "description": "Relegation",
+          "rank": 18
+         },
+         "rank": 18
+        },
+        {
+         "team": {
+          "id": "360",
+          "uid": "",
+          "slug": "",
+          "name": "Manchester United",
+          "displayName": "Manchester United",
+          "shortDisplayName": "Manchester United",
+          "abbreviation": "MAN",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/664d0eb3b134308f941da8e6382e20f9650d14b4c94b955d3161493c39bcf33f.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "8"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "-13"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "11"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "32"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "19"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "5"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "2"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "19"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": {
+          "color": "#FF7F84",
+          "description": "Relegation",
+          "rank": 19
+         },
+         "rank": 19
+        },
+        {
+         "team": {
+          "id": "384",
+          "uid": "",
+          "slug": "",
+          "name": "Crystal Palace",
+          "displayName": "Crystal Palace",
+          "shortDisplayName": "Crystal Palace",
+          "abbreviation": "CRY",
+          "country": "",
+          "city": "",
+          "logo": "https://worldcup26.ir/media/clubs/657171029f885e2a97934664cf9fd4f8403fed5dfa66a4558d913c95c9d2f7bc.png",
+          "logos": [],
+          "color": "",
+          "alternateColor": "",
+          "venue": null,
+          "isActive": true,
+          "catalogSource": "club-catalog"
+         },
+         "stats": [
+          {
+           "name": "gamesPlayed",
+           "abbreviation": "gamesPlayed",
+           "displayValue": "15"
+          },
+          {
+           "name": "losses",
+           "abbreviation": "losses",
+           "displayValue": "10"
+          },
+          {
+           "name": "pointDifferential",
+           "abbreviation": "pointDifferential",
+           "displayValue": "-16"
+          },
+          {
+           "name": "points",
+           "abbreviation": "points",
+           "displayValue": "11"
+          },
+          {
+           "name": "pointsAgainst",
+           "abbreviation": "pointsAgainst",
+           "displayValue": "36"
+          },
+          {
+           "name": "pointsFor",
+           "abbreviation": "pointsFor",
+           "displayValue": "20"
+          },
+          {
+           "name": "ties",
+           "abbreviation": "ties",
+           "displayValue": "2"
+          },
+          {
+           "name": "wins",
+           "abbreviation": "wins",
+           "displayValue": "3"
+          },
+          {
+           "name": "advanced",
+           "abbreviation": "advanced",
+           "displayValue": "0"
+          },
+          {
+           "name": "deductions",
+           "abbreviation": "deductions",
+           "displayValue": "0"
+          },
+          {
+           "name": "ppg",
+           "abbreviation": "ppg",
+           "displayValue": "0"
+          },
+          {
+           "name": "rank",
+           "abbreviation": "rank",
+           "displayValue": "20"
+          },
+          {
+           "name": "rankChange",
+           "abbreviation": "rankChange",
+           "displayValue": "0"
+          }
+         ],
+         "note": {
+          "color": "#FF7F84",
+          "description": "Relegation",
+          "rank": 20
+         },
+         "rank": 20
+        }
+       ]
+      },
+      "lastSyncedAt": "2026-12-18T08:18:00.725Z"
+     }
+    ]
+   }
+  },
+  "open_matchday": {
+   "csv": {
+    "ALB_1_abissnet-superiore": "gw,date,time,home,away,ft_home,ft_away,ft_result,ht_home,ht_away,ht_result,home_shots,away_shots,home_target,away_target,home_fouls,away_fouls,home_corners,away_corners,home_corners_1h,away_corners_1h,home_corners_2h,away_corners_2h,home_yellow,away_yellow,home_red,away_red,goal_minutes,source\r\n1,2026-08-21,20:00,Vllaznia,Skenderbeu,2,2,D,,,,,,,,,,,,,,,,,,,,,soccerway\r\n1,2026-08-22,15:00,Laci,AF Elbasani,1,1,D,,,,,,,,,,,,,,,,,,,,,soccerway\r\n1,2026-08-22,15:00,Partizani,Teuta,0,0,D,,,,,,,,,,,,,,,,,,,,,soccerway\r\n1,2026-08-23,20:00,Dinamo City,Vora,0,1,A,,,,,,,,,,,,,,,,,,,,,soccerway\r\n1,2026-08-23,20:00,Egnatia,KF Tirana,3,0,H,,,,,,,,,,,,,,,,,,,,,soccerway\r\n2,2026-08-29,17:30,AF Elbasani,Vllaznia,1,1,D,,,,,,,,,,,,,,,,,,,,,soccerway\r\n2,2026-08-29,17:30,Partizani,Laci,1,2,A,,,,,,,,,,,,,,,,,,,,,soccerway\r\n2,2026-08-30,20:00,Teuta,KF Tirana,3,1,H,,,,,,,,,,,,,,,,,,,,,soccerway\r\n2,2026-08-31,15:00,Vora,Egnatia,1,3,A,,,,,,,,,,,,,,,,,,,,,soccerway\r\n2,2026-08-31,20:00,Skenderbeu,Dinamo City,0,1,A",
+    "ARG_1_liga-profesional": "gw,date,time,home,away,ft_home,ft_away,ft_result,ht_home,ht_away,ht_result,home_shots,away_shots,home_target,away_target,home_fouls,away_fouls,home_corners,away_corners,home_corners_1h,away_corners_1h,home_corners_2h,away_corners_2h,home_yellow,away_yellow,home_red,away_red,goal_minutes,source\r\n1,2026-01-22,00:00,Banfield,Huracán,1,1,D,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-01-22,00:00,Unión (Santa Fe),Platense,0,0,D,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-01-22,21:00,Aldosivi,Defensa y Justicia,0,0,D,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-01-23,00:00,Independiente,Estudiantes de La Plata,1,1,D,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-01-23,02:15,Central Córdoba (Santiago del Estero),Gimnasia (Mendoza),0,1,A,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-01-23,02:15,Instituto (Córdoba),Vélez Sarsfield,0,1,A,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-01-23,23:00,San Lorenzo,Lanús,2,3,A,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-01-24,02:15,Independiente Rivadavia,Atlético Tucumán,2,1,H,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-01-24,02:15,Talleres (Córdob",
+    "ARG_2_primera-nacional": "gw,date,time,home,away,ft_home,ft_away,ft_result,ht_home,ht_away,ht_result,home_shots,away_shots,home_target,away_target,home_fouls,away_fouls,home_corners,away_corners,home_corners_1h,away_corners_1h,home_corners_2h,away_corners_2h,home_yellow,away_yellow,home_red,away_red,goal_minutes,source\r\n1,2026-02-13,21:30,San Miguel,Central Norte,1,0,H,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-02-14,00:00,Colón (Santa Fe),Deportivo Madryn,2,1,H,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-02-14,01:00,Atletico Rafaela,Almagro,0,0,D,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-02-14,01:30,Godoy Cruz Antonio Tomba,Ciudad de Bolívar,1,1,D,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-02-14,02:00,Gimnasia y Tiro (Salta),Colegiales,2,1,H,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-02-14,21:00,Acassuso,Chaco For Ever,2,0,H,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-02-14,21:00,All Boys,Mitre (Santiago del Estero),2,1,H,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-02-14,21:00,Deportivo Morón,Defensores de Belgrano,1,1,D,,,,,,,,,,,,,,,,,,,,,espn\r\n1,2026-02-14,21:00,San Telmo,Ferro"
+   },
+   "headers": {
+    "ALB_1_abissnet-superiore": [
+     "gw",
+     "date",
+     "time",
+     "home",
+     "away",
+     "ft_home",
+     "ft_away",
+     "ft_result",
+     "ht_home",
+     "ht_away",
+     "ht_result",
+     "home_shots"
+    ],
+    "ARG_1_liga-profesional": [
+     "gw",
+     "date",
+     "time",
+     "home",
+     "away",
+     "ft_home",
+     "ft_away",
+     "ft_result",
+     "ht_home",
+     "ht_away",
+     "ht_result",
+     "home_shots"
+    ],
+    "ARG_2_primera-nacional": [
+     "gw",
+     "date",
+     "time",
+     "home",
+     "away",
+     "ft_home",
+     "ft_away",
+     "ft_result",
+     "ht_home",
+     "ht_away",
+     "ht_result",
+     "home_shots"
+    ]
+   }
+  },
+  "openfootball": {
+   "sample_paths": [
+    ".gitignore",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md"
+   ],
+   "readme": "# open-football\n\n> A curated map of open football (soccer) data: free datasets, free exports, and the essentials for working with them.\n\n[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)\n\nIf you want to start working with football data and don't want to pay for it, there is far more out there than people realise. This list grew out of the running notes kept while building [the Reep Register](https://github.com/withqwerty/reep), an open identity layer for football data. Access is sometimes just about knowing what exists and how to find the right pieces you need.\n\nEverything here is open: released by the provider, publicly dumped, or open source. Licences vary and are noted where they matter. **This list does not endorse scraping in violation of any site's terms of service.**\n\nOne honest gap worth naming: genuinely open event or tracking data from Africa, Asia, and South America barely"
+  },
+  "openfootball_json": {
+   "sample_paths": [
+    "2010-11/at.1.json",
+    "2010-11/at.2.json",
+    "2010-11/de.1.json",
+    "2010-11/en.1.json",
+    "2010-11/en.2.json",
+    "2010-11/en.3.json",
+    "2010-11/en.4.json",
+    "2011-12/at.1.json",
+    "2011-12/at.2.json",
+    "2011-12/de.1.json",
+    "2011-12/en.1.json",
+    "2011-12/en.2.json",
+    "2011-12/en.3.json",
+    "2011-12/en.4.json",
+    "2011-12/uefa.cl.json",
+    "2012-13/at.1.json",
+    "2012-13/at.2.json",
+    "2012-13/de.1.json",
+    "2012-13/de.2.json",
+    "2012-13/en.1.json"
+   ],
+   "readme": "## Frequently Asked Questions (& Answers)\n\nQ: When (and how often) do the football.json datasets get updated?\n\nA: The football.json datsets of the latest season (that is, 2026 & 2026/27) \nget auto-updated once a day (5 o'clock UTC) from the upstream Football.TXT datasets via a github action,\nsee the [action log @ yorobot/football.json](https://github.com/yorobot/football.json/actions) for details.\n\nNote, however,  for the upstream Football.TXT datasets for now there's no automatic (daily) update.\nSee [Updates / Contributions Welcome - Please Update the Football.TXT Sources](#updates--contributions-welcome---please-update-the-footballtxt-sources) for details.\n\n\n\n# football.json\n\nFree open public domain football (match fixtures & results) data in the JSON (JavaScript Object Notation)\ndata interchange format.\n\nLeagues include:\n\n- English Premier League, Championship, League One, League Two\n- Deutsche Bundesliga, 2. Bundesliga, 3. Liga\n- Spanish Primera División (\"La Liga\"), Segunda Divisi"
+  },
+  "football_csv": {
+   "index_head": "<!DOCTYPE html>\n<html lang=\"en-US\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n<!-- Begin Jekyll SEO tag v2.6.1 -->\n<title>football.csv - Open Public Domain Football Data | football.csv website &amp; documentation - Add your tools &amp; scripts here! Add your project here!</title>\n<meta name=\"generator\" content=\"Jekyll v3.9.0\" />\n<meta property=\"og:title\" content=\"football.csv - Open Public Domain Football Data\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta name=\"description\" content=\"football.csv website &amp; documentation - Add your tools &amp; scripts here"
+  },
+  "statsbomb_open_data": {
+   "competitions": [
+    {
+     "competition_id": 9,
+     "season_id": 281,
+     "country_name": "Germany",
+     "competition_name": "1. Bundesliga",
+     "competition_gender": "male",
+     "competition_youth": false,
+     "competition_international": false,
+     "season_name": "2023/2024",
+     "match_updated": "2024-09-28T20:46:38.893391",
+     "match_updated_360": "2025-11-15T23:17:41.827093",
+     "match_available_360": "2025-11-15T23:17:41.827093",
+     "match_available": "2024-09-28T20:46:38.893391"
+    },
+    {
+     "competition_id": 9,
+     "season_id": 27,
+     "country_name": "Germany",
+     "competition_name": "1. Bundesliga",
+     "competition_gender": "male",
+     "competition_youth": false,
+     "competition_international": false,
+     "season_name": "2015/2016",
+     "match_updated": "2024-05-19T11:11:14.192381",
+     "match_updated_360": null,
+     "match_available_360": null,
+     "match_available": "2024-05-19T11:11:14.192381"
+    }
+   ]
+  },
+  "open_football_project": {
+   "readme": "# 🏆 Matches API\n\nREST API built with **Spring Boot** and **Kotlin**, designed to provide football data,\nbetting odds, and analytical insights.\n\nIt's open source and easy to run locally or deploy.\n\nJoin the community, contribute, and build smarter sports tools.\n\n## 🚀 Features\n\n- 📅 Get **today's matches**\n- 📊 Access **match odds** (live & pre-match)\n- 🔍 Retrieve **match insights** (form, history)\n- 🏆 Browse **available leagues**\n- 📈 Historical data support\n\n---\n\n## ⚙️ Tech Stack\n\n- 💻 Kotlin (JVM)\n- 🌐 Spring Boot\n- 🛠 Gradle\n- 🐳 Docker\n\n---\n\n## 🧪 Getting Started\n\n### Prerequisites\n\n- Java\n- Gradle\n- Docker (optional)\n\n### Running Unit Tests\n\n```bash\n./gradlew clean test\n```\n\n### Running Locally\n\nThe API needs Redis for caching, and a real API key from [api-sports.io](https://api-sports.io) to fetch live football data.\n\n```bash\ndocker run -d -p 6379:6379 redis:7-alpine\n```\n\nSet your API key in `src/main/resources/application.yml` (`api-data.key`), or override it via environment variable (`A"
+  },
+  "open_football_map": {
+   "readme": "# open-football\n\n> A curated map of open football (soccer) data: free datasets, free exports, and the essentials for working with them.\n\n[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)\n\nIf you want to start working with football data and don't want to pay for it, there is far more out there than people realise. This list grew out of the running notes kept while building [the Reep Register](https://github.com/withqwerty/reep), an open identity layer for football data. Access is sometimes just about knowing what exists and how to find the right pieces you need.\n\nEverything here is open: released by the provider, publicly dumped, or open source. Licences vary and are noted where they matter. **This list does not endorse scraping in violation of any site's terms of service.**\n\nOne honest gap worth naming: genuinely open event or tracking data from Africa, Asia, and South America barely"
+  }
+ }
+}

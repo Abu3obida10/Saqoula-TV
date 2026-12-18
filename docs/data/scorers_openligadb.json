@@ -1,0 +1,710 @@
+{
+ "updated_at": "2026-12-18T11:09:31+02:00",
+ "source": "openligadb",
+ "competition": "Bundesliga",
+ "competition_ar": "الدوري الألماني",
+ "season": 2026,
+ "count": 186,
+ "players": [
+  {
+   "player": "P. Schick",
+   "team": "Bayer 04 Leverkusen",
+   "goals": 13,
+   "position": 1,
+   "source": "openligadb"
+  },
+  {
+   "player": "N. Füllkrug",
+   "team": "SV Werder Bremen",
+   "goals": 11,
+   "position": 2,
+   "source": "openligadb"
+  },
+  {
+   "player": "Younes Ebnoutalib",
+   "team": "Eintracht Frankfurt",
+   "goals": 8,
+   "position": 3,
+   "source": "openligadb"
+  },
+  {
+   "player": "I. Matanovic",
+   "team": "SC Freiburg",
+   "goals": 8,
+   "position": 4,
+   "source": "openligadb"
+  },
+  {
+   "player": "P. Tietz",
+   "team": "1. FSV Mainz 05",
+   "goals": 8,
+   "position": 5,
+   "source": "openligadb"
+  },
+  {
+   "player": "M. Olise",
+   "team": "FC Bayern München",
+   "goals": 7,
+   "position": 6,
+   "source": "openligadb"
+  },
+  {
+   "player": "M. Gregoritsch",
+   "team": "FC Augsburg",
+   "goals": 7,
+   "position": 7,
+   "source": "openligadb"
+  },
+  {
+   "player": "F. Nmecha",
+   "team": "Borussia Dortmund",
+   "goals": 7,
+   "position": 8,
+   "source": "openligadb"
+  },
+  {
+   "player": "S. El Mala",
+   "team": "1. FC Köln",
+   "goals": 6,
+   "position": 9,
+   "source": "openligadb"
+  },
+  {
+   "player": "Y. Suzuki",
+   "team": "SC Freiburg",
+   "goals": 6,
+   "position": 10,
+   "source": "openligadb"
+  },
+  {
+   "player": "J. Burkardt",
+   "team": "Eintracht Frankfurt",
+   "goals": 6,
+   "position": 11,
+   "source": "openligadb"
+  },
+  {
+   "player": "C. Nkunku",
+   "team": "RB Leipzig",
+   "goals": 6,
+   "position": 12,
+   "source": "openligadb"
+  },
+  {
+   "player": "Romulo",
+   "team": "RB Leipzig",
+   "goals": 6,
+   "position": 13,
+   "source": "openligadb"
+  },
+  {
+   "player": "A. Nusa",
+   "team": "RB Leipzig",
+   "goals": 5,
+   "position": 14,
+   "source": "openligadb"
+  },
+  {
+   "player": "S. Guirassy",
+   "team": "Borussia Dortmund",
+   "goals": 5,
+   "position": 15,
+   "source": "openligadb"
+  },
+  {
+   "player": "E. Demirovic",
+   "team": "VfB Stuttgart",
+   "goals": 5,
+   "position": 16,
+   "source": "openligadb"
+  },
+  {
+   "player": "M. Krattenmacher",
+   "team": "SV 07 Elversberg",
+   "goals": 5,
+   "position": 17,
+   "source": "openligadb"
+  },
+  {
+   "player": "S. Marino",
+   "team": "SC Paderborn 07",
+   "goals": 5,
+   "position": 18,
+   "source": "openligadb"
+  },
+  {
+   "player": "Luis Díaz",
+   "team": "FC Bayern München",
+   "goals": 4,
+   "position": 19,
+   "source": "openligadb"
+  },
+  {
+   "player": "Fabio Silva",
+   "team": "Borussia Dortmund",
+   "goals": 4,
+   "position": 20,
+   "source": "openligadb"
+  },
+  {
+   "player": "J. Scally",
+   "team": "Borussia Mönchengladbach",
+   "goals": 4,
+   "position": 21,
+   "source": "openligadb"
+  },
+  {
+   "player": "E. Dinkçi",
+   "team": "SV Werder Bremen",
+   "goals": 4,
+   "position": 22,
+   "source": "openligadb"
+  },
+  {
+   "player": "M. Eggestein",
+   "team": "SC Freiburg",
+   "goals": 4,
+   "position": 23,
+   "source": "openligadb"
+  },
+  {
+   "player": "F. Rieder",
+   "team": "FC Augsburg",
+   "goals": 4,
+   "position": 24,
+   "source": "openligadb"
+  },
+  {
+   "player": "H. Kane",
+   "team": "FC Bayern München",
+   "goals": 4,
+   "position": 25,
+   "source": "openligadb"
+  },
+  {
+   "player": "A. Caci",
+   "team": "1. FSV Mainz 05",
+   "goals": 4,
+   "position": 26,
+   "source": "openligadb"
+  },
+  {
+   "player": "W. Mohya",
+   "team": "Borussia Mönchengladbach",
+   "goals": 4,
+   "position": 27,
+   "source": "openligadb"
+  },
+  {
+   "player": "C. Baumgartner",
+   "team": "RB Leipzig",
+   "goals": 4,
+   "position": 28,
+   "source": "openligadb"
+  },
+  {
+   "player": "Francis Onyeka",
+   "team": "SV 07 Elversberg",
+   "goals": 4,
+   "position": 29,
+   "source": "openligadb"
+  },
+  {
+   "player": "D. Upamecano",
+   "team": "FC Bayern München",
+   "goals": 3,
+   "position": 30,
+   "source": "openligadb"
+  },
+  {
+   "player": "R. Baku",
+   "team": "RB Leipzig",
+   "goals": 3,
+   "position": 31,
+   "source": "openligadb"
+  },
+  {
+   "player": "R. Reitz",
+   "team": "RB Leipzig",
+   "goals": 3,
+   "position": 32,
+   "source": "openligadb"
+  },
+  {
+   "player": "A. Daghim",
+   "team": "TSG Hoffenheim",
+   "goals": 3,
+   "position": 33,
+   "source": "openligadb"
+  },
+  {
+   "player": "L. Petkov",
+   "team": "SV 07 Elversberg",
+   "goals": 3,
+   "position": 34,
+   "source": "openligadb"
+  },
+  {
+   "player": "C. Kofane",
+   "team": "Bayer 04 Leverkusen",
+   "goals": 3,
+   "position": 35,
+   "source": "openligadb"
+  },
+  {
+   "player": "A. Kade",
+   "team": "FC Augsburg",
+   "goals": 3,
+   "position": 36,
+   "source": "openligadb"
+  },
+  {
+   "player": "B. El Khannouss",
+   "team": "VfB Stuttgart",
+   "goals": 3,
+   "position": 37,
+   "source": "openligadb"
+  },
+  {
+   "player": "E. Fernández",
+   "team": "Bayer 04 Leverkusen",
+   "goals": 3,
+   "position": 38,
+   "source": "openligadb"
+  },
+  {
+   "player": "Ibrahim Maza",
+   "team": "Bayer 04 Leverkusen",
+   "goals": 3,
+   "position": 39,
+   "source": "openligadb"
+  },
+  {
+   "player": "R. Königsdörffer",
+   "team": "1. FSV Mainz 05",
+   "goals": 3,
+   "position": 40,
+   "source": "openligadb"
+  },
+  {
+   "player": "R. Fellhauer",
+   "team": "FC Augsburg",
+   "goals": 3,
+   "position": 41,
+   "source": "openligadb"
+  },
+  {
+   "player": "T. Gomis",
+   "team": "RB Leipzig",
+   "goals": 3,
+   "position": 42,
+   "source": "openligadb"
+  },
+  {
+   "player": "S. Tigges",
+   "team": "SC Paderborn 07",
+   "goals": 3,
+   "position": 43,
+   "source": "openligadb"
+  },
+  {
+   "player": "M. Muheim",
+   "team": "Hamburger SV",
+   "goals": 3,
+   "position": 44,
+   "source": "openligadb"
+  },
+  {
+   "player": "N. Brown",
+   "team": "FC Bayern München",
+   "goals": 3,
+   "position": 45,
+   "source": "openligadb"
+  },
+  {
+   "player": "M. Moore",
+   "team": "1. FC Köln",
+   "goals": 3,
+   "position": 46,
+   "source": "openligadb"
+  },
+  {
+   "player": "A. Moreira",
+   "team": "Bayer 04 Leverkusen",
+   "goals": 3,
+   "position": 47,
+   "source": "openligadb"
+  },
+  {
+   "player": "M. Bülter",
+   "team": "1. FC Köln",
+   "goals": 3,
+   "position": 48,
+   "source": "openligadb"
+  },
+  {
+   "player": "Noel Futkeu",
+   "team": "SV 07 Elversberg",
+   "goals": 3,
+   "position": 49,
+   "source": "openligadb"
+  },
+  {
+   "player": "J. Vagnoman",
+   "team": "VfB Stuttgart",
+   "goals": 2,
+   "position": 50,
+   "source": "openligadb"
+  },
+  {
+   "player": "Aleksandar Pavlovic",
+   "team": "FC Bayern München",
+   "goals": 2,
+   "position": 51,
+   "source": "openligadb"
+  },
+  {
+   "player": "T. Skarke",
+   "team": "1. FC Union Berlin",
+   "goals": 2,
+   "position": 52,
+   "source": "openligadb"
+  },
+  {
+   "player": "Thijs Dallinga",
+   "team": "1. FC Köln",
+   "goals": 2,
+   "position": 53,
+   "source": "openligadb"
+  },
+  {
+   "player": "Cole Campbell",
+   "team": "SV 07 Elversberg",
+   "goals": 2,
+   "position": 54,
+   "source": "openligadb"
+  },
+  {
+   "player": "Rodrigo Ribeiro",
+   "team": "FC Augsburg",
+   "goals": 2,
+   "position": 55,
+   "source": "openligadb"
+  },
+  {
+   "player": "G. Prömel",
+   "team": "VfB Stuttgart",
+   "goals": 2,
+   "position": 56,
+   "source": "openligadb"
+  },
+  {
+   "player": "T. Lemperle",
+   "team": "TSG Hoffenheim",
+   "goals": 2,
+   "position": 57,
+   "source": "openligadb"
+  },
+  {
+   "player": "H. Bolin",
+   "team": "Borussia Mönchengladbach",
+   "goals": 2,
+   "position": 58,
+   "source": "openligadb"
+  },
+  {
+   "player": "F. Keidel",
+   "team": "SV 07 Elversberg",
+   "goals": 2,
+   "position": 59,
+   "source": "openligadb"
+  },
+  {
+   "player": "M. Grüll",
+   "team": "SV Werder Bremen",
+   "goals": 2,
+   "position": 60,
+   "source": "openligadb"
+  },
+  {
+   "player": "S. Becker",
+   "team": "1. FSV Mainz 05",
+   "goals": 2,
+   "position": 61,
+   "source": "openligadb"
+  },
+  {
+   "player": "A. Aouchiche",
+   "team": "FC Schalke 04",
+   "goals": 2,
+   "position": 62,
+   "source": "openligadb"
+  },
+  {
+   "player": "A. Hložek",
+   "team": "TSG Hoffenheim",
+   "goals": 2,
+   "position": 63,
+   "source": "openligadb"
+  },
+  {
+   "player": "M. Mittelstädt",
+   "team": "VfB Stuttgart",
+   "goals": 2,
+   "position": 64,
+   "source": "openligadb"
+  },
+  {
+   "player": "Y. Engelhardt",
+   "team": "SC Freiburg",
+   "goals": 2,
+   "position": 65,
+   "source": "openligadb"
+  },
+  {
+   "player": "C. Uzun",
+   "team": "Eintracht Frankfurt",
+   "goals": 2,
+   "position": 66,
+   "source": "openligadb"
+  },
+  {
+   "player": "Lennart Karl",
+   "team": "FC Bayern München",
+   "goals": 2,
+   "position": 67,
+   "source": "openligadb"
+  },
+  {
+   "player": "I. Saibari",
+   "team": "FC Bayern München",
+   "goals": 2,
+   "position": 68,
+   "source": "openligadb"
+  },
+  {
+   "player": "D. Scherhant",
+   "team": "SC Freiburg",
+   "goals": 2,
+   "position": 69,
+   "source": "openligadb"
+  },
+  {
+   "player": "F. Neuhaus",
+   "team": "Borussia Mönchengladbach",
+   "goals": 2,
+   "position": 70,
+   "source": "openligadb"
+  },
+  {
+   "player": "S. Machino",
+   "team": "Borussia Mönchengladbach",
+   "goals": 2,
+   "position": 71,
+   "source": "openligadb"
+  },
+  {
+   "player": "N. Capaldo",
+   "team": "Hamburger SV",
+   "goals": 2,
+   "position": 72,
+   "source": "openligadb"
+  },
+  {
+   "player": " Poulsen, Yussuf",
+   "team": "Hamburger SV",
+   "goals": 2,
+   "position": 73,
+   "source": "openligadb"
+  },
+  {
+   "player": "R. Ache",
+   "team": "1. FC Köln",
+   "goals": 2,
+   "position": 74,
+   "source": "openligadb"
+  },
+  {
+   "player": "M. Beier",
+   "team": "Borussia Dortmund",
+   "goals": 2,
+   "position": 75,
+   "source": "openligadb"
+  },
+  {
+   "player": "L. Reis",
+   "team": "SV Werder Bremen",
+   "goals": 2,
+   "position": 76,
+   "source": "openligadb"
+  },
+  {
+   "player": "B. Conté",
+   "team": "TSG Hoffenheim",
+   "goals": 2,
+   "position": 77,
+   "source": "openligadb"
+  },
+  {
+   "player": "T. Moffi",
+   "team": "Hamburger SV",
+   "goals": 2,
+   "position": 78,
+   "source": "openligadb"
+  },
+  {
+   "player": "B. Hollerbach",
+   "team": "1. FSV Mainz 05",
+   "goals": 2,
+   "position": 79,
+   "source": "openligadb"
+  },
+  {
+   "player": "C. Führich",
+   "team": "VfB Stuttgart",
+   "goals": 2,
+   "position": 80,
+   "source": "openligadb"
+  },
+  {
+   "player": "E. Banzuzi",
+   "team": "RB Leipzig",
+   "goals": 2,
+   "position": 81,
+   "source": "openligadb"
+  },
+  {
+   "player": "K. Karaman",
+   "team": "FC Schalke 04",
+   "goals": 2,
+   "position": 82,
+   "source": "openligadb"
+  },
+  {
+   "player": "Lasse Günther",
+   "team": "SV 07 Elversberg",
+   "goals": 2,
+   "position": 83,
+   "source": "openligadb"
+  },
+  {
+   "player": "A. Prass",
+   "team": "TSG Hoffenheim",
+   "goals": 2,
+   "position": 84,
+   "source": "openligadb"
+  },
+  {
+   "player": "J. Haberer",
+   "team": "1. FC Union Berlin",
+   "goals": 2,
+   "position": 85,
+   "source": "openligadb"
+  },
+  {
+   "player": "Lee Jae-sung",
+   "team": "1. FSV Mainz 05",
+   "goals": 2,
+   "position": 86,
+   "source": "openligadb"
+  },
+  {
+   "player": "F. Asllani",
+   "team": "TSG Hoffenheim",
+   "goals": 2,
+   "position": 87,
+   "source": "openligadb"
+  },
+  {
+   "player": "M. Aebischer",
+   "team": "1. FC Union Berlin",
+   "goals": 2,
+   "position": 88,
+   "source": "openligadb"
+  },
+  {
+   "player": "J. Bah",
+   "team": "FC Augsburg",
+   "goals": 2,
+   "position": 89,
+   "source": "openligadb"
+  },
+  {
+   "player": "J. Njinmah",
+   "team": "SV Werder Bremen",
+   "goals": 2,
+   "position": 90,
+   "source": "openligadb"
+  },
+  {
+   "player": "F. Honorat",
+   "team": "Borussia Mönchengladbach",
+   "goals": 2,
+   "position": 91,
+   "source": "openligadb"
+  },
+  {
+   "player": "D. Zeitler",
+   "team": "SC Paderborn 07",
+   "goals": 2,
+   "position": 92,
+   "source": "openligadb"
+  },
+  {
+   "player": "A. Hlozek",
+   "team": "TSG Hoffenheim",
+   "goals": 2,
+   "position": 93,
+   "source": "openligadb"
+  },
+  {
+   "player": "J. Vagnoman",
+   "team": "FC Bayern München",
+   "goals": 1,
+   "position": 94,
+   "source": "openligadb"
+  },
+  {
+   "player": "Emmanuel Latte Lath",
+   "team": "1. FC Union Berlin",
+   "goals": 1,
+   "position": 95,
+   "source": "openligadb"
+  },
+  {
+   "player": "L. Querfeld",
+   "team": "1. FC Union Berlin",
+   "goals": 1,
+   "position": 96,
+   "source": "openligadb"
+  },
+  {
+   "player": "O. Kabak",
+   "team": "TSG Hoffenheim",
+   "goals": 1,
+   "position": 97,
+   "source": "openligadb"
+  },
+  {
+   "player": "David Mokwa Ntusu",
+   "team": "SV 07 Elversberg",
+   "goals": 1,
+   "position": 98,
+   "source": "openligadb"
+  },
+  {
+   "player": "Giannis Konstantelias",
+   "team": "Borussia Dortmund",
+   "goals": 1,
+   "position": 99,
+   "source": "openligadb"
+  },
+  {
+   "player": "D. Stalmach",
+   "team": "SV Werder Bremen",
+   "goals": 1,
+   "position": 100,
+   "source": "openligadb"
+  }
+ ]
+}
