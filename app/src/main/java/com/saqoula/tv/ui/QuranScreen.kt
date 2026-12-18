@@ -193,7 +193,7 @@ fun QuranScreen(
                     modifier = Modifier.weight(1f),
                 )
                 ChipButton(label = "المصحف", selected = false, onAction = { mode = "mushaf" })
-                ChipButton(label = "التلاوة", selected = true, onAction = {})
+                ChipButton(label = "التلاوة", selected = true, onAction = { surahQuery = "" })
                 ChipButton(label = "الإذاعات", selected = false, onAction = onOpenRadios)
             }
 
@@ -346,6 +346,14 @@ private fun RecitersColumn(
         if (loading && reciters.isEmpty()) {
             Text(
                 text = "بنحضّر القايمة…",
+                color = Muted,
+                fontSize = SaqoulaType.body,
+            )
+            return@Column
+        }
+        if (reciters.isEmpty()) {
+            Text(
+                text = "مفيش قرّاء متاحين دلوقتي — جرّب «رجوع» وبعدين افتح تاني",
                 color = Muted,
                 fontSize = SaqoulaType.body,
             )

@@ -75,7 +75,7 @@ fun PrayerSettingsScreen(onBack: () -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(46.dp)
+                    .height(42.dp)
                     .zIndex(1f)
                     .clipToBounds()
                     .background(DeepNavy),
