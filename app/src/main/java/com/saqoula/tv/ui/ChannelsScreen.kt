@@ -78,6 +78,10 @@ import com.saqoula.tv.ui.theme.SoftWhite
 import java.util.Locale
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
 
 /**
  * 0.73.0 — شاشة «القنوات» الكاملة.
@@ -183,10 +187,69 @@ fun ChannelsScreen(
     }
 
     Box(modifier = Modifier.fillMaxSize().background(DeepNavy)) {
-        Column(
+        val listState = rememberLazyListState()
+        val headerHidden = rememberHeaderHidden(listState)
+        var headerPx by remember { mutableIntStateOf(0) }
+        val headerDp = with(LocalDensity.current) { headerPx.toDp() }
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 8.dp, vertical = 6.dp),
+        ) {
+            when {
+                loading -> Text(
+                    text = "بنجيب القنوات…",
+                    color = Muted,
+                    fontSize = 12.sp,
+                    modifier = Modifier.padding(top = headerDp),
+                )
+
+                emptyCatalog -> Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text(
+                        text = "قايمة القنوات مش واصلة — اتأكد من النت وجرب تاني",
+                        color = Muted,
+                        fontSize = 12.sp,
+                        modifier = Modifier.weight(1f),
+                    )
+                    ChannelsBackChip(label = "جرب تاني", onAction = { attempt += 1 })
+                }
+
+                visible.isEmpty() -> Text(
+                    text = "مفيش قناة بالاسم ده — جرب اسم تاني",
+                    color = Muted,
+                    fontSize = 12.sp,
+                    modifier = Modifier.padding(top = headerDp),
+                )
+
+                else -> LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize().clipToBounds(),
+                    contentPadding = PaddingValues(top = headerDp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    items(visible, key = { it.id }) { channel ->
+                        ChannelCard(
+                            channel = channel,
+                            busy = busyId == channel.id,
+                            onWatch = { onWatch(channel) },
+                        )
+                    }
+                }
+            }
+
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 8.dp, end = 8.dp, top = 6.dp)
+                .zIndex(1f)
+                .onSizeChanged { headerPx = it.height }
+                .collapseOnScroll(headerHidden)
+                .background(DeepNavy),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Row(
@@ -248,48 +311,6 @@ fun ChannelsScreen(
                                     filter.satellite
                                 }
                             },
-                        )
-                    }
-                }
-            }
-
-            when {
-                loading -> Text(
-                    text = "بنجيب القنوات…",
-                    color = Muted,
-                    fontSize = 12.sp,
-                )
-
-                emptyCatalog -> Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = "قايمة القنوات مش واصلة — اتأكد من النت وجرب تاني",
-                        color = Muted,
-                        fontSize = 12.sp,
-                        modifier = Modifier.weight(1f),
-                    )
-                    ChannelsBackChip(label = "جرب تاني", onAction = { attempt += 1 })
-                }
-
-                visible.isEmpty() -> Text(
-                    text = "مفيش قناة بالاسم ده — جرب اسم تاني",
-                    color = Muted,
-                    fontSize = 12.sp,
-                )
-
-                else -> LazyColumn(
-                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
-                    contentPadding = PaddingValues(top = 0.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    items(visible, key = { it.id }) { channel ->
-                        ChannelCard(
-                            channel = channel,
-                            busy = busyId == channel.id,
-                            onWatch = { onWatch(channel) },
                         )
                     }
                 }

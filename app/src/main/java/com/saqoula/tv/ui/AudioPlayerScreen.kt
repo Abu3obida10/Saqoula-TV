@@ -77,6 +77,8 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlinx.coroutines.delay
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.zIndex
 
 private data class AudioStyle(
     val label: String,
@@ -959,22 +961,44 @@ private fun PlaylistPanel(
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
+    val headerHidden = rememberHeaderHidden(listState)
     LaunchedEffect(queue.size) {
         if (queue.isNotEmpty()) {
             runCatching { listState.scrollToItem(currentIndex.coerceIn(0, queue.size - 1)) }
         }
     }
     val shape = RoundedCornerShape(14.dp)
-    Column(
+    Box(
         modifier = modifier
             .clip(shape)
             .background(Color(0xB30B1220), shape)
             .border(1.dp, accent.copy(alpha = 0.35f), shape)
             .padding(6.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            state = listState,
+            contentPadding = PaddingValues(top = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            itemsIndexed(items = queue) { index, track ->
+                PlaylistRow(
+                    index = index,
+                    track = track,
+                    current = index == currentIndex,
+                    accent = accent,
+                    onClick = { AudioPlayback.playIndex(index) },
+                )
+            }
+        }
         Row(
-            modifier = Modifier.fillMaxWidth().height(28.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(28.dp)
+                .align(Alignment.TopStart)
+                .zIndex(1f)
+                .collapseOnScroll(headerHidden)
+                .background(Color(0xB30B1220)),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -991,21 +1015,6 @@ private fun PlaylistPanel(
                 fontSize = 12.sp,
                 maxLines = 1,
             )
-        }
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth().weight(1f),
-            state = listState,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            itemsIndexed(items = queue) { index, track ->
-                PlaylistRow(
-                    index = index,
-                    track = track,
-                    current = index == currentIndex,
-                    accent = accent,
-                    onClick = { AudioPlayback.playIndex(index) },
-                )
-            }
         }
     }
 }

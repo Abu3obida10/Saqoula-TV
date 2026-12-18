@@ -93,6 +93,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.foundation.lazy.rememberLazyListState
 
 /**
  * 0.65.0 — «الإعدادات» بقت شاشة كاملة بتسعة أقسام (قايمة جنب + محتوى)،
@@ -132,8 +133,10 @@ fun SettingsScreen(
     var sectionId by remember { mutableStateOf(SECTIONS.first().id) }
     var note by remember { mutableStateOf<String?>(null) }
 
+    val listState = rememberLazyListState()
+    val headerHidden = rememberHeaderHidden(listState)
     GradientBackdrop {
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 8.dp),
@@ -142,7 +145,9 @@ fun SettingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(42.dp)
+                    .align(Alignment.TopStart)
                     .zIndex(1f)
+                    .collapseOnScroll(headerHidden)
                     .clipToBounds()
                     .background(DeepNavy),
                 verticalAlignment = Alignment.CenterVertically,
@@ -167,12 +172,12 @@ fun SettingsScreen(
             }
 
             Row(
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                modifier = Modifier.fillMaxSize(),
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
                 LazyColumn(
                     modifier = Modifier.weight(0.62f).fillMaxHeight().clipToBounds(),
-                    contentPadding = PaddingValues(top = 0.dp),
+                    contentPadding = PaddingValues(top = 42.dp),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
                 ) {
                     items(SECTIONS) { section ->
@@ -188,8 +193,9 @@ fun SettingsScreen(
                 }
 
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier.weight(1.45f).fillMaxHeight().clipToBounds(),
-                    contentPadding = PaddingValues(top = 0.dp),
+                    contentPadding = PaddingValues(top = 42.dp),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
                     item {

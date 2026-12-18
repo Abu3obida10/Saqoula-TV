@@ -53,6 +53,7 @@ import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
+import androidx.compose.foundation.lazy.rememberLazyListState
 
 /**
  * شاشة «المفضلة» — كل فريق مفضل له قسم لوحده:
@@ -89,18 +90,21 @@ fun FavoritesScreen(
         }
     }
 
+    val listState = rememberLazyListState()
+    val headerHidden = rememberHeaderHidden(listState)
     GradientBackdrop {
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(HEADER_HEIGHT_DP.dp)
+                    .align(Alignment.TopStart)
                     .zIndex(1f)
+                    .collapseOnScroll(headerHidden)
                     .clipToBounds()
                     .background(DeepNavy)
                     .padding(horizontal = SaqoulaSpace.S8),
@@ -137,12 +141,13 @@ fun FavoritesScreen(
                     actionLabel = "رجوع للمباريات",
                     onAction = onBack,
                     tech = "saqoula_favorites • 0 فريق",
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier.fillMaxSize().padding(top = (HEADER_HEIGHT_DP + 8).dp),
                 )
             } else {
                 LazyColumn(
-                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
-                    contentPadding = PaddingValues(bottom = SaqoulaSpace.S8),
+                    state = listState,
+                    modifier = Modifier.fillMaxSize().clipToBounds(),
+                    contentPadding = PaddingValues(top = (HEADER_HEIGHT_DP + 8).dp, bottom = SaqoulaSpace.S8),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
                 ) {
                     favorites.forEach { team ->

@@ -53,6 +53,8 @@ import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SoftWhite
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 
 /**
  * شاشة «الترتيب» — 0.80.0 (سكرين شوت صاحب المشروع، الدوري المصري).
@@ -122,6 +124,8 @@ fun StandingsScreen(
     onBack: () -> Unit,
 ) {
     BackHandler { onBack() }
+    val listState = rememberLazyListState()
+    val headerHidden = rememberHeaderHidden(listState)
 
     var tables by remember { mutableStateOf<List<CompetitionTable>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
@@ -173,6 +177,7 @@ fun StandingsScreen(
 
                 showingRestList -> RestTablesList(
                     rest = rest,
+                    listState = listState,
                     modifier = Modifier.fillMaxSize(),
                     onPick = { index -> restIndex = index },
                 )
@@ -188,6 +193,7 @@ fun StandingsScreen(
 
                 else -> StandingsTable(
                     table = table,
+                    listState = listState,
                     modifier = Modifier.fillMaxSize(),
                     onOpenTeam = onOpenTeam,
                 )
@@ -198,6 +204,7 @@ fun StandingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .zIndex(1f)
+                    .collapseOnScroll(headerHidden)
                     .background(DeepNavy),
             ) {
                 StandingsHeader(
@@ -328,11 +335,13 @@ private fun StandingsHeader(
 @Composable
 private fun StandingsTable(
     table: CompetitionTable,
+    listState: LazyListState,
     modifier: Modifier,
     onOpenTeam: (String, String?) -> Unit,
 ) {
     val rows = table.rows
     LazyColumn(
+        state = listState,
         modifier = modifier.clipToBounds(),
         contentPadding = PaddingValues(top = TopInset),
         verticalArrangement = Arrangement.spacedBy(RowSpacing),
@@ -351,10 +360,12 @@ private fun StandingsTable(
 @Composable
 private fun RestTablesList(
     rest: List<CompetitionTable>,
+    listState: LazyListState,
     modifier: Modifier,
     onPick: (Int) -> Unit,
 ) {
     LazyColumn(
+        state = listState,
         modifier = modifier.clipToBounds(),
         contentPadding = PaddingValues(top = TopInset),
         verticalArrangement = Arrangement.spacedBy(RowSpacing),

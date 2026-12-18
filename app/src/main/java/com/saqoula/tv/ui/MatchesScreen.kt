@@ -73,6 +73,7 @@ import java.time.chrono.HijrahDate
 import java.time.format.DateTimeFormatter
 import java.time.format.DecimalStyle
 import java.util.Locale
+import androidx.compose.runtime.mutableIntStateOf
 
 private val GroupRowHeight = 22.dp
 private val DayRowHeight = 24.dp
@@ -306,11 +307,17 @@ fun MatchesScreen(
         // 0.61.2: مفيش أي فراغ فوق الهيدر ولا على الجنبين غير 8dp، والهيدر
         // والتبويبات باند صلب فوق القايمة (zIndex 1f) والقايمة نفسها مقصوصة
         // (clipToBounds)، فمفيش كارت بيعدي من تحتهم.
-        Column(modifier = Modifier.fillMaxSize()) {
+        val matchHeaderHidden = rememberHeaderHidden(listState)
+        var matchHeaderPx by remember { mutableIntStateOf(0) }
+        val matchHeaderDp = with(LocalDensity.current) { matchHeaderPx.toDp() }
+        Box(modifier = Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .align(Alignment.TopStart)
                     .zIndex(1f)
+                    .onSizeChanged { matchHeaderPx = it.height }
+                    .collapseOnScroll(matchHeaderHidden)
                     .background(DeepNavy),
             ) {
                 Row(
@@ -433,8 +440,7 @@ fun MatchesScreen(
 
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
+                    .fillMaxSize()
                     .clipToBounds()
                     .background(DeepNavy)
                     .padding(horizontal = SaqoulaSpace.S8),
@@ -444,17 +450,18 @@ fun MatchesScreen(
                         text = "بنجيب كل المباريات…",
                         color = Muted,
                         fontSize = MetaSize,
+                        modifier = Modifier.padding(top = matchHeaderDp),
                     )
 
                     failed && fixtures.isEmpty() -> ErrorPanelState(
                         title = "كل المباريات مش واصلة",
                         message = FriendlyError.noConnection(),
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.fillMaxSize().padding(top = matchHeaderDp),
                         onRetry = { attempt += 1 },
                     )
 
                     rows.isEmpty() -> Column(
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.fillMaxSize().padding(top = matchHeaderDp),
                         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                     ) {
                         if (activeFilter != MatchesFilter.All) {
@@ -496,8 +503,8 @@ fun MatchesScreen(
                         state = listState,
                         modifier = Modifier.fillMaxSize().clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
-                        // 0.61.2: 4dp بس من فوق، والقايمة مقصوصة تحت الهيدر
-                        contentPadding = PaddingValues(top = 0.dp, bottom = SaqoulaSpace.S4),
+                        // 0.90.9: القايمة تحت الهيدر وهي في الأول، وبتاخد المساحة كلها لما الهيدر يختفي
+                        contentPadding = PaddingValues(top = matchHeaderDp, bottom = SaqoulaSpace.S4),
                     ) {
                         itemsIndexed(
                             items = rows,

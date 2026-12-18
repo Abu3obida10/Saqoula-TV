@@ -60,6 +60,7 @@ import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SoftWhite
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import androidx.compose.foundation.lazy.rememberLazyListState
 
 /**
  * شاشة «الهدافين» — 0.79.0.
@@ -115,6 +116,8 @@ fun TopScorersScreen(onBack: () -> Unit) {
     var loading by remember { mutableStateOf(true) }
     var attempt by remember { mutableStateOf(0) }
     var openedPlayer by remember { mutableStateOf<PlayerStatRow?>(null) }
+    val listState = rememberLazyListState()
+    val headerHidden = rememberHeaderHidden(listState)
 
     BackHandler {
         if (openedPlayer != null) openedPlayer = null else onBack()
@@ -161,6 +164,7 @@ fun TopScorersScreen(onBack: () -> Unit) {
                 // ------------- القايمة (بتعدّي تحت الهيدر بالـ padding) -------------
                 when {
                     table != null && rows.isNotEmpty() -> LazyColumn(
+                        state = listState,
                         modifier = Modifier
                             .fillMaxSize()
                             .clipToBounds(),
@@ -201,6 +205,7 @@ fun TopScorersScreen(onBack: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .zIndex(1f)
+                        .collapseOnScroll(headerHidden)
                         .background(DeepNavy),
                 ) {
                     ScorersHeader(

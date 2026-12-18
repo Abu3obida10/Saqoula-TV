@@ -113,6 +113,8 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 
 /**
  * 0.74.0 — صفحة تفاصيل المباراة اتكتبت من جديد واتغنت بالكامل:
@@ -238,20 +240,23 @@ fun FixtureDetailsScreen(
     }
 
     val current = fixture
+    val listState = rememberLazyListState()
+    val headerHidden = rememberHeaderHidden(listState)
 
     Box(modifier = Modifier.fillMaxSize()) {
     GradientBackdrop {
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
-            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(DetailsHeaderHeight)
+                    .align(Alignment.TopStart)
                     .zIndex(1f)
+                    .collapseOnScroll(headerHidden)
                     .clipToBounds()
                     .background(DeepNavy)
                     .padding(horizontal = SaqoulaSpace.S8),
@@ -298,12 +303,13 @@ fun FixtureDetailsScreen(
                     text = "بنجيب تفاصيل المباراة…",
                     color = Muted,
                     fontSize = SaqoulaType.body,
+                    modifier = Modifier.padding(top = DetailsHeaderHeight + SaqoulaSpace.S8),
                 )
 
                 current == null -> ErrorPanelState(
                     title = "المباراة مش واصلة",
                     message = FriendlyError.noConnection(),
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    modifier = Modifier.fillMaxSize().padding(top = DetailsHeaderHeight + SaqoulaSpace.S8),
                     onRetry = { attempt += 1 },
                 )
 
@@ -318,7 +324,8 @@ fun FixtureDetailsScreen(
                     awayProfile = awayProfile,
                     homeStanding = homeStanding,
                     awayStanding = awayStanding,
-                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    listState = listState,
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
         }
@@ -348,6 +355,7 @@ private fun FixtureDetailsBody(
     awayProfile: TeamProfile?,
     homeStanding: StandingRow?,
     awayStanding: StandingRow?,
+    listState: LazyListState,
     modifier: Modifier = Modifier,
 ) {
     val homeName = matchTeamName(fixture.home, fixture.homeAr)
@@ -413,8 +421,9 @@ private fun FixtureDetailsBody(
     }
 
     LazyColumn(
+        state = listState,
         modifier = modifier.clipToBounds(),
-        contentPadding = PaddingValues(top = 0.dp),
+        contentPadding = PaddingValues(top = DetailsHeaderHeight + SaqoulaSpace.S8, bottom = SaqoulaSpace.S4),
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         item(key = "banner") {

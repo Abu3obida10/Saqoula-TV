@@ -52,6 +52,7 @@ import com.saqoula.tv.ui.theme.Line
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SoftWhite
+import androidx.compose.foundation.lazy.rememberLazyListState
 
 /**
  * شاشة «الأخبار» — كل أخبار news.json في قايمة واحدة.
@@ -82,9 +83,11 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
         loaded = true
     }
 
+    val listState = rememberLazyListState()
+    val headerHidden = rememberHeaderHidden(listState)
     Box(modifier = Modifier.fillMaxSize()) {
         GradientBackdrop {
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
@@ -93,7 +96,9 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(FAITH_HEADER_DP.dp)
+                        .align(Alignment.TopStart)
                         .zIndex(1f)
+                        .collapseOnScroll(headerHidden)
                         .clipToBounds()
                         .background(DeepNavy),
                     verticalAlignment = Alignment.CenterVertically,
@@ -122,8 +127,14 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                     FaithBackButton(onBack = onBack)
                 }
 
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = FAITH_HEADER_DP.dp),
+                ) {
                 when {
                     items.isNotEmpty() -> LazyColumn(
+                        state = listState,
                         modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                         contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
@@ -160,6 +171,7 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                 FaithStatus(
                     text = if (items.isEmpty()) "بنحدّث…" else "${items.size} خبر • الأحدث فوق",
                 )
+                }
             }
         }
 

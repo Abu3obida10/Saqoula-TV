@@ -62,6 +62,10 @@ import com.saqoula.tv.ui.theme.SoftWhite
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import java.util.Locale
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
 
 /**
  * شاشة «الأهداف والاسيست» — نسخة 0.79.0.
@@ -161,38 +165,29 @@ fun GoalsAssistsScreen(onBack: () -> Unit) {
     val columns = remember(rows) { visibleColumns(rows) }
 
     // كل الشاشة من اليمين للشمال، مهما كانت لغة الجهاز.
+    val listState = rememberLazyListState()
+    val headerHidden = rememberHeaderHidden(listState)
+    var headerPx by remember { mutableIntStateOf(0) }
+    val headerDp = with(LocalDensity.current) { headerPx.toDp() }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         GradientBackdrop {
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = SaqoulaSpace.S8, vertical = SaqoulaSpace.S8),
-                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
             ) {
-                ScreenHeader(
-                    onBack = onBack,
-                    onRefresh = { attempt += 1 },
-                )
-
-                if (competitions.isNotEmpty()) {
-                    CompetitionTabs(
-                        competitions = competitions,
-                        selected = selected,
-                        onSelect = { selected = it },
-                    )
-                }
-
                 when {
                     loading && table == null -> Text(
                         text = "بيحمّل جدول الأهداف والاسيست…",
                         color = SoftWhite,
                         fontSize = 12.sp,
+                        modifier = Modifier.padding(top = headerDp),
                     )
 
                     competition == null -> ErrorPanelState(
                         title = "جدول الأهداف والاسيست مش واصل",
                         message = FriendlyError.noConnection(),
-                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        modifier = Modifier.fillMaxSize().padding(top = headerDp),
                         onRetry = { attempt += 1 },
                     )
 
@@ -200,37 +195,56 @@ fun GoalsAssistsScreen(onBack: () -> Unit) {
                         text = "البطولة دي ملهاش هدافين لسه — جرّب «تحديث» بعد ما النت يرجع.",
                         color = SoftWhite,
                         fontSize = 12.sp,
+                        modifier = Modifier.padding(top = headerDp),
                     )
 
                     else -> Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
+                            .fillMaxSize()
                             .clipToBounds()
                             .background(
                                 DeepNavy,
                                 RoundedCornerShape(SaqoulaRadius.S),
                             ),
                     ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(top = SaqoulaSpace.S4),
+                        LazyColumn(
+                            state = listState,
+                            modifier = Modifier.fillMaxSize().clipToBounds(),
+                            contentPadding = PaddingValues(top = headerDp, bottom = SaqoulaSpace.S4),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
-                            TableHeader(columns = columns)
-                            LazyColumn(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f)
-                                    .clipToBounds(),
-                                contentPadding = PaddingValues(top = 0.dp),
-                                verticalArrangement = Arrangement.spacedBy(2.dp),
-                            ) {
-                                itemsIndexed(items = rows) { index, row ->
-                                    PlayerRow(row = row, index = index, columns = columns)
-                                }
+                            item(key = "table-header") {
+                                TableHeader(columns = columns)
+                            }
+                            itemsIndexed(items = rows) { index, row ->
+                                PlayerRow(row = row, index = index, columns = columns)
                             }
                         }
+                    }
+                }
+
+                // الهيدر والتبويبات فوق خالص — يختفوا مع بعض لما تنزل بالسكرول.
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .align(Alignment.TopStart)
+                        .zIndex(1f)
+                        .onSizeChanged { headerPx = it.height }
+                        .collapseOnScroll(headerHidden)
+                        .background(DeepNavy),
+                    verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+                ) {
+                    ScreenHeader(
+                        onBack = onBack,
+                        onRefresh = { attempt += 1 },
+                    )
+
+                    if (competitions.isNotEmpty()) {
+                        CompetitionTabs(
+                            competitions = competitions,
+                            selected = selected,
+                            onSelect = { selected = it },
+                        )
                     }
                 }
             }
