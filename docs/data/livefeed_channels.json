@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-18T16:29:08.495028+00:00",
+ "updated_at": "2026-12-18T17:31:35.828082+00:00",
  "source": "https://live-feed.net/tv-guide",
  "method": "playwright-chromium-mobile-single-session",
  "days": [
   "Fri 18 Dec",
   "Sat 19 Dec"
  ],
- "count": 16,
+ "count": 15,
  "matches": [
   {
    "id": "2026-12-18:match-0",
@@ -38,20 +38,6 @@
   },
   {
    "id": "2026-12-18:match-2",
-   "game_id": 4789396,
-   "home": "Al-Khaleej",
-   "away": "Diriyah",
-   "teams": "Al-Khaleej x Diriyah",
-   "date": "2026-12-18",
-   "day_label": "Fri 18 Dec",
-   "kickoff": "2026-12-18T15:00:00+02:00",
-   "primary_channel": "",
-   "primary_commentator": "",
-   "channels_count": 0,
-   "channels": []
-  },
-  {
-   "id": "2026-12-18:match-3",
    "game_id": 4789393,
    "home": "Al-Taawoun",
    "away": "Al Faisaly",
@@ -65,7 +51,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-4",
+   "id": "2026-12-18:match-3",
    "game_id": null,
    "home": "West Brom",
    "away": "Sheffield Utd",
@@ -79,7 +65,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-5",
+   "id": "2026-12-18:match-4",
    "game_id": 4904316,
    "home": "Belouizdad",
    "away": "Maniema Union",
@@ -93,7 +79,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-6",
+   "id": "2026-12-18:match-5",
    "game_id": 4732588,
    "home": "Frosinone",
    "away": "Lazio",
@@ -107,7 +93,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-7",
+   "id": "2026-12-18:match-6",
    "game_id": "espn-401874996",
    "home": "Lecce",
    "away": "Inter",
@@ -121,7 +107,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-8",
+   "id": "2026-12-18:match-7",
    "game_id": 4886669,
    "home": "Pyramids",
    "away": "Al-Hilal",
@@ -135,7 +121,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-9",
+   "id": "2026-12-18:match-8",
    "game_id": null,
    "home": "EST",
    "away": "Petro de Luanda",
@@ -149,7 +135,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-10",
+   "id": "2026-12-18:match-9",
    "game_id": 4755309,
    "home": "Bayern",
    "away": "Bremen",
@@ -163,7 +149,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-11",
+   "id": "2026-12-18:match-10",
    "game_id": null,
    "home": "Nice",
    "away": "Toulouse",
@@ -177,7 +163,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-12",
+   "id": "2026-12-18:match-11",
    "game_id": null,
    "home": "S. Bordelais",
    "away": "Lorient",
@@ -191,7 +177,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-13",
+   "id": "2026-12-18:match-12",
    "game_id": null,
    "home": "Oberlauterbach Eberbach",
    "away": "Strasbourg",
@@ -205,7 +191,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-14",
+   "id": "2026-12-18:match-13",
    "game_id": null,
    "home": "Pontarlier",
    "away": "Saint-Étienne",
@@ -219,7 +205,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-15",
+   "id": "2026-12-18:match-14",
    "game_id": null,
    "home": "Al-Ain",
    "away": "Al-Sadd",

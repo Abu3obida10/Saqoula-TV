@@ -311,6 +311,30 @@
      "related": [
       "محمد الكويكيبي"
      ]
+    },
+    {
+     "minute": 83,
+     "added_time": 0,
+     "side": "away",
+     "type": "substitution",
+     "detail": null,
+     "player": "حسين الزارعي",
+     "player_id": 75462662,
+     "related": [
+      "محمد الشنقيطي"
+     ]
+    },
+    {
+     "minute": 87,
+     "added_time": 0,
+     "side": "home",
+     "type": "substitution",
+     "detail": null,
+     "player": "نديم بايرامي",
+     "player_id": 3225983,
+     "related": [
+      "يونس البحراوي"
+     ]
     }
    ],
    "substitutions": [
@@ -361,6 +385,22 @@
      "player": "مارين بيتكوف",
      "player_id": 65540118,
      "with": "محمد الكويكيبي"
+    },
+    {
+     "minute": 83,
+     "added_time": 0,
+     "team": "away",
+     "player": "حسين الزارعي",
+     "player_id": 75462662,
+     "with": "محمد الشنقيطي"
+    },
+    {
+     "minute": 87,
+     "added_time": 0,
+     "team": "home",
+     "player": "نديم بايرامي",
+     "player_id": 3225983,
+     "with": "يونس البحراوي"
     }
    ],
    "bench": {
@@ -370,6 +410,12 @@
       "name_ar": "ناصر عبدالله الهليل",
       "number": 4,
       "position": "Defender"
+     },
+     {
+      "name": "Nedim Bajrami",
+      "name_ar": "نديم بايرامي",
+      "number": 10,
+      "position": "Midfielder"
      },
      {
       "name": "Marin Petkov",
@@ -408,12 +454,6 @@
       "position": "Midfielder"
      },
      {
-      "name": "Nedim Bajrami",
-      "name_ar": "نديم بايرامي",
-      "number": 10,
-      "position": "Midfielder"
-     },
-     {
       "name": "Ali Sharahili",
       "name_ar": "علي شراحيلي",
       "number": 87,
@@ -440,6 +480,12 @@
       "position": "Midfielder"
      },
      {
+      "name": "Hussain Al-Zarie",
+      "name_ar": "حسين الزارعي",
+      "number": 82,
+      "position": "Defender"
+     },
+     {
       "name": "Abdullah Bin Subayt",
       "name_ar": "عبدالله بن سبيت",
       "number": 87,
@@ -450,12 +496,6 @@
       "name_ar": "عيد المولد",
       "number": 6,
       "position": "Midfielder"
-     },
-     {
-      "name": "Hussain Al-Zarie",
-      "name_ar": "حسين الزارعي",
-      "number": 82,
-      "position": "Defender"
      },
      {
       "name": "Mohammed Al-Jahfali",
@@ -634,7 +674,7 @@
     "goals_against": 31,
     "rows_in_table": 18
    },
-   "commentator": null,
+   "commentator": "ثمانية 1",
    "commentator_ar": null,
    "commentator_ar_source": "commentator"
   },
@@ -809,7 +849,9 @@
     "last5_home": "browser-365scores",
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "events": "browser-365scores",
+    "substitutions": "browser-365scores"
    },
    "field_proofs": {
     "referee": "https://www.365scores.com/ar/football/match/4886669",
@@ -818,7 +860,9 @@
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=22143&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=12778&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=624&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=624&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=624&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "events": "https://www.365scores.com/ar/football/match/4886669",
+    "substitutions": "https://www.365scores.com/ar/football/match/4886669"
    },
    "lineups_365": {
     "home": 11,
@@ -832,111 +876,111 @@
    "bench": {
     "home": [
      {
-      "name": "أحمد عبدالقادر",
+      "name": "Ahmed Abdelkader",
       "name_ar": "أحمد عبدالقادر",
       "number": 9,
       "position": "Attacker"
      },
      {
-      "name": "محمود جاد",
-      "name_ar": "محمود جاد",
-      "number": 28,
-      "position": "Goalkeeper"
-     },
-     {
-      "name": "إياد العسقلاني",
-      "name_ar": "إياد العسقلاني",
-      "number": 34,
-      "position": "Defender"
-     },
-     {
-      "name": "عاطف قطة",
-      "name_ar": "عاطف قطة",
-      "number": 23,
-      "position": "Midfielder"
-     },
-     {
-      "name": "عودة الفاخوري",
-      "name_ar": "عودة الفاخوري",
-      "number": 25,
-      "position": "Attacker"
-     },
-     {
-      "name": "حامد حمدان",
+      "name": "Hamed Hamdan",
       "name_ar": "حامد حمدان",
       "number": 5,
       "position": "Midfielder"
      },
      {
-      "name": "محمود صابر",
+      "name": "Ewerton",
+      "name_ar": "إيفرتون دا سيلفا",
+      "number": 32,
+      "position": "Attacker"
+     },
+     {
+      "name": "Mahmoud Gad",
+      "name_ar": "محمود جاد",
+      "number": 28,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Eyad El Askalany",
+      "name_ar": "إياد العسقلاني",
+      "number": 34,
+      "position": "Defender"
+     },
+     {
+      "name": "Ahmed Atef Otta",
+      "name_ar": "عاطف قطة",
+      "number": 23,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Odeh Fakhouri",
+      "name_ar": "عودة الفاخوري",
+      "number": 25,
+      "position": "Attacker"
+     },
+     {
+      "name": "Mahmoud Saber",
       "name_ar": "محمود صابر",
       "number": 8,
       "position": "Midfielder"
      },
      {
-      "name": "يوسف أوباما",
+      "name": "Youssef Ibrahim Obama",
       "name_ar": "يوسف أوباما",
       "number": 7,
       "position": "Midfielder"
-     },
-     {
-      "name": "إيفرتون دا سيلفا",
-      "name_ar": "إيفرتون دا سيلفا",
-      "number": 32,
-      "position": "Attacker"
      }
     ],
     "away": [
      {
-      "name": "صنداي أديتونجي",
+      "name": "Sunday Adetunji",
       "name_ar": "صنداي أديتونجي",
       "number": 31,
       "position": "Attacker"
      },
      {
-      "name": "ياسر عوض",
+      "name": "Yaser Awad",
       "name_ar": "ياسر عوض",
       "number": 2,
       "position": "Midfielder"
      },
      {
-      "name": "بابي ديارا",
+      "name": "Babé Diarra",
       "name_ar": "بابي ديارا",
       "number": 29,
       "position": "Defender"
      },
      {
-      "name": "مامودو كاماراديني",
+      "name": "Mamudu Kamaradini",
       "name_ar": "مامودو كاماراديني",
       "number": 3,
       "position": "Defender"
      },
      {
-      "name": "هامان ماندجان",
+      "name": "Haman Mandjan",
       "name_ar": "هامان ماندجان",
       "number": 22,
       "position": "Midfielder"
      },
      {
-      "name": "محمد المصطفى",
+      "name": "Mohamed Moustapha",
       "name_ar": "محمد المصطفى",
       "number": 33,
       "position": "Goalkeeper"
      },
      {
-      "name": "أنسومانا سامورا",
+      "name": "Ansumana Samura",
       "name_ar": "أنسومانا سامورا",
       "number": 7,
       "position": "Attacker"
      },
      {
-      "name": "محمد عبدالرحمن",
+      "name": "Mohamed Abdelrahman",
       "name_ar": "محمد عبدالرحمن",
       "number": 10,
       "position": "Attacker"
      },
      {
-      "name": "عبدالرازق عبدالرؤوف عمر",
+      "name": "Abdelrazig Abderraouf Omer",
       "name_ar": "عبدالرازق عبدالرؤوف عمر",
       "number": 8,
       "position": "Midfielder"
@@ -1102,7 +1146,71 @@
     "goals_against": 3,
     "rows_in_table": 66
    },
-   "referee_ar_source": "worker:match_center"
+   "referee_ar_source": "worker:match_center",
+   "events": [
+    {
+     "minute": 70,
+     "added_time": 0,
+     "side": "home",
+     "type": "substitution",
+     "detail": null,
+     "player": "أحمد عبدالقادر",
+     "player_id": 53948732,
+     "related": [
+      "مصطفى فتحي"
+     ]
+    },
+    {
+     "minute": 71,
+     "added_time": 0,
+     "side": "home",
+     "type": "substitution",
+     "detail": null,
+     "player": "إيفرتون دا سيلفا",
+     "player_id": 47101725,
+     "related": [
+      "مصطفى زيكو"
+     ]
+    },
+    {
+     "minute": 71,
+     "added_time": 0,
+     "side": "home",
+     "type": "substitution",
+     "detail": null,
+     "player": "حامد حمدان",
+     "player_id": 76700857,
+     "related": [
+      "وليد الكرتي"
+     ]
+    }
+   ],
+   "substitutions": [
+    {
+     "minute": 70,
+     "added_time": 0,
+     "team": "home",
+     "player": "أحمد عبدالقادر",
+     "player_id": 53948732,
+     "with": "مصطفى فتحي"
+    },
+    {
+     "minute": 71,
+     "added_time": 0,
+     "team": "home",
+     "player": "إيفرتون دا سيلفا",
+     "player_id": 47101725,
+     "with": "مصطفى زيكو"
+    },
+    {
+     "minute": 71,
+     "added_time": 0,
+     "team": "home",
+     "player": "حامد حمدان",
+     "player_id": 76700857,
+     "with": "وليد الكرتي"
+    }
+   ]
   },
   {
    "game_id": 4732588,
@@ -1576,9 +1684,10 @@
     "away": 11,
     "home_formation": "4-2-3-1",
     "away_formation": "4-3-3",
-    "source": "365scores.com"
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
    "goals": [],
@@ -1812,11 +1921,6 @@
       "name": "إيلاريو مونتيريسي",
       "number": 30,
       "id": 43872810
-     },
-     {
-      "name": "دانيال بيرليغا",
-      "number": 11,
-      "id": 65522591
      }
     ],
     "away": [
@@ -1843,7 +1947,9 @@
     "last5_away": "browser-365scores",
     "h2h": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "lineups_365": "browser-365scores",
+    "bench": "browser-365scores"
    },
    "field_proofs": {
     "injuries": "https://www.365scores.com/ar/football/match/4732588",
@@ -1851,7 +1957,8 @@
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=236&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "h2h": "https://www.365scores.com/ar/football/match/4732588",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=17&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=17&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=17&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "bench": "https://www.365scores.com/ar/football/match/4732588"
    },
    "last5_home": [
     {
@@ -2009,6 +2116,186 @@
     "goals_for": 34,
     "goals_against": 13,
     "rows_in_table": 20
+   },
+   "bench": {
+    "home": [
+     {
+      "name": "Wisdom Amey",
+      "name_ar": "ويسدم أميي",
+      "number": 5,
+      "position": "Defender"
+     },
+     {
+      "name": "Daniel Birligea",
+      "name_ar": "دانيال بيرليغا",
+      "number": 11,
+      "position": "Attacker"
+     },
+     {
+      "name": "Matteo Cichella",
+      "name_ar": "ماتيو سيتشيلا",
+      "number": 16,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Sebastiano Desplanches",
+      "name_ar": "سباستيان ديبلانش",
+      "number": 91,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Anouar El Azzouzi",
+      "name_ar": "أنور العزوزي",
+      "number": 34,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Seydou Fini",
+      "name_ar": "سيدو فيني",
+      "number": 40,
+      "position": "Attacker"
+     },
+     {
+      "name": "Florian Grillitsch",
+      "name_ar": "فلوريان جريليتش",
+      "number": 27,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Luis Hasa",
+      "name_ar": "لويس هاسا",
+      "number": 70,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Matteo Pisseri",
+      "name_ar": "ماتيو بيسيري",
+      "number": 12,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Antonio Raimondo",
+      "name_ar": "أنطونيو ريموندو",
+      "number": 9,
+      "position": "Attacker"
+     },
+     {
+      "name": "Enzo Tchato",
+      "name_ar": "إنزو تشاتو",
+      "number": 90,
+      "position": "Defender"
+     },
+     {
+      "name": "Aleksa Terzić",
+      "name_ar": "أليكسا تيرزيتش",
+      "number": 71,
+      "position": "Defender"
+     },
+     {
+      "name": "Kevin Akpoguma",
+      "name_ar": "كيفين أكبوغوما",
+      "number": 25,
+      "position": "Defender"
+     },
+     {
+      "name": "Alessio Zerbin",
+      "name_ar": "أليسيو زيربين",
+      "number": 24,
+      "position": "Midfielder"
+     }
+    ],
+    "away": [
+     {
+      "name": "Ricardo Bordon",
+      "name_ar": "ريكاردو بوردون",
+      "number": 33,
+      "position": "Defender"
+     },
+     {
+      "name": "Matteo Cancellieri",
+      "name_ar": "ماتيو كانسيليري",
+      "number": 22,
+      "position": "Attacker"
+     },
+     {
+      "name": "Danilo Cataldi",
+      "name_ar": "دانيلو كاتالدي",
+      "number": 32,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Danilho Doekhi",
+      "name_ar": "دانيلهو دوخي",
+      "number": 5,
+      "position": "Defender"
+     },
+     {
+      "name": "Valerio Farcomeni",
+      "name_ar": "فاليريو فاركوميني",
+      "number": 71,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Davide Frattesi",
+      "name_ar": "دافيد فراتيسي",
+      "number": 16,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Albert Gudmundsson",
+      "name_ar": "ألبرت غودموندسون",
+      "number": 80,
+      "position": "Attacker"
+     },
+     {
+      "name": "Manuel Lazzari",
+      "name_ar": "مانويل لاتزاري",
+      "number": 29,
+      "position": "Defender"
+     },
+     {
+      "name": "Adam Marusic",
+      "name_ar": "أدام ماروسيتش",
+      "number": 77,
+      "position": "Defender"
+     },
+     {
+      "name": "Edoardo Motta",
+      "name_ar": "إدوارد موتا",
+      "number": 40,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Luca Pellegrini",
+      "name_ar": "لوكا بيلجريني",
+      "number": 3,
+      "position": "Defender"
+     },
+     {
+      "name": "Andrea Pinamonti",
+      "name_ar": "أندريا بينامونتي",
+      "number": 9,
+      "position": "Attacker"
+     },
+     {
+      "name": "Davide Renzetti",
+      "name_ar": "دافيد رينزيتي",
+      "number": 47,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Federico Serra",
+      "name_ar": "فيديريكو سيرا",
+      "number": 63,
+      "position": "Attacker"
+     },
+     {
+      "name": "Kenneth Taylor",
+      "name_ar": "كينيث تايلور",
+      "number": 24,
+      "position": "Midfielder"
+     }
+    ]
    }
   },
   {
@@ -2184,7 +2471,163 @@
    "channel_ar": "بي إن سبورت 1",
    "channel_en": "beIN Sports MENA 1",
    "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/11284",
-   "espn_id": "401932154"
+   "espn_id": "401932154",
+   "last5_home": [
+    {
+     "game_id": 4800283,
+     "home": "الملعب التونسي",
+     "away": "الترجي",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-12-13T15:00:00+02:00",
+     "status": "finished",
+     "competition": "الرابطة التونسية المحترفة الأولى",
+     "round": 10
+    },
+    {
+     "game_id": 4800298,
+     "home": "الترجي",
+     "away": "الأمل الرياضي بحمام سوسة",
+     "home_score": 1,
+     "away_score": 0,
+     "kickoff": "2026-12-09T15:00:00+02:00",
+     "status": "finished",
+     "competition": "الرابطة التونسية المحترفة الأولى",
+     "round": 9
+    },
+    {
+     "game_id": 4886685,
+     "home": "إف سي نواذيبو",
+     "away": "الترجي",
+     "home_score": 1,
+     "away_score": 3,
+     "kickoff": "2026-12-06T21:00:00+02:00",
+     "status": "finished",
+     "competition": "دوري أبطال أفريقيا - المجموعات",
+     "round": 2
+    },
+    {
+     "game_id": 4886693,
+     "home": "الترجي",
+     "away": "ويليت إس سي",
+     "home_score": 3,
+     "away_score": 0,
+     "kickoff": "2026-11-28T18:00:00+02:00",
+     "status": "finished",
+     "competition": "دوري أبطال أفريقيا - المجموعات",
+     "round": 1
+    },
+    {
+     "game_id": 4798225,
+     "home": "النادي الأفريقي",
+     "away": "الترجي",
+     "home_score": 0,
+     "away_score": 0,
+     "kickoff": "2026-11-22T15:30:00+02:00",
+     "status": "finished",
+     "competition": "الرابطة التونسية المحترفة الأولى",
+     "round": 8
+    }
+   ],
+   "field_sources": {
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
+   },
+   "field_proofs": {
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=8235&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=11284&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=624&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=624&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_away": [
+    {
+     "game_id": 4919570,
+     "home": "FC Luanda",
+     "away": "بترو اتليتكو",
+     "home_score": 0,
+     "away_score": 4,
+     "kickoff": "2026-12-13T16:30:00+02:00",
+     "status": "finished",
+     "competition": "دوري أنغولا الممتاز",
+     "round": 15
+    },
+    {
+     "game_id": 4911742,
+     "home": "ساجرادا اسبيرانسا",
+     "away": "بترو اتليتكو",
+     "home_score": 1,
+     "away_score": 3,
+     "kickoff": "2026-12-09T16:00:00+02:00",
+     "status": "finished",
+     "competition": "دوري أنغولا الممتاز",
+     "round": 5
+    },
+    {
+     "game_id": 4886684,
+     "home": "ويليت إس سي",
+     "away": "بترو اتليتكو",
+     "home_score": 1,
+     "away_score": 2,
+     "kickoff": "2026-12-06T18:00:00+02:00",
+     "status": "finished",
+     "competition": "دوري أبطال أفريقيا - المجموعات",
+     "round": 2
+    },
+    {
+     "game_id": 4886692,
+     "home": "بترو اتليتكو",
+     "away": "إف سي نواذيبو",
+     "home_score": 0,
+     "away_score": 0,
+     "kickoff": "2026-11-29T18:00:00+02:00",
+     "status": "finished",
+     "competition": "دوري أبطال أفريقيا - المجموعات",
+     "round": 1
+    },
+    {
+     "game_id": 4848812,
+     "home": "بترو اتليتكو",
+     "away": "FC Cabinda",
+     "home_score": 3,
+     "away_score": 1,
+     "kickoff": "2026-11-25T18:30:00+02:00",
+     "status": "finished",
+     "competition": "دوري أنغولا الممتاز",
+     "round": 12
+    }
+   ],
+   "standings_home": {
+    "competition_id": 624,
+    "competition_name": "دوري أبطال أفريقيا - المجموعات",
+    "season": 67,
+    "team": "الترجي",
+    "position": 1,
+    "points": 6,
+    "played": 2,
+    "wins": 2,
+    "draws": 0,
+    "losses": 0,
+    "goals_for": 6,
+    "goals_against": 1,
+    "rows_in_table": 66
+   },
+   "standings_away": {
+    "competition_id": 624,
+    "competition_name": "دوري أبطال أفريقيا - المجموعات",
+    "season": 67,
+    "team": "بترو اتليتكو",
+    "position": 2,
+    "points": 4,
+    "played": 2,
+    "wins": 1,
+    "draws": 1,
+    "losses": 0,
+    "goals_for": 2,
+    "goals_against": 1,
+    "rows_in_table": 66
+   }
   },
   {
    "game_id": 4904316,
@@ -2882,7 +3325,12 @@
    "field_sources": {
     "lineups_sportmonks": "sportmonks",
     "sportmonks": "sportmonks",
-    "source_id": "openligadb"
+    "source_id": "openligadb",
+    "injuries": "browser-365scores",
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
@@ -3269,7 +3717,244 @@
    ],
    "channel_ar": "الساحة 4",
    "channel_en": "Arena 4",
-   "espn_id": "401884700"
+   "espn_id": "401884700",
+   "injuries": {
+    "home": [
+     {
+      "name": "جوشوا كيميتش",
+      "number": 6,
+      "id": 485309
+     },
+     {
+      "name": "هاري كين",
+      "number": 9,
+      "id": 227604
+     },
+     {
+      "name": "ألكسندر بافلوفيتش",
+      "number": 45,
+      "id": 67864491
+     },
+     {
+      "name": "إسماعيل صيباري",
+      "number": 34,
+      "id": 50607749
+     },
+     {
+      "name": "كونراد لايمر",
+      "number": 27,
+      "id": 470279
+     },
+     {
+      "name": "مانويل نوير",
+      "number": 1,
+      "id": 80013
+     },
+     {
+      "name": "جمال موسيالا",
+      "number": 10,
+      "id": 49551977
+     }
+    ],
+    "away": [
+     {
+      "name": "ماركو فريدل",
+      "number": 32,
+      "id": 556207
+     },
+     {
+      "name": "أوليفييه ديمان",
+      "number": 2,
+      "id": 14868299
+     },
+     {
+      "name": "يوري ريجير",
+      "number": 44,
+      "id": 40779181
+     },
+     {
+      "name": "ميتشل فييسر",
+      "number": 8,
+      "id": 274859
+     },
+     {
+      "name": "سليم موسى",
+      "number": 29,
+      "id": 77385048
+     },
+     {
+      "name": "كيكي توب",
+      "number": 9,
+      "id": 70772980
+     },
+     {
+      "name": "كيني كويتان",
+      "number": 19,
+      "id": 77626473
+     },
+     {
+      "name": "موسى ندياي",
+      "number": 16,
+      "id": 13431025
+     },
+     {
+      "name": "ينس ستاج",
+      "number": 6,
+      "id": 3517780
+     }
+    ]
+   },
+   "field_proofs": {
+    "injuries": "https://www.365scores.com/ar/football/match/4755309",
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=331&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=332&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_home": [
+    {
+     "game_id": 4755315,
+     "home": "هوفنهايم",
+     "away": "بايرن ميونخ",
+     "home_score": 3,
+     "away_score": 1,
+     "kickoff": "2026-12-13T18:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 13
+    },
+    {
+     "game_id": 4828404,
+     "home": "بايرن ميونخ",
+     "away": "سلافيا براغ",
+     "home_score": 3,
+     "away_score": 5,
+     "kickoff": "2026-12-08T22:00:00+02:00",
+     "status": "finished",
+     "competition": "دوري أبطال اوروبا",
+     "round": 6
+    },
+    {
+     "game_id": 4755326,
+     "home": "بايرن ميونخ",
+     "away": "بادربورن",
+     "home_score": 1,
+     "away_score": 0,
+     "kickoff": "2026-12-04T21:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 12
+    },
+    {
+     "game_id": 4888754,
+     "home": "بايرن ميونخ",
+     "away": "هرتا برلين",
+     "home_score": 6,
+     "away_score": 1,
+     "kickoff": "2026-12-01T21:45:00+02:00",
+     "status": "finished",
+     "competition": "كأس المانيا - دور ال 16",
+     "round": null
+    },
+    {
+     "game_id": 4755330,
+     "home": "هامبورج",
+     "away": "بايرن ميونخ",
+     "home_score": 0,
+     "away_score": 0,
+     "kickoff": "2026-11-28T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 11
+    }
+   ],
+   "last5_away": [
+    {
+     "game_id": 4755310,
+     "home": "فيردر بريمن",
+     "away": "باير ليفركوزن",
+     "home_score": 0,
+     "away_score": 3,
+     "kickoff": "2026-12-13T20:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 13
+    },
+    {
+     "game_id": 4755322,
+     "home": "آينتراخت فرانكفورت",
+     "away": "فيردر بريمن",
+     "home_score": 2,
+     "away_score": 1,
+     "kickoff": "2026-12-05T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 12
+    },
+    {
+     "game_id": 4755327,
+     "home": "فيردر بريمن",
+     "away": "بوروسيا مونشنجلادباخ",
+     "home_score": 3,
+     "away_score": 3,
+     "kickoff": "2026-11-27T21:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 11
+    },
+    {
+     "game_id": 4755338,
+     "home": "فيردر بريمن",
+     "away": "هامبورج",
+     "home_score": 4,
+     "away_score": 0,
+     "kickoff": "2026-11-22T18:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 10
+    },
+    {
+     "game_id": 4755351,
+     "home": "شتوتجارت",
+     "away": "فيردر بريمن",
+     "home_score": 1,
+     "away_score": 0,
+     "kickoff": "2026-11-07T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 9
+    }
+   ],
+   "standings_home": {
+    "competition_id": 25,
+    "competition_name": "الدوري الألماني",
+    "season": 118,
+    "team": "بايرن ميونخ",
+    "position": 4,
+    "points": 26,
+    "played": 13,
+    "wins": 7,
+    "draws": 5,
+    "losses": 1,
+    "goals_for": 32,
+    "goals_against": 13,
+    "rows_in_table": 18
+   },
+   "standings_away": {
+    "competition_id": 25,
+    "competition_name": "الدوري الألماني",
+    "season": 118,
+    "team": "فيردر بريمن",
+    "position": 7,
+    "points": 19,
+    "played": 13,
+    "wins": 5,
+    "draws": 4,
+    "losses": 4,
+    "goals_for": 25,
+    "goals_against": 23,
+    "rows_in_table": 18
+   }
   },
   {
    "game_id": 4732586,
@@ -4024,7 +4709,163 @@
      "transponder_id": "astra-3c-121291v",
      "primary": true
     }
-   ]
+   ],
+   "last5_home": [
+    {
+     "game_id": 4732594,
+     "home": "ليتشي",
+     "away": "ساسولو",
+     "home_score": 0,
+     "away_score": 1,
+     "kickoff": "2026-12-12T19:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإيطالي",
+     "round": 15
+    },
+    {
+     "game_id": 4732602,
+     "home": "نابولي",
+     "away": "ليتشي",
+     "home_score": 0,
+     "away_score": 1,
+     "kickoff": "2026-12-05T21:45:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإيطالي",
+     "round": 14
+    },
+    {
+     "game_id": 4732616,
+     "home": "ليتشي",
+     "away": "أتالانتا",
+     "home_score": 1,
+     "away_score": 2,
+     "kickoff": "2026-11-30T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإيطالي",
+     "round": 13
+    },
+    {
+     "game_id": 4732626,
+     "home": "لاتسيو",
+     "away": "ليتشي",
+     "home_score": 3,
+     "away_score": 0,
+     "kickoff": "2026-11-21T16:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإيطالي",
+     "round": 12
+    },
+    {
+     "game_id": 4732632,
+     "home": "تورينو",
+     "away": "ليتشي",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-11-07T16:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإيطالي",
+     "round": 11
+    }
+   ],
+   "field_sources": {
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
+   },
+   "field_proofs": {
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=246&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=224&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=17&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=17&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_away": [
+    {
+     "game_id": 4732597,
+     "home": "إنتر ميلان",
+     "away": "تورينو",
+     "home_score": 3,
+     "away_score": 3,
+     "kickoff": "2026-12-13T16:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإيطالي",
+     "round": 15
+    },
+    {
+     "game_id": 4828398,
+     "home": "بوروسيا دورتموند",
+     "away": "إنتر ميلان",
+     "home_score": 2,
+     "away_score": 1,
+     "kickoff": "2026-12-09T22:00:00+02:00",
+     "status": "finished",
+     "competition": "دوري أبطال اوروبا",
+     "round": 6
+    },
+    {
+     "game_id": 4732608,
+     "home": "فروزينوني",
+     "away": "إنتر ميلان",
+     "home_score": 4,
+     "away_score": 4,
+     "kickoff": "2026-12-05T19:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإيطالي",
+     "round": 14
+    },
+    {
+     "game_id": 4856716,
+     "home": "إنتر ميلان",
+     "away": "جنوى",
+     "home_score": 1,
+     "away_score": 0,
+     "kickoff": "2026-12-01T22:00:00+02:00",
+     "status": "finished",
+     "competition": "كأس إيطاليا - دور ال 16",
+     "round": null
+    },
+    {
+     "game_id": 4732617,
+     "home": "إنتر ميلان",
+     "away": "جنوى",
+     "home_score": 4,
+     "away_score": 0,
+     "kickoff": "2026-11-28T21:45:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإيطالي",
+     "round": 13
+    }
+   ],
+   "standings_home": {
+    "competition_id": 17,
+    "competition_name": "الدوري الإيطالي",
+    "season": 125,
+    "team": "ليتشي",
+    "position": 15,
+    "points": 13,
+    "played": 15,
+    "wins": 4,
+    "draws": 1,
+    "losses": 10,
+    "goals_for": 14,
+    "goals_against": 28,
+    "rows_in_table": 20
+   },
+   "standings_away": {
+    "competition_id": 17,
+    "competition_name": "الدوري الإيطالي",
+    "season": 125,
+    "team": "إنتر ميلان",
+    "position": 2,
+    "points": 34,
+    "played": 15,
+    "wins": 10,
+    "draws": 4,
+    "losses": 1,
+    "goals_for": 43,
+    "goals_against": 24,
+    "rows_in_table": 20
+   }
   },
   {
    "game_id": "espn-401938809",
@@ -4193,7 +5034,11 @@
     "lineups_sportmonks": "sportmonks",
     "sportmonks": "sportmonks",
     "round": "openfootball_json",
-    "commentator": "x:@mi2040mim (post 2133906320545685590)"
+    "commentator": "x:@mi2040mim (post 2133906320545685590)",
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
@@ -4457,7 +5302,157 @@
     "x:@1SlM2"
    ],
    "commentator_updated_at": "2026-12-18T15:10:00+02:00",
-   "espn_id": "401879203"
+   "espn_id": "401879203",
+   "last5_home": [
+    {
+     "game_id": 4741957,
+     "home": "فولهام",
+     "away": "برينتفورد",
+     "home_score": 0,
+     "away_score": 2,
+     "kickoff": "2026-12-12T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 15
+    },
+    {
+     "game_id": 4741969,
+     "home": "برينتفورد",
+     "away": "مانشستر سيتي",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-12-05T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 14
+    },
+    {
+     "game_id": 4741979,
+     "home": "برينتفورد",
+     "away": "أرسنال",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-12-02T22:15:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 13
+    },
+    {
+     "game_id": 4741984,
+     "home": "مانشستر يونايتد",
+     "away": "برينتفورد",
+     "home_score": 0,
+     "away_score": 4,
+     "kickoff": "2026-11-28T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 12
+    },
+    {
+     "game_id": 4741999,
+     "home": "برينتفورد",
+     "away": "إيفرتون",
+     "home_score": 4,
+     "away_score": 0,
+     "kickoff": "2026-11-23T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 11
+    }
+   ],
+   "field_proofs": {
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=63&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=116&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_away": [
+    {
+     "game_id": 4741955,
+     "home": "إبسويتش تاون",
+     "away": "نيوكاسل يونايتد",
+     "home_score": 0,
+     "away_score": 3,
+     "kickoff": "2026-12-12T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 15
+    },
+    {
+     "game_id": 4741964,
+     "home": "نيوكاسل يونايتد",
+     "away": "سندرلاند",
+     "home_score": 0,
+     "away_score": 1,
+     "kickoff": "2026-12-06T16:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 14
+    },
+    {
+     "game_id": 4741973,
+     "home": "نيوكاسل يونايتد",
+     "away": "مانشستر يونايتد",
+     "home_score": 2,
+     "away_score": 1,
+     "kickoff": "2026-12-02T22:15:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 13
+    },
+    {
+     "game_id": 4741990,
+     "home": "برايتون",
+     "away": "نيوكاسل يونايتد",
+     "home_score": 0,
+     "away_score": 1,
+     "kickoff": "2026-11-29T16:05:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 12
+    },
+    {
+     "game_id": 4741993,
+     "home": "نيوكاسل يونايتد",
+     "away": "أرسنال",
+     "home_score": 2,
+     "away_score": 2,
+     "kickoff": "2026-11-21T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 11
+    }
+   ],
+   "standings_home": {
+    "competition_id": 7,
+    "competition_name": "الدوري الإنجليزي",
+    "season": 132,
+    "team": "برينتفورد",
+    "position": 5,
+    "points": 25,
+    "played": 15,
+    "wins": 6,
+    "draws": 7,
+    "losses": 2,
+    "goals_for": 28,
+    "goals_against": 13,
+    "rows_in_table": 20
+   },
+   "standings_away": {
+    "competition_id": 7,
+    "competition_name": "الدوري الإنجليزي",
+    "season": 132,
+    "team": "نيوكاسل يونايتد",
+    "position": 10,
+    "points": 22,
+    "played": 15,
+    "wins": 6,
+    "draws": 4,
+    "losses": 5,
+    "goals_for": 21,
+    "goals_against": 20,
+    "rows_in_table": 20
+   }
   },
   {
    "game_id": 4750743,
@@ -4601,11 +5596,169 @@
    "lineup_source": "365scores.com",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
-   "referee": null,
+   "referee": "César Soto",
    "referee_ar": null,
    "goals": [],
    "channel_en": "beIN Sports MENA 1",
-   "espn_id": "401882758"
+   "espn_id": "401882758",
+   "field_sources": {
+    "referee": "browser-365scores",
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
+   },
+   "field_proofs": {
+    "referee": "https://www.365scores.com/ar/football/match/4750743",
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=135&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=137&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_home": [
+    {
+     "game_id": 4906033,
+     "home": "كارتاخينا",
+     "away": "إشبيلية",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-12-15T22:00:00+02:00",
+     "status": "finished",
+     "competition": "كأس ملك إسبانيا - الدور 3",
+     "round": null
+    },
+    {
+     "game_id": 4750758,
+     "home": "إلتشي",
+     "away": "إشبيلية",
+     "home_score": 0,
+     "away_score": 0,
+     "kickoff": "2026-12-11T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإسباني",
+     "round": 16
+    },
+    {
+     "game_id": 4750763,
+     "home": "إشبيلية",
+     "away": "مالقا",
+     "home_score": 6,
+     "away_score": 1,
+     "kickoff": "2026-12-07T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإسباني",
+     "round": 15
+    },
+    {
+     "game_id": 4899388,
+     "home": "اتلتيكو باسو",
+     "away": "إشبيلية",
+     "home_score": 1,
+     "away_score": 8,
+     "kickoff": "2026-12-03T20:00:00+02:00",
+     "status": "finished",
+     "competition": "كأس ملك إسبانيا - الدور 2",
+     "round": null
+    },
+    {
+     "game_id": 4750773,
+     "home": "ريال سوسيداد",
+     "away": "إشبيلية",
+     "home_score": 2,
+     "away_score": 4,
+     "kickoff": "2026-11-29T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإسباني",
+     "round": 14
+    }
+   ],
+   "last5_away": [
+    {
+     "game_id": 4750760,
+     "home": "ريال بيتيس",
+     "away": "راسينج سانتاندير",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-12-12T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإسباني",
+     "round": 16
+    },
+    {
+     "game_id": 4750765,
+     "home": "راسينج سانتاندير",
+     "away": "ديبورتيفو لاكورونيا",
+     "home_score": 1,
+     "away_score": 2,
+     "kickoff": "2026-12-05T15:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإسباني",
+     "round": 15
+    },
+    {
+     "game_id": 4899361,
+     "home": "ريوس ريديس",
+     "away": "راسينج سانتاندير",
+     "home_score": 3,
+     "away_score": 1,
+     "kickoff": "2026-12-01T20:00:00+02:00",
+     "status": "finished",
+     "competition": "كأس ملك إسبانيا - الدور 2",
+     "round": null
+    },
+    {
+     "game_id": 4750776,
+     "home": "ليفانتي",
+     "away": "راسينج سانتاندير",
+     "home_score": 1,
+     "away_score": 3,
+     "kickoff": "2026-11-27T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإسباني",
+     "round": 14
+    },
+    {
+     "game_id": 4750785,
+     "home": "راسينج سانتاندير",
+     "away": "ريال سوسيداد",
+     "home_score": 3,
+     "away_score": 2,
+     "kickoff": "2026-11-22T17:15:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإسباني",
+     "round": 13
+    }
+   ],
+   "standings_home": {
+    "competition_id": 11,
+    "competition_name": "الدوري الإسباني",
+    "season": 99,
+    "team": "إشبيلية",
+    "position": 5,
+    "points": 26,
+    "played": 16,
+    "wins": 7,
+    "draws": 5,
+    "losses": 4,
+    "goals_for": 28,
+    "goals_against": 23,
+    "rows_in_table": 20
+   },
+   "standings_away": {
+    "competition_id": 11,
+    "competition_name": "الدوري الإسباني",
+    "season": 99,
+    "team": "راسينج سانتاندير",
+    "position": 10,
+    "points": 21,
+    "played": 16,
+    "wins": 6,
+    "draws": 3,
+    "losses": 7,
+    "goals_for": 25,
+    "goals_against": 36,
+    "rows_in_table": 20
+   }
   },
   {
    "game_id": 4886717,
@@ -5186,7 +6339,163 @@
    "channel_en": "MBC Shahid Sports",
    "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/352",
    "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/350",
-   "espn_id": "401884695"
+   "espn_id": "401884695",
+   "last5_home": [
+    {
+     "game_id": 4755314,
+     "home": "ماينز 05",
+     "away": "فرايبورج",
+     "home_score": 1,
+     "away_score": 4,
+     "kickoff": "2026-12-13T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 13
+    },
+    {
+     "game_id": 4755325,
+     "home": "لايبزيج",
+     "away": "ماينز 05",
+     "home_score": 1,
+     "away_score": 3,
+     "kickoff": "2026-12-05T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 12
+    },
+    {
+     "game_id": 4755331,
+     "home": "ماينز 05",
+     "away": "يونيون برلين",
+     "home_score": 2,
+     "away_score": 1,
+     "kickoff": "2026-11-28T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 11
+    },
+    {
+     "game_id": 4755341,
+     "home": "أوغسبورغ",
+     "away": "ماينز 05",
+     "home_score": 3,
+     "away_score": 1,
+     "kickoff": "2026-11-22T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 10
+    },
+    {
+     "game_id": 4755348,
+     "home": "ماينز 05",
+     "away": "بايرن ميونخ",
+     "home_score": 1,
+     "away_score": 2,
+     "kickoff": "2026-11-07T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 9
+    }
+   ],
+   "field_sources": {
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
+   },
+   "field_proofs": {
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=352&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=350&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_away": [
+    {
+     "game_id": 4755311,
+     "home": "كولن",
+     "away": "لايبزيج",
+     "home_score": 4,
+     "away_score": 1,
+     "kickoff": "2026-12-12T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 13
+    },
+    {
+     "game_id": 4755321,
+     "home": "أوغسبورغ",
+     "away": "كولن",
+     "home_score": 2,
+     "away_score": 0,
+     "kickoff": "2026-12-05T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 12
+    },
+    {
+     "game_id": 4888756,
+     "home": "هولشتاين كيل",
+     "away": "كولن",
+     "home_score": 5,
+     "away_score": 2,
+     "kickoff": "2026-12-01T19:00:00+02:00",
+     "status": "finished",
+     "competition": "كأس المانيا - دور ال 16",
+     "round": null
+    },
+    {
+     "game_id": 4755329,
+     "home": "كولن",
+     "away": "إلفيرسبيرغ",
+     "home_score": 5,
+     "away_score": 0,
+     "kickoff": "2026-11-28T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 11
+    },
+    {
+     "game_id": 4755344,
+     "home": "بايرن ميونخ",
+     "away": "كولن",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-11-20T21:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 10
+    }
+   ],
+   "standings_home": {
+    "competition_id": 25,
+    "competition_name": "الدوري الألماني",
+    "season": 118,
+    "team": "ماينز 05",
+    "position": 12,
+    "points": 16,
+    "played": 13,
+    "wins": 5,
+    "draws": 1,
+    "losses": 7,
+    "goals_for": 25,
+    "goals_against": 28,
+    "rows_in_table": 18
+   },
+   "standings_away": {
+    "competition_id": 25,
+    "competition_name": "الدوري الألماني",
+    "season": 118,
+    "team": "كولن",
+    "position": 11,
+    "points": 16,
+    "played": 13,
+    "wins": 4,
+    "draws": 4,
+    "losses": 5,
+    "goals_for": 20,
+    "goals_against": 18,
+    "rows_in_table": 18
+   }
   },
   {
    "game_id": 4755304,
@@ -19318,6 +20627,6 @@
  "upcoming_7d_count": 67,
  "upcoming_7d_from": "2026-12-19",
  "upcoming_7d_to": "2026-12-25",
- "channels_updated_at": "2026-12-18T16:29:08Z",
- "browser_details_updated_at": "2026-12-18T16:33:05Z"
+ "channels_updated_at": "2026-12-18T17:31:35Z",
+ "browser_details_updated_at": "2026-12-18T17:35:34Z"
 }
