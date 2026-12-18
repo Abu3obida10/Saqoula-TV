@@ -198,6 +198,59 @@ private fun OneLineText(
     )
 }
 
+/**
+ * 0.90.20: سطر واحد حقيقي بيصغّر خطه لوحده (AutoSize) لحد ما النص يدخل كامل في
+ * العرض المتاح — قياس فعلي بالـTextMeasurer، مفيش ellipsis ومفيش حروف بتتقص.
+ */
+@Composable
+private fun AutoFitOneLineText(
+    text: String,
+    color: Color,
+    baseSize: TextUnit,
+    minSize: TextUnit,
+    fontWeight: FontWeight = FontWeight.Normal,
+    textAlign: TextAlign? = null,
+    modifier: Modifier = Modifier,
+) {
+    val shown = text.trim()
+    if (shown.isBlank()) return
+    val measurer = rememberTextMeasurer()
+    val baseStyle = LocalTextStyle.current
+    BoxWithConstraints(modifier = modifier) {
+        val maxWidthPx = constraints.maxWidth
+        val fitted = remember(shown, maxWidthPx, baseSize, minSize, fontWeight, baseStyle) {
+            if (maxWidthPx <= 0 || maxWidthPx == Int.MAX_VALUE) {
+                baseSize
+            } else {
+                var size = baseSize.value
+                val floor = minSize.value
+                while (size > floor) {
+                    val width = measurer.measure(
+                        text = shown,
+                        style = baseStyle.copy(fontSize = size.sp, fontWeight = fontWeight),
+                        maxLines = 1,
+                        softWrap = false,
+                    ).size.width
+                    if (width <= maxWidthPx) break
+                    size -= 0.5f
+                }
+                size.coerceAtLeast(floor).sp
+            }
+        }
+        Text(
+            text = shown,
+            color = color,
+            fontSize = fitted,
+            fontWeight = fontWeight,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Clip,
+            textAlign = textAlign,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
 internal object HomeMetrics {
     /** هامش الأمان من كل ناحية (نفس TvSafe.SAFE_INSET_DP). */
     const val SAFE_INSET_DP = 12
@@ -1571,11 +1624,13 @@ private fun HomeMatchCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                OneLineText(
+                AutoFitOneLineText(
                     text = data.competition.orEmpty(),
                     color = Muted.copy(alpha = 0.9f),
-                    size = HomeLayout.CARD_COMP_DP.sp,
-                    modifier = Modifier.weight(1f),
+                    baseSize = HomeLayout.CARD_COMP_DP.sp,
+                    minSize = 10.sp,
+                    textAlign = TextAlign.Start,
+                    modifier = Modifier.weight(1f).padding(horizontal = 2.dp),
                 )
             }
             Spacer(Modifier.height(HomeLayout.CARD_COMP_TO_STATUS_DP.dp))
@@ -1632,40 +1687,39 @@ private fun HomeMatchCard(
                     .height(HomeLayout.CARD_NAMES_ROW_DP.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                OneLineText(
+                AutoFitOneLineText(
                     text = data.homeName,
                     color = SoftWhite,
+                    baseSize = HomeLayout.CARD_NAME_SP.sp,
+                    minSize = 14.sp,
                     fontWeight = FontWeight.Bold,
-                    size = HomeLayout.CARD_NAME_SP.sp,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
                 )
-                OneLineText(
+                AutoFitOneLineText(
                     text = data.awayName,
                     color = SoftWhite,
+                    baseSize = HomeLayout.CARD_NAME_SP.sp,
+                    minSize = 14.sp,
                     fontWeight = FontWeight.Bold,
-                    size = HomeLayout.CARD_NAME_SP.sp,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
                 )
             }
 
             HomeScoreLine(score = data.score, timeFallback = null)
         }
 
-        // 3) أهداف + القناة والمعلق + الحكم والاستاد (15sp) + آخر النتائج لو متاحة.
-        val topLine = listOfNotNull(
+        // 3) أهداف + سطر تفاصيل أخير واحد: القناة · المعلق · الحكم · الملعب (15sp).
+        val detailParts = listOfNotNull(
             data.channel?.takeIf { it.isNotBlank() }?.let { "📺 " + it },
             data.commentator?.takeIf { it.isNotBlank() }?.let { "🎙 " + it },
-        )
-        val bottomLine = listOfNotNull(
             data.referee?.takeIf { it.isNotBlank() }?.let { "⚖ " + it },
             data.stadium?.takeIf { it.isNotBlank() }?.let { "🏟 " + it },
         )
         val hasInfo = data.homeGoals.isNotEmpty()
             || data.awayGoals.isNotEmpty()
-            || topLine.isNotEmpty()
-            || bottomLine.isNotEmpty()
+            || detailParts.isNotEmpty()
         if (hasInfo) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -1674,8 +1728,7 @@ private fun HomeMatchCard(
             ) {
                 if (data.homeGoals.isNotEmpty()) HomeGoalRow(goals = data.homeGoals, onStart = true)
                 if (data.awayGoals.isNotEmpty()) HomeGoalRow(goals = data.awayGoals, onStart = false)
-                if (topLine.isNotEmpty()) MatchDetailLine(parts = topLine)
-                if (bottomLine.isNotEmpty()) MatchDetailLine(parts = bottomLine)
+                if (detailParts.isNotEmpty()) MatchDetailLine(parts = detailParts)
             }
         }
 
@@ -1698,13 +1751,14 @@ private fun HomeMatchCard(
     }
 }
 
-/** سطر تفاصيل جوه كارت المباراة (15sp) — النص كله في سطر واحد. */
+/** سطر تفاصيل جوه كارت المباراة (15sp) — النص كله في سطر واحد وخط بيصغر لوحده. */
 @Composable
 private fun MatchDetailLine(parts: List<String>, color: Color = Muted) {
-    OneLineText(
+    AutoFitOneLineText(
         text = ltrNumbersIn(parts.joinToString("  ·  ")),
         color = color,
-        size = HomeLayout.CARD_DETAIL_SP.sp,
+        baseSize = HomeLayout.CARD_DETAIL_SP.sp,
+        minSize = 9.sp,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -1767,14 +1821,25 @@ private fun HomeScoreLine(score: String?, timeFallback: String?) {
             HomeScoreDigit(refLtr(away))
         } else {
             val fallback = timeFallback?.trim().orEmpty()
-            Text(
-                text = if (fallback.isNotEmpty()) ltrNumbersIn(fallback) else "VS",
-                color = if (fallback.isNotEmpty()) SoftWhite else Muted,
-                fontSize = HomeLayout.CARD_SCORE_SP.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                softWrap = false,
-            )
+            if (fallback.isNotEmpty()) {
+                Text(
+                    text = ltrNumbersIn(fallback),
+                    color = SoftWhite,
+                    fontSize = HomeLayout.CARD_SCORE_SP.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            } else {
+                Text(
+                    text = "VS",
+                    color = Muted.copy(alpha = 0.55f),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Normal,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
         }
     }
 }
