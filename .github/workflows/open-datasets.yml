@@ -1,0 +1,49 @@
+name: Open datasets (Enterprise & Open sources)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: open-datasets
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test open sources and merge into docs/data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m py_compile scripts/open_datasets_merge.py
+          python scripts/open_datasets_merge.py
+
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name "saqoula-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          if git diff --staged --quiet; then echo "no data changes"; exit 0; fi
+          git commit -m "data: open datasets test + merge (OpenLigaDB/WorldCup26/Open-Matchday/...)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 12
+          done
+          echo "push failed after 5 attempts"; exit 1
