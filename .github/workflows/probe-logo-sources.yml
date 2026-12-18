@@ -7,21 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Probe endpoints 4
+      - name: Probe endpoints 5
         run: |
           python3 - <<'PY'
           import urllib.request, urllib.error, json, re
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-          H={'User-Agent':UA,'Accept':'*/*','Accept-Language':'en-US,en;q=0.9'}
-          def raw(u,h=H,n=None):
+          H={'User-Agent':UA,'Accept':'text/html,*/*','Accept-Language':'en-US,en;q=0.9'}
+          def raw(u,h=H):
             try:
               r=urllib.request.Request(u,headers=h)
               with urllib.request.urlopen(r,timeout=30) as resp:
-                return resp.status,resp.headers.get('Content-Type',''),resp.read(n) if n else resp.read()
+                return resp.status,resp.headers.get('Content-Type',''),resp.read()
             except urllib.error.HTTPError as e:
-              try: b=e.read(200)
-              except Exception: b=b''
-              return e.code,'',b
+              return e.code,'',b''
             except Exception as e:
               return 0,'',str(e).encode()
           def walk(o,fn):
@@ -30,62 +28,35 @@ jobs:
               for v in o.values(): walk(v,fn)
             elif isinstance(o,list):
               for v in o: walk(v,fn)
-          # FotMob league table page
-          for lid,slug in [(51,'egyptian-premier-league'),(87,'laliga'),(47,'premier-league')]:
-            try:
-              s,ct,b=raw('https://www.fotmob.com/leagues/%d/table/%s'%(lid,slug))
-              html=b.decode('utf-8','replace')
-              m=re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',html,re.S)
-              print('FM league',lid,s,len(html),'next',bool(m))
-              if m:
-                d=json.loads(m.group(1)); teams={}
-                def collect(o):
-                  if isinstance(o,dict) and isinstance(o.get('id'),int) and isinstance(o.get('name'),str) and ('leagueId' in o or 'pageUrl' in o or 'shortName' in o):
-                    teams[o['id']]=o.get('name')
-                walk(d,collect)
-                print('   teams found',len(teams),list(teams.items())[:8])
-            except Exception as e: print('FM league err',lid,e)
-          # FotMob search page text
-          s,ct,b=raw('https://www.fotmob.com/search?q=Zamalek')
-          html=b.decode('utf-8','replace')
-          print('FM search',s,len(html),'Zamalek in html',('Zamalek' in html))
-          # FotMob team page without slug
-          s,ct,b=raw('https://www.fotmob.com/teams/10260')
-          html=b.decode('utf-8','replace')
-          m=re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',html,re.S)
-          print('FM team bare',s,len(html),'next',bool(m))
-          if m:
-            d=json.loads(m.group(1)); found=[]
+          for q in ['Zamalek','Egyptian Premier League','Egypt Cup']:
+            s,ct,b=raw('https://www.fotmob.com/search?q='+urllib.parse.quote(q))
+            html=b.decode('utf-8','replace')
+            print('=== query',q,s,len(html))
+            m=re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',html,re.S)
+            if not m: print('no next data'); continue
+            d=json.loads(m.group(1))
+            hits=[]
             def coll(o):
-              if isinstance(o,dict) and isinstance(o.get('id'),int) and isinstance(o.get('name'),str) and 'shirtNumber' in o and 'positionId' in o:
-                found.append((o['id'],o['name']))
+              if isinstance(o,dict) and isinstance(o.get('id'),int) and isinstance(o.get('name'),str) and o.get('name'):
+                low=o['name'].lower()
+                if ('zamalek' in low) or ('premier league' in low) or ('egypt cup' in low):
+                  hits.append({k:o[k] for k in list(o.keys())[:14]})
             walk(d,coll)
-            print('   squad size',len(found),found[:3], 'unique', len(set(found)))
-          # FotMob player image for a real id
-          for pid in [1178602, 751550, 255610, 12345]:
-            s,ct,b=raw('https://images.fotmob.com/image_resources/playerimages/%d.png'%pid,n=512)
-            print('FM playerimg',pid,s,ct,len(b),b[:4])
-          # ESPN
-          s,ct,b=raw('https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams')
-          d=json.loads(b); teams=d['sports'][0]['leagues'][0]['teams']
-          t=teams[0]['team']; print('ESPN first team',t['id'],t['displayName'])
-          s,ct,b=raw('https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/%s/roster'%t['id'])
-          print('ESPN roster',s,len(b))
-          try:
-            rd=json.loads(b); ath=rd.get('athletes') or []
-            flat=[]
-            for g in ath:
-              if isinstance(g,dict) and g.get('items'): flat.extend(g['items'])
-              elif isinstance(g,dict): flat.append(g)
-            print('ESPN athletes',len(flat),'keys',list(flat[0].keys())[:12] if flat else None)
-            if flat:
-              print('ESPN sample',flat[0].get('id'),flat[0].get('fullName'),flat[0].get('headshot'))
-              hs=(flat[0].get('headshot') or {}).get('href')
-              if hs:
-                st,ctt,bb=raw(hs); print('ESPN hs',st,ctt,len(bb))
-          except Exception as e: print('ESPN roster err',e)
-          # Wikipedia with descriptive UA
-          HW={'User-Agent':'SaqoulaTVBot/1.0 (https://github.com/Abu3obida10/Saqoula-TV; contact: mostafahassan1582000@gmail.com)','Accept':'application/json'}
-          s,ct,b=raw('https://en.wikipedia.org/w/api.php?action=query&titles=Egypt%20Cup&prop=pageimages&piprop=original|thumbnail&pithumbsize=400&format=json&redirects=1',HW)
-          print('WIKI egypt cup',s,b[:400])
+            print('hits',len(hits))
+            for h in hits[:8]: print('  ',json.dumps(h,ensure_ascii=False)[:400])
+            # try candidate team page
+            for h in hits:
+              if 'zamalek' in (h.get('name') or '').lower() and 'shirtNumber' not in h:
+                tid=h.get('id')
+                s2,ct2,b2=raw('https://www.fotmob.com/teams/%d'%tid)
+                h2=b2.decode('utf-8','replace')
+                m2=re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',h2,re.S)
+                if m2:
+                  d2=json.loads(m2.group(1)); sq=[]
+                  def c2(o):
+                    if isinstance(o,dict) and isinstance(o.get('id'),int) and isinstance(o.get('name'),str) and 'shirtNumber' in o and 'positionId' in o:
+                      sq.append((o['id'],o['name']))
+                  walk(d2,c2)
+                  print('team',tid,s2,len(h2),'squad dicts',len(sq),'unique',len(set(sq)),list(dict.fromkeys(sq))[:5])
+                break
           PY
