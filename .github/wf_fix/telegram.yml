@@ -1,0 +1,97 @@
+name: Telegram data
+
+# ليه workflow لوحده مش خطوة في collect.yml:
+#  - الأهداف لازم تنزل بسرعة (صاحب المشروع عايز الهدف في المشغل أول ما يتنشر)،
+#    و cron على GitHub أقل حاجة 5 دقايق. collect.yml بيلف كل 30 دقيقة وبيمسك 15 دقيقة،
+#    فلو استنى دوره الهدف هيتأخر نص ساعة.
+#  - الملفات اللي بيكتبها الـ collector (goal_clips + docs/assets) ليها كوميت لوحدها،
+#    عشان ما تتصادمش مع كوميت البيانات الكبير في collect.yml.
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # الأهداف بس من كل القنوات
+    - cron: "9 * * * *"     # كل حاجة: أخبار + تشكيلات + قنوات + صور
+  push:
+    paths:
+      - "scripts/collect_telegram.py"
+      - "scripts/sport_filter.py"
+      - ".github/workflows/telegram.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-data
+  cancel-in-progress: false
+
+jobs:
+  goals:
+    # الطريق السريع: أهداف بس، من غير صور، عشان يخلص في دقيقة
+    if: github.event_name == 'push' || (github.event_name == 'schedule' && github.event.schedule == '*/5 * * * *')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect goal clips
+        continue-on-error: true
+        run: python scripts/collect_telegram.py --goals-only
+      - name: Commit
+        run: |
+          git config user.name "saqoula-telegram"
+          git config user.email "actions@users.noreply.github.com"
+            git add -A docs/data
+            if [ -d docs/assets ]; then git add -A docs/assets; fi
+            if git diff --staged --quiet; then echo "مفيش جديد"; exit 0; fi
+            git commit -m "telegram: goals $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git pull --rebase --autostash -X ours origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 12
+          done
+          echo "تعذر الدفع بعد 5 محاولات"
+          exit 1
+
+  full:
+    # كل ساعة، ومع أي push عشان أي تعديل في السكربت يتجرب بالكامل
+    if: github.event_name != 'schedule' || github.event.schedule == '9 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Arabic OCR (Tesseract)
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara
+      - name: Collect everything (OCR للصور)
+        continue-on-error: true
+        run: python scripts/collect_telegram.py
+      - name: Commit
+        run: |
+          git config user.name "saqoula-telegram"
+          git config user.email "actions@users.noreply.github.com"
+            git add -A docs/data
+            if [ -d docs/assets ]; then git add -A docs/assets; fi
+            if git diff --staged --quiet; then echo "مفيش جديد"; exit 0; fi
+            git commit -m "telegram: full $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git pull --rebase --autostash -X ours origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 12
+          done
+          echo "تعذر الدفع بعد 5 محاولات"
+          exit 1

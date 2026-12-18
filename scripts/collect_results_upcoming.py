@@ -59,6 +59,7 @@ from collect_matches import (  # noqa: E402
     write_json,
 )
 from collect_worker import FILE_BASE, channel_values, fetch, name_set  # noqa: E402
+from preserve_fields import merge_by_game_id  # noqa: E402
 from team_names import (  # noqa: E402
     COMPETITIONS_BY_ID_AR,
     competition_country_ar,
@@ -855,6 +856,7 @@ def collect_upcoming(now: dt.datetime) -> int:
     logos = club_logos()
     lineups = lineups_games()
     entries = [upcoming_entry(entry, lineups, logos, now) for entry in picked]
+    preserved = merge_by_game_id(entries, UPCOMING_PATH)
 
     by_competition: dict[str, int] = {}
     for entry in entries:
@@ -889,7 +891,7 @@ def collect_upcoming(now: dt.datetime) -> int:
     )
     print(
         f"upcoming: {len(entries)} مباراة • قناة {counted('channel')} • معلق {counted('commentator')} • "
-        f"أقمار {satellites_count} • تشكيل {counted('expected_lineups')} • "
+        f"أقمار {satellites_count} • محفوظ {preserved} • تشكيل {counted('expected_lineups')} • "
         f"شعارات {sum(1 for entry in entries if entry.get('home_logo') and entry.get('away_logo'))}"
     )
     return 0

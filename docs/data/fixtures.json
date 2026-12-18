@@ -1597,7 +1597,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إم بي سي شاهد رياضة",
    "venue": "URSAPHARM-Arena an der Kaiserlinde",
    "venue_ar": "ساحة URSAPHARM في Kaiserlinde",
    "referee": "Daniel Schlager",
@@ -1612,9 +1612,24 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "إم بي سي شاهد رياضة",
+   "channels": [
+    {
+     "name": "MBC Shahid Sports",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": "MBC Shahid Sports",
+     "channel_id": "shahid",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4755303,
@@ -1629,7 +1644,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إم بي سي شاهد رياضة",
    "venue": "MEWA ARENA",
    "venue_ar": "ساحة ميوا",
    "referee": "Max Burda",
@@ -1644,9 +1659,24 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "إم بي سي شاهد رياضة",
+   "channels": [
+    {
+     "name": "MBC Shahid Sports",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": "MBC Shahid Sports",
+     "channel_id": "shahid",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4755304,
@@ -2262,7 +2292,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "ثمانية 3",
    "venue": "Jaber Al-Ahmad International Stadium",
    "venue_ar": "استاد جابر الأحمد الدولي",
    "referee": null,
@@ -2277,9 +2307,135 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "ثمانية 3",
+   "channels": [
+    {
+     "name": "Thmanyah 3 HD",
+     "name_ar": "ثمانية 3",
+     "name_en": "Thmanyah 3 HD",
+     "channel_id": "thmanyah3",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "Thmanyah App",
+     "name_ar": "تطبيق ثمانية",
+     "name_en": "Thmanyah App",
+     "channel_id": "thmanyahapp",
+     "platform": "ثمانية",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "KTV Sports",
+     "name_ar": "الكويت الرياضية",
+     "name_en": "KTV Sports",
+     "channel_id": "ktvsports",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12523.9,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "HD-KTV Sports",
+       "transponder_id": "badr-8-125239h",
+       "primary": true,
+       "verified": false
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.3,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "HD-KTV Sports",
+       "transponder_id": "eutelsat-8-west-b-110543v",
+       "primary": false,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Arabsat Badr 8",
+     "position": "26.0E",
+     "frequency": 11919.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "3/4",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "clear",
+     "service_name": null,
+     "transponder_id": null,
+     "primary": true
+    },
+    {
+     "satellite": "Badr 8",
+     "position": "26.0E",
+     "frequency": 12523.9,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Clear",
+     "service_name": "HD-KTV Sports",
+     "transponder_id": "badr-8-125239h",
+     "primary": true
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11054.3,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Clear",
+     "service_name": "HD-KTV Sports",
+     "transponder_id": "eutelsat-8-west-b-110543v",
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4886674,
@@ -2294,7 +2450,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت 2",
    "venue": "Cairo International Stadium",
    "venue_ar": "استاد القاهرة الدولي",
    "referee": null,
@@ -2309,9 +2465,135 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "بي إن سبورت 2",
+   "channels": [
+    {
+     "name": "beIN SPORTS 2",
+     "name_ar": "بي إن سبورت 2",
+     "name_en": "beIN Sports MENA 2",
+     "channel_id": "beinsports2",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1P",
+       "position": "19.2E",
+       "frequency": 11856.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "astra-1p-118567v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11013.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 2 HD",
+     "transponder_id": "eutelsat-8-west-b-110128h",
+     "primary": true
+    },
+    {
+     "satellite": "Astra 1P",
+     "position": "19.2E",
+     "frequency": 11856.7,
+     "polarity": "V",
+     "symbol_rate": 29700,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Nagravision 3 Viaccess 4.0",
+     "service_name": "beIN Sport 2 HD",
+     "transponder_id": "astra-1p-118567v",
+     "primary": false
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 2 HD",
+     "transponder_id": "es-hail-2-108100h",
+     "primary": false
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245.2,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sport 2 HD",
+     "transponder_id": "eutelsat-7-west-a-122452v",
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4886675,
@@ -2326,7 +2608,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت 5",
    "venue": "Stade Olympique Hammadi Agrebi",
    "venue_ar": "استاد حمادي العقربي",
    "referee": null,
@@ -2341,9 +2623,108 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "بي إن سبورت 5",
+   "channels": [
+    {
+     "name": "beIN SPORTS 5",
+     "name_ar": "بي إن سبورت 5",
+     "name_en": "beIN Sports MENA 5",
+     "channel_id": "beinsports5",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports 5",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 5 HD",
+     "transponder_id": "es-hail-2-108100h",
+     "primary": true
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11054.2,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": null,
+     "service_name": "beIN Sports 5",
+     "transponder_id": "eutelsat-8-west-b-110542h",
+     "primary": true
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 5 HD",
+     "transponder_id": "eutelsat-7-west-a-122452v",
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4886719,
@@ -2358,16 +2739,115 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت 6",
    "venue": "11 June Stadium",
    "venue_ar": "ملعب 11 يونيو",
    "referee": null,
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "بي إن سبورت 6",
+   "channels": [
+    {
+     "name": "beIN SPORTS 6",
+     "name_ar": "بي إن سبورت 6",
+     "name_en": "beIN Sports MENA 6",
+     "channel_id": "beinsports6",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 6 HD",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 11386.5,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN Sports 6 HD",
+       "transponder_id": "es-hail-2-113865v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 11390.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11054.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 6 HD",
+     "transponder_id": "eutelsat-8-west-b-110542h",
+     "primary": true
+    },
+    {
+     "satellite": "Es'hail 2",
+     "position": "26.0E",
+     "frequency": 11386.5,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Irdeto 2 VideoGuard",
+     "service_name": "beIN Sports 6 HD",
+     "transponder_id": "es-hail-2-113865v",
+     "primary": false
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 11390.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": null,
+     "transponder_id": null,
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4886721,
@@ -2382,21 +2862,120 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت 7",
    "venue": "Estádio 11 de Novembro",
    "venue_ar": "ملعب 11 نوفمبر",
    "referee": null,
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
-   "channel_ar": null,
+   "channel_ar": "بي إن سبورت 7",
    "lineups_worker": {
     "home": 11,
     "away": 0,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "beIN SPORTS 7",
+     "name_ar": "بي إن سبورت 7",
+     "name_en": "beIN Sports MENA 7",
+     "channel_id": "beinsports7",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 7 HD",
+       "transponder_id": "es-hail-2-108500v",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 12604.5,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports 7",
+       "transponder_id": "eutelsat-8-west-b-126045h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 7 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10850.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 7 HD",
+     "transponder_id": "es-hail-2-108500v",
+     "primary": true
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 12604.5,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": null,
+     "service_name": "beIN Sports 7",
+     "transponder_id": "eutelsat-8-west-b-126045h",
+     "primary": true
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 7 HD",
+     "transponder_id": "eutelsat-7-west-a-122452v",
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4732585,
@@ -2411,9 +2990,9 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إس تي سي تي في",
    "venue": "San Siro Stadium",
-   "venue_ar": "ملعب سان سيرو",
+   "venue_ar": "جوزيبي مياتزا",
    "referee": "Livio Marinelli",
    "referee_ar": "ليفيو مارينيللي",
    "lineups_available": true,
@@ -2426,7 +3005,7 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
+   "channel_ar": "إس تي سي تي في",
    "channels": [
     {
      "name": "ستارزبلاي · تطبيق",
@@ -2441,7 +3020,10 @@
     }
    ],
    "channels_updated_at": "2026-12-18T04:06:15Z",
-   "channel_source": "worker:match_center"
+   "channel_source": "worker:match_center",
+   "venue_ar_source": "match_previews.json",
+   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/227",
+   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/6117"
   },
   {
    "game_id": 4741945,
@@ -2712,7 +3294,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إم بي سي شاهد رياضة",
    "venue": "Red Bull Arena (Wals-Siezenheim)",
    "venue_ar": "ريد بول أرينا (فالس-سيزينهايم)",
    "referee": "Robert Schröder",
@@ -2727,9 +3309,24 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "إم بي سي شاهد رياضة",
+   "channels": [
+    {
+     "name": "MBC Shahid Sports",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": "MBC Shahid Sports",
+     "channel_id": "shahid",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4886671,
@@ -2744,7 +3341,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت 5",
    "venue": "Stade d'Honneur",
    "venue_ar": "الملعب الفخري",
    "referee": null,
@@ -2759,9 +3356,108 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "بي إن سبورت 5",
+   "channels": [
+    {
+     "name": "beIN SPORTS 5",
+     "name_ar": "بي إن سبورت 5",
+     "name_en": "beIN Sports MENA 5",
+     "channel_id": "beinsports5",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports 5",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 5 HD",
+     "transponder_id": "es-hail-2-108100h",
+     "primary": true
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11054.2,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": null,
+     "service_name": "beIN Sports 5",
+     "transponder_id": "eutelsat-8-west-b-110542h",
+     "primary": true
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 5 HD",
+     "transponder_id": "eutelsat-7-west-a-122452v",
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4886672,
@@ -2880,16 +3576,115 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت 4",
    "venue": "Stade Prince Moulay Abdallah",
    "venue_ar": "ملعب الأمير مولاي عبد الله",
    "referee": null,
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "بي إن سبورت 4",
+   "channels": [
+    {
+     "name": "beIN SPORTS 4",
+     "name_ar": "بي إن سبورت 4",
+     "name_en": "beIN Sports MENA 4",
+     "channel_id": "beinsports4",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 11386.5,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "es-hail-2-113865v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 11390.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11054.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 4 HD",
+     "transponder_id": "eutelsat-8-west-b-110542h",
+     "primary": true
+    },
+    {
+     "satellite": "Es'hail 2",
+     "position": "26.0E",
+     "frequency": 11386.5,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Irdeto 2 VideoGuard",
+     "service_name": "beIN Sports 4 HD",
+     "transponder_id": "es-hail-2-113865v",
+     "primary": false
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 11390.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": null,
+     "transponder_id": null,
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4732584,
@@ -2904,9 +3699,9 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إس تي سي تي في",
    "venue": "Stadio Olimpico (Rome)",
-   "venue_ar": "الملعب الأولمبي (روما)",
+   "venue_ar": "روم",
    "referee": "Andrea Colombo",
    "referee_ar": "أندريا كولومبو",
    "lineups_available": true,
@@ -2919,7 +3714,7 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
+   "channel_ar": "إس تي سي تي في",
    "channels": [
     {
      "name": "ستارزبلاي · تطبيق",
@@ -2934,7 +3729,10 @@
     }
    ],
    "channels_updated_at": "2026-12-18T04:06:15Z",
-   "channel_source": "worker:match_center"
+   "channel_source": "worker:match_center",
+   "venue_ar_source": "match_previews.json",
+   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/225",
+   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/226"
   },
   {
    "game_id": 4750747,
@@ -3104,7 +3902,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إس تي سي تي في",
    "venue": "Stadio Artemio Franchi",
    "venue_ar": "ملعب أرتيميو فرانكي",
    "referee": "Daniele Chiffi",
@@ -3119,9 +3917,37 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "إس تي سي تي في",
+   "channels": [
+    {
+     "name": "STC App",
+     "name_ar": "إس تي سي تي في",
+     "name_en": "STC App",
+     "channel_id": "stc-tv",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "Starzplay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "Starzplay",
+     "channel_id": "starzplay-admn",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4750744,
@@ -3237,7 +4063,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إس تي سي تي في",
    "venue": "Stadio Pierluigi Penzo",
    "venue_ar": "ملعب بييرلويجي بينزو",
    "referee": "Michael Fabbri",
@@ -3252,9 +4078,37 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "إس تي سي تي في",
+   "channels": [
+    {
+     "name": "STC App",
+     "name_ar": "إس تي سي تي في",
+     "name_en": "STC App",
+     "channel_id": "stc-tv",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "Starzplay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "Starzplay",
+     "channel_id": "starzplay-admn",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4732582,
@@ -3269,7 +4123,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إس تي سي تي في",
    "venue": "Stadio Olimpico Grande Torino",
    "venue_ar": "الملعب الأولمبي غراندي تورينو",
    "referee": "Davide Di Marco",
@@ -3284,9 +4138,37 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "إس تي سي تي في",
+   "channels": [
+    {
+     "name": "STC App",
+     "name_ar": "إس تي سي تي في",
+     "name_en": "STC App",
+     "channel_id": "stc-tv",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "Starzplay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "Starzplay",
+     "channel_id": "starzplay-admn",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4741942,
@@ -3379,7 +4261,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت 4",
    "venue": "The City Ground",
    "venue_ar": "أرض المدينة",
    "referee": "Samuel Barrott",
@@ -3394,9 +4276,108 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "بي إن سبورت 4",
+   "channels": [
+    {
+     "name": "beIN SPORTS 4",
+     "name_ar": "بي إن سبورت 4",
+     "name_en": "beIN Sports MENA 4",
+     "channel_id": "beinsports4",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 11386.5,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "es-hail-2-113865v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 11390.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11054.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 4 HD",
+     "transponder_id": "eutelsat-8-west-b-110542h",
+     "primary": true
+    },
+    {
+     "satellite": "Es'hail 2",
+     "position": "26.0E",
+     "frequency": 11386.5,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Irdeto 2 VideoGuard",
+     "service_name": "beIN Sports 4 HD",
+     "transponder_id": "es-hail-2-113865v",
+     "primary": false
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 11390.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": null,
+     "transponder_id": null,
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4741948,
@@ -3411,7 +4392,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت 1",
    "venue": "American Express Community Stadium",
    "venue_ar": "ملعب مجتمع أمريكان إكسبريس",
    "referee": "Adam Herczeg",
@@ -3426,9 +4407,231 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "بي إن سبورت 1",
+   "channels": [
+    {
+     "name": "beIN SPORTS 1",
+     "name_ar": "بي إن سبورت 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "beIN SPORTS Xtra 1",
+     "name_ar": "بي إن سبورت إكسترا 1",
+     "name_en": "beIN Sports Xtra 1",
+     "channel_id": "beinsportsxtra1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 12604.5,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 1 HD",
+       "transponder_id": "eutelsat-8-west-b-126045h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "beIN SPORTS 1 EN",
+     "name_ar": "بي إن سبورت 1 إنجليزية",
+     "name_en": "beIN SPORTS 1 EN",
+     "channel_id": "beinsportsen1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN SPORTS EN 1",
+       "transponder_id": "es-hail-2-108500v",
+       "primary": true,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11013.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 1 HD",
+     "transponder_id": "eutelsat-8-west-b-110128h",
+     "primary": true
+    },
+    {
+     "satellite": "Astra 1N",
+     "position": "19.2E",
+     "frequency": 12168.7,
+     "polarity": "V",
+     "symbol_rate": 29700,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Nagravision 3 Viaccess 4.0",
+     "service_name": "BeIN Sport 1 HD",
+     "transponder_id": "astra-1n-121687v",
+     "primary": false
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 1 HD",
+     "transponder_id": "es-hail-2-108100h",
+     "primary": false
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245.2,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "BeIN Sport 1 HD",
+     "transponder_id": "eutelsat-7-west-a-122452v",
+     "primary": false
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 12604.5,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports Xtra 1 HD",
+     "transponder_id": "eutelsat-8-west-b-126045h",
+     "primary": true
+    },
+    {
+     "satellite": "Es'hail 2",
+     "position": "26.0E",
+     "frequency": 10850.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Irdeto 2 VideoGuard",
+     "service_name": "beIN SPORTS EN 1",
+     "transponder_id": "es-hail-2-108500v",
+     "primary": true
+    }
+   ]
   },
   {
    "game_id": 4755305,
@@ -3443,7 +4646,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إم بي سي شاهد رياضة",
    "venue": "Europa-Park Stadion",
    "venue_ar": "ملعب أوروبا بارك",
    "referee": "Sven Jablonski",
@@ -3458,9 +4661,24 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "إم بي سي شاهد رياضة",
+   "channels": [
+    {
+     "name": "MBC Shahid Sports",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": "MBC Shahid Sports",
+     "channel_id": "shahid",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4750749,
@@ -3576,7 +4794,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "ثمانية 3",
    "venue": "Jaber Al-Ahmad International Stadium",
    "venue_ar": "استاد جابر الأحمد الدولي",
    "referee": null,
@@ -3591,9 +4809,135 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "ثمانية 3",
+   "channels": [
+    {
+     "name": "Thmanyah 3 HD",
+     "name_ar": "ثمانية 3",
+     "name_en": "Thmanyah 3 HD",
+     "channel_id": "thmanyah3",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "Thmanyah App",
+     "name_ar": "تطبيق ثمانية",
+     "name_en": "Thmanyah App",
+     "channel_id": "thmanyahapp",
+     "platform": "ثمانية",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "KTV Sports",
+     "name_ar": "الكويت الرياضية",
+     "name_en": "KTV Sports",
+     "channel_id": "ktvsports",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12523.9,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "HD-KTV Sports",
+       "transponder_id": "badr-8-125239h",
+       "primary": true,
+       "verified": false
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.3,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "HD-KTV Sports",
+       "transponder_id": "eutelsat-8-west-b-110543v",
+       "primary": false,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Arabsat Badr 8",
+     "position": "26.0E",
+     "frequency": 11919.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "3/4",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "clear",
+     "service_name": null,
+     "transponder_id": null,
+     "primary": true
+    },
+    {
+     "satellite": "Badr 8",
+     "position": "26.0E",
+     "frequency": 12523.9,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Clear",
+     "service_name": "HD-KTV Sports",
+     "transponder_id": "badr-8-125239h",
+     "primary": true
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11054.3,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Clear",
+     "service_name": "HD-KTV Sports",
+     "transponder_id": "eutelsat-8-west-b-110543v",
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4886673,
@@ -3608,7 +4952,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت إكسترا 5",
    "venue": "Stade Omnisport Ahmadou Ahidjo",
    "venue_ar": "ملعب أومنيسبورت أحمدو أهيدجو",
    "referee": null,
@@ -3623,9 +4967,81 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "بي إن سبورت إكسترا 5",
+   "channels": [
+    {
+     "name": "beIN SPORTS Xtra 5",
+     "name_ar": "بي إن سبورت إكسترا 5",
+     "name_en": "beIN Sports Xtra 5",
+     "channel_id": "beinsportsxtra5",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 5",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 5",
+       "transponder_id": "es-hail-2-108500h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11013.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports Xtra 5",
+     "transponder_id": "eutelsat-8-west-b-110128h",
+     "primary": true
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10850.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports Xtra 5",
+     "transponder_id": "es-hail-2-108500h",
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4886677,
@@ -3640,7 +5056,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت إكسترا 6",
    "venue": "Estádio 11 de Novembro",
    "venue_ar": "ملعب 11 نوفمبر",
    "referee": null,
@@ -3655,9 +5071,81 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "بي إن سبورت إكسترا 6",
+   "channels": [
+    {
+     "name": "beIN SPORTS Xtra 6",
+     "name_ar": "بي إن سبورت إكسترا 6",
+     "name_en": "beIN Sports Xtra 6",
+     "channel_id": "beinsportsxtra6",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 12604.5,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 6",
+       "transponder_id": "eutelsat-8-west-b-126045h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 6",
+       "transponder_id": "es-hail-2-108500h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 12604.5,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports Xtra 6",
+     "transponder_id": "eutelsat-8-west-b-126045h",
+     "primary": true
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10850.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports Xtra 6",
+     "transponder_id": "es-hail-2-108500h",
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4886716,
@@ -3672,21 +5160,93 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت إكسترا 3",
    "venue": "Stade 26 Mars",
    "venue_ar": "ملعب 26 مارس",
    "referee": null,
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
-   "channel_ar": null,
+   "channel_ar": "بي إن سبورت إكسترا 3",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "beIN SPORTS Xtra 3",
+     "name_ar": "بي إن سبورت إكسترا 3",
+     "name_en": "beIN Sports Xtra 3",
+     "channel_id": "beinsportsxtra3",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 3",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 3",
+       "transponder_id": "es-hail-2-108100v",
+       "primary": false,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11054.2,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports Xtra 3",
+     "transponder_id": "eutelsat-8-west-b-110542h",
+     "primary": true
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports Xtra 3",
+     "transponder_id": "es-hail-2-108100v",
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4886720,
@@ -3701,21 +5261,147 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت 2",
    "venue": "Cairo International Stadium",
    "venue_ar": "استاد القاهرة الدولي",
    "referee": null,
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
-   "channel_ar": null,
+   "channel_ar": "بي إن سبورت 2",
    "lineups_worker": {
     "home": 11,
     "away": 0,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "beIN SPORTS 2",
+     "name_ar": "بي إن سبورت 2",
+     "name_en": "beIN Sports MENA 2",
+     "channel_id": "beinsports2",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1P",
+       "position": "19.2E",
+       "frequency": 11856.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "astra-1p-118567v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11013.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 2 HD",
+     "transponder_id": "eutelsat-8-west-b-110128h",
+     "primary": true
+    },
+    {
+     "satellite": "Astra 1P",
+     "position": "19.2E",
+     "frequency": 11856.7,
+     "polarity": "V",
+     "symbol_rate": 29700,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Nagravision 3 Viaccess 4.0",
+     "service_name": "beIN Sport 2 HD",
+     "transponder_id": "astra-1p-118567v",
+     "primary": false
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 2 HD",
+     "transponder_id": "es-hail-2-108100h",
+     "primary": false
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245.2,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sport 2 HD",
+     "transponder_id": "eutelsat-7-west-a-122452v",
+     "primary": false
+    }
+   ]
   },
   {
    "game_id": 4741950,
@@ -3730,7 +5416,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت 1",
    "venue": "Emirates Stadium",
    "venue_ar": "ملعب الإمارات",
    "referee": "Jarred Gillett",
@@ -3745,9 +5431,299 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "بي إن سبورت 1",
+   "channels": [
+    {
+     "name": "beIN SPORTS 1",
+     "name_ar": "بي إن سبورت 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "beIN SPORTS Xtra 1",
+     "name_ar": "بي إن سبورت إكسترا 1",
+     "name_en": "beIN Sports Xtra 1",
+     "channel_id": "beinsportsxtra1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 12604.5,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 1 HD",
+       "transponder_id": "eutelsat-8-west-b-126045h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "beIN 4K",
+     "name_ar": "بي إن 4K",
+     "name_en": "beIN 4K",
+     "channel_id": "bein4k",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 12604.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 11310.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "beIN SPORTS 1 EN",
+     "name_ar": "بي إن سبورت 1 إنجليزية",
+     "name_en": "beIN SPORTS 1 EN",
+     "channel_id": "beinsportsen1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN SPORTS EN 1",
+       "transponder_id": "es-hail-2-108500v",
+       "primary": true,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11013.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 1 HD",
+     "transponder_id": "eutelsat-8-west-b-110128h",
+     "primary": true
+    },
+    {
+     "satellite": "Astra 1N",
+     "position": "19.2E",
+     "frequency": 12168.7,
+     "polarity": "V",
+     "symbol_rate": 29700,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Nagravision 3 Viaccess 4.0",
+     "service_name": "BeIN Sport 1 HD",
+     "transponder_id": "astra-1n-121687v",
+     "primary": false
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 1 HD",
+     "transponder_id": "es-hail-2-108100h",
+     "primary": false
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245.2,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "BeIN Sport 1 HD",
+     "transponder_id": "eutelsat-7-west-a-122452v",
+     "primary": false
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 12604.5,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports Xtra 1 HD",
+     "transponder_id": "eutelsat-8-west-b-126045h",
+     "primary": true
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 12604.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": null,
+     "transponder_id": null,
+     "primary": true
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 11310.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": null,
+     "transponder_id": null,
+     "primary": false
+    },
+    {
+     "satellite": "Es'hail 2",
+     "position": "26.0E",
+     "frequency": 10850.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Irdeto 2 VideoGuard",
+     "service_name": "beIN SPORTS EN 1",
+     "transponder_id": "es-hail-2-108500v",
+     "primary": true
+    }
+   ]
   },
   {
    "game_id": 4755302,
@@ -3762,7 +5738,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إم بي سي شاهد رياضة",
    "venue": "Stadion An der Alten Försterei",
    "venue_ar": "ملعب أن دير ألتن فورستيري",
    "referee": "Florian Exner",
@@ -3777,9 +5753,24 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "إم بي سي شاهد رياضة",
+   "channels": [
+    {
+     "name": "MBC Shahid Sports",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": "MBC Shahid Sports",
+     "channel_id": "shahid",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4732587,
@@ -3794,7 +5785,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إس تي سي تي في",
    "venue": "Stadio Comunale Luigi Ferraris",
    "venue_ar": "ملعب لويجي فيراريس البلدي",
    "referee": "D. Doveri",
@@ -3809,9 +5800,37 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "إس تي سي تي في",
+   "channels": [
+    {
+     "name": "STC App",
+     "name_ar": "إس تي سي تي في",
+     "name_en": "STC App",
+     "channel_id": "stc-tv",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "Starzplay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "Starzplay",
+     "channel_id": "starzplay-admn",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4750746,
@@ -4028,7 +6047,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إم بي سي شاهد رياضة",
    "venue": "VELTINS-Arena",
    "venue_ar": "فيلتين أرينا",
    "referee": "Benjamin Brand",
@@ -4043,9 +6062,24 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "إم بي سي شاهد رياضة",
+   "channels": [
+    {
+     "name": "MBC Shahid Sports",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": "MBC Shahid Sports",
+     "channel_id": "shahid",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4886715,
@@ -4060,14 +6094,14 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "ثمانية",
    "venue": "Stade du 5 Juillet 1962",
-   "venue_ar": "ملعب 5 يوليو 1962",
+   "venue_ar": "ملعب 5 جويلية 1962",
    "referee": null,
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
-   "channel_ar": null,
+   "channel_ar": "ثمانية",
    "lineups_worker": {
     "home": 11,
     "away": 11,
@@ -4087,7 +6121,9 @@
     }
    ],
    "channels_updated_at": "2026-12-18T04:06:15Z",
-   "channel_source": "worker:match_center"
+   "channel_source": "worker:match_center",
+   "venue_ar_source": "worker:match_center",
+   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8232"
   },
   {
    "game_id": 4732590,
@@ -4102,7 +6138,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "إس تي سي تي في",
    "venue": "New Balance Arena",
    "venue_ar": "نيو بالانس أرينا",
    "referee": "Maurizio Mariani",
@@ -4117,9 +6153,37 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "إس تي سي تي في",
+   "channels": [
+    {
+     "name": "STC App",
+     "name_ar": "إس تي سي تي في",
+     "name_en": "STC App",
+     "channel_id": "stc-tv",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "Starzplay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "Starzplay",
+     "channel_id": "starzplay-admn",
+     "platform": null,
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4750748,
@@ -4235,21 +6299,49 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "قنوات ثمانية",
    "venue": "Prince Faisal bin Fahd Stadium",
    "venue_ar": "استاد الأمير فيصل بن فهد",
    "referee": null,
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
-   "channel_ar": null,
+   "channel_ar": "قنوات ثمانية",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "Thmanyah Channels",
+     "name_ar": "قنوات ثمانية",
+     "name_en": "Thmanyah Channels",
+     "channel_id": "thmanyahchannels",
+     "platform": "ثمانية",
+     "commentator": null,
+     "kind": "platform",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "Thmanyah App",
+     "name_ar": "تطبيق ثمانية",
+     "name_en": "Thmanyah App",
+     "channel_id": "thmanyahapp",
+     "platform": "ثمانية",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4876160,
@@ -4264,21 +6356,49 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "قنوات ثمانية",
    "venue": "King Abdullah Sports City",
    "venue_ar": "مدينة الملك عبدالله الرياضية",
    "referee": null,
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
-   "channel_ar": null,
+   "channel_ar": "قنوات ثمانية",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "Thmanyah Channels",
+     "name_ar": "قنوات ثمانية",
+     "name_en": "Thmanyah Channels",
+     "channel_id": "thmanyahchannels",
+     "platform": "ثمانية",
+     "commentator": null,
+     "kind": "platform",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "Thmanyah App",
+     "name_ar": "تطبيق ثمانية",
+     "name_en": "Thmanyah App",
+     "channel_id": "thmanyahapp",
+     "platform": "ثمانية",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0"
   },
   {
    "game_id": 4741947,
@@ -4293,7 +6413,7 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "بي إن سبورت 1",
    "venue": "Stamford Bridge",
    "venue_ar": "ستامفورد بريدج",
    "referee": "John Brooks",
@@ -4308,9 +6428,299 @@
     "source": "365scores.com"
    },
    "lineup_source": "365scores.com",
-   "channel_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channel_ar": "بي إن سبورت 1",
+   "channels": [
+    {
+     "name": "beIN SPORTS 1",
+     "name_ar": "بي إن سبورت 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "beIN SPORTS Xtra 1",
+     "name_ar": "بي إن سبورت إكسترا 1",
+     "name_en": "beIN Sports Xtra 1",
+     "channel_id": "beinsportsxtra1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 12604.5,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 1 HD",
+       "transponder_id": "eutelsat-8-west-b-126045h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "beIN 4K",
+     "name_ar": "بي إن 4K",
+     "name_en": "beIN 4K",
+     "channel_id": "bein4k",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 12604.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 11310.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "beIN SPORTS 1 EN",
+     "name_ar": "بي إن سبورت 1 إنجليزية",
+     "name_en": "beIN SPORTS 1 EN",
+     "channel_id": "beinsportsen1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN SPORTS EN 1",
+       "transponder_id": "es-hail-2-108500v",
+       "primary": true,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_source": "history:b07fbf59f0",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11013.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 1 HD",
+     "transponder_id": "eutelsat-8-west-b-110128h",
+     "primary": true
+    },
+    {
+     "satellite": "Astra 1N",
+     "position": "19.2E",
+     "frequency": 12168.7,
+     "polarity": "V",
+     "symbol_rate": 29700,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Nagravision 3 Viaccess 4.0",
+     "service_name": "BeIN Sport 1 HD",
+     "transponder_id": "astra-1n-121687v",
+     "primary": false
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 1 HD",
+     "transponder_id": "es-hail-2-108100h",
+     "primary": false
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245.2,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "BeIN Sport 1 HD",
+     "transponder_id": "eutelsat-7-west-a-122452v",
+     "primary": false
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 12604.5,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports Xtra 1 HD",
+     "transponder_id": "eutelsat-8-west-b-126045h",
+     "primary": true
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 12604.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": null,
+     "transponder_id": null,
+     "primary": true
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 11310.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": null,
+     "transponder_id": null,
+     "primary": false
+    },
+    {
+     "satellite": "Es'hail 2",
+     "position": "26.0E",
+     "frequency": 10850.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Irdeto 2 VideoGuard",
+     "service_name": "beIN SPORTS EN 1",
+     "transponder_id": "es-hail-2-108500v",
+     "primary": true
+    }
+   ]
   },
   {
    "game_id": 4750750,
@@ -4420,16 +6830,55 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "أون سبورت",
+   "channel_ar": "أون سبورت",
    "venue_ar": null,
    "lineups_worker": {
     "home": 11,
     "away": 0,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "أون سبورت",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "youm7.com",
+      "misrnews.com",
+      "kooora.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "ON Sport",
+   "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
+   "satellites": [
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "11977 V 27500"
+    }
+   ]
   },
   {
    "game_id": 4804815,
@@ -4444,16 +6893,55 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "أون سبورت",
+   "channel_ar": "أون سبورت",
    "venue_ar": "استاد الإسكندرية",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "أون سبورت",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "youm7.com",
+      "misrnews.com",
+      "kooora.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "ON Sport",
+   "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
+   "satellites": [
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "11977 V 27500"
+    }
+   ]
   },
   {
    "game_id": 4804816,
@@ -4468,16 +6956,55 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "أون سبورت",
+   "channel_ar": "أون سبورت",
    "venue_ar": "استاد المحلة",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "أون سبورت",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "youm7.com",
+      "misrnews.com",
+      "kooora.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "ON Sport",
+   "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
+   "satellites": [
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "11977 V 27500"
+    }
+   ]
   },
   {
    "game_id": 4804817,
@@ -4492,17 +7019,56 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "أون سبورت",
+   "channel_ar": "أون سبورت",
    "venue_ar": "استاد السلام",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
+   "channels": [
+    {
+     "name": "أون سبورت",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "youm7.com",
+      "misrnews.com",
+      "kooora.com"
+     ]
+    }
+   ],
    "channels_updated_at": "2026-12-18T04:06:15Z",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "channel_en": "ON Sport",
+   "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
+   "satellites": [
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "11977 V 27500"
+    }
+   ]
   },
   {
    "game_id": 4892083,
@@ -4517,11 +7083,67 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "الأردن الرياضية",
+   "channel_ar": "الأردن الرياضية",
    "venue_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "الأردن الرياضية",
+     "name_ar": "الأردن الرياضية",
+     "name_en": "Jordan Sport",
+     "channel_id": "jordansport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12054.5,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S",
+       "encryption": "Clear",
+       "service_name": "Jordan Sport HD",
+       "transponder_id": "badr-8-120545v",
+       "primary": true,
+       "verified": false
+      },
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 12034.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S",
+       "encryption": "Clear",
+       "service_name": "Jordan Sport HD",
+       "transponder_id": "nilesat-201-120342h",
+       "primary": false,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "365scores.com",
+      "almashhad.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "Jordan Sport",
+   "channel_source": "365scores.com + almashhad.com (12–17 ديسمبر 2026): الأردن الرياضية الناقل الحصري للدوري الأردني للمحترفين",
+   "satellites": [
+    {
+     "sat": "Badr 8 26.0E",
+     "tp": "12054 V 27500"
+    },
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "12034 H 27500"
+    }
+   ]
   },
   {
    "game_id": 4804818,
@@ -4536,17 +7158,56 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "أون سبورت",
+   "channel_ar": "أون سبورت",
    "venue_ar": "استاد السويس",
    "lineups_worker": {
     "home": 0,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
+   "channels": [
+    {
+     "name": "أون سبورت",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "youm7.com",
+      "misrnews.com",
+      "kooora.com"
+     ]
+    }
+   ],
    "channels_updated_at": "2026-12-18T04:06:15Z",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "channel_en": "ON Sport",
+   "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
+   "satellites": [
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "11977 V 27500"
+    }
+   ]
   },
   {
    "game_id": 4892089,
@@ -4561,11 +7222,67 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "الأردن الرياضية",
+   "channel_ar": "الأردن الرياضية",
    "venue_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "الأردن الرياضية",
+     "name_ar": "الأردن الرياضية",
+     "name_en": "Jordan Sport",
+     "channel_id": "jordansport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12054.5,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S",
+       "encryption": "Clear",
+       "service_name": "Jordan Sport HD",
+       "transponder_id": "badr-8-120545v",
+       "primary": true,
+       "verified": false
+      },
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 12034.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S",
+       "encryption": "Clear",
+       "service_name": "Jordan Sport HD",
+       "transponder_id": "nilesat-201-120342h",
+       "primary": false,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "365scores.com",
+      "almashhad.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "Jordan Sport",
+   "channel_source": "365scores.com + almashhad.com (12–17 ديسمبر 2026): الأردن الرياضية الناقل الحصري للدوري الأردني للمحترفين",
+   "satellites": [
+    {
+     "sat": "Badr 8 26.0E",
+     "tp": "12054 V 27500"
+    },
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "12034 H 27500"
+    }
+   ]
   },
   {
    "game_id": 4804819,
@@ -4580,16 +7297,55 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "أون سبورت",
+   "channel_ar": "أون سبورت",
    "venue_ar": "استاد برج العرب",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "أون سبورت",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "youm7.com",
+      "misrnews.com",
+      "kooora.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "ON Sport",
+   "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
+   "satellites": [
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "11977 V 27500"
+    }
+   ]
   },
   {
    "game_id": 4804820,
@@ -4604,16 +7360,55 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "أون سبورت",
+   "channel_ar": "أون سبورت",
    "venue_ar": "استاد قناة السويس",
    "lineups_worker": {
     "home": 11,
     "away": 0,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "أون سبورت",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "youm7.com",
+      "misrnews.com",
+      "kooora.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "ON Sport",
+   "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
+   "satellites": [
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "11977 V 27500"
+    }
+   ]
   },
   {
    "game_id": 4892090,
@@ -4628,11 +7423,67 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "الأردن الرياضية",
+   "channel_ar": "الأردن الرياضية",
    "venue_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "الأردن الرياضية",
+     "name_ar": "الأردن الرياضية",
+     "name_en": "Jordan Sport",
+     "channel_id": "jordansport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12054.5,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S",
+       "encryption": "Clear",
+       "service_name": "Jordan Sport HD",
+       "transponder_id": "badr-8-120545v",
+       "primary": true,
+       "verified": false
+      },
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 12034.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S",
+       "encryption": "Clear",
+       "service_name": "Jordan Sport HD",
+       "transponder_id": "nilesat-201-120342h",
+       "primary": false,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "365scores.com",
+      "almashhad.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "Jordan Sport",
+   "channel_source": "365scores.com + almashhad.com (12–17 ديسمبر 2026): الأردن الرياضية الناقل الحصري للدوري الأردني للمحترفين",
+   "satellites": [
+    {
+     "sat": "Badr 8 26.0E",
+     "tp": "12054 V 27500"
+    },
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "12034 H 27500"
+    }
+   ]
   },
   {
    "game_id": 4804821,
@@ -4647,16 +7498,55 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "أون سبورت",
+   "channel_ar": "أون سبورت",
    "venue_ar": "استاد الإسكندرية",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "أون سبورت",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "youm7.com",
+      "misrnews.com",
+      "kooora.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "ON Sport",
+   "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
+   "satellites": [
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "11977 V 27500"
+    }
+   ]
   },
   {
    "game_id": 4804822,
@@ -4671,16 +7561,55 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "أون سبورت",
+   "channel_ar": "أون سبورت",
    "venue_ar": null,
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "أون سبورت",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "youm7.com",
+      "misrnews.com",
+      "kooora.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "ON Sport",
+   "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
+   "satellites": [
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "11977 V 27500"
+    }
+   ]
   },
   {
    "game_id": 4804823,
@@ -4695,21 +7624,60 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
+   "channel": "أون سبورت",
    "venue": "Arab Contractors Stadium (Osman Ahmed Osman Stadium)",
    "venue_ar": "استاد المقاولون العرب",
    "referee": null,
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
-   "channel_ar": null,
+   "channel_ar": "أون سبورت",
    "lineups_worker": {
     "home": 11,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "أون سبورت",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "youm7.com",
+      "misrnews.com",
+      "kooora.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "ON Sport",
+   "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
+   "satellites": [
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "11977 V 27500"
+    }
+   ]
   },
   {
    "game_id": 4892091,
@@ -4724,11 +7692,67 @@
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "الأردن الرياضية",
+   "channel_ar": "الأردن الرياضية",
    "venue_ar": null,
-   "channels": [],
-   "channels_updated_at": "2026-12-18T04:06:15Z"
+   "channels": [
+    {
+     "name": "الأردن الرياضية",
+     "name_ar": "الأردن الرياضية",
+     "name_en": "Jordan Sport",
+     "channel_id": "jordansport",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12054.5,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S",
+       "encryption": "Clear",
+       "service_name": "Jordan Sport HD",
+       "transponder_id": "badr-8-120545v",
+       "primary": true,
+       "verified": false
+      },
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 12034.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S",
+       "encryption": "Clear",
+       "service_name": "Jordan Sport HD",
+       "transponder_id": "nilesat-201-120342h",
+       "primary": false,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "365scores.com",
+      "almashhad.com"
+     ]
+    }
+   ],
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "channel_en": "Jordan Sport",
+   "channel_source": "fill_gaps.py (Jordan league rule) + channels.json:jordansport",
+   "satellites": [
+    {
+     "sat": "Badr 8 26.0E",
+     "tp": "12054 V 27500"
+    },
+    {
+     "sat": "Nilesat 201 7.0W",
+     "tp": "12034 H 27500"
+    }
+   ]
   }
  ],
  "results": [

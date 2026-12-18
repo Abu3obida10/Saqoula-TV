@@ -1,0 +1,59 @@
+{
+  "generated_at_utc": "2026-12-18T06:46:36Z",
+  "restored_from_commit": "1462305ff78ae5ae9b5b615cfc4aa76b81653b8f",
+  "lost_in_commits": [
+    "af08a3cfc1d54d3ddd5611781c85c3c0e086fee4",
+    "d79996f973122fcc5307fa6b22e14cb0d3981183"
+  ],
+  "cause": "telegram.yml commit step ran git reset --soft origin/main on a stale checkout then git add -A docs/data + commit: the commit recorded the old worktree tree as the new tree, reverting commit 1462305 (preserve_fields.py, channels_merge_report.json, merge_by_game_id in collect scripts, fixtures.json 75/75, fixtures_upcoming channels). af08a3cf carried that; news merge d79996f inherited it.",
+  "scripts": {
+    "scripts/preserve_fields.py": "created",
+    "scripts/collect_fixtures.py": "restored_exact",
+    "scripts/collect_results_upcoming.py": "restored_exact",
+    "scripts/fill_gaps.py": "restored_exact"
+  },
+  "script_conflicts": [],
+  "fixtures": {
+    "path": "docs/data/fixtures.json",
+    "before": {
+      "matches": 75,
+      "channel_filled": 29,
+      "channel_clean": 29
+    },
+    "after": {
+      "matches": 75,
+      "channel_filled": 75,
+      "channel_clean": 75
+    },
+    "fields_filled": 222,
+    "three_names_forced": 30,
+    "missing_channel_ids": [],
+    "results_count": 61,
+    "results_untouched": true
+  },
+  "fixtures_upcoming": {
+    "path": "docs/data/fixtures_upcoming.json",
+    "before": {
+      "matches": 67,
+      "channel_filled": 24,
+      "channel_clean": 21
+    },
+    "after": {
+      "matches": 67,
+      "channel_filled": 67,
+      "channel_clean": 67
+    },
+    "fields_filled": 256,
+    "three_names_forced": 0,
+    "missing_channel_ids": [],
+    "results_count": 0,
+    "results_untouched": true
+  },
+  "merge_report": "restored",
+  "workflows_fixed_copies": {
+    "collect.yml": "fixed_written",
+    "news.yml": "fixed_written",
+    "enrich.yml": "fixed_written",
+    "telegram.yml": "fixed_written_blocks=2"
+  }
+}
