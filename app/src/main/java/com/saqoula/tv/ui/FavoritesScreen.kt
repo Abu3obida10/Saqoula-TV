@@ -41,6 +41,8 @@ import com.saqoula.tv.data.NewsItem
 import com.saqoula.tv.data.TeamMatch
 import com.saqoula.tv.data.TeamProfile
 import com.saqoula.tv.data.TeamStanding
+import com.saqoula.tv.data.findTick
+import com.saqoula.tv.data.overlay
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
@@ -48,6 +50,7 @@ import com.saqoula.tv.ui.theme.CardNavyHigh
 import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
+import com.saqoula.tv.ui.theme.Live
 import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
@@ -330,7 +333,26 @@ private fun FavoriteMatchCard(
 ) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.S)
-    val statusColor = matchStatusColor(match)
+    // 0.90.29: نتيجة ووقت فوري من التيك اللحظي (المفضلة كل 2 ثانية).
+    val ticks = rememberLiveTicks()
+    val tick = findTick(
+        ticks,
+        null,
+        match.kickoff,
+        listOf(match.homeNameAr, match.home),
+        listOf(match.awayNameAr, match.away),
+    )
+    val liveActive = isLiveMatch(match) || tick?.isLive == true
+    val nowMs = rememberLiveSecond(liveActive)
+    val overlay = tick?.overlay(match.homeScore, match.awayScore, nowMs)
+    val scoreText = overlay?.let { o ->
+        if (o.homeScore != null && o.awayScore != null) "${o.homeScore} - ${o.awayScore}" else null
+    } ?: matchScoreText(match)
+    val statusText = overlay?.let { o ->
+        listOfNotNull(o.stateLabel, o.clock).joinToString(" · ")
+    } ?: matchStatusLabel(match)
+    val liveNow = overlay?.live == true || (overlay == null && liveActive)
+    val statusColor = if (liveNow) Live else matchStatusColor(match)
 
     Column(
         modifier = Modifier
@@ -364,9 +386,9 @@ private fun FavoriteMatchCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
             ) {
-                if (isLiveMatch(match)) PulseDot(dotSize = 8.dp)
+                if (liveNow) PulseDot(dotSize = 8.dp)
                 Text(
-                    text = matchStatusLabel(match),
+                    text = statusText,
                     color = statusColor,
                     fontSize = SaqoulaType.caption,
                     fontWeight = FontWeight.Bold,
@@ -394,7 +416,7 @@ private fun FavoriteMatchCard(
                 modifier = Modifier.weight(1f),
             )
             Text(
-                text = matchScoreText(match),
+                text = scoreText,
                 color = Gold,
                 fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.Bold,

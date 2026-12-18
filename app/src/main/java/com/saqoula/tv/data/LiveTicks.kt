@@ -1,6 +1,11 @@
 package com.saqoula.tv.data
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
+import android.os.PowerManager
 import com.saqoula.tv.net.NetGate
 import com.saqoula.tv.net.RemoteData
 import java.io.ByteArrayOutputStream
@@ -25,7 +30,8 @@ import org.json.JSONObject
  *
  *  1) «المركز»: fixtures.json اللي بيجمعه GitHub Actions كل نص ساعة (النتيجة،
  *     الحالة، الأهداف، القناة…). ده الأساس اللي الشاشة مبنية عليه.
- *  2) «التيك اللحظي»: قراءة من 365scores كل **20 ثانية** وقت وجود مباراة في
+ *  2) «التيك اللحظي»: قراءة من 365scores كل **2 ثانية** لمباراة مفضلة و**10 ثواني**
+ *     للمباريات العادية وقت وجود مباراة في
  *     النافذة (جارية، أو بتبدأ خلال 30 دقيقة، أو خلصت من أقل من 160 دقيقة).
  *
  * التيك بيغطي النتيجة والدقيقة والحالة وقت ما يكون موجود؛ ولو القراءة فشلت أو
@@ -49,8 +55,14 @@ import org.json.JSONObject
  */
 object LiveTicks {
 
-    /** كل قد إيه بنقرا وقت وجود مباراة في النافذة. */
-    const val TICK_INTERVAL_MS = 20_000L
+    /** 0.90.29: كل قد إيه بنقرا وقت وجود مباراة مفضلة في النافذة (1–3 ثواني). */
+    const val FAVORITE_INTERVAL_MS = 2_000L
+
+    /** 0.90.29: كل قد إيه بنقرا وقت وجود مباراة عادية في النافذة. */
+    const val NORMAL_INTERVAL_MS = 10_000L
+
+    /** اسم قديم للتوافق — القراءة العادية بقت 10 ثواني. */
+    const val TICK_INTERVAL_MS = NORMAL_INTERVAL_MS
 
     /** كل قد إيه بنصحى نشوف فيه مباراة ولا لأ (مفيش قراءة شبكة في الفترة دي). */
     const val IDLE_INTERVAL_MS = 10 * 60_000L
@@ -83,6 +95,9 @@ object LiveTicks {
     /** تيك أقدم من كده بيتشال من الذاكرة والقرص (مش مفيد لأي شاشة). */
     private const val KEEP_STALE_MS = 3 * 60 * 60_000L
 
+    /** 0.90.29: أقل مدة بين كتابتين للكاش على القرص (القراءة بقت كل 2 ثانية). */
+    private const val CACHE_SAVE_MIN_MS = 60_000L
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private val _ticks = MutableStateFlow<Map<Long, LiveTick>>(emptyMap())
@@ -101,11 +116,29 @@ object LiveTicks {
     private var etag: String? = null
     private var schedule: List<ScheduleSlot> = emptyList()
     private var scheduleAt = 0L
+    private var scheduleFavorites: List<String> = emptyList()
+
+    /** 0.90.29: التطبيق في المقدمة ولا لأ (MainActivity بتحدّثها في onStart/onStop). */
+    private val _foreground = MutableStateFlow(true)
+    val foreground: StateFlow<Boolean> = _foreground
+
+    /** 0.90.29: شاشة الجهاز شغالة ولا مقفولة. */
+    @Volatile
+    private var screenOn = true
+
+    private var screenReceiver: BroadcastReceiver? = null
+    private var lastCacheSaveAt = 0L
 
     /** آخر مرة قراءة نجحت — للتشخيص لو احتاجنا. */
     @Volatile
     var lastSuccessAt: Long = 0L
         private set
+
+    /**
+     * 0.90.29: آخر وقت اتأكد فيه التيك من المصدر. بيتحدّث كل قراءة ناجحة حتى لو
+     * البيانات نفسها ما اتغيرتش: مفيش إعادة رسم للشاشة والساعة الحية ماشية.
+     */
+    fun confirmedAt(tick: LiveTick): Long = maxOf(tick.fetchedAt, lastSuccessAt)
 
     // ------------------------------------------------------------------
     // دورة الحياة
@@ -120,9 +153,43 @@ object LiveTicks {
         synchronized(lock) {
             if (started) return
             started = true
+            watchScreen(context.applicationContext)
             scope.launch {
                 loadCache()
                 loop()
+            }
+        }
+    }
+
+    /** 0.90.29: MainActivity بتنده عليها في onStart/onStop — بره المقدمة مفيش قراءة. */
+    fun setForeground(value: Boolean) {
+        _foreground.value = value
+    }
+
+    private fun watchScreen(app: Context) {
+        runCatching {
+            val power = app.getSystemService(Context.POWER_SERVICE) as? PowerManager
+            screenOn = power?.isInteractive ?: true
+        }
+        if (screenReceiver != null) return
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                when (intent?.action) {
+                    Intent.ACTION_SCREEN_OFF -> screenOn = false
+                    Intent.ACTION_SCREEN_ON -> screenOn = true
+                }
+            }
+        }
+        screenReceiver = receiver
+        runCatching {
+            val filter = IntentFilter().apply {
+                addAction(Intent.ACTION_SCREEN_OFF)
+                addAction(Intent.ACTION_SCREEN_ON)
+            }
+            if (Build.VERSION.SDK_INT >= 33) {
+                app.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                app.registerReceiver(receiver, filter)
             }
         }
     }
@@ -137,7 +204,7 @@ object LiveTicks {
         synchronized(lock) { if (attached > 0) attached -= 1 }
     }
 
-    private fun wanted(): Boolean = attached > 0
+    private fun wanted(): Boolean = attached > 0 && _foreground.value && screenOn
 
     // ------------------------------------------------------------------
     // الحلقة
@@ -146,8 +213,8 @@ object LiveTicks {
     private suspend fun loop() {
         while (true) {
             if (!wanted()) {
-                // مفيش كارت ظاهر: بنقف ونرجع نسأل تاني بعد شوية (مفيش شبكة أصلًا).
-                delay(5_000L)
+                // مفيش كارت ظاهر أو التطبيق في الخلفية/الشاشة مقفولة: مفيش شبكة.
+                delay(500L)
                 continue
             }
             refreshSchedule()
@@ -161,7 +228,9 @@ object LiveTicks {
     }
 
     private fun nextDelay(): Long {
-        if (failures < FAIL_THRESHOLD) return TICK_INTERVAL_MS
+        if (failures < FAIL_THRESHOLD) {
+            return if (favoriteWindowOpen()) FAVORITE_INTERVAL_MS else NORMAL_INTERVAL_MS
+        }
         val step = (failures - FAIL_THRESHOLD).coerceAtMost(4)
         return (BACKOFF_START_MS shl step).coerceAtMost(BACKOFF_MAX_MS)
     }
@@ -174,26 +243,50 @@ object LiveTicks {
         }
     }
 
+    /** 0.90.29: فيه مباراة مفضلة (ريال مدريد/الأهلي/مانشستر يونايتد) في النافذة؟ */
+    private fun favoriteWindowOpen(): Boolean {
+        val now = System.currentTimeMillis()
+        return schedule.any { slot ->
+            slot.favorite &&
+                now >= slot.kickoffMs - WINDOW_BEFORE_MS &&
+                now <= slot.kickoffMs + WINDOW_AFTER_MS
+        }
+    }
+
     /**
      * جدول مبارياتنا من fixtures.json (المركز) — بيتقرا كل 10 دقايق بس.
      * لو الملف مش متاح (نت قطع ومافيش كاش) بنستعمل أوقات التيكات المحفوظة.
      */
     private suspend fun refreshSchedule() {
         val now = System.currentTimeMillis()
-        if (now - scheduleAt < SCHEDULE_TTL_MS) return
+        val favorites = FavoritesRepository.teams.ifEmpty { FavoritesRepository.DEFAULT_TEAMS }
+        if (now - scheduleAt < SCHEDULE_TTL_MS && favorites == scheduleFavorites) return
         scheduleAt = now
+        scheduleFavorites = favorites
         val fixtures = runCatching { RemoteData.fixtures() }.getOrNull().orEmpty()
         val slots = fixtures.mapNotNull { fixture ->
             val kickoff = fixture.kickoff?.let {
                 runCatching { OffsetDateTime.parse(it).toInstant().toEpochMilli() }.getOrNull()
             } ?: return@mapNotNull null
-            ScheduleSlot(fixture.gameId?.toLongOrNull(), kickoff)
+            val favorite = favorites.any { team ->
+                IslandCore.favoriteInNames(
+                    team, fixture.home, fixture.away, fixture.homeAr, fixture.awayAr,
+                    fixture.competitionAr ?: fixture.competition,
+                )
+            }
+            ScheduleSlot(fixture.gameId?.toLongOrNull(), kickoff, favorite)
         }
         schedule = if (slots.isNotEmpty()) {
             slots
         } else {
             _ticks.value.values.mapNotNull { tick ->
-                tick.kickoffMs?.let { ScheduleSlot(tick.gameId, it) }
+                tick.kickoffMs?.let { kickoff ->
+                    val favorite = favorites.any { team ->
+                        IslandCore.favoriteInNames(team, tick.homeName, tick.awayName, null, null, null) ||
+                            namesMatch(team, listOf(tick.homeName, tick.awayName))
+                    }
+                    ScheduleSlot(tick.gameId, kickoff, favorite)
+                }
             }
         }
     }
@@ -218,8 +311,39 @@ object LiveTicks {
         val body = fetched.body ?: return
         val parsed = runCatching { parse(body) }.getOrNull() ?: return
         if (parsed.isEmpty()) return
+        val now = System.currentTimeMillis()
+        if (sameTicks(_ticks.value, parsed)) {
+            // 0.90.29: نفس البيانات بالظبط — مفيش تحديث للحالة ومفيش إعادة رسم للشاشة.
+            if (now - lastCacheSaveAt >= CACHE_SAVE_MIN_MS) {
+                lastCacheSaveAt = now
+                saveCache(parsed)
+            }
+            return
+        }
         _ticks.value = parsed
+        lastCacheSaveAt = now
         saveCache(parsed)
+    }
+
+    /** 0.90.29: مقارنة التيكات من غير وقت القراءة (fetchedAt بيتغير كل قراءة). */
+    private fun sameTicks(current: Map<Long, LiveTick>, next: Map<Long, LiveTick>): Boolean {
+        if (current.size != next.size) return false
+        for ((id, tick) in next) {
+            val old = current[id] ?: return false
+            if (old.statusGroup != tick.statusGroup ||
+                old.statusText != tick.statusText ||
+                old.minute != tick.minute ||
+                old.addedTime != tick.addedTime ||
+                old.clockDisplay != tick.clockDisplay ||
+                old.homeScore != tick.homeScore ||
+                old.awayScore != tick.awayScore ||
+                old.lastEvent != tick.lastEvent ||
+                old.homeName != tick.homeName ||
+                old.awayName != tick.awayName ||
+                old.kickoffMs != tick.kickoffMs
+            ) return false
+        }
+        return true
     }
 
     private class Fetched(
@@ -419,7 +543,7 @@ object LiveTicks {
         )
     }
 
-    private class ScheduleSlot(val gameId: Long?, val kickoffMs: Long)
+    private class ScheduleSlot(val gameId: Long?, val kickoffMs: Long, val favorite: Boolean)
 }
 
 /** تيك لحظي لمباراة واحدة — أسماء الحقول زي ما المصدر بيبعتها بعد التحويل. */
@@ -448,7 +572,7 @@ data class LiveTick(
 
     /** 0.90.9: تيك جاري وطازة (مش من كاش قديم). */
     fun isFreshLive(nowMs: Long): Boolean =
-        isLive && nowMs - fetchedAt <= LiveTicks.LIVE_TICK_MAX_AGE_MS
+        isLive && nowMs - LiveTicks.confirmedAt(this) <= LiveTicks.LIVE_TICK_MAX_AGE_MS
 
     /**
      * حالة المباراة بالعربي اللي بتتعرض على الكارت: الشوط الأول / بين الشوطين /
@@ -486,7 +610,7 @@ data class LiveTick(
         val display = clockDisplay
         if (display != null && display.contains('+')) return "$display'"
         if (phaseLabel() == "بين الشوطين") return "$base'"
-        val elapsed = ((nowMs - fetchedAt) / 1_000L).coerceAtLeast(0L)
+        val elapsed = ((nowMs - LiveTicks.confirmedAt(this)) / 1_000L).coerceAtLeast(0L)
         val shown = (base * 60L + elapsed).coerceAtMost((base + 2) * 60L)
         return String.format(Locale.US, "%d:%02d", shown / 60, shown % 60)
     }
@@ -511,7 +635,7 @@ fun LiveTick.overlay(baseHome: Int?, baseAway: Int?, nowMs: Long): LiveOverlay? 
     if (statusGroup == 2) return null
     // 0.90.9: تيك جاري قديم (كاش قديم أو قراءة وقفت) ما يغطّيش على بيانات المباراة؛
     // التيك المنتهي بيتقبل لأنه بيقول الحالة النهائية والنتيجة النهائية.
-    if (statusGroup == 3 && nowMs - fetchedAt > LiveTicks.LIVE_TICK_MAX_AGE_MS) return null
+    if (statusGroup == 3 && nowMs - LiveTicks.confirmedAt(this) > LiveTicks.LIVE_TICK_MAX_AGE_MS) return null
     if (statusGroup == 3 && minute == null && statusText == null && homeScore == null && awayScore == null) return null
     return LiveOverlay(
         homeScore = homeScore ?: baseHome,

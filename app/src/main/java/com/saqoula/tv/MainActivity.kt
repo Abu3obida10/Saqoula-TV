@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -75,6 +76,7 @@ import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.Fixture
+import com.saqoula.tv.data.LiveTicks
 import com.saqoula.tv.data.PrayerSettings
 import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.SaqoulaSettings
@@ -554,6 +556,17 @@ class MainActivity : ComponentActivity() {
         if (!key.isNullOrBlank()) PendingNavigation.matchKey = key
     }
 
+    /** 0.90.29: التطبيق في المقدمة — التيك اللحظي شغال؛ بره المقدمة بيقف خالص. */
+    override fun onStart() {
+        super.onStart()
+        LiveTicks.setForeground(true)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        LiveTicks.setForeground(false)
+    }
+
     /** 0.84.0: كل رجوع للتطبيق بيعيد فحص اللانشر والصلاحية. */
     override fun onResume() {
         super.onResume()
@@ -673,11 +686,15 @@ private fun SaqoulaApp() {
     }
 
     // 0.65.0: دورة تحديث البيانات (15/30/60 دقيقة) والتحديث اللحظي (كل 20/30/60 ثانية).
+    // 0.90.29: بتقف وهي في الخلفية (توفير بطارية ونت على 1GB).
+    val appForeground by LiveTicks.foreground.collectAsState()
     LaunchedEffect(
         AppPrefs.state.refreshMinutes,
         AppPrefs.state.liveEnabled,
         AppPrefs.state.liveSeconds,
+        appForeground,
     ) {
+        if (!appForeground) return@LaunchedEffect
         val live = AppPrefs.state.liveEnabled
         val seconds = AppPrefs.state.liveSeconds
         val minutes = AppPrefs.state.refreshMinutes

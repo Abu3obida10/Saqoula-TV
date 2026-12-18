@@ -157,10 +157,24 @@ object IslandCore {
 
     private val saudiCompetitionWords = listOf("السعودي", "روشن", "saudi", "roshn", "كأسالملك")
 
-    fun favoriteInFixture(favorite: String, fixture: IslandFixture): Boolean {
+    fun favoriteInFixture(favorite: String, fixture: IslandFixture): Boolean =
+        favoriteInNames(
+            favorite, fixture.home, fixture.away, fixture.homeAr, fixture.awayAr,
+            fixture.competition,
+        )
+
+    /** 0.90.29: نفس مطابقة المفضلة بس على أسماء جاهزة — بتستخدمها LiveTicks كمان. */
+    fun favoriteInNames(
+        favorite: String,
+        home: String?,
+        away: String?,
+        homeAr: String?,
+        awayAr: String?,
+        competition: String?,
+    ): Boolean {
         val ahly = isEgyptianAhly(favorite)
-        val competition = compactTeam(fixture.competition)
-        if (ahly && saudiCompetitionWords.any { competition.contains(compactTeam(it)) }) return false
+        val comp = compactTeam(competition)
+        if (ahly && saudiCompetitionWords.any { comp.contains(compactTeam(it)) }) return false
         fun matches(candidate: String?): Boolean {
             if (candidate.isNullOrBlank()) return false
             if (ahly) {
@@ -170,8 +184,7 @@ object IslandCore {
             }
             return sameTeam(favorite, candidate)
         }
-        return matches(fixture.home) || matches(fixture.away) ||
-            matches(fixture.homeAr) || matches(fixture.awayAr)
+        return matches(home) || matches(away) || matches(homeAr) || matches(awayAr)
     }
 
     /** الـgameId بتاع أوضح مباراة لايف (مفضلة الأول) لجلب أحداثها. */
@@ -189,6 +202,25 @@ object IslandCore {
             }
         }
         return (favoriteLive ?: live.first()).gameId.toString()
+    }
+
+    /** 0.90.29: gameId لمباراة لايف لفريق مفضل بس (الجزيرة ما بتعرضش غير المفضلة). */
+    fun favoriteLiveGameId(
+        fixtures: List<IslandFixture>,
+        ticks: List<LiveTick>,
+        favorites: List<String>,
+    ): String? {
+        val live = ticks.filter { it.isLive }
+        if (live.isEmpty()) return null
+        val hit = live.firstOrNull { tick ->
+            fixtures.any { fixture ->
+                fixture.gameId == tick.gameId.toString() &&
+                    favorites.any { team -> favoriteInFixture(team, fixture) }
+            } || favorites.any { team ->
+                favoriteInNames(team, tick.homeName, tick.awayName, null, null, null)
+            }
+        }
+        return hit?.gameId?.toString()
     }
 
     fun alerts(

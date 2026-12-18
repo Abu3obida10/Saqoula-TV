@@ -107,7 +107,8 @@ private fun showMillis(context: Context): Long {
 private const val TICK_MS = 60_000L
 private const val PRESENTER_TICK_MS = 1_000L
 private const val FIXTURES_REFRESH_MS = 5 * 60_000L
-private const val EVENTS_REFRESH_MS = 45_000L
+/** 0.90.29: أحداث المباراة المفضلة الجارية كل 2 ثانية (المطلوب 1–3 ثواني). */
+private const val FAVORITE_EVENTS_REFRESH_MS = 2_000L
 private const val PRAYER_REFRESH_MS = 30 * 60_000L
 
 /**
@@ -132,7 +133,10 @@ fun SaqoulaIsland(
     var weatherMarkedFor by remember { mutableStateOf<String?>(null) }
 
     // المخرج بيتحدّث كل ثانية عشان التقليب والاختفاء بعد dwell والحدث اللايف اللي بيفضل 45 ثانية.
-    LaunchedEffect(Unit) {
+    // 0.90.29: بيقف وهو في الخلفية.
+    val appActive by LiveTicks.foreground.collectAsState()
+    LaunchedEffect(appActive) {
+        if (!appActive) return@LaunchedEffect
         while (true) {
             val nowMs = System.currentTimeMillis()
             presenter.update(latestAlerts, nowMs, dwellMs)
@@ -220,15 +224,18 @@ private fun rememberIslandAlerts(context: Context): List<IslandAlert> {
     var alerts by remember { mutableStateOf(emptyList<IslandAlert>()) }
     val weather = remember { WeatherRepository.load(app) }
     val ticks by LiveTicks.ticks.collectAsState()
+    val active by LiveTicks.foreground.collectAsState()
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(active) {
+        if (!active) return@LaunchedEffect
         while (true) {
             now = LocalDateTime.now()
             delay(TICK_MS)
         }
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(active) {
+        if (!active) return@LaunchedEffect
         fixtures = IslandFixtures.load(app)
         while (true) {
             delay(FIXTURES_REFRESH_MS)
@@ -236,7 +243,8 @@ private fun rememberIslandAlerts(context: Context): List<IslandAlert> {
         }
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(active) {
+        if (!active) return@LaunchedEffect
         while (true) {
             val fresh = RemoteData.prayerAt(SaqoulaSettings.state.city)
             if (fresh != null) prayer = fresh
@@ -244,18 +252,18 @@ private fun rememberIslandAlerts(context: Context): List<IslandAlert> {
         }
     }
 
-    // أحداث المباراة اللايف (هدف/تبديل) من نفس مصدر 365scores.
+    // أحداث المباراة اللايف (هدف/تبديل) من نفس مصدر 365scores — للمفضلة بس كل 2 ثانية.
     val liveGameId = remember(ticks, fixtures) {
-        IslandEngine.liveGameId(fixtures, ticks.values.toList())
+        IslandEngine.favoriteLiveGameId(fixtures, ticks.values.toList())
     }
-    LaunchedEffect(liveGameId) {
-        if (liveGameId == null) {
-            events = null
+    LaunchedEffect(liveGameId, active) {
+        if (!active || liveGameId == null) {
+            if (liveGameId == null) events = null
             return@LaunchedEffect
         }
         while (true) {
             events = RemoteData.matchEvents(liveGameId)
-            delay(EVENTS_REFRESH_MS)
+            delay(FAVORITE_EVENTS_REFRESH_MS)
         }
     }
 

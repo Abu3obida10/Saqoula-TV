@@ -363,11 +363,19 @@ object RemoteData {
                     readTimeout = TIMEOUT_MS
                     setRequestProperty("Cache-Control", "no-cache")
                     setRequestProperty("User-Agent", "SaqoulaTV")
+                    // 0.90.29: gzip — أحداث المباراة 125 كيلو بتبقى ~20 كيلو على جهاز 1GB.
+                    setRequestProperty("Accept-Encoding", "gzip")
                 }
                 if (connection.responseCode !in 200..299) {
                     null
                 } else {
-                    connection.inputStream.bufferedReader().use { it.readText() }
+                    val encoding = connection.getHeaderField("Content-Encoding").orEmpty()
+                    val stream = connection.inputStream
+                    if (encoding.contains("gzip", ignoreCase = true)) {
+                        java.util.zip.GZIPInputStream(stream).bufferedReader().use { it.readText() }
+                    } else {
+                        stream.bufferedReader().use { it.readText() }
+                    }
                 }
             } catch (error: Exception) {
                 null

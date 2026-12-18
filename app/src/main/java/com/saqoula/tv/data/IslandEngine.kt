@@ -161,6 +161,10 @@ object IslandEngine {
     fun liveGameId(fixtures: List<IslandFixture>, ticks: List<LiveTick>): String? =
         IslandCore.liveGameId(fixtures, ticks, FavoritesRepository.teams)
 
+    /** 0.90.29: قراءة أحداث المفضلة الجارية بس. */
+    fun favoriteLiveGameId(fixtures: List<IslandFixture>, ticks: List<LiveTick>): String? =
+        IslandCore.favoriteLiveGameId(fixtures, ticks, FavoritesRepository.teams)
+
     fun alerts(
         context: Context,
         now: LocalDateTime,
