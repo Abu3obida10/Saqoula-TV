@@ -356,7 +356,9 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
                             accent = style.accent,
                             primary = true,
                             size = 66.dp,
-                            onAction = { AudioPlayback.togglePlay() },
+                            onAction = {
+                                if (playback.error != null) AudioPlayback.retry() else AudioPlayback.togglePlay()
+                            },
                         )
                         if (!isLiveRadio) {
                             Spacer(Modifier.width(10.dp))
@@ -374,6 +376,21 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
                             enabled = playback.hasNext,
                             onAction = { AudioPlayback.next() },
                         )
+                    }
+
+                    if (playback.error != null) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().height(36.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center,
+                        ) {
+                            PlayerChip(
+                                label = "إعادة المحاولة",
+                                selected = true,
+                                accent = style.accent,
+                                onAction = { AudioPlayback.retry() },
+                            )
+                        }
                     }
 
                     if (playback.track.kind != AudioKind.RADIO) {

@@ -315,12 +315,16 @@ object IslandCore {
 
             // 3) نهاية المباراة — أول 8 ساعات بس بعد الانطلاق.
             if (finished && startMs != null && nowMs - startMs <= 8 * 60 * 60_000L) {
-                val score = scoreText ?: "-"
+                val title = if (scoreText != null) {
+                    "انتهت · $home $scoreText $away"
+                } else {
+                    "انتهت · $home × $away"
+                }
                 out += IslandAlert(
                     id = "${matchId}_ft",
                     kind = IslandKind.FULL_TIME,
                     priority = 3,
-                    title = "انتهت · $home $score $away",
+                    title = title,
                     icon = "🏁",
                     score = scoreText,
                     homeLogo = homeLogo,

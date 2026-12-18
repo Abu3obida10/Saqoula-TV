@@ -110,9 +110,15 @@ fun AudioBar(modifier: Modifier = Modifier) {
                 onAction = { AudioPlayback.previous() },
             )
             AudioBarButton(
-                label = if (playback.playing) "❚❚" else "▶",
+                label = when {
+                    playback.error != null -> "↻"
+                    playback.playing -> "❚❚"
+                    else -> "▶"
+                },
                 width = 40.dp,
-                onAction = { AudioPlayback.togglePlay() },
+                onAction = {
+                    if (playback.error != null) AudioPlayback.retry() else AudioPlayback.togglePlay()
+                },
             )
             AudioBarButton(
                 label = "⏭",

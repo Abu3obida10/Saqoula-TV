@@ -464,6 +464,25 @@ class IslandCoreTest {
     }
 
     @Test
+    fun finished_match_without_score_shows_x_not_dash() {
+        val match = fixture(
+            gameId = "800", kickoff = "2026-12-18T16:00:00+02:00",
+            status = "finished", homeScore = null, awayScore = null,
+        )
+        val alerts = IslandCore.alerts(
+            now = now, nowMs = nowMs, fixtures = listOf(match), ticks = emptyList(),
+            prayer = null, weather = null, events = null, weatherUntil = 0L,
+            favorites = favorites, store = MemoryIslandStore(), scoreMemory = HashMap(), zone = cairo,
+        )
+        val ft = alerts.firstOrNull { it.kind == IslandKind.FULL_TIME }
+        assertNotNull(ft)
+        assertFalse(ft!!.title.contains("-"))
+        assertTrue(ft.title.contains("×"))
+        assertTrue(ft.title.contains("ريال مدريد"))
+        assertTrue(ft.title.contains("برشلونة"))
+    }
+
+    @Test
     fun match_events_parser_goal_without_assist_has_null_partner_photo() {
         val json = """
             {

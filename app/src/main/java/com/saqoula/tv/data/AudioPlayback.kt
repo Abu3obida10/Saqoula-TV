@@ -30,6 +30,7 @@ data class AudioTrack(
     val title: String,
     val subtitle: String? = null,
     val url: String,
+    val fallbacks: List<String> = emptyList(),
     val kind: AudioKind = AudioKind.OTHER,
 )
 
@@ -66,12 +67,14 @@ data class AudioState(
 object AudioPlayback {
 
     private const val TICK_MS = 400L
-    private const val ERROR_TEXT = "الرابط مش شغال دلوقتي"
+    private const val ERROR_TEXT = "الرابط مش شغال دلوقتي. اضغط إعادة المحاولة"
     val SPEEDS: List<Float> = listOf(0.75f, 1f, 1.25f, 1.5f)
 
     private var appContext: Context? = null
     private var player: ExoPlayer? = null
     private var speed = 1f
+    private var activeUrls: List<String> = emptyList()
+    private var activeUrlIndex = 0
 
     var queueState by mutableStateOf<List<AudioTrack>>(emptyList())
         private set
@@ -143,8 +146,12 @@ object AudioPlayback {
     }
 
     fun togglePlay() {
-        val media = player ?: return
         val current = state ?: return
+        if (current.error != null) {
+            retry()
+            return
+        }
+        val media = player ?: return
         if (current.playing) {
             runCatching { media.pause() }
         } else {
@@ -152,6 +159,23 @@ object AudioPlayback {
         }
         state = current.copy(playing = !current.playing, loading = false)
         tick()
+    }
+
+    /** 0.90.52: إعادة محاولة تشغيل نفس المحطة/المقطع من أول رابط (بعد خطأ). */
+    fun retry() {
+        val current = state ?: return
+        val context = appContext ?: return
+        if (queueState.isEmpty()) return
+        val index = current.index.coerceIn(0, queueState.size - 1)
+        val track = queueState[index]
+        activeUrls = (listOf(track.url) + track.fallbacks)
+            .map { it.trim() }
+            .filter { it.startsWith("http") }
+            .distinct()
+            .ifEmpty { listOf(track.url) }
+        activeUrlIndex = 0
+        prepareTrack(index, track, activeUrls[0])
+        ensureService(context)
     }
 
     fun next() {
@@ -242,19 +266,33 @@ object AudioPlayback {
         if (queueState.isEmpty()) return
         val indexTarget = target.coerceIn(0, queueState.size - 1)
         val track = queueState[indexTarget]
+        activeUrls = (listOf(track.url) + track.fallbacks)
+            .map { it.trim() }
+            .filter { it.startsWith("http") }
+            .distinct()
+            .ifEmpty { listOf(track.url) }
+        activeUrlIndex = 0
+        prepareTrack(indexTarget, track, activeUrls[0])
+        ensureService(context)
+    }
+
+    /** يجهّز العنصر الحالي برابط محدد (الأصلي أو fallback) ويبدأ التشغيل. */
+    private fun prepareTrack(indexTarget: Int, track: AudioTrack, url: String) {
+        val context = appContext ?: return
         val media = ensurePlayer(context)
         state = AudioState(
-            track = track,
+            track = track.copy(url = url),
             index = indexTarget,
             size = queueState.size,
             speed = speed,
             sleepEndsAtMs = state?.sleepEndsAtMs ?: 0L,
         )
         val started = runCatching {
-            val items = queueState.map { item ->
+            val items = queueState.mapIndexed { i, item ->
+                val uri = if (i == indexTarget) url else item.url
                 MediaItem.Builder()
                     .setMediaId(item.key)
-                    .setUri(item.url)
+                    .setUri(uri)
                     .setMediaMetadata(
                         MediaMetadata.Builder()
                             .setTitle(item.title)
@@ -269,9 +307,27 @@ object AudioPlayback {
             media.prepare()
             media.play()
         }
-        if (started.isFailure) fail()
-        ensureService(context)
-        tick()
+        if (started.isFailure) {
+            if (activeUrlIndex + 1 < activeUrls.size) {
+                activeUrlIndex += 1
+                prepareTrack(indexTarget, track, activeUrls[activeUrlIndex])
+            } else {
+                fail()
+            }
+        } else {
+            tick()
+        }
+    }
+
+    /** 0.90.52: لو الرابط فشل يجرّب البدائل بالترتيب قبل ما يعلن خطأ. */
+    private fun tryNextFallback(): Boolean {
+        val current = state ?: return false
+        if (activeUrlIndex + 1 >= activeUrls.size) return false
+        activeUrlIndex += 1
+        val index = current.index.coerceIn(0, (queueState.size - 1).coerceAtLeast(0))
+        val track = queueState.getOrNull(index) ?: current.track
+        prepareTrack(index, track, activeUrls[activeUrlIndex])
+        return true
     }
 
     private fun ensureService(context: Context) {
@@ -321,6 +377,13 @@ object AudioPlayback {
                 val current = state ?: return
                 val newIndex = media.currentMediaItemIndex
                 if (newIndex in queueState.indices && queueState[newIndex].key != current.track.key) {
+                    val newTrack = queueState[newIndex]
+                    activeUrls = (listOf(newTrack.url) + newTrack.fallbacks)
+                        .map { it.trim() }
+                        .filter { it.startsWith("http") }
+                        .distinct()
+                        .ifEmpty { listOf(newTrack.url) }
+                    activeUrlIndex = 0
                     state = current.copy(
                         track = queueState[newIndex],
                         index = newIndex,
@@ -335,7 +398,7 @@ object AudioPlayback {
             }
 
             override fun onPlayerError(error: PlaybackException) {
-                fail()
+                if (!tryNextFallback()) fail()
             }
         })
         player = media

@@ -20,8 +20,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -58,7 +61,11 @@ import kotlinx.coroutines.delay
 import org.json.JSONArray
 
 /** إذاعة مباشرة من إذاعات القرآن الكريم (اسم + رابط بث). */
-data class LiveRadioStation(val name: String, val url: String)
+data class LiveRadioStation(
+    val name: String,
+    val url: String,
+    val fallbacks: List<String> = emptyList(),
+)
 
 /**
  * مخزن اختيار «الإذاعة» في الرئيسية:
@@ -73,6 +80,12 @@ internal object QuranRadioStore {
 
     const val DEFAULT_NAME = "إذاعة القرآن الكريم من القاهرة"
     const val DEFAULT_URL = "https://stream.radiojar.com/8s5u5tpdtwzuv"
+    private val DEFAULT_FALLBACKS = listOf(
+        "https://n12.radiojar.com/8s5u5tpdtwzuv",
+        "https://n10.radiojar.com/8s5u5tpdtwzuv",
+        "https://n02.radiojar.com/8s5u5tpdtwzuv",
+        "https://n01.radiojar.com/8s5u5tpdtwzuv",
+    )
 
     fun liveStations(context: Context): List<LiveRadioStation> {
         val parsed = runCatching {
@@ -83,11 +96,21 @@ internal object QuranRadioStore {
                 val item = array.optJSONObject(i) ?: continue
                 val name = item.optString("name").trim()
                 val url = item.optString("url").trim()
-                if (name.isNotEmpty() && url.startsWith("http")) out += LiveRadioStation(name, url)
+                val fallbackArray = item.optJSONArray("fallbacks")
+                val fallbacks = ArrayList<String>()
+                if (fallbackArray != null) {
+                    for (j in 0 until fallbackArray.length()) {
+                        val f = fallbackArray.optString(j).trim()
+                        if (f.startsWith("http") && f != url) fallbacks += f
+                    }
+                }
+                if (name.isNotEmpty() && url.startsWith("http")) {
+                    out += LiveRadioStation(name, url, fallbacks)
+                }
             }
             out
         }.getOrDefault(emptyList())
-        return parsed.ifEmpty { listOf(LiveRadioStation(DEFAULT_NAME, DEFAULT_URL)) }
+        return parsed.ifEmpty { listOf(LiveRadioStation(DEFAULT_NAME, DEFAULT_URL, DEFAULT_FALLBACKS)) }
     }
 
     fun selected(context: Context, stations: List<LiveRadioStation>): LiveRadioStation {
@@ -97,9 +120,14 @@ internal object QuranRadioStore {
         if (url.isNotBlank()) {
             val live = stations.firstOrNull { it.url == url }
             if (live != null) return live
+            // 0.90.52: المحطة المحفوظة برابط قديم/ميت تتحدّث للرابط الجديد بنفس الاسم.
+            val byName = name.takeIf { it.isNotBlank() }?.let { n ->
+                stations.firstOrNull { it.name == n }
+            }
+            if (byName != null) return byName
             if (name.isNotBlank()) return LiveRadioStation(name, url)
         }
-        return stations.firstOrNull() ?: LiveRadioStation(DEFAULT_NAME, DEFAULT_URL)
+        return stations.firstOrNull() ?: LiveRadioStation(DEFAULT_NAME, DEFAULT_URL, DEFAULT_FALLBACKS)
     }
 
     fun save(context: Context, station: LiveRadioStation) {
@@ -135,6 +163,7 @@ internal fun playLiveStation(
         title = station.name,
         subtitle = "إذاعة • بث مباشر",
         url = station.url,
+        fallbacks = station.fallbacks,
         kind = AudioKind.RADIO,
     )
     stations.forEach { s ->
@@ -144,6 +173,7 @@ internal fun playLiveStation(
                 title = s.name,
                 subtitle = "إذاعة • بث مباشر",
                 url = s.url,
+                fallbacks = s.fallbacks,
                 kind = AudioKind.RADIO,
             )
         }
@@ -194,6 +224,7 @@ fun HomeRadioBar(
     val currentThis = playback != null && playback.track.key == selected.url
     val playingThis = currentThis && playback?.playing == true
     val loadingThis = currentThis && playback?.loading == true
+    val errorThis = currentThis && playback?.error != null
 
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     Row(
@@ -216,10 +247,10 @@ fun HomeRadioBar(
         RadioFocusBox(
             modifier = Modifier.weight(1f).height(30.dp),
             onClick = {
-                if (currentThis) {
-                    AudioPlayback.togglePlay()
-                } else {
-                    playLiveStation(context, stations, selected)
+                when {
+                    errorThis -> AudioPlayback.retry()
+                    currentThis -> AudioPlayback.togglePlay()
+                    else -> playLiveStation(context, stations, selected)
                 }
             },
         ) {
@@ -230,6 +261,7 @@ fun HomeRadioBar(
             ) {
                 Text(
                     text = when {
+                        errorThis -> "↻"
                         loadingThis -> "…"
                         playingThis -> "❚❚"
                         else -> "▶"
@@ -249,6 +281,7 @@ fun HomeRadioBar(
                 )
                 Text(
                     text = when {
+                        errorThis -> "مش شغال، اضغط للمحاولة"
                         loadingThis -> "بيحمّل…"
                         playingThis -> "شغال دلوقتي"
                         else -> "اضغط للتشغيل"
@@ -317,6 +350,12 @@ internal fun RadioChooserOverlay(
 ) {
     val context = LocalContext.current
     BackHandler { onClose() }
+    DisposableEffect(Unit) {
+        TvModal.enter()
+        onDispose { TvModal.exit() }
+    }
+    val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     val stations = remember { QuranRadioStore.liveStations(context) }
     val storedSelected = remember {
         RadioHub.selected.value
@@ -344,6 +383,7 @@ internal fun RadioChooserOverlay(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0x99000000))
+            .focusProperties { canFocus = false }
             .pointerInput(Unit) { detectTapGestures { onClose() } },
         contentAlignment = Alignment.Center,
     ) {
@@ -354,6 +394,7 @@ internal fun RadioChooserOverlay(
                 .clip(panelShape)
                 .background(DeepNavy.copy(alpha = 0.97f), panelShape)
                 .border(1.dp, Gold.copy(alpha = 0.65f), panelShape)
+                .focusProperties { canFocus = false }
                 .pointerInput(Unit) { detectTapGestures { } }
                 .padding(horizontal = 14.dp, vertical = 12.dp),
         ) {
@@ -386,6 +427,7 @@ internal fun RadioChooserOverlay(
             }
             Spacer(Modifier.height(8.dp))
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxWidth().weight(1f),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
