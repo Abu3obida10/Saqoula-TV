@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-18T09:40:54.409260+00:00",
+ "updated_at": "2026-12-18T16:29:08.495028+00:00",
  "source": "https://live-feed.net/tv-guide",
  "method": "playwright-chromium-mobile-single-session",
  "days": [
   "Fri 18 Dec",
   "Sat 19 Dec"
  ],
- "count": 19,
+ "count": 16,
  "matches": [
   {
    "id": "2026-12-18:match-0",
@@ -17,7 +17,7 @@
    "date": "2026-12-18",
    "day_label": "Fri 18 Dec",
    "kickoff": "2026-12-18T19:00:00+02:00",
-   "primary_channel": "TOD",
+   "primary_channel": "",
    "primary_commentator": "",
    "channels_count": 0,
    "channels": []
@@ -31,38 +31,10 @@
    "date": "2026-12-18",
    "day_label": "Fri 18 Dec",
    "kickoff": "2026-12-18T19:00:00+02:00",
-   "primary_channel": "Bein Sport 3",
+   "primary_channel": "",
    "primary_commentator": "عبدالله الغامدي",
-   "channels_count": 1,
-   "channels": [
-    {
-     "name": "Bein Sport 3",
-     "name_ar": "beIN SPORTS 3",
-     "sat": "Badr 26.0E",
-     "freq": "10810 H 27500",
-     "modulation": null,
-     "commentator": "عبدالله الغامدي",
-     "online": false,
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "10810 H 27500",
-       "frequency": 10810,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "12245 V 27500",
-       "frequency": 12245,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "modulation": null
-      }
-     ]
-    }
-   ]
+   "channels_count": 0,
+   "channels": []
   },
   {
    "id": "2026-12-18:match-2",
@@ -73,7 +45,7 @@
    "date": "2026-12-18",
    "day_label": "Fri 18 Dec",
    "kickoff": "2026-12-18T15:00:00+02:00",
-   "primary_channel": "Thmanyah App منصة ثمانية",
+   "primary_channel": "",
    "primary_commentator": "",
    "channels_count": 0,
    "channels": []
@@ -87,7 +59,7 @@
    "date": "2026-12-18",
    "day_label": "Fri 18 Dec",
    "kickoff": "2026-12-18T16:45:00+02:00",
-   "primary_channel": "Thmanyah App منصة ثمانية",
+   "primary_channel": "",
    "primary_commentator": "",
    "channels_count": 0,
    "channels": []
@@ -101,38 +73,10 @@
    "date": "2026-12-18",
    "day_label": "Fri 18 Dec",
    "kickoff": "2026-12-18T22:00:00+02:00",
-   "primary_channel": "Bein Sport 4",
+   "primary_channel": "",
    "primary_commentator": "أحمد البلوشي",
-   "channels_count": 1,
-   "channels": [
-    {
-     "name": "Bein Sport 4",
-     "name_ar": "beIN SPORTS 4",
-     "sat": "Badr 26.0E",
-     "freq": "11390 V 27500",
-     "modulation": null,
-     "commentator": "أحمد البلوشي",
-     "online": false,
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "11390 V 27500",
-       "frequency": 11390,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "modulation": null
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "11054 H 27500",
-       "frequency": 11054,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      }
-     ]
-    }
-   ]
+   "channels_count": 0,
+   "channels": []
   },
   {
    "id": "2026-12-18:match-5",
@@ -143,38 +87,10 @@
    "date": "2026-12-18",
    "day_label": "Fri 18 Dec",
    "kickoff": "2026-12-18T21:00:00+02:00",
-   "primary_channel": "Bein Sport 5",
+   "primary_channel": "",
    "primary_commentator": "حفيظ دراجي",
-   "channels_count": 1,
-   "channels": [
-    {
-     "name": "Bein Sport 5",
-     "name_ar": "beIN SPORTS 5",
-     "sat": "Badr 26.0E",
-     "freq": "10810 H 27500",
-     "modulation": null,
-     "commentator": "حفيظ دراجي",
-     "online": false,
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "10810 H 27500",
-       "frequency": 10810,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "12188 H 27500",
-       "frequency": 12188,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      }
-     ]
-    }
-   ]
+   "channels_count": 0,
+   "channels": []
   },
   {
    "id": "2026-12-18:match-6",
@@ -187,23 +103,12 @@
    "kickoff": "2026-12-18T19:30:00+02:00",
    "primary_channel": "",
    "primary_commentator": "عبدالله السعدي",
-   "channels_count": 1,
-   "channels": [
-    {
-     "name": "Starzplay Sport 1",
-     "name_ar": null,
-     "sat": null,
-     "freq": null,
-     "modulation": null,
-     "commentator": "عبدالله السعدي",
-     "online": true,
-     "satellites": []
-    }
-   ]
+   "channels_count": 0,
+   "channels": []
   },
   {
    "id": "2026-12-18:match-7",
-   "game_id": 4732586,
+   "game_id": "espn-401874996",
    "home": "Lecce",
    "away": "Inter",
    "teams": "Lecce x Inter",
@@ -212,29 +117,8 @@
    "kickoff": "2026-12-18T21:45:00+02:00",
    "primary_channel": "",
    "primary_commentator": "عيسى الحربين",
-   "channels_count": 2,
-   "channels": [
-    {
-     "name": "Starzplay Sport 1",
-     "name_ar": null,
-     "sat": null,
-     "freq": null,
-     "modulation": null,
-     "commentator": "عيسى الحربين",
-     "online": true,
-     "satellites": []
-    },
-    {
-     "name": "Unite8 Sports 1",
-     "name_ar": null,
-     "sat": null,
-     "freq": null,
-     "modulation": null,
-     "commentator": "SES 108.3E",
-     "online": true,
-     "satellites": []
-    }
-   ]
+   "channels_count": 0,
+   "channels": []
   },
   {
    "id": "2026-12-18:match-8",
@@ -247,46 +131,8 @@
    "kickoff": "2026-12-18T18:00:00+02:00",
    "primary_channel": "",
    "primary_commentator": "جواد بدة",
-   "channels_count": 2,
-   "channels": [
-    {
-     "name": "Bein Sport 1",
-     "name_ar": "beIN SPORTS 1",
-     "sat": "Badr 26.0E",
-     "freq": "10810 H 27500",
-     "modulation": null,
-     "commentator": "جواد بدة",
-     "online": false,
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "10810 H 27500",
-       "frequency": 10810,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "11013 H 27500",
-       "frequency": 11013,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      }
-     ]
-    },
-    {
-     "name": "Time Sport المصرية الارضية",
-     "name_ar": "Time Sport المصرية الارضية",
-     "sat": null,
-     "freq": null,
-     "modulation": null,
-     "commentator": "طارق حسن",
-     "online": true,
-     "satellites": []
-    }
-   ]
+   "channels_count": 0,
+   "channels": []
   },
   {
    "id": "2026-12-18:match-9",
@@ -313,19 +159,8 @@
    "kickoff": "2026-12-18T21:30:00+02:00",
    "primary_channel": "",
    "primary_commentator": "عصام عبده",
-   "channels_count": 1,
-   "channels": [
-    {
-     "name": "MBC Shahid منصة شاهد",
-     "name_ar": "شاهد",
-     "sat": null,
-     "freq": null,
-     "modulation": null,
-     "commentator": "عصام عبده",
-     "online": true,
-     "satellites": []
-    }
-   ]
+   "channels_count": 0,
+   "channels": []
   },
   {
    "id": "2026-12-18:match-11",
@@ -338,36 +173,8 @@
    "kickoff": "2026-12-18T19:00:00+02:00",
    "primary_channel": "",
    "primary_commentator": "نوفل باشي",
-   "channels_count": 1,
-   "channels": [
-    {
-     "name": "Bein Sport 2",
-     "name_ar": "beIN SPORTS 2",
-     "sat": "Badr 26.0E",
-     "freq": "10810 H 27500",
-     "modulation": null,
-     "commentator": "نوفل باشي",
-     "online": false,
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "10810 H 27500",
-       "frequency": 10810,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "11013 H 27500",
-       "frequency": 11013,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      }
-     ]
-    }
-   ]
+   "channels_count": 0,
+   "channels": []
   },
   {
    "id": "2026-12-18:match-12",
@@ -380,36 +187,8 @@
    "kickoff": "2026-12-18T21:45:00+02:00",
    "primary_channel": "",
    "primary_commentator": "أحمد عبده",
-   "channels_count": 1,
-   "channels": [
-    {
-     "name": "Bein Sport 2",
-     "name_ar": "beIN SPORTS 2",
-     "sat": "Badr 26.0E",
-     "freq": "10810 H 27500",
-     "modulation": null,
-     "commentator": "أحمد عبده",
-     "online": false,
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "10810 H 27500",
-       "frequency": 10810,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "11013 H 27500",
-       "frequency": 11013,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      }
-     ]
-    }
-   ]
+   "channels_count": 0,
+   "channels": []
   },
   {
    "id": "2026-12-18:match-13",
@@ -422,36 +201,8 @@
    "kickoff": "2026-12-18T21:45:00+02:00",
    "primary_channel": "",
    "primary_commentator": "باسم الزير",
-   "channels_count": 1,
-   "channels": [
-    {
-     "name": "Bein Sport 3",
-     "name_ar": "beIN SPORTS 3",
-     "sat": "Badr 26.0E",
-     "freq": "10810 H 27500",
-     "modulation": null,
-     "commentator": "باسم الزير",
-     "online": false,
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "10810 H 27500",
-       "frequency": 10810,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "12245 V 27500",
-       "frequency": 12245,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "modulation": null
-      }
-     ]
-    }
-   ]
+   "channels_count": 0,
+   "channels": []
   },
   {
    "id": "2026-12-18:match-14",
@@ -478,138 +229,6 @@
    "kickoff": "2026-12-18T18:00:00+02:00",
    "primary_channel": "",
    "primary_commentator": "فارس عوض",
-   "channels_count": 3,
-   "channels": [
-    {
-     "name": "Abu Dhabi Sports 1",
-     "name_ar": null,
-     "sat": "Badr 26.0E",
-     "freq": "11804 H 30000",
-     "modulation": null,
-     "commentator": "فارس عوض",
-     "online": false,
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "11804 H 30000",
-       "frequency": 11804,
-       "polarity": "H",
-       "symbol_rate": 30000,
-       "modulation": null
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "11411 H 30000",
-       "frequency": 11411,
-       "polarity": "H",
-       "symbol_rate": 30000,
-       "modulation": null
-      }
-     ]
-    },
-    {
-     "name": "Al Kass One",
-     "name_ar": null,
-     "sat": "Badr 26.0E",
-     "freq": "12245 V 27500",
-     "modulation": null,
-     "commentator": "أحمد الطيب",
-     "online": false,
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "12245 V 27500",
-       "frequency": 12245,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "modulation": null
-      },
-      {
-       "sat": "Badr 26.0E",
-       "tp": "10770 V 27500",
-       "frequency": 10770,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "modulation": null
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "11919 H 27500",
-       "frequency": 11919,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "modulation": null
-      }
-     ]
-    },
-    {
-     "name": "Dubai Sports دبي الرياضية ١",
-     "name_ar": "Dubai Sports دبي الرياضية ١",
-     "sat": "Badr 26.0E",
-     "freq": "12130 V 30000",
-     "modulation": null,
-     "commentator": "عمر الطنيجي",
-     "online": false,
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "12130 V 30000",
-       "frequency": 12130,
-       "polarity": "V",
-       "symbol_rate": 30000,
-       "modulation": null
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "12418 H 30000",
-       "frequency": 12418,
-       "polarity": "H",
-       "symbol_rate": 30000,
-       "modulation": null
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "2026-12-18:match-16",
-   "game_id": null,
-   "home": "Pacers",
-   "away": "Trail Blazers",
-   "teams": "Pacers x Trail Blazers",
-   "date": "2026-12-18",
-   "day_label": "Fri 18 Dec",
-   "kickoff": "2026-12-18T02:00:00+02:00",
-   "primary_channel": "",
-   "primary_commentator": "",
-   "channels_count": 0,
-   "channels": []
-  },
-  {
-   "id": "2026-12-18:match-17",
-   "game_id": null,
-   "home": "76ers",
-   "away": "Mavericks",
-   "teams": "76ers x Mavericks",
-   "date": "2026-12-18",
-   "day_label": "Fri 18 Dec",
-   "kickoff": "2026-12-18T02:00:00+02:00",
-   "primary_channel": "",
-   "primary_commentator": "",
-   "channels_count": 0,
-   "channels": []
-  },
-  {
-   "id": "2026-12-18:match-18",
-   "game_id": null,
-   "home": "Nuggets",
-   "away": "Hawks",
-   "teams": "Nuggets x Hawks",
-   "date": "2026-12-18",
-   "day_label": "Fri 18 Dec",
-   "kickoff": "2026-12-18T04:00:00+02:00",
-   "primary_channel": "",
-   "primary_commentator": "",
    "channels_count": 0,
    "channels": []
   }
