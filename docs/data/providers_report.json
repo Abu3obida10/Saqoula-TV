@@ -1,0 +1,327 @@
+{
+ "updated_at": "2026-12-18T10:27:02+02:00",
+ "news": {
+  "google": {
+   "queries": 14,
+   "raw_in_48h": 901
+  },
+  "bing": {
+   "queries": 14,
+   "raw_in_48h": 81
+  },
+  "added_google": 180,
+  "added_bing": 0,
+  "added_total": 180,
+  "skipped_non_sport": 46,
+  "skipped_duplicate": 20,
+  "per_source_now": {
+   "Google News": 180,
+   "YSMSPRZ72": 11,
+   "PSG_Arabic_3": 19,
+   "Arsenal_Arabic_Channel": 7,
+   "RealMadridWorldHD": 9,
+   "eplzgoals": 8,
+   "Akhbar_Alkora": 10,
+   "RealMadrIdArabic18": 5,
+   "Ahly_News72": 19,
+   "RealMadridNewsHD": 10,
+   "beINSPORTS": 16,
+   "d_s29": 10,
+   "sport_news_6": 8,
+   "Offsideahdaff": 4,
+   "fastergoal30": 3,
+   "BBCSport": 11,
+   "worldsport2": 4,
+   "onsidear2": 10,
+   "Europaking_md26": 2,
+   "Madrid50k": 2,
+   "MEDIAYSMSPORTS1": 2,
+   "GOOL53": 4,
+   "تيليجرام": 71,
+   "يلا كورة": 19,
+   "AS": 65,
+   "Sky Sports": 37,
+   "Marca": 60,
+   "اليوم السابع": 12,
+   "كووورة": 29,
+   "في الجول": 33,
+   "الجزيرة نت": 16,
+   "Fabrizio Romano": 4,
+   "ريال مدريد الرسمي": 7,
+   "مانشستر يونايتد الرسمي": 4,
+   "Milan_Arabic": 7,
+   "mercato077": 2,
+   "ReallMadridNews": 1
+  }
+ },
+ "thesportsdb": {
+  "requests": 139,
+  "teams_missing_before": 62,
+  "team_crests_added": 0,
+  "players_missing_before": 764,
+  "player_images_added": 1,
+  "teams_checked": 62,
+  "players_checked": 77,
+  "errors": [],
+  "blocked": false
+ },
+ "wikipedia": {
+  "competitions": 56,
+  "with_description": 56,
+  "with_season": 56,
+  "requests": 56,
+  "items": {
+   "البطولة المغربية الاحترافية إنوي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الأرجنتيني": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الأردني": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الألماني": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الأمريكي لكرة القدم": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الأوروبي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الإسباني": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الإسكتلندي الممتاز": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الإماراتي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الإنجليزي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الإيطالي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري البحريني": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري البرازيلي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري البرتغالي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري البولندي الممتاز": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري التركي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري السعودي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري السوداني الممتاز": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري السوري الممتاز": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري السويسري": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري العراقي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الفرنسي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري القطري": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الكرواتي الممتاز": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الكويتي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الليبي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري المصري": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري المكسيكي الممتاز": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري النرويجي الممتاز": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري النمساوي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الهولندي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري الياباني الممتاز": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الدوري اليوناني": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الرابطة التونسية المحترفة": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "الرابطة الجزائرية المحترفة لكرة القدم": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "تصفيات أمم أوروبا": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري أبطال آسيا 2": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري أبطال آسيا للنخبة": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري أبطال أفريقيا": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري أبطال أوروبا": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري أبطال الخليج": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري الدرجة الأولى الأرجنتيني": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري الدرجة الأولى الإنجليزي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري الدرجة الأولى السعودي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري الدرجة الثانية المصري": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري السوبر الدنماركي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري المؤتمر الأوروبي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري المحترفين العماني": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "دوري جنوب إفريقيا الممتاز": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "كأس إيطاليا": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "كأس الأمم الأوروبية": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "كأس الرابطة الإنجليزية": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "كأس السوبر السعودي": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "كأس العالم للأندية": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "كأس الكونفدرالية الأفريقية": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   },
+   "كأس ملك إسبانيا": {
+    "description": true,
+    "source": "ar.wikipedia.org"
+   }
+  }
+ },
+ "youtube": {
+  "matches_selected": 18,
+  "searches": 18,
+  "videos_found": 18,
+  "matches_updated": 18,
+  "matches": {
+   "4906028": "ADgJYhNrozY",
+   "4886861": "IrhYeweiX2c",
+   "4906027": "5BlSYRvjZk4",
+   "4886862": "MdibV7KowEs",
+   "4856829": "MAE2hcfw7fI",
+   "4741956": "2g95W_vWXKI",
+   "4732596": "irTuvFKMtnk",
+   "4804783": "S-N6PDwWaj4",
+   "4887227": "yDZUWkP0U_g",
+   "4906037": "Xumg_qBRt2g",
+   "4906050": "J7MLOTihi3A",
+   "4804805": "a2C23quDxAc",
+   "4906051": "U8s9B_DZuJU",
+   "4789399": "ziCibhCGvfk",
+   "4804806": "ExmWMjfWoL4",
+   "4789394": "ogBNJ7-DzOg",
+   "4789401": "d9KB1pgu7hw",
+   "4789398": "wP4s7Q-eAAc"
+  },
+  "fixtures_fields_updated": 18
+ }
+}
