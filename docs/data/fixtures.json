@@ -2,7 +2,7 @@
  "updated_at": "2026-12-18T12:27:12.093564+02:00",
  "window_days": 7,
  "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
- "count": 75,
+ "count": 61,
  "competitions": [
   "الدوري المصري",
   "الدوري الإنجليزي",
@@ -4509,7 +4509,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -4822,7 +4822,9 @@
      "primary": false
     }
    ],
-   "channel_en": "beIN Sports MENA 3"
+   "channel_en": "beIN Sports MENA 3",
+   "commentator_ar": "عبدالله الغامدي",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4741951,
@@ -5318,9 +5320,10 @@
    },
    "lineup_source": "365scores.com",
    "referee": null,
-   "referee_ar": null,
+   "referee_ar": "عبد العزيز باه",
    "goals": [],
-   "channel_en": "beIN Sports MENA 2"
+   "channel_en": "beIN Sports MENA 2",
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886675,
@@ -5386,7 +5389,7 @@
      "name_en": "beIN Sports MENA 5",
      "channel_id": "beinsports5",
      "platform": null,
-     "commentator": null,
+     "commentator": "محمد فوزي",
      "kind": "tv",
      "satellites": [
       {
@@ -5402,7 +5405,8 @@
        "tp": "12245 V 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "ys:ysscores"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -5418,9 +5422,13 @@
    },
    "lineup_source": "365scores.com",
    "referee": null,
-   "referee_ar": null,
+   "referee_ar": "باتريس مبيامي",
    "goals": [],
-   "channel_en": "beIN Sports MENA 5"
+   "channel_en": "beIN Sports MENA 5",
+   "commentator": "محمد فوزي",
+   "commentator_ar": "محمد فوزي",
+   "commentator_source": "ys:ysscores",
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886719,
@@ -6093,7 +6101,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "محمد السعدي",
      "kind": "tv",
      "satellites": [
       {
@@ -6105,7 +6113,8 @@
        "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "ys:ysscores"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -6125,7 +6134,10 @@
    "referee": null,
    "referee_ar": null,
    "goals": [],
-   "channel_en": "beIN Sports MENA 3"
+   "channel_en": "beIN Sports MENA 3",
+   "commentator": "محمد السعدي",
+   "commentator_ar": "محمد السعدي",
+   "commentator_source": "ys:ysscores"
   },
   {
    "game_id": 4755307,
@@ -6550,7 +6562,7 @@
      "name_en": "beIN Sports MENA 2",
      "channel_id": "beinsports2",
      "platform": null,
-     "commentator": null,
+     "commentator": "جواد بدة",
      "kind": "tv",
      "satellites": [
       {
@@ -6570,7 +6582,8 @@
        "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "ys:ysscores"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -6586,7 +6599,7 @@
    },
    "lineup_source": "365scores.com",
    "referee": null,
-   "referee_ar": null,
+   "referee_ar": "عيسى سي",
    "goals": [],
    "satellites": [
     {
@@ -6642,7 +6655,11 @@
      "primary": false
     }
    ],
-   "channel_en": "beIN Sports MENA 2"
+   "channel_en": "beIN Sports MENA 2",
+   "commentator": "جواد بدة",
+   "commentator_ar": "جواد بدة",
+   "commentator_source": "ys:ysscores",
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886718,

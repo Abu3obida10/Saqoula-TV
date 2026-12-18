@@ -1832,7 +1832,7 @@
    "channel_ar": "بي إن سبورت 3",
    "channel_en": "beIN Sports MENA 3",
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "عبدالله الغامدي",
    "satellites": [
     {
      "satellite": "Eutelsat 8 West B",
@@ -1868,7 +1868,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -2179,7 +2179,8 @@
     "home": 11,
     "away": 11,
     "source": "sportmonks"
-   }
+   },
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4741951,
@@ -2758,7 +2759,7 @@
    "venue": "Cairo International Stadium",
    "venue_ar": "استاد القاهرة الدولي",
    "referee": null,
-   "referee_ar": null,
+   "referee_ar": "عبد العزيز باه",
    "lineups_available": true,
    "expected_lineups": {
     "home": {
@@ -2798,7 +2799,8 @@
    },
    "source": "365scores.com",
    "channel_source": "history:b07fbf59f0",
-   "channels_updated_at": "2026-12-17T21:15:00Z"
+   "channels_updated_at": "2026-12-17T21:15:00Z",
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886675,
@@ -2817,8 +2819,8 @@
    "channel": "بي إن سبورت 5",
    "channel_ar": "بي إن سبورت 5",
    "channel_en": "beIN Sports MENA 5",
-   "commentator": null,
-   "commentator_ar": null,
+   "commentator": "محمد فوزي",
+   "commentator_ar": "محمد فوزي",
    "satellites": [
     {
      "satellite": "Es'hail-2",
@@ -2867,7 +2869,7 @@
      "name_en": "beIN Sports MENA 5",
      "channel_id": "beinsports5",
      "platform": null,
-     "commentator": null,
+     "commentator": "محمد فوزي",
      "kind": "tv",
      "satellites": [
       {
@@ -2883,13 +2885,14 @@
        "tp": "12245 V 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "ys:ysscores"
     }
    ],
    "venue": "Stade Olympique Hammadi Agrebi",
    "venue_ar": "استاد حمادي العقربي",
    "referee": null,
-   "referee_ar": null,
+   "referee_ar": "باتريس مبيامي",
    "lineups_available": true,
    "expected_lineups": {
     "home": {
@@ -2929,7 +2932,9 @@
    },
    "source": "365scores.com",
    "channel_source": "history:b07fbf59f0",
-   "channels_updated_at": "2026-12-17T21:15:00Z"
+   "channels_updated_at": "2026-12-17T21:15:00Z",
+   "commentator_source": "ys:ysscores",
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886719,
@@ -3161,7 +3166,7 @@
    "venue": "San Siro Stadium",
    "venue_ar": "جوزيبي مياتزا",
    "referee": "Livio Marinelli",
-   "referee_ar": null,
+   "referee_ar": "ليفيو مارينيللي",
    "lineups_available": true,
    "expected_lineups": {
     "home": {
@@ -3202,7 +3207,8 @@
    "source": "365scores.com",
    "channel_source": "worker:match_center",
    "channels_updated_at": "2026-12-17T21:15:00Z",
-   "venue_ar_source": "match_previews.json"
+   "venue_ar_source": "match_previews.json",
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4741945,
@@ -3629,8 +3635,8 @@
    "channel": "بى ان سبورت 3 HD",
    "channel_ar": "بي إن سبورت 3 HD",
    "channel_en": "beIN Sports MENA 3",
-   "commentator": null,
-   "commentator_ar": null,
+   "commentator": "محمد السعدي",
+   "commentator_ar": "محمد السعدي",
    "satellites": [
     {
      "satellite": "Eutelsat 8 West B",
@@ -3666,7 +3672,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "محمد السعدي",
      "kind": "tv",
      "satellites": [
       {
@@ -3678,7 +3684,8 @@
        "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "ys:ysscores"
     }
    ],
    "venue": "Estadio El Sadar",
@@ -3723,7 +3730,8 @@
     }
    },
    "source": "365scores.com",
-   "venue_ar_source": "match_previews.json"
+   "venue_ar_source": "match_previews.json",
+   "commentator_source": "ys:ysscores"
   },
   {
    "game_id": 4755307,
@@ -4207,8 +4215,8 @@
    "channel": "بي إن سبورت 2",
    "channel_ar": "بي إن سبورت 2",
    "channel_en": "beIN Sports MENA 2",
-   "commentator": null,
-   "commentator_ar": null,
+   "commentator": "جواد بدة",
+   "commentator_ar": "جواد بدة",
    "satellites": [
     {
      "satellite": "Eutelsat 8 West B",
@@ -4270,7 +4278,7 @@
      "name_en": "beIN Sports MENA 2",
      "channel_id": "beinsports2",
      "platform": null,
-     "commentator": null,
+     "commentator": "جواد بدة",
      "kind": "tv",
      "satellites": [
       {
@@ -4290,13 +4298,14 @@
        "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "ys:ysscores"
     }
    ],
    "venue": "Stade Municipal de Berkane",
    "venue_ar": "الملعب البلدي بركان",
    "referee": null,
-   "referee_ar": null,
+   "referee_ar": "عيسى سي",
    "lineups_available": true,
    "expected_lineups": {
     "home": {
@@ -4336,7 +4345,9 @@
    },
    "source": "365scores.com",
    "channel_source": "worker:match_center",
-   "venue_ar_source": "match_previews.json"
+   "venue_ar_source": "match_previews.json",
+   "commentator_source": "ys:ysscores",
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886718,

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:10:00+02:00",
+ "updated_at": "2026-12-18T15:50:20+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -8,9 +8,9 @@
  "fetch": [
   "worker: fetched"
  ],
- "cache_entries": 600,
+ "cache_entries": 622,
  "cache": {
-  "worker_entries": 557,
+  "worker_entries": 570,
   "livefeed_entries": 43
  },
  "fixtures_rows": 75,
@@ -20,8 +20,8 @@
    "window_from": "2026-12-18",
    "window_to": "2026-12-25",
    "matches": 75,
-   "with_commentator": 6,
-   "percent": 8.0,
+   "with_commentator": 18,
+   "percent": 24.0,
    "by_day": {
     "2026-12-18": {
      "matches": 8,
@@ -29,15 +29,15 @@
     },
     "2026-12-19": {
      "matches": 26,
-     "with": 0
+     "with": 6
     },
     "2026-12-20": {
      "matches": 23,
-     "with": 1
+     "with": 6
     },
     "2026-12-21": {
      "matches": 4,
-     "with": 0
+     "with": 1
     },
     "2026-12-22": {
      "matches": 4,
@@ -61,8 +61,8 @@
    "window_from": "2026-12-18",
    "window_to": "2026-12-25",
    "matches": 75,
-   "with_commentator": 6,
-   "percent": 8.0,
+   "with_commentator": 21,
+   "percent": 28.0,
    "by_day": {
     "2026-12-18": {
      "matches": 8,
@@ -70,15 +70,15 @@
     },
     "2026-12-19": {
      "matches": 26,
-     "with": 0
+     "with": 9
     },
     "2026-12-20": {
      "matches": 23,
-     "with": 1
+     "with": 6
     },
     "2026-12-21": {
      "matches": 4,
-     "with": 0
+     "with": 1
     },
     "2026-12-22": {
      "matches": 4,
@@ -99,276 +99,31 @@
    }
   }
  },
- "added": 0,
- "already_had": 2,
- "matched_rows": 16,
+ "added": 6,
+ "already_had": 26,
+ "matched_rows": 48,
  "conflicts": [],
- "added_by_source": {},
+ "added_by_source": {
+  "ys:ysscores": 6
+ },
  "per_file": {
   "fixtures": {
-   "added": 0,
-   "already": 2,
-   "matched": 10,
-   "unmatched": 65,
-   "added_by_source": {}
+   "added": 3,
+   "already": 14,
+   "matched": 26,
+   "unmatched": 49,
+   "added_by_source": {
+    "ys:ysscores": 3
+   }
   },
   "upcoming": {
-   "added": 0,
-   "already": 0,
-   "matched": 6,
-   "unmatched": 61,
-   "added_by_source": {}
+   "added": 3,
+   "already": 12,
+   "matched": 22,
+   "unmatched": 45,
+   "added_by_source": {
+    "ys:ysscores": 3
+   }
   }
- },
- "x_sources_pass": {
-  "rule": "معلقين 19–25 ديسمبر من تغريدات إخبارية علنية موثّقة (حساب + رقم البوست)، والكتابة للفاضي فقط.",
-  "sources_checked": {
-   "x_search": "mi2040mim · TrendEPL · ballNewsHD · Tv74194108 · mnbrQadsiah · mr_revok · Studio_Rosha7 · MnbrAlahlisa · mcwh71 · 1SlM2 · foryou12316",
-   "elgoal.net": "معلقين مباريات الغد: «لم يُعلن بعد» لكل مباريات 19 و20 وقت الفحص (14:20 القاهرة)",
-   "kooora.com": "مقال الزمالك × يانج أفريكانز: «لم تختر بي إن سبورت معلقًا بعد»",
-   "ysscores.com": "صفحات المباريات: المعلق «غير مدرج/Unknown» لمباريات 19–20",
-   "livefootballtv.info": "قنوات فقط، بدون معلقين",
-   "worker:match_center.json": "صفر معلقين لمباريات 19–25 (المصادر match_channels كذلك)"
-  },
-  "before": {
-   "2026-12-19": {
-    "matches": 26,
-    "with": 0
-   },
-   "2026-12-20": {
-    "matches": 23,
-    "with": 1
-   },
-   "2026-12-21": {
-    "matches": 4,
-    "with": 0
-   },
-   "2026-12-22": {
-    "matches": 4,
-    "with": 0
-   },
-   "2026-12-23": {
-    "matches": 5,
-    "with": 0
-   },
-   "2026-12-24": {
-    "matches": 4,
-    "with": 0
-   },
-   "2026-12-25": {
-    "matches": 1,
-    "with": 0
-   },
-   "total_19_25": {
-    "matches": 67,
-    "with": 1
-   }
-  },
-  "after": {
-   "2026-12-19": {
-    "matches": 26,
-    "with": 6
-   },
-   "2026-12-20": {
-    "matches": 23,
-    "with": 6
-   },
-   "2026-12-21": {
-    "matches": 4,
-    "with": 1
-   },
-   "2026-12-22": {
-    "matches": 4,
-    "with": 0
-   },
-   "2026-12-23": {
-    "matches": 5,
-    "with": 0
-   },
-   "2026-12-24": {
-    "matches": 4,
-    "with": 0
-   },
-   "2026-12-25": {
-    "matches": 1,
-    "with": 0
-   },
-   "total_19_25": {
-    "matches": 67,
-    "with": 13
-   }
-  },
-  "added_rows_total": 24,
-  "added_cache": 12,
-  "matches": [
-   {
-    "game_id": 4741949,
-    "match": "برينتفورد × نيوكاسل يونايتد",
-    "kickoff": "2026-12-19T14:30:00+02:00",
-    "commentator": "عصام الشوالي",
-    "source": "x:@mi2040mim (post 2133906320545685590)"
-   },
-   {
-    "game_id": 4755306,
-    "match": "باير ليفركوزن × آينتراخت فرانكفورت",
-    "kickoff": "2026-12-19T16:30:00+02:00",
-    "commentator": "محمد الخامسي",
-    "source": "x:@Tv74194108 (post 2133649579446841681)"
-   },
-   {
-    "game_id": 4741944,
-    "match": "مانشستر سيتي × هال سيتي",
-    "kickoff": "2026-12-19T17:00:00+02:00",
-    "commentator": "حسن العيدروس",
-    "source": "x:@mi2040mim (post 2133906320545685590)"
-   },
-   {
-    "game_id": 4876356,
-    "match": "القادسية × أهلي جدة",
-    "kickoff": "2026-12-19T18:00:00+02:00",
-    "commentator": "فهد العتيبي",
-    "source": "x:@mnbrQadsiah (post 2133640792430232049)"
-   },
-   {
-    "game_id": 4741945,
-    "match": "ليفربول × توتنهام",
-    "kickoff": "2026-12-19T19:30:00+02:00",
-    "commentator": "حفيظ دراجي",
-    "source": "x:@mi2040mim (post 2133906320545685590)"
-   },
-   {
-    "game_id": 4750747,
-    "match": "برشلونة × ريال سوسيداد",
-    "kickoff": "2026-12-19T22:00:00+02:00",
-    "commentator": "علي سعيد الكعبي",
-    "source": "x:@mi2040mim (post 2133906836818370597)"
-   },
-   {
-    "game_id": 4755305,
-    "match": "فرايبورج × شتوتغارت",
-    "kickoff": "2026-12-20T16:30:00+02:00",
-    "commentator": "أحمد النفيسة",
-    "source": "x:@Tv74194108 (post 2133650350867673105)"
-   },
-   {
-    "game_id": 4750749,
-    "match": "سيلتا فيجو × أتلتيكو مدريد",
-    "kickoff": "2026-12-20T17:15:00+02:00",
-    "commentator": "نوفل باشي",
-    "source": "x:@mi2040mim (post 2133906836818370597)"
-   },
-   {
-    "game_id": 4876357,
-    "match": "النصر × الخلود",
-    "kickoff": "2026-12-20T18:00:00+02:00",
-    "commentator": "مشاري القرني",
-    "source": "x:@mr_revok (post 2133895967690592756)"
-   },
-   {
-    "game_id": 4741950,
-    "match": "أرسنال × مانشستر يونايتد",
-    "kickoff": "2026-12-20T18:30:00+02:00",
-    "commentator": "علي سعيد الكعبي",
-    "source": "x:@TrendEPL (post 2133908457132609683)"
-   },
-   {
-    "game_id": 4750748,
-    "match": "ديبورتيفو لاكورونيا × ريال مدريد",
-    "kickoff": "2026-12-20T22:00:00+02:00",
-    "commentator": "حسن العيدروس",
-    "source": "x:@mi2040mim (post 2133906836818370597)"
-   },
-   {
-    "game_id": 4741947,
-    "match": "تشيلسي × أستون فيلا",
-    "kickoff": "2026-12-21T22:00:00+02:00",
-    "commentator": "حفيظ دراجي",
-    "source": "x:@mi2040mim (post 2133907119531508092)"
-   },
-   {
-    "game_id": 4741949,
-    "match": "برينتفورد × نيوكاسل يونايتد",
-    "kickoff": "2026-12-19T14:30:00+02:00",
-    "commentator": "عصام الشوالي",
-    "source": "x:@mi2040mim (post 2133906320545685590)"
-   },
-   {
-    "game_id": 4755306,
-    "match": "باير ليفركوزن × آينتراخت فرانكفورت",
-    "kickoff": "2026-12-19T16:30:00+02:00",
-    "commentator": "محمد الخامسي",
-    "source": "x:@Tv74194108 (post 2133649579446841681)"
-   },
-   {
-    "game_id": 4741944,
-    "match": "مانشستر سيتي × هال سيتي",
-    "kickoff": "2026-12-19T17:00:00+02:00",
-    "commentator": "حسن العيدروس",
-    "source": "x:@mi2040mim (post 2133906320545685590)"
-   },
-   {
-    "game_id": 4876356,
-    "match": "القادسية × أهلي جدة",
-    "kickoff": "2026-12-19T18:00:00+02:00",
-    "commentator": "فهد العتيبي",
-    "source": "x:@mnbrQadsiah (post 2133640792430232049)"
-   },
-   {
-    "game_id": 4741945,
-    "match": "ليفربول × توتنهام",
-    "kickoff": "2026-12-19T19:30:00+02:00",
-    "commentator": "حفيظ دراجي",
-    "source": "x:@mi2040mim (post 2133906320545685590)"
-   },
-   {
-    "game_id": 4750747,
-    "match": "برشلونة × ريال سوسيداد",
-    "kickoff": "2026-12-19T22:00:00+02:00",
-    "commentator": "علي سعيد الكعبي",
-    "source": "x:@mi2040mim (post 2133906836818370597)"
-   },
-   {
-    "game_id": 4755305,
-    "match": "فرايبورج × شتوتغارت",
-    "kickoff": "2026-12-20T16:30:00+02:00",
-    "commentator": "أحمد النفيسة",
-    "source": "x:@Tv74194108 (post 2133650350867673105)"
-   },
-   {
-    "game_id": 4750749,
-    "match": "سيلتا فيجو × أتلتيكو مدريد",
-    "kickoff": "2026-12-20T17:15:00+02:00",
-    "commentator": "نوفل باشي",
-    "source": "x:@mi2040mim (post 2133906836818370597)"
-   },
-   {
-    "game_id": 4876357,
-    "match": "النصر × الخلود",
-    "kickoff": "2026-12-20T18:00:00+02:00",
-    "commentator": "مشاري القرني",
-    "source": "x:@mr_revok (post 2133895967690592756)"
-   },
-   {
-    "game_id": 4741950,
-    "match": "أرسنال × مانشستر يونايتد",
-    "kickoff": "2026-12-20T18:30:00+02:00",
-    "commentator": "علي سعيد الكعبي",
-    "source": "x:@TrendEPL (post 2133908457132609683)"
-   },
-   {
-    "game_id": 4750748,
-    "match": "ديبورتيفو لاكورونيا × ريال مدريد",
-    "kickoff": "2026-12-20T22:00:00+02:00",
-    "commentator": "حسن العيدروس",
-    "source": "x:@mi2040mim (post 2133906836818370597)"
-   },
-   {
-    "game_id": 4741947,
-    "match": "تشيلسي × أستون فيلا",
-    "kickoff": "2026-12-21T22:00:00+02:00",
-    "commentator": "حفيظ دراجي",
-    "source": "x:@mi2040mim (post 2133907119531508092)"
-   }
-  ]
  }
 }
