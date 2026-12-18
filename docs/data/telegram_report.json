@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T08:47:39+02:00",
+  "updated_at": "2026-12-18T09:22:35+02:00",
   "mode": "goals-only",
   "channels_total": 44,
   "channels_ok": 39,
@@ -43,9 +43,9 @@
       "note": "لينك دعوة لمجموعة خاصة — محتاج حساب منضم، مش بتتقرا من t.me/s"
     }
   ],
-  "posts_read": 685,
+  "posts_read": 682,
   "classified": {
-    "goal": 69,
+    "goal": 68,
     "result": 3,
     "news": 0,
     "lineup": 0,
@@ -70,7 +70,7 @@
   "new": {
     "goal_posts": 0,
     "goal_clips": 3,
-    "merged_duplicates": 66,
+    "merged_duplicates": 65,
     "news": 0,
     "news_dropped": 0,
     "ocr_news": 0,
@@ -356,6 +356,17 @@
       "status": "ok"
     },
     {
+      "handle": "YSMSPRZ72",
+      "posts": 20,
+      "cats": {},
+      "added_news": 0,
+      "added_goals": 0,
+      "added_lineups": 0,
+      "images": 0,
+      "videos": 0,
+      "status": "ok"
+    },
+    {
       "handle": "Europaking_md26",
       "posts": 20,
       "cats": {},
@@ -386,7 +397,7 @@
       "added_news": 0,
       "added_goals": 0,
       "added_lineups": 0,
-      "images": 1,
+      "images": 0,
       "videos": 0,
       "status": "ok"
     },
@@ -512,17 +523,6 @@
       "status": "ok"
     },
     {
-      "handle": "YSMSPRZ72",
-      "posts": 19,
-      "cats": {},
-      "added_news": 0,
-      "added_goals": 0,
-      "added_lineups": 0,
-      "images": 0,
-      "videos": 0,
-      "status": "ok"
-    },
-    {
       "handle": "Akhbar_Alkora",
       "posts": 19,
       "cats": {},
@@ -537,20 +537,6 @@
       "handle": "RealMadridWorldHD",
       "posts": 19,
       "cats": {},
-      "added_news": 0,
-      "added_goals": 0,
-      "added_lineups": 0,
-      "images": 0,
-      "videos": 0,
-      "status": "ok"
-    },
-    {
-      "handle": "worldsport2",
-      "posts": 19,
-      "cats": {
-        "goal": 7,
-        "result": 1
-      },
       "added_news": 0,
       "added_goals": 0,
       "added_lineups": 0,
@@ -597,6 +583,20 @@
       "handle": "ZTT9I",
       "posts": 18,
       "cats": {},
+      "added_news": 0,
+      "added_goals": 0,
+      "added_lineups": 0,
+      "images": 0,
+      "videos": 0,
+      "status": "ok"
+    },
+    {
+      "handle": "worldsport2",
+      "posts": 15,
+      "cats": {
+        "goal": 6,
+        "result": 1
+      },
       "added_news": 0,
       "added_goals": 0,
       "added_lineups": 0,
