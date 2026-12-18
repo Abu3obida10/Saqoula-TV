@@ -1,6 +1,9 @@
 name: Peek A1
 
 on:
+  push:
+    paths:
+      - '.github/workflows/pk-a1.yml'
   workflow_dispatch:
 
 permissions:
@@ -50,7 +53,6 @@ for s in screens:
 A('')
 
 # 3 crash risk
-excl=['ChannelsScreen.kt']
 risky=['RecitersScreen.kt','QuranScreen.kt','MushafScreen.kt','MainActivity.kt','TvPlayerScreen.kt']
 for s in risky:
     p=os.path.join(ui,s) if not s=='MainActivity.kt' else 'app/src/main/java/com/saqoula/tv/MainActivity.kt'
