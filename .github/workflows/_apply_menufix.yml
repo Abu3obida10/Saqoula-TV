@@ -1,0 +1,20 @@
+name: _apply_menufix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: python3 .github/scripts/apply_menufix.py
+      - name: commit and cleanup
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -r --ignore-unmatch docs/review .github/scripts/review_scan.py .github/scripts/apply_menufix.py .github/workflows/_review_scan.yml .github/workflows/_apply_menufix.yml > /dev/null 2>&1 || true
+          git add -A
+          git commit -m "0.90.51 (175): side menu + overlays keep focus inside, no accidental close" || echo "no changes"
+          git push
