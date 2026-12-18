@@ -17,20 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Diagnose rich teams repair
+      - name: Run one-shot rich teams repair
         run: |
-          python scripts/_tmp_fix_rich.py || true
-          git show ad38140a169825cfc45ace50992d82e3d867e494:docs/data/teams_rich.json > /tmp/old_teams.json
-          python - <<'PY'
-          import json
-          old=json.load(open('/tmp/old_teams.json'))
-          new=json.load(open('docs/data/teams_rich.json'))
-          ot={tid for tid,r in old.items() if r.get('top_assister')}
-          nt={tid for tid,r in new.items() if r.get('top_assister')}
-          print('OLD top_assister teams', len(ot), 'NEW', len(nt))
-          print('MISSING', [(tid, old[tid].get('name'), old[tid].get('name_ar'), old[tid].get('top_assister')) for tid in sorted(ot-nt)])
-          print('EXTRA', [(tid, new[tid].get('name')) for tid in sorted(nt-ot)])
-          for tid in sorted(ot-nt):
-              print('OLD ROSTER sample', tid, [ (p.get('name'), p.get('assists'), p.get('team_id')) for p in old[tid].get('squad') and [] ])
-              print('NEW squad count', tid, (new.get(tid) or {}).get('squad'))
-          PY
+          python scripts/_tmp_patch_merge.py
+          python scripts/_tmp_fix_rich.py
