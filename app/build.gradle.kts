@@ -16,6 +16,8 @@ android {
         applicationId = "com.saqoula.tv"
         minSdk = 30
         targetSdk = 34
+        // 0.90.23: قصر الحجم على ARM بس (الجهاز ARM) — مش هنحتاج x86 في التطبيق.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         // 0.67.0: مسح شامل لكل الشاشات — مساحة كاملة (هامش 8dp أفقي وصفر فوق/تحت)،
         // سطر تبويبات واحد، صفوف 44dp وخطوط أكبر.
         // 0.68.0: زرع 6 حسابات Xtream تلقائيًا على أول تشغيل (assets/xtream_seed.json).
@@ -26,8 +28,8 @@ android {
         // 0.78.0: قسم «الوعظ» بقى «الإنشاء والابتهالات»، والعدّاد «X توشيح وإنشاد»
         // بدل «X شيوخ • Y محاضرة»، ونصوص الشاشة كلها تواشيح ومنشدين.
         // 0.80.0: شاشة «الترتيب» — الهيدر والتبويبات وصف العناوين ثابتين فوق بخلفية صلبة، والقايمة contentPadding قد الباند، صفوف 44dp.
-        versionCode = 146
-        versionName = "0.90.22"
+        versionCode = 147
+        versionName = "0.90.23"
     }
 
     signingConfigs {
@@ -45,7 +47,9 @@ android {
     buildTypes {
         getByName("debug") { signingConfig = signingConfigs.findByName("pally") }
         getByName("release") {
-            isMinifyEnabled = false
+            // 0.90.23: R8 + تقليم الموارد — الـdex كان 26 ميجا من غير تصغير.
+            isMinifyEnabled = true
+            isShrinkResources = true
             signingConfig = signingConfigs.findByName("pally")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
@@ -69,8 +73,6 @@ android {
 val fontDir = layout.projectDirectory.dir("src/main/res/font")
 
 val fontSources: Map<String, String> = linkedMapOf(
-    "cairo_regular.ttf" to "raw.githubusercontent.com [[personal-link-8gxe42wk2cqc-LP44]]",
-    "cairo_bold.ttf" to "raw.githubusercontent.com [[personal-link-8gxe42wk2cqc-LP44]]",
     "plex_regular.ttf" to "raw.githubusercontent.com [[personal-link-tjdntyt5h3xs-VEH9]]",
     "plex_bold.ttf" to "raw.githubusercontent.com [[personal-link-fqxvm9e3uunh-FQWS]]",
     "amiri_regular.ttf" to "raw.githubusercontent.com [[personal-link-lenbsvs8jxry-CW82]]",
@@ -78,7 +80,7 @@ val fontSources: Map<String, String> = linkedMapOf(
 )
 
 val downloadFonts = tasks.register("downloadFonts") {
-    description = "بينزّل خطوط Cairo و IBM Plex Sans Arabic و Amiri لـapp/src/main/res/font"
+    description = "بينزّل خطوط IBM Plex Sans Arabic و Amiri لـapp/src/main/res/font"
     doLast {
         val dir = fontDir.asFile
         dir.mkdirs()

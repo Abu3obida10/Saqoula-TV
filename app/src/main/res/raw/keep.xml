@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.90.23: الخطوط والأصوات بتتقرا بالاسم (getIdentifier) فالتقليم ما يشيلهاش. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@font/*,@raw/*,@drawable/*" />
