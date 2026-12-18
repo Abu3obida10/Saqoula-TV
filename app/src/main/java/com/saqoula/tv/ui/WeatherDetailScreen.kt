@@ -24,6 +24,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -37,6 +39,7 @@ import com.saqoula.tv.data.WeatherDay
 import com.saqoula.tv.data.WeatherRepository
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.CardNavy
+import com.saqoula.tv.ui.theme.DeepNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
@@ -86,7 +89,9 @@ fun WeatherDetailScreen(onBack: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(HEADER_HEIGHT_DP.dp)
-                    .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .zIndex(1f)
+                    .clipToBounds()
+                    .background(DeepNavy)
                     .padding(horizontal = SaqoulaSpace.S8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),

@@ -372,7 +372,7 @@ private fun MediaRow(
 }
 
 private fun sizeText(bytes: Long): String {
-    if (bytes <= 0L) return "مقاس غير معروف"
+    if (bytes <= 0L) return ""
     val kilo = bytes / 1024.0
     val mega = kilo / 1024.0
     val giga = mega / 1024.0

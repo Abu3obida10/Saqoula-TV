@@ -232,12 +232,14 @@ private fun NewsRow(
                 onClick = { onWatch(playedClip) },
             )
         }
-        Text(
-            text = item.source ?: "مصدر غير معروف",
-            color = Gold,
-            fontSize = 12.sp,
-            maxLines = 1,
-        )
+        item.source?.takeIf { it.isNotBlank() }?.let { source ->
+            Text(
+                text = source,
+                color = Gold,
+                fontSize = 12.sp,
+                maxLines = 1,
+            )
+        }
         if (relative != null) {
             Text(
                 text = "• $relative",

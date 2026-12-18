@@ -1191,7 +1191,7 @@ fun TvPlayerScreen(
                 )
                 if (showCode) {
                     Text(
-                        text = "كود الخطأ: " + (errorCode ?: "غير معروف"),
+                        text = errorCode?.let { "كود الخطأ: $it" }.orEmpty(),
                         color = Gold,
                         fontSize = 12.sp,
                         textAlign = TextAlign.Center,

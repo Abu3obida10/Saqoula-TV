@@ -92,7 +92,7 @@ private val HeaderSize = 13.sp
 private val SeasonNoteSize = 10.sp
 
 // 0.59.1: نفس نمط «كل المباريات» — باند هيدر 62dp سطر واحد وزرار رجوع 28dp.
-private val HeaderHeight = 62.dp
+private val HeaderHeight = 40.dp
 private val CompactBackHeight = 28.dp
 
 private val StandingRowHeight = 44.dp
@@ -296,17 +296,19 @@ private fun StandingsHeader(
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
             )
+            val subtitleRaw = when {
+                table != null && table.season != null -> "${table.title} • موسم ${ltr(table.season.toString())}"
+                table != null -> table.title
+                restCount != null -> "$REST_LABEL • ${ltr(restCount.toString())} بطولة"
+                else -> "جداول الترتيب من طبقة البيانات"
+            }
+            val subtitleFit = fitLabel(subtitleRaw, SubtitleSize)
             Text(
-                text = when {
-                    table != null && table.season != null -> "${table.title} • موسم ${ltr(table.season.toString())}"
-                    table != null -> table.title
-                    restCount != null -> "$REST_LABEL • ${ltr(restCount.toString())} بطولة"
-                    else -> "جداول الترتيب من طبقة البيانات"
-                },
+                text = subtitleFit.first,
                 color = Muted,
-                fontSize = SubtitleSize,
+                fontSize = subtitleFit.second,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                overflow = TextOverflow.Clip,
                 modifier = Modifier.weight(1f, fill = false),
             )
             if (table != null && table.isCurrentSeason == false) {
