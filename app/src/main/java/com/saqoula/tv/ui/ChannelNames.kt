@@ -1,5 +1,7 @@
 package com.saqoula.tv.ui
 
+import com.saqoula.tv.data.MatchChannel
+
 /**
  * 0.59.1 — أسماء القنوات بالعربي.
  *
@@ -70,4 +72,55 @@ internal fun channelArabicLabel(raw: String?): String? {
 
     val rest = text.substring(hit.first.length).trim().trim('-', '_', ':')
     return listOf(hit.second, rest).filter { it.isNotBlank() }.joinToString(" ")
+}
+
+/**
+ * 0.90.26 — القناة دي عربية ولا أجنبية؟ (للكارت الجانبي في صفحة المباراة بس)
+ *
+ * القواعد:
+ *  - «المشتركة» (تعليق إنجليزي زي «1 EN» أو «4K»/UHD) تبقى أجنبية حتى لو على قمر عربي.
+ *  - الاسم الأصلي فيه حروف عربية = عربية.
+ *  - اسم/علامة قناة عربية معروفة (beIN MENA · أون سبورت · SSC · MBC/شاهد · ثمانية ·
+ *    الكأس · stc tv / StarzPlay · TOD · القنوات المصرية والخليجية) = عربية.
+ *  - القمر عربي (نايل سات / عرب سات / بدر / إسهيل 26 شرق / يوتلسات 7 و8 غرب) = عربية.
+ *  - ملاحظة: nameAr لوحده مش دليل — الترجمة الآلية كتبت عربي لكل قناة أجنبية.
+ */
+private val arabicChannelBrands: List<String> = listOf(
+    "bein sports", "beinsports", "bein sports mena", "bein sports xtra",
+    "on sport", "on sports", "on time sports",
+    "mbc", "shahid", "ssc", "thmanyah", "stc tv", "starzplay", "tod",
+    "jordan sport", "al kass", "dubai sports", "abu dhabi sports", "ad sports",
+    "sharjah sports", "nile sports", "dmc sports", "al nahar", "el nahar",
+    "cbc", "al hayah", "el hayah", "rotana", "sada", "al masry", "el masry",
+    "ksa sports", "saudi sports",
+)
+
+private val sharedFeedMarker = Regex(
+    "(^|[^a-z])(en|eng|english)([^a-z]|$)|إنجليزية|\\b4k\\b|\\buhd\\b",
+    RegexOption.IGNORE_CASE,
+)
+
+private val arabicSatelliteMarker = Regex(
+    "nilesat|nile sat|arabsat|badr|es.?hail|eutelsat 7 west|eutelsat 8 west",
+    RegexOption.IGNORE_CASE,
+)
+
+internal fun isArabicChannel(channel: MatchChannel): Boolean {
+    val names = listOfNotNull(channel.name, channel.nameEn)
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+    if (names.isEmpty()) return false
+    val joined = names.joinToString(" ")
+    if (sharedFeedMarker.containsMatchIn(joined)) return false
+    if (arabicLetters.containsMatchIn(joined)) return true
+    val key = joined.lowercase()
+        .replace("beinsports", "bein sports")
+        .replace(Regex("[\\s\\-_]+"), " ")
+        .trim()
+    if (arabicChannelBrands.any { brand ->
+            key == brand || key.startsWith("$brand ") ||
+                key.contains(" $brand ") || key.endsWith(" $brand")
+        }) return true
+    if (channel.satellites.any { arabicSatelliteMarker.containsMatchIn(it.sat.orEmpty()) }) return true
+    return false
 }

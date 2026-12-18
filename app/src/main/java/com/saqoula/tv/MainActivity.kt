@@ -1,3 +1,4 @@
+@file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 package com.saqoula.tv
 
 import android.animation.ValueAnimator

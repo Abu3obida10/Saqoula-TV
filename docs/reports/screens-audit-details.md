@@ -401,7 +401,7 @@
 - AthkarScreen.kt: AthkarScreen, ChapterRow, AthkarCard
 - AudioBar.kt: AudioBar, AudioBarButton, audioBarStatus, audioBarClock, audioBarSpeed
 - AudioPlayerScreen.kt: audioStyleFor, AudioPlayerScreen, HeroPanel, SeekBar, LiveListenStrip, PlayerChip, ControlButton, PlaylistPanel, PlaylistRow, audioClock, audioSpeedLabel
-- ChannelNames.kt: channelArabicLabel
+- ChannelNames.kt: channelArabicLabel, isArabicChannel
 - ChannelWatchRow.kt: ChannelWatchRow, ChannelCardWatch, WatchScaffold, playerRequestOf, sourcesOf, rowOf, hitSubtitle, ChannelNameChip, WatchChip, FullScreenOverlay, PickerDialog, HitRow, QualityBadge, MissingDialog, DialogButton
 - ChannelsScreen.kt: ChannelsScreen, headerCount, countLabel, ChannelCard, frequencyLine, ChannelMonogram, ChannelInfoChip, WatchNowButton, ChannelFilterChip, ChannelsBackChip, ChannelSearchField, ChannelsPicker, ChannelHitRow, DialogSmallButton, ChannelsOverlay, rowOf, hitSubtitle, sourcesOf
 - Controls.kt: ChipButton
