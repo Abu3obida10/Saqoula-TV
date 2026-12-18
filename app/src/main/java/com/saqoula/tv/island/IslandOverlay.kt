@@ -24,7 +24,7 @@ import com.saqoula.tv.data.SaqoulaSettings
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.Weather
 import com.saqoula.tv.data.WeatherRepository
-import com.saqoula.tv.home.HomeLauncher
+import com.saqoula.tv.ui.HomeLauncher
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.PlayerNames
 import java.time.LocalDateTime

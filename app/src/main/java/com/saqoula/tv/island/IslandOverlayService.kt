@@ -14,7 +14,7 @@ import android.view.WindowManager
 import androidx.core.app.NotificationCompat
 import com.saqoula.tv.MainActivity
 import com.saqoula.tv.R
-import com.saqoula.tv.home.HomeLauncher
+import com.saqoula.tv.ui.HomeLauncher
 
 /**
  * 0.90.x: خدمة أمامية صغيرة بتفتح نافذة TYPE_APPLICATION_OVERLAY
