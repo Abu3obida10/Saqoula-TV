@@ -21,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Text
 import com.saqoula.tv.data.AudioKind
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.AudioTrack
@@ -29,11 +28,9 @@ import com.saqoula.tv.data.Ebtihal
 import com.saqoula.tv.data.EbtihalatRepository
 
 /**
- * 0.60.0 — شاشة «الابتهالات» بنفس الهيكل الموحّد.
- *
- * 0.67.0 — من الحافة للحافة (هامش 8dp أفقي وبلا حشو رأسي)، تنقل + فلاتر في سطر
- * واحد ([FaithTabStrip])، أول صف ملزوق تحت التبويبات، والقايمة weight(1f)
- * بصفوف 44dp وخط 15sp.
+ * 0.90.8 — شاشة «الابتهالات» (أرشيف archive.org): ابتهالات بس من غير تابات مختلطة
+ * ولا تبويب «الكل»، مع بحث بالاسم (عربي/إنجليزي)، وهيدر 38dp ثابت مضغوط،
+ * وشريط صوتي 56dp ثابت تحت من غير ما يغطي آخر صف.
  */
 @Composable
 fun EbtihalatScreen(
@@ -45,18 +42,15 @@ fun EbtihalatScreen(
     val context = LocalContext.current
     var attempt by remember { mutableStateOf(0) }
     val tracks = remember(attempt) { EbtihalatRepository.fromAsset(context) }
-    var filter by remember { mutableStateOf(0) }
+    var query by remember { mutableStateOf("") }
 
-    val reciters = remember(tracks) {
-        tracks.map { it.reciter }.distinct().filter { it.isNotBlank() }
-    }
-    val filters = remember(reciters) { listOf("الكل") + reciters }
-    val shown: List<Ebtihal> = remember(tracks, filter) {
-        val name = reciters.getOrNull(filter - 1)
-        if (name == null) tracks else tracks.filter { it.reciter == name }
+    val shown: List<Ebtihal> = remember(tracks, query) {
+        tracks.filter {
+            faithNameMatches(it.title, query) || faithNameMatches(it.reciter, query)
+        }
     }
 
-    // 0.64.0: قايمة الشاشة كلها في المشغّل المشترك.
+    // 0.64.0: القايمة الظاهرة في المشغّل المشترك.
     val queue = remember(shown) {
         shown.map { track ->
             AudioTrack(
@@ -77,20 +71,18 @@ fun EbtihalatScreen(
         ) {
             FaithHeader(
                 title = "الابتهالات",
-                subtitle = "${tracks.size} ابتهال • ${reciters.size} مبتهل",
+                subtitle = "${tracks.size} ابتهال",
                 onBack = onBack,
             )
 
-            FaithTabStrip(
-                current = "ebtihalat",
-                onOpen = onOpenRoute,
-                filters = filters,
-                selected = filter.coerceIn(0, (filters.size - 1).coerceAtLeast(0)),
-                onSelect = { filter = it },
+            FaithSearchField(
+                query = query,
+                placeholder = "ابحث باسم الابتهال أو المنشد (عربي أو إنجليزي)",
+                onQuery = { query = it },
             )
 
-            if (shown.isEmpty()) {
-                TvEmptyState(
+            when {
+                tracks.isEmpty() -> TvEmptyState(
                     icon = "🎧",
                     title = "مفيش ابتهالات لسه",
                     hint = "ملف الابتهالات مش مقروء في النسخة دي — حاول تاني، ولو فضل فاضي حمّل النسخة من جديد.",
@@ -99,11 +91,21 @@ fun EbtihalatScreen(
                     tech = "assets/ebtihalat • 0 ابتهال",
                     modifier = Modifier.fillMaxWidth().weight(1f),
                 )
-            } else {
-                LazyColumn(
+
+                shown.isEmpty() -> TvEmptyState(
+                    icon = "🔍",
+                    title = "مفيش ابتهال بالاسم ده",
+                    hint = "جرّب اسم تاني، أو امسح البحث ترجع القايمة كلها.",
+                    actionLabel = "امسح البحث",
+                    onAction = { query = "" },
+                    tech = "بحث: $query",
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                )
+
+                else -> LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
-                    contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
+                    contentPadding = PaddingValues(top = 0.dp, bottom = 4.dp),
                 ) {
                     itemsIndexed(items = shown) { index, track ->
                         val playing = AudioPlayback.isPlaying(track.url)
@@ -111,7 +113,7 @@ fun EbtihalatScreen(
                             index = index,
                             badge = track.title.take(1),
                             title = track.title,
-                            hint = track.kind,
+                            hint = track.reciter,
                             trailing = if (playing) "شغال دلوقتي" else faithClock(track.seconds),
                             playing = playing,
                             onPlay = {
@@ -125,7 +127,13 @@ fun EbtihalatScreen(
 
             Spacer(Modifier.height(2.dp))
             AudioBar()
-            FaithStatus(text = "${shown.size} ابتهال • أرشيف archive.org")
+            FaithStatus(
+                text = if (query.isNotBlank()) {
+                    "${shown.size} من ${tracks.size} ابتهال"
+                } else {
+                    "${tracks.size} ابتهال • أرشيف archive.org"
+                },
+            )
         }
     }
 }

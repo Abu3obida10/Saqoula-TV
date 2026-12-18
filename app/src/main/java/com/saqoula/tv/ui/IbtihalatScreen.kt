@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -45,11 +46,11 @@ import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * 0.60.0 — شاشة «الابتهالات» المستقلة.
- *
- * 0.67.0 — من الحافة للحافة: هامش أفقي 8dp وبلا حشو رأسي، والهيدر والمنشدين
- * في سطر واحد (المنشدين بيمشوا أفقيًا)، والقايمة weight(1f) بصفوف 44dp
- * وخط 15sp ووصف 12sp.
+ * 0.90.8 — شاشة «الابتهالات»: ابتهالات بس من غير تابات مختلطة ولا تبويب «الكل».
+ *   • هيدر 38dp مضغوط ثابت فوق (مش بيتسحب مع القايمة).
+ *   • خانة بحث بالاسم (عربي/إنجليزي) تحت الهيدر بتفلتر كل الابتهالات فورًا.
+ *   • قايمة المنشدين (نفس النوع) بتظهر بس لما البحث فاضي.
+ *   • القايمة weight(1f) والشريط الصوتي 56dp ثابت تحت من غير ما يغطي آخر صف.
  */
 @Composable
 fun IbtihalatScreen(onBack: () -> Unit) {
@@ -58,8 +59,43 @@ fun IbtihalatScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val sheikhs = remember { IbtihalatRepository.sheikhs(context) }
     var activeIndex by remember { mutableStateOf(0) }
+    var query by remember { mutableStateOf("") }
     val total = remember(sheikhs) { sheikhs.sumOf { it.tracks.size } }
+    val trimmedQuery = query.trim()
     val active = sheikhs.getOrNull(activeIndex)
+
+    // نتايج البحث عبر كل المنشدين، والافتراضي قايمة المنشد المختار.
+    val visible: List<Pair<String, IbtihalTrack>> = remember(sheikhs, activeIndex, trimmedQuery) {
+        if (trimmedQuery.isNotEmpty()) {
+            sheikhs.flatMap { sheikh ->
+                sheikh.tracks
+                    .filter { track ->
+                        faithNameMatches(track.title, trimmedQuery) ||
+                            faithNameMatches(sheikh.name, trimmedQuery)
+                    }
+                    .map { track -> sheikh.name to track }
+            }
+        } else {
+            val current = sheikhs.getOrNull(activeIndex)
+            if (current == null) emptyList()
+            else current.tracks.map { track -> current.name to track }
+        }
+    }
+
+    // 0.64.0: القايمة الظاهرة في المشغّل المشترك.
+    val queue = remember(visible) {
+        visible.map { entry ->
+            val owner = entry.first
+            val track = entry.second
+            AudioTrack(
+                key = track.url,
+                title = track.title,
+                subtitle = owner,
+                url = track.url,
+                kind = AudioKind.EBTH,
+            )
+        }
+    }
 
     GradientBackdrop {
         Column(
@@ -67,38 +103,23 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                 .fillMaxSize()
                 .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(FAITH_HEADER_DP.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "الابتهالات",
-                        color = Gold,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                    )
-                    Text(
-                        text = if (total == 0) {
-                            "مفيش ابتهالات محفوظة"
-                        } else {
-                            "$total ابتهال • ${sheikhs.size} منشدين"
-                        },
-                        color = Muted,
-                        fontSize = 10.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                FaithBackButton(onBack = onBack)
-            }
+            FaithHeader(
+                title = "الابتهالات",
+                subtitle = if (total == 0) {
+                    "مفيش ابتهالات محفوظة"
+                } else {
+                    "$total ابتهال • ${sheikhs.size} منشدين"
+                },
+                onBack = onBack,
+            )
 
-            // المنشدين في سطر واحد بيمشي أفقيًا — مفيش سطر تبويبات تاني.
-            if (sheikhs.isNotEmpty()) {
+            FaithSearchField(
+                query = query,
+                placeholder = "ابحث باسم الابتهال أو المنشد (عربي أو إنجليزي)",
+                onQuery = { query = it },
+            )
+
+            if (trimmedQuery.isEmpty() && sheikhs.isNotEmpty()) {
                 LazyRow(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -116,55 +137,55 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                 }
             }
 
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
-                    .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.S))
-                    .padding(6.dp),
-            ) {
-                if (active == null) {
-                    ErrorPanelState(
-                        title = "الابتهالات مش متاحة",
-                        message = "ملف الابتهالات مش موجود في النسخة دي — جرّب تحديث التطبيق.",
-                        modifier = Modifier.fillMaxWidth().weight(1f),
-                    )
-                } else {
-                    // 0.64.0: قايمة المنشد كلها في المشغّل المشترك.
-                    val queue = remember(active) {
-                        active.tracks.map { track ->
-                            AudioTrack(
-                                key = track.url,
-                                title = track.title,
-                                subtitle = active.name,
-                                url = track.url,
-                                kind = AudioKind.EBTH,
-                            )
-                        }
-                    }
-                    LazyColumn(
-                        modifier = Modifier.fillMaxWidth().weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                        contentPadding = PaddingValues(vertical = 2.dp),
-                    ) {
-                        itemsIndexed(items = active.tracks) { index, track ->
-                            IbtihalRow(
-                                index = index,
-                                track = track,
-                                onToggle = {
-                                    AudioPlayback.playList(queue, index)
-                                    AudioPlayback.requestOpenPlayer()
-                                },
-                            )
-                        }
+            Spacer(Modifier.height(4.dp))
+
+            when {
+                active == null && sheikhs.isEmpty() -> TvErrorState(
+                    title = "الابتهالات مش متاحة",
+                    message = "ملف الابتهالات مش موجود في النسخة دي — جرّب تحديث التطبيق.",
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                )
+
+                visible.isEmpty() -> TvEmptyState(
+                    icon = "🔍",
+                    title = "مفيش ابتهال بالاسم ده",
+                    hint = "جرّب اسم تاني، أو امسح البحث ترجع القايمة كلها.",
+                    actionLabel = "امسح البحث",
+                    onAction = { query = "" },
+                    tech = "بحث: $query",
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                )
+
+                else -> LazyColumn(
+                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    contentPadding = PaddingValues(top = 0.dp, bottom = 4.dp),
+                ) {
+                    itemsIndexed(items = visible) { index, entry ->
+                        val owner = entry.first
+                        val track = entry.second
+                        IbtihalRow(
+                            index = index,
+                            track = track,
+                            hint = if (trimmedQuery.isNotEmpty()) owner else null,
+                            onToggle = {
+                                AudioPlayback.playList(queue, index)
+                                AudioPlayback.requestOpenPlayer()
+                            },
+                        )
                     }
                 }
             }
 
             Spacer(Modifier.height(2.dp))
             AudioBar()
-            FaithStatus(text = active?.name?.let { "$it • ${active.tracks.size} ابتهال" } ?: "اختار ابتهال من القايمة")
+            FaithStatus(
+                text = when {
+                    trimmedQuery.isNotEmpty() -> "${visible.size} نتيجة • بحث: $trimmedQuery"
+                    active != null -> "${active.name} • ${active.tracks.size} ابتهال"
+                    else -> "اختار ابتهال من القايمة"
+                },
+            )
         }
     }
 }
@@ -173,6 +194,7 @@ fun IbtihalatScreen(onBack: () -> Unit) {
 private fun IbtihalRow(
     index: Int,
     track: IbtihalTrack,
+    hint: String? = null,
     onToggle: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -210,7 +232,7 @@ private fun IbtihalRow(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        val line = track.note ?: trackLength(track.durationSeconds)
+        val line = hint ?: track.note ?: trackLength(track.durationSeconds)
         if (line != null) {
             Text(
                 text = line,

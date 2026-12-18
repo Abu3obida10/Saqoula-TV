@@ -39,16 +39,16 @@ import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SoftWhite
 
 /**
- * 0.64.0 — شريط التشغيل السفلي المشترك (44dp) اللي بيظهر في شاشات الصوت كلها
+ * 0.90.8 — شريط التشغيل السفلي المشترك (56dp) اللي بيظهر في شاشات الصوت كلها
  * (القرّاء / الابتهالات / الإذاعات / الوعظ / القرآن) وبيكمل شغل وهو بيتنقل.
  *
- * المقاسات: 44dp إجمالي = شريط تقدم رفيع 2dp + صف 42dp فيه:
+ * المقاسات: 56dp إجمالي = شريط تقدم رفيع 2dp + صف 54dp فيه:
  *   اسم اللي شغال 11sp + سطر حالة 9sp + عدّاد + أزرار (السابق / تشغيل-إيقاف /
  *   التالي / السرعة). كل زرار عنصر فوكس لوحده بإطار ذهبي 2dp.
  *
  * لما مفيش حاجة شغالة الشريط مش بيترسم خالص عشان ما ياخدش مساحة على الفاضي.
  */
-const val AUDIO_BAR_DP = 44
+const val AUDIO_BAR_DP = 56
 
 @Composable
 fun AudioBar(modifier: Modifier = Modifier) {
@@ -89,7 +89,7 @@ fun AudioBar(modifier: Modifier = Modifier) {
                 Text(
                     text = playback.track.title,
                     color = if (playback.error != null) Live else SoftWhite,
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -97,7 +97,7 @@ fun AudioBar(modifier: Modifier = Modifier) {
                 Text(
                     text = audioBarStatus(playback),
                     color = if (playback.error != null) Live else Muted,
-                    fontSize = 9.sp,
+                    fontSize = 10.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -105,26 +105,29 @@ fun AudioBar(modifier: Modifier = Modifier) {
             Text(
                 text = audioBarClock(playback),
                 color = Muted,
-                fontSize = 9.sp,
+                fontSize = 10.sp,
                 maxLines = 1,
             )
             AudioBarButton(
                 label = "⏮",
+                width = 34.dp,
                 enabled = playback.hasPrevious || playback.positionMs > 5_000L,
                 onAction = { AudioPlayback.previous() },
             )
             AudioBarButton(
                 label = if (playback.playing) "❚❚" else "▶",
+                width = 40.dp,
                 onAction = { AudioPlayback.togglePlay() },
             )
             AudioBarButton(
                 label = "⏭",
+                width = 34.dp,
                 enabled = playback.hasNext,
                 onAction = { AudioPlayback.next() },
             )
             AudioBarButton(
                 label = audioBarSpeed(playback.speed),
-                width = 36.dp,
+                width = 44.dp,
                 onAction = { AudioPlayback.cycleSpeed() },
             )
         }
@@ -135,7 +138,7 @@ fun AudioBar(modifier: Modifier = Modifier) {
 @Composable
 private fun AudioBarButton(
     label: String,
-    width: Dp = 28.dp,
+    width: Dp = 34.dp,
     enabled: Boolean = true,
     onAction: () -> Unit,
 ) {
@@ -144,7 +147,7 @@ private fun AudioBarButton(
     Box(
         modifier = Modifier
             .width(width)
-            .height(24.dp)
+            .height(32.dp)
             .background(
                 when {
                     focused -> Gold.copy(alpha = 0.28f)
@@ -165,7 +168,7 @@ private fun AudioBarButton(
                 focused -> Gold
                 else -> SoftWhite
             },
-            fontSize = 10.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )

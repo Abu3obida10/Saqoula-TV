@@ -76,7 +76,6 @@ fun RecitersScreen(
     var reciters by remember { mutableStateOf<List<Reciter>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
     var attempt by remember { mutableStateOf(0) }
-    var filter by remember { mutableStateOf(0) }
     var surahId by remember {
         mutableStateOf(
             prefs.getInt(KEY_LAST_SURAH, -1)
@@ -87,9 +86,7 @@ fun RecitersScreen(
         )
     }
     var pickerOpen by remember { mutableStateOf(false) }
-    var searchOpen by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
-    val searchFocus = remember { FocusRequester() }
 
     BackHandler {
         if (pickerOpen) pickerOpen = false else onBack()
@@ -102,24 +99,8 @@ fun RecitersScreen(
         loading = false
     }
 
-    val riwayat = remember(reciters) {
-        reciters.asSequence()
-            .flatMap { it.moshafs.asSequence() }
-            .map { it.name.substringBefore(" - ").trim() }
-            .filter { it.isNotBlank() }
-            .distinct()
-            .take(5)
-            .toList()
-    }
-    val filters = remember(riwayat) { listOf("الكل") + riwayat }
-    val shown: List<Reciter> = remember(reciters, filter, query) {
-        val riwaya = riwayat.getOrNull(filter - 1)
-        val trimmed = query.trim()
-        reciters
-            .filter { reciter ->
-                riwaya == null || reciter.moshafs.any { it.name.substringBefore(" - ").trim() == riwaya }
-            }
-            .filter { reciter -> trimmed.isEmpty() || repairArabicText(reciter.name).contains(trimmed) }
+    val shown: List<Reciter> = remember(reciters, query) {
+        reciters.filter { reciter -> faithNameMatches(repairArabicText(reciter.name), query) }
     }
     val surahName = suwar.firstOrNull { it.id == surahId }?.name ?: "البقرة"
 
@@ -137,10 +118,6 @@ fun RecitersScreen(
         }
     }
 
-    LaunchedEffect(searchOpen) {
-        if (searchOpen) runCatching { searchFocus.requestFocus() }
-    }
-
     Box(modifier = Modifier.fillMaxSize()) {
         GradientBackdrop {
             Column(
@@ -153,14 +130,6 @@ fun RecitersScreen(
                     subtitle = if (loading) "بنحضّر القايمة…" else "${reciters.size} قارئ • ${suwar.size} سورة",
                     onBack = onBack,
                     extra = {
-                        FaithHeaderButton(
-                            label = "بحث",
-                            selected = searchOpen,
-                            onAction = {
-                                searchOpen = !searchOpen
-                                if (!searchOpen) query = ""
-                            },
-                        )
                         FaithChip(
                             label = "السورة: $surahName",
                             selected = pickerOpen,
@@ -169,32 +138,37 @@ fun RecitersScreen(
                     },
                 )
 
-                FaithTabStrip(
-                    current = "reciters",
-                    onOpen = onOpenRoute,
-                    filters = filters,
-                    selected = filter.coerceIn(0, (filters.size - 1).coerceAtLeast(0)),
-                    onSelect = { filter = it },
+                FaithSearchField(
+                    query = query,
+                    placeholder = "ابحث باسم القارئ (عربي أو إنجليزي)",
+                    onQuery = { query = it },
                 )
 
-                if (searchOpen) {
-                    Spacer(Modifier.height(3.dp))
-                    ReciterSearchField(query = query, focusRequester = searchFocus, onQuery = { query = it })
-                }
+                Spacer(Modifier.height(4.dp))
 
                 when {
-                    loading && shown.isEmpty() -> TvLoadingState(
+                    loading && reciters.isEmpty() -> TvLoadingState(
                         label = "بنجيب قايمة القرّاء…",
                         rows = 8,
                         modifier = Modifier.fillMaxWidth().weight(1f),
                     )
 
-                    shown.isEmpty() -> TvErrorState(
+                    reciters.isEmpty() -> TvErrorState(
                         title = "قايمة القرّاء مش واصلة",
                         message = FriendlyError.noConnection(),
                         tech = "reciters.json • محاولة $attempt",
                         modifier = Modifier.fillMaxWidth().weight(1f),
                         onRetry = { attempt += 1 },
+                    )
+
+                    shown.isEmpty() -> TvEmptyState(
+                        icon = "🔍",
+                        title = "مفيش قارئ بالاسم ده",
+                        hint = "جرّب اسم تاني، أو امسح البحث ترجع القايمة كلها.",
+                        actionLabel = "امسح البحث",
+                        onAction = { query = "" },
+                        tech = "بحث: $query",
+                        modifier = Modifier.fillMaxWidth().weight(1f),
                     )
 
                     else -> LazyColumn(
@@ -246,41 +220,6 @@ fun RecitersScreen(
                 onClose = { pickerOpen = false },
             )
         }
-    }
-}
-
-/** خانة البحث عن قارئ. */
-@Composable
-private fun ReciterSearchField(
-    query: String,
-    focusRequester: FocusRequester,
-    onQuery: (String) -> Unit,
-) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(6.dp)
-    Box(
-        modifier = Modifier
-            .width(340.dp)
-            .height(34.dp)
-            .background(CardNavy, shape)
-            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .padding(horizontal = 10.dp),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        if (query.isEmpty()) {
-            Text(text = "اكتب اسم القارئ", color = Muted, fontSize = 13.sp, maxLines = 1)
-        }
-        BasicTextField(
-            value = query,
-            onValueChange = onQuery,
-            singleLine = true,
-            textStyle = TextStyle(color = SoftWhite, fontSize = 13.sp),
-            cursorBrush = SolidColor(Gold),
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusRequester(focusRequester),
-        )
     }
 }
 

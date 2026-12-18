@@ -6,10 +6,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -22,58 +20,34 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Text
 import com.saqoula.tv.data.AudioKind
 import com.saqoula.tv.data.AudioPlayback
 import com.saqoula.tv.data.AudioTrack
 import com.saqoula.tv.data.QuranRepository
 import com.saqoula.tv.data.RadioStation
 import com.saqoula.tv.net.RemoteData
-import com.saqoula.tv.ui.theme.Muted
-import com.saqoula.tv.ui.theme.SaqoulaType
 
 /**
- * 0.60.0 — شاشة «الإذاعات» بالتصميم الموحّد (رندر radio-v1).
- *
- * 0.67.0 — على ملاحظات صاحب المشروع على الشاشة نفسها:
- *   • الجذر fillMaxSize وبلا حشو رأسي، والهامش الأفقي 8dp بس (كان 24dp).
- *   • التنقل والفلاتر في سطر واحد ([FaithTabStrip]) — مفيش سطر تبويبات تاني.
- *   • أول صف ملزوق في التبويبات (مفيش Spacer قبل القايمة).
- *   • القايمة weight(1f) = باقي الشاشة كلها، والصفوف 44dp بخط 15sp.
+ * 0.90.8 — شاشة «الإذاعات»: إذاعات بس (163 إذاعة) من غير أي تابات مختلطة —
+ * مفيش تنقّل لشاشات تانية ولا تبويب «الكل»؛ اللي عايز القرّاء أو الابتهالات
+ * يروح لهم من الدرج.
+ *   • هيدر 38dp مضغوط وثابت فوق (مش بيتسحب مع القايمة).
+ *   • خانة بحث بالاسم (عربي/إنجليزي) تحت الهيدر بتفلتر القايمة فورًا.
+ *   • القايمة weight(1f) مقصوصة تحت الهيدر، والشريط الصوتي 56dp ثابت تحت
+ *     من غير ما يغطي آخر صف.
  */
 @Composable
 fun RadioScreen(
     onBack: () -> Unit,
     onOpenQuran: () -> Unit = {},
 ) {
-    var section by remember { mutableStateOf<String?>(null) }
-
-    val navigate: (String) -> Unit = { route ->
-        when (route) {
-            "quran" -> onOpenQuran()
-            "radio" -> section = null
-            "ebtihalat", "reciters", "waaz" -> section = route
-            else -> Unit
-        }
-    }
-
-    val hosted = section
-    if (hosted != null) {
-        when (hosted) {
-            "ebtihalat" -> EbtihalatScreen(onBack = { section = null }, onOpenRoute = navigate)
-            "reciters" -> RecitersScreen(onBack = { section = null }, onOpenRoute = navigate)
-            else -> WaazScreen(onBack = { section = null }, onOpenRoute = navigate)
-        }
-        return
-    }
-
     BackHandler { onBack() }
 
     val context = LocalContext.current
     var radios by remember { mutableStateOf(QuranRepository.radiosFromAsset(context)) }
     var loading by remember { mutableStateOf(radios.isEmpty()) }
     var attempt by remember { mutableStateOf(0) }
-    var filter by remember { mutableStateOf(0) }
+    var query by remember { mutableStateOf("") }
 
     LaunchedEffect(attempt) {
         if (radios.isNotEmpty() && attempt == 0) return@LaunchedEffect
@@ -83,23 +57,18 @@ fun RadioScreen(
         loading = false
     }
 
-    val filters = listOf("الكل", "إذاعات", "قرّاء")
-    val shown = remember(radios, filter) {
-        when (filter) {
-            1 -> radios.filter { it.name.contains("إذاعة") }
-            2 -> radios.filterNot { it.name.contains("إذاعة") }
-            else -> radios
-        }
+    val shown = remember(radios, query) {
+        radios.filter { faithNameMatches(it.name, query) }
     }
 
-    // 0.64.0: قايمة الشاشة كلها في المشغّل المشترك — الضغطة على أي صف بتشغّله
+    // 0.64.0: القايمة الظاهرة في المشغّل المشترك — الضغطة على أي صف بتشغّله
     // و«التالي/السابق» في الشريط بيمشوا في نفس القايمة.
     val queue = remember(shown) {
         shown.map { radio: RadioStation ->
             AudioTrack(
                 key = radio.url,
                 title = radio.name,
-                subtitle = if (radio.name.contains("إذاعة")) "إذاعة • بث مباشر" else "قارئ • بث مباشر",
+                subtitle = "إذاعة • بث مباشر",
                 url = radio.url,
                 kind = AudioKind.RADIO,
             )
@@ -118,13 +87,10 @@ fun RadioScreen(
                 onBack = onBack,
             )
 
-            // 0.67.0: التنقل بين شاشات الدين + فلاتر الشاشة في سطر واحد بس.
-            FaithTabStrip(
-                current = "radio",
-                onOpen = navigate,
-                filters = filters,
-                selected = filter,
-                onSelect = { filter = it },
+            FaithSearchField(
+                query = query,
+                placeholder = "ابحث باسم الإذاعة (عربي أو إنجليزي)",
+                onQuery = { query = it },
             )
 
             when {
@@ -134,7 +100,7 @@ fun RadioScreen(
                     modifier = Modifier.fillMaxWidth().weight(1f),
                 )
 
-                shown.isEmpty() -> TvErrorState(
+                radios.isEmpty() -> TvErrorState(
                     title = "قايمة الإذاعات مش واصلة",
                     message = FriendlyError.noConnection(),
                     tech = "radios.json • محاولة $attempt",
@@ -142,10 +108,20 @@ fun RadioScreen(
                     onRetry = { attempt += 1 },
                 )
 
+                shown.isEmpty() -> TvEmptyState(
+                    icon = "🔍",
+                    title = "مفيش إذاعة بالاسم ده",
+                    hint = "جرّب اسم تاني، أو امسح البحث ترجع القايمة كلها.",
+                    actionLabel = "امسح البحث",
+                    onAction = { query = "" },
+                    tech = "بحث: $query",
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                )
+
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
-                    contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
+                    contentPadding = PaddingValues(top = 0.dp, bottom = 4.dp),
                 ) {
                     itemsIndexed(items = shown) { index, radio ->
                         val playing = AudioPlayback.isPlaying(radio.url)
@@ -153,7 +129,7 @@ fun RadioScreen(
                             index = index,
                             badge = radio.name.take(1),
                             title = radio.name,
-                            hint = if (radio.name.contains("إذاعة")) "إذاعة" else "قارئ",
+                            hint = "إذاعة",
                             trailing = if (playing) "شغال دلوقتي" else null,
                             playing = playing,
                             onPlay = {
@@ -165,11 +141,11 @@ fun RadioScreen(
                 }
             }
 
-            Spacer(Modifier.height(2.dp))
             AudioBar()
             FaithStatus(
                 text = buildString {
-                    append("${shown.size} إذاعة • ${radios.size} في القايمة")
+                    if (query.isNotBlank()) append("${shown.size} من ${radios.size} إذاعة")
+                    else append("${radios.size} إذاعة")
                     if (loading) append(" • بنحدّث…")
                 },
             )
