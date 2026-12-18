@@ -1,0 +1,107 @@
+name: Fix weather once daily and self update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fix-weather-update-1218
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Apply weather + updater patch and bump version
+        run: |
+          cat > /tmp/patch.b64 <<'B64'
+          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
+          B64
+          base64 -d /tmp/patch.b64 | gunzip > /tmp/patch_weather_update.py
+          python /tmp/patch_weather_update.py
+          cat /tmp/appver.txt
+
+      - name: Commit and push with retry
+        run: |
+          git config user.name "saqoula-fix"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -f .github/workflows/fix-weather-update-1218.yml || true
+          git add -A
+          if git diff --staged --quiet; then echo "nothing"; exit 0; fi
+          VER=$(cat /tmp/appver.txt)
+          git commit -m "Espi TV $VER: الطقس مرة واحدة في اليوم + تحديث ذاتي تلقائي (فحص كل فتح + تنزيل في الخلفية + طلب التثبيت)"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo "pushed"; exit 0; fi
+            echo "push retry $attempt"
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            rm -f .github/workflows/fix-weather-update-1218.yml
+            python /tmp/patch_weather_update.py || exit 1
+            rm -f .github/workflows/fix-weather-update-1218.yml
+            git add -A
+            VER=$(cat /tmp/appver.txt)
+            git commit -m "Espi TV $VER: الطقس مرة واحدة في اليوم + تحديث ذاتي تلقائي (فحص كل فتح + تنزيل في الخلفية + طلب التثبيت)" || true
+            sleep 15
+          done
+          echo "push failed"
+          exit 1
