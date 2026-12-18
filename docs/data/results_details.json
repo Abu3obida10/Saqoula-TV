@@ -853,7 +853,12 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "شاهد",
+        "commentator": "أحمد النفيسة",
+        "satellites": []
+      }
     },
     "4804787": {
       "venue": "Suez Canal Stadium",
@@ -1082,7 +1087,12 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "ON Sport",
+        "commentator": "بلال علام",
+        "satellites": []
+      }
     },
     "4804789": {
       "venue": "Al Salam Stadium",
@@ -1555,7 +1565,12 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "شاهد",
+        "commentator": "فهد الدريبي",
+        "satellites": []
+      }
     },
     "4906038": {
       "venue": "Camp Municipal de Futbol Nou Sardenya",
@@ -2058,7 +2073,12 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "منصة ثمانية",
+        "commentator": "جعفر الصليح",
+        "satellites": []
+      }
     },
     "4804785": {
       "venue": "Khaled Bichara Stadium",
@@ -2597,7 +2617,12 @@
       },
       "checked_at": "2026-12-16T00:28:33.714349+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "ثمانية 2",
+        "commentator": "ماهر المصطفى",
+        "satellites": []
+      }
     },
     "4741956": {
       "venue": "The MKM Stadium",
@@ -5135,7 +5160,12 @@
       },
       "checked_at": "2026-12-16T00:42:24.878429+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "شاهد",
+        "commentator": "نور الدين آيت علي",
+        "satellites": []
+      }
     },
     "4906033": {
       "venue": "Estadio Municipal Cartagonova",
@@ -5456,7 +5486,12 @@
       },
       "checked_at": "2026-12-16T05:10:09.610813+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "إم بي سي شاهد رياضة · تطبيق",
+        "commentator": "عبدالله الشهري",
+        "satellites": []
+      }
     },
     "4856829": {
       "venue": "Stadio Diego Armando Maradona",
@@ -6388,7 +6423,12 @@
       },
       "checked_at": "2026-12-17T00:37:39.289338+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "شاهد",
+        "commentator": "محمد حسين",
+        "satellites": []
+      }
     },
     "4906031": {
       "venue": "Miniestadio Cerro del Espino",
@@ -6868,7 +6908,12 @@
       },
       "checked_at": "2026-12-17T00:37:39.289338+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "شاهد",
+        "commentator": "عائد العصيمي",
+        "satellites": []
+      }
     },
     "4906034": {
       "venue": "Estadio Municipal de Anduva",
@@ -7132,7 +7177,12 @@
       },
       "checked_at": "2026-12-17T00:37:39.289338+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "شاهد",
+        "commentator": "محمد الخامسي",
+        "satellites": []
+      }
     },
     "4886863": {
       "venue": "Selhurst Park",
@@ -7601,7 +7651,12 @@
       },
       "checked_at": "2026-12-17T00:37:39.289338+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "ON Sport MAX",
+        "commentator": "محمد الغياتي",
+        "satellites": []
+      }
     },
     "4804805": {
       "venue": "Suez Stadium",
@@ -8120,7 +8175,12 @@
       },
       "checked_at": "2026-12-17T00:37:39.289338+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "شاهد",
+        "commentator": "عبد العزيز الزيد",
+        "satellites": []
+      }
     },
     "4906036": {
       "venue": "Estadi Municipal de Montilivi",
@@ -8906,7 +8966,12 @@
       },
       "checked_at": "2026-12-17T00:37:39.289338+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "ثمانية 1",
+        "commentator": null,
+        "satellites": []
+      }
     },
     "4804806": {
       "venue": "Arab Contractors Stadium (Osman Ahmed Osman Stadium)",
@@ -9480,7 +9545,12 @@
       },
       "checked_at": "2026-12-17T00:37:39.289338+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "ثمانية 2",
+        "commentator": null,
+        "satellites": []
+      }
     },
     "4789400": {
       "venue": "Maydan Tamweel Aloula",
@@ -9912,7 +9982,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "ثمانية 1",
+        "commentator": null,
+        "satellites": []
+      }
     },
     "4789395": {
       "venue": "Prince Faisal bin Fahd Stadium",
@@ -10163,7 +10238,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "ثمانية 1",
+        "commentator": null,
+        "satellites": []
+      }
     },
     "4828834": {
       "venue": "Olympiako Stadio Spyros Louis",
@@ -10392,7 +10472,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "beIN SPORTS 3",
+        "commentator": "حسن العيدروس",
+        "satellites": []
+      }
     },
     "4828835": {
       "venue": "Estádio Municipal de Braga",
@@ -12124,7 +12209,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "beIN SPORTS 8",
+        "commentator": "أحمد عبده",
+        "satellites": []
+      }
     },
     "4828842": {
       "venue": "Stadion Střelnice",
@@ -12637,7 +12727,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "beIN SPORTS 1",
+        "commentator": "علي محمد علي",
+        "satellites": []
+      }
     },
     "4828844": {
       "venue": "De Grolsch Veste",
@@ -12899,7 +12994,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "BeIn Sports Xtra 8",
+        "commentator": null,
+        "satellites": []
+      }
     },
     "4828845": {
       "venue": "Right to Dream Park",
@@ -13163,7 +13263,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "منصة TOD",
+        "commentator": "تعليق انجليزي",
+        "satellites": []
+      }
     },
     "4828846": {
       "venue": "Gradski Stadion",
@@ -14470,7 +14575,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "beIN SPORTS 2",
+        "commentator": "منتصر الأزهري",
+        "satellites": []
+      }
     },
     "4828851": {
       "venue": "Johan Cruijff Arena",
@@ -14745,7 +14855,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "beIN SPORTS 4",
+        "commentator": "جواد بدة",
+        "satellites": []
+      }
     },
     "4887227": {
       "venue": "Highbury Stadium",
@@ -14967,7 +15082,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "beIN SPORTS 9",
+        "commentator": "محمد بركات",
+        "satellites": []
+      }
     },
     "4906028": {
       "venue": "Estadio Municipal Adolfo Suárez",
@@ -15673,7 +15793,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "شاهد",
+        "commentator": "عبد العزيز الزيد",
+        "satellites": []
+      }
     },
     "4906050": {
       "venue": "Estadio Nuevo Mirandilla",
@@ -16046,7 +16171,12 @@
       },
       "checked_at": "2026-12-18T01:51:16.629073+02:00",
       "attempts": 1,
-      "details_source": "madrid-live worker + 365scores (details)"
+      "details_source": "madrid-live worker + 365scores (details)",
+      "channel_info": {
+        "channel": "شاهد",
+        "commentator": "عبدالله المحيسن",
+        "satellites": []
+      }
     }
   }
 }
