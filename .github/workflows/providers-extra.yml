@@ -1,9 +1,5 @@
 name: Extra providers (Google/Bing News + TheSportsDB + Wikipedia + YouTube)
 
-# شغلة لمرة واحدة: مزودين إضافيين (أخبار RSS، شعارات وصور، بطولات من ويكيبيديا،
-# ملخصات يوتيوب) — scripts/ و docs/data/ بس، مفيش لمس لـ app/.
-# ملف مؤقت: بيتشال بعد ما الشغل يخلص.
-
 on:
   workflow_dispatch:
 
@@ -17,7 +13,7 @@ concurrency:
 jobs:
   providers:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -26,18 +22,18 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Collect from extra providers
-        timeout-minutes: 35
+      - name: Translate foreign RSS news
+        timeout-minutes: 20
         run: |
-          python -m py_compile scripts/collect_providers_extra.py
-          python scripts/collect_providers_extra.py
+          python -m py_compile scripts/translate_rss_news.py
+          python scripts/translate_rss_news.py
 
       - name: Commit data
         run: |
           git config user.name "saqoula-data"
           git config user.email "actions@users.noreply.github.com"
           git add docs/data
-          git diff --staged --quiet || git commit -m "data: extra providers — news RSS + badges + wiki + youtube summaries $(date -u +%Y-%m-%dT%H:%MZ)"
+          git diff --staged --quiet || git commit -m "data: translate RSS foreign news $(date -u +%Y-%m-%dT%H:%MZ)"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             if git pull --rebase --autostash -X ours origin main; then
