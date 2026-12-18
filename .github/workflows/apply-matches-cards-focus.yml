@@ -38,12 +38,41 @@ jobs:
           git add app
           git rm -f scripts/fix_matches_cards_focus.py .github/workflows/apply-matches-cards-focus.yml
           git commit -m "0.90.43: كل كارت مباراة عنصر فوكس واحد في «كل المباريات» — شيل كل focusable جوه الكارت (زر شاهد والجرس) عشان الفوكس ينزل كارت كارت ويبان بإطار ذهبي 3dp وهالة وخلفية أفتح + حفظ الفوكس بعد التحديث اللحظي"
-          for attempt in 1 2 3 4 5; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
-              echo "PUSHED $(git rev-parse HEAD)"
-              exit 0
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main
+            if git rebase origin/main; then
+              if git push origin HEAD:main; then echo "PUSHED $(git rev-parse HEAD)"; exit 0; fi
+              sleep 8; continue
             fi
-            echo "retry $attempt"
+            if git status --porcelain | grep '^UU' | grep -vq 'app/build.gradle.kts'; then
+              echo "other conflict, retry $attempt"
+              git rebase --abort || true
+              sleep 8
+              continue
+            fi
+            git checkout --ours app/build.gradle.kts
+            python3 - <<'PY'
+import re
+p = 'app/build.gradle.kts'
+t = open(p, encoding='utf-8').read()
+m = re.search(r"versionCode\s*=\s*(\d+)", t)
+n = re.search(r'versionName\s*=\s*"([0-9]+)\.([0-9]+)\.([0-9]+)"', t)
+if m and n:
+    code = int(m.group(1)) + 1
+    name = f"{n.group(1)}.{n.group(2)}.{int(n.group(3)) + 1}"
+    t = t[:m.start(1)] + str(code) + t[m.end(1):]
+    t = re.sub(r'versionName\s*=\s*"[0-9]+\.[0-9]+\.[0-9]+"', f'versionName = "{name}"', t, count=1)
+    open(p, 'w', encoding='utf-8').write(t)
+    print('rebumped to', code, name)
+PY
+            git add app/build.gradle.kts
+            if ! GIT_EDITOR=true git rebase --continue; then
+              echo "continue failed, retry $attempt"
+              git rebase --abort || true
+              sleep 8
+              continue
+            fi
+            if git push origin HEAD:main; then echo "PUSHED $(git rev-parse HEAD)"; exit 0; fi
             sleep 8
           done
           echo "failed after retries"
