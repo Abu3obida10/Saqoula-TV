@@ -1,0 +1,99 @@
+== ALL: !! and empty lambdas and TODO
+ui/AudioPlayerScreen.kt:139: fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
+ui/EbtihalatScreen.kt:41: onOpenRoute: (String) -> Unit = {},
+ui/FaithShell.kt:198: onSelect: (Int) -> Unit = {},
+ui/FixtureDetailsScreen.kt:179: onOpenChannels: (String?) -> Unit = {},
+ui/FixtureDetailsScreen.kt:344: onOpenChannels: (String?) -> Unit = {},
+ui/FixtureDetailsScreen.kt:346: onPlayClip: (GoalClip) -> Unit = {},
+ui/FixtureDetailsScreen.kt:976: onPlay: (GoalClip) -> Unit = {},
+ui/FixtureDetailsScreen.kt:1711: onPlayClip: (GoalClip) -> Unit = {},
+ui/HomeScreen.kt:439: onOpenWeather: () -> Unit = {},
+ui/HomeScreen.kt:1534: onClick: () -> Unit = {},
+ui/MatchRefCard.kt:127: onClick: () -> Unit = {},
+ui/MatchesScreen.kt:169: onOpenFixture: (Fixture) -> Unit = {},
+ui/MatchesScreen.kt:171: onOpenStandings: () -> Unit = {},
+ui/MatchesScreen.kt:172: onOpenGoals: () -> Unit = {},
+ui/Motion.kt:264: content: @Composable BoxScope.() -> Unit = {},
+ui/MushafScreen.kt:558: actions: @Composable () -> Unit = {},
+ui/QuranRadioBar.kt:114: onOpenRadios: () -> Unit = {},
+ui/QuranScreen.kt:196: ChipButton(label = "التلاوة", selected = true, onAction = {})
+ui/RadioScreen.kt:47: onOpenQuran: () -> Unit = {},
+ui/RecitersScreen.kt:69: onOpenRoute: (String) -> Unit = {},
+ui/SettingsScreen.kt:116: onOpenDiagnostics: () -> Unit = {},
+ui/SettingsScreen.kt:117: onOpenIptv: () -> Unit = {},
+ui/SettingsScreen.kt:118: onOpenAbout: () -> Unit = {},
+ui/SettingsScreen.kt:119: onOpenHomeSetup: () -> Unit = {},
+ui/SettingsScreen.kt:1193: onOpenHomeSetup: () -> Unit = {},
+ui/TvPlayerScreen.kt:1139: update = {},
+ui/WaazScreen.kt:45: onOpenRoute: (String) -> Unit = {},
+== SCREEN AUDIT
+AboutScreen: lines=269 ellipsis=4 empty=0 err=0 load=0 header=0
+AllAppsScreen: lines=173 ellipsis=1 empty=1 err=0 load=0 header=0
+ArticleScreen: lines=535 ellipsis=3 empty=0 err=0 load=0 header=0
+AthkarScreen: lines=385 ellipsis=2 empty=0 err=0 load=0 header=0
+AudioPlayerScreen: lines=954 ellipsis=11 empty=0 err=0 load=0 header=0
+DiagnosticsScreen: lines=406 ellipsis=6 empty=0 err=0 load=0 header=0
+EbtihalatScreen: lines=132 ellipsis=0 empty=1 err=0 load=0 header=0
+HomeSetupScreen: lines=327 ellipsis=4 empty=0 err=0 load=0 header=0
+IbtihalatScreen: lines=239 ellipsis=3 empty=0 err=0 load=0 header=0
+MatchChannelsScreen: lines=266 ellipsis=4 empty=0 err=0 load=0 header=0
+MediaScreen: lines=385 ellipsis=3 empty=0 err=0 load=1 header=0
+NewsScreen: lines=262 ellipsis=2 empty=1 err=0 load=1 header=0
+PrayerSettingsScreen: lines=305 ellipsis=2 empty=0 err=0 load=0 header=0
+RadioScreen: lines=179 ellipsis=0 empty=0 err=1 load=1 header=0
+QuranScreen: lines=502 ellipsis=4 empty=0 err=0 load=0 header=0
+RecitersScreen: lines=342 ellipsis=0 empty=0 err=1 load=1 header=0
+SelfCheckScreen: lines=403 ellipsis=11 empty=0 err=0 load=0 header=0
+StandingsScreen: lines=656 ellipsis=0 empty=0 err=0 load=0 header=0
+WaazScreen: lines=168 ellipsis=0 empty=0 err=0 load=0 header=0
+WeatherDetailScreen: lines=376 ellipsis=6 empty=0 err=0 load=0 header=0
+FirstRunScreen MISSING
+GoalClipPlayer: lines=563 ellipsis=1 empty=0 err=0 load=0 header=0
+== MANIFEST
+38: android:label="@string/app_name"
+41: android:theme="@style/Theme.SaqoulaTV">
+49: android:screenOrientation="landscape"
+51: <!-- 0.84.0: HOME مع DEFAULT و LAUNCHER — Espi TV هو شاشة التلفزيون الأساسية -->
+54: <category android:name="android.intent.category.HOME" />
+56: <category android:name="android.intent.category.LAUNCHER" />
+60: <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+64: <category android:name="android.intent.category.LAUNCHER" />
+69: <receiver
+72: <receiver
+77: <receiver
+92: </receiver>
+95: <receiver
+100: <receiver
+110: </receiver>
+114: <service
+119: <action android:name="android.accessibilityservice.AccessibilityService" />
+122: android:name="android.accessibilityservice"
+123: android:resource="@xml/accessibility_service_config" />
+124: </service>
+127: <service
+134: </service>
+== TVPLAYER
+23: import androidx.compose.foundation.clickable
+24: import androidx.compose.foundation.gestures.detectTapGestures
+63: import androidx.compose.ui.input.pointer.pointerInput
+76: import androidx.core.view.WindowInsetsCompat
+77: import androidx.core.view.WindowInsetsControllerCompat
+285: // ملء الشاشة (immersive sticky + cutout ALWAYS) بيتطبق مرة واحدة بعد أول فريم
+287: val fullscreenApplied = remember { booleanArrayOf(false) }
+384: fun togglePlay() {
+668: 0 -> togglePlay()
+844: if (!fullscreenApplied[0]) {
+845: fullscreenApplied[0] = true
+846: applyPlayerFullscreen(context)
+1113: togglePlay()
+1146: .pointerInput(Unit) {
+1147: detectTapGestures(
+1148: onTap = {
+1627: .clickable { onAction() }
+1705: .clickable { onPick(index) }
+1740: /** 0.81.0: ملء الشاشة للمشغل — immersive sticky + cutout ALWAYS، مرة واحدة بعد أول فريم. */
+1741: private fun applyPlayerFullscreen(context: Context) {
+1750: WindowInsetsControllerCompat(window, window.decorView).apply {
+1751: hide(WindowInsetsCompat.Type.systemBars())
+1752: systemBarsBehavior =
+1753: WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
