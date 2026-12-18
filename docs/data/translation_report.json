@@ -1,9 +1,8 @@
 {
-  "updated_at": "2026-12-18T18:35:22+02:00",
+  "updated_at": "2026-12-18T20:49:58+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "google": 37,
-    "mymemory": 9
+    "google": 114
   },
   "providers_order": [
     "google_unofficial",
@@ -18,195 +17,104 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 485,
-    "translated_now": 46,
-    "from_cache": 439,
-    "from_official_names": 6,
-    "skipped_already_arabic": 0,
+    "texts_considered": 198,
+    "translated_now": 114,
+    "from_cache": 84,
+    "from_official_names": 3,
+    "skipped_already_arabic": 500,
     "failed": 0,
-    "http_requests": 73,
-    "cache_entries": 2970,
-    "seconds": 79.5
+    "http_requests": 128,
+    "cache_entries": 3084,
+    "seconds": 162.9
   },
   "files": {
+    "news.json": {
+      "translated": 113,
+      "from_cache": 79,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 235,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {
+        "title_ar": 90,
+        "summary_ar": 86,
+        "body_ar": 16
+      },
+      "items": 399,
+      "items_before_filter": 400,
+      "non_sport_removed": 1,
+      "dupes_removed": 0,
+      "langs": {
+        "ar": 235,
+        "en": 75,
+        "es": 117
+      }
+    },
+    "news_telegram.json": {
+      "translated": 0,
+      "from_cache": 2,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 265,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {
+        "title_ar": 2
+      },
+      "items": 277,
+      "items_before_filter": 277,
+      "non_sport_removed": 0,
+      "dupes_removed": 0,
+      "langs": {
+        "ar": 265,
+        "en": 1,
+        "es": 1
+      }
+    },
     "match_previews.json": {
-      "translated": 0,
-      "from_cache": 0,
-      "official": 0,
-      "failed": 0,
-      "skipped_arabic": 0,
-      "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
-      "fields": {},
-      "items": 307
-    },
-    "fixtures.json": {
-      "translated": 46,
-      "from_cache": 436,
-      "official": 0,
-      "failed": 0,
-      "skipped_arabic": 0,
-      "ar_fields_fixed": 76,
-      "ar_fields_left": 0,
-      "fields": {
-        "referee_ar": 37,
-        "name_ar": 391,
-        "platform_ar": 16,
-        "venue_ar": 38
-      },
-      "items": 1672
-    },
-    "results_recent.json": {
-      "translated": 0,
+      "translated": 1,
       "from_cache": 3,
-      "official": 6,
+      "official": 3,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
+      "ar_fields_left": 2,
       "fields": {
-        "referee_ar": 1,
-        "assist_ar": 6,
-        "platform_ar": 2
+        "channel_ar": 5,
+        "away_ar": 1,
+        "title_ar": 1
       },
-      "items": 1538
+      "items": 448
     }
   },
   "arabic_fields_fixed": {
-    "count": 76,
-    "samples_count": 60,
+    "count": 0,
+    "samples_count": 0,
+    "samples": []
+  },
+  "arabic_fields_left_alone": {
+    "count": 2,
     "samples": [
       {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "5 Plus [Amos]",
-        "after": "5 بلس [عاموس]"
+        "file": "match_previews.json",
+        "field": "venue_ar",
+        "value": "Via Del Mare",
+        "reason": "no_source"
       },
       {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Starz Play App",
-        "after": "تطبيق ستارز بلاي"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Arena Premium 3 SRB",
-        "after": "ارينا بريميوم 3 SRB"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Arena Sport 3 HRV",
-        "after": "ارينا سبورت 3 اتش آر في"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "DAZN 1 GER",
-        "after": "دازن 1 جير"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Digi Sport 2",
-        "after": "ديجي سبورت 2"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Eleven Sports 1",
-        "after": "إحدى عشرة رياضة 1"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "MTV Urheilu 1",
-        "after": "ام تي في سبورتس 1"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Magenta Sport 5",
-        "after": "أرجواني سبورت 5"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Match 4",
-        "after": "المباراة 4"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Max Sport 3",
-        "after": "ماكس سبورت 3"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Prima Sport 2",
-        "after": "بريما سبورت 2"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Sky Sport Calcio",
-        "after": "سكاي سبورتس لكرة القدم"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Sport TV 1",
-        "after": "التلفزيون الرياضي 1"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "TV 4 Sportkanalen",
-        "after": "تلفزيون 4 قنوات رياضية"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Tring Sport 1",
-        "after": "ترينج سبورت 1"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Ziggo Sport 2",
-        "after": "زيجو سبورتس 2"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Arena Premium 1 SLO",
-        "after": "ارينا بريميوم 1 SLO"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Arena Premium 2 BIH",
-        "after": "ارينا بريميوم 2 البوسنة والهرسك"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "One 2 HD",
-        "after": "واحد 2 اتش دي"
+        "file": "match_previews.json",
+        "field": "venue_ar",
+        "value": "BC Place",
+        "reason": "no_source"
       }
     ]
   },
-  "arabic_fields_left_alone": {
-    "count": 0,
-    "samples": []
-  },
   "issues": [
     {
-      "issue": "أسماء لاعبين مش في القواميس العربية — null بقرار المشروع (مفيش ترجمة آلية)",
-      "count": 961,
-      "detail": "A. Camara، Aaron Bouwman، Abbas Al Hassan، Abdalellah Hawsawi، Abdalkareem Darsi، Abdallah Bakri، Abde Rebbach، Abdel Abqar"
+      "issue": "حقول عربية فيها قيمة مش عربية ومش نسخة من الإنجليزي — اتسابت زي ما هي (مفيش دهس)",
+      "count": 2,
+      "detail": "match_previews.json:venue_ar=Via Del Mare، match_previews.json:venue_ar=BC Place"
     }
   ],
   "failures": [],
