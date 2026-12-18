@@ -1,7 +1,8 @@
 name: Apply home alias patch
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [ home-alias-09033 ]
 
 permissions:
   contents: write
