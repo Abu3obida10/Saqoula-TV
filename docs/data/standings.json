@@ -1836,42 +1836,6 @@
     }
    },
    {
-    "position": 8,
-    "team": "SV Elversberg",
-    "team_ar": null,
-    "played": 13,
-    "wins": 6,
-    "draws": 1,
-    "losses": 6,
-    "goals_for": 26,
-    "goals_against": 27,
-    "goal_diff": -1,
-    "points": 19,
-    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/SV_Elversberg_Logo.svg/500px-SV_Elversberg_Logo.svg.png",
-    "source": "espn.com",
-    "field_sources": {
-     "logo_url": "openligadb"
-    }
-   },
-   {
-    "position": 10,
-    "team": "VfB Stuttgart",
-    "team_ar": null,
-    "played": 13,
-    "wins": 5,
-    "draws": 2,
-    "losses": 6,
-    "goals_for": 21,
-    "goals_against": 23,
-    "goal_diff": -2,
-    "points": 17,
-    "logo_url": "https://i.imgur.com/v0tkpNx.png",
-    "source": "espn.com",
-    "field_sources": {
-     "logo_url": "openligadb"
-    }
-   },
-   {
     "position": 11,
     "team": "FC Cologne",
     "team_ar": null,
@@ -1915,6 +1879,56 @@
     "points": 16,
     "logo_url": null,
     "source": "espn.com"
+   },
+   {
+    "position": null,
+    "team": "SV 07 Elversberg",
+    "played": 13,
+    "wins": 6,
+    "draws": 1,
+    "losses": 6,
+    "goals_for": 26,
+    "goals_against": 27,
+    "goal_diff": -1,
+    "points": 19,
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/SV_Elversberg_Logo.svg/500px-SV_Elversberg_Logo.svg.png",
+    "field_sources": {
+     "team": "openligadb",
+     "played": "openligadb",
+     "wins": "openligadb",
+     "draws": "openligadb",
+     "losses": "openligadb",
+     "goals_for": "openligadb",
+     "goals_against": "openligadb",
+     "goal_diff": "openligadb",
+     "points": "openligadb",
+     "logo_url": "openligadb"
+    }
+   },
+   {
+    "position": null,
+    "team": "VfB Stuttgart",
+    "played": 13,
+    "wins": 5,
+    "draws": 2,
+    "losses": 6,
+    "goals_for": 21,
+    "goals_against": 23,
+    "goal_diff": -2,
+    "points": 17,
+    "logo_url": "https://i.imgur.com/v0tkpNx.png",
+    "field_sources": {
+     "team": "openligadb",
+     "played": "openligadb",
+     "wins": "openligadb",
+     "draws": "openligadb",
+     "losses": "openligadb",
+     "goals_for": "openligadb",
+     "goals_against": "openligadb",
+     "goal_diff": "openligadb",
+     "points": "openligadb",
+     "logo_url": "openligadb"
+    }
    },
    {
     "position": null,

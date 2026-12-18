@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T11:16:55+02:00",
+ "generated_at": "2026-12-18T11:24:48+02:00",
  "samples": {
   "openligadb": {
    "leagues": [
@@ -374,7 +374,7 @@
       "2027-05-30T07:00Z"
      ],
      "active": true,
-     "lastSyncedAt": "2026-12-18T09:16:02.704Z",
+     "lastSyncedAt": "2026-12-18T09:24:51.960Z",
      "coverage": {
       "matches": 380,
       "clubs": 20,
@@ -500,7 +500,7 @@
       "2027-05-01T07:00Z"
      ],
      "active": true,
-     "lastSyncedAt": "2026-12-18T09:16:02.873Z",
+     "lastSyncedAt": "2026-12-18T09:23:49.868Z",
      "coverage": {
       "matches": 253,
       "clubs": 24,
@@ -614,7 +614,7 @@
        "2027-05-30T07:00Z"
       ],
       "active": true,
-      "lastSyncedAt": "2026-12-18T09:16:02.704Z",
+      "lastSyncedAt": "2026-12-18T09:24:51.960Z",
       "coverage": {
        "matches": 0,
        "clubs": 0,
