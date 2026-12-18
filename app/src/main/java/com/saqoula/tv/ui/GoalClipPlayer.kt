@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -69,6 +70,7 @@ import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SoftWhite
 import java.io.File
 import java.util.Locale
+import kotlin.math.abs
 import kotlinx.coroutines.delay
 
 /**
@@ -83,10 +85,20 @@ import kotlinx.coroutines.delay
  * - سهم فوق = تنقّل بين الأزرار، وتحت = رجوع للتحكم المباشر.
  * - الضغط على الفيديو يظهر/يخفي التحكم من غير ما يوقف البث.
  * - «أهداف أكتر» و«بدائل تانية» زي ما هم.
+ *
+ * 0.90.19 — إصلاح رجعة المشغّل:
+ * - «تشغيل» بعد نهاية الفيديو أو بعد خطأ بيعيد التشغيل من الأول (seekTo(0) + prepare
+ *   لو الحالة IDLE/error)، مش مجرد play() على مشغّل واقف عند النهاية.
+ * - شريط التقدّم نفسه بقى focusable وبيتسحب بالإصبع (drag) وبالريموت: يمين/شمال
+ *   ±10 ثواني، والضغط على الشريط بينقل له، والـseek بيتنفّذ فورًا على المشغّل.
+ * - الـseek مش بيتمسح لما المشغّل يبعت موضعه القديم: فيه pendingSeek يفضل ظاهر
+ *   لحد ما المشغّل يوصل للموضع المطلوب (أو 2.5 ثانية كحد أقصى).
  */
 
 private const val PLAYER_BLACK = 0xFF05080F
 private const val SEEK_STEP_MS = 10_000L
+private const val SEEK_CONFIRM_TOLERANCE_MS = 1_200L
+private const val SEEK_PENDING_TIMEOUT_MS = 2_500L
 
 /** أوضاع مقاس الفيديو في مشغّل الأهداف. */
 private enum class GoalSizeMode(val label: String, val resizeMode: Int) {
@@ -164,12 +176,19 @@ fun GoalClipPlayerScreen(
     var isPlaying by remember(current.id) { mutableStateOf(true) }
     var durationMs by remember(current.id) { mutableStateOf(0L) }
     var positionMs by remember(current.id) { mutableStateOf(0L) }
+    // 0.90.19: موضع الـseek المطلوب لحد ما المشغّل يوصل له (عشان شريط التقدّم
+    // ما يرتدّش لموضع قديم جاي من الـplayer بعد الضغط على يمين/شمال أو السحب).
+    var pendingSeekMs by remember(current.id) { mutableStateOf<Long?>(null) }
+    var pendingSeekAt by remember(current.id) { mutableStateOf(0L) }
+    var scrubbing by remember(current.id) { mutableStateOf(false) }
     var controlsVisible by remember(current.id) { mutableStateOf(true) }
     var controlsTick by remember(current.id) { mutableStateOf(0) }
     var sizeMode by remember { mutableStateOf(GoalSizeMode.FILL) }
     var rootFocused by remember { mutableStateOf(false) }
+    var seekBarFocused by remember(current.id) { mutableStateOf(false) }
     val rootFocus = remember { FocusRequester() }
     val padFocus = remember { FocusRequester() }
+    val seekFocus = remember { FocusRequester() }
 
     val exo = remember(current.id) { ExoPlayer.Builder(context).build() }
     val candidates = remember(current.id) { candidateUris(context, current) }
@@ -179,6 +198,8 @@ fun GoalClipPlayerScreen(
         loading = true
         positionMs = 0L
         durationMs = 0L
+        pendingSeekMs = null
+        scrubbing = false
         controlsVisible = true
         runCatching { SaqoulaAudio.stop() }
         val uri = candidates.getOrNull(sourceIndex) ?: candidates.firstOrNull()
@@ -201,6 +222,17 @@ fun GoalClipPlayerScreen(
                     durationMs = exo.duration.coerceAtLeast(0L)
                     isPlaying = exo.playWhenReady
                 }
+                if (playbackState == Player.STATE_ENDED) {
+                    // 0.90.19: بعد النهاية التحكم يفضل ظاهر وزر التشغيل يرجع يشتغل من الأول.
+                    isPlaying = false
+                    loading = false
+                    pendingSeekMs = null
+                    val liveDuration = exo.duration
+                    if (liveDuration > 0L) durationMs = liveDuration
+                    positionMs = if (durationMs > 0L) durationMs else exo.currentPosition.coerceAtLeast(0L)
+                    controlsVisible = true
+                    controlsTick += 1
+                }
             }
 
             override fun onIsPlayingChanged(playing: Boolean) {
@@ -209,8 +241,10 @@ fun GoalClipPlayerScreen(
 
             override fun onPlayerError(error: PlaybackException) {
                 // 0.90.17: جرّب المصدر اللي بعده (sources ← alternatives ← telegram_link).
+                pendingSeekMs = null
                 if (sourceIndex + 1 < candidates.size) {
                     sourceIndex += 1
+                    loading = true
                 } else {
                     loading = false
                     failed = true
@@ -229,15 +263,28 @@ fun GoalClipPlayerScreen(
         while (true) {
             val liveDuration = exo.duration
             if (liveDuration > 0L) durationMs = liveDuration
-            val livePosition = exo.currentPosition
-            if (livePosition >= 0L) positionMs = livePosition
+            if (!scrubbing) {
+                val pending = pendingSeekMs
+                val livePosition = exo.currentPosition
+                if (pending != null) {
+                    val arrived = livePosition >= 0L &&
+                        abs(livePosition - pending) <= SEEK_CONFIRM_TOLERANCE_MS
+                    val timedOut = System.currentTimeMillis() - pendingSeekAt > SEEK_PENDING_TIMEOUT_MS
+                    if (arrived || timedOut) {
+                        pendingSeekMs = null
+                        if (livePosition >= 0L) positionMs = livePosition
+                    }
+                } else if (livePosition >= 0L) {
+                    positionMs = livePosition
+                }
+            }
             delay(200L)
         }
     }
 
-    // التحكم يختفي لوحده بعد 6 ثواني من آخر تفاعل وهو شغّال.
-    LaunchedEffect(controlsVisible, isPlaying, current.id, controlsTick) {
-        if (controlsVisible && isPlaying) {
+    // التحكم يختفي لوحده بعد 6 ثواني من آخر تفاعل وهو شغّال (ومش وهو بيتسحب).
+    LaunchedEffect(controlsVisible, isPlaying, current.id, controlsTick, scrubbing) {
+        if (controlsVisible && isPlaying && !scrubbing) {
             delay(6_000L)
             controlsVisible = false
         }
@@ -249,14 +296,74 @@ fun GoalClipPlayerScreen(
     }
 
     fun togglePlay() {
-        if (exo.isPlaying) exo.pause() else exo.play()
+        val state = exo.playbackState
+        when {
+            state == Player.STATE_ENDED -> {
+                // 0.90.19: بعد نهاية الفيديو — ارجع من الأول وشغّل تاني.
+                positionMs = 0L
+                pendingSeekMs = 0L
+                pendingSeekAt = System.currentTimeMillis()
+                runCatching {
+                    exo.seekTo(0L)
+                    exo.prepare()
+                    exo.playWhenReady = true
+                    exo.play()
+                }
+            }
+            state == Player.STATE_IDLE -> {
+                // 0.90.19: بعد خطأ أو قبل التحضير — لازم prepare() جديد.
+                if (failed || exo.playerError != null) {
+                    failed = false
+                    loading = true
+                    sourceIndex = 0
+                    attempt += 1
+                } else {
+                    val uri = candidates.getOrNull(sourceIndex) ?: candidates.firstOrNull()
+                    if (uri != null) {
+                        loading = true
+                        runCatching {
+                            exo.setMediaItem(MediaItem.fromUri(uri))
+                            exo.prepare()
+                            exo.playWhenReady = true
+                        }
+                    }
+                }
+            }
+            exo.isPlaying -> exo.pause()
+            else -> {
+                exo.playWhenReady = true
+                exo.play()
+            }
+        }
+    }
+
+    fun applySeek(targetMs: Long) {
+        val limit = if (durationMs > 0L) durationMs else Long.MAX_VALUE
+        val target = targetMs.coerceAtLeast(0L).coerceAtMost(limit)
+        positionMs = target
+        pendingSeekMs = target
+        pendingSeekAt = System.currentTimeMillis()
+        val state = exo.playbackState
+        if (state == Player.STATE_IDLE && exo.playerError != null) {
+            // المشغّل واقف على خطأ: أعد التحضير من الأول.
+            pendingSeekMs = null
+            failed = false
+            loading = true
+            sourceIndex = 0
+            attempt += 1
+            return
+        }
+        runCatching {
+            exo.seekTo(target)
+            if (state == Player.STATE_ENDED) exo.playWhenReady = true
+        }
     }
 
     fun seekBy(deltaMs: Long) {
+        val anchor = pendingSeekMs ?: positionMs
         val limit = if (durationMs > 0L) durationMs else Long.MAX_VALUE
-        val target = (exo.currentPosition + deltaMs).coerceAtLeast(0L).coerceAtMost(limit)
-        exo.seekTo(target)
-        positionMs = target
+        val target = (anchor + deltaMs).coerceAtLeast(0L).coerceAtMost(limit)
+        applySeek(target)
     }
 
     fun touch() {
@@ -276,6 +383,7 @@ fun GoalClipPlayerScreen(
                     event.key == Key.DirectionRight ||
                     event.key == Key.DirectionCenter ||
                     event.key == Key.DirectionUp ||
+                    event.key == Key.DirectionDown ||
                     event.key == Key.Enter
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent handledKey
                 when (event.key) {
@@ -290,11 +398,10 @@ fun GoalClipPlayerScreen(
                         true
                     }
                     Key.DirectionCenter, Key.Enter -> {
-                        if (controlsVisible) {
-                            touch()
+                        // 0.90.19: بعد النهاية «موافقة» يرجّع الفيديو من الأول ويشغّله.
+                        touch()
+                        if (controlsVisible || exo.playbackState == Player.STATE_ENDED || !isPlaying) {
                             togglePlay()
-                        } else {
-                            touch()
                         }
                         true
                     }
@@ -302,6 +409,15 @@ fun GoalClipPlayerScreen(
                         if (controlsVisible) {
                             touch()
                             runCatching { padFocus.requestFocus() }
+                            true
+                        } else {
+                            false
+                        }
+                    }
+                    Key.DirectionDown -> {
+                        if (controlsVisible) {
+                            touch()
+                            runCatching { seekFocus.requestFocus() }
                             true
                         } else {
                             false
@@ -510,7 +626,57 @@ fun GoalClipPlayerScreen(
                         GoalSeekBar(
                             positionMs = positionMs,
                             durationMs = durationMs,
-                            focused = rootFocused,
+                            focused = rootFocused || seekBarFocused,
+                            onScrubStart = {
+                                scrubbing = true
+                                touch()
+                            },
+                            onScrub = { target ->
+                                positionMs = target
+                            },
+                            onScrubEnd = { target ->
+                                scrubbing = false
+                                touch()
+                                applySeek(target)
+                            },
+                            modifier = Modifier
+                                .focusRequester(seekFocus)
+                                .onFocusChanged { seekBarFocused = it.isFocused }
+                                .onPreviewKeyEvent { event ->
+                                    val handled = event.key == Key.DirectionLeft ||
+                                        event.key == Key.DirectionRight ||
+                                        event.key == Key.DirectionCenter ||
+                                        event.key == Key.DirectionUp ||
+                                        event.key == Key.DirectionDown ||
+                                        event.key == Key.Enter
+                                    if (event.type != KeyEventType.KeyDown) {
+                                        return@onPreviewKeyEvent handled
+                                    }
+                                    when (event.key) {
+                                        Key.DirectionLeft -> {
+                                            touch()
+                                            seekBy(-SEEK_STEP_MS)
+                                            true
+                                        }
+                                        Key.DirectionRight -> {
+                                            touch()
+                                            seekBy(SEEK_STEP_MS)
+                                            true
+                                        }
+                                        Key.DirectionCenter, Key.Enter -> {
+                                            touch()
+                                            togglePlay()
+                                            true
+                                        }
+                                        Key.DirectionUp, Key.DirectionDown -> {
+                                            touch()
+                                            runCatching { rootFocus.requestFocus() }
+                                            true
+                                        }
+                                        else -> false
+                                    }
+                                }
+                                .focusable(),
                         )
                         Text(
                             text = ltr(
@@ -569,16 +735,72 @@ private fun GoalSeekBar(
     positionMs: Long,
     durationMs: Long,
     focused: Boolean,
+    onScrubStart: () -> Unit,
+    onScrub: (Long) -> Unit,
+    onScrubEnd: (Long) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val fraction = if (durationMs > 0L) {
         (positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f)
     } else {
         0f
     }
+    var dragTargetMs by remember { mutableStateOf<Long?>(null) }
     BoxWithConstraints(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .height(26.dp),
+            .height(26.dp)
+            .pointerInput(durationMs) {
+                if (durationMs <= 0L) return@pointerInput
+                detectDragGestures(
+                    onDragStart = { offset ->
+                        onScrubStart()
+                        val f = if (size.width > 0) {
+                            (offset.x / size.width.toFloat()).coerceIn(0f, 1f)
+                        } else {
+                            0f
+                        }
+                        val target = (f * durationMs).toLong()
+                        dragTargetMs = target
+                        onScrub(target)
+                    },
+                    onDrag = { change, _ ->
+                        change.consume()
+                        val f = if (size.width > 0) {
+                            (change.position.x / size.width.toFloat()).coerceIn(0f, 1f)
+                        } else {
+                            0f
+                        }
+                        val target = (f * durationMs).toLong()
+                        dragTargetMs = target
+                        onScrub(target)
+                    },
+                    onDragEnd = {
+                        val target = dragTargetMs ?: (fraction * durationMs).toLong()
+                        dragTargetMs = null
+                        onScrubEnd(target)
+                    },
+                    onDragCancel = {
+                        val target = dragTargetMs ?: (fraction * durationMs).toLong()
+                        dragTargetMs = null
+                        onScrubEnd(target)
+                    },
+                )
+            }
+            .pointerInput(durationMs) {
+                if (durationMs <= 0L) return@pointerInput
+                detectTapGestures { offset ->
+                    val f = if (size.width > 0) {
+                        (offset.x / size.width.toFloat()).coerceIn(0f, 1f)
+                    } else {
+                        0f
+                    }
+                    val target = (f * durationMs).toLong()
+                    onScrubStart()
+                    onScrub(target)
+                    onScrubEnd(target)
+                }
+            },
         contentAlignment = Alignment.CenterStart,
     ) {
         val trackHeight = if (focused) 10.dp else 8.dp
