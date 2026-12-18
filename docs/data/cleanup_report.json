@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T01:52:24+02:00",
+ "updated_at": "2026-12-18T02:32:29+02:00",
  "rule": "التنظيف بيشيل اللي ميت بس: صف مكرر، حقل تزييني فاضي في كل الصفوف (SAFE_STRIP)، ورابط بيرجع 404/410. حقول التطبيق الأساسية ما بتتشالش. مفيش حقل بيتملى بقيمة مخترعة.",
  "files": {
   "fixtures.json#matches": {
@@ -30,30 +30,8 @@
  "duplicates": [],
  "duplicates_merged": 0,
  "fields_merged": 0,
- "fields_removed": [
-  {
-   "file": "fixtures_upcoming.json#matches",
-   "fields": [
-    "channel_en",
-    "platform",
-    "platform_ar"
-   ]
-  },
-  {
-   "file": "results_recent.json#matches",
-   "fields": [
-    "platform",
-    "platform_ar"
-   ]
-  },
-  {
-   "file": "matches.json",
-   "fields": [
-    "referee_ar"
-   ]
-  }
- ],
- "fields_removed_count": 6,
+ "fields_removed": [],
+ "fields_removed_count": 0,
  "links_checked": 300,
  "links_dead": [],
  "links_removed": 0,
@@ -64,14 +42,6 @@
   {
    "scope": "matches",
    "game_id": 4732583,
-   "field": "referee_ar",
-   "old": "روزاريو الهاوية",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "matches",
-   "game_id": 4732583,
    "field": "channel",
    "old": "ستارزبلاي · تطبيق",
    "new": null,
@@ -84,22 +54,6 @@
    "old": "ستارزبلاي · تطبيق",
    "new": null,
    "why": "اسم قناة مشوه"
-  },
-  {
-   "scope": "matches",
-   "game_id": 4755303,
-   "field": "referee_ar",
-   "old": "ماكس هنا",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "matches",
-   "game_id": 4755304,
-   "field": "referee_ar",
-   "old": "ضرر أوسمرز",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
   },
   {
    "scope": "matches",
@@ -148,30 +102,6 @@
    "old": "تطبيق ثمانية · تطبيق",
    "new": null,
    "why": "اسم قناة مشوه"
-  },
-  {
-   "scope": "results",
-   "game_id": 4906049,
-   "field": "referee_ar",
-   "old": "سيد الألماني",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "results",
-   "game_id": 4906033,
-   "field": "referee",
-   "old": "Isidro Díaz de Mera Escuderos",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "results",
-   "game_id": 4906033,
-   "field": "referee_ar",
-   "old": "إيسيدرو دياز دي ميرا إسكوديروس",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
   }
  ],
  "totals": {
@@ -179,7 +109,7 @@
   "rows_after": 326,
   "duplicates_merged": 0,
   "fields_merged": 0,
-  "fields_removed": 6,
+  "fields_removed": 0,
   "links_checked": 300,
   "links_removed": 0,
   "assets_removed": 0
