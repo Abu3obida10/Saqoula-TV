@@ -1,0 +1,129 @@
+name: Telegram userbot (goals)
+
+# تسجيل دخول حساب تيليجرام صاحب المشروع (userbot) وسحب الأهداف من كل القنوات
+# اللي هو عضو فيها (العامة + الخاصة) مع الفيديو الكامل.
+#
+# الطريقة الموثوقة (نفس الجلسة في نفس الـrun):
+#   dispatch من غير code -> يبعت الكود، يفضل شغال يستنى الكود في نفس الجلسة
+#   من ملف tg_code.txt على فرع tg-code (TG_CODE_URL) كل 10 ثواني لحد 15 دقيقة،
+#   أول ما الكود يوصل يسجّل الدخول (وبعده التحقق بخطوتين من TG_2FA_PASSWORD لو
+#   الحساب عليه 2FA) ويحفظ الجلسة مشفّرة في Actions cache (مش في الريبو لأن الريبو
+#   عام) وبعدها يسحب الأهداف ويكتب docs/data/telegram_userbot_goals.json ويدمج في
+#   docs/data/goal_clips.json.
+#   الكود القديم اللي في tg_code.txt قبل بداية الرن يتجاهل والملف يتفضّى بعد القراءة.
+#   أي dispatch بعد كده من غير code = يسحب تاني بالجلسة المحفوظة.
+#   لو فيه input code وقت الـdispatch (وضع احتياطي) -> login مباشرة بالكود ده.
+#   رقم الحساب (phone) يتحدد من input phone — مش ثابت في الوركفلو.
+on:
+  workflow_dispatch:
+    inputs:
+      phone:
+        description: "رقم تيليجرام اللي هيتبعت له كود التحقق (افتراضي: الحساب الجديد للسحب)"
+        required: false
+        default: "+201062131015"
+      code:
+        description: "كود التحقق من تيليجرام (سيبه فاضي — الـrun هيستنى الكود من ملف tg_code.txt)"
+        required: false
+        default: ""
+      folder:
+        description: "اسم فولدر تيليجرام اللي يتسحب منه (افتراضي Gool ⚽). سيبه فاضي عشان يسحب من كل الشاتات"
+        required: false
+        default: "Gool"
+      folder_id:
+        description: "folder id احتياطي لو اسم الفولدر مش مطابق"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-data
+  cancel-in-progress: false
+
+jobs:
+  userbot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      TG_PHONE: "${{ inputs.phone || '+201062131015' }}"
+      TG_API_ID: ${{ secrets.TG_API_ID }}
+      TG_API_HASH: ${{ secrets.TG_API_HASH }}
+      TG_2FA_PASSWORD: ${{ secrets.TG_2FA_PASSWORD }}
+      TG_PASSWORD: ${{ secrets.TG_2FA_PASSWORD }}
+      GITHUB_TOKEN: ${{ github.token }}
+      TG_AUTH_FILE: ".tg-auth/state.enc"
+      TG_CODE: ${{ inputs.code }}
+      TG_CODE_URL: "https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/tg-code/tg_code.txt"
+      TG_CODE_WAIT: "900"
+      TG_CODE_POLL: "10"
+      TG_USERBOT_FOLDER: ${{ inputs.folder }}
+      TG_USERBOT_FOLDER_ID: ${{ inputs.folder_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Telethon
+        run: pip install --quiet telethon
+      - name: Restore Telegram auth state (cache only)
+        uses: actions/cache/restore@v4
+        with:
+          path: .tg-auth
+          key: tg-auth-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            tg-auth-
+      - name: Debug auth state
+        run: |
+          mkdir -p .tg-auth
+          ls -la .tg-auth
+          if [ -f "$TG_AUTH_FILE" ]; then
+            echo "state_file=yes size=$(wc -c < "$TG_AUTH_FILE")"
+          else
+            echo "state_file=no"
+          fi
+      - name: Login (same session waits for code)
+        id: login
+        run: |
+          if [ -n "$TG_CODE" ]; then
+            python scripts/tg_userbot_goals.py login --code "$TG_CODE"
+          else
+            python scripts/tg_wait_login.py --folder "$TG_USERBOT_FOLDER" --folder-id "$TG_USERBOT_FOLDER_ID"
+          fi
+      - name: Debug auth state after login
+        if: always()
+        run: |
+          if [ -f "$TG_AUTH_FILE" ]; then
+            echo "state_file=yes size=$(wc -c < "$TG_AUTH_FILE")"
+          else
+            echo "state_file=no"
+          fi
+      - name: Scrape goals (userbot)
+        if: steps.login.outputs.status == 'login_ok' || steps.login.outputs.status == 'session_ok'
+        run: python scripts/tg_userbot_goals.py scrape --folder "$TG_USERBOT_FOLDER" --folder-id "$TG_USERBOT_FOLDER_ID"
+      - name: Save Telegram auth state (cache only)
+        if: always() && hashFiles('.tg-auth/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .tg-auth
+          key: tg-auth-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Commit
+        if: steps.login.outputs.status == 'login_ok' || steps.login.outputs.status == 'session_ok'
+        run: |
+          git config user.name "saqoula-telegram"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A docs/data
+          if [ -d docs/assets ]; then git add -A docs/assets; fi
+          if git diff --staged --quiet; then echo "مفيش جديد"; exit 0; fi
+          git commit -m "telegram userbot: goals $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git pull --rebase --autostash -X ours origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 12
+          done
+          echo "تعذر الدفع بعد 5 محاولات"
+          exit 1
