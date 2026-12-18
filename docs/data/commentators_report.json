@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T02:32:27+02:00",
+ "updated_at": "2026-12-18T06:06:51+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -8,9 +8,9 @@
  "fetch": [
   "worker: fetched"
  ],
- "cache_entries": 587,
+ "cache_entries": 593,
  "cache": {
-  "worker_entries": 544,
+  "worker_entries": 550,
   "livefeed_entries": 43
  },
  "fixtures_rows": 75,
@@ -20,12 +20,12 @@
    "window_from": "2026-12-18",
    "window_to": "2026-12-25",
    "matches": 75,
-   "with_commentator": 7,
-   "percent": 9.3,
+   "with_commentator": 5,
+   "percent": 6.7,
    "by_day": {
     "2026-12-18": {
      "matches": 8,
-     "with": 6
+     "with": 5
     },
     "2026-12-19": {
      "matches": 26,
@@ -33,7 +33,7 @@
     },
     "2026-12-20": {
      "matches": 23,
-     "with": 1
+     "with": 0
     },
     "2026-12-21": {
      "matches": 4,
@@ -61,12 +61,12 @@
    "window_from": "2026-12-18",
    "window_to": "2026-12-25",
    "matches": 75,
-   "with_commentator": 7,
-   "percent": 9.3,
+   "with_commentator": 5,
+   "percent": 6.7,
    "by_day": {
     "2026-12-18": {
      "matches": 8,
-     "with": 6
+     "with": 5
     },
     "2026-12-19": {
      "matches": 26,
@@ -74,7 +74,7 @@
     },
     "2026-12-20": {
      "matches": 23,
-     "with": 1
+     "with": 0
     },
     "2026-12-21": {
      "matches": 4,
@@ -101,22 +101,22 @@
  },
  "added": 0,
  "already_had": 2,
- "matched_rows": 4,
+ "matched_rows": 10,
  "conflicts": [],
  "added_by_source": {},
  "per_file": {
   "fixtures": {
    "added": 0,
    "already": 2,
-   "matched": 4,
-   "unmatched": 71,
+   "matched": 7,
+   "unmatched": 68,
    "added_by_source": {}
   },
   "upcoming": {
    "added": 0,
    "already": 0,
-   "matched": 0,
-   "unmatched": 67,
+   "matched": 3,
+   "unmatched": 64,
    "added_by_source": {}
   }
  }
