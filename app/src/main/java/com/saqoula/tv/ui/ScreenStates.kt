@@ -78,7 +78,7 @@ fun TvSolidHeader(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            AutoSizeText(
+            Text(
                 text = title,
                 color = Gold,
                 fontSize = 18.sp,
@@ -87,7 +87,7 @@ fun TvSolidHeader(
                 overflow = TextOverflow.Ellipsis,
             )
             if (!subtitle.isNullOrBlank()) {
-                AutoSizeText(
+                Text(
                     text = subtitle,
                     color = Muted,
                     fontSize = 12.sp,
@@ -164,7 +164,7 @@ fun TvEmptyState(
             ) {
                 Text(text = icon, fontSize = 34.sp, maxLines = 1)
             }
-            AutoSizeText(
+            Text(
                 text = title,
                 color = SoftWhite,
                 fontSize = 18.sp,
@@ -174,7 +174,7 @@ fun TvEmptyState(
                 overflow = TextOverflow.Ellipsis,
             )
             if (!hint.isNullOrBlank()) {
-                AutoSizeText(
+                Text(
                     text = hint,
                     color = Muted,
                     fontSize = 14.sp,
@@ -187,7 +187,7 @@ fun TvEmptyState(
                 TvStateButton(label = actionLabel, onAction = onAction)
             }
             if (!tech.isNullOrBlank()) {
-                AutoSizeText(
+                Text(
                     text = tech,
                     color = Muted.copy(alpha = 0.75f),
                     fontSize = 12.sp,
@@ -238,7 +238,7 @@ fun TvLoadingState(
         modifier = modifier.fillMaxWidth().clipToBounds(),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        AutoSizeText(
+        Text(
             text = label,
             color = Gold,
             fontSize = 14.sp,

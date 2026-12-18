@@ -222,7 +222,7 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
             ) {
                 FaithBackButton(onBack = onBack)
                 Column(modifier = Modifier.weight(1f)) {
-                    AutoSizeText(
+                    Text(
                         text = style.label,
                         color = style.accent,
                         fontSize = 18.sp,
@@ -230,7 +230,7 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    AutoSizeText(
+                    Text(
                         text = buildString {
                             append(playback.track.title)
                             val sub = playback.track.subtitle.orEmpty()
@@ -524,7 +524,7 @@ private fun HeroPanel(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.padding(horizontal = 16.dp),
                 ) {
-                    AutoSizeText(
+                    Text(
                         text = playback.track.title,
                         color = SoftWhite,
                         fontSize = style.titleSize.sp,
@@ -534,7 +534,7 @@ private fun HeroPanel(
                         overflow = TextOverflow.Ellipsis,
                     )
                     playback.track.subtitle?.takeIf { it.isNotBlank() }?.let { reciter ->
-                        AutoSizeText(
+                        Text(
                             text = "القارئ: $reciter",
                             color = style.soft,
                             fontSize = 20.sp,
@@ -551,7 +551,7 @@ private fun HeroPanel(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     playback.track.subtitle?.takeIf { it.isNotBlank() }?.let { reciter ->
-                        AutoSizeText(
+                        Text(
                             text = reciter,
                             color = style.soft,
                             fontSize = 20.sp,
@@ -560,7 +560,7 @@ private fun HeroPanel(
                         )
                     }
                     Spacer(Modifier.height(4.dp))
-                    AutoSizeText(
+                    Text(
                         text = playback.track.title,
                         color = SoftWhite,
                         fontSize = style.titleSize.sp,
@@ -616,7 +616,7 @@ private fun HeroPanel(
                             )
                         }
                     }
-                    AutoSizeText(
+                    Text(
                         text = playback.track.title,
                         color = SoftWhite,
                         fontSize = style.titleSize.sp,
@@ -626,7 +626,7 @@ private fun HeroPanel(
                         overflow = TextOverflow.Ellipsis,
                     )
                     playback.track.subtitle?.takeIf { it.isNotBlank() }?.let { sub ->
-                        AutoSizeText(
+                        Text(
                             text = sub,
                             color = style.soft,
                             fontSize = 16.sp,
@@ -637,7 +637,7 @@ private fun HeroPanel(
                 }
             }
             AudioKind.OTHER -> {
-                AutoSizeText(
+                Text(
                     text = playback.track.title,
                     color = SoftWhite,
                     fontSize = style.titleSize.sp,
@@ -907,7 +907,7 @@ private fun PlaylistRow(
             maxLines = 1,
         )
         Column(modifier = Modifier.weight(1f)) {
-            AutoSizeText(
+            Text(
                 text = track.title,
                 color = if (current) accent else SoftWhite,
                 fontSize = 13.sp,
@@ -916,7 +916,7 @@ private fun PlaylistRow(
                 overflow = TextOverflow.Ellipsis,
             )
             track.subtitle?.takeIf { it.isNotBlank() }?.let { sub ->
-                AutoSizeText(
+                Text(
                     text = sub,
                     color = Muted,
                     fontSize = 11.sp,

@@ -104,7 +104,7 @@ fun WeatherDetailScreen(onBack: () -> Unit) {
                         fontSize = SaqoulaType.title,
                         fontWeight = FontWeight.Bold,
                     )
-                    AutoSizeText(
+                    Text(
                         text = "${weather.city.ifBlank { city.name }} • الحرارة بالسيلسيوس" +
                             if (loading) " • بيحدّث…" else "",
                         color = Muted,
@@ -153,7 +153,7 @@ private fun CurrentWeatherCard(weather: Weather, modifier: Modifier = Modifier) 
                 fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.width(SaqoulaSpace.S12))
-            AutoSizeText(
+            Text(
                 text = weather.now.condition,
                 color = SoftWhite,
                 fontSize = SaqoulaType.bodyLarge,
@@ -196,7 +196,7 @@ private fun CurrentWeatherCard(weather: Weather, modifier: Modifier = Modifier) 
                 modifier = Modifier.weight(1f),
             )
         }
-        AutoSizeText(
+        Text(
             text = if (weather.updated.isNullOrBlank()) {
                 "آخر نسخة محفوظة على الجهاز"
             } else {
@@ -235,7 +235,7 @@ private fun DetailTile(label: String, value: String?, modifier: Modifier = Modif
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(text = label, color = Muted, fontSize = SaqoulaType.caption, maxLines = 1)
-        AutoSizeText(
+        Text(
             text = shown,
             color = SoftWhite,
             fontSize = SaqoulaType.body,
@@ -310,7 +310,7 @@ private fun ForecastColumn(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        AutoSizeText(
+        Text(
             text = day.day,
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
@@ -338,7 +338,7 @@ private fun ForecastColumn(
             fontWeight = FontWeight.Bold,
         )
         Text(text = "${day.low}°", color = Muted, fontSize = SaqoulaType.caption)
-        AutoSizeText(
+        Text(
             text = day.condition.orEmpty(),
             color = Muted,
             fontSize = SaqoulaType.caption,

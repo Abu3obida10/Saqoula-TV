@@ -251,7 +251,7 @@ private fun ScreenHeader(onBack: () -> Unit, onRefresh: () -> Unit) {
             .padding(horizontal = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AutoSizeText(
+        Text(
             text = "الأهداف والاسيست",
             color = Gold,
             fontSize = 14.sp,
@@ -338,7 +338,7 @@ private fun TabChip(label: String, selected: Boolean, onAction: () -> Unit) {
             .padding(horizontal = SaqoulaSpace.S12),
         contentAlignment = Alignment.Center,
     ) {
-        AutoSizeText(
+        Text(
             text = label,
             color = if (selected) Gold else SoftWhite,
             fontSize = 11.sp,
@@ -446,7 +446,7 @@ private fun PlayerRow(row: PlayerStatRow, index: Int, columns: List<StatColumn>)
             )
             Spacer(Modifier.width(SaqoulaSpace.S4))
             Column {
-                AutoSizeText(
+                Text(
                     text = label,
                     color = SoftWhite,
                     fontSize = 12.sp,
@@ -454,7 +454,7 @@ private fun PlayerRow(row: PlayerStatRow, index: Int, columns: List<StatColumn>)
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                AutoSizeText(
+                Text(
                     text = row.team.orEmpty(),
                     color = Muted,
                     fontSize = 10.sp,

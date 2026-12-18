@@ -291,7 +291,7 @@ private fun IslandPill(
             IslandMark(alert)
 
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                AutoSizeText(
+                Text(
                     text = line,
                     color = IslandInk,
                     fontSize = 15.sp,

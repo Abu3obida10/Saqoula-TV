@@ -164,7 +164,7 @@ fun MediaScreen(onBack: () -> Unit) {
                                 fontSize = SaqoulaType.title,
                                 fontWeight = FontWeight.Bold,
                             )
-                            AutoSizeText(
+                            Text(
                                 text = when {
                                     folder == null -> "مفيش مجلد مختار"
                                     scanning -> "بنقرا المجلد…"
@@ -199,7 +199,7 @@ fun MediaScreen(onBack: () -> Unit) {
 
                 val hint = note
                 if (hint != null) {
-                    AutoSizeText(
+                    Text(
                         text = hint,
                         color = Gold,
                         fontSize = SaqoulaType.caption,
@@ -348,7 +348,7 @@ private fun MediaRow(
             )
         }
         Column(modifier = Modifier.weight(1f)) {
-            AutoSizeText(
+            Text(
                 text = file.name,
                 color = SoftWhite,
                 fontSize = SaqoulaType.body,

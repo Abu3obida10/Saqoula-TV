@@ -775,7 +775,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                AutoSizeText(
+                                Text(
                                     text = if (current == null) {
                                         "كل القوايم • ${iptvCount(visible.sumOf { it.total })}"
                                     } else {
@@ -787,7 +787,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
-                                AutoSizeText(
+                                Text(
                                     text = if (current == null) {
                                         "${visible.size} مصدر نشط — القنوات مدموجة بترتيبها"
                                     } else {
@@ -829,7 +829,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                         val hint = note
                         if (hint != null && busyId == null) {
                             Spacer(Modifier.height(4.dp))
-                            AutoSizeText(
+                            Text(
                                 text = hint,
                                 color = Gold,
                                 fontSize = 11.sp,
@@ -932,7 +932,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                                 modifier = Modifier.fillParentMaxSize(),
                                                 contentAlignment = Alignment.Center,
                                             ) {
-                                                AutoSizeText(
+                                                Text(
                                                     text = when {
                                                         loadingFirst -> "بندوّر في الفهرس…"
                                                         indexMissing -> "مفيش فهرس للمصدر ده — حدثه الأول"
@@ -1004,7 +1004,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
 
                         Spacer(Modifier.height(4.dp))
 
-                        AutoSizeText(
+                        Text(
                             text = when {
                                 busyId != null -> {
                                     "بيتم تحميل القنوات…" + if (percent >= 0) " $percent%" else ""
@@ -1182,7 +1182,7 @@ private fun GroupRow(
                 .background(if (selected) Gold else Color.Transparent),
         )
         Spacer(Modifier.width(4.dp))
-        AutoSizeText(
+        Text(
             text = name,
             color = if (selected) Gold else SoftWhite,
             fontSize = 12.sp,
@@ -1221,7 +1221,7 @@ private fun ChannelRow(
     ) {
         RemoteImage(url = row.channel.logo, size = IPTV_LOGO_SIZE, letter = row.channel.name)
         if (showSource) SourceBadge(slot = row.slot)
-        AutoSizeText(
+        Text(
             text = row.channel.name,
             color = SoftWhite,
             fontSize = 12.sp,

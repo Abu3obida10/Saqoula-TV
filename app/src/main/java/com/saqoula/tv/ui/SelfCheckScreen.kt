@@ -167,7 +167,7 @@ fun SelfCheckScreen(onBack: () -> Unit) {
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                     )
-                    AutoSizeText(
+                    Text(
                         text = summary,
                         color = Muted,
                         fontSize = 12.sp,
@@ -185,7 +185,7 @@ fun SelfCheckScreen(onBack: () -> Unit) {
                 ChipButton(label = if (scanning) "بيفحص…" else "إعادة الفحص", onAction = { scan() })
                 ChipButton(label = "إرسال التقرير", onAction = { sendReport() })
                 ChipButton(label = "طلّع CSV", onAction = { exportCsv() })
-                AutoSizeText(
+                Text(
                     text = note ?: "",
                     color = Muted,
                     fontSize = 12.sp,
@@ -258,7 +258,7 @@ fun SelfCheckScreen(onBack: () -> Unit) {
 
 @Composable
 private fun SelfCheckHeader(title: String) {
-    AutoSizeText(
+    Text(
         text = title,
         color = Gold,
         fontSize = 13.sp,
@@ -273,7 +273,7 @@ private fun SelfCheckHeader(title: String) {
 
 @Composable
 private fun SelfCheckLine(text: String, color: Color) {
-    AutoSizeText(
+    Text(
         text = text,
         color = color,
         fontSize = 12.sp,
@@ -313,7 +313,7 @@ private fun SelfCheckFileCard(file: SelfCheck.FileReport) {
                 fontSize = 13.sp,
                 maxLines = 1,
             )
-            AutoSizeText(
+            Text(
                 text = file.title,
                 color = if (file.passed) SoftWhite else Live,
                 fontSize = 13.sp,
@@ -322,7 +322,7 @@ private fun SelfCheckFileCard(file: SelfCheck.FileReport) {
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            AutoSizeText(
+            Text(
                 text = file.rowsText,
                 color = Gold,
                 fontSize = 12.sp,
@@ -332,7 +332,7 @@ private fun SelfCheckFileCard(file: SelfCheck.FileReport) {
             )
         }
         if (file.coverage.isNotEmpty()) {
-            AutoSizeText(
+            Text(
                 text = file.coverage.joinToString(" • ") { cov ->
                     "${cov.label} ${cov.percent}% (${cov.present}/${cov.total})"
                 },
@@ -343,7 +343,7 @@ private fun SelfCheckFileCard(file: SelfCheck.FileReport) {
             )
         }
         if (file.issues.isNotEmpty()) {
-            AutoSizeText(
+            Text(
                 text = file.issues.joinToString(" • "),
                 color = Live,
                 fontSize = 11.sp,
@@ -370,7 +370,7 @@ private fun SelfCheckMatchRow(gap: SelfCheck.MatchGap) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        AutoSizeText(
+        Text(
             text = gap.name,
             color = SoftWhite,
             fontSize = 12.sp,
@@ -378,7 +378,7 @@ private fun SelfCheckMatchRow(gap: SelfCheck.MatchGap) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1.2f),
         )
-        AutoSizeText(
+        Text(
             text = if (gap.missing.isEmpty()) "—" else gap.missing.joinToString("، "),
             color = Live,
             fontSize = 12.sp,
@@ -386,7 +386,7 @@ private fun SelfCheckMatchRow(gap: SelfCheck.MatchGap) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1.2f),
         )
-        AutoSizeText(
+        Text(
             text = listOfNotNull(
                 gap.competition,
                 gap.date?.take(10),

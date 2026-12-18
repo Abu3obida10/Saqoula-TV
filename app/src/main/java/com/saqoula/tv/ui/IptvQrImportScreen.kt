@@ -123,7 +123,7 @@ internal fun IptvQrImportPanel(
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
-        AutoSizeText(
+        Text(
             text = "افتح كاميرا الموبايل على الكود — الصفحة بتفتح من التلفزيون نفسه على نفس " +
                 "شبكة الواي فاي، وبعد ما ترفع الملف أو تلزق الرابط بتقفل لوحدها لما ترجع",
             color = Muted,
@@ -149,7 +149,7 @@ internal fun IptvQrImportPanel(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                AutoSizeText(
+                Text(
                     text = if (payload != null) "الرابط: $address:$IPTV_QR_PORT" else "مفيش شبكة",
                     color = SoftWhite,
                     fontSize = 12.sp,
@@ -163,7 +163,7 @@ internal fun IptvQrImportPanel(
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
-                AutoSizeText(
+                Text(
                     text = when {
                         address == null -> "وصّل التلفزيون بالواي فاي الأول وبعدين افتح الشاشة تاني"
                         running -> "السيرفر شغال على المنفذ $IPTV_QR_PORT"
@@ -175,7 +175,7 @@ internal fun IptvQrImportPanel(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                AutoSizeText(
+                Text(
                     text = "الأنواع المفهومة: ملف M3U أو M3U8، ملف .txt بحسابات، أو نص فيه رابط " +
                         "get.php / player_api أو host,user,pass",
                     color = Muted,
@@ -187,7 +187,7 @@ internal fun IptvQrImportPanel(
         }
         val hint = message
         if (hint != null) {
-            AutoSizeText(
+            Text(
                 text = hint,
                 color = if (hint.startsWith("✓")) Gold else Live,
                 fontSize = 12.sp,
@@ -199,7 +199,7 @@ internal fun IptvQrImportPanel(
         if (lines.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 lines.forEach { line ->
-                    AutoSizeText(
+                    Text(
                         text = line,
                         color = if (line.startsWith("✓")) SoftWhite else Muted,
                         fontSize = 10.sp,

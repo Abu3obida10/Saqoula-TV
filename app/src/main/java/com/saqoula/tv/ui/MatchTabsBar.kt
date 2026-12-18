@@ -140,7 +140,7 @@ private fun TabPill(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        AutoSizeText(
+        Text(
             text = label,
             color = if (selected) Gold else SoftWhite,
             fontSize = TabStripFontSize,

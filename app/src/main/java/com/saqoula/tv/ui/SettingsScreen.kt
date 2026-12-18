@@ -156,7 +156,7 @@ fun SettingsScreen(
                         fontSize = SaqoulaType.title,
                         fontWeight = FontWeight.Bold,
                     )
-                    AutoSizeText(
+                    Text(
                         text = note ?: "كل الإعدادات بتتحفظ على الجهاز وبتتطبق على طول — " + settings.city.name,
                         color = Muted,
                         fontSize = 10.sp,
@@ -255,7 +255,7 @@ private fun SectionRow(section: SettingsSection, selected: Boolean, onSelect: ()
             .clickable { onSelect() }
             .padding(horizontal = SaqoulaSpace.S12, vertical = 6.dp),
     ) {
-        AutoSizeText(
+        Text(
             text = section.title,
             color = if (selected) Gold else SoftWhite,
             fontSize = SaqoulaType.caption,
@@ -263,7 +263,7 @@ private fun SectionRow(section: SettingsSection, selected: Boolean, onSelect: ()
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        AutoSizeText(
+        Text(
             text = section.hint,
             color = Muted,
             fontSize = 10.sp,
@@ -282,7 +282,7 @@ private fun PrayerSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
     val context = LocalContext.current
     val state = PrayerSettings.state
     SettingsCard(title = "إعدادات الصلوات والأذان") {
-        AutoSizeText(
+        Text(
             text = "لكل صلاة لوحدها: تنبيه قبل، وقت الصلاة، الإقامة بعدّاد، وصوت الأذان — والكل بجدولة دقيقة على الجهاز.",
             color = Muted,
             fontSize = 10.sp,
@@ -291,7 +291,7 @@ private fun PrayerSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
         )
         PrayerSettings.PRAYERS.forEach { name ->
             val rule = state.rule(name)
-            AutoSizeText(
+            Text(
                 text = name + " • تنبيه " +
                     (if (rule.preMinutes > 0) "${rule.preMinutes} د" else "مقفول") +
                     " • أذان " + (if (rule.adhanOn) "شغال" else "مقفول") +
@@ -385,7 +385,7 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
     val prefs = AppPrefs.state
 
     SettingsCard(title = "حجم الخط") {
-        AutoSizeText(
+        Text(
             text = "بيطبق على الرئيسية وصفحات التفاصيل وكل الشاشات على طول.",
             color = Muted,
             fontSize = 10.sp,
@@ -465,7 +465,7 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "ضبط الحواف") {
-        AutoSizeText(
+        Text(
             text = "لو فيه شريط أسود حوالين الشاشة كبّر النسبة لحد ما الصورة تملأ التلفزيون. الحالية " +
                 ScreenZoom.percent + "%.",
             color = Muted,
@@ -582,7 +582,7 @@ private fun DataSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "فترة تحديث البيانات") {
-        AutoSizeText(
+        Text(
             text = "كل قد إيه التطبيق بيجيب نسخة جديدة من المباريات والأخبار والترتيب.",
             color = Muted,
             fontSize = 10.sp,
@@ -604,7 +604,7 @@ private fun DataSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "التحديث اللحظي") {
-        AutoSizeText(
+        Text(
             text = "وقت المباريات بيسأل المصدر كل شوية عن النتيجة والدقيقة.",
             color = Muted,
             fontSize = 10.sp,
@@ -642,7 +642,7 @@ private fun DataSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "مسح الكاش") {
-        AutoSizeText(
+        Text(
             text = cacheSummary ?: "بيتحسب…",
             color = Gold,
             fontSize = SaqoulaType.caption,
@@ -712,7 +712,7 @@ private fun DataSection(onNote: (String?) -> Unit) {
                 },
             )
         }
-        AutoSizeText(
+        Text(
             text = backupPath?.let { "المسار: $it" } ?: "الملف بيتحفظ في مجلد exports جوه مساحة التطبيق.",
             color = if (backupPath == null) Muted else Gold,
             fontSize = 10.sp,
@@ -733,7 +733,7 @@ private fun FavoritesSection(onNote: (String?) -> Unit) {
     val teams = FavoritesRepository.teams
 
     SettingsCard(title = "فريقك المفضل") {
-        AutoSizeText(
+        Text(
             text = "بيأثر على ترتيب الماتشات ومحتوى الرئيسية. بتضيف فرق من صفحة المباراة، وهنا بتختار فريقك.",
             color = Muted,
             fontSize = 10.sp,
@@ -753,7 +753,7 @@ private fun FavoritesSection(onNote: (String?) -> Unit) {
                 )
             }
         }
-        AutoSizeText(
+        Text(
             text = "فرقك في المفضلة: " + if (teams.isEmpty()) "مفيش فرق لسه" else teams.joinToString(" • "),
             color = Muted,
             fontSize = 10.sp,
@@ -763,7 +763,7 @@ private fun FavoritesSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "بطولاتك المفضلة") {
-        AutoSizeText(
+        Text(
             text = "اختار البطولات اللي تهمك، والباقي بيتخفي من الترتيب والهدافين.",
             color = Muted,
             fontSize = 10.sp,
@@ -872,7 +872,7 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
                 )
             }
         }
-        AutoSizeText(
+        Text(
             text = if (!settings.matchAlertsEnabled) {
                 "المفتاح مقفول — مفيش تنبيهات مباريات هتطلع."
             } else {
@@ -907,7 +907,7 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "تنبيهات الأذان") {
-        AutoSizeText(
+        Text(
             text = "المفاتيح التفصيلية لكل صلاة في قسم «الصلوات والأذان».",
             color = Muted,
             fontSize = 10.sp,
@@ -985,7 +985,7 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
 @Composable
 private fun IptvSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
     SettingsCard(title = "القوايم والحسابات") {
-        AutoSizeText(
+        Text(
             text = "شاشة IPTV فيها إضافة الحسابات (Xtream) واستيراد القوايم من ملف، وقنوات كل الحسابات مجمّعة في الجسر.",
             color = Muted,
             fontSize = 10.sp,
@@ -1005,7 +1005,7 @@ private fun IptvSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "فهرس القنوات") {
-        AutoSizeText(
+        Text(
             text = "الفهرس بيتبني من القوايم وبيتخزن على الجهاز. مسحه بيخلي التطبيق يبنيه تاني من أول وجديد.",
             color = Muted,
             fontSize = 10.sp,
@@ -1045,7 +1045,7 @@ private fun MediaSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "مجلد الوسائط") {
-        AutoSizeText(
+        Text(
             text = folderName?.let { "المجلد الحالي: $it" } ?: "مفيش مجلد مختار — اختار فلاشة أو مجلد من التخزين.",
             color = if (folderName == null) Muted else Gold,
             fontSize = SaqoulaType.caption,
@@ -1078,7 +1078,7 @@ private fun MediaSection(onNote: (String?) -> Unit) {
                 },
             )
         }
-        AutoSizeText(
+        Text(
             text = count?.let { "الملفات المتاحة: $it" } ?: "اختار «إعادة الفحص» لمعرفة عدد الملفات.",
             color = Muted,
             fontSize = 10.sp,
@@ -1101,7 +1101,7 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
     val lastCheck = Updater.lastCheckLabel()
 
     SettingsCard(title = "التحديث الذاتي") {
-        AutoSizeText(
+        Text(
             text = "النسخة الحالية " + Updater.versionName +
                 if (lastCheck.isBlank()) "" else " • آخر فحص $lastCheck",
             color = Gold,
@@ -1130,7 +1130,7 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
                 fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.Bold,
             )
-            is UpdateStatus.Failed -> AutoSizeText(
+            is UpdateStatus.Failed -> Text(
                 text = status.message,
                 color = Live,
                 fontSize = SaqoulaType.body,
@@ -1177,7 +1177,7 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
             )
         }
         installNote?.let { message ->
-            AutoSizeText(text = message, color = Muted, fontSize = 10.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(text = message, color = Muted, fontSize = 10.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -1193,7 +1193,7 @@ private fun SystemSection(
     onOpenHomeSetup: () -> Unit = {},
 ) {
     SettingsCard(title = "Espi TV شاشتك الرئيسية") {
-        AutoSizeText(
+        Text(
             text = "خلّي Espi TV لانشر التلفزيون: الشاشة الرئيسية، الرسم فوق التطبيقات، وخدمة الدخول.",
             color = Muted,
             fontSize = 10.sp,
@@ -1204,7 +1204,7 @@ private fun SystemSection(
     }
 
     SettingsCard(title = "فحص النظام") {
-        AutoSizeText(
+        Text(
             text = "بيفحص النت وروابط البيانات والتخزين والمشغل وقوائم IPTV والتنبيهات والتحديث، وبعدها بيعرض سجل الأخطاء.",
             color = Muted,
             fontSize = 10.sp,
@@ -1220,7 +1220,7 @@ private fun SystemSection(
             color = Gold,
             fontSize = SaqoulaType.caption,
         )
-        AutoSizeText(
+        Text(
             text = "تطبيق لمتابعة ريال مدريد ومباريات اليوم على تلفزيون أندرويد، بالعربي بالكامل.",
             color = Muted,
             fontSize = 10.sp,
@@ -1249,7 +1249,7 @@ private fun SettingsCard(
             .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        AutoSizeText(
+        Text(
             text = title,
             color = Gold,
             fontSize = SaqoulaType.body,

@@ -69,7 +69,7 @@ fun ChipButton(
             .padding(horizontal = 12.dp, vertical = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
-        AutoSizeText(
+        Text(
             text = label,
             color = if (selected) Gold else SoftWhite,
             fontSize = 14.sp,

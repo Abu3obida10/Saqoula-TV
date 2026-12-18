@@ -108,7 +108,7 @@ internal fun ChannelWatchRow(
         ) {
             ChannelNameChip(label = label, onOpen = onBrowse)
             if (!satellite.isNullOrBlank()) {
-                AutoSizeText(
+                Text(
                     text = satellite,
                     color = Muted,
                     fontSize = 9.sp,
@@ -144,7 +144,7 @@ internal fun ChannelCardWatch(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             if (!satellite.isNullOrBlank()) {
-                AutoSizeText(
+                Text(
                     text = satellite,
                     color = Muted.copy(alpha = 0.9f),
                     fontSize = 9.sp,
@@ -155,7 +155,7 @@ internal fun ChannelCardWatch(
                     modifier = Modifier.widthIn(max = 150.dp),
                 )
             }
-            AutoSizeText(
+            Text(
                 text = refLtr(label),
                 color = Color(0xFFD9A54A),
                 fontSize = 10.sp,
@@ -317,7 +317,7 @@ private fun ChannelNameChip(label: String, onOpen: () -> Unit) {
             .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AutoSizeText(
+        Text(
             text = refLtr(label),
             color = if (focused) Gold else SoftWhite,
             fontSize = 10.sp,
@@ -431,7 +431,7 @@ private fun PickerDialog(
                     .padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                AutoSizeText(
+                Text(
                     text = refLtr(state.label) + " — " + state.hits.size + " نسخة",
                     color = Gold,
                     fontSize = 12.sp,
@@ -476,7 +476,7 @@ private fun HitRow(hit: ChannelHit, onPick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         QualityBadge(hit = hit, focused = focused)
-        AutoSizeText(
+        Text(
             text = refLtr(channelArabicLabel(hit.name) ?: hit.name),
             color = SoftWhite,
             fontSize = 11.sp,
@@ -485,7 +485,7 @@ private fun HitRow(hit: ChannelHit, onPick: () -> Unit) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        AutoSizeText(
+        Text(
             text = "#" + hit.sourceSlot + " " + hit.sourceName,
             color = Muted,
             fontSize = 9.sp,

@@ -166,7 +166,7 @@ fun TeamScreen(
             ) {
                 TeamBackChip(onBack)
                 Column(modifier = Modifier.weight(1f)) {
-                    AutoSizeText(
+                    Text(
                         text = display,
                         color = Gold,
                         fontSize = SaqoulaType.title,
@@ -174,7 +174,7 @@ fun TeamScreen(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    AutoSizeText(
+                    Text(
                         text = subtitle,
                         color = Muted,
                         fontSize = SaqoulaType.caption,
@@ -307,7 +307,7 @@ private fun TeamLastMatchLine(match: TeamMatch, teamName: String?) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.size(10.dp).background(line.color, CircleShape))
         Spacer(Modifier.width(SaqoulaSpace.S8))
-        AutoSizeText(
+        Text(
             text = "${line.date} • ${line.text}",
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
@@ -331,7 +331,7 @@ private fun TeamNextMatchLine(match: TeamMatch) {
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.Bold,
         )
-        AutoSizeText(
+        Text(
             text = "$home × $away",
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
@@ -350,7 +350,7 @@ private fun TeamScorerLine(scorer: ScorerRow) {
         RemoteImage(url = scorer.image, size = 28.dp, letter = scorer.name)
         val rank = scorer.rank?.let { "$it • " }.orEmpty()
         val goals = scorer.goals?.let { "$it هدف" }.orEmpty()
-        AutoSizeText(
+        Text(
             text = "$rank${scorer.name}  $goals",
             color = SoftWhite,
             fontSize = SaqoulaType.caption,

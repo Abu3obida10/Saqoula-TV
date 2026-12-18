@@ -278,7 +278,7 @@ private fun EventsColumn(
             .padding(SaqoulaSpace.S12),
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        AutoSizeText(
+        Text(
             text = "أحداث المباراة",
             color = Gold,
             fontSize = SaqoulaType.bodyLarge,
@@ -320,7 +320,7 @@ private fun EventsColumn(
 private fun FieldLine(label: String, value: String?) {
     val text = value?.trim().orEmpty()
     if (text.isEmpty()) return
-    AutoSizeText(
+    Text(
         text = "$label: $text",
         color = SoftWhite,
         fontSize = SaqoulaType.caption,
@@ -343,7 +343,7 @@ private fun GoalLine(goal: MatchGoal, homeLogo: String?, awayLogo: String?) {
     ) {
         if (teamLogo != null) RemoteImage(url = teamLogo, size = SaqoulaSpace.S16, letter = "")
         RemoteImage(url = goal.image, size = SaqoulaSpace.S24, letter = goal.player)
-        AutoSizeText(
+        Text(
             text = if (goal.minute == null) goal.player else "${goal.player}  ${goal.minute}'",
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
@@ -696,7 +696,7 @@ private fun BroadcastBar(channel: String?, commentator: String?) {
                 fontSize = SaqoulaType.caption,
                 fontWeight = FontWeight.Bold,
             )
-            AutoSizeText(
+            Text(
                 text = channel,
                 color = Gold,
                 fontSize = SaqoulaType.body,
@@ -713,7 +713,7 @@ private fun BroadcastBar(channel: String?, commentator: String?) {
                 fontSize = SaqoulaType.caption,
                 fontWeight = FontWeight.Bold,
             )
-            AutoSizeText(
+            Text(
                 text = commentator,
                 color = SoftWhite,
                 fontSize = SaqoulaType.body,

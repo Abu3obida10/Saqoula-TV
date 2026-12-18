@@ -318,7 +318,7 @@ private fun IndexSurahChip(
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        AutoSizeText(
+        Text(
             text = label,
             color = ink,
             fontSize = 12.sp,
@@ -374,7 +374,7 @@ private fun IndexSurahCard(
             )
         }
         Column(modifier = Modifier.weight(1f)) {
-            AutoSizeText(
+            Text(
                 text = item.name,
                 color = if (selected) gold else ink,
                 fontSize = 16.sp,
@@ -576,7 +576,7 @@ private fun LightTopBar(
             maxLines = 1,
         )
         if (!subtitle.isNullOrBlank()) {
-            AutoSizeText(
+            Text(
                 text = subtitle,
                 color = gold,
                 fontSize = 12.sp,

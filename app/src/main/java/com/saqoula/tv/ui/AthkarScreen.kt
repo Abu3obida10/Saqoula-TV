@@ -104,7 +104,7 @@ fun AthkarScreen(onBack: () -> Unit) {
                     if (selectedChapter >= 0) selectedChapter = -1 else onBack()
                 })
                 Column(modifier = Modifier.weight(1f)) {
-                    AutoSizeText(
+                    Text(
                         text = if (chapter != null) "حصن المسلم • ${chapter.title}" else "حصن المسلم",
                         color = Gold,
                         fontSize = SaqoulaType.title,
@@ -281,7 +281,7 @@ private fun ChapterRow(
                 fontWeight = FontWeight.Bold,
             )
         }
-        AutoSizeText(
+        Text(
             text = group.title,
             color = if (focused) Gold else SoftWhite,
             fontSize = 15.sp,

@@ -107,7 +107,7 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                         )
-                        AutoSizeText(
+                        Text(
                             text = if (items.isEmpty()) {
                                 "آخر الأخبار الرياضية"
                             } else {
@@ -217,7 +217,7 @@ private fun NewsRow(
         item.image?.let { url ->
             RemoteImage(url = url, size = NewsThumb, letter = item.title)
         }
-        AutoSizeText(
+        Text(
             text = item.title,
             color = SoftWhite,
             fontSize = 15.sp,

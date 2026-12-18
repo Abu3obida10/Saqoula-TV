@@ -202,7 +202,7 @@ private fun AppTile(
                 }
             }
             Spacer(Modifier.height(5.dp))
-            AutoSizeText(
+            Text(
                 text = label,
                 color = if (focused) Gold else SoftWhite,
                 fontSize = 14.sp,

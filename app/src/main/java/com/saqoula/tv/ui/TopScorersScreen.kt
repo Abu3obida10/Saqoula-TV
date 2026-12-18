@@ -274,7 +274,7 @@ private fun ScorersHeader(
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
-        AutoSizeText(
+        Text(
             text = if (competition == null) {
                 "ترتيب هدافي كل البطولات"
             } else {
@@ -466,7 +466,7 @@ private fun PlayerCard(player: PlayerStatRow, onClose: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
             RemoteImage(url = player.image, size = 96.dp, letter = player.name.take(1))
-            AutoSizeText(
+            Text(
                 text = scorerLabel(player.name).first,
                 color = SoftWhite,
                 fontSize = 18.sp,
@@ -476,7 +476,7 @@ private fun PlayerCard(player: PlayerStatRow, onClose: () -> Unit) {
                 textAlign = TextAlign.Center,
             )
             if (!player.team.isNullOrBlank()) {
-                AutoSizeText(
+                Text(
                     text = player.team.orEmpty(),
                     color = Muted,
                     fontSize = 12.sp,
