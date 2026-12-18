@@ -198,8 +198,7 @@ fun FixtureDetailsScreen(
         loading = true
         val found = RemoteData.fixtures().orEmpty()
             .firstOrNull { MatchAlerts.fixtureKey(it) == fixtureKey }
-        val centerFound = runCatching { com.saqoula.tv.data.MatchCenterSource.lookup(found) }.getOrNull()
-        fixture = if (found != null && centerFound != null) found.withMatchCenter(centerFound) else found
+        fixture = found
         val gameId = found?.gameId?.trim()?.takeUnless { it.isBlank() }
         val dictionary = GameDetailsSource.load()
         details = gameId?.let { id -> dictionary?.get(id) }
