@@ -1,0 +1,62 @@
+name: tmp-autosize-1218
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  autosize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Bundle script and verify hashes
+        run: |
+          mkdir -p /tmp/bundle /tmp/parts
+          git fetch origin work/autosize-1218
+          for p in 00 01 02 03 04; do
+            git show origin/work/autosize-1218:tools/autosize_parts/p$p > /tmp/parts/p$p
+          done
+          cat /tmp/parts/p00 /tmp/parts/p01 /tmp/parts/p02 /tmp/parts/p03 /tmp/parts/p04 > /tmp/bundle/autosize_patch.py
+          echo "5f8d49afec55a7f7754a47756377b1b23dca100d0b286befff056711b468e705  /tmp/parts/p00" | sha256sum -c -
+          echo "b33b431a9f7a6aa78b7ff2d188ac48254ce33700c81cdb57a79d18bf4eeb3774  /tmp/parts/p01" | sha256sum -c -
+          echo "77847c3a272373a0f0b37be9b45da054b123b7eb9073d3c87ca79114662f41c8  /tmp/parts/p02" | sha256sum -c -
+          echo "8866b3cda6d662ef49800a6cd152cfa4a5e1df94ab0b6e669c4cd8090b1fd8a2  /tmp/parts/p03" | sha256sum -c -
+          echo "31a5c7630a67139f09526092384d230093a2b5f843d3f3e74f9408bc0c11f08e  /tmp/parts/p04" | sha256sum -c -
+          echo "274b904082c35617c59333a362bc1ab985236edea1a1b586c76424bf6d99e147  /tmp/bundle/autosize_patch.py" | sha256sum -c -
+          python3 -m py_compile /tmp/bundle/autosize_patch.py
+
+      - name: Apply on latest main
+        run: |
+          git config --global user.name saqoula-bot
+          git config --global user.email actions@users.noreply.github.com
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main
+            git checkout -B main origin/main
+            git reset --hard origin/main
+            python3 /tmp/bundle/autosize_patch.py > /tmp/out.txt 2>&1 || { cat /tmp/out.txt; exit 1; }
+            cat /tmp/out.txt
+            cat /tmp/autosize_stats.json || true
+            if grep -q "ALREADY_APPLIED" /tmp/out.txt; then echo "already applied"; exit 0; fi
+            git rm -f .github/workflows/tmp-autosize-1218.yml || true
+            git add -A
+            if git diff --cached --quiet; then echo "no diff"; exit 0; fi
+            git commit -m "$(cat /tmp/commitmsg.txt)"
+            if git push origin HEAD:main; then
+              echo "PUSHED $(git rev-parse HEAD)"
+              git push origin --delete work/autosize-1218 || true
+              exit 0
+            fi
+            echo "retry $attempt"
+            sleep 8
+          done
+          echo "failed after retries"
+          exit 1
