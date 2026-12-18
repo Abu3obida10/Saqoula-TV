@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off repair 2026-12-18: restore channels + merge scripts + safe git logic in data workflows."""
+"""One-off repair 2026-12-18: restore channels + merge scripts; write fixed workflow copies to .github/wf_fix."""
 from __future__ import annotations
 
 import json
@@ -24,20 +24,7 @@ NAME_FIELDS = ("channel", "channel_ar")
 THREE = {4732584, 4732585, 4886715}
 SCRIPTS = ["scripts/preserve_fields.py", "scripts/collect_fixtures.py",
            "scripts/collect_results_upcoming.py", "scripts/fill_gaps.py"]
-
-LOOP = [
-    "          for attempt in 1 2 3 4 5; do",
-    "            git fetch origin main",
-    "            if git pull --rebase --autostash -X ours origin main; then",
-    "              if git push origin HEAD:main; then exit 0; fi",
-    "            else",
-    "              git rebase --abort || true",
-    "            fi",
-    "            sleep 15",
-    "          done",
-    "          echo \"تعذر الدفع بعد 5 محاولات\"",
-    "          exit 1",
-]
+WF_FIX_DIR = Path(".github/wf_fix")
 
 BLOCK_RE = re.compile(r"^ {10}for attempt in 1 2 3; do\n(?:^.*\n)*?^ {10}exit 1$", re.M)
 
@@ -59,8 +46,10 @@ def clean_channel(v):
     return filled(v) and not mangled(v)
 
 
-def clean_channels(rows):
-    return sum(1 for r in rows if isinstance(r, dict) and clean_channel(r.get("channel")))
+def stats(rows):
+    raw = sum(1 for r in rows if isinstance(r, dict) and filled(r.get("channel")))
+    clean = sum(1 for r in rows if isinstance(r, dict) and clean_channel(r.get("channel")))
+    return {"matches": len(rows), "channel_filled": raw, "channel_clean": clean}
 
 
 def restore_scripts(report):
@@ -100,28 +89,30 @@ def restore_scripts(report):
     report["script_conflicts"] = conflicts
 
 
-def merge_fixtures(report):
-    fx_path = Path("docs/data/fixtures.json")
-    raw = fx_path.read_text(encoding="utf-8")
-    fx = json.loads(raw)
-    old = json.loads(git_show(GOOD, "docs/data/fixtures.json").decode("utf-8"))
-    up = json.loads(Path("docs/data/fixtures_upcoming.json").read_text(encoding="utf-8"))
+def merge_doc(relpath, good_relpath, clean_src_relpath=None):
+    p = Path(relpath)
+    raw = p.read_text(encoding="utf-8")
+    doc = json.loads(raw)
+    old = json.loads(git_show(GOOD, good_relpath).decode("utf-8"))
+    clean_src = None
+    if clean_src_relpath:
+        clean_src = json.loads(Path(clean_src_relpath).read_text(encoding="utf-8"))
 
-    def by_id(doc):
-        d = {}
-        for r in (doc.get("matches") or []):
+    def by_id(d):
+        out = {}
+        for r in (d.get("matches") or []):
             if isinstance(r, dict) and r.get("game_id") is not None:
                 try:
-                    d[int(r["game_id"])] = r
+                    out[int(r["game_id"])] = r
                 except Exception:
                     pass
-        return d
+        return out
 
-    rows = fx.get("matches") or []
+    rows = doc.get("matches") or []
     old_by = by_id(old)
-    up_by = by_id(up)
-    res_before = json.dumps(fx.get("results"), ensure_ascii=False, sort_keys=True)
-    before = clean_channels(rows)
+    clean_by = by_id(clean_src) if clean_src else {}
+    res_before = json.dumps(doc.get("results"), ensure_ascii=False, sort_keys=True)
+    before = stats(rows)
     kept = 0
     forced = 0
     for r in rows:
@@ -141,8 +132,8 @@ def merge_fixtures(report):
                 if (not filled(curv)) or (f in NAME_FIELDS and mangled(curv)):
                     r[f] = v
                     kept += 1
-        if gid in THREE:
-            u = up_by.get(gid)
+        if gid in THREE and clean_by:
+            u = clean_by.get(gid)
             if u:
                 for f in FIELDS:
                     v = u.get(f)
@@ -152,26 +143,26 @@ def merge_fixtures(report):
                         continue
                     r[f] = v
                     forced += 1
-    after = clean_channels(rows)
+    after = stats(rows)
     m = re.match(r"^\{\r?\n( +)\"", raw)
     indent = len(m.group(1)) if m else None
     if indent:
-        out = json.dumps(fx, ensure_ascii=False, indent=indent)
+        out_txt = json.dumps(doc, ensure_ascii=False, indent=indent)
     else:
-        out = json.dumps(fx, ensure_ascii=False, separators=(",", ":"))
+        out_txt = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
     if raw.endswith("\n"):
-        out += "\n"
-    fx_path.write_text(out, encoding="utf-8")
+        out_txt += "\n"
+    p.write_text(out_txt, encoding="utf-8")
     missing = [r.get("game_id") for r in rows if not clean_channel(r.get("channel"))]
-    report["fixtures"] = {
-        "matches": len(rows),
-        "with_channel_before": before,
-        "with_channel_after": after,
+    return {
+        "path": relpath,
+        "before": before,
+        "after": after,
         "fields_filled": kept,
         "three_names_forced": forced,
-        "missing_channel_ids": missing[:50],
-        "results_count": len(fx.get("results") or []),
-        "results_untouched": json.dumps(fx.get("results"), ensure_ascii=False, sort_keys=True) == res_before,
+        "missing_channel_ids": missing[:60],
+        "results_count": len(doc.get("results") or []),
+        "results_untouched": json.dumps(doc.get("results"), ensure_ascii=False, sort_keys=True) == res_before,
     }
 
 
@@ -190,23 +181,34 @@ def restore_merge_report(report):
     report["merge_report"] = "restored"
 
 
-def fix_workflows(report):
+def write_fixed_workflows(report):
     out = {}
-    new_block = "\n".join(LOOP)
+    new_block = "\n".join([
+        "          for attempt in 1 2 3 4 5; do",
+        "            git fetch origin main",
+        "            if git pull --rebase --autostash -X ours origin main; then",
+        "              if git push origin HEAD:main; then exit 0; fi",
+        "            else",
+        "              git rebase --abort || true",
+        "            fi",
+        "            sleep 15",
+        "          done",
+        "          echo \"تعذر الدفع بعد 5 محاولات\"",
+        "          exit 1",
+    ])
+    WF_FIX_DIR.mkdir(parents=True, exist_ok=True)
     for wf in ("collect.yml", "news.yml", "enrich.yml"):
-        p = Path(".github/workflows") / wf
-        t = p.read_text(encoding="utf-8")
+        t = Path(".github/workflows", wf).read_text(encoding="utf-8")
         ms = list(BLOCK_RE.finditer(t))
         if len(ms) != 1:
             out[wf] = "skip_matches=%d" % len(ms)
             continue
         t2 = BLOCK_RE.sub(new_block, t, count=1)
         ok = ("reset --soft" not in t2) and ("git merge" not in t2) and ("pull --rebase --autostash -X ours origin main" in t2)
-        p.write_text(t2, encoding="utf-8")
-        out[wf] = "patched" if ok else "patched_check_failed"
+        (WF_FIX_DIR / wf).write_text(t2, encoding="utf-8")
+        out[wf] = "fixed_written" if ok else "fixed_written_check_failed"
 
-    p = Path(".github/workflows/telegram.yml")
-    t = p.read_text(encoding="utf-8")
+    t = Path(".github/workflows/telegram.yml").read_text(encoding="utf-8")
 
     def build(m):
         keep = [ln for ln in m.group(0).splitlines()
@@ -229,9 +231,9 @@ def fix_workflows(report):
     n = len(list(BLOCK_RE.finditer(t)))
     t2 = BLOCK_RE.sub(build, t)
     ok = ("reset --soft" not in t2) and ("git merge" not in t2) and ("pull --rebase --autostash -X ours origin main" in t2)
-    p.write_text(t2, encoding="utf-8")
-    out["telegram.yml"] = ("patched_blocks=%d" % n) if ok else "patched_check_failed_blocks=%d" % n
-    report["workflows"] = out
+    (WF_FIX_DIR / "telegram.yml").write_text(t2, encoding="utf-8")
+    out["telegram.yml"] = ("fixed_written_blocks=%d" % n) if ok else "fixed_written_check_failed_blocks=%d" % n
+    report["workflows_fixed_copies"] = out
 
 
 def main():
@@ -239,20 +241,17 @@ def main():
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "restored_from_commit": GOOD,
         "lost_in_commits": [CLOBBER, MERGE],
-        "cause": "telegram.yml commit step ran git reset --soft origin/main on a stale checkout then git add -A docs/data + commit: the commit recorded the old worktree tree as the new tree, reverting commit 1462305 (preserve_fields.py, channels_merge_report.json, merge_by_game_id in collect scripts, fixtures.json 75/75). af08a3cf carried that; news merge d79996f inherited it.",
+        "cause": "telegram.yml commit step ran git reset --soft origin/main on a stale checkout then git add -A docs/data + commit: the commit recorded the old worktree tree as the new tree, reverting commit 1462305 (preserve_fields.py, channels_merge_report.json, merge_by_game_id in collect scripts, fixtures.json 75/75, fixtures_upcoming channels). af08a3cf carried that; news merge d79996f inherited it.",
     }
     restore_scripts(report)
-    merge_fixtures(report)
+    report["fixtures"] = merge_doc("docs/data/fixtures.json", "docs/data/fixtures.json", "docs/data/fixtures_upcoming.json")
+    report["fixtures_upcoming"] = merge_doc("docs/data/fixtures_upcoming.json", "docs/data/fixtures_upcoming.json")
     restore_merge_report(report)
-    fix_workflows(report)
-    up = json.loads(Path("docs/data/fixtures_upcoming.json").read_text(encoding="utf-8"))
-    up_rows = up.get("matches") or []
-    report["fixtures_upcoming"] = {"matches": len(up_rows), "with_channel": clean_channels(up_rows)}
-    for f in (".github/workflows/restore-1218.yml", ".github/workflows/restore_1218_runner.py"):
-        pp = Path(f)
-        if pp.exists():
-            pp.unlink()
+    write_fixed_workflows(report)
     Path("docs/data/restore_1218_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    selfp = Path("scripts/_restore_1218.py")
+    if selfp.exists():
+        selfp.unlink()
     print(json.dumps(report, ensure_ascii=False))
 
 

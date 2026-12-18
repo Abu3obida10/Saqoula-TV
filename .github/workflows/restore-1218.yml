@@ -29,10 +29,10 @@ jobs:
           for attempt in 1 2 3 4 5 6; do
             git fetch origin main
             git reset --hard origin/main
-            python3 .github/workflows/restore_1218_runner.py apply
-            git add -A scripts docs/data .github/workflows
+            python3 scripts/_restore_1218.py apply
+            git add -A scripts docs/data .github/wf_fix
             if git diff --staged --quiet; then echo "NOTHING_TO_COMMIT"; exit 0; fi
-            git commit -m "fix: استرجاع القنوات 75/75 + preserve_fields والدمج بالـgame_id + دمج آمن في الـworkflows"
+            git commit -m "fix: استرجاع القنوات 75/75 و67/67 + preserve_fields والدمج بالـgame_id"
             if git push origin HEAD:main; then echo "PUSHED attempt=$attempt"; exit 0; fi
             sleep 10
           done
