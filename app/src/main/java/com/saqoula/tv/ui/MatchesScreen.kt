@@ -50,6 +50,7 @@ import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.LiveTick
+import com.saqoula.tv.data.LiveTicks
 import com.saqoula.tv.data.GameDetails
 import com.saqoula.tv.data.GameDetailsSource
 import com.saqoula.tv.data.ResultDetails
@@ -67,7 +68,9 @@ import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SoftWhite
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.ZoneId
@@ -184,12 +187,46 @@ fun MatchesScreen(
     // 0.61.2: الأيام بتتقلب بالأسهم اللي في نص الهيدر، والتبويبات بقت
     // (الكل · الترتيب · الأهداف والاسيست) بس — اليوم والأمس وبكرة مش تبويبات.
     val context = LocalContext.current
-    val ticks = rememberLiveTicks()
+    // 0.90.37: بنسمع للتيك اللحظي من غير ما كل تحديث (نتيجة/دقيقة كل 2 ثانية) يعيد رسم
+    // الشاشة كلها. بنسجّل بس بصمة حالة المباريات (جاري / منتهي / عادي) وبتتغير بس لما
+    // حالة مباراة تتغير — فالقايمة مش بتتبني تاني ولا الكروت بتتعاد كل ثانية.
+    var liveStatusTick by remember { mutableStateOf(0) }
+    var liveStatusSignature by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) {
+        LiveTicks.start(context.applicationContext)
+        LiveTicks.acquire()
+        try {
+            LiveTicks.ticks.collect { map ->
+                val next = map.values.joinToString("|") { t ->
+                    val state = when {
+                        t.isLive -> 1
+                        t.isFinished -> 2
+                        else -> 0
+                    }
+                    t.gameId.toString() + ":" + state
+                }
+                if (next != liveStatusSignature) {
+                    liveStatusSignature = next
+                    liveStatusTick += 1
+                }
+            }
+        } finally {
+            LiveTicks.release()
+        }
+    }
     val activeFilter = MatchesFilter.fromKey(AppPrefs.state.matchesFilter)
     val dayOffset = MatchesUiMemory.dayOffset
     val allDays = MatchesUiMemory.allDays
     val listState = rememberLazyListState()
     rememberTvListFocus(listState)
+    // 0.90.37: أول فوكس في الشاشة على فلتر «الكل» — من غيرها الشاشة كانت بتفتح
+    // والفوكس ضايع على الجذر فأسهم الريموت مش بتنقل بين التبويبات/الفلاتر/الكروت.
+    val initialFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        withFrameNanos { }
+        delay(240L)
+        runCatching { initialFocus.requestFocus() }
+    }
     var restorePending by remember { mutableStateOf(true) }
     var launchedOnce by remember { mutableStateOf(false) }
     val filterIndex = when {
@@ -213,18 +250,26 @@ fun MatchesScreen(
     LaunchedEffect(matches) {
         val clubIds = matches.map { it.clubId }.filter { it.isNotBlank() }.distinct()
         if (clubIds.isEmpty()) return@LaunchedEffect
-        val loaded = mutableMapOf<String, String>()
-        for (clubId in clubIds) {
-            val name = RemoteData.teamProfile(clubId)?.competition
-            if (name != null) loaded[clubId] = name
-        }
+        val loaded = runCatching {
+            withContext(Dispatchers.IO) {
+                val map = mutableMapOf<String, String>()
+                for (clubId in clubIds) {
+                    val name = RemoteData.teamProfile(clubId)?.competition
+                    if (name != null) map[clubId] = name
+                }
+                map
+            }
+        }.getOrDefault(emptyMap())
         if (loaded.isNotEmpty()) competitions = loaded
     }
 
     LaunchedEffect(attempt) {
         loading = true
         failed = false
-        val loaded = RemoteData.fixtures()
+        // 0.90.37: قراءة الشبكة والتحليل على خيط IO — مفيش شغل تقيل على خيط الواجهة.
+        val loaded = runCatching {
+            withContext(Dispatchers.IO) { RemoteData.fixtures() }
+        }.getOrNull()
         fixtures = loaded.orEmpty()
         fixturesLoadedAt = System.currentTimeMillis()
         failed = loaded.isNullOrEmpty()
@@ -237,7 +282,9 @@ fun MatchesScreen(
     LaunchedEffect(fixturesTick) {
         if (fixturesTick == 0) return@LaunchedEffect
         while (true) {
-            val fresh = RemoteData.fixtures()
+            val fresh = runCatching {
+                withContext(Dispatchers.IO) { RemoteData.fixtures() }
+            }.getOrNull()
             if (!fresh.isNullOrEmpty()) {
                 fixtures = fresh
                 fixturesLoadedAt = System.currentTimeMillis()
@@ -247,14 +294,33 @@ fun MatchesScreen(
         }
     }
 
+    // 0.90.37: game_details (~1MB) وresults_details بيتحللوا على IO مش على خيط الواجهة؛
+    // قبل كده كانوا بيجمّدوا الشاشة ثواني أول ما تفتح (وكانت بتوصل لشاشة «مفيش استجابة»).
     LaunchedEffect(attempt) {
-        val loaded = GameDetailsSource.load()
-        if (!loaded.isNullOrEmpty()) details = loaded
-        val loadedResults = ResultsDetailsSource.loadAll()
-        if (!loadedResults.isNullOrEmpty()) resultDetails = loadedResults
+        val loaded = runCatching {
+            withContext(Dispatchers.IO) {
+                val gameMap = runCatching { GameDetailsSource.load() }.getOrNull()
+                val resultsMap = runCatching { ResultsDetailsSource.loadAll() }.getOrNull()
+                gameMap to resultsMap
+            }
+        }.getOrNull()
+        val gameMap = loaded?.first
+        val resultsMap = loaded?.second
+        if (!gameMap.isNullOrEmpty()) details = gameMap
+        if (!resultsMap.isNullOrEmpty()) resultDetails = resultsMap
     }
 
     val zone = remember { CairoZone }
+    // 0.90.37: دقيقة واحدة بتغيّر مفاتيح الفلترة الزمنية (قادمة ← مباشر ← انتهت) من غير
+    // ما القايمة تتبني كل ثانيتين مع كل تيك.
+    var minuteBucket by remember { mutableStateOf(System.currentTimeMillis() / 60_000L) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(30_000L)
+            val next = System.currentTimeMillis() / 60_000L
+            if (next != minuteBucket) minuteBucket = next
+        }
+    }
     val today = LocalDate.now(CairoZone)
     val favoriteTeams = (FavoritesRepository.teams + AppPrefs.state.favoriteTeam)
         .map { it.trim() }
@@ -269,7 +335,9 @@ fun MatchesScreen(
         fixtures,
         competitions,
         details,
-        ticks,
+        liveStatusTick,
+        minuteBucket,
+        today,
         favoriteTeams,
         favoriteCompetitions,
     ) {
@@ -277,7 +345,7 @@ fun MatchesScreen(
             filterIndex = filterIndex,
             dayOffset = dayOffset,
             filter = activeFilter,
-            ticks = ticks,
+            ticks = LiveTicks.ticks.value,
             followed = ordered,
             fixtures = fixtures,
             competitions = competitions,
@@ -441,6 +509,11 @@ fun MatchesScreen(
                         ChipButton(
                             label = filter.label,
                             selected = activeFilter == filter,
+                            modifier = if (filter == activeFilter) {
+                                Modifier.focusRequester(initialFocus)
+                            } else {
+                                Modifier
+                            },
                             onAction = {
                                 AppPrefs.setMatchesFilter(context, filter.key)
                             },

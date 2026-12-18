@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -51,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -921,14 +921,17 @@ private fun DetailsGrid(
     val visibleChannels = arabicChannels.take(5)
     val hiddenChannels = (arabicChannels.size - visibleChannels.size).coerceAtLeast(0)
 
+    // 0.90.37: ممنوع IntrinsicSize هنا — جواه AutoSizeText/BoxWithConstraints (SubcomposeLayout)
+    // وقياس الـintrinsics عليهم بيرمي IllegalStateException ويقفل التطبيق أول ما تفتح أي مباراة.
+    // الارتفاع بقى تلقائي (أطول عمود) وكل عمود بياخد وزنه من غير fillMaxHeight.
     Row(
-        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         // الكارت الجانبي على اليمين: معلومات المباراة + قنوات الماتش + زر «قنوات المباراة».
         DetailSection(
             title = "معلومات المباراة",
-            modifier = Modifier.weight(if (showLast) 1.2f else 1f).fillMaxHeight(),
+            modifier = Modifier.weight(if (showLast) 1.2f else 1f),
         ) {
             rowsWithCommentator.forEach { row -> InfoRow(row.first, row.second) }
             if (venueEn != null) {
@@ -964,7 +967,7 @@ private fun DetailsGrid(
         if (showLast) {
             DetailSection(
                 title = "آخر 5 مباريات",
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier.weight(1f),
             ) {
                 LastFiveColumn(
                     teamName = homeName,
@@ -1049,13 +1052,18 @@ private fun ShrinkText(
         else -> 0.56f
     }
     val size = (maxFontSize.value * factor).coerceAtLeast(minFontSize.value).sp
-    AutoSizeText(
+    // 0.90.37: Text عادي بدل AutoSizeText — الـSubcomposeLayout مش متوافق مع IntrinsicSize
+    // وسطر فيه نص طويل بيتصغّر بالفعل من الحسبة اللي فوق.
+    Text(
         text = text,
         color = color,
         fontSize = size,
         lineHeight = (size.value + 2f).sp,
         fontWeight = fontWeight,
         textAlign = textAlign,
+        maxLines = 1,
+        softWrap = false,
+        overflow = TextOverflow.Clip,
         modifier = modifier
     )
 }
