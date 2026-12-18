@@ -7,7 +7,7 @@
   "season": 74,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -340,7 +340,7 @@
   "season": 132,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -673,7 +673,7 @@
   "season": 99,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -1006,7 +1006,7 @@
   "season": 125,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -1346,7 +1346,7 @@
   "season": 118,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -1650,7 +1650,7 @@
   "season": 94,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -1962,7 +1962,7 @@
   "season": 68,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -2265,7 +2265,7 @@
   "season": 137,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -2438,7 +2438,7 @@
   "season": 74,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -3036,7 +3036,7 @@
   "season": 62,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -3633,7 +3633,7 @@
   "season": 7,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -3645,16 +3645,32 @@
     "wins": 5,
     "draws": 1,
     "losses": 0,
-    "goals_for": 13,
+    "goals_for": 18,
     "goals_against": 5,
-    "goal_diff": 8,
+    "goal_diff": 13,
     "points": 16,
     "logo_url": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/471",
-    "form": "WWWWD",
+    "form": "WWWDW",
     "logo_source": "worker:competition_standings"
    },
    {
     "position": 2,
+    "team": "Freiburg",
+    "team_ar": "فرايبورج",
+    "competitor_id": 354,
+    "played": 6,
+    "wins": 5,
+    "draws": 0,
+    "losses": 1,
+    "goals_for": 11,
+    "goals_against": 7,
+    "goal_diff": 4,
+    "points": 15,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/354",
+    "form": "LWWWW"
+   },
+   {
+    "position": 3,
     "team": "Atalanta",
     "team_ar": "أتالانتا",
     "competitor_id": 232,
@@ -3662,15 +3678,15 @@
     "wins": 4,
     "draws": 1,
     "losses": 1,
-    "goals_for": 15,
+    "goals_for": 17,
     "goals_against": 7,
-    "goal_diff": 8,
+    "goal_diff": 10,
     "points": 13,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/232",
-    "form": "WLDWW"
+    "form": "LDWWW"
    },
    {
-    "position": 3,
+    "position": 4,
     "team": "FC Lugano",
     "team_ar": "لوجانو",
     "competitor_id": 1155,
@@ -3678,29 +3694,12 @@
     "wins": 4,
     "draws": 1,
     "losses": 1,
-    "goals_for": 13,
+    "goals_for": 14,
     "goals_against": 7,
-    "goal_diff": 6,
+    "goal_diff": 7,
     "points": 13,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1155",
-    "form": "WWWLD"
-   },
-   {
-    "position": 4,
-    "team": "Trabzonspor",
-    "team_ar": "طرابزون سبور",
-    "competitor_id": 950,
-    "played": 6,
-    "wins": 4,
-    "draws": 1,
-    "losses": 1,
-    "goals_for": 10,
-    "goals_against": 4,
-    "goal_diff": 6,
-    "points": 13,
-    "logo_url": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/950",
-    "form": "WWLWW",
-    "logo_source": "worker:competition_standings"
+    "form": "WWLDW"
    },
    {
     "position": 5,
@@ -3712,47 +3711,15 @@
     "draws": 1,
     "losses": 1,
     "goals_for": 8,
-    "goals_against": 2,
-    "goal_diff": 6,
+    "goals_against": 3,
+    "goal_diff": 5,
     "points": 13,
     "logo_url": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/1185",
-    "form": "WWDWW",
+    "form": "WDWWL",
     "logo_source": "worker:competition_standings"
    },
    {
     "position": 6,
-    "team": "Freiburg",
-    "team_ar": "فرايبورج",
-    "competitor_id": 354,
-    "played": 6,
-    "wins": 4,
-    "draws": 1,
-    "losses": 1,
-    "goals_for": 8,
-    "goals_against": 7,
-    "goal_diff": 1,
-    "points": 13,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/354",
-    "form": "WLWWW"
-   },
-   {
-    "position": 7,
-    "team": "Ajax",
-    "team_ar": "أياكس",
-    "competitor_id": 690,
-    "played": 6,
-    "wins": 4,
-    "draws": 0,
-    "losses": 2,
-    "goals_for": 14,
-    "goals_against": 5,
-    "goal_diff": 9,
-    "points": 12,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/690",
-    "form": "LWWWL"
-   },
-   {
-    "position": 8,
     "team": "Brighton",
     "team_ar": "برايتون",
     "competitor_id": 38,
@@ -3760,15 +3727,32 @@
     "wins": 3,
     "draws": 3,
     "losses": 0,
-    "goals_for": 11,
-    "goals_against": 2,
+    "goals_for": 12,
+    "goals_against": 3,
     "goal_diff": 9,
     "points": 12,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/38",
-    "form": "WDWWD"
+    "form": "DWWDD"
    },
    {
-    "position": 9,
+    "position": 7,
+    "team": "Trabzonspor",
+    "team_ar": "طرابزون سبور",
+    "competitor_id": 950,
+    "played": 6,
+    "wins": 4,
+    "draws": 0,
+    "losses": 2,
+    "goals_for": 11,
+    "goals_against": 6,
+    "goal_diff": 5,
+    "points": 12,
+    "logo_url": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/950",
+    "form": "WLWWL",
+    "logo_source": "worker:competition_standings"
+   },
+   {
+    "position": 8,
     "team": "Twente",
     "team_ar": "تفينتي",
     "competitor_id": 696,
@@ -3781,27 +3765,59 @@
     "goal_diff": 5,
     "points": 12,
     "logo_url": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/696",
-    "form": "WWWLL",
+    "form": "WWLLW",
     "logo_source": "worker:competition_standings"
    },
    {
-    "position": 10,
-    "team": "CS Universitatea Craiova",
-    "team_ar": "كرايوفا",
-    "competitor_id": 2048,
+    "position": 9,
+    "team": "FC Nordsjælland",
+    "team_ar": "نوردشيلاند",
+    "competitor_id": 1827,
     "played": 6,
     "wins": 3,
     "draws": 2,
     "losses": 1,
-    "goals_for": 9,
-    "goals_against": 6,
-    "goal_diff": 3,
+    "goals_for": 15,
+    "goals_against": 8,
+    "goal_diff": 7,
     "points": 11,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2048",
-    "form": "DWWLW"
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1827",
+    "form": "DLWWW"
+   },
+   {
+    "position": 10,
+    "team": "FC Copenhagen",
+    "team_ar": "كوبنهاجن",
+    "competitor_id": 1824,
+    "played": 6,
+    "wins": 3,
+    "draws": 2,
+    "losses": 1,
+    "goals_for": 11,
+    "goals_against": 6,
+    "goal_diff": 5,
+    "points": 11,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1824",
+    "form": "DWLDW"
    },
    {
     "position": 11,
+    "team": "FK Crvena zvezda",
+    "team_ar": "النجم الأحمر",
+    "competitor_id": 8957,
+    "played": 6,
+    "wins": 3,
+    "draws": 2,
+    "losses": 1,
+    "goals_for": 10,
+    "goals_against": 8,
+    "goal_diff": 2,
+    "points": 11,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8957",
+    "form": "DWDWW"
+   },
+   {
+    "position": 12,
     "team": "KAA Gent",
     "team_ar": "جنت",
     "competitor_id": 1174,
@@ -3809,15 +3825,15 @@
     "wins": 3,
     "draws": 2,
     "losses": 1,
-    "goals_for": 6,
+    "goals_for": 7,
     "goals_against": 5,
-    "goal_diff": 1,
+    "goal_diff": 2,
     "points": 11,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1174",
-    "form": "WLDDW"
+    "form": "LDDWW"
    },
    {
-    "position": 12,
+    "position": 13,
     "team": "Panathinaikos",
     "team_ar": "باناثينايكوس",
     "competitor_id": 1022,
@@ -3825,15 +3841,15 @@
     "wins": 3,
     "draws": 1,
     "losses": 2,
-    "goals_for": 12,
-    "goals_against": 8,
+    "goals_for": 13,
+    "goals_against": 9,
     "goal_diff": 4,
     "points": 10,
     "logo_url": null,
-    "form": "WWWLL"
+    "form": "WWLLD"
    },
    {
-    "position": 13,
+    "position": 14,
     "team": "SC Braga",
     "team_ar": "براغا",
     "competitor_id": 895,
@@ -3841,15 +3857,15 @@
     "wins": 3,
     "draws": 1,
     "losses": 2,
-    "goals_for": 7,
-    "goals_against": 4,
-    "goal_diff": 3,
+    "goals_for": 10,
+    "goals_against": 6,
+    "goal_diff": 4,
     "points": 10,
     "logo_url": null,
-    "form": "LWDWL"
+    "form": "WDWLW"
    },
    {
-    "position": 14,
+    "position": 15,
     "team": "Brann",
     "team_ar": "بران",
     "competitor_id": 1982,
@@ -3858,30 +3874,46 @@
     "draws": 1,
     "losses": 2,
     "goals_for": 9,
-    "goals_against": 8,
-    "goal_diff": 1,
+    "goals_against": 9,
+    "goal_diff": 0,
     "points": 10,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1982",
-    "form": "WWDLW"
-   },
-   {
-    "position": 15,
-    "team": "FC Nordsjælland",
-    "team_ar": "نوردشيلاند",
-    "competitor_id": 1827,
-    "played": 6,
-    "wins": 2,
-    "draws": 3,
-    "losses": 1,
-    "goals_for": 10,
-    "goals_against": 7,
-    "goal_diff": 3,
-    "points": 9,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1827",
-    "form": "DDLWW"
+    "form": "WDLWL"
    },
    {
     "position": 16,
+    "team": "CS Universitatea Craiova",
+    "team_ar": "كرايوفا",
+    "competitor_id": 2048,
+    "played": 6,
+    "wins": 3,
+    "draws": 1,
+    "losses": 2,
+    "goals_for": 9,
+    "goals_against": 9,
+    "goal_diff": 0,
+    "points": 10,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2048",
+    "form": "WWLWL"
+   },
+   {
+    "position": 17,
+    "team": "Ajax",
+    "team_ar": "أياكس",
+    "competitor_id": 690,
+    "played": 6,
+    "wins": 3,
+    "draws": 0,
+    "losses": 3,
+    "goals_for": 14,
+    "goals_against": 7,
+    "goal_diff": 7,
+    "points": 9,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/690",
+    "form": "WWWLL"
+   },
+   {
+    "position": 18,
     "team": "Aarhus",
     "team_ar": "آرهوس",
     "competitor_id": 1831,
@@ -3894,39 +3926,7 @@
     "goal_diff": 3,
     "points": 9,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1831",
-    "form": "LDDWW"
-   },
-   {
-    "position": 17,
-    "team": "FC Copenhagen",
-    "team_ar": "كوبنهاجن",
-    "competitor_id": 1824,
-    "played": 6,
-    "wins": 2,
-    "draws": 3,
-    "losses": 1,
-    "goals_for": 8,
-    "goals_against": 6,
-    "goal_diff": 2,
-    "points": 9,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1824",
-    "form": "WDWLD"
-   },
-   {
-    "position": 18,
-    "team": "FK Crvena zvezda",
-    "team_ar": "النجم الأحمر",
-    "competitor_id": 8957,
-    "played": 6,
-    "wins": 2,
-    "draws": 3,
-    "losses": 1,
-    "goals_for": 8,
-    "goals_against": 7,
-    "goal_diff": 1,
-    "points": 9,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/8957",
-    "form": "LDWDW"
+    "form": "DDWWD"
    },
    {
     "position": 19,
@@ -3942,10 +3942,26 @@
     "goal_diff": 0,
     "points": 8,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1823",
-    "form": "DLLWW"
+    "form": "LLWWD"
    },
    {
     "position": 20,
+    "team": "FK Jablonec",
+    "team_ar": "يابلونيتس",
+    "competitor_id": 1800,
+    "played": 6,
+    "wins": 2,
+    "draws": 2,
+    "losses": 2,
+    "goals_for": 6,
+    "goals_against": 6,
+    "goal_diff": 0,
+    "points": 8,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1800",
+    "form": "DDWLW"
+   },
+   {
+    "position": 21,
     "team": "KF Egnatia",
     "team_ar": "إغناتيا",
     "competitor_id": 49773,
@@ -3953,15 +3969,63 @@
     "wins": 2,
     "draws": 2,
     "losses": 2,
-    "goals_for": 7,
-    "goals_against": 7,
-    "goal_diff": 0,
+    "goals_for": 9,
+    "goals_against": 10,
+    "goal_diff": -1,
     "points": 8,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/49773",
-    "form": "DDLWW"
+    "form": "DLWWL"
    },
    {
-    "position": 21,
+    "position": 22,
+    "team": "CSKA Sofia",
+    "team_ar": "سسكا صوفيا",
+    "competitor_id": 2276,
+    "played": 6,
+    "wins": 2,
+    "draws": 1,
+    "losses": 3,
+    "goals_for": 10,
+    "goals_against": 9,
+    "goal_diff": 1,
+    "points": 7,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2276",
+    "form": "DLLWW"
+   },
+   {
+    "position": 23,
+    "team": "Getafe",
+    "team_ar": "خيتافي",
+    "competitor_id": 140,
+    "played": 6,
+    "wins": 2,
+    "draws": 1,
+    "losses": 3,
+    "goals_for": 9,
+    "goals_against": 10,
+    "goal_diff": -1,
+    "points": 7,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/140",
+    "form": "LLLWW"
+   },
+   {
+    "position": 24,
+    "team": "Hearts",
+    "team_ar": "هارتس",
+    "competitor_id": 759,
+    "played": 6,
+    "wins": 2,
+    "draws": 1,
+    "losses": 3,
+    "goals_for": 7,
+    "goals_against": 9,
+    "goal_diff": -2,
+    "points": 7,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/759",
+    "form": "LLLWW"
+   },
+   {
+    "position": 25,
     "team": "Mjällby AIF",
     "team_ar": "ميالبي",
     "competitor_id": 1906,
@@ -3970,30 +4034,14 @@
     "draws": 1,
     "losses": 3,
     "goals_for": 5,
-    "goals_against": 5,
-    "goal_diff": 0,
+    "goals_against": 7,
+    "goal_diff": -2,
     "points": 7,
     "logo_url": null,
-    "form": "WDWLL"
+    "form": "DWLLL"
    },
    {
-    "position": 22,
-    "team": "Hearts",
-    "team_ar": "هارتس",
-    "competitor_id": 759,
-    "played": 6,
-    "wins": 2,
-    "draws": 1,
-    "losses": 3,
-    "goals_for": 6,
-    "goals_against": 9,
-    "goal_diff": -3,
-    "points": 7,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/759",
-    "form": "DLLLW"
-   },
-   {
-    "position": 23,
+    "position": 26,
     "team": "HNK Hajduk Split",
     "team_ar": "هايدوك سبليت",
     "competitor_id": 2249,
@@ -4006,26 +4054,10 @@
     "goal_diff": -5,
     "points": 7,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2249",
-    "form": "WWLLL"
+    "form": "WLLLD"
    },
    {
-    "position": 24,
-    "team": "FK Jablonec",
-    "team_ar": "يابلونيتس",
-    "competitor_id": 1800,
-    "played": 6,
-    "wins": 1,
-    "draws": 3,
-    "losses": 2,
-    "goals_for": 5,
-    "goals_against": 6,
-    "goal_diff": -1,
-    "points": 6,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1800",
-    "form": "LDDWL"
-   },
-   {
-    "position": 25,
+    "position": 27,
     "team": "Riga",
     "team_ar": "ريجا",
     "competitor_id": 29362,
@@ -4033,45 +4065,13 @@
     "wins": 1,
     "draws": 3,
     "losses": 2,
-    "goals_for": 5,
+    "goals_for": 10,
     "goals_against": 11,
-    "goal_diff": -6,
+    "goal_diff": -1,
     "points": 6,
     "logo_url": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/29362",
-    "form": "DDDLL",
+    "form": "DDLLW",
     "logo_source": "worker:competition_standings"
-   },
-   {
-    "position": 26,
-    "team": "CSKA Sofia",
-    "team_ar": "سسكا صوفيا",
-    "competitor_id": 2276,
-    "played": 6,
-    "wins": 1,
-    "draws": 2,
-    "losses": 3,
-    "goals_for": 6,
-    "goals_against": 8,
-    "goal_diff": -2,
-    "points": 5,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/2276",
-    "form": "LDLLW"
-   },
-   {
-    "position": 27,
-    "team": "FC Iberia 1999",
-    "team_ar": null,
-    "competitor_id": 14390,
-    "played": 6,
-    "wins": 1,
-    "draws": 2,
-    "losses": 3,
-    "goals_for": 3,
-    "goals_against": 6,
-    "goal_diff": -3,
-    "points": 5,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/14390",
-    "form": "LDLWL"
    },
    {
     "position": 28,
@@ -4087,42 +4087,26 @@
     "goal_diff": -7,
     "points": 5,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/10564",
-    "form": "DLDWL"
+    "form": "LDWLL"
    },
    {
     "position": 29,
-    "team": "Getafe",
-    "team_ar": "خيتافي",
-    "competitor_id": 140,
+    "team": "FC Iberia 1999",
+    "team_ar": null,
+    "competitor_id": 14390,
     "played": 6,
     "wins": 1,
     "draws": 1,
     "losses": 4,
-    "goals_for": 7,
-    "goals_against": 10,
-    "goal_diff": -3,
+    "goals_for": 3,
+    "goals_against": 7,
+    "goal_diff": -4,
     "points": 4,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/140",
-    "form": "DLLLW"
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/14390",
+    "form": "DLWLL"
    },
    {
     "position": 30,
-    "team": "FC Thun",
-    "team_ar": "ثون",
-    "competitor_id": 1147,
-    "played": 6,
-    "wins": 1,
-    "draws": 1,
-    "losses": 4,
-    "goals_for": 5,
-    "goals_against": 10,
-    "goal_diff": -5,
-    "points": 4,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1147",
-    "form": "LLWLL"
-   },
-   {
-    "position": 31,
     "team": "Inter Escaldes",
     "team_ar": null,
     "competitor_id": 6913,
@@ -4135,10 +4119,10 @@
     "goal_diff": -6,
     "points": 4,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/6913",
-    "form": "LLLWL"
+    "form": "LLWLD"
    },
    {
-    "position": 32,
+    "position": 31,
     "team": "Pafos FC",
     "team_ar": "بافوس",
     "competitor_id": 2273,
@@ -4147,30 +4131,30 @@
     "draws": 1,
     "losses": 4,
     "goals_for": 4,
-    "goals_against": 10,
-    "goal_diff": -6,
+    "goals_against": 11,
+    "goal_diff": -7,
     "points": 4,
     "logo_url": null,
-    "form": "LDLLW"
+    "form": "DLLWL"
+   },
+   {
+    "position": 32,
+    "team": "FC Thun",
+    "team_ar": "ثون",
+    "competitor_id": 1147,
+    "played": 6,
+    "wins": 1,
+    "draws": 0,
+    "losses": 5,
+    "goals_for": 6,
+    "goals_against": 14,
+    "goal_diff": -8,
+    "points": 3,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1147",
+    "form": "LWLLL"
    },
    {
     "position": 33,
-    "team": "Kauno Zalgiris",
-    "team_ar": null,
-    "competitor_id": 29716,
-    "played": 6,
-    "wins": 1,
-    "draws": 1,
-    "losses": 4,
-    "goals_for": 4,
-    "goals_against": 14,
-    "goal_diff": -10,
-    "points": 4,
-    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/29716",
-    "form": "LLLWL"
-   },
-   {
-    "position": 34,
     "team": "Borac Banjaluka",
     "team_ar": "بوراتس بانيا لوكا",
     "competitor_id": 7528,
@@ -4179,11 +4163,27 @@
     "draws": 0,
     "losses": 5,
     "goals_for": 5,
-    "goals_against": 9,
-    "goal_diff": -4,
+    "goals_against": 14,
+    "goal_diff": -9,
     "points": 3,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/7528",
-    "form": "LWLLL"
+    "form": "WLLLL"
+   },
+   {
+    "position": 34,
+    "team": "Kauno Zalgiris",
+    "team_ar": null,
+    "competitor_id": 29716,
+    "played": 6,
+    "wins": 1,
+    "draws": 0,
+    "losses": 5,
+    "goals_for": 4,
+    "goals_against": 17,
+    "goal_diff": -13,
+    "points": 3,
+    "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/29716",
+    "form": "LLWLL"
    },
    {
     "position": 35,
@@ -4195,11 +4195,11 @@
     "draws": 0,
     "losses": 5,
     "goals_for": 4,
-    "goals_against": 13,
-    "goal_diff": -9,
+    "goals_against": 18,
+    "goal_diff": -14,
     "points": 3,
     "logo_url": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/16037",
-    "form": "LLWLL",
+    "form": "LWLLL",
     "logo_source": "worker:competition_standings"
    },
    {
@@ -4209,14 +4209,14 @@
     "competitor_id": 1935,
     "played": 6,
     "wins": 0,
-    "draws": 2,
-    "losses": 4,
-    "goals_for": 2,
-    "goals_against": 11,
-    "goal_diff": -9,
-    "points": 2,
+    "draws": 1,
+    "losses": 5,
+    "goals_for": 3,
+    "goals_against": 16,
+    "goal_diff": -13,
+    "points": 1,
     "logo_url": "https://imagecache.365scores.com/image/upload/v8/Competitors/1935",
-    "form": "LLDLL"
+    "form": "LDLLL"
    }
   ]
  },
@@ -4228,7 +4228,7 @@
   "season": 5,
   "is_current_season": false,
   "season_note_ar": "آخر نسخة — الموسم انتهى",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -5128,7 +5128,7 @@
   "season": 67,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -6203,7 +6203,7 @@
   "season": 24,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -7131,7 +7131,7 @@
   "season": 12,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -8032,7 +8032,7 @@
   "season": 49,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -8564,7 +8564,7 @@
   "season": 27,
   "is_current_season": false,
   "season_note_ar": "آخر نسخة — الموسم انتهى",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -9142,7 +9142,7 @@
   "season": 20,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -9569,7 +9569,7 @@
   "season": 34,
   "is_current_season": false,
   "season_note_ar": "آخر نسخة — الموسم انتهى",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -9710,7 +9710,7 @@
   "season": 25,
   "is_current_season": false,
   "season_note_ar": "آخر نسخة — الموسم انتهى",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -10511,7 +10511,7 @@
   "season": 23,
   "is_current_season": false,
   "season_note_ar": "آخر نسخة — الموسم انتهى",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -11310,7 +11310,7 @@
   "season": 26,
   "is_current_season": false,
   "season_note_ar": "آخر نسخة — الموسم انتهى",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -11835,7 +11835,7 @@
   "season": 6,
   "is_current_season": true,
   "season_note_ar": "الموسم الحالي",
-  "updated_at": "2026-12-17T22:25:54.326454+02:00",
+  "updated_at": "2026-12-18T01:45:54.422811+02:00",
   "source": "365scores.com",
   "rows": [
    {
@@ -12169,7 +12169,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -12592,7 +12592,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -12879,7 +12879,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": 4,
   "rows": [
@@ -13560,7 +13560,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": 2,
   "rows": [
@@ -14115,7 +14115,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -14334,7 +14334,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -14587,7 +14587,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -14806,7 +14806,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -15161,7 +15161,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -15482,7 +15482,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -15803,7 +15803,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -16124,7 +16124,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": 4,
   "rows": [
@@ -16733,7 +16733,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -16986,7 +16986,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -17205,7 +17205,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -17560,7 +17560,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -17779,7 +17779,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -17964,7 +17964,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -18183,7 +18183,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": 2,
   "rows": [
@@ -18702,7 +18702,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -19023,7 +19023,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -19310,7 +19310,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -19529,7 +19529,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -19850,7 +19850,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -20205,7 +20205,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -20458,7 +20458,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -20745,7 +20745,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -21032,7 +21032,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2028 إنجلترا/جمهورية أيرلندا/اسكتلندا/ويلز",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": 12,
   "rows": [
@@ -22019,7 +22019,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": 3,
   "rows": [
@@ -22250,7 +22250,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": 2,
   "rows": [
@@ -22805,7 +22805,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -23126,7 +23126,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -23481,7 +23481,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -23700,7 +23700,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -23953,7 +23953,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "2026/2027",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": null,
   "rows": [
@@ -24240,7 +24240,7 @@
   "season_note_ar": "الموسم الحالي",
   "season_label": "ألمانيا 2024",
   "is_current_season": true,
-  "updated_at": "2026-12-17T22:46:24+02:00",
+  "updated_at": "2026-12-18T01:52:23+02:00",
   "source": "worker:competition_standings (365scores)",
   "groups": 6,
   "rows": [

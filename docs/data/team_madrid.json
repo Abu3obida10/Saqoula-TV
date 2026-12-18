@@ -23,68 +23,26 @@
     "rows_in_table": 20
   },
   "current_or_next": {
-    "game_id": 4906028,
-    "home": "Real Ávila",
+    "game_id": 4750748,
+    "home": "Deportivo A Coruña",
     "away": "Real Madrid",
-    "home_score": 0,
-    "away_score": 1,
-    "kickoff": "2026-12-17T22:00:00+02:00",
-    "status": "halftime",
-    "competition": "Copa del Rey - 3rd Round",
-    "round": null,
-    "stage": "3rd Round",
-    "home_name_ar": "ريال أفيلا",
+    "home_score": null,
+    "away_score": null,
+    "kickoff": "2026-12-20T22:00:00+02:00",
+    "status": "scheduled",
+    "competition": "LaLiga",
+    "round": 17,
+    "stage": "",
+    "home_name_ar": "ديبورتيفو لاكورونيا",
     "away_name_ar": "ريال مدريد",
-    "venue": "Estadio Municipal Adolfo Suárez",
-    "venue_ar": "ملعب أدولفو سواريث البلدي",
-    "referee": "Manuel Orellana",
+    "venue": "Estadio Abanca-Riazor",
+    "venue_ar": "ملعب ريازور",
+    "referee": null,
     "referee_ar": null,
     "lineups_available": true,
-    "goals": [
-      {
-        "minute": 5,
-        "team": "away",
-        "player": "Denzel Dumfries",
-        "player_id": 3083456,
-        "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42691",
-        "assist": "Brahim Diaz",
-        "own_goal": false,
-        "penalty": false
-      }
-    ]
+    "goals": []
   },
   "next_matches": [
-    {
-      "game_id": 4906028,
-      "home": "Real Ávila",
-      "away": "Real Madrid",
-      "home_score": 0,
-      "away_score": 1,
-      "kickoff": "2026-12-17T22:00:00+02:00",
-      "status": "halftime",
-      "competition": "Copa del Rey - 3rd Round",
-      "round": null,
-      "stage": "3rd Round",
-      "home_name_ar": "ريال أفيلا",
-      "away_name_ar": "ريال مدريد",
-      "venue": "Estadio Municipal Adolfo Suárez",
-      "venue_ar": "ملعب أدولفو سواريث البلدي",
-      "referee": "Manuel Orellana",
-      "referee_ar": null,
-      "lineups_available": true,
-      "goals": [
-        {
-          "minute": 5,
-          "team": "away",
-          "player": "Denzel Dumfries",
-          "player_id": 3083456,
-          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42691",
-          "assist": "Brahim Diaz",
-          "own_goal": false,
-          "penalty": false
-        }
-      ]
-    },
     {
       "game_id": 4750748,
       "home": "Deportivo A Coruña",
@@ -124,9 +82,90 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": []
+    },
+    {
+      "game_id": 4750724,
+      "home": "Real Madrid",
+      "away": "Levante",
+      "home_score": null,
+      "away_score": null,
+      "kickoff": "2027-01-09T22:00:00+02:00",
+      "status": "scheduled",
+      "competition": "LaLiga",
+      "round": 19,
+      "stage": "",
+      "home_name_ar": "ريال مدريد",
+      "away_name_ar": "ليفانتي",
+      "venue": "Estadio Bernabéu",
+      "venue_ar": "سانتياغو برنابيو",
+      "referee": null,
+      "referee_ar": null,
+      "lineups_available": null,
+      "goals": []
     }
   ],
   "last_matches": [
+    {
+      "game_id": 4906028,
+      "home": "Real Ávila",
+      "away": "Real Madrid",
+      "home_score": 1,
+      "away_score": 3,
+      "kickoff": "2026-12-17T22:00:00+02:00",
+      "status": "finished",
+      "competition": "Copa del Rey - 3rd Round",
+      "round": null,
+      "stage": "3rd Round",
+      "home_name_ar": "ريال أفيلا",
+      "away_name_ar": "ريال مدريد",
+      "venue": "Estadio Municipal Adolfo Suárez",
+      "venue_ar": "ملعب أدولفو سواريث البلدي",
+      "referee": "Manuel Orellana",
+      "referee_ar": null,
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 5,
+          "team": "away",
+          "player": "Denzel Dumfries",
+          "player_id": 3083456,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42691",
+          "assist": "Brahim Diaz",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 63,
+          "team": "away",
+          "player": "Carlos Espí",
+          "player_id": 71410331,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/152810",
+          "assist": "Endrick",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 74,
+          "team": "away",
+          "player": "Vinicius Júnior",
+          "player_id": 3235657,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48298",
+          "assist": "Alvaro Carreras",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 90,
+          "team": "home",
+          "player": "Andriy Lunin",
+          "player_id": 3171745,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48804",
+          "assist": null,
+          "own_goal": true,
+          "penalty": false
+        }
+      ]
+    },
     {
       "game_id": 4750754,
       "home": "Real Madrid",
@@ -410,64 +449,8 @@
           "assist_ar": "أردا جولر"
         }
       ]
-    },
-    {
-      "game_id": 4750774,
-      "home": "Real Madrid",
-      "away": "Alaves",
-      "home_score": 1,
-      "away_score": 2,
-      "kickoff": "2026-11-28T22:00:00+02:00",
-      "status": "finished",
-      "competition": "LaLiga",
-      "round": 14,
-      "stage": "",
-      "home_name_ar": "ريال مدريد",
-      "away_name_ar": "ألافيس",
-      "venue": "Santiago Bernabéu",
-      "venue_ar": "سانتياغو برنابيو",
-      "referee": "César Soto",
-      "referee_ar": null,
-      "lineups_available": true,
-      "goals": [
-        {
-          "minute": 22,
-          "team": "away",
-          "player": "Toni Martinez",
-          "player_id": 3579861,
-          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/53790",
-          "assist": null,
-          "own_goal": false,
-          "penalty": false,
-          "player_ar": "توني مارتينيز"
-        },
-        {
-          "minute": 61,
-          "team": "away",
-          "player": "Ángel Pérez",
-          "player_id": 76964282,
-          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/196387",
-          "assist": "Mariano Díaz",
-          "own_goal": false,
-          "penalty": false,
-          "player_ar": null,
-          "assist_ar": "ماريانو دياز"
-        },
-        {
-          "minute": 69,
-          "team": "home",
-          "player": "Kylian Mbappe",
-          "player_id": 1589889,
-          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
-          "assist": "Jude Bellingham",
-          "own_goal": false,
-          "penalty": false,
-          "player_ar": "كيليان مبابي",
-          "assist_ar": "جود بيلينجهام"
-        }
-      ]
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-17T22:26:13.943073+02:00"
+  "fetched_at": "2026-12-18T01:46:12.299487+02:00"
 }

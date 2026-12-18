@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T23:11:51+02:00",
+ "updated_at": "2026-12-18T01:52:23+02:00",
  "rule": "القناة بتتربط بتردداتها وأقمارها من docs/data/channels.json بس. الحقول العربية بتتعبّى من مصدر حقيقي بس (officials / live-feed / match_previews / worker match_center+match_channels / قيمة عربية موجودة أصلاً في نفس الصف أو لنفس الاستاد). مفيش تأليف ولا تخمين.",
  "sources": {
   "channels.json": "docs/data/channels.json",
@@ -18,160 +18,171 @@
   "channels_with_frequency": 754
  },
  "duplicate_center_keys_skipped": 0,
- "channels_added": 0,
+ "channels_added": 67,
  "channel_objects_filled": 0,
- "satellites_added": 0,
+ "satellites_added": 93,
  "fields_filled": {
   "fixtures.json": {
+   "commentator_ar": 7,
+   "venue_ar": 2
+  },
+  "fixtures_upcoming.json": {
+   "venue_ar": 40,
+   "referee_ar": 4,
    "commentator_ar": 1
   },
   "results_recent.json": {
-   "venue_ar": 1
+   "commentator_ar": 21
   }
  },
  "filled_by_source": {
-  "live-feed.net/tv-guide": 1,
-  "same_venue:match_previews.json": 1
+  "commentator": 5,
+  "worker:match_center": 48,
+  "channels.json": 67,
+  "match_previews.json": 8,
+  "same_venue:existing_row": 12,
+  "live-feed.net/tv-guide": 35,
+  "kooora.com": 11
  },
  "before": {
   "fixtures.json": {
-   "matches": 99,
+   "matches": 75,
    "channels": {
-    "count": 45,
-    "pct": 45.5
+    "count": 20,
+    "pct": 26.7
    },
    "with_satellites": {
-    "count": 38,
-    "pct": 38.4
+    "count": 17,
+    "pct": 22.7
    },
    "commentator_ar": {
-    "count": 29,
-    "pct": 29.3
+    "count": 0,
+    "pct": 0.0
    },
    "referee_ar": {
-    "count": 17,
-    "pct": 17.2
+    "count": 29,
+    "pct": 38.7
    },
    "venue_ar": {
-    "count": 80,
-    "pct": 80.8
+    "count": 67,
+    "pct": 89.3
    }
   },
   "fixtures_upcoming.json": {
-   "matches": 74,
+   "matches": 67,
    "channels": {
-    "count": 21,
-    "pct": 28.4
+    "count": 12,
+    "pct": 17.9
    },
    "with_satellites": {
-    "count": 16,
-    "pct": 21.6
+    "count": 12,
+    "pct": 17.9
    },
    "commentator_ar": {
-    "count": 6,
-    "pct": 8.1
+    "count": 0,
+    "pct": 0.0
    },
    "referee_ar": {
-    "count": 6,
-    "pct": 8.1
+    "count": 0,
+    "pct": 0.0
    },
    "venue_ar": {
-    "count": 55,
-    "pct": 74.3
+    "count": 21,
+    "pct": 31.3
    }
   },
   "results_recent.json": {
    "matches": 61,
    "channels": {
-    "count": 53,
-    "pct": 86.9
+    "count": 0,
+    "pct": 0.0
    },
    "with_satellites": {
-    "count": 32,
-    "pct": 52.5
+    "count": 0,
+    "pct": 0.0
    },
    "commentator_ar": {
-    "count": 51,
-    "pct": 83.6
+    "count": 23,
+    "pct": 37.7
    },
    "referee_ar": {
-    "count": 29,
-    "pct": 47.5
+    "count": 61,
+    "pct": 100.0
    },
    "venue_ar": {
-    "count": 56,
-    "pct": 91.8
+    "count": 61,
+    "pct": 100.0
    }
   }
  },
  "after": {
   "fixtures.json": {
-   "matches": 99,
+   "matches": 75,
    "channels": {
-    "count": 45,
-    "pct": 45.5
+    "count": 29,
+    "pct": 38.7
    },
    "with_satellites": {
-    "count": 38,
-    "pct": 38.4
+    "count": 22,
+    "pct": 29.3
    },
    "commentator_ar": {
-    "count": 30,
-    "pct": 30.3
+    "count": 7,
+    "pct": 9.3
    },
    "referee_ar": {
-    "count": 17,
-    "pct": 17.2
+    "count": 29,
+    "pct": 38.7
    },
    "venue_ar": {
-    "count": 80,
-    "pct": 80.8
+    "count": 69,
+    "pct": 92.0
    }
   },
   "fixtures_upcoming.json": {
-   "matches": 74,
+   "matches": 67,
    "channels": {
     "count": 21,
-    "pct": 28.4
+    "pct": 31.3
    },
    "with_satellites": {
-    "count": 16,
-    "pct": 21.6
+    "count": 17,
+    "pct": 25.4
    },
    "commentator_ar": {
-    "count": 6,
-    "pct": 8.1
+    "count": 1,
+    "pct": 1.5
    },
    "referee_ar": {
-    "count": 6,
-    "pct": 8.1
+    "count": 4,
+    "pct": 6.0
    },
    "venue_ar": {
-    "count": 55,
-    "pct": 74.3
+    "count": 61,
+    "pct": 91.0
    }
   },
   "results_recent.json": {
    "matches": 61,
    "channels": {
-    "count": 53,
-    "pct": 86.9
+    "count": 49,
+    "pct": 80.3
    },
    "with_satellites": {
-    "count": 32,
-    "pct": 52.5
-   },
-   "commentator_ar": {
-    "count": 51,
-    "pct": 83.6
-   },
-   "referee_ar": {
     "count": 29,
     "pct": 47.5
    },
+   "commentator_ar": {
+    "count": 44,
+    "pct": 72.1
+   },
+   "referee_ar": {
+    "count": 61,
+    "pct": 100.0
+   },
    "venue_ar": {
-    "count": 57,
-    "pct": 93.4
+    "count": 61,
+    "pct": 100.0
    }
   }
  }

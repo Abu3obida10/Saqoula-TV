@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T20:33:38Z",
+  "generated_at_utc": "2026-12-17T23:51:15Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -39,39 +39,26 @@
   },
   "satellites_covered": 32,
   "fixtures": {
-    "total": 99,
-    "with_channels": 44,
-    "with_satellites": 38,
+    "total": 75,
+    "with_channels": 20,
+    "with_satellites": 17,
     "without_channels": 55,
-    "channel_entries": 118,
+    "channel_entries": 25,
     "matched_by_worker": {
-      "unmatched": 48,
-      "fuzzy": 4,
-      "exact": 47
+      "unmatched": 31,
+      "exact": 42,
+      "fuzzy": 2
     },
     "without_channel_reasons": {
-      "no_worker_row": 25,
-      "worker_row_without_pairs": 30
+      "worker_row_without_pairs": 31,
+      "no_worker_row": 24
     }
   },
   "channels_resolution": {
-    "exact": 118
+    "exact": 23,
+    "none": 2
   },
   "without_channel": [
-    {
-      "home": "يابلونيتس",
-      "away": "FC Iberia 1999",
-      "kickoff": "2026-12-17T22:00:00+02:00",
-      "competition": "دوري المؤتمر الأوروبي",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "التعاون",
-      "away": "الفيصلي",
-      "kickoff": "2026-12-18T16:45:00+02:00",
-      "competition": "الدوري السعودي",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
     {
       "home": "برينتفورد",
       "away": "نيوكاسل يونايتد",
@@ -234,6 +221,13 @@
       "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {
+      "home": "سندرلاند",
+      "away": "كريستال بالاس",
+      "kickoff": "2026-12-20T16:00:00+02:00",
+      "competition": "الدوري الإنجليزي",
+      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
+    },
+    {
       "home": "نوتنجهام فورست",
       "away": "إيفرتون",
       "kickoff": "2026-12-20T16:00:00+02:00",
@@ -334,14 +328,14 @@
     {
       "home": "الرياض",
       "away": "الهلال",
-      "kickoff": "2026-12-21T16:55:00+02:00",
+      "kickoff": "2026-12-21T16:45:00+02:00",
       "competition": "الدوري السعودي",
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
     },
     {
       "home": "الاتحاد",
       "away": "الشباب",
-      "kickoff": "2026-12-21T19:30:00+02:00",
+      "kickoff": "2026-12-21T19:00:00+02:00",
       "competition": "الدوري السعودي",
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
     },
@@ -442,7 +436,16 @@
       "kickoff": "2026-12-24T20:00:00+02:00",
       "competition": "الدوري المصري",
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
+    {
+      "home": "الرمثا",
+      "away": "الوحدات",
+      "kickoff": "2026-12-25T16:00:00+02:00",
+      "competition": "الدوري الأردني",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
     }
   ],
-  "unresolved_channel_names": []
+  "unresolved_channel_names": [
+    "Starz Play App"
+  ]
 }
