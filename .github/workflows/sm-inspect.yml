@@ -1,0 +1,49 @@
+name: sm-inspect
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect schemas
+        run: python - <<'PY'
+import json, pathlib
+
+def trunc(v, depth=0):
+    if isinstance(v, dict):
+        if depth > 3:
+            return '{%d keys}' % len(v)
+        return {k: trunc(x, depth+1) for k, x in list(v.items())[:40]}
+    if isinstance(v, list):
+        return ['list len=%d' % len(v)] + [trunc(x, depth+1) for x in v[:1]]
+    if isinstance(v, str) and len(v) > 140:
+        return v[:140] + '…'
+    return v
+
+for name in ['fixtures_upcoming.json', 'standings.json', 'teams_rich.json', 'players_rich.json', 'scorers_11.json']:
+    p = pathlib.Path('docs/data') / name
+    if not p.is_file():
+        print('=== %s MISSING' % name); continue
+    d = json.loads(p.read_text(encoding='utf-8'))
+    print('=== %s size=%d type=%s' % (name, p.stat().st_size, type(d).__name__))
+    if isinstance(d, dict):
+        print('keys:', list(d.keys()))
+        for k, v in d.items():
+            if isinstance(v, list):
+                print('list key %s len=%d sample=%s' % (k, len(v), json.dumps(trunc(v[:1]), ensure_ascii=False)[:1800]))
+            elif isinstance(v, dict):
+                ks = list(v.keys())[:8]
+                print('dict key %s len=%d keys=%s' % (k, len(v), ks))
+                if ks:
+                    print('  sample:', json.dumps(trunc(v[ks[0]]), ensure_ascii=False)[:1200])
+            else:
+                print('scalar %s = %s' % (k, str(v)[:120]))
+    elif isinstance(d, list):
+        print('list len=%d sample=%s' % (len(d), json.dumps(trunc(d[:1]), ensure_ascii=False)[:2200]))
+PY
