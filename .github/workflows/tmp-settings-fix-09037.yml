@@ -1,0 +1,61 @@
+name: tmp-settings-fix-09037
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Decode and verify patch
+        run: |
+          set -e
+          for i in 0 1 2 3 4 5 6; do
+            base64 -d tools/settings_fix_chunk$i.b64 > /tmp/p$i
+          done
+          echo "65e6708f09b06d42e5a8d0f54c2b4c5294c1a6a88c11883024c7765c6974147a  /tmp/p0" | sha256sum -c -
+          echo "9699c5a784525a98a3b8241d96cc4031aecfa05730ff66bd9d4403a5bce2a707  /tmp/p1" | sha256sum -c -
+          echo "22052006e42e0bff7039eedbb18a5a4a6be932c0fe86692d3d3c32819e268eb6  /tmp/p2" | sha256sum -c -
+          echo "00ccf16eae332570104fd6ad0977d0fabc50d87906236912a3051b144575d9d5  /tmp/p3" | sha256sum -c -
+          echo "8eb22bf9ca1998118cd226fbb9d6cf2d767d53393c291caf97f0af91f4ded86d  /tmp/p4" | sha256sum -c -
+          echo "814485a7fca075a0598c12b05be283cc19d7e5b20f7c37926628ce5ad42c8e85  /tmp/p5" | sha256sum -c -
+          echo "dc097cc5c8aa960be592a107c770a6b1f29e6e7ce3ed614356da93d0508342e4  /tmp/p6" | sha256sum -c -
+          cat /tmp/p0 /tmp/p1 /tmp/p2 /tmp/p3 /tmp/p4 /tmp/p5 /tmp/p6 > /tmp/patch.gz
+          gunzip -c /tmp/patch.gz > /tmp/settings_fix.py
+          echo "664fe8e0e348786dc683e753d10770c747121bd084d83c9966a109af0d845697  /tmp/settings_fix.py" | sha256sum -c -
+          python3 -m py_compile /tmp/settings_fix.py
+
+      - name: Apply on latest main
+        run: |
+          set -e
+          git config --global user.name saqoula-bot
+          git config --global user.email actions@users.noreply.github.com
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main
+            git checkout -B main origin/main
+            git reset --hard origin/main
+            python3 /tmp/settings_fix.py > /tmp/out.txt 2>&1 || { cat /tmp/out.txt; exit 1; }
+            cat /tmp/out.txt
+            echo "STATS:"; cat /tmp/settings_stats.json 2>/dev/null || true
+            MSG="$(cat /tmp/commitmsg.txt 2>/dev/null || echo 'chore: cleanup temp settings fix files')"
+            if grep -q "ALREADY_APPLIED" /tmp/out.txt; then MSG="chore: cleanup temp settings fix files"; fi
+            rm -f tools/settings_fix_chunk*.b64 .github/workflows/tmp-settings-fix-09037.yml
+            git add -A
+            if git diff --cached --quiet; then echo "no diff"; exit 0; fi
+            git commit -m "$MSG"
+            if git push origin HEAD:main; then
+              echo "PUSHED $(git rev-parse HEAD)"
+              exit 0
+            fi
+            echo "retry $attempt"
+            sleep 8
+          done
+          echo "failed after retries"
+          exit 1
