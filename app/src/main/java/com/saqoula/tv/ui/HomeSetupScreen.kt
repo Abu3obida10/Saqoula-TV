@@ -86,7 +86,7 @@ object HomeLauncher {
         accessibilityActive = accessibilityEnabled(app)
     }
 
-    fun setAccessibilityActive(value: Boolean) {
+    fun updateAccessibilityActive(value: Boolean) {
         if (accessibilityActive != value) accessibilityActive = value
     }
 
@@ -364,7 +364,7 @@ fun rememberAccessibilityActive(): Boolean {
     LaunchedEffect(Unit) {
         // 0.90.30: قراءة إعدادات النظام مرة واحدة في الخلفية بدل كل ثانية على خيط الواجهة.
         val active = withContext(Dispatchers.IO) { HomeLauncher.accessibilityEnabled(context) }
-        HomeLauncher.setAccessibilityActive(active)
+        HomeLauncher.updateAccessibilityActive(active)
     }
     return HomeLauncher.accessibilityActive
 }
