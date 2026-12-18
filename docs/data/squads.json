@@ -15838,7 +15838,9 @@
    "yellow_cards": 1,
    "red_cards": 1,
    "name_ar": "آدم أزنو",
-   "player_id": 144356
+   "player_id": 144356,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/x7auzs1794404921.png",
+   "image_source": "thesportsdb"
   },
   {
    "team_id": 152,
@@ -15860,7 +15862,9 @@
    "yellow_cards": 2,
    "rating": 5.8,
    "name_ar": "ألفونسو إيريرو",
-   "player_id": 51018
+   "player_id": 51018,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/sd0agb1794405430.png",
+   "image_source": "thesportsdb"
   },
   {
    "team_id": 152,
@@ -15870,7 +15874,9 @@
    "yellow_cards": 3,
    "rating": 6.6,
    "name_ar": "كارلوس دوتور",
-   "player_id": 102524
+   "player_id": 102524,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/hn28ov1794405358.png",
+   "image_source": "thesportsdb"
   },
   {
    "team_id": 152,
@@ -15878,7 +15884,9 @@
    "yellow_cards": 5,
    "rating": 6.1,
    "name_ar": "كارلوس بوغا",
-   "player_id": 177511
+   "player_id": 177511,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/ev724o1784902917.png",
+   "image_source": "thesportsdb"
   },
   {
    "team_id": 152,
@@ -15889,7 +15897,9 @@
    "yellow_cards": 4,
    "rating": 6.4,
    "name_ar": "كارلوس تشوبته",
-   "player_id": 179129
+   "player_id": 179129,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/u15rya1784903645.png",
+   "image_source": "thesportsdb"
   },
   {
    "team_id": 152,
@@ -16011,7 +16021,9 @@
    "yellow_cards": 1,
    "rating": 6.5,
    "name_ar": "أنخيل ريسيو",
-   "player_id": 203973
+   "player_id": 203973,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/0kanql1784902976.png",
+   "image_source": "thesportsdb"
   }
  ],
  "158": [

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T07:13:36.559007+02:00",
+ "updated_at": "2026-12-18T10:57:48+02:00",
  "source": "365scores.com",
  "count": 2850,
  "players": {
@@ -27579,7 +27579,9 @@
    "player_id": 102524,
    "team": "Malaga",
    "team_name_ar": "مالقا",
-   "competition_id": 11
+   "competition_id": 11,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/hn28ov1794405358.png",
+   "image_source": "thesportsdb"
   },
   "61627": {
    "team_id": 152,
@@ -27617,7 +27619,9 @@
    "player_id": 179129,
    "team": "Malaga",
    "team_name_ar": "مالقا",
-   "competition_id": 11
+   "competition_id": 11,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/u15rya1784903645.png",
+   "image_source": "thesportsdb"
   },
   "78614": {
    "team_id": 152,
@@ -27675,7 +27679,9 @@
    "player_id": 203973,
    "team": "Malaga",
    "team_name_ar": "مالقا",
-   "competition_id": 11
+   "competition_id": 11,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/0kanql1784902976.png",
+   "image_source": "thesportsdb"
   },
   "197744": {
    "team_id": 152,
@@ -27751,7 +27757,9 @@
    "player_id": 177511,
    "team": "Malaga",
    "team_name_ar": "مالقا",
-   "competition_id": 11
+   "competition_id": 11,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/ev724o1784902917.png",
+   "image_source": "thesportsdb"
   },
   "51018": {
    "team_id": 152,
@@ -27762,7 +27770,9 @@
    "player_id": 51018,
    "team": "Malaga",
    "team_name_ar": "مالقا",
-   "competition_id": 11
+   "competition_id": 11,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/sd0agb1794405430.png",
+   "image_source": "thesportsdb"
   },
   "178759": {
    "team_id": 152,
@@ -27783,7 +27793,9 @@
    "player_id": 144356,
    "team": "Malaga",
    "team_name_ar": "مالقا",
-   "competition_id": 11
+   "competition_id": 11,
+   "image": "https://r2.thesportsdb.com/images/media/player/cutout/x7auzs1794404921.png",
+   "image_source": "thesportsdb"
   },
   "55719": {
    "team_id": 152,
@@ -36101,5 +36113,6 @@
    "team": "Wadi Degla",
    "team_name_ar": "وادي دجلة"
   }
- }
+ },
+ "image_source": "thesportsdb"
 }
