@@ -1,0 +1,32 @@
+name: fix-09028
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+      - name: Apply patch
+        run: |
+          python3 - <<'PY'
+          import base64, lzma
+          data = "/Td6WFoAAATm1rRGAgAhARYAAAB0L+Wj4AgyA6RdABboBAwi8xMwOlT+Fx9MHtWnmj23XFIxxoGJ9NIOeiujwNrLRgwEtGprMCwRzOnRb08Sec5RyMnC0XrNVYeb5yHARWuTg4VeTaf98WPnJkDPw8KQ21dnq/+THz0Hcgi3KNtpdHfbdjMFJNqHtAxthU4WLfFBQ/BMKShfH/wOB/AYBR+4STzGN0+2l7yLaZhlx7yePx24is/2NyLPZj+cPovvkA3qcsIB/zwtcJoUwL6jWTuWygmB+1KKDwjimLI5jpmQboX9jaVPFYMQ6u2cBMCK6+kXrIYbW3cqRddf4aQ0iz//wYkS5TKmqfc9kMNVj1zpbusA7qBkRjoZckxsAgY2kfD8pB9Z/CbaKaeEQwtpnh3tPpupcRW2YEehLGE99htmnGLknsHDuiqoOxcnSG7to7H70colaW6daGpiP3zTlGtzqD3WHN1hBgM3YxSQ1P6KV+wjBQOU6nX5y1PzCk6nrIHg/VKe3R6x8vKPrCuC2RGM1CvTMRaTlubWugjyZf2cgwX/vA32ComnB8uh7SNHTZXu34G+hAY38X6/jWbPOkeRT4G/ZhKNmUS7+tkzTicBTu7PU8qpLiMESCiiHUgmiK1QbZoRdSJaGHLa8usJOVrAMYrWnK8uXESOr5WhPjpnBo/fk9OP19wbUIDA6jnWMcaDwhLkN2YzHthwTM74o9kl4JDSokoXOQ1IQ4SK3nJydCFOic5rLhzveq3MpTapipdVEwH+mRIPtduOdcSkmn+dW+EIZqAPrBWcMqMicHiSTpJ2fHDCP9IpIp1uUyrKrcTqSByDMf3Iocn3u1WSnyIsPPFOqD228e13hu14QwAfVrez4yc9u4WnngyV9B8VuzrZJgnerJHkuQ+xRUCHV4mwnnr7PJEYNfv/aFhxFF6zMA6ItTON2FKElBGsaRLvzEMspYbQ8AQct3RLsu+PQSXFx0bZd+BWJVpdzpIkCxUgbv2QrQqo5hE3Ic5wtNZ2ZxriIEu849BmoZ3Rol7YbpBfWwTDT9xXozPlNnT99edlzprL2yjNVUzmAzt00J5q6xN4SOe6FmHrP/Ljvi099UBZ5R40qcS1hLk1omrLltUqcUTSxYPnXDUjie0ZJW4wTWSuAeEBEsbws3GhyVkMZ4GdV9P6hx7GfsVo5rztl24TzVquEIZkiNTdrCh1KNTK7Q+zkRm2itigUCwaYpb9fDXckl1GVYDzIv778Up2s4BlrxlF7wyH+H769CGE+dTRJY/AAEe389E9sjYOAAHAB7MQAAB9VHxzscRn+wIAAAAABFla"
+          open('/tmp/fix2.patch','wb').write(lzma.decompress(base64.b64decode(data)))
+          PY
+          patch -p1 --forward < /tmp/fix2.patch
+          git rm -f .github/workflows/fix-09028.yml
+          git config user.name "Abu3obida10"
+          git config user.email "mostafahassan1582000@gmail.com"
+          git add -A
+          git commit -m "0.90.28: إصلاح اختبارات الجزيرة (بين الشوطين + إخفاء التنبيه بعد المدة) (app/)"
+          git pull --rebase origin main || (git rebase --abort || true; git pull --rebase origin main)
+          git push origin HEAD:main
