@@ -1,0 +1,49 @@
+name: Patch 1218 B
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply
+        run: |
+          cat > /tmp/p2.b64 <<'B64'
+          H4sIAKIUJWsC/+VW3W4TRxS+91McXIndDWZNTJRWriwaQipQ2wBN1Js4RePdsT10d2aZmY0TXEtQlQjlrlJfoDcNUFCFVFVCveMpdm95kp6z6/UPQe0FXFSqpcSeM+fv++bMOSPiRGkLmjcgYXYYiV4DzJGp1bRSFjqV0L+F367jO14tFWfELEmaRgfNmAnZvMsOWDNQcdOweyqNWNMeNFOBhrWQ90GHbuK1MZ5NtVx2k3i+5iy8Y/mhdbkMVCjkoOOktn/xEzQn65F2E8wPHbxtOdLC8tLUNOCsdRmcJ2SvorABko8aEKhU2s6q164BfgwCK/IrVgGujF9ouGhRCkUf5ec6pWFpRZ9EC9Tq1z/fuPEljJNJG/hhwgPLQxgXqhMYIJ3jYAJ9pWGM
+          /vbaH1/aP6cndW/mBXn3+aGw7mopm6JFVpKIBdyt8vbK7SrozS8oJPqpfQSrHkilYxaJ+xyYPELIdChIBQyRW66hx2QIxoooAmZhbT1MIFQjCVbBWitMasGQyQHm3YG9/Rol2wchwWCR8NBNhT+IVM91VvzvrOMt8Nb/x7MjLaXFgCgtFpGQ3BQEmyRCxE5XVmqpLWPTguKLBkSUApdpzDWz3C2MvTn7gk7WN5zpYOhqx70iPLdE+/31rY1rW1973dHK3rddub/S6ZqVtXW364eJd6Xbc9D3gqMiMyoC9Jb20NU71FncCxnEbXA6SJgDF8CN/YFWaYLHhiDBcTxUm9fWYpqOP+RiMLTu2jq5dAhXtBx/hKIOEB/+XSVkCXYvZofupQYIuAhrXltg
+          1LV9b8mOvN+/IUN+WHglN5RMEIlkV13FXEKztHG9IGhZVJBViZbTqqiJZtX4NpbGArpWIZkniIfqY5PgMnQjb1Yzc5C4P7tfhu4XFcs8gf6/Xu9Kc1q9VbC+L1nMvVp5VaYAdzDVqV5xZ1oe3E41wyIPNOeyDSFSA/XsNP8xe4Z/p/nj7GkdTUSCl2sEQYSVZqCst0+Bx4mlexZghigecGuA4ZpFEHNj2IDX7iFYbJtNcIpAO0UcukE16kj3GkX6ziYGuJpaq/DQWY8T228ngd2AR2Vf6YDVKXZtJTcCKxQVzXiCp/ChfIHBVIe3U66PyLgOEzrQpYQdZ6H43EgxOhM4f35Ghi/MFrHjeh6Ml8ppl07yTIHR+RaZPsmPsxfZn/lP2UugtPMf8P9J
+          /ih7+ubBr/XGGcNARVjAHfgqRThnt/tK2h3qiB3YKYfS7lHC/Z4Kj5aVl69UOaQ+21RRGsvZzgRx/78JWOxo7vtCzR/lD/OT7A9AiC8R72n2CyDOZ/jjBSI+hux3hP8Yd5/lJ/Dmwc+QPS8Un8Dr37KX2XMs5lev/wL8epK9QuXC5jR/iC5eAPnJj/OT/0DNFL3msgcHSBbdsV4aJ8B66oBDkGrNpQUa1bWEOiO9qHqpiEIcLSyMODYL49TmD5R4OqWqmTd1uqlCjiOLxpbbDS9QUzao3Hq39jb2xql2vVDv+otf9dIaD1ni2yWmEVH8aLUXnh9O8eSpMMXCGLwC04a8+J7BZ8sdbNpEJ5nNR6aHs2y12KZWTS8JZxy3ZtsTf75q0aqwriSXS/NJ
+          SY3Za8e+sUxb19tHeX+RFuppVRITGts4VH2aEV57/z0ZqmK33hl8u4RVH1cYJ/Vp+NYsfvWunQ6qvvMNjqkbN7dhbgTuPH3qxFP6b23sbl5vwbWb21so/BuiYfBFzgsAAA==
+          B64
+          base64 -d /tmp/p2.b64 | gunzip > /tmp/p2.py
+          python3 /tmp/p2.py | tee /tmp/out.txt
+      - name: Commit and push
+        run: |
+          git config user.name "saqoula-fix"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -f .github/workflows/patch-1218-b.yml || true
+          git add -A
+          if git diff --staged --quiet; then echo "nothing"; exit 0; fi
+          MSG="$(grep '^VERSION ' /tmp/out.txt | sed 's/^VERSION //')"
+          git commit -m "esp-itv ${MSG}: توحيد الهيدر على 42dp في باقي الشاشات + إصلاحات شاشة القرآن"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase --autostash origin/main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 12
+          done
+          exit 1
