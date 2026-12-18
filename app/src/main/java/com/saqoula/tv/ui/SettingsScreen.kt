@@ -1,3 +1,4 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 package com.saqoula.tv.ui
 
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,6 +24,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +38,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +55,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.tv.material3.Text
 import com.saqoula.tv.alerts.AlertStore
 import com.saqoula.tv.alerts.Alarms
@@ -140,8 +148,8 @@ fun SettingsScreen(
     }
 
     val context = LocalContext.current
-    val settings = SaqoulaSettings.state
     var note by remember { mutableStateOf<String?>(null) }
+    val onNote: (String?) -> Unit = remember { { value: String? -> note = value } }
     val accessibility = rememberAccessibilityActive()
 
     val listState = rememberLazyListState()
@@ -165,7 +173,7 @@ fun SettingsScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
-                ChipButton(label = "رجوع", onAction = goBackInSettings)
+                SettingsChip(label = "رجوع", onAction = goBackInSettings)
                 Column {
                     Text(
                         text = "الإعدادات",
@@ -173,11 +181,7 @@ fun SettingsScreen(
                         fontSize = SaqoulaType.title,
                         fontWeight = FontWeight.Bold,
                     )
-                    AutoSizeText(
-                        text = note ?: "كل الإعدادات بتتحفظ على الجهاز وبتتطبق على طول — " + settings.city.name,
-                        color = Muted,
-                        fontSize = 10.sp
-                    )
+                    SettingsSubtitle(note)
                 }
             }
 
@@ -223,20 +227,20 @@ fun SettingsScreen(
                             }
                         }
                     }
-                    item {
+                    item(key = sectionId) {
                         when (sectionId) {
                             "prayer" -> PrayerSection(
                                 onOpen = { showPrayer = true },
-                                onNote = { note = it },
+                                onNote = onNote,
                             )
 
-                            "display" -> DisplaySection(onNote = { note = it })
-                            "data" -> DataSection(onNote = { note = it })
-                            "favorites" -> FavoritesSection(onNote = { note = it })
-                            "alerts" -> AlertsSection(onNote = { note = it })
-                            "iptv" -> IptvSection(onOpen = onOpenIptv, onNote = { note = it })
-                            "media" -> MediaSection(onNote = { note = it })
-                            "update" -> UpdateSection(onNote = { note = it })
+                            "display" -> DisplaySection(onNote = onNote)
+                            "data" -> DataSection(onNote = onNote)
+                            "favorites" -> FavoritesSection(onNote = onNote)
+                            "alerts" -> AlertsSection(onNote = onNote)
+                            "iptv" -> IptvSection(onOpen = onOpenIptv, onNote = onNote)
+                            "media" -> MediaSection(onNote = onNote)
+                            "update" -> UpdateSection(onNote = onNote)
                             else -> SystemSection(
                                 onOpenDiagnostics = onOpenDiagnostics,
                                 onOpenAbout = onOpenAbout,
@@ -266,29 +270,52 @@ private val SECTIONS = listOf(
 )
 
 @Composable
+private fun SettingsSubtitle(note: String?) {
+    AutoSizeText(
+        text = note ?: "كل الإعدادات بتتحفظ على الجهاز وبتتطبق على طول — " + SaqoulaSettings.state.city.name,
+        color = Muted,
+        fontSize = 10.sp
+    )
+}
+
+@Composable
 private fun SectionRow(section: SettingsSection, selected: Boolean, onSelect: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
+    val bringIntoView = remember { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .bringIntoViewRequester(bringIntoView)
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
             .background(
                 color = when {
-                    selected -> Gold.copy(alpha = 0.16f)
+                    selected -> Gold.copy(alpha = 0.22f)
                     focused -> CardNavyHigh
                     else -> CardNavy
                 },
                 shape = shape,
             )
-            .border(1.dp, if (selected || focused) Gold else Line, shape)
-            .onFocusChanged { focused = it.isFocused }
+            .border(
+                width = if (selected || focused) 2.dp else 1.dp,
+                color = when {
+                    focused && !selected -> SoftWhite
+                    selected || focused -> Gold
+                    else -> Line
+                },
+                shape = shape,
+            )
+            .onFocusChanged {
+                focused = it.isFocused
+                if (it.isFocused) scope.launch { runCatching { bringIntoView.bringIntoView() } }
+            }
             .clickable { onSelect() }
             .padding(horizontal = SaqoulaSpace.S12, vertical = 6.dp),
     ) {
         AutoSizeText(
-            text = section.title,
+            text = if (selected) "✓ " + section.title else section.title,
             color = if (selected) Gold else SoftWhite,
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.Bold
@@ -301,6 +328,57 @@ private fun SectionRow(section: SettingsSection, selected: Boolean, onSelect: ()
     }
 }
 
+@Composable
+private fun SettingsChip(
+    label: String,
+    selected: Boolean = false,
+    modifier: Modifier = Modifier,
+    onAction: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val bringIntoView = remember { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
+    val shape = RoundedCornerShape(SaqoulaRadius.Pill)
+    Box(
+        modifier = modifier
+            .bringIntoViewRequester(bringIntoView)
+            .focusLift(focused, cornerRadius = SaqoulaRadius.Pill)
+            .pressBounce()
+            .background(
+                color = when {
+                    selected -> Gold.copy(alpha = 0.30f)
+                    focused -> CardNavyHigh
+                    else -> CardNavy
+                },
+                shape = shape,
+            )
+            .border(
+                width = if (selected || focused) 2.dp else 1.dp,
+                color = when {
+                    focused && !selected -> SoftWhite
+                    selected || focused -> Gold
+                    else -> Line
+                },
+                shape = shape,
+            )
+            .onFocusChanged {
+                focused = it.isFocused
+                if (it.isFocused) scope.launch { runCatching { bringIntoView.bringIntoView() } }
+            }
+            .clickable { onAction() }
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        AutoSizeText(
+            text = if (selected) "✓ " + label else label,
+            color = if (selected) Gold else SoftWhite,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+        )
+    }
+}
+
+
 // ----------------------------------------------------------------------
 // 1) الصلوات والأذان
 // ----------------------------------------------------------------------
@@ -309,6 +387,15 @@ private fun SectionRow(section: SettingsSection, selected: Boolean, onSelect: ()
 private fun PrayerSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
     val context = LocalContext.current
     val state = PrayerSettings.state
+    var soundLabels by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    LaunchedEffect(state) {
+        val snapshot = state
+        soundLabels = withContext(Dispatchers.IO) {
+            PrayerSettings.PRAYERS.associateWith { name ->
+                PrayerSounds.labelOf(context, snapshot.rule(name).soundId)
+            }
+        }
+    }
     SettingsCard(title = "إعدادات الصلوات والأذان") {
         AutoSizeText(
             text = "لكل صلاة لوحدها: تنبيه قبل، وقت الصلاة، الإقامة بعدّاد، وصوت الأذان — والكل بجدولة دقيقة على الجهاز.",
@@ -323,14 +410,17 @@ private fun PrayerSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
                     " • أذان " + (if (rule.adhanOn) "شغال" else "مقفول") +
                     " • إقامة " +
                     (if (rule.iqamaOn) "${rule.iqamaMinutes} د" else "مقفولة") +
-                    " • " + PrayerSounds.labelOf(context, rule.soundId),
+                    " • " + (soundLabels[name] ?: "…"),
                 color = if (rule.adhanOn) SoftWhite else Muted,
                 fontSize = 10.sp
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(label = "افتح إعدادات الصلوات", onAction = onOpen)
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(label = "افتح إعدادات الصلوات", onAction = onOpen)
+            SettingsChip(
                 label = if (state.rules.values.any { it.repeatFajr }) "تكرار الفجر شغال" else "تكرار الفجر مقفول",
                 selected = state.rules["الفجر"]?.repeatFajr == true,
                 onAction = {
@@ -338,7 +428,7 @@ private fun PrayerSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
                     onNote("ظبط تكرار الفجر من شاشة إعدادات الصلوات")
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "أعد جدولة التنبيهات",
                 onAction = {
                     PrayerAdhan.start(context)
@@ -355,38 +445,15 @@ private fun PrayerSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
             color = Gold,
             fontSize = SaqoulaType.caption,
         )
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            PrayerCities.list.take(7).forEachIndexed { index, city ->
+            PrayerCities.list.forEachIndexed { index, city ->
                 CityChip(city = city, selected = index == settings.cityIndex) {
                     SaqoulaSettings.setCity(context, index)
-                    onNote("مواقيت الصلاة بقت على " + city.name)
-                }
-            }
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-        ) {
-            PrayerCities.list.drop(7).take(7).forEachIndexed { offset, city ->
-                val index = offset + 7
-                CityChip(city = city, selected = index == settings.cityIndex) {
-                    SaqoulaSettings.setCity(context, index)
-                    onNote("مواقيت الصلاة بقت على " + city.name)
-                }
-            }
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-        ) {
-            PrayerCities.list.drop(14).forEachIndexed { offset, city ->
-                val index = offset + 14
-                CityChip(city = city, selected = index == settings.cityIndex) {
-                    SaqoulaSettings.setCity(context, index)
-                    onNote("مواقيت الصلاة بقت على " + city.name)
+                    onNote("مواقيت الصلاة بقت " + city.name)
                 }
             }
         }
@@ -395,7 +462,7 @@ private fun PrayerSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
 
 @Composable
 private fun CityChip(city: PrayerCity, selected: Boolean, onSelect: () -> Unit) {
-    ChipButton(label = city.name, selected = selected, onAction = onSelect)
+    SettingsChip(label = city.name, selected = selected, onAction = onSelect)
 }
 
 // ----------------------------------------------------------------------
@@ -407,6 +474,12 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
     val context = LocalContext.current
     val settings = SaqoulaSettings.state
     val prefs = AppPrefs.state
+    var fontAvailable by remember { mutableStateOf<Map<String, Boolean>>(emptyMap()) }
+    LaunchedEffect(Unit) {
+        fontAvailable = withContext(Dispatchers.IO) {
+            SaqoulaFonts.options.associate { it.id to SaqoulaFonts.isAvailable(context, it.id) }
+        }
+    }
 
     SettingsCard(title = "حجم الخط") {
         AutoSizeText(
@@ -414,9 +487,12 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
             color = Muted,
             fontSize = 10.sp
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
             listOf("صغير", "عادي", "كبير").forEachIndexed { level, label ->
-                ChipButton(
+                SettingsChip(
                     label = label,
                     selected = prefs.fontLevel == level,
                     onAction = {
@@ -429,8 +505,11 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "الساعة والتاريخ") {
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(
                 label = "12 ساعة",
                 selected = !prefs.clock24,
                 onAction = {
@@ -438,7 +517,7 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
                     onNote("الساعة بقت 12 ساعة")
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "24 ساعة",
                 selected = prefs.clock24,
                 onAction = {
@@ -446,7 +525,7 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
                     onNote("الساعة بقت 24 ساعة")
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = if (prefs.showSeconds) "الثواني: ظاهرة" else "الثواني: مخفية",
                 selected = prefs.showSeconds,
                 onAction = {
@@ -458,8 +537,11 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "الخلفية والحركة") {
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(
                 label = if (prefs.dimBackground) "شفافية الخلفية: شغالة" else "شفافية الخلفية: مقفولة",
                 selected = prefs.dimBackground,
                 onAction = {
@@ -467,7 +549,7 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
                     onNote(if (!prefs.dimBackground) "الخلفية بقت شفافة شوية" else "الشفافية اتقفلت")
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "الحركة: شغالة",
                 selected = settings.motionEnabled,
                 onAction = {
@@ -475,7 +557,7 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
                     onNote("الحركة شغالة")
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "الحركة: مقفولة",
                 selected = !settings.motionEnabled,
                 onAction = {
@@ -493,24 +575,30 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
             color = Muted,
             fontSize = 10.sp
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(label = "تصغير", onAction = { ScreenZoom.step(context, -ScreenZoom.STEP) })
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(label = "تصغير", onAction = { ScreenZoom.step(context, -ScreenZoom.STEP) })
             listOf(95, 97, 100, 103, 105).forEach { value ->
-                ChipButton(
+                SettingsChip(
                     label = value.toString() + "%",
                     selected = ScreenZoom.percent == value,
                     onAction = { ScreenZoom.set(context, value) },
                 )
             }
-            ChipButton(label = "تكبير", onAction = { ScreenZoom.step(context, ScreenZoom.STEP) })
+            SettingsChip(label = "تكبير", onAction = { ScreenZoom.step(context, ScreenZoom.STEP) })
         }
-        ChipButton(label = "رجّع 100%", onAction = { ScreenZoom.set(context, 100) })
+        SettingsChip(label = "رجّع 100%", onAction = { ScreenZoom.set(context, 100) })
     }
 
     SettingsCard(title = "الثيم") {
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
             SaqoulaPalettes.all.forEach { palette ->
-                ChipButton(
+                SettingsChip(
                     label = palette.label,
                     selected = SaqoulaLook.themeId == palette.id,
                     onAction = {
@@ -523,10 +611,13 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "الخط") {
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
             SaqoulaFonts.options.forEach { option ->
-                val available = SaqoulaFonts.isAvailable(context, option.id)
-                ChipButton(
+                val available = fontAvailable[option.id] ?: true
+                SettingsChip(
                     label = if (available) option.label else option.label + " (مش متاح)",
                     selected = SaqoulaLook.fontId == option.id,
                     onAction = {
@@ -568,7 +659,7 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-            ChipButton(
+            SettingsChip(
                 label = "حفظ",
                 onAction = {
                     SaqoulaSettings.setUserName(context, draftName)
@@ -607,9 +698,12 @@ private fun DataSection(onNote: (String?) -> Unit) {
             color = Muted,
             fontSize = 10.sp
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
             AppPrefs.REFRESH_OPTIONS.forEach { minutes ->
-                ChipButton(
+                SettingsChip(
                     label = "$minutes دقيقة",
                     selected = prefs.refreshMinutes == minutes,
                     onAction = {
@@ -627,8 +721,11 @@ private fun DataSection(onNote: (String?) -> Unit) {
             color = Muted,
             fontSize = 10.sp
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(
                 label = "مفتوح",
                 selected = prefs.liveEnabled,
                 onAction = {
@@ -636,7 +733,7 @@ private fun DataSection(onNote: (String?) -> Unit) {
                     onNote("التحديث اللحظي شغال")
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "مقفول",
                 selected = !prefs.liveEnabled,
                 onAction = {
@@ -645,7 +742,7 @@ private fun DataSection(onNote: (String?) -> Unit) {
                 },
             )
             AppPrefs.LIVE_OPTIONS.forEach { seconds ->
-                ChipButton(
+                SettingsChip(
                     label = "كل $seconds ث",
                     selected = prefs.liveSeconds == seconds,
                     onAction = {
@@ -663,8 +760,11 @@ private fun DataSection(onNote: (String?) -> Unit) {
             color = Gold,
             fontSize = SaqoulaType.caption
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(
                 label = "امسح البيانات",
                 onAction = {
                     scope.launch {
@@ -674,7 +774,7 @@ private fun DataSection(onNote: (String?) -> Unit) {
                     }
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "امسح الصور",
                 onAction = {
                     scope.launch {
@@ -685,7 +785,7 @@ private fun DataSection(onNote: (String?) -> Unit) {
                     }
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "امسح كل حاجة",
                 onAction = {
                     scope.launch {
@@ -704,21 +804,29 @@ private fun DataSection(onNote: (String?) -> Unit) {
     var backupPath by remember { mutableStateOf<String?>(null) }
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
-            onNote(SettingsBackup.import(context, uri).message)
+            scope.launch {
+                val message = withContext(Dispatchers.IO) { SettingsBackup.import(context, uri).message }
+                onNote(message)
+            }
         }
     }
     SettingsCard(title = "نسخة احتياطية للإعدادات") {
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(
                 label = "تصدير الإعدادات",
                 onAction = {
-                    val outcome = SettingsBackup.export(context)
-                    backupPath = outcome.path
-                    onNote(outcome.message)
-                    if (outcome.ok) SettingsBackup.share(context, File(outcome.path))
+                    scope.launch {
+                        val outcome = withContext(Dispatchers.IO) { SettingsBackup.export(context) }
+                        backupPath = outcome.path
+                        onNote(outcome.message)
+                        if (outcome.ok) SettingsBackup.share(context, File(outcome.path))
+                    }
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "استيراد",
                 onAction = {
                     onNote(null)
@@ -751,9 +859,12 @@ private fun FavoritesSection(onNote: (String?) -> Unit) {
             fontSize = 10.sp
         )
         val options = (listOf("ريال مدريد") + teams).distinctBy { FavoritesRepository.normalize(it) }
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
             options.take(6).forEach { team ->
-                ChipButton(
+                SettingsChip(
                     label = team,
                     selected = FavoritesRepository.sameTeam(prefs.favoriteTeam, team),
                     onAction = {
@@ -776,21 +887,20 @@ private fun FavoritesSection(onNote: (String?) -> Unit) {
             color = Muted,
             fontSize = 10.sp
         )
-        AppPrefs.COMPETITIONS.chunked(3).forEach { row ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
-            ) {
-                row.forEach { name ->
-                    ChipButton(
-                        label = name,
-                        selected = prefs.favoriteCompetitions.any { it == name },
-                        onAction = {
-                            AppPrefs.toggleCompetition(context, name)
-                            onNote("بطولاتك المفضلة اتحدثت")
-                        },
-                    )
-                }
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            AppPrefs.COMPETITIONS.forEach { name ->
+                SettingsChip(
+                    label = name,
+                    selected = prefs.favoriteCompetitions.any { it == name },
+                    onAction = {
+                        AppPrefs.toggleCompetition(context, name)
+                        onNote("بطولاتك المفضلة اتحدثت")
+                    },
+                )
             }
         }
     }
@@ -805,45 +915,62 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
     val context = LocalContext.current
     val settings = SaqoulaSettings.state
     val prefs = AppPrefs.state
+    val scope = rememberCoroutineScope()
+    val lifecycleOwner = LocalLifecycleOwner.current
     var granted by remember { mutableStateOf(false) }
     var scheduled by remember { mutableStateOf(0) }
     var exactOk by remember { mutableStateOf(true) }
+    var loaded by remember { mutableStateOf(false) }
+    var refreshTick by remember { mutableStateOf(0) }
 
-    LaunchedEffect(Unit) {
-        while (true) {
-            // 0.90.30: قراءة حالة النظام والـSharedPreferences في الخلفية مش على خيط الواجهة.
-            val fresh = withContext(Dispatchers.IO) {
-                val post = SaqoulaNotifications.canPost(context)
-                val count = MatchAlerts.count(context)
-                val exact = Alarms.exactAllowed(context)
-                val saved = AlertStore.savedState(context)
-                if (saved != AlertStore.currentState(context)) {
-                    AlertStore.recordCurrentState(context)
-                }
-                Triple(post, count, exact)
-            }
-            if (granted != fresh.first) granted = fresh.first
-            if (scheduled != fresh.second) scheduled = fresh.second
-            if (exactOk != fresh.third) exactOk = fresh.third
-            delay(3_000)
+    // 0.90.37: مفيش حلقة تيك — بنقرا الحالة مرة عند الفتح وكل رجوع للتطبيق (onResume).
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) refreshTick += 1
         }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    LaunchedEffect(refreshTick) {
+        val fresh = withContext(Dispatchers.IO) {
+            val post = SaqoulaNotifications.canPost(context)
+            val count = MatchAlerts.count(context)
+            val exact = Alarms.exactAllowed(context)
+            val saved = AlertStore.savedState(context)
+            if (saved != AlertStore.currentState(context)) {
+                AlertStore.recordCurrentState(context)
+            }
+            Triple(post, count, exact)
+        }
+        granted = fresh.first
+        scheduled = fresh.second
+        exactOk = fresh.third
+        loaded = true
     }
 
     SettingsCard(title = "حالة الإشعارات") {
         Text(
-            text = if (granted) "الإشعارات شغالة — هنبلغك بالمباريات وبوقت الأذان" else "الإشعارات مقفولة من النظام",
+            text = when {
+                !loaded -> "بنتحقق من حالة الإشعارات…"
+                granted -> "الإشعارات شغالة — هنبلغك بالمباريات وبوقت الأذان"
+                else -> "الإشعارات مقفولة من النظام"
+            },
             color = if (granted) Success else Live,
             fontSize = SaqoulaType.body,
             fontWeight = FontWeight.Bold,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            if (!granted) {
-                ChipButton(label = "افتح إعدادات الإشعارات", onAction = { openNotificationSettings(context) })
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            if (loaded && !granted) {
+                SettingsChip(label = "افتح إعدادات الإشعارات", onAction = { openNotificationSettings(context) })
             }
-            if (!exactOk) {
-                ChipButton(label = "افتح إعدادات المنبّهات", onAction = { openExactAlarmSettings(context) })
+            if (loaded && !exactOk) {
+                SettingsChip(label = "افتح إعدادات المنبّهات", onAction = { openExactAlarmSettings(context) })
             }
-            ChipButton(
+            SettingsChip(
                 label = if (prefs.alertSound) "الصوت: شغال" else "الصوت: صامت",
                 selected = prefs.alertSound,
                 onAction = {
@@ -855,28 +982,37 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "تنبيهات المباريات") {
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(
                 label = "تشغيل",
                 selected = settings.matchAlertsEnabled,
                 onAction = {
                     SaqoulaSettings.setMatchAlertsEnabled(context, true)
-                    scheduled = MatchAlerts.count(context)
+                    scope.launch {
+                        scheduled = withContext(Dispatchers.IO) { MatchAlerts.count(context) }
+                    }
                     onNote("تنبيهات المباريات شغالة")
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "إيقاف",
                 selected = !settings.matchAlertsEnabled,
                 onAction = {
                     SaqoulaSettings.setMatchAlertsEnabled(context, false)
-                    MatchAlerts.clearAll(context)
-                    scheduled = MatchAlerts.count(context)
+                    scope.launch {
+                        scheduled = withContext(Dispatchers.IO) {
+                            MatchAlerts.clearAll(context)
+                            MatchAlerts.count(context)
+                        }
+                    }
                     onNote("تنبيهات المباريات اتقفلت وكل المجدول اتلغى")
                 },
             )
             AppPrefs.LEAD_OPTIONS.forEach { minutes ->
-                ChipButton(
+                SettingsChip(
                     label = "قبل $minutes د",
                     selected = prefs.matchLeadMinutes == minutes,
                     onAction = {
@@ -898,8 +1034,11 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "إشعارات الأخبار") {
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(
                 label = "مفتوحة",
                 selected = prefs.newsAlerts,
                 onAction = {
@@ -907,7 +1046,7 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
                     onNote("إشعارات الأخبار شغالة")
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "مقفولة",
                 selected = !prefs.newsAlerts,
                 onAction = {
@@ -924,17 +1063,24 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
             color = Muted,
             fontSize = 10.sp
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
             PrayerAlerts.PRAYERS.forEach { name ->
                 val enabled = settings.prayerEnabled(name)
-                ChipButton(
+                SettingsChip(
                     label = name,
                     selected = enabled,
                     onAction = {
                         SaqoulaSettings.setPrayerEnabled(context, name, !enabled)
-                        PrayerAlerts.reschedule(context)
-                        PrayerAdhan.schedule(context)
-                        if (!enabled) SaqoulaNotifications.cancel(context, PrayerAlerts.notificationId(name))
+                        scope.launch {
+                            withContext(Dispatchers.IO) {
+                                PrayerAlerts.reschedule(context)
+                                PrayerAdhan.schedule(context)
+                                if (!enabled) SaqoulaNotifications.cancel(context, PrayerAlerts.notificationId(name))
+                            }
+                        }
                         onNote(if (enabled) "تنبيه $name اتقفل" else "تنبيه $name شغال")
                     },
                 )
@@ -943,46 +1089,62 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "ملخص الصباح") {
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(
                 label = "تشغيل",
                 selected = settings.morningBriefEnabled,
                 onAction = {
                     SaqoulaSettings.setMorningBriefEnabled(context, true)
-                    MorningBrief.schedule(context)
+                    scope.launch {
+                        withContext(Dispatchers.IO) { MorningBrief.schedule(context) }
+                    }
                     onNote("ملخص الصباح شغال — الساعة ${settings.morningBriefHour}:00")
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "إيقاف",
                 selected = !settings.morningBriefEnabled,
                 onAction = {
                     SaqoulaSettings.setMorningBriefEnabled(context, false)
-                    MorningBrief.schedule(context)
-                    SaqoulaNotifications.cancel(context, MORNING_BRIEF_ID)
+                    scope.launch {
+                        withContext(Dispatchers.IO) {
+                            MorningBrief.schedule(context)
+                            SaqoulaNotifications.cancel(context, MORNING_BRIEF_ID)
+                        }
+                    }
                     onNote("ملخص الصباح اتقفل")
                 },
             )
             listOf(5, 6, 7, 8, 9, 10, 11).forEach { hour ->
-                ChipButton(
+                SettingsChip(
                     label = "$hour ص",
                     selected = settings.morningBriefHour == hour,
                     onAction = {
                         SaqoulaSettings.setMorningBriefHour(context, hour)
-                        MorningBrief.schedule(context)
+                        scope.launch {
+                            withContext(Dispatchers.IO) { MorningBrief.schedule(context) }
+                        }
                         onNote("ميعاد ملخص الصباح بقى $hour:00")
                     },
                 )
             }
         }
-        ChipButton(
+        SettingsChip(
             label = "اعرضه دلوقتي",
             onAction = {
-                MorningBrief.preview(context)
-                onNote(
-                    if (SaqoulaNotifications.canPost(context)) "الإشعار طلع — شوفه في شريط الإشعارات"
-                    else "الإشعارات مقفولة من النظام، افتحها من فوق",
-                )
+                scope.launch {
+                    val canPost = withContext(Dispatchers.IO) {
+                        MorningBrief.preview(context)
+                        SaqoulaNotifications.canPost(context)
+                    }
+                    onNote(
+                        if (canPost) "الإشعار طلع — شوفه في شريط الإشعارات"
+                        else "الإشعارات مقفولة من النظام، افتحها من فوق",
+                    )
+                }
             },
         )
     }
@@ -994,15 +1156,19 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
 
 @Composable
 private fun IptvSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
+    val scope = rememberCoroutineScope()
     SettingsCard(title = "القوايم والحسابات") {
         AutoSizeText(
             text = "شاشة IPTV فيها إضافة الحسابات (Xtream) واستيراد القوايم من ملف، وقنوات كل الحسابات مجمّعة في الجسر.",
             color = Muted,
             fontSize = 10.sp
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(label = "افتح إدارة IPTV", onAction = onOpen)
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(label = "افتح إدارة IPTV", onAction = onOpen)
+            SettingsChip(
                 label = "استيراد من ملف",
                 onAction = {
                     onOpen()
@@ -1018,11 +1184,13 @@ private fun IptvSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
             color = Muted,
             fontSize = 10.sp
         )
-        ChipButton(
+        SettingsChip(
             label = "امسح فهرس القنوات",
             onAction = {
-                val freed = DataCache.clear()
-                onNote("اتمسح فهرس القنوات وكاش البيانات (" + formatBytes(freed) + ") — هيتعاد بناه لوحده")
+                scope.launch {
+                    val freed = withContext(Dispatchers.IO) { DataCache.clear() }
+                    onNote("اتمسح فهرس القنوات وكاش البيانات (" + formatBytes(freed) + ") — هيتعاد بناه لوحده")
+                }
             },
         )
     }
@@ -1036,15 +1204,19 @@ private fun IptvSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
 private fun MediaSection(onNote: (String?) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var folderName by remember { mutableStateOf(MediaLibrary.savedName(context)) }
+    var folderName by remember { mutableStateOf<String?>(null) }
     var count by remember { mutableStateOf<Int?>(null) }
+
+    LaunchedEffect(Unit) {
+        folderName = withContext(Dispatchers.IO) { MediaLibrary.savedName(context) }
+    }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) {
-            val persisted = MediaLibrary.remember(context, uri)
-            folderName = MediaLibrary.savedName(context)
-            onNote(if (persisted) "المجلد اتحفظ" else "المجلد اتحفظ — بس النظام مدّاش إذن دائم")
             scope.launch {
+                val persisted = withContext(Dispatchers.IO) { MediaLibrary.remember(context, uri) }
+                folderName = withContext(Dispatchers.IO) { MediaLibrary.savedName(context) }
+                onNote(if (persisted) "المجلد اتحفظ" else "المجلد اتحفظ — بس النظام مدّاش إذن دائم")
                 count = withContext(Dispatchers.IO) { MediaLibrary.scan(context, uri).size }
             }
         }
@@ -1056,29 +1228,37 @@ private fun MediaSection(onNote: (String?) -> Unit) {
             color = if (folderName == null) Muted else Gold,
             fontSize = SaqoulaType.caption
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(label = "اختار مجلد", onAction = { picker.launch(null) })
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(label = "اختار مجلد", onAction = { picker.launch(null) })
+            SettingsChip(
                 label = "إعادة الفحص",
                 onAction = {
-                    val folder = MediaLibrary.savedFolder(context)
-                    if (folder == null) {
-                        onNote("اختار مجلد الأول")
-                    } else {
-                        scope.launch {
-                            count = withContext(Dispatchers.IO) { MediaLibrary.scan(context, folder).size }
-                            onNote("اتفحص المجلد: " + (count ?: 0) + " ملف")
+                    scope.launch {
+                        val scanned = withContext(Dispatchers.IO) {
+                            val folder = MediaLibrary.savedFolder(context)
+                            if (folder == null) null else MediaLibrary.scan(context, folder).size
+                        }
+                        if (scanned == null) {
+                            onNote("اختار مجلد الأول")
+                        } else {
+                            count = scanned
+                            onNote("اتفحص المجلد: $scanned ملف")
                         }
                     }
                 },
             )
-            ChipButton(
+            SettingsChip(
                 label = "امسح المجلد",
                 onAction = {
-                    MediaLibrary.forget(context)
-                    folderName = null
-                    count = null
-                    onNote("المجلد اتشال")
+                    scope.launch {
+                        withContext(Dispatchers.IO) { MediaLibrary.forget(context) }
+                        folderName = null
+                        count = null
+                        onNote("المجلد اتشال")
+                    }
                 },
             )
         }
@@ -1100,7 +1280,14 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
     val scope = rememberCoroutineScope()
     val status = Updater.status
     var installNote by remember { mutableStateOf<String?>(null) }
+    var canInstall by remember { mutableStateOf<Boolean?>(null) }
     val lastCheck = Updater.lastCheckLabel()
+
+    LaunchedEffect(status) {
+        if (status is UpdateStatus.Ready) {
+            canInstall = withContext(Dispatchers.IO) { Updater.canInstall(context) }
+        }
+    }
 
     SettingsCard(title = "التحديث الذاتي") {
         AutoSizeText(
@@ -1136,8 +1323,11 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
                 fontSize = SaqoulaType.body
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
-            ChipButton(
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(
                 label = "فحص التحديث",
                 onAction = {
                     installNote = null
@@ -1146,7 +1336,7 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
             )
             if (status is UpdateStatus.Available) {
                 val info = status.info
-                ChipButton(
+                SettingsChip(
                     label = "تنزيل",
                     onAction = {
                         installNote = null
@@ -1156,17 +1346,17 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
             }
             if (status is UpdateStatus.Ready) {
                 val file = status.file
-                if (!Updater.canInstall(context)) {
-                    ChipButton(label = "اسمح بالتثبيت", onAction = { Updater.openInstallPermission(context) })
+                if (canInstall == false) {
+                    SettingsChip(label = "اسمح بالتثبيت", onAction = { Updater.openInstallPermission(context) })
                 }
-                ChipButton(
+                SettingsChip(
                     label = "تثبيت",
                     onAction = {
                         installNote = Updater.install(context, file) ?: "فتحنا المثبّت — كمّل من الشاشة اللي طلعت"
                     },
                 )
             }
-            ChipButton(
+            SettingsChip(
                 label = "سجل التغييرات",
                 onAction = {
                     openLink(context, RELEASES_URL)
@@ -1198,7 +1388,7 @@ private fun SystemSection(
             fontSize = 10.sp
         )
         AccessibilityShortcut(enabled = accessibility)
-        ChipButton(label = "فعّل الشاشة الرئيسية", onAction = onOpenHomeSetup)
+        SettingsChip(label = "فعّل الشاشة الرئيسية", onAction = onOpenHomeSetup)
     }
 
     HomeAliasCard()
@@ -1209,7 +1399,7 @@ private fun SystemSection(
             color = Muted,
             fontSize = 10.sp
         )
-        ChipButton(label = "افتح فحص النظام", onAction = onOpenDiagnostics)
+        SettingsChip(label = "افتح فحص النظام", onAction = onOpenDiagnostics)
     }
 
     SettingsCard(title = "عن التطبيق") {
@@ -1223,7 +1413,7 @@ private fun SystemSection(
             color = Muted,
             fontSize = 10.sp
         )
-        ChipButton(label = "افتح صفحة عن التطبيق", onAction = onOpenAbout)
+        SettingsChip(label = "افتح صفحة عن التطبيق", onAction = onOpenAbout)
     }
 }
 
