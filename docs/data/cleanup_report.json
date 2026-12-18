@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T23:02:46+02:00",
+ "updated_at": "2026-12-19T00:46:32+02:00",
  "rule": "التنظيف بيشيل اللي ميت بس: صف مكرر، حقل تزييني فاضي في كل الصفوف (SAFE_STRIP)، ورابط بيرجع 404/410. حقول التطبيق الأساسية ما بتتشالش. مفيش حقل بيتملى بقيمة مخترعة.",
  "files": {
   "fixtures.json#matches": {
@@ -30,138 +30,21 @@
  "duplicates": [],
  "duplicates_merged": 0,
  "fields_merged": 0,
- "fields_removed": [
-  {
-   "file": "fixtures.json#results",
-   "fields": [
-    "platform",
-    "platform_ar"
-   ]
-  },
-  {
-   "file": "fixtures_upcoming.json#matches",
-   "fields": [
-    "platform",
-    "platform_ar"
-   ]
-  },
-  {
-   "file": "results_recent.json#matches",
-   "fields": [
-    "platform",
-    "platform_ar"
-   ]
-  },
-  {
-   "file": "matches.json",
-   "fields": [
-    "referee_ar"
-   ]
-  }
- ],
- "fields_removed_count": 7,
+ "fields_removed": [],
+ "fields_removed_count": 0,
  "links_checked": 300,
  "links_dead": [],
  "links_removed": 0,
  "assets_missing": [],
  "assets_removed": 0,
  "errors": [],
- "bad_names_cleaned": [
-  {
-   "scope": "matches",
-   "game_id": 4732583,
-   "field": "referee_ar",
-   "old": "روزاريو الهاوية",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "matches",
-   "game_id": 4755303,
-   "field": "referee_ar",
-   "old": "ماكس هنا",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "matches",
-   "game_id": 4755304,
-   "field": "referee_ar",
-   "old": "ضرر أوسمرز",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "results",
-   "game_id": 4828845,
-   "field": "commentator",
-   "old": "تعليق انجليزي",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "results",
-   "game_id": 4828845,
-   "field": "commentator_ar",
-   "old": "تعليق انجليزي",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "results",
-   "game_id": 4828845,
-   "field": "channels[].commentator",
-   "old": "تعليق انجليزي",
-   "new": null,
-   "why": "اسم معلق مشوه"
-  },
-  {
-   "scope": "results",
-   "game_id": 4906049,
-   "field": "referee_ar",
-   "old": "سيد الألماني",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "results",
-   "game_id": 4906033,
-   "field": "referee",
-   "old": "Isidro Díaz de Mera Escuderos",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "results",
-   "game_id": 4906033,
-   "field": "referee_ar",
-   "old": "إيسيدرو دياز دي ميرا إسكوديروس",
-   "new": null,
-   "why": "اسم مشبه للجملة/رقم/رمز"
-  },
-  {
-   "scope": "results",
-   "game_id": 4906033,
-   "field": "channel",
-   "old": "إم بي سي شاهد رياضة · تطبيق",
-   "new": null,
-   "why": "اسم قناة مشوه"
-  },
-  {
-   "scope": "results",
-   "game_id": 4906033,
-   "field": "channel_ar",
-   "old": "إم بي سي شاهد رياضة · تطبيق",
-   "new": null,
-   "why": "اسم قناة مشوه"
-  }
- ],
+ "bad_names_cleaned": [],
  "totals": {
   "rows_before": 334,
   "rows_after": 334,
   "duplicates_merged": 0,
   "fields_merged": 0,
-  "fields_removed": 7,
+  "fields_removed": 0,
   "links_checked": 300,
   "links_removed": 0,
   "assets_removed": 0

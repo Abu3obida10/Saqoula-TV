@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T23:02:45+02:00",
+ "updated_at": "2026-12-19T00:46:31+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -8,32 +8,28 @@
  "fetch": [
   "worker: fetched"
  ],
- "cache_entries": 623,
+ "cache_entries": 625,
  "cache": {
-  "worker_entries": 572,
+  "worker_entries": 574,
   "livefeed_entries": 43
  },
  "fixtures_rows": 75,
  "upcoming_rows": 67,
  "coverage_week": {
   "before": {
-   "window_from": "2026-12-18",
-   "window_to": "2026-12-25",
-   "matches": 75,
-   "with_commentator": 32,
-   "percent": 42.7,
+   "window_from": "2026-12-19",
+   "window_to": "2026-12-26",
+   "matches": 67,
+   "with_commentator": 33,
+   "percent": 49.3,
    "by_day": {
-    "2026-12-18": {
-     "matches": 8,
-     "with": 6
-    },
     "2026-12-19": {
      "matches": 26,
-     "with": 12
+     "with": 18
     },
     "2026-12-20": {
      "matches": 23,
-     "with": 12
+     "with": 13
     },
     "2026-12-21": {
      "matches": 4,
@@ -58,23 +54,19 @@
    }
   },
   "after": {
-   "window_from": "2026-12-18",
-   "window_to": "2026-12-25",
-   "matches": 75,
-   "with_commentator": 32,
-   "percent": 42.7,
+   "window_from": "2026-12-19",
+   "window_to": "2026-12-26",
+   "matches": 67,
+   "with_commentator": 33,
+   "percent": 49.3,
    "by_day": {
-    "2026-12-18": {
-     "matches": 8,
-     "with": 6
-    },
     "2026-12-19": {
      "matches": 26,
-     "with": 12
+     "with": 18
     },
     "2026-12-20": {
      "matches": 23,
-     "with": 12
+     "with": 13
     },
     "2026-12-21": {
      "matches": 4,

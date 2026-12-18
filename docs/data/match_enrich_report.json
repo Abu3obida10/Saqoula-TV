@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T23:02:46+02:00",
+ "updated_at": "2026-12-19T00:46:31+02:00",
  "rule": "القناة بتتربط بتردداتها وأقمارها من docs/data/channels.json بس. الحقول العربية بتتعبّى من مصدر حقيقي بس (officials / live-feed / match_previews / worker match_center+match_channels / قيمة عربية موجودة أصلاً في نفس الصف أو لنفس الاستاد). مفيش تأليف ولا تخمين.",
  "sources": {
   "channels.json": "docs/data/channels.json",
@@ -18,23 +18,11 @@
   "channels_with_frequency": 758
  },
  "duplicate_center_keys_skipped": 0,
- "channels_added": 3,
+ "channels_added": 0,
  "channel_objects_filled": 0,
- "satellites_added": 6,
- "fields_filled": {
-  "fixtures.json": {
-   "commentator_ar": 7,
-   "referee_ar": 3
-  },
-  "fixtures_upcoming.json": {
-   "commentator_ar": 7,
-   "referee_ar": 2
-  }
- },
- "filled_by_source": {
-  "worker:match_center": 19,
-  "channels.json": 3
- },
+ "satellites_added": 0,
+ "fields_filled": {},
+ "filled_by_source": {},
  "before": {
   "fixtures.json": {
    "matches": 75,
@@ -47,8 +35,8 @@
     "pct": 80.0
    },
    "commentator_ar": {
-    "count": 30,
-    "pct": 40.0
+    "count": 37,
+    "pct": 49.3
    },
    "referee_ar": {
     "count": 39,
@@ -70,12 +58,12 @@
     "pct": 77.6
    },
    "commentator_ar": {
-    "count": 24,
-    "pct": 35.8
+    "count": 31,
+    "pct": 46.3
    },
    "referee_ar": {
-    "count": 14,
-    "pct": 20.9
+    "count": 16,
+    "pct": 23.9
    },
    "venue_ar": {
     "count": 61,
@@ -85,12 +73,12 @@
   "results_recent.json": {
    "matches": 65,
    "channels": {
-    "count": 59,
-    "pct": 90.8
+    "count": 62,
+    "pct": 95.4
    },
    "with_satellites": {
-    "count": 39,
-    "pct": 60.0
+    "count": 41,
+    "pct": 63.1
    },
    "commentator_ar": {
     "count": 55,
@@ -122,8 +110,8 @@
     "pct": 49.3
    },
    "referee_ar": {
-    "count": 42,
-    "pct": 56.0
+    "count": 39,
+    "pct": 52.0
    },
    "venue_ar": {
     "count": 69,
