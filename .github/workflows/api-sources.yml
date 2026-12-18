@@ -1,0 +1,95 @@
+name: API sources (ESPN + FotMob)
+
+# المصادر المفتوحة من دليل football_live_apis_and_egypt_sources.txt:
+#   - ESPN Hidden API: scoreboard ±7 أيام + standings + teams + summary + officials
+#   - FotMob Public API: direct endpoints + images.fotmob.com
+# الجدولة: كل 10 دقايق تحديث لايف سريع (اليوم فقط)، وكل ساعة التشغيلة الكاملة.
+# ملفات الشغل: scripts/espn_api.py و scripts/fotmob_api.py — scripts/ و docs/data/ بس.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "live / full / fotmob"
+        required: false
+        default: "full"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: api-sources
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run API collectors
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ github.event.schedule }}" = "*/10 * * * *" ]; then
+              MODE=live
+            else
+              MODE=full
+            fi
+          fi
+          echo "MODE=$MODE"
+          python -m py_compile scripts/espn_api.py scripts/fotmob_api.py
+          if [ "$MODE" = "live" ]; then
+            timeout 240 python scripts/espn_api.py --live || true
+          elif [ "$MODE" = "fotmob" ]; then
+            timeout 300 python scripts/fotmob_api.py --full || true
+          else
+            timeout 900 python scripts/espn_api.py --full || true
+            timeout 300 python scripts/fotmob_api.py --full || true
+          fi
+          python - <<'PY' || true
+          import json, pathlib
+          for name in ("espn_api_report.json", "fotmob_api_report.json"):
+              p = pathlib.Path("docs/data") / name
+              if not p.exists():
+                  continue
+              d = json.loads(p.read_text(encoding="utf-8"))
+              if name.startswith("espn"):
+                  print("ESPN:", d.get("mode"), "events", d.get("events_total"), "http", d.get("http_statuses"),
+                        "fixtures", d.get("fixtures"), "upcoming", d.get("upcoming"), "results", d.get("results"),
+                        "standings", d.get("standings"), "teams", d.get("teams"), "scorers", d.get("scorers"))
+              else:
+                  print("FotMob:", "http", d.get("http_statuses"), "days_ok", d.get("matches_days_ok"),
+                        "images", d.get("images_verified"), "merged", d.get("merged"))
+          PY
+
+      - name: Commit data
+        run: |
+          git config user.name "saqoula-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          if git diff --staged --quiet; then
+            echo "no data changes"
+            exit 0
+          fi
+          git commit -m "data: ESPN + FotMob API refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git pull --rebase --autostash -X ours origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 15
+          done
+          echo "تعذر الدفع بعد 5 محاولات"
+          exit 1
