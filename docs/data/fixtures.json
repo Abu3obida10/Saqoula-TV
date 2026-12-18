@@ -674,7 +674,7 @@
     "goals_against": 31,
     "rows_in_table": 18
    },
-   "commentator": "ثمانية 1",
+   "commentator": null,
    "commentator_ar": null,
    "commentator_ar_source": "commentator"
   },
@@ -2315,9 +2315,10 @@
    "home_score": 0,
    "away_score": 0,
    "venue": "Via Del Mare",
-   "venue_ar": null,
+   "venue_ar": "Via Del Mare",
    "channel": null,
-   "source": "espn"
+   "source": "espn",
+   "venue_ar_source": "match_previews.json"
   },
   {
    "game_id": 4886676,
@@ -4884,9 +4885,10 @@
    "home_score": 0,
    "away_score": 0,
    "venue": "BC Place",
-   "venue_ar": null,
+   "venue_ar": "BC Place",
    "channel": null,
-   "source": "espn"
+   "source": "espn",
+   "venue_ar_source": "match_previews.json"
   },
   {
    "game_id": 4741949,
@@ -10655,7 +10657,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "محمد بركات",
      "kind": "tv",
      "satellites": [
       {
@@ -10688,7 +10690,9 @@
    "referee_ar": null,
    "goals": [],
    "channel_en": "beIN Sports MENA 3",
-   "espn_id": "401882759"
+   "espn_id": "401882759",
+   "commentator_ar": "محمد بركات",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4732581,
@@ -11197,7 +11201,7 @@
      "name_en": "beIN Sports MENA 4",
      "channel_id": "beinsports4",
      "platform": null,
-     "commentator": null,
+     "commentator": "محمد المبروكي",
      "kind": "tv",
      "satellites": [
       {
@@ -11487,7 +11491,9 @@
    },
    "goals": [],
    "channel_en": "beIN Sports MENA 4",
-   "espn_id": "401879198"
+   "espn_id": "401879198",
+   "commentator_ar": "محمد المبروكي",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4741948,
@@ -12177,7 +12183,7 @@
      "name_en": "beIN Sports Xtra 3",
      "channel_id": "beinsportsxtra3",
      "platform": null,
-     "commentator": null,
+     "commentator": "جواد بدة",
      "kind": "tv",
      "satellites": [
       {
@@ -12207,7 +12213,9 @@
    "channel_en": "beIN Sports Xtra 3",
    "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/18960",
    "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/71330",
-   "espn_id": "401932097"
+   "espn_id": "401932097",
+   "commentator_ar": "جواد بدة",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886720,
@@ -12929,7 +12937,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "سمير اليعقوبي",
      "kind": "tv",
      "satellites": [
       {
@@ -12962,7 +12970,9 @@
    "referee_ar": null,
    "goals": [],
    "channel_en": "beIN Sports MENA 3",
-   "espn_id": "401882761"
+   "espn_id": "401882761",
+   "commentator_ar": "سمير اليعقوبي",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4750752,
@@ -13014,7 +13024,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -13047,7 +13057,9 @@
    "referee_ar": null,
    "goals": [],
    "channel_en": "beIN Sports MENA 3",
-   "espn_id": "401882766"
+   "espn_id": "401882766",
+   "commentator_ar": "عبدالله الغامدي",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4755301,
@@ -13373,7 +13385,7 @@
      "name_en": "Thmanyah 4K",
      "channel_id": "thmanyah4k",
      "platform": null,
-     "commentator": null,
+     "commentator": "محمد بركات",
      "kind": "tv",
      "satellites": [
       {
@@ -13415,7 +13427,9 @@
    ],
    "channel_en": "Thmanyah 4K",
    "home_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/algeria/USM_Alger.svg",
-   "espn_id": "401932115"
+   "espn_id": "401932115",
+   "commentator_ar": "محمد بركات",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4732590,
@@ -14268,7 +14282,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "tv",
      "satellites": [
       {
@@ -14293,7 +14307,9 @@
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-   "channel_en": "beIN Sports MENA 3"
+   "channel_en": "beIN Sports MENA 3",
+   "commentator_ar": "باسم الزير",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4804814,

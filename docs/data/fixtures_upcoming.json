@@ -5440,7 +5440,7 @@
    "channel_ar": "بي إن سبورت 3 HD",
    "channel_en": "beIN Sports MENA 3",
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "محمد بركات",
    "satellites": [
     {
      "satellite": "Eutelsat 8 West B",
@@ -5476,7 +5476,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "محمد بركات",
      "kind": "tv",
      "satellites": [
       {
@@ -5551,7 +5551,8 @@
     }
    },
    "source": "365scores.com",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4732581,
@@ -6116,7 +6117,7 @@
    "channel_ar": "بي إن سبورت 4",
    "channel_en": "beIN Sports MENA 4",
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "محمد المبروكي",
    "satellites": [
     {
      "satellite": "Eutelsat 8 West B",
@@ -6165,7 +6166,7 @@
      "name_en": "beIN Sports MENA 4",
      "channel_id": "beinsports4",
      "platform": null,
-     "commentator": null,
+     "commentator": "محمد المبروكي",
      "kind": "tv",
      "satellites": [
       {
@@ -6508,7 +6509,8 @@
     "home": 11,
     "away": 11,
     "source": "sportmonks"
-   }
+   },
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4741948,
@@ -7292,7 +7294,7 @@
    "channel_ar": "بي إن سبورت إكسترا 3",
    "channel_en": "beIN Sports Xtra 3",
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "جواد بدة",
    "satellites": [
     {
      "satellite": "Eutelsat 8 West B",
@@ -7328,7 +7330,7 @@
      "name_en": "beIN Sports Xtra 3",
      "channel_id": "beinsportsxtra3",
      "platform": null,
-     "commentator": null,
+     "commentator": "جواد بدة",
      "kind": "tv",
      "satellites": [
       {
@@ -7370,7 +7372,8 @@
    "source": "365scores.com",
    "channel_source": "history:b07fbf59f0",
    "channels_updated_at": "2026-12-17T21:15:00Z",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4886720,
@@ -8167,7 +8170,7 @@
    "channel_ar": "بي إن سبورت 3 HD",
    "channel_en": "beIN Sports MENA 3",
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "سمير اليعقوبي",
    "satellites": [
     {
      "satellite": "Eutelsat 8 West B",
@@ -8203,7 +8206,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "سمير اليعقوبي",
      "kind": "tv",
      "satellites": [
       {
@@ -8254,7 +8257,8 @@
     }
    },
    "source": "365scores.com",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4750752,
@@ -8274,7 +8278,7 @@
    "channel_ar": "بي إن سبورت 3 HD",
    "channel_en": "beIN Sports MENA 3",
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "عبدالله الغامدي",
    "satellites": [
     {
      "satellite": "Eutelsat 8 West B",
@@ -8310,7 +8314,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -8361,7 +8365,8 @@
     }
    },
    "source": "365scores.com",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4755301,
@@ -8689,7 +8694,7 @@
    "channel_ar": "ثمانية",
    "channel_en": "Thmanyah 4K",
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "محمد بركات",
    "satellites": [
     {
      "satellite": "Arabsat Badr 8",
@@ -8712,7 +8717,7 @@
      "name_en": "Thmanyah 4K",
      "channel_id": "thmanyah4k",
      "platform": null,
-     "commentator": null,
+     "commentator": "محمد بركات",
      "kind": "tv",
      "satellites": [
       {
@@ -8740,7 +8745,8 @@
    "expected_lineups": null,
    "source": "365scores.com",
    "channel_source": "worker:match_center",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4732590,
@@ -9706,7 +9712,7 @@
    "channel_ar": "بي إن سبورت 3 HD",
    "channel_en": "beIN Sports MENA 3",
    "commentator": null,
-   "commentator_ar": null,
+   "commentator_ar": "باسم الزير",
    "satellites": [
     {
      "satellite": "Eutelsat 8 West B",
@@ -9742,7 +9748,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "tv",
      "satellites": [
       {
@@ -9782,7 +9788,8 @@
    "lineups_available": null,
    "expected_lineups": null,
    "source": "365scores.com",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4804814,

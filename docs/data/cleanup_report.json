@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-18T18:35:50+02:00",
+ "updated_at": "2026-12-18T20:53:09+02:00",
  "rule": "التنظيف بيشيل اللي ميت بس: صف مكرر، حقل تزييني فاضي في كل الصفوف (SAFE_STRIP)، ورابط بيرجع 404/410. حقول التطبيق الأساسية ما بتتشالش. مفيش حقل بيتملى بقيمة مخترعة.",
  "files": {
   "fixtures.json#matches": {
-   "rows_before": 79,
+   "rows_before": 78,
    "rows_after": 78
   },
   "fixtures.json#results": {
@@ -27,39 +27,11 @@
    "rows_after": 59
   }
  },
- "duplicates": [
-  {
-   "file": "fixtures.json#matches",
-   "key": "ليفربول|توتنهام|2026-12-19",
-   "rows": 2,
-   "kept_game_id": 4741945
-  }
- ],
- "duplicates_merged": 1,
- "fields_merged": 5,
- "fields_removed": [
-  {
-   "file": "fixtures_upcoming.json#matches",
-   "fields": [
-    "platform",
-    "platform_ar"
-   ]
-  },
-  {
-   "file": "results_recent.json#matches",
-   "fields": [
-    "platform",
-    "platform_ar"
-   ]
-  },
-  {
-   "file": "matches.json",
-   "fields": [
-    "referee_ar"
-   ]
-  }
- ],
- "fields_removed_count": 5,
+ "duplicates": [],
+ "duplicates_merged": 0,
+ "fields_merged": 0,
+ "fields_removed": [],
+ "fields_removed_count": 0,
  "links_checked": 300,
  "links_dead": [],
  "links_removed": 0,
@@ -93,11 +65,11 @@
   }
  ],
  "totals": {
-  "rows_before": 331,
+  "rows_before": 330,
   "rows_after": 330,
-  "duplicates_merged": 1,
-  "fields_merged": 5,
-  "fields_removed": 5,
+  "duplicates_merged": 0,
+  "fields_merged": 0,
+  "fields_removed": 0,
   "links_checked": 300,
   "links_removed": 0,
   "assets_removed": 0
