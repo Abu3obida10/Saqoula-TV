@@ -126,7 +126,7 @@ internal fun ChannelWatchRow(
 }
 
 /**
- * نسخة كارت المباراة: سطر واحد صغير — القمر/التردد 9sp + اسم القناة + «شاهد».
+ * نسخة كارت المباراة: اسم القناة + «شاهد» بس — القمر/التردد في شاشة قنوات المباراة (0.90.30).
  * زر «شاهد» هو عنصر الفوكس هنا (الكارت نفسه بيفتح التفاصيل).
  */
 @Composable
@@ -143,18 +143,6 @@ internal fun ChannelCardWatch(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            if (!satellite.isNullOrBlank()) {
-                Text(
-                    text = satellite,
-                    color = Muted.copy(alpha = 0.9f),
-                    fontSize = 9.sp,
-                    lineHeight = 10.sp,
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.widthIn(max = 150.dp),
-                )
-            }
             Text(
                 text = refLtr(label),
                 color = Color(0xFFD9A54A),

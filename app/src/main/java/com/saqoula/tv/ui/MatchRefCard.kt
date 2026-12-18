@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,8 +24,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -34,6 +38,7 @@ import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.GameDetails
 import com.saqoula.tv.data.MatchGoal
+import com.saqoula.tv.data.ResultDetails
 import com.saqoula.tv.data.fetchedAtMillis
 import com.saqoula.tv.data.findTick
 import com.saqoula.tv.data.overlay
@@ -249,11 +254,11 @@ internal fun RefMatchCard(
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Start,
             )
-            // 0.61.0: القناة + قمرها/ترددها + زر «شاهد» (عنصر فوكس مستقل).
+            // 0.90.30: اسم القناة + زر «شاهد» بس — القمر/التردد في شاشة قنوات المباراة.
             ChannelCardWatch(
                 name = data.channel,
                 nameEn = data.channelEn,
-                satellite = data.satellite,
+                satellite = null,
             )
         }
     }
@@ -284,48 +289,64 @@ private fun refArabicName(raw: String): Boolean =
     raw.any { character -> character in '؀'..'ۿ' }
 
 /**
- * سطور أهداف فريق: صورة 14dp + الاسم + الدقيقة.
- * 0.61.2: هدفين في السطر بالظبط (مش السطر كله مكوّم) — والباقي سطر جديد.
+ * 0.90.30: سطر واحد أفقي للهدافين — 3 لاعيبة في السطر بفواصل «·» والدقيقة قبل
+ * الاسم («(29) Name»)، والخط بيصغر لوحده لو طويل، وأكتر من 3 بيظهر «+N».
  */
 @Composable
 private fun RefGoalLine(goals: List<RefGoalChip>, onStart: Boolean) {
-    goals.chunked(2).forEach { line ->
-        Row(
-            modifier = Modifier.fillMaxWidth().height(RefGoalRowHeight),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = if (onStart) Arrangement.Start else Arrangement.End,
-        ) {
-            line.forEachIndexed { index, chip ->
-                if (index > 0) {
-                    Text(
-                        text = "،",
-                        color = Muted,
-                        fontSize = RefGoalSize,
+    if (goals.isEmpty()) return
+    val shown = goals.take(3)
+    val extra = goals.size - shown.size
+    val line = buildString {
+        shown.forEachIndexed { index, chip ->
+            if (index > 0) append("  ·  ")
+            append(refGoalLabel(chip))
+        }
+        if (extra > 0) {
+            append("  \u2066+").append(extra).append("\u2069")
+        }
+    }
+    BoxWithConstraints(
+        modifier = Modifier.fillMaxWidth().height(RefGoalRowHeight),
+        contentAlignment = if (onStart) Alignment.CenterStart else Alignment.CenterEnd,
+    ) {
+        val maxWidthPx = constraints.maxWidth
+        val measurer = rememberTextMeasurer()
+        val fitted = remember(line, maxWidthPx) {
+            if (maxWidthPx <= 0 || maxWidthPx == Int.MAX_VALUE) {
+                RefGoalSize
+            } else {
+                var size = RefGoalSize.value
+                while (size > 7f) {
+                    val width = measurer.measure(
+                        text = line,
+                        style = TextStyle(fontSize = size.sp, fontWeight = FontWeight.Normal),
                         maxLines = 1,
                         softWrap = false,
-                    )
+                    ).size.width
+                    if (width <= maxWidthPx) break
+                    size -= 0.5f
                 }
-                RemoteImage(url = chip.image, size = RefGoalPhotoSize, letter = chip.name.take(1))
-                val arabic = refArabicName(chip.name)
-                Text(
-                    text = " " + refGoalLabel(chip) + " ",
-                    color = SoftWhite,
-                    fontSize = if (arabic) RefGoalSize else RefGoalLatinSize,
-                    lineHeight = 13.sp,
-                    maxLines = 1,
-                    softWrap = false,
-                )
+                size.coerceAtLeast(7f).sp
             }
         }
+        Text(
+            text = line,
+            color = SoftWhite,
+            fontSize = fitted,
+            lineHeight = (fitted.value + 3).sp,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Clip,
+        )
     }
 }
 
-private fun refGoalLabel(chip: RefGoalChip): String =
-    if (chip.minute != null) {
-        refLtr(chip.name) + " (" + chip.minute + ")"
-    } else {
-        refLtr(chip.name)
-    }
+private fun refGoalLabel(chip: RefGoalChip): String {
+    val name = refLtr(chip.name)
+    val minute = chip.minute
+    return if (minute != null) "\u2066(" + minute + ")\u2069 " + name else name
+}
 
 /** سطر واحد دائمًا؛ الحقل الفاضي مش بيتحسب. */
 @Composable
@@ -556,7 +577,11 @@ private fun refWeekdayClock(raw: String?): String? {
 
 /** كارت مباراة من fixtures.json + game_details.json (شاشة كل المباريات والتفاصيل). */
 @Composable
-internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCardData {
+internal fun refCardForFixture(
+    fixture: Fixture,
+    details: GameDetails?,
+    resultDetails: ResultDetails? = null,
+): RefCardData {
     val live = fixture.status == "live"
     val halftime = fixture.status == "halftime"
     val finished = fixture.status == "finished"
@@ -654,8 +679,8 @@ internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCard
         score = overlay?.let { refScore(it.homeScore, it.awayScore) }
             ?: refScore(fixture.homeScore, fixture.awayScore),
         clockLine = clockLine,
-        homeGoals = refGoalsFromFixture(fixture, details, home = true),
-        awayGoals = refGoalsFromFixture(fixture, details, home = false),
+        homeGoals = refGoalsFromFixture(fixture, details, resultDetails, home = true),
+        awayGoals = refGoalsFromFixture(fixture, details, resultDetails, home = false),
         stadium = details?.venueLabel?.trim()?.takeUnless { it.isBlank() }
             ?: fixture.venue?.trim()?.takeUnless { it.isBlank() },
         referee = details?.refereeLabel?.trim()?.takeUnless { it.isBlank() },
@@ -774,6 +799,7 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
 private fun refGoalsFromFixture(
     fixture: Fixture,
     details: GameDetails?,
+    resultDetails: ResultDetails? = null,
     home: Boolean,
 ): List<RefGoalChip> {
     val side = if (home) "home" else "away"
@@ -791,6 +817,15 @@ private fun refGoalsFromFixture(
         .map { RefGoalChip(it.player, it.minute, it.image) }
         .filter { it.name.isNotBlank() }
     if (fromFixture.isNotEmpty()) return fromFixture
+
+    // 0.90.30: لو الاتنين فاضيين — أهداف المباراة المنتهية من results_details.
+    val fromResults = resultDetails?.events
+        .orEmpty()
+        .filter { it.isGoal && it.side.trim().lowercase(Locale.ROOT) == side }
+        .sortedBy { it.minute ?: Int.MAX_VALUE }
+        .map { RefGoalChip(it.displayName, it.minute, null) }
+        .filter { it.name.isNotBlank() && it.name != "—" }
+    if (fromResults.isNotEmpty()) return fromResults
 
     val names = if (home) fixture.scorersHome else fixture.scorersAway
     return names.map { it.trim() }

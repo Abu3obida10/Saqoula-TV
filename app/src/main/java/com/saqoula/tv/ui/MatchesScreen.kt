@@ -53,6 +53,8 @@ import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.LiveTick
 import com.saqoula.tv.data.GameDetails
 import com.saqoula.tv.data.GameDetailsSource
+import com.saqoula.tv.data.ResultDetails
+import com.saqoula.tv.data.ResultsDetailsSource
 import com.saqoula.tv.data.dayIn
 import com.saqoula.tv.data.findTick
 import com.saqoula.tv.data.kickoffAt
@@ -204,6 +206,7 @@ fun MatchesScreen(
     var failed by remember { mutableStateOf(false) }
     var attempt by remember { mutableStateOf(0) }
     var details by remember { mutableStateOf<Map<String, GameDetails>>(emptyMap()) }
+    var resultDetails by remember { mutableStateOf<Map<String, ResultDetails>>(emptyMap()) }
     var pickerFor by remember { mutableStateOf<String?>(null) }
     var fixturesLoadedAt by remember { mutableStateOf(System.currentTimeMillis()) }
     val matchesLoadedAt = remember { System.currentTimeMillis() }
@@ -245,9 +248,11 @@ fun MatchesScreen(
         }
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(attempt) {
         val loaded = GameDetailsSource.load()
         if (!loaded.isNullOrEmpty()) details = loaded
+        val loadedResults = ResultsDetailsSource.loadAll()
+        if (!loadedResults.isNullOrEmpty()) resultDetails = loadedResults
     }
 
     val zone = remember { CairoZone }
@@ -552,6 +557,7 @@ fun MatchesScreen(
                                         zone = zone,
                                         today = today,
                                         details = fixture.gameId?.let { details[it] },
+                                        resultDetails = fixture.gameId?.let { resultDetails[it] },
                                         meta = "",
                                         pickerOpen = pickerFor == key,
                                         onTogglePicker = {
@@ -753,6 +759,7 @@ private fun FixtureRow(
     zone: ZoneId,
     today: LocalDate,
     details: GameDetails?,
+    resultDetails: ResultDetails? = null,
     meta: String,
     pickerOpen: Boolean,
     onTogglePicker: () -> Unit,
@@ -786,7 +793,7 @@ private fun FixtureRow(
         Box(modifier = Modifier.fillMaxWidth()) {
             RefMatchCard(
                 data = withArabicGoals(
-                    refCardForFixture(fixture, details).let { card ->
+                    refCardForFixture(fixture, details, resultDetails).let { card ->
                         card.copy(channel = channelArabicLabel(card.channel))
                     },
                 ),

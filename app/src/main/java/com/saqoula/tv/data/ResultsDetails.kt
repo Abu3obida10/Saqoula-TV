@@ -201,9 +201,14 @@ object ResultsDetailsSource {
     suspend fun load(gameId: String, force: Boolean = false): ResultDetails? {
         val id = gameId.trim()
         if (id.isEmpty()) return null
+        return loadAll(force)?.get(id)
+    }
+
+    /** 0.90.30: كل تفاصيل النتائج مرة واحدة — شاشة «كل المباريات» بتستخدمها كاحتياطي للأهداف. */
+    suspend fun loadAll(force: Boolean = false): Map<String, ResultDetails>? {
         val now = System.currentTimeMillis()
         val current = held
-        if (!force && current != null && now - heldAt < TTL_MS) return current[id]
+        if (!force && current != null && now - heldAt < TTL_MS) return current
 
         val body = readText(LINK)
         if (body != null) {
@@ -211,7 +216,7 @@ object ResultsDetailsSource {
             if (!parsed.isNullOrEmpty()) {
                 withContext(Dispatchers.IO) { DataCache.write(FILE, body) }
                 keep(parsed, now)
-                return parsed[id]
+                return parsed
             }
         }
 
@@ -220,10 +225,10 @@ object ResultsDetailsSource {
             val parsed = runCatching { ResultsDetailsRepository.parse(saved) }.getOrNull()
             if (!parsed.isNullOrEmpty()) {
                 keep(parsed, now)
-                return parsed[id]
+                return parsed
             }
         }
-        return current?.get(id)
+        return current
     }
 
     private fun keep(value: Map<String, ResultDetails>, at: Long) {
