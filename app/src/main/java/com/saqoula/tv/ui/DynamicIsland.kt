@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,6 +29,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,12 +40,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.IslandAlert
@@ -51,6 +55,7 @@ import com.saqoula.tv.data.IslandEngine
 import com.saqoula.tv.data.IslandFixture
 import com.saqoula.tv.data.IslandFixtures
 import com.saqoula.tv.data.IslandKind
+import com.saqoula.tv.data.IslandPresenter
 import com.saqoula.tv.data.LiveTicks
 import com.saqoula.tv.data.MatchEventsFeed
 import com.saqoula.tv.data.SaqoulaSettings
@@ -99,7 +104,8 @@ private fun showMillis(context: Context): Long {
     }.getOrDefault(SHOW_DEFAULT_SECONDS)
     return seconds.coerceIn(3, 30).toLong() * 1_000L
 }
-private const val TICK_MS = 10_000L
+private const val TICK_MS = 60_000L
+private const val PRESENTER_TICK_MS = 1_000L
 private const val FIXTURES_REFRESH_MS = 5 * 60_000L
 private const val EVENTS_REFRESH_MS = 45_000L
 private const val PRAYER_REFRESH_MS = 30 * 60_000L
@@ -107,8 +113,8 @@ private const val PRAYER_REFRESH_MS = 30 * 60_000L
 /**
  * الجزيرة الديناميكية: بيل عائم صغير في وسط أعلى الشاشة فوق أي شاشة.
  *
- * بتتحسب كل 10 ثواني من IslandEngine، وبتظهر 6 ثواني على كل تنبيه جديد وبس.
- * الفوكس عليها بيفتح صفحة المباراة/التشكيل/الأذان/تفاصيل الطقس حسب الحالة.
+ * بتتحسب كل دقيقة من IslandEngine (مع تيك داخلي كل ثانية للتقليب)، وبتظهر 6 ثواني
+ * على كل تنبيه جديد وبس. الفوكس عليها بيفتح صفحة المباراة/التشكيل/الأذان/تفاصيل الطقس.
  */
 @Composable
 fun SaqoulaIsland(
@@ -117,32 +123,48 @@ fun SaqoulaIsland(
 ) {
     val context = LocalContext.current
     val alerts = rememberIslandAlerts(context)
-    val newest = alerts.firstOrNull()
-
+    val latestAlerts by rememberUpdatedState(alerts)
+    val presenter = remember { IslandPresenter() }
     var shown by remember { mutableStateOf<IslandAlert?>(null) }
     var visible by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
+    val dwellMs = remember { showMillis(context.applicationContext) }
+    var weatherMarkedFor by remember { mutableStateOf<String?>(null) }
 
-    // تنبيه جديد = ظهور واحد 6 ثواني. لو مفيش تنبيهات، مفيش أي حاجة على الشاشة.
-    LaunchedEffect(newest?.id) {
-        if (newest == null) {
-            visible = false
-            shown = null
-            return@LaunchedEffect
+    // المخرج بيتحدّث كل ثانية عشان التقليب والاختفاء بعد dwell والحدث اللايف اللي بيفضل 45 ثانية.
+    LaunchedEffect(Unit) {
+        while (true) {
+            val nowMs = System.currentTimeMillis()
+            presenter.update(latestAlerts, nowMs, dwellMs)
+            shown = presenter.current
+            visible = presenter.visible
+            val current = shown
+            val today = LocalDate.now()
+            val marker = current?.id + "|" + today
+            if (visible && current != null && current.kind == IslandKind.WEATHER &&
+                weatherMarkedFor != marker
+            ) {
+                // 0.90.15: أول ما الطقس يظهر فعلاً نسجّل تاريخ اليوم عشان ما يتكررش تاني في نفس اليوم.
+                IslandEngine.markWeatherShown(context.applicationContext, today)
+                weatherMarkedFor = marker
+            }
+            delay(PRESENTER_TICK_MS)
         }
-        shown = newest
-        visible = true
-        // 0.90.15: أول ما الطقس يظهر فعلاً نسجّل تاريخ اليوم عشان ما يتكررش تاني في نفس اليوم.
-        if (newest.kind == IslandKind.WEATHER) {
-            IslandEngine.markWeatherShown(context.applicationContext, LocalDate.now())
-        }
-        delay(showMillis(context.applicationContext))
-        if (!focused) visible = false
+    }
+
+    // التنبيهات الجديدة تظهر فورًا من غير انتظار التيك.
+    LaunchedEffect(alerts) {
+        presenter.update(alerts, System.currentTimeMillis(), dwellMs)
+        shown = presenter.current
+        visible = presenter.visible
     }
 
     // الفوكس على الجزيرة بيخليها مفتوحة لحد ما يسيبها.
     LaunchedEffect(focused) {
-        if (focused && shown != null) visible = true
+        presenter.onFocus(focused)
+        presenter.update(latestAlerts, System.currentTimeMillis(), dwellMs)
+        shown = presenter.current
+        visible = presenter.visible
     }
 
     BoxWithConstraints(
@@ -176,7 +198,7 @@ fun SaqoulaIsland(
     }
 }
 
-/** حالة الجزيرة كلها: المصادر بتتقرا هنا والتنبيهات بتتحسب كل 10 ثواني. */
+/** حالة الجزيرة كلها: المصادر بتتقرا هنا والتنبيهات بتتحسب كل دقيقة. */
 @Composable
 private fun rememberIslandAlerts(context: Context): List<IslandAlert> {
     val app = context.applicationContext
@@ -296,14 +318,7 @@ private fun IslandPill(
             IslandMark(alert)
 
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                Text(
-                    text = line,
-                    color = IslandInk,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                AutoFitIslandLine(text = line)
             }
 
             val score = alert.score
@@ -365,9 +380,53 @@ private fun Avatar(photo: String?, letter: String) {
     RemoteImage(url = photo, size = IslandLogoSize, letter = letter)
 }
 
+/**
+ * 0.90.24: سطر واحد بيصغّر خطه لوحده (AutoSize) لحد ما النص يدخل كامل — مفيش
+ * ellipsis ولا قطع. بيبدأ من 15sp وينزل لحد 9sp بس لما النص يطول.
+ */
+@Composable
+private fun AutoFitIslandLine(text: String) {
+    val shown = text.trim()
+    if (shown.isEmpty()) return
+    val measurer = rememberTextMeasurer()
+    val baseStyle = LocalTextStyle.current
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val maxWidthPx = constraints.maxWidth
+        val fitted = remember(shown, maxWidthPx, baseStyle) {
+            if (maxWidthPx <= 0 || maxWidthPx == Int.MAX_VALUE) {
+                15f
+            } else {
+                var size = 15f
+                while (size > 9f) {
+                    val width = measurer.measure(
+                        text = shown,
+                        style = baseStyle.copy(fontSize = size.sp, fontWeight = FontWeight.SemiBold),
+                        maxLines = 1,
+                        softWrap = false,
+                    ).size.width
+                    if (width <= maxWidthPx) break
+                    size -= 0.5f
+                }
+                size.coerceAtLeast(9f)
+            }
+        }
+        Text(
+            text = shown,
+            color = IslandInk,
+            fontSize = fitted.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Clip,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
 private fun markOf(alert: IslandAlert): String = alert.icon ?: when (alert.kind) {
     IslandKind.GOAL -> "⚽"
     IslandKind.SUBSTITUTION -> "🔁"
+    IslandKind.LIVE -> "🔴"
     IslandKind.HALF_TIME -> "⏸"
     IslandKind.FULL_TIME -> "🏁"
     IslandKind.KICKOFF -> "▶"

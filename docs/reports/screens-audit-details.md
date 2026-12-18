@@ -2,9 +2,14 @@
 
 ## grep: ميت / ميتة / dead
 - ui/AboutScreen.kt:211: "0.60.0" to "شاشة «الابتهالات» المستقلة من صف التطبيقات، وتنظيف الكود الميت والفروع القديمة",
+- ui/MatchChannelsScreen.kt:84: val deadWords = listOf(
+- ui/MatchChannelsScreen.kt:85: "قناة ميتة", "ميتة", "ميت", "dead", "offline", "غير متاح", "متوقف",
+- ui/MatchChannelsScreen.kt:88: if (deadWords.any { word -> lower.contains(word) }) return true
+- ui/MatchChannelsScreen.kt:89: if (Regex("(^|\\s)(ميت|ميتة|dead|offline)(\\s|$)").containsMatchIn(lower)) return true
 
 ## grep: dash/null/unknown placeholders in UI strings
 - HomeScreen.kt:1813: text = "-",
+- MatchChannelsScreen.kt:85: "قناة ميتة", "ميتة", "ميت", "dead", "offline", "غير متاح", "متوقف",
 - PlayerNames.kt:208: if (value.isNotEmpty() && value != "null") return value
 - PlayerSubtitles.kt:148: if (text.isEmpty() || text == "null") return null
 - TvPlayerScreen.kt:327: mutableStateOf(if (subtitleUrl.isNullOrBlank()) "بدون" else "عربي")
@@ -12,38 +17,38 @@
 
 ## SettingsScreen structure
 - L16: import androidx.activity.compose.BackHandler
-- L122: var showPrayer by remember { mutableStateOf(false) }
-- L123: BackHandler { if (showPrayer) showPrayer = false else onBack() }
-- L125: if (showPrayer) {
-- L126: PrayerSettingsScreen(onBack = { showPrayer = false })
-- L133: var sectionId by remember { mutableStateOf(SECTIONS.first().id) }
-- L134: var note by remember { mutableStateOf<String?>(null) }
-- L183: items(SECTIONS) { section ->
-- L186: selected = section.id == sectionId,
-- L187: onSelect = {
-- L188: sectionId = section.id
-- L202: when (sectionId) {
-- L204: onOpen = { showPrayer = true },
-- L230: private val SECTIONS = listOf(
-- L243: private fun SectionRow(section: SettingsSection, selected: Boolean, onSelect: () -> Unit) {
-- L244: var focused by remember { mutableStateOf(false) }
-- L261: .clickable { onSelect() }
-- L379: private fun CityChip(city: PrayerCity, selected: Boolean, onSelect: () -> Unit) {
-- L380: ChipButton(label = city.name, selected = selected, onAction = onSelect)
-- L434: label = if (prefs.showSeconds) "الثواني: ظاهرة" else "الثواني: مخفية",
-- L435: selected = prefs.showSeconds,
-- L437: AppPrefs.setShowSeconds(context, !prefs.showSeconds)
-- L438: onNote(if (!prefs.showSeconds) "الثواني بتظهر في الساعة" else "الثواني اتخفت")
-- L531: var draftName by remember { mutableStateOf(settings.userName) }
-- L578: var cacheSummary by remember { mutableStateOf<String?>(null) }
-- L579: var cacheTick by remember { mutableStateOf(0) }
-- L696: var backupPath by remember { mutableStateOf<String?>(null) }
-- L808: var granted by remember { mutableStateOf(SaqoulaNotifications.canPost(context)) }
-- L809: var scheduled by remember { mutableStateOf(MatchAlerts.count(context)) }
-- L810: var exactOk by remember { mutableStateOf(Alarms.exactAllowed(context)) }
-- L1039: var folderName by remember { mutableStateOf(MediaLibrary.savedName(context)) }
-- L1040: var count by remember { mutableStateOf<Int?>(null) }
-- L1106: var installNote by remember { mutableStateOf<String?>(null) }
+- L123: var showPrayer by rememberSaveable { mutableStateOf(false) }
+- L124: BackHandler { if (showPrayer) showPrayer = false else onBack() }
+- L126: if (showPrayer) {
+- L127: PrayerSettingsScreen(onBack = { showPrayer = false })
+- L134: var sectionId by rememberSaveable { mutableStateOf(SECTIONS.first().id) }
+- L135: var note by remember { mutableStateOf<String?>(null) }
+- L185: items(SECTIONS) { section ->
+- L188: selected = section.id == sectionId,
+- L189: onSelect = {
+- L190: sectionId = section.id
+- L204: when (sectionId) {
+- L206: onOpen = { showPrayer = true },
+- L232: private val SECTIONS = listOf(
+- L245: private fun SectionRow(section: SettingsSection, selected: Boolean, onSelect: () -> Unit) {
+- L246: var focused by remember { mutableStateOf(false) }
+- L263: .clickable { onSelect() }
+- L381: private fun CityChip(city: PrayerCity, selected: Boolean, onSelect: () -> Unit) {
+- L382: ChipButton(label = city.name, selected = selected, onAction = onSelect)
+- L436: label = if (prefs.showSeconds) "الثواني: ظاهرة" else "الثواني: مخفية",
+- L437: selected = prefs.showSeconds,
+- L439: AppPrefs.setShowSeconds(context, !prefs.showSeconds)
+- L440: onNote(if (!prefs.showSeconds) "الثواني بتظهر في الساعة" else "الثواني اتخفت")
+- L533: var draftName by remember { mutableStateOf(settings.userName) }
+- L580: var cacheSummary by remember { mutableStateOf<String?>(null) }
+- L581: var cacheTick by remember { mutableStateOf(0) }
+- L698: var backupPath by remember { mutableStateOf<String?>(null) }
+- L810: var granted by remember { mutableStateOf(SaqoulaNotifications.canPost(context)) }
+- L811: var scheduled by remember { mutableStateOf(MatchAlerts.count(context)) }
+- L812: var exactOk by remember { mutableStateOf(Alarms.exactAllowed(context)) }
+- L1041: var folderName by remember { mutableStateOf(MediaLibrary.savedName(context)) }
+- L1042: var count by remember { mutableStateOf<Int?>(null) }
+- L1108: var installNote by remember { mutableStateOf<String?>(null) }
 
 ## About / Weather / MatchDetails / HomeSetup structure
 ### AboutScreen.kt
@@ -401,7 +406,7 @@
 - ChannelsScreen.kt: ChannelsScreen, headerCount, countLabel, ChannelCard, frequencyLine, ChannelMonogram, ChannelInfoChip, WatchNowButton, ChannelFilterChip, ChannelsBackChip, ChannelSearchField, ChannelsPicker, ChannelHitRow, DialogSmallButton, ChannelsOverlay, rowOf, hitSubtitle, sourcesOf
 - Controls.kt: ChipButton
 - DiagnosticsScreen.kt: DiagnosticsScreen, reloadLog, startScan, saveReport, clearLog, reset, put, flatten, snapshot, GroupHeader, ResultRow, LogRow, icon
-- DynamicIsland.kt: showMillis, SaqoulaIsland, rememberIslandAlerts, IslandPill, IslandMark, Avatar, markOf
+- DynamicIsland.kt: showMillis, SaqoulaIsland, rememberIslandAlerts, IslandPill, IslandMark, Avatar, AutoFitIslandLine, markOf
 - EbtihalatScreen.kt: EbtihalatScreen
 - ErrorPanel.kt: ErrorPanel, noConnection, slowNetwork, serverProblem, notFound, badData, playback, unknown, forHttp, ErrorPanelState
 - FaithSearch.kt: faithNormalize, faithLatin, faithSkeleton, faithNameMatches, FaithSearchField
@@ -449,6 +454,7 @@
 - StandingsScreen.kt: StandingsScreen, namedTables, restTables, StateNote, StandingsHeader, StandingsTable, RestTablesList, RestTableLine, StandingLine, TableHeaderRow, NumberCell, HeaderCell, fitLabel, SmallChip, StandingsBackChip, diffText
 - TeamScreen.kt: TeamScreen, TeamSectionTitle, TeamNote, TeamLastMatchLine, TeamNextMatchLine, TeamScorerLine, TeamBackChip, TeamFavoriteChip, profileMatches, matchesTeam
 - TopScorersScreen.kt: TopScorersScreen, StateNote, ScorersHeader, ScorersHeaderRow, ScorerLine, scorerLabel, ScoreCell, HeaderCell, ScorersBackChip, PlayerCard, sortedRows
+- TvNavigation.kt: register, unregister, scroll, rememberTvListFocus
 - TvPlayerScreen.kt: playerClock, isSoftwareDecoder, isRuntimeOrCodecError, playbackErrorText, looksLikeXtream, sourceKindLabel, maskedUrl, open, close, TvPlayerScreen, videoWidth, overlayAllowed, errorCodeLine, togglePlay, seekBy, applyQuality, applyAudio, applySubtitle, applyAspect, cycleQuality, cycleAudio, cycleSubtitle, attachSubtitle, activateSubsRow, cycleAspect
 - TvSafe.kt: contentHeightDp, TvSafeScroll
 - WaazScreen.kt: WaazScreen, shortScholarName

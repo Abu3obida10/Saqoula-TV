@@ -3,6 +3,8 @@ package com.saqoula.tv
 import android.animation.ValueAnimator
 import android.app.Activity
 import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
 import android.widget.Toast
 import android.view.WindowManager
 import android.content.Intent
@@ -42,6 +44,8 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -53,6 +57,7 @@ import androidx.tv.material3.Text
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
@@ -108,6 +113,7 @@ import com.saqoula.tv.ui.QuranScreen
 import com.saqoula.tv.ui.RadioScreen
 import com.saqoula.tv.ui.RecitersScreen
 import com.saqoula.tv.ui.SettingsScreen
+import com.saqoula.tv.ui.tvRootNavigation
 import com.saqoula.tv.ui.StandingsScreen
 import com.saqoula.tv.ui.TeamScreen
 import com.saqoula.tv.ui.TopScorersScreen
@@ -428,6 +434,7 @@ class MainActivity : ComponentActivity() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             runCatching { XtreamSeed.runIfNeeded(applicationContext) }
         }
+        attachComposeFocus()
         readNotificationIntent(intent)
         // 0.84.0: فحص اللانشر الافتراضي وصلاحية «فوق التطبيقات».
         HomeLauncher.refresh(this)
@@ -477,12 +484,59 @@ class MainActivity : ComponentActivity() {
      * قبل أي حاجة تانية وبنوديه لـOnBackPressedDispatcher، فالشاشة اللي فوق
      * (BackHandler) بترد عليه زي ما هو مكتوب لها بالظبط.
      */
+    private var composeRoot: View? = null
+
+    /** 0.90.24: بعض أجهزة التلفزيون بتشتغل في touch mode فالفوكس على Compose كان بيضيع. */
+    private fun attachComposeFocus() {
+        window.decorView.post {
+            val compose = findComposeView(window.decorView) ?: return@post
+            composeRoot = compose
+            runCatching {
+                compose.isFocusable = true
+                compose.isFocusableInTouchMode = true
+                compose.requestFocus()
+            }
+        }
+    }
+
+    private fun findComposeView(view: View): View? {
+        if (view.javaClass.name.contains("AndroidComposeView")) return view
+        if (view is ViewGroup) {
+            for (index in 0 until view.childCount) {
+                findComposeView(view.getChildAt(index))?.let { return it }
+            }
+        }
+        return null
+    }
+
+    private fun isRemoteNavKey(code: Int): Boolean = when (code) {
+        KeyEvent.KEYCODE_DPAD_UP,
+        KeyEvent.KEYCODE_DPAD_DOWN,
+        KeyEvent.KEYCODE_DPAD_LEFT,
+        KeyEvent.KEYCODE_DPAD_RIGHT,
+        KeyEvent.KEYCODE_DPAD_CENTER,
+        KeyEvent.KEYCODE_ENTER,
+        KeyEvent.KEYCODE_NUMPAD_ENTER,
+        KeyEvent.KEYCODE_PAGE_UP,
+        KeyEvent.KEYCODE_PAGE_DOWN -> true
+        else -> false
+    }
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KeyEvent.KEYCODE_BACK) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
                 onBackPressedDispatcher.onBackPressed()
             }
             return true
+        }
+        // 0.90.24: أسهم الريموت تتوصّل مباشرة لـCompose حتى لو الفوكس على الـDecorView.
+        if (isRemoteNavKey(event.keyCode)) {
+            val compose = composeRoot ?: findComposeView(window.decorView)?.also { composeRoot = it }
+            if (compose != null) {
+                if (!compose.isFocused) runCatching { compose.requestFocus() }
+                runCatching { compose.dispatchKeyEvent(event) }
+                return true
+            }
         }
         return super.dispatchKeyEvent(event)
     }
@@ -751,7 +805,20 @@ private fun SaqoulaApp() {
         index = screenStack.lastIndex,
         screen = screenStack.lastOrNull() ?: Screen.Home,
     )
-    Box(modifier = Modifier.fillMaxSize()) {
+    // 0.90.24: أول فوكس في كل شاشة + أسهم فوق/تحت تحرّك الفوكس أو تسكرول القايمة.
+    val focusManager = LocalFocusManager.current
+    val rootFocus = remember { FocusRequester() }
+    LaunchedEffect(navEntry) {
+        delay(90L)
+        runCatching { rootFocus.requestFocus() }
+        delay(40L)
+        val movedNext = runCatching { focusManager.moveFocus(FocusDirection.Next) }.getOrDefault(false)
+        if (!movedNext) {
+            val movedDown = runCatching { focusManager.moveFocus(FocusDirection.Down) }.getOrDefault(false)
+            if (!movedDown) runCatching { focusManager.moveFocus(FocusDirection.Enter) }
+        }
+    }
+    Box(modifier = Modifier.fillMaxSize().tvRootNavigation(focusManager, rootFocus)) {
     AnimatedContent(
         targetState = navEntry,
         transitionSpec = {

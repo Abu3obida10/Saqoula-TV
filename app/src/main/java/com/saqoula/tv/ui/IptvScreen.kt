@@ -148,6 +148,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
     var playing by remember { mutableStateOf<IptvPlay?>(null) }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     val firstChannelFocus = remember { FocusRequester() }
 
     // أول قراءة: الفهرس القديم (والقائمة القديمة لو موجودة) وبعدين السجل.

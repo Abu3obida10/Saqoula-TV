@@ -151,7 +151,8 @@ private fun PitchTeamBlock(
             val planLabel = plan.label
             if (!planLabel.isNullOrBlank()) {
                 Text(
-                    text = "الخطة " + planLabel,
+                    // 0.90.24: أرقام الخطة معزولة LTR عشان RTL ما يقلبهاش (4-3-2-1 مش 2-4-3-1)
+                    text = "الخطة " + ltr(planLabel),
                     color = SoftWhite.copy(alpha = 0.85f),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,

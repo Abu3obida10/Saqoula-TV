@@ -177,13 +177,39 @@ object XtreamSeed {
                     Log.w(TAG, "$label: $lastReason")
                     continue
                 }
-                val source = existing ?: IptvSources.addXtream(
-                    context = context,
-                    name = seed.name,
-                    rawHost = host,
-                    user = seed.user,
-                    password = seed.password,
-                )
+                // 0.90.24: حساب قديم بدون فهرس (قائمة فاضية) يتشال ويتضاف من جديد بكلمة السر الصح
+                val baseAccount = if (existing != null) {
+                    runCatching { IptvSources.remove(context, existing.id) }
+                    null
+                } else {
+                    null
+                }
+                val saved = baseAccount ?: when (
+                    val result = IptvSources.addXtreamChecked(
+                        context = context,
+                        name = seed.name,
+                        rawHost = host,
+                        user = seed.user,
+                        password = seed.password,
+                    )
+                ) {
+                    is IptvSources.SaveResult.Ok -> result.source
+                    is IptvSources.SaveResult.Failed -> {
+                        outcomes.add(
+                            AccountOutcome(
+                                name = seed.name,
+                                host = host,
+                                working = false,
+                                existing = false,
+                                channels = 0,
+                                reason = result.reason,
+                            ),
+                        )
+                        Log.w(TAG, "$label: ${result.reason}")
+                        continue
+                    }
+                }
+                val source = saved
                 if (source == null) {
                     outcomes.add(
                         AccountOutcome(

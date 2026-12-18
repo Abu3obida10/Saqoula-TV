@@ -148,6 +148,7 @@ internal fun IptvPlaylistsPanel(
 
     Column(modifier = Modifier.fillMaxSize()) {
         val listState = rememberLazyListState()
+        rememberTvListFocus(listState)
         CollapsibleBand(listState = listState) {
         Row(
             modifier = Modifier

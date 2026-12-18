@@ -38,6 +38,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -119,7 +120,7 @@ fun SettingsScreen(
     onOpenAbout: () -> Unit = {},
     onOpenHomeSetup: () -> Unit = {},
 ) {
-    var showPrayer by remember { mutableStateOf(false) }
+    var showPrayer by rememberSaveable { mutableStateOf(false) }
     BackHandler { if (showPrayer) showPrayer = false else onBack() }
 
     if (showPrayer) {
@@ -130,10 +131,11 @@ fun SettingsScreen(
     val context = LocalContext.current
     val settings = SaqoulaSettings.state
     val prefs = AppPrefs.state
-    var sectionId by remember { mutableStateOf(SECTIONS.first().id) }
+    var sectionId by rememberSaveable { mutableStateOf(SECTIONS.first().id) }
     var note by remember { mutableStateOf<String?>(null) }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     val headerHidden = rememberHeaderHidden(listState)
     GradientBackdrop {
         Box(

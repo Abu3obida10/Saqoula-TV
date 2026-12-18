@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -40,6 +41,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -310,6 +313,14 @@ fun FixtureDetailsScreen(
 
     val current = fixture
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
+    val firstFocus = remember { FocusRequester() }
+    LaunchedEffect(current != null) {
+        if (current != null) {
+            delay(160L)
+            runCatching { firstFocus.requestFocus() }
+        }
+    }
     val headerHidden = rememberHeaderHidden(listState)
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -395,6 +406,7 @@ fun FixtureDetailsScreen(
                     homeStanding = homeStanding,
                     awayStanding = awayStanding,
                     listState = listState,
+                    firstFocus = firstFocus,
                     modifier = Modifier.fillMaxSize(),
                 )
             }
@@ -427,6 +439,7 @@ private fun FixtureDetailsBody(
     homeStanding: StandingRow?,
     awayStanding: StandingRow?,
     listState: LazyListState,
+    firstFocus: FocusRequester? = null,
     modifier: Modifier = Modifier,
 ) {
     val homeName = matchTeamName(fixture.home, fixture.homeAr)
@@ -577,6 +590,7 @@ private fun FixtureDetailsBody(
                 homeProfile = homeProfile,
                 awayProfile = awayProfile,
                 onOpenChannels = onOpenChannels,
+                firstFocus = firstFocus,
             )
         }
 
@@ -869,6 +883,7 @@ private fun DetailsGrid(
     homeProfile: TeamProfile?,
     awayProfile: TeamProfile?,
     onOpenChannels: (String?) -> Unit,
+    firstFocus: FocusRequester? = null,
 ) {
     val infoRows = listOfNotNull(
         clock?.let { "الموعد" to it },
@@ -880,8 +895,6 @@ private fun DetailsGrid(
     val homeLast = homeProfile?.lastMatches.orEmpty()
     val awayLast = awayProfile?.lastMatches.orEmpty()
     val showLast = homeLast.isNotEmpty() || awayLast.isNotEmpty()
-    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
-    val gridHeight = (screenHeight * 0.60f).let { if (it < 340.dp) 340.dp else it }
     val channelRows = channels.ifEmpty {
         if (channel != null) {
             listOf(
@@ -897,9 +910,18 @@ private fun DetailsGrid(
             emptyList()
         }
     }
+    // 0.90.24: معلّق واحد مشترك على كل القنوات يتكتب مرة واحدة في المعلومات
+    // بدل ما يتكرر 27 سطر في عمود القنوات.
+    val sharedCommentator = channelRows
+        .mapNotNull { cleanName(it.commentator) }
+        .distinct()
+        .singleOrNull()
+    val rowsWithCommentator = if (sharedCommentator != null) infoRows + ("المعلق" to refLtr(sharedCommentator)) else infoRows
+    val visibleChannels = channelRows.take(5)
+    val hiddenChannels = (channelRows.size - visibleChannels.size).coerceAtLeast(0)
 
     Row(
-        modifier = Modifier.fillMaxWidth().height(gridHeight),
+        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         // الكارت الجانبي على اليمين: معلومات المباراة + قنوات الماتش + زر «قنوات المباراة».
@@ -907,7 +929,7 @@ private fun DetailsGrid(
             title = "معلومات المباراة",
             modifier = Modifier.weight(if (showLast) 1.2f else 1f).fillMaxHeight(),
         ) {
-            infoRows.forEach { row -> InfoRow(row.first, row.second) }
+            rowsWithCommentator.forEach { row -> InfoRow(row.first, row.second) }
             if (venueEn != null) {
                 ShrinkText(
                     text = refLtr(venueEn),
@@ -926,10 +948,23 @@ private fun DetailsGrid(
                     modifier = Modifier.fillMaxWidth(),
                 )
             } else {
-                channelRows.forEach { row -> ChannelInfoBlock(row) }
+                visibleChannels.forEach { row ->
+                    ChannelInfoBlock(row, showCommentator = sharedCommentator == null)
+                }
+                if (hiddenChannels > 0) {
+                    ShrinkText(
+                        text = "+ $hiddenChannels قناة تانية",
+                        color = Muted,
+                        maxFontSize = 10.sp,
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                    )
+                }
             }
             Spacer(Modifier.height(3.dp))
-            OpenChannelsRow(onOpen = { onOpenChannels(channel) })
+            OpenChannelsRow(
+                onOpen = { onOpenChannels(channel) },
+                modifier = if (firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier,
+            )
         }
 
         if (showLast) {
@@ -954,11 +989,14 @@ private fun DetailsGrid(
 
 /** قناة واحدة في الكارت الجانبي: سطر واحد بالاسم + المعلق/المنصة — الأقمار والتردد في شاشة القنوات. */
 @Composable
-private fun ChannelInfoBlock(channel: MatchChannel) {
+private fun ChannelInfoBlock(channel: MatchChannel, showCommentator: Boolean = true) {
     val label = channelArabicLabel(channel.name) ?: cleanName(channel.nameAr) ?: cleanName(channel.nameEn)
         ?: cleanName(channel.name)
-    val detail = cleanName(channel.commentator)?.let { "المعلق: $it" }
-        ?: cleanName(channel.platform)
+    val detail = if (showCommentator) {
+        cleanName(channel.commentator)?.let { "المعلق: $it" } ?: cleanName(channel.platform)
+    } else {
+        cleanName(channel.platform)
+    }
     val line = listOfNotNull(label, detail).filter { it.isNotBlank() }.joinToString(" · ")
     if (line.isNotBlank()) {
         ShrinkText(
@@ -1032,11 +1070,11 @@ private fun ShrinkText(
 
 /** زر «قنوات» — بيفتح شاشة القنوات على قناة الماتش. */
 @Composable
-private fun OpenChannelsRow(onOpen: () -> Unit) {
+private fun OpenChannelsRow(onOpen: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(38.dp)
             .background(if (focused) CardNavyHigh else DeepNavy, shape)
@@ -1864,7 +1902,7 @@ private fun MatchEventsCard(
     val usedClipIds = remember(events) { events.mapNotNull { it.clip?.id }.toSet() }
     val extraClips = remember(clips, usedClipIds) { clips.filter { it.id !in usedClipIds } }
 
-    DetailSection(title = "أحداث المباراة", focusable = events.isNotEmpty()) {
+    DetailSection(title = "أحداث المباراة", focusable = false) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -2184,11 +2222,10 @@ private fun DetailSection(
 ) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.M)
+    // 0.90.24: الكارت الكبير مش عنصر فوكس واحد — العناصر الداخلية (زر القنوات،
+    // أحداث التايملاين، زر التشغيل) هي اللي بتاخد الفوكس، والبطاقة نفسها للسكرول.
     val trap = if (focusable) {
-        Modifier
-            .focusScroller()
-            .onFocusChanged { focused = it.isFocused }
-            .focusable()
+        Modifier.focusScroller().onFocusChanged { focused = it.isFocused }
     } else {
         Modifier
     }
