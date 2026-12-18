@@ -1,0 +1,39 @@
+name: island-overlay patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply patch
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "saqoula-bot@users.noreply.github.com"
+          git pull --rebase origin main
+          base64 -d <<'B64EOF' | gunzip > /tmp/patch_island.py
+          H4sIAAuyJWsC/9Ub227bRvbdXzGZbmsykSknbYHWiNNVbKcV1o4Ny+kiqAuCFkcWa4pUSUq2mxrYJE6aDfpS7D7uy6LoJnHTpm7SS/ol1Gu/ZM+ZGd5E6mY7i66QWOJczpzbnNsMXztX7vheectyyszpkvZ+0HSdN6deIzPnZ0jdNS1ne450gsbMO9gyRSldM4J6c46Y+47RsurE8m3DMYnhE3/fD1iLuF3m2cY+uUACzzJsYtjMC4jy1tu+qpFKu21bzCSuU2caAJuyWm0Xul0/+uWxqan11dUNMg+NWtsImpppebAWUwY9G1s+fiu63rBspuuqqk5NmawBsAxTwS51borAZ9cKmsRtMyee+olrOQouVyJ8XIkwR1A9TznVVEXSGmI+fjwWdDyHNDQOHBbiK+16VsD4UiUSsL1ALtjo2HaKkP7V+BjobBk7DIjycxTifMRpz/ID3d2Z3/A6TO0jBceUCN2lo3FvaAJPjuFUxKO2bdSZjhLhHSXi2maJOGy3RGxji9mSlrrbcQIgBsdo/EGBgQIbqyG7z82TiyleGZbPSI3rxdKeFSi0jcpDGgbIyZwjhlNvuh553SctbAe9eN0kgdViPiWvE4WvXhKQVbGQ5D7HQWKuJOhejIjiy+gtw7EazA8USQGyFgigRrtd9r16uWWA1lcc03Mtc0WO1fZaNuWjcQ0YnehQRCmtcpVfFXpeY17XqjNKLIFWv6ZkYaV4HY/jTI+fpvHP5Y7P/Jk281qW71uuA5ziWM6hVsxT+aQlA7Rrq+tL76+v3ri+qNeW1j+sLizpK0uL1Yq+tly5ebWy8BdKylc2nen/2UKvYJ3a2tJCtbKs36gt5aihDddj2x6oikn8Nquj5YE1SQKRisFCjL6QGshEySLKkT03M0NmtXdntb05Ej7qHYZPwx97D8Pj8Anp3e496N0hvbu9Q9F1FP4SPu497N0JH4VH5Pe//ZP07kPH7fAHGB2+hImHZOPm2pJeWVtbri5UNqqr1/XVD5fWgV1kZibPKo6BxK+wEz9Z9mnCCGuFijkSBttDw8vMedowbH+MCQmr5Rob+23AQrL9BoC4MhDG5bYHVssL9geOyJMXaQfsW21tfXVtaX3jZloZ9Gvv1/TajavIZjoW3K5hdwDwYtaHRZ7L2IJf4LfAd7XbfqE+c1LKUkrQHQ0Q2iXt2nxqLJDdtUzmbToj6dwD6+ox+OMEzAm0a2Ar1+RsOj3QnAjTLVYuxfp9IW6hEQayhUo/0u+4MhY06OpNt8V0CW6oIf3E6Brlutsq+8anbsc2ykG3jJPLG90P4Au10oP1pcpoO8FEZvbM7CuVcQZgqklMtaCrrQAJlXpgdS1UTTrh+OIxRbsyCzvoEmQREfMzFmoSkmJ1gugq2vdVp+EqaqJuft1wUA6+AtuXW74Agwkx4ICeFTSah1Mun9CYhi979wm0HGMLCb/p3evdhWH3YfYTMf5Z+D1AOCRK+Dh8Br9g+DfhD+LrZ7TCvYeqVohURiiaEQRGvVnxK/U6A2exZdkgViVoWn4RgyKpuY7kzoLrOKwOJjQjwabr7vgZD8NXd+VGgODQARA3HIi9TcXim32OVPn3e+ocueq6NjMccmsM/E2G+CvZxo3K+3plYWGpVqterS5XN24Wi0eGVH4HzLLWh09+xgHaOjqUokUIozx3X1FfOeoRzvGKw9A92bbqow3F43mdNsSUAOWGYwWZDS1EfuEkU2OtsiEOre/XbSagZVRquLUW9kZnzrblTG6rTSMwykIMSxzC2CZ6A9hfwSxvuJGGqcABh0MC79Zqg2NLeO9xnm2C4i9DsnNZQOZQr8AM8bgAfnFT4wmlv6ko2vn35PbcVFOcBOiLqxuV5eU050SCgdvRBvCKxEVrgK4DSz2REsWE2ZBXyRnqhDmNjCWEEETy65Mt263vpJIcTG/Sa0gcATvZ8tHsx5JnntFCrFsaRlxt5aIa5z3UcXdXsE8go9U7ngd7dgPypxXLBjIVtQRJYTyMf5dolEhxIC3Gc7o+E1UohOLNDJEUGY3HwKkBqE4s3liPpIgVDrh4MghJwcngZK+7wVKrDfZaVZP80A+GGbtEnaKlKOxayWzYvomji+1/3obg10dz4PEDw4NN/TFMTHP1ghjQ0hiYU3Xu4zE2sG11mR5Y9R3/ZLt3GeZv4PQxtq4MdhcZZMnm8I0rtDenJeXz5/M8Pj/C1xe4+d698DtoegSDpVs/gr67BMZ/0XuIEx+K5u97h/gAozDNAgj3ITS4Hb4Uvb/A/8dFCEEPxgiwzCMxUiRlEE3chpUewOJfwlqIECD6FMH9BD3HJPw6mQd9R707sPphQThxvpxr+/OHrm0EYBFyPW3P6hoBA+33SEYGwGCefxU4WHQgPgtW08MVnsPEYcIgZ9u/BJ919m4SdEEI/tK7IPkXIMwXkTCf9r6Axx+x9Tfe8AQle4hMvcdZig9PNMHFBKxQuguvCjzFvUb4XoNg1mPMWXUwfsete6o4PJIvymzXAJ+Pmz8O5uaJCDXBC1whs+SNN4ieZNMaFw42RhhlUR4DfHGYFNEHkBVlJAIq+fzzrN6oA1knUJggRkEDphsycZrYyqWzrj9aBmm1jG2mVfHvouXvLCCTx8kkB8wbOW1kcolcJFF9XfLgpJpdjEPH0qrtoFvj+jUOrX0TBg+K44Ei2GnCeAAhFDxDHIg/VaiOtwLmrMtGxwEeexBINTzmN6M8j6rk8iSRXhEsWVzxCS86Ots0FzHE4Vt+nw5FrjTZ+OJky9936n0QT2blMNwg7tYnkPWSSse03DUAzzwyR4TAMOQ7yGM9zrScCYuN/17a9h+Bqz6GtP9Jf6AhCgMQQWAZ9h5GEjxkUMBPPOvdFlEFNJO33ibht1E5QdWKvHga3UQlhxEpNBGcNYSV5kk5zKuGli9X0dKMmrnC85fVhkINbG7zZioQmT4liOlB01O0p2YLC4QbML9+xIiGxWzTPxUjOLg0pohDnq5E5RkEUTjG6dh2niljgyuo+KZJTk1L2DMGEtRkdddkRTbrzFQkQ99kqtE3dUyVSDNmkCpAmgRxyw7LOqEtDy1mPrmI87x4RbR2NXDYbVwwfpA7sTDuiWNg56rBE5htF3+UBg4usj55RLKk97uqs0OFnrIaPBH7RiPaj10qVOcyzEtctJ+6qp2gtNpmTkLHPLlF2h2/KWnop1MlB6Viv3k6gKPgpdSjGGAyII8iZHkBhA0+cYyutQ0ZZN+5pWubet3lmZxSXBSRvD+XSF5u7jitSPeldz8MOIdBNKwvegfllPipiXhN0KIIytfdToBHAW70u0RarmmBD8CzsBX5U/us6phsT3l7tqEW13YyxRaH7Q6hOHW20DvMZ/gQLDzv3Y3ajsOfRxw5hF+KssILaDgsDCyeYvyAJxLidPcFBhCytHAUHvXuwsjj8IU2sGZ1rujgAZKxQunEghkohgklWgjnDyHmwUeakcqXYlUoRf4mPrHFVotvlsE5aLW2XOGXCRbwCB7TTUqn/rzgQh7hG1s2m0qn1oLgGgR+AFTSjTt2jigqGlAs3wNqznU3YNBWCzzg8XtxF7B0Kipx8nNcTtyyWzfsBfEYVUnjYUb66IlzosVaW8zLHEnx3JcpajxLMqBi2+4uwz2SyQmyvclSkdLNk2JtlCM9nl0BYWRrP8YHTFqrEyDDaujQIRDMFW8lkmDdYkAwG5K2iUHF01b8BJ4kz1xqNEA+iuR3cTYkmT9gqiQvkhbXnCYkd6SoRxQMIjLyNesMrplZuO+TmZfnyeyyGrNWVv1EwGgyEANsGRgQQxCYi7816R4WDM9UAiuwcR/SiU5VaZqmSidwa9ZnbAN4pGRwlipLIcM6Cn9Fk0fCr8OXYGT/LoBGiZhc7YPFlSq5CNmV+HUJ8yws3A6/KNO7HT4n0bEuFmEfAQVH0PooqupmyJJ14OPwP9D2nNtgWOYenvf+hqOItMAARUt5VXF7zeY3MlbAXpnZrgboCDIBei/Oan477kxkMJA/u02wvlkd4Ufnmc2MAfLv//pHukR5NkfbNLdwnz0oWvlx+BOWR8PvkrWOgZn3Blfo88tE2Q0Fz/ciDZ2LNVPPn3QxXnYfxpEsNgfFYsYtlxVCUtOUzFFJrcNHCGrw7GSgXkg3iPectC3X3M8P/CuztpuoEdfiB+0q3kws0KZrsP66u5tVqKbrWZ/BXMOueBA3b0dHc6kn0E3wjebVfUXiU8NnrfaOmsUHyAys+ikB9Zs+HrxkWYrhRT9P83shtllNq63kevHD73miscHDnN5XkcEYpZWlQmAuLxC7Dg+++3zCpx0wutLZpVxDHlDWfh+MYMQpqeYG76WIOIeo/QnJzV5pOSnRw8mJSOG7TsYQqvRLIhSPTAQBW3aIAsUzPip2HjAADMYzoPhbAj+kmYrnFhDuM5tft0kdp+QHZThTUAYdxIqJPO+gKuSkXvZH4bUyZU08kPwFuPUV+ML+4iVPdh5zd/kIvSCeZf7MGZcpa86h/X0QZy/cFL8MH3NPyx/QiT7HM9gHsmx6h28vSc53sAgu8G9h1x/Aii9hzBci25GHpXxgWmp8j6JCI2KH/ICVzzlbl/x/aUTH30ZxAEql5YvVIutsUQlQaORPt5IQswxcgxjyADQhtccGaOrQ7SXRGL67Cg1Tf3gsb0kUjk1iYbxFWDjkZJH3kFOQaPsPsKqY2Cl0yClDIobMjhNCeYHRb3HATPMrDjRAOZVJfMbIcxBaSssoyWDz5u1gCl/ryZzSRmUo3ZcHHROe03ascoS3LEuMe1grU+5XfViLJzvaNaPrYqHAX2dt17cC1xvr6u+QuWNN7VPfMznrjeuGAkD2xKUlrtz5zPDqTcWjfXXPObKpbMalCxi7eWvzoKRs+uc3VfxzS6VRFUXKynED0hr/oDRGzre2HQOkyKIb8giogTcP6KibVanaXw59JY38rQNZq+6vxubHyfpTclNLrgcNeDlv9EI0utY16clNvDlkgYmKd+doaXrUQKEKeK1vrGNPHDjilnUugb8E9KfMSsa8UbWUOxQah5hEQX0xyufHiCc+/qLi2h4/heO7yE9qdWi6ucnDH+r0iWYNfYsk/YkEkhwF5YuGsf1NlDGqHRbimTCLlxckx7Jb2vB2eLmVlstk5kw+mw6AelcFfYCA7ScRL94Pf0VtwtCPFywy2kNHFG4FjiXSV3i9EHekrJYo50pKwfb7eJt4nPtEWx3LNvVtzzDtwivPvF8T/eCE/GFeqKXzk9mssQRri2+PLUAPGMN5+K9smheyJrGl4ws82YnTcuJ16JETKZ+5qaW/6HSRbRWISAMpoI9vbuXC8uy97yaKpNByAkWsEt8rRrN3URy5CGLo676G//htZUVgEY8ukUzDJWgQMFONbwqYRaZdLC3s7UVu4P3AU7AxMcdiDN6evRjZ2TNjdB82HGmBzSzHJg1UsIJOAxf46jF+fBbiNzvqei8GSintzLybmmrMvW6V6uu73J/qSd8azqyQuWmX6slFd6m+7H4SLzGDHgatNkZkCtW2raDZ2Srvut5OA1IwvywQm5GFoBkORttv2eh6YAGrHfjlDAlypNbep2rq3eSBr0rD2knQCjskGsLfivbFO9JzmZgZRkBOAOuIzil5cRIvgvUdHImdY4i30imKCxbQuWR1ncyD5HXBSJ3OScOLkpz6L79KHQE3PwAA
+          B64EOF
+          python3 /tmp/patch_island.py
+      - name: Commit and push
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "saqoula-bot@users.noreply.github.com"
+          git add -A
+          VERSION=$(grep -m1 'versionName' app/build.gradle.kts | sed -E 's/.*"(.*)".*/\1/')
+          CODE=$(grep -m1 'versionCode' app/build.gradle.kts | sed -E 's/[^0-9]*([0-9]+).*/\1/')
+          git commit -m "$VERSION: الجزيرة الديناميكية فوق كل التطبيقات (TYPE_ACCESSIBILITY_OVERLAY/TYPE_APPLICATION_OVERLAY) + زر تجربة 45 ثانية ($CODE)"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main || exit 1
+            sleep 5
+          done
+          exit 1
