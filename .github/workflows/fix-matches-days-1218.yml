@@ -1,6 +1,9 @@
 name: Fix matches days 1218
 
 on:
+  push:
+    paths:
+      - ".github/workflows/fix-matches-days-1218.yml"
   workflow_dispatch:
 
 permissions:
@@ -61,6 +64,7 @@ jobs:
           grep -n 'versionCode\|versionName' app/build.gradle.kts
       - name: Commit and push to main
         run: |
+          git rm -f .github/workflows/fix-matches-days-1218.yml tools/fix_matches_days_1218.py
           git add -A
           git commit -m "esp-itv ${{ steps.ver.outputs.name }} (${{ steps.ver.outputs.code }}): إصلاح فلترة الأيام في «كل المباريات» + صيغة الموعد الجديدة"
           for attempt in 1 2 3 4 5; do
