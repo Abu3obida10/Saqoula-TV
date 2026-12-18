@@ -466,57 +466,21 @@ private fun FixtureDetailsBody(
             }
         }
 
-        // 0.74.0: قسم «أهداف المباراة (فيديو)» — كل هدف بيتشغّل في المشغّل الداخلي.
-        if (clips.isNotEmpty()) {
-            item(key = "goalClips") {
-                DetailSection(title = "أهداف المباراة (فيديو)", focusable = false) {
-                    clips.forEach { clip ->
-                        GoalClipRow(clip = clip, onPlay = onPlayClip)
-                    }
-                }
-            }
-        }
-
-        if (goals.isNotEmpty()) {
-            item(key = "goals") {
-                DetailSection(title = "الأهداف", focusable = clips.isEmpty()) {
-                    goals.forEach { goal ->
-                        val team = if (goal.side.trim().startsWith("a", ignoreCase = true)) {
-                            awayName
-                        } else {
-                            homeName
-                        }
-                        val clip = GoalLink.clipFor(clips, team, goal.minute, goal.displayName)
-                        GoalRow(
-                            minute = goal.minute,
-                            image = goal.playerImage,
-                            name = goal.displayName.ifBlank { team },
-                            detail = goalDetailLabel(goal),
-                            team = team,
-                            clip = clip,
-                            onPlay = onPlayClip,
-                        )
-                    }
-                }
-            }
-        }
-
-        if (cards.isNotEmpty()) {
-            item(key = "cards") {
-                DetailSection(title = "البطاقات") {
-                    cards.forEach { card -> CardRow(card, homeName, awayName) }
-                }
-            }
-        }
-
-        if (resultEvents.isNotEmpty() && goals.isEmpty() && cards.isEmpty()) {
-            item(key = "resultEvents") {
-                ResultEventsSection(resultEvents, homeName, awayName)
-            }
-        }
-
+        // 0.90.1: تايملاين واحد لأحداث المباراة (أهداف · بطاقات · تبديلات) من كل المصادر
+        // مع dedupe موحّد (دقيقة + نوع + لاعب + فريق) — كل حدث مرة واحدة بس وزر ▶ لكل هدف.
         if (fixtureIsLive(fixture) || fixture.status == "finished") {
-            item(key = "live") { MatchEventsCard(fixture, homeName, awayName) }
+            item(key = "events") {
+                MatchEventsCard(
+                    fixture = fixture,
+                    homeName = homeName,
+                    awayName = awayName,
+                    goals = goals,
+                    cards = cards,
+                    resultEvents = resultEvents,
+                    clips = clips,
+                    onPlayClip = onPlayClip,
+                )
+            }
         }
 
         if (stats.isNotEmpty()) {
@@ -1541,9 +1505,217 @@ private fun FixtureReminderCard(fixture: Fixture, homeName: String, awayName: St
 // أحداث المباراة (مباشر) — من بث 365scores
 // ------------------------------------------------------------------
 
+// ------------------------------------------------------------------
+// أحداث المباراة (تايملاين موحّد: أهداف · بطاقات · تبديلات — من غير تكرار)
+// ------------------------------------------------------------------
+
+private enum class TimelineKind { GOAL, OWN_GOAL, YELLOW_CARD, RED_CARD, SUBSTITUTION, PENALTY_MISS, OTHER }
+
+private data class TimelineEvent(
+    val minute: Int?,
+    val addedTime: Int,
+    val kind: TimelineKind,
+    val side: String,
+    val player: String?,
+    val playerAr: String?,
+    val partner: String?,
+    val partnerAr: String?,
+    val penalty: Boolean,
+    val clip: GoalClip? = null,
+)
+
+private fun timelineMinuteLabel(event: TimelineEvent): String {
+    val minute = event.minute ?: return ""
+    return if (event.addedTime > 0) "$minute+${event.addedTime}'" else "$minute'"
+}
+
+private fun timelineNameKey(raw: String?): String {
+    val text = raw.orEmpty().trim().lowercase(Locale.ROOT)
+    if (text.isEmpty()) return ""
+    return text
+        .replace(Regex("[\\u064B-\\u0652\\u0670\\u0640]"), "")
+        .replace(Regex("[^a-z0-9\\u0600-\\u06FF]+"), " ")
+        .replace(Regex("\\s+"), " ")
+        .trim()
+}
+
+private fun timelineKey(event: TimelineEvent): String {
+    val kindKey = if (event.kind == TimelineKind.OWN_GOAL) "GOAL" else event.kind.name
+    val player = timelineNameKey(event.player ?: event.playerAr)
+    val team = event.side.trim().lowercase(Locale.ROOT)
+    return "${event.minute ?: -1}|$kindKey|$player|$team"
+}
+
+private fun mergeTimeline(raw: List<TimelineEvent>): List<TimelineEvent> {
+    val merged = LinkedHashMap<String, TimelineEvent>()
+    raw.forEach { event ->
+        val key = timelineKey(event)
+        val kept = merged[key]
+        merged[key] = if (kept == null) {
+            event
+        } else {
+            TimelineEvent(
+                minute = kept.minute ?: event.minute,
+                addedTime = if (kept.addedTime > 0) kept.addedTime else event.addedTime,
+                kind = if (kept.kind == TimelineKind.OWN_GOAL || event.kind == TimelineKind.OWN_GOAL) {
+                    TimelineKind.OWN_GOAL
+                } else {
+                    kept.kind
+                },
+                side = kept.side,
+                player = kept.player ?: event.player,
+                playerAr = kept.playerAr ?: event.playerAr,
+                partner = kept.partner ?: event.partner,
+                partnerAr = kept.partnerAr ?: event.partnerAr,
+                penalty = kept.penalty || event.penalty,
+                clip = kept.clip ?: event.clip,
+            )
+        }
+    }
+    return merged.values.sortedWith(
+        compareBy<TimelineEvent>(
+            { it.minute ?: Int.MAX_VALUE },
+            { it.addedTime },
+            { timelineKindRank(it.kind) },
+        ),
+    )
+}
+
+private fun timelineKindRank(kind: TimelineKind): Int = when (kind) {
+    TimelineKind.GOAL, TimelineKind.OWN_GOAL -> 0
+    TimelineKind.YELLOW_CARD -> 1
+    TimelineKind.RED_CARD -> 2
+    TimelineKind.SUBSTITUTION -> 3
+    TimelineKind.PENALTY_MISS -> 4
+    TimelineKind.OTHER -> 5
+}
+
+private fun buildTimelineEvents(
+    goals: List<GameGoal>,
+    cards: List<GameCard>,
+    resultEvents: List<ResultEvent>,
+    feed: MatchEventsFeed?,
+    homeName: String,
+    awayName: String,
+    clips: List<GoalClip>,
+): List<TimelineEvent> {
+    val raw = mutableListOf<TimelineEvent>()
+    fun teamOf(side: String): String = if (side == "away") awayName else homeName
+    fun clipFor(team: String, minute: Int?, english: String?, arabic: String?): GoalClip? =
+        GoalLink.clipFor(clips, team, minute, english)
+            ?: arabic?.let { GoalLink.clipFor(clips, team, minute, it) }
+
+    goals.forEach { goal ->
+        val side = if (goal.side.trim().startsWith("a", ignoreCase = true)) "away" else "home"
+        val team = teamOf(side)
+        raw += TimelineEvent(
+            minute = goal.minute,
+            addedTime = 0,
+            kind = if (goal.ownGoal) TimelineKind.OWN_GOAL else TimelineKind.GOAL,
+            side = side,
+            player = cleanName(goal.player),
+            playerAr = cleanName(goal.playerAr),
+            partner = cleanName(goal.assist),
+            partnerAr = cleanName(goal.assistAr),
+            penalty = goal.penalty,
+            clip = clipFor(team, goal.minute, cleanName(goal.player), cleanName(goal.playerAr)),
+        )
+    }
+
+    cards.forEach { card ->
+        val side = if (card.side.trim().startsWith("a", ignoreCase = true)) "away" else "home"
+        raw += TimelineEvent(
+            minute = card.minute,
+            addedTime = 0,
+            kind = if (card.red) TimelineKind.RED_CARD else TimelineKind.YELLOW_CARD,
+            side = side,
+            player = cleanName(card.player),
+            playerAr = cleanName(card.playerAr),
+            partner = null,
+            partnerAr = null,
+            penalty = false,
+        )
+    }
+
+    resultEvents.forEach { event ->
+        val kind = when {
+            event.isSubstitution -> TimelineKind.SUBSTITUTION
+            event.isOwnGoal -> TimelineKind.OWN_GOAL
+            event.isGoal -> TimelineKind.GOAL
+            event.isYellow -> TimelineKind.YELLOW_CARD
+            event.isRed -> TimelineKind.RED_CARD
+            else -> TimelineKind.OTHER
+        }
+        if (kind == TimelineKind.OTHER) return@forEach
+        val side = if (event.side.trim().startsWith("a", ignoreCase = true)) "away" else "home"
+        val team = teamOf(side)
+        raw += TimelineEvent(
+            minute = event.minute,
+            addedTime = event.addedTime,
+            kind = kind,
+            side = side,
+            player = cleanName(event.player),
+            playerAr = cleanName(event.playerAr),
+            partner = event.partner,
+            partnerAr = null,
+            penalty = false,
+            clip = if (kind == TimelineKind.GOAL || kind == TimelineKind.OWN_GOAL) {
+                clipFor(team, event.minute, cleanName(event.player), cleanName(event.playerAr))
+            } else {
+                null
+            },
+        )
+    }
+
+    feed?.events?.forEach { event ->
+        val kind = when (event.kind) {
+            MatchEventKind.GOAL -> TimelineKind.GOAL
+            MatchEventKind.YELLOW_CARD -> TimelineKind.YELLOW_CARD
+            MatchEventKind.RED_CARD -> TimelineKind.RED_CARD
+            MatchEventKind.SUBSTITUTION -> TimelineKind.SUBSTITUTION
+            MatchEventKind.PENALTY_MISS -> TimelineKind.PENALTY_MISS
+            MatchEventKind.OTHER -> TimelineKind.OTHER
+        }
+        val side = if (event.side == MatchEventSide.AWAY) "away" else "home"
+        val team = teamOf(side)
+        raw += TimelineEvent(
+            minute = event.minute,
+            addedTime = event.addedTime,
+            kind = kind,
+            side = side,
+            player = cleanName(event.player),
+            playerAr = null,
+            partner = cleanName(event.partner),
+            partnerAr = null,
+            penalty = event.penalty,
+            clip = if (kind == TimelineKind.GOAL) {
+                clipFor(team, event.minute, cleanName(event.player), null)
+            } else {
+                null
+            },
+        )
+    }
+
+    return mergeTimeline(raw)
+}
+
 @Composable
-private fun MatchEventsCard(fixture: Fixture, homeName: String, awayName: String) {
-    val gameId = fixture.gameId?.trim().takeUnless { it.isNullOrBlank() } ?: return
+private fun MatchEventsCard(
+    fixture: Fixture,
+    homeName: String,
+    awayName: String,
+    goals: List<GameGoal> = emptyList(),
+    cards: List<GameCard> = emptyList(),
+    resultEvents: List<ResultEvent> = emptyList(),
+    clips: List<GoalClip> = emptyList(),
+    onPlayClip: (GoalClip) -> Unit = {},
+) {
+    val context = LocalContext.current
+    remember(context) {
+        PlayerNames.ensureLoaded(context)
+        true
+    }
+    val gameId = fixture.gameId?.trim().takeUnless { it.isNullOrBlank() }
     val liveNow = fixtureIsLive(fixture)
     val finished = fixture.status == "finished"
     if (!liveNow && !finished) return
@@ -1553,6 +1725,10 @@ private fun MatchEventsCard(fixture: Fixture, homeName: String, awayName: String
     var unreachable by remember(gameId) { mutableStateOf(false) }
 
     LaunchedEffect(gameId, liveNow) {
+        if (gameId == null) {
+            loading = false
+            return@LaunchedEffect
+        }
         while (true) {
             val loaded = RemoteData.matchEvents(gameId)
             if (loaded != null) {
@@ -1568,10 +1744,12 @@ private fun MatchEventsCard(fixture: Fixture, homeName: String, awayName: String
         }
     }
 
-    val currentFeed = feed
-    val liveMinute = currentFeed?.takeIf { it.isLive }?.minute
+    val events = remember(goals, cards, resultEvents, feed, clips, homeName, awayName) {
+        buildTimelineEvents(goals, cards, resultEvents, feed, homeName, awayName, clips)
+    }
+    val liveMinute = feed?.takeIf { it.isLive }?.minute
 
-    DetailSection(title = "أحداث المباراة", focusable = false) {
+    DetailSection(title = "أحداث المباراة", focusable = events.isNotEmpty()) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -1580,7 +1758,8 @@ private fun MatchEventsCard(fixture: Fixture, homeName: String, awayName: String
             Text(
                 text = when {
                     liveMinute != null -> "مباشر • الدقيقة " + ltr(liveMinute.toString())
-                    currentFeed?.hasEnded == true -> "انتهت"
+                    feed?.hasEnded == true -> "انتهت"
+                    events.isNotEmpty() -> "أحداث المباراة"
                     loading -> "بنجيب الأحداث…"
                     else -> ""
                 },
@@ -1593,13 +1772,14 @@ private fun MatchEventsCard(fixture: Fixture, homeName: String, awayName: String
         }
 
         when {
-            currentFeed != null && currentFeed.events.isNotEmpty() ->
+            events.isNotEmpty() ->
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        currentFeed.events.forEach { event ->
-                            MatchEventRow(
+                        events.forEach { event ->
+                            TimelineEventRow(
                                 event = event,
-                                teamName = if (event.side == MatchEventSide.HOME) homeName else awayName,
+                                teamName = if (event.side == "away") awayName else homeName,
+                                onPlayClip = onPlayClip,
                             )
                         }
                     }
@@ -1619,9 +1799,29 @@ private fun MatchEventsCard(fixture: Fixture, homeName: String, awayName: String
 }
 
 @Composable
-private fun MatchEventRow(event: MatchEvent, teamName: String) {
+private fun TimelineEventRow(
+    event: TimelineEvent,
+    teamName: String,
+    onPlayClip: (GoalClip) -> Unit,
+) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
+    val playerName = timelineDisplayName(event.playerAr, event.player) ?: "حدث"
+    val partnerName = timelineDisplayName(event.partnerAr, cleanTimelinePartner(event.partner))
+    val secondary = when (event.kind) {
+        TimelineKind.GOAL -> {
+            val base = if (event.penalty) "هدف من ضربة جزاء" else "هدف"
+            if (partnerName != null) base + " • صناعة: " + partnerName else base
+        }
+        TimelineKind.OWN_GOAL -> "هدف عكسي"
+        TimelineKind.PENALTY_MISS -> "ضربة جزاء ضائعة"
+        TimelineKind.YELLOW_CARD -> "إنذار"
+        TimelineKind.RED_CARD -> "طرد"
+        TimelineKind.SUBSTITUTION -> partnerName?.let { "خرج: " + it } ?: "تبديل"
+        TimelineKind.OTHER -> "حدث"
+    }
+    val isGoal = event.kind == TimelineKind.GOAL || event.kind == TimelineKind.OWN_GOAL
+    val primary = if (event.kind == TimelineKind.SUBSTITUTION) "دخل: " + playerName else playerName
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1634,39 +1834,39 @@ private fun MatchEventRow(event: MatchEvent, teamName: String) {
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
         Text(
-            text = refLtr(event.minuteLabel),
+            text = refLtr(timelineMinuteLabel(event)),
             color = Gold,
             fontSize = MetaSize,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.End,
+            maxLines = 1,
             modifier = Modifier.width(46.dp),
         )
-        EventGlyph(kind = event.kind)
+        TimelineGlyph(kind = event.kind)
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
             Text(
-                text = eventPrimary(event),
+                text = primary,
                 color = SoftWhite,
                 fontSize = MetaSize,
                 lineHeight = MetaLine,
-                fontWeight = if (event.kind == MatchEventKind.GOAL) {
-                    FontWeight.Bold
-                } else {
-                    FontWeight.Normal
-                },
+                fontWeight = if (isGoal) FontWeight.Bold else FontWeight.Normal,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = eventSecondary(event),
+                text = secondary,
                 color = Muted,
                 fontSize = MetaSize,
                 lineHeight = MetaLine,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+        }
+        if (isGoal) {
+            GoalPlayButton(event.clip, onPlayClip)
         }
         Text(
             text = refLtr(teamName),
@@ -1675,33 +1875,78 @@ private fun MatchEventRow(event: MatchEvent, teamName: String) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.End,
-            modifier = Modifier.widthIn(max = 120.dp),
+            modifier = Modifier.widthIn(max = 110.dp),
+        )
+    }
+}
+
+private fun timelineDisplayName(arabic: String?, english: String?): String? {
+    cleanName(arabic)?.let { if (hasArabicLetters(it)) return it }
+    val raw = cleanName(english) ?: cleanName(arabic) ?: return null
+    if (hasArabicLetters(raw)) return raw
+    return PlayerNames.arabic(raw) ?: PlayerNames.arabicFuzzy(raw) ?: raw
+}
+
+private fun cleanTimelinePartner(raw: String?): String? {
+    val text = cleanName(raw) ?: return null
+    val stripped = text.replace(Regex("^(خرج|خروج)\\s*[:：]?\\s*"), "").trim()
+    return stripped.ifEmpty { null }
+}
+
+@Composable
+private fun GoalPlayButton(clip: GoalClip?, onPlayClip: (GoalClip) -> Unit) {
+    val playable = clip?.takeIf { it.playable }
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.Xs)
+    Box(
+        modifier = Modifier
+            .height(22.dp)
+            .widthIn(min = 30.dp)
+            .background(if (focused && playable != null) CardNavyHigh else DeepNavy, shape)
+            .border(1.dp, if (playable != null) Gold else Line, shape)
+            .then(
+                if (playable != null) {
+                    Modifier
+                        .onFocusChanged { focused = it.isFocused }
+                        .focusable()
+                        .clickable { onPlayClip(playable) }
+                } else {
+                    Modifier
+                },
+            )
+            .padding(horizontal = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = "▶",
+            color = if (playable != null) Gold else Muted.copy(alpha = 0.5f),
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
         )
     }
 }
 
 @Composable
-private fun EventGlyph(kind: MatchEventKind) {
+private fun TimelineGlyph(kind: TimelineKind) {
     Box(modifier = Modifier.width(20.dp), contentAlignment = Alignment.Center) {
         when (kind) {
-            MatchEventKind.GOAL -> GoalBall()
-            MatchEventKind.YELLOW_CARD -> CardGlyph(Color(0xFFF2C230))
-            MatchEventKind.RED_CARD -> CardGlyph(Color(0xFFE23B3B))
-            MatchEventKind.SUBSTITUTION -> Text(
+            TimelineKind.GOAL, TimelineKind.OWN_GOAL -> GoalBall()
+            TimelineKind.YELLOW_CARD -> CardGlyph(Color(0xFFF2C230))
+            TimelineKind.RED_CARD -> CardGlyph(Color(0xFFE23B3B))
+            TimelineKind.SUBSTITUTION -> Text(
                 text = "⇄",
                 color = Gold,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
             )
-
-            MatchEventKind.PENALTY_MISS -> Text(
+            TimelineKind.PENALTY_MISS -> Text(
                 text = "✕",
                 color = Live,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
             )
-
-            MatchEventKind.OTHER -> Text(text = "•", color = Muted, fontSize = 12.sp)
+            TimelineKind.OTHER -> Text(text = "•", color = Muted, fontSize = 12.sp)
         }
     }
 }
@@ -1734,25 +1979,6 @@ private fun CardGlyph(color: Color) {
             .height(13.dp)
             .background(color, RoundedCornerShape(2.dp)),
     )
-}
-
-private fun eventPrimary(event: MatchEvent): String = when (event.kind) {
-    MatchEventKind.SUBSTITUTION -> cleanName(event.player)?.let { "دخل: " + it } ?: "تبديل"
-    else -> cleanName(event.player) ?: "حدث"
-}
-
-private fun eventSecondary(event: MatchEvent): String = when (event.kind) {
-    MatchEventKind.GOAL -> {
-        val base = if (event.penalty) "هدف من ضربة جزاء" else "هدف"
-        val partner = cleanName(event.partner)
-        if (partner != null) base + " • صناعة: " + partner else base
-    }
-
-    MatchEventKind.PENALTY_MISS -> "ضربة جزاء ضائعة"
-    MatchEventKind.YELLOW_CARD -> "كارت أصفر"
-    MatchEventKind.RED_CARD -> "كارت أحمر"
-    MatchEventKind.SUBSTITUTION -> cleanName(event.partner)?.let { "خرج: " + it } ?: "تبديل"
-    MatchEventKind.OTHER -> cleanName(event.apiName) ?: "حدث"
 }
 
 // ------------------------------------------------------------------

@@ -162,14 +162,19 @@ def club_logos() -> dict[str, str]:
 def fixtures_index() -> dict[str, dict]:
     """مباريات fixtures.json مفهرسة برقم المباراة (القناة/المعلق/الأقمار/الحكم)."""
     payload = load_json(FIXTURES_PATH, None)
-    matches = payload.get("matches") if isinstance(payload, dict) else None
+    if not isinstance(payload, dict):
+        return {}
     index: dict[str, dict] = {}
-    for entry in matches or []:
-        if not isinstance(entry, dict):
+    for bucket in ("matches", "results"):
+        rows = payload.get(bucket)
+        if not isinstance(rows, list):
             continue
-        key = entry.get("game_id")
-        if isinstance(key, int) and not isinstance(key, bool):
-            index[str(key)] = entry
+        for entry in rows:
+            if not isinstance(entry, dict):
+                continue
+            key = entry.get("game_id")
+            if isinstance(key, int) and not isinstance(key, bool):
+                index[str(key)] = entry
     return index
 
 
@@ -921,7 +926,16 @@ def slim_result(entry: dict) -> dict:
         "away_score": entry.get("away_score"),
         "channel": entry.get("channel"),
         "channel_ar": entry.get("channel_ar"),
+        "channel_en": entry.get("channel_en"),
+        "platform": entry.get("platform"),
+        "platform_ar": entry.get("platform_ar"),
         "commentator": entry.get("commentator"),
+        "commentator_ar": entry.get("commentator_ar"),
+        "satellites": entry.get("satellites") if isinstance(entry.get("satellites"), list) else [],
+        "channels": entry.get("channels") if isinstance(entry.get("channels"), list) else [],
+        "channel_source": entry.get("channel_source"),
+        "venue_ar": entry.get("venue_ar"),
+        "referee_ar": entry.get("referee_ar"),
         "goals": goals,
         "cards_count": len(entry.get("cards") or []),
         "substitutions_count": len(entry.get("substitutions") or []),
