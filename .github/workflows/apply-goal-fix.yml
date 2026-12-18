@@ -1,0 +1,88 @@
+name: apply-goal-fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          root = pathlib.Path('.')
+          p = root / 'scripts' / 'tg_userbot_goals.py'
+          s = p.read_text(encoding='utf-8')
+          def rep(old, new, label, text):
+              if old not in text:
+                  raise SystemExit('MISSING ' + label)
+              return text.replace(old, new, 1)
+          s = rep('CUTOFF_HOURS = 72\nMSG_LIMIT = int(os.environ.get("TG_USERBOT_MSG_LIMIT") or "80")\nMAX_DOWNLOADS = int(os.environ.get("TG_USERBOT_MAX_DOWNLOADS") or "50")\n', 'CUTOFF_HOURS = int(os.environ.get("TG_USERBOT_CUTOFF_HOURS") or "168")\nKEEP_HOURS = int(os.environ.get("TG_USERBOT_KEEP_HOURS") or str(CUTOFF_HOURS))\nMSG_LIMIT = int(os.environ.get("TG_USERBOT_MSG_LIMIT") or "500")\nMAX_DOWNLOADS = int(os.environ.get("TG_USERBOT_MAX_DOWNLOADS") or "20")\nMAX_CLIPS_BYTES = int(os.environ.get("TG_USERBOT_MAX_CLIPS_BYTES") or "3000000")\n', 'tg-config', s)
+          old_folder = '''            print(\n                f"folder_ok: {folder_info['name']} (id={folder_info['id']}) | "\n                f"{len(targets)} شات في الفولدر"\n            )\n'''
+          new_folder = '''            print(\n                f"folder_ok: {folder_info['name']} (id={folder_info['id']}) | "\n                f"{len(targets)} شات في الفولدر"\n            )\n            sources = load_json(SOURCES_PATH, {})\n            handles: list[str] = []\n            if isinstance(sources, dict):\n                for item in sources.get("channels") or []:\n                    if isinstance(item, dict) and item.get("handle") and item.get("kind") != "private":\n                        handles.append(item["handle"])\n            if not handles:\n                handles = [seed["handle"] for seed in SEED_CHANNELS]\n            added_sources = 0\n            for handle in handles:\n                try:\n                    entity = await client.get_entity(handle)\n                except Exception as error:  # noqa: BLE001\n                    errors.append({"channel": handle, "error": type(error).__name__})\n                    continue\n                pid = int(entity.id)\n                if pid in seen_ids:\n                    continue\n                seen_ids.add(pid)\n                targets.append((entity, handle, False))\n                added_sources += 1\n            try:\n                async for dialog in client.iter_dialogs():\n                    entity = dialog.entity\n                    if not (dialog.is_channel or dialog.is_group):\n                        continue\n                    pid = int(entity.id)\n                    if pid in seen_ids:\n                        continue\n                    seen_ids.add(pid)\n                    targets.append((entity, _channel_label(entity), not bool(getattr(entity, "username", None))))\n            except Exception as error:  # noqa: BLE001\n                errors.append({"channel": "dialogs", "error": type(error).__name__})\n            print(f"wide_ok: +{added_sources} مصدر | إجمالي {len(targets)} شات")\n'''
+          s = rep(old_folder, new_folder, 'tg-folder', s)
+          s = rep('        window_start = now - dt.timedelta(hours=GOAL_WINDOW_HOURS)\n', '        window_start = now - dt.timedelta(hours=KEEP_HOURS)\n', 'tg-win', s)
+          s = rep('                "window_hours": GOAL_WINDOW_HOURS,\n', '                "window_hours": KEEP_HOURS,\n', 'tg-payload-win', s)
+          s = rep('            len(json.dumps(payload_for(kept), ensure_ascii=False).encode("utf-8")) > MAX_CLIPS_JSON_BYTES\n', '            len(json.dumps(payload_for(kept), ensure_ascii=False).encode("utf-8")) > MAX_CLIPS_BYTES\n', 'tg-bytes', s)
+          s = rep('            "clips_total": len(kept),\n', '            "clips_total": len(kept),\n            "cutoff_hours": CUTOFF_HOURS,\n            "keep_hours": KEEP_HOURS,\n', 'tg-meta', s)
+          s = rep('            "items": userbot_posts[-600:],\n', '            "items": userbot_posts[-4000:],\n', 'tg-cap', s)
+          p.write_text(s, encoding='utf-8')
+
+          p = root / 'scripts' / 'goal_alternatives.py'
+          s = p.read_text(encoding='utf-8')
+          idx = s.find('def norm(s):')
+          end = s.find('def sim(a, b):', idx)
+          assert idx != -1 and end != -1, 'norm/sim'
+          nb = s[idx:end]
+          if 'fix_mojibake' not in nb:
+              if '    s = str(s)\n' in nb:
+                  nb = nb.replace('    s = str(s)\n', '    s = fix_mojibake(str(s))\n', 1)
+              else:
+                  raise SystemExit('norm body')
+          helpers = 'def fix_mojibake(value):\n    if not isinstance(value, str) or not value:\n        return value\n    if any(ch in value for ch in ("Ø", "Ù", "â", "Ã")):\n        try:\n            fixed = value.encode("latin1").decode("utf-8")\n            if fixed and fixed != value:\n                return fixed\n        except Exception:\n            pass\n    return value\n\n\nTEAM_DISPLAY = {"سرفينا زفيردا": "سرفينا زفيردا", "باناثينايكوس": "باناثينايكوس", "برايتون": "برايتون"}\n\n\ndef team_norm(s):\n    n = norm(s)\n    if not n:\n        return ""\n    if "زفيردا" in n or "نجم احمر" in n or "ريد ستار" in n or "رد ستار" in n or "ستار بلغراد" in n:\n        return "سرفينا زفيردا"\n    if "باناثين" in n:\n        return "باناثينايكوس"\n    if "برايتون" in n:\n        return "برايتون"\n    return n\n\n\ndef team_display(s):\n    raw = fix_mojibake(str(s or "")).strip()\n    n = team_norm(raw)\n    return TEAM_DISPLAY.get(n, raw)\n\n\n'
+          if 'def team_display(s):' not in s:
+              s = s[:idx] + helpers + nb + s[end:]
+          idx = s.find('def player_sim(a, b):')
+          if idx != -1 and 'def team_sim(a, b):' not in s:
+              ts = 'def team_sim(a, b):\n    a, b = team_norm(a), team_norm(b)\n    if not a or not b:\n        return 0.0\n    if a == b:\n        return 1.0\n    if a in b or b in a:\n        return 0.92\n    return difflib.SequenceMatcher(None, a, b).ratio()\n\n\n'
+              s = s[:idx] + ts + s[idx:]
+          idx = s.find('def same_teams(clip, post):')
+          end = s.find('def post_matches(clip, post):', idx)
+          s = s[:idx] + s[idx:end].replace('sim(', 'team_sim(') + s[end:]
+          idx = s.find('def build_sources(clip, posts, web_items):')
+          dedupe = '''def clip_quality(c):\n    return (1 if c.get("match_in_fixtures") or c.get("match_home_ar") else 0, 1 if c.get("media_local") else 0, 1 if (c.get("media_cdn") or c.get("media_url")) else 0, len(c.get("channels") or []), len(c.get("sources") or []), 1 if c.get("assist_ar") else 0, 1 if c.get("player_ar") else 0, 1 if c.get("score_home") is not None else 0)\n\n\ndef same_goal_clip(a, b):\n    h1, a1 = a.get("home_ar") or "", a.get("away_ar") or ""\n    h2, a2 = b.get("home_ar") or "", b.get("away_ar") or ""\n    if not (h1 and a1 and h2 and a2):\n        return False\n    direct = team_sim(h1, h2) >= 0.78 and team_sim(a1, a2) >= 0.78\n    swapped = team_sim(h1, a2) >= 0.78 and team_sim(a1, h2) >= 0.78\n    if not (direct or swapped):\n        return False\n    m1, m2 = a.get("minute"), b.get("minute")\n    if m1 is not None and m2 is not None:\n        try:\n            if abs(int(m1) - int(m2)) > 1:\n                return False\n        except Exception:\n            pass\n    p1, p2 = a.get("player_ar"), b.get("player_ar")\n    if p1 and p2 and player_sim(p1, p2) < 0.68:\n        return False\n    if p1 and p2:\n        return True\n    s1 = (a.get("score_home"), a.get("score_away"))\n    s2 = (b.get("score_home"), b.get("score_away"))\n    if s1 != (None, None) and s2 != (None, None):\n        if swapped:\n            s2 = (s2[1], s2[0])\n        if s1 != s2:\n            return False\n    return True\n\n\ndef merge_clip_pair(primary, other):\n    channels = list(primary.get("channels") or [primary.get("channel")] or [])\n    for ch in list(other.get("channels") or [other.get("channel")] or []):\n        if ch and ch not in channels:\n            channels.append(ch)\n    primary["channels"] = channels\n    merged_links = []\n    for raw in list(primary.get("sources") or []) + list(primary.get("alt_posts") or []) + list(other.get("sources") or []) + list(other.get("alt_posts") or []):\n        url = raw.get("url") if isinstance(raw, dict) else raw\n        if url and url not in merged_links:\n            merged_links.append(url)\n    primary["alt_posts"] = merged_links\n    for field in ("assist_ar", "player_ar", "score_home", "score_away", "goal_no", "published_at", "date", "match_id", "match_key", "match_home_ar", "match_away_ar", "match_kickoff", "media_cdn", "thumb", "thumb_local", "raw_text"):\n        if primary.get(field) in (None, "", [], {}) and other.get(field) not in (None, "", [], {}):\n            primary[field] = other.get(field)\n    if other.get("match_in_fixtures") and not primary.get("match_in_fixtures"):\n        primary["match_in_fixtures"] = True\n        for field in ("match_id", "match_key", "match_home_ar", "match_away_ar", "match_kickoff", "match_confidence"):\n            if other.get(field) not in (None, "", []):\n                primary[field] = other.get(field)\n    return primary\n\n\ndef dedupe_clips(items):\n    ordered = sorted(items, key=clip_quality, reverse=True)\n    clusters = []\n    merged = 0\n    for clip in ordered:\n        clip["home_ar"] = team_display(clip.get("home_ar"))\n        clip["away_ar"] = team_display(clip.get("away_ar"))\n        hit = None\n        for primary in clusters:\n            if same_goal_clip(primary, clip):\n                hit = primary\n                break\n        if hit is None:\n            clusters.append(clip)\n        else:\n            merge_clip_pair(hit, clip)\n            merged += 1\n    for clip in clusters:\n        if clip.get("match_home_ar") and clip.get("match_away_ar"):\n            clip["home_ar"] = clip["match_home_ar"]\n            clip["away_ar"] = clip["match_away_ar"]\n        clip["home_ar"] = team_display(clip.get("home_ar"))\n        clip["away_ar"] = team_display(clip.get("away_ar"))\n        clip["merge_base"] = f"{team_norm(clip.get('home_ar'))}|{team_norm(clip.get('away_ar'))}|{clip.get('minute_label')}"\n    clusters.sort(key=lambda c: c.get("published_at") or "", reverse=True)\n    return clusters, merged\n\n\n'''
+          if 'def dedupe_clips(items):' not in s:
+              s = s[:idx] + dedupe + s[idx:]
+          s = rep('    items = gc.get("items") or []\n', '    items = gc.get("items") or []\n    clips_before_dedupe = len(items)\n    items, duplicates_merged = dedupe_clips(items)\n', 'alt-items', s)
+          s = rep('            q = dict(p)\n            q["_via"] = src_name\n', '            q = dict(p)\n            for field in ("raw_text", "player_ar", "assist_ar", "scoring_team", "opponent", "home_ar", "away_ar"):\n                if isinstance(q.get(field), str):\n                    q[field] = fix_mojibake(q[field])\n            q["_via"] = src_name\n', 'alt-posts', s)
+          s = rep('        c["alt_posts"] = [s["url"] for s in sources if s["type"] == "telegram"]\n', '        c["alt_posts"] = [s["url"] for s in sources if s["type"] == "telegram"]\n        tg_posts = [s for s in sources if s["type"] == "telegram"]\n        if len(tg_posts) > 1:\n            multi_telegram += 1\n        elif len(tg_posts) == 1:\n            single_telegram += 1\n        for ch in (c.get("channels") or [c.get("channel")]):\n            if ch:\n                channels_with_goals[ch] += 1\n        if "OffsideOffside1" in (c.get("channels") or [c.get("channel")]):\n            media_offside_goals += 1\n            if len(tg_posts) > 1:\n                media_offside_multi += 1\n', 'alt-loop', s)
+          if '    multi_telegram = 0\n' not in s:
+              anchor = '    fallback_goals = 0\n' if '    fallback_goals = 0\n' in s else '    cdn_dead_candidates = 0\n'
+              s = rep(anchor, anchor + '    multi_telegram = 0\n    single_telegram = 0\n    media_offside_goals = 0\n    media_offside_multi = 0\n    channels_with_goals = collections.Counter()\n', 'alt-init', s)
+          s = rep('        "goals": len(items),\n        "posts_pool": len(posts),\n', '        "goals": len(items),\n        "duplicates_merged": duplicates_merged,\n        "clips_before_dedupe": clips_before_dedupe,\n        "posts_pool": len(posts),\n        "goals_with_multiple_telegram_posts": multi_telegram,\n        "goals_with_one_telegram_post": single_telegram,\n        "media_offside_goals": media_offside_goals,\n        "media_offside_goals_with_alternative": media_offside_multi,\n        "channels_with_goals": dict(channels_with_goals.most_common()),\n', 'alt-stats', s)
+          p.write_text(s, encoding='utf-8')
+
+          p = root / '.github' / 'workflows' / 'tg-userbot.yml'
+          s = p.read_text(encoding='utf-8')
+          if 'TG_USERBOT_CUTOFF_HOURS' not in s:
+              anchor = '      TG_USERBOT_FOLDER: ${{ inputs.folder }}\n'
+              s = rep(anchor, anchor + '      TG_USERBOT_CUTOFF_HOURS: "168"\n      TG_USERBOT_KEEP_HOURS: "168"\n      TG_USERBOT_MSG_LIMIT: "500"\n      TG_USERBOT_MAX_DOWNLOADS: "20"\n      TG_USERBOT_MAX_CLIPS_BYTES: "3000000"\n', 'wf-env', s)
+          p.write_text(s, encoding='utf-8')
+          print('patched ok')
+          PY
+          python3 -m py_compile scripts/tg_userbot_goals.py scripts/goal_alternatives.py
+          git config user.name "saqoula-fix"
+          git config user.email "actions@users.noreply.github.com"
+          git rm .github/workflows/apply-goal-fix.yml
+          git add scripts/tg_userbot_goals.py scripts/goal_alternatives.py .github/workflows/tg-userbot.yml
+          git commit -m "scripts: wide 7d goal scrape + alias-aware dedupe and sources merge"
+          for i in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 10
+          done
+          exit 1
