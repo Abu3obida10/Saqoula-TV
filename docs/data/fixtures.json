@@ -2923,8 +2923,8 @@
    "away_ar": "فيردر بريمن",
    "kickoff": "2026-12-18T21:30:00+02:00",
    "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 1,
+   "away_score": 0,
    "channel": "MBC شاهد",
    "channels": [
     {
@@ -3331,7 +3331,10 @@
     "last5_home": "browser-365scores",
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "home_score": "sportmonks",
+    "away_score": "sportmonks",
+    "goals": "sportmonks"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
@@ -3340,9 +3343,9 @@
     "league_id": 82,
     "season_id": 28321,
     "starting_at": "2026-12-18 19:30:00",
-    "state": "Not Started",
+    "state": "Half Time",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 53,
      "name": "Allianz Arena",
@@ -3374,6 +3377,26 @@
        "image": "https://cdn.sportmonks.com/images/soccer/players/20/322964.png"
       },
       {
+       "player_id": 31836,
+       "name": "Jonathan Tah",
+       "number": 4,
+       "position_id": 25,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/28/31836.png"
+      },
+      {
+       "player_id": 942,
+       "name": "Serge Gnabry",
+       "number": 7,
+       "position_id": 27,
+       "formation_field": "5:1",
+       "formation_position": 11,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/14/942.png"
+      },
+      {
        "player_id": 37582217,
        "name": "Tom Bischof",
        "number": 8,
@@ -3387,9 +3410,9 @@
        "player_id": 37538035,
        "name": "Nathaniel Brown",
        "number": 11,
-       "position_id": 25,
-       "formation_field": "4:2",
-       "formation_position": 9,
+       "position_id": 26,
+       "formation_field": "3:2",
+       "formation_position": 7,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/19/37538035.png"
       },
@@ -3424,6 +3447,56 @@
        "image": "https://cdn.sportmonks.com/images/soccer/players/20/262644.png"
       },
       {
+       "player_id": 465580,
+       "name": "Hiroki Ito",
+       "number": 21,
+       "position_id": 25,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/12/465580.png"
+      },
+      {
+       "player_id": 12036864,
+       "name": "Sacha Boey",
+       "number": 23,
+       "position_id": 25,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/0/12036864.png"
+      },
+      {
+       "player_id": 31140,
+       "name": "Sven Ulreich",
+       "number": 26,
+       "position_id": 24,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/4/31140.png"
+      },
+      {
+       "player_id": 37764552,
+       "name": "Noah Codjo-Evora",
+       "number": 36,
+       "position_id": 27,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/8/37764552.png"
+      },
+      {
+       "player_id": 38212654,
+       "name": "Bara Sapoko Ndiaye",
+       "number": 39,
+       "position_id": 26,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/14/38212654.png"
+      },
+      {
        "player_id": 37351236,
        "name": "Jonas Urbig",
        "number": 40,
@@ -3438,8 +3511,8 @@
        "name": "Lennart Karl",
        "number": 42,
        "position_id": 26,
-       "formation_field": "5:1",
-       "formation_position": 11,
+       "formation_field": "4:2",
+       "formation_position": 9,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/13/37739373.png"
       },
@@ -3454,14 +3527,34 @@
        "image": "https://cdn.sportmonks.com/images/soccer/players/26/3862426.png"
       },
       {
-       "player_id": 37582044,
-       "name": "Aleksandar Pavlovic",
-       "number": 45,
+       "player_id": 37707160,
+       "name": "Tim Binder",
+       "number": 46,
+       "position_id": 27,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/24/37707160.png"
+      },
+      {
+       "player_id": 37687230,
+       "name": "David Daiber",
+       "number": 47,
        "position_id": 26,
-       "formation_field": "3:2",
-       "formation_position": 7,
-       "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/28/37582044.png"
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/30/37687230.png"
+      },
+      {
+       "player_id": 38207306,
+       "name": "Maycon Cardozo",
+       "number": 49,
+       "position_id": 26,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/10/38207306.png"
       }
      ],
      "away": [
@@ -3480,17 +3573,27 @@
        "name": "Oskar Wójcik",
        "number": 3,
        "position_id": 25,
-       "formation_field": "2:2",
-       "formation_position": 4,
+       "formation_field": "2:3",
+       "formation_position": 2,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/2/37530466.png"
+      },
+      {
+       "player_id": 31772,
+       "name": "Niklas Stark",
+       "number": 4,
+       "position_id": 25,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/28/31772.png"
       },
       {
        "player_id": 537599,
        "name": "Amos Pieper",
        "number": 5,
        "position_id": 25,
-       "formation_field": "2:3",
+       "formation_field": "2:2",
        "formation_position": 3,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/31/537599.png"
@@ -3506,12 +3609,22 @@
        "image": "https://cdn.sportmonks.com/images/soccer/players/12/31532.png"
       },
       {
+       "player_id": 37259284,
+       "name": "Justin Njinmah",
+       "number": 11,
+       "position_id": 27,
+       "formation_field": "4:1",
+       "formation_position": 10,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/20/37259284.png"
+      },
+      {
        "player_id": 37615311,
        "name": "Arthur",
        "number": 13,
        "position_id": 26,
-       "formation_field": "2:4",
-       "formation_position": 2,
+       "formation_field": "3:5",
+       "formation_position": 5,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/15/37615311.png"
       },
@@ -3520,7 +3633,7 @@
        "name": "Senne Lynen",
        "number": 14,
        "position_id": 26,
-       "formation_field": "3:1",
+       "formation_field": "3:3",
        "formation_position": 7,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/22/539990.png"
@@ -3530,7 +3643,7 @@
        "name": "Ludovit Reis",
        "number": 15,
        "position_id": 26,
-       "formation_field": "3:2",
+       "formation_field": "3:4",
        "formation_position": 6,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/24/2846904.png"
@@ -3539,9 +3652,9 @@
        "player_id": 349061,
        "name": "Marco Grüll",
        "number": 17,
-       "position_id": 27,
-       "formation_field": "4:1",
-       "formation_position": 10,
+       "position_id": 26,
+       "formation_field": "3:1",
+       "formation_position": 9,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/5/349061.png"
       },
@@ -3550,7 +3663,7 @@
        "name": "Eren Dinkçi",
        "number": 18,
        "position_id": 26,
-       "formation_field": "4:3",
+       "formation_field": "3:2",
        "formation_position": 8,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/8/37266184.png"
@@ -3560,10 +3673,50 @@
        "name": "Chuki",
        "number": 20,
        "position_id": 26,
-       "formation_field": "4:2",
-       "formation_position": 9,
-       "type_id": 11,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
        "image": "https://cdn.sportmonks.com/images/soccer/players/11/37589995.png"
+      },
+      {
+       "player_id": 37587471,
+       "name": "Dariusz Stalmach",
+       "number": 23,
+       "position_id": 26,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/15/37587471.png"
+      },
+      {
+       "player_id": 198066,
+       "name": "Cedric Itten",
+       "number": 26,
+       "position_id": 27,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/18/198066.png"
+      },
+      {
+       "player_id": 3861479,
+       "name": "Felix Agu",
+       "number": 27,
+       "position_id": 25,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/7/3861479.png"
+      },
+      {
+       "player_id": 52703,
+       "name": "Alexander Schlager",
+       "number": 30,
+       "position_id": 24,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/31/52703.png"
       },
       {
        "player_id": 37652849,
@@ -3571,19 +3724,97 @@
        "number": 33,
        "position_id": 25,
        "formation_field": "2:1",
-       "formation_position": 5,
+       "formation_position": 4,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/17/37652849.png"
+      },
+      {
+       "player_id": 37707249,
+       "name": "Darwin Soylu",
+       "number": 34,
+       "position_id": 26,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/17/37707249.png"
+      },
+      {
+       "player_id": 37650861,
+       "name": "Mats Heitmann",
+       "number": 36,
+       "position_id": 25,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/placeholder.png"
+      },
+      {
+       "player_id": 37674248,
+       "name": "Paul Erevbenagie",
+       "number": 38,
+       "position_id": 27,
+       "formation_field": null,
+       "formation_position": null,
+       "type_id": 12,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/8/37674248.png"
       }
      ]
+    },
+    "scores": {
+     "home": 1,
+     "away": 0
+    },
+    "events": [
+     {
+      "id": 159005818,
+      "minute": 13,
+      "type_id": 14,
+      "type": "Goal",
+      "player_id": 241036,
+      "player": "Luis Díaz",
+      "related_player": "Alphonso Davies",
+      "team": "home",
+      "result": "1-0",
+      "sort": 1
+     }
+    ],
+    "statistics": {
+     "Corners": {
+      "away": 1,
+      "home": 4
+     },
+     "Ball Possession %": {
+      "away": 27,
+      "home": 73
+     },
+     "Goals": {
+      "away": 0,
+      "home": 1
+     },
+     "Assists": {
+      "away": 0,
+      "home": 1
+     },
+     "Successful Dribbles Percentage": {
+      "away": 0,
+      "home": 50
+     }
     }
    },
    "lineups_sportmonks": {
-    "home": 11,
-    "away": 11,
+    "home": 20,
+    "away": 20,
     "source": "sportmonks"
    },
-   "goals": [],
+   "goals": [
+    {
+     "minute": 13,
+     "team": "home",
+     "player": "Luis Díaz",
+     "player_ar": null,
+     "source": "sportmonks"
+    }
+   ],
    "satellites": [
     {
      "satellite": "Thor 6",
@@ -5051,7 +5282,7 @@
     "starting_at": "2026-12-19 12:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 338817,
      "name": "Gtech Community Stadium",
@@ -5083,16 +5314,6 @@
        "image": "https://cdn.sportmonks.com/images/soccer/players/27/11658171.png"
       },
       {
-       "player_id": 37509395,
-       "name": "Yegor Yarmolyuk",
-       "number": 6,
-       "position_id": 26,
-       "formation_field": "2:2",
-       "formation_position": 3,
-       "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/19/37509395.png"
-      },
-      {
        "player_id": 37407204,
        "name": "Igor Thiago",
        "number": 9,
@@ -5117,8 +5338,8 @@
        "name": "Mamadou Sangaré",
        "number": 18,
        "position_id": 26,
-       "formation_field": "3:1",
-       "formation_position": 6,
+       "formation_field": "3:2",
+       "formation_position": 7,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/25/37536953.png"
       },
@@ -5131,6 +5352,16 @@
        "formation_position": 8,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/17/37392849.png"
+      },
+      {
+       "player_id": 151418,
+       "name": "Kristoffer Ajer",
+       "number": 20,
+       "position_id": 25,
+       "formation_field": "2:2",
+       "formation_position": 3,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/26/151418.png"
       },
       {
        "player_id": 28552845,
@@ -5157,8 +5388,8 @@
        "name": "Vitaly Janelt",
        "number": 27,
        "position_id": 26,
-       "formation_field": "3:2",
-       "formation_position": 7,
+       "formation_field": "3:1",
+       "formation_position": 6,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/25/36633.png"
       },
@@ -6665,7 +6896,7 @@
     "starting_at": "2026-12-19 14:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 1947,
      "name": "BayArena",
@@ -7148,7 +7379,7 @@
     "starting_at": "2026-12-19 15:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 151,
      "name": "Etihad Stadium",
@@ -7676,7 +7907,7 @@
     "starting_at": "2026-12-19 15:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 488,
      "name": "Elland Road",
@@ -9406,7 +9637,7 @@
     "starting_at": "2026-12-19 17:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 230,
      "name": "Anfield",
@@ -9808,7 +10039,7 @@
     "starting_at": "2026-12-19 17:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 2171,
      "name": "Red Bull Arena",
@@ -10860,7 +11091,7 @@
     "starting_at": "2026-12-20 14:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 212,
      "name": "Stadium of Light",
@@ -10896,8 +11127,8 @@
        "name": "Nilson Angulo",
        "number": 10,
        "position_id": 26,
-       "formation_field": "4:2",
-       "formation_position": 9,
+       "formation_field": "4:3",
+       "formation_position": 10,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/22/37567350.png"
       },
@@ -10906,10 +11137,20 @@
        "name": "Chris Rigg",
        "number": 11,
        "position_id": 26,
-       "formation_field": "3:2",
-       "formation_position": 7,
+       "formation_field": "4:2",
+       "formation_position": 9,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/25/37598297.png"
+      },
+      {
+       "player_id": 61517,
+       "name": "Thomas Meunier",
+       "number": 12,
+       "position_id": 25,
+       "formation_field": "2:1",
+       "formation_position": 2,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/13/61517.png"
       },
       {
        "player_id": 5999,
@@ -10932,16 +11173,6 @@
        "image": "https://cdn.sportmonks.com/images/soccer/players/4/163108.png"
       },
       {
-       "player_id": 97669,
-       "name": "Nordi Mukiele",
-       "number": 20,
-       "position_id": 25,
-       "formation_field": "2:1",
-       "formation_position": 2,
-       "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/5/97669.png"
-      },
-      {
        "player_id": 37397144,
        "name": "Robin Roefs",
        "number": 22,
@@ -10950,6 +11181,16 @@
        "formation_position": 1,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/24/37397144.png"
+      },
+      {
+       "player_id": 37630179,
+       "name": "Noah Sadiki",
+       "number": 27,
+       "position_id": 26,
+       "formation_field": "3:2",
+       "formation_position": 7,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/3/37630179.png"
       },
       {
        "player_id": 37937839,
@@ -10970,16 +11211,6 @@
        "formation_position": 8,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/3/24816771.png"
-      },
-      {
-       "player_id": 37590635,
-       "name": "Malick Fofana",
-       "number": 39,
-       "position_id": 26,
-       "formation_field": "4:3",
-       "formation_position": 10,
-       "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/11/37590635.png"
       }
      ],
      "away": [
@@ -11064,16 +11295,6 @@
        "image": "https://cdn.sportmonks.com/images/soccer/players/25/37563833.png"
       },
       {
-       "player_id": 37595860,
-       "name": "Anan Khalaili",
-       "number": 25,
-       "position_id": 26,
-       "formation_field": "3:4",
-       "formation_position": 5,
-       "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/20/37595860.png"
-      },
-      {
        "player_id": 18218609,
        "name": "Chris Richards",
        "number": 26,
@@ -11082,6 +11303,16 @@
        "formation_position": 2,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/17/18218609.png"
+      },
+      {
+       "player_id": 537595,
+       "name": "Óscar Mingueza",
+       "number": 30,
+       "position_id": 26,
+       "formation_field": "3:4",
+       "formation_position": 5,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/27/537595.png"
       },
       {
        "player_id": 1601,
@@ -11248,7 +11479,7 @@
     "starting_at": "2026-12-20 14:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 542,
      "name": "The City Ground",
@@ -12531,7 +12762,7 @@
     "starting_at": "2026-12-20 16:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 204,
      "name": "Emirates Stadium",
@@ -12685,16 +12916,6 @@
        "image": "https://cdn.sportmonks.com/images/soccer/players/4/2884.png"
       },
       {
-       "player_id": 537121,
-       "name": "Mason Mount",
-       "number": 7,
-       "position_id": 26,
-       "formation_field": "4:1",
-       "formation_position": 10,
-       "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/1/537121.png"
-      },
-      {
        "player_id": 129602,
        "name": "Bruno Fernandes",
        "number": 8,
@@ -12705,6 +12926,16 @@
        "image": "https://cdn.sportmonks.com/images/soccer/players/2/129602.png"
       },
       {
+       "player_id": 1878,
+       "name": "Marcus Rashford",
+       "number": 9,
+       "position_id": 27,
+       "formation_field": "4:1",
+       "formation_position": 10,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/22/1878.png"
+      },
+      {
        "player_id": 9605680,
        "name": "Joshua Zirkzee",
        "number": 11,
@@ -12713,16 +12944,6 @@
        "formation_position": 11,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/16/9605680.png"
-      },
-      {
-       "player_id": 37562129,
-       "name": "Andrey Santos",
-       "number": 17,
-       "position_id": 26,
-       "formation_field": "3:1",
-       "formation_position": 7,
-       "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/17/37562129.png"
       },
       {
        "player_id": 62342,
@@ -12763,6 +12984,16 @@
        "formation_position": 4,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/18/37676786.png"
+      },
+      {
+       "player_id": 37540234,
+       "name": "Kobbie Mainoo",
+       "number": 37,
+       "position_id": 26,
+       "formation_field": "3:1",
+       "formation_position": 7,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/10/37540234.png"
       }
      ]
     }
@@ -13118,7 +13349,7 @@
     "starting_at": "2026-12-20 18:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 2138,
      "name": "Veltins-Arena",
@@ -13979,7 +14210,7 @@
     "starting_at": "2026-12-21 20:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 321614,
      "name": "Stamford Bridge",
@@ -14005,10 +14236,20 @@
        "name": "Marco Palestra",
        "number": 2,
        "position_id": 26,
+       "formation_field": "3:1",
+       "formation_position": 5,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/9/37653289.png"
+      },
+      {
+       "player_id": 5666458,
+       "name": "Maxence Lacroix",
+       "number": 5,
+       "position_id": 25,
        "formation_field": "2:1",
        "formation_position": 2,
        "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/9/37653289.png"
+       "image": "https://cdn.sportmonks.com/images/soccer/players/26/5666458.png"
       },
       {
        "player_id": 37259180,
@@ -14025,8 +14266,8 @@
        "name": "Pedro Neto",
        "number": 7,
        "position_id": 26,
-       "formation_field": "4:3",
-       "formation_position": 10,
+       "formation_field": "5:1",
+       "formation_position": 11,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/7/496775.png"
       },
@@ -14036,7 +14277,7 @@
        "number": 10,
        "position_id": 26,
        "formation_field": "4:1",
-       "formation_position": 8,
+       "formation_position": 9,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/11/28912747.png"
       },
@@ -14046,26 +14287,16 @@
        "number": 17,
        "position_id": 26,
        "formation_field": "4:2",
-       "formation_position": 9,
+       "formation_position": 10,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/6/4592198.png"
-      },
-      {
-       "player_id": 627,
-       "name": "Danny Welbeck",
-       "number": 18,
-       "position_id": 27,
-       "formation_field": "5:1",
-       "formation_position": 11,
-       "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/19/627.png"
       },
       {
        "player_id": 37261500,
        "name": "Moisés Caicedo",
        "number": 25,
        "position_id": 26,
-       "formation_field": "3:1",
+       "formation_field": "3:2",
        "formation_position": 6,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/28/37261500.png"
@@ -14075,8 +14306,8 @@
        "name": "Pep Chavarría",
        "number": 29,
        "position_id": 25,
-       "formation_field": "2:4",
-       "formation_position": 5,
+       "formation_field": "3:4",
+       "formation_position": 8,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/16/21803152.png"
       },
@@ -14095,7 +14326,7 @@
        "name": "Roméo Lavia",
        "number": 45,
        "position_id": 26,
-       "formation_field": "3:2",
+       "formation_field": "3:3",
        "formation_position": 7,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/10/37536874.png"
@@ -19419,7 +19650,7 @@
     "starting_at": "2026-12-14 20:00:00",
     "state": "Full Time",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T17:46:42+02:00",
+    "updated_at": "2026-12-18T22:32:41+02:00",
     "venue": {
      "id": 199,
      "name": "MKM Stadium",
