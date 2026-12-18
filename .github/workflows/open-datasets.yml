@@ -38,13 +38,13 @@ jobs:
           git add docs/data
           if git diff --staged --quiet; then echo "no data changes"; exit 0; fi
           git commit -m "data: open datasets test + merge (OpenLigaDB/WorldCup26/Open-Matchday/OpenFootball/...)"
-          for attempt in 1 2 3 4 5; do
+          for attempt in $(seq 1 10); do
             git fetch origin main
-            if git pull --rebase --autostash origin main; then
+            if git pull --rebase --autostash -X theirs origin main; then
               if git push origin HEAD:main; then exit 0; fi
             else
               git rebase --abort || true
             fi
-            sleep 12
+            sleep 8
           done
-          echo "push failed after 5 attempts"; exit 1
+          echo "push failed after 10 attempts"; exit 1
