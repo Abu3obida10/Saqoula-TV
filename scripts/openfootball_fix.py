@@ -162,7 +162,8 @@ def main():
                 paths = []
 
     stats = {"new_fixtures": 0, "new_results": 0, "matched_fixtures": 0, "matched_results": 0,
-             "fields_added": 0, "skipped_outside_window": 0, "files_tested": 0, "matches_extracted": 0, "urls": 0}
+             "fields_added": 0, "skipped_outside_window": 0, "skipped_past_no_score": 0,
+             "files_tested": 0, "matches_extracted": 0, "urls": 0}
     fields_added = 0; counted = set()
 
     def add_fields(tgt, src):
@@ -246,6 +247,9 @@ def main():
                     hs, as_ = ft.get("home"), ft.get("away")
                 elif sc.get("home") is not None:
                     hs, as_ = sc.get("home"), sc.get("away")
+            if dt < NOW and (hs is None or as_ is None):
+                stats["skipped_past_no_score"] += 1
+                continue
             stats["matches_extracted"] += 1
             fin = hs is not None and as_ is not None and dt < NOW
             src = {"competition": comp, "competition_ar": comp_ar, "country_ar": country,
