@@ -109,6 +109,7 @@ import com.saqoula.tv.ui.MatchesScreen
 import com.saqoula.tv.ui.MediaScreen
 import com.saqoula.tv.ui.NewsScreen
 import com.saqoula.tv.ui.NotificationPermissionGate
+import com.saqoula.tv.ui.PlayerNames
 import com.saqoula.tv.ui.PlatformsScreen
 import com.saqoula.tv.ui.PlayerLaunch
 import com.saqoula.tv.ui.TvPlayerScreen
@@ -140,6 +141,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * الشاشة الحالية. الحالة محفوظة بـrememberSaveable عشان لو النظام قتل التطبيق
@@ -437,6 +439,8 @@ class MainActivity : ComponentActivity() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             runCatching { XtreamSeed.runIfNeeded(applicationContext) }
         }
+        // 0.90.30: أسماء اللاعبين (3.6 ميجا) بتتحمّل في الخلفية من أول فتحة للتطبيق.
+        runCatching { PlayerNames.preload(applicationContext) }
         attachComposeFocus()
         readNotificationIntent(intent)
         // 0.84.0: فحص اللانشر الافتراضي وصلاحية «فوق التطبيقات».
@@ -1102,8 +1106,8 @@ private fun UpdateInstallPrompt() {
 
     LaunchedEffect(status) {
         while (status is UpdateStatus.Ready) {
-            canInstall = Updater.canInstall(context)
-            delay(700L)
+            canInstall = withContext(Dispatchers.IO) { Updater.canInstall(context) }
+            delay(1_500L)
         }
     }
 

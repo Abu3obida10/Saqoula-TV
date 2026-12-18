@@ -56,7 +56,8 @@ import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SaqoulaType
 import com.saqoula.tv.ui.theme.SoftWhite
 import com.saqoula.tv.ui.theme.Success
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * 0.84.0: حالة «Espi TV لانشر التلفزيون» — بتتفحص على طول وبتتقرا من الإعدادات
@@ -83,6 +84,10 @@ object HomeLauncher {
         }.getOrDefault(false)
         overlayAllowed = runCatching { Settings.canDrawOverlays(app) }.getOrDefault(false)
         accessibilityActive = accessibilityEnabled(app)
+    }
+
+    fun setAccessibilityActive(value: Boolean) {
+        if (accessibilityActive != value) accessibilityActive = value
     }
 
     /** مين اللانشر الافتراضي دلوقتي — بنقارن اسم الباكدج باسمنا. */
@@ -172,25 +177,16 @@ fun HomeSetupScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     BackHandler { onBack() }
 
-    var accessibility by remember {
-        mutableStateOf(HomeLauncher.accessibilityEnabled(context))
-    }
+    val accessibility = HomeLauncher.accessibilityActive
 
     val roleLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
     ) {
         HomeLauncher.refresh(context)
-        accessibility = HomeLauncher.accessibilityEnabled(context)
     }
 
-    // شاشات النظام مش بترجع نتيجة، فالفحص المستمر هو اللي بيخلي العلامات تتحدث لوحدها.
-    LaunchedEffect(Unit) {
-        while (true) {
-            HomeLauncher.refresh(context)
-            accessibility = HomeLauncher.accessibilityEnabled(context)
-            delay(500L)
-        }
-    }
+    // 0.90.30: مفيش فحص كل نص ثانية على خيط الواجهة — MainActivity.onResume بيعيد الفحص
+    // لما نرجع من شاشات النظام، وrememberAccessibilityActive بتقرا الحالة في الخلفية.
 
     val launch: (Intent) -> Boolean = { intent ->
         runCatching { roleLauncher.launch(intent) }.isSuccess
@@ -366,10 +362,9 @@ private fun SetupStepCard(
 fun rememberAccessibilityActive(): Boolean {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
-        while (true) {
-            HomeLauncher.refresh(context)
-            delay(1000L)
-        }
+        // 0.90.30: قراءة إعدادات النظام مرة واحدة في الخلفية بدل كل ثانية على خيط الواجهة.
+        val active = withContext(Dispatchers.IO) { HomeLauncher.accessibilityEnabled(context) }
+        HomeLauncher.setAccessibilityActive(active)
     }
     return HomeLauncher.accessibilityActive
 }

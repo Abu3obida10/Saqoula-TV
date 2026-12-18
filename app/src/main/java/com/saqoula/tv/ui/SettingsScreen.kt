@@ -142,7 +142,6 @@ fun SettingsScreen(
 
     val context = LocalContext.current
     val settings = SaqoulaSettings.state
-    val prefs = AppPrefs.state
     var note by remember { mutableStateOf<String?>(null) }
     val accessibility = rememberAccessibilityActive()
 
@@ -837,18 +836,26 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
     val context = LocalContext.current
     val settings = SaqoulaSettings.state
     val prefs = AppPrefs.state
-    var granted by remember { mutableStateOf(SaqoulaNotifications.canPost(context)) }
-    var scheduled by remember { mutableStateOf(MatchAlerts.count(context)) }
-    var exactOk by remember { mutableStateOf(Alarms.exactAllowed(context)) }
+    var granted by remember { mutableStateOf(false) }
+    var scheduled by remember { mutableStateOf(0) }
+    var exactOk by remember { mutableStateOf(true) }
 
     LaunchedEffect(Unit) {
         while (true) {
-            granted = SaqoulaNotifications.canPost(context)
-            scheduled = MatchAlerts.count(context)
-            exactOk = Alarms.exactAllowed(context)
-            if (AlertStore.savedState(context) != AlertStore.currentState(context)) {
-                AlertStore.recordCurrentState(context)
+            // 0.90.30: قراءة حالة النظام والـSharedPreferences في الخلفية مش على خيط الواجهة.
+            val fresh = withContext(Dispatchers.IO) {
+                val post = SaqoulaNotifications.canPost(context)
+                val count = MatchAlerts.count(context)
+                val exact = Alarms.exactAllowed(context)
+                val saved = AlertStore.savedState(context)
+                if (saved != AlertStore.currentState(context)) {
+                    AlertStore.recordCurrentState(context)
+                }
+                Triple(post, count, exact)
             }
+            if (granted != fresh.first) granted = fresh.first
+            if (scheduled != fresh.second) scheduled = fresh.second
+            if (exactOk != fresh.third) exactOk = fresh.third
             delay(3_000)
         }
     }

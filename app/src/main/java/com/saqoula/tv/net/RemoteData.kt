@@ -154,7 +154,10 @@ object RemoteData {
         val file = "$MATCH_EVENTS_PREFIX$id.json"
         val body = readText(GAME_API + id)
         if (body != null) {
-            val parsed = runCatching { MatchEventsRepository.parse(body, id) }.getOrNull()
+            // 0.90.30: تحليل رد المباراة (~125 كيلو) على خيط IO مش على خيط الواجهة.
+            val parsed = withContext(Dispatchers.IO) {
+                runCatching { MatchEventsRepository.parse(body, id) }.getOrNull()
+            }
             if (parsed != null) {
                 withContext(Dispatchers.IO) {
                     DataCache.write(file, body)
@@ -164,7 +167,9 @@ object RemoteData {
             }
         }
         val saved = withContext(Dispatchers.IO) { DataCache.read(file) } ?: return null
-        return runCatching { MatchEventsRepository.parse(saved, id) }.getOrNull()
+        return withContext(Dispatchers.IO) {
+            runCatching { MatchEventsRepository.parse(saved, id) }.getOrNull()
+        }
     }
 
     /** الطقس لمدينة الإعدادات الحالية (النسخة القديمة من النداء لسه شغالة). */
@@ -336,12 +341,13 @@ object RemoteData {
     private suspend fun <T> fetch(file: String, parse: (String) -> T): T? {
         val remembered = recentBody(file)
         if (remembered != null) {
-            val parsed = runCatching { parse(remembered) }.getOrNull()
+            // 0.90.30: التحليل على خيط IO — ملفات زي fixtures.json كانت بتتفسر على خيط الواجهة.
+            val parsed = withContext(Dispatchers.IO) { runCatching { parse(remembered) }.getOrNull() }
             if (parsed != null) return parsed
         }
         val body = readText(BASE_URL + file)
         if (body != null) {
-            val parsed = runCatching { parse(body) }.getOrNull()
+            val parsed = withContext(Dispatchers.IO) { runCatching { parse(body) }.getOrNull() }
             if (parsed != null) {
                 withContext(Dispatchers.IO) { DataCache.write(file, body) }
                 rememberBody(file, body)
@@ -350,7 +356,7 @@ object RemoteData {
         }
         DataCache.markFailed()
         val saved = withContext(Dispatchers.IO) { DataCache.read(file) } ?: return null
-        return runCatching { parse(saved) }.getOrNull()
+        return withContext(Dispatchers.IO) { runCatching { parse(saved) }.getOrNull() }
     }
 
     private suspend fun readText(link: String): String? = withContext(Dispatchers.IO) {

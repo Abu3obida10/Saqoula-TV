@@ -1,6 +1,7 @@
 package com.saqoula.tv.ui
 
 import android.content.Context
+import androidx.compose.runtime.mutableStateOf
 import java.text.Normalizer
 import java.util.Locale
 import org.json.JSONArray
@@ -30,23 +31,54 @@ internal object PlayerNames {
 
     private const val ASSET = "player_names_ar.json"
 
-    private var loaded = false
-    private var byLatin: Map<String, String> = emptyMap()
+    @Volatile private var loaded = false
+    @Volatile private var loading = false
+    @Volatile private var byLatin: Map<String, String> = emptyMap()
+    private val readyState = mutableStateOf(false)
+
+    /** true بعد ما الملف يخلص تحميله على خيط الخلفية — أي شاشة بتقراها بتتحدث لوحدها. */
+    val ready: Boolean get() = readyState.value
 
     /** نتيجة المطابقة التقريبية لكل اسم، عشان ما تتكررش مع كل رسمة صف. */
     private val fuzzyMemo = HashMap<String, String>()
 
     /** فهرس المطابقة التقريبية: أول حرف من المفتاح ← قائمة (المفتاح، العربي). */
+    @Volatile
     private var byFirstLetter: Map<Char, List<Pair<String, String>>>? = null
 
-    /** بتتنادى مرة واحدة لكل عملية (الشاشة بتناديها في remember). */
-    fun ensureLoaded(context: Context) {
-        if (loaded) return
-        loaded = true
-        byLatin = runCatching {
-            val text = context.assets.open(ASSET).bufferedReader().use { it.readText() }
-            parse(text)
-        }.getOrDefault(emptyMap())
+    /**
+     * 0.90.30: التحميل على خيط الخلفية — ملف الأسماء 3.6 ميجا وكان قراءته على خيط
+     * الواجهة بتجمّد صفحة تفاصيل المباراة أول مرة. الدالة بتبدأ التحميل لو لسه
+     * ما بدأش وبترجع الجاهزية الحالية من غير أي انتظار.
+     */
+    fun ensureLoaded(context: Context): Boolean {
+        startLoad(context)
+        return readyState.value
+    }
+
+    fun preload(context: Context) {
+        startLoad(context)
+    }
+
+    private fun startLoad(context: Context) {
+        if (loaded || loading) return
+        synchronized(this) {
+            if (loaded || loading) return
+            loading = true
+        }
+        val app = context.applicationContext
+        Thread({
+            val map = runCatching {
+                val text = app.assets.open(ASSET).bufferedReader().use { it.readText() }
+                parse(text)
+            }.getOrDefault(emptyMap())
+            val index = buildFirstLetterIndex(map)
+            byLatin = map
+            byFirstLetter = index
+            loaded = true
+            loading = false
+            readyState.value = true
+        }, "saqoula-player-names").start()
     }
 
     /**
@@ -54,9 +86,11 @@ internal object PlayerNames {
      * وإلا null (يعني الكارت يكتب الاسم الإنجليزي زي ما هو).
      */
     fun arabic(raw: String?): String? {
+        val isReady = readyState.value
         val text = raw?.trim().orEmpty()
         if (text.isEmpty()) return null
         if (hasArabic(text)) return text
+        if (!isReady && byLatin.isEmpty()) return null
 
         // «Salah 45» أو «Salah 45'» من بعض المصادر — بنشيل الدقيقة قبل المطابقة.
         val withoutMinute = text
@@ -100,16 +134,18 @@ internal object PlayerNames {
         return result.ifBlank { null }
     }
 
-    private fun firstLetterIndex(): Map<Char, List<Pair<String, String>>> {
-        byFirstLetter?.let { return it }
+    private fun buildFirstLetterIndex(map: Map<String, String>): Map<Char, List<Pair<String, String>>> {
         val index = HashMap<Char, MutableList<Pair<String, String>>>()
-        byLatin.forEach { (candidate, arabicName) ->
+        map.forEach { (candidate, arabicName) ->
             val first = candidate.firstOrNull() ?: return@forEach
-            index.getOrPut(first) { mutableListOf() } += candidate to arabicName
+            val bucket = index.getOrPut(first) { mutableListOf() }
+            bucket += candidate to arabicName
         }
-        byFirstLetter = index
         return index
     }
+
+    private fun firstLetterIndex(): Map<Char, List<Pair<String, String>>> =
+        byFirstLetter ?: emptyMap()
 
     private fun similarity(first: String, second: String): Double {
         val longest = maxOf(first.length, second.length)

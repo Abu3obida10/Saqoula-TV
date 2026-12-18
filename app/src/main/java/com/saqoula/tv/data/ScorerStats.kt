@@ -95,7 +95,9 @@ object ScorerStats {
         } else {
             withContext(Dispatchers.IO) { DataCache.read(INDEX_FILE) ?: readAsset(context, INDEX_FILE) }
         } ?: return emptyList()
-        return runCatching { parseIndex(text) }.getOrDefault(emptyList())
+        return withContext(Dispatchers.IO) {
+            runCatching { parseIndex(text) }.getOrDefault(emptyList())
+        }
     }
 
     /** قراءة الفهرس من نص JSON. */
@@ -177,7 +179,7 @@ object ScorerStats {
     private suspend fun loadFile(context: Context, fileName: String): PlayerStatsTable? {
         val fresh = fetch(BASE_URL + fileName)
         if (fresh != null) {
-            val parsed = runCatching { parse(fresh) }.getOrNull()
+            val parsed = withContext(Dispatchers.IO) { runCatching { parse(fresh) }.getOrNull() }
             if (parsed != null && parsed.rows.isNotEmpty()) {
                 withContext(Dispatchers.IO) { DataCache.write(fileName, fresh) }
                 return parsed
@@ -186,7 +188,7 @@ object ScorerStats {
         val saved = withContext(Dispatchers.IO) {
             DataCache.read(fileName) ?: readAsset(context, fileName)
         } ?: return null
-        return runCatching { parse(saved) }.getOrNull()
+        return withContext(Dispatchers.IO) { runCatching { parse(saved) }.getOrNull() }
     }
 
     private fun readAsset(context: Context, fileName: String): String? = runCatching {

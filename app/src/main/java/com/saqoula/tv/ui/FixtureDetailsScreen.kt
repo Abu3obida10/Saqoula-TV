@@ -445,7 +445,8 @@ private fun FixtureDetailsBody(
     val homeName = matchTeamName(fixture.home, fixture.homeAr)
     val awayName = matchTeamName(fixture.away, fixture.awayAr)
     val context = LocalContext.current
-    PlayerNames.ensureLoaded(context)
+    // 0.90.30: أسماء اللاعبين بتتحمّل على خيط الخلفية؛ بنقرا الجاهزية عشان الشاشة تتحدث لما تخلص.
+    val namesReady = PlayerNames.ensureLoaded(context)
 
     val platform = remember(fixture.channel, fixture.channelEn, fixture.platformAr) {
         cleanName(fixture.platformAr)
@@ -504,7 +505,7 @@ private fun FixtureDetailsBody(
     val lineup = details?.lineup?.takeIf { it.home.isNotEmpty() || it.away.isNotEmpty() }
         ?: feed?.lineup?.takeIf { it.home.isNotEmpty() || it.away.isNotEmpty() }
     val stats = details?.stats.orEmpty().ifEmpty { results?.stats.orEmpty() }
-    val timeline = remember(goals, cards, resultEvents, feed, clips, homeName, awayName) {
+    val timeline = remember(goals, cards, resultEvents, feed, clips, homeName, awayName, namesReady) {
         buildTimelineEvents(goals, cards, resultEvents, feed, homeName, awayName, clips)
     }
     val marks = remember(timeline) { buildLineupMarks(timeline) }
@@ -543,22 +544,28 @@ private fun FixtureDetailsBody(
         mutableStateOf<Map<String, List<PlayerStatRow>>>(emptyMap())
     }
     LaunchedEffect(fixture.gameId, homeName, awayName) {
-        teamScorers = emptyMap()
-        val competitions = runCatching { ScorerStats.competitions(context) }.getOrNull().orEmpty()
-        val competition = scorersCompetitionFor(fixture, competitions) ?: return@LaunchedEffect
-        val table = runCatching { ScorerStats.load(context, competition) }.getOrNull()
-            ?: return@LaunchedEffect
-        val homeRows = topScorersFor(
-            table.rows,
-            listOfNotNull(cleanName(fixture.homeAr), cleanName(fixture.home), cleanName(homeName)),
-        )
-        val awayRows = topScorersFor(
-            table.rows,
-            listOfNotNull(cleanName(fixture.awayAr), cleanName(fixture.away), cleanName(awayName)),
-        )
-        if (homeRows.isNotEmpty() || awayRows.isNotEmpty()) {
-            teamScorers = mapOf("home" to homeRows, "away" to awayRows)
-        }
+        // 0.90.30: كل القراءة والتحليل على خيط IO — الشاشة تفضل مستجيبة للريموت وهي بتجيب الهدافين.
+        val next = withContext(Dispatchers.IO) {
+            runCatching {
+                val competitions = ScorerStats.competitions(context)
+                val competition = scorersCompetitionFor(fixture, competitions) ?: return@runCatching null
+                val table = ScorerStats.load(context, competition) ?: return@runCatching null
+                val homeRows = topScorersFor(
+                    table.rows,
+                    listOfNotNull(cleanName(fixture.homeAr), cleanName(fixture.home), cleanName(homeName)),
+                )
+                val awayRows = topScorersFor(
+                    table.rows,
+                    listOfNotNull(cleanName(fixture.awayAr), cleanName(fixture.away), cleanName(awayName)),
+                )
+                if (homeRows.isNotEmpty() || awayRows.isNotEmpty()) {
+                    mapOf("home" to homeRows, "away" to awayRows)
+                } else {
+                    emptyMap()
+                }
+            }.getOrNull()
+        } ?: emptyMap()
+        if (next != teamScorers) teamScorers = next
     }
 
     LazyColumn(
@@ -1887,15 +1894,12 @@ private fun MatchEventsCard(
     onPlayClip: (GoalClip) -> Unit = {},
 ) {
     val context = LocalContext.current
-    remember(context) {
-        PlayerNames.ensureLoaded(context)
-        true
-    }
+    val namesReady = PlayerNames.ensureLoaded(context)
     val liveNow = fixtureIsLive(fixture)
     val finished = fixture.status == "finished"
     if (!liveNow && !finished) return
     val liveMinute = feed?.takeIf { it.isLive }?.minute
-    val usedClipIds = remember(events) { events.mapNotNull { it.clip?.id }.toSet() }
+    val usedClipIds = remember(events, namesReady) { events.mapNotNull { it.clip?.id }.toSet() }
     val extraClips = remember(clips, usedClipIds) { clips.filter { it.id !in usedClipIds } }
 
     DetailSection(title = "أحداث المباراة", focusable = false) {
