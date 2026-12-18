@@ -1,0 +1,42 @@
+name: Apply 09020
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-09020.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Patch and push
+        run: |
+          set -e
+          python3 - <<'PY'
+          import base64, gzip, re, subprocess
+          payload = "H4sIAF1QJWsC/8Ub23LURvbdX9G4UikNM9Z4fMGXwjZgIFDhVkzIPmylKHmmx1askWYljcEBV4Wbcbx5ydb+wCaVNZALywJh2bzxFZrXfMme0xepW5exbJysq2xLrT6nT58+9+4eGxsjVt3q9eqB36p3Ldutf25tWPWW160H1l+8vmPVw416366ft2+HfZ+epaFlO0Gz5VPqmuvhSLVaJSvvheHUKTLWaDRqs6SK/xrj5NSpEWJ3e54fknUvdGzX7FrhmnntYm5zywty2wPbHalq7behr+/1Q9ulgXnWDnpW2Fqjfhpc69amjrU5rINj9d3W2rCRbtnh2rLnhvR2GCOy3Lbv2W3sBw0BNTte321boe25gPGLTfMS/LlkB2EztEJaHsynXdpdoX4KnDN5Zqp2Apg8c6LWmGVMxp/Rnm+7LUq63prV7dI2WbFd0rHW2iQIrbbd746S0COjg0eDh9Hb6AmJ9uDhO3jdjV6QwaPoJ/h9TqIng20yuDd4HD0frY2QCgxZrR8/TsbNuXFzYnyeDB5Ee9ErEv0I0C+jp2TwEDEO7kHrM47zOT5Ge/zl2eD+YBf+PyW/ffl33vQCYHeitwi5DXAvWSsM/gTgXsAv4NwFMu4PvkJCdqIXg12THK+PVGGCG8AF4q18TlshkQJIgwDYRu6MVJENG5ZD2vzLmc2PrC4lCwQF2YRFdIDdbqvv+9QNzeX48YIVrF22eiebIXBwtUYQSiBfNCoJWp8GfSc8NNrrDDwPMQiUbx0a72WU/mvWKj3H0MSYT33qOSBRDoUxfNLx/O48UeFQrE5+Qq0uQ7C4CCPTbi/chD75KHzaguHn04ASDpvzAUEA3TaMGQjYZRB6Gtoo7Z9YKw4tgaLl2D0J/pFnOcvwvrgEcG7fcfIAHM9q0/Z5mDWAnfE8h1oudO9YTkBHqlsj1RFyapkpH1IwQjp9l+RZNoNrV4d/+phuzhPBQK6Lc+OoixPjU7WZWBVx/DWvS5ti3mRlk0iFNhJMFXKHdPshjs/U+2rnpIS47t1aWjRwbhWylSC1blmbR44UOXUQfEbo9yliqEoMQt+uUfdwiJL5hSHKQXkM4zF4vQ42ambKBBMFVu0xWqHBvRzT8gBsym70HIzSDjFWQZJuMtEyPw88t0LA3HCIV9F/B98MHiYW7Wdo3jUTUleFEAbl10EX3kVDEXmcBhen2drUNMhTY7I2N6sIlENa3POADF/yWoCDv5rCKPB+l5gPo+1znQ5YSIWammQtkMW74o9c+QWCKzEyJttxOOaQ4Mt12vVCetYKLVOgC4yK6fnnkHjQ1RgIf6CLH4RX/SsgYzB/Zh9OO9QPAzOhxbCBioUFRaVg8jEa0YqqihToRK2CgbzYlt+WTP6+ZIJCdo0K/LfW6Q3XAY8Ao9uhaQdnHMtdNyrqCMxD2C20Ppa/CcgUe9/0+n6LmsgYdW5CwKGvHNGhIQ7RJmOLCjKgiIaG3dbGE26jAJh7hSBnfIEmQWR3iMGX5Ri3e7iYGv9xakzkAn3lYgNcvHR8zR3Hu0WRwX7fXcbVQ/G4Q5qUtq9TsJV26PmbGJaBlAWGEEkgE+d91T9LOxZMRhPsvFH8LjP7mWHQp1zzvQ7Y8MAM4QXNtxGjR6kaPgHuoa7HDB+CXutadgw06gIDYMd48LzlOCtWa/2yYIneH396vD9MxZD8rXH5NRGd+nzar9SyCBxg5NXOFS9ktB0EMuZ0zjdt/qnvqVmj1znCWSM69bn8rMtBHtGsNQe+EMcw4ERxUlzLhixkloVlkeXMUkemuDq0KDfBkIhgfgf+fo1O7Ht44BE4RNgQQA/ukypRw21wf4NH5B1E/vzJQL90yXbXK2ZWregG9TfRaWVUSnqzQLEOFmpQeZOQONIFIomAdMgXwViObLVE75isnIXWPYVwFDn90MpcgY+Ir0jRTvv6cuStOn7JE8Z1u7XudToxIeK9WPS2CIUINW3YVSZlImXFQ8kQTHj0ap5HV9JYQ0mezYtXKzKJitVFXWz9E/7sFxtkAN4vRtDQafY6CWmUXulIoqrpj0hnudKQ6PvoDcaImHq+hVDxF6FR0UuIBfeif8jAcBsS2t3ox+hpnceJmMhC1iy+3ofvLMgUUaTItOFhm2sdz51FVvvXaM/Mi8VEipL1+guJ19dYkVn7FAZu+IAX7ik9QEy6bOmikqs95cKsqsZnUQPA6sBrrAOkiwKGYPNPLMb+gbx7I3pEryBSRwDZ8j30eQ19/gn834ueVVg9QRYjsIMsSCSmENfhCa7P4DFvxRgeo/+npj7dloU8OVsQ5Ol1BlMrLvzZDj9TmYeLpWM7NnzRYDStv7Ik3BAgRrEcRahwCjzdPZh2ZzS8MBLmcS0nIxUqpbRSf0XiBWVFxOPPUA7zUT9D+8wwZcETVub12CqUcs746wXheYoorfhTvOwSW9F0k2RA6///XfbiHOSPWnKdu/svecLG8kteZCb1ZUwRFmdOYOSEW8vMpwjk/ZclL4ErzFRKSn2cHxaRrfPjWKqbUlfLlUiMvg8xcwn63jlhLmYe9h9NQljNyzewtM4RDFWOFC/FhBnLeFg0tHs8Cw4QUMi/20MhlMXKhIRb6egwzv0PGyC+V5mgiC4Mss9jqPgedB0sBS8ydinCMOL/HQnLyQJLEFaiQFFNJ7k4iZreXLrksJ9010oItNJHmVSJokM1nWGXnEluGeH3m8n7FhKqR1VEqP5RBYRqUfEgxTWeyC/NH16BDld/SDQHOgdeNtiTFQY7VJVr30pFdZ8qRbVEhaL6O1YnqqUqE4oMC/NClF0Ivt1A4tScbVtMNmZwF2xydlrZBcv4yTgfF0hq+f2ScF48FfRLYkBf1vOqQ/AlcZ/eUIDdc6/2qLu8ZrkuZcToDQVQctFjUSnEfs2xpFaAH4AXIEW8o9Tx3cXJqVnk6xSwN+Gr4OO83K4UQ4hZzatJ3JL4Jhg0r+9BLwmG6fzI7JYKHPr854nBt0GXKriLccO1USbubInOudu1eu0qRis5Mc9tCD6mcTJezI3XGg1gxonx2sSctjXm2C7t95KVhRSOtSQ9wFaGgdqBNShRHdE3+c9tgHwqorXEgxnenN4dYGGKFVyygvC8vYECrrhhoAXahc9KICGdAFUWL+Tu3aTcpzi+MrCgnGNyT5KfI8jbkDRlIpfZQU2dHuBbkWPFm4kKJjHcAq/hcXg1eUxDKDvGZShNtDlFsq7mOlzJIlVaHwuSfvVgBs/50VtlWJb1+5mpDtkbL14bDiozz5jw/RZG97/rdDOx1ofjEuaBiEYk9OTDD4cxCk+twEc3wDougGUT5lhwhmEB9/2p5fQpQ5EHf0T1zjSybOH8MEUWPUwpqyB6zJJVzdwJ5KzOMU5yIjnD5Bpg80ot8SLlf8jlfhwqsAhzdsZMKuyTRB7KgIBxGw9/PcAKrQwuWY2cnyTTO7LA9En0hoWmT4kRtDwfeH7Tdtv0Nvlt+29Etpy024v8GIcZEwH4dtIosKIP7d/AMKwaz4+vfZ1U6F/gSbYng93oZyxdD3YJPCCK1yZzRFNzs7UJ8MrTsydq3A8lPr6bLPTFkHYDI+Yif6gx13CFn/OSjzVm80WjfIwNu1xixcNk9v1tGMvgij6KLmN6NNMlSVqalB1XMEI7ZLnVaPQtTPAFmSbypAwvsefjYPs+3i0j/wvjgde2Ozb10TGIRxO8mXPZuv0nux2uGXn7ZEmy5NtfoP1wTvu+5a6CrWTRpvJmguK1aPvMptHk51Kb+G42GxNFiAsnwq0pZ+qy5/S77pB5qQG5unrDIUQRpFRQsB+qHMbeovbqWmg0OsOAK0c/eymmpWe/f1jzB89+K9ucatrK3zIcPAbDhMYr+pnZKDBYD3EDixmWfXe84HEHvjwkBujac/z+Cs0Q2iWE+QW3p9QUGlU/lcHcvUsM3QiDyU/FChmHpJqIYJ1CuOO5qOGxaxBtRnyiTjPosRVSixnS4wBBWm1CKfyzQ22T47OQv1QbkzNzNX6oTR7lxVOXKRGUQhafs5RClDl4WotlYj4WCUU64qNuMkVAMRS4kklBYN/DyAvbMesIJXrI7qnBmmux4GvnutCohdSHUBzgET+C438zoE6H4VBFqEx3YCRrYSf7ckMxsw08sN1WeGYzjaaNDK2S0buj8DdGo64mi/aMaZHtsJ0adrBd2drgcRPvIBZEUTz5WCMb1A/tVikr3TDbvYqUhYmJmWl2YHZyaqY2MR2ncUDlljxrnlUwQ0pn5VC6xo+Pq8d9q6oAZjVA6I40itXyrs3sWW3UASNxZNB5AlmgZAkH4J7u42YlFk2/eWnImMFhamT6BPs3NYWDYn3qnAWidYeseLcvMHsJEqPbhjPebSObE+VMtvBEh8qCgk5r3FbHVBT1wxLvqo8lKWPZ8ttXrI3NGkQc8E7by57vUr+5ZvWoZMx1vNsQmM1KIT7Pb0Oy1WBMQaWG/KS3aVhOb82CqY2bk9PgPkqNkCowZcPxLXGyHKW4IKoizOzvikgUAly0LTexwsxiVxYuy6rDTV5W5h9YKCsiZK0uK/0Gk3LNsuZWzdXjefPqFtgS+NBy14jsLiQldb49eRGfD3CBKBcWLcMMXhyaSV0bGnZPJhGUktdqNr1+aIKsH6S7EO2m/QWNrwaVABNW4CAjBThEmf4BCqe5bPsthzJBLUUYh8pKefGQkMKGNiTi6i2J/fqm8u19+8skn/sGXkWeaMyJvIocJ2MEszYu+Xh05xUmak+iZ3hdiR3Qjw9XwacnkL5hHAUpm04Iid4Ckq/Ixass7EIHcoJEP7BzWtuDXXbuH1Hei/6DWaHszg91QT742hTE4NDQ8nrwDag2TwrxLBe/B/XlxPQJwoh4iYTdh8eHwlE9Y+gxD2Yyf8YOMewwxMElTET/TRp4qQoPl+1V5HDazAnbddkePOA2QpyTQj7s8kz61eAhpNuYOu8ykqJ/AWbMY58i3XvMc74Y3MPg8jj+KqfgOP/esiNwbAZ7aGmImN2zwWNisMKHGzbBbVHzPJ7Pg6m9xWR9D+9LkOSWhBIY7yCzxnwudWxMdkTu7eAREeHvsu/16vKWhSQc+Y6IGCHbuEwsIeec56/fRW/wSocwhpJ4tLCMefWc6z2K0TG4wE3NotGZmJ7EynJ630J0zHiUFb54C+Ihp8Lf4qw6S4OWb/dQ/cRFpZwspaWwFXppXEbe5IAMiULQTkEQguV3Q7EQlZytkWEDw/LWjiAg4NQU9JGBEouNCvqweeR45h71xVGIxolKJbUC6mlQeZiWZMKdsdI3ZpnnvGFfoE4Pi30HuiubhWUJ0fQEuyUL//SNDK/X81yY2McsT5NZB9ZR5RdlpyJJGxZ4XnYxuBFgKoi5GD7jvgJZoeEtSt2m3aZBEyBwryHmhHHLglVv65sRgEGjY4HwXspuB4QruFXDtkghi7CDCx4mRyxbYhuPTazJcebzRpYfYmOCxFrFInFYjCiGURHF2LnIaGd5tRO63C68FMW/p8QYa3CThRaIWfl3PzDDhW1gF3fAgj599yt3H9pFVnZzFS34K2yWhksa9jd4yhdwjTXAYI813v1qJhc7FT4ZB2WUKM5f7LDCPFmEUDXZVshwzzgo+/LRJ8LFABfE6WMxC6XCrA0f5/tO6BujH8T9x8gHar/RCqdkdDS93Ya19TXqqoqasE4pMmhzFu2Q/o7+9uW3oyP/A0NjPp4EPwAA"
+          diff = gzip.decompress(base64.b64decode(payload))
+          open('/tmp/changes.diff', 'wb').write(diff)
+          subprocess.run(['git', 'apply', '--whitespace=nowarn', '/tmp/changes.diff'], check=True)
+          p = 'app/build.gradle.kts'
+          s = open(p, encoding='utf-8').read()
+          code = int(re.search(r'versionCode = (\d+)', s).group(1)) + 1
+          m = re.search(r'versionName = "(\d+)\.(\d+)\.(\d+)"', s)
+          name = f"{m.group(1)}.{m.group(2)}.{int(m.group(3)) + 1}"
+          s = re.sub(r'versionCode = \d+', f'versionCode = {code}', s, count=1)
+          s = re.sub(r'versionName = "[^\"]+"', f'versionName = "{name}"', s, count=1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('bumped to', code, name)
+          PY
+          git config user.name saqoula-bot
+          git config user.email saqoula-bot@users.noreply.github.com
+          git rm .github/workflows/apply-09020.yml
+          git add -A
+          git commit -m "0.90.20: instant match page from local cache + skeleton, session data cache, uncropped logos (Fit), last-5 negative score/date/dup fixes"
+          git push origin HEAD:main
