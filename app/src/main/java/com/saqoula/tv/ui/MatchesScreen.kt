@@ -71,6 +71,7 @@ import java.time.ZoneId
 import java.time.chrono.HijrahChronology
 import java.time.chrono.HijrahDate
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.util.Locale
 
 private val GroupRowHeight = 22.dp
@@ -99,10 +100,13 @@ private val CairoZone: ZoneId = ZoneId.of("Africa/Cairo")
 
 private val matchClockFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("h:mm a", matchLocale)
+        .withDecimalStyle(DecimalStyle.STANDARD)
 private val matchDayFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("EEEE d MMM", matchLocale)
+        .withDecimalStyle(DecimalStyle.STANDARD)
 private val gregorianFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("EEEE d MMMM", matchLocale)
+        .withDecimalStyle(DecimalStyle.STANDARD)
 private val hijriFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("d MMMM yyyy", matchLocale)
         .withChronology(HijrahChronology.INSTANCE)
@@ -234,6 +238,8 @@ fun MatchesScreen(
     val favoriteCompetitions = AppPrefs.state.favoriteCompetitions
     val rows = remember(
         filterIndex,
+        dayOffset,
+        allDays,
         activeFilter,
         ordered,
         fixtures,
@@ -245,6 +251,7 @@ fun MatchesScreen(
     ) {
         buildRows(
             filterIndex = filterIndex,
+            dayOffset = dayOffset,
             filter = activeFilter,
             ticks = ticks,
             followed = ordered,
@@ -467,7 +474,7 @@ fun MatchesScreen(
                             )
                         } else {
                             Text(
-                                text = emptyLabel(filterIndex),
+                                text = emptyLabel(filterIndex, dayOffset),
                                 color = SoftWhite,
                                 fontSize = TeamNameSize,
                                 maxLines = 1,
@@ -868,6 +875,7 @@ private fun BellBadge(
 
 private fun buildRows(
     filterIndex: Int,
+    dayOffset: Int,
     filter: MatchesFilter,
     ticks: Map<Long, LiveTick>,
     followed: List<ClubMatch>,
@@ -879,11 +887,11 @@ private fun buildRows(
     zone: ZoneId,
     today: LocalDate,
 ): List<MatchListRow> {
-    val target: LocalDate? = when (filterIndex) {
-        TabIndexToday -> today
-        TabIndexYesterday -> today.minusDays(1)
-        TabIndexTomorrow -> today.plusDays(1)
-        else -> null
+    // يوم محدد بالظبط بتوقيت القاهرة: اليوم اللي عليه dayOffset مش أي يوم قريب منه.
+    val target: LocalDate? = if (filterIndex == TabIndexAll) {
+        null
+    } else {
+        today.plusDays(dayOffset.toLong())
     }
     val minDay = today.minusDays(DAYS_BACK.toLong())
     val maxDay = today.plusDays(DAYS_FORWARD.toLong())
@@ -974,7 +982,7 @@ private fun buildRows(
             .entries
             .sortedWith(
                 compareBy<Map.Entry<String, MutableList<RowEntry>>>(
-                    { entry -> if (entry.value.any { it.day == today }) 0 else 1 },
+                    { entry -> if (entry.value.any { it.day == target }) 0 else 1 },
                     { entry -> entry.value.minOfOrNull { it.order } ?: Long.MAX_VALUE },
                 ),
             )
@@ -1284,11 +1292,12 @@ private fun filterAcceptsMatch(
     }
 }
 
-private fun emptyLabel(filterIndex: Int): String = when (filterIndex) {
-    TabIndexToday -> "مفيش مباريات النهاردة"
-    TabIndexYesterday -> "مفيش مباريات امبارح"
-    TabIndexTomorrow -> "مفيش مباريات بكرة"
-    else -> "مفيش مباريات متاحة دلوقتي"
+private fun emptyLabel(filterIndex: Int, dayOffset: Int): String = when {
+    filterIndex == TabIndexAll -> "مفيش مباريات متاحة دلوقتي"
+    dayOffset == 0 -> "مفيش مباريات النهاردة"
+    dayOffset == -1 -> "مفيش مباريات امبارح"
+    dayOffset == 1 -> "مفيش مباريات بكرة"
+    else -> "مفيش مباريات في اليوم ده"
 }
 
 private fun headerDateLine(zone: ZoneId): String {

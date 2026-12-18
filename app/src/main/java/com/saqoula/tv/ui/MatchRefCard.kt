@@ -426,6 +426,25 @@ private fun refKickoffClock(raw: String?): String? {
     return refClockFormat.format(kickoff.atZoneSameInstant(refCairo))
 }
 
+/** العدّاد النسبي للمباريات القريبة بس (≤ ساعتين)؛ بعد كده «الأحد 6:30 م». */
+private const val refRelativeCountdownMs = 2L * 60L * 60L * 1000L
+
+/** صيغة الموعد الجديدة: «الجمعة 6:45 م» بتوقيت القاهرة وبأرقام لاتينية. */
+private fun refWeekdayClock(raw: String?): String? {
+    val kickoff = raw?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() } ?: return null
+    val z = kickoff.atZoneSameInstant(refCairo)
+    val weekday = when (z.dayOfWeek.value) {
+        1 -> "الاثنين"
+        2 -> "الثلاثاء"
+        3 -> "الأربعاء"
+        4 -> "الخميس"
+        5 -> "الجمعة"
+        6 -> "السبت"
+        else -> "الأحد"
+    }
+    return "$weekday ${cairoClockText(kickoff)}"
+}
+
 // ------------------------------------------------------------------
 // بناء بيانات الكارت من مصادر البيانات
 // ------------------------------------------------------------------
@@ -490,10 +509,10 @@ internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCard
             stateLabel = "قادم"
             stateColor = Gold
             val left = kickoffMs?.let { it - nowMs }
-            clockLine = if (left != null && left > 0L) {
+            clockLine = if (left != null && left > 0L && left <= refRelativeCountdownMs) {
                 refCountdown(left)
             } else {
-                refKickoffClock(fixture.kickoff)
+                refWeekdayClock(fixture.kickoff)
             }
         }
     }
@@ -588,10 +607,10 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
             stateLabel = "قادم"
             stateColor = Gold
             val left = kickoffMs?.let { it - nowMs }
-            clockLine = if (left != null && left > 0L) {
+            clockLine = if (left != null && left > 0L && left <= refRelativeCountdownMs) {
                 refCountdown(left)
             } else {
-                refKickoffClock(match.kickoff)
+                refWeekdayClock(match.kickoff)
             }
         }
     }
