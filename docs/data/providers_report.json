@@ -329,5 +329,12 @@
    "4789398": "pgH9GX1KKbU"
   },
   "fixtures_fields_updated": 18
+ },
+ "translation_backfill": {
+  "items": 901,
+  "translated_titles": 0,
+  "translated_summaries": 30,
+  "failed_titles": 118,
+  "failed_summaries": 85
  }
 }
