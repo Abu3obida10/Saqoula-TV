@@ -509,11 +509,14 @@ fun HomeScreen(
     var searchOpen by remember { mutableStateOf(false) }
     // 0.90.x: شاشة «إضافة تطبيق» — المستخدم هو اللي بيختار تطبيقات الرئيسية.
     var appsPickerOpen by remember { mutableStateOf(false) }
+    // 0.90.45: حوار «اختر الإذاعة» — Overlay على مستوى الشاشة كلها، يتفتح من زر ⋮ بس.
+    val radioChooserOpen by RadioHub.chooserOpen
     // 0.58.0: الرجوع الأول بيقفل الدرج الجانبي لو مفتوح، وبعد كده بيتعامل
     // معاه المسار العام في MainActivity (رسالة الخروج على الرئيسية).
     BackHandler(enabled = menuOpen) { menuOpen = false }
     BackHandler(enabled = searchOpen) { searchOpen = false }
     BackHandler(enabled = appsPickerOpen) { appsPickerOpen = false }
+    BackHandler(enabled = radioChooserOpen) { RadioHub.chooserOpen.value = false }
 
     val city = SaqoulaSettings.state.city
 
@@ -743,6 +746,17 @@ fun HomeScreen(
             if (appsPickerOpen) {
                 HomeAppsPickerOverlay(
                     onClose = { appsPickerOpen = false },
+                )
+            }
+
+            // 0.90.45: حوار «اختر الإذاعة» — لوحة أنيقة في نص الشاشة فوق كل حاجة.
+            if (radioChooserOpen) {
+                RadioChooserOverlay(
+                    onClose = { RadioHub.chooserOpen.value = false },
+                    onOpenAll = {
+                        RadioHub.chooserOpen.value = false
+                        onOpenRoute("radio")
+                    },
                 )
             }
 
