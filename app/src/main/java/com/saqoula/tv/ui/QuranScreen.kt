@@ -48,6 +48,7 @@ import com.saqoula.tv.data.QuranRepository
 import com.saqoula.tv.data.Reciter
 import com.saqoula.tv.data.Surah
 import com.saqoula.tv.net.RemoteData
+import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.CardNavyHigh
 import com.saqoula.tv.ui.theme.DeepNavy

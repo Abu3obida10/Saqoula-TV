@@ -816,6 +816,8 @@ private fun MushafReaderScreen(
                         .weight(1f)
                         .padding(horizontal = 8.dp, vertical = 6.dp),
                 ) {
+                    val innerW = maxWidth
+                    val innerH = maxHeight
                     val shape = RoundedCornerShape(6.dp)
                     val innerShape = RoundedCornerShape(4.dp)
                     Column(
@@ -862,9 +864,9 @@ private fun MushafReaderScreen(
                             )
                         }
                         val basmalaHeight = if (showBasmalaOnPage) (fontSize * 1.5f).dp + 4.dp else 0.dp
-                        val availableHeight = maxHeight - 78.dp - basmalaHeight
+                        val availableHeight = innerH - 78.dp - basmalaHeight
                         val textHeightPx = with(density) { availableHeight.coerceAtLeast(80.dp).roundToPx() }
-                        val textWidthPx = with(density) { (maxWidth - 32.dp).coerceAtLeast(120.dp).roundToPx() }
+                        val textWidthPx = with(density) { (innerW - 32.dp).coerceAtLeast(120.dp).roundToPx() }
 
                         val fittedSize = remember(page, surah.id, fontSize, textWidthPx, textHeightPx, family) {
                             var size = fontSize
