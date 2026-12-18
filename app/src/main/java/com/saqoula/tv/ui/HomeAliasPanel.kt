@@ -16,7 +16,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -59,22 +58,18 @@ fun HomeAliasCard(modifier: Modifier = Modifier, onNote: (String?) -> Unit = {})
             .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        Text(
+        AutoSizeText(
             text = "الشاشة الرئيسية والرجوع لانشر التلفاز",
             color = Gold,
             fontSize = SaqoulaType.body,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
-        Text(
+        AutoSizeText(
             text = HOME_ACCESSIBILITY_EXPLANATION,
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
-        Text(
+        AutoSizeText(
             text = if (enabled) {
                 "شاشة Espi TV الرئيسية: مفعّلة"
             } else {
@@ -82,22 +77,18 @@ fun HomeAliasCard(modifier: Modifier = Modifier, onNote: (String?) -> Unit = {})
             },
             color = if (enabled) Success else Gold,
             fontSize = SaqoulaType.caption,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
         when {
             confirming -> {
-                Text(
+                AutoSizeText(
                     text = if (onlyHome) {
                         "Espi TV هو اللانشر الوحيد المتاح على الجهاز — لو وقفته ممكن متلاقيش شاشة رئيسية بديلة. متأكد؟"
                     } else {
                         "هيتوقف Espi TV كلانشر وتفتح قائمة الشاشة الرئيسية عشان تختار لانشر التلفاز. متأكد؟"
                     },
                     color = SoftWhite,
-                    fontSize = 10.sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 10.sp
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
                     ChipButton(

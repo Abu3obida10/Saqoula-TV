@@ -32,7 +32,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -311,13 +310,12 @@ private fun StandingsHeader(
                 else -> "جداول الترتيب من طبقة البيانات"
             }
             val subtitleFit = fitLabel(subtitleRaw, SubtitleSize)
-            Text(
+            AutoSizeText(
                 text = subtitleFit.first,
                 color = Muted,
                 fontSize = subtitleFit.second,
-                maxLines = 1,
-                overflow = TextOverflow.Clip,
                 modifier = Modifier.weight(1f, fill = false),
+                expand = true
             )
             if (table != null && table.isCurrentSeason == false) {
                 Text(
@@ -406,14 +404,13 @@ private fun RestTableLine(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
-        Text(
+        AutoSizeText(
             text = label.first,
             color = SoftWhite,
             fontSize = label.second,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Clip,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         if (table.isCurrentSeason == false) {
             Text(
@@ -480,14 +477,13 @@ private fun StandingLine(
             letter = row.displayName,
         )
         Spacer(Modifier.width(SaqoulaSpace.S4))
-        Text(
+        AutoSizeText(
             text = label.first,
             color = SoftWhite,
             fontSize = label.second,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Clip,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         NumberCell(text = row.played?.toString(), width = PlayedWidth)
         NumberCell(text = row.wins?.toString(), width = ResultWidth)

@@ -36,7 +36,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
@@ -280,7 +279,7 @@ private fun ScorersHeader(
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
-        Text(
+        AutoSizeText(
             text = if (competition == null) {
                 "ترتيب هدافي كل البطولات"
             } else {
@@ -288,9 +287,8 @@ private fun ScorersHeader(
             },
             color = Muted,
             fontSize = 11.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         ScorersBackChip(onBack)
     }
@@ -367,14 +365,13 @@ private fun ScorerLine(
             size = PlayerPhotoSize,
             letter = row.name.take(1),
         )
-        Text(
+        AutoSizeText(
             text = label.first,
             color = SoftWhite,
             fontSize = label.second,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Clip,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         ScoreCell(text = row.goals?.toString(), width = GoalsWidth, bold = true, color = Gold)
         ScoreCell(
@@ -472,22 +469,18 @@ private fun PlayerCard(player: PlayerStatRow, onClose: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
             RemoteImage(url = player.image, size = 96.dp, letter = player.name.take(1))
-            Text(
+            AutoSizeText(
                 text = scorerLabel(player.name).first,
                 color = SoftWhite,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center,
+                textAlign = TextAlign.Center
             )
             if (!player.team.isNullOrBlank()) {
-                Text(
+                AutoSizeText(
                     text = player.team.orEmpty(),
                     color = Muted,
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 12.sp
                 )
             }
             Text(

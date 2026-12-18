@@ -31,7 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -94,12 +93,10 @@ CollapsibleBand(listState = listState) {
                         fontSize = SaqoulaType.title,
                         fontWeight = FontWeight.Bold,
                     )
-                    Text(
+                    AutoSizeText(
                         text = note ?: "لكل صلاة لوحدها: تنبيه قبل، الأذان، الإقامة، والصوت",
                         color = Muted,
-                        fontSize = 10.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = 10.sp
                     )
                 }
             }
@@ -213,7 +210,7 @@ private fun PrayerCard(
                 fontSize = SaqoulaType.bodyLarge,
                 fontWeight = FontWeight.Bold,
             )
-            Text(
+            AutoSizeText(
                 text = buildString {
                     append(if (rule.adhanOn) "الأذان شغال" else "الأذان مقفول")
                     append(" • ")
@@ -221,9 +218,7 @@ private fun PrayerCard(
                     if (rule.name == "الفجر" && rule.repeatFajr) append(" • تكرار شغال")
                 },
                 color = if (rule.adhanOn) Success else Muted,
-                fontSize = 10.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = 10.sp
             )
         }
 

@@ -35,7 +35,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.alerts.MatchAlerts
@@ -278,13 +277,11 @@ private fun EventsColumn(
             .padding(SaqoulaSpace.S12),
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        Text(
+        AutoSizeText(
             text = "أحداث المباراة",
             color = Gold,
             fontSize = SaqoulaType.bodyLarge,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
         FieldLine(label = "الاستاد", value = match.venue)
         FieldLine(label = "الحكم", value = match.referee)
@@ -320,12 +317,10 @@ private fun EventsColumn(
 private fun FieldLine(label: String, value: String?) {
     val text = value?.trim().orEmpty()
     if (text.isEmpty()) return
-    Text(
+    AutoSizeText(
         text = "$label: $text",
         color = SoftWhite,
-        fontSize = SaqoulaType.caption,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+        fontSize = SaqoulaType.caption
     )
 }
 
@@ -343,12 +338,10 @@ private fun GoalLine(goal: MatchGoal, homeLogo: String?, awayLogo: String?) {
     ) {
         if (teamLogo != null) RemoteImage(url = teamLogo, size = SaqoulaSpace.S16, letter = "")
         RemoteImage(url = goal.image, size = SaqoulaSpace.S24, letter = goal.player)
-        Text(
+        AutoSizeText(
             text = if (goal.minute == null) goal.player else "${goal.player}  ${goal.minute}'",
             color = SoftWhite,
-            fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = SaqoulaType.caption
         )
     }
 }
@@ -696,14 +689,13 @@ private fun BroadcastBar(channel: String?, commentator: String?) {
                 fontSize = SaqoulaType.caption,
                 fontWeight = FontWeight.Bold,
             )
-            Text(
+            AutoSizeText(
                 text = channel,
                 color = Gold,
                 fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
         }
         if (commentator != null) {
@@ -713,13 +705,12 @@ private fun BroadcastBar(channel: String?, commentator: String?) {
                 fontSize = SaqoulaType.caption,
                 fontWeight = FontWeight.Bold,
             )
-            Text(
+            AutoSizeText(
                 text = commentator,
                 color = SoftWhite,
                 fontSize = SaqoulaType.body,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
         }
     }

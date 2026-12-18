@@ -48,7 +48,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -174,12 +173,10 @@ fun SettingsScreen(
                         fontSize = SaqoulaType.title,
                         fontWeight = FontWeight.Bold,
                     )
-                    Text(
+                    AutoSizeText(
                         text = note ?: "كل الإعدادات بتتحفظ على الجهاز وبتتطبق على طول — " + settings.city.name,
                         color = Muted,
-                        fontSize = 10.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = 10.sp
                     )
                 }
             }
@@ -217,12 +214,10 @@ fun SettingsScreen(
                     if (!accessibility && sectionId != "system") {
                         item {
                             SettingsCard(title = "إمكانية الدخول") {
-                                Text(
+                                AutoSizeText(
                                     text = HOME_ACCESSIBILITY_EXPLANATION + ". فعّلها من القايمة واختار Espi TV.",
                                     color = Muted,
-                                    fontSize = 10.sp,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
+                                    fontSize = 10.sp
                                 )
                                 AccessibilityShortcut(enabled = accessibility)
                             }
@@ -292,20 +287,16 @@ private fun SectionRow(section: SettingsSection, selected: Boolean, onSelect: ()
             .clickable { onSelect() }
             .padding(horizontal = SaqoulaSpace.S12, vertical = 6.dp),
     ) {
-        Text(
+        AutoSizeText(
             text = section.title,
             color = if (selected) Gold else SoftWhite,
             fontSize = SaqoulaType.caption,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
-        Text(
+        AutoSizeText(
             text = section.hint,
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
     }
 }
@@ -319,16 +310,14 @@ private fun PrayerSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
     val context = LocalContext.current
     val state = PrayerSettings.state
     SettingsCard(title = "إعدادات الصلوات والأذان") {
-        Text(
+        AutoSizeText(
             text = "لكل صلاة لوحدها: تنبيه قبل، وقت الصلاة، الإقامة بعدّاد، وصوت الأذان — والكل بجدولة دقيقة على الجهاز.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         PrayerSettings.PRAYERS.forEach { name ->
             val rule = state.rule(name)
-            Text(
+            AutoSizeText(
                 text = name + " • تنبيه " +
                     (if (rule.preMinutes > 0) "${rule.preMinutes} د" else "مقفول") +
                     " • أذان " + (if (rule.adhanOn) "شغال" else "مقفول") +
@@ -336,9 +325,7 @@ private fun PrayerSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
                     (if (rule.iqamaOn) "${rule.iqamaMinutes} د" else "مقفولة") +
                     " • " + PrayerSounds.labelOf(context, rule.soundId),
                 color = if (rule.adhanOn) SoftWhite else Muted,
-                fontSize = 10.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = 10.sp
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
@@ -422,12 +409,10 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
     val prefs = AppPrefs.state
 
     SettingsCard(title = "حجم الخط") {
-        Text(
+        AutoSizeText(
             text = "بيطبق على الرئيسية وصفحات التفاصيل وكل الشاشات على طول.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
             listOf("صغير", "عادي", "كبير").forEachIndexed { level, label ->
@@ -502,13 +487,11 @@ private fun DisplaySection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "ضبط الحواف") {
-        Text(
+        AutoSizeText(
             text = "لو فيه شريط أسود حوالين الشاشة كبّر النسبة لحد ما الصورة تملأ التلفزيون. الحالية " +
                 ScreenZoom.percent + "%.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
             ChipButton(label = "تصغير", onAction = { ScreenZoom.step(context, -ScreenZoom.STEP) })
@@ -619,12 +602,10 @@ private fun DataSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "فترة تحديث البيانات") {
-        Text(
+        AutoSizeText(
             text = "كل قد إيه التطبيق بيجيب نسخة جديدة من المباريات والأخبار والترتيب.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
             AppPrefs.REFRESH_OPTIONS.forEach { minutes ->
@@ -641,12 +622,10 @@ private fun DataSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "التحديث اللحظي") {
-        Text(
+        AutoSizeText(
             text = "وقت المباريات بيسأل المصدر كل شوية عن النتيجة والدقيقة.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
             ChipButton(
@@ -679,12 +658,10 @@ private fun DataSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "مسح الكاش") {
-        Text(
+        AutoSizeText(
             text = cacheSummary ?: "بيتحسب…",
             color = Gold,
-            fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = SaqoulaType.caption
         )
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
             ChipButton(
@@ -749,12 +726,10 @@ private fun DataSection(onNote: (String?) -> Unit) {
                 },
             )
         }
-        Text(
+        AutoSizeText(
             text = backupPath?.let { "المسار: $it" } ?: "الملف بيتحفظ في مجلد exports جوه مساحة التطبيق.",
             color = if (backupPath == null) Muted else Gold,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
     }
 }
@@ -770,12 +745,10 @@ private fun FavoritesSection(onNote: (String?) -> Unit) {
     val teams = FavoritesRepository.teams
 
     SettingsCard(title = "فريقك المفضل") {
-        Text(
+        AutoSizeText(
             text = "بيأثر على ترتيب الماتشات ومحتوى الرئيسية. بتضيف فرق من صفحة المباراة، وهنا بتختار فريقك.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         val options = (listOf("ريال مدريد") + teams).distinctBy { FavoritesRepository.normalize(it) }
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
@@ -790,22 +763,18 @@ private fun FavoritesSection(onNote: (String?) -> Unit) {
                 )
             }
         }
-        Text(
+        AutoSizeText(
             text = "فرقك في المفضلة: " + if (teams.isEmpty()) "مفيش فرق لسه" else teams.joinToString(" • "),
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
     }
 
     SettingsCard(title = "بطولاتك المفضلة") {
-        Text(
+        AutoSizeText(
             text = "اختار البطولات اللي تهمك، والباقي بيتخفي من الترتيب والهدافين.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         AppPrefs.COMPETITIONS.chunked(3).forEach { row ->
             Row(
@@ -917,16 +886,14 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
                 )
             }
         }
-        Text(
+        AutoSizeText(
             text = if (!settings.matchAlertsEnabled) {
                 "المفتاح مقفول — مفيش تنبيهات مباريات هتطلع."
             } else {
                 "$scheduled تنبيه مجدول. بتظبطها من «🔔 ذكّرني قبل المباراة» في صفحة المباراة."
             },
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
     }
 
@@ -952,12 +919,10 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "تنبيهات الأذان") {
-        Text(
+        AutoSizeText(
             text = "المفاتيح التفصيلية لكل صلاة في قسم «الصلوات والأذان».",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
             PrayerAlerts.PRAYERS.forEach { name ->
@@ -1030,12 +995,10 @@ private fun AlertsSection(onNote: (String?) -> Unit) {
 @Composable
 private fun IptvSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
     SettingsCard(title = "القوايم والحسابات") {
-        Text(
+        AutoSizeText(
             text = "شاشة IPTV فيها إضافة الحسابات (Xtream) واستيراد القوايم من ملف، وقنوات كل الحسابات مجمّعة في الجسر.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
             ChipButton(label = "افتح إدارة IPTV", onAction = onOpen)
@@ -1050,12 +1013,10 @@ private fun IptvSection(onOpen: () -> Unit, onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "فهرس القنوات") {
-        Text(
+        AutoSizeText(
             text = "الفهرس بيتبني من القوايم وبيتخزن على الجهاز. مسحه بيخلي التطبيق يبنيه تاني من أول وجديد.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         ChipButton(
             label = "امسح فهرس القنوات",
@@ -1090,12 +1051,10 @@ private fun MediaSection(onNote: (String?) -> Unit) {
     }
 
     SettingsCard(title = "مجلد الوسائط") {
-        Text(
+        AutoSizeText(
             text = folderName?.let { "المجلد الحالي: $it" } ?: "مفيش مجلد مختار — اختار فلاشة أو مجلد من التخزين.",
             color = if (folderName == null) Muted else Gold,
-            fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = SaqoulaType.caption
         )
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
             ChipButton(label = "اختار مجلد", onAction = { picker.launch(null) })
@@ -1123,12 +1082,10 @@ private fun MediaSection(onNote: (String?) -> Unit) {
                 },
             )
         }
-        Text(
+        AutoSizeText(
             text = count?.let { "الملفات المتاحة: $it" } ?: "اختار «إعادة الفحص» لمعرفة عدد الملفات.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
     }
 }
@@ -1146,13 +1103,11 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
     val lastCheck = Updater.lastCheckLabel()
 
     SettingsCard(title = "التحديث الذاتي") {
-        Text(
+        AutoSizeText(
             text = "النسخة الحالية " + Updater.versionName +
                 if (lastCheck.isBlank()) "" else " • آخر فحص $lastCheck",
             color = Gold,
-            fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = SaqoulaType.caption
         )
         when (status) {
             UpdateStatus.Idle -> Text(text = "آخر نسخة — إنت على " + Updater.versionName, color = Muted, fontSize = SaqoulaType.body)
@@ -1175,12 +1130,10 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
                 fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.Bold,
             )
-            is UpdateStatus.Failed -> Text(
+            is UpdateStatus.Failed -> AutoSizeText(
                 text = status.message,
                 color = Live,
-                fontSize = SaqoulaType.body,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = SaqoulaType.body
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
@@ -1222,7 +1175,7 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
             )
         }
         installNote?.let { message ->
-            Text(text = message, color = Muted, fontSize = 10.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            AutoSizeText(text = message, color = Muted, fontSize = 10.sp)
         }
     }
 }
@@ -1239,12 +1192,10 @@ private fun SystemSection(
     accessibility: Boolean = false,
 ) {
     SettingsCard(title = "Espi TV شاشتك الرئيسية") {
-        Text(
+        AutoSizeText(
             text = "خلّي Espi TV لانشر التلفزيون: الشاشة الرئيسية، الرسم فوق التطبيقات، وخدمة الدخول.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         AccessibilityShortcut(enabled = accessibility)
         ChipButton(label = "فعّل الشاشة الرئيسية", onAction = onOpenHomeSetup)
@@ -1253,12 +1204,10 @@ private fun SystemSection(
     HomeAliasCard()
 
     SettingsCard(title = "فحص النظام") {
-        Text(
+        AutoSizeText(
             text = "بيفحص النت وروابط البيانات والتخزين والمشغل وقوائم IPTV والتنبيهات والتحديث، وبعدها بيعرض سجل الأخطاء.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         ChipButton(label = "افتح فحص النظام", onAction = onOpenDiagnostics)
     }
@@ -1269,12 +1218,10 @@ private fun SystemSection(
             color = Gold,
             fontSize = SaqoulaType.caption,
         )
-        Text(
+        AutoSizeText(
             text = "تطبيق لمتابعة ريال مدريد ومباريات اليوم على تلفزيون أندرويد، بالعربي بالكامل.",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         ChipButton(label = "افتح صفحة عن التطبيق", onAction = onOpenAbout)
     }
@@ -1298,13 +1245,11 @@ private fun SettingsCard(
             .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        Text(
+        AutoSizeText(
             text = title,
             color = Gold,
             fontSize = SaqoulaType.body,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
         content()
     }

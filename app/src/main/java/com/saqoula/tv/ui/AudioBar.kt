@@ -24,7 +24,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -86,20 +85,16 @@ fun AudioBar(modifier: Modifier = Modifier) {
                 Box(Modifier.size(6.dp))
             }
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                AutoSizeText(
                     text = playback.track.title,
                     color = if (playback.error != null) Live else SoftWhite,
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontWeight = FontWeight.Bold
                 )
-                Text(
+                AutoSizeText(
                     text = audioBarStatus(playback),
                     color = if (playback.error != null) Live else Muted,
-                    fontSize = 10.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 10.sp
                 )
             }
             Text(

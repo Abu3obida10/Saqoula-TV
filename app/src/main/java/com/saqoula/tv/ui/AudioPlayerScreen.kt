@@ -58,7 +58,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -239,13 +238,11 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
             ) {
                 FaithBackButton(onBack = onBack)
                 Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    Text(
+                    AutoSizeText(
                         text = style.label,
                         color = style.accent,
                         fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontWeight = FontWeight.Bold
                     )
                 }
                 if (playback.track.kind != AudioKind.RADIO) {
@@ -545,22 +542,18 @@ private fun HeroPanel(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.padding(horizontal = 16.dp),
                 ) {
-                    Text(
+                    AutoSizeText(
                         text = playback.track.title,
                         color = SoftWhite,
                         fontSize = style.titleSize.sp,
                         fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center
                     )
                     playback.track.subtitle?.takeIf { it.isNotBlank() }?.let { reciter ->
-                        Text(
+                        AutoSizeText(
                             text = "القارئ: $reciter",
                             color = style.soft,
-                            fontSize = 20.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            fontSize = 20.sp
                         )
                     }
                 }
@@ -572,23 +565,19 @@ private fun HeroPanel(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     playback.track.subtitle?.takeIf { it.isNotBlank() }?.let { reciter ->
-                        Text(
+                        AutoSizeText(
                             text = reciter,
                             color = style.soft,
-                            fontSize = 20.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            fontSize = 20.sp
                         )
                     }
                     Spacer(Modifier.height(4.dp))
-                    Text(
+                    AutoSizeText(
                         text = playback.track.title,
                         color = SoftWhite,
                         fontSize = style.titleSize.sp,
                         fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center
                     )
                     Spacer(Modifier.height(10.dp))
                     Canvas(modifier = Modifier.fillMaxWidth().height(56.dp)) {
@@ -637,36 +626,30 @@ private fun HeroPanel(
                             )
                         }
                     }
-                    Text(
+                    AutoSizeText(
                         text = playback.track.title,
                         color = SoftWhite,
                         fontSize = style.titleSize.sp,
                         fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center
                     )
                     playback.track.subtitle?.takeIf { it.isNotBlank() }?.let { sub ->
-                        Text(
+                        AutoSizeText(
                             text = sub,
                             color = style.soft,
-                            fontSize = 16.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            fontSize = 16.sp
                         )
                     }
                 }
             }
             AudioKind.OTHER -> {
-                Text(
+                AutoSizeText(
                     text = playback.track.title,
                     color = SoftWhite,
                     fontSize = style.titleSize.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 16.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp)
                 )
             }
         }
@@ -898,13 +881,11 @@ private fun PlayerChip(
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
+        AutoSizeText(
             text = label,
             color = if (selected) accent else SoftWhite,
             fontSize = 13.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
         )
     }
 }
@@ -1056,21 +1037,17 @@ private fun PlaylistRow(
             maxLines = 1,
         )
         Column(modifier = Modifier.weight(1f)) {
-            Text(
+            AutoSizeText(
                 text = track.title,
                 color = if (current) accent else SoftWhite,
                 fontSize = 13.sp,
-                fontWeight = if (current) FontWeight.Bold else FontWeight.Normal,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontWeight = if (current) FontWeight.Bold else FontWeight.Normal
             )
             track.subtitle?.takeIf { it.isNotBlank() }?.let { sub ->
-                Text(
+                AutoSizeText(
                     text = sub,
                     color = Muted,
-                    fontSize = 11.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 11.sp
                 )
             }
         }

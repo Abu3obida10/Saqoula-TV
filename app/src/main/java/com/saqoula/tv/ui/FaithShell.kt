@@ -33,7 +33,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -120,21 +119,17 @@ fun FaithHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(
+            AutoSizeText(
                 text = title,
                 color = Gold,
                 fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontWeight = FontWeight.Bold
             )
             if (!subtitle.isNullOrBlank()) {
-                Text(
+                AutoSizeText(
                     text = subtitle,
                     color = Muted,
-                    fontSize = 11.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 11.sp
                 )
             }
         }
@@ -286,13 +281,11 @@ fun FaithChip(
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
+        AutoSizeText(
             text = label,
             color = if (selected) Gold else SoftWhite,
             fontSize = 12.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
         )
     }
 }
@@ -336,27 +329,24 @@ fun FaithRow(
     ) {
         RemoteImage(url = null, size = FAITH_BADGE_DP.dp, letter = badge)
         if (title.isNotBlank()) {
-            Text(
+            AutoSizeText(
                 text = title,
                 color = if (playing) Gold else SoftWhite,
                 fontSize = 16.sp,
                 fontWeight = if (playing) FontWeight.Bold else FontWeight.Normal,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
         } else {
             Spacer(Modifier.weight(1f))
         }
         if (!hint.isNullOrBlank()) {
-            Text(
+            AutoSizeText(
                 text = hint,
                 color = Muted,
                 fontSize = 12.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.width(150.dp),
-                textAlign = TextAlign.End,
+                textAlign = TextAlign.End
             )
         }
         if (!trailing.isNullOrBlank()) {
@@ -400,12 +390,10 @@ fun FaithStatus(text: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Start,
     ) {
-        Text(
+        AutoSizeText(
             text = text,
             color = Muted,
-            fontSize = 12.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 12.sp
         )
     }
 }
@@ -432,7 +420,7 @@ fun FaithNowPlaying(modifier: Modifier = Modifier) {
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
-        Text(
+        AutoSizeText(
             text = buildString {
                 append(playback.title)
                 val sub = playback.subtitle.orEmpty()
@@ -440,9 +428,8 @@ fun FaithNowPlaying(modifier: Modifier = Modifier) {
             },
             color = SoftWhite,
             fontSize = 12.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         val hint = when {
             playback.error != null -> playback.error

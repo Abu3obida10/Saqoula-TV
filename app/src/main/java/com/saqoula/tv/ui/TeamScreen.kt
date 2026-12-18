@@ -39,7 +39,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.ClubDirectory
@@ -172,20 +171,16 @@ CollapsibleBand(listState = listState) {
             ) {
                 TeamBackChip(onBack)
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
+                    AutoSizeText(
                         text = display,
                         color = Gold,
                         fontSize = SaqoulaType.title,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontWeight = FontWeight.Bold
                     )
-                    Text(
+                    AutoSizeText(
                         text = subtitle,
                         color = Muted,
-                        fontSize = SaqoulaType.caption,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = SaqoulaType.caption
                     )
                 }
                 TeamFavoriteChip(name = display, context = context)
@@ -315,12 +310,10 @@ private fun TeamLastMatchLine(match: TeamMatch, teamName: String?) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.size(10.dp).background(line.color, CircleShape))
         Spacer(Modifier.width(SaqoulaSpace.S8))
-        Text(
+        AutoSizeText(
             text = "${line.date} • ${line.text}",
             color = SoftWhite,
-            fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = SaqoulaType.caption
         )
     }
 }
@@ -339,12 +332,10 @@ private fun TeamNextMatchLine(match: TeamMatch) {
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.Bold,
         )
-        Text(
+        AutoSizeText(
             text = "$home × $away",
             color = SoftWhite,
-            fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = SaqoulaType.caption
         )
     }
 }
@@ -358,12 +349,10 @@ private fun TeamScorerLine(scorer: ScorerRow) {
         RemoteImage(url = scorer.image, size = 28.dp, letter = scorer.name)
         val rank = scorer.rank?.let { "$it • " }.orEmpty()
         val goals = scorer.goals?.let { "$it هدف" }.orEmpty()
-        Text(
+        AutoSizeText(
             text = "$rank${scorer.name}  $goals",
             color = SoftWhite,
-            fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = SaqoulaType.caption
         )
     }
 }

@@ -32,7 +32,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -221,14 +220,13 @@ fun HomeRadioBar(
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
-                Text(
+                AutoSizeText(
                     text = selected.name,
                     color = SoftWhite,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
+                    expand = true
                 )
                 Text(
                     text = when {
@@ -430,14 +428,13 @@ private fun RadioChoiceRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(
+        AutoSizeText(
             text = title,
             color = if (focused || active) Gold else SoftWhite,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         if (active) {
             Text("شغال", color = Gold, fontSize = 11.sp, maxLines = 1)

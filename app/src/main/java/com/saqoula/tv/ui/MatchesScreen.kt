@@ -39,7 +39,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -366,14 +365,13 @@ fun MatchesScreen(
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                         )
-                        Text(
+                        AutoSizeText(
                             text = headerDateLine(zone),
                             color = Muted,
                             fontSize = HeaderDateSize,
                             lineHeight = MetaLine,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false),
+                            expand = true
                         )
                     }
                     // النص: سهم يمين (اليوم اللي قبله) + اسم اليوم + سهم شمال (اللي بعده)
@@ -489,13 +487,11 @@ fun MatchesScreen(
                         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                     ) {
                         if (activeFilter != MatchesFilter.All) {
-                            Text(
+                            AutoSizeText(
                                 text = "مفيش مباريات في فلتر ${activeFilter.label} " +
                                     dayScopeWord(zone, dayOffset, allDays),
                                 color = SoftWhite,
-                                fontSize = TeamNameSize,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
+                                fontSize = TeamNameSize
                             )
                             ChipButton(
                                 label = "شيل الفلتر",
@@ -512,13 +508,11 @@ fun MatchesScreen(
                             )
                         }
                         if (filterIndex == TabIndexToday && nearestLine != null) {
-                            Text(
+                            AutoSizeText(
                                 text = "أقرب مباراة: $nearestLine",
                                 color = Muted,
                                 fontSize = MetaSize,
-                                lineHeight = MetaLine,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
+                                lineHeight = MetaLine
                             )
                         }
                     }
@@ -617,14 +611,12 @@ private fun DaySwitcher(
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
         DayArrow(glyph = "\u25B6", enabled = canPrev, onAction = onPrev)
-        Text(
+        AutoSizeText(
             text = label,
             color = Gold,
             fontSize = DayLabelSize,
             lineHeight = MetaLine,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
         DayArrow(glyph = "\u25C0", enabled = canNext, onAction = onNext)
     }
@@ -706,14 +698,12 @@ private fun DayHeader(title: String, count: Int) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        Text(
+        AutoSizeText(
             text = title,
             color = Gold,
             fontSize = ScreenTitleSize,
             lineHeight = 18.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
         Text(
             text = "$count",
@@ -734,14 +724,12 @@ private fun GroupHeader(title: String, count: Int) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        Text(
+        AutoSizeText(
             text = title,
             color = Gold,
             fontSize = TeamNameSize,
             lineHeight = TeamNameLine,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
         Text(
             text = "$count",
@@ -865,13 +853,11 @@ private fun FixtureRow(
         }
 
         note?.let { message ->
-            Text(
+            AutoSizeText(
                 text = message,
                 color = if (notificationsOn) Muted else Live,
                 fontSize = MetaSize,
-                lineHeight = MetaLine,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                lineHeight = MetaLine
             )
         }
     }

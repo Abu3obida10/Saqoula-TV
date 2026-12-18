@@ -30,7 +30,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.SaqoulaSettings
@@ -104,13 +103,11 @@ fun WeatherDetailScreen(onBack: () -> Unit) {
                         fontSize = SaqoulaType.title,
                         fontWeight = FontWeight.Bold,
                     )
-                    Text(
+                    AutoSizeText(
                         text = "${weather.city.ifBlank { city.name }} • الحرارة بالسيلسيوس" +
                             if (loading) " • بيحدّث…" else "",
                         color = Muted,
-                        fontSize = SaqoulaType.caption,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = SaqoulaType.caption
                     )
                 }
                 WeatherChip(label = "تحديث", bold = true, onAction = { attempt += 1 })
@@ -153,12 +150,10 @@ private fun CurrentWeatherCard(weather: Weather, modifier: Modifier = Modifier) 
                 fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.width(SaqoulaSpace.S12))
-            Text(
+            AutoSizeText(
                 text = weather.now.condition,
                 color = SoftWhite,
-                fontSize = SaqoulaType.bodyLarge,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = SaqoulaType.bodyLarge
             )
         }
         Row(
@@ -196,16 +191,14 @@ private fun CurrentWeatherCard(weather: Weather, modifier: Modifier = Modifier) 
                 modifier = Modifier.weight(1f),
             )
         }
-        Text(
+        AutoSizeText(
             text = if (weather.updated.isNullOrBlank()) {
                 "آخر نسخة محفوظة على الجهاز"
             } else {
                 "آخر تحديث ${weather.updated}"
             },
             color = Muted,
-            fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = SaqoulaType.caption
         )
     }
 }
@@ -235,13 +228,11 @@ private fun DetailTile(label: String, value: String?, modifier: Modifier = Modif
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(text = label, color = Muted, fontSize = SaqoulaType.caption, maxLines = 1)
-        Text(
+        AutoSizeText(
             text = shown,
             color = SoftWhite,
             fontSize = SaqoulaType.body,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.SemiBold
         )
     }
 }
@@ -310,13 +301,11 @@ private fun ForecastColumn(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        Text(
+        AutoSizeText(
             text = day.day,
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
         Column(
             modifier = Modifier.weight(1f),
@@ -338,13 +327,11 @@ private fun ForecastColumn(
             fontWeight = FontWeight.Bold,
         )
         Text(text = "${day.low}°", color = Muted, fontSize = SaqoulaType.caption)
-        Text(
+        AutoSizeText(
             text = day.condition.orEmpty(),
             color = Muted,
             fontSize = SaqoulaType.caption,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center
         )
     }
 }

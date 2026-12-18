@@ -51,7 +51,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -272,13 +271,12 @@ fun ChannelsScreen(
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
-                Text(
+                AutoSizeText(
                     text = headerCount(all, visible, filters.size),
                     color = Muted,
                     fontSize = 11.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
+                    expand = true
                 )
                 ChannelSearchField(value = raw, onValue = { raw = it })
             }
@@ -380,14 +378,13 @@ private fun ChannelCard(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         ChannelMonogram(name = channel.name, focused = focused)
-        Text(
+        AutoSizeText(
             text = refLtr(channel.name),
             color = SoftWhite,
             fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         val satellite = channel.satellite
         if (!satellite.isNullOrBlank()) {
@@ -654,13 +651,11 @@ private fun ChannelsPicker(
                     .padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(
+                AutoSizeText(
                     text = refLtr(channelArabicLabel(state.label) ?: state.label),
                     color = Gold,
                     fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = if (state.missing) {
@@ -736,22 +731,19 @@ private fun ChannelHitRow(hit: ChannelHit, onPick: () -> Unit) {
                 )
             }
         }
-        Text(
+        AutoSizeText(
             text = refLtr(channelArabicLabel(hit.name) ?: hit.name),
             color = SoftWhite,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
-        Text(
+        AutoSizeText(
             text = "#" + hit.sourceSlot + " " + hit.sourceName,
             color = Muted,
             fontSize = 9.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.widthIn(max = 140.dp),
+            modifier = Modifier.widthIn(max = 140.dp)
         )
     }
 }

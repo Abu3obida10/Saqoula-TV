@@ -69,7 +69,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -185,16 +184,14 @@ private fun OneLineText(
 ) {
     val base = size ?: compactFont(text)
     val fontSize = if (size == null) base else shrinkForLength(base, text)
-    Text(
+    AutoSizeText(
         text = text,
         color = color,
         fontSize = fontSize,
         fontWeight = fontWeight,
-        maxLines = 1,
         softWrap = false,
-        overflow = TextOverflow.Ellipsis,
         textAlign = textAlign,
-        modifier = modifier,
+        modifier = modifier
     )
 }
 
@@ -237,16 +234,15 @@ private fun AutoFitOneLineText(
                 size.coerceAtLeast(floor).sp
             }
         }
-        Text(
+        AutoSizeText(
             text = shown,
             color = color,
             fontSize = fitted,
             fontWeight = fontWeight,
-            maxLines = 1,
             softWrap = false,
-            overflow = TextOverflow.Clip,
             textAlign = textAlign,
             modifier = Modifier.fillMaxWidth(),
+            expand = true
         )
     }
 }

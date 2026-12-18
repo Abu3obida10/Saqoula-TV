@@ -35,7 +35,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -171,12 +170,10 @@ CollapsibleBand(listState = listState) {
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                     )
-                    Text(
+                    AutoSizeText(
                         text = summary,
                         color = Muted,
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = 12.sp
                     )
                 }
             }
@@ -190,13 +187,12 @@ CollapsibleBand(listState = listState) {
                 ChipButton(label = if (scanning) "بيفحص…" else "إعادة الفحص", onAction = { scan() })
                 ChipButton(label = "إرسال التقرير", onAction = { sendReport() })
                 ChipButton(label = "طلّع CSV", onAction = { exportCsv() })
-                Text(
+                AutoSizeText(
                     text = note ?: "",
                     color = Muted,
                     fontSize = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
+                    expand = true
                 )
             }
 
@@ -264,31 +260,29 @@ CollapsibleBand(listState = listState) {
 
 @Composable
 private fun SelfCheckHeader(title: String) {
-    Text(
+    AutoSizeText(
         text = title,
         color = Gold,
         fontSize = 13.sp,
         fontWeight = FontWeight.Bold,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 4.dp, start = 2.dp, end = 2.dp),
+        expand = true
     )
 }
 
 @Composable
 private fun SelfCheckLine(text: String, color: Color) {
-    Text(
+    AutoSizeText(
         text = text,
         color = color,
         fontSize = 12.sp,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
         modifier = Modifier
             .fillMaxWidth()
             .background(CardNavyHigh, RoundedCornerShape(SaqoulaRadius.Xs))
             .padding(horizontal = 8.dp, vertical = 5.dp),
+        expand = true
     )
 }
 
@@ -319,42 +313,36 @@ private fun SelfCheckFileCard(file: SelfCheck.FileReport) {
                 fontSize = 13.sp,
                 maxLines = 1,
             )
-            Text(
+            AutoSizeText(
                 text = file.title,
                 color = if (file.passed) SoftWhite else Live,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
-            Text(
+            AutoSizeText(
                 text = file.rowsText,
                 color = Gold,
                 fontSize = 12.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(0.7f),
+                expand = true
             )
         }
         if (file.coverage.isNotEmpty()) {
-            Text(
+            AutoSizeText(
                 text = file.coverage.joinToString(" • ") { cov ->
                     "${cov.label} ${cov.percent}% (${cov.present}/${cov.total})"
                 },
                 color = Muted,
-                fontSize = 11.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = 11.sp
             )
         }
         if (file.issues.isNotEmpty()) {
-            Text(
+            AutoSizeText(
                 text = file.issues.joinToString(" • "),
                 color = Live,
-                fontSize = 11.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = 11.sp
             )
         }
     }
@@ -376,23 +364,21 @@ private fun SelfCheckMatchRow(gap: SelfCheck.MatchGap) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(
+        AutoSizeText(
             text = gap.name,
             color = SoftWhite,
             fontSize = 12.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1.2f),
+            expand = true
         )
-        Text(
+        AutoSizeText(
             text = if (gap.missing.isEmpty()) "مفيش" else gap.missing.joinToString("، "),
             color = Live,
             fontSize = 12.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1.2f),
+            expand = true
         )
-        Text(
+        AutoSizeText(
             text = listOfNotNull(
                 gap.competition,
                 gap.date?.take(10),
@@ -400,9 +386,8 @@ private fun SelfCheckMatchRow(gap: SelfCheck.MatchGap) {
             ).joinToString(" • "),
             color = Muted,
             fontSize = 11.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1.1f),
+            expand = true
         )
     }
 }

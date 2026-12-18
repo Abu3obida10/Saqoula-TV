@@ -43,7 +43,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -237,20 +236,16 @@ CollapsibleBand(listState = listState) {
             ) {
                 ChipButton(label = "رجوع", onAction = onBack)
                 Column {
-                    Text(
+                    AutoSizeText(
                         text = "Espi TV شاشتك الرئيسية",
                         color = Gold,
                         fontSize = SaqoulaType.title,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontWeight = FontWeight.Bold
                     )
-                    Text(
+                    AutoSizeText(
                         text = "3 خطوات: إمكانية الدخول، الشاشة الرئيسية، والرسم فوق التطبيقات",
                         color = Muted,
-                        fontSize = 10.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = 10.sp
                     )
                 }
             }
@@ -356,14 +351,13 @@ private fun SetupStepCard(
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
             )
-            Text(
+            AutoSizeText(
                 text = title,
                 color = SoftWhite,
                 fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
             Text(
                 text = if (done) doneText else notDoneText,
@@ -373,12 +367,10 @@ private fun SetupStepCard(
                 maxLines = 1,
             )
         }
-        Text(
+        AutoSizeText(
             text = hint,
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
         ChipButton(label = actionLabel, onAction = onAction)
     }

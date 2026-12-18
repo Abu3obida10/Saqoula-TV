@@ -29,7 +29,6 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -229,23 +228,20 @@ private fun IbtihalRow(
         if (playing) {
             PulseDot(dotSize = 8.dp)
         }
-        Text(
+        AutoSizeText(
             text = track.title,
             color = if (playing) Gold else SoftWhite,
             fontSize = 15.sp,
             fontWeight = if (playing) FontWeight.Bold else FontWeight.Normal,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         val line = hint ?: track.note ?: trackLength(track.durationSeconds)
         if (line != null) {
-            Text(
+            AutoSizeText(
                 text = line,
                 color = Muted,
-                fontSize = 12.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = 12.sp
             )
         }
         Text(

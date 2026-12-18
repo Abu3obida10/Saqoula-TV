@@ -36,7 +36,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -108,13 +107,11 @@ CollapsibleBand(listState = listState) {
                     if (selectedChapter >= 0) selectedChapter = -1 else onBack()
                 })
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
+                    AutoSizeText(
                         text = if (chapter != null) "حصن المسلم • ${chapter.title}" else "حصن المسلم",
                         color = Gold,
                         fontSize = SaqoulaType.title,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = if (chapter != null) "${chapter.lines.size} ذكر"
@@ -288,14 +285,13 @@ private fun ChapterRow(
                 fontWeight = FontWeight.Bold,
             )
         }
-        Text(
+        AutoSizeText(
             text = group.title,
             color = if (focused) Gold else SoftWhite,
             fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         Text(
             text = "${group.lines.size} ذكر",

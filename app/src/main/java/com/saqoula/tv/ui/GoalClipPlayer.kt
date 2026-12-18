@@ -46,7 +46,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -518,14 +517,13 @@ fun GoalClipPlayerScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 ChipButton(label = "رجوع", onAction = onBack)
-                Text(
+                AutoSizeText(
                     text = refLtr(ltrNumbersIn(current.titleLine())),
                     color = Gold,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
+                    expand = true
                 )
                 val channel = current.channel?.trim().orEmpty()
                 if (channel.isNotEmpty()) {

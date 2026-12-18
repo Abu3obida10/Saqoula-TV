@@ -43,7 +43,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -168,16 +167,14 @@ CollapsibleBand(listState = listState) {
                                 fontSize = SaqoulaType.title,
                                 fontWeight = FontWeight.Bold,
                             )
-                            Text(
+                            AutoSizeText(
                                 text = when {
                                     folder == null -> "مفيش مجلد مختار"
                                     scanning -> "بنقرا المجلد…"
                                     else -> "${files.size} ملف • ${folderName ?: "مجلد مختار"}"
                                 },
                                 color = Muted,
-                                fontSize = SaqoulaType.caption,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
+                                fontSize = SaqoulaType.caption
                             )
                         }
                     }
@@ -204,12 +201,10 @@ CollapsibleBand(listState = listState) {
 
                 val hint = note
                 if (hint != null) {
-                    Text(
+                    AutoSizeText(
                         text = hint,
                         color = Gold,
-                        fontSize = SaqoulaType.caption,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = SaqoulaType.caption
                     )
                     Spacer(Modifier.height(SaqoulaSpace.S8))
                 }
@@ -354,13 +349,11 @@ private fun MediaRow(
             )
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(
+            AutoSizeText(
                 text = file.name,
                 color = SoftWhite,
                 fontSize = SaqoulaType.body,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                fontWeight = FontWeight.SemiBold
             )
             Text(
                 text = sizeText(file.sizeBytes),

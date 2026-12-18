@@ -39,7 +39,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -168,13 +167,11 @@ private fun AppTile(app: DeviceApp, onOpen: () -> Unit) {
         } else {
             Box(modifier = Modifier.size(TileIcon).background(Gold.copy(alpha = 0.2f), CircleShape))
         }
-        Text(
+        AutoSizeText(
             text = app.label,
             color = SoftWhite,
             fontSize = 14.sp,
-            maxLines = 1,
-            textAlign = TextAlign.Center,
-            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center
         )
     }
 }

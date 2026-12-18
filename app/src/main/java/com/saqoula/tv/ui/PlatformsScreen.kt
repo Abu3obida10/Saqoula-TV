@@ -37,7 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.BroadcastPlatform
@@ -103,12 +102,10 @@ CollapsibleBand(listState = listState) {
                         fontSize = SaqoulaType.title,
                         fontWeight = FontWeight.Bold,
                     )
-                    Text(
+                    AutoSizeText(
                         text = "منصات البث الرياضي وروابطها الرسمية — كل منصة كارت تفتحه بالريموت",
                         color = Muted,
-                        fontSize = SaqoulaType.caption,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = SaqoulaType.caption
                     )
                 }
             }
@@ -140,12 +137,10 @@ CollapsibleBand(listState = listState) {
 
             val message = notice
             if (message != null) {
-                Text(
+                AutoSizeText(
                     text = message,
                     color = if (message.startsWith("مفيش متصفح")) Muted else SoftWhite,
-                    fontSize = SaqoulaType.caption,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = SaqoulaType.caption
                 )
             }
         }
@@ -178,43 +173,35 @@ private fun PlatformCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Text(
+            AutoSizeText(
                 text = platform.nameAr,
                 color = Gold,
                 fontSize = SaqoulaType.bodyLarge,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontWeight = FontWeight.Bold
             )
             val english = platform.nameEn
             if (english != null && english != platform.nameAr) {
-                Text(
+                AutoSizeText(
                     text = english,
                     color = Muted.copy(alpha = 0.85f),
-                    fontSize = SaqoulaType.caption,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = SaqoulaType.caption
                 )
             }
         }
 
         if (platform.tagline.isNotBlank()) {
-            Text(
+            AutoSizeText(
                 text = platform.tagline,
                 color = SoftWhite,
-                fontSize = SaqoulaType.caption,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = SaqoulaType.caption
             )
         }
 
         if (platform.covers.isNotEmpty()) {
-            Text(
+            AutoSizeText(
                 text = "بتنقل: " + platform.covers.joinToString(" • "),
                 color = Muted,
-                fontSize = SaqoulaType.caption,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = SaqoulaType.caption
             )
         }
 
@@ -238,24 +225,21 @@ private fun PlatformCard(
                     fontWeight = FontWeight.Bold,
                 )
             }
-            Text(
+            AutoSizeText(
                 text = platform.url,
                 color = Muted.copy(alpha = 0.8f),
                 fontSize = SaqoulaType.caption,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
         }
 
         val note = platform.note
         if (note != null) {
-            Text(
+            AutoSizeText(
                 text = note,
                 color = Muted,
-                fontSize = SaqoulaType.caption,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = SaqoulaType.caption
             )
         }
     }

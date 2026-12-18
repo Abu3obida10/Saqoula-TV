@@ -29,7 +29,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.tv.material3.Text
@@ -123,16 +122,14 @@ fun FavoritesScreen(
                         fontSize = SaqoulaType.title,
                         fontWeight = FontWeight.Bold,
                     )
-                    Text(
+                    AutoSizeText(
                         text = if (favorites.isEmpty()) {
                             "لسه مفيش فرق — ضيف فريق من صفحة تفاصيل المباراة"
                         } else {
                             "${favorites.size} فرق • مبارياتهم ونتائجهم وأخبارهم"
                         },
                         color = Muted,
-                        fontSize = SaqoulaType.caption,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = SaqoulaType.caption
                     )
                 }
             }
@@ -236,22 +233,18 @@ private fun FavoriteTeamSection(
             )
             RemoteImage(url = logo, size = 40.dp, letter = team)
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                AutoSizeText(
                     text = team,
                     color = accent,
                     fontSize = SaqoulaType.bodyLarge,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontWeight = FontWeight.Bold
                 )
                 val standing = standingText(profile?.standing)
                 if (standing != null) {
-                    Text(
+                    AutoSizeText(
                         text = standing,
                         color = Muted,
-                        fontSize = SaqoulaType.caption,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = SaqoulaType.caption
                     )
                 }
             }
@@ -300,28 +293,25 @@ private fun FavoriteTeamSection(
 
 @Composable
 private fun SectionTitle(text: String, color: Color) {
-    Text(
+    AutoSizeText(
         text = text,
         color = color,
         fontSize = SaqoulaType.caption,
-        fontWeight = FontWeight.Bold,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+        fontWeight = FontWeight.Bold
     )
 }
 
 @Composable
 private fun EmptySectionLine(text: String) {
-    Text(
+    AutoSizeText(
         text = text,
         color = Muted,
         fontSize = SaqoulaType.caption,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
         modifier = Modifier
             .fillMaxWidth()
             .background(CardNavyHigh, RoundedCornerShape(SaqoulaRadius.S))
             .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
+        expand = true
     )
 }
 
@@ -371,13 +361,12 @@ private fun FavoriteMatchCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
+            AutoSizeText(
                 text = matchDateLine(match),
                 color = Muted,
                 fontSize = SaqoulaType.caption,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
             Row(
                 modifier = Modifier
@@ -406,14 +395,13 @@ private fun FavoriteMatchCard(
                 size = 26.dp,
                 letter = match.home,
             )
-            Text(
+            AutoSizeText(
                 text = matchTeamName(match.home, match.homeNameAr),
                 color = SoftWhite,
                 fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
             Text(
                 text = scoreText,
@@ -421,14 +409,13 @@ private fun FavoriteMatchCard(
                 fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.Bold,
             )
-            Text(
+            AutoSizeText(
                 text = matchTeamName(match.away, match.awayNameAr),
                 color = SoftWhite,
                 fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
             RemoteImage(
                 url = ClubDirectory.logoFor(match.awayNameAr, match.away),
@@ -452,21 +439,18 @@ private fun FinishedMatchRow(match: ClubMatch) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
     ) {
-        Text(
+        AutoSizeText(
             text = date,
             color = Muted,
             fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.width(96.dp),
+            modifier = Modifier.width(96.dp)
         )
-        Text(
+        AutoSizeText(
             text = matchTeamName(match.home, match.homeNameAr),
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         Text(
             text = matchScoreText(match),
@@ -474,13 +458,12 @@ private fun FinishedMatchRow(match: ClubMatch) {
             fontSize = SaqoulaType.body,
             fontWeight = FontWeight.Bold,
         )
-        Text(
+        AutoSizeText(
             text = matchTeamName(match.away, match.awayNameAr),
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
     }
 }
@@ -504,13 +487,12 @@ private fun ResultRow(match: TeamMatch, teamName: String?) {
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.Bold,
         )
-        Text(
+        AutoSizeText(
             text = line.text,
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
     }
 }
@@ -534,12 +516,10 @@ private fun NextMatchRow(match: TeamMatch, teamName: String?) {
             fontSize = SaqoulaType.caption,
             fontWeight = FontWeight.Bold,
         )
-        Text(
+        AutoSizeText(
             text = line.text,
             color = SoftWhite,
-            fontSize = SaqoulaType.caption,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = SaqoulaType.caption
         )
     }
 }
@@ -564,21 +544,17 @@ private fun NewsRow(item: NewsItem, accent: Color) {
             .padding(horizontal = SaqoulaSpace.S12, vertical = SaqoulaSpace.S8),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Text(
+        AutoSizeText(
             text = item.title,
             color = SoftWhite,
             fontSize = SaqoulaType.caption,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.SemiBold
         )
         if (meta.isNotEmpty()) {
-            Text(
+            AutoSizeText(
                 text = meta,
                 color = accent,
-                fontSize = SaqoulaType.caption,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = SaqoulaType.caption
             )
         }
     }

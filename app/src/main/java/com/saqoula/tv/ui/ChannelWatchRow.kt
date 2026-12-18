@@ -35,7 +35,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -108,14 +107,13 @@ internal fun ChannelWatchRow(
         ) {
             ChannelNameChip(label = label, onOpen = onBrowse)
             if (!satellite.isNullOrBlank()) {
-                Text(
+                AutoSizeText(
                     text = satellite,
                     color = Muted,
                     fontSize = 9.sp,
                     lineHeight = 11.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
+                    expand = true
                 )
             } else {
                 Spacer(Modifier.weight(1f))
@@ -143,16 +141,14 @@ internal fun ChannelCardWatch(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Text(
+            AutoSizeText(
                 text = refLtr(label),
                 color = Color(0xFFD9A54A),
                 fontSize = 10.sp,
                 lineHeight = 11.sp,
                 fontWeight = FontWeight.Bold,
-                maxLines = 1,
                 softWrap = false,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.widthIn(max = 110.dp),
+                modifier = Modifier.widthIn(max = 110.dp)
             )
             WatchChip(busy = busy, onWatch = onWatch, compact = true)
         }
@@ -305,15 +301,13 @@ private fun ChannelNameChip(label: String, onOpen: () -> Unit) {
             .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
+        AutoSizeText(
             text = refLtr(label),
             color = if (focused) Gold else SoftWhite,
             fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
-            maxLines = 1,
             softWrap = false,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.widthIn(max = 130.dp),
+            modifier = Modifier.widthIn(max = 130.dp)
         )
     }
 }
@@ -419,13 +413,11 @@ private fun PickerDialog(
                     .padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(
+                AutoSizeText(
                     text = refLtr(state.label) + " — " + state.hits.size + " نسخة",
                     color = Gold,
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontWeight = FontWeight.Bold
                 )
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp),
@@ -464,23 +456,20 @@ private fun HitRow(hit: ChannelHit, onPick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         QualityBadge(hit = hit, focused = focused)
-        Text(
+        AutoSizeText(
             text = refLtr(channelArabicLabel(hit.name) ?: hit.name),
             color = SoftWhite,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
-        Text(
+        AutoSizeText(
             text = "#" + hit.sourceSlot + " " + hit.sourceName,
             color = Muted,
             fontSize = 9.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.End,
-            modifier = Modifier.widthIn(max = 120.dp),
+            modifier = Modifier.widthIn(max = 120.dp)
         )
     }
 }

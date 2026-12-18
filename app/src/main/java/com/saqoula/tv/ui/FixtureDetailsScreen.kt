@@ -51,7 +51,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -352,13 +351,11 @@ fun FixtureDetailsScreen(
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                     )
-                    Text(
+                    AutoSizeText(
                         text = current?.let { fixtureDateLine(it) } ?: "من كل المباريات",
                         color = Muted,
                         fontSize = LabelSize,
-                        lineHeight = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        lineHeight = 12.sp
                     )
                 }
                 if (current != null) {
@@ -713,15 +710,13 @@ private fun BannerSection(fixture: Fixture, homeName: String, awayName: String) 
                 modifier = Modifier.weight(1f),
                 horizontalAlignment = Alignment.End,
             ) {
-                Text(
+                AutoSizeText(
                     text = refLtr(homeName),
                     color = SoftWhite,
                     fontSize = 20.sp,
                     lineHeight = 22.sp,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.End,
+                    textAlign = TextAlign.End
                 )
                 Text(
                     text = "صاحب الأرض",
@@ -738,15 +733,13 @@ private fun BannerSection(fixture: Fixture, homeName: String, awayName: String) 
                 overlay = overlay,
             )
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                AutoSizeText(
                     text = refLtr(awayName),
                     color = SoftWhite,
                     fontSize = 20.sp,
                     lineHeight = 22.sp,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Start,
+                    textAlign = TextAlign.Start
                 )
                 Text(
                     text = "الضيف",
@@ -853,14 +846,12 @@ private fun QuickFactsStrip(facts: List<Pair<String, String>>) {
                     lineHeight = 11.sp,
                     maxLines = 1,
                 )
-                Text(
+                AutoSizeText(
                     text = fact.second,
                     color = SoftWhite,
                     fontSize = MetaSize,
                     lineHeight = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontWeight = FontWeight.Bold
                 )
             }
         }
@@ -1058,16 +1049,14 @@ private fun ShrinkText(
         else -> 0.56f
     }
     val size = (maxFontSize.value * factor).coerceAtLeast(minFontSize.value).sp
-    Text(
+    AutoSizeText(
         text = text,
         color = color,
         fontSize = size,
         lineHeight = (size.value + 2f).sp,
         fontWeight = fontWeight,
-        maxLines = 1,
-        overflow = TextOverflow.Clip,
         textAlign = textAlign,
-        modifier = modifier,
+        modifier = modifier
     )
 }
 
@@ -1135,23 +1124,20 @@ private fun GoalRow(
             modifier = Modifier.width(36.dp),
         )
         RemoteImage(url = image, size = 22.dp, letter = name.take(1))
-        Text(
+        AutoSizeText(
             text = refLtr(name),
             color = SoftWhite,
             fontSize = MetaSize,
             lineHeight = MetaLine,
             fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         if (!detail.isNullOrBlank()) {
-            Text(
+            AutoSizeText(
                 text = detail,
                 color = Success,
-                fontSize = LabelSize,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = LabelSize
             )
         }
         // 0.74.0: «شاهد الآن» قدام كل هدف ليه فيديو، وحالة صريحة لو لسه مفيش.
@@ -1202,24 +1188,20 @@ private fun GoalClipRow(clip: GoalClip, onPlay: (GoalClip) -> Unit) {
             letter = (clip.playerAr ?: clip.team).orEmpty().take(1),
         )
         Column(modifier = Modifier.weight(1f)) {
-            Text(
+            AutoSizeText(
                 text = refLtr(clip.playerAr ?: clip.playerEn ?: "هدف"),
                 color = SoftWhite,
                 fontSize = MetaSize,
                 lineHeight = MetaLine,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontWeight = FontWeight.Bold
             )
-            Text(
+            AutoSizeText(
                 text = listOfNotNull(
                     clip.team ?: clip.teamEn,
                     clip.channel?.let { "من " + refLtr(it) },
                 ).joinToString(" • "),
                 color = Muted,
-                fontSize = LabelSize,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = LabelSize
             )
         }
         if (clip.playable) {
@@ -1259,14 +1241,13 @@ private fun CardRow(card: GameCard, homeName: String, awayName: String) {
                 .height(13.dp)
                 .background(if (card.red) Live else Color(0xFFF2C230), RoundedCornerShape(2.dp)),
         )
-        Text(
+        AutoSizeText(
             text = refLtr(name),
             color = SoftWhite,
             fontSize = MetaSize,
             lineHeight = MetaLine,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         Text(
             text = if (card.red) "طرد" else "إنذار",
@@ -1323,22 +1304,18 @@ private fun ResultEventsSection(events: List<ResultEvent>, homeName: String, awa
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(0.dp),
                 ) {
-                    Text(
+                    AutoSizeText(
                         text = refLtr(name),
                         color = SoftWhite,
                         fontSize = MetaSize,
                         lineHeight = MetaLine,
-                        fontWeight = if (event.isGoal) FontWeight.Bold else FontWeight.Normal,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontWeight = if (event.isGoal) FontWeight.Bold else FontWeight.Normal
                     )
-                    Text(
+                    AutoSizeText(
                         text = resultEventDetail(event),
                         color = Muted,
                         fontSize = LabelSize,
-                        lineHeight = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        lineHeight = 12.sp
                     )
                 }
                 Text(
@@ -1532,14 +1509,13 @@ private fun StandingDetailLine(teamName: String, row: StandingRow?, color: Color
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Text(
+            AutoSizeText(
                 text = refLtr(teamName),
                 color = color,
                 fontSize = MetaSize,
                 fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
             Text(
                 text = listOfNotNull(
@@ -1642,12 +1618,10 @@ private fun FixtureReminderCard(fixture: Fixture, homeName: String, awayName: St
             }
         }
         note?.let { message ->
-            Text(
+            AutoSizeText(
                 text = message,
                 color = if (notificationsOn) Muted else Live,
-                fontSize = MetaSize,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = MetaSize
             )
         }
     }
@@ -2061,35 +2035,29 @@ private fun TimelineEventRow(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
-            Text(
+            AutoSizeText(
                 text = primary,
                 color = SoftWhite,
                 fontSize = MetaSize,
                 lineHeight = MetaLine,
-                fontWeight = if (isGoal) FontWeight.Bold else FontWeight.Normal,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontWeight = if (isGoal) FontWeight.Bold else FontWeight.Normal
             )
-            Text(
+            AutoSizeText(
                 text = secondary,
                 color = Muted,
                 fontSize = MetaSize,
-                lineHeight = MetaLine,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                lineHeight = MetaLine
             )
         }
         if (isGoal) {
             GoalPlayButton(event.clip, onPlayClip)
         }
-        Text(
+        AutoSizeText(
             text = refLtr(teamName),
             color = Muted.copy(alpha = 0.85f),
             fontSize = MetaSize,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.End,
-            modifier = Modifier.widthIn(max = 110.dp),
+            modifier = Modifier.widthIn(max = 110.dp)
         )
     }
 }
@@ -2352,13 +2320,11 @@ private fun TeamScorersColumn(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Text(
+        AutoSizeText(
             text = teamName,
             color = Muted,
             fontSize = MetaSize,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
         rows.forEach { row ->
             Row(
@@ -2371,13 +2337,12 @@ private fun TeamScorersColumn(
                     size = 24.dp,
                     letter = row.name.take(1),
                 )
-                Text(
+                AutoSizeText(
                     text = row.name,
                     color = SoftWhite,
                     fontSize = MetaSize,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
+                    expand = true
                 )
                 row.goals?.let { goals ->
                     Text(

@@ -32,7 +32,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -251,12 +250,10 @@ private fun SplitChip(label: String, value: Int, color: Color) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(
+        AutoSizeText(
             text = label,
             color = Muted,
-            fontSize = ExtrasMetaSize,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = ExtrasMetaSize
         )
         Text(
             text = value.toString(),
@@ -308,13 +305,11 @@ private fun TeamStateColumn(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
+        AutoSizeText(
             text = teamName,
             color = accent,
             fontSize = 10.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
         val results = status?.results.orEmpty()
         if (results.isEmpty()) {
@@ -326,33 +321,30 @@ private fun TeamStateColumn(
             )
         } else {
             results.forEach { result -> TeamResultRow(result) }
-            Text(
+            AutoSizeText(
                 text = "أهداف " + (status?.goalsFor ?: 0) + " / عليه " + (status?.goalsAgainst ?: 0) + " في آخر " + results.size,
                 color = SoftWhite,
                 fontSize = ExtrasMetaSize,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.fillMaxWidth(),
+                expand = true
             )
         }
         status?.coach?.let { coach ->
-            Text(
+            AutoSizeText(
                 text = "المدرب: " + coach,
                 color = SoftWhite,
                 fontSize = ExtrasMetaSize,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.fillMaxWidth(),
+                expand = true
             )
         }
         status?.stadium?.let { stadium ->
-            Text(
+            AutoSizeText(
                 text = "الملعب: " + stadium,
                 color = Muted,
                 fontSize = ExtrasMetaSize,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.fillMaxWidth(),
+                expand = true
             )
         }
     }
@@ -386,7 +378,7 @@ private fun TeamResultRow(result: TeamResult) {
                 maxLines = 1,
             )
         }
-        Text(
+        AutoSizeText(
             text = buildString {
                 result.opponent?.let { append(it) }
                 result.score?.let { score ->
@@ -398,9 +390,8 @@ private fun TeamResultRow(result: TeamResult) {
             color = SoftWhite,
             fontSize = ExtrasMetaSize,
             lineHeight = ExtrasLine,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
     }
 }
@@ -416,22 +407,20 @@ private fun MatchStatsSection(stats: List<StatPair>, homeName: String, awayName:
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Text(
+            AutoSizeText(
                 text = homeName,
                 color = Gold,
                 fontSize = 10.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
-            Text(
+            AutoSizeText(
                 text = awayName,
                 color = Muted,
                 fontSize = 10.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.End,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
         }
         stats.forEach { stat -> StatBar(stat) }
@@ -453,13 +442,12 @@ private fun StatBar(stat: StatPair) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Text(
+            AutoSizeText(
                 text = stat.label,
                 color = SoftWhite,
                 fontSize = ExtrasMetaSize,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
             Text(
                 text = statText(stat.home, stat.percent),

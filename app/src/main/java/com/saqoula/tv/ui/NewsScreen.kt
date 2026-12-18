@@ -33,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -113,16 +112,14 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                         )
-                        Text(
+                        AutoSizeText(
                             text = if (items.isEmpty()) {
                                 "آخر الأخبار الرياضية"
                             } else {
                                 "${items.size} خبر • الأحدث فوق"
                             },
                             color = Muted,
-                            fontSize = 12.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            fontSize = 12.sp
                         )
                     }
                     FaithBackButton(onBack = onBack)
@@ -229,14 +226,13 @@ private fun NewsRow(
         item.image?.let { url ->
             RemoteImage(url = url, size = NewsThumb, letter = item.title)
         }
-        Text(
+        AutoSizeText(
             text = item.title,
             color = SoftWhite,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         if (hasVideo && playedClip != null) {
             WatchNowButton(

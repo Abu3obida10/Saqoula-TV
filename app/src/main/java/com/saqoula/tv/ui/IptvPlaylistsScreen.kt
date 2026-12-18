@@ -45,7 +45,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -167,7 +166,7 @@ internal fun IptvPlaylistsPanel(
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
-                Text(
+                AutoSizeText(
                     text = if (sources.isEmpty()) {
                         "مفيش حسابات ولا قوايم مضافة"
                     } else {
@@ -175,9 +174,7 @@ internal fun IptvPlaylistsPanel(
                             "${iptvCount(totalChannels)} قناة نشطة"
                     },
                     color = Muted,
-                    fontSize = 11.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 11.sp
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -204,13 +201,12 @@ internal fun IptvPlaylistsPanel(
         ) {
             val seeded = seedLine
             if (seeded != null) {
-                Text(
+                AutoSizeText(
                     text = seeded,
                     color = if ((seedReport?.ok ?: 0) > 0) Success else Live,
                     fontSize = 10.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
+                    expand = true
                 )
             } else {
                 Spacer(Modifier.weight(1f))
@@ -227,16 +223,14 @@ internal fun IptvPlaylistsPanel(
         if (current != null && current.outcomes.isNotEmpty()) {
             Column(modifier = Modifier.fillMaxWidth().padding(top = 2.dp)) {
                 current.outcomes.forEach { outcome ->
-                    Text(
+                    AutoSizeText(
                         text = if (outcome.working) {
                             "✓ ${outcome.name} — ${iptvCount(outcome.channels)} قناة"
                         } else {
                             "✗ ${outcome.name} — ${outcome.reason ?: "فشل"}"
                         },
                         color = if (outcome.working) Success else Muted,
-                        fontSize = 10.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = 10.sp
                     )
                 }
             }
@@ -250,12 +244,10 @@ internal fun IptvPlaylistsPanel(
         val hint = note
         if (hint != null && idle) {
             Spacer(Modifier.height(4.dp))
-            Text(
+            AutoSizeText(
                 text = hint,
                 color = Gold,
-                fontSize = 11.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = 11.sp
             )
         }
 
@@ -322,13 +314,11 @@ internal fun IptvPlaylistsPanel(
                     }
                 }
                 item(key = "tip") {
-                    Text(
+                    AutoSizeText(
                         text = "تلميح: «استيراد من ملف» بيقرا سطر get.php أو host,user,pass " +
                             "أو صيغة host/api/user/pass ويضيف الشغال بس",
                         color = Muted,
-                        fontSize = 10.sp,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = 10.sp
                     )
                 }
             }
@@ -354,13 +344,11 @@ private fun EmptyHint(modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth(),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
+        AutoSizeText(
             text = "لسه مفيش حسابات — اضغط «+ إضافة حساب Xtream» (السيرفر واسم المستخدم " +
                 "وكلمة السر) أو «استيراد من ملف»",
             color = Muted,
-            fontSize = 12.sp,
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 12.sp
         )
     }
 }
@@ -392,28 +380,22 @@ private fun XtreamAccountRow(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                AutoSizeText(
                     text = "#${source.slot}  ${source.name}",
                     color = Gold,
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontWeight = FontWeight.Bold
                 )
-                Text(
+                AutoSizeText(
                     text = "$host • $user • ${iptvCount(source.total)} قناة • " +
                         "${iptvCount(source.groupCount)} جروب",
                     color = SoftWhite,
-                    fontSize = 10.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 10.sp
                 )
-                Text(
+                AutoSizeText(
                     text = status.first,
                     color = if (status.second) Live else Muted,
-                    fontSize = 10.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 10.sp
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -454,31 +436,26 @@ private fun SourceCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(
+            AutoSizeText(
                 text = "#${source.slot}  ${source.name}",
                 color = Gold,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
+                expand = true
             )
             StatusPill(active = source.active)
         }
-        Text(
+        AutoSizeText(
             text = "${source.kind.label} • ${iptvCount(source.total)} قناة • " +
                 "${iptvCount(source.groupCount)} جروب",
             color = SoftWhite,
-            fontSize = 11.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 11.sp
         )
-        Text(
+        AutoSizeText(
             text = status.first,
             color = if (status.second) Live else Muted,
-            fontSize = 11.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 11.sp
         )
         Spacer(Modifier.height(1.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -711,12 +688,10 @@ internal fun IptvM3uForm(
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
-        Text(
+        AutoSizeText(
             text = "الاسم اختياري — لو سيبته فاضي هنسميها برقمها",
             color = Muted,
-            fontSize = 11.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 11.sp
         )
         FormField(label = "اسم القائمة", value = name, hint = "مثال: قائمتي", onChange = onName)
         FormField(
@@ -728,12 +703,10 @@ internal fun IptvM3uForm(
         if (busy) IptvProgressBar(percent = percent, scanned = scanned, prefix = "بيتم قراءة القائمة…")
         val hint = message
         if (hint != null) {
-            Text(
+            AutoSizeText(
                 text = hint,
                 color = Gold,
-                fontSize = 11.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = 11.sp
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -747,12 +720,10 @@ internal fun IptvM3uForm(
             SmallButton(label = "مسح", enabled = !busy, onAction = { onUrl("") })
             SmallButton(label = "رجوع", enabled = !busy, onAction = onCancel)
         }
-        Text(
+        AutoSizeText(
             text = "القنوات بتظهر على طول بعد الإضافة، وكل قائمة ليها فهرسها لوحده",
             color = Muted,
-            fontSize = 11.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 11.sp
         )
     }
 }
@@ -797,12 +768,10 @@ internal fun IptvXtreamForm(
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
-        Text(
+        AutoSizeText(
             text = "السيرفر زي ما مزوّد الخدمة باعته: host:port أو رابط player_api كامل",
             color = Muted,
-            fontSize = 11.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 11.sp
         )
         FormField(label = "السيرفر", value = host, hint = "host:port", onChange = onHost)
         FormField(label = "اسم المستخدم", value = user, hint = "username", onChange = onUser)
@@ -817,12 +786,10 @@ internal fun IptvXtreamForm(
         if (testing) IptvProgressBar(percent = -1, scanned = 0, prefix = "بنجرب الحساب…")
         val hint = message
         if (hint != null) {
-            Text(
+            AutoSizeText(
                 text = hint,
                 color = Gold,
-                fontSize = 11.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = 11.sp
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -839,13 +806,11 @@ internal fun IptvXtreamForm(
             )
             SmallButton(label = "رجوع", enabled = !busy && !testing, onAction = onCancel)
         }
-        Text(
+        AutoSizeText(
             text = "اختبار الاتصال بيسأل player_api.php ويقول: الحساب شغال • صلاحية لحد إمتى • " +
                 "عدد القنوات. كلمة السر بتتخزن مشفّرة على الجهاز ومش بتظهر على الشاشة",
             color = Muted,
-            fontSize = 10.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 10.sp
         )
     }
 }
@@ -880,13 +845,11 @@ internal fun IptvImportPanel(
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
-        Text(
+        AutoSizeText(
             text = "ملف .txt — كل حساب ممكن يبقى سطر get.php?username=X&password=Y أو " +
                 "host:port,user,pass أو البلوك: السيرفر ثم player_api ثم اليوزر ثم الباسورد",
             color = Muted,
-            fontSize = 11.sp,
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 11.sp
         )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             SmallButton(
@@ -897,7 +860,7 @@ internal fun IptvImportPanel(
             SmallButton(label = "رجوع", enabled = !busy, onAction = onClose)
         }
         if (busy) {
-            Text(
+            AutoSizeText(
                 text = buildString {
                     append("بيتم اختبار ")
                     append(done)
@@ -909,9 +872,7 @@ internal fun IptvImportPanel(
                     }
                 },
                 color = Gold,
-                fontSize = 11.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = 11.sp
             )
             IptvProgressBar(
                 percent = if (total > 0) (done * 100 / total).coerceIn(0, 100) else 0,
@@ -921,12 +882,10 @@ internal fun IptvImportPanel(
         }
         val problem = error
         if (problem != null) {
-            Text(
+            AutoSizeText(
                 text = problem,
                 color = Live,
-                fontSize = 11.sp,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = 11.sp
             )
         }
         val result = outcome
@@ -944,12 +903,10 @@ internal fun IptvImportPanel(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 items(items = result.added, key = { line -> "ok:$line" }) { line ->
-                    Text(
+                    AutoSizeText(
                         text = "✓ $line",
                         color = Success,
-                        fontSize = 11.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = 11.sp
                     )
                 }
                 if (result.failed.isNotEmpty()) {
@@ -963,12 +920,10 @@ internal fun IptvImportPanel(
                         )
                     }
                     items(items = result.failed, key = { item -> "no:" + item.label }) { item ->
-                        Text(
+                        AutoSizeText(
                             text = "• ${item.label} — ${item.reason}",
                             color = Muted,
-                            fontSize = 11.sp,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
+                            fontSize = 11.sp
                         )
                     }
                 }

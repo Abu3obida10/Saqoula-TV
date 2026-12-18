@@ -42,7 +42,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -178,20 +177,16 @@ CollapsibleBand(listState = listState) {
                 ) {
                     ChipButton(label = "رجوع", onAction = onBack)
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(
+                        AutoSizeText(
                             text = item?.title ?: title,
                             color = Gold,
                             fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
+                            fontWeight = FontWeight.Bold
                         )
-                        Text(
+                        AutoSizeText(
                             text = articleMetaLine(item),
                             color = Muted,
-                            fontSize = 12.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            fontSize = 12.sp
                         )
                     }
                     if (goalClip != null && goalClip.playable) {
@@ -274,12 +269,10 @@ CollapsibleBand(listState = listState) {
                                     ) {
                                         if (goalClip.playable) {
                                             WatchNowButton(onClick = { playing = goalClip })
-                                            Text(
+                                            AutoSizeText(
                                                 text = goalClip.titleLine(),
                                                 color = Muted,
-                                                fontSize = 12.sp,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis,
+                                                fontSize = 12.sp
                                             )
                                         } else {
                                             Text(

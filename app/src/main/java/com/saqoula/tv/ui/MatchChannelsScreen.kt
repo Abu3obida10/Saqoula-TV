@@ -31,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -221,24 +220,20 @@ fun MatchChannelsScreen(
                 ) {
                     ChipButton(label = "رجوع", onAction = onBack)
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(
+                        AutoSizeText(
                             text = "قنوات المباراة",
                             color = Gold,
                             fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            fontWeight = FontWeight.Bold
                         )
-                        Text(
+                        AutoSizeText(
                             text = if (matchTitle.isBlank()) {
                                 "كل القنوات الناقلة للماتش ده"
                             } else {
                                 "$matchTitle • ${ltr(channels.size.toString())} قناة"
                             },
                             color = Muted,
-                            fontSize = 11.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            fontSize = 11.sp
                         )
                     }
                 }
@@ -336,14 +331,13 @@ private fun MatchChannelCard(
                         maxLines = 1,
                     )
                 }
-                Text(
+                AutoSizeText(
                     text = label.ifBlank { "قناة الماتش" },
                     color = SoftWhite,
                     fontSize = if (total == 1) 22.sp else 18.sp,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
+                    expand = true
                 )
             }
             val details = listOfNotNull(
@@ -351,12 +345,10 @@ private fun MatchChannelCard(
                 cleanName(channel.platform)?.let { "المنصة: $it" } ?: if (isApp) "منصة" else null,
             ).joinToString(" · ")
             if (details.isNotBlank()) {
-                Text(
+                AutoSizeText(
                     text = refLtr(details),
                     color = SoftWhite,
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 12.sp
                 )
             }
             channel.satellites.forEach { satellite ->
@@ -364,12 +356,10 @@ private fun MatchChannelCard(
                     .filter { it.isNotBlank() }
                     .joinToString(" · ")
                 if (line.isNotBlank()) {
-                    Text(
+                    AutoSizeText(
                         text = refLtr(line),
                         color = Muted,
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = 12.sp
                     )
                 }
             }
@@ -380,14 +370,13 @@ private fun MatchChannelCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     matchInfo.forEach { line ->
-                        Text(
+                        AutoSizeText(
                             text = line,
                             color = Gold,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
+                            expand = true
                         )
                     }
                 }

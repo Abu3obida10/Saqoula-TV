@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -183,12 +182,10 @@ CollapsibleBand(listState = listState) {
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                     )
-                    Text(
+                    AutoSizeText(
                         text = summary,
                         color = Muted,
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = 12.sp
                     )
                 }
             }
@@ -206,13 +203,12 @@ CollapsibleBand(listState = listState) {
                 ChipButton(label = "الفحص الذاتي", onAction = { showSelfCheck = true })
                 ChipButton(label = "نسخ التقرير", onAction = { saveReport() })
                 ChipButton(label = "امسح السجل", onAction = { clearLog() })
-                Text(
+                AutoSizeText(
                     text = reportPath ?: "",
                     color = Muted,
                     fontSize = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
+                    expand = true
                 )
             }
 
@@ -334,16 +330,15 @@ private class DiagnosticsBoard {
 
 @Composable
 private fun GroupHeader(title: String) {
-    Text(
+    AutoSizeText(
         text = title,
         color = Gold,
         fontSize = 13.sp,
         fontWeight = FontWeight.Bold,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 4.dp, start = 2.dp, end = 2.dp),
+        expand = true
     )
 }
 
@@ -364,21 +359,19 @@ private fun ResultRow(item: Diagnostics.Item) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(text = icon(item.state), fontSize = 12.sp, maxLines = 1)
-        Text(
+        AutoSizeText(
             text = item.title,
             color = if (item.state == Diagnostics.State.FAIL) Live else SoftWhite,
             fontSize = 12.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
-        Text(
+        AutoSizeText(
             text = item.detail,
             color = Muted,
             fontSize = 12.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1.4f),
+            expand = true
         )
     }
 }
@@ -387,19 +380,18 @@ private fun ResultRow(item: Diagnostics.Item) {
 private fun LogRow(line: String) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
-    Text(
+    AutoSizeText(
         text = line,
         color = if (focused) SoftWhite else Muted,
         fontSize = 12.sp,
         fontFamily = FontFamily.Monospace,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
         modifier = Modifier
             .fillMaxWidth()
             .background(if (focused) CardNavyHigh else Color.Transparent, shape)
             .onFocusChanged { focused = it.isFocused }
             .focusable()
             .padding(horizontal = 6.dp, vertical = 3.dp),
+        expand = true
     )
 }
 

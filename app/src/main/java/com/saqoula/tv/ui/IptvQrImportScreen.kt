@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -123,13 +122,11 @@ internal fun IptvQrImportPanel(
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
-        Text(
+        AutoSizeText(
             text = "افتح كاميرا الموبايل على الكود — الصفحة بتفتح من التلفزيون نفسه على نفس " +
                 "شبكة الواي فاي، وبعد ما ترفع الملف أو تلزق الرابط بتقفل لوحدها لما ترجع",
             color = Muted,
-            fontSize = 11.sp,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            fontSize = 11.sp
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -149,12 +146,10 @@ internal fun IptvQrImportPanel(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(
+                AutoSizeText(
                     text = if (payload != null) "الرابط: $address:$IPTV_QR_PORT" else "مفيش شبكة",
                     color = SoftWhite,
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 12.sp
                 )
                 Text(
                     text = "كود الأمان: $code",
@@ -163,7 +158,7 @@ internal fun IptvQrImportPanel(
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
-                Text(
+                AutoSizeText(
                     text = when {
                         address == null -> "وصّل التلفزيون بالواي فاي الأول وبعدين افتح الشاشة تاني"
                         running -> "السيرفر شغال على المنفذ $IPTV_QR_PORT"
@@ -171,40 +166,32 @@ internal fun IptvQrImportPanel(
                         else -> "بيفتح السيرفر…"
                     },
                     color = if (running) SoftWhite else Live,
-                    fontSize = 11.sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 11.sp
                 )
-                Text(
+                AutoSizeText(
                     text = "الأنواع المفهومة: ملف M3U أو M3U8، ملف .txt بحسابات، أو نص فيه رابط " +
                         "get.php / player_api أو host,user,pass",
                     color = Muted,
-                    fontSize = 10.sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 10.sp
                 )
             }
         }
         val hint = message
         if (hint != null) {
-            Text(
+            AutoSizeText(
                 text = hint,
                 color = if (hint.startsWith("✓")) Gold else Live,
                 fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                fontWeight = FontWeight.Bold
             )
         }
         if (lines.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 lines.forEach { line ->
-                    Text(
+                    AutoSizeText(
                         text = line,
                         color = if (line.startsWith("✓")) SoftWhite else Muted,
-                        fontSize = 10.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        fontSize = 10.sp
                     )
                 }
             }

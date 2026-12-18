@@ -39,7 +39,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -266,14 +265,13 @@ private fun ScreenHeader(onBack: () -> Unit, onRefresh: () -> Unit) {
             .padding(horizontal = SaqoulaSpace.S8),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
+        AutoSizeText(
             text = "الأهداف والاسيست",
             color = Gold,
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         HeaderButton(label = "رجوع", onAction = onBack)
         Spacer(Modifier.width(SaqoulaSpace.S8))
@@ -353,13 +351,11 @@ private fun TabChip(label: String, selected: Boolean, onAction: () -> Unit) {
             .padding(horizontal = SaqoulaSpace.S12),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
+        AutoSizeText(
             text = label,
             color = if (selected) Gold else SoftWhite,
             fontSize = 11.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
         )
     }
 }
@@ -461,20 +457,16 @@ private fun PlayerRow(row: PlayerStatRow, index: Int, columns: List<StatColumn>)
             )
             Spacer(Modifier.width(SaqoulaSpace.S4))
             Column {
-                Text(
+                AutoSizeText(
                     text = label,
                     color = SoftWhite,
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontWeight = FontWeight.SemiBold
                 )
-                Text(
+                AutoSizeText(
                     text = row.team.orEmpty(),
                     color = Muted,
-                    fontSize = 10.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 10.sp
                 )
             }
         }

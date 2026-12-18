@@ -36,7 +36,6 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -186,13 +185,12 @@ fun QuranScreen(
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
-                Text(
+                AutoSizeText(
                     text = "${reciters.size} قارئ • ${suwar.size} سورة",
                     color = Muted,
                     fontSize = 11.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
+                    expand = true
                 )
                 ChipButton(label = "المصحف", selected = false, onAction = { mode = "mushaf" })
                 ChipButton(label = "التلاوة", selected = true, onAction = { surahQuery = "" })
@@ -228,14 +226,13 @@ fun QuranScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                     ) {
-                        Text(
+                        AutoSizeText(
                             text = repairArabicText(reciter?.name ?: "اختار قارئ من القايمة"),
                             color = Gold,
                             fontSize = SaqoulaType.bodyLarge,
                             fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
+                            expand = true
                         )
                         SurahSearchField(
                             query = surahQuery,
@@ -410,12 +407,10 @@ private fun ReciterRow(
     ) {
         RemoteImage(url = null, size = 32.dp, letter = repairArabicText(reciter.name))
         Column(modifier = Modifier.weight(1f)) {
-            Text(
+            AutoSizeText(
                 text = repairArabicText(reciter.name),
                 color = if (selected) Gold else SoftWhite,
-                fontSize = SaqoulaType.body,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = SaqoulaType.body
             )
             Text(
                 text = "${reciter.moshafs.size} رواية",
@@ -473,12 +468,10 @@ private fun SurahRow(
             )
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(
+            AutoSizeText(
                 text = surah.name,
                 color = SoftWhite,
-                fontSize = SaqoulaType.body,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontSize = SaqoulaType.body
             )
             if (surah.place.isNotEmpty() || surah.ayahCount > 0) {
                 Text(

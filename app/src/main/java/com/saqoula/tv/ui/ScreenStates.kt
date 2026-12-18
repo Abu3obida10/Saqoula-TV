@@ -29,7 +29,6 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -78,21 +77,17 @@ fun TvSolidHeader(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(
+            AutoSizeText(
                 text = title,
                 color = Gold,
                 fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                fontWeight = FontWeight.Bold
             )
             if (!subtitle.isNullOrBlank()) {
-                Text(
+                AutoSizeText(
                     text = subtitle,
                     color = Muted,
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 12.sp
                 )
             }
         }
@@ -164,36 +159,30 @@ fun TvEmptyState(
             ) {
                 Text(text = icon, fontSize = 34.sp, maxLines = 1)
             }
-            Text(
+            AutoSizeText(
                 text = title,
                 color = SoftWhite,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center
             )
             if (!hint.isNullOrBlank()) {
-                Text(
+                AutoSizeText(
                     text = hint,
                     color = Muted,
                     fontSize = 14.sp,
-                    textAlign = TextAlign.Center,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center
                 )
             }
             if (actionLabel != null && onAction != null) {
                 TvStateButton(label = actionLabel, onAction = onAction)
             }
             if (!tech.isNullOrBlank()) {
-                Text(
+                AutoSizeText(
                     text = tech,
                     color = Muted.copy(alpha = 0.75f),
                     fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center
                 )
             }
         }
@@ -238,13 +227,11 @@ fun TvLoadingState(
         modifier = modifier.fillMaxWidth().clipToBounds(),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(
+        AutoSizeText(
             text = label,
             color = Gold,
             fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            fontWeight = FontWeight.Bold
         )
         repeat(rows) { index ->
             val fade = (1f - index * 0.08f).coerceAtLeast(0.45f)

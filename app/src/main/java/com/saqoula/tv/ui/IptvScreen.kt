@@ -52,7 +52,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -804,7 +803,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(
+                                AutoSizeText(
                                     text = if (current == null) {
                                         "كل القوايم • ${iptvCount(visible.sumOf { it.total })}"
                                     } else {
@@ -812,20 +811,16 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                     },
                                     color = Gold,
                                     fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
+                                    fontWeight = FontWeight.Bold
                                 )
-                                Text(
+                                AutoSizeText(
                                     text = if (current == null) {
                                         "${visible.size} مصدر نشط — القنوات مدموجة بترتيبها"
                                     } else {
                                         "${current.name} • ${iptvCount(current.groupCount)} جروب"
                                     },
                                     color = Muted,
-                                    fontSize = 11.sp,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
+                                    fontSize = 11.sp
                                 )
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -868,12 +863,10 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                         val hint = note
                         if (hint != null && busyId == null) {
                             Spacer(Modifier.height(4.dp))
-                            Text(
+                            AutoSizeText(
                                 text = hint,
                                 color = Gold,
-                                fontSize = 11.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
+                                fontSize = 11.sp
                             )
                         }
 
@@ -971,7 +964,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                                 modifier = Modifier.fillParentMaxSize(),
                                                 contentAlignment = Alignment.Center,
                                             ) {
-                                                Text(
+                                                AutoSizeText(
                                                     text = when {
                                                         loadingFirst -> "بندوّر في الفهرس…"
                                                         indexMissing -> "مفيش فهرس للمصدر ده — حدثه الأول"
@@ -983,9 +976,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                                         else -> "مفيش قنوات في الجروب ده"
                                                     },
                                                     color = Muted,
-                                                    fontSize = 12.sp,
-                                                    maxLines = 2,
-                                                    overflow = TextOverflow.Ellipsis,
+                                                    fontSize = 12.sp
                                                 )
                                             }
                                         }
@@ -1043,7 +1034,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
 
                         Spacer(Modifier.height(4.dp))
 
-                        Text(
+                        AutoSizeText(
                             text = when {
                                 busyId != null -> {
                                     "بيتم تحميل القنوات…" + if (percent >= 0) " $percent%" else ""
@@ -1058,9 +1049,8 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                             },
                             color = Muted,
                             fontSize = 11.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.fillMaxWidth(),
+                            expand = true
                         )
                     }
                 }
@@ -1232,13 +1222,12 @@ private fun GroupRow(
                 .background(if (selected) Gold else Color.Transparent),
         )
         Spacer(Modifier.width(4.dp))
-        Text(
+        AutoSizeText(
             text = name,
             color = if (selected) Gold else SoftWhite,
             fontSize = 12.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         Text(text = iptvCount(count), color = Muted, fontSize = 11.sp, maxLines = 1)
     }
@@ -1271,13 +1260,12 @@ private fun ChannelRow(
     ) {
         RemoteImage(url = row.channel.logo, size = IPTV_LOGO_SIZE, letter = row.channel.name)
         if (showSource) SourceBadge(slot = row.slot)
-        Text(
+        AutoSizeText(
             text = row.channel.name,
             color = SoftWhite,
             fontSize = 12.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
+            expand = true
         )
         Box(
             modifier = Modifier
