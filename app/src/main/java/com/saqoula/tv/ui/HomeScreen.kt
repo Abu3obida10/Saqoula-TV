@@ -2,7 +2,7 @@ package com.saqoula.tv.ui
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import android.provider.Settings
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.graphics.Bitmap
@@ -363,6 +363,8 @@ internal object HomeBands {
     const val NEWS = 0.055f
 
     const val GAP_CARDS_TO_WEATHER = 0.015f
+
+    /** باند زر «تفعيل إمكانية الدخول / الشاشة الرئيسية» (كان شريط الإذاعة قبل ما ينتقل للهيدر). */
     const val RADIO = 0.04f
 
     /** مرجع ارتفاع محتوى كل باند بالـdp (مقاسات 0.59.0) — عليه بيتحسب معامل التصغير. */
@@ -615,6 +617,7 @@ fun HomeScreen(
                             onRefresh = refresh,
                             onMenu = { menuOpen = true },
                             onSearch = { searchOpen = true },
+                            onOpenRadios = { onOpenRoute("radio") },
                         )
                     }
 
@@ -680,13 +683,20 @@ fun HomeScreen(
                             )
                         }
                     }
-                    // 3.5) شريط «الإذاعة» — 4%: إذاعة القرآن الكريم بضغطة + اختيار الإذاعة.
+                    // 3.5) زر «تفعيل إمكانية الدخول / الشاشة الرئيسية» — 4% (مكان شريط الإذاعة القديم).
                     HomeBand(
                         weight = HomeBands.RADIO,
                         refDp = HomeBands.RADIO_REF_DP,
                         screenHeightDp = screenHeightDp,
                     ) {
-                        HomeRadioBar(onOpenRadios = { onOpenRoute("radio") })
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            AccessibilityShortcut(
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
                     }
                     // 4) صف التطبيقات — 16.5%: تطبيقات الجهاز بس، والخانات على عرض الباند كله.
                     HomeBand(
@@ -750,9 +760,9 @@ private fun BackdropWatermark() {
 }
 
 /**
- * الهيدر 0.60.1 — باند واحد بارتفاعه النسبي: الاسم والتاريخ على اليمين، وعلى
- * الشمال من القائمة: قائمة، HDMI 1، HDMI 2، بحث، عدّاد الصلاة، تحديث، الساعة.
- * شريط حالة الصلاة القديم (سطر + شريط بعرض الشاشة) اتشال، ومكانه العدّاد الصغير.
+ * الهيدر 0.60.1 — باند واحد بارتفاعه النسبي: الاسم والتاريخ، عدّاد الصلاة والساعة
+ * على اليمين، وعلى الشمال: القائمة، HDMI 1، HDMI 2، شريط الإذاعة (إذاعة القرآن + ⋮)،
+ * البحث، التحديث.
  */
 @Composable
 private fun HeaderBar(
@@ -763,6 +773,7 @@ private fun HeaderBar(
     onRefresh: () -> Unit,
     onMenu: () -> Unit,
     onSearch: () -> Unit,
+    onOpenRadios: () -> Unit,
 ) {
     val now = rememberMinuteClock()
     val tick = rememberSecondClock()
@@ -817,10 +828,14 @@ private fun HeaderBar(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(start = 10.dp),
         ) {
-            AccessibilityShortcut(modifier = Modifier.padding(start = 8.dp))
             MenuButton(onMenu)
             HdmiButton(input = "1")
             HdmiButton(input = "2")
+            // شريط «الإذاعة» (إذاعة القرآن + ⋮) في نفس سطر HDMI 1 / HDMI 2.
+            HomeRadioBar(
+                modifier = Modifier.width(360.dp).height(44.dp),
+                onOpenRadios = onOpenRadios,
+            )
             SearchButton(onSearch = onSearch)
             RefreshButton(refreshing = refreshing, onRefresh = onRefresh)
         }
@@ -828,8 +843,10 @@ private fun HeaderBar(
 }
 
 /**
- * زر مدخل HDMI — ACTION_VIEW على tvinput://hdmi/1 و 2. لو الجهاز مش عنده مدخل
- * أو مش بيدعم النيّة، رسالة «المدخل مش متاح» بدل الكراش.
+ * زر مدخل HDMI — بيفتح إعدادات مدخلات/مصادر التلفاز بالترتيب:
+ * TV_INPUT_SETTINGS ← android.intent.action.TV_INPUT ← شاشة Inputs في
+ * com.android.tv.settings ← HDMI_SETTINGS ← شاشة العرض ← إعدادات النظام.
+ * لو مفيش ولا واحدة موجودة، رسالة عربية واضحة بدل الكراش.
  */
 @Composable
 private fun HdmiButton(input: String) {
@@ -840,9 +857,9 @@ private fun HdmiButton(input: String) {
         modifier = Modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .size(width = 46.dp, height = 32.dp)
+            .size(width = 54.dp, height = 34.dp)
             .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
+            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { openHdmiInput(context, input) },
         contentAlignment = Alignment.Center,
@@ -850,7 +867,7 @@ private fun HdmiButton(input: String) {
         Text(
             text = "HDMI $input",
             color = if (focused) Gold else SoftWhite,
-            fontSize = 10.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             softWrap = false,
@@ -859,12 +876,31 @@ private fun HdmiButton(input: String) {
 }
 
 private fun openHdmiInput(context: Context, input: String) {
-    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("tvinput://hdmi/$input"))
-    try {
-        context.startActivity(intent)
-    } catch (error: Exception) {
-        Toast.makeText(context, "المدخل مش متاح", Toast.LENGTH_SHORT).show()
+    val candidates = listOf(
+        Intent("android.settings.TV_INPUT_SETTINGS"),
+        Intent("android.intent.action.TV_INPUT"),
+        Intent().setClassName(
+            "com.android.tv.settings",
+            "com.android.tv.settings.inputs.InputsActivity",
+        ),
+        Intent("android.settings.HDMI_SETTINGS"),
+        Intent(Settings.ACTION_DISPLAY_SETTINGS),
+        Intent(Settings.ACTION_SETTINGS),
+    )
+    for (candidate in candidates) {
+        val opened = runCatching {
+            val resolved = candidate.resolveActivity(context.packageManager)
+            if (resolved == null) return@runCatching false
+            context.startActivity(Intent(candidate).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            true
+        }.getOrDefault(false)
+        if (opened) return
     }
+    Toast.makeText(
+        context,
+        "تلفازك مش بيسمح بالتبديل من التطبيق — افتح مدخلات التلفاز من الريموت",
+        Toast.LENGTH_LONG,
+    ).show()
 }
 
 /** زر البحث — بيفتح لوحة البحث على أقسام الرئيسية. */
