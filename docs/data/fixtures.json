@@ -731,7 +731,7 @@
      "primary": false
     }
    ],
-   "channels_updated_at": "2026-12-18T01:12:06Z",
+   "channels_updated_at": "2026-12-18T02:27:25Z",
    "commentator_ar": "جواد بدة",
    "commentator_ar_source": "commentator",
    "livefeed_channels": [
@@ -764,7 +764,7 @@
    "livefeed_channels_count": 2,
    "livefeed": {
     "source": "live-feed.net/tv-guide",
-    "fetched_at": "2026-12-18T01:12:06.159019+00:00",
+    "fetched_at": "2026-12-18T02:27:25.695354+00:00",
     "method": "browser-playwright"
    },
    "last5_home": [
@@ -973,7 +973,7 @@
    "commentators": [
     "عبدالله السعدي"
    ],
-   "channels_updated_at": "2026-12-18T01:12:06Z",
+   "channels_updated_at": "2026-12-18T02:27:25Z",
    "commentator_ar": "عبدالله السعدي",
    "commentator_ar_source": "commentator",
    "livefeed_channels": [
@@ -989,7 +989,7 @@
    "livefeed_channels_count": 1,
    "livefeed": {
     "source": "live-feed.net/tv-guide",
-    "fetched_at": "2026-12-18T01:12:06.159019+00:00",
+    "fetched_at": "2026-12-18T02:27:25.695354+00:00",
     "method": "browser-playwright"
    },
    "injuries": {
@@ -1684,7 +1684,7 @@
      "primary": false
     }
    ],
-   "channels_updated_at": "2026-12-18T01:12:06Z",
+   "channels_updated_at": "2026-12-18T02:27:25Z",
    "commentator_ar": "غير مدرج",
    "commentator_ar_source": "commentator",
    "livefeed_channels": [
@@ -1709,7 +1709,7 @@
    "livefeed_channels_count": 1,
    "livefeed": {
     "source": "live-feed.net/tv-guide",
-    "fetched_at": "2026-12-18T01:12:06.159019+00:00",
+    "fetched_at": "2026-12-18T02:27:25.695354+00:00",
     "method": "browser-playwright"
    },
    "last5_home": [
@@ -1918,7 +1918,7 @@
    "commentators": [
     "عصام عبده"
    ],
-   "channels_updated_at": "2026-12-18T01:12:06Z",
+   "channels_updated_at": "2026-12-18T02:27:25Z",
    "commentator_ar": "عصام عبده",
    "commentator_ar_source": "commentator",
    "livefeed_channels": [
@@ -1934,7 +1934,7 @@
    "livefeed_channels_count": 1,
    "livefeed": {
     "source": "live-feed.net/tv-guide",
-    "fetched_at": "2026-12-18T01:12:06.159019+00:00",
+    "fetched_at": "2026-12-18T02:27:25.695354+00:00",
     "method": "browser-playwright"
    },
    "injuries": {
@@ -2236,7 +2236,7 @@
      "satellites": []
     }
    ],
-   "channels_updated_at": "2026-12-18T01:12:06Z",
+   "channels_updated_at": "2026-12-18T02:27:25Z",
    "commentator_ar": "عيسى الحربي",
    "commentator_ar_source": "worker:match_center",
    "livefeed_channels": [
@@ -2265,7 +2265,7 @@
    "commentator": "عيسى الحربين",
    "livefeed": {
     "source": "live-feed.net/tv-guide",
-    "fetched_at": "2026-12-18T01:12:06.159019+00:00",
+    "fetched_at": "2026-12-18T02:27:25.695354+00:00",
     "method": "browser-playwright"
    }
   },
@@ -3303,7 +3303,163 @@
    "lineup_source": "365scores.com",
    "channel_ar": null,
    "channels": [],
-   "channels_updated_at": "2026-12-17T23:51:15Z"
+   "channels_updated_at": "2026-12-17T23:51:15Z",
+   "last5_home": [
+    {
+     "game_id": 4755314,
+     "home": "ماينز 05",
+     "away": "فرايبورج",
+     "home_score": 1,
+     "away_score": 4,
+     "kickoff": "2026-12-13T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 13
+    },
+    {
+     "game_id": 4755325,
+     "home": "لايبزيج",
+     "away": "ماينز 05",
+     "home_score": 1,
+     "away_score": 3,
+     "kickoff": "2026-12-05T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 12
+    },
+    {
+     "game_id": 4755331,
+     "home": "ماينز 05",
+     "away": "يونيون برلين",
+     "home_score": 2,
+     "away_score": 1,
+     "kickoff": "2026-11-28T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 11
+    },
+    {
+     "game_id": 4755341,
+     "home": "أوغسبورغ",
+     "away": "ماينز 05",
+     "home_score": 3,
+     "away_score": 1,
+     "kickoff": "2026-11-22T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 10
+    },
+    {
+     "game_id": 4755348,
+     "home": "ماينز 05",
+     "away": "بايرن ميونخ",
+     "home_score": 1,
+     "away_score": 2,
+     "kickoff": "2026-11-07T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 9
+    }
+   ],
+   "field_sources": {
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
+   },
+   "field_proofs": {
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=352&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=350&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_away": [
+    {
+     "game_id": 4755311,
+     "home": "كولن",
+     "away": "لايبزيج",
+     "home_score": 4,
+     "away_score": 1,
+     "kickoff": "2026-12-12T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 13
+    },
+    {
+     "game_id": 4755321,
+     "home": "أوغسبورغ",
+     "away": "كولن",
+     "home_score": 2,
+     "away_score": 0,
+     "kickoff": "2026-12-05T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 12
+    },
+    {
+     "game_id": 4888756,
+     "home": "هولشتاين كيل",
+     "away": "كولن",
+     "home_score": 5,
+     "away_score": 2,
+     "kickoff": "2026-12-01T19:00:00+02:00",
+     "status": "finished",
+     "competition": "كأس المانيا - دور ال 16",
+     "round": null
+    },
+    {
+     "game_id": 4755329,
+     "home": "كولن",
+     "away": "إلفيرسبيرغ",
+     "home_score": 5,
+     "away_score": 0,
+     "kickoff": "2026-11-28T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 11
+    },
+    {
+     "game_id": 4755344,
+     "home": "بايرن ميونخ",
+     "away": "كولن",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-11-20T21:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 10
+    }
+   ],
+   "standings_home": {
+    "competition_id": 25,
+    "competition_name": "الدوري الألماني",
+    "season": 118,
+    "team": "ماينز 05",
+    "position": 12,
+    "points": 16,
+    "played": 13,
+    "wins": 5,
+    "draws": 1,
+    "losses": 7,
+    "goals_for": 25,
+    "goals_against": 28,
+    "rows_in_table": 18
+   },
+   "standings_away": {
+    "competition_id": 25,
+    "competition_name": "الدوري الألماني",
+    "season": 118,
+    "team": "كولن",
+    "position": 11,
+    "points": 16,
+    "played": 13,
+    "wins": 4,
+    "draws": 4,
+    "losses": 5,
+    "goals_for": 20,
+    "goals_against": 18,
+    "rows_in_table": 18
+   }
   },
   {
    "game_id": 4755304,
@@ -3335,7 +3491,163 @@
    "lineup_source": "365scores.com",
    "channel_ar": null,
    "channels": [],
-   "channels_updated_at": "2026-12-17T23:51:15Z"
+   "channels_updated_at": "2026-12-17T23:51:15Z",
+   "last5_home": [
+    {
+     "game_id": 4755317,
+     "home": "بوروسيا دورتموند",
+     "away": "أوغسبورغ",
+     "home_score": 4,
+     "away_score": 2,
+     "kickoff": "2026-12-12T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 13
+    },
+    {
+     "game_id": 4755321,
+     "home": "أوغسبورغ",
+     "away": "كولن",
+     "home_score": 2,
+     "away_score": 0,
+     "kickoff": "2026-12-05T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 12
+    },
+    {
+     "game_id": 4888755,
+     "home": "بوخوم",
+     "away": "أوغسبورغ",
+     "home_score": 1,
+     "away_score": 2,
+     "kickoff": "2026-12-02T21:45:00+02:00",
+     "status": "finished",
+     "competition": "كأس المانيا - دور ال 16",
+     "round": null
+    },
+    {
+     "game_id": 4755332,
+     "home": "هوفنهايم",
+     "away": "أوغسبورغ",
+     "home_score": 0,
+     "away_score": 4,
+     "kickoff": "2026-11-29T18:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 11
+    },
+    {
+     "game_id": 4755341,
+     "home": "أوغسبورغ",
+     "away": "ماينز 05",
+     "home_score": 3,
+     "away_score": 1,
+     "kickoff": "2026-11-22T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 10
+    }
+   ],
+   "field_sources": {
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
+   },
+   "field_proofs": {
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=358&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=366&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_away": [
+    {
+     "game_id": 4755308,
+     "home": "بادربورن",
+     "away": "إلفيرسبيرغ",
+     "home_score": 1,
+     "away_score": 4,
+     "kickoff": "2026-12-12T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 13
+    },
+    {
+     "game_id": 4755326,
+     "home": "بايرن ميونخ",
+     "away": "بادربورن",
+     "home_score": 1,
+     "away_score": 0,
+     "kickoff": "2026-12-04T21:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 12
+    },
+    {
+     "game_id": 4755328,
+     "home": "بادربورن",
+     "away": "شالكة",
+     "home_score": 8,
+     "away_score": 1,
+     "kickoff": "2026-11-28T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 11
+    },
+    {
+     "game_id": 4755343,
+     "home": "باير ليفركوزن",
+     "away": "بادربورن",
+     "home_score": 4,
+     "away_score": 0,
+     "kickoff": "2026-11-21T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 10
+    },
+    {
+     "game_id": 4891758,
+     "home": "بادربورن",
+     "away": "آينتراخت براونشفايش",
+     "home_score": 4,
+     "away_score": 1,
+     "kickoff": "2026-11-10T14:00:00+02:00",
+     "status": "finished",
+     "competition": "المباريات الودية للأندية",
+     "round": null
+    }
+   ],
+   "standings_home": {
+    "competition_id": 25,
+    "competition_name": "الدوري الألماني",
+    "season": 118,
+    "team": "أوغسبورغ",
+    "position": 9,
+    "points": 18,
+    "played": 13,
+    "wins": 5,
+    "draws": 3,
+    "losses": 5,
+    "goals_for": 31,
+    "goals_against": 25,
+    "rows_in_table": 18
+   },
+   "standings_away": {
+    "competition_id": 25,
+    "competition_name": "الدوري الألماني",
+    "season": 118,
+    "team": "بادربورن",
+    "position": 15,
+    "points": 13,
+    "played": 13,
+    "wins": 3,
+    "draws": 4,
+    "losses": 6,
+    "goals_for": 17,
+    "goals_against": 21,
+    "rows_in_table": 18
+   }
   },
   {
    "game_id": 4755306,
@@ -3367,7 +3679,163 @@
    "lineup_source": "365scores.com",
    "channel_ar": null,
    "channels": [],
-   "channels_updated_at": "2026-12-17T23:51:15Z"
+   "channels_updated_at": "2026-12-17T23:51:15Z",
+   "last5_home": [
+    {
+     "game_id": 4755310,
+     "home": "فيردر بريمن",
+     "away": "باير ليفركوزن",
+     "home_score": 0,
+     "away_score": 3,
+     "kickoff": "2026-12-13T20:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 13
+    },
+    {
+     "game_id": 4828665,
+     "home": "باير ليفركوزن",
+     "away": "بشكتاش",
+     "home_score": 4,
+     "away_score": 0,
+     "kickoff": "2026-12-10T22:15:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الأوروبي",
+     "round": 6
+    },
+    {
+     "game_id": 4755324,
+     "home": "باير ليفركوزن",
+     "away": "بوروسيا مونشنجلادباخ",
+     "home_score": 3,
+     "away_score": 1,
+     "kickoff": "2026-12-05T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 12
+    },
+    {
+     "game_id": 4888750,
+     "home": "باير ليفركوزن",
+     "away": "لايبزيج",
+     "home_score": 4,
+     "away_score": 5,
+     "kickoff": "2026-12-02T19:00:00+02:00",
+     "status": "finished",
+     "competition": "كأس المانيا - دور ال 16",
+     "round": null
+    },
+    {
+     "game_id": 4755335,
+     "home": "بوروسيا دورتموند",
+     "away": "باير ليفركوزن",
+     "home_score": 1,
+     "away_score": 2,
+     "kickoff": "2026-11-29T20:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 11
+    }
+   ],
+   "field_sources": {
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
+   },
+   "field_proofs": {
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=333&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=337&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_away": [
+    {
+     "game_id": 4755313,
+     "home": "بوروسيا مونشنجلادباخ",
+     "away": "آينتراخت فرانكفورت",
+     "home_score": 2,
+     "away_score": 2,
+     "kickoff": "2026-12-12T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 13
+    },
+    {
+     "game_id": 4755322,
+     "home": "آينتراخت فرانكفورت",
+     "away": "فيردر بريمن",
+     "home_score": 2,
+     "away_score": 1,
+     "kickoff": "2026-12-05T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 12
+    },
+    {
+     "game_id": 4888753,
+     "home": "آينتراخت فرانكفورت",
+     "away": "بوروسيا دورتموند",
+     "home_score": 5,
+     "away_score": 2,
+     "kickoff": "2026-12-02T21:45:00+02:00",
+     "status": "finished",
+     "competition": "كأس المانيا - دور ال 16",
+     "round": null
+    },
+    {
+     "game_id": 4755333,
+     "home": "شتوتجارت",
+     "away": "آينتراخت فرانكفورت",
+     "home_score": 2,
+     "away_score": 2,
+     "kickoff": "2026-11-28T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 11
+    },
+    {
+     "game_id": 4755342,
+     "home": "آينتراخت فرانكفورت",
+     "away": "هوفنهايم",
+     "home_score": 1,
+     "away_score": 0,
+     "kickoff": "2026-11-21T16:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الألماني",
+     "round": 10
+    }
+   ],
+   "standings_home": {
+    "competition_id": 25,
+    "competition_name": "الدوري الألماني",
+    "season": 118,
+    "team": "باير ليفركوزن",
+    "position": 2,
+    "points": 28,
+    "played": 13,
+    "wins": 9,
+    "draws": 1,
+    "losses": 3,
+    "goals_for": 32,
+    "goals_against": 19,
+    "rows_in_table": 18
+   },
+   "standings_away": {
+    "competition_id": 25,
+    "competition_name": "الدوري الألماني",
+    "season": 118,
+    "team": "آينتراخت فرانكفورت",
+    "position": 6,
+    "points": 20,
+    "played": 13,
+    "wins": 5,
+    "draws": 5,
+    "losses": 3,
+    "goals_for": 22,
+    "goals_against": 25,
+    "rows_in_table": 18
+   }
   },
   {
    "game_id": 4741944,
@@ -3471,7 +3939,163 @@
     }
    ],
    "channels_updated_at": "2026-12-17T23:51:15Z",
-   "channel_source": "worker:match_center"
+   "channel_source": "worker:match_center",
+   "last5_home": [
+    {
+     "game_id": 4886862,
+     "home": "مانشستر سيتي",
+     "away": "برادفورد سيتي",
+     "home_score": 5,
+     "away_score": 0,
+     "kickoff": "2026-12-15T22:00:00+02:00",
+     "status": "finished",
+     "competition": "كأس الكاراباو - ربع النهائي",
+     "round": null
+    },
+    {
+     "game_id": 4741953,
+     "home": "مانشستر سيتي",
+     "away": "تشيلسي",
+     "home_score": 3,
+     "away_score": 3,
+     "kickoff": "2026-12-12T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 15
+    },
+    {
+     "game_id": 4828405,
+     "home": "برشلونة",
+     "away": "مانشستر سيتي",
+     "home_score": 2,
+     "away_score": 1,
+     "kickoff": "2026-12-08T22:00:00+02:00",
+     "status": "finished",
+     "competition": "دوري أبطال اوروبا",
+     "round": 6
+    },
+    {
+     "game_id": 4741969,
+     "home": "برينتفورد",
+     "away": "مانشستر سيتي",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-12-05T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 14
+    },
+    {
+     "game_id": 4741974,
+     "home": "مانشستر سيتي",
+     "away": "ليدز يونايتد",
+     "home_score": 2,
+     "away_score": 0,
+     "kickoff": "2026-12-02T21:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 13
+    }
+   ],
+   "field_sources": {
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
+   },
+   "field_proofs": {
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=110&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_away": [
+    {
+     "game_id": 4741956,
+     "home": "هال سيتي",
+     "away": "توتنهام هوتسبر",
+     "home_score": 2,
+     "away_score": 0,
+     "kickoff": "2026-12-14T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 15
+    },
+    {
+     "game_id": 4741971,
+     "home": "بورنموث",
+     "away": "هال سيتي",
+     "home_score": 0,
+     "away_score": 2,
+     "kickoff": "2026-12-05T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 14
+    },
+    {
+     "game_id": 4741976,
+     "home": "هال سيتي",
+     "away": "نوتنجهام فورست",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-12-02T21:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 13
+    },
+    {
+     "game_id": 4741989,
+     "home": "كريستال بالاس",
+     "away": "هال سيتي",
+     "home_score": 2,
+     "away_score": 3,
+     "kickoff": "2026-11-29T16:05:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 12
+    },
+    {
+     "game_id": 4741996,
+     "home": "هال سيتي",
+     "away": "برايتون",
+     "home_score": 2,
+     "away_score": 0,
+     "kickoff": "2026-11-22T16:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 11
+    }
+   ],
+   "standings_home": {
+    "competition_id": 7,
+    "competition_name": "الدوري الإنجليزي",
+    "season": 132,
+    "team": "مانشستر سيتي",
+    "position": 2,
+    "points": 28,
+    "played": 15,
+    "wins": 8,
+    "draws": 4,
+    "losses": 3,
+    "goals_for": 30,
+    "goals_against": 20,
+    "rows_in_table": 20
+   },
+   "standings_away": {
+    "competition_id": 7,
+    "competition_name": "الدوري الإنجليزي",
+    "season": 132,
+    "team": "هال سيتي",
+    "position": 6,
+    "points": 24,
+    "played": 15,
+    "wins": 6,
+    "draws": 6,
+    "losses": 3,
+    "goals_for": 21,
+    "goals_against": 14,
+    "rows_in_table": 20
+   }
   },
   {
    "game_id": 4741946,
@@ -3547,7 +4171,163 @@
     }
    ],
    "channels_updated_at": "2026-12-17T23:51:15Z",
-   "channel_source": "worker:match_center"
+   "channel_source": "worker:match_center",
+   "last5_home": [
+    {
+     "game_id": 4741954,
+     "home": "ليفربول",
+     "away": "ليدز يونايتد",
+     "home_score": 0,
+     "away_score": 0,
+     "kickoff": "2026-12-12T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 15
+    },
+    {
+     "game_id": 4741966,
+     "home": "ليدز يونايتد",
+     "away": "إبسويتش تاون",
+     "home_score": 2,
+     "away_score": 1,
+     "kickoff": "2026-12-05T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 14
+    },
+    {
+     "game_id": 4741974,
+     "home": "مانشستر سيتي",
+     "away": "ليدز يونايتد",
+     "home_score": 2,
+     "away_score": 0,
+     "kickoff": "2026-12-02T21:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 13
+    },
+    {
+     "game_id": 4741985,
+     "home": "ليدز يونايتد",
+     "away": "كوفنتري سيتي",
+     "home_score": 3,
+     "away_score": 0,
+     "kickoff": "2026-11-28T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 12
+    },
+    {
+     "game_id": 4741998,
+     "home": "تشيلسي",
+     "away": "ليدز يونايتد",
+     "home_score": 1,
+     "away_score": 4,
+     "kickoff": "2026-11-21T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 11
+    }
+   ],
+   "field_sources": {
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
+   },
+   "field_proofs": {
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=36&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=120&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_away": [
+    {
+     "game_id": 4741957,
+     "home": "فولهام",
+     "away": "برينتفورد",
+     "home_score": 0,
+     "away_score": 2,
+     "kickoff": "2026-12-12T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 15
+    },
+    {
+     "game_id": 4741967,
+     "home": "إيفرتون",
+     "away": "فولهام",
+     "home_score": 2,
+     "away_score": 2,
+     "kickoff": "2026-12-06T16:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 14
+    },
+    {
+     "game_id": 4741972,
+     "home": "توتنهام هوتسبر",
+     "away": "فولهام",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-12-03T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 13
+    },
+    {
+     "game_id": 4741987,
+     "home": "فولهام",
+     "away": "بورنموث",
+     "home_score": 1,
+     "away_score": 2,
+     "kickoff": "2026-11-29T16:05:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 12
+    },
+    {
+     "game_id": 4741994,
+     "home": "مانشستر سيتي",
+     "away": "فولهام",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-11-21T14:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 11
+    }
+   ],
+   "standings_home": {
+    "competition_id": 7,
+    "competition_name": "الدوري الإنجليزي",
+    "season": 132,
+    "team": "ليدز يونايتد",
+    "position": 7,
+    "points": 24,
+    "played": 15,
+    "wins": 6,
+    "draws": 6,
+    "losses": 3,
+    "goals_for": 19,
+    "goals_against": 12,
+    "rows_in_table": 20
+   },
+   "standings_away": {
+    "competition_id": 7,
+    "competition_name": "الدوري الإنجليزي",
+    "season": 132,
+    "team": "فولهام",
+    "position": 16,
+    "points": 13,
+    "played": 15,
+    "wins": 2,
+    "draws": 7,
+    "losses": 6,
+    "goals_for": 15,
+    "goals_against": 20,
+    "rows_in_table": 20
+   }
   },
   {
    "game_id": 4741951,
@@ -3702,7 +4482,163 @@
      "primary": false
     }
    ],
-   "channels_updated_at": "2026-12-17T23:51:15Z"
+   "channels_updated_at": "2026-12-17T23:51:15Z",
+   "last5_home": [
+    {
+     "game_id": 4886861,
+     "home": "ليفربول",
+     "away": "بورنموث",
+     "home_score": 4,
+     "away_score": 2,
+     "kickoff": "2026-12-16T22:00:00+02:00",
+     "status": "finished",
+     "competition": "كأس الكاراباو - ربع النهائي",
+     "round": null
+    },
+    {
+     "game_id": 4741961,
+     "home": "أرسنال",
+     "away": "بورنموث",
+     "home_score": 4,
+     "away_score": 1,
+     "kickoff": "2026-12-13T16:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 15
+    },
+    {
+     "game_id": 4828661,
+     "home": "بورنموث",
+     "away": "فيكتوريا بلزن",
+     "home_score": 2,
+     "away_score": 3,
+     "kickoff": "2026-12-10T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الأوروبي",
+     "round": 6
+    },
+    {
+     "game_id": 4741971,
+     "home": "بورنموث",
+     "away": "هال سيتي",
+     "home_score": 0,
+     "away_score": 2,
+     "kickoff": "2026-12-05T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 14
+    },
+    {
+     "game_id": 4741981,
+     "home": "بورنموث",
+     "away": "برايتون",
+     "home_score": 0,
+     "away_score": 0,
+     "kickoff": "2026-12-02T22:15:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 13
+    }
+   ],
+   "field_sources": {
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "standings_home": "browser-365scores",
+    "standings_away": "browser-365scores"
+   },
+   "field_proofs": {
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=50&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=24&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_home": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+   },
+   "last5_away": [
+    {
+     "game_id": 4741959,
+     "home": "كوفنتري سيتي",
+     "away": "أستون فيلا",
+     "home_score": 0,
+     "away_score": 6,
+     "kickoff": "2026-12-13T18:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 15
+    },
+    {
+     "game_id": 4741965,
+     "home": "مانشستر يونايتد",
+     "away": "كوفنتري سيتي",
+     "home_score": 3,
+     "away_score": 1,
+     "kickoff": "2026-12-05T18:35:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 14
+    },
+    {
+     "game_id": 4741977,
+     "home": "كوفنتري سيتي",
+     "away": "إبسويتش تاون",
+     "home_score": 2,
+     "away_score": 0,
+     "kickoff": "2026-12-01T22:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 13
+    },
+    {
+     "game_id": 4741985,
+     "home": "ليدز يونايتد",
+     "away": "كوفنتري سيتي",
+     "home_score": 3,
+     "away_score": 0,
+     "kickoff": "2026-11-28T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 12
+    },
+    {
+     "game_id": 4741997,
+     "home": "كوفنتري سيتي",
+     "away": "كريستال بالاس",
+     "home_score": 3,
+     "away_score": 2,
+     "kickoff": "2026-11-21T17:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الإنجليزي",
+     "round": 11
+    }
+   ],
+   "standings_home": {
+    "competition_id": 7,
+    "competition_name": "الدوري الإنجليزي",
+    "season": 132,
+    "team": "بورنموث",
+    "position": 11,
+    "points": 22,
+    "played": 15,
+    "wins": 6,
+    "draws": 4,
+    "losses": 5,
+    "goals_for": 21,
+    "goals_against": 21,
+    "rows_in_table": 20
+   },
+   "standings_away": {
+    "competition_id": 7,
+    "competition_name": "الدوري الإنجليزي",
+    "season": 132,
+    "team": "كوفنتري سيتي",
+    "position": 15,
+    "points": 15,
+    "played": 15,
+    "wins": 5,
+    "draws": 0,
+    "losses": 10,
+    "goals_for": 16,
+    "goals_against": 33,
+    "rows_in_table": 20
+   }
   },
   {
    "game_id": 4750742,
@@ -3835,7 +4771,144 @@
    "lineup_source": "365scores.com",
    "channel_ar": null,
    "channels": [],
-   "channels_updated_at": "2026-12-17T23:51:15Z"
+   "channels_updated_at": "2026-12-17T23:51:15Z",
+   "last5_home": [
+    {
+     "game_id": 4789398,
+     "home": "الحزم",
+     "away": "القادسية",
+     "home_score": 1,
+     "away_score": 6,
+     "kickoff": "2026-12-15T16:50:00+02:00",
+     "status": "finished",
+     "competition": "الدوري السعودي",
+     "round": 16
+    },
+    {
+     "game_id": 4789404,
+     "home": "القادسية",
+     "away": "الفتح",
+     "home_score": 2,
+     "away_score": 1,
+     "kickoff": "2026-12-11T13:40:00+02:00",
+     "status": "finished",
+     "competition": "الدوري السعودي",
+     "round": 15
+    },
+    {
+     "game_id": 4818347,
+     "home": "القادسية",
+     "away": "الشمال",
+     "home_score": 3,
+     "away_score": 2,
+     "kickoff": "2026-12-07T18:00:00+02:00",
+     "status": "finished",
+     "competition": "دوري أبطال آسيا للنخبة",
+     "round": 6
+    },
+    {
+     "game_id": 4789415,
+     "home": "النصر",
+     "away": "القادسية",
+     "home_score": 1,
+     "away_score": 0,
+     "kickoff": "2026-12-04T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري السعودي",
+     "round": 14
+    },
+    {
+     "game_id": 4822179,
+     "home": "القادسية",
+     "away": "نيوم",
+     "home_score": null,
+     "away_score": null,
+     "kickoff": "2026-12-01T19:00:00+02:00",
+     "status": "finished",
+     "competition": "كأس الملك - دور ال 16",
+     "round": null
+    }
+   ],
+   "field_sources": {
+    "last5_home": "browser-365scores",
+    "last5_away": "browser-365scores",
+    "h2h": "browser-365scores"
+   },
+   "field_proofs": {
+    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=8947&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=8946&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "h2h": "https://www.365scores.com/ar/football/match/4876356"
+   },
+   "last5_away": [
+    {
+     "game_id": 4789401,
+     "home": "الأهلي",
+     "away": "الاتفاق",
+     "home_score": 3,
+     "away_score": 1,
+     "kickoff": "2026-12-15T19:00:00+02:00",
+     "status": "finished",
+     "competition": "الدوري السعودي",
+     "round": 16
+    },
+    {
+     "game_id": 4789408,
+     "home": "الاتحاد",
+     "away": "الأهلي",
+     "home_score": 1,
+     "away_score": 1,
+     "kickoff": "2026-12-11T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري السعودي",
+     "round": 15
+    },
+    {
+     "game_id": 4818352,
+     "home": "الأهلي",
+     "away": "شباب الاهلي",
+     "home_score": 4,
+     "away_score": 0,
+     "kickoff": "2026-12-08T20:15:00+02:00",
+     "status": "finished",
+     "competition": "دوري أبطال آسيا للنخبة",
+     "round": 6
+    },
+    {
+     "game_id": 4789418,
+     "home": "الأهلي",
+     "away": "الفيصلي",
+     "home_score": 2,
+     "away_score": 1,
+     "kickoff": "2026-12-04T17:15:00+02:00",
+     "status": "finished",
+     "competition": "الدوري السعودي",
+     "round": 14
+    },
+    {
+     "game_id": 4822181,
+     "home": "العلا",
+     "away": "الأهلي",
+     "home_score": null,
+     "away_score": null,
+     "kickoff": "2026-12-01T15:40:00+02:00",
+     "status": "finished",
+     "competition": "كأس الملك - دور ال 16",
+     "round": null
+    }
+   ],
+   "h2h": [
+    {
+     "game_id": 4788287,
+     "home": "القادسية",
+     "away": "الأهلي",
+     "home_score": 3,
+     "away_score": 2,
+     "kickoff": "2026-09-08T21:00:00+03:00",
+     "status": "finished",
+     "competition": "الدوري السعودي",
+     "round": 6
+    }
+   ]
   },
   {
    "game_id": 4886674,
@@ -11358,6 +12431,6 @@
  "upcoming_7d_count": 67,
  "upcoming_7d_from": "2026-12-19",
  "upcoming_7d_to": "2026-12-25",
- "channels_updated_at": "2026-12-18T01:12:06Z",
- "browser_details_updated_at": "2026-12-18T01:15:24Z"
+ "channels_updated_at": "2026-12-18T02:27:25Z",
+ "browser_details_updated_at": "2026-12-18T02:30:45Z"
 }

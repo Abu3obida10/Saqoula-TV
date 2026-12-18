@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-18T01:12:06.159019+00:00",
+ "updated_at": "2026-12-18T02:27:25.695354+00:00",
  "source": "https://live-feed.net/tv-guide",
  "method": "playwright-chromium-mobile-single-session",
  "days": [
   "Fri 18 Dec",
   "Sat 19 Dec"
  ],
- "count": 18,
+ "count": 19,
  "matches": [
   {
    "id": "2026-12-18:match-0",
@@ -470,6 +470,110 @@
   {
    "id": "2026-12-18:match-15",
    "game_id": null,
+   "home": "Al-Ain",
+   "away": "Al-Sadd",
+   "teams": "Al-Ain x Al-Sadd",
+   "date": "2026-12-18",
+   "day_label": "Fri 18 Dec",
+   "kickoff": "2026-12-18T18:00:00+02:00",
+   "primary_channel": "",
+   "primary_commentator": "فارس عوض",
+   "channels_count": 3,
+   "channels": [
+    {
+     "name": "Abu Dhabi Sports 1",
+     "name_ar": null,
+     "sat": "Badr 26.0E",
+     "freq": "11804 H 30000",
+     "modulation": null,
+     "commentator": "فارس عوض",
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "11804 H 30000",
+       "frequency": 11804,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "11411 H 30000",
+       "frequency": 11411,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Al Kass One",
+     "name_ar": null,
+     "sat": "Badr 26.0E",
+     "freq": "12245 V 27500",
+     "modulation": null,
+     "commentator": "أحمد الطيب",
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "12245 V 27500",
+       "frequency": 12245,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Badr 26.0E",
+       "tp": "10770 V 27500",
+       "frequency": 10770,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "11919 H 27500",
+       "frequency": 11919,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "modulation": null
+      }
+     ]
+    },
+    {
+     "name": "Dubai Sports دبي الرياضية ١",
+     "name_ar": "Dubai Sports دبي الرياضية ١",
+     "sat": "Badr 26.0E",
+     "freq": "12130 V 30000",
+     "modulation": null,
+     "commentator": "عمر الطنيجي",
+     "online": false,
+     "satellites": [
+      {
+       "sat": "Badr 26.0E",
+       "tp": "12130 V 30000",
+       "frequency": 12130,
+       "polarity": "V",
+       "symbol_rate": 30000,
+       "modulation": null
+      },
+      {
+       "sat": "Nilesat 7.0W",
+       "tp": "12418 H 30000",
+       "frequency": 12418,
+       "polarity": "H",
+       "symbol_rate": 30000,
+       "modulation": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18:match-16",
+   "game_id": null,
    "home": "Pacers",
    "away": "Trail Blazers",
    "teams": "Pacers x Trail Blazers",
@@ -482,7 +586,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-16",
+   "id": "2026-12-18:match-17",
    "game_id": null,
    "home": "76ers",
    "away": "Mavericks",
@@ -496,7 +600,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-17",
+   "id": "2026-12-18:match-18",
    "game_id": null,
    "home": "Nuggets",
    "away": "Hawks",

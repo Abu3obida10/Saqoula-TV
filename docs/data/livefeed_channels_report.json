@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-18T01:12:06.159019+00:00",
+ "updated_at": "2026-12-18T02:27:25.695354+00:00",
  "source": "https://live-feed.net/tv-guide",
  "days": [
   "Fri 18 Dec",
   "Sat 19 Dec"
  ],
- "matches_on_page": 18,
+ "matches_on_page": 19,
  "merged_into_fixtures": 5,
  "rows": [
   {
@@ -58,8 +58,8 @@
    "id": "2026-12-18:match-4",
    "channels": 1,
    "channel_rows": 2,
-   "list_count": 18,
-   "detail_count": 18,
+   "list_count": 19,
+   "detail_count": 19,
    "matched": null,
    "game_id": null
   },
@@ -69,8 +69,8 @@
    "id": "2026-12-18:match-5",
    "channels": 1,
    "channel_rows": 2,
-   "list_count": 1,
-   "detail_count": 1,
+   "list_count": 2,
+   "detail_count": 2,
    "matched": "CR Belouizdad x As Maniema Union",
    "game_id": 4904316
   },
@@ -80,8 +80,8 @@
    "id": "2026-12-18:match-6",
    "channels": 1,
    "channel_rows": 1,
-   "list_count": 33,
-   "detail_count": 33,
+   "list_count": 34,
+   "detail_count": 34,
    "matched": "Frosinone x Lazio",
    "game_id": 4732588
   },
@@ -174,9 +174,20 @@
    "game_id": null
   },
   {
-   "match": "Pacers x Trail Blazers",
+   "match": "Al-Ain x Al-Sadd",
    "day": "Fri 18 Dec",
    "id": "2026-12-18:match-15",
+   "channels": 3,
+   "channel_rows": 7,
+   "list_count": 3,
+   "detail_count": 3,
+   "matched": null,
+   "game_id": null
+  },
+  {
+   "match": "Pacers x Trail Blazers",
+   "day": "Fri 18 Dec",
+   "id": "2026-12-18:match-16",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 4,
@@ -187,7 +198,7 @@
   {
    "match": "76ers x Mavericks",
    "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-16",
+   "id": "2026-12-18:match-17",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 7,
@@ -198,7 +209,7 @@
   {
    "match": "Nuggets x Hawks",
    "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-17",
+   "id": "2026-12-18:match-18",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 15,
