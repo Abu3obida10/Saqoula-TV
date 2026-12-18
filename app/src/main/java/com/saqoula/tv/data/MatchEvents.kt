@@ -16,7 +16,7 @@ import org.json.JSONObject
  * game.statusGroup  = 2 (لسه) | 3 (شغالة) | 4 (خلصت/ملغية)
  * game.statusText   = "Scheduled" | "1st Half" | "Halftime" | "2nd Half" | "Ended"
  * game.gameTime     = الدقيقة الحالية، أو -1 لو لسه ما بدأتش
- * game.members[]    = { id, name, shortName }            ← أسماء كل اللاعبين
+ * game.members[]    = { id, athleteId, name, shortName, jerseyNumber } ← أسماء وصور اللاعبين
  * game.events[]     = {
  *     order, competitorId, gameTime, addedTime, gameTimeDisplay, num,
  *     playerId, extraPlayers: [ ids ], isMajor, stageId, statusId,
@@ -33,6 +33,9 @@ import org.json.JSONObject
  *    (الاحتياطي في lineups عنده substitution.playerId = اللاعب اللي حل مكانه،
  *    ونفس الزوج بييجي في الحدث بالعكس).
  *  - addedTime = الوقت بدل الضايع (4 معناها 45+4).
+ *  - 0.90.24: صورة اللاعب بتتبني من `athleteId` بتاع العضو في `game.members`
+ *    من CDN المصدر (`https://imagecache.365scores.com/image/upload/v8/Athletes/<athleteId>`)
+ *    — اتأكدنا من الرابط على لاعب حقيقي (Ahmed Samy / 51608) ورجع 200 صورة فعلية.
  *
  * أي حقل مش موجود بيتسجل null، وأي حدث المصدر ما قالهوش ما بيتعملش. مفيش بيانات وهمية.
  */
@@ -52,6 +55,9 @@ data class MatchEvent(
     val player: String?,
     val partner: String?,
     val apiName: String?,
+    /** 0.90.24: صورة اللاعب (الهداف/الداخل) وصورة صاحب الاسيست/الخارج من CDN المصدر. */
+    val playerPhoto: String? = null,
+    val partnerPhoto: String? = null,
 ) {
     /** «67'» أو «45+4'» لو فيه وقت بدل ضايع. */
     val minuteLabel: String
@@ -89,6 +95,21 @@ object MatchEventsRepository {
     private const val STATUS_STARTING = 1
     private const val STATUS_SUBSTITUTE = 2
 
+    private const val ATHLETE_IMAGE_ROOT =
+        "https://imagecache.365scores.com/image/upload/v8/Athletes/"
+
+    private data class MemberInfo(
+        val name: String,
+        val number: Int?,
+        val athleteId: Long?,
+    )
+
+    private fun MemberInfo?.photo(): String? {
+        val id = this?.athleteId ?: return null
+        if (id <= 0L) return null
+        return ATHLETE_IMAGE_ROOT + id
+    }
+
     fun parse(text: String, requestedGameId: String? = null): MatchEventsFeed? {
         val body = text.trim()
         if (body.isEmpty()) return null
@@ -101,13 +122,12 @@ object MatchEventsRepository {
         if (homeId <= 0L || awayId <= 0L) return null
 
         val memberTable = memberTable(game.optJSONArray("members"))
-        val names = memberTable.mapValues { it.value.first }
         val events = mutableListOf<MatchEvent>()
         val raw = game.optJSONArray("events")
         if (raw != null) {
             for (index in 0 until raw.length()) {
                 val item = raw.optJSONObject(index) ?: continue
-                val event = readEvent(item, homeId, awayId, names) ?: continue
+                val event = readEvent(item, homeId, awayId, memberTable) ?: continue
                 events += event
             }
         }
@@ -134,10 +154,10 @@ object MatchEventsRepository {
         return if (score >= 0.0) score.toInt() else null
     }
 
-    /** id اللاعب → (الاسم، رقم القميص). */
-    private fun memberTable(members: JSONArray?): Map<Long, Pair<String, Int?>> {
+    /** id اللاعب في المباراة → (الاسم، رقم القميص، athleteId بتاع الصورة). */
+    private fun memberTable(members: JSONArray?): Map<Long, MemberInfo> {
         if (members == null) return emptyMap()
-        val table = HashMap<Long, Pair<String, Int?>>(members.length())
+        val table = HashMap<Long, MemberInfo>(members.length())
         for (index in 0 until members.length()) {
             val member = members.optJSONObject(index) ?: continue
             val id = member.optLong("id", -1L)
@@ -145,7 +165,8 @@ object MatchEventsRepository {
             val name = member.optString("name").trim()
                 .ifBlank { member.optString("shortName").trim() }
             val number = member.optInt("jerseyNumber", -1).takeIf { it > 0 }
-            if (name.isNotBlank()) table[id] = name to number
+            val athleteId = member.optLong("athleteId", -1L).takeIf { it > 0L }
+            if (name.isNotBlank()) table[id] = MemberInfo(name, number, athleteId)
         }
         return table
     }
@@ -153,7 +174,7 @@ object MatchEventsRepository {
     private fun readLineup(
         home: JSONObject,
         away: JSONObject,
-        members: Map<Long, Pair<String, Int?>>,
+        members: Map<Long, MemberInfo>,
     ): GameLineup? {
         val homeBlock = readSide(home.optJSONObject("lineups"), members)
         val awayBlock = readSide(away.optJSONObject("lineups"), members)
@@ -176,7 +197,7 @@ object MatchEventsRepository {
     /** (الأساسيين، البدلاء، الخطة) لفريق واحد من كتلة lineups. */
     private fun readSide(
         lineups: JSONObject?,
-        members: Map<Long, Pair<String, Int?>>,
+        members: Map<Long, MemberInfo>,
     ): Triple<List<LineupPlayer>, List<LineupPlayer>, String?>? {
         if (lineups == null) return null
         val formation = lineups.optString("formation").trim().ifBlank { null }
@@ -189,7 +210,7 @@ object MatchEventsRepository {
             if (status != STATUS_STARTING && status != STATUS_SUBSTITUTE) continue
             val id = member.optLong("id", -1L)
             val info = members[id]
-            val rawName = info?.first
+            val rawName = info?.name
                 ?: member.optString("name").trim().ifBlank { null }
                 ?: continue
             val position = member.optJSONObject("position")?.optString("shortName")?.trim()
@@ -205,7 +226,7 @@ object MatchEventsRepository {
             val player = LineupPlayer(
                 name = rawName,
                 nameAr = if (hasArabicLetters(rawName)) rawName else null,
-                number = info?.second,
+                number = info?.number,
                 position = position,
                 rating = ranking,
                 image = null,
@@ -223,7 +244,7 @@ object MatchEventsRepository {
         item: JSONObject,
         homeId: Long,
         awayId: Long,
-        names: Map<Long, String>,
+        members: Map<Long, MemberInfo>,
     ): MatchEvent? {
         val type = item.optJSONObject("eventType")
         val typeId = type?.optInt("id", -1) ?: -1
@@ -250,6 +271,8 @@ object MatchEventsRepository {
 
         val playerId = item.optLong("playerId", -1L)
         val partnerId = item.optJSONArray("extraPlayers")?.optLong(0, -1L) ?: -1L
+        val playerInfo = if (playerId > 0L) members[playerId] else null
+        val partnerInfo = if (partnerId > 0L) members[partnerId] else null
 
         return MatchEvent(
             order = item.optInt("order", 0),
@@ -258,9 +281,11 @@ object MatchEventsRepository {
             kind = kind,
             penalty = subType.equals("Penalty", ignoreCase = true),
             side = side,
-            player = names[playerId],
-            partner = if (partnerId > 0L) names[partnerId] else null,
+            player = playerInfo?.name,
+            partner = partnerInfo?.name,
             apiName = typeName.ifBlank { null },
+            playerPhoto = playerInfo.photo(),
+            partnerPhoto = partnerInfo.photo(),
         )
     }
 }

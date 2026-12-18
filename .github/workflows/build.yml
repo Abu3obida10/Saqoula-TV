@@ -45,6 +45,10 @@ jobs:
           echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
           echo "النسخة: $VERSION_NAME ($VERSION_CODE)"
 
+      # 0.90.25: اختبارات الجزيرة على الـJVM — فشلها يوقف البناء.
+      - name: Island unit tests
+        run: gradle :app:testDebugUnitTest --no-daemon --stacktrace
+
       - name: Build APKs
         run: gradle :app:assembleDebug :app:assembleRelease --no-daemon --stacktrace
 
@@ -61,6 +65,14 @@ jobs:
           name: saqoula-tv-release
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: island-test-report
+          path: app/build/test-results/testDebugUnitTest/*.xml
+          if-no-files-found: ignore
 
       - name: Publish release APK
         uses: softprops/action-gh-release@v2

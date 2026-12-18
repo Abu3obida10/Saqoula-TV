@@ -28,8 +28,8 @@ android {
         // 0.78.0: قسم «الوعظ» بقى «الإنشاء والابتهالات»، والعدّاد «X توشيح وإنشاد»
         // بدل «X شيوخ • Y محاضرة»، ونصوص الشاشة كلها تواشيح ومنشدين.
         // 0.80.0: شاشة «الترتيب» — الهيدر والتبويبات وصف العناوين ثابتين فوق بخلفية صلبة، والقايمة contentPadding قد الباند، صفوف 44dp.
-        versionCode = 148
-        versionName = "0.90.24"
+        versionCode = 149
+        versionName = "0.90.25"
     }
 
     signingConfigs {
@@ -212,4 +212,8 @@ dependencies {
 
     // صور اللاعبين في ملعب التشكيل — Coil.
     implementation("io.coil-kt:coil-compose:2.7.0")
+
+    // 0.90.25: اختبارات الجزيرة على الـJVM (بدون جهاز).
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }
