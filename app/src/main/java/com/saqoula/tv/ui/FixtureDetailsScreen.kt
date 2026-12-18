@@ -832,47 +832,22 @@ private fun DetailsGrid(
     }
 }
 
-/** قناة واحدة في الكارت الجانبي: الاسم + المعلق/المنصة + كل قمر وتردد. */
+/** قناة واحدة في الكارت الجانبي: سطر واحد بالاسم + المعلق/المنصة — الأقمار والتردد في شاشة القنوات. */
 @Composable
 private fun ChannelInfoBlock(channel: MatchChannel) {
-    val label = channel.nameAr ?: cleanName(channel.name) ?: cleanName(channel.nameEn)
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-        verticalArrangement = Arrangement.spacedBy(1.dp),
-    ) {
-        if (!label.isNullOrBlank()) {
-            ShrinkText(
-                text = refLtr(label),
-                color = SoftWhite,
-                maxFontSize = MetaSize,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        val detail = cleanName(channel.commentator)?.let { "المعلق: $it" }
-            ?: cleanName(channel.platform)
-        if (!detail.isNullOrBlank()) {
-            ShrinkText(
-                text = refLtr(detail),
-                color = SoftWhite,
-                maxFontSize = 11.sp,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        channel.satellites.forEach { satellite ->
-            val line = listOfNotNull(satellite.sat, satellite.tp)
-                .filter { it.isNotBlank() }
-                .joinToString(" · ")
-            if (line.isNotBlank()) {
-                ShrinkText(
-                    text = refLtr(line),
-                    color = Muted,
-                    maxFontSize = 11.sp,
-                    minFontSize = 8.sp,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
+    val label = channelArabicLabel(channel.name) ?: cleanName(channel.nameAr) ?: cleanName(channel.nameEn)
+        ?: cleanName(channel.name)
+    val detail = cleanName(channel.commentator)?.let { "المعلق: $it" }
+        ?: cleanName(channel.platform)
+    val line = listOfNotNull(label, detail).filter { it.isNotBlank() }.joinToString(" · ")
+    if (line.isNotBlank()) {
+        ShrinkText(
+            text = refLtr(line),
+            color = SoftWhite,
+            maxFontSize = MetaSize,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+        )
     }
 }
 

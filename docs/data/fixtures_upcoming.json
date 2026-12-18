@@ -76,8 +76,8 @@
    "status": "scheduled",
    "countdown_seconds": 93575,
    "channel": "بي إن سبورت 1",
-   "channel_ar": null,
-   "channel_en": null,
+   "channel_ar": "بي إن سبورت 1",
+   "channel_en": "beIN Sports MENA 1",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -145,56 +145,20 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Astra 1N",
-       "position": "19.2E",
-       "frequency": 12168.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "astra-1n-121687v",
-       "primary": false
+       "sat": "Astra 1N 19.2E",
+       "tp": "12168.7 V 29700 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -513,7 +477,7 @@
    "countdown_seconds": 95375,
    "channel": "بى ان سبورت 1HD",
    "channel_ar": "بي إن سبورت 1 HD",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 1",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -581,56 +545,20 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Astra 1N",
-       "position": "19.2E",
-       "frequency": 12168.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "astra-1n-121687v",
-       "primary": false
+       "sat": "Astra 1N 19.2E",
+       "tp": "12168.7 V 29700 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -695,8 +623,8 @@
    "status": "scheduled",
    "countdown_seconds": 95375,
    "channel": "بي إن سبورت 5",
-   "channel_ar": null,
-   "channel_en": null,
+   "channel_ar": "بي إن سبورت 5",
+   "channel_en": "beIN Sports MENA 5",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -751,43 +679,16 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 5 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": true
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.2,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": null,
-       "service_name": "beIN Sports 5",
-       "transponder_id": "eutelsat-8-west-b-110542h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11054.2 H 27500 DVB-S2"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 5 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -893,13 +794,27 @@
    "kickoff": "2026-12-19T16:30:00+02:00",
    "status": "scheduled",
    "countdown_seconds": 100775,
-   "channel": null,
-   "channel_ar": null,
-   "channel_en": null,
+   "channel": "إم بي سي شاهد رياضة",
+   "channel_ar": "إم بي سي شاهد رياضة",
+   "channel_en": "MBC Shahid Sports",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [],
-   "channels": [],
+   "channels": [
+    {
+     "name": "MBC Shahid Sports",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": "MBC Shahid Sports",
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
    "venue": "URSAPHARM-Arena an der Kaiserlinde",
    "venue_ar": "ساحة URSAPHARM في Kaiserlinde",
    "referee": "Daniel Schlager",
@@ -942,7 +857,9 @@
     }
    },
    "source": "365scores.com",
-   "venue_ar_source": "match_previews.json"
+   "venue_ar_source": "match_previews.json",
+   "channel_source": "history:b07fbf59f0",
+   "channels_updated_at": "2026-12-18T04:06:15Z"
   },
   {
    "game_id": 4755303,
@@ -958,13 +875,27 @@
    "kickoff": "2026-12-19T16:30:00+02:00",
    "status": "scheduled",
    "countdown_seconds": 100775,
-   "channel": null,
-   "channel_ar": null,
-   "channel_en": null,
+   "channel": "إم بي سي شاهد رياضة",
+   "channel_ar": "إم بي سي شاهد رياضة",
+   "channel_en": "MBC Shahid Sports",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [],
-   "channels": [],
+   "channels": [
+    {
+     "name": "MBC Shahid Sports",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": "MBC Shahid Sports",
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
    "venue": "MEWA ARENA",
    "venue_ar": "ساحة ميوا",
    "referee": "Max Burda",
@@ -1007,7 +938,9 @@
     }
    },
    "source": "365scores.com",
-   "venue_ar_source": "match_previews.json"
+   "venue_ar_source": "match_previews.json",
+   "channel_source": "history:b07fbf59f0",
+   "channels_updated_at": "2026-12-18T04:06:15Z"
   },
   {
    "game_id": 4755304,
@@ -1023,13 +956,25 @@
    "kickoff": "2026-12-19T16:30:00+02:00",
    "status": "scheduled",
    "countdown_seconds": 100775,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "MBC شاهد",
+   "channel_ar": "إم بي سي شاهد رياضة",
    "channel_en": null,
    "commentator": null,
    "commentator_ar": null,
    "satellites": [],
-   "channels": [],
+   "channels": [
+    {
+     "name": "MBC شاهد",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": []
+    }
+   ],
    "venue": "WWK Arena",
    "venue_ar": "ساحة WWK",
    "referee": "Harm Osmers",
@@ -1072,7 +1017,8 @@
     }
    },
    "source": "365scores.com",
-   "venue_ar_source": "match_previews.json"
+   "venue_ar_source": "match_previews.json",
+   "channels_updated_at": "2026-12-18T04:06:15Z"
   },
   {
    "game_id": 4755306,
@@ -1090,7 +1036,7 @@
    "countdown_seconds": 100775,
    "channel": "MBC Action",
    "channel_ar": "إم بي سي أكشن",
-   "channel_en": null,
+   "channel_en": "MBC Action",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -1132,30 +1078,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 11559.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "5/6",
-       "standard": "DVB-S QPSK",
-       "encryption": "clear",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": true
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "11559 V 27500 DVB-S QPSK"
       },
       {
-       "satellite": "Arabsat Badr 8",
-       "position": "26.0E",
-       "frequency": 12399.7,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "3/4",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "MBC Action HD",
-       "transponder_id": "badr-8-123997v",
-       "primary": false
+       "sat": "Arabsat Badr 8 26.0E",
+       "tp": "12399.7 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -1475,7 +1403,7 @@
    "countdown_seconds": 102575,
    "channel": "بي إن سبورت 1",
    "channel_ar": "بي إن سبورت 1",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 1",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -1543,60 +1471,20 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true,
-       "verified": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Astra 1N",
-       "position": "19.2E",
-       "frequency": 12168.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "astra-1n-121687v",
-       "primary": false,
-       "verified": true
+       "sat": "Astra 1N 19.2E",
+       "tp": "12168.7 V 29700 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false,
-       "verified": true
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false,
-       "verified": true
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -1916,7 +1804,7 @@
    "countdown_seconds": 102575,
    "channel": "بي إن سبورت 3",
    "channel_ar": "بي إن سبورت 3",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 3",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -1958,32 +1846,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true,
-       "verified": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false,
-       "verified": true
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -2302,8 +2170,8 @@
    "status": "scheduled",
    "countdown_seconds": 102575,
    "channel": "بى ان سبورت 1HD",
-   "channel_ar": null,
-   "channel_en": null,
+   "channel_ar": "بي إن سبورت 1",
+   "channel_en": "beIN Sports MENA 1",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -2410,60 +2278,20 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true,
-       "verified": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Astra 1N",
-       "position": "19.2E",
-       "frequency": 12168.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "astra-1n-121687v",
-       "primary": false,
-       "verified": true
+       "sat": "Astra 1N 19.2E",
+       "tp": "12168.7 V 29700 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false,
-       "verified": true
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false,
-       "verified": true
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -2478,46 +2306,16 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 4 HD",
-       "transponder_id": "eutelsat-8-west-b-110542h",
-       "primary": true,
-       "verified": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11054 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail 2",
-       "position": "26.0E",
-       "frequency": 11386.5,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Irdeto 2 VideoGuard",
-       "service_name": "beIN Sports 4 HD",
-       "transponder_id": "es-hail-2-113865v",
-       "primary": false,
-       "verified": true
+       "sat": "Es'hail 2 26.0E",
+       "tp": "11386.5 V 27500 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 11390.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": false,
-       "verified": true
+       "sat": "Es'hail-2 26.0E",
+       "tp": "11390 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": [
@@ -2585,7 +2383,7 @@
    "countdown_seconds": 103475,
    "channel": "بى ان سبورت 3 HD",
    "channel_ar": "بي إن سبورت 3 HD",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 3",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -2627,30 +2425,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -2716,7 +2496,7 @@
    "countdown_seconds": 106175,
    "channel": "ثمانية 3",
    "channel_ar": "ثمانية 3",
-   "channel_en": null,
+   "channel_en": "Thmanyah.3",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -2771,43 +2551,16 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Arabsat Badr 8",
-       "position": "26.0E",
-       "frequency": 11919.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "3/4",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "clear",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": true
+       "sat": "Arabsat Badr 8 26.0E",
+       "tp": "11919 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Badr 8",
-       "position": "26.0E",
-       "frequency": 12523.9,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Clear",
-       "service_name": "HD-KTV Sports",
-       "transponder_id": "badr-8-125239h",
-       "primary": true
+       "sat": "Badr 8 26.0E",
+       "tp": "12523.9 H 27500 DVB-S2"
       },
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.3,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Clear",
-       "service_name": "HD-KTV Sports",
-       "transponder_id": "eutelsat-8-west-b-110543v",
-       "primary": false
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11054.3 V 27500 DVB-S2"
       }
      ],
      "sources": []
@@ -2875,7 +2628,7 @@
    "countdown_seconds": 106175,
    "channel": "بي إن سبورت 2",
    "channel_ar": "بي إن سبورت 2",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 2",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -2943,56 +2696,20 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 2 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Astra 1P",
-       "position": "19.2E",
-       "frequency": 11856.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "beIN Sport 2 HD",
-       "transponder_id": "astra-1p-118567v",
-       "primary": false
+       "sat": "Astra 1P 19.2E",
+       "tp": "11856.7 V 29700 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 2 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sport 2 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -3059,7 +2776,7 @@
    "countdown_seconds": 106175,
    "channel": "بي إن سبورت 5",
    "channel_ar": "بي إن سبورت 5",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 5",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -3114,43 +2831,16 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 5 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": true
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.2,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": null,
-       "service_name": "beIN Sports 5",
-       "transponder_id": "eutelsat-8-west-b-110542h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11054.2 H 27500 DVB-S2"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 5 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -3217,7 +2907,7 @@
    "countdown_seconds": 106175,
    "channel": "بي إن سبورت 6",
    "channel_ar": "بي إن سبورت 6",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 6",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -3272,43 +2962,16 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 6 HD",
-       "transponder_id": "eutelsat-8-west-b-110542h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11054 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail 2",
-       "position": "26.0E",
-       "frequency": 11386.5,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Irdeto 2 VideoGuard",
-       "service_name": "beIN Sports 6 HD",
-       "transponder_id": "es-hail-2-113865v",
-       "primary": false
+       "sat": "Es'hail 2 26.0E",
+       "tp": "11386.5 V 27500 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 11390.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "11390 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -3341,7 +3004,7 @@
    "countdown_seconds": 106175,
    "channel": "بي إن سبورت 7",
    "channel_ar": "بي إن سبورت 7",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 7",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -3396,43 +3059,16 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10850.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 7 HD",
-       "transponder_id": "es-hail-2-108500v",
-       "primary": true
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10850 V 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 12604.5,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": null,
-       "service_name": "beIN Sports 7",
-       "transponder_id": "eutelsat-8-west-b-126045h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "12604.5 H 27500 DVB-S2"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 7 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -3544,7 +3180,7 @@
    "countdown_seconds": 111575,
    "channel": "beIN SPORTS 1",
    "channel_ar": "بي إن سبورت 1",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 1",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -3612,56 +3248,20 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Astra 1N",
-       "position": "19.2E",
-       "frequency": 12168.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "astra-1n-121687v",
-       "primary": false
+       "sat": "Astra 1N 19.2E",
+       "tp": "12168.7 V 29700 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -3979,7 +3579,7 @@
    "countdown_seconds": 111575,
    "channel": "بى ان سبورت 3 HD",
    "channel_ar": "بي إن سبورت 3 HD",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 3",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -4021,30 +3621,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -4443,7 +4025,7 @@
    "countdown_seconds": 116975,
    "channel": "بي إن سبورت 5",
    "channel_ar": "بي إن سبورت 5",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 5",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -4498,43 +4080,16 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 5 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": true
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.2,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": null,
-       "service_name": "beIN Sports 5",
-       "transponder_id": "eutelsat-8-west-b-110542h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11054.2 H 27500 DVB-S2"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 5 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -4602,7 +4157,7 @@
    "countdown_seconds": 116975,
    "channel": "بي إن سبورت 2",
    "channel_ar": "بي إن سبورت 2",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 2",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -4670,60 +4225,20 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 2 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true,
-       "verified": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Astra 1P",
-       "position": "19.2E",
-       "frequency": 11856.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "beIN Sport 2 HD",
-       "transponder_id": "astra-1p-118567v",
-       "primary": false,
-       "verified": true
+       "sat": "Astra 1P 19.2E",
+       "tp": "11856.7 V 29700 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 2 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false,
-       "verified": true
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sport 2 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false,
-       "verified": true
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -4790,7 +4305,7 @@
    "countdown_seconds": 116975,
    "channel": "بي إن سبورت 4",
    "channel_ar": "بي إن سبورت 4",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 4",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -4845,43 +4360,16 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 4 HD",
-       "transponder_id": "eutelsat-8-west-b-110542h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11054 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail 2",
-       "position": "26.0E",
-       "frequency": 11386.5,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Irdeto 2 VideoGuard",
-       "service_name": "beIN Sports 4 HD",
-       "transponder_id": "es-hail-2-113865v",
-       "primary": false
+       "sat": "Es'hail 2 26.0E",
+       "tp": "11386.5 V 27500 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 11390.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "11390 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -4993,7 +4481,7 @@
    "countdown_seconds": 120575,
    "channel": "بى ان سبورت 1HD",
    "channel_ar": "بي إن سبورت 1 HD",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 1",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -5061,56 +4549,20 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Astra 1N",
-       "position": "19.2E",
-       "frequency": 12168.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "astra-1n-121687v",
-       "primary": false
+       "sat": "Astra 1N 19.2E",
+       "tp": "12168.7 V 29700 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -5254,7 +4706,7 @@
    "countdown_seconds": 181775,
    "channel": "بى ان سبورت 3 HD",
    "channel_ar": "بي إن سبورت 3 HD",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 3",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -5296,30 +4748,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -5543,7 +4977,7 @@
    "countdown_seconds": 185375,
    "channel": "بي إن سبورت 3",
    "channel_ar": "بي إن سبورت 3",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 3",
    "commentator": "محمد المبروكي",
    "commentator_ar": "محمد المبروكي",
    "satellites": [
@@ -5585,32 +5019,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true,
-       "verified": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false,
-       "verified": true
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -5931,7 +5345,7 @@
    "countdown_seconds": 185375,
    "channel": "بي إن سبورت 4",
    "channel_ar": "بي إن سبورت 4",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 4",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -5986,43 +5400,16 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 4 HD",
-       "transponder_id": "eutelsat-8-west-b-110542h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11054 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail 2",
-       "position": "26.0E",
-       "frequency": 11386.5,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Irdeto 2 VideoGuard",
-       "service_name": "beIN Sports 4 HD",
-       "transponder_id": "es-hail-2-113865v",
-       "primary": false
+       "sat": "Es'hail 2 26.0E",
+       "tp": "11386.5 V 27500 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 11390.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "11390 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -6341,13 +5728,163 @@
    "kickoff": "2026-12-20T16:00:00+02:00",
    "status": "scheduled",
    "countdown_seconds": 185375,
-   "channel": null,
-   "channel_ar": null,
-   "channel_en": null,
+   "channel": "بي إن سبورت 1",
+   "channel_ar": "بي إن سبورت 1",
+   "channel_en": "beIN Sports MENA 1",
    "commentator": null,
    "commentator_ar": null,
-   "satellites": [],
-   "channels": [],
+   "satellites": [
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11013.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 1 HD",
+     "transponder_id": "eutelsat-8-west-b-110128h",
+     "primary": true
+    },
+    {
+     "satellite": "Astra 1N",
+     "position": "19.2E",
+     "frequency": 12168.7,
+     "polarity": "V",
+     "symbol_rate": 29700,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Nagravision 3 Viaccess 4.0",
+     "service_name": "BeIN Sport 1 HD",
+     "transponder_id": "astra-1n-121687v",
+     "primary": false
+    },
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports 1 HD",
+     "transponder_id": "es-hail-2-108100h",
+     "primary": false
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245.2,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "BeIN Sport 1 HD",
+     "transponder_id": "eutelsat-7-west-a-122452v",
+     "primary": false
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 12604.5,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2 8PSK",
+     "encryption": "encrypted",
+     "service_name": "beIN Sports Xtra 1 HD",
+     "transponder_id": "eutelsat-8-west-b-126045h",
+     "primary": true
+    },
+    {
+     "satellite": "Es'hail 2",
+     "position": "26.0E",
+     "frequency": 10850.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "standard": "DVB-S2",
+     "encryption": "Irdeto 2 VideoGuard",
+     "service_name": "beIN SPORTS EN 1",
+     "transponder_id": "es-hail-2-108500v",
+     "primary": true
+    }
+   ],
+   "channels": [
+    {
+     "name": "beIN SPORTS 1",
+     "name_ar": "بي إن سبورت 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
+      },
+      {
+       "sat": "Astra 1N 19.2E",
+       "tp": "12168.7 V 29700 DVB-S2"
+      },
+      {
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
+      },
+      {
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "beIN SPORTS Xtra 1",
+     "name_ar": "بي إن سبورت إكسترا 1",
+     "name_en": "beIN Sports Xtra 1",
+     "channel_id": "beinsportsxtra1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "12604.5 H 27500 DVB-S2 8PSK"
+      },
+      {
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    },
+    {
+     "name": "beIN SPORTS 1 EN",
+     "name_ar": "بي إن سبورت 1 إنجليزية",
+     "name_en": "beIN SPORTS 1 EN",
+     "channel_id": "beinsportsen1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "sat": "Es'hail 2 26.0E",
+       "tp": "10850 V 27500 DVB-S2"
+      }
+     ],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
    "venue": "American Express Community Stadium",
    "venue_ar": "ملعب مجتمع أمريكان إكسبريس",
    "referee": "Adam Herczeg",
@@ -6390,7 +5927,9 @@
     }
    },
    "source": "365scores.com",
-   "venue_ar_source": "same_venue:existing_row"
+   "venue_ar_source": "same_venue:existing_row",
+   "channel_source": "history:b07fbf59f0",
+   "channels_updated_at": "2026-12-18T04:06:15Z"
   },
   {
    "game_id": 4755305,
@@ -6406,13 +5945,27 @@
    "kickoff": "2026-12-20T16:30:00+02:00",
    "status": "scheduled",
    "countdown_seconds": 187175,
-   "channel": null,
-   "channel_ar": null,
-   "channel_en": null,
+   "channel": "إم بي سي شاهد رياضة",
+   "channel_ar": "إم بي سي شاهد رياضة",
+   "channel_en": "MBC Shahid Sports",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [],
-   "channels": [],
+   "channels": [
+    {
+     "name": "MBC Shahid Sports",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": "MBC Shahid Sports",
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
    "venue": "Europa-Park Stadion",
    "venue_ar": "ملعب أوروبا بارك",
    "referee": "Sven Jablonski",
@@ -6431,7 +5984,9 @@
     }
    },
    "source": "365scores.com",
-   "venue_ar_source": "same_venue:existing_row"
+   "venue_ar_source": "same_venue:existing_row",
+   "channel_source": "history:b07fbf59f0",
+   "channels_updated_at": "2026-12-18T04:06:15Z"
   },
   {
    "game_id": 4750749,
@@ -6449,7 +6004,7 @@
    "countdown_seconds": 189875,
    "channel": "بى ان سبورت 8 HD",
    "channel_ar": "بي إن سبورت 8 HD",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 8",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -6491,30 +6046,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 8 HD",
-       "transponder_id": "eutelsat-8-west-b-110542h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11054 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 8 HD",
-       "transponder_id": "es-hail-2-108100v",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -6556,7 +6093,7 @@
    "countdown_seconds": 192575,
    "channel": "ثمانية 3",
    "channel_ar": "ثمانية 3",
-   "channel_en": null,
+   "channel_en": "Thmanyah.3",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -6611,43 +6148,16 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Arabsat Badr 8",
-       "position": "26.0E",
-       "frequency": 11919.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "3/4",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "clear",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": true
+       "sat": "Arabsat Badr 8 26.0E",
+       "tp": "11919 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Badr 8",
-       "position": "26.0E",
-       "frequency": 12523.9,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Clear",
-       "service_name": "HD-KTV Sports",
-       "transponder_id": "badr-8-125239h",
-       "primary": true
+       "sat": "Badr 8 26.0E",
+       "tp": "12523.9 H 27500 DVB-S2"
       },
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.3,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Clear",
-       "service_name": "HD-KTV Sports",
-       "transponder_id": "eutelsat-8-west-b-110543v",
-       "primary": false
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11054.3 V 27500 DVB-S2"
       }
      ],
      "sources": []
@@ -6691,7 +6201,7 @@
    "countdown_seconds": 192575,
    "channel": "بي إن سبورت إكسترا 5",
    "channel_ar": "بي إن سبورت إكسترا 5",
-   "channel_en": null,
+   "channel_en": "beIN Sports Xtra 5",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -6733,30 +6243,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports Xtra 5",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10850.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports Xtra 5",
-       "transponder_id": "es-hail-2-108500h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10850 H 27500 DVB-S2"
       }
      ],
      "sources": []
@@ -6800,7 +6292,7 @@
    "countdown_seconds": 192575,
    "channel": "بي إن سبورت إكسترا 6",
    "channel_ar": "بي إن سبورت إكسترا 6",
-   "channel_en": null,
+   "channel_en": "beIN Sports Xtra 6",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -6842,30 +6334,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 12604.5,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports Xtra 6",
-       "transponder_id": "eutelsat-8-west-b-126045h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "12604.5 H 27500 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10850.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports Xtra 6",
-       "transponder_id": "es-hail-2-108500h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10850 H 27500 DVB-S2"
       }
      ],
      "sources": []
@@ -6909,7 +6383,7 @@
    "countdown_seconds": 192575,
    "channel": "بي إن سبورت إكسترا 3",
    "channel_ar": "بي إن سبورت إكسترا 3",
-   "channel_en": null,
+   "channel_en": "beIN Sports Xtra 3",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -6951,30 +6425,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.2,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports Xtra 3",
-       "transponder_id": "eutelsat-8-west-b-110542h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11054.2 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports Xtra 3",
-       "transponder_id": "es-hail-2-108100v",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -7007,7 +6463,7 @@
    "countdown_seconds": 192575,
    "channel": "بي إن سبورت 2",
    "channel_ar": "بي إن سبورت 2",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 2",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -7075,56 +6531,20 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 2 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Astra 1P",
-       "position": "19.2E",
-       "frequency": 11856.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "beIN Sport 2 HD",
-       "transponder_id": "astra-1p-118567v",
-       "primary": false
+       "sat": "Astra 1P 19.2E",
+       "tp": "11856.7 V 29700 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 2 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sport 2 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -7156,7 +6576,7 @@
    "countdown_seconds": 194375,
    "channel": "بي إن سبورت 1",
    "channel_ar": "بي إن سبورت 1",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 1",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -7276,108 +6696,36 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Astra 1N",
-       "position": "19.2E",
-       "frequency": 12168.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "astra-1n-121687v",
-       "primary": false
+       "sat": "Astra 1N 19.2E",
+       "tp": "12168.7 V 29700 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 12604.5,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports Xtra 1 HD",
-       "transponder_id": "eutelsat-8-west-b-126045h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "12604.5 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 12604.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "12604 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 11310.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "11310 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail 2",
-       "position": "26.0E",
-       "frequency": 10850.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Irdeto 2 VideoGuard",
-       "service_name": "beIN SPORTS EN 1",
-       "transponder_id": "es-hail-2-108500v",
-       "primary": true
+       "sat": "Es'hail 2 26.0E",
+       "tp": "10850 V 27500 DVB-S2"
       }
      ],
      "sources": []
@@ -7670,13 +7018,27 @@
    "kickoff": "2026-12-20T18:30:00+02:00",
    "status": "scheduled",
    "countdown_seconds": 194375,
-   "channel": null,
-   "channel_ar": null,
-   "channel_en": null,
+   "channel": "إم بي سي شاهد رياضة",
+   "channel_ar": "إم بي سي شاهد رياضة",
+   "channel_en": "MBC Shahid Sports",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [],
-   "channels": [],
+   "channels": [
+    {
+     "name": "MBC Shahid Sports",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": "MBC Shahid Sports",
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": null,
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "livefootballtv.info"
+     ]
+    }
+   ],
    "venue": "Stadion An der Alten Försterei",
    "venue_ar": "الملعب ان دير التن فوريستراي",
    "referee": "Florian Exner",
@@ -7695,7 +7057,9 @@
     }
    },
    "source": "365scores.com",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "channel_source": "history:b07fbf59f0",
+   "channels_updated_at": "2026-12-18T04:06:15Z"
   },
   {
    "game_id": 4732587,
@@ -7768,7 +7132,7 @@
    "countdown_seconds": 197975,
    "channel": "بى ان سبورت 3 HD",
    "channel_ar": "بي إن سبورت 3 HD",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 3",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -7810,30 +7174,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -7875,7 +7221,7 @@
    "countdown_seconds": 197975,
    "channel": "بى ان سبورت 3 HD",
    "channel_ar": "بي إن سبورت 3 HD",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 3",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -7917,30 +7263,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -8290,7 +7618,7 @@
    "countdown_seconds": 203375,
    "channel": "ثمانية",
    "channel_ar": "ثمانية",
-   "channel_en": null,
+   "channel_en": "Thmanyah 4K",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -8319,18 +7647,8 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Arabsat Badr 8",
-       "position": "26.0E",
-       "frequency": 12208.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "3/4",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": true,
-       "verified": true
+       "sat": "Arabsat Badr 8 26.0E",
+       "tp": "12208 V 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -8416,7 +7734,7 @@
    "countdown_seconds": 206975,
    "channel": "بى ان سبورت 3 HD",
    "channel_ar": "بي إن سبورت 3 HD",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 3",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -8458,30 +7776,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []
@@ -8522,7 +7822,7 @@
    "countdown_seconds": 274475,
    "channel": "قنوات ثمانية",
    "channel_ar": "قنوات ثمانية",
-   "channel_en": null,
+   "channel_en": "Thmanyah.1",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -8564,32 +7864,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Arabsat Badr 8",
-       "position": "26.0E",
-       "frequency": 11919.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "3/4",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "clear",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": true,
-       "verified": true
+       "sat": "Arabsat Badr 8 26.0E",
+       "tp": "11919 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Badr 8",
-       "position": "26.0E",
-       "frequency": 12016.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "3/4",
-       "standard": "DVB-S2",
-       "encryption": "Clear",
-       "service_name": "Thmanyah 1",
-       "transponder_id": "badr-8-120162v",
-       "primary": true,
-       "verified": true
+       "sat": "Badr 8 26.0E",
+       "tp": "12016.2 V 27500 DVB-S2"
       }
      ],
      "sources": []
@@ -8656,7 +7936,7 @@
    "countdown_seconds": 282575,
    "channel": "قنوات ثمانية",
    "channel_ar": "قنوات ثمانية",
-   "channel_en": null,
+   "channel_en": "Thmanyah.1",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -8698,32 +7978,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Arabsat Badr 8",
-       "position": "26.0E",
-       "frequency": 11919.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "3/4",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "clear",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": true,
-       "verified": true
+       "sat": "Arabsat Badr 8 26.0E",
+       "tp": "11919 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Badr 8",
-       "position": "26.0E",
-       "frequency": 12016.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "3/4",
-       "standard": "DVB-S2",
-       "encryption": "Clear",
-       "service_name": "Thmanyah 1",
-       "transponder_id": "badr-8-120162v",
-       "primary": true,
-       "verified": true
+       "sat": "Badr 8 26.0E",
+       "tp": "12016.2 V 27500 DVB-S2"
       }
      ],
      "sources": []
@@ -8790,7 +8050,7 @@
    "countdown_seconds": 293375,
    "channel": "بي إن سبورت 1",
    "channel_ar": "بي إن سبورت 1",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 1",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -8910,108 +8170,36 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Astra 1N",
-       "position": "19.2E",
-       "frequency": 12168.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "astra-1n-121687v",
-       "primary": false
+       "sat": "Astra 1N 19.2E",
+       "tp": "12168.7 V 29700 DVB-S2"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false
+       "sat": "Eutelsat 7 West A 7.3W",
+       "tp": "12245.2 V 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 12604.5,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports Xtra 1 HD",
-       "transponder_id": "eutelsat-8-west-b-126045h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "12604.5 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 12604.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "12604 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 11310.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "11310 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail 2",
-       "position": "26.0E",
-       "frequency": 10850.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Irdeto 2 VideoGuard",
-       "service_name": "beIN SPORTS EN 1",
-       "transponder_id": "es-hail-2-108500v",
-       "primary": true
+       "sat": "Es'hail 2 26.0E",
+       "tp": "10850 V 27500 DVB-S2"
       }
      ],
      "sources": []
@@ -9306,7 +8494,7 @@
    "countdown_seconds": 293375,
    "channel": "بى ان سبورت 3 HD",
    "channel_ar": "بي إن سبورت 3 HD",
-   "channel_en": null,
+   "channel_en": "beIN Sports MENA 3",
    "commentator": null,
    "commentator_ar": null,
    "satellites": [
@@ -9348,30 +8536,12 @@
      "kind": "tv",
      "satellites": [
       {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true
+       "sat": "Eutelsat 8 West B 8.0W",
+       "tp": "11013 H 27500 DVB-S2 8PSK"
       },
       {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 3 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false
+       "sat": "Es'hail-2 26.0E",
+       "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
      "sources": []

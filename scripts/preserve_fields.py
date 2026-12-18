@@ -5,10 +5,10 @@ from pathlib import Path
 FIELDS = ("channel","channel_ar","channel_en","platform","platform_ar","channel_source","satellites","satellites_worker","channels","channels_updated_at","commentator","commentator_ar","commentator_ar_source","commentators","referee","referee_ar","referee_ar_source","venue","venue_ar","venue_ar_source","lineups_available","lineups_365","lineups_worker","lineup_source","last5_home","last5_away","standings_home","standings_away","field_sources","field_proofs","home_ar","away_ar","home_logo","away_logo","sportmonks","lineups_sportmonks")
 def _filled(v): return not (v is None or v == "" or v == [] or v == {})
 def _mangled(v): return isinstance(v, str) and (" · " in v or v.strip() in ("تطبيق","معلق","قناة"))
-def merge_by_game_id(entries, previous_path):
+def merge_by_game_id(entries, previous_path, section="matches"):
     try: doc = json.loads(Path(previous_path).read_text(encoding="utf-8"))
     except (OSError, ValueError): return 0
-    rows = doc.get("matches") if isinstance(doc, dict) else None
+    rows = doc.get(section) if isinstance(doc, dict) else None
     if not isinstance(rows, list): return 0
     prev = {str(r.get("game_id")): r for r in rows if isinstance(r, dict) and r.get("game_id") is not None}
     kept = 0

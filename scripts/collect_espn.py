@@ -36,6 +36,7 @@ import urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from collect_matches import DATA_DIR, now_cairo, parse_iso, write_json  # noqa: E402
+from preserve_fields import merge_by_game_id  # noqa: E402
 from team_match import find_match  # noqa: E402
 from venue_names import venue_name_ar  # noqa: E402
 
@@ -524,7 +525,10 @@ def main() -> int:
             merge_game_details(game_details["games"], entries[index].get("game_id"), detail, event)
 
     if applied:
+        preserved = merge_by_game_id(entries, FIXTURES_PATH)
         write_json(FIXTURES_PATH, fixtures)
+        if preserved:
+            print(f"fixtures.json: محفوظ {preserved} حقل من النسخة السابقة")
         if isinstance(game_details, dict) and isinstance(game_details.get("games"), dict):
             write_json(GAME_DETAILS_PATH, game_details)
         print(f"fixtures.json: اتكمّل {applied} مباراة من ESPN")

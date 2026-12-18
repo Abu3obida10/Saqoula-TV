@@ -7,6 +7,10 @@ scripts/ و docs/data/ بس — ممنوع لمس app/.
 import csv, io, json, os, random, re, time, unicodedata, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from preserve_fields import merge_by_game_id  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "docs", "data")
 NOW = datetime.now(timezone.utc)
@@ -376,6 +380,11 @@ class Merger:
 
     def flush(self):
         if self.changed & {"fixtures", "results"}:
+            fx_path = os.path.join(DATA, "fixtures.json")
+            merge_by_game_id(self.fx.get("matches") or [], fx_path, section="matches")
+            merge_by_game_id(self.fx.get("results") or [], fx_path, section="results")
+            merge_by_game_id(self.rs.get("matches") or [], os.path.join(DATA, "results_recent.json"), section="matches")
+            merge_by_game_id(self.up.get("matches") or [], os.path.join(DATA, "fixtures_upcoming.json"), section="matches")
             self.fx["updated_at"] = isoc(NOW)
             if isinstance(self.fx.get("matches"), list):
                 self.fx["count"] = len(self.fx["matches"])

@@ -705,6 +705,7 @@ def collect_results(now: dt.datetime) -> int:
     for slot in by_competition.values():
         slot["rounds"] = sorted(slot["rounds"])
 
+    preserved = merge_by_game_id(entries, RESULTS_PATH)
     payload = {
         "updated_at": now.isoformat(),
         "window_days": PAST_DAYS,
@@ -717,6 +718,8 @@ def collect_results(now: dt.datetime) -> int:
         "matches": entries,
     }
     write_json(RESULTS_PATH, payload)
+    if preserved:
+        print(f"results: محفوظ {preserved} حقل (قنوات/أقمار/معلق/حكم)")
 
     def counted(field: str) -> int:
         return sum(1 for entry in entries if entry.get(field))

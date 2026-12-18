@@ -9,6 +9,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from preserve_fields import merge_by_game_id  # noqa: E402
 from sportmonks_api import *  # noqa: E402,F401,F403
 
 # ------------------------------------------------------------------ merge phase
@@ -213,6 +214,10 @@ def merge_fixtures_file(path: pathlib.Path, sm_items: list, stats: dict, keys=("
             matched = True
         if not matched:
             stats["unmatched"] += 1
+    for key, rows in targets:
+        preserved = merge_by_game_id(rows, path, section=key)
+        if preserved:
+            stats["fields_preserved"] = stats.get("fields_preserved", 0) + preserved
     if write_json_like(path, doc, original):
         stats["files_written"].append(path.name)
 

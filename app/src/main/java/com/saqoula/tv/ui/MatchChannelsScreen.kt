@@ -91,20 +91,67 @@ internal fun cleanMatchChannels(fixture: Fixture): List<MatchChannel> {
             !isBlockedChannelLabel(channel.nameEn) &&
             !isBlockedChannelLabel(channel.commentator)
     }
-    if (direct.isNotEmpty()) return direct
+    if (direct.isNotEmpty()) return dedupeMatchChannels(direct)
     val singleLabel = channelArabicLabel(fixture.channel) ?: cleanName(fixture.channelEn)
     if (isBlockedChannelLabel(fixture.channel) || isBlockedChannelLabel(singleLabel)) return emptyList()
     if (singleLabel.isNullOrBlank() && fixture.satellites.isEmpty()) return emptyList()
-    return listOf(
-        MatchChannel(
-            name = fixture.channel ?: singleLabel,
-            nameAr = singleLabel,
-            nameEn = fixture.channelEn,
-            platform = fixture.platformAr ?: fixture.platform,
-            commentator = fixture.commentator,
-            satellites = fixture.satellites,
+    return dedupeMatchChannels(
+        listOf(
+            MatchChannel(
+                name = fixture.channel ?: singleLabel,
+                nameAr = singleLabel,
+                nameEn = fixture.channelEn,
+                platform = fixture.platformAr ?: fixture.platform,
+                commentator = fixture.commentator,
+                satellites = fixture.satellites,
+            )
         )
     )
+}
+
+/** مفتاح الدمج: الاسم المعروض (عربي/إنجليزي) بعد توحيد الشكل — نفس القناة تبقى سطر واحد. */
+private fun channelMergeKey(channel: MatchChannel): String? {
+    val candidates = listOfNotNull(
+        cleanName(channel.nameAr),
+        channelArabicLabel(channel.nameEn),
+        channelArabicLabel(channel.name),
+        cleanName(channel.nameEn),
+        cleanName(channel.name),
+    )
+    val raw = candidates.firstOrNull { !it.isNullOrBlank() } ?: return null
+    return raw.lowercase()
+        .replace("beinsports", "bein sports")
+        .replace("bein sport ", "bein sports ")
+        .replace(Regex("\\b(hd|fhd|uhd)\\b"), "")
+        .replace(Regex("[\\s\\-_]+"), " ")
+        .trim()
+        .ifBlank { null }
+}
+
+/** دمج القنوات المكررة بنفس الاسم (عربي/إنجليزي) في قناة واحدة مع كل أقمارها. */
+internal fun dedupeMatchChannels(items: List<MatchChannel>): List<MatchChannel> {
+    val merged = LinkedHashMap<String, MatchChannel>()
+    for (channel in items) {
+        val key = channelMergeKey(channel) ?: continue
+        val existing = merged[key]
+        if (existing == null) {
+            merged[key] = channel
+        } else {
+            val satellites = (existing.satellites + channel.satellites)
+                .filter { !it.sat.isNullOrBlank() || !it.tp.isNullOrBlank() }
+                .distinctBy { "${it.sat.orEmpty()}|${it.tp.orEmpty()}" }
+            merged[key] = existing.copy(
+                name = existing.name ?: channel.name,
+                nameAr = existing.nameAr ?: channel.nameAr,
+                nameEn = existing.nameEn ?: channel.nameEn,
+                platform = existing.platform ?: channel.platform,
+                commentator = existing.commentator ?: channel.commentator,
+                kind = existing.kind ?: channel.kind,
+                satellites = satellites,
+            )
+        }
+    }
+    return merged.values.toList()
 }
 
 @Composable
