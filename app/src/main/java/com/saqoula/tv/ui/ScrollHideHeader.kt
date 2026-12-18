@@ -61,9 +61,10 @@ fun Modifier.collapseOnScroll(hidden: Boolean): Modifier {
 fun CollapsibleBand(
     listState: LazyListState,
     modifier: Modifier = Modifier,
+    forceExpanded: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val hidden = rememberHeaderHidden(listState)
+    val hidden = rememberHeaderHidden(listState) && !forceExpanded
     var fullPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     if (fullPx == 0) {

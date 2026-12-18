@@ -43,6 +43,7 @@ data class Fixture(
     val channels: List<MatchChannel> = emptyList(),
     val commentator: String? = null,
     val venue: String? = null,
+    val referee: String? = null,
     val gameTime: String? = null,
     val fetchedAt: String? = null,
     val goals: List<MatchGoal> = emptyList(),
@@ -109,6 +110,7 @@ object FixturesRepository {
                 channels = channelsFrom(item),
                 commentator = textOrNull(item, "commentator_ar", "commentator", "comment"),
                 venue = textOrNull(item, "venue_ar", "venue", "stadium_ar", "stadium"),
+                referee = textOrNull(item, "referee_ar", "referee", "referee_name"),
                 gameTime = textOrNull(item, "game_time", "gameTime", "live_time", "clock", "minute_text")
                     ?: intOrNull(item, "minute")?.toString(),
                 fetchedAt = textOrNull(item, "fetched_at", "fetchedAt") ?: stamp,

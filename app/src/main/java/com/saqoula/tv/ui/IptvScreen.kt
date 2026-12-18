@@ -32,6 +32,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,6 +51,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -133,7 +135,9 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
     var selectedId by remember { mutableStateOf<String?>(null) }
     var groupId by remember { mutableStateOf(IptvRepository.ALL_GROUPS) }
     var query by remember { mutableStateOf(starter) }
+    var appliedQuery by remember { mutableStateOf(starter) }
     var searchOpen by remember { mutableStateOf(starter.isNotEmpty()) }
+    var searchFocused by remember { mutableStateOf(false) }
     var rows by remember { mutableStateOf<List<IptvRow>>(emptyList()) }
     var hasMore by remember { mutableStateOf(false) }
     var searchCapped by remember { mutableStateOf(false) }
@@ -150,6 +154,14 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
     val listState = rememberLazyListState()
     rememberTvListFocus(listState)
     val firstChannelFocus = remember { FocusRequester() }
+
+    // 0.90.30: البحث بيتطبق بعد آخر حرف بـ250ms (debounce) والنص بيفضل في الحقل.
+    LaunchedEffect(query) {
+        val clean = query.trim()
+        if (clean == appliedQuery.trim()) return@LaunchedEffect
+        if (clean.isNotEmpty()) delay(250)
+        appliedQuery = clean
+    }
 
     // أول قراءة: الفهرس القديم (والقائمة القديمة لو موجودة) وبعدين السجل.
     LaunchedEffect(Unit) {
@@ -236,6 +248,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                 selectedId = created.id
                                 groupId = IptvRepository.ALL_GROUPS
                                 query = ""
+                                appliedQuery = ""
                                 searchOpen = false
                                 firstPageTick = 0
                                 reloadToken += 1
@@ -316,6 +329,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                             selectedId = created.id
                             groupId = IptvRepository.ALL_GROUPS
                             query = ""
+                            appliedQuery = ""
                             searchOpen = false
                             firstPageTick = 0
                             reloadToken += 1
@@ -483,6 +497,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
         selectedId = id
         groupId = IptvRepository.ALL_GROUPS
         query = ""
+        appliedQuery = ""
         searchOpen = false
         firstPageTick = 0
         mode = IptvMode.Browser
@@ -504,7 +519,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
         }
     }
 
-    LaunchedEffect(mode, selectedId, groupId, query, reloadToken, visibleKey) {
+    LaunchedEffect(mode, selectedId, groupId, appliedQuery, reloadToken, visibleKey) {
         if (mode != IptvMode.Browser) return@LaunchedEffect
         generation += 1
         val mine = generation
@@ -512,11 +527,13 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
         loadingMore = false
         readError = null
         indexMissing = false
-        rows = emptyList()
-        hasMore = false
-        searchCapped = false
+        // 0.90.30: لما النص يتغير بس، النتايج القديمة تفضل ظاهرة لحد ما الجديدة توصل.
+        if (appliedQuery.isBlank()) {
+            rows = emptyList()
+            hasMore = false
+            searchCapped = false
+        }
         try {
-            if (query.isNotBlank()) delay(300)
             val wanted = visible
             val load = withTimeoutOrNull(PAGE_TIMEOUT_MS) {
                 if (wanted.isEmpty()) {
@@ -538,7 +555,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                 sources = wanted,
                                 selectedId = selectedId,
                                 groupId = groupId,
-                                query = query,
+                                query = appliedQuery,
                                 start = 0,
                                 size = IptvRepository.PAGE_SIZE,
                             ),
@@ -558,7 +575,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                 load == null -> readError = TIMEOUT_MESSAGE
                 !load.present -> indexMissing = true
                 page == null -> readError = READ_FAILED_MESSAGE
-                page.rows.isEmpty() && query.isBlank() && expected > 0 -> {
+                page.rows.isEmpty() && appliedQuery.isBlank() && expected > 0 -> {
                     readError = READ_FAILED_MESSAGE
                 }
 
@@ -588,7 +605,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                 val from = rows.size
                 val wantedSelected = selectedId
                 val wantedGroup = groupId
-                val wantedQuery = query
+                val wantedQuery = appliedQuery
                 loadingMore = true
                 try {
                     val page = withTimeoutOrNull(PAGE_TIMEOUT_MS) {
@@ -617,8 +634,16 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
 
     LaunchedEffect(firstPageTick) {
         if (firstPageTick <= 0) return@LaunchedEffect
+        // 0.90.30: ممنوع سرقة الفوكس من حقل البحث — ده كان سبب إن البحث يقف
+        // بعد أول حرف (النتيجة توصل → الفوكس ينط لأول قناة).
+        if (searchOpen || searchFocused) return@LaunchedEffect
         delay(80)
         runCatching { firstChannelFocus.requestFocus() }
+    }
+
+    // 0.90.30: نتيجة بحث/تغيير مصدر جديدة تبدأ من أول القايمة والهيدر مفتوح.
+    LaunchedEffect(appliedQuery, selectedId, groupId) {
+        runCatching { listState.scrollToItem(0) }
     }
 
     BackHandler(enabled = playing == null && busyId == null && !importBusy && !testing) {
@@ -767,7 +792,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
 
                     IptvMode.Browser -> {
                         val current = sources.firstOrNull { it.id == selectedId }
-                        CollapsibleBand(listState = listState) {
+                        CollapsibleBand(listState = listState, forceExpanded = searchOpen) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -804,12 +829,21 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                 )
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                if (searchOpen) SearchFieldBar(query = query, onQuery = { query = it })
+                                if (searchOpen) {
+                                    SearchFieldBar(
+                                        query = query,
+                                        onQuery = { query = it },
+                                        onFocus = { searchFocused = it },
+                                    )
+                                }
                                 BarButton(
                                     label = if (searchOpen) "قفل البحث" else "بحث",
                                     onAction = {
                                         searchOpen = !searchOpen
-                                        if (!searchOpen) query = ""
+                                        if (!searchOpen) {
+                                            query = ""
+                                            appliedQuery = ""
+                                        }
                                     },
                                 )
                                 if (current != null) {
@@ -1121,12 +1155,16 @@ private fun BarButton(
 
 /** حقل البحث بنفس ارتفاع الشريط (28dp) وخط 11sp. */
 @Composable
-private fun SearchFieldBar(query: String, onQuery: (String) -> Unit) {
+private fun SearchFieldBar(
+    query: String,
+    onQuery: (String) -> Unit,
+    onFocus: (Boolean) -> Unit = {},
+) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     Box(
         modifier = Modifier
-            .width(180.dp)
+            .width(220.dp)
             .height(IPTV_BAR_HEIGHT)
             .background(CardNavyHigh, IPTV_SMALL_RADIUS)
             .border(2.dp, Gold, IPTV_SMALL_RADIUS)
@@ -1142,7 +1180,14 @@ private fun SearchFieldBar(query: String, onQuery: (String) -> Unit) {
             singleLine = true,
             textStyle = TextStyle(color = SoftWhite, fontSize = 11.sp),
             cursorBrush = SolidColor(Gold),
-            modifier = Modifier.fillMaxWidth().focusRequester(focus),
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.None,
+                autoCorrect = false,
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .focusRequester(focus)
+                .onFocusChanged { onFocus(it.isFocused) },
         )
     }
 }

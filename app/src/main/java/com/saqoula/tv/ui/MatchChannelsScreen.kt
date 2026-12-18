@@ -2,6 +2,7 @@ package com.saqoula.tv.ui
 
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.heightIn
 
 import androidx.compose.ui.draw.clipToBounds
 
@@ -53,6 +54,10 @@ import com.saqoula.tv.ui.theme.SoftWhite
  * بالقمر والتردد والمعلق والمنصة، ومعاها زر «شاهد» لكل قناة (ChannelWatchRow).
  * اتشالت منها صفوف التنقّل الغلط اللي المتصفح سحبها من صفحات المواقع (المباريات ·
  * الفيديوهات · الأخبار · الترتيب · الانتقالات · الإعدادات …) والعدّاد بقى العدد الحقيقي.
+ *
+ * 0.90.30: الكارت بقى بعرض الشاشة كلها ويتمدّد لما القنوات قليلة (قناة واحدة = الكارت
+ * واخد كل الارتفاع) ومفيش فراغ أزرق كبير، وتحته تفاصيل الماتش (الملعب · الحكم · الموعد)
+ * وزر «شاهد» كبير.
  */
 
 /** عناوين أقسام وتنقّل وحاجات مش قنوات خالص — مستخدمة في الشاشة والسكريبتات. */
@@ -202,55 +207,80 @@ fun MatchChannelsScreen(
                 .padding(horizontal = 8.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-CollapsibleBand(listState = listState) {
-                        Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(42.dp)
-                    .zIndex(1f)
-                    .clipToBounds()
-                    .background(DeepNavy)
-                    .padding(horizontal = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
-            ) {
-                ChipButton(label = "رجوع", onAction = onBack)
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "قنوات المباراة",
-                        color = Gold,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = if (matchTitle.isBlank()) {
-                            "كل القنوات الناقلة للماتش ده"
-                        } else {
-                            "$matchTitle • ${ltr(channels.size.toString())} قناة"
-                        },
-                        color = Muted,
-                        fontSize = 11.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+            CollapsibleBand(listState = listState) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(42.dp)
+                        .zIndex(1f)
+                        .clipToBounds()
+                        .background(DeepNavy)
+                        .padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
+                ) {
+                    ChipButton(label = "رجوع", onAction = onBack)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "قنوات المباراة",
+                            color = Gold,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = if (matchTitle.isBlank()) {
+                                "كل القنوات الناقلة للماتش ده"
+                            } else {
+                                "$matchTitle • ${ltr(channels.size.toString())} قناة"
+                            },
+                            color = Muted,
+                            fontSize = 11.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
-            }
             }
 
             when {
-                loading -> Text(
-                    text = "بنجيب قنوات الماتش…",
-                    color = Muted,
-                    fontSize = 13.sp,
-                )
+                loading -> Box(
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "بنجيب قنوات الماتش…",
+                        color = Muted,
+                        fontSize = 13.sp,
+                    )
+                }
 
-                channels.isEmpty() -> Text(
-                    text = "القناة لسه مش معلنة — ارجع لصفحة المباراة",
-                    color = Muted,
-                    fontSize = 13.sp,
-                )
+                channels.isEmpty() -> Box(
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "القناة لسه مش معلنة — ارجع لصفحة المباراة",
+                        color = Muted,
+                        fontSize = 13.sp,
+                    )
+                }
+
+                channels.size <= 3 -> Column(
+                    modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                    verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+                ) {
+                    channels.forEachIndexed { index, channel ->
+                        MatchChannelCard(
+                            fixture = current,
+                            index = index,
+                            total = channels.size,
+                            channel = channel,
+                            modifier = Modifier.fillMaxWidth().weight(1f),
+                        )
+                    }
+                }
 
                 else -> LazyColumn(
                     state = listState,
@@ -259,7 +289,13 @@ CollapsibleBand(listState = listState) {
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
                     itemsIndexed(channels) { index, channel ->
-                        MatchChannelCard(index = index, channel = channel)
+                        MatchChannelCard(
+                            fixture = current,
+                            index = index,
+                            total = channels.size,
+                            channel = channel,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 112.dp),
+                        )
                     }
                 }
             }
@@ -268,59 +304,118 @@ CollapsibleBand(listState = listState) {
 }
 
 @Composable
-private fun MatchChannelCard(index: Int, channel: MatchChannel) {
+private fun MatchChannelCard(
+    fixture: Fixture?,
+    index: Int,
+    total: Int,
+    channel: MatchChannel,
+    modifier: Modifier = Modifier,
+) {
     val isApp = channel.kind == "app"
-    val label = channelArabicLabel(channel.name) ?: channel.nameAr ?: cleanName(channel.nameEn)
+    val label = (channel.name ?: channel.nameAr ?: channel.nameEn)?.trim().orEmpty()
     val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = modifier
             .background(CardNavy, shape)
             .border(1.dp, Line, shape)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        if (!label.isNullOrBlank()) {
-            ChannelWatchRow(
-                name = channel.name ?: label,
-                nameEn = channel.nameEn,
-                satellite = null,
-            )
-        }
-        val details = listOfNotNull(
-            cleanName(channel.commentator)?.let { "المعلق: $it" },
-            cleanName(channel.platform)?.let { "المنصة: $it" } ?: if (isApp) "منصة" else null,
-        ).joinToString(" · ")
-        if (details.isNotBlank()) {
-            Text(
-                text = refLtr(details),
-                color = SoftWhite,
-                fontSize = 11.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        channel.satellites.forEach { satellite ->
-            val line = listOfNotNull(satellite.sat, satellite.tp)
-                .filter { it.isNotBlank() }
-                .joinToString(" · ")
-            if (line.isNotBlank()) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (total > 1) {
+                    Text(
+                        text = ltr("${index + 1}"),
+                        color = Gold,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                    )
+                }
                 Text(
-                    text = refLtr(line),
-                    color = Muted,
-                    fontSize = 11.sp,
+                    text = label.ifBlank { "قناة الماتش" },
+                    color = SoftWhite,
+                    fontSize = if (total == 1) 22.sp else 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            val details = listOfNotNull(
+                cleanName(channel.commentator)?.let { "المعلق: $it" },
+                cleanName(channel.platform)?.let { "المنصة: $it" } ?: if (isApp) "منصة" else null,
+            ).joinToString(" · ")
+            if (details.isNotBlank()) {
+                Text(
+                    text = refLtr(details),
+                    color = SoftWhite,
+                    fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            channel.satellites.forEach { satellite ->
+                val line = listOfNotNull(satellite.sat, satellite.tp)
+                    .filter { it.isNotBlank() }
+                    .joinToString(" · ")
+                if (line.isNotBlank()) {
+                    Text(
+                        text = refLtr(line),
+                        color = Muted,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            val matchInfo = matchInfoLines(fixture)
+            if (matchInfo.isNotEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    matchInfo.forEach { line ->
+                        Text(
+                            text = line,
+                            color = Gold,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            }
         }
-        if (channel.satellites.isEmpty() && details.isBlank() && !isApp) {
-            Text(
-                text = "القمر والتردد لسه مش معلنين",
-                color = Muted,
-                fontSize = 11.sp,
-                maxLines = 1,
-            )
-        }
+        ChannelWatchBigButton(
+            name = channel.name ?: label,
+            nameEn = channel.nameEn,
+            modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+        )
     }
+}
+
+/** تفاصيل الماتش تحت الكارت: الملعب · الحكم · الموعد — وأي حقل ناقص سطره يختفي. */
+private fun matchInfoLines(fixture: Fixture?): List<String> {
+    if (fixture == null) return emptyList()
+    val out = ArrayList<String>()
+    cleanName(fixture.venue)?.let { out.add(refLtr("الملعب: $it")) }
+    cleanName(fixture.referee)?.let { out.add(refLtr("الحكم: $it")) }
+    fixtureKickoffLine(fixture)?.let { out.add("الموعد: $it") }
+    return out
+}
+
+private fun fixtureKickoffLine(fixture: Fixture): String? {
+    val raw = fixture.kickoff?.trim().orEmpty()
+    if (raw.isEmpty()) return null
+    return runCatching {
+        val zoned = java.time.OffsetDateTime.parse(raw).inCairo()
+        refLtr(matchFullFormat.format(zoned))
+    }.getOrNull()
 }

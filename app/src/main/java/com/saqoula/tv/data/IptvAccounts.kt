@@ -241,7 +241,11 @@ object IptvSources {
             val source = sources.firstOrNull { it.id == selectedId }
                 ?: return IptvRows(emptyList(), false)
             val groups: Set<Int>? =
-                if (groupId == IptvRepository.ALL_GROUPS) null else setOf(groupId)
+                if (groupId == IptvRepository.ALL_GROUPS || query.isNotBlank()) {
+                    null
+                } else {
+                    setOf(groupId)
+                }
             val page = IptvRepository.page(context, source.id, groups, query, start, size)
             return IptvRows(
                 rows = page.channels.map { IptvRow(it, source.id, source.slot) },
@@ -292,12 +296,11 @@ object IptvSources {
         size: Int,
     ): IptvRows {
         val wanted = start + size
-        val perSource = wanted.coerceAtMost(IptvRepository.PAGE_SIZE * 2).coerceAtLeast(size)
         val collected = ArrayList<IptvRow>(wanted)
         var capped = false
         for (source in sources) {
             if (source.total <= 0) continue
-            val page = IptvRepository.page(context, source.id, null, query, 0, perSource)
+            val page = IptvRepository.page(context, source.id, null, query, 0, wanted)
             if (page.searchCapped || page.hasMore) capped = true
             page.channels.forEach { collected.add(IptvRow(it, source.id, source.slot)) }
             if (collected.size >= wanted) break

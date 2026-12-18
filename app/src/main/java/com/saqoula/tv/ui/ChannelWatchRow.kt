@@ -622,3 +622,35 @@ private fun DialogButton(label: String, strong: Boolean, onAction: () -> Unit) {
         )
     }
 }
+
+
+/** 0.90.30: زر «شاهد» كبير لكارت قنوات المباراة — نفس مسار البحث والتشغيل بتاع ChannelWatchRow. */
+@Composable
+internal fun ChannelWatchBigButton(
+    name: String?,
+    nameEn: String?,
+    modifier: Modifier = Modifier,
+) {
+    val label = channelArabicLabel(name) ?: cleanName(nameEn) ?: return
+    WatchScaffold(name = name, nameEn = nameEn, label = label) { busy, onWatch, _ ->
+        var focused by remember { mutableStateOf(false) }
+        val shape = RoundedCornerShape(10.dp)
+        Box(
+            modifier = modifier
+                .height(48.dp)
+                .background(if (focused) Gold else Gold.copy(alpha = 0.20f), shape)
+                .border(if (focused) 2.dp else 1.dp, Gold, shape)
+                .onFocusChanged { focused = it.isFocused }
+                .clickable { onWatch() },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = if (busy) "بندوّر على القناة…" else "شاهد",
+                color = if (focused) CardNavy else Gold,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+            )
+        }
+    }
+}

@@ -2,11 +2,14 @@ package com.saqoula.tv.data
 
 import android.content.Context
 import java.io.BufferedOutputStream
+import java.io.BufferedReader
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
+import java.io.InputStreamReader
+import java.io.Reader
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
@@ -160,12 +163,16 @@ internal class IptvIndexWriter(private val dir: File) {
  * عميل Xtream Codes بالـAPI الرسمي:
  *   GET {host}/player_api.php?username=&password=       → user_info + server_info
  *   GET ...&action=get_live_categories                   → الجروبات
- *   GET ...&action=get_live_streams&category_id=<id>     → قنوات الجروب
+ *   GET ...&action=get_live_streams                      → كل القنوات
+ *   GET ...&action=get_live_streams&category_id=<id>     → قنوات الجروب (احتياطي)
  *   الرابط النهائي: {host}/live/{user}/{pass}/{stream_id}.m3u8 (أو .ts حسب output)
  *
- * ليه جروب جروب مش نداء واحد: بعض الحسابات فيها عشرات الآلاف من القنوات، ورد واحد
- * بحجم 20 ميجا على جهاز برام 1 جيجا وheap 192 ميجا معناه خطر OutOfMemory. السحب
- * جروب جروب بيخلي الذاكرة ثابتة صغيرة، وبيعطينا عدّاد حقيقي للتقدم.
+ * 0.90.30: النداء بقى get_live_streams مرة واحدة (من غير category_id) وبنقرا الرد
+ * كـstream عنصر عنصر بدل ما نحمّل الرد كله في الذاكرة. كده:
+ *  - كل القنوات بتيجي حتى اللي جروبها مش موجود في get_live_categories،
+ *  - ومفيش سقف 24 ميجا بيرمي جروب كامل (كان أصل «عدد القنوات أقل من تطبيق التليفون»)،
+ *  - والذاكرة ثابتة صغيرة على جهاز 1 جيجا رام.
+ * لو النداء الكامل فشل أو رجع فاضي، بنرجع لطريقة جروب-جروب زي الأول.
  *
  * مهلة 15 ثانية لكل نداء (اتصال وقراءة)، ومحاولة تانية لو الشبكة فصلت. كلمة السر
  * مش بتتكتب في الفهرس — الرابط بيتحفظ وفيه PWD_PLACEHOLDER وبتتبدل وقت التشغيل
@@ -175,7 +182,8 @@ object XtreamSource {
 
     const val TIMEOUT_MS = 15_000
 
-    private const val MAX_BODY_BYTES = 24 * 1024 * 1024
+    private const val MAX_BODY_BYTES = 32 * 1024 * 1024
+    private const val MAX_ITEM_CHARS = 2 * 1024 * 1024
     private const val USER_AGENT = "SaqoulaTV/0.50"
 
     private const val SERVER_MESSAGE = "السيرفر مش رد — اتأكد من العنوان والإنترنت وجرّب تاني"
@@ -253,50 +261,74 @@ object XtreamSource {
         val writer = runCatching { IptvIndexWriter(dir) }.getOrNull()
             ?: return@withContext Result.Error(WRITE_FAILED)
 
-        val categories = readArray(get("$base&action=get_live_categories"))
         val groupNames = LinkedHashMap<String, String>()
-        for (index in 0 until categories.length()) {
-            val item = categories.optJSONObject(index) ?: continue
+        streamArray("$base&action=get_live_categories") { item ->
             val id = item.optString("category_id").trim()
-            if (id.isEmpty()) continue
-            groupNames[id] = item.optString("category_name").trim().ifBlank { IPTV_GENERAL_GROUP }
+            if (id.isNotEmpty()) {
+                groupNames[id] = item.optString("category_name").trim().ifBlank { IPTV_GENERAL_GROUP }
+            }
         }
 
-        val consume: (JSONArray) -> Unit = { streams ->
-            for (index in 0 until streams.length()) {
-                val item = streams.optJSONObject(index) ?: continue
-                val type = item.optString("stream_type").ifBlank { "live" }
-                if (!type.equals("live", true)) continue
-                val streamId = item.optString("stream_id").trim().ifBlank {
-                    item.optString("num").trim()
-                }
-                if (streamId.isEmpty()) continue
-                val name = item.optString("name").trim().ifBlank { "قناة $streamId" }
-                val group = groupNames[item.optString("category_id").trim()]
-                    ?: IPTV_GENERAL_GROUP
-                val logo = item.optString("stream_icon").trim().ifBlank { null }
-                writer.add(name, group, logo, liveUrl(host, user, streamId, ext))
+        val seen = HashSet<String>()
+        var lastPercent = -1
+        val report: (Int) -> Unit = { value ->
+            val clamped = value.coerceIn(0, 99)
+            if (clamped != lastPercent) {
+                lastPercent = clamped
+                runCatching { onProgress(clamped, writer.total) }
             }
+        }
+
+        val addStream: (JSONObject, String) -> Unit = { item, defaultGroup ->
+            val type = item.optString("stream_type").trim().lowercase(Locale.ROOT)
+            if (type == "radio") return@addStream
+            val streamId = item.optString("stream_id").trim().ifBlank {
+                item.optString("num").trim()
+            }
+            if (streamId.isEmpty() || !seen.add(streamId)) return@addStream
+            val name = item.optString("name").trim().ifBlank { "قناة $streamId" }
+            val group = groupNames[item.optString("category_id").trim()] ?: defaultGroup
+            val logo = item.optString("stream_icon").trim().ifBlank { null }
+            writer.add(name, group, logo, liveUrl(host, user, streamId, ext))
         }
 
         try {
-            if (groupNames.isEmpty()) {
-                consume(readArray(get("$base&action=get_live_streams")))
-                onProgress(95, writer.total)
-            } else {
-                var done = 0
-                for (categoryId in groupNames.keys) {
-                    val body = get(
-                        "$base&action=get_live_streams&category_id=${pathEncode(categoryId)}",
-                    )
-                    if (body.code in 200..299) consume(readArray(body))
-                    done += 1
-                    onProgress((done * 95 / groupNames.size).coerceIn(0, 99), writer.total)
+            val liveHttp = streamArray(
+                url = "$base&action=get_live_streams",
+                onProgress = { percent -> report(percent * 80 / 100) },
+            ) { item -> addStream(item, IPTV_GENERAL_GROUP) }
+
+            // احتياطي: لو النداء الكامل فشل أو رجع فاضي، نجرب جروب جروب زي الأول.
+            if (liveHttp.code !in 200..299 || writer.total == 0) {
+                if (groupNames.isNotEmpty()) {
+                    var done = 0
+                    for ((categoryId, categoryName) in groupNames) {
+                        val body = get(
+                            "$base&action=get_live_streams&category_id=${pathEncode(categoryId)}",
+                        )
+                        if (body.code in 200..299) {
+                            val streams = readArray(body)
+                            for (index in 0 until streams.length()) {
+                                streams.optJSONObject(index)?.let { item ->
+                                    addStream(item, categoryName)
+                                }
+                            }
+                        }
+                        done += 1
+                        report(80 + (done * 19 / groupNames.size))
+                    }
                 }
-            }
-            // بعض السيرفرات بتتجاهل category_id — لو طلع صفر بنجرب من غير فلتر.
-            if (writer.total == 0) {
-                consume(readArray(get("$base&action=get_live_streams")))
+                if (writer.total == 0) {
+                    val retry = get("$base&action=get_live_streams")
+                    if (retry.code in 200..299) {
+                        val streams = readArray(retry)
+                        for (index in 0 until streams.length()) {
+                            streams.optJSONObject(index)?.let { item ->
+                                addStream(item, IPTV_GENERAL_GROUP)
+                            }
+                        }
+                    }
+                }
             }
             if (writer.total == 0) {
                 writer.abort()
@@ -332,6 +364,158 @@ object XtreamSource {
             runCatching { JSONObject(body).optJSONArray("data") ?: JSONArray() }
                 .getOrDefault(JSONArray())
         }
+    }
+
+    /**
+     * قراءة رد الـAPI اللي هو array من objects عنصر عنصر من الـstream (من غير ما
+     * الرد كله يتخزن في الذاكرة). لو الرد متغلّف في object زي {"data": [...]} بنقراه
+     * كله بسقف 32 ميجا وناخد data. بيرجع Http بكود 0 لو القراءة نفسها فشلت.
+     */
+    internal fun parseJsonArray(
+        reader: Reader,
+        totalBytes: Long = -1L,
+        bytesRead: () -> Long = { -1L },
+        onProgress: (Int) -> Unit = {},
+        onItem: (JSONObject) -> Unit,
+    ): Boolean {
+        val buffered = if (reader is BufferedReader) reader else BufferedReader(reader, 1 shl 16)
+        var first = buffered.read()
+        while (first >= 0 && first.toChar().isWhitespace()) first = buffered.read()
+        if (first < 0) return false
+        if (first.toChar() == '{') {
+            val builder = StringBuilder()
+            builder.append('{')
+            val chunk = CharArray(1 shl 15)
+            var total = 1
+            while (true) {
+                val read = buffered.read(chunk)
+                if (read <= 0) break
+                total += read
+                if (total > MAX_BODY_BYTES) return false
+                builder.append(chunk, 0, read)
+            }
+            val root = runCatching { JSONObject(builder.toString()) }.getOrNull() ?: return false
+            val array = root.optJSONArray("data") ?: return false
+            for (index in 0 until array.length()) {
+                array.optJSONObject(index)?.let(onItem)
+            }
+            return true
+        }
+        if (first.toChar() != '[') return false
+        val objectText = StringBuilder(512)
+        var depth = 0
+        var inString = false
+        var escape = false
+        val chunk = CharArray(1 shl 14)
+        var processed = 0L
+        var nextReport = 64 * 1024L
+        while (true) {
+            val read = buffered.read(chunk)
+            if (read <= 0) break
+            processed += read
+            for (index in 0 until read) {
+                val c = chunk[index]
+                if (depth == 0) {
+                    if (c == '{') {
+                        depth = 1
+                        inString = false
+                        escape = false
+                        objectText.setLength(0)
+                        objectText.append(c)
+                    }
+                    continue
+                }
+                objectText.append(c)
+                if (inString) {
+                    when {
+                        escape -> escape = false
+                        c == '\\' -> escape = true
+                        c == '"' -> inString = false
+                    }
+                    continue
+                }
+                when (c) {
+                    '"' -> inString = true
+                    '{', '[' -> depth++
+                    '}', ']' -> {
+                        depth--
+                        if (depth == 0) {
+                            val text = objectText.toString()
+                            objectText.setLength(0)
+                            if (c == '}') {
+                                val obj = runCatching { JSONObject(text) }.getOrNull()
+                                if (obj != null) onItem(obj)
+                            }
+                        }
+                    }
+                }
+                if (objectText.length > MAX_ITEM_CHARS) {
+                    objectText.setLength(0)
+                    depth = 0
+                    inString = false
+                    escape = false
+                }
+            }
+            if (processed >= nextReport) {
+                nextReport = processed + 64 * 1024L
+                if (totalBytes > 0L) {
+                    val count = bytesRead()
+                    val bytes = if (count > 0L) count else processed
+                    onProgress(((bytes * 100L) / totalBytes).toInt().coerceIn(0, 99))
+                }
+            }
+        }
+        return true
+    }
+
+    private fun streamArray(
+        url: String,
+        onProgress: (Int) -> Unit = {},
+        onItem: (JSONObject) -> Unit,
+    ): Http {
+        var last = Http(0, null)
+        repeat(2) {
+            var connection: HttpURLConnection? = null
+            try {
+                connection = (URL(url).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = TIMEOUT_MS
+                    readTimeout = TIMEOUT_MS
+                    instanceFollowRedirects = true
+                    setRequestProperty("User-Agent", USER_AGENT)
+                    setRequestProperty("Accept", "application/json")
+                }
+                val code = connection.responseCode
+                if (code !in 200..299) {
+                    last = Http(code, null)
+                    if (code !in 500..599) return last
+                    return@repeat
+                }
+                val totalBytes = connection.contentLengthLong
+                val counter = CountingInputStream(connection.inputStream)
+                val ok = runCatching {
+                    counter.use { stream ->
+                        parseJsonArray(
+                            reader = InputStreamReader(stream, Charsets.UTF_8),
+                            totalBytes = totalBytes,
+                            bytesRead = { counter.count },
+                            onProgress = onProgress,
+                            onItem = onItem,
+                        )
+                    }
+                }.getOrDefault(false)
+                if (!ok) {
+                    last = Http(0, null)
+                    return@repeat
+                }
+                return Http(code, null)
+            } catch (error: Exception) {
+                last = Http(0, null)
+            } finally {
+                runCatching { connection?.disconnect() }
+            }
+        }
+        return last
     }
 
     private fun get(url: String): Http {
@@ -402,4 +586,25 @@ object XtreamSource {
 
     private fun pathEncode(value: String): String =
         runCatching { URLEncoder.encode(value, "UTF-8").replace("+", "%20") }.getOrDefault(value)
+
+    private class CountingInputStream(private val source: InputStream) : InputStream() {
+        var count: Long = 0L
+            private set
+
+        override fun read(): Int {
+            val value = source.read()
+            if (value >= 0) count += 1
+            return value
+        }
+
+        override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+            val read = source.read(buffer, offset, length)
+            if (read > 0) count += read
+            return read
+        }
+
+        override fun close() {
+            source.close()
+        }
+    }
 }
