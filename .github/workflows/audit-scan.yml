@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/audit-scan.yml'
       - 'scripts/audit_screens_scan.py'
+      - 'scripts/audit_details.py'
 permissions:
   contents: write
 jobs:
@@ -16,16 +17,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Pull current main app
+        run: |
+          git fetch origin main
+          git checkout origin/main -- app
       - name: Scan
         run: python scripts/audit_screens_scan.py > /tmp/scan_out.txt
+      - name: Details
+        run: python scripts/audit_details.py > /tmp/details_out.txt
+      - name: Zip source
+        run: |
+          rm -f screens-src.zip
+          zip -qr screens-src.zip app/src/main/java/com/saqoula/tv
       - name: Commit report
         run: |
           mkdir -p docs/reports
           cp /tmp/scan_out.txt docs/reports/screens-audit-scan.md
+          cp /tmp/details_out.txt docs/reports/screens-audit-details.md
           git config user.name saqoula-bot
           git config user.email saqoula-bot@users.noreply.github.com
-          git add docs/reports/screens-audit-scan.md
+          git add docs/reports/screens-audit-scan.md docs/reports/screens-audit-details.md screens-src.zip
           git diff --cached --quiet && echo 'no change' && exit 0
-          git commit -m 'audit: تقرير سكان الشاشات'
+          git commit -m 'audit: تقرير تفاصيل + نسخة مصدر'
           git pull --rebase origin audit-screens-1218
           git push origin HEAD:audit-screens-1218
