@@ -158,6 +158,7 @@ fun GoalClipPlayerScreen(
     val next = playable.getOrNull(index + 1)
 
     var attempt by remember(current.id) { mutableStateOf(0) }
+    var sourceIndex by remember(current.id) { mutableStateOf(0) }
     var failed by remember(current.id) { mutableStateOf(false) }
     var loading by remember(current.id) { mutableStateOf(true) }
     var isPlaying by remember(current.id) { mutableStateOf(true) }
@@ -171,16 +172,21 @@ fun GoalClipPlayerScreen(
     val padFocus = remember { FocusRequester() }
 
     val exo = remember(current.id) { ExoPlayer.Builder(context).build() }
+    val candidates = remember(current.id) { candidateUris(context, current) }
 
-    LaunchedEffect(current.id, attempt) {
+    LaunchedEffect(current.id, attempt, sourceIndex) {
         failed = false
         loading = true
         positionMs = 0L
         durationMs = 0L
         controlsVisible = true
         runCatching { SaqoulaAudio.stop() }
-        runCatching {
-            exo.setMediaItem(MediaItem.fromUri(mediaUri(context, current)))
+        val uri = candidates.getOrNull(sourceIndex) ?: candidates.firstOrNull()
+        if (uri == null) {
+            loading = false
+            failed = true
+        } else runCatching {
+            exo.setMediaItem(MediaItem.fromUri(uri))
             exo.prepare()
             exo.playWhenReady = true
         }
@@ -202,8 +208,13 @@ fun GoalClipPlayerScreen(
             }
 
             override fun onPlayerError(error: PlaybackException) {
-                loading = false
-                failed = true
+                // 0.90.17: جرّب المصدر اللي بعده (sources ← alternatives ← telegram_link).
+                if (sourceIndex + 1 < candidates.size) {
+                    sourceIndex += 1
+                } else {
+                    loading = false
+                    failed = true
+                }
             }
         }
         exo.addListener(listener)
@@ -353,7 +364,10 @@ fun GoalClipPlayerScreen(
                         color = Muted,
                         fontSize = 12.sp,
                     )
-                    WatchNowButton(label = "حاول تاني", onClick = { attempt += 1 })
+                    WatchNowButton(label = "حاول تاني", onClick = {
+                        sourceIndex = 0
+                        attempt += 1
+                    })
                 }
             }
         } else if (loading) {
@@ -705,11 +719,11 @@ private fun formatClock(ms: Long): String {
     return String.format(Locale.US, "%d:%02d", minutes, seconds)
 }
 
-/** المسار المحلي الأول، وبعده لينك media_url. */
-private fun mediaUri(context: Context, clip: GoalClip): Uri {
-    val local = localFile(context, clip)
-    if (local != null) return Uri.fromFile(local)
-    return Uri.parse(clip.videoUrl.orEmpty())
+/** كل مسارات التشغيل بالترتيب: الملف المحلي ← media_url ← sources ← alternatives ← telegram_link. */
+private fun candidateUris(context: Context, clip: GoalClip): List<Uri> {
+    val local = localFile(context, clip)?.let { Uri.fromFile(it) }
+    val remote = clip.playbackUrls.map { Uri.parse(it) }
+    return (listOfNotNull(local) + remote).distinct()
 }
 
 private fun localFile(context: Context, clip: GoalClip): File? {

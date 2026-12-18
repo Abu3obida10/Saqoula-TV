@@ -141,7 +141,7 @@ object WeatherRepository {
             city = cityName,
             now = WeatherNow(
                 tempC = Math.round(temp).toInt(),
-                condition = codeAr(current.optInt("weather_code", -1)) ?: "—",
+                condition = codeAr(current.optInt("weather_code", -1)) ?: "طقس",
                 feelsLikeC = current.optDouble("apparent_temperature", Double.NaN)
                     .takeIf { !it.isNaN() }?.let { Math.round(it).toInt() },
                 humidity = current.optDouble("relative_humidity_2m", Double.NaN)

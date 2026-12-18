@@ -233,7 +233,7 @@ object Diagnostics {
                     group = item.group
                     appendLine("[$group]")
                 }
-                appendLine("${icon(item.state)} ${item.title} — ${item.detail.ifBlank { "—" }}")
+                appendLine("${icon(item.state)} ${item.title}: ${item.detail.ifBlank { "مش متاح" }}")
             }
             appendLine()
             appendLine("--- سجل الأخطاء (آخر ${logLines.size} سطر) ---")
@@ -706,11 +706,11 @@ object Diagnostics {
 
     private fun timeText(millis: Long): String = runCatching {
         SimpleDateFormat("d MMM HH:mm", Locale.US).format(Date(millis))
-    }.getOrDefault("—")
+    }.getOrDefault("مش متاح")
 
     private fun stamp(millis: Long): String = runCatching {
         SimpleDateFormat("d MMM yyyy HH:mm", Locale.US).format(Date(millis))
-    }.getOrDefault("—")
+    }.getOrDefault("مش متاح")
 
     private fun icon(state: State): String = when (state) {
         State.OK -> "✅"

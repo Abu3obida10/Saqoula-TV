@@ -393,7 +393,7 @@ private fun TeamResultRow(result: TeamResult) {
                     if (isNotEmpty()) append(" ")
                     append(score)
                 }
-                if (isEmpty()) append("—")
+                if (isEmpty()) append("مفيش بيانات")
             },
             color = SoftWhite,
             fontSize = ExtrasMetaSize,
@@ -500,7 +500,7 @@ private fun StatBar(stat: StatPair) {
 
 /** «12» أو «45%» أو «1.86» — الأرقام العشرية بيتعرض منها اثنين بس. */
 private fun statText(value: Double?, percent: Boolean): String {
-    if (value == null) return "—"
+    if (value == null) return "مش متاح"
     val rounded = Math.round(value * 100.0) / 100.0
     val text = if (rounded % 1.0 == 0.0) rounded.toInt().toString() else rounded.toString()
     return if (percent) "$text%" else text

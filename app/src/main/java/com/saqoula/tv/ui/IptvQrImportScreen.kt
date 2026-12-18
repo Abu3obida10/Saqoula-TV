@@ -276,7 +276,7 @@ internal class IptvQrServer(
             null
         }.getOrElse { error ->
             alive.set(false)
-            "مش قادر أشغل الصفحة على المنفذ $IPTV_QR_PORT — ${error.message ?: "خطأ غير معروف"}"
+            "مش قادر أشغل الصفحة على المنفذ $IPTV_QR_PORT — ${error.message ?: "حاول تاني"}"
         }
     }
 
@@ -350,7 +350,7 @@ internal class IptvQrServer(
                 return
             }
             val line = runCatching { apply(form) }
-                .getOrElse { error -> "✗ حصل خطأ: ${error.message ?: "غير معروف"}" }
+                .getOrElse { error -> "✗ حصل خطأ: ${error.message ?: "حاول تاني"}" }
             onLine?.invoke(line)
             respond(output, HTML_TYPE, page(line).toByteArray(Charsets.UTF_8))
         }

@@ -1004,7 +1004,7 @@ object SelfCheck {
 
     fun stamp(millis: Long): String = runCatching {
         SimpleDateFormat("d MMM yyyy HH:mm", Locale.US).format(Date(millis))
-    }.getOrDefault("—")
+    }.getOrDefault("مش متاح")
 
     fun fileStamp(millis: Long): String = runCatching {
         SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date(millis))

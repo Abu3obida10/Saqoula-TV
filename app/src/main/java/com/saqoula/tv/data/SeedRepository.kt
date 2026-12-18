@@ -137,19 +137,34 @@ object SeedRepository {
     fun newsFrom(text: String): List<String> {
         val trimmed = text.trim()
         if (!trimmed.startsWith("[")) {
-            val root = JSONObject(trimmed)
+            val root = runCatching { JSONObject(trimmed) }.getOrNull() ?: return emptyList()
             val items = root.optJSONArray("items") ?: return emptyList()
-            return (0 until items.length()).mapNotNull { index ->
-                items.optJSONObject(index)?.optString("title")?.ifBlank { null }
+            val now = java.time.Instant.now()
+            val dated = mutableListOf<Pair<String, Long>>()
+            for (index in 0 until items.length()) {
+                val item = items.optJSONObject(index) ?: continue
+                val title = sequenceOf("title_ar", "title")
+                    .mapNotNull { key -> item.optString(key).trim().takeIf { it.isNotEmpty() && it != "null" } }
+                    .firstOrNull { line -> line.any { it in '\u0600'..'\u06FF' } }
+                    ?: continue
+                val raw = item.optString("published_at").trim()
+                val moment = runCatching { java.time.OffsetDateTime.parse(raw).toInstant() }.getOrNull()
+                    ?: runCatching { java.time.Instant.parse(raw) }.getOrNull()
+                // أخبار آخر 48 ساعة بس
+                if (moment != null && java.time.Duration.between(moment, now).toMinutes() > 48L * 60L) continue
+                dated += title to (moment?.toEpochMilli() ?: Long.MIN_VALUE)
             }
+            return dated.sortedByDescending { it.second }
+                .map { it.first }
+                .distinct()
         }
         val array = JSONArray(trimmed)
         return (0 until array.length()).mapNotNull { index ->
             when {
                 array.isNull(index) -> null
-                else -> array.optString(index).ifBlank { null }
+                else -> array.optString(index).trim().ifBlank { null }
             }
-        }
+        }.filter { line -> line.any { it in '\u0600'..'\u06FF' } }
     }
 
     fun today(): LocalDate = LocalDate.now()

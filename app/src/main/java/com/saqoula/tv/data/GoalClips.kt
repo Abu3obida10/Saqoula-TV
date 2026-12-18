@@ -47,12 +47,20 @@ data class GoalClip(
     /** يوم المباراة لو القناة كتبته (date / match_date / kickoff). */
     val matchDate: String? = null,
     val channel: String? = null,
+    /** 0.90.17: كل مصادر التشغيل بالترتيب: media_url ← sources[] ← alternatives[] ← telegram_link. */
+    val sourceUrls: List<String> = emptyList(),
 ) {
 
-    /** لينك الفيديو اللي المشغّل بيشغله — من غيره مفيش زرار «شاهد الآن». */
-    val videoUrl: String? get() = mediaUrl?.trim()?.takeIf { it.isNotEmpty() }
+    /** أول لينك صالح للتشغيل. */
+    val videoUrl: String? get() = playbackUrls.firstOrNull()
 
-    val playable: Boolean get() = videoUrl != null
+    /** كل اللينكات اللي المشغّل يجرّبها بالترتيب لحد ما واحد يشتغل. */
+    val playbackUrls: List<String>
+        get() = (listOfNotNull(mediaUrl?.trim()?.takeIf { it.isNotEmpty() }) + sourceUrls)
+            .filter { it.startsWith("http://") || it.startsWith("https://") }
+            .distinct()
+
+    val playable: Boolean get() = playbackUrls.isNotEmpty()
 
     /**
      * مفتاح منع التكرار اللي طلبه صاحب المشروع: الفريق + الدقيقة + اللاعب.
@@ -107,9 +115,13 @@ object GoalClipsFeed {
     private fun clipFrom(item: JSONObject, index: Int): GoalClip? {
         val media = textOf(item, "media_url", "media_cdn", "video_url", "video", "file", "mp4")
         val post = textOf(item, "post_url", "link", "url", "permalink")
+        val telegram = textOf(item, "telegram_link")
         val playerAr = textOf(item, "player_ar", "scorer_ar", "player", "title")
         val playerEn = textOf(item, "player_en", "scorer_en", "player_name_en")
-        if (media == null && post == null) return null
+        val allSources = (urlsFrom(item.optJSONArray("sources")) +
+            urlsFrom(item.optJSONArray("alternatives")) +
+            listOfNotNull(telegram, post)).distinct()
+        if (media == null && allSources.isEmpty()) return null
         if (playerAr == null && playerEn == null) return null
         val rawId = textOf(item, "id", "clip_id")
         val id = rawId ?: "clip-$index-" + normalizeArabic(playerAr ?: playerEn).replace(' ', '-')
@@ -130,7 +142,24 @@ object GoalClipsFeed {
             publishedAt = textOf(item, "published_at", "publishedAt", "created_at"),
             matchDate = textOf(item, "date", "match_date", "matchDate", "kickoff", "kickoff_at"),
             channel = textOf(item, "channel", "channel_name", "source"),
+            sourceUrls = allSources,
         )
+    }
+
+    /** يستخرج اللينكات من مصفوفة فيها نصوص أو كائنات {url/…}. */
+    private fun urlsFrom(array: JSONArray?): List<String> {
+        if (array == null) return emptyList()
+        val out = ArrayList<String>()
+        for (i in 0 until array.length()) {
+            when (val value = array.opt(i)) {
+                is String -> value.trim().takeIf { it.startsWith("http") }?.let { out += it }
+                is JSONObject -> {
+                    val url = textOf(value, "url", "media_url", "url_media", "file", "src", "link")
+                    if (url != null && url.startsWith("http")) out += url
+                }
+            }
+        }
+        return out
     }
 
     private fun textOf(item: JSONObject, vararg keys: String): String? {

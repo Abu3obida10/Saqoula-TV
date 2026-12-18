@@ -61,24 +61,43 @@ object NewsFeed {
             root.optJSONArray("items") ?: return emptyList()
         }
 
-        val parsed = mutableListOf<NewsItem>()
+        val now = Instant.now()
+        val parsed = mutableListOf<Pair<NewsItem, Instant?>>()
         for (index in 0 until items.length()) {
             val item = items.optJSONObject(index) ?: continue
-            val title = item.optString("title").trim()
-            if (title.isBlank()) continue
+            val title = arabicTitle(item) ?: continue
+            val publishedRaw = item.optString("published_at").trim().ifBlank { null }
+            val moment = publishedRaw?.let { raw ->
+                runCatching { OffsetDateTime.parse(raw).toInstant() }.getOrNull()
+                    ?: runCatching { Instant.parse(raw) }.getOrNull()
+            }
+            // آخر 48 ساعة بس؛ لو التاريخ مش مقروء بنسيبه (المصدر كتبه بدون وقت).
+            if (moment != null && Duration.between(moment, now).toMinutes() > 48L * 60L) continue
             parsed += NewsItem(
                 title = title,
                 source = item.optString("source").trim().ifBlank { null },
-                link = item.optString("link").trim().ifBlank { null },
-                publishedAt = item.optString("published_at").trim().ifBlank { null },
+                link = (item.optString("link").ifBlank { item.optString("url") }).trim().ifBlank { null },
+                publishedAt = publishedRaw,
                 image = item.optString("image").trim().ifBlank { null },
-                body = textOf(item, "body", "content", "full_text", "article_text", "text"),
+                body = textOf(item, "body_ar", "body", "content", "full_text", "article_text", "text")
+                    ?: textOf(item, "summary_ar", "summary"),
                 images = imagesFrom(item),
                 goal = goalFrom(item.optJSONObject("goal")),
-            )
+            ) to moment
         }
         return parsed
+            .sortedByDescending { (_, moment) -> moment?.toEpochMilli() ?: Long.MIN_VALUE }
+            .map { (item, _) -> item }
     }
+
+    /** العنوان العربي: title_ar الأول، وبعدين title لو عربي. مفيش إنجليزي في الشاشة. */
+    private fun arabicTitle(item: JSONObject): String? {
+        val preferred = textOf(item, "title_ar", "title") ?: return null
+        return preferred.takeIf { hasArabic(it) }
+    }
+
+    private fun hasArabic(text: String): Boolean =
+        text.any { character -> character in '\u0600'..'\u06FF' }
 
     private fun imagesFrom(item: JSONObject): List<String> {
         val images = mutableListOf<String>()
@@ -137,8 +156,7 @@ object NewsFeed {
             val list = mutableListOf<NewsItem>()
             for (index in 0 until items.length()) {
                 val item = items.optJSONObject(index) ?: continue
-                val title = item.optString("title").trim()
-                if (title.isBlank()) continue
+                val title = arabicTitle(item) ?: continue
                 list += NewsItem(
                     title = title,
                     source = item.optString("source").trim().ifBlank { null },
@@ -149,7 +167,9 @@ object NewsFeed {
                     images = imagesFrom(item),
                 )
             }
-            if (list.isNotEmpty()) out[team] = list
+            if (list.isNotEmpty()) {
+                out[team] = list.sortedByDescending { it.publishedAt.orEmpty() }
+            }
         }
         return out
     }

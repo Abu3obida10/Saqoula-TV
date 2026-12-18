@@ -67,7 +67,7 @@ object XtreamProbe {
 
     fun dateOf(millis: Long): String = runCatching {
         SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(millis))
-    }.getOrDefault("—")
+    }.getOrDefault("مش متاح")
 
     private fun count(value: Int): String = String.format(Locale.US, "%,d", value)
 
