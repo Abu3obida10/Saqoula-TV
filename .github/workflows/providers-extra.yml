@@ -32,11 +32,6 @@ jobs:
           python -m py_compile scripts/collect_providers_extra.py
           python scripts/collect_providers_extra.py
 
-      - name: Translate foreign news (title_ar/summary_ar)
-        continue-on-error: true
-        timeout-minutes: 12
-        run: python scripts/translate.py --only news --max-requests 600
-
       - name: Commit data
         run: |
           git config user.name "saqoula-data"
