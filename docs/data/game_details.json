@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T12:27:50.727475+02:00",
+  "updated_at": "2026-12-18T17:51:07.308674+02:00",
   "games": {
     "4732588": {
       "status": "scheduled",
@@ -4078,7 +4078,17 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": true,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 45,
+          "team": "home",
+          "player": "Younes El Bahraoui",
+          "player_ar": null,
+          "assist": null,
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
       "source": "365scores.com",
       "checked_at": "2026-12-18T12:27:50.727475+02:00",
       "lineups": {

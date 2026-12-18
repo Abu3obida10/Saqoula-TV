@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T11:01:22.631656+02:00",
+  "updated_at": "2026-12-18T17:51:07.308674+02:00",
   "source": "espn.com",
   "leagues": {
     "eng.1": {
@@ -8,7 +8,7 @@
         {
           "team_id": "349",
           "name": "AFC Bournemouth",
-          "name_ar": null,
+          "name_ar": "بورنموث",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
           "athletes": []
         },
@@ -36,7 +36,7 @@
         {
           "team_id": "331",
           "name": "Brighton & Hove Albion",
-          "name_ar": null,
+          "name_ar": "برايتون",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
           "athletes": []
         },
@@ -50,7 +50,7 @@
         {
           "team_id": "388",
           "name": "Coventry City",
-          "name_ar": null,
+          "name_ar": "كوفنتري",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
           "athletes": []
         },
@@ -85,7 +85,7 @@
         {
           "team_id": "373",
           "name": "Ipswich Town",
-          "name_ar": null,
+          "name_ar": "إبسويتش",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
           "athletes": []
         },
@@ -188,7 +188,7 @@
         {
           "team_id": "90",
           "name": "Deportivo",
-          "name_ar": null,
+          "name_ar": "ديبورتيفو لاكورونيا",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
           "athletes": []
         },
@@ -443,7 +443,7 @@
         {
           "team_id": "598",
           "name": "1. FC Union Berlin",
-          "name_ar": null,
+          "name_ar": "يونيون برلين",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
           "athletes": []
         },
@@ -492,21 +492,21 @@
         {
           "team_id": "122",
           "name": "FC Cologne",
-          "name_ar": null,
+          "name_ar": "كولن",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png",
           "athletes": []
         },
         {
           "team_id": "127",
           "name": "Hamburg SV",
-          "name_ar": null,
+          "name_ar": "هامبورج",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
           "athletes": []
         },
         {
           "team_id": "2950",
           "name": "Mainz",
-          "name_ar": null,
+          "name_ar": "ماينز",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2950.png",
           "athletes": []
         },
@@ -520,7 +520,7 @@
         {
           "team_id": "126",
           "name": "SC Freiburg",
-          "name_ar": null,
+          "name_ar": "فرايبورج",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
           "athletes": []
         },
@@ -534,7 +534,7 @@
         {
           "team_id": "10388",
           "name": "SV Elversberg",
-          "name_ar": null,
+          "name_ar": "إلفرسبيرج",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png",
           "athletes": []
         },
@@ -548,14 +548,14 @@
         {
           "team_id": "7911",
           "name": "TSG Hoffenheim",
-          "name_ar": null,
+          "name_ar": "هوفنهايم",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
           "athletes": []
         },
         {
           "team_id": "134",
           "name": "VfB Stuttgart",
-          "name_ar": null,
+          "name_ar": "شتوتغارت",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
           "athletes": []
         },
@@ -581,7 +581,7 @@
         {
           "team_id": "174",
           "name": "AS Monaco",
-          "name_ar": null,
+          "name_ar": "موناكو",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
           "athletes": []
         },
@@ -705,14 +705,14 @@
         {
           "team_id": "21833",
           "name": "Abha",
-          "name_ar": null,
+          "name_ar": "أبها",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
           "athletes": []
         },
         {
           "team_id": "8346",
           "name": "Al Ahli",
-          "name_ar": null,
+          "name_ar": "أهلي جدة",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
           "athletes": []
         },
@@ -747,28 +747,28 @@
         {
           "team_id": "21827",
           "name": "Al Fayha",
-          "name_ar": null,
+          "name_ar": "الفيحاء",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
           "athletes": []
         },
         {
           "team_id": "21964",
           "name": "Al Hazem",
-          "name_ar": null,
+          "name_ar": "الحزم",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
           "athletes": []
         },
         {
           "team_id": "929",
           "name": "Al Hilal",
-          "name_ar": null,
+          "name_ar": "الهلال",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
           "athletes": []
         },
         {
           "team_id": "2276",
           "name": "Al Ittihad",
-          "name_ar": null,
+          "name_ar": "الاتحاد",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
           "athletes": []
         },
@@ -789,28 +789,28 @@
         {
           "team_id": "817",
           "name": "Al Nassr",
-          "name_ar": null,
+          "name_ar": "النصر",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
           "athletes": []
         },
         {
           "team_id": "22022",
           "name": "Al Qadsiah",
-          "name_ar": null,
+          "name_ar": "القادسية",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22022.png",
           "athletes": []
         },
         {
           "team_id": "21965",
           "name": "Al Riyadh",
-          "name_ar": null,
+          "name_ar": "الرياض",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png",
           "athletes": []
         },
         {
           "team_id": "793",
           "name": "Al Shabab",
-          "name_ar": null,
+          "name_ar": "الشباب",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/793.png",
           "athletes": []
         },
@@ -1067,7 +1067,7 @@
         {
           "team_id": "134",
           "name": "VfB Stuttgart",
-          "name_ar": null,
+          "name_ar": "شتوتغارت",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
           "athletes": []
         },
@@ -1100,7 +1100,7 @@
         {
           "team_id": "349",
           "name": "AFC Bournemouth",
-          "name_ar": null,
+          "name_ar": "بورنموث",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
           "athletes": []
         },
@@ -1317,7 +1317,7 @@
         {
           "team_id": "7911",
           "name": "TSG Hoffenheim",
-          "name_ar": null,
+          "name_ar": "هوفنهايم",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
           "athletes": []
         },
@@ -1350,21 +1350,21 @@
         {
           "team_id": "7853",
           "name": "AGF",
-          "name_ar": null,
+          "name_ar": "آرهوس",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7853.png",
           "athletes": []
         },
         {
           "team_id": "174",
           "name": "AS Monaco",
-          "name_ar": null,
+          "name_ar": "موناكو",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
           "athletes": []
         },
         {
           "team_id": "139",
           "name": "Ajax Amsterdam",
-          "name_ar": null,
+          "name_ar": "أياكس",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
           "athletes": []
         },
@@ -1385,14 +1385,14 @@
         {
           "team_id": "2994",
           "name": "Braga",
-          "name_ar": null,
+          "name_ar": "براغا",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
           "athletes": []
         },
         {
           "team_id": "331",
           "name": "Brighton & Hove Albion",
-          "name_ar": null,
+          "name_ar": "برايتون",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
           "athletes": []
         },
@@ -1406,14 +1406,14 @@
         {
           "team_id": "21943",
           "name": "Egnatia",
-          "name_ar": null,
+          "name_ar": "إغناتيا",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21943.png",
           "athletes": []
         },
         {
           "team_id": "909",
           "name": "F.C. København",
-          "name_ar": null,
+          "name_ar": "كوبنهاجن",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png",
           "athletes": []
         },
@@ -1462,14 +1462,14 @@
         {
           "team_id": "489",
           "name": "Hajduk Split",
-          "name_ar": null,
+          "name_ar": "هايدوك سبليت",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/489.png",
           "athletes": []
         },
         {
           "team_id": "262",
           "name": "Heart of Midlothian",
-          "name_ar": null,
+          "name_ar": "هارتس",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
           "athletes": []
         },
@@ -1483,7 +1483,7 @@
         {
           "team_id": "20703",
           "name": "Inter D'Escaldes",
-          "name_ar": null,
+          "name_ar": "إنتر إسكالديس",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20703.png",
           "athletes": []
         },
@@ -1518,7 +1518,7 @@
         {
           "team_id": "8169",
           "name": "KuPS Kuopio",
-          "name_ar": null,
+          "name_ar": "كوبس",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
           "athletes": []
         },
@@ -1539,7 +1539,7 @@
         {
           "team_id": "22281",
           "name": "Pafos",
-          "name_ar": null,
+          "name_ar": "بافوس",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22281.png",
           "athletes": []
         },
@@ -1553,7 +1553,7 @@
         {
           "team_id": "2290",
           "name": "Red Star Belgrade",
-          "name_ar": null,
+          "name_ar": "النجم الأحمر",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2290.png",
           "athletes": []
         },
@@ -1567,7 +1567,7 @@
         {
           "team_id": "126",
           "name": "SC Freiburg",
-          "name_ar": null,
+          "name_ar": "فرايبورج",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
           "athletes": []
         },
@@ -1581,7 +1581,7 @@
         {
           "team_id": "936",
           "name": "Sint-Truidense",
-          "name_ar": null,
+          "name_ar": "سينت ترويدن",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/936.png",
           "athletes": []
         },
@@ -1595,7 +1595,7 @@
         {
           "team_id": "8089",
           "name": "Universitatea Craiova",
-          "name_ar": null,
+          "name_ar": "كرايوفا",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8089.png",
           "athletes": []
         }
@@ -1712,14 +1712,14 @@
         {
           "team_id": "18816",
           "name": "Club Africain",
-          "name_ar": null,
+          "name_ar": "النادي الإفريقي",
           "logo": null,
           "athletes": []
         },
         {
           "team_id": "132911",
           "name": "Colombe Sportiv Du Dja Et Lobo",
-          "name_ar": null,
+          "name_ar": "حمامة",
           "logo": null,
           "athletes": []
         },
@@ -1740,7 +1740,7 @@
         {
           "team_id": "8377",
           "name": "Esperance Sportive de Tunis",
-          "name_ar": null,
+          "name_ar": "الترجي التونسي",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8377.png",
           "athletes": []
         },
@@ -1796,7 +1796,7 @@
         {
           "team_id": "18822",
           "name": "Horoya",
-          "name_ar": null,
+          "name_ar": "هورويا",
           "logo": null,
           "athletes": []
         },
@@ -1838,7 +1838,7 @@
         {
           "team_id": "132912",
           "name": "Maghreb As De Fès",
-          "name_ar": null,
+          "name_ar": "المغرب الفاسي",
           "logo": null,
           "athletes": []
         },
@@ -1894,7 +1894,7 @@
         {
           "team_id": "19436",
           "name": "Petro de Luanda",
-          "name_ar": null,
+          "name_ar": "بترو أتلتيكو",
           "logo": null,
           "athletes": []
         },
@@ -2046,7 +2046,7 @@
         {
           "team_id": "21801",
           "name": "AS FAR",
-          "name_ar": null,
+          "name_ar": "الجيش الملكي",
           "logo": null,
           "athletes": []
         },
@@ -2130,7 +2130,7 @@
         {
           "team_id": "22425",
           "name": "Associação Black Bulls",
-          "name_ar": null,
+          "name_ar": "بلاك بولز",
           "logo": null,
           "athletes": []
         },
@@ -2179,7 +2179,7 @@
         {
           "team_id": "8380",
           "name": "Club Sportif Sfaxien",
-          "name_ar": null,
+          "name_ar": "الصفاقسي",
           "logo": null,
           "athletes": []
         },
@@ -2354,7 +2354,7 @@
         {
           "team_id": "21800",
           "name": "Réal Bamako",
-          "name_ar": null,
+          "name_ar": "ريال باماكو",
           "logo": null,
           "athletes": []
         },
@@ -3104,7 +3104,7 @@
         {
           "team_id": "189",
           "name": "New England Revolution",
-          "name_ar": null,
+          "name_ar": "نيو إنجلاند ريفولوشن",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
           "athletes": []
         },
@@ -3195,7 +3195,7 @@
         {
           "team_id": "9727",
           "name": "Vancouver Whitecaps",
-          "name_ar": null,
+          "name_ar": "فانكوفر وايتكابس",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
           "athletes": []
         }

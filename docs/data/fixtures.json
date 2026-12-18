@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-18T17:37:01.989601+02:00",
+  "updated_at": "2026-12-18T17:51:07.308674+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
-  "count": 75,
+  "count": 79,
   "competitions": [
     "الدوري المصري",
     "الدوري الإنجليزي",
@@ -129,7 +129,7 @@
       "home_ar": "التعاون",
       "away_ar": "الفيصلي",
       "kickoff": "2026-12-18T16:45:00+02:00",
-      "status": "live",
+      "status": "halftime",
       "home_score": 1,
       "away_score": 0,
       "channel": "ثمانية 1",
@@ -200,7 +200,17 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png",
       "referee": null,
       "referee_ar": null,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 45,
+          "team": "home",
+          "player": "Younes El Bahraoui",
+          "player_ar": null,
+          "assist": null,
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
       "channel_en": "Thmanyah.1",
       "espn_id": "401900846"
     },
@@ -1070,6 +1080,27 @@
         }
       ],
       "espn_id": "401875016"
+    },
+    {
+      "game_id": "espn-401874996",
+      "espn_id": "401874996",
+      "competition": "Serie A",
+      "competition_ar": "الدوري الإيطالي",
+      "country_ar": "إيطاليا",
+      "home": "Lecce",
+      "away": "Internazionale",
+      "home_ar": "ليتشي",
+      "away_ar": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+      "kickoff": "2026-12-18T19:45:00+00:00",
+      "status": "scheduled",
+      "home_score": 0,
+      "away_score": 0,
+      "venue": "Via Del Mare",
+      "venue_ar": null,
+      "channel": null,
+      "source": "espn"
     },
     {
       "game_id": 4886676,
@@ -2888,6 +2919,27 @@
       ]
     },
     {
+      "game_id": "espn-401938809",
+      "espn_id": "401938809",
+      "competition": "MLS",
+      "competition_ar": "الدوري الأمريكي لكرة القدم",
+      "country_ar": "الولايات المتحدة",
+      "home": "Vancouver Whitecaps",
+      "away": "New England Revolution",
+      "home_ar": "فانكوفر وايتكابس",
+      "away_ar": "نيو إنجلاند ريفولوشن",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
+      "kickoff": "2026-12-19T02:00:00+00:00",
+      "status": "scheduled",
+      "home_score": 0,
+      "away_score": 0,
+      "venue": "BC Place",
+      "venue_ar": null,
+      "channel": null,
+      "source": "espn"
+    },
+    {
       "game_id": 4741949,
       "competition": "Premier League",
       "competition_ar": "الدوري الإنجليزي",
@@ -3296,7 +3348,8 @@
         "x:@mi2040mim",
         "x:@1SlM2"
       ],
-      "commentator_updated_at": "2026-12-18T15:10:00+02:00"
+      "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+      "espn_id": "401879203"
     },
     {
       "game_id": 4750743,
@@ -3443,7 +3496,8 @@
       "referee": null,
       "referee_ar": null,
       "goals": [],
-      "channel_en": "beIN Sports MENA 1"
+      "channel_en": "beIN Sports MENA 1",
+      "espn_id": "401882758"
     },
     {
       "game_id": 4886717,
@@ -3561,7 +3615,8 @@
       "channel_ar": "بي إن سبورت 5",
       "channel_en": "beIN Sports MENA 5",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24604",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82536"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82536",
+      "espn_id": "401932116"
     },
     {
       "game_id": 4732583,
@@ -3608,7 +3663,8 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
       "referee_ar": null,
-      "goals": []
+      "goals": [],
+      "espn_id": "401874973"
     },
     {
       "game_id": 4755300,
@@ -3658,7 +3714,8 @@
       "channel_source": "history:b07fbf59f0",
       "channel_en": "MBC Shahid Sports",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/418",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/334"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/334",
+      "espn_id": "401884692"
     },
     {
       "game_id": 4755303,
@@ -3708,7 +3765,8 @@
       "channel_source": "history:b07fbf59f0",
       "channel_en": "MBC Shahid Sports",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/352",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/350"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/350",
+      "espn_id": "401884695"
     },
     {
       "game_id": 4755304,
@@ -3754,7 +3812,8 @@
       "channels_updated_at": "2026-12-18T10:30:21Z",
       "channel_ar": "إم بي سي شاهد رياضة",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/358",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
+      "espn_id": "401884696"
     },
     {
       "game_id": 4755306,
@@ -4121,7 +4180,8 @@
       "commentator_sources": [
         "x:@Tv74194108"
       ],
-      "commentator_updated_at": "2026-12-18T15:10:00+02:00"
+      "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+      "espn_id": "401884698"
     },
     {
       "game_id": 4741944,
@@ -4504,7 +4564,8 @@
         "x:@mi2040mim",
         "x:@1SlM2"
       ],
-      "commentator_updated_at": "2026-12-18T15:10:00+02:00"
+      "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+      "espn_id": "401879199"
     },
     {
       "game_id": 4741946,
@@ -4844,7 +4905,8 @@
       ],
       "channel_en": "beIN Sports MENA 3",
       "commentator_ar": "عبدالله الغامدي",
-      "commentator_ar_source": "worker:match_center"
+      "commentator_ar_source": "worker:match_center",
+      "espn_id": "401879201"
     },
     {
       "game_id": 4741951,
@@ -5027,7 +5089,8 @@
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/50",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24",
+      "espn_id": "401878740"
     },
     {
       "game_id": 4750742,
@@ -5111,7 +5174,29 @@
       "referee": null,
       "referee_ar": null,
       "goals": [],
-      "channel_en": "beIN Sports MENA 3"
+      "channel_en": "beIN Sports MENA 3",
+      "espn_id": "401882757"
+    },
+    {
+      "game_id": "espn-401879200",
+      "espn_id": "401879200",
+      "competition": "Premier League",
+      "competition_ar": "الدوري الإنجليزي",
+      "country_ar": "إنجلترا",
+      "home": "Liverpool",
+      "away": "Tottenham Hotspur",
+      "home_ar": "ليفربول",
+      "away_ar": "توتنهام",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      "kickoff": "2026-12-19T17:30:00+00:00",
+      "status": "scheduled",
+      "home_score": 0,
+      "away_score": 0,
+      "venue": "Anfield",
+      "venue_ar": "أنفيلد",
+      "channel": null,
+      "source": "espn"
     },
     {
       "game_id": 4876356,
@@ -5349,7 +5434,8 @@
       "channel_en": "beIN Sports MENA 2",
       "referee_ar_source": "worker:match_center",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8201",
-      "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Young_Africans.svg"
+      "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Young_Africans.svg",
+      "espn_id": "401932152"
     },
     {
       "game_id": 4886675,
@@ -5456,7 +5542,8 @@
       "commentator_source": "ys:ysscores",
       "referee_ar_source": "worker:match_center",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8239",
-      "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/algeria/MC_Alger.svg"
+      "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/algeria/MC_Alger.svg",
+      "espn_id": "401932153"
     },
     {
       "game_id": 4886719,
@@ -5550,7 +5637,8 @@
       "lineups_available": null,
       "goals": [],
       "channel_en": "beIN Sports MENA 6",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
+      "espn_id": "401932117"
     },
     {
       "game_id": 4886721,
@@ -5649,7 +5737,8 @@
       "goals": [],
       "channel_en": "beIN Sports MENA 7",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/18408",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10778"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10778",
+      "espn_id": "401932100"
     },
     {
       "game_id": 4732585,
@@ -5698,7 +5787,8 @@
       "lineup_source": "365scores.com",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/227",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/6117",
-      "goals": []
+      "goals": [],
+      "espn_id": "401875044"
     },
     {
       "game_id": 4741945,
@@ -6168,7 +6258,8 @@
       "channel_en": "beIN Sports MENA 3",
       "commentator": "محمد السعدي",
       "commentator_ar": "محمد السعدي",
-      "commentator_source": "ys:ysscores"
+      "commentator_source": "ys:ysscores",
+      "espn_id": "401882760"
     },
     {
       "game_id": 4755307,
@@ -6468,7 +6559,8 @@
         "away": 11,
         "source": "sportmonks"
       },
-      "goals": []
+      "goals": [],
+      "espn_id": "401884699"
     },
     {
       "game_id": 4886671,
@@ -6570,7 +6662,8 @@
       "goals": [],
       "channel_en": "beIN Sports MENA 5",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8321",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10476"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10476",
+      "espn_id": "401932149"
     },
     {
       "game_id": 4886672,
@@ -6694,7 +6787,8 @@
       "commentator_source": "ys:ysscores",
       "referee_ar_source": "worker:match_center",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/9974",
-      "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Simba_SC.svg"
+      "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Simba_SC.svg",
+      "espn_id": "401932150"
     },
     {
       "game_id": 4886718,
@@ -6788,7 +6882,8 @@
       "goals": [],
       "channel_en": "beIN Sports MENA 4",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/5455",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10537"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10537",
+      "espn_id": "401932098"
     },
     {
       "game_id": 4732584,
@@ -6837,7 +6932,8 @@
       "lineup_source": "365scores.com",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/225",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/226",
-      "goals": []
+      "goals": [],
+      "espn_id": "401874813"
     },
     {
       "game_id": 4750747,
@@ -6968,7 +7064,8 @@
       "commentator_updated_at": "2026-12-18T15:10:00+02:00",
       "field_sources": {
         "commentator": "x:@mi2040mim (post 2133906836818370597)"
-      }
+      },
+      "espn_id": "401882762"
     },
     {
       "game_id": 4732589,
@@ -7016,7 +7113,8 @@
       "lineup_source": "365scores.com",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
-      "goals": []
+      "goals": [],
+      "espn_id": "401874836"
     },
     {
       "game_id": 4750744,
@@ -7100,7 +7198,8 @@
       "referee": null,
       "referee_ar": null,
       "goals": [],
-      "channel_en": "beIN Sports MENA 3"
+      "channel_en": "beIN Sports MENA 3",
+      "espn_id": "401882759"
     },
     {
       "game_id": 4732581,
@@ -7148,7 +7247,8 @@
       "lineup_source": "365scores.com",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
-      "goals": []
+      "goals": [],
+      "espn_id": "401875118"
     },
     {
       "game_id": 4732582,
@@ -7196,7 +7296,8 @@
       "lineup_source": "365scores.com",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
-      "goals": []
+      "goals": [],
+      "espn_id": "401874785"
     },
     {
       "game_id": 4741942,
@@ -7540,7 +7641,8 @@
           "primary": false
         }
       ],
-      "channel_en": "beIN Sports MENA 3"
+      "channel_en": "beIN Sports MENA 3",
+      "espn_id": "401878738"
     },
     {
       "game_id": 4741943,
@@ -7895,7 +7997,8 @@
         "source": "sportmonks"
       },
       "goals": [],
-      "channel_en": "beIN Sports MENA 4"
+      "channel_en": "beIN Sports MENA 4",
+      "espn_id": "401879198"
     },
     {
       "game_id": 4741948,
@@ -8082,7 +8185,8 @@
       ],
       "channel_en": "beIN Sports MENA 1",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/38",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/9"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/9",
+      "espn_id": "401878739"
     },
     {
       "game_id": 4755305,
@@ -8144,7 +8248,8 @@
         "commentator": "x:@Tv74194108 (post 2133650350867673105)"
       },
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/354",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/338"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/338",
+      "espn_id": "401884697"
     },
     {
       "game_id": 4750749,
@@ -8241,7 +8346,8 @@
       "commentator_updated_at": "2026-12-18T15:10:00+02:00",
       "field_sources": {
         "commentator": "x:@mi2040mim (post 2133906836818370597)"
-      }
+      },
+      "espn_id": "401882764"
     },
     {
       "game_id": 4876357,
@@ -8442,7 +8548,8 @@
       "referee_ar": null,
       "goals": [],
       "channel_en": "beIN Sports Xtra 5",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/46995"
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/46995",
+      "espn_id": "401932151"
     },
     {
       "game_id": 4886677,
@@ -8527,7 +8634,8 @@
       "goals": [],
       "channel_en": "beIN Sports Xtra 6",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/57656",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/18964"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/18964",
+      "espn_id": "401932155"
     },
     {
       "game_id": 4886716,
@@ -8609,7 +8717,8 @@
       "goals": [],
       "channel_en": "beIN Sports Xtra 3",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/18960",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/71330"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/71330",
+      "espn_id": "401932097"
     },
     {
       "game_id": 4886720,
@@ -8725,7 +8834,8 @@
       "lineups_available": null,
       "goals": [],
       "channel_en": "beIN Sports MENA 2",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8204"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8204",
+      "espn_id": "401932099"
     },
     {
       "game_id": 4741950,
@@ -9177,7 +9287,8 @@
         "x:@mi2040mim",
         "x:@1SlM2"
       ],
-      "commentator_updated_at": "2026-12-18T15:10:00+02:00"
+      "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+      "espn_id": "401879204"
     },
     {
       "game_id": 4755302,
@@ -9227,7 +9338,8 @@
       "channel_source": "history:b07fbf59f0",
       "channel_en": "MBC Shahid Sports",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/392",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/351"
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/351",
+      "espn_id": "401884694"
     },
     {
       "game_id": 4732587,
@@ -9275,7 +9387,8 @@
       "lineup_source": "365scores.com",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
-      "goals": []
+      "goals": [],
+      "espn_id": "401875045"
     },
     {
       "game_id": 4750746,
@@ -9359,7 +9472,8 @@
       "referee": null,
       "referee_ar": null,
       "goals": [],
-      "channel_en": "beIN Sports MENA 3"
+      "channel_en": "beIN Sports MENA 3",
+      "espn_id": "401882761"
     },
     {
       "game_id": 4750752,
@@ -9443,7 +9557,8 @@
       "referee": null,
       "referee_ar": null,
       "goals": [],
-      "channel_en": "beIN Sports MENA 3"
+      "channel_en": "beIN Sports MENA 3",
+      "espn_id": "401882766"
     },
     {
       "game_id": 4755301,
@@ -9743,7 +9858,8 @@
         "away": 11,
         "source": "sportmonks"
       },
-      "goals": []
+      "goals": [],
+      "espn_id": "401884693"
     },
     {
       "game_id": 4886715,
@@ -9809,7 +9925,8 @@
         }
       ],
       "channel_en": "Thmanyah 4K",
-      "home_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/algeria/USM_Alger.svg"
+      "home_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/algeria/USM_Alger.svg",
+      "espn_id": "401932115"
     },
     {
       "game_id": 4732590,
@@ -9857,7 +9974,8 @@
       "lineup_source": "365scores.com",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
-      "goals": []
+      "goals": [],
+      "espn_id": "401874777"
     },
     {
       "game_id": 4750748,
@@ -9954,7 +10072,8 @@
       "commentator_updated_at": "2026-12-18T15:10:00+02:00",
       "field_sources": {
         "commentator": "x:@mi2040mim (post 2133906836818370597)"
-      }
+      },
+      "espn_id": "401882763"
     },
     {
       "game_id": 4876161,
@@ -10044,7 +10163,8 @@
           "primary": true
         }
       ],
-      "channel_en": "Thmanyah.1"
+      "channel_en": "Thmanyah.1",
+      "espn_id": "401900900"
     },
     {
       "game_id": 4876160,
@@ -10134,7 +10254,29 @@
           "primary": true
         }
       ],
-      "channel_en": "Thmanyah.1"
+      "channel_en": "Thmanyah.1",
+      "espn_id": "401900903"
+    },
+    {
+      "game_id": "espn-401882765",
+      "espn_id": "401882765",
+      "competition": "LaLiga",
+      "competition_ar": "الدوري الإسباني",
+      "country_ar": "إسبانيا",
+      "home": "Athletic Club",
+      "away": "Real Betis",
+      "home_ar": null,
+      "away_ar": "ريال بيتيس",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+      "kickoff": "2026-12-21T20:00:00+00:00",
+      "status": "scheduled",
+      "home_score": 0,
+      "away_score": 0,
+      "venue": "San Mamés",
+      "venue_ar": null,
+      "channel": null,
+      "source": "espn"
     },
     {
       "game_id": 4741947,
@@ -10583,7 +10725,8 @@
       "commentator_sources": [
         "x:@mi2040mim"
       ],
-      "commentator_updated_at": "2026-12-18T15:10:00+02:00"
+      "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+      "espn_id": "401879202"
     },
     {
       "game_id": 4750750,
