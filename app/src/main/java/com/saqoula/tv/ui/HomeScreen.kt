@@ -304,18 +304,20 @@ internal object HomeBands {
     // الأخبار مباشرة، وفاضل فاصل رفيع واحد بس بين الكروت والطقس والصلاة.
     // المجموع: 0.10 + 0.49 + 0.015 + 0.175 + 0.165 + 0.055 = 1.00
     const val HEADER = 0.10f
-    const val CARDS = 0.49f
+    const val CARDS = 0.455f
     const val WEATHER_PRAYER = 0.175f
-    const val APPS = 0.165f
+    const val APPS = 0.16f
     const val NEWS = 0.055f
 
     const val GAP_CARDS_TO_WEATHER = 0.015f
+    const val RADIO = 0.04f
 
     /** مرجع ارتفاع محتوى كل باند بالـdp (مقاسات 0.59.0) — عليه بيتحسب معامل التصغير. */
     const val HEADER_REF_DP = 96f
     const val CARDS_REF_DP = 394f
     const val WEATHER_PRAYER_REF_DP = 158f
     const val APPS_REF_DP = 124f
+    const val RADIO_REF_DP = 38f
     const val NEWS_REF_DP = 52f
 }
 
@@ -624,6 +626,14 @@ fun HomeScreen(
                                 modifier = Modifier.weight(HomeLayout.PRAYER_WEIGHT),
                             )
                         }
+                    }
+                    // 3.5) شريط «الإذاعة» — 4%: إذاعة القرآن الكريم بضغطة + اختيار الإذاعة.
+                    HomeBand(
+                        weight = HomeBands.RADIO,
+                        refDp = HomeBands.RADIO_REF_DP,
+                        screenHeightDp = screenHeightDp,
+                    ) {
+                        HomeRadioBar(onOpenRadios = { onOpenRoute("radio") })
                     }
                     // 4) صف التطبيقات — 16.5%: تطبيقات الجهاز بس، والخانات على عرض الباند كله.
                     HomeBand(
