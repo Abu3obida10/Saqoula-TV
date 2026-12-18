@@ -20,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -39,6 +38,7 @@ import com.saqoula.tv.data.GameDetails
 import com.saqoula.tv.data.MatchGoal
 import com.saqoula.tv.data.ResultDetails
 import com.saqoula.tv.data.fetchedAtMillis
+import com.saqoula.tv.data.cleanName
 import com.saqoula.tv.data.findTick
 import com.saqoula.tv.data.overlay
 import com.saqoula.tv.data.parseGameTimeSeconds
@@ -75,6 +75,7 @@ import kotlinx.coroutines.delay
 internal val RefCardHeight = 180.dp
 
 private val RefBackground = Color(0xFF0E1626)
+private val RefBackgroundFocused = Color(0xFF1D2C49)
 private val RefBorder = Color(0xFF39415A)
 private val RefChannelColor = Color(0xFFD9A54A)
 private val RefCommentatorColor = Color(0xFF8FE3A8)
@@ -141,11 +142,12 @@ internal fun RefMatchCard(
     Column(
         modifier = modifier
             .heightIn(max = RefCardHeight)
-            .clip(shape)
+            // 0.90.43: مفيش clip قبل focusLift عشان الإطار الذهبي الخارجي يبان كامل،
+            // والفوكس بخلفية أفتح + إطار ذهبي 3dp + هالة وتكبير.
             .focusLift(focused, cornerRadius = RefCorner)
             .pressBounce()
-            .background(RefBackground, shape)
-            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else RefBorder, shape)
+            .background(if (focused) RefBackgroundFocused else RefBackground, shape)
+            .border(if (focused) 3.dp else 1.dp, if (focused) Gold else RefBorder, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onClick() }
             .padding(horizontal = 8.dp, vertical = 8.dp),
@@ -253,13 +255,47 @@ internal fun RefMatchCard(
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Start,
             )
-            // 0.90.30: اسم القناة + زر «شاهد» بس — القمر/التردد في شاشة قنوات المباراة.
-            ChannelCardWatch(
+            // 0.90.43: القناة + كلمة «شاهد» رسمة بس جوه الكارت (مش clickable) —
+            // أي عنصر focusable جوه الكارت بيرمي فوكس الكارت نفسه ويمنع الريموت
+            // إنه ينزل على المباريات؛ زر «شاهد» الحقيقي في صفحة المباراة.
+            CardChannelBadge(
                 name = data.channel,
                 nameEn = data.channelEn,
-                satellite = null,
             )
         }
+    }
+}
+
+/** 0.90.43: شارة القناة داخل الكارت — رسمة غير قابلة للفوكس عشان الكارت يفضل عنصر فوكس واحد. */
+@Composable
+private fun CardChannelBadge(name: String?, nameEn: String?) {
+    val label = channelArabicLabel(name) ?: cleanName(nameEn) ?: return
+    val shape = RoundedCornerShape(4.dp)
+    Row(
+        modifier = Modifier
+            .background(Gold.copy(alpha = 0.16f), shape)
+            .border(1.dp, Gold.copy(alpha = 0.65f), shape)
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        AutoSizeText(
+            text = refLtr(label),
+            color = Color(0xFFD9A54A),
+            fontSize = 10.sp,
+            lineHeight = 11.sp,
+            fontWeight = FontWeight.Bold,
+            softWrap = false,
+            modifier = Modifier.widthIn(max = 120.dp)
+        )
+        Text(
+            text = "شاهد",
+            color = Muted,
+            fontSize = 9.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            softWrap = false,
+        )
     }
 }
 

@@ -243,7 +243,6 @@ fun MatchesScreen(
     var attempt by remember { mutableStateOf(0) }
     var details by remember { mutableStateOf<Map<String, GameDetails>>(emptyMap()) }
     var resultDetails by remember { mutableStateOf<Map<String, ResultDetails>>(emptyMap()) }
-    var pickerFor by remember { mutableStateOf<String?>(null) }
     var fixturesLoadedAt by remember { mutableStateOf(System.currentTimeMillis()) }
     val matchesLoadedAt = remember { System.currentTimeMillis() }
 
@@ -618,7 +617,6 @@ fun MatchesScreen(
 
                                 is MatchListRow.AnyFixture -> {
                                     val fixture = row.fixture
-                                    val key = MatchAlerts.fixtureKey(fixture)
                                     FixtureRow(
                                         fixture = fixture,
                                         zone = zone,
@@ -626,10 +624,6 @@ fun MatchesScreen(
                                         details = fixture.gameId?.let { details[it] },
                                         resultDetails = fixture.gameId?.let { resultDetails[it] },
                                         meta = "",
-                                        pickerOpen = pickerFor == key,
-                                        onTogglePicker = {
-                                            pickerFor = if (pickerFor == key) null else key
-                                        },
                                         onOpen = { onOpenFixture(fixture) },
                                     )
                                 }
@@ -822,117 +816,30 @@ private fun FixtureRow(
     details: GameDetails?,
     resultDetails: ResultDetails? = null,
     meta: String,
-    pickerOpen: Boolean,
-    onTogglePicker: () -> Unit,
     onOpen: () -> Unit,
 ) {
     val context = LocalContext.current
     val alertKey = remember(fixture) { MatchAlerts.fixtureKey(fixture) }
-    val homeName = matchTeamName(fixture.home, fixture.homeAr)
-    val awayName = matchTeamName(fixture.away, fixture.awayAr)
-    var version by remember(alertKey) { mutableStateOf(0) }
-    var note by remember(alertKey) { mutableStateOf<String?>(null) }
-    val alert = remember(version, alertKey) { MatchAlerts.findByKey(context, alertKey) }
-    val notificationsOn = remember { SaqoulaNotifications.canPost(context) }
-    val chipFocus = remember(alertKey) { FocusRequester() }
-    val firstOption = remember(alertKey) { FocusRequester() }
-    var wasOpen by remember(alertKey) { mutableStateOf(false) }
-
-    LaunchedEffect(pickerOpen) {
-        if (pickerOpen) {
-            wasOpen = true
-            withFrameNanos { }
-            runCatching { firstOption.requestFocus() }
-        } else if (wasOpen) {
-            wasOpen = false
-            withFrameNanos { }
-            runCatching { chipFocus.requestFocus() }
-        }
-    }
-
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Box(modifier = Modifier.fillMaxWidth()) {
-            RefMatchCard(
-                data = withArabicGoals(
-                    refCardForFixture(fixture, details, resultDetails).let { card ->
-                        card.copy(channel = channelArabicLabel(card.channel))
-                    },
-                ),
-                modifier = Modifier.fillMaxWidth(),
-                onClick = onOpen,
-            )
-            BellBadge(
-                active = alert != null,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(top = 4.dp, end = 4.dp)
-                    .focusRequester(chipFocus),
-                onAction = onTogglePicker,
-            )
-        }
-
-        if (pickerOpen) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
-            ) {
-                listOf(15, 30, 60).forEachIndexed { option, minutes ->
-                    ChipButton(
-                        label = "$minutes دقيقة",
-                        selected = alert?.minutesBefore == minutes,
-                        modifier = if (option == 0) {
-                            Modifier.focusRequester(firstOption)
-                        } else {
-                            Modifier
-                        },
-                        onAction = {
-                            val error = MatchAlerts.scheduleTarget(
-                                context = context,
-                                key = alertKey,
-                                kickoffRaw = fixture.kickoff,
-                                homeName = homeName,
-                                awayName = awayName,
-                                channelLabel = channelArabicLabel(fixture.channel) ?: "",
-                                minutesBefore = minutes,
-                            )
-                            note = if (error != null) {
-                                error
-                            } else {
-                                buildString {
-                                    append("التنبيه اتظبط قبل المباراة بـ$minutes دقيقة")
-                                    if (!notificationsOn) {
-                                        append(" — بس الإشعارات مقفولة من النظام")
-                                    }
-                                }
-                            }
-                            version++
-                            onTogglePicker()
-                        },
-                    )
-                }
-                if (alert != null) {
-                    ChipButton(
-                        label = "إلغاء التنبيه",
-                        onAction = {
-                            MatchAlerts.cancelForKey(context, alertKey)
-                            note = "التنبيه اتلغى"
-                            version++
-                            onTogglePicker()
-                        },
-                    )
-                }
-            }
-        }
-
-        note?.let { message ->
-            AutoSizeText(
-                text = message,
-                color = if (notificationsOn) Muted else Live,
-                fontSize = MetaSize,
-                lineHeight = MetaLine
-            )
-        }
+    val hasAlert = remember(alertKey) { MatchAlerts.findByKey(context, alertKey) != null }
+    // 0.90.43: الكارت نفسه هو عنصر الفوكس الوحيد — مفيش جواه ولا جنبه أي عنصر
+    // focusable (الجرس بقى رسمة، وزر «شاهد» الحقيقي في صفحة المباراة) عشان أسهم
+    // الريموت تنقل من كارت لكارت بالظبط والفوكس يبان بإطار ذهبي واضح.
+    Box(modifier = Modifier.fillMaxWidth()) {
+        RefMatchCard(
+            data = withArabicGoals(
+                refCardForFixture(fixture, details, resultDetails).let { card ->
+                    card.copy(channel = channelArabicLabel(card.channel))
+                },
+            ),
+            modifier = Modifier.fillMaxWidth(),
+            onClick = onOpen,
+        )
+        BellBadge(
+            active = hasAlert,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 4.dp, end = 4.dp),
+        )
     }
 }
 
@@ -940,26 +847,20 @@ private fun FixtureRow(
 private fun BellBadge(
     active: Boolean,
     modifier: Modifier = Modifier,
-    onAction: () -> Unit,
 ) {
-    var focused by remember { mutableStateOf(false) }
+    if (!active) return
     val shape = RoundedCornerShape(SaqoulaRadius.Xs)
     Box(
         modifier = modifier
             .size(BellBadgeSize)
-            .background(
-                if (active) Gold.copy(alpha = 0.18f) else Color.Transparent,
-                shape,
-            )
-            .border(1.dp, if (active || focused) Gold else Color.Transparent, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable { onAction() },
+            .background(Gold.copy(alpha = 0.18f), shape)
+            .border(1.dp, Gold, shape),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = "🔔",
             fontSize = BellIconSize,
-            color = if (active) Gold else Muted,
+            color = Gold,
             maxLines = 1,
         )
     }
