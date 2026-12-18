@@ -249,82 +249,105 @@ private fun teamNameMatches(first: String?, second: String?): Boolean {
     return left == right || left.contains(right) || right.contains(left)
 }
 
-private val screenSaver = listSaver<Screen, String>(
-    save = { screen ->
-        when (screen) {
-            is Screen.Home -> listOf("home")
-            is Screen.Matches -> listOf("matches")
-            is Screen.MatchDetails -> listOf("details", screen.matchKey)
-            is Screen.FixtureDetails -> listOf("fixture", screen.fixtureKey)
-            is Screen.Standings -> listOf("standings")
-            is Screen.TopScorers -> listOf("scorers")
-            is Screen.GoalsAssists -> listOf("goals")
-            is Screen.Weather -> listOf("weather")
-            is Screen.TeamDetails -> listOf("team", screen.name, screen.nameAr)
-            is Screen.Favorites -> listOf("favorites")
-            is Screen.News -> listOf("news")
-            is Screen.Article -> listOf("article", screen.title, screen.link)
-            is Screen.Media -> listOf("media")
-            is Screen.Quran -> listOf("quran")
-            is Screen.Radio -> listOf("radio")
-            is Screen.Athkar -> listOf("athkar")
-            is Screen.Ibtihalat -> listOf("ibtihalat")
-            is Screen.Reciters -> listOf("reciters")
-            is Screen.Waaz -> listOf("waaz")
-            is Screen.AllApps -> listOf("apps")
-            is Screen.Iptv -> listOf("iptv")
-            is Screen.Settings -> listOf("settings")
-            is Screen.HomeSetup -> listOf("homesetup")
-            is Screen.MatchChannels -> listOf("matchchannels", screen.fixtureKey)
-            is Screen.Diagnostics -> listOf("diagnostics")
-            is Screen.About -> listOf("about")
-            is Screen.Platforms -> listOf("platforms")
-            is Screen.Channels -> listOf("channels", screen.matchChannel)
-            is Screen.Player -> listOf("player")
-            is Screen.AudioPlayer -> listOf("audioplayer")
-        }
-    },
+private fun screenFields(screen: Screen): List<String> = when (screen) {
+    is Screen.Home -> listOf("home")
+    is Screen.Matches -> listOf("matches")
+    is Screen.MatchDetails -> listOf("details", screen.matchKey)
+    is Screen.FixtureDetails -> listOf("fixture", screen.fixtureKey)
+    is Screen.Standings -> listOf("standings")
+    is Screen.TopScorers -> listOf("scorers")
+    is Screen.GoalsAssists -> listOf("goals")
+    is Screen.Weather -> listOf("weather")
+    is Screen.TeamDetails -> listOf("team", screen.name, screen.nameAr)
+    is Screen.Favorites -> listOf("favorites")
+    is Screen.News -> listOf("news")
+    is Screen.Article -> listOf("article", screen.title, screen.link)
+    is Screen.Media -> listOf("media")
+    is Screen.Quran -> listOf("quran")
+    is Screen.Radio -> listOf("radio")
+    is Screen.Athkar -> listOf("athkar")
+    is Screen.Ibtihalat -> listOf("ibtihalat")
+    is Screen.Reciters -> listOf("reciters")
+    is Screen.Waaz -> listOf("waaz")
+    is Screen.AllApps -> listOf("apps")
+    is Screen.Iptv -> listOf("iptv")
+    is Screen.Settings -> listOf("settings")
+    is Screen.HomeSetup -> listOf("homesetup")
+    is Screen.MatchChannels -> listOf("matchchannels", screen.fixtureKey)
+    is Screen.Diagnostics -> listOf("diagnostics")
+    is Screen.About -> listOf("about")
+    is Screen.Platforms -> listOf("platforms")
+    is Screen.Channels -> listOf("channels", screen.matchChannel)
+    is Screen.Player -> listOf("player")
+    is Screen.AudioPlayer -> listOf("audioplayer")
+}
+
+private const val SCREEN_FIELD_SEP = "\u001F"
+
+private fun escapeScreenField(value: String): String =
+    value.replace("%", "%25").replace(SCREEN_FIELD_SEP, "%1F")
+
+private fun unescapeScreenField(value: String): String =
+    value.replace("%1F", SCREEN_FIELD_SEP).replace("%25", "%")
+
+private fun encodeScreen(screen: Screen): String =
+    screenFields(screen).joinToString(SCREEN_FIELD_SEP) { escapeScreenField(it) }
+
+private fun decodeScreen(raw: String): Screen? {
+    val saved = raw.split(SCREEN_FIELD_SEP).map { unescapeScreenField(it) }
+    return when (saved.firstOrNull()) {
+        "home" -> Screen.Home
+        "matches" -> Screen.Matches
+        "details" -> Screen.MatchDetails(saved.getOrElse(1) { "" })
+        "fixture" -> Screen.FixtureDetails(saved.getOrElse(1) { "" })
+        "standings" -> Screen.Standings
+        "scorers" -> Screen.TopScorers
+        "goals" -> Screen.GoalsAssists
+        "weather" -> Screen.Weather
+        "team" -> Screen.TeamDetails(
+            name = saved.getOrElse(1) { "" },
+            nameAr = saved.getOrElse(2) { "" },
+        )
+        "favorites" -> Screen.Favorites
+        "news" -> Screen.News
+        "article" -> Screen.Article(
+            title = saved.getOrElse(1) { "الخبر" },
+            link = saved.getOrElse(2) { "" },
+        )
+        "media" -> Screen.Media
+        "quran" -> Screen.Quran
+        "radio" -> Screen.Radio
+        "athkar" -> Screen.Athkar
+        "ibtihalat" -> Screen.Ibtihalat
+        "reciters" -> Screen.Reciters
+        "waaz" -> Screen.Waaz
+        "apps" -> Screen.AllApps
+        "iptv" -> Screen.Iptv
+        "settings" -> Screen.Settings
+        "homesetup" -> Screen.HomeSetup
+        "matchchannels" -> Screen.MatchChannels(saved.getOrElse(1) { "" })
+        "diagnostics" -> Screen.Diagnostics
+        "about" -> Screen.About
+        "platforms" -> Screen.Platforms
+        "channels" -> Screen.Channels(saved.getOrElse(1) { "" })
+        "player" -> Screen.Player
+        "audioplayer" -> Screen.AudioPlayer
+        else -> null
+    }
+}
+
+/** 0.90.16: شريط الرجوع بيتحفظ كامل — كل شاشة في سطر لوحدها عشان يرجع بنفس الترتيب. */
+private val screenStackSaver = listSaver<List<Screen>, String>(
+    save = { stack -> stack.map { encodeScreen(it) } },
     restore = { saved ->
-        when (saved.firstOrNull()) {
-            "matches" -> Screen.Matches
-            "details" -> Screen.MatchDetails(saved.getOrElse(1) { "" })
-            "fixture" -> Screen.FixtureDetails(saved.getOrElse(1) { "" })
-            "standings" -> Screen.Standings
-            "scorers" -> Screen.TopScorers
-            "goals" -> Screen.GoalsAssists
-            "weather" -> Screen.Weather
-            "team" -> Screen.TeamDetails(
-                name = saved.getOrElse(1) { "" },
-                nameAr = saved.getOrElse(2) { "" },
-            )
-            "favorites" -> Screen.Favorites
-            "news" -> Screen.News
-            "article" -> Screen.Article(
-                title = saved.getOrElse(1) { "الخبر" },
-                link = saved.getOrElse(2) { "" },
-            )
-            "media" -> Screen.Media
-            "quran" -> Screen.Quran
-            "radio" -> Screen.Radio
-            "athkar" -> Screen.Athkar
-            "ibtihalat" -> Screen.Ibtihalat
-            "reciters" -> Screen.Reciters
-            "waaz" -> Screen.Waaz
-            "apps" -> Screen.AllApps
-            "iptv" -> Screen.Iptv
-            "settings" -> Screen.Settings
-            "diagnostics" -> Screen.Diagnostics
-            "about" -> Screen.About
-            "platforms" -> Screen.Platforms
-            "channels" -> Screen.Channels(saved.getOrElse(1) { "" })
-            "homesetup" -> Screen.HomeSetup
-            "matchchannels" -> Screen.MatchChannels(saved.getOrElse(1) { "" })
-            "player" -> Screen.Player
-            "audioplayer" -> Screen.AudioPlayer
-            else -> Screen.Home
-        }
+        saved.mapNotNull { decodeScreen(it) }
+            .ifEmpty { listOf(Screen.Home) }
+            .let { if (it.first() is Screen.Home) it else listOf(Screen.Home) + it }
     },
 )
+
+/** 0.90.16: مدخل في شريط الرجوع — مكان الشاشة + الشاشة نفسها. */
+private data class NavEntry(val index: Int, val screen: Screen)
 
 /** 0.89.1: مفتاح ثابت لكل شاشة عشان SaveableStateProvider يحفظ السكرول والفلتر ويرجعهم. */
 private fun screenStateKey(screen: Screen): String = when (screen) {
@@ -490,7 +513,17 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun SaqoulaApp() {
     val context = LocalContext.current
-    var screen by rememberSaveable(stateSaver = screenSaver) { mutableStateOf<Screen>(Screen.Home) }
+    // 0.90.16: شريط رجوع حقيقي — كل شاشة بتتزق فوق اللي قبلها والرجوع بينزل خطوة واحدة بس.
+    var screenStack by rememberSaveable(stateSaver = screenStackSaver) {
+        mutableStateOf(listOf<Screen>(Screen.Home))
+    }
+    val screen = screenStack.lastOrNull() ?: Screen.Home
+    val pushScreen: (Screen) -> Unit = { next ->
+        if (screenStack.lastOrNull() != next) screenStack = screenStack + next
+    }
+    val popScreen: () -> Unit = {
+        if (screenStack.size > 1) screenStack = screenStack.dropLast(1)
+    }
     var matches by remember { mutableStateOf(SeedRepository.matches(context)) }
     // 0.90.9: نبضة كل دقيقة عشان الحالة والنتيجة تتحدث على الكارت.
     var minuteTick by remember { mutableStateOf(0) }
@@ -506,15 +539,9 @@ private fun SaqoulaApp() {
     // 0.89.1: حفظ حالة كل شاشة (السكرول/الفلتر/التبويب) عشان الرجوع يرجع لنفس المكان.
     val screenStateHolder = rememberSaveableStateHolder()
 
-    // صفحة الفريق بترجع للمكان اللي اتفدحت منه (الترتيب أو تفاصيل المباراة).
-    var teamReturn by remember { mutableStateOf<Screen>(Screen.Home) }
-    // 0.89.1: تفاصيل المباراة/التفاصيل/الترتيب/الأهداف بترجع لنفس الشاشة اللي جت منها.
-    var matchReturn by remember { mutableStateOf<Screen>(Screen.Home) }
-    var fixtureReturn by remember { mutableStateOf<Screen>(Screen.Matches) }
-    var subReturn by remember { mutableStateOf<Screen>(Screen.Home) }
+    // 0.90.16: صفحة الفريق بتتزق فوق الشاشة الحالية وترجع لها بالـpop.
     val openTeam: (String, String?) -> Unit = { name, arabic ->
-        teamReturn = screen
-        screen = Screen.TeamDetails(name, arabic.orEmpty())
+        pushScreen(Screen.TeamDetails(name, arabic.orEmpty()))
     }
 
     // نسخة واحدة من قايمة المباريات بتتقرا من الشبكة مرة واحدة وبتتشارك بين الشاشات.
@@ -610,13 +637,11 @@ private fun SaqoulaApp() {
     LaunchedEffect(pendingMatch, matches) {
         if (pendingMatch == null) return@LaunchedEffect
         if (matches.any { matchKeyOf(it) == pendingMatch }) {
-            matchReturn = Screen.Home
-            screen = Screen.MatchDetails(pendingMatch)
+            pushScreen(Screen.MatchDetails(pendingMatch))
             PendingNavigation.matchKey = null
         } else if (MatchAlerts.isFixtureKey(pendingMatch)) {
             // 0.29.0: ضغطة على إشعار مباراة من «كل المباريات» بتفتح صفحتها هي.
-            fixtureReturn = Screen.Home
-            screen = Screen.FixtureDetails(pendingMatch)
+            pushScreen(Screen.FixtureDetails(pendingMatch))
             PendingNavigation.matchKey = null
         }
     }
@@ -624,35 +649,30 @@ private fun SaqoulaApp() {
     // 0.55.0: كارت المباراة من الرئيسية بيفتح الصفحة الغنية لو فيه مباراة مطابقة في «كل المباريات».
     val openMatch: (ClubMatch) -> Unit = { match ->
         val twin = matchingFixture(fixtures, match)
-        screen = if (twin != null) {
-            fixtureReturn = screen
-            Screen.FixtureDetails(MatchAlerts.fixtureKey(twin))
-        } else {
-            matchReturn = screen
-            Screen.MatchDetails(matchKeyOf(match))
-        }
+        pushScreen(
+            if (twin != null) {
+                Screen.FixtureDetails(MatchAlerts.fixtureKey(twin))
+            } else {
+                Screen.MatchDetails(matchKeyOf(match))
+            },
+        )
     }
 
     // مسارات القائمة الجانبية: مفتاح واحد لكل شاشة.
-    // 0.81.0: المشغل شاشة route مستقلة. زر «شاهد» بيسيب طلب في PlayerLaunch،
-    // وهنا بنفتح Screen.Player ونحفظ الشاشة اللي هنرجع لها لما نقفل.
-    var playerReturn by remember { mutableStateOf<Screen>(Screen.Home) }
-    // 0.88.0: المشغل الصوتي الموحّد — أي شاشة تطلب فتحه من AudioPlayback.requestOpenPlayer.
-    var audioReturn by remember { mutableStateOf<Screen>(Screen.Home) }
+    // 0.81.0: المشغل شاشة route مستقلة. 0.90.16: أي «شاهد» من أي شاشة بيزق المشغل
+    // فوق الشاشة الحالية في شريط الرجوع؛ الرجوع بينزل خطوة واحدة لنفس الشاشة.
     val audioOpenRequest = AudioPlayback.openRequest
     LaunchedEffect(audioOpenRequest) {
         if (audioOpenRequest > 0 && screen != Screen.AudioPlayer) {
-            audioReturn = screen
-            screen = Screen.AudioPlayer
+            pushScreen(Screen.AudioPlayer)
         }
     }
     val playerRequest = PlayerLaunch.request
     LaunchedEffect(playerRequest) {
         if (playerRequest != null) {
-            playerReturn = screen
             PlayerLaunch.active = playerRequest
             PlayerLaunch.request = null
-            screen = Screen.Player
+            pushScreen(Screen.Player)
         }
     }
 
@@ -684,11 +704,8 @@ private fun SaqoulaApp() {
             else -> null
         }
         if (target != null) {
-            // 0.89.1: الترتيب/الهدافين/الأهداف بترجع للشاشة اللي فتحتهم (كل المباريات أو الرئيسية).
-            if (target is Screen.Standings || target is Screen.TopScorers || target is Screen.GoalsAssists) {
-                subReturn = screen
-            }
-            screen = target
+            // 0.90.16: أي مسار بيتزق فوق الحالي، والرجوع بيرجع للشاشة اللي فتحته.
+            pushScreen(target)
         }
     }
 
@@ -698,66 +715,45 @@ private fun SaqoulaApp() {
     // زي ما هي). على الرئيسية مفيش خروج فجائي: رسالة «اضغط رجوع تاني للخروج»،
     // والخروج بضغطة تانية خلال ثانيتين.
     val backStamp = remember { longArrayOf(0L) }
-    BackHandler {
-        val target: Screen? = when (screen) {
-            is Screen.Home -> null
-            is Screen.Matches -> Screen.Home
-            is Screen.MatchDetails -> matchReturn
-            is Screen.FixtureDetails -> fixtureReturn
-            is Screen.Standings -> subReturn
-            is Screen.TopScorers -> subReturn
-            is Screen.GoalsAssists -> subReturn
-            is Screen.Weather -> Screen.Home
-            is Screen.TeamDetails -> teamReturn
-            is Screen.Favorites -> Screen.Home
-            is Screen.News -> Screen.Home
-            is Screen.Article -> Screen.News
-            is Screen.Media -> Screen.Home
-            is Screen.Quran -> Screen.Home
-            is Screen.Radio -> Screen.Home
-            is Screen.Athkar -> Screen.Home
-            is Screen.Ibtihalat -> Screen.Home
-            is Screen.Reciters -> Screen.Home
-            is Screen.Waaz -> Screen.Home
-            is Screen.AllApps -> Screen.Home
-            is Screen.Iptv -> Screen.Home
-            is Screen.Settings -> Screen.Home
-            is Screen.HomeSetup -> Screen.Settings
-            is Screen.MatchChannels ->
-                Screen.FixtureDetails((screen as Screen.MatchChannels).fixtureKey)
-            is Screen.Diagnostics -> Screen.Home
-            is Screen.About -> Screen.Home
-            is Screen.Platforms -> Screen.Home
-            is Screen.Channels -> Screen.Home
-            is Screen.AudioPlayer -> audioReturn
-            is Screen.Player -> {
-                PlayerLaunch.active = null
-                playerReturn
-            }
-        }
-        if (target != null) {
+    // 0.90.16: رجوع واحد = خطوة واحدة بس في شريط الرجوع. مفيش قفز للرئيسية.
+    val goBack: () -> Unit = {
+        if (screenStack.size > 1) {
             backStamp[0] = 0L
-            screen = target
-            return@BackHandler
-        }
-        val now = System.currentTimeMillis()
-        if (now - backStamp[0] in 1..EXIT_BACK_WINDOW_MS) {
-            backStamp[0] = 0L
-            // 0.84.0: لو التطبيق هو لانشر التلفزيون، الرجوع على الرئيسية مبيخرجوش منه.
-            if (HomeLauncher.isDefaultHome) {
-                Toast.makeText(context, "Espi TV شاشتك الرئيسية — مفيش خروج بالرجوع", Toast.LENGTH_SHORT).show()
-            } else {
-                (context as? Activity)?.finish()
-            }
+            val leaving = screenStack.lastOrNull()
+            if (leaving is Screen.Player) PlayerLaunch.active = null
+            screenStack = screenStack.dropLast(1)
         } else {
-            backStamp[0] = now
-            Toast.makeText(context, EXIT_BACK_HINT, Toast.LENGTH_SHORT).show()
+            val now = System.currentTimeMillis()
+            if (now - backStamp[0] in 1..EXIT_BACK_WINDOW_MS) {
+                backStamp[0] = 0L
+                // 0.84.0: لو التطبيق هو لانشر التلفزيون، الرجوع على الرئيسية مبيخرجوش منه.
+                if (HomeLauncher.isDefaultHome) {
+                    Toast.makeText(context, "Espi TV شاشتك الرئيسية — مفيش خروج بالرجوع", Toast.LENGTH_SHORT).show()
+                } else {
+                    (context as? Activity)?.finish()
+                }
+            } else {
+                backStamp[0] = now
+                Toast.makeText(context, EXIT_BACK_HINT, Toast.LENGTH_SHORT).show()
+            }
         }
     }
+    // 0.90.16: قفل المشغل بيرجع للشاشة اللي فتحته بالظبط (pop واحد).
+    val closePlayer: () -> Unit = {
+        PlayerLaunch.active = null
+        if (screenStack.lastOrNull() is Screen.Player) {
+            screenStack = screenStack.dropLast(1)
+        }
+    }
+    BackHandler { goBack() }
 
+    val navEntry = NavEntry(
+        index = screenStack.lastIndex,
+        screen = screenStack.lastOrNull() ?: Screen.Home,
+    )
     Box(modifier = Modifier.fillMaxSize()) {
     AnimatedContent(
-        targetState = screen,
+        targetState = navEntry,
         transitionSpec = {
             val duration = if (reducedMotion) 0 else SaqoulaMotion.l
             val enter = fadeIn(
@@ -775,47 +771,49 @@ private fun SaqoulaApp() {
             enter togetherWith exit
         },
         label = "screenTransition",
-    ) { current ->
-        screenStateHolder.SaveableStateProvider(screenStateKey(current)) {
+    ) { entry ->
+        val current = entry.screen
+        // 0.90.16: حالة كل شاشة محفوظة بمكانها في الشريط — الرجوع يرجّع نفس السكرول
+        // والفلتر والتبويب بالظبط (نفس SaveableStateProvider لكل شاشة).
+        screenStateHolder.SaveableStateProvider("${entry.index}:${screenStateKey(current)}") {
         when (current) {
             is Screen.Home -> HomeScreen(
                 matches = displayMatches,
                 onOpenRoute = openRoute,
                 onOpenMatch = openMatch,
-                onOpenNews = { screen = Screen.News },
-                onOpenWeather = { screen = Screen.Weather },
+                onOpenNews = { pushScreen(Screen.News) },
+                onOpenWeather = { pushScreen(Screen.Weather) },
             )
 
             is Screen.Matches -> MatchesScreen(
                 matches = displayMatches,
                 onOpenMatch = { match ->
-                    matchReturn = Screen.Matches
-                    screen = Screen.MatchDetails(matchKeyOf(match))
+                    pushScreen(Screen.MatchDetails(matchKeyOf(match)))
                 },
                 onOpenFixture = { fixture ->
-                    fixtureReturn = Screen.Matches
-                    screen = Screen.FixtureDetails(MatchAlerts.fixtureKey(fixture))
+                    pushScreen(Screen.FixtureDetails(MatchAlerts.fixtureKey(fixture)))
                 },
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
                 onOpenStandings = {
-                    subReturn = Screen.Matches
-                    screen = Screen.Standings
+                    pushScreen(Screen.Standings)
                 },
                 onOpenGoals = {
-                    subReturn = Screen.Matches
-                    screen = Screen.GoalsAssists
+                    pushScreen(Screen.GoalsAssists)
                 },
             )
 
             is Screen.MatchDetails -> {
                 val match = displayMatches.firstOrNull { matchKeyOf(it) == current.matchKey }
                 if (match == null) {
-                    LaunchedEffect(current.matchKey) { screen = Screen.Home }
+                    LaunchedEffect(current.matchKey) {
+                        val top = screenStack.lastOrNull()
+                        if (top is Screen.MatchDetails && top.matchKey == current.matchKey) popScreen()
+                    }
                 } else {
                     MatchDetailsScreen(
                         match = match,
                         matches = matches,
-                        onBack = { screen = matchReturn },
+                        onBack = goBack,
                         onOpenTeam = openTeam,
                     )
                 }
@@ -823,121 +821,123 @@ private fun SaqoulaApp() {
 
             is Screen.FixtureDetails -> FixtureDetailsScreen(
                 fixtureKey = current.fixtureKey,
-                onBack = { screen = fixtureReturn },
-                onOpenChannels = { _ -> screen = Screen.MatchChannels(current.fixtureKey) },
+                onBack = goBack,
+                onOpenChannels = { _ -> pushScreen(Screen.MatchChannels(current.fixtureKey)) },
             )
 
             is Screen.Standings -> StandingsScreen(
                 onOpenTeam = openTeam,
-                onBack = { screen = subReturn },
+                onBack = goBack,
             )
 
             is Screen.TopScorers -> TopScorersScreen(
-                onBack = { screen = subReturn },
+                onBack = goBack,
             )
 
             is Screen.GoalsAssists -> GoalsAssistsScreen(
-                onBack = { screen = subReturn },
+                onBack = goBack,
             )
 
             is Screen.Weather -> WeatherDetailScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
             )
 
             is Screen.TeamDetails -> TeamScreen(
                 teamName = current.name,
                 teamNameAr = current.nameAr.ifBlank { null },
-                onBack = { screen = teamReturn },
+                onBack = goBack,
             )
 
             is Screen.Favorites -> FavoritesScreen(
                 matches = displayMatches,
                 onOpenMatch = { match ->
-                    matchReturn = Screen.Favorites
-                    screen = Screen.MatchDetails(matchKeyOf(match))
+                    pushScreen(Screen.MatchDetails(matchKeyOf(match)))
                 },
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
             )
 
             is Screen.News -> NewsScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
                 onOpenArticle = { item ->
                     val link = item.link
-                    if (link != null) screen = Screen.Article(item.title, link)
+                    if (link != null) pushScreen(Screen.Article(item.title, link))
                 },
             )
 
             is Screen.Article -> ArticleScreen(
                 title = current.title,
                 link = current.link,
-                onBack = { screen = Screen.News },
+                onBack = goBack,
             )
 
             is Screen.Media -> MediaScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
             )
 
             is Screen.Quran -> QuranScreen(
-                onBack = { screen = Screen.Home },
-                onOpenRadios = { screen = Screen.Radio },
+                onBack = goBack,
+                onOpenRadios = { pushScreen(Screen.Radio) },
             )
 
             is Screen.Radio -> RadioScreen(
-                onBack = { screen = Screen.Home },
-                onOpenQuran = { screen = Screen.Quran },
+                onBack = goBack,
+                onOpenQuran = { pushScreen(Screen.Quran) },
             )
 
             is Screen.Athkar -> AthkarScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
             )
 
             is Screen.Ibtihalat -> IbtihalatScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
             )
 
             // 0.64.0: شاشات الصوت المستقلة بتفتح على المشغّل المشترك نفسه،
             // وشريط التنقل بينهم بيعدي على نفس المسارات.
             is Screen.Reciters -> RecitersScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
                 onOpenRoute = openRoute,
             )
 
             is Screen.Waaz -> WaazScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
                 onOpenRoute = openRoute,
             )
 
             is Screen.AllApps -> AllAppsScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
             )
 
             is Screen.Iptv -> IptvScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
             )
 
             is Screen.About -> AboutScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
             )
 
             is Screen.Platforms -> PlatformsScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
             )
 
             is Screen.Channels -> ChannelsScreen(
                 initialFilter = current.matchChannel,
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
             )
 
             is Screen.AudioPlayer -> AudioPlayerScreen(
-                onBack = { screen = audioReturn },
+                onBack = goBack,
                 onOpenRoute = openRoute,
             )
 
             // 0.81.0: المشغل شاشة كاملة من الحافة للحافة — مفيش Dialog ولا حواف.
+            // 0.90.16: لو اتقفل أو مفيش قناة شغالة، بنرجع بالـpop للشاشة اللي فتحته.
             is Screen.Player -> {
                 val playing = PlayerLaunch.active
                 if (playing == null) {
-                    LaunchedEffect(Unit) { screen = Screen.Home }
+                    LaunchedEffect(Unit) {
+                        if (screenStack.lastOrNull() is Screen.Player) popScreen()
+                    }
                 } else {
                     TvPlayerScreen(
                         title = playing.title,
@@ -948,33 +948,30 @@ private fun SaqoulaApp() {
                         subtitleUrl = playing.subtitleUrl,
                         sources = playing.sources,
                         onOpenIptv = null,
-                        onClose = {
-                            PlayerLaunch.active = null
-                            screen = playerReturn
-                        },
+                        onClose = closePlayer,
                     )
                 }
             }
 
             is Screen.Settings -> SettingsScreen(
-                onBack = { screen = Screen.Home },
-                onOpenDiagnostics = { screen = Screen.Diagnostics },
-                onOpenIptv = { screen = Screen.Iptv },
-                onOpenAbout = { screen = Screen.About },
-                onOpenHomeSetup = { screen = Screen.HomeSetup },
+                onBack = goBack,
+                onOpenDiagnostics = { pushScreen(Screen.Diagnostics) },
+                onOpenIptv = { pushScreen(Screen.Iptv) },
+                onOpenAbout = { pushScreen(Screen.About) },
+                onOpenHomeSetup = { pushScreen(Screen.HomeSetup) },
             )
 
             is Screen.HomeSetup -> HomeSetupScreen(
-                onBack = { screen = Screen.Settings },
+                onBack = goBack,
             )
 
             is Screen.MatchChannels -> MatchChannelsScreen(
                 fixtureKey = current.fixtureKey,
-                onBack = { screen = Screen.FixtureDetails(current.fixtureKey) },
+                onBack = goBack,
             )
 
             is Screen.Diagnostics -> DiagnosticsScreen(
-                onBack = { screen = Screen.Home },
+                onBack = goBack,
             )
         }
         }
