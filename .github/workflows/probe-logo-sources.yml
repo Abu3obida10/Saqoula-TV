@@ -7,43 +7,71 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Probe endpoints
+      - name: Probe endpoints 2
         run: |
           python3 - <<'PY'
           import urllib.request, urllib.error, json
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-          urls=[
-           'https://www.fotmob.com/api/searchapi/suggest?term=Al%20Ahly&lang=en',
-           'https://apigw.fotmob.com/api/search/suggest?term=Al%20Ahly&lang=en',
-           'https://www.fotmob.com/api/teams?id=10260',
-           'https://apigw.fotmob.com/api/teams?id=10260',
-           'https://www.fotmob.com/api/leagues?id=51',
-           'https://apigw.fotmob.com/api/leagues?id=51',
-           'https://www.fotmob.com/api/searchapi/suggest?term=Egypt%20Cup&lang=en',
-           'https://images.fotmob.com/image_resources/playerimages/12345.png',
-           'https://images.fotmob.com/image_resources/logo/teamlogo/10260.png',
-           'https://images.fotmob.com/image_resources/logo/leaguelogo/51.png',
-           'https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t=Al%20Ahly',
-           'https://www.thesportsdb.com/api/v1/json/3/search_all_teams.php?l=Egyptian%20Premier%20League',
-           'https://www.thesportsdb.com/api/v1/json/3/search_all_leagues.php?c=Egypt&s=Soccer',
-           'https://www.thesportsdb.com/api/v1/json/3/lookup_all_players.php?id=133580',
-           'https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p=Mohamed%20El%20Shenawy',
-           'https://webws.365scores.com/web/competitor/?appTypeId=5&langId=1&competitorId=8200',
-           'https://webws.365scores.com/web/athlete/?appTypeId=5&langId=1&id=339980',
-           'https://webws.365scores.com/web/teams/?appTypeId=5&langId=1&competitors=8200',
-           'https://en.wikipedia.org/w/api.php?action=query&titles=Al%20Ahly%20SC&prop=pageimages&piprop=original&format=json',
-          ]
-          for u in urls:
+          H={'User-Agent':UA,'Accept':'*/*','Accept-Language':'en-US,en;q=0.9'}
+          H3={**H,'Origin':'https://www.365scores.com','Referer':'https://www.365scores.com/'}
+          HS={**H,'Referer':'https://www.sofascore.com/','Origin':'https://www.sofascore.com'}
+          def get(u,h=H,n=1500):
             try:
-              r=urllib.request.Request(u,headers={'User-Agent':UA,'Accept':'*/*','Accept-Language':'en-US,en;q=0.9'})
+              r=urllib.request.Request(u,headers=h)
               with urllib.request.urlopen(r,timeout=20) as resp:
-                b=resp.read(1500)
-                print('=== ',resp.status,resp.headers.get('Content-Type'),u)
-                print(b[:700].decode('utf-8','replace').replace('\n',' ')[:700])
+                b=resp.read(n)
+                return resp.status,resp.headers.get('Content-Type'),b
             except urllib.error.HTTPError as e:
-              try: body=e.read(300).decode('utf-8','replace').replace('\n',' ')
-              except Exception: body=''
-              print('=== ',e.code,u,'|',body[:300])
+              try: b=e.read(300)
+              except Exception: b=b''
+              return e.code,'',b
             except Exception as e:
-              print('=== ERR',u,'|',str(e)[:200])
+              return 0,'',str(e).encode()
+          def show(label,u,h=H,n=500):
+            s,ct,b=get(u,h,1500)
+            txt=b.decode('utf-8','replace').replace('\n',' ').replace('\r',' ')
+            print('===',label,'|',s,ct,'|',u)
+            print(txt[:n])
+            return b
+          # TSDB 123
+          b=show('tsdb searchteams','https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Al%20Ahly',n=700)
+          try:
+            teams=json.loads(b).get('teams') or []
+            if teams:
+              tid=teams[0].get('idTeam'); print('TSDB AlAhly id',tid,'badge',teams[0].get('strTeamBadge'))
+              show('tsdb lookup_all_players','https://www.thesportsdb.com/api/v1/json/123/lookup_all_players.php?id=133580',n=900)
+          except Exception as e: print('parse err',e)
+          show('tsdb egypt league teams','https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=Egyptian%20Premier%20League',n=500)
+          show('tsdb searchplayers','https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p=Mohamed%20Sherif',n=700)
+          show('tsdb egypt leagues','https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?c=Egypt&s=Soccer',n=700)
+          show('tsdb league badge','https://www.thesportsdb.com/api/v1/json/123/lookupleague.php?id=4629',n=400)
+          # 365scores
+          for path in ['stats/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=63&competitions=552&competitors=8200',
+                       'competitors/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=63&competitors=8200',
+                       'competitor/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=63&id=8200',
+                       'athlete/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=63&id=339980',
+                       'athletes/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=63&athletes=339980',
+                       'squad/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=63&competitors=8200',
+                       'clubs/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=63&competitors=8200']:
+            show('365 '+path.split('/')[0],'https://webws.365scores.com/web/'+path,H3,n=400)
+          # ESPN
+          b=show('espn esp.1 teams','https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams',n=500)
+          try:
+            d=json.loads(b); t=d['sports'][0]['leagues'][0]['teams'][0]['team']; print('ESPN team',t.get('id'),t.get('displayName'))
+            tid=t.get('id')
+            rb=show('espn roster','https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/%s/roster'%tid,n=800)
+            show('espn team?enable','https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/%s?enable=roster'%tid,n=300)
+          except Exception as e: print('espn parse err',e)
+          show('espn egy.1 teams','https://site.api.espn.com/apis/site/v2/sports/soccer/egy.1/teams',n=400)
+          show('espn headshot','https://a.espncdn.com/i/headshots/soccer/players/full/221654.png',n=100)
+          # Sofascore
+          show('sofascore search','https://api.sofascore.com/api/v1/search/all?q=Al%20Ahly',HS,n=400)
+          show('sofascore egy seasons','https://api.sofascore.com/api/v1/unique-tournament/233/seasons',HS,n=400)
+          # FotMob html
+          show('fotmob team page','https://www.fotmob.com/teams/10260/squad/al-ahly',n=600)
+          show('fotmob search page','https://www.fotmob.com/search?q=Al%20Ahly',n=400)
+          # Wikipedia rest
+          show('wiki rest','https://en.wikipedia.org/api/rest_v1/page/summary/Al_Ahly_SC',n=400)
+          # Transfermarkt
+          show('tm search','https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=Mohamed+Sherif',n=300)
           PY
