@@ -1,6 +1,9 @@
 name: temp patch run 2
 
 on:
+  push:
+    paths:
+      - '.github/workflows/tmp-patch-run-2.yml'
   workflow_dispatch:
 
 permissions:
