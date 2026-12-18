@@ -1,0 +1,35 @@
+name: fix-apply
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          python3 - <<'PY'
+          p = '.github/workflows/apply-goal-fix.yml'
+          lines = open(p, encoding='utf-8').read().splitlines(True)
+          out = []
+          for line in lines:
+              if "anchor = '      TG_USERBOT_FOLDER:" in line:
+                  out.append("              anchor = '      TG_USERBOT_FOLDER: ' + chr(36) + '{{ inputs.folder }}\\n'\n")
+              else:
+                  out.append(line)
+          open(p, 'w', encoding='utf-8').write(''.join(out))
+          PY
+          rm .github/workflows/fix-apply.yml
+          git config user.name "saqoula-fix"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A .github/workflows
+          git commit -m "ci: fix apply-goal-fix escaping [skip ci]"
+          for i in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 8
+          done
+          exit 1
