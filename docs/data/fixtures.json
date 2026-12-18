@@ -6302,8 +6302,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 1,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "beIN SPORTS 3",
+   "channel_ar": "beIN SPORTS 3",
    "commentator": null,
    "goals": [
     {
@@ -6326,7 +6326,53 @@
    "referee": "Miloš Milanović",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "الملعب الأولمبي سبيروس لويس",
-   "referee_ar": "ميلوش ميلانوفيتش"
+   "referee_ar": "ميلوش ميلانوفيتش",
+   "commentator_ar": "حسن العيدروس",
+   "channels": [
+    {
+     "name": "beIN SPORTS 3",
+     "name_ar": "beIN SPORTS 3",
+     "name_en": "beIN Sports MENA 3",
+     "channel_id": "beinsports3",
+     "platform": null,
+     "commentator": "حسن العيدروس",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4828835,
@@ -6430,7 +6476,86 @@
    "referee": "Juan Martínez",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ألفاميغا ستاديوم",
-   "referee_ar": "خوان مارتينيز"
+   "referee_ar": "خوان مارتينيز",
+   "commentator_ar": "سمير اليعقوبي",
+   "satellites": [
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10850.0,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    }
+   ],
+   "channels": [
+    {
+     "name": "بي إن سبورت إكسترا 2",
+     "name_ar": "بي إن سبورت إكسترا 2",
+     "name_en": "beIN Sports Xtra 2",
+     "channel_id": "beinsportsxtra2",
+     "platform": null,
+     "commentator": "سمير اليعقوبي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 2 HD",
+       "transponder_id": "es-hail-2-108500h",
+       "primary": true,
+       "verified": false
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 12604.5,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports Xtra 2",
+       "transponder_id": "eutelsat-8-west-b-126045h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 2 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4828837,
@@ -6534,7 +6659,72 @@
    "referee": "T. Stieler",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب الجيش البلغاري",
-   "referee_ar": "تي ستيلر"
+   "referee_ar": "تي ستيلر",
+   "commentator_ar": "بكر علوان",
+   "satellites": [
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11054,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    }
+   ],
+   "channels": [
+    {
+     "name": "بي إن سبورت إكسترا 3",
+     "name_ar": "بي إن سبورت إكسترا 3",
+     "name_en": "beIN Sports Xtra 3",
+     "channel_id": "beinsportsxtra3",
+     "platform": null,
+     "commentator": "بكر علوان",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 3",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 3",
+       "transponder_id": "es-hail-2-108100v",
+       "primary": false,
+       "verified": false
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4828839,
@@ -6617,8 +6807,8 @@
    "status": "finished",
    "home_score": 0,
    "away_score": 3,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "beIN SPORTS 8",
+   "channel_ar": "beIN SPORTS 8",
    "commentator": null,
    "goals": [
     {
@@ -6647,7 +6837,53 @@
    "referee": "Urs Schnyder",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب داريوس وجيريناس",
-   "referee_ar": "أورس شنايدر"
+   "referee_ar": "أورس شنايدر",
+   "commentator_ar": "أحمد عبده",
+   "channels": [
+    {
+     "name": "beIN SPORTS 8",
+     "name_ar": "beIN SPORTS 8",
+     "name_en": "beIN Sports MENA 8",
+     "channel_id": "beinsports8",
+     "platform": null,
+     "commentator": "أحمد عبده",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 8 HD",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 8 HD",
+       "transponder_id": "es-hail-2-108100v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4828842,
@@ -6697,8 +6933,8 @@
    "status": "finished",
    "home_score": 2,
    "away_score": 1,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "beIN SPORTS 1",
+   "channel_ar": "beIN SPORTS 1",
    "commentator": null,
    "goals": [
     {
@@ -6727,7 +6963,81 @@
    "referee": "Luís Godinho",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب رايكو ميتيتش",
-   "referee_ar": "لويس جودينهو"
+   "referee_ar": "لويس جودينهو",
+   "commentator_ar": "علي محمد علي",
+   "channels": [
+    {
+     "name": "beIN SPORTS 1",
+     "name_ar": "beIN SPORTS 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
+     "platform": null,
+     "commentator": "علي محمد علي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4828844,
@@ -6743,8 +7053,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 0,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "BeIn Sports Xtra 8",
+   "channel_ar": "BeIn Sports Xtra 8",
    "commentator": null,
    "goals": [
     {
@@ -6761,7 +7071,52 @@
    "referee": "Patrik Kolarić",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "دي غرولش فيسته",
-   "referee_ar": "باتريك كولاريتش"
+   "referee_ar": "باتريك كولاريتش",
+   "channels": [
+    {
+     "name": "BeIn Sports Xtra 8",
+     "name_ar": "BeIn Sports Xtra 8",
+     "name_en": "beIN Sports Xtra 8",
+     "channel_id": "beinsportsxtra8",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2VideoGuard",
+       "service_name": "beIN Sports Xtra 8",
+       "transponder_id": "es-hail-2-108500h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "beIN Sports Xtra 8",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4828845,
@@ -6777,8 +7132,8 @@
    "status": "finished",
    "home_score": 5,
    "away_score": 1,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "منصة TOD",
+   "channel_ar": "منصة TOD",
    "commentator": null,
    "goals": [
     {
@@ -6825,7 +7180,22 @@
    "referee": "Mateo Erceg",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "رايت تو دريم بارك",
-   "referee_ar": "ماتيو إرسيج"
+   "referee_ar": "ماتيو إرسيج",
+   "commentator_ar": "تعليق انجليزي",
+   "channels": [
+    {
+     "name": "منصة TOD",
+     "name_ar": "منصة TOD",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": "تعليق انجليزي",
+     "kind": null,
+     "satellites": [],
+     "sources": []
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4828846,
@@ -7008,7 +7378,86 @@
    "referee": "Manfredas Lukjančukas",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "نيو بالانس أرينا",
-   "referee_ar": "مانفريد لوكيانشوك"
+   "referee_ar": "مانفريد لوكيانشوك",
+   "commentator_ar": "عبدالله الغامدي",
+   "satellites": [
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    }
+   ],
+   "channels": [
+    {
+     "name": "بي إن سبورت 5",
+     "name_ar": "بي إن سبورت 5",
+     "name_en": "beIN Sports MENA 5",
+     "channel_id": "beinsports5",
+     "platform": null,
+     "commentator": "عبدالله الغامدي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports 5",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4828850,
@@ -7024,8 +7473,8 @@
    "status": "finished",
    "home_score": 6,
    "away_score": 0,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "beIN SPORTS 2",
+   "channel_ar": "beIN SPORTS 2",
    "commentator": null,
    "goals": [
     {
@@ -7072,7 +7521,81 @@
    "referee": "Oliver Reitala",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب لويس الثاني",
-   "referee_ar": "أوليفر ريتالا"
+   "referee_ar": "أوليفر ريتالا",
+   "commentator_ar": "منتصر الأزهري",
+   "channels": [
+    {
+     "name": "beIN SPORTS 2",
+     "name_ar": "beIN SPORTS 2",
+     "name_en": "beIN Sports MENA 2",
+     "channel_id": "beinsports2",
+     "platform": null,
+     "commentator": "منتصر الأزهري",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1P",
+       "position": "19.2E",
+       "frequency": 11856.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "astra-1p-118567v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4828851,
@@ -7088,8 +7611,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 2,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "beIN SPORTS 4",
+   "channel_ar": "beIN SPORTS 4",
    "commentator": null,
    "goals": [
     {
@@ -7118,7 +7641,67 @@
    "referee": "Antoni Bandić",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "يوهان كرويف أرينا",
-   "referee_ar": "أنتوني بانديتش"
+   "referee_ar": "أنتوني بانديتش",
+   "commentator_ar": "جواد بدة",
+   "channels": [
+    {
+     "name": "beIN SPORTS 4",
+     "name_ar": "beIN SPORTS 4",
+     "name_en": "beIN Sports MENA 4",
+     "channel_id": "beinsports4",
+     "platform": null,
+     "commentator": "جواد بدة",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 11386.5,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "es-hail-2-113865v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 11390.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4887227,
@@ -7134,8 +7717,8 @@
    "status": "finished",
    "home_score": 0,
    "away_score": 4,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "beIN SPORTS 9",
+   "channel_ar": "beIN SPORTS 9",
    "commentator": null,
    "goals": [
     {
@@ -7170,7 +7753,67 @@
    "referee": "Ruebyn Ricardo",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "هايبري ستاديوم",
-   "referee_ar": "روبين ريكاردو"
+   "referee_ar": "روبين ريكاردو",
+   "commentator_ar": "محمد بركات",
+   "channels": [
+    {
+     "name": "beIN SPORTS 9",
+     "name_ar": "beIN SPORTS 9",
+     "name_en": "beIN Sports MENA 9",
+     "channel_id": "beinsports9",
+     "platform": null,
+     "commentator": "محمد بركات",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 9 HD",
+       "transponder_id": "es-hail-2-108500v",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 12604.5,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports 9",
+       "transponder_id": "eutelsat-8-west-b-126045h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 9 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4906028,
@@ -7222,7 +7865,34 @@
    "referee": "Manuel Orellana",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب أدولفو سواريث البلدي",
-   "referee_ar": "مانويل أوريانا"
+   "referee_ar": "مانويل أوريانا",
+   "commentator_ar": "عصام عبده",
+   "satellites": [
+    {
+     "satellite": "Hot Bird 13F",
+     "position": "13.0E",
+     "frequency": 10796.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": null,
+     "encryption": null
+    }
+   ],
+   "channels": [
+    {
+     "name": "MBC شاهد",
+     "name_ar": "MBC شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عصام عبده",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906037,
@@ -7286,7 +7956,34 @@
    "referee": "Francisco Hernández",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب لوس كارمينيس",
-   "referee_ar": "فرانسيسكو هيرنانديز"
+   "referee_ar": "فرانسيسكو هيرنانديز",
+   "commentator_ar": "فهد عريشي",
+   "satellites": [
+    {
+     "satellite": "Hot Bird 13F",
+     "position": "13.0E",
+     "frequency": 10796.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": null,
+     "encryption": null
+    }
+   ],
+   "channels": [
+    {
+     "name": "MBC شاهد",
+     "name_ar": "MBC شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "فهد عريشي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906049,
@@ -7302,8 +7999,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 1,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "commentator": null,
    "goals": [
     {
@@ -7350,7 +8047,24 @@
    "referee": "Germán Cid",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "الملعب الوطني",
-   "referee_ar": null
+   "referee_ar": "سيد الألماني",
+   "commentator_ar": "عبد العزيز الزيد",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عبد العزيز الزيد",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4906050,
@@ -7366,8 +8080,8 @@
    "status": "finished",
    "home_score": 2,
    "away_score": 4,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "commentator": null,
    "goals": [
     {
@@ -7414,7 +8128,24 @@
    "referee": "Dámaso Arcediano",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب نويفو ميرانديا",
-   "referee_ar": "داماسو أرسيديانو"
+   "referee_ar": "داماسو أرسيديانو",
+   "commentator_ar": "عبدالله المحيسن",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عبدالله المحيسن",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4789397,
@@ -7430,8 +8161,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 0,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ثمانية 1",
+   "channel_ar": "ثمانية 1",
    "commentator": null,
    "goals": [
     {
@@ -7448,7 +8179,52 @@
    "referee": "Sven Jablonski",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "كينغدم أرينا",
-   "referee_ar": "سفين جابلونسكي"
+   "referee_ar": "سفين جابلونسكي",
+   "channels": [
+    {
+     "name": "ثمانية 1",
+     "name_ar": "ثمانية 1",
+     "name_en": "Thmanyah.1",
+     "channel_id": "thmanyah1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12016.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "Thmanyah 1",
+       "transponder_id": "badr-8-120162v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4789395,
@@ -7464,8 +8240,8 @@
    "status": "finished",
    "home_score": 0,
    "away_score": 2,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ثمانية 1",
+   "channel_ar": "ثمانية 1",
    "commentator": null,
    "goals": [
     {
@@ -7488,7 +8264,52 @@
    "referee": "Abdullah Saleh Al Harbi",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "استاد الأمير فيصل بن فهد",
-   "referee_ar": "عبد الله صالح الحربي"
+   "referee_ar": "عبد الله صالح الحربي",
+   "channels": [
+    {
+     "name": "ثمانية 1",
+     "name_ar": "ثمانية 1",
+     "name_en": "Thmanyah.1",
+     "channel_id": "thmanyah1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12016.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "Thmanyah 1",
+       "transponder_id": "badr-8-120162v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4856829,
@@ -7582,7 +8403,43 @@
    "referee": "Gianluca Manganiello",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب دييغو أرماندو مارادونا",
-   "referee_ar": "جيانلوكا مانجانيلو"
+   "referee_ar": "جيانلوكا مانجانيلو",
+   "commentator_ar": "غازي العمري",
+   "satellites": [
+    {
+     "satellite": "Arabsat Badr 8",
+     "position": "26.0E",
+     "frequency": 12399,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "3/4",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 11559,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "5/6",
+     "encryption": "clear"
+    }
+   ],
+   "channels": [
+    {
+     "name": "إم بي سي شاهد رياضة",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "غازي العمري",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4886861,
@@ -7646,7 +8503,109 @@
    "referee": "P. Tierney",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "أنفيلد",
-   "referee_ar": "بي تيرني"
+   "referee_ar": "بي تيرني",
+   "commentator_ar": "عبدالله الغامدي",
+   "satellites": [
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11013,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    }
+   ],
+   "channels": [
+    {
+     "name": "بي إن سبورت 2",
+     "name_ar": "بي إن سبورت 2",
+     "name_en": "beIN Sports MENA 2",
+     "channel_id": "beinsports2",
+     "platform": null,
+     "commentator": "عبدالله الغامدي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1P",
+       "position": "19.2E",
+       "frequency": 11856.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "astra-1p-118567v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906027,
@@ -7662,8 +8621,8 @@
    "status": "finished",
    "home_score": 0,
    "away_score": 5,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "commentator": null,
    "goals": [
     {
@@ -7704,7 +8663,24 @@
    "referee": "Miguel Sesma",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب ألومبا",
-   "referee_ar": "ميغيل سيسما"
+   "referee_ar": "ميغيل سيسما",
+   "commentator_ar": "محمد حسين",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "محمد حسين",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4906031,
@@ -7766,8 +8742,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 2,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "commentator": null,
    "goals": [
     {
@@ -7796,7 +8772,24 @@
    "referee": "José Luis Munuera Montero",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب نارسيس سالا",
-   "referee_ar": "خوسيه لويس مونويرا مونتيرو"
+   "referee_ar": "خوسيه لويس مونويرا مونتيرو",
+   "commentator_ar": "عائد العصيمي",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عائد العصيمي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4906034,
@@ -7812,8 +8805,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 2,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "commentator": null,
    "goals": [
     {
@@ -7842,7 +8835,24 @@
    "referee": "Adrián Cordero",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب أندوفا",
-   "referee_ar": "أدريان كورديرو"
+   "referee_ar": "أدريان كورديرو",
+   "commentator_ar": "محمد الخامسي",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "محمد الخامسي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4886863,
@@ -7876,7 +8886,72 @@
    "referee": "Thomas Bramall",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "سيلهرست بارك",
-   "referee_ar": "توماس برامال"
+   "referee_ar": "توماس برامال",
+   "commentator_ar": "محمد المبروكي",
+   "satellites": [
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11013,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    }
+   ],
+   "channels": [
+    {
+     "name": "بي إن سبورت 3",
+     "name_ar": "بي إن سبورت 3",
+     "name_en": "beIN Sports MENA 3",
+     "channel_id": "beinsports3",
+     "platform": null,
+     "commentator": "محمد المبروكي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 3 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4804799,
@@ -7892,8 +8967,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 0,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ON Sport MAX",
+   "channel_ar": "ON Sport MAX",
    "commentator": null,
    "goals": [
     {
@@ -7910,7 +8985,39 @@
    "referee": "Abdel Salah",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "استاد السلام",
-   "referee_ar": "عبد صلاح"
+   "referee_ar": "عبد صلاح",
+   "commentator_ar": "محمد الغياتي",
+   "channels": [
+    {
+     "name": "ON Sport MAX",
+     "name_ar": "ON Sport MAX",
+     "name_en": "ON Sport Max",
+     "channel_id": "onsportmax",
+     "platform": null,
+     "commentator": "محمد الغياتي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport Max HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4804805,
@@ -7962,7 +9069,50 @@
    "referee": "Mahmoud Wafa",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "استاد السويس",
-   "referee_ar": "محمود وفاء"
+   "referee_ar": "محمود وفاء",
+   "channel_en": "ON Sport",
+   "commentator_ar": "محمد مصطفى عفيفي",
+   "satellites": [
+    {
+     "satellite": "Nilesat 201",
+     "position": "7.0W",
+     "frequency": 11977,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "5/6",
+     "encryption": "clear"
+    }
+   ],
+   "channels": [
+    {
+     "name": "ON Sport",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": "محمد مصطفى عفيفي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906029,
@@ -7978,8 +9128,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 2,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "commentator": null,
    "goals": [
     {
@@ -8008,7 +9158,24 @@
    "referee": "Miguel Ortiz",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب كامب نو البلدي",
-   "referee_ar": "ميغيل أورتيز"
+   "referee_ar": "ميغيل أورتيز",
+   "commentator_ar": "عبد العزيز الزيد",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عبد العزيز الزيد",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4906036,
@@ -8054,7 +9221,34 @@
    "referee": "Javier Alberola",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب مونتيليفي",
-   "referee_ar": "خافيير ألبيرولا"
+   "referee_ar": "خافيير ألبيرولا",
+   "commentator_ar": "عبدالعزيز السبر",
+   "satellites": [
+    {
+     "satellite": "Eutelsat 16D",
+     "position": "16.0E",
+     "frequency": 11429.3,
+     "polarity": "V",
+     "symbol_rate": 28330,
+     "fec": "3/5",
+     "encryption": "Irdeto 2VideoGuard"
+    }
+   ],
+   "channels": [
+    {
+     "name": "MBC شاهد",
+     "name_ar": "MBC شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عبدالعزيز السبر",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906051,
@@ -8106,7 +9300,23 @@
    "referee": "Rafael Sánchez",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب كاستاليا",
-   "referee_ar": "رافائيل سانشيز"
+   "referee_ar": "رافائيل سانشيز",
+   "commentator_ar": "أحمد إبراهيم",
+   "channels": [
+    {
+     "name": "MBC شاهد",
+     "name_ar": "MBC شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "أحمد إبراهيم",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4789399,
@@ -8122,8 +9332,8 @@
    "status": "finished",
    "home_score": 2,
    "away_score": 4,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ثمانية 1",
+   "channel_ar": "ثمانية 1",
    "commentator": null,
    "goals": [
     {
@@ -8170,7 +9380,52 @@
    "referee": "Abdullah Al Owaydan",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "مدينة المجمعة الرياضية",
-   "referee_ar": "عبد الله العويدان"
+   "referee_ar": "عبد الله العويدان",
+   "channels": [
+    {
+     "name": "ثمانية 1",
+     "name_ar": "ثمانية 1",
+     "name_en": "Thmanyah.1",
+     "channel_id": "thmanyah1",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12016.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "Thmanyah 1",
+       "transponder_id": "badr-8-120162v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4804806,
@@ -8222,7 +9477,50 @@
    "referee": "Mohamed Abassa",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "استاد المقاولون العرب",
-   "referee_ar": "محمد عباسة"
+   "referee_ar": "محمد عباسة",
+   "channel_en": "ON Sport",
+   "commentator_ar": "طارق الأدور",
+   "satellites": [
+    {
+     "satellite": "Nilesat 201",
+     "position": "7.0W",
+     "frequency": 11977,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "5/6",
+     "encryption": "clear"
+    }
+   ],
+   "channels": [
+    {
+     "name": "ON Sport",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": "طارق الأدور",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4789394,
@@ -8238,8 +9536,8 @@
    "status": "finished",
    "home_score": 4,
    "away_score": 2,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ثمانية 2",
+   "channel_ar": "ثمانية 2",
    "commentator": null,
    "goals": [
     {
@@ -8286,7 +9584,38 @@
    "referee": "Abdullah Al-Kharbosh",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "إس إتش جي أرينا",
-   "referee_ar": "عبد الله الخربوش"
+   "referee_ar": "عبد الله الخربوش",
+   "channels": [
+    {
+     "name": "ثمانية 2",
+     "name_ar": "ثمانية 2",
+     "name_en": "Thmanyah.2",
+     "channel_id": "thmanyah2",
+     "platform": null,
+     "commentator": null,
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4789400,
@@ -8332,7 +9661,49 @@
    "referee": "Khald Alahmari",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ميدان تمويل الأولى",
-   "referee_ar": "خالد الحمري"
+   "referee_ar": "خالد الحمري",
+   "commentator_ar": "محمد معنوزة",
+   "satellites": [
+    {
+     "satellite": "Arabsat Badr 8",
+     "position": "26.0E",
+     "frequency": 11919,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "3/4",
+     "encryption": "clear"
+    }
+   ],
+   "channels": [
+    {
+     "name": "ثمانية 3",
+     "name_ar": "ثمانية 3",
+     "name_en": "Thmanyah.3",
+     "channel_id": "thmanyah3",
+     "platform": null,
+     "commentator": "محمد معنوزة",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4845723,
@@ -8390,7 +9761,73 @@
    "referee": "Alberto Ruben Arena",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب ريناتو دالارا",
-   "referee_ar": "ألبرتو روبن أرينا"
+   "referee_ar": "ألبرتو روبن أرينا",
+   "channel_en": "MBC Action",
+   "commentator_ar": "محمد أبو كبده",
+   "satellites": [
+    {
+     "satellite": "Arabsat Badr 8",
+     "position": "26.0E",
+     "frequency": 12399,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "3/4",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 11559,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "5/6",
+     "encryption": "clear"
+    }
+   ],
+   "channels": [
+    {
+     "name": "MBC Action",
+     "name_ar": "إم بي سي أكشن",
+     "name_en": "MBC Action",
+     "channel_id": "mbcaction",
+     "platform": null,
+     "commentator": "محمد أبو كبده",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 11559.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 12399.7,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "MBC Action HD",
+       "transponder_id": "badr-8-123997v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4886862,
@@ -8448,7 +9885,109 @@
    "referee": "Adam Herczeg",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب الاتحاد",
-   "referee_ar": "آدم هيرتزيج"
+   "referee_ar": "آدم هيرتزيج",
+   "commentator_ar": "حسن العيدروس",
+   "satellites": [
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11013,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    }
+   ],
+   "channels": [
+    {
+     "name": "بي إن سبورت 1",
+     "name_ar": "بي إن سبورت 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
+     "platform": null,
+     "commentator": "حسن العيدروس",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906030,
@@ -8464,8 +10003,8 @@
    "status": "finished",
    "home_score": 0,
    "away_score": 3,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "commentator": null,
    "goals": [
     {
@@ -8494,7 +10033,24 @@
    "referee": "Alejandro Quintero",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب إيبيركاخا",
-   "referee_ar": "أليخاندرو كوينتيرو"
+   "referee_ar": "أليخاندرو كوينتيرو",
+   "commentator_ar": "أحمد النفيسة",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "أحمد النفيسة",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4906033,
@@ -8510,8 +10066,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 1,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "إم بي سي شاهد رياضة · تطبيق",
+   "channel_ar": "إم بي سي شاهد رياضة · تطبيق",
    "commentator": null,
    "goals": [
     {
@@ -8546,7 +10102,22 @@
    "referee": null,
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب كارتاخونوفا",
-   "referee_ar": null
+   "referee_ar": "إيسيدرو دياز دي ميرا إسكوديروس",
+   "commentator_ar": "عبدالله الشهري",
+   "channels": [
+    {
+     "name": "إم بي سي شاهد رياضة · تطبيق",
+     "name_ar": "إم بي سي شاهد رياضة · تطبيق",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": "عبدالله الشهري",
+     "kind": null,
+     "satellites": [],
+     "sources": []
+    }
+   ],
+   "channel_source": "worker:match_center"
   },
   {
    "game_id": 4906039,
@@ -8562,8 +10133,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 1,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "commentator": null,
    "goals": [
     {
@@ -8622,7 +10193,24 @@
    "referee": "José Sánchez",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب الماولي",
-   "referee_ar": "خوسيه سانشيز"
+   "referee_ar": "خوسيه سانشيز",
+   "commentator_ar": "نور الدين آيت علي",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "نور الدين آيت علي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4804787,
@@ -8638,8 +10226,8 @@
    "status": "finished",
    "home_score": 0,
    "away_score": 2,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ON Sport",
+   "channel_ar": "ON Sport",
    "commentator": null,
    "goals": [
     {
@@ -8662,7 +10250,39 @@
    "referee": "Mohamed Al Kalawy",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "استاد قناة السويس",
-   "referee_ar": "محمد القلاوي"
+   "referee_ar": "محمد القلاوي",
+   "commentator_ar": "بلال علام",
+   "channels": [
+    {
+     "name": "ON Sport",
+     "name_ar": "ON Sport",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": "بلال علام",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4804789,
@@ -8702,7 +10322,50 @@
    "referee": "Ahmed Ghandour",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "استاد السلام",
-   "referee_ar": "أحمد غندور"
+   "referee_ar": "أحمد غندور",
+   "channel_en": "On Sport Max",
+   "commentator_ar": "هشام معمر",
+   "satellites": [
+    {
+     "satellite": "Nilesat 201",
+     "position": "7.0W",
+     "frequency": 11977,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "5/6",
+     "encryption": "clear"
+    }
+   ],
+   "channels": [
+    {
+     "name": "On Sport Max",
+     "name_ar": "أون سبورت ماكس",
+     "name_en": "On Sport Max",
+     "channel_id": "onsportmax",
+     "platform": null,
+     "commentator": "هشام معمر",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport Max HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4906035,
@@ -8718,8 +10381,8 @@
    "status": "finished",
    "home_score": 0,
    "away_score": 3,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "شاهد",
+   "channel_ar": "شاهد",
    "commentator": null,
    "goals": [
     {
@@ -8748,7 +10411,24 @@
    "referee": "Mateo Busquets",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب روتا دي لا بلاتا",
-   "referee_ar": "ماتيو بوسكيتس"
+   "referee_ar": "ماتيو بوسكيتس",
+   "commentator_ar": "فهد الدريبي",
+   "channels": [
+    {
+     "name": "شاهد",
+     "name_ar": "شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "فهد الدريبي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4906038,
@@ -8782,7 +10462,23 @@
    "referee": "Carlos Muñiz",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب نو ساردينيا",
-   "referee_ar": "كارلوس مونييز"
+   "referee_ar": "كارلوس مونييز",
+   "commentator_ar": "عبدالعزيز السبر",
+   "channels": [
+    {
+     "name": "MBC شاهد",
+     "name_ar": "MBC شاهد",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
+     "commentator": "عبدالعزيز السبر",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4789401,
@@ -8798,8 +10494,8 @@
    "status": "finished",
    "home_score": 3,
    "away_score": 1,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "منصة ثمانية",
+   "channel_ar": "منصة ثمانية",
    "commentator": null,
    "goals": [
     {
@@ -8834,7 +10530,22 @@
    "referee": "Ali Al Qahtani",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "مدينة الملك عبدالله الرياضية",
-   "referee_ar": "ريم علي القحطاني"
+   "referee_ar": "ريم علي القحطاني",
+   "commentator_ar": "جعفر الصليح",
+   "channels": [
+    {
+     "name": "منصة ثمانية",
+     "name_ar": "منصة ثمانية",
+     "name_en": null,
+     "channel_id": null,
+     "platform": null,
+     "commentator": "جعفر الصليح",
+     "kind": null,
+     "satellites": [],
+     "sources": []
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4804785,
@@ -8874,7 +10585,50 @@
    "referee": "Mohamed El Ghazi",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "استاد خالد بشارة",
-   "referee_ar": "محمد الغازي"
+   "referee_ar": "محمد الغازي",
+   "channel_en": "ON Sport",
+   "commentator_ar": "محمد محمود عفيفي",
+   "satellites": [
+    {
+     "satellite": "Nilesat 201",
+     "position": "7.0W",
+     "frequency": 11977,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "5/6",
+     "encryption": "clear"
+    }
+   ],
+   "channels": [
+    {
+     "name": "ON Sport",
+     "name_ar": "أون سبورت",
+     "name_en": "ON Sport",
+     "channel_id": "onsport",
+     "platform": null,
+     "commentator": "محمد محمود عفيفي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4789398,
@@ -8890,8 +10644,8 @@
    "status": "finished",
    "home_score": 1,
    "away_score": 6,
-   "channel": null,
-   "channel_ar": null,
+   "channel": "ثمانية 2",
+   "channel_ar": "ثمانية 2",
    "commentator": null,
    "goals": [
     {
@@ -8944,7 +10698,39 @@
    "referee": "Shukri Al Hanfosh",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "استاد الرس",
-   "referee_ar": "شكري الحنفوش"
+   "referee_ar": "شكري الحنفوش",
+   "commentator_ar": "ماهر المصطفى",
+   "channels": [
+    {
+     "name": "ثمانية 2",
+     "name_ar": "ثمانية 2",
+     "name_en": "Thmanyah.2",
+     "channel_id": "thmanyah2",
+     "platform": null,
+     "commentator": "ماهر المصطفى",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ],
+   "channel_source": "live-feed.net/tv-guide"
   },
   {
    "game_id": 4741956,
@@ -9024,7 +10810,109 @@
    "referee": "César Soto",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب آر سي دي إي",
-   "referee_ar": "سيزار سوتو"
+   "referee_ar": "سيزار سوتو",
+   "commentator_ar": "عامر الخوذيري",
+   "satellites": [
+    {
+     "satellite": "Es'hail-2",
+     "position": "26.0E",
+     "frequency": 10810,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 8 West B",
+     "position": "8.0W",
+     "frequency": 11013,
+     "polarity": "H",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    },
+    {
+     "satellite": "Eutelsat 7 West A",
+     "position": "7.3W",
+     "frequency": 12245,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "2/3",
+     "encryption": "encrypted"
+    }
+   ],
+   "channels": [
+    {
+     "name": "بي إن سبورت 2",
+     "name_ar": "بي إن سبورت 2",
+     "name_en": "beIN Sports MENA 2",
+     "channel_id": "beinsports2",
+     "platform": null,
+     "commentator": "عامر الخوذيري",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1P",
+       "position": "19.2E",
+       "frequency": 11856.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "astra-1p-118567v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 2 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sport 2 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4732596,
@@ -9070,7 +10958,35 @@
    "referee": "Matteo Marchetti",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "ملعب أليانز (يوفنتوس)",
-   "referee_ar": "ماتيو ماركيتي"
+   "referee_ar": "ماتيو ماركيتي",
+   "channel_en": "StarzPlay",
+   "commentator_ar": "حازم عبدالسلام",
+   "satellites": [
+    {
+     "satellite": "Hot Bird 13F",
+     "position": "13.0E",
+     "frequency": 10796.0,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": null,
+     "encryption": null
+    }
+   ],
+   "channels": [
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "StarzPlay",
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": "حازم عبدالسلام",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4804783,
@@ -9110,7 +11026,50 @@
    "referee": "Tarek Magdy",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "استاد 30 يونيو",
-   "referee_ar": "طارق مجدي"
+   "referee_ar": "طارق مجدي",
+   "channel_en": "On Sport Max",
+   "commentator_ar": "محمد الشاذلي",
+   "satellites": [
+    {
+     "satellite": "Nilesat 201",
+     "position": "7.0W",
+     "frequency": 11977,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "5/6",
+     "encryption": "clear"
+    }
+   ],
+   "channels": [
+    {
+     "name": "On Sport Max",
+     "name_ar": "أون سبورت ماكس",
+     "name_en": "On Sport Max",
+     "channel_id": "onsportmax",
+     "platform": null,
+     "commentator": "محمد الشاذلي",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport Max HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4804786,
@@ -9214,7 +11173,35 @@
    "referee": "L. Pairetto",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "نيو بالانس أرينا",
-   "referee_ar": "إل باريتو"
+   "referee_ar": "إل باريتو",
+   "channel_en": "StarzPlay",
+   "commentator_ar": "أحمد خير",
+   "satellites": [
+    {
+     "satellite": "Hot Bird 13F",
+     "position": "13.0E",
+     "frequency": 11843.0,
+     "polarity": "V",
+     "symbol_rate": 29900,
+     "fec": null,
+     "encryption": null
+    }
+   ],
+   "channels": [
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": "StarzPlay",
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": "أحمد خير",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4804782,
@@ -9248,7 +11235,50 @@
    "referee": "Mohamed Maarouf",
    "details_file": "docs/data/results_recent.json",
    "venue_ar": "استاد برج العرب",
-   "referee_ar": "محمد معروف"
+   "referee_ar": "محمد معروف",
+   "channel_en": "On Sport Plus",
+   "commentator_ar": "أيمن الكاشف",
+   "satellites": [
+    {
+     "satellite": "Nilesat 201",
+     "position": "7.0W",
+     "frequency": 11977,
+     "polarity": "V",
+     "symbol_rate": 27500,
+     "fec": "5/6",
+     "encryption": "clear"
+    }
+   ],
+   "channels": [
+    {
+     "name": "On Sport Plus",
+     "name_ar": "أون سبورت",
+     "name_en": "On Sport Plus",
+     "channel_id": "onsportplus",
+     "platform": null,
+     "commentator": "أيمن الكاشف",
+     "kind": "tv",
+     "satellites": [
+      {
+       "satellite": "Nilesat 201",
+       "position": "7.0W",
+       "frequency": 11977.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "5/6",
+       "standard": "DVB-S QPSK",
+       "encryption": "clear",
+       "service_name": "ON Sport Plus HD",
+       "transponder_id": "nilesat-201-119768v",
+       "primary": true,
+       "verified": true
+      }
+     ],
+     "sources": [
+      "channels.json"
+     ]
+    }
+   ]
   },
   {
    "game_id": 4804784,
