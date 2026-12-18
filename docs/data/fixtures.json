@@ -2979,7 +2979,7 @@
      "name_en": "beIN Sports MENA 1",
      "channel_id": "beinsports1",
      "platform": null,
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "tv",
      "satellites": [
       {
@@ -2999,7 +2999,8 @@
        "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "x:@mi2040mim (post 2133906320545685590)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -3019,7 +3020,8 @@
    "field_sources": {
     "lineups_sportmonks": "sportmonks",
     "sportmonks": "sportmonks",
-    "round": "openfootball_json"
+    "round": "openfootball_json",
+    "commentator": "x:@mi2040mim (post 2133906320545685590)"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
@@ -3273,7 +3275,16 @@
    },
    "goals": [],
    "channel_ar": "بي إن سبورت 1",
-   "channel_en": "beIN Sports MENA 1"
+   "channel_en": "beIN Sports MENA 1",
+   "commentator": "عصام الشوالي",
+   "commentator_ar": "عصام الشوالي",
+   "commentator_source": "x:@mi2040mim (post 2133906320545685590)",
+   "commentator_ar_source": "x:@mi2040mim (post 2133906320545685590)",
+   "commentator_sources": [
+    "x:@mi2040mim",
+    "x:@1SlM2"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00"
   },
   {
    "game_id": 4750743,
@@ -3795,7 +3806,7 @@
      "name_en": "MBC Action",
      "channel_id": "mbcaction",
      "platform": null,
-     "commentator": null,
+     "commentator": "محمد الخامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -3807,7 +3818,8 @@
        "tp": "12399.7 V 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "x:@Tv74194108 (post 2133649579446841681)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -3827,7 +3839,8 @@
    "field_sources": {
     "lineups_sportmonks": "sportmonks",
     "sportmonks": "sportmonks",
-    "source_id": "openligadb"
+    "source_id": "openligadb",
+    "commentator": "x:@Tv74194108 (post 2133649579446841681)"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
@@ -4080,7 +4093,15 @@
     "source": "sportmonks"
    },
    "goals": [],
-   "channel_en": "MBC Action"
+   "channel_en": "MBC Action",
+   "commentator": "محمد الخامسي",
+   "commentator_ar": "محمد الخامسي",
+   "commentator_source": "x:@Tv74194108 (post 2133649579446841681)",
+   "commentator_ar_source": "x:@Tv74194108 (post 2133649579446841681)",
+   "commentator_sources": [
+    "x:@Tv74194108"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00"
   },
   {
    "game_id": 4741944,
@@ -4105,7 +4126,7 @@
      "name_en": "beIN Sports MENA 1",
      "channel_id": "beinsports1",
      "platform": null,
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "tv",
      "satellites": [
       {
@@ -4125,7 +4146,8 @@
        "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "x:@mi2040mim (post 2133906320545685590)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -4145,7 +4167,8 @@
    "field_sources": {
     "lineups_sportmonks": "sportmonks",
     "sportmonks": "sportmonks",
-    "round": "openfootball_json"
+    "round": "openfootball_json",
+    "commentator": "x:@mi2040mim (post 2133906320545685590)"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
@@ -4452,7 +4475,16 @@
      "primary": false
     }
    ],
-   "channel_en": "beIN Sports MENA 1"
+   "channel_en": "beIN Sports MENA 1",
+   "commentator": "حسن العيدروس",
+   "commentator_ar": "حسن العيدروس",
+   "commentator_source": "x:@mi2040mim (post 2133906320545685590)",
+   "commentator_ar_source": "x:@mi2040mim (post 2133906320545685590)",
+   "commentator_sources": [
+    "x:@mi2040mim",
+    "x:@1SlM2"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00"
   },
   {
    "game_id": 4741946,
@@ -5121,7 +5153,7 @@
      "name_en": "Thmanyah.3",
      "channel_id": "thmanyah3",
      "platform": null,
-     "commentator": null,
+     "commentator": "فهد العتيبي",
      "kind": "tv",
      "satellites": [
       {
@@ -5137,7 +5169,8 @@
        "tp": "11054.3 V 27500 DVB-S2"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "x:@mnbrQadsiah (post 2133640792430232049)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -5155,7 +5188,22 @@
    "referee": null,
    "referee_ar": null,
    "goals": [],
-   "channel_en": "Thmanyah.3"
+   "channel_en": "Thmanyah.3",
+   "commentator": "فهد العتيبي",
+   "commentator_ar": "فهد العتيبي",
+   "commentator_source": "x:@mnbrQadsiah (post 2133640792430232049)",
+   "commentator_ar_source": "x:@mnbrQadsiah (post 2133640792430232049)",
+   "commentator_sources": [
+    "x:@mnbrQadsiah",
+    "x:@mr_revok",
+    "x:@Studio_Rosha7",
+    "x:@MnbrAlahlisa",
+    "x:mcwh71"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+   "field_sources": {
+    "commentator": "x:@mnbrQadsiah (post 2133640792430232049)"
+   }
   },
   {
    "game_id": 4886674,
@@ -5689,7 +5737,7 @@
      "name_en": "beIN Sports MENA 1",
      "channel_id": "beinsports1",
      "platform": null,
-     "commentator": null,
+     "commentator": "حفيظ دراجي",
      "kind": "tv",
      "satellites": [
       {
@@ -5709,7 +5757,8 @@
        "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "x:@mi2040mim (post 2133906320545685590)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -5729,7 +5778,8 @@
    "field_sources": {
     "lineups_sportmonks": "sportmonks",
     "sportmonks": "sportmonks",
-    "round": "openfootball_json"
+    "round": "openfootball_json",
+    "commentator": "x:@mi2040mim (post 2133906320545685590)"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
@@ -5982,7 +6032,16 @@
     "source": "sportmonks"
    },
    "goals": [],
-   "channel_en": "beIN Sports MENA 1"
+   "channel_en": "beIN Sports MENA 1",
+   "commentator": "حفيظ دراجي",
+   "commentator_ar": "حفيظ دراجي",
+   "commentator_source": "x:@mi2040mim (post 2133906320545685590)",
+   "commentator_ar_source": "x:@mi2040mim (post 2133906320545685590)",
+   "commentator_sources": [
+    "x:@mi2040mim",
+    "x:@1SlM2"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00"
   },
   {
    "game_id": 4750745,
@@ -6802,7 +6861,7 @@
      "name_en": "beIN Sports MENA 1",
      "channel_id": "beinsports1",
      "platform": null,
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "tv",
      "satellites": [
       {
@@ -6822,7 +6881,8 @@
        "tp": "12245.2 V 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "x:@mi2040mim (post 2133906836818370597)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -6842,7 +6902,19 @@
    "referee": null,
    "referee_ar": null,
    "goals": [],
-   "channel_en": "beIN Sports MENA 1"
+   "channel_en": "beIN Sports MENA 1",
+   "commentator": "علي سعيد الكعبي",
+   "commentator_ar": "علي سعيد الكعبي",
+   "commentator_source": "x:@mi2040mim (post 2133906836818370597)",
+   "commentator_ar_source": "x:@mi2040mim (post 2133906836818370597)",
+   "commentator_sources": [
+    "x:@mi2040mim",
+    "x:@ballNewsHD"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+   "field_sources": {
+    "commentator": "x:@mi2040mim (post 2133906836818370597)"
+   }
   },
   {
    "game_id": 4732589,
@@ -7991,18 +8063,30 @@
      "name_en": "MBC Shahid Sports",
      "channel_id": "shahid",
      "platform": "شاهد",
-     "commentator": null,
+     "commentator": "أحمد النفيسة",
      "kind": "app",
      "satellites": [],
      "sources": [
       "livefootballtv.info"
-     ]
+     ],
+     "commentator_source": "x:@Tv74194108 (post 2133650350867673105)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
    "channel_ar": "إم بي سي شاهد رياضة",
    "channel_source": "history:b07fbf59f0",
-   "channel_en": "MBC Shahid Sports"
+   "channel_en": "MBC Shahid Sports",
+   "commentator": "أحمد النفيسة",
+   "commentator_ar": "أحمد النفيسة",
+   "commentator_source": "x:@Tv74194108 (post 2133650350867673105)",
+   "commentator_ar_source": "x:@Tv74194108 (post 2133650350867673105)",
+   "commentator_sources": [
+    "x:@Tv74194108"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+   "field_sources": {
+    "commentator": "x:@Tv74194108 (post 2133650350867673105)"
+   }
   },
   {
    "game_id": 4750749,
@@ -8054,7 +8138,7 @@
      "name_en": "beIN Sports MENA 8",
      "channel_id": "beinsports8",
      "platform": null,
-     "commentator": null,
+     "commentator": "نوفل باشي",
      "kind": "tv",
      "satellites": [
       {
@@ -8066,7 +8150,8 @@
        "tp": "10810 V 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "x:@mi2040mim (post 2133906836818370597)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -8086,7 +8171,19 @@
    "referee": null,
    "referee_ar": null,
    "goals": [],
-   "channel_en": "beIN Sports MENA 8"
+   "channel_en": "beIN Sports MENA 8",
+   "commentator": "نوفل باشي",
+   "commentator_ar": "نوفل باشي",
+   "commentator_source": "x:@mi2040mim (post 2133906836818370597)",
+   "commentator_ar_source": "x:@mi2040mim (post 2133906836818370597)",
+   "commentator_sources": [
+    "x:@mi2040mim",
+    "x:@ballNewsHD"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+   "field_sources": {
+    "commentator": "x:@mi2040mim (post 2133906836818370597)"
+   }
   },
   {
    "game_id": 4876357,
@@ -8152,7 +8249,7 @@
      "name_en": "Thmanyah.3",
      "channel_id": "thmanyah3",
      "platform": null,
-     "commentator": null,
+     "commentator": "مشاري القرني",
      "kind": "tv",
      "satellites": [
       {
@@ -8168,7 +8265,8 @@
        "tp": "11054.3 V 27500 DVB-S2"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "x:@mr_revok (post 2133895967690592756)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -8186,7 +8284,20 @@
    "referee": null,
    "referee_ar": null,
    "goals": [],
-   "channel_en": "Thmanyah.3"
+   "channel_en": "Thmanyah.3",
+   "commentator": "مشاري القرني",
+   "commentator_ar": "مشاري القرني",
+   "commentator_source": "x:@mr_revok (post 2133895967690592756)",
+   "commentator_ar_source": "x:@mr_revok (post 2133895967690592756)",
+   "commentator_sources": [
+    "x:@mr_revok",
+    "x:@foryou12316",
+    "x:@Studio_Rosha7"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+   "field_sources": {
+    "commentator": "x:@mr_revok (post 2133895967690592756)"
+   }
   },
   {
    "game_id": 4886673,
@@ -8679,7 +8790,7 @@
      "name_en": "beIN Sports MENA 1",
      "channel_id": "beinsports1",
      "platform": null,
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "tv",
      "satellites": [
       {
@@ -8715,7 +8826,8 @@
        "tp": "10850 V 27500 DVB-S2"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "x:@TrendEPL (post 2133908457132609683)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -8734,7 +8846,8 @@
    "lineup_source": "365scores.com",
    "field_sources": {
     "lineups_sportmonks": "sportmonks",
-    "sportmonks": "sportmonks"
+    "sportmonks": "sportmonks",
+    "commentator": "x:@TrendEPL (post 2133908457132609683)"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
@@ -8987,7 +9100,18 @@
     "source": "sportmonks"
    },
    "goals": [],
-   "channel_en": "beIN Sports MENA 1"
+   "channel_en": "beIN Sports MENA 1",
+   "commentator": "علي سعيد الكعبي",
+   "commentator_ar": "علي سعيد الكعبي",
+   "commentator_source": "x:@TrendEPL (post 2133908457132609683)",
+   "commentator_ar_source": "x:@TrendEPL (post 2133908457132609683)",
+   "commentator_sources": [
+    "x:@TrendEPL",
+    "x:@ballNewsHD",
+    "x:@mi2040mim",
+    "x:@1SlM2"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00"
   },
   {
    "game_id": 4755302,
@@ -9716,7 +9840,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "tv",
      "satellites": [
       {
@@ -9728,7 +9852,8 @@
        "tp": "10810 H 27500 DVB-S2 8PSK"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "x:@mi2040mim (post 2133906836818370597)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -9748,7 +9873,19 @@
    "referee": null,
    "referee_ar": null,
    "goals": [],
-   "channel_en": "beIN Sports MENA 3"
+   "channel_en": "beIN Sports MENA 3",
+   "commentator": "حسن العيدروس",
+   "commentator_ar": "حسن العيدروس",
+   "commentator_source": "x:@mi2040mim (post 2133906836818370597)",
+   "commentator_ar_source": "x:@mi2040mim (post 2133906836818370597)",
+   "commentator_sources": [
+    "x:@mi2040mim",
+    "x:@ballNewsHD"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00",
+   "field_sources": {
+    "commentator": "x:@mi2040mim (post 2133906836818370597)"
+   }
   },
   {
    "game_id": 4876161,
@@ -10059,7 +10196,7 @@
      "name_en": "beIN Sports MENA 1",
      "channel_id": "beinsports1",
      "platform": null,
-     "commentator": null,
+     "commentator": "حفيظ دراجي",
      "kind": "tv",
      "satellites": [
       {
@@ -10095,7 +10232,8 @@
        "tp": "10850 V 27500 DVB-S2"
       }
      ],
-     "sources": []
+     "sources": [],
+     "commentator_source": "x:@mi2040mim (post 2133907119531508092)"
     }
    ],
    "channels_updated_at": "2026-12-18T10:30:21Z",
@@ -10114,7 +10252,8 @@
    "lineup_source": "365scores.com",
    "field_sources": {
     "lineups_sportmonks": "sportmonks",
-    "sportmonks": "sportmonks"
+    "sportmonks": "sportmonks",
+    "commentator": "x:@mi2040mim (post 2133907119531508092)"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
@@ -10367,7 +10506,15 @@
     "source": "sportmonks"
    },
    "goals": [],
-   "channel_en": "beIN Sports MENA 1"
+   "channel_en": "beIN Sports MENA 1",
+   "commentator": "حفيظ دراجي",
+   "commentator_ar": "حفيظ دراجي",
+   "commentator_source": "x:@mi2040mim (post 2133907119531508092)",
+   "commentator_ar_source": "x:@mi2040mim (post 2133907119531508092)",
+   "commentator_sources": [
+    "x:@mi2040mim"
+   ],
+   "commentator_updated_at": "2026-12-18T15:10:00+02:00"
   },
   {
    "game_id": 4750750,
