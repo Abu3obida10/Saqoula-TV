@@ -42,6 +42,7 @@ from collect_matches import (  # noqa: E402
     yallakora_matches,
 )
 from sanitize_fixtures import sanitize_fixture_doc  # noqa: E402
+from preserve_fields import merge_by_game_id  # noqa: E402
 from team_names import (  # noqa: E402
     COMPETITIONS_BY_ID_AR,
     competition_country_ar,
@@ -173,6 +174,8 @@ def main() -> int:
         print("مفيش مباريات في النافذة — مش هيتكتب ملف")
         return 1
 
+    preserved = merge_by_game_id(entries, OUT_PATH)
+
     sources = [SOURCE_SCORES]
     if any(entry["channel"] for entry in entries):
         sources.append(SOURCE_YALLA)
@@ -192,7 +195,7 @@ def main() -> int:
     channels = sum(1 for entry in entries if entry["channel"])
     print(
         f"fixtures: {len(entries)} matches out | arabic names {named}/{len(entries)} | "
-        f"channels {channels}/{len(entries)}"
+        f"channels {channels}/{len(entries)} | preserved fields {preserved}"
     )
     return 0
 
