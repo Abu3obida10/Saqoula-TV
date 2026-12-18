@@ -1,0 +1,40 @@
+name: Probe 1218
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan
+        run: |
+          python3 - <<'PY' > /tmp/probe.txt
+          base='app/src/main/java/com/saqoula/tv/ui/'
+          rng={'ChannelsScreen.kt':(180,240),'SettingsScreen.kt':(130,200),'TeamScreen.kt':(145,225),'IptvScreen.kt':(638,790),'IptvPlaylistsScreen.kt':(142,270),'PlatformsScreen.kt':(70,130),'MatchDetailsScreen.kt':(120,160),'FavoritesScreen.kt':(88,150),'GoalsAssistsScreen.kt':(160,260),'TopScorersScreen.kt':(195,295),'MatchesScreen.kt':(295,330),'QuranRadioBar.kt':(80,110),'MushafScreen.kt':(420,445),'QuranScreen.kt':(95,115)}
+          for t,(a,b) in rng.items():
+              lines=open(base+t,encoding='utf-8').read().split('\n')
+              print('==== '+t+f' {a}-{b}')
+              for i in range(a-1,min(b,len(lines))):
+                  s=lines[i].rstrip()
+                  if s.strip()=='' : continue
+                  print(f'{i+1}: {s[:175]}')
+          PY
+          git checkout -B probe1218 origin/main
+          cp /tmp/probe.txt probe.txt
+          git config user.name saqoula-probe
+          git config user.email actions@users.noreply.github.com
+          git add -f probe.txt
+          git commit -m 'probe 1218 b' || true
+          git push -f origin HEAD:refs/heads/probe1218
+          git checkout main
+          git rm -f .github/workflows/probe-1218.yml || true
+          git commit -m 'chore: remove probe workflow' || true
+          git push origin HEAD:main || true
