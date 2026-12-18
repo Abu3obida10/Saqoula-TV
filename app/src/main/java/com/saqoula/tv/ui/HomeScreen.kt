@@ -88,6 +88,7 @@ import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.HomeFixtureDetail
 import com.saqoula.tv.data.HomeFixtureDetails
 import com.saqoula.tv.data.DataCache
+import com.saqoula.tv.data.HdmiAppsStore
 import com.saqoula.tv.data.DeviceApp
 import com.saqoula.tv.data.PrayerTimes
 import com.saqoula.tv.data.RefreshBus
@@ -508,6 +509,10 @@ fun HomeScreen(
     LaunchedEffect(Unit) {
         fixtureDetails = HomeFixtureDetails.load()
     }
+    // 0.90.x: التطبيق المختار لكل مدخل HDMI (SharedPreferences).
+    LaunchedEffect(Unit) {
+        HdmiAppsStore.load(context)
+    }
 
     var cacheAge by remember { mutableStateOf<String?>(null) }
     var menuOpen by remember { mutableStateOf(false) }
@@ -878,6 +883,10 @@ private fun HeaderBar(
 private fun HdmiButton(input: String) {
     val context = LocalContext.current
     var focused by remember { mutableStateOf(false) }
+    val chosen = HdmiAppsStore.packageFor(input)
+    val chosenLabel = remember(chosen) {
+        if (chosen.isBlank()) null else HdmiAppsStore.labelOf(context, chosen)
+    }
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     Box(
         modifier = Modifier
@@ -890,18 +899,40 @@ private fun HdmiButton(input: String) {
             .clickable { openHdmiInput(context, input) },
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = "HDMI $input",
-            color = if (focused) Gold else SoftWhite,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            softWrap = false,
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
+        ) {
+            Text(
+                text = "HDMI $input",
+                color = if (focused) Gold else SoftWhite,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false,
+            )
+            if (chosenLabel != null) {
+                AutoSizeText(
+                    text = chosenLabel,
+                    color = if (focused) Gold else GoldSoft,
+                    fontSize = 8.sp,
+                    minFontSize = 5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                    expand = true,
+                )
+            }
+        }
     }
 }
 
-private fun openHdmiInput(context: Context, input: String) {
+internal fun openHdmiInput(context: Context, input: String) {
+    // 0.90.x: لو المستخدم اختار تطبيق لـHDMI ده من الإعدادات، بنفتحه على طول.
+    // لو الاختيار فاضي أو التطبيق مش متاح/مش متثبت، بنكمل على سلسلة إعدادات المداخل.
+    val chosen = HdmiAppsStore.packageFor(input)
+    if (chosen.isNotBlank() && HdmiAppsStore.launchChosen(context, chosen)) return
     val candidates = listOf(
         Intent("android.settings.TV_INPUT_SETTINGS"),
         Intent("android.intent.action.TV_INPUT"),
@@ -924,7 +955,7 @@ private fun openHdmiInput(context: Context, input: String) {
     }
     Toast.makeText(
         context,
-        "تلفازك مش بيسمح بالتبديل من التطبيق — افتح مدخلات التلفاز من الريموت",
+        "مش قادر أفتح المدخل من التطبيق — اختار تطبيق من الإعدادات › HDMI 1 و2 أو افتح المدخلات من الريموت",
         Toast.LENGTH_LONG,
     ).show()
 }

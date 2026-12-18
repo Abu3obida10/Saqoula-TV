@@ -133,6 +133,7 @@ fun SettingsScreen(
     var showPrayer by rememberSaveable { mutableStateOf(false) }
     var sectionId by rememberSaveable { mutableStateOf(SECTIONS.first().id) }
     var sectionHistory by remember { mutableStateOf(listOf<String>()) }
+    var hdmiPickerFor by remember { mutableStateOf<String?>(null) }
     val goBackInSettings: () -> Unit = {
         when {
             showPrayer -> showPrayer = false
@@ -242,6 +243,7 @@ fun SettingsScreen(
                             "favorites" -> FavoritesSection(onNote = onNote)
                             "alerts" -> AlertsSection(onNote = onNote)
                             "island" -> IslandSection(onOpenTest = onOpenIslandTest, onNote = onNote)
+                            "hdmi" -> HdmiSection(onNote = onNote, onPickApp = { hdmiPickerFor = it })
                             "iptv" -> IptvSection(onOpen = onOpenIptv, onNote = onNote)
                             "media" -> MediaSection(onNote = onNote)
                             "update" -> UpdateSection(onNote = onNote)
@@ -254,6 +256,17 @@ fun SettingsScreen(
                         }
                     }
                 }
+            }
+
+            hdmiPickerFor?.let { input ->
+                HdmiAppPickerOverlay(
+                    input = input,
+                    onClose = { hdmiPickerFor = null },
+                    onPicked = { label ->
+                        onNote("HDMI $input بقى يفتح: " + label)
+                        hdmiPickerFor = null
+                    },
+                )
             }
         }
     }
@@ -271,6 +284,7 @@ private val SECTIONS = listOf(
     SettingsSection("media", "الوسائط", "مجلد الفلاشة وإعادة الفحص"),
     SettingsSection("update", "التحديث الذاتي", "النسخة الحالية وسجل التغييرات"),
     SettingsSection("island", "الجزيرة الديناميكية", "فوق كل التطبيقات فوق HDMI 1 و 2 + تجربة 45 ثانية"),
+    SettingsSection("hdmi", "HDMI 1 و2", "اختار التطبيق اللي يفتح مع كل مدخل + إعدادات النظام"),
     SettingsSection("system", "فحص النظام وعن التطبيق", "تشخيص كامل ومعلومات التطبيق"),
 )
 
