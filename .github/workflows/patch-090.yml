@@ -1,0 +1,36 @@
+name: patch-090
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          cat > /tmp/patch.b64 <<'B64'
+aW1wb3J0IG9zLCByZSwgc3lzCgpST09UID0gb3MuZ2V0Y3dkKCkKVUkgPSBvcy5wYXRoLmpvaW4oUk9PVCwgImFwcC9zcmMvbWFpbi9qYXZhL2NvbS9zYXFv
+dWxhL3R2L3VpIikKTUFJTiA9IG9zLnBhdGguam9pbihST09ULCAiYXBwL3NyYy9tYWluL2phdmEvY29tL3NhcW91bGEvdHYvTWFpbkFjdGl2aXR5Lmt0IikK
+R1JBRExFID0gb3MucGF0aC5qb2luKFJPT1QsICJhcHAvYnVpbGQuZ3JhZGxlLmt0cyIpCgoKZGVmIHJlYWQocGF0aCk6CiAgICB3aXRoIG9wZW4ocGF0aCwg
+InIiLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIHJldHVybiBmLnJlYWQoKQoKCmRlZiB3cml0ZShwYXRoLCB0ZXh0KToKICAgIHdpdGggb3Bl
+bg==
+B64
+          base64 -d /tmp/patch.b64 > /tmp/patch.py
+          python3 /tmp/patch.py
+      - name: Commit and push
+        run: |
+          git config user.name "saqoula-fix"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "0.90.0: هيدر مضغوط في شاشات الدين + إخفاء الجزيرة في شاشات القراءة + النسخة 124" || true
+          git push
+      - name: Dispatch build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run build.yml --ref main
