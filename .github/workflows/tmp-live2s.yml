@@ -1,0 +1,31 @@
+name: tmp live2s
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply live2s
+        run: |
+          set -e
+          git config user.name "Abu3obida10"
+          git config user.email "mostafahassan1582000@gmail.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/_tmp_live2s.py
+            git add -A
+            git commit -m "0.90.29: نتائج لحظية — المفضلة كل 2 ثانية والعادية 10 ثواني + وقف القراءة في الخلفية [skip ci]" || true
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "push failed"
+          exit 1
