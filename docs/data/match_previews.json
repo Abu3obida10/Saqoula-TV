@@ -1,53 +1,10 @@
 {
-  "updated_at": "2026-12-18T08:28:34+02:00",
+  "updated_at": "2026-12-18T15:45:48+02:00",
   "window_hours": 48,
   "fixtures_source": "fixtures_upcoming.json + fixtures.json",
-  "count": 34,
+  "count": 35,
   "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
   "matches": [
-    {
-      "game_id": 4789396,
-      "competition": "Saudi League",
-      "competition_ar": "الدوري السعودي",
-      "kickoff": "2026-12-18T15:00:00+02:00",
-      "status": "scheduled",
-      "home": "الخليج",
-      "away": "الدرعية",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/12138",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/13801",
-      "channel": "ثمانية 2",
-      "venue_ar": "استاد الأمير محمد بن فهد",
-      "form_home": "LWLDL",
-      "form_away": "LLDLD",
-      "table": {
-        "home": {
-          "position": 11,
-          "points": 16,
-          "played": 15,
-          "points_per_game": 1.07
-        },
-        "away": {
-          "position": 10,
-          "points": 17,
-          "played": 15,
-          "points_per_game": 1.13
-        }
-      },
-      "head_to_head": [],
-      "absences": {
-        "home": [],
-        "away": []
-      },
-      "prediction": {
-        "home_win_pct": 44,
-        "draw_pct": 26,
-        "away_win_pct": 30,
-        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-        "label_ar": "تقدير آلي — مش حقيقة",
-        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "home"
-      }
-    },
     {
       "game_id": 4789393,
       "competition": "Saudi League",
@@ -164,24 +121,24 @@
       "absences": {
         "home": [
           {
-            "title": "عودة ثنائي و5 غيابات تضرب بيراميدز قبل مواجهة الهلال في دوري أبطال أفريقيا",
-            "source": "يلا كورة",
-            "link": "https://news.google.com/rss/articles/CBMi8ARBVV95cUxPYm5qb1RSYXhPYzN0OVZuM1c1VkRESnBHak1uM0JWVEl1Vm5kZFROMkFfejBIRVB0c1FmamRuUS1lZU1qeVNCSS0waWpJcFZMZzBKLVhpazNuc1dTbkticWJ0ZHhXQ05uNU01UU1tMVB2TXJSUlVDaFR2dDVsdEUwLXVGdS1jSFRwTHBIZFJOb052dTAya3k4OUNJVFkxa1pxQlA5eHVDNmF5REN6R2R5dWwxNXVOUEFfU0V4RHpuUnRGOTdkUzg2ZlBBeXNqNmZpZElRaXFJVTFONHJuMlhTVWZ1OWNQUncydGdhWV9pXzR3OHE1Mm9KSVR1ZVltM0JjN1dxOUpBRlkwMTlYQXFUcTFoU2ViTVlVZTVMY3Q2V3A3QUs3cDRvaENwZmZ4cktUWVlUQnRBS3VKdzRMeUN1QzlmUkJfUEh5dGpMNXItbzRwTzdyZ21kRF9tQXNnZmdFZmFfMlJDRzhIZ3g1MEVkMFhrWXFFQUVNUEZLU1FiNFVDYzlRR1VlaDBaWFRCWEJpZXc1QWRtYWlna3h4QlhDdHlvVjVJUVJIT0tVVkhvWnBPa2JZYnQ2VVdoVElRUEZjejFhbDZ0Vk9KQkFCOGVpaDVNOHp3dVEyZ0JBMXJqT2pBOTNDWGlFM3czQUNmNHlJYVlkT1MwZG9UUTVCUnVZdmJKY05GS19INEpRTmFoMzlIdHhVZEd4Y3VfaW0zS3E2cEQyNy1hNU5fY3FJTmwwQ0pYTGhOclp2WFBBeDJZeVUzVXNfdlhoeng5dDJHNnpsMDhRX1gyNDNoc2NCQWFiN2FOUnV4YmdfU0kxaks4TTDSAfYEQVVfeXFMUG1PTnlCc1k2U0NBMkc0eDNRR1NKMXVQMWZudGxNa25wc2R1WkZGVHFPWVZzVUNHc0JBUFhDS0I5aW5nUWt3cGJXcTMwa1FPTWdkQzYxcDFNRmJNTXBpVEU5ZmpJOFh6Z1pzdnlCRlpuMFIzZHlOTkhvRFlsZEtFU2g2a1VWWVNLaVQxajdvM0VCb0xsMlQwUGttMzYyM2pVV3ZvQ1d1ZXdzOFhDcnltS0dmMUtzanVZNmZ3MGJnNE1tamtkMEd0NDB3TEhtX1Q2Ui1IRUlUeWpaSTlMbV81NDB6a1BzMHh0UFBvRlVFMHh2ZFRCYnhQUm91SU4tdk92WGdnYkFIVlIzSG5MUnlDa2FubG9ONl95ODljOHN6NFdCSjNwVmNadjRlQWUzM0R5eHV6a1RrNFVBMlByYVdWRU11OTZ5NDVRbzJKQk5qSVduVnVOVG04cHZkeTlWS1R4VUlRMWMwbEJYamtua2RmRWdQU0tkUFZEUFJHRkpyRnFENHh4LVM2QTlUcC1qM3psOUdCS0xOUl9HOHBPNmc0NFp3bkVlRHpGWUw1M18zVHdMTHBxQWdza1JNaTIxcGgyQmFjN1FRWm84SjkxSDU4WVJ1U09TSGxjMDhwbEdJME1ncFFJeVhtOG9hV3gyTTIwVENxQ0VHODdla0U2aHlhbm5tTC1YQmZSSEhlTk1COTNwVjdpMl8wSmVDOHlGMFdoWThQWnZxc3NydlhwQ2lPMDdjV3VBeG5UaXpfbFROOE1PeU5LYlVPTFJCQVIwaVFVVWxxUC1udEhjVFM4NnVQS293RngyNjljRHhFWnQ4dmhtaGlZbmxR?oc=5",
-            "published_at": "2026-12-17T21:35:00+02:00"
+            "title": "غيابات بيراميدز أمام الهلال السوداني في بطولة إفريقيا",
+            "source": "Google News",
+            "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBQbG1EX0NRd2tjaHZ5RW9zRjJUTjhGclduTDJJc2ZCMm40ZnVEZ0RaOV9wOUVYQVJzOFlnSzlzRGhWWWJlZ1hPUlJxYmFIakM2LS1OdXVB?oc=5",
+            "published_at": "2026-12-18T10:37:00+02:00"
           }
         ],
         "away": [
           {
-            "title": "جدول ترتيب هدافي دوري روشن السعودي 2026-2027",
-            "source": "كووورة",
-            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8-%D9%87%D8%AF%D8%A7%D9%81%D9%8A-%D8%AF%D9%88%D8%B1%D9%8A-%D8%B1%D9%88%D8%B4%D9%86-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-2026-2027/blt3dcca7a9c6c8ab90?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-            "published_at": "2026-12-18T00:13:00+02:00"
+            "title": "غيابات بيراميدز أمام الهلال السوداني في بطولة إفريقيا",
+            "source": "Google News",
+            "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBQbG1EX0NRd2tjaHZ5RW9zRjJUTjhGclduTDJJc2ZCMm40ZnVEZ0RaOV9wOUVYQVJzOFlnSzlzRGhWWWJlZ1hPUlJxYmFIakM2LS1OdXVB?oc=5",
+            "published_at": "2026-12-18T10:37:00+02:00"
           },
           {
-            "title": "عودة ثنائي و5 غيابات تضرب بيراميدز قبل مواجهة الهلال في دوري أبطال أفريقيا",
-            "source": "يلا كورة",
-            "link": "https://news.google.com/rss/articles/CBMi8ARBVV95cUxPYm5qb1RSYXhPYzN0OVZuM1c1VkRESnBHak1uM0JWVEl1Vm5kZFROMkFfejBIRVB0c1FmamRuUS1lZU1qeVNCSS0waWpJcFZMZzBKLVhpazNuc1dTbkticWJ0ZHhXQ05uNU01UU1tMVB2TXJSUlVDaFR2dDVsdEUwLXVGdS1jSFRwTHBIZFJOb052dTAya3k4OUNJVFkxa1pxQlA5eHVDNmF5REN6R2R5dWwxNXVOUEFfU0V4RHpuUnRGOTdkUzg2ZlBBeXNqNmZpZElRaXFJVTFONHJuMlhTVWZ1OWNQUncydGdhWV9pXzR3OHE1Mm9KSVR1ZVltM0JjN1dxOUpBRlkwMTlYQXFUcTFoU2ViTVlVZTVMY3Q2V3A3QUs3cDRvaENwZmZ4cktUWVlUQnRBS3VKdzRMeUN1QzlmUkJfUEh5dGpMNXItbzRwTzdyZ21kRF9tQXNnZmdFZmFfMlJDRzhIZ3g1MEVkMFhrWXFFQUVNUEZLU1FiNFVDYzlRR1VlaDBaWFRCWEJpZXc1QWRtYWlna3h4QlhDdHlvVjVJUVJIT0tVVkhvWnBPa2JZYnQ2VVdoVElRUEZjejFhbDZ0Vk9KQkFCOGVpaDVNOHp3dVEyZ0JBMXJqT2pBOTNDWGlFM3czQUNmNHlJYVlkT1MwZG9UUTVCUnVZdmJKY05GS19INEpRTmFoMzlIdHhVZEd4Y3VfaW0zS3E2cEQyNy1hNU5fY3FJTmwwQ0pYTGhOclp2WFBBeDJZeVUzVXNfdlhoeng5dDJHNnpsMDhRX1gyNDNoc2NCQWFiN2FOUnV4YmdfU0kxaks4TTDSAfYEQVVfeXFMUG1PTnlCc1k2U0NBMkc0eDNRR1NKMXVQMWZudGxNa25wc2R1WkZGVHFPWVZzVUNHc0JBUFhDS0I5aW5nUWt3cGJXcTMwa1FPTWdkQzYxcDFNRmJNTXBpVEU5ZmpJOFh6Z1pzdnlCRlpuMFIzZHlOTkhvRFlsZEtFU2g2a1VWWVNLaVQxajdvM0VCb0xsMlQwUGttMzYyM2pVV3ZvQ1d1ZXdzOFhDcnltS0dmMUtzanVZNmZ3MGJnNE1tamtkMEd0NDB3TEhtX1Q2Ui1IRUlUeWpaSTlMbV81NDB6a1BzMHh0UFBvRlVFMHh2ZFRCYnhQUm91SU4tdk92WGdnYkFIVlIzSG5MUnlDa2FubG9ONl95ODljOHN6NFdCSjNwVmNadjRlQWUzM0R5eHV6a1RrNFVBMlByYVdWRU11OTZ5NDVRbzJKQk5qSVduVnVOVG04cHZkeTlWS1R4VUlRMWMwbEJYamtua2RmRWdQU0tkUFZEUFJHRkpyRnFENHh4LVM2QTlUcC1qM3psOUdCS0xOUl9HOHBPNmc0NFp3bkVlRHpGWUw1M18zVHdMTHBxQWdza1JNaTIxcGgyQmFjN1FRWm84SjkxSDU4WVJ1U09TSGxjMDhwbEdJME1ncFFJeVhtOG9hV3gyTTIwVENxQ0VHODdla0U2aHlhbm5tTC1YQmZSSEhlTk1COTNwVjdpMl8wSmVDOHlGMFdoWThQWnZxc3NydlhwQ2lPMDdjV3VBeG5UaXpfbFROOE1PeU5LYlVPTFJCQVIwaVFVVWxxUC1udEhjVFM4NnVQS293RngyNjljRHhFWnQ4dmhtaGlZbmxR?oc=5",
-            "published_at": "2026-12-17T21:35:00+02:00"
+            "title": "غيابات بيراميدز أمام الهلال السوداني في بطولة إفريقيا",
+            "source": "Google News",
+            "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBQbG1EX0NRd2tjaHZ5RW9zRjJUTjhGclduTDJJc2ZCMm40ZnVEZ0RaOV9wOUVYQVJzOFlnSzlzRGhWWWJlZ1hPUlJxYmFIakM2LS1OdXVB?oc=5",
+            "published_at": "2026-12-18T10:37:00+02:00"
           }
         ]
       },
@@ -290,7 +247,7 @@
       "home": "الترجي التونسي",
       "away": "بترو أتلتيكو",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8235",
-      "away_logo": null,
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/11284",
       "channel": "بي إن سبورت 1",
       "venue_ar": "استاد حمادي العقربي",
       "form_home": "LWWW",
@@ -377,7 +334,7 @@
       "home": "بايرن ميونخ",
       "away": "فيردر بريمن",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/331",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/332",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
       "channel": "MBC شاهد",
       "venue_ar": "أليانز أرينا",
       "form_home": "WDDWL",
@@ -439,34 +396,8 @@
         }
       ],
       "absences": {
-        "home": [
-          {
-            "title": "كومباني مرتاح وبايرن يرحب.. تطورات عودة صيباري من الإصابة",
-            "source": "الجزيرة نت",
-            "link": "https://www.aljazeera.net/sport/2026/12/18/%d9%83%d9%88%d9%85%d8%a8%d8%a7%d9%86%d9%8a-%d9%85%d8%b1%d8%aa%d8%a7%d8%ad-%d9%88%d8%a8%d8%a7%d9%8a%d8%b1%d9%86-%d9%8a%d8%b1%d8%ad%d8%a8-%d8%aa%d8%b7%d9%88%d8%b1%d8%a7%d8%aa-%d8%b9%d9%88%d8%af%d8%a9?traffic_source=rss",
-            "published_at": "2026-12-17T21:30:00+02:00"
-          },
-          {
-            "title": "الأنباء السيئة تحاصر كومباني.. وصيباري الاستثناء الوحيد",
-            "source": "كووورة",
-            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A7%D9%94%D9%86%D8%A8%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%8A%D9%8A%D9%94%D8%A9-%D8%AA%D8%AD%D8%A7%D8%B5%D8%B1-%D9%83%D9%88%D9%85%D8%A8%D8%A7%D9%86%D9%8A--%D9%88%D8%B5%D9%8A%D8%A8%D8%A7%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF/bltc20017760de7c136?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-            "published_at": "2026-12-17T15:36:42+02:00"
-          }
-        ],
-        "away": [
-          {
-            "title": "⚽️ • شكوك حول تواجد مايكل أوليسي (ألم في القدم) & لينارت كارل (يعاني من اصابة طفيفة) & لويس دياز (ليس بكامل الجاهزية) عن مباراة فيردر بريمن",
-            "source": "تيليجرام",
-            "link": "https://t.me/Akhbar_Alkora/240479",
-            "published_at": "2026-12-17T16:23:09+02:00"
-          },
-          {
-            "title": "الأنباء السيئة تحاصر كومباني.. وصيباري الاستثناء الوحيد",
-            "source": "كووورة",
-            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A7%D9%94%D9%86%D8%A8%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%8A%D9%8A%D9%94%D8%A9-%D8%AA%D8%AD%D8%A7%D8%B5%D8%B1-%D9%83%D9%88%D9%85%D8%A8%D8%A7%D9%86%D9%8A--%D9%88%D8%B5%D9%8A%D8%A8%D8%A7%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF/bltc20017760de7c136?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-            "published_at": "2026-12-17T15:36:42+02:00"
-          }
-        ]
+        "home": [],
+        "away": []
       },
       "prediction": {
         "home_win_pct": 52,
@@ -486,7 +417,7 @@
       "status": "scheduled",
       "home": "ليتشي",
       "away": "إنتر ميلان",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/246",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/224",
       "channel": "Starz Play App",
       "venue_ar": "ملعب إيتوري جياردينيرو - فيا ديل ماري",
@@ -549,28 +480,8 @@
         }
       ],
       "absences": {
-        "home": [
-          {
-            "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
-            "source": "كووورة",
-            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-            "published_at": "2026-12-17T14:39:00+02:00"
-          }
-        ],
-        "away": [
-          {
-            "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
-            "source": "كووورة",
-            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-            "published_at": "2026-12-17T14:39:00+02:00"
-          },
-          {
-            "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
-            "source": "كووورة",
-            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-            "published_at": "2026-12-17T14:39:00+02:00"
-          }
-        ]
+        "home": [],
+        "away": []
       },
       "prediction": {
         "home_win_pct": 28,
@@ -718,8 +629,8 @@
       "status": "scheduled",
       "home": "ريد أروس",
       "away": "سينجيدا بلاك ستارز",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/24604",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/82536",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24604",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82536",
       "channel": "بي إن سبورت 5",
       "venue_ar": "ملعب الأبطال الوطنيين",
       "form_home": "WWLWL",
@@ -761,8 +672,8 @@
       "status": "scheduled",
       "home": "ساسولو",
       "away": "بارما",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/266",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/241",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
       "channel": "StarzPlay",
       "venue_ar": "استاد مابي",
       "form_home": "LLDLW",
@@ -846,9 +757,9 @@
       "status": "scheduled",
       "home": "إلفرسبيرج",
       "away": "هامبورج",
-      "home_logo": null,
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/418",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/334",
-      "channel": null,
+      "channel": "إم بي سي شاهد رياضة",
       "venue_ar": "ساحة URSAPHARM في Kaiserlinde",
       "form_home": "LLLWW",
       "form_away": "WLDWL",
@@ -889,9 +800,9 @@
       "status": "scheduled",
       "home": "ماينز 05",
       "away": "كولن",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/352",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/352",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/350",
-      "channel": null,
+      "channel": "إم بي سي شاهد رياضة",
       "venue_ar": "ساحة ميوا",
       "form_home": "LLWWL",
       "form_away": "LDWLW",
@@ -933,7 +844,7 @@
       "home": "أوجسبورج",
       "away": "بادربورن 07",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/358",
-      "away_logo": null,
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
       "channel": "MBC شاهد",
       "venue_ar": "ساحة WWK",
       "form_home": "LWWWL",
@@ -1396,9 +1307,9 @@
       "status": "scheduled",
       "home": "القادسية",
       "away": "أهلي جدة",
-      "home_logo": null,
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8947",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8946",
-      "channel": null,
+      "channel": "ثمانية 3",
       "venue_ar": "استاد جابر الأحمد الدولي",
       "form_home": "DWWWW",
       "form_away": "W",
@@ -1440,8 +1351,8 @@
       "home": "الزمالك",
       "away": "يانج أفريكانز",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8201",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/18957",
-      "channel": null,
+      "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Young_Africans.svg",
+      "channel": "بي إن سبورت 2",
       "venue_ar": "استاد القاهرة الدولي",
       "form_home": "WWWWW",
       "form_away": "WWWLL",
@@ -1461,34 +1372,8 @@
       },
       "head_to_head": [],
       "absences": {
-        "home": [
-          {
-            "title": "كاف يخطر الزمالك بإيقاف لاعبه عن مباراة يانج أفريكانز التنزاني",
-            "source": "يلا كورة",
-            "link": "https://news.google.com/rss/articles/CBMiqwRBVV95cUxPbzVhSjZPdUNTUThBZFA5aXdMRGhNQVZJek4yRTdVc1RYZkxITE1kYURoYzJZc1hDWDhvSFRMQjlsSzJhUDQ3aWFFVjNuTGtEci1FZVlRV0V1Y1EyZ25HdUFVRkFEbk9YdjZVenZjVWRYcWxBcGd1SE96N2IzZjlCOGx4Q3RveVQybU5zZGdqRGF0ZGxpY1FZV3h4ckF2MW5FaTBJcjBpOWFUWmtBd24wei1aLTN3N2kyOV8ycHY4UXFVOTZkNEJObUl3b0xSVVZzUUxhUGxnT0ZUbkt4RkZvaXJpd0NGWnFPai1MemVsRnJSOWtTVXB2X01mVy1LYlZFNXh2OXJWbnhqSVhkSzA0bWR1bG5WYmxwTG1nUEZsaURqQVROaktCaDh3X1RXS0hodUt3Q2U0eEdONFlic202UHo5WmdxZ0sxZHM1b2c1dmZFd29MYkp2X25jM21ZWWw2QWlpaU81MzVENFpsSW5VUU90bXdycm1PVEtMVkZ0VWVGenZ0V3hnUmNOSHZjTEJPTjJVY2RFZFlrbDZ0UXV4SGh1cERZM2tzOWN4UlRNRTVsN1c2MWpDVm5UMGp3dVplSF8tTUNiUk04aC1pajhEVk9ONEtyMUtndUxKdTMxelhMMDJqMGlCbEtWOGlTTDczcVpSYmRUUVFIZnJkQURCT1NNUEgzb1o5Tk5wNjNMY0dfcE1EazN1RG1zanBqZ095SU9tVDNhTVhldEXSAbAEQVVfeXFMTktpbkc0MzhwcVNDb1QyQ3I5LUNXQ05qdnZvLXVXZW85VVd1S2ZMVmVUMk83SEJid21aUXowQk44UjVjY2FWSkpfWXRqWmJVNzI2UXpwd3lIWHZmbHBtTnJOQmFpZXRpb2xwNEx6MUFXbEpXMmJ3VHlwZHhVRkZzR2swelN4elEwUzR2SHZzcWZfVWpSY3FkbWNBQnlUbEVhdDF6SVdjclRkNTRtTlY4X0dvQzdwTFd5bGNsekJEVnIyWFVFN0NLWHlEWk5FMVdTVkpGZVRKdE5PREpHZWRQZ3hEYUROY1ZqZGlOTHFCNkROb3VYd0VteW1PUjF1WHNVT0tBTmd6LU1heERyQzVqX1VaWEFsdzBWUWlheEVmM0U2ZnkyMGplcGxLTFdHeHFoZF82dnIxNjgtbm5oQm5hekdsMUI3UWZCRnpYd29HUC1xZjQtM2tVR0tXSk9UQkZ5bFpZTVhFZ2x3LV9rYVRnTFk2TS0zdHN5SEphQXQxRkhSSmdPbkI5aVMxbTZBOE5DWnBoLUd1eDVrOHlvRWg3dXo4ZDc5OUdvdEI4X25HaDhzQWQ2MVZpcmFsUUk2a0JnMGZ2bWlaTUtOOGU5TjN2UzB0azV2QjZxdGNHelJGOWU3ajhSWkRiLWJZY3Vnd3FiZFdMOFp6ekM4UVlvdWpPcE1tSlRlbTlsNm9waG5KRU9ZeHcwQlhyWWo2NEt4cWRFRVNHWVpINDZuLXB3YXhkel8?oc=5",
-            "published_at": "2026-12-17T17:01:00+02:00"
-          },
-          {
-            "title": "غياب ديارا وعقم هجومي.. الصحافة التنزانية تكشف مخاوف يانج أفريكانز قبل مباراة الزمالك",
-            "source": "يلا كورة",
-            "link": "https://news.google.com/rss/articles/CBMivwVBVV95cUxPcS1ibDVBbGdaajdSQjF5a2wxRzIya2ZuSVZIa0otN2ZNNEFIT2ltTTFXZ1hyNUc3aEloSGs2Y0tiaHdGTXZtVk9Xb2V0UWdfWU5JRU9fY2E4dkdqOGVWblNQdzc3NWJpVGM3YUxrU2JZQ3M0Y3Izck1GUTRiaWtLQzJnN1NEMWRMS0lGai12UlY0TGNJTm1aNlU3SmF4bWNVWmVwVTltM01fZ1VGYjJSY2V6TXNaQ0RqX1k5d0hlN1RxOG9PUEhrd2ozeGlqaFVEYVBjLTJIbDRqOWp5eUtFTU1xZ2EzMWpKQUdlVG9tZENNZXY5V0ZyTksxdUNBLWZhVFo3am5EUUk5SjFweWZwT1J2RWV4cWVnT2JQcms0QjIzVmxrZFpDX2ZGVXdLanIzdTBNRXNiaVFoNktLMkhXZWZuTlFJVHdhX2hPaUtHdWhTc3p4T3Z6dDAxdHg2QVVENE5Lak45ZWR5cWJIMWtvLU5Nb0pyMjFBd0JncVFxb1FyUmhlUkktTU05QmhaNHVZbDMxVnNmVkVIRFMyRHhURTU2VHFYN2lZTHhtWVdDRDRMellYZm1talROdXc5dkE1NDJZQnJsMDh5eW1FSGw5RFAzRVgyYUVQMXlCWG90UVQ4OGVnZ21hRlQ1dDJ5S1ppeTJGblhSUDRhUHA4LUtwdUhta2JVZnZ5SXp4YXhGcHhyM01vRnZfODh1YzVOcFhxeTJ5dG1CUkpVNU12cExVLWpHckNCTjJYWUdNTzFycG0zY0RDdWZvcjJUU1RUWXhCeHhYUUpxclpKOUM5YU5HY005REQwaUJYRU85Uk4wVmRjMFJUakZBRk1rTEFLUU1LLWxqYk1ld0dLbzdDbzNxYVVpZTczc3J0S3dfX01ONGNlYl9KWXk2M2V0MXRGdDEyS3QteXA1VERORklwRF9B0gHEBUFVX3lxTE9BZHoyQWg0UEwyRm1kTVBCcnNGZzktQ21zZTU5Q1AwU3hxVDF5ZWl6ejQ4N05KZnRvdHRDUEctcGtvNEJBd1dDTGhYZUk1UmpQV2lpNTkwWFEwbkxXOF9nYUt2b0pnbWRTSE05QU5abmZGUmMxR0dRd1V5VzFVdHF0RFhfekJYYW4wWi1yRWV0NjZRTVRlckpZWnQ4d3ZLQWFwME5YZHZVa1N2Ynh2clpuUDBpSzBOQ3dEdDQwcTNyR1ZDOTRGemd2MDR1aTRNeWt1UWhDOGpxNUZKS0s0aWdRclBvT1JNM2xNb2N6M215SHoxSVZ5WGd4cW9EaWpzdEJLYUFqZURDSEx5dzNuYTZCbE1hLTlRdzRwOWtLRnBYbnRwY3plZTRxM19LcWM1bllZWUtEM1FZLUUzcjRFeWZITUdSSE9tWFJZdk1ZQnAtV2JITEEtZjZnV09LUUhSb09NbWZoZWtiMDExVGlXOHR5czFkVUtpQWRSRmxSUzFoRndtc2NobjM3LTN4aGhERkFZWFphODFwTFBMajBISU9yNjlKN1VFcGRqRlF6ODlFcEk5XzlsWFYwQV9NVjRhV05KUnNoUDdSaEJ4cWVMQmRHd044ZGd5QjlLS2hVa21QRjU5NzRYX0gzWklheVdoeWhwR3hmbUVFZFNYaDg1SXJsSGYya3FETDBtbjdSeHJZVTZUXzdjek9CM2xsZUVRUFJjWFFESlF4b3BuVGE5eFZWdk9UZThfVVFsR2lKYWdqVHdySm5kRlhDXzVWNHVHcnljMFJQcnp5dF94aWRsY1l0bE9FNTJLZlE5RDRWZWZDLUlYaVdCSlZqT0VBVTUxTnpaSzl5allRNUN1RzJHblJzTXcxb0M1Qmp1RGhMYTg4Z3RGOTZSRUJSajVNYWk4TmFINkVzSXFTVFZMOVpVbVBjY2RXdw?oc=5",
-            "published_at": "2026-12-17T16:37:00+02:00"
-          }
-        ],
-        "away": [
-          {
-            "title": "كاف يخطر الزمالك بإيقاف لاعبه عن مباراة يانج أفريكانز التنزاني",
-            "source": "يلا كورة",
-            "link": "https://news.google.com/rss/articles/CBMiqwRBVV95cUxPbzVhSjZPdUNTUThBZFA5aXdMRGhNQVZJek4yRTdVc1RYZkxITE1kYURoYzJZc1hDWDhvSFRMQjlsSzJhUDQ3aWFFVjNuTGtEci1FZVlRV0V1Y1EyZ25HdUFVRkFEbk9YdjZVenZjVWRYcWxBcGd1SE96N2IzZjlCOGx4Q3RveVQybU5zZGdqRGF0ZGxpY1FZV3h4ckF2MW5FaTBJcjBpOWFUWmtBd24wei1aLTN3N2kyOV8ycHY4UXFVOTZkNEJObUl3b0xSVVZzUUxhUGxnT0ZUbkt4RkZvaXJpd0NGWnFPai1MemVsRnJSOWtTVXB2X01mVy1LYlZFNXh2OXJWbnhqSVhkSzA0bWR1bG5WYmxwTG1nUEZsaURqQVROaktCaDh3X1RXS0hodUt3Q2U0eEdONFlic202UHo5WmdxZ0sxZHM1b2c1dmZFd29MYkp2X25jM21ZWWw2QWlpaU81MzVENFpsSW5VUU90bXdycm1PVEtMVkZ0VWVGenZ0V3hnUmNOSHZjTEJPTjJVY2RFZFlrbDZ0UXV4SGh1cERZM2tzOWN4UlRNRTVsN1c2MWpDVm5UMGp3dVplSF8tTUNiUk04aC1pajhEVk9ONEtyMUtndUxKdTMxelhMMDJqMGlCbEtWOGlTTDczcVpSYmRUUVFIZnJkQURCT1NNUEgzb1o5Tk5wNjNMY0dfcE1EazN1RG1zanBqZ095SU9tVDNhTVhldEXSAbAEQVVfeXFMTktpbkc0MzhwcVNDb1QyQ3I5LUNXQ05qdnZvLXVXZW85VVd1S2ZMVmVUMk83SEJid21aUXowQk44UjVjY2FWSkpfWXRqWmJVNzI2UXpwd3lIWHZmbHBtTnJOQmFpZXRpb2xwNEx6MUFXbEpXMmJ3VHlwZHhVRkZzR2swelN4elEwUzR2SHZzcWZfVWpSY3FkbWNBQnlUbEVhdDF6SVdjclRkNTRtTlY4X0dvQzdwTFd5bGNsekJEVnIyWFVFN0NLWHlEWk5FMVdTVkpGZVRKdE5PREpHZWRQZ3hEYUROY1ZqZGlOTHFCNkROb3VYd0VteW1PUjF1WHNVT0tBTmd6LU1heERyQzVqX1VaWEFsdzBWUWlheEVmM0U2ZnkyMGplcGxLTFdHeHFoZF82dnIxNjgtbm5oQm5hekdsMUI3UWZCRnpYd29HUC1xZjQtM2tVR0tXSk9UQkZ5bFpZTVhFZ2x3LV9rYVRnTFk2TS0zdHN5SEphQXQxRkhSSmdPbkI5aVMxbTZBOE5DWnBoLUd1eDVrOHlvRWg3dXo4ZDc5OUdvdEI4X25HaDhzQWQ2MVZpcmFsUUk2a0JnMGZ2bWlaTUtOOGU5TjN2UzB0azV2QjZxdGNHelJGOWU3ajhSWkRiLWJZY3Vnd3FiZFdMOFp6ekM4UVlvdWpPcE1tSlRlbTlsNm9waG5KRU9ZeHcwQlhyWWo2NEt4cWRFRVNHWVpINDZuLXB3YXhkel8?oc=5",
-            "published_at": "2026-12-17T17:01:00+02:00"
-          },
-          {
-            "title": "غياب ديارا وعقم هجومي.. الصحافة التنزانية تكشف مخاوف يانج أفريكانز قبل مباراة الزمالك",
-            "source": "يلا كورة",
-            "link": "https://news.google.com/rss/articles/CBMivwVBVV95cUxPcS1ibDVBbGdaajdSQjF5a2wxRzIya2ZuSVZIa0otN2ZNNEFIT2ltTTFXZ1hyNUc3aEloSGs2Y0tiaHdGTXZtVk9Xb2V0UWdfWU5JRU9fY2E4dkdqOGVWblNQdzc3NWJpVGM3YUxrU2JZQ3M0Y3Izck1GUTRiaWtLQzJnN1NEMWRMS0lGai12UlY0TGNJTm1aNlU3SmF4bWNVWmVwVTltM01fZ1VGYjJSY2V6TXNaQ0RqX1k5d0hlN1RxOG9PUEhrd2ozeGlqaFVEYVBjLTJIbDRqOWp5eUtFTU1xZ2EzMWpKQUdlVG9tZENNZXY5V0ZyTksxdUNBLWZhVFo3am5EUUk5SjFweWZwT1J2RWV4cWVnT2JQcms0QjIzVmxrZFpDX2ZGVXdLanIzdTBNRXNiaVFoNktLMkhXZWZuTlFJVHdhX2hPaUtHdWhTc3p4T3Z6dDAxdHg2QVVENE5Lak45ZWR5cWJIMWtvLU5Nb0pyMjFBd0JncVFxb1FyUmhlUkktTU05QmhaNHVZbDMxVnNmVkVIRFMyRHhURTU2VHFYN2lZTHhtWVdDRDRMellYZm1talROdXc5dkE1NDJZQnJsMDh5eW1FSGw5RFAzRVgyYUVQMXlCWG90UVQ4OGVnZ21hRlQ1dDJ5S1ppeTJGblhSUDRhUHA4LUtwdUhta2JVZnZ5SXp4YXhGcHhyM01vRnZfODh1YzVOcFhxeTJ5dG1CUkpVNU12cExVLWpHckNCTjJYWUdNTzFycG0zY0RDdWZvcjJUU1RUWXhCeHhYUUpxclpKOUM5YU5HY005REQwaUJYRU85Uk4wVmRjMFJUakZBRk1rTEFLUU1LLWxqYk1ld0dLbzdDbzNxYVVpZTczc3J0S3dfX01ONGNlYl9KWXk2M2V0MXRGdDEyS3QteXA1VERORklwRF9B0gHEBUFVX3lxTE9BZHoyQWg0UEwyRm1kTVBCcnNGZzktQ21zZTU5Q1AwU3hxVDF5ZWl6ejQ4N05KZnRvdHRDUEctcGtvNEJBd1dDTGhYZUk1UmpQV2lpNTkwWFEwbkxXOF9nYUt2b0pnbWRTSE05QU5abmZGUmMxR0dRd1V5VzFVdHF0RFhfekJYYW4wWi1yRWV0NjZRTVRlckpZWnQ4d3ZLQWFwME5YZHZVa1N2Ynh2clpuUDBpSzBOQ3dEdDQwcTNyR1ZDOTRGemd2MDR1aTRNeWt1UWhDOGpxNUZKS0s0aWdRclBvT1JNM2xNb2N6M215SHoxSVZ5WGd4cW9EaWpzdEJLYUFqZURDSEx5dzNuYTZCbE1hLTlRdzRwOWtLRnBYbnRwY3plZTRxM19LcWM1bllZWUtEM1FZLUUzcjRFeWZITUdSSE9tWFJZdk1ZQnAtV2JITEEtZjZnV09LUUhSb09NbWZoZWtiMDExVGlXOHR5czFkVUtpQWRSRmxSUzFoRndtc2NobjM3LTN4aGhERkFZWFphODFwTFBMajBISU9yNjlKN1VFcGRqRlF6ODlFcEk5XzlsWFYwQV9NVjRhV05KUnNoUDdSaEJ4cWVMQmRHd044ZGd5QjlLS2hVa21QRjU5NzRYX0gzWklheVdoeWhwR3hmbUVFZFNYaDg1SXJsSGYya3FETDBtbjdSeHJZVTZUXzdjek9CM2xsZUVRUFJjWFFESlF4b3BuVGE5eFZWdk9UZThfVVFsR2lKYWdqVHdySm5kRlhDXzVWNHVHcnljMFJQcnp5dF94aWRsY1l0bE9FNTJLZlE5RDRWZWZDLUlYaVdCSlZqT0VBVTUxTnpaSzl5allRNUN1RzJHblJzTXcxb0M1Qmp1RGhMYTg4Z3RGOTZSRUJSajVNYWk4TmFINkVzSXFTVFZMOVpVbVBjY2RXdw?oc=5",
-            "published_at": "2026-12-17T16:37:00+02:00"
-          }
-        ]
+        "home": [],
+        "away": []
       },
       "prediction": {
         "home_win_pct": 67,
@@ -1509,8 +1394,8 @@
       "home": "النادي الإفريقي",
       "away": "مولودية الجزائر",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8239",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/8218",
-      "channel": null,
+      "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/algeria/MC_Alger.svg",
+      "channel": "بي إن سبورت 5",
       "venue_ar": "استاد حمادي العقربي",
       "form_home": "DDWLW",
       "form_away": "WLWWL",
@@ -1553,7 +1438,7 @@
       "away": "أهلي طرابلس",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82528",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
-      "channel": null,
+      "channel": "بي إن سبورت 6",
       "venue_ar": "ملعب 11 يونيو",
       "form_home": "WWWLL",
       "form_away": "WWWWW",
@@ -1596,7 +1481,7 @@
       "away": "أسكو كارا",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/18408",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10778",
-      "channel": null,
+      "channel": "بي إن سبورت 7",
       "venue_ar": "ملعب 11 نوفمبر",
       "form_home": "WWWLW",
       "form_away": "WLWDL",
@@ -1639,7 +1524,7 @@
       "away": "كومو",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/227",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/6117",
-      "channel": "ستارزبلاي · تطبيق",
+      "channel": "إس تي سي تي في",
       "venue_ar": "جوزيبي مياتزا",
       "form_home": "WWWWD",
       "form_away": "LWWLW",
@@ -1692,20 +1577,7 @@
         }
       ],
       "absences": {
-        "home": [
-          {
-            "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
-            "source": "كووورة",
-            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-            "published_at": "2026-12-17T14:39:00+02:00"
-          },
-          {
-            "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
-            "source": "كووورة",
-            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-            "published_at": "2026-12-17T14:39:00+02:00"
-          }
-        ],
+        "home": [],
         "away": []
       },
       "prediction": {
@@ -1856,7 +1728,7 @@
       "away": "بوروسيا دورتموند",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/7171",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/341",
-      "channel": null,
+      "channel": "إم بي سي شاهد رياضة",
       "venue_ar": "ملعب ريد بول أرينا",
       "form_home": "WWDLL",
       "form_away": "WWLWW",
@@ -1918,14 +1790,7 @@
       ],
       "absences": {
         "home": [],
-        "away": [
-          {
-            "title": "الأنباء السيئة تحاصر كومباني.. وصيباري الاستثناء الوحيد",
-            "source": "كووورة",
-            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A7%D9%94%D9%86%D8%A8%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%8A%D9%8A%D9%94%D8%A9-%D8%AA%D8%AD%D8%A7%D8%B5%D8%B1-%D9%83%D9%88%D9%85%D8%A8%D8%A7%D9%86%D9%8A--%D9%88%D8%B5%D9%8A%D8%A8%D8%A7%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF/bltc20017760de7c136?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-            "published_at": "2026-12-17T15:36:42+02:00"
-          }
-        ]
+        "away": []
       },
       "prediction": {
         "home_win_pct": 36,
@@ -1945,9 +1810,9 @@
       "status": "scheduled",
       "home": "المغرب الفاسي",
       "away": "هورويا",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/8321",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8321",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10476",
-      "channel": null,
+      "channel": "بي إن سبورت 5",
       "venue_ar": "الملعب الفخري",
       "form_home": "DDWLD",
       "form_away": "WWLDL",
@@ -1988,8 +1853,8 @@
       "status": "scheduled",
       "home": "نهضة بركان",
       "away": "سيمبا",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/9974",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/10464",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/9974",
+      "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Simba_SC.svg",
       "channel": "بي إن سبورت 2",
       "venue_ar": "الملعب البلدي بركان",
       "form_home": "WWWD",
@@ -2066,7 +1931,7 @@
       "away": "أزام",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/5455",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10537",
-      "channel": null,
+      "channel": "بي إن سبورت 4",
       "venue_ar": "ملعب الأمير مولاي عبد الله",
       "form_home": "DWWL",
       "form_away": "DWLW",
@@ -2109,7 +1974,7 @@
       "away": "يوفنتوس",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/225",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/226",
-      "channel": "ستارزبلاي · تطبيق",
+      "channel": "إس تي سي تي في",
       "venue_ar": "روم",
       "form_home": "WWWLL",
       "form_away": "DWLWL",
@@ -2261,6 +2126,174 @@
         "home_win_pct": 60,
         "draw_pct": 18,
         "away_win_pct": 22,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4732589,
+      "competition": "Serie A",
+      "competition_ar": "الدوري الإيطالي",
+      "kickoff": "2026-12-20T13:30:00+02:00",
+      "status": "scheduled",
+      "home": "فيورنتينا",
+      "away": "بولونيا",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/228",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/245",
+      "channel": "إس تي سي تي في",
+      "venue_ar": "أرتيميو فرانكي",
+      "form_home": "DLLWL",
+      "form_away": "WDDWL",
+      "table": {
+        "home": {
+          "position": 16,
+          "points": 12,
+          "played": 15,
+          "points_per_game": 0.8
+        },
+        "away": {
+          "position": 8,
+          "points": 22,
+          "played": 15,
+          "points_per_game": 1.47
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-01-18",
+          "home": "بولونيا",
+          "away": "فيورنتينا",
+          "score": "1-2",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2025-10-26",
+          "home": "فيورنتينا",
+          "away": "بولونيا",
+          "score": "2-2",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2025-05-18",
+          "home": "فيورنتينا",
+          "away": "بولونيا",
+          "score": "3-2",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2024-12-15",
+          "home": "بولونيا",
+          "away": "فيورنتينا",
+          "score": "1-0",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2024-02-14",
+          "home": "بولونيا",
+          "away": "فيورنتينا",
+          "score": "2-0",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 30,
+        "draw_pct": 26,
+        "away_win_pct": 44,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "away"
+      }
+    },
+    {
+      "game_id": 4750744,
+      "competition": "LaLiga",
+      "competition_ar": "الدوري الإسباني",
+      "kickoff": "2026-12-20T15:00:00+02:00",
+      "status": "scheduled",
+      "home": "رايو فاييكانو",
+      "away": "مالقا",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/174",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/152",
+      "channel": "بى ان سبورت 3 HD",
+      "venue_ar": "ملعب فاييكاس",
+      "form_home": "LWWLL",
+      "form_away": "LLLLL",
+      "table": {
+        "home": {
+          "position": 14,
+          "points": 18,
+          "played": 16,
+          "points_per_game": 1.12
+        },
+        "away": {
+          "position": 20,
+          "points": 5,
+          "played": 16,
+          "points_per_game": 0.31
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2021-02-21",
+          "home": "مالقا",
+          "away": "رايو فاييكانو",
+          "score": "2-0",
+          "competition": "الدوري الإسباني الدرجة الثانية",
+          "round": null
+        },
+        {
+          "date": "2020-10-03",
+          "home": "رايو فاييكانو",
+          "away": "مالقا",
+          "score": "4-0",
+          "competition": "الدوري الإسباني الدرجة الثانية",
+          "round": null
+        },
+        {
+          "date": "2020-07-02",
+          "home": "رايو فاييكانو",
+          "away": "مالقا",
+          "score": "0-0",
+          "competition": "الدوري الإسباني الدرجة الثانية",
+          "round": null
+        },
+        {
+          "date": "2019-09-17",
+          "home": "مالقا",
+          "away": "رايو فاييكانو",
+          "score": "1-1",
+          "competition": "الدوري الإسباني الدرجة الثانية",
+          "round": null
+        },
+        {
+          "date": "2016-04-20",
+          "home": "مالقا",
+          "away": "رايو فاييكانو",
+          "score": "1-1",
+          "competition": "الدوري الإسباني",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 72,
+        "draw_pct": 18,
+        "away_win_pct": 10,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
