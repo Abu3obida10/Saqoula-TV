@@ -99,7 +99,7 @@
     "assets_removed": 0
   },
   "espn_dedupe": {
-    "updated_at": "2026-12-18T11:27:26+02:00",
+    "updated_at": "2026-12-18T11:29:20+02:00",
     "rows_before": 430,
     "rows_after": 388,
     "removed_duplicates": 42,
@@ -111,6 +111,11 @@
     "rows_without_channels_total": 118,
     "attendance_zero_removed": 129,
     "commentator_ghm_nulled": 4,
-    "game_details_attendance_removed": 0
+    "game_details_attendance_removed": 0,
+    "current_rows_by_file": {
+      "fixtures.json": 89,
+      "fixtures_upcoming.json": 82,
+      "results_recent.json": 128
+    }
   }
 }
