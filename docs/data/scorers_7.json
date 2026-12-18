@@ -231,7 +231,16 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/45455",
-      "matches_played": null
+      "matches_played": null,
+      "field_sources": {},
+      "sportmonks": {
+        "player_id": 96950,
+        "season_id": 28083,
+        "position": 9,
+        "total": 1,
+        "type": null,
+        "updated_at": "2026-12-18T10:41:02+02:00"
+      }
     },
     {
       "rank": 14,
@@ -288,5 +297,11 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-18T05:58:33.367169+02:00"
+  "fetched_at": "2026-12-18T05:58:33.367169+02:00",
+  "sportmonks": {
+    "season_id": 28083,
+    "league_id": 8,
+    "updated_at": "2026-12-18T10:41:02+02:00",
+    "source": "sportmonks"
+  }
 }

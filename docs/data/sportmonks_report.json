@@ -1,0 +1,293 @@
+{
+ "updated_at": "2026-12-18T10:41:02+02:00",
+ "source": "sportmonks",
+ "requests_sent": 11,
+ "cache_hits": 0,
+ "request_log": [
+  "fixtures_between_p1",
+  "standings_s28083",
+  "standings_s28321",
+  "standings_s28275",
+  "topscorers_s28083",
+  "topscorers_s28321",
+  "topscorers_s28275",
+  "leagues_p1",
+  "teams_s28083",
+  "teams_s28321",
+  "teams_s28275"
+ ],
+ "errors": [],
+ "rejected": [],
+ "skipped_cached_errors": [],
+ "rate_limit": {
+  "remaining": 177,
+  "resets_in_seconds": 3599,
+  "requested_entity": "Team"
+ },
+ "fixtures": {
+  "endpoint": "fixtures/between",
+  "fetch_include": "participants;league;venue;scores;events;events.type;lineups;lineups.player;statistics;statistics.type;referees;coaches;state",
+  "fetched": 48
+ },
+ "standings": {
+  "seasons_fetched": 3
+ },
+ "scorers": {
+  "seasons_fetched": 3
+ },
+ "leagues": {
+  "fetched": 6
+ },
+ "teams": {
+  "fetched": 50
+ },
+ "players": {
+  "fetched": 1470
+ },
+ "requests_in_last_hour": 11,
+ "budget": {
+  "max_per_hour": 170,
+  "max_per_run": 120
+ },
+ "dataset_sizes": {
+  "fixtures": 48,
+  "standings_seasons": 3,
+  "topscorers_seasons": 3,
+  "teams": 50,
+  "leagues": 6
+ },
+ "merge": {
+  "files_written": [
+   "fixtures.json",
+   "fixtures_upcoming.json",
+   "players_rich.json",
+   "standings.json",
+   "teams_rich.json"
+  ],
+  "fixtures": {
+   "matched": 13,
+   "unmatched": 35,
+   "ambiguous": 0,
+   "kickoff": 0,
+   "venue": 0,
+   "referee": 0,
+   "scores": 0,
+   "goals": 0,
+   "lineups": 13,
+   "lineups_detail": 13,
+   "events": 1,
+   "statistics": 1,
+   "files_written": [
+    "fixtures.json"
+   ],
+   "matched_results": 1,
+   "matched_matches": 12
+  },
+  "fixtures_upcoming": {
+   "matched": 11,
+   "unmatched": 37,
+   "ambiguous": 0,
+   "kickoff": 0,
+   "venue": 0,
+   "referee": 0,
+   "scores": 0,
+   "goals": 0,
+   "lineups": 11,
+   "lineups_detail": 11,
+   "events": 0,
+   "statistics": 0,
+   "files_written": [
+    "fixtures_upcoming.json"
+   ],
+   "matched_matches": 11
+  },
+  "standings": {
+   "rows_updated": 30,
+   "tables_matched": 2,
+   "seasons_unmatched": 1,
+   "fields_position": 0,
+   "fields_played": 0,
+   "fields_wins": 0,
+   "fields_draws": 0,
+   "fields_losses": 0,
+   "fields_goals_for": 0,
+   "fields_goals_against": 0,
+   "fields_goal_diff": 0,
+   "fields_points": 0,
+   "fields_form": 0,
+   "files_written": [
+    "standings.json"
+   ]
+  },
+  "scorers": {
+   "rows_updated": 2,
+   "seasons_unmapped": 1,
+   "files_missing": 0,
+   "players_unmatched": 48,
+   "fields_goals": 0,
+   "files_updated": 2
+  },
+  "teams": {
+   "matched": 31,
+   "unmatched": 19,
+   "crests_filled": 1,
+   "files_written": [
+    "teams_rich.json"
+   ]
+  },
+  "players": {
+   "matched": 211,
+   "unmatched": 1190,
+   "images_filled": 174,
+   "files_written": [
+    "players_rich.json"
+   ]
+  }
+ },
+ "schema_probes": {
+  "fixture_keys": [
+   "aggregate_id",
+   "coaches",
+   "details",
+   "events",
+   "group_id",
+   "has_odds",
+   "has_premium_odds",
+   "id",
+   "league",
+   "league_id",
+   "leg",
+   "length",
+   "lineups",
+   "name",
+   "participants",
+   "placeholder",
+   "referees",
+   "result_info",
+   "round_id",
+   "scores",
+   "season_id",
+   "sport_id",
+   "stage_id",
+   "starting_at",
+   "starting_at_timestamp",
+   "state",
+   "state_id",
+   "statistics",
+   "venue",
+   "venue_id"
+  ],
+  "participant_keys": [
+   "country_id",
+   "founded",
+   "gender",
+   "id",
+   "image_path",
+   "last_played_at",
+   "meta",
+   "name",
+   "placeholder",
+   "short_code",
+   "sport_id",
+   "type",
+   "venue_id"
+  ],
+  "score_keys": [
+   "description",
+   "fixture_id",
+   "id",
+   "participant_id",
+   "score",
+   "type_id"
+  ],
+  "lineup_keys": [
+   "fixture_id",
+   "formation_field",
+   "formation_position",
+   "id",
+   "jersey_number",
+   "player",
+   "player_id",
+   "player_name",
+   "position_id",
+   "sport_id",
+   "team_id",
+   "type_id"
+  ],
+  "event_keys": [
+   "addition",
+   "coach_id",
+   "detailed_period_id",
+   "extra_minute",
+   "fixture_id",
+   "id",
+   "info",
+   "injured",
+   "minute",
+   "on_bench",
+   "participant_id",
+   "period_id",
+   "player_id",
+   "player_name",
+   "related_player_id",
+   "related_player_name",
+   "rescinded",
+   "result",
+   "section",
+   "sort_order",
+   "sub_type_id",
+   "type",
+   "type_id"
+  ],
+  "statistic_keys": [
+   "data",
+   "fixture_id",
+   "id",
+   "location",
+   "participant_id",
+   "type",
+   "type_id"
+  ],
+  "standings_row_keys": [
+   "group_id",
+   "id",
+   "league_id",
+   "participant",
+   "participant_id",
+   "points",
+   "position",
+   "result",
+   "round_id",
+   "season_id",
+   "sport_id",
+   "stage_id",
+   "standing_rule_id"
+  ],
+  "topscorer_row_keys": [
+   "id",
+   "participant",
+   "participant_id",
+   "player",
+   "player_id",
+   "position",
+   "season_id",
+   "total",
+   "type_id"
+  ],
+  "team_keys": [
+   "country_id",
+   "founded",
+   "gender",
+   "id",
+   "image_path",
+   "last_played_at",
+   "name",
+   "placeholder",
+   "short_code",
+   "sport_id",
+   "type",
+   "venue_id"
+  ]
+ },
+ "notes": []
+}
