@@ -39,6 +39,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -48,6 +49,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -61,8 +63,15 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -1039,6 +1048,12 @@ private fun countdownText(minutes: Long): String {
 private fun SearchOverlay(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
     var query by remember { mutableStateOf("") }
     val focusRequester = remember { FocusRequester() }
+    val resultState = rememberLazyListState()
+    rememberTvListFocus(resultState)
+    DisposableEffect(Unit) {
+        TvModal.enter()
+        onDispose { TvModal.exit() }
+    }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
     val results = remember(query) {
         val words = query.trim()
@@ -1048,7 +1063,8 @@ private fun SearchOverlay(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xE6000000))
-            .clickable { onClose() },
+            .clickable { onClose() }
+            .focusProperties { canFocus = false },
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -1057,7 +1073,8 @@ private fun SearchOverlay(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
                 .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.M))
                 .border(1.dp, Gold.copy(alpha = 0.4f), RoundedCornerShape(SaqoulaRadius.M))
                 .padding(14.dp)
-                .clickable { },
+                .clickable { }
+                .focusProperties { canFocus = false },
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1078,6 +1095,7 @@ private fun SearchOverlay(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
             }
             Spacer(Modifier.height(10.dp))
             LazyColumn(
+                state = resultState,
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 220.dp)
@@ -1168,10 +1186,30 @@ private fun MenuButton(onMenu: () -> Unit) {
  * 0.90.44: الدرج كله جوه حدود الشاشة بهوامش أمان، والقايمة مسجّلة لسكرول الريموت
  * (آخر عنصر «عن التطبيق» بيبان وياخد فوكس)، ومفيش محتوى بيخرج برة.
  */
+/**
+ * 0.90.51: D-pad keys inside the side menu never leave it - down on the last row and
+ * up on the first are swallowed, and left/right stay on the row, so the dimmed home
+ * behind never takes the focus. Back still closes the menu.
+ */
+private fun sideMenuKey(event: KeyEvent, index: Int, lastIndex: Int): Boolean {
+    if (event.type != KeyEventType.KeyDown) return false
+    return when (event.key) {
+        Key.DirectionDown -> index >= lastIndex
+        Key.DirectionUp -> index <= 0
+        Key.DirectionLeft, Key.DirectionRight -> true
+        else -> false
+    }
+}
+
 @Composable
 private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
     val focusRequester = remember { FocusRequester() }
     val listState = rememberLazyListState()
+    var menuIndex by remember { mutableStateOf(0) }
+    DisposableEffect(Unit) {
+        TvModal.enter()
+        onDispose { TvModal.exit() }
+    }
     rememberTvListFocus(listState)
     LaunchedEffect(Unit) {
         runCatching { listState.scrollToItem(0) }
@@ -1189,7 +1227,8 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
             modifier = Modifier
                 .fillMaxSize()
                 .background(Color(0xB3000000))
-                .clickable { onClose() },
+                .clickable { onClose() }
+                .focusProperties { canFocus = false },
         )
         Column(
             modifier = Modifier
@@ -1200,7 +1239,10 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
                 .clipToBounds()
                 .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.M))
                 .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-                .padding(vertical = 8.dp),
+                .padding(vertical = 8.dp)
+                .onPreviewKeyEvent { event ->
+                    sideMenuKey(event, menuIndex, menuItems.lastIndex)
+                },
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
@@ -1220,10 +1262,12 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
                 contentPadding = PaddingValues(bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                items(items = menuItems) { item ->
+                itemsIndexed(items = menuItems) { index, item ->
                     MenuRow(
                         item = item,
-                        modifier = if (item === menuItems.first()) {
+                        index = index,
+                        onFocused = { menuIndex = it },
+                        modifier = if (index == 0) {
                             Modifier.focusRequester(focusRequester)
                         } else {
                             Modifier
@@ -1241,7 +1285,13 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-private fun MenuRow(item: MenuItem, modifier: Modifier = Modifier, onOpen: () -> Unit) {
+private fun MenuRow(
+    item: MenuItem,
+    modifier: Modifier = Modifier,
+    index: Int = -1,
+    onFocused: (Int) -> Unit = {},
+    onOpen: () -> Unit,
+) {
     var focused by remember { mutableStateOf(false) }
     val bringIntoView = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
@@ -1255,7 +1305,10 @@ private fun MenuRow(item: MenuItem, modifier: Modifier = Modifier, onOpen: () ->
             .border(1.dp, if (focused) Gold else Color.Transparent, shape)
             .onFocusChanged {
                 focused = it.isFocused
-                if (it.isFocused) scope.launch { runCatching { bringIntoView.bringIntoView() } }
+                if (it.isFocused) {
+                    if (index >= 0) onFocused(index)
+                    scope.launch { runCatching { bringIntoView.bringIntoView() } }
+                }
             }
             .clickable { onOpen() }
             .padding(horizontal = 8.dp),

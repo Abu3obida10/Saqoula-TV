@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -425,7 +426,8 @@ internal fun HomeAppsPickerOverlay(onClose: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xF20A1220))
-            .clickable { onClose() },
+            .clickable { onClose() }
+            .focusProperties { canFocus = false },
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -435,6 +437,7 @@ internal fun HomeAppsPickerOverlay(onClose: () -> Unit) {
                 .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.M))
                 .border(1.dp, Gold.copy(alpha = 0.45f), RoundedCornerShape(SaqoulaRadius.M))
                 .clickable { }
+                .focusProperties { canFocus = false }
                 .padding(14.dp),
         ) {
             Row(

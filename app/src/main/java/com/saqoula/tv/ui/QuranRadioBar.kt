@@ -490,14 +490,12 @@ private fun RadioChoiceRow(
         ) {
             Text("📻", fontSize = 14.sp, maxLines = 1, softWrap = false)
         }
-        Text(
+        AutoSizeText(
             text = title,
             color = if (focused || active) Gold else SoftWhite,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
             softWrap = false,
-            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
         if (active) {

@@ -32,6 +32,18 @@ import kotlinx.coroutines.launch
  * - [Modifier.tvRootNavigation] بيلقط أسهم فوق/تحت على مستوى التطبيق:
  *   ينقل الفوكس أول، ولو مفيش عنصر في الاتجاه بيسكرول القايمة المسجّلة.
  */
+/**
+ * 0.90.51: while a modal overlay (side menu, search, app picker) is open the root
+ * D-pad handler stays out of the way; otherwise focus walks out of the overlay and
+ * lands on the dimmed screen behind it.
+ */
+object TvModal {
+    private val depth = androidx.compose.runtime.mutableStateOf(0)
+    val isOpen: Boolean get() = depth.value > 0
+    fun enter() { depth.value = depth.value + 1 }
+    fun exit() { if (depth.value > 0) depth.value = depth.value - 1 }
+}
+
 object TvScrollBus {
 
     @Volatile private var state: LazyListState? = null
@@ -101,6 +113,7 @@ fun Modifier.tvRootNavigation(
     .focusable()
     .onPreviewKeyEvent { event ->
         if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+        if (TvModal.isOpen) return@onPreviewKeyEvent false
         when (event.key) {
             Key.DirectionDown -> {
                 val moved = runCatching {
