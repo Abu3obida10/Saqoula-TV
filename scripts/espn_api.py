@@ -787,7 +787,7 @@ def main() -> int:
         now_entries = fx_now.get("matches") if isinstance(fx_now, dict) else []
         if isinstance(now_entries, list):
             for ev in all_events:
-                if off_calls >= 20:
+                if off_calls >= 12:
                     break
                 m = find_fixture(ev, now_entries, tz)
                 if m is None or m.get("referee"):
@@ -797,13 +797,29 @@ def main() -> int:
                 if p is None:
                     continue
                 ref = None
-                for it in (p.get("items") if isinstance(p, dict) else None) or []:
-                    if isinstance(it, dict):
+                items = p.get("items") if isinstance(p, dict) else None
+                if isinstance(items, list):
+                    followed = []
+                    for it in items[:4]:
+                        if isinstance(it, dict) and it.get("$ref"):
+                            follow = get_json(it["$ref"], log, f"official_ref:{ev['espn_id']}", timeout=12)
+                            if isinstance(follow, dict):
+                                followed.append(follow)
+                        elif isinstance(it, dict):
+                            followed.append(it)
+                    for it in followed:
                         pos = it.get("position") if isinstance(it.get("position"), dict) else {}
+                        if isinstance(pos, dict) and pos.get("$ref"):
+                            pp = get_json(pos["$ref"], log, f"official_pos:{ev['espn_id']}", timeout=12)
+                            if isinstance(pp, dict):
+                                pos = pp
                         role = (clean(pos.get("name")) or clean(pos.get("abbreviation")) or "").lower()
                         if "referee" in role and "assistant" not in role and "var" not in role:
                             ref = clean(it.get("displayName")) or clean(it.get("fullName"))
                             break
+                    if ref is None and len(followed) == 1:
+                        only = followed[0]
+                        ref = clean(only.get("displayName")) or clean(only.get("fullName"))
                 if ref:
                     m["referee"] = ref
                     off_ok += 1
