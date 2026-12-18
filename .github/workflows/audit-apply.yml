@@ -5,7 +5,7 @@ on:
       script:
         description: patch script name
         required: false
-        default: audit_patch_1.py
+        default: ''
   push:
     branches: [audit-screens-1218]
     paths:
@@ -22,7 +22,11 @@ jobs:
       - name: Fetch patch script from audit branch
         run: |
           git fetch origin audit-screens-1218
-          SCRIPT="${{ inputs.script || 'audit_patch_1.py' }}"
+          SCRIPT="${{ inputs.script }}"
+          if [ -z "$SCRIPT" ]; then
+            SCRIPT=$(git ls-tree --name-only origin/audit-screens-1218 scripts/ | grep 'audit_patch_' | sort -V | tail -1 | xargs basename)
+          fi
+          echo "SCRIPT=$SCRIPT"
           git show origin/audit-screens-1218:scripts/$SCRIPT > /tmp/patch.py
           wc -c /tmp/patch.py
       - uses: actions/setup-python@v5
@@ -37,5 +41,8 @@ jobs:
           git add -A
           git diff --cached --quiet && echo 'NO DIFF' && exit 0
           git commit -F /tmp/commit_msg.txt
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
