@@ -388,6 +388,19 @@
       "status": "ok"
     },
     {
+      "handle": "mercato077",
+      "posts": 20,
+      "cats": {
+        "goal": 1
+      },
+      "added_news": 0,
+      "added_goals": 1,
+      "added_lineups": 0,
+      "images": 0,
+      "videos": 0,
+      "status": "ok"
+    },
+    {
       "handle": "Akhbar_Alkora",
       "posts": 20,
       "cats": {
@@ -491,6 +504,19 @@
       "added_goals": 7,
       "added_lineups": 0,
       "images": 5,
+      "videos": 0,
+      "status": "ok"
+    },
+    {
+      "handle": "worldsport2",
+      "posts": 20,
+      "cats": {
+        "goal": 7
+      },
+      "added_news": 0,
+      "added_goals": 7,
+      "added_lineups": 0,
+      "images": 0,
       "videos": 0,
       "status": "ok"
     },
