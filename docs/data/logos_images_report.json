@@ -1,0 +1,455 @@
+{
+  "updated_at": "2026-12-18T11:33:45+02:00",
+  "sources": {
+    "teams": [
+      "images.fotmob.com teamlogo",
+      "thesportsdb.com",
+      "JoseArroyave/football-logos",
+      "wikipedia.org"
+    ],
+    "players": [
+      "images.fotmob.com playerimages",
+      "thesportsdb.com"
+    ],
+    "competitions": [
+      "images.fotmob.com leaguelogo",
+      "thesportsdb.com"
+    ]
+  },
+  "teams_missing_before": 52,
+  "teams_logos_added": 14,
+  "teams_logo_sources": {
+    "github.com/JoseArroyave/football-logos": 14
+  },
+  "teams_still_missing": [
+    {
+      "team_id": "8277",
+      "name": "Shabab Al Urdon"
+    },
+    {
+      "team_id": "11284",
+      "name": "Petro Luanda"
+    },
+    {
+      "team_id": "57656",
+      "name": "Wiliete Sc"
+    },
+    {
+      "team_id": "8170",
+      "name": "TP Mazembe"
+    },
+    {
+      "team_id": "12172",
+      "name": "Stade Malien"
+    },
+    {
+      "team_id": "76692",
+      "name": "Power Dynamos"
+    },
+    {
+      "team_id": "45885",
+      "name": "Teungueth"
+    },
+    {
+      "team_id": "50872",
+      "name": "Vipers"
+    },
+    {
+      "team_id": "81552",
+      "name": "Nsingizini Hotspurs"
+    },
+    {
+      "team_id": "56893",
+      "name": "Rahimo"
+    },
+    {
+      "team_id": "50830",
+      "name": "Olympique Réal De Bangui"
+    },
+    {
+      "team_id": "24685",
+      "name": "Mangasport"
+    },
+    {
+      "team_id": "57688",
+      "name": "Watanga"
+    },
+    {
+      "team_id": "50823",
+      "name": "Mighty Wanderers Be Forward Fc"
+    },
+    {
+      "team_id": "90292",
+      "name": "Merriekh bentiu"
+    },
+    {
+      "team_id": "20105",
+      "name": "Sidama Bunna"
+    },
+    {
+      "team_id": "87577",
+      "name": "Scottland F.C."
+    },
+    {
+      "team_id": "96846",
+      "name": "Armée Patriotique Rwandaise"
+    },
+    {
+      "team_id": "96843",
+      "name": "Medina United"
+    },
+    {
+      "team_id": "96842",
+      "name": "Lijabatho"
+    },
+    {
+      "team_id": "96855",
+      "name": "Star Sport Academy"
+    },
+    {
+      "team_id": "57052",
+      "name": "Mogadishu City"
+    },
+    {
+      "team_id": "10663",
+      "name": "Tusker FC"
+    },
+    {
+      "team_id": "10528",
+      "name": "The Panthers"
+    },
+    {
+      "team_id": "57048",
+      "name": "Rukinzo FC"
+    },
+    {
+      "team_id": "11990",
+      "name": "Panthere"
+    },
+    {
+      "team_id": "18969",
+      "name": "Rayon Sports"
+    },
+    {
+      "team_id": "52630",
+      "name": "Welwalo Adigrat Uni"
+    },
+    {
+      "team_id": "76463",
+      "name": "Nations FC"
+    },
+    {
+      "team_id": "96853",
+      "name": "UDIB"
+    },
+    {
+      "team_id": "96850",
+      "name": "UNAM"
+    },
+    {
+      "team_id": "96848",
+      "name": "P. Bazar Brothers"
+    },
+    {
+      "team_id": "15105",
+      "name": "Neftchi Fargona"
+    },
+    {
+      "team_id": "7769",
+      "name": "Thai Port FC"
+    },
+    {
+      "team_id": "46828",
+      "name": "Phnom Penh Crown"
+    },
+    {
+      "team_id": "8596",
+      "name": "Nasaf Qarshi"
+    },
+    {
+      "team_id": "20457",
+      "name": "Svay Rieng"
+    },
+    {
+      "team_id": "86865",
+      "name": "Manila Digger"
+    }
+  ],
+  "clubs_missing_before": 59,
+  "clubs_logos_added": 10,
+  "clubs_still_missing": [
+    {
+      "name": "APR FC",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "AS Mangasport",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Aigle Noir Makamba",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Al-Merrikh",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Asswehly SC",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Colombe Sportiv Du Dja Et Lobo",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "El Merriekh Bentiu",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "FC Les Aigles Du Congo",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Lijabatho",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Maghreb As De Fès",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Medina United",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Mighty Wanderers",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Nigelec",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Nsingizini Hotspurs",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Petro de Luanda",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Power Dynamos",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "RSB Berkane",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Rahimo FC",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Scottland Mabvuku",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Sidama Coffee",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Stade Malien",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Star Sport Academy",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "TP Mazembe",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Teungueth",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "UD Songo",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Vipers SC",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "Wiliete SC",
+      "competition": "دوري أبطال أفريقيا"
+    },
+    {
+      "name": "ASPL 2000",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Al Hilal Port Sudan",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Associação Black Bulls",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Bazar Brothers",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Club Sportif Sfaxien",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Diambars de Saly",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Djibouti Télécom",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Douanes",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Entente Boulet Rouge",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Esperence Sportive de Zarzis",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Mogadishu City Club",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Nations",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Panthere FC",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Rayon Sport",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Red Arrows",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Rukinzo",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Réal Bamako",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "The Panthers FC",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Tusker FC",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "UD Internacional",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "UNAM",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    },
+    {
+      "name": "Welwalo Adigrat",
+      "competition": "كأس الكونفدرالية الأفريقية"
+    }
+  ],
+  "players_missing_before": 584,
+  "player_images_added": 11,
+  "player_image_sources": {
+    "thesportsdb.com": 11
+  },
+  "players_still_missing": 573,
+  "players_still_missing_by_team": {
+    "Al Mokawloon Al Arab": 28,
+    "Ceramica Cleopatra": 28,
+    "National Bank Of Egypt": 28,
+    "El Qanah FC": 27,
+    "Pyramids": 24,
+    "Racing Santander": 22,
+    "Al Masry": 21,
+    "Alaves": 21,
+    "Deportivo A Coruña": 21,
+    "Espanyol": 21,
+    "Modern Sport FC": 20,
+    "Elche": 20,
+    "Osasuna": 20,
+    "El Geish": 19,
+    "Zamalek SC": 19,
+    "Zed FC": 19,
+    "Real Sociedad": 19,
+    "Atletico Madrid": 18,
+    "Al Ittehad": 17,
+    "FC Barcelona": 17,
+    "Rayo Vallecano": 17,
+    "ENPPI": 16,
+    "Al Ahly SC": 15,
+    "Petrojet": 15,
+    "Malaga": 14,
+    "Al Riyadh SC": 11,
+    "El Gounah": 9,
+    "Wadi Degla": 9,
+    "Real Madrid": 6,
+    "Brentford": 4,
+    "Hull City": 4,
+    "Manchester United": 4,
+    "Newcastle United": 4,
+    "Bournemouth": 3,
+    "Chelsea": 3,
+    "Abo Qir Semad": 2,
+    "Leeds United": 2,
+    "Manchester City": 2,
+    "Adelaide United FC": 1,
+    "Aston Villa": 1,
+    "Crystal Palace": 1,
+    "Everton": 1
+  },
+  "competition_logos": {
+    "egyptian_premier_league": {
+      "key": "egyptian_premier_league",
+      "name": "Egyptian Premier League",
+      "name_ar": "الدوري المصري",
+      "competition_id": 552,
+      "logo_url": null,
+      "source": null,
+      "verified": false,
+      "match": null
+    },
+    "egypt_cup": {
+      "key": "egypt_cup",
+      "name": "Egypt Cup",
+      "name_ar": "كأس مصر",
+      "competition_id": null,
+      "logo_url": null,
+      "source": null,
+      "verified": false,
+      "match": null
+    }
+  },
+  "candidate_urls_failed": 0,
+  "failed_urls": [],
+  "failed_candidates": [],
+  "http_requests": 4099,
+  "elapsed_seconds": 135.0
+}
