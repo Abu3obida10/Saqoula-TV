@@ -1,0 +1,53 @@
+name: SportMonks
+
+on:
+  schedule:
+    # كل ساعة عند :20 (بعد collect عند :00/:30 ومتصفح :15) + تشغيلة يومية 03:40
+    - cron: "20 * * * *"
+    - cron: "40 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sportmonks
+  cancel-in-progress: false
+
+jobs:
+  sportmonks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch and merge SportMonks data
+        env:
+          SPORTMONKS_TOKEN: ${{ secrets.SPORTMONKS_TOKEN }}
+        run: |
+          python -m py_compile scripts/sportmonks.py scripts/sportmonks_api.py
+          python scripts/sportmonks.py
+
+      # التوكن عمره ما بيتطبع: السكربت بيغطيه في أي رسالة/لوج
+      - name: Commit data
+        run: |
+          git config user.name "saqoula-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          git diff --staged --quiet || git commit -m "data: SportMonks refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git pull --rebase --autostash -X ours origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 15
+          done
+          echo "تعذر الدفع بعد 5 محاولات"
+          exit 1

@@ -5,6 +5,9 @@
 وبيكتب docs/data/stats_report.json — عشان الأرقام تبقى من الملف اللي التطبيق
 بيقرأه فعلاً، مش من كاش سكربت معين.
 
+قبل ما يحسب، بينادي scripts/sportmonks.py --merge-only عشان يرجّع حقول SportMonks
+المحفوظة في الكاش بعد أي refresh (من غير أي طلب API).
+
 التشكيل بيتقرا من أي شكل من التلاتة:
   - lineups.home/away كـ **مصفوفة لاعبين** (شكل ESPN وقارئ التطبيق)،
   - lineups.home/away كـ **كائن** فيه starters/bench (شكل docs/data/lineups.json)،
@@ -15,6 +18,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -50,6 +54,16 @@ def starters(entry: dict, side: str) -> int:
 
 
 def main() -> int:
+    # SportMonks: دمج آخر بيانات محفوظة في الكاش قبل حساب الأرقام (من غير طلبات API)
+    try:
+        subprocess.run(
+            [sys.executable, str(pathlib.Path(__file__).resolve().parent / "sportmonks.py"), "--merge-only"],
+            check=False,
+            timeout=120,
+        )
+    except Exception as error:  # noqa: BLE001
+        print(f"sportmonks merge-only فشل: {error}")
+
     payload = load(FIXTURES_PATH)
     if not isinstance(payload, dict) or not isinstance(payload.get("matches"), list):
         print("fixtures.json مش موجود")

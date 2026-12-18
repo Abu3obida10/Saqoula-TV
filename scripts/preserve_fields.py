@@ -2,7 +2,7 @@
 from __future__ import annotations
 import json
 from pathlib import Path
-FIELDS = ("channel","channel_ar","channel_en","platform","platform_ar","channel_source","satellites","satellites_worker","channels","channels_updated_at","commentator","commentator_ar","commentator_ar_source","commentators","referee","referee_ar","referee_ar_source","venue","venue_ar","venue_ar_source","lineups_available","lineups_365","lineups_worker","lineup_source","last5_home","last5_away","standings_home","standings_away","field_sources","field_proofs","home_ar","away_ar","home_logo","away_logo")
+FIELDS = ("channel","channel_ar","channel_en","platform","platform_ar","channel_source","satellites","satellites_worker","channels","channels_updated_at","commentator","commentator_ar","commentator_ar_source","commentators","referee","referee_ar","referee_ar_source","venue","venue_ar","venue_ar_source","lineups_available","lineups_365","lineups_worker","lineup_source","last5_home","last5_away","standings_home","standings_away","field_sources","field_proofs","home_ar","away_ar","home_logo","away_logo","sportmonks","lineups_sportmonks")
 def _filled(v): return not (v is None or v == "" or v == [] or v == {})
 def _mangled(v): return isinstance(v, str) and (" · " in v or v.strip() in ("تطبيق","معلق","قناة"))
 def merge_by_game_id(entries, previous_path):
