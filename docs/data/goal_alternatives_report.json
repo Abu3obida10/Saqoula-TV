@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-18T07:41:35+02:00",
+ "updated_at": "2026-12-18T15:08:05+02:00",
  "goals": 74,
- "duplicates_merged": 34,
- "clips_before_dedupe": 108,
+ "duplicates_merged": 13,
+ "clips_before_dedupe": 87,
  "posts_pool": 736,
  "goals_with_multiple_telegram_posts": 62,
- "goals_with_one_telegram_post": 9,
+ "goals_with_one_telegram_post": 8,
  "media_offside_goals": 48,
  "media_offside_goals_with_alternative": 46,
  "channels_with_goals": {
@@ -24,19 +24,19 @@
   "Akhbar_Alkora": 1
  },
  "web_pool": 0,
- "sources_total": 453,
+ "sources_total": 426,
  "goals_with_more_than_one_source": 70,
- "average_sources_per_goal": 6.12,
- "goals_with_direct_video": 73,
- "goals_with_local_video": 49,
- "telegram_only_goals": 1,
- "goals_with_cdn": 71,
- "cdn_goals_with_alternative": 68,
- "goals_needing_fallback": 6,
+ "average_sources_per_goal": 5.76,
+ "goals_with_direct_video": 70,
+ "goals_with_local_video": 50,
+ "telegram_only_goals": 4,
+ "goals_with_cdn": 50,
+ "cdn_goals_with_alternative": 46,
+ "goals_needing_fallback": 8,
  "source_types": {
-  "cdn": 77,
+  "cdn": 50,
   "telegram": 326,
   "local": 50
  },
- "max_sources": 13
+ "max_sources": 12
 }
