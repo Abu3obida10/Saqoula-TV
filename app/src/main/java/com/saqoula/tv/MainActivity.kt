@@ -20,8 +20,16 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -32,8 +40,16 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.zIndex
+import androidx.tv.material3.Text
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -97,11 +113,17 @@ import com.saqoula.tv.ui.TeamScreen
 import com.saqoula.tv.ui.TopScorersScreen
 import com.saqoula.tv.ui.WaazScreen
 import com.saqoula.tv.ui.WeatherDetailScreen
+import com.saqoula.tv.ui.theme.CardNavy
+import com.saqoula.tv.ui.theme.CardNavyHigh
+import com.saqoula.tv.ui.theme.Gold
+import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaEase
+import com.saqoula.tv.ui.theme.SoftWhite
 import com.saqoula.tv.ui.theme.SaqoulaFonts
 import com.saqoula.tv.ui.theme.SaqoulaLook
 import com.saqoula.tv.ui.theme.SaqoulaMotion
 import com.saqoula.tv.ui.theme.SaqoulaTheme
+import com.saqoula.tv.update.UpdateStatus
 import com.saqoula.tv.update.Updater
 import java.time.OffsetDateTime
 import kotlinx.coroutines.CoroutineScope
@@ -963,5 +985,91 @@ private fun SaqoulaApp() {
         if (screen !is Screen.Player && screen !is Screen.AudioPlayer && !readingScreen) {
             SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))
         }
+        // 0.90.15: أول ما الـAPK ينزل في الخلفية بنطلب من المستخدم التثبيت.
+        UpdateInstallPrompt()
+    }
+}
+
+
+/** 0.90.15: نافذة «تحديث جاهز — تثبيت» أول ما النسخة الجديدة تنزل في الخلفية. */
+@Composable
+private fun UpdateInstallPrompt() {
+    val context = LocalContext.current
+    val status = Updater.status
+    var dismissed by remember { mutableStateOf<String?>(null) }
+    var canInstall by remember { mutableStateOf(Updater.canInstall(context)) }
+    var note by remember { mutableStateOf<String?>(null) }
+    val ready = status as? UpdateStatus.Ready
+    val version = ready?.file?.name
+        ?.removePrefix("saqoula-")
+        ?.removeSuffix(".apk")
+        .orEmpty()
+
+    LaunchedEffect(status) {
+        while (status is UpdateStatus.Ready) {
+            canInstall = Updater.canInstall(context)
+            delay(700L)
+        }
+    }
+
+    if (ready == null || dismissed == version) return
+    Dialog(onDismissRequest = { dismissed = version }) {
+        Column(
+            modifier = Modifier
+                .background(CardNavy, RoundedCornerShape(16.dp))
+                .border(1.dp, Gold, RoundedCornerShape(16.dp))
+                .padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = "تحديث جاهز — تثبيت",
+                color = Gold,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = "النسخة $version نزلت في الخلفية وجاهزة للتثبيت",
+                color = SoftWhite,
+                fontSize = 14.sp,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                PromptButton(
+                    label = if (canInstall) "تثبيت" else "اسمح بالتثبيت",
+                    primary = true,
+                ) {
+                    if (Updater.canInstall(context)) {
+                        val error = Updater.install(context, ready.file)
+                        if (error == null) dismissed = version else note = error
+                    } else {
+                        Updater.openInstallPermission(context)
+                    }
+                }
+                PromptButton(label = "لاحقًا", primary = false) { dismissed = version }
+            }
+            note?.let { message ->
+                Text(text = message, color = Muted, fontSize = 12.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun PromptButton(label: String, primary: Boolean, onAction: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .background(if (primary) Gold else CardNavyHigh, RoundedCornerShape(10.dp))
+            .border(2.dp, if (focused) SoftWhite else Gold, RoundedCornerShape(10.dp))
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onAction() }
+            .padding(horizontal = 18.dp, vertical = 10.dp),
+    ) {
+        Text(
+            text = label,
+            color = if (primary) Color(0xFF0E1626) else SoftWhite,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+        )
     }
 }

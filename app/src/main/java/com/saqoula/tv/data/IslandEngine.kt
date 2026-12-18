@@ -8,6 +8,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.OffsetDateTime
@@ -248,6 +249,7 @@ object IslandEngine {
 
     private const val PREFS = "island_seen"
     private const val KEY_PREFIX = "island_seen_"
+    private const val KEY_WEATHER_DAY = "island_weather_day"
     private const val SEEN_LIMIT = 400
     private const val SEEN_KEEP = 300
 
@@ -427,8 +429,8 @@ object IslandEngine {
         // 8) الصلاة: قبل كل صلاة بعشر دقايق، وعند دخول الوقت.
         prayerAlert(prayer, now)?.let { out += it }
 
-        // 9) الطقس: أول ما الشاشة تفتح وقبل أي حاجة.
-        if (weather != null && nowMs < weatherUntil) {
+        // 9) الطقس: مرة واحدة في اليوم بس — أول فتح للتطبيق في اليوم.
+        if (weather != null && nowMs < weatherUntil && !weatherShownOn(context, today)) {
             weatherAlert(weather)?.let { out += it }
         }
 
@@ -732,6 +734,14 @@ object IslandEngine {
     // ------------------------------------------------------------------
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    /** 0.90.15: الطقس بيظهر مرة واحدة في اليوم — بنحفظ تاريخ آخر ظهور. */
+    fun weatherShownOn(context: Context, date: LocalDate): Boolean =
+        prefs(context).getString(KEY_WEATHER_DAY, null) == date.toString()
+
+    fun markWeatherShown(context: Context, date: LocalDate) {
+        prefs(context).edit().putString(KEY_WEATHER_DAY, date.toString()).apply()
+    }
 
     private fun hasSeen(context: Context, matchId: String, eventId: String): Boolean =
         prefs(context).getBoolean(KEY_PREFIX + matchId + "_" + eventId, false)

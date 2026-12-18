@@ -52,7 +52,6 @@ object Updater {
     private const val PREFS = "saqoula_updates"
     private const val KEY_LAST_CHECK = "last_check"
     private const val KEY_LAST_VERSION = "last_version"
-    private const val DAY_MILLIS = 24L * 60L * 60L * 1000L
     private const val MIN_APK_BYTES = 100_000L
 
     val versionName: String get() = BuildConfig.VERSION_NAME
@@ -73,15 +72,29 @@ object Updater {
     }
 
     /**
-     * فحص صامت مرة كل 24 ساعة عند فتح التطبيق: مفيش إزعاج، النتيجة بتظهر في الإعدادات بس.
-     * لو في نسخة معلّقة من فحص قديم، بنعيد الفحص عشان نجيلها رابط التنزيل.
+     * 0.90.15: فحص تلقائي عند كل فتح للتطبيق (من غير ما المستخدم يدوس حاجة).
+     * لو فيه نسخة أحدث: بينزّل الـAPK في الخلفية، وأول ما يخلص الحالة تبقى Ready
+     * والواجهة بتطلب التثبيت («تحديث جاهز — تثبيت»).
      */
     suspend fun autoCheck(context: Context) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         lastCheckAt = prefs.getLong(KEY_LAST_CHECK, 0L)
-        val pending = prefs.getString(KEY_LAST_VERSION, null).orEmpty()
-        if (pending.isBlank() && System.currentTimeMillis() - lastCheckAt < DAY_MILLIS) return
-        check(context)
+        val result = check(context)
+        if (result is UpdateStatus.Available) {
+            val existing = existingApk(context, result.info.versionName)
+            if (existing != null) {
+                status = UpdateStatus.Ready(existing)
+            } else {
+                download(context, result.info)
+            }
+        }
+    }
+
+    /** لو الـAPK بتاع النسخة دي نزل قبل كده، منعيد تنزيلهوش. */
+    private fun existingApk(context: Context, versionName: String): File? {
+        val base = context.getExternalFilesDir(null) ?: return null
+        val file = File(File(base, "updates"), "saqoula-$versionName.apk")
+        return if (file.isFile && file.length() >= MIN_APK_BYTES) file else null
     }
 
     /** فحص يدوي/تلقائي. بيرجع نفس الحالة اللي بقت مخزّنة. */

@@ -59,6 +59,7 @@ import com.saqoula.tv.data.WeatherRepository
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.Gold
+import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlinx.coroutines.delay
 
@@ -131,6 +132,10 @@ fun SaqoulaIsland(
         }
         shown = newest
         visible = true
+        // 0.90.15: أول ما الطقس يظهر فعلاً نسجّل تاريخ اليوم عشان ما يتكررش تاني في نفس اليوم.
+        if (newest.kind == IslandKind.WEATHER) {
+            IslandEngine.markWeatherShown(context.applicationContext, LocalDate.now())
+        }
         delay(showMillis(context.applicationContext))
         if (!focused) visible = false
     }

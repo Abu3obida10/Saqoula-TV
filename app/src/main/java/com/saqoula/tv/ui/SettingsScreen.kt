@@ -1116,10 +1116,10 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
             overflow = TextOverflow.Ellipsis,
         )
         when (status) {
-            UpdateStatus.Idle -> Text(text = "إنت على آخر نسخة", color = Muted, fontSize = SaqoulaType.body)
+            UpdateStatus.Idle -> Text(text = "آخر نسخة — إنت على " + Updater.versionName, color = Muted, fontSize = SaqoulaType.body)
             UpdateStatus.Checking -> Text(text = "بيدوّر على تحديث…", color = Muted, fontSize = SaqoulaType.body)
             is UpdateStatus.Available -> Text(
-                text = "فيه نسخة جديدة " + status.info.versionName,
+                text = "فيه تحديث " + status.info.versionName,
                 color = Gold,
                 fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.Bold,
@@ -1131,7 +1131,7 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
                 fontWeight = FontWeight.Bold,
             )
             is UpdateStatus.Ready -> Text(
-                text = "النسخة نزلت وجاهزة للتثبيت",
+                text = "تحديث جاهز — تثبيت",
                 color = Success,
                 fontSize = SaqoulaType.body,
                 fontWeight = FontWeight.Bold,
@@ -1146,7 +1146,7 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
             ChipButton(
-                label = "فحص تحديث",
+                label = "فحص التحديث",
                 onAction = {
                     installNote = null
                     scope.launch { Updater.check(context) }
