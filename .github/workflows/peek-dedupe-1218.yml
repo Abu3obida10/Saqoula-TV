@@ -1,0 +1,85 @@
+name: Peek dedupe 1218
+
+on:
+  push:
+    branches: [fix/dedupe-peek-1218]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Peek
+        run: |
+          python - <<'PY'
+          import json, pathlib, datetime as dt, difflib, sys
+          sys.path.insert(0, 'scripts')
+          from team_names import team_name_ar
+          from team_match import key, same_team, norm
+          D = pathlib.Path('docs/data')
+          def load(n):
+              p = D / n
+              return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
+          def ko(e):
+              v = e.get('kickoff')
+              if not isinstance(v, str): return None
+              try: return dt.datetime.fromisoformat(v.replace('Z','+00:00'))
+              except Exception: return None
+          out = {}
+          for name in ('fixtures.json','fixtures_upcoming.json','results_recent.json'):
+              doc = load(name)
+              if not isinstance(doc, dict):
+                  out[name] = {'missing': True}; continue
+              rows = [r for r in doc.get('matches') or [] if isinstance(r, dict)]
+              espn_rows = [r for r in rows if str(r.get('game_id') or '').startswith('espn-') or r.get('source') == 'espn']
+              pairs = []
+              for i, a in enumerate(rows):
+                  ka = ko(a)
+                  if ka is None: continue
+                  for b in rows[i+1:]:
+                      kb = ko(b)
+                      if kb is None: continue
+                      diff = abs((ka - kb).total_seconds()) / 60
+                      if diff > 45: continue
+                      ha, aa, hb, ab = key(a.get('home')), key(a.get('away')), key(b.get('home')), key(b.get('away'))
+                      def sim(x, y):
+                          if not x or not y: return 0
+                          if x == y: return 1
+                          r = difflib.SequenceMatcher(None, x, y).ratio()
+                          if (x in y or y in x) and min(len(x), len(y)) >= 4: r = max(r, 0.95)
+                          return round(r, 3)
+                      straight = min(sim(ha, hb), sim(aa, ab))
+                      if straight >= 0.75:
+                          pairs.append({'diff_min': round(diff,1), 'a': {k: a.get(k) for k in ('game_id','home','away','kickoff','source','channels','satellites','home_ar','away_ar')}, 'b': {k: b.get(k) for k in ('game_id','home','away','kickoff','source','channels','satellites','home_ar','away_ar')}, 'sim_home': sim(ha,hb), 'sim_away': sim(aa,ab)})
+              null_ar = []
+              for r in espn_rows:
+                  for side in ('home','away'):
+                      v = r.get(side+'_ar')
+                      if v in (None, ''):
+                          null_ar.append({'game_id': r.get('game_id'), 'side': side, 'name': r.get(side), 'team_name_ar': team_name_ar(r.get(side))})
+              no_channels = [{'game_id': r.get('game_id'), 'home': r.get('home'), 'away': r.get('away'), 'source': r.get('source'), 'channels': r.get('channels')} for r in rows if not (r.get('channels') or r.get('channel') or r.get('channel_ar'))]
+              att0 = [r.get('game_id') for r in rows if r.get('attendance') == 0]
+              ghm = []
+              for r in rows:
+                  for k, v in r.items():
+                      if isinstance(v, str) and 'غير مدرج' in v:
+                          ghm.append({'game_id': r.get('game_id'), 'field': k, 'value': v})
+              out[name] = {'total': len(rows), 'espn': len(espn_rows), 'pairs': pairs, 'null_ar_count': sum(1 for r in espn_rows if r.get('home_ar') in (None,'') or r.get('away_ar') in (None,'')), 'null_ar': null_ar, 'no_channels': no_channels, 'att0': att0, 'ghm': ghm, 'keys_sample': sorted(set(k for r in espn_rows[:3] for k in r.keys())), 'rich_sample': next(({k: (v if not isinstance(v, list) else f'list[{len(v)}]') for k,v in r.items()} for r in rows if r.get('channels')), {})}
+          (D / '_dedupe_peek.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+          print('peek written')
+          PY
+      - name: Commit peek
+        run: |
+          git config user.name "saqoula-peek"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data/_dedupe_peek.json
+          git commit -m "peek: dedupe diagnostics" || true
+          git push origin HEAD:fix/dedupe-peek-1218
