@@ -92,7 +92,7 @@ internal object QuranRadioStore {
             if (live != null) return live
             if (name.isNotBlank()) return LiveRadioStation(name, url)
         }
-        return stations.first()
+        return stations.firstOrNull() ?: LiveRadioStation(DEFAULT_NAME, DEFAULT_URL)
     }
 
     fun save(context: Context, station: LiveRadioStation) {

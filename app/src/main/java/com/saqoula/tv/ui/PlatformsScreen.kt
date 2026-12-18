@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
 
 import com.saqoula.tv.ui.theme.DeepNavy
@@ -83,6 +84,7 @@ fun PlatformsScreen(onBack: () -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .height(44.dp)
                     .zIndex(1f)
                     .clipToBounds()
                     .background(DeepNavy),

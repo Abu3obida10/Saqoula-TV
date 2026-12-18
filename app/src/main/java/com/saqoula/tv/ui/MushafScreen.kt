@@ -429,7 +429,7 @@ fun MushafScreen(
     val card = if (night) PaperNightCard else PaperDayCard
     val family = remember(fontId, context) {
         runCatching {
-            loadMushafFamily(context, MushafFonts.firstOrNull { it.id == fontId } ?: MushafFonts.first())
+            loadMushafFamily(context, MushafFonts.firstOrNull { it.id == fontId } ?: MushafFonts.firstOrNull() ?: error("no mushaf fonts"))
         }.getOrNull()
     }
 

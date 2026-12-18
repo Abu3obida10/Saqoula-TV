@@ -80,7 +80,7 @@ import java.util.Locale
  * بطولات الفرق المفضلة الأول (المصري · الإسباني · الإنجليزي) وبعدها الباقي أبجديًا.
  */
 
-private const val HEADER_HEIGHT = 46
+private const val HEADER_HEIGHT = 42
 private const val TABS_HEIGHT = 30
 private const val TAB_HEIGHT = 26
 private const val ROW_HEIGHT = 40

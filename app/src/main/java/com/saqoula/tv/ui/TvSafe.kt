@@ -47,7 +47,7 @@ import com.saqoula.tv.ui.theme.SaqoulaSpace
  * الهيدر بيتحط بره أي LazyColumn/verticalScroll وبخلفية معتمة، فمفيش محتوى بيعدي من
  * تحته ولا بيبان من خلاله.
  */
-const val HEADER_HEIGHT_DP = 46
+const val HEADER_HEIGHT_DP = 42
 
 object TvSafe {
 
@@ -64,7 +64,7 @@ object TvSafe {
     const val SCREEN_PADDING_DP = 2 * SAFE_INSET_DP
 
     /** شريط عنوان الشاشة: 46dp + خط فاصل 1dp = 47dp (0.53.0، القاعدة 44–48). */
-    const val SCREEN_HEADER_DP = 47
+    const val SCREEN_HEADER_DP = 43
 
     /** الفاصل بين الهيدر والمحتوى. */
     const val CONTENT_GAP_DP = 12

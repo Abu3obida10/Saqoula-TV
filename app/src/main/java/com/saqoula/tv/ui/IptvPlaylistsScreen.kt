@@ -149,6 +149,7 @@ internal fun IptvPlaylistsPanel(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .height(44.dp)
                 .zIndex(1f)
                 .clipToBounds()
                 .background(DeepNavy),

@@ -53,7 +53,7 @@ import com.saqoula.tv.ui.theme.SoftWhite
  *   4. وقت الخطأ: نص عربي مفهوم + «حاول تاني» + سطر تقني صغير تحت (كود/ملف).
  *   5. الهامش الأفقي 8dp بس، وصفر هامش فوق وتحت.
  */
-const val SCREEN_HEADER_DP = 46
+const val SCREEN_HEADER_DP = 42
 const val SCREEN_SIDE_PAD_DP = 8
 
 /** خلفية الهيدر الصلبة: كحلي غامق شبه معتم فوق التدرج. */

@@ -769,9 +769,11 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .height(44.dp)
                                 .zIndex(1f)
                                 .clipToBounds()
-                                .background(DeepNavy),
+                                .background(DeepNavy)
+                                .padding(horizontal = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
