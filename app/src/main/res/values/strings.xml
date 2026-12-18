@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Espi TV</string>
-    <string name="accessibility_service_description">الخدمة دي بتخلي Espi TV يفضل الشاشة الرئيسية — بتفتحه تاني لو التلفاز رجّعك للنظام</string>
+    <string name="accessibility_service_label">Espi TV - الشاشة الرئيسية</string>
+    <string name="accessibility_service_description">الخدمة دي بتخلي Espi TV يفضل الشاشة الرئيسية - بتستهلك زر الهوم وبتفتحه تاني لو التلفاز رجّعك للنظام</string>
 </resources>

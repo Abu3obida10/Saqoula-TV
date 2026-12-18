@@ -30,6 +30,15 @@
     <!-- 0.21.0: أيقونة جديدة (vector 512dp) وبانر تلفزيون أفقي جديد (app_banner_v2)
          — الاتنين vector فمفيش مشكلة aapt2 مع PNG كبيرة، والـLEANBACK شغال بالبانر الأفقي.
          usesCleartextTraffic: روابط قوايم وقنوات IPTV بتيجي http كتير. -->
+    <!-- 0.90.38: لازم على أندرويد 11+ عشان نقدر نشوف اللانشرات التانية ونعرف مين الافتراضي
+         (من غيرها queryIntentActivities/resolveActivity ممكن يرجعوا تطبيقنا بس أو فاضي). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:banner="@drawable/app_banner_espi"
@@ -67,7 +76,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:targetActivity=".MainActivity">
-            <intent-filter>
+            <intent-filter android:priority="1000">
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -122,7 +131,9 @@
         <!-- 0.84.0: خدمة الدخول بتاعة شاشة «Espi TV شاشتك الرئيسية» -->
         <service
             android:name=".home.TvHomeOverrideService"
+            android:directBootAware="true"
             android:exported="true"
+            android:label="@string/accessibility_service_label"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
