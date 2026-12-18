@@ -218,7 +218,7 @@ fun SettingsScreen(
                         item {
                             SettingsCard(title = "إمكانية الدخول") {
                                 Text(
-                                    text = "الشاشة الرئيسية مش هتبقى ثابتة غير لما خدمة «إمكانية الدخول» تتفعّل. اضغط الزر وهتفتح شاشة النظام — فعّل Espi TV من القايمة.",
+                                    text = HOME_ACCESSIBILITY_EXPLANATION + ". فعّلها من القايمة واختار Espi TV.",
                                     color = Muted,
                                     fontSize = 10.sp,
                                     maxLines = 2,
@@ -1249,6 +1249,8 @@ private fun SystemSection(
         AccessibilityShortcut(enabled = accessibility)
         ChipButton(label = "فعّل الشاشة الرئيسية", onAction = onOpenHomeSetup)
     }
+
+    HomeAliasCard()
 
     SettingsCard(title = "فحص النظام") {
         Text(
