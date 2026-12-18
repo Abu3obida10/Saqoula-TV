@@ -281,7 +281,7 @@ object XtreamSource {
 
         fun addStream(item: JSONObject, defaultGroup: String) {
             val type = item.optString("stream_type").trim().lowercase(Locale.ROOT)
-            if (type == "radio") return
+            if (type.contains("radio")) return
             val streamId = item.optString("stream_id").trim().ifBlank {
                 item.optString("num").trim()
             }
