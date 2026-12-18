@@ -199,7 +199,7 @@ fun HomeSetupScreen(onBack: () -> Unit) {
             ) {
                 ChipButton(label = "رجوع", onAction = onBack)
                 Column {
-                    Text(
+                    AutoSizeText(
                         text = "Espi TV شاشتك الرئيسية",
                         color = Gold,
                         fontSize = SaqoulaType.title,
@@ -207,7 +207,7 @@ fun HomeSetupScreen(onBack: () -> Unit) {
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Text(
+                    AutoSizeText(
                         text = "3 خطوات: الشاشة الرئيسية، الرسم فوق التطبيقات، وخدمة الدخول",
                         color = Muted,
                         fontSize = 10.sp,
@@ -297,7 +297,7 @@ private fun SetupStepCard(
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
             )
-            Text(
+            AutoSizeText(
                 text = title,
                 color = SoftWhite,
                 fontSize = SaqoulaType.body,
@@ -314,7 +314,7 @@ private fun SetupStepCard(
                 maxLines = 1,
             )
         }
-        Text(
+        AutoSizeText(
             text = hint,
             color = Muted,
             fontSize = 10.sp,

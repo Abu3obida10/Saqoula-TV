@@ -160,7 +160,7 @@ private fun AppTile(app: DeviceApp, onOpen: () -> Unit) {
         } else {
             Box(modifier = Modifier.size(TileIcon).background(Gold.copy(alpha = 0.2f), CircleShape))
         }
-        Text(
+        AutoSizeText(
             text = app.label,
             color = SoftWhite,
             fontSize = 14.sp,

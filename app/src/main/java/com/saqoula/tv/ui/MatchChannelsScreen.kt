@@ -157,7 +157,7 @@ fun MatchChannelsScreen(
             ) {
                 ChipButton(label = "رجوع", onAction = onBack)
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
+                    AutoSizeText(
                         text = "قنوات المباراة",
                         color = Gold,
                         fontSize = 16.sp,
@@ -165,7 +165,7 @@ fun MatchChannelsScreen(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Text(
+                    AutoSizeText(
                         text = if (matchTitle.isBlank()) {
                             "كل القنوات الناقلة للماتش ده"
                         } else {
@@ -231,7 +231,7 @@ private fun MatchChannelCard(index: Int, channel: MatchChannel) {
             cleanName(channel.platform)?.let { "المنصة: $it" } ?: if (isApp) "منصة" else null,
         ).joinToString(" · ")
         if (details.isNotBlank()) {
-            Text(
+            AutoSizeText(
                 text = refLtr(details),
                 color = SoftWhite,
                 fontSize = 11.sp,
@@ -244,7 +244,7 @@ private fun MatchChannelCard(index: Int, channel: MatchChannel) {
                 .filter { it.isNotBlank() }
                 .joinToString(" · ")
             if (line.isNotBlank()) {
-                Text(
+                AutoSizeText(
                     text = refLtr(line),
                     color = Muted,
                     fontSize = 11.sp,

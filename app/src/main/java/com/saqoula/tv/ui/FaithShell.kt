@@ -120,7 +120,7 @@ fun FaithHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(
+            AutoSizeText(
                 text = title,
                 color = Gold,
                 fontSize = 16.sp,
@@ -129,7 +129,7 @@ fun FaithHeader(
                 overflow = TextOverflow.Ellipsis,
             )
             if (!subtitle.isNullOrBlank()) {
-                Text(
+                AutoSizeText(
                     text = subtitle,
                     color = Muted,
                     fontSize = 11.sp,
@@ -286,7 +286,7 @@ fun FaithChip(
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
+        AutoSizeText(
             text = label,
             color = if (selected) Gold else SoftWhite,
             fontSize = 12.sp,
@@ -336,7 +336,7 @@ fun FaithRow(
     ) {
         RemoteImage(url = null, size = FAITH_BADGE_DP.dp, letter = badge)
         if (title.isNotBlank()) {
-            Text(
+            AutoSizeText(
                 text = title,
                 color = if (playing) Gold else SoftWhite,
                 fontSize = 16.sp,
@@ -349,7 +349,7 @@ fun FaithRow(
             Spacer(Modifier.weight(1f))
         }
         if (!hint.isNullOrBlank()) {
-            Text(
+            AutoSizeText(
                 text = hint,
                 color = Muted,
                 fontSize = 12.sp,
@@ -400,7 +400,7 @@ fun FaithStatus(text: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Start,
     ) {
-        Text(
+        AutoSizeText(
             text = text,
             color = Muted,
             fontSize = 12.sp,
@@ -432,7 +432,7 @@ fun FaithNowPlaying(modifier: Modifier = Modifier) {
             fontWeight = FontWeight.Bold,
             maxLines = 1,
         )
-        Text(
+        AutoSizeText(
             text = buildString {
                 append(playback.title)
                 val sub = playback.subtitle.orEmpty()

@@ -185,7 +185,7 @@ private fun OneLineText(
 ) {
     val base = size ?: compactFont(text)
     val fontSize = if (size == null) base else shrinkForLength(base, text)
-    Text(
+    AutoSizeText(
         text = text,
         color = color,
         fontSize = fontSize,

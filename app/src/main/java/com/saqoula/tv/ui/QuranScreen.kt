@@ -184,7 +184,7 @@ fun QuranScreen(
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
-                Text(
+                AutoSizeText(
                     text = "${reciters.size} قارئ • ${suwar.size} سورة",
                     color = Muted,
                     fontSize = 11.sp,
@@ -225,7 +225,7 @@ fun QuranScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                     ) {
-                        Text(
+                        AutoSizeText(
                             text = repairArabicText(reciter?.name ?: "اختار قارئ من القايمة"),
                             color = Gold,
                             fontSize = SaqoulaType.bodyLarge,
@@ -399,7 +399,7 @@ private fun ReciterRow(
     ) {
         RemoteImage(url = null, size = 32.dp, letter = repairArabicText(reciter.name))
         Column(modifier = Modifier.weight(1f)) {
-            Text(
+            AutoSizeText(
                 text = repairArabicText(reciter.name),
                 color = if (selected) Gold else SoftWhite,
                 fontSize = SaqoulaType.body,
@@ -462,7 +462,7 @@ private fun SurahRow(
             )
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(
+            AutoSizeText(
                 text = surah.name,
                 color = SoftWhite,
                 fontSize = SaqoulaType.body,

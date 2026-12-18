@@ -97,7 +97,7 @@ fun PlatformsScreen(onBack: () -> Unit) {
                         fontSize = SaqoulaType.title,
                         fontWeight = FontWeight.Bold,
                     )
-                    Text(
+                    AutoSizeText(
                         text = "منصات البث الرياضي وروابطها الرسمية — كل منصة كارت تفتحه بالريموت",
                         color = Muted,
                         fontSize = SaqoulaType.caption,
@@ -132,7 +132,7 @@ fun PlatformsScreen(onBack: () -> Unit) {
 
             val message = notice
             if (message != null) {
-                Text(
+                AutoSizeText(
                     text = message,
                     color = if (message.startsWith("مفيش متصفح")) Muted else SoftWhite,
                     fontSize = SaqoulaType.caption,
@@ -170,7 +170,7 @@ private fun PlatformCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Text(
+            AutoSizeText(
                 text = platform.nameAr,
                 color = Gold,
                 fontSize = SaqoulaType.bodyLarge,
@@ -180,7 +180,7 @@ private fun PlatformCard(
             )
             val english = platform.nameEn
             if (english != null && english != platform.nameAr) {
-                Text(
+                AutoSizeText(
                     text = english,
                     color = Muted.copy(alpha = 0.85f),
                     fontSize = SaqoulaType.caption,
@@ -191,7 +191,7 @@ private fun PlatformCard(
         }
 
         if (platform.tagline.isNotBlank()) {
-            Text(
+            AutoSizeText(
                 text = platform.tagline,
                 color = SoftWhite,
                 fontSize = SaqoulaType.caption,
@@ -201,7 +201,7 @@ private fun PlatformCard(
         }
 
         if (platform.covers.isNotEmpty()) {
-            Text(
+            AutoSizeText(
                 text = "بتنقل: " + platform.covers.joinToString(" • "),
                 color = Muted,
                 fontSize = SaqoulaType.caption,
@@ -230,7 +230,7 @@ private fun PlatformCard(
                     fontWeight = FontWeight.Bold,
                 )
             }
-            Text(
+            AutoSizeText(
                 text = platform.url,
                 color = Muted.copy(alpha = 0.8f),
                 fontSize = SaqoulaType.caption,
@@ -242,7 +242,7 @@ private fun PlatformCard(
 
         val note = platform.note
         if (note != null) {
-            Text(
+            AutoSizeText(
                 text = note,
                 color = Muted,
                 fontSize = SaqoulaType.caption,

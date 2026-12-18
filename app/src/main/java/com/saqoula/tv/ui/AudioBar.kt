@@ -86,7 +86,7 @@ fun AudioBar(modifier: Modifier = Modifier) {
                 Box(Modifier.size(6.dp))
             }
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                AutoSizeText(
                     text = playback.track.title,
                     color = if (playback.error != null) Live else SoftWhite,
                     fontSize = 11.sp,
@@ -94,7 +94,7 @@ fun AudioBar(modifier: Modifier = Modifier) {
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(
+                AutoSizeText(
                     text = audioBarStatus(playback),
                     color = if (playback.error != null) Live else Muted,
                     fontSize = 9.sp,

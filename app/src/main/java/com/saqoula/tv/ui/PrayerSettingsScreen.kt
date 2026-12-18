@@ -90,7 +90,7 @@ fun PrayerSettingsScreen(onBack: () -> Unit) {
                         fontSize = SaqoulaType.title,
                         fontWeight = FontWeight.Bold,
                     )
-                    Text(
+                    AutoSizeText(
                         text = note ?: "لكل صلاة لوحدها: تنبيه قبل، الأذان، الإقامة، والصوت",
                         color = Muted,
                         fontSize = 10.sp,
@@ -207,7 +207,7 @@ private fun PrayerCard(
                 fontSize = SaqoulaType.bodyLarge,
                 fontWeight = FontWeight.Bold,
             )
-            Text(
+            AutoSizeText(
                 text = buildString {
                     append(if (rule.adhanOn) "الأذان شغال" else "الأذان مقفول")
                     append(" • ")

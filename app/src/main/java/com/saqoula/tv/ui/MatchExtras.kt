@@ -135,7 +135,7 @@ private fun H2HSection(block: H2HBlock, homeName: String, awayName: String) {
                     append(" · ").append(competition)
                 }
             }.trim()
-            Text(
+            AutoSizeText(
                 text = line,
                 color = SoftWhite,
                 fontSize = ExtrasMetaSize,
@@ -157,7 +157,7 @@ private fun SplitChip(label: String, value: Int, color: Color) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(
+        AutoSizeText(
             text = label,
             color = Muted,
             fontSize = ExtrasMetaSize,
@@ -214,7 +214,7 @@ private fun TeamStateColumn(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
+        AutoSizeText(
             text = teamName,
             color = accent,
             fontSize = 10.sp,
@@ -232,7 +232,7 @@ private fun TeamStateColumn(
             )
         } else {
             results.forEach { result -> TeamResultRow(result) }
-            Text(
+            AutoSizeText(
                 text = "أهداف " + status?.goalsFor ?: 0 + " / عليه " + status?.goalsAgainst ?: 0 + " في آخر " + results.size,
                 color = SoftWhite,
                 fontSize = ExtrasMetaSize,
@@ -242,7 +242,7 @@ private fun TeamStateColumn(
             )
         }
         status?.coach?.let { coach ->
-            Text(
+            AutoSizeText(
                 text = "المدرب: " + coach,
                 color = SoftWhite,
                 fontSize = ExtrasMetaSize,
@@ -252,7 +252,7 @@ private fun TeamStateColumn(
             )
         }
         status?.stadium?.let { stadium ->
-            Text(
+            AutoSizeText(
                 text = "الملعب: " + stadium,
                 color = Muted,
                 fontSize = ExtrasMetaSize,
@@ -292,14 +292,13 @@ private fun TeamResultRow(result: TeamResult) {
                 maxLines = 1,
             )
         }
-        Text(
+        AutoSizeText(
             text = buildString {
                 result.opponent?.let { append(it) }
                 result.score?.let { score ->
                     if (isNotEmpty()) append(" ")
                     append(score)
                 }
-                if (isEmpty()) append("—")
             },
             color = SoftWhite,
             fontSize = ExtrasMetaSize,
@@ -322,7 +321,7 @@ private fun MatchStatsSection(stats: List<StatPair>, homeName: String, awayName:
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Text(
+            AutoSizeText(
                 text = homeName,
                 color = Gold,
                 fontSize = 10.sp,
@@ -330,7 +329,7 @@ private fun MatchStatsSection(stats: List<StatPair>, homeName: String, awayName:
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            Text(
+            AutoSizeText(
                 text = awayName,
                 color = Muted,
                 fontSize = 10.sp,
@@ -359,7 +358,7 @@ private fun StatBar(stat: StatPair) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Text(
+            AutoSizeText(
                 text = stat.label,
                 color = SoftWhite,
                 fontSize = ExtrasMetaSize,
@@ -406,7 +405,7 @@ private fun StatBar(stat: StatPair) {
 
 /** «12» أو «45%» أو «1.86» — الأرقام العشرية بيتعرض منها اثنين بس. */
 private fun statText(value: Double?, percent: Boolean): String {
-    if (value == null) return "—"
+    if (value == null) return ""
     val rounded = Math.round(value * 100.0) / 100.0
     val text = if (rounded % 1.0 == 0.0) rounded.toInt().toString() else rounded.toString()
     return if (percent) "$text%" else text

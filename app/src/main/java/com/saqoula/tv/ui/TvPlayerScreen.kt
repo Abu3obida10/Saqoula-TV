@@ -1320,7 +1320,7 @@ fun TvPlayerScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
+                    AutoSizeText(
                         text = title,
                         color = SoftWhite,
                         fontSize = 12.sp,
@@ -1330,7 +1330,7 @@ fun TvPlayerScreen(
                     )
                     val second = subtitle.orEmpty()
                     if (second.isNotBlank()) {
-                        Text(
+                        AutoSizeText(
                             text = second,
                             color = Muted,
                             fontSize = 10.sp,
@@ -1670,7 +1670,7 @@ private fun PlayerMenuOverlay(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(
+                AutoSizeText(
                     text = title,
                     color = Gold,
                     fontSize = 12.sp,

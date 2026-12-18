@@ -328,7 +328,7 @@ fun MatchesScreen(
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                         )
-                        Text(
+                        AutoSizeText(
                             text = headerDateLine(zone),
                             color = Muted,
                             fontSize = HeaderDateSize,
@@ -451,7 +451,7 @@ fun MatchesScreen(
                         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                     ) {
                         if (activeFilter != MatchesFilter.All) {
-                            Text(
+                            AutoSizeText(
                                 text = "مفيش مباريات في فلتر ${activeFilter.label} " +
                                     dayScopeWord(zone, dayOffset, allDays),
                                 color = SoftWhite,
@@ -474,7 +474,7 @@ fun MatchesScreen(
                             )
                         }
                         if (filterIndex == TabIndexToday && nearestLine != null) {
-                            Text(
+                            AutoSizeText(
                                 text = "أقرب مباراة: $nearestLine",
                                 color = Muted,
                                 fontSize = MetaSize,
@@ -578,7 +578,7 @@ private fun DaySwitcher(
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
         DayArrow(glyph = "\u25B6", enabled = canPrev, onAction = onPrev)
-        Text(
+        AutoSizeText(
             text = label,
             color = Gold,
             fontSize = DayLabelSize,
@@ -667,7 +667,7 @@ private fun DayHeader(title: String, count: Int) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        Text(
+        AutoSizeText(
             text = title,
             color = Gold,
             fontSize = ScreenTitleSize,
@@ -695,7 +695,7 @@ private fun GroupHeader(title: String, count: Int) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
     ) {
-        Text(
+        AutoSizeText(
             text = title,
             color = Gold,
             fontSize = TeamNameSize,
@@ -825,7 +825,7 @@ private fun FixtureRow(
         }
 
         note?.let { message ->
-            Text(
+            AutoSizeText(
                 text = message,
                 color = if (notificationsOn) Muted else Live,
                 fontSize = MetaSize,

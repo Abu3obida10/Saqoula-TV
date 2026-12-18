@@ -174,7 +174,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                 ) {
                     ChipButton(label = "رجوع", onAction = onBack)
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(
+                        AutoSizeText(
                             text = item?.title ?: title,
                             color = Gold,
                             fontSize = 16.sp,
@@ -182,7 +182,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        Text(
+                        AutoSizeText(
                             text = articleMetaLine(item),
                             color = Muted,
                             fontSize = 12.sp,
@@ -268,7 +268,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                                     ) {
                                         if (goalClip.playable) {
                                             WatchNowButton(onClick = { playing = goalClip })
-                                            Text(
+                                            AutoSizeText(
                                                 text = goalClip.titleLine(),
                                                 color = Muted,
                                                 fontSize = 12.sp,

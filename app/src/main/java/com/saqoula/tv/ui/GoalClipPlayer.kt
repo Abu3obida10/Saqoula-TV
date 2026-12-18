@@ -299,7 +299,7 @@ fun GoalClipPlayerScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 ChipButton(label = "رجوع", onAction = onBack)
-                Text(
+                AutoSizeText(
                     text = refLtr(ltrNumbersIn(current.titleLine())),
                     color = Gold,
                     fontSize = 14.sp,

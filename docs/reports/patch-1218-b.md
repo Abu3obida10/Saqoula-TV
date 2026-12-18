@@ -1,0 +1,48 @@
+# Patch 1218 B — 0.90.3 (127)
+
+- WROTE AutoFit.kt
+- AboutScreen.kt: converted 4
+- AllAppsScreen.kt: converted 1
+- ArticleScreen.kt: converted 3
+- AthkarScreen.kt: converted 2
+- AudioBar.kt: converted 2
+- AudioPlayerScreen.kt: converted 11
+- ChannelWatchRow.kt: converted 7
+- ChannelsScreen.kt: converted 5
+- Controls.kt: converted 1
+- DiagnosticsScreen.kt: converted 6
+- DynamicIsland.kt: converted 1
+- FaithShell.kt: converted 7
+- FavoritesScreen.kt: converted 15
+- GoalClipPlayer.kt: converted 1
+- GoalsAssistsScreen.kt: converted 4
+- HomeAppsRow.kt: converted 1
+- HomeScreen.kt: converted 1
+- HomeSetupScreen.kt: converted 4
+- IbtihalatScreen.kt: converted 3
+- IptvPlaylistsScreen.kt: converted 23
+- IptvQrImportScreen.kt: converted 6
+- IptvScreen.kt: converted 7
+- MatchChannelsScreen.kt: converted 4
+- MatchDetailsScreen.kt: converted 5
+- MatchExtras.kt: converted 10
+- MatchTabsBar.kt: converted 1
+- MatchesScreen.kt: converted 7
+- MediaScreen.kt: converted 3
+- MushafScreen.kt: converted 3
+- NewsScreen.kt: converted 2
+- PlatformsScreen.kt: converted 8
+- PlayerSubtitles.kt: converted 2
+- PrayerSettingsScreen.kt: converted 2
+- QuranScreen.kt: converted 4
+- ScreenStates.kt: converted 6
+- SelfCheckScreen.kt: converted 11
+- SettingsScreen.kt: converted 27
+- TeamScreen.kt: converted 5
+- TopScorersScreen.kt: converted 3
+- TvPlayerScreen.kt: converted 3
+- WeatherDetailScreen.kt: converted 6
+- TOTAL converted=227
+- OK MatchExtras.kt: stat null -> empty
+- OK MatchExtras.kt: result dash removed
+- VERSION 0.90.3 (127)

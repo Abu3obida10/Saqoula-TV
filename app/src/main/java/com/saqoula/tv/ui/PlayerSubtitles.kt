@@ -226,7 +226,7 @@ fun SubtitleOverlay(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(
+                AutoSizeText(
                     text = row.title,
                     color = if (active) Gold else SoftWhite,
                     fontSize = 12.sp,
@@ -237,7 +237,7 @@ fun SubtitleOverlay(
                 )
                 val detail = row.detail
                 if (detail != null) {
-                    Text(
+                    AutoSizeText(
                         text = detail,
                         color = Muted,
                         fontSize = 10.sp,

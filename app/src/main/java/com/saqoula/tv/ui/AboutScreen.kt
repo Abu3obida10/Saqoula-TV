@@ -104,7 +104,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 }
                 val line = note
                 if (line != null) {
-                    Text(
+                    AutoSizeText(
                         text = line,
                         color = Gold,
                         fontSize = SaqoulaType.caption,
@@ -138,7 +138,7 @@ fun AboutScreen(onBack: () -> Unit) {
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.width(84.dp),
                             )
-                            Text(
+                            AutoSizeText(
                                 text = row.second,
                                 color = SoftWhite,
                                 fontSize = SaqoulaType.caption,
@@ -158,7 +158,7 @@ fun AboutScreen(onBack: () -> Unit) {
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                         ) {
-                            Text(
+                            AutoSizeText(
                                 text = row.first,
                                 color = Gold,
                                 fontSize = SaqoulaType.caption,
@@ -179,7 +179,7 @@ fun AboutScreen(onBack: () -> Unit) {
                         fontSize = SaqoulaType.caption,
                     )
                     Spacer(Modifier.height(SaqoulaSpace.S4))
-                    Text(
+                    AutoSizeText(
                         text = repo,
                         color = SoftWhite,
                         fontSize = SaqoulaType.caption,

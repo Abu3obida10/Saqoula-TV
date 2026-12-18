@@ -82,7 +82,7 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                     )
-                    Text(
+                    AutoSizeText(
                         text = if (total == 0) {
                             "مفيش ابتهالات محفوظة"
                         } else {
@@ -201,7 +201,7 @@ private fun IbtihalRow(
         if (playing) {
             PulseDot(dotSize = 8.dp)
         }
-        Text(
+        AutoSizeText(
             text = track.title,
             color = if (playing) Gold else SoftWhite,
             fontSize = 15.sp,
@@ -212,7 +212,7 @@ private fun IbtihalRow(
         )
         val line = track.note ?: trackLength(track.durationSeconds)
         if (line != null) {
-            Text(
+            AutoSizeText(
                 text = line,
                 color = Muted,
                 fontSize = 12.sp,
