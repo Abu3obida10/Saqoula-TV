@@ -42,17 +42,20 @@ jobs:
         run: |
           git config user.name "saqoula-telegram"
           git config user.email "actions@users.noreply.github.com"
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --soft origin/main
             git add -A docs/data
             if [ -d docs/assets ]; then git add -A docs/assets; fi
             if git diff --staged --quiet; then echo "مفيش جديد"; exit 0; fi
             git commit -m "telegram: goals $(date -u +%Y-%m-%dT%H:%MZ)"
-            if git push origin HEAD:main; then exit 0; fi
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git pull --rebase --autostash -X ours origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
             sleep 12
           done
-          echo "تعذر الدفع بعد 3 محاولات"
+          echo "تعذر الدفع بعد 5 محاولات"
           exit 1
 
   full:
@@ -77,15 +80,18 @@ jobs:
         run: |
           git config user.name "saqoula-telegram"
           git config user.email "actions@users.noreply.github.com"
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --soft origin/main
             git add -A docs/data
             if [ -d docs/assets ]; then git add -A docs/assets; fi
             if git diff --staged --quiet; then echo "مفيش جديد"; exit 0; fi
             git commit -m "telegram: full $(date -u +%Y-%m-%dT%H:%MZ)"
-            if git push origin HEAD:main; then exit 0; fi
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git pull --rebase --autostash -X ours origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
             sleep 12
           done
-          echo "تعذر الدفع بعد 3 محاولات"
+          echo "تعذر الدفع بعد 5 محاولات"
           exit 1
