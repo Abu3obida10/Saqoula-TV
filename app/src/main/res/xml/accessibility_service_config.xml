@@ -3,4 +3,5 @@
     android:accessibilityEventTypes="typeWindowStateChanged"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:notificationTimeout="100"
-    android:description="@string/app_name" />
+    android:canRetrieveWindowContent="false"
+    android:description="@string/accessibility_service_description" />

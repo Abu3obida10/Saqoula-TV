@@ -48,13 +48,7 @@
             android:launchMode="singleTask"
             android:screenOrientation="landscape"
             android:stateNotNeeded="true">
-            <!-- 0.84.0: HOME مع DEFAULT و LAUNCHER — Espi TV هو شاشة التلفزيون الأساسية -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+            <!-- 0.90.33: HOME اتنقل لـactivity-alias تحت عشان نقدر نوقفه بأمان من الإعدادات -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
@@ -64,6 +58,21 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 0.90.33: HOME على activity-alias لوحده — بيتعطّل من الإعدادات من غير ما
+             التطبيق نفسه يختفي، فيقدر المستخدم يرجع لانشر التلفاز الأصلي بأمان. -->
+        <activity-alias
+            android:name=".home.HomeAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
 
         <!-- تنبيهات المباريات والأذان -->
         <receiver

@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
+import com.saqoula.tv.home.HomeAliasManager
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
@@ -77,6 +78,10 @@ object HomeLauncher {
     var accessibilityActive by mutableStateOf(false)
         private set
 
+    /** 0.90.33: true = الـHOME alias بتاعنا مفعّل (ممكن يوقف من الإعدادات). */
+    var homeAliasEnabled by mutableStateOf(true)
+        private set
+
     fun refresh(context: Context) {
         val app = context.applicationContext
         isDefaultHome = runCatching {
@@ -84,7 +89,26 @@ object HomeLauncher {
         }.getOrDefault(false)
         overlayAllowed = runCatching { Settings.canDrawOverlays(app) }.getOrDefault(false)
         accessibilityActive = accessibilityEnabled(app)
+        homeAliasEnabled = HomeAliasManager.isEnabled(app)
     }
+
+    /** 0.90.33: وقف الشاشة الرئيسية بتاعتنا بأمان (الـHOME alias بس، التطبيق نفسه يفضل). */
+    fun disableHomeAlias(context: Context): Boolean {
+        val ok = HomeAliasManager.setEnabled(context.applicationContext, false)
+        refresh(context)
+        return ok
+    }
+
+    /** 0.90.33: رجّع شاشة Espi TV الرئيسية تاني. */
+    fun enableHomeAlias(context: Context): Boolean {
+        val ok = HomeAliasManager.setEnabled(context.applicationContext, true)
+        refresh(context)
+        return ok
+    }
+
+    /** 0.90.33: true = مفيش لانشر تاني على الجهاز غير Espi TV. */
+    fun isOnlyHome(context: Context): Boolean =
+        HomeAliasManager.isOnlyHome(context.applicationContext)
 
     fun updateAccessibilityActive(value: Boolean) {
         if (accessibilityActive != value) accessibilityActive = value
@@ -277,10 +301,13 @@ CollapsibleBand(listState = listState) {
                         done = accessibility,
                         doneText = "✓ مفعّلة",
                         notDoneText = "مش مفعّلة",
-                        hint = "فعّلها من «إمكانية الدخول» عشان زر الهوم يرجع لـEspi TV من أي مكان.",
+                        hint = "الخدمة دي بتخلي Espi TV يفضل الشاشة الرئيسية — بتفتحه تاني لو التلفاز رجّعك للنظام",
                         actionLabel = "تفعيل إمكانية الدخول",
                         onAction = { HomeLauncher.requestAccessibility(context) },
                     )
+                }
+                item {
+                    HomeAliasCard()
                 }
                 item {
                     SetupStepCard(
