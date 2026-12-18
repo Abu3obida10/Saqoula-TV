@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-18T06:00:40.750813+02:00",
+  "updated_at": "2026-12-18T12:28:07.002225+02:00",
   "source": "espn.com",
-  "targets": 14,
-  "groups": 6,
+  "targets": 12,
+  "groups": 5,
   "http_statuses": [
     200,
     400
   ],
-  "events_total": 3,
+  "events_total": 1,
   "fixtures_total": 75,
   "matched": 1,
   "match_rate_pct": 1.3,
@@ -30,7 +30,6 @@
     "egy.1:20261223": 400,
     "egy.1:20261224": 400,
     "esp.1:20261221": 200,
-    "ksa.1:20261221": 200,
     "uefa.champions:20261218": 200
   },
   "shape_sample": {
@@ -85,13 +84,6 @@
       "status": 200,
       "json": true,
       "body_head": "{\"leagues\":[{\"id\":\"740\",\"uid\":\"s:600~l:740\",\"name\":\"Spanish LALIGA\",\"abbreviation\":\"LALIGA\",\"midsizeName\":\"ESP.1\",\"slug\":\"esp.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 Spanish LALIGA\",\"type\":{\"id\":\"1\",\"type\":14357,\"name\":\"2026-27 LA"
-    },
-    {
-      "endpoint": "scoreboard:ksa.1:20261221",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261221",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"21231\",\"uid\":\"s:600~l:21231\",\"name\":\"Saudi Pro League\",\"abbreviation\":\"Saudi Pro League\",\"midsizeName\":\"KSA.1\",\"slug\":\"ksa.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Saudi Pro League\",\"type\":{\"id\":\"1\",\"type\":14436,"
     },
     {
       "endpoint": "scoreboard:uefa.champions:20261218",
@@ -226,23 +218,11 @@
       "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 400)"
     },
     {
-      "home": "Al Riyadh SC",
-      "away": "Al Hilal Riyadh",
-      "competition": "Saudi League",
-      "reason": "مفيش اسم مطابق"
-    },
-    {
-      "home": "Ittihad Jeddah",
-      "away": "Al Shabab Riyadh",
-      "competition": "Saudi League",
-      "reason": "مفيش اسم مطابق"
-    },
-    {
       "home": "Pyramids",
       "away": "Al Hilal Omdurman",
       "competition": "CAF Champions League - Group Stage",
       "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 200)"
     }
   ],
-  "unmatched_count": 13
+  "unmatched_count": 11
 }

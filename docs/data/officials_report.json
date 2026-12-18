@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-18T06:05:11.361940+02:00",
+  "updated_at": "2026-12-18T12:29:48.865815+02:00",
   "matches_total": 75,
-  "commentator_before": 0,
-  "commentator_after": 0,
+  "commentator_before": 4,
+  "commentator_after": 6,
   "referee_before": 29,
   "referee_after": 29,
   "referee_arabic_before": 0,
   "referee_arabic_after": 0,
   "venue_before": 62,
   "venue_after": 62,
-  "venue_arabic_before": 23,
-  "venue_arabic_after": 28,
+  "venue_arabic_before": 31,
+  "venue_arabic_after": 31,
   "arabic_names_filled": 0,
   "matches_json_cards_linked": 3,
-  "game_details_fields_filled": 0,
+  "game_details_fields_filled": 12,
   "added_this_run": {
     "commentator_ar": 0,
     "referee_ar": 0,
@@ -40,7 +40,7 @@
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "26 قناة، 444 بوست، 2 فيهم كلمة معلق/حكم، 0 فيهم اسم، 0 اتطبقوا"
+      "note": "26 قناة، 446 بوست، 3 فيهم كلمة معلق/حكم، 0 فيهم اسم، 0 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",

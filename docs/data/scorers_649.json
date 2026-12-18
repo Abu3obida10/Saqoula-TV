@@ -19,7 +19,7 @@
       "player_id": 38192,
       "team": "Al Ahli Jeddah",
       "team_ar": "أهلي جدة",
-      "goals": 20,
+      "goals": 19,
       "assists": 4,
       "penalty_goals": 11,
       "penalty_missed": 1,
@@ -301,5 +301,5 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-18T05:58:33.367169+02:00"
+  "fetched_at": "2026-12-18T12:27:13.959010+02:00"
 }

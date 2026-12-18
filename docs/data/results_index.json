@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T06:06:17.779700+02:00",
+  "updated_at": "2026-12-18T12:30:24.127449+02:00",
   "results": {
     "window_days": 4,
     "window_from": "2026-12-14",
@@ -24,8 +24,8 @@
     "with_referee_ar": 0,
     "with_venue": 61,
     "with_attendance": 10,
-    "with_lineup": 1,
-    "with_logos": 30,
+    "with_lineup": 0,
+    "with_logos": 43,
     "complete": 48,
     "by_competition": [
       {
@@ -93,14 +93,14 @@
     "window_to": "2026-12-25",
     "matches": 67,
     "competitions": 10,
-    "with_channel": 17,
-    "with_commentator": 0,
-    "with_satellites": 15,
-    "with_expected_lineups": 61,
-    "with_starters": 16,
+    "with_channel": 61,
+    "with_commentator": 1,
+    "with_satellites": 51,
+    "with_expected_lineups": 45,
+    "with_starters": 31,
     "with_venue": 54,
     "with_referee": 26,
-    "with_logos": 46,
+    "with_logos": 67,
     "first_kickoff": "2026-12-19T14:30:00+02:00",
     "last_kickoff": "2026-12-25T16:00:00+02:00",
     "by_competition": [
