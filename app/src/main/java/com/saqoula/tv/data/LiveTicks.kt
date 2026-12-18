@@ -122,6 +122,17 @@ object LiveTicks {
     private val _foreground = MutableStateFlow(true)
     val foreground: StateFlow<Boolean> = _foreground
 
+    /**
+     * 0.90.x: الجزيرة فوق التطبيقات محتاجة التيك وهي في الخلفية — بنرفع الطلب
+     * طول ما العزل مفتوح، وبيرجع صفر أول ما يتقفل.
+     */
+    @Volatile
+    private var overlayDemand = false
+
+    fun setOverlayDemand(value: Boolean) {
+        overlayDemand = value
+    }
+
     /** 0.90.29: شاشة الجهاز شغالة ولا مقفولة. */
     @Volatile
     private var screenOn = true
@@ -204,7 +215,8 @@ object LiveTicks {
         synchronized(lock) { if (attached > 0) attached -= 1 }
     }
 
-    private fun wanted(): Boolean = attached > 0 && _foreground.value && screenOn
+    private fun wanted(): Boolean =
+        screenOn && ((attached > 0 && _foreground.value) || overlayDemand)
 
     // ------------------------------------------------------------------
     // الحلقة

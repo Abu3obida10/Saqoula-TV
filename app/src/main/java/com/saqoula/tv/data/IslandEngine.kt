@@ -174,9 +174,13 @@ object IslandEngine {
         weather: Weather?,
         events: MatchEventsFeed?,
         weatherUntil: Long,
-    ): List<IslandAlert> = IslandCore.alerts(
+    ): List<IslandAlert> {
+        val nowMs = System.currentTimeMillis()
+        val test = IslandTestAlert.alerts(nowMs)
+        if (test.isNotEmpty()) return test
+        return IslandCore.alerts(
         now = now,
-        nowMs = System.currentTimeMillis(),
+        nowMs = nowMs,
         fixtures = fixtures,
         ticks = ticks,
         prayer = prayer,
@@ -188,7 +192,8 @@ object IslandEngine {
         scoreMemory = scoreMemory,
         arabicName = { PlayerNames.arabic(it) },
         prayerEnabled = { name -> SaqoulaSettings.state.prayerEnabled(name) },
-    )
+        )
+    }
 
     private fun prefsStore(context: Context): IslandStore = object : IslandStore {
         private val app = context.applicationContext

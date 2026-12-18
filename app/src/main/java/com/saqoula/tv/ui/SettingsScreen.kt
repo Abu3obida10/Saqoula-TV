@@ -1,4 +1,4 @@
-@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 package com.saqoula.tv.ui
 
 import androidx.compose.foundation.layout.PaddingValues
@@ -69,6 +69,8 @@ import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.data.AppPrefs
 import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.FavoritesRepository
+import com.saqoula.tv.data.IslandTestAlert
+import com.saqoula.tv.island.IslandOverlay
 import com.saqoula.tv.data.MediaLibrary
 import com.saqoula.tv.data.PrayerCities
 import com.saqoula.tv.data.PrayerCity
@@ -126,6 +128,7 @@ fun SettingsScreen(
     onOpenIptv: () -> Unit = {},
     onOpenAbout: () -> Unit = {},
     onOpenHomeSetup: () -> Unit = {},
+    onOpenIslandTest: () -> Unit = {},
 ) {
     var showPrayer by rememberSaveable { mutableStateOf(false) }
     var sectionId by rememberSaveable { mutableStateOf(SECTIONS.first().id) }
@@ -238,6 +241,7 @@ fun SettingsScreen(
                             "data" -> DataSection(onNote = onNote)
                             "favorites" -> FavoritesSection(onNote = onNote)
                             "alerts" -> AlertsSection(onNote = onNote)
+                            "island" -> IslandSection(onOpenTest = onOpenIslandTest, onNote = onNote)
                             "iptv" -> IptvSection(onOpen = onOpenIptv, onNote = onNote)
                             "media" -> MediaSection(onNote = onNote)
                             "update" -> UpdateSection(onNote = onNote)
@@ -266,6 +270,7 @@ private val SECTIONS = listOf(
     SettingsSection("iptv", "IPTV", "القوايم والحسابات وفهرس القنوات"),
     SettingsSection("media", "الوسائط", "مجلد الفلاشة وإعادة الفحص"),
     SettingsSection("update", "التحديث الذاتي", "النسخة الحالية وسجل التغييرات"),
+    SettingsSection("island", "الجزيرة الديناميكية", "فوق كل التطبيقات فوق HDMI 1 و 2 + تجربة 45 ثانية"),
     SettingsSection("system", "فحص النظام وعن التطبيق", "تشخيص كامل ومعلومات التطبيق"),
 )
 
@@ -1366,6 +1371,87 @@ private fun UpdateSection(onNote: (String?) -> Unit) {
         }
         installNote?.let { message ->
             AutoSizeText(text = message, color = Muted, fontSize = 10.sp)
+        }
+    }
+}
+
+
+@Composable
+private fun IslandSection(onOpenTest: () -> Unit, onNote: (String?) -> Unit) {
+    val context = LocalContext.current
+    val accessibility = rememberAccessibilityActive()
+    val overlayAllowed = HomeLauncher.overlayAllowed
+    val attached = IslandOverlay.attached
+    var testing by remember { mutableStateOf(IslandTestAlert.active()) }
+    var remaining by remember { mutableStateOf(IslandTestAlert.remainingMs()) }
+    LaunchedEffect(Unit) { HomeLauncher.refresh(context) }
+    LaunchedEffect(testing) {
+        while (testing) {
+            remaining = IslandTestAlert.remainingMs()
+            if (remaining <= 0L) testing = false else delay(500L)
+        }
+    }
+    SettingsCard(title = "الجزيرة فوق كل التطبيقات") {
+        AutoSizeText(
+            text = "بتظهر أعلى الشاشة فوق HDMI 1 و HDMI 2 وفي كل التطبيقات — نفس مكان وارتفاع الجزيرة في الرئيسية ومن غير تكرار.",
+            color = Muted,
+            fontSize = 10.sp
+        )
+        Text(
+            text = when {
+                accessibility -> "✓ شغالة عن طريق إمكانية الدخول (بدون إذن إضافي)"
+                overlayAllowed -> "✓ شغالة بصلاحية الرسم فوق التطبيقات"
+                else -> "مش شغالة — محتاجة صلاحية الرسم فوق التطبيقات أو إمكانية الدخول"
+            },
+            color = if (accessibility || overlayAllowed) Success else Live,
+            fontSize = SaqoulaType.body,
+            fontWeight = FontWeight.Bold,
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            if (!accessibility && !overlayAllowed) {
+                SettingsChip(
+                    label = "فعّل الرسم فوق التطبيقات",
+                    onAction = { HomeLauncher.requestOverlay(context) },
+                )
+            }
+            if (!accessibility) {
+                SettingsChip(
+                    label = "تفعيل إمكانية الدخول",
+                    onAction = { HomeLauncher.requestAccessibility(context) },
+                )
+            }
+            SettingsChip(
+                label = if (attached) "العزل شغال دلوقتي" else "تحديث حالة العزل",
+                selected = attached,
+                onAction = { IslandOverlay.sync(context) },
+            )
+        }
+    }
+    SettingsCard(title = "تجربة الجزيرة") {
+        AutoSizeText(
+            text = "زرار تجربة بيطلّع هدف وهمي لمباراة مفضلة 45 ثانية: صورة اللاعب والاسيست والدقيقة الحمراء — وبعدها ترجع الحالة الطبيعية لوحدها.",
+            color = Muted,
+            fontSize = 10.sp
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+            verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+        ) {
+            SettingsChip(
+                label = if (testing) "التجربة شغالة — باقي ${remaining / 1000L} ث" else "تجربة الجزيرة",
+                selected = testing,
+                onAction = {
+                    IslandTestAlert.start()
+                    testing = true
+                    remaining = IslandTestAlert.remainingMs()
+                    IslandOverlay.sync(context)
+                    onNote("تجربة الجزيرة شغالة 45 ثانية — شوف أعلى الشاشة")
+                },
+            )
+            SettingsChip(label = "شاشة تجربة الجزيرة", onAction = onOpenTest)
         }
     }
 }
