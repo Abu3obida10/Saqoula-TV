@@ -1,183 +1,181 @@
 {
- "updated_at": "2026-12-18T07:13:36.559007+02:00",
- "source": "365scores.com",
- "windows": {
-  "results_cache_ttl_hours": 12,
-  "history_seasons": 5,
-  "last_matches": 10
- },
- "totals": {
-  "teams": 974,
-  "teams_with_table_numbers": 974,
-  "teams_with_recent_10": 963,
-  "teams_with_seasons_history": 187,
-  "teams_with_top_scorer": 155,
-  "teams_with_top_assister": 63,
-  "teams_with_squad": 188,
-  "teams_with_match_stats": 98,
-  "players": 2850,
-  "players_with_number": 1856,
-  "players_with_position": 1928,
-  "players_with_image": 2086,
-  "players_with_goals": 519,
-  "players_with_assists": 331,
-  "players_with_rating": 703,
-  "players_with_arabic_name": 2566,
-  "players_with_cards": 559,
-  "form_matches_total": 9219,
-  "teams_with_crest": 922
- },
- "squad_sizes": {
-  "avg": 15.16,
-  "max": 46,
-  "min": 1
- },
- "focus": {
-  "131": {
-   "name": "Real Madrid",
-   "recent_10": {
-    "matches": 10,
-    "wins": 8,
-    "draws": 1,
-    "losses": 1,
-    "points": 25,
-    "points_per_game": 2.5,
-    "goals_for": 31,
-    "goals_against": 9,
-    "goals_for_per_game": 3.1,
-    "goals_against_per_game": 0.9,
-    "clean_sheets": 4,
-    "failed_to_score": 0,
-    "form": "WWWWWLWDWW",
-    "streak": {
-     "result": "W",
-     "count": 2
-    },
-    "last_match_date": "2026-12-13"
-   },
-   "top_scorer": {
-    "player_id": 39820,
-    "name": "Kylian Mbappe",
-    "name_ar": "كيليان مبابي",
-    "goals": 15,
-    "assists": 3
-   },
-   "squad": {
-    "players": 46,
-    "with_number": 26,
-    "with_image": 30,
-    "goalkeepers": 4,
-    "defenders": 9,
-    "midfielders": 8,
-    "forwards": 5
-   },
-   "seasons_history": 5
+  "updated_at": "2026-12-18T19:46:28.646423+02:00",
+  "source": "365scores.com",
+  "windows": {
+    "results_cache_ttl_hours": 12,
+    "history_seasons": 5,
+    "last_matches": 10
   },
-  "8200": {
-   "name": "Al Ahly SC",
-   "recent_10": {
-    "matches": 10,
-    "wins": 8,
-    "draws": 1,
-    "losses": 1,
-    "points": 25,
-    "points_per_game": 2.5,
-    "goals_for": 24,
-    "goals_against": 7,
-    "goals_for_per_game": 2.4,
-    "goals_against_per_game": 0.7,
-    "clean_sheets": 6,
-    "failed_to_score": 1,
-    "form": "DWWWWLWWWW",
-    "streak": {
-     "result": "W",
-     "count": 4
-    },
-    "last_match_date": "2026-12-14"
-   },
-   "top_scorer": {
-    "player_id": 4576,
-    "name": "Ahmed Sayed Zizo",
-    "name_ar": "أحمد سيد زيزو",
-    "goals": 4,
-    "assists": 3
-   },
-   "squad": {
-    "players": 40,
-    "with_number": 20,
-    "with_image": 25,
-    "goalkeepers": 2,
-    "defenders": 7,
-    "midfielders": 7,
-    "forwards": 4
-   },
-   "seasons_history": 4
+  "totals": {
+    "teams": 974,
+    "teams_with_table_numbers": 974,
+    "teams_with_recent_10": 963,
+    "teams_with_seasons_history": 187,
+    "teams_with_top_scorer": 158,
+    "teams_with_top_assister": 61,
+    "teams_with_squad": 180,
+    "teams_with_match_stats": 98,
+    "players": 2361,
+    "players_with_number": 1766,
+    "players_with_position": 1780,
+    "players_with_image": 1187,
+    "players_with_goals": 521,
+    "players_with_assists": 330,
+    "players_with_rating": 704,
+    "players_with_arabic_name": 2150,
+    "players_with_cards": 559,
+    "form_matches_total": 9219
   },
-  "105": {
-   "name": "Manchester United",
-   "recent_10": {
-    "matches": 10,
-    "wins": 2,
-    "draws": 3,
-    "losses": 5,
-    "points": 9,
-    "points_per_game": 0.9,
-    "goals_for": 15,
-    "goals_against": 24,
-    "goals_for_per_game": 1.5,
-    "goals_against_per_game": 2.4,
-    "clean_sheets": 0,
-    "failed_to_score": 3,
-    "form": "LWDLDLLWDL",
-    "streak": {
-     "result": "L",
-     "count": 1
+  "squad_sizes": {
+    "avg": 13.12,
+    "max": 43,
+    "min": 1
+  },
+  "focus": {
+    "131": {
+      "name": "Real Madrid",
+      "recent_10": {
+        "matches": 10,
+        "wins": 8,
+        "draws": 1,
+        "losses": 1,
+        "points": 25,
+        "points_per_game": 2.5,
+        "goals_for": 31,
+        "goals_against": 10,
+        "goals_for_per_game": 3.1,
+        "goals_against_per_game": 1.0,
+        "clean_sheets": 3,
+        "failed_to_score": 0,
+        "form": "WWWWLWDWWW",
+        "streak": {
+          "result": "W",
+          "count": 3
+        },
+        "last_match_date": "2026-12-17"
+      },
+      "top_scorer": {
+        "player_id": 39820,
+        "name": "Kylian Mbappe",
+        "name_ar": "كيليان مبابي",
+        "goals": 15,
+        "assists": 3
+      },
+      "squad": {
+        "players": 42,
+        "with_number": 23,
+        "with_image": 26,
+        "goalkeepers": 2,
+        "defenders": 9,
+        "midfielders": 7,
+        "forwards": 5
+      },
+      "seasons_history": 5
     },
-    "last_match_date": "2026-12-13"
-   },
-   "top_scorer": {
-    "player_id": 6262,
-    "name": "Bruno Fernandes",
-    "name_ar": "برونو فيرنانديز",
-    "goals": 5,
-    "assists": 4
-   },
-   "squad": {
-    "players": 41,
-    "with_number": 19,
-    "with_image": 22,
-    "goalkeepers": 2,
-    "defenders": 7,
-    "midfielders": 6,
-    "forwards": 5
-   },
-   "seasons_history": 5
+    "8200": {
+      "name": "Al Ahly SC",
+      "recent_10": {
+        "matches": 10,
+        "wins": 8,
+        "draws": 1,
+        "losses": 1,
+        "points": 25,
+        "points_per_game": 2.5,
+        "goals_for": 24,
+        "goals_against": 7,
+        "goals_for_per_game": 2.4,
+        "goals_against_per_game": 0.7,
+        "clean_sheets": 6,
+        "failed_to_score": 1,
+        "form": "DWWWWLWWWW",
+        "streak": {
+          "result": "W",
+          "count": 4
+        },
+        "last_match_date": "2026-12-14"
+      },
+      "top_scorer": {
+        "player_id": 38192,
+        "name": "Ivan Toney",
+        "name_ar": "ايفان توني",
+        "goals": 19,
+        "assists": 4
+      },
+      "squad": {
+        "players": 40,
+        "with_number": 20,
+        "with_image": 16,
+        "goalkeepers": 0,
+        "defenders": 0,
+        "midfielders": 0,
+        "forwards": 0
+      },
+      "seasons_history": 4
+    },
+    "105": {
+      "name": "Manchester United",
+      "recent_10": {
+        "matches": 10,
+        "wins": 2,
+        "draws": 3,
+        "losses": 5,
+        "points": 9,
+        "points_per_game": 0.9,
+        "goals_for": 15,
+        "goals_against": 24,
+        "goals_for_per_game": 1.5,
+        "goals_against_per_game": 2.4,
+        "clean_sheets": 0,
+        "failed_to_score": 3,
+        "form": "LWDLDLLWDL",
+        "streak": {
+          "result": "L",
+          "count": 1
+        },
+        "last_match_date": "2026-12-13"
+      },
+      "top_scorer": {
+        "player_id": 6262,
+        "name": "Bruno Fernandes",
+        "name_ar": "برونو فيرنانديز",
+        "goals": 5,
+        "assists": 4
+      },
+      "squad": {
+        "players": 41,
+        "with_number": 19,
+        "with_image": 21,
+        "goalkeepers": 2,
+        "defenders": 7,
+        "midfielders": 6,
+        "forwards": 5
+      },
+      "seasons_history": 5
+    }
+  },
+  "file_sizes_kb": {
+    "teams_rich.json": 1042,
+    "team_form.json": 2364,
+    "squads.json": 447,
+    "players_rich.json": 636
+  },
+  "sources_used": [
+    "standings.json",
+    "clubs.json",
+    "crests_worker.json",
+    "player_stats.json",
+    "scorers_*.json",
+    "lineups.json",
+    "player_names_ar.json",
+    "results_recent.json",
+    "365scores /web/games/results/",
+    "365scores /web/standings/?seasonNum="
+  ],
+  "not_available_yet": {
+    "avg_age_and_squad_age": "محتاج تاريخ ميلاد كل لاعب — 365 مش بيرجّعه في أي endpoint متاح لينا",
+    "market_value_and_contract": "محتاج Transfermarkt/365 player profile — مش متاح من غير مفتاح",
+    "coach_and_tenure": "الوركر team_blocks_index فيه المدرب — بس team_blocks.json فاضي عندنا (الوركر مردّش)",
+    "appearances_and_minutes": "365 stats endpoint بيرجّع أهداف/أسيست/كرت/تقييم بس — مفيش دقايق",
+    "all_time_titles_and_records": "مفيش مصدر مفتوح بيرجّعها بالأرقام — محتاج ملف تاريخي مقيس"
   }
- },
- "file_sizes_kb": {
-  "teams_rich.json": 1042,
-  "team_form.json": 2364,
-  "squads.json": 524,
-  "players_rich.json": 757
- },
- "sources_used": [
-  "standings.json",
-  "clubs.json",
-  "crests_worker.json",
-  "player_stats.json",
-  "scorers_*.json",
-  "lineups.json",
-  "player_names_ar.json",
-  "results_recent.json",
-  "365scores /web/games/results/",
-  "365scores /web/standings/?seasonNum="
- ],
- "not_available_yet": {
-  "avg_age_and_squad_age": "محتاج تاريخ ميلاد كل لاعب — 365 مش بيرجّعه في أي endpoint متاح لينا",
-  "market_value_and_contract": "محتاج Transfermarkt/365 player profile — مش متاح من غير مفتاح",
-  "coach_and_tenure": "الوركر team_blocks_index فيه المدرب — بس team_blocks.json فاضي عندنا (الوركر مردّش)",
-  "appearances_and_minutes": "365 stats endpoint بيرجّع أهداف/أسيست/كرت/تقييم بس — مفيش دقايق",
-  "all_time_titles_and_records": "مفيش مصدر مفتوح بيرجّعها بالأرقام — محتاج ملف تاريخي مقيس"
- },
- "crests_from_thesportsdb": 9
 }
