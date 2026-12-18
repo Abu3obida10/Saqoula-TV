@@ -168,7 +168,7 @@ object AudioPlayback {
     fun previous() {
         val current = state ?: return
         val media = player ?: return
-        if (current.positionMs > 5_000L) {
+        if (current.track.kind != AudioKind.RADIO && current.positionMs > 5_000L) {
             seekTo(0L)
         } else if (current.index > 0) {
             runCatching { media.seekToPreviousMediaItem() }

@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -145,6 +146,19 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
     var playlistOpen by remember { mutableStateOf(true) }
     var sleepOpen by remember { mutableStateOf(false) }
     var nowMs by remember { mutableStateOf(System.currentTimeMillis()) }
+    val trackKey = playback?.track?.key
+    val liveTrack = playback?.track?.kind == AudioKind.RADIO
+    var listenMs by remember(trackKey) { mutableStateOf(0L) }
+
+    LaunchedEffect(trackKey, playback?.playing, liveTrack) {
+        if (!liveTrack || playback?.playing != true) return@LaunchedEffect
+        val base = listenMs
+        val startedAt = SystemClock.elapsedRealtime()
+        while (true) {
+            listenMs = base + (SystemClock.elapsedRealtime() - startedAt)
+            delay(200L)
+        }
+    }
 
     LaunchedEffect(Unit) { runCatching { seekFocus.requestFocus() } }
 
@@ -190,6 +204,7 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
         }
     }
     val sleepRemaining = (sleepEnds - nowMs).coerceAtLeast(0L)
+    val isLiveRadio = playback.track.kind == AudioKind.RADIO
 
     Box(
         modifier = Modifier
@@ -221,7 +236,7 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 FaithBackButton(onBack = onBack)
-                Column(modifier = Modifier.weight(1f)) {
+                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     Text(
                         text = style.label,
                         color = style.accent,
@@ -230,33 +245,25 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Text(
-                        text = buildString {
-                            append(playback.track.title)
-                            val sub = playback.track.subtitle.orEmpty()
-                            if (sub.isNotBlank()) append(" — ").append(sub)
-                        },
-                        color = Muted,
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
                 }
                 if (playback.track.kind != AudioKind.RADIO) {
-                    FaithChip(
+                    PlayerChip(
                         label = "السرعة " + audioSpeedLabel(playback.speed),
                         selected = playback.speed != 1f,
+                        accent = style.accent,
                         onAction = { AudioPlayback.cycleSpeed() },
                     )
                 }
-                FaithChip(
+                PlayerChip(
                     label = if (sleepEnds > 0L) "النوم " + ltr(countdownHms(sleepRemaining)) else "مؤقت النوم",
                     selected = sleepEnds > 0L || sleepOpen,
+                    accent = style.accent,
                     onAction = { sleepOpen = !sleepOpen },
                 )
-                FaithChip(
+                PlayerChip(
                     label = if (playlistOpen) "قائمة التشغيل" else "القائمة",
                     selected = playlistOpen,
+                    accent = style.accent,
                     onAction = { playlistOpen = !playlistOpen },
                 )
             }
@@ -278,31 +285,39 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
                         modifier = Modifier.fillMaxWidth().weight(1f),
                     )
 
-                    SeekBar(
-                        playback = playback,
-                        style = style,
-                        focusRequester = seekFocus,
-                        modifier = Modifier.fillMaxWidth().height(34.dp),
-                    )
+                    if (isLiveRadio) {
+                        LiveListenStrip(
+                            playing = playback.playing,
+                            listenMs = listenMs,
+                            style = style,
+                            focusRequester = seekFocus,
+                            modifier = Modifier.fillMaxWidth().height(34.dp),
+                        )
+                    } else {
+                        SeekBar(
+                            playback = playback,
+                            style = style,
+                            focusRequester = seekFocus,
+                            modifier = Modifier.fillMaxWidth().height(34.dp),
+                        )
+                    }
 
                     Row(
                         modifier = Modifier.fillMaxWidth().height(22.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        val live = playback.track.kind == AudioKind.RADIO
-                        val dragNote = if (live) {
-                            "مدة الاستماع " + ltr(countdownHms(playback.positionMs))
+                        if (isLiveRadio) {
+                            Spacer(Modifier.weight(1f))
                         } else {
-                            ltr(audioClock(playback.positionMs) + " / " + audioClock(playback.durationMs))
+                            Text(
+                                text = ltr(audioClock(playback.positionMs) + " / " + audioClock(playback.durationMs)),
+                                color = style.soft,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                            )
                         }
-                        Text(
-                            text = dragNote,
-                            color = style.soft,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                        )
                         Text(
                             text = when {
                                 playback.error != null -> playback.error
@@ -324,16 +339,18 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
                         ControlButton(
                             label = "⏮",
                             accent = style.accent,
-                            enabled = playback.hasPrevious || playback.positionMs > 5_000L,
+                            enabled = if (isLiveRadio) playback.hasPrevious else (playback.hasPrevious || playback.positionMs > 5_000L),
                             onAction = { AudioPlayback.previous() },
                         )
-                        Spacer(Modifier.width(10.dp))
-                        ControlButton(
-                            label = ltr("-10"),
-                            accent = style.accent,
-                            enabled = playback.track.kind != AudioKind.RADIO,
-                            onAction = { AudioPlayback.seekBy(-10_000L) },
-                        )
+                        if (!isLiveRadio) {
+                            Spacer(Modifier.width(10.dp))
+                            ControlButton(
+                                label = ltr("-10"),
+                                accent = style.accent,
+                                enabled = true,
+                                onAction = { AudioPlayback.seekBy(-10_000L) },
+                            )
+                        }
                         Spacer(Modifier.width(10.dp))
                         ControlButton(
                             label = if (playback.playing) "❚❚" else "▶",
@@ -342,13 +359,15 @@ fun AudioPlayerScreen(onBack: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
                             size = 66.dp,
                             onAction = { AudioPlayback.togglePlay() },
                         )
-                        Spacer(Modifier.width(10.dp))
-                        ControlButton(
-                            label = ltr("+10"),
-                            accent = style.accent,
-                            enabled = playback.track.kind != AudioKind.RADIO,
-                            onAction = { AudioPlayback.seekBy(10_000L) },
-                        )
+                        if (!isLiveRadio) {
+                            Spacer(Modifier.width(10.dp))
+                            ControlButton(
+                                label = ltr("+10"),
+                                accent = style.accent,
+                                enabled = true,
+                                onAction = { AudioPlayback.seekBy(10_000L) },
+                            )
+                        }
                         Spacer(Modifier.width(10.dp))
                         ControlButton(
                             label = "⏭",
@@ -765,6 +784,126 @@ private fun SeekBar(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun LiveListenStrip(
+    playing: Boolean,
+    listenMs: Long,
+    style: AudioStyle,
+    focusRequester: FocusRequester,
+    modifier: Modifier = Modifier,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val transition = rememberInfiniteTransition(label = "liveEqualizer")
+    val phase by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1200, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "liveEqualizerPhase",
+    )
+    val shape = RoundedCornerShape(8.dp)
+    Row(
+        modifier = modifier
+            .clip(shape)
+            .focusRequester(focusRequester)
+            .onFocusChanged { focused = it.isFocused }
+            .onKeyEvent { event ->
+                if (event.type != KeyEventType.KeyDown) {
+                    false
+                } else {
+                    when (event.key) {
+                        Key.DirectionCenter, Key.Enter -> {
+                            AudioPlayback.togglePlay()
+                            true
+                        }
+                        else -> false
+                    }
+                }
+            }
+            .focusable()
+            .background(Color.White.copy(alpha = 0.05f), shape)
+            .border(
+                if (focused) 2.dp else 1.dp,
+                if (focused) style.accent else Color.White.copy(alpha = 0.12f),
+                shape,
+            )
+            .padding(horizontal = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            text = "مؤقّت الاستماع " + ltr(countdownHms(listenMs)),
+            color = style.soft,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
+        Canvas(modifier = Modifier.weight(1f).height(24.dp)) {
+            val bars = 44
+            val gap = 3.dp.toPx()
+            val barWidth = ((size.width - gap * (bars - 1)) / bars).coerceAtLeast(1f)
+            val mid = size.height / 2f
+            for (i in 0 until bars) {
+                val t = i.toFloat() / bars
+                val amp = if (playing) {
+                    val wave = abs(sin((t * 9f - phase * 2f) * PI.toFloat()))
+                    val bounce = abs(sin((t * 23f + phase * 6f) * PI.toFloat()))
+                    (0.16f + 0.50f * wave + 0.34f * bounce).coerceIn(0.12f, 1f)
+                } else {
+                    0.10f + 0.06f * abs(sin(t * 12f * PI.toFloat()))
+                }
+                val h = (size.height * amp).coerceAtLeast(2.dp.toPx())
+                val x = i * (barWidth + gap)
+                drawRoundRect(
+                    color = style.accent.copy(alpha = if (playing) 0.4f + 0.55f * amp else 0.3f),
+                    topLeft = Offset(x, mid - h / 2f),
+                    size = Size(barWidth, h),
+                    cornerRadius = CornerRadius(barWidth / 2f, barWidth / 2f),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlayerChip(
+    label: String,
+    selected: Boolean,
+    accent: Color,
+    onAction: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(99.dp)
+    Box(
+        modifier = Modifier
+            .height(30.dp)
+            .background(
+                when {
+                    selected -> accent.copy(alpha = 0.24f)
+                    focused -> accent.copy(alpha = 0.16f)
+                    else -> Color(0x26000000)
+                },
+                shape,
+            )
+            .border(if (selected || focused) 2.dp else 1.dp, if (selected || focused) accent else Line, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onAction() }
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            color = if (selected) accent else SoftWhite,
+            fontSize = 13.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
