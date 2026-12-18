@@ -1,0 +1,40 @@
+name: Apply commentators 19-25 Dec
+on:
+  push:
+    paths:
+      - ".github/workflows/apply-comm-1218.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apply-comm-1218
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply commentators from X sources
+        run: python3 scripts/apply_commentators_x.py
+      - name: Commit and push (one big file per commit, retry on race)
+        run: |
+          git config user.name "Saqoula Data Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data/fixtures.json
+          git commit -m "data: commentators for 19-25 Dec matches in fixtures.json" || true
+          git add docs/data/fixtures_upcoming.json
+          git commit -m "data: commentators for 19-25 Dec matches in fixtures_upcoming.json" || true
+          git rm -q .github/workflows/apply-comm-1218.yml || true
+          git add docs/data/commentators_cache.json docs/data/commentators_report.json scripts/apply_commentators_x.py
+          git commit -m "data: commentators cache/report + script; remove temp workflow" || true
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then exit 0; fi
+            sleep 7
+          done
+          exit 1
