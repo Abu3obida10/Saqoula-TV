@@ -1,0 +1,5974 @@
+{
+ "fixtures.json": {
+  "total": 192,
+  "espn": 18,
+  "pairs": [
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401900846",
+     "home": "Al Taawoun",
+     "away": "Al Faisaly",
+     "kickoff": "2026-12-18T14:45:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": "التعاون",
+     "away_ar": "الفيصلي"
+    },
+    "b": {
+     "game_id": 4789393,
+     "home": "Al Taawoun",
+     "away": "Al Faysaly",
+     "kickoff": "2026-12-18T16:45:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "ثمانية 1",
+       "name_ar": "ثمانية 1",
+       "name_en": "Thmanyah.1",
+       "channel_id": "thmanyah1",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Arabsat Badr 8",
+         "position": "26.0E",
+         "frequency": 11919.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "3/4",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "clear",
+         "service_name": null,
+         "transponder_id": null,
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Badr 8",
+         "position": "26.0E",
+         "frequency": 12016.2,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "3/4",
+         "standard": "DVB-S2",
+         "encryption": "Clear",
+         "service_name": "Thmanyah 1",
+         "transponder_id": "badr-8-120162v",
+         "primary": true,
+         "verified": true
+        }
+       ],
+       "sources": []
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Arabsat Badr 8",
+       "position": "26.0E",
+       "frequency": 11919.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "clear",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": true
+      },
+      {
+       "satellite": "Badr 8",
+       "position": "26.0E",
+       "frequency": 12016.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "3/4",
+       "standard": "DVB-S2",
+       "encryption": "Clear",
+       "service_name": "Thmanyah 1",
+       "transponder_id": "badr-8-120162v",
+       "primary": true
+      }
+     ],
+     "home_ar": "التعاون",
+     "away_ar": "الفيصلي"
+    },
+    "sim_home": 1,
+    "sim_away": 0.857
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401884692",
+     "home": "SV Elversberg",
+     "away": "Hamburg SV",
+     "kickoff": "2026-12-19T14:30:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4755300,
+     "home": "SV 07 Elversberg",
+     "away": "Hamburger SV",
+     "kickoff": "2026-12-19T16:30:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "MBC Shahid Sports",
+       "name_ar": "إم بي سي شاهد رياضة",
+       "name_en": "MBC Shahid Sports",
+       "channel_id": "shahid",
+       "platform": null,
+       "commentator": null,
+       "kind": "app",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": null,
+     "home_ar": "إلفرسبيرج",
+     "away_ar": "هامبورج"
+    },
+    "sim_home": 0.897,
+    "sim_away": 0.909
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401878740",
+     "home": "AFC Bournemouth",
+     "away": "Coventry City",
+     "kickoff": "2026-12-19T15:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4741951,
+     "home": "Bournemouth",
+     "away": "Coventry",
+     "kickoff": "2026-12-19T17:00:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "بى ان سبورت 1HD",
+       "name_ar": "بي إن سبورت 1",
+       "name_en": "beIN Sports MENA 1",
+       "channel_id": "beinsports1",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11013.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 1 HD",
+         "transponder_id": "eutelsat-8-west-b-110128h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Astra 1N",
+         "position": "19.2E",
+         "frequency": 12168.7,
+         "polarity": "V",
+         "symbol_rate": 29700,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "Nagravision 3 Viaccess 4.0",
+         "service_name": "BeIN Sport 1 HD",
+         "transponder_id": "astra-1n-121687v",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10810.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 1 HD",
+         "transponder_id": "es-hail-2-108100h",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 7 West A",
+         "position": "7.3W",
+         "frequency": 12245.2,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "BeIN Sport 1 HD",
+         "transponder_id": "eutelsat-7-west-a-122452v",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": []
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false
+      }
+     ],
+     "home_ar": "بورنموث",
+     "away_ar": "كوفنتري"
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401932153",
+     "home": "Club Africain",
+     "away": "MC Alger",
+     "kickoff": "2026-12-19T16:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": "مولودية الجزائر"
+    },
+    "b": {
+     "game_id": 4886675,
+     "home": "Club Africain Tunis",
+     "away": "MC Alger",
+     "kickoff": "2026-12-19T18:00:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "beIN SPORTS 5",
+       "name_ar": "بي إن سبورت 5",
+       "name_en": "beIN Sports MENA 5",
+       "channel_id": "beinsports5",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10810.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 5 HD",
+         "transponder_id": "es-hail-2-108100h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11054.2,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": null,
+         "service_name": "beIN Sports 5",
+         "transponder_id": "eutelsat-8-west-b-110542h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 7 West A",
+         "position": "7.3W",
+         "frequency": 12245.0,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 5 HD",
+         "transponder_id": "eutelsat-7-west-a-122452v",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": true
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports 5",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false
+      }
+     ],
+     "home_ar": "النادي الإفريقي",
+     "away_ar": "مولودية الجزائر"
+    },
+    "sim_home": 0.95,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401932149",
+     "home": "Maghreb As De Fès",
+     "away": "Horoya",
+     "kickoff": "2026-12-19T19:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4886671,
+     "home": "Maghreb Fès",
+     "away": "Horoya AC",
+     "kickoff": "2026-12-19T21:00:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "beIN SPORTS 5",
+       "name_ar": "بي إن سبورت 5",
+       "name_en": "beIN Sports MENA 5",
+       "channel_id": "beinsports5",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10810.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 5 HD",
+         "transponder_id": "es-hail-2-108100h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11054.2,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": null,
+         "service_name": "beIN Sports 5",
+         "transponder_id": "eutelsat-8-west-b-110542h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 7 West A",
+         "position": "7.3W",
+         "frequency": 12245.0,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 5 HD",
+         "transponder_id": "eutelsat-7-west-a-122452v",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": true
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports 5",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false
+      }
+     ],
+     "home_ar": "المغرب الفاسي",
+     "away_ar": "هورويا"
+    },
+    "sim_home": 0.786,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401932098",
+     "home": "AS FAR",
+     "away": "Azam FC",
+     "kickoff": "2026-12-19T19:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": "أزام"
+    },
+    "b": {
+     "game_id": 4886718,
+     "home": "AS Far Rabat",
+     "away": "Azam FC",
+     "kickoff": "2026-12-19T21:00:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "beIN SPORTS 4",
+       "name_ar": "بي إن سبورت 4",
+       "name_en": "beIN Sports MENA 4",
+       "channel_id": "beinsports4",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11054.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 4 HD",
+         "transponder_id": "eutelsat-8-west-b-110542h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail 2",
+         "position": "26.0E",
+         "frequency": 11386.5,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "Irdeto 2 VideoGuard",
+         "service_name": "beIN Sports 4 HD",
+         "transponder_id": "es-hail-2-113865v",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 11390.0,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": null,
+         "transponder_id": null,
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true
+      },
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 11386.5,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "es-hail-2-113865v",
+       "primary": false
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 11390.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": false
+      }
+     ],
+     "home_ar": "الجيش الملكي",
+     "away_ar": "أزام"
+    },
+    "sim_home": 0.95,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401878739",
+     "home": "Brighton & Hove Albion",
+     "away": "Ipswich Town",
+     "kickoff": "2026-12-20T14:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4741948,
+     "home": "Brighton",
+     "away": "Ipswich",
+     "kickoff": "2026-12-20T16:00:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "beIN SPORTS 1",
+       "name_ar": "بي إن سبورت 1",
+       "name_en": "beIN Sports MENA 1",
+       "channel_id": "beinsports1",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11013.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 1 HD",
+         "transponder_id": "eutelsat-8-west-b-110128h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Astra 1N",
+         "position": "19.2E",
+         "frequency": 12168.7,
+         "polarity": "V",
+         "symbol_rate": 29700,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "Nagravision 3 Viaccess 4.0",
+         "service_name": "BeIN Sport 1 HD",
+         "transponder_id": "astra-1n-121687v",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10810.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 1 HD",
+         "transponder_id": "es-hail-2-108100h",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 7 West A",
+         "position": "7.3W",
+         "frequency": 12245.2,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "BeIN Sport 1 HD",
+         "transponder_id": "eutelsat-7-west-a-122452v",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      },
+      {
+       "name": "beIN SPORTS Xtra 1",
+       "name_ar": "بي إن سبورت إكسترا 1",
+       "name_en": "beIN Sports Xtra 1",
+       "channel_id": "beinsportsxtra1",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 12604.5,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports Xtra 1 HD",
+         "transponder_id": "eutelsat-8-west-b-126045h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10810.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports Xtra 1 HD",
+         "transponder_id": "es-hail-2-108100h",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      },
+      {
+       "name": "beIN SPORTS 1 EN",
+       "name_ar": "بي إن سبورت 1 إنجليزية",
+       "name_en": "beIN SPORTS 1 EN",
+       "channel_id": "beinsportsen1",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Es'hail 2",
+         "position": "26.0E",
+         "frequency": 10850.0,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "Irdeto 2 VideoGuard",
+         "service_name": "beIN SPORTS EN 1",
+         "transponder_id": "es-hail-2-108500v",
+         "primary": true,
+         "verified": false
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 12604.5,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 1 HD",
+       "transponder_id": "eutelsat-8-west-b-126045h",
+       "primary": true
+      },
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN SPORTS EN 1",
+       "transponder_id": "es-hail-2-108500v",
+       "primary": true
+      }
+     ],
+     "home_ar": "برايتون",
+     "away_ar": "إبسويتش"
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401884697",
+     "home": "SC Freiburg",
+     "away": "VfB Stuttgart",
+     "kickoff": "2026-12-20T14:30:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4755305,
+     "home": "Freiburg",
+     "away": "Stuttgart",
+     "kickoff": "2026-12-20T16:30:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "MBC Shahid Sports",
+       "name_ar": "إم بي سي شاهد رياضة",
+       "name_en": "MBC Shahid Sports",
+       "channel_id": "shahid",
+       "platform": null,
+       "commentator": null,
+       "kind": "app",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": null,
+     "home_ar": "فرايبورج",
+     "away_ar": "شتوتغارت"
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401932151",
+     "home": "Colombe Sportiv Du Dja Et Lobo",
+     "away": "Orlando Pirates",
+     "kickoff": "2026-12-20T16:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": "أورلاندو بايرتس"
+    },
+    "b": {
+     "game_id": 4886673,
+     "home": "Colombe",
+     "away": "Orlando Pirates",
+     "kickoff": "2026-12-20T18:00:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "beIN SPORTS Xtra 5",
+       "name_ar": "بي إن سبورت إكسترا 5",
+       "name_en": "beIN Sports Xtra 5",
+       "channel_id": "beinsportsxtra5",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11013.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports Xtra 5",
+         "transponder_id": "eutelsat-8-west-b-110128h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10850.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports Xtra 5",
+         "transponder_id": "es-hail-2-108500h",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 5",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 5",
+       "transponder_id": "es-hail-2-108500h",
+       "primary": false
+      }
+     ],
+     "home_ar": "حمامة",
+     "away_ar": "أورلاندو بايرتس"
+    },
+    "sim_home": 0.95,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401884694",
+     "home": "1. FC Union Berlin",
+     "away": "TSG Hoffenheim",
+     "kickoff": "2026-12-20T16:30:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4755302,
+     "home": "Union Berlin",
+     "away": "Hoffenheim",
+     "kickoff": "2026-12-20T18:30:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "MBC Shahid Sports",
+       "name_ar": "إم بي سي شاهد رياضة",
+       "name_en": "MBC Shahid Sports",
+       "channel_id": "shahid",
+       "platform": null,
+       "commentator": null,
+       "kind": "app",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": null,
+     "home_ar": "يونيون برلين",
+     "away_ar": "هوفنهايم"
+    },
+    "sim_home": 0.95,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401932115",
+     "home": "USM Alger",
+     "away": "Club Sportif Sfaxien",
+     "kickoff": "2026-12-20T19:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": "اتحاد العاصمة",
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4886715,
+     "home": "USM Alger",
+     "away": "CS Sfaxien",
+     "kickoff": "2026-12-20T21:00:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "تطبيق ثمانية · تطبيق",
+       "name_ar": "تطبيق ثمانية · تطبيق",
+       "name_en": null,
+       "channel_id": null,
+       "platform": null,
+       "commentator": null,
+       "kind": null,
+       "satellites": [],
+       "sources": []
+      }
+     ],
+     "satellites": null,
+     "home_ar": "اتحاد العاصمة",
+     "away_ar": "الصفاقسي"
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401900900",
+     "home": "Al Riyadh",
+     "away": "Al Hilal",
+     "kickoff": "2026-12-21T14:45:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4876161,
+     "home": "Al Riyadh SC",
+     "away": "Al Hilal Riyadh",
+     "kickoff": "2026-12-21T16:45:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "Thmanyah Channels",
+       "name_ar": "قنوات ثمانية",
+       "name_en": "Thmanyah Channels",
+       "channel_id": "thmanyahchannels",
+       "platform": "ثمانية",
+       "commentator": null,
+       "kind": "platform",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      },
+      {
+       "name": "Thmanyah App",
+       "name_ar": "تطبيق ثمانية",
+       "name_en": "Thmanyah App",
+       "channel_id": "thmanyahapp",
+       "platform": "ثمانية",
+       "commentator": null,
+       "kind": "app",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": null,
+     "home_ar": "الرياض",
+     "away_ar": "الهلال"
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401900903",
+     "home": "Al Ittihad",
+     "away": "Al Shabab",
+     "kickoff": "2026-12-21T17:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4876160,
+     "home": "Ittihad Jeddah",
+     "away": "Al Shabab Riyadh",
+     "kickoff": "2026-12-21T19:00:00+02:00",
+     "source": null,
+     "channels": [
+      {
+       "name": "Thmanyah Channels",
+       "name_ar": "قنوات ثمانية",
+       "name_en": "Thmanyah Channels",
+       "channel_id": "thmanyahchannels",
+       "platform": "ثمانية",
+       "commentator": null,
+       "kind": "platform",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      },
+      {
+       "name": "Thmanyah App",
+       "name_ar": "تطبيق ثمانية",
+       "name_en": "Thmanyah App",
+       "channel_id": "thmanyahapp",
+       "platform": "ثمانية",
+       "commentator": null,
+       "kind": "app",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": null,
+     "home_ar": "الاتحاد",
+     "away_ar": "الشباب"
+    },
+    "sim_home": 0.95,
+    "sim_away": 0.95
+   }
+  ],
+  "null_ar_count": 17,
+  "null_ar": [
+   {
+    "game_id": "espn-401932154",
+    "side": "home",
+    "name": "Esperance Sportive de Tunis",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932154",
+    "side": "away",
+    "name": "Petro de Luanda",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401938809",
+    "side": "home",
+    "name": "Vancouver Whitecaps",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401938809",
+    "side": "away",
+    "name": "New England Revolution",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884695",
+    "side": "home",
+    "name": "Mainz",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884695",
+    "side": "away",
+    "name": "FC Cologne",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884692",
+    "side": "home",
+    "name": "SV Elversberg",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884692",
+    "side": "away",
+    "name": "Hamburg SV",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401878740",
+    "side": "home",
+    "name": "AFC Bournemouth",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401878740",
+    "side": "away",
+    "name": "Coventry City",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932153",
+    "side": "home",
+    "name": "Club Africain",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932149",
+    "side": "home",
+    "name": "Maghreb As De Fès",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932149",
+    "side": "away",
+    "name": "Horoya",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932098",
+    "side": "home",
+    "name": "AS FAR",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401878739",
+    "side": "home",
+    "name": "Brighton & Hove Albion",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401878739",
+    "side": "away",
+    "name": "Ipswich Town",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884697",
+    "side": "home",
+    "name": "SC Freiburg",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884697",
+    "side": "away",
+    "name": "VfB Stuttgart",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932151",
+    "side": "home",
+    "name": "Colombe Sportiv Du Dja Et Lobo",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932097",
+    "side": "home",
+    "name": "Réal Bamako",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932097",
+    "side": "away",
+    "name": "Associação Black Bulls",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884694",
+    "side": "home",
+    "name": "1. FC Union Berlin",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884694",
+    "side": "away",
+    "name": "TSG Hoffenheim",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932115",
+    "side": "away",
+    "name": "Club Sportif Sfaxien",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401882763",
+    "side": "home",
+    "name": "Deportivo",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900900",
+    "side": "home",
+    "name": "Al Riyadh",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900900",
+    "side": "away",
+    "name": "Al Hilal",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900903",
+    "side": "home",
+    "name": "Al Ittihad",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900903",
+    "side": "away",
+    "name": "Al Shabab",
+    "team_name_ar": null
+   }
+  ],
+  "no_channels": [
+   {
+    "game_id": "espn-401900846",
+    "home": "Al Taawoun",
+    "away": "Al Faisaly",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401932154",
+    "home": "Esperance Sportive de Tunis",
+    "away": "Petro de Luanda",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401938809",
+    "home": "Vancouver Whitecaps",
+    "away": "New England Revolution",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401884695",
+    "home": "Mainz",
+    "away": "FC Cologne",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401884692",
+    "home": "SV Elversberg",
+    "away": "Hamburg SV",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401878740",
+    "home": "AFC Bournemouth",
+    "away": "Coventry City",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401932153",
+    "home": "Club Africain",
+    "away": "MC Alger",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401932149",
+    "home": "Maghreb As De Fès",
+    "away": "Horoya",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401932098",
+    "home": "AS FAR",
+    "away": "Azam FC",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401878739",
+    "home": "Brighton & Hove Albion",
+    "away": "Ipswich Town",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401884697",
+    "home": "SC Freiburg",
+    "away": "VfB Stuttgart",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401932151",
+    "home": "Colombe Sportiv Du Dja Et Lobo",
+    "away": "Orlando Pirates",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401932097",
+    "home": "Réal Bamako",
+    "away": "Associação Black Bulls",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401884694",
+    "home": "1. FC Union Berlin",
+    "away": "TSG Hoffenheim",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401932115",
+    "home": "USM Alger",
+    "away": "Club Sportif Sfaxien",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401882763",
+    "home": "Deportivo",
+    "away": "Real Madrid",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401900900",
+    "home": "Al Riyadh",
+    "away": "Al Hilal",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401900903",
+    "home": "Al Ittihad",
+    "away": "Al Shabab",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-998918251",
+    "home": "Laci",
+    "away": "KF Tirana",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-393636906",
+    "home": "AF Elbasani",
+    "away": "Skenderbeu",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-961354546",
+    "home": "Teuta",
+    "away": "Dinamo City",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-132182337",
+    "home": "Partizani",
+    "away": "Vora",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-132686499",
+    "home": "Vllaznia",
+    "away": "Egnatia",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-208008276",
+    "home": "Rosario Central",
+    "away": "River Plate",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-450753440",
+    "home": "Colón (Santa Fe)",
+    "away": "Deportivo Madryn",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-313419175",
+    "home": "Auckland FC",
+    "away": "Sydney FC",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-407200187",
+    "home": "Central Coast Mariners FC",
+    "away": "Brisbane Roar FC",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-307086530",
+    "home": "Melbourne Victory",
+    "away": "Newcastle Jets",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-466862230",
+    "home": "Western Sydney Wanderers FC",
+    "away": "Wellington Phoenix",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-842127492",
+    "home": "Adelaide United FC",
+    "away": "Brisbane Roar FC",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-471988596",
+    "home": "Tirol",
+    "away": "Altach",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-414709393",
+    "home": "SK Rapid",
+    "away": "Ried",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-32708530",
+    "home": "Grazer AK",
+    "away": "Sturm Graz",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-599714740",
+    "home": "Salzburg",
+    "away": "Wolfsberger AC",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-20076427",
+    "home": "LASK",
+    "away": "Austria Vienna",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-575333399",
+    "home": "KV Kortrijk",
+    "away": "Lommel SK",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-5196283",
+    "home": "RAAL La Louvière",
+    "away": "Antwerp",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-130098156",
+    "home": "Waasland-Beveren",
+    "away": "Cercle Brugge KSV",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-401231820",
+    "home": "Zulte-Waregem",
+    "away": "Standard Liege",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-721930376",
+    "home": "Anderlecht",
+    "away": "Royal Charleroi SC",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-430091008",
+    "home": "Club Brugge",
+    "away": "KVC Westerlo",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-640975204",
+    "home": "KV Mechelen",
+    "away": "Union St.-Gilloise",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-689958100",
+    "home": "KAA Gent",
+    "away": "Sint-Truidense",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-453664594",
+    "home": "Hasselt",
+    "away": "Anderlecht U23",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-306285905",
+    "home": "Seraing",
+    "away": "Beerschot VA",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-538851645",
+    "home": "Francs Borains",
+    "away": "Patro Eisden",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-933711111",
+    "home": "Dender",
+    "away": "K. Lierse S.K.",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-902298216",
+    "home": "Sporting Lokeren",
+    "away": "Club Brugge KV U23",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-366917215",
+    "home": "Beerschot VA",
+    "away": "Club Brugge KV U23",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-131474026",
+    "home": "Al Hidd",
+    "away": "Malkia",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-489683668",
+    "home": "Sitra",
+    "away": "Manama Club",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-996848225",
+    "home": "Al Riffa",
+    "away": "Al Muharraq",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-34128653",
+    "home": "East Riffa",
+    "away": "Al Khalidiyah",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-37568778",
+    "home": "Siroki Brijeg",
+    "away": "Velez Mostar",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-408586244",
+    "home": "Zrinjski",
+    "away": "Sloga Meridian",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-727951456",
+    "home": "BSK Banja Luka",
+    "away": "Borac Banja Luka",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-628515797",
+    "home": "Zeljeznicar",
+    "away": "Radnik Bijeljina",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-79599866",
+    "home": "FK Sarajevo",
+    "away": "Celik Zenica",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-676647952",
+    "home": "Oriente Petrolero",
+    "away": "Real Oruro",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-838413665",
+    "home": "ABB",
+    "away": "Nacional Potosí",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-63329639",
+    "home": "Academia del Balompie",
+    "away": "Nacional Potosi",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-547136241",
+    "home": "GV San José",
+    "away": "Independiente Petrolero",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-493386077",
+    "home": "Real Tomayapo",
+    "away": "Universitario de Vinto",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-648528003",
+    "home": "Real Potosí",
+    "away": "Always Ready",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-287565033",
+    "home": "SA Bulo Bulo",
+    "away": "Bolivar",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-448169050",
+    "home": "San Antonio Bulo Bulo",
+    "away": "Bolívar",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-410359646",
+    "home": "Mineros Potosi",
+    "away": "Academia del Balompie",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-672976466",
+    "home": "SC Paderborn 07",
+    "away": "SV 07 Elversberg",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-469762982",
+    "home": "SV Werder Bremen",
+    "away": "Bayer 04 Leverkusen",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-972103960",
+    "home": "VfB Stuttgart",
+    "away": "1. FC Union Berlin",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-141040501",
+    "home": "Borussia Dortmund",
+    "away": "FC Augsburg",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-622396340",
+    "home": "Hamburger SV",
+    "away": "FC Schalke 04",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-987236106",
+    "home": "1. FSV Mainz 05",
+    "away": "SC Freiburg",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-716025395",
+    "home": "1. FC Köln",
+    "away": "RB Leipzig",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-535254294",
+    "home": "TSG 1899 Hoffenheim",
+    "away": "FC Bayern München",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-889060939",
+    "home": "Borussia Mönchengladbach",
+    "away": "Eintracht Frankfurt",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-994743431",
+    "home": "FC Schalke 04",
+    "away": "Borussia Mönchengladbach",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-38833892",
+    "home": "SC Freiburg",
+    "away": "VfB Stuttgart",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-245343230",
+    "home": "1. FC Union Berlin",
+    "away": "TSG 1899 Hoffenheim",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-1109471",
+    "home": "Sunderland AFC",
+    "away": "Nottingham Forest FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-945366630",
+    "home": "Crystal Palace FC",
+    "away": "Manchester United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-418278623",
+    "home": "Hull City AFC",
+    "away": "Tottenham Hotspur FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-513342098",
+    "home": "Brighton & Hove Albion FC",
+    "away": "Everton FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-563679761",
+    "home": "Ipswich Town FC",
+    "away": "Newcastle United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-778735724",
+    "home": "Coventry City FC",
+    "away": "Aston Villa FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-308361718",
+    "home": "Arsenal FC",
+    "away": "AFC Bournemouth",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-219306617",
+    "home": "Manchester City FC",
+    "away": "Chelsea FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-625594697",
+    "home": "Liverpool FC",
+    "away": "Leeds United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-840421012",
+    "home": "Fulham FC",
+    "away": "Brentford FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-834329913",
+    "home": "Brighton & Hove Albion FC",
+    "away": "Ipswich Town FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-790622324",
+    "home": "Nottingham Forest FC",
+    "away": "Everton FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-142548364",
+    "home": "Sunderland AFC",
+    "away": "Crystal Palace FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-793027718",
+    "home": "Arsenal FC",
+    "away": "Manchester United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-60454560",
+    "home": "Chelsea FC",
+    "away": "Aston Villa FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-120851017",
+    "home": "Preston North End FC",
+    "away": "Middlesbrough FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-412571889",
+    "home": "Queens Park Rangers FC",
+    "away": "Watford FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-649072212",
+    "home": "Stoke City FC",
+    "away": "West Bromwich Albion FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-998658287",
+    "home": "Charlton Athletic FC",
+    "away": "Swansea City AFC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-784082718",
+    "home": "West Ham United FC",
+    "away": "Bristol City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-674364978",
+    "home": "Lincoln City FC",
+    "away": "Norwich City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-177095006",
+    "home": "Blackburn Rovers FC",
+    "away": "Derby County FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-622927975",
+    "home": "Portsmouth FC",
+    "away": "Birmingham City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-325541663",
+    "home": "Sheffield United FC",
+    "away": "Burnley FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-279982508",
+    "home": "Wolverhampton Wanderers FC",
+    "away": "Millwall FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-882114422",
+    "home": "Cardiff City FC",
+    "away": "Southampton FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-240456249",
+    "home": "West Bromwich Albion FC",
+    "away": "Sheffield United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-984163723",
+    "home": "Bristol City FC",
+    "away": "Cardiff City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-998556694",
+    "home": "Millwall FC",
+    "away": "Charlton Athletic FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-104109905",
+    "home": "Birmingham City FC",
+    "away": "West Ham United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-240883301",
+    "home": "Swansea City AFC",
+    "away": "Preston North End FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-115575750",
+    "home": "Watford FC",
+    "away": "Bolton Wanderers FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-75293247",
+    "home": "Middlesbrough FC",
+    "away": "Portsmouth FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-667795892",
+    "home": "Norwich City FC",
+    "away": "Wolverhampton Wanderers FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-274839624",
+    "home": "Burnley FC",
+    "away": "Stoke City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-417552559",
+    "home": "Derby County FC",
+    "away": "Lincoln City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-81742327",
+    "home": "Wrexham AFC",
+    "away": "Queens Park Rangers FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-240101754",
+    "home": "Southampton FC",
+    "away": "Blackburn Rovers FC",
+    "source": "openfootball_json",
+    "channels": null
+   }
+  ],
+  "att0": [
+   "espn-401900846",
+   4789396,
+   4886669,
+   "espn-401932154",
+   4732588,
+   4904316,
+   4755309,
+   4732586,
+   "espn-401938809",
+   "espn-401884695",
+   "espn-401884692",
+   4741949,
+   "espn-401878740",
+   4750743,
+   4886717,
+   "espn-401932153",
+   4732583,
+   4755304,
+   4755306,
+   4741944,
+   4741946,
+   4750742,
+   4886674,
+   4886719,
+   4886721,
+   "espn-401932149",
+   "espn-401932098",
+   4732585,
+   4741945,
+   4750745,
+   4755307,
+   4886672,
+   4732584,
+   4750747,
+   4732589,
+   "espn-401878739",
+   "espn-401884697",
+   4750744,
+   "espn-401932151",
+   "espn-401932097",
+   4732581,
+   4732582,
+   4741942,
+   4741943,
+   "espn-401884694",
+   4750749,
+   4886677,
+   4886720,
+   4741950,
+   "espn-401932115",
+   4732587,
+   4750746,
+   4750752,
+   "espn-401882763",
+   4755301,
+   4732590,
+   "espn-401900900",
+   "espn-401900903",
+   4741947,
+   4750750
+  ],
+  "ghm": [
+   {
+    "game_id": 4904316,
+    "field": "commentator",
+    "value": "غير مدرج"
+   },
+   {
+    "game_id": 4904316,
+    "field": "commentator_ar",
+    "value": "غير مدرج"
+   }
+  ],
+  "keys_sample": [
+   "attendance",
+   "away",
+   "away_ar",
+   "away_logo",
+   "away_score",
+   "channel",
+   "competition",
+   "competition_ar",
+   "country_ar",
+   "espn_id",
+   "game_id",
+   "home",
+   "home_ar",
+   "home_logo",
+   "home_score",
+   "kickoff",
+   "source",
+   "status",
+   "venue",
+   "venue_ar"
+  ],
+  "rich_sample": {
+   "game_id": 4789396,
+   "competition": "Saudi League",
+   "competition_ar": "الدوري السعودي",
+   "country_ar": "السعودية",
+   "home": "Al Khaleej Club",
+   "away": "Diriyah",
+   "home_ar": "الخليج",
+   "away_ar": "الدرعية",
+   "kickoff": "2026-12-18T15:00:00+02:00",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "channel": "ثمانية 2",
+   "venue": "Prince Mohammed Bin Fahd Stadium",
+   "venue_ar": "استاد الأمير محمد بن فهد",
+   "referee": null,
+   "referee_ar": null,
+   "lineups_available": true,
+   "goals": "list[0]",
+   "lineups_365": {
+    "home": 11,
+    "away": 11,
+    "home_formation": "4-4-2",
+    "away_formation": "3-4-3",
+    "source": "365scores.com"
+   },
+   "lineup_source": "365scores.com",
+   "channel_ar": "ثمانية 2",
+   "satellites_worker": "list[1]",
+   "channels": "list[1]",
+   "satellites": "list[1]",
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "espn_id": "401900849",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21829.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png",
+   "attendance": 0
+  }
+ },
+ "fixtures_upcoming.json": {
+  "total": 183,
+  "espn": 16,
+  "pairs": [
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401884692",
+     "home": "SV Elversberg",
+     "away": "Hamburg SV",
+     "kickoff": "2026-12-19T14:30:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4755300,
+     "home": "SV 07 Elversberg",
+     "away": "Hamburger SV",
+     "kickoff": "2026-12-19T16:30:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "MBC Shahid Sports",
+       "name_ar": "إم بي سي شاهد رياضة",
+       "name_en": "MBC Shahid Sports",
+       "channel_id": "shahid",
+       "platform": null,
+       "commentator": null,
+       "kind": "app",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [],
+     "home_ar": "إلفرسبيرج",
+     "away_ar": "هامبورج"
+    },
+    "sim_home": 0.897,
+    "sim_away": 0.909
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401878740",
+     "home": "AFC Bournemouth",
+     "away": "Coventry City",
+     "kickoff": "2026-12-19T15:00:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4741951,
+     "home": "Bournemouth",
+     "away": "Coventry",
+     "kickoff": "2026-12-19T17:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "بى ان سبورت 1HD",
+       "name_ar": "بي إن سبورت 1",
+       "name_en": "beIN Sports MENA 1",
+       "channel_id": "beinsports1",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11013.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 1 HD",
+         "transponder_id": "eutelsat-8-west-b-110128h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Astra 1N",
+         "position": "19.2E",
+         "frequency": 12168.7,
+         "polarity": "V",
+         "symbol_rate": 29700,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "Nagravision 3 Viaccess 4.0",
+         "service_name": "BeIN Sport 1 HD",
+         "transponder_id": "astra-1n-121687v",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10810.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 1 HD",
+         "transponder_id": "es-hail-2-108100h",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 7 West A",
+         "position": "7.3W",
+         "frequency": 12245.2,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "BeIN Sport 1 HD",
+         "transponder_id": "eutelsat-7-west-a-122452v",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": []
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false
+      }
+     ],
+     "home_ar": "بورنموث",
+     "away_ar": "كوفنتري"
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401932153",
+     "home": "Club Africain",
+     "away": "MC Alger",
+     "kickoff": "2026-12-19T16:00:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": null,
+     "away_ar": "مولودية الجزائر"
+    },
+    "b": {
+     "game_id": 4886675,
+     "home": "Club Africain Tunis",
+     "away": "MC Alger",
+     "kickoff": "2026-12-19T18:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "beIN SPORTS 5",
+       "name_ar": "بي إن سبورت 5",
+       "name_en": "beIN Sports MENA 5",
+       "channel_id": "beinsports5",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10810.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 5 HD",
+         "transponder_id": "es-hail-2-108100h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11054.2,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": null,
+         "service_name": "beIN Sports 5",
+         "transponder_id": "eutelsat-8-west-b-110542h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 7 West A",
+         "position": "7.3W",
+         "frequency": 12245.0,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 5 HD",
+         "transponder_id": "eutelsat-7-west-a-122452v",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": true
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports 5",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false
+      }
+     ],
+     "home_ar": "النادي الإفريقي",
+     "away_ar": "مولودية الجزائر"
+    },
+    "sim_home": 0.95,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401932149",
+     "home": "Maghreb As De Fès",
+     "away": "Horoya",
+     "kickoff": "2026-12-19T19:00:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4886671,
+     "home": "Maghreb Fès",
+     "away": "Horoya AC",
+     "kickoff": "2026-12-19T21:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "beIN SPORTS 5",
+       "name_ar": "بي إن سبورت 5",
+       "name_en": "beIN Sports MENA 5",
+       "channel_id": "beinsports5",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10810.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 5 HD",
+         "transponder_id": "es-hail-2-108100h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11054.2,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": null,
+         "service_name": "beIN Sports 5",
+         "transponder_id": "eutelsat-8-west-b-110542h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 7 West A",
+         "position": "7.3W",
+         "frequency": 12245.0,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 5 HD",
+         "transponder_id": "eutelsat-7-west-a-122452v",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": true
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports 5",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false
+      }
+     ],
+     "home_ar": "المغرب الفاسي",
+     "away_ar": "هورويا"
+    },
+    "sim_home": 0.786,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401932098",
+     "home": "AS FAR",
+     "away": "Azam FC",
+     "kickoff": "2026-12-19T19:00:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": null,
+     "away_ar": "أزام"
+    },
+    "b": {
+     "game_id": 4886718,
+     "home": "AS Far Rabat",
+     "away": "Azam FC",
+     "kickoff": "2026-12-19T21:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "beIN SPORTS 4",
+       "name_ar": "بي إن سبورت 4",
+       "name_en": "beIN Sports MENA 4",
+       "channel_id": "beinsports4",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11054.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 4 HD",
+         "transponder_id": "eutelsat-8-west-b-110542h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail 2",
+         "position": "26.0E",
+         "frequency": 11386.5,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "Irdeto 2 VideoGuard",
+         "service_name": "beIN Sports 4 HD",
+         "transponder_id": "es-hail-2-113865v",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 11390.0,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": null,
+         "transponder_id": null,
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true
+      },
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 11386.5,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN Sports 4 HD",
+       "transponder_id": "es-hail-2-113865v",
+       "primary": false
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 11390.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": null,
+       "transponder_id": null,
+       "primary": false
+      }
+     ],
+     "home_ar": "الجيش الملكي",
+     "away_ar": "أزام"
+    },
+    "sim_home": 0.95,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401878739",
+     "home": "Brighton & Hove Albion",
+     "away": "Ipswich Town",
+     "kickoff": "2026-12-20T14:00:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4741948,
+     "home": "Brighton",
+     "away": "Ipswich",
+     "kickoff": "2026-12-20T16:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "beIN SPORTS 1",
+       "name_ar": "بي إن سبورت 1",
+       "name_en": "beIN Sports MENA 1",
+       "channel_id": "beinsports1",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11013.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 1 HD",
+         "transponder_id": "eutelsat-8-west-b-110128h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Astra 1N",
+         "position": "19.2E",
+         "frequency": 12168.7,
+         "polarity": "V",
+         "symbol_rate": 29700,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "Nagravision 3 Viaccess 4.0",
+         "service_name": "BeIN Sport 1 HD",
+         "transponder_id": "astra-1n-121687v",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10810.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 1 HD",
+         "transponder_id": "es-hail-2-108100h",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 7 West A",
+         "position": "7.3W",
+         "frequency": 12245.2,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "BeIN Sport 1 HD",
+         "transponder_id": "eutelsat-7-west-a-122452v",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      },
+      {
+       "name": "beIN SPORTS Xtra 1",
+       "name_ar": "بي إن سبورت إكسترا 1",
+       "name_en": "beIN Sports Xtra 1",
+       "channel_id": "beinsportsxtra1",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 12604.5,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports Xtra 1 HD",
+         "transponder_id": "eutelsat-8-west-b-126045h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10810.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports Xtra 1 HD",
+         "transponder_id": "es-hail-2-108100h",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      },
+      {
+       "name": "beIN SPORTS 1 EN",
+       "name_ar": "بي إن سبورت 1 إنجليزية",
+       "name_en": "beIN SPORTS 1 EN",
+       "channel_id": "beinsportsen1",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Es'hail 2",
+         "position": "26.0E",
+         "frequency": 10850.0,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "Irdeto 2 VideoGuard",
+         "service_name": "beIN SPORTS EN 1",
+         "transponder_id": "es-hail-2-108500v",
+         "primary": true,
+         "verified": false
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false
+      },
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 12604.5,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 1 HD",
+       "transponder_id": "eutelsat-8-west-b-126045h",
+       "primary": true
+      },
+      {
+       "satellite": "Es'hail 2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Irdeto 2 VideoGuard",
+       "service_name": "beIN SPORTS EN 1",
+       "transponder_id": "es-hail-2-108500v",
+       "primary": true
+      }
+     ],
+     "home_ar": "برايتون",
+     "away_ar": "إبسويتش"
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401884697",
+     "home": "SC Freiburg",
+     "away": "VfB Stuttgart",
+     "kickoff": "2026-12-20T14:30:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4755305,
+     "home": "Freiburg",
+     "away": "Stuttgart",
+     "kickoff": "2026-12-20T16:30:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "MBC Shahid Sports",
+       "name_ar": "إم بي سي شاهد رياضة",
+       "name_en": "MBC Shahid Sports",
+       "channel_id": "shahid",
+       "platform": null,
+       "commentator": null,
+       "kind": "app",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [],
+     "home_ar": "فرايبورج",
+     "away_ar": "شتوتغارت"
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401932151",
+     "home": "Colombe Sportiv Du Dja Et Lobo",
+     "away": "Orlando Pirates",
+     "kickoff": "2026-12-20T16:00:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": null,
+     "away_ar": "أورلاندو بايرتس"
+    },
+    "b": {
+     "game_id": 4886673,
+     "home": "Colombe",
+     "away": "Orlando Pirates",
+     "kickoff": "2026-12-20T18:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "beIN SPORTS Xtra 5",
+       "name_ar": "بي إن سبورت إكسترا 5",
+       "name_en": "beIN Sports Xtra 5",
+       "channel_id": "beinsportsxtra5",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11013.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports Xtra 5",
+         "transponder_id": "eutelsat-8-west-b-110128h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10850.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports Xtra 5",
+         "transponder_id": "es-hail-2-108500h",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [
+      {
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 5",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10850.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports Xtra 5",
+       "transponder_id": "es-hail-2-108500h",
+       "primary": false
+      }
+     ],
+     "home_ar": "حمامة",
+     "away_ar": "أورلاندو بايرتس"
+    },
+    "sim_home": 0.95,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401884694",
+     "home": "1. FC Union Berlin",
+     "away": "TSG Hoffenheim",
+     "kickoff": "2026-12-20T16:30:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4755302,
+     "home": "Union Berlin",
+     "away": "Hoffenheim",
+     "kickoff": "2026-12-20T18:30:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "MBC Shahid Sports",
+       "name_ar": "إم بي سي شاهد رياضة",
+       "name_en": "MBC Shahid Sports",
+       "channel_id": "shahid",
+       "platform": null,
+       "commentator": null,
+       "kind": "app",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [],
+     "home_ar": "يونيون برلين",
+     "away_ar": "هوفنهايم"
+    },
+    "sim_home": 0.95,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401932115",
+     "home": "USM Alger",
+     "away": "Club Sportif Sfaxien",
+     "kickoff": "2026-12-20T19:00:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": "اتحاد العاصمة",
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4886715,
+     "home": "USM Alger",
+     "away": "CS Sfaxien",
+     "kickoff": "2026-12-20T21:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "تطبيق ثمانية · تطبيق",
+       "name_ar": "تطبيق ثمانية · تطبيق",
+       "name_en": null,
+       "channel_id": null,
+       "platform": null,
+       "commentator": null,
+       "kind": null,
+       "satellites": [],
+       "sources": []
+      }
+     ],
+     "satellites": [],
+     "home_ar": "اتحاد العاصمة",
+     "away_ar": "الصفاقسي"
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401900900",
+     "home": "Al Riyadh",
+     "away": "Al Hilal",
+     "kickoff": "2026-12-21T14:45:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4876161,
+     "home": "Al Riyadh SC",
+     "away": "Al Hilal Riyadh",
+     "kickoff": "2026-12-21T16:45:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "Thmanyah Channels",
+       "name_ar": "قنوات ثمانية",
+       "name_en": "Thmanyah Channels",
+       "channel_id": "thmanyahchannels",
+       "platform": "ثمانية",
+       "commentator": null,
+       "kind": "platform",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      },
+      {
+       "name": "Thmanyah App",
+       "name_ar": "تطبيق ثمانية",
+       "name_en": "Thmanyah App",
+       "channel_id": "thmanyahapp",
+       "platform": "ثمانية",
+       "commentator": null,
+       "kind": "app",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [],
+     "home_ar": "الرياض",
+     "away_ar": "الهلال"
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": "espn-401900903",
+     "home": "Al Ittihad",
+     "away": "Al Shabab",
+     "kickoff": "2026-12-21T17:00:00+00:00",
+     "source": "espn",
+     "channels": [],
+     "satellites": [],
+     "home_ar": null,
+     "away_ar": null
+    },
+    "b": {
+     "game_id": 4876160,
+     "home": "Ittihad Jeddah",
+     "away": "Al Shabab Riyadh",
+     "kickoff": "2026-12-21T19:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "Thmanyah Channels",
+       "name_ar": "قنوات ثمانية",
+       "name_en": "Thmanyah Channels",
+       "channel_id": "thmanyahchannels",
+       "platform": "ثمانية",
+       "commentator": null,
+       "kind": "platform",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      },
+      {
+       "name": "Thmanyah App",
+       "name_ar": "تطبيق ثمانية",
+       "name_en": "Thmanyah App",
+       "channel_id": "thmanyahapp",
+       "platform": "ثمانية",
+       "commentator": null,
+       "kind": "app",
+       "satellites": [],
+       "sources": [
+        "livefootballtv.info"
+       ]
+      }
+     ],
+     "satellites": [],
+     "home_ar": "الاتحاد",
+     "away_ar": "الشباب"
+    },
+    "sim_home": 0.95,
+    "sim_away": 0.95
+   }
+  ],
+  "null_ar_count": 16,
+  "null_ar": [
+   {
+    "game_id": "espn-401938809",
+    "side": "home",
+    "name": "Vancouver Whitecaps",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401938809",
+    "side": "away",
+    "name": "New England Revolution",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884695",
+    "side": "home",
+    "name": "Mainz",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884695",
+    "side": "away",
+    "name": "FC Cologne",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884692",
+    "side": "home",
+    "name": "SV Elversberg",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884692",
+    "side": "away",
+    "name": "Hamburg SV",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401878740",
+    "side": "home",
+    "name": "AFC Bournemouth",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401878740",
+    "side": "away",
+    "name": "Coventry City",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932153",
+    "side": "home",
+    "name": "Club Africain",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932149",
+    "side": "home",
+    "name": "Maghreb As De Fès",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932149",
+    "side": "away",
+    "name": "Horoya",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932098",
+    "side": "home",
+    "name": "AS FAR",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401878739",
+    "side": "home",
+    "name": "Brighton & Hove Albion",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401878739",
+    "side": "away",
+    "name": "Ipswich Town",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884697",
+    "side": "home",
+    "name": "SC Freiburg",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884697",
+    "side": "away",
+    "name": "VfB Stuttgart",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932151",
+    "side": "home",
+    "name": "Colombe Sportiv Du Dja Et Lobo",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932097",
+    "side": "home",
+    "name": "Réal Bamako",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932097",
+    "side": "away",
+    "name": "Associação Black Bulls",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884694",
+    "side": "home",
+    "name": "1. FC Union Berlin",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401884694",
+    "side": "away",
+    "name": "TSG Hoffenheim",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401932115",
+    "side": "away",
+    "name": "Club Sportif Sfaxien",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401882763",
+    "side": "home",
+    "name": "Deportivo",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900900",
+    "side": "home",
+    "name": "Al Riyadh",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900900",
+    "side": "away",
+    "name": "Al Hilal",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900903",
+    "side": "home",
+    "name": "Al Ittihad",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900903",
+    "side": "away",
+    "name": "Al Shabab",
+    "team_name_ar": null
+   }
+  ],
+  "no_channels": [
+   {
+    "game_id": "espn-401938809",
+    "home": "Vancouver Whitecaps",
+    "away": "New England Revolution",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401884695",
+    "home": "Mainz",
+    "away": "FC Cologne",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401884692",
+    "home": "SV Elversberg",
+    "away": "Hamburg SV",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401878740",
+    "home": "AFC Bournemouth",
+    "away": "Coventry City",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401932153",
+    "home": "Club Africain",
+    "away": "MC Alger",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401932149",
+    "home": "Maghreb As De Fès",
+    "away": "Horoya",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401932098",
+    "home": "AS FAR",
+    "away": "Azam FC",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401878739",
+    "home": "Brighton & Hove Albion",
+    "away": "Ipswich Town",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401884697",
+    "home": "SC Freiburg",
+    "away": "VfB Stuttgart",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401932151",
+    "home": "Colombe Sportiv Du Dja Et Lobo",
+    "away": "Orlando Pirates",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401932097",
+    "home": "Réal Bamako",
+    "away": "Associação Black Bulls",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401884694",
+    "home": "1. FC Union Berlin",
+    "away": "TSG Hoffenheim",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401932115",
+    "home": "USM Alger",
+    "away": "Club Sportif Sfaxien",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401882763",
+    "home": "Deportivo",
+    "away": "Real Madrid",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401900900",
+    "home": "Al Riyadh",
+    "away": "Al Hilal",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "espn-401900903",
+    "home": "Al Ittihad",
+    "away": "Al Shabab",
+    "source": "espn",
+    "channels": []
+   },
+   {
+    "game_id": "openligadb-83273",
+    "home": "FC Bayern München",
+    "away": "SV Werder Bremen",
+    "source": "openligadb",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-998918251",
+    "home": "Laci",
+    "away": "KF Tirana",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-393636906",
+    "home": "AF Elbasani",
+    "away": "Skenderbeu",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-961354546",
+    "home": "Teuta",
+    "away": "Dinamo City",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-132182337",
+    "home": "Partizani",
+    "away": "Vora",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-132686499",
+    "home": "Vllaznia",
+    "away": "Egnatia",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-208008276",
+    "home": "Rosario Central",
+    "away": "River Plate",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-450753440",
+    "home": "Colón (Santa Fe)",
+    "away": "Deportivo Madryn",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-313419175",
+    "home": "Auckland FC",
+    "away": "Sydney FC",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-407200187",
+    "home": "Central Coast Mariners FC",
+    "away": "Brisbane Roar FC",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-307086530",
+    "home": "Melbourne Victory",
+    "away": "Newcastle Jets",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-466862230",
+    "home": "Western Sydney Wanderers FC",
+    "away": "Wellington Phoenix",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-842127492",
+    "home": "Adelaide United FC",
+    "away": "Brisbane Roar FC",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-471988596",
+    "home": "Tirol",
+    "away": "Altach",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-414709393",
+    "home": "SK Rapid",
+    "away": "Ried",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-32708530",
+    "home": "Grazer AK",
+    "away": "Sturm Graz",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-599714740",
+    "home": "Salzburg",
+    "away": "Wolfsberger AC",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-20076427",
+    "home": "LASK",
+    "away": "Austria Vienna",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-575333399",
+    "home": "KV Kortrijk",
+    "away": "Lommel SK",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-5196283",
+    "home": "RAAL La Louvière",
+    "away": "Antwerp",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-130098156",
+    "home": "Waasland-Beveren",
+    "away": "Cercle Brugge KSV",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-401231820",
+    "home": "Zulte-Waregem",
+    "away": "Standard Liege",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-721930376",
+    "home": "Anderlecht",
+    "away": "Royal Charleroi SC",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-430091008",
+    "home": "Club Brugge",
+    "away": "KVC Westerlo",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-640975204",
+    "home": "KV Mechelen",
+    "away": "Union St.-Gilloise",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-689958100",
+    "home": "KAA Gent",
+    "away": "Sint-Truidense",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-453664594",
+    "home": "Hasselt",
+    "away": "Anderlecht U23",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-306285905",
+    "home": "Seraing",
+    "away": "Beerschot VA",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-538851645",
+    "home": "Francs Borains",
+    "away": "Patro Eisden",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-933711111",
+    "home": "Dender",
+    "away": "K. Lierse S.K.",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-902298216",
+    "home": "Sporting Lokeren",
+    "away": "Club Brugge KV U23",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-366917215",
+    "home": "Beerschot VA",
+    "away": "Club Brugge KV U23",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-131474026",
+    "home": "Al Hidd",
+    "away": "Malkia",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-489683668",
+    "home": "Sitra",
+    "away": "Manama Club",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-996848225",
+    "home": "Al Riffa",
+    "away": "Al Muharraq",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-34128653",
+    "home": "East Riffa",
+    "away": "Al Khalidiyah",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-37568778",
+    "home": "Siroki Brijeg",
+    "away": "Velez Mostar",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-408586244",
+    "home": "Zrinjski",
+    "away": "Sloga Meridian",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-727951456",
+    "home": "BSK Banja Luka",
+    "away": "Borac Banja Luka",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-628515797",
+    "home": "Zeljeznicar",
+    "away": "Radnik Bijeljina",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-79599866",
+    "home": "FK Sarajevo",
+    "away": "Celik Zenica",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-676647952",
+    "home": "Oriente Petrolero",
+    "away": "Real Oruro",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-838413665",
+    "home": "ABB",
+    "away": "Nacional Potosí",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-63329639",
+    "home": "Academia del Balompie",
+    "away": "Nacional Potosi",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-547136241",
+    "home": "GV San José",
+    "away": "Independiente Petrolero",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-493386077",
+    "home": "Real Tomayapo",
+    "away": "Universitario de Vinto",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-648528003",
+    "home": "Real Potosí",
+    "away": "Always Ready",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-287565033",
+    "home": "SA Bulo Bulo",
+    "away": "Bolivar",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-448169050",
+    "home": "San Antonio Bulo Bulo",
+    "away": "Bolívar",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "open_matchday-410359646",
+    "home": "Mineros Potosi",
+    "away": "Academia del Balompie",
+    "source": "open_matchday",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-672976466",
+    "home": "SC Paderborn 07",
+    "away": "SV 07 Elversberg",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-469762982",
+    "home": "SV Werder Bremen",
+    "away": "Bayer 04 Leverkusen",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-972103960",
+    "home": "VfB Stuttgart",
+    "away": "1. FC Union Berlin",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-141040501",
+    "home": "Borussia Dortmund",
+    "away": "FC Augsburg",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-622396340",
+    "home": "Hamburger SV",
+    "away": "FC Schalke 04",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-987236106",
+    "home": "1. FSV Mainz 05",
+    "away": "SC Freiburg",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-716025395",
+    "home": "1. FC Köln",
+    "away": "RB Leipzig",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-535254294",
+    "home": "TSG 1899 Hoffenheim",
+    "away": "FC Bayern München",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-889060939",
+    "home": "Borussia Mönchengladbach",
+    "away": "Eintracht Frankfurt",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-994743431",
+    "home": "FC Schalke 04",
+    "away": "Borussia Mönchengladbach",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-38833892",
+    "home": "SC Freiburg",
+    "away": "VfB Stuttgart",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-245343230",
+    "home": "1. FC Union Berlin",
+    "away": "TSG 1899 Hoffenheim",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-1109471",
+    "home": "Sunderland AFC",
+    "away": "Nottingham Forest FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-945366630",
+    "home": "Crystal Palace FC",
+    "away": "Manchester United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-418278623",
+    "home": "Hull City AFC",
+    "away": "Tottenham Hotspur FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-513342098",
+    "home": "Brighton & Hove Albion FC",
+    "away": "Everton FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-563679761",
+    "home": "Ipswich Town FC",
+    "away": "Newcastle United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-778735724",
+    "home": "Coventry City FC",
+    "away": "Aston Villa FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-308361718",
+    "home": "Arsenal FC",
+    "away": "AFC Bournemouth",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-219306617",
+    "home": "Manchester City FC",
+    "away": "Chelsea FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-625594697",
+    "home": "Liverpool FC",
+    "away": "Leeds United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-840421012",
+    "home": "Fulham FC",
+    "away": "Brentford FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-834329913",
+    "home": "Brighton & Hove Albion FC",
+    "away": "Ipswich Town FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-790622324",
+    "home": "Nottingham Forest FC",
+    "away": "Everton FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-142548364",
+    "home": "Sunderland AFC",
+    "away": "Crystal Palace FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-793027718",
+    "home": "Arsenal FC",
+    "away": "Manchester United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-60454560",
+    "home": "Chelsea FC",
+    "away": "Aston Villa FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-120851017",
+    "home": "Preston North End FC",
+    "away": "Middlesbrough FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-412571889",
+    "home": "Queens Park Rangers FC",
+    "away": "Watford FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-649072212",
+    "home": "Stoke City FC",
+    "away": "West Bromwich Albion FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-998658287",
+    "home": "Charlton Athletic FC",
+    "away": "Swansea City AFC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-784082718",
+    "home": "West Ham United FC",
+    "away": "Bristol City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-674364978",
+    "home": "Lincoln City FC",
+    "away": "Norwich City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-177095006",
+    "home": "Blackburn Rovers FC",
+    "away": "Derby County FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-622927975",
+    "home": "Portsmouth FC",
+    "away": "Birmingham City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-325541663",
+    "home": "Sheffield United FC",
+    "away": "Burnley FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-279982508",
+    "home": "Wolverhampton Wanderers FC",
+    "away": "Millwall FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-882114422",
+    "home": "Cardiff City FC",
+    "away": "Southampton FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-240456249",
+    "home": "West Bromwich Albion FC",
+    "away": "Sheffield United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-984163723",
+    "home": "Bristol City FC",
+    "away": "Cardiff City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-998556694",
+    "home": "Millwall FC",
+    "away": "Charlton Athletic FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-104109905",
+    "home": "Birmingham City FC",
+    "away": "West Ham United FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-240883301",
+    "home": "Swansea City AFC",
+    "away": "Preston North End FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-115575750",
+    "home": "Watford FC",
+    "away": "Bolton Wanderers FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-75293247",
+    "home": "Middlesbrough FC",
+    "away": "Portsmouth FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-667795892",
+    "home": "Norwich City FC",
+    "away": "Wolverhampton Wanderers FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-274839624",
+    "home": "Burnley FC",
+    "away": "Stoke City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-417552559",
+    "home": "Derby County FC",
+    "away": "Lincoln City FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-81742327",
+    "home": "Wrexham AFC",
+    "away": "Queens Park Rangers FC",
+    "source": "openfootball_json",
+    "channels": null
+   },
+   {
+    "game_id": "openfootball_json-240101754",
+    "home": "Southampton FC",
+    "away": "Blackburn Rovers FC",
+    "source": "openfootball_json",
+    "channels": null
+   }
+  ],
+  "att0": [
+   "espn-401938809",
+   "espn-401884695",
+   "espn-401884692",
+   4741949,
+   "espn-401878740",
+   4750743,
+   4886717,
+   "espn-401932153",
+   4732583,
+   4755304,
+   4755306,
+   4741944,
+   4741946,
+   4750742,
+   4886674,
+   4886719,
+   4886721,
+   "espn-401932149",
+   "espn-401932098",
+   4732585,
+   4741945,
+   4750745,
+   4755307,
+   4886672,
+   4732584,
+   4750747,
+   4732589,
+   "espn-401878739",
+   "espn-401884697",
+   4750744,
+   "espn-401932151",
+   "espn-401932097",
+   4732581,
+   4732582,
+   4741942,
+   4741943,
+   "espn-401884694",
+   4750749,
+   4886677,
+   4886720,
+   4741950,
+   "espn-401932115",
+   4732587,
+   4750746,
+   4750752,
+   "espn-401882763",
+   4755301,
+   4732590,
+   "espn-401900900",
+   "espn-401900903",
+   4741947,
+   4750750
+  ],
+  "ghm": [],
+  "keys_sample": [
+   "attendance",
+   "away",
+   "away_ar",
+   "away_logo",
+   "away_score",
+   "channel",
+   "channel_ar",
+   "channel_en",
+   "channels",
+   "commentator",
+   "commentator_ar",
+   "competition",
+   "competition_ar",
+   "countdown_seconds",
+   "country_ar",
+   "espn_id",
+   "field_sources",
+   "game_id",
+   "home",
+   "home_ar",
+   "home_logo",
+   "home_score",
+   "kickoff",
+   "lineups_available",
+   "referee",
+   "satellites",
+   "source",
+   "source_id",
+   "status",
+   "venue",
+   "venue_ar"
+  ],
+  "rich_sample": {
+   "game_id": 4741949,
+   "competition": "Premier League",
+   "competition_ar": "الدوري الإنجليزي",
+   "country_ar": "إنجلترا",
+   "home": "Brentford",
+   "away": "Newcastle United",
+   "home_ar": "برينتفورد",
+   "away_ar": "نيوكاسل يونايتد",
+   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/63",
+   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/116",
+   "kickoff": "2026-12-19T14:30:00+02:00",
+   "status": "scheduled",
+   "countdown_seconds": 116622,
+   "channel": "بي إن سبورت 1",
+   "channel_ar": null,
+   "commentator": null,
+   "commentator_ar": null,
+   "satellites": "list[4]",
+   "channels": "list[1]",
+   "venue": "Gtech Community Stadium",
+   "venue_ar": "جيتك كوميونيتي ستاديوم",
+   "referee": "Thomas Bramall",
+   "referee_ar": "توماس برامال",
+   "lineups_available": true,
+   "expected_lineups": {
+    "home": {
+     "formation": "4-2-3-1",
+     "status": "predicted",
+     "starters": []
+    },
+    "away": {
+     "formation": "4-3-3",
+     "status": "predicted",
+     "starters": []
+    }
+   },
+   "source": "365scores.com",
+   "referee_ar_source": "worker:match_center",
+   "field_sources": {
+    "lineups_sportmonks": "sportmonks",
+    "sportmonks": "sportmonks"
+   },
+   "lineups_sportmonks": {
+    "home": 11,
+    "away": 11,
+    "source": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722051,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-19 12:30:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-18T10:41:02+02:00",
+    "venue": {
+     "id": 338817,
+     "name": "Gtech Community Stadium",
+     "city_name": "Brentford",
+     "capacity": 17250,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/core/venues/1/338817.png"
+    },
+    "lineups": {
+     "home": [
+      {
+       "player_id": 896225,
+       "name": "Caoimhín Kelleher",
+       "number": 1,
+       "position_id": 24,
+       "formation_field": "1:1",
+       "formation_position": 1,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/1/896225.png"
+      },
+      {
+       "player_id": 11658171,
+       "name": "Sepp van den Berg",
+       "number": 4,
+       "position_id": 25,
+       "formation_field": "2:3",
+       "formation_position": 4,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/27/11658171.png"
+      },
+      {
+       "player_id": 37509395,
+       "name": "Yegor Yarmolyuk",
+       "number": 6,
+       "position_id": 26,
+       "formation_field": "2:2",
+       "formation_position": 3,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/19/37509395.png"
+      },
+      {
+       "player_id": 37407204,
+       "name": "Igor Thiago",
+       "number": 9,
+       "position_id": 27,
+       "formation_field": "5:1",
+       "formation_position": 11,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/4/37407204.png"
+      },
+      {
+       "player_id": 37543248,
+       "name": "Dango Ouattara",
+       "number": 11,
+       "position_id": 26,
+       "formation_field": "4:3",
+       "formation_position": 10,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/16/37543248.png"
+      },
+      {
+       "player_id": 37536953,
+       "name": "Mamadou Sangaré",
+       "number": 18,
+       "position_id": 26,
+       "formation_field": "3:1",
+       "formation_position": 6,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/25/37536953.png"
+      },
+      {
+       "player_id": 37392849,
+       "name": "Jaidon Anthony",
+       "number": 19,
+       "position_id": 26,
+       "formation_field": "4:1",
+       "formation_position": 8,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/17/37392849.png"
+      },
+      {
+       "player_id": 28552845,
+       "name": "Keane Lewis-Potter",
+       "number": 23,
+       "position_id": 25,
+       "formation_field": "2:4",
+       "formation_position": 5,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/13/28552845.png"
+      },
+      {
+       "player_id": 8449373,
+       "name": "Mikkel Damsgaard",
+       "number": 24,
+       "position_id": 26,
+       "formation_field": "4:2",
+       "formation_position": 9,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/29/8449373.png"
+      },
+      {
+       "player_id": 36633,
+       "name": "Vitaly Janelt",
+       "number": 27,
+       "position_id": 26,
+       "formation_field": "3:2",
+       "formation_position": 7,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/25/36633.png"
+      },
+      {
+       "player_id": 37600942,
+       "name": "Michael Kayode",
+       "number": 33,
+       "position_id": 25,
+       "formation_field": "2:1",
+       "formation_position": 2,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/14/37600942.png"
+      }
+     ],
+     "away": [
+      {
+       "player_id": 37459072,
+       "name": "Lewis Hall",
+       "number": 3,
+       "position_id": 25,
+       "formation_field": "2:1",
+       "formation_position": 5,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/0/37459072.png"
+      },
+      {
+       "player_id": 23269737,
+       "name": "Nico González",
+       "number": 6,
+       "position_id": 26,
+       "formation_field": "3:2",
+       "formation_position": 7,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/9/23269737.png"
+      },
+      {
+       "player_id": 10601,
+       "name": "Harvey Barnes",
+       "number": 11,
+       "position_id": 26,
+       "formation_field": "4:1",
+       "formation_position": 11,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/9/10601.png"
+      },
+      {
+       "player_id": 21762216,
+       "name": "Malick Thiaw",
+       "number": 12,
+       "position_id": 25,
+       "formation_field": "2:3",
+       "formation_position": 3,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/8/21762216.png"
+      },
+      {
+       "player_id": 37652750,
+       "name": "Matías Fernández-Pardo",
+       "number": 20,
+       "position_id": 27,
+       "formation_field": "4:2",
+       "formation_position": 10,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/14/37652750.png"
+      },
+      {
+       "player_id": 24816824,
+       "name": "Lukas Hornicek",
+       "number": 21,
+       "position_id": 24,
+       "formation_field": "1:1",
+       "formation_position": 1,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/24/24816824.png"
+      },
+      {
+       "player_id": 3071,
+       "name": "Jacob Murphy",
+       "number": 23,
+       "position_id": 26,
+       "formation_field": "4:3",
+       "formation_position": 9,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/31/3071.png"
+      },
+      {
+       "player_id": 2815,
+       "name": "Dan Burn",
+       "number": 33,
+       "position_id": 25,
+       "formation_field": "2:2",
+       "formation_position": 4,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/31/2815.png"
+      },
+      {
+       "player_id": 22493645,
+       "name": "Amar Dedic",
+       "number": 37,
+       "position_id": 25,
+       "formation_field": "2:4",
+       "formation_position": 2,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/13/22493645.png"
+      },
+      {
+       "player_id": 11705406,
+       "name": "Jacob Ramsey",
+       "number": 41,
+       "position_id": 26,
+       "formation_field": "3:1",
+       "formation_position": 8,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/30/11705406.png"
+      },
+      {
+       "player_id": 37581796,
+       "name": "Lewis Miley",
+       "number": 67,
+       "position_id": 26,
+       "formation_field": "3:3",
+       "formation_position": 6,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/4/37581796.png"
+      }
+     ]
+    }
+   },
+   "espn_id": "401879203",
+   "attendance": 0
+  }
+ },
+ "results_recent.json": {
+  "total": 86,
+  "espn": 16,
+  "pairs": [
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": 4828835,
+     "home": "SC Braga",
+     "away": "KF Egnatia",
+     "kickoff": "2026-12-17T22:00:00+02:00",
+     "source": "365scores.com",
+     "channels": null,
+     "satellites": [],
+     "home_ar": "براغا",
+     "away_ar": "إغناتيا"
+    },
+    "b": {
+     "game_id": "espn-401915614",
+     "home": "Braga",
+     "away": "Egnatia",
+     "kickoff": "2026-12-17T20:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": 4828845,
+     "home": "FC Nordsjælland",
+     "away": "KuPS",
+     "kickoff": "2026-12-17T22:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "منصة TOD",
+       "name_ar": "منصة TOD",
+       "name_en": null,
+       "channel_id": null,
+       "platform": null,
+       "commentator": "تعليق انجليزي",
+       "kind": null,
+       "satellites": [],
+       "sources": []
+      }
+     ],
+     "satellites": [],
+     "home_ar": "نوردشيلاند",
+     "away_ar": "كوبس"
+    },
+    "b": {
+     "game_id": "espn-401915729",
+     "home": "FC Nordsjælland",
+     "away": "KuPS Kuopio",
+     "kickoff": "2026-12-17T20:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": "نوردشيلاند",
+     "away_ar": null
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": 4828847,
+     "home": "FC Midtjylland",
+     "away": "HNK Hajduk Split",
+     "kickoff": "2026-12-17T22:00:00+02:00",
+     "source": "365scores.com",
+     "channels": null,
+     "satellites": [],
+     "home_ar": "ميتيولاند",
+     "away_ar": "هايدوك سبليت"
+    },
+    "b": {
+     "game_id": "espn-401915730",
+     "home": "FC Midtjylland",
+     "away": "Hajduk Split",
+     "kickoff": "2026-12-17T20:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": "ميتيولاند",
+     "away_ar": null
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": 4828850,
+     "home": "Monaco",
+     "away": "Lincoln Red Imps",
+     "kickoff": "2026-12-17T22:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "beIN SPORTS 2",
+       "name_ar": "بي إن سبورت 2",
+       "name_en": "beIN SPORTS 2",
+       "channel_id": "beinsports2",
+       "platform": null,
+       "commentator": "منتصر الأزهري",
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11013.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 2 HD",
+         "transponder_id": "eutelsat-8-west-b-110128h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Astra 1P",
+         "position": "19.2E",
+         "frequency": 11856.7,
+         "polarity": "V",
+         "symbol_rate": 29700,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "Nagravision 3 Viaccess 4.0",
+         "service_name": "beIN Sport 2 HD",
+         "transponder_id": "astra-1p-118567v",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 10810.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 2 HD",
+         "transponder_id": "es-hail-2-108100h",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Eutelsat 7 West A",
+         "position": "7.3W",
+         "frequency": 12245.2,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sport 2 HD",
+         "transponder_id": "eutelsat-7-west-a-122452v",
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "channels.json"
+       ]
+      }
+     ],
+     "satellites": [],
+     "home_ar": "موناكو",
+     "away_ar": "لينكولن ريد إمبس"
+    },
+    "b": {
+     "game_id": "espn-401915627",
+     "home": "AS Monaco",
+     "away": "Lincoln Red Imps",
+     "kickoff": "2026-12-17T20:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": "لينكولن ريد إمبس"
+    },
+    "sim_home": 0.95,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": 4828851,
+     "home": "Ajax",
+     "away": "Getafe",
+     "kickoff": "2026-12-17T22:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "beIN SPORTS 4",
+       "name_ar": "بي إن سبورت 4",
+       "name_en": "beIN SPORTS 4",
+       "channel_id": "beinsports4",
+       "platform": null,
+       "commentator": "جواد بدة",
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Eutelsat 8 West B",
+         "position": "8.0W",
+         "frequency": 11054.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": "beIN Sports 4 HD",
+         "transponder_id": "eutelsat-8-west-b-110542h",
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail 2",
+         "position": "26.0E",
+         "frequency": 11386.5,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2",
+         "encryption": "Irdeto 2 VideoGuard",
+         "service_name": "beIN Sports 4 HD",
+         "transponder_id": "es-hail-2-113865v",
+         "primary": false,
+         "verified": true
+        },
+        {
+         "satellite": "Es'hail-2",
+         "position": "26.0E",
+         "frequency": 11390.0,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "2/3",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "encrypted",
+         "service_name": null,
+         "transponder_id": null,
+         "primary": false,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "channels.json"
+       ]
+      }
+     ],
+     "satellites": [],
+     "home_ar": "أياكس",
+     "away_ar": "خيتافي"
+    },
+    "b": {
+     "game_id": "espn-401915731",
+     "home": "Ajax Amsterdam",
+     "away": "Getafe",
+     "kickoff": "2026-12-17T20:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": "خيتافي"
+    },
+    "sim_home": 0.95,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": 4789397,
+     "home": "Al Hilal Riyadh",
+     "away": "Abha Club",
+     "kickoff": "2026-12-17T18:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "ثمانية 1",
+       "name_ar": "ثمانية 1",
+       "name_en": "Thmanyah.1",
+       "channel_id": "thmanyah1",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Arabsat Badr 8",
+         "position": "26.0E",
+         "frequency": 11919.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "3/4",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "clear",
+         "service_name": null,
+         "transponder_id": null,
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Badr 8",
+         "position": "26.0E",
+         "frequency": 12016.2,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "3/4",
+         "standard": "DVB-S2",
+         "encryption": "Clear",
+         "service_name": "Thmanyah 1",
+         "transponder_id": "badr-8-120162v",
+         "primary": true,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "channels.json"
+       ]
+      }
+     ],
+     "satellites": [],
+     "home_ar": "الهلال",
+     "away_ar": "أبها"
+    },
+    "b": {
+     "game_id": "espn-401900850",
+     "home": "Al Hilal",
+     "away": "Abha",
+     "kickoff": "2026-12-17T16:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "sim_home": 0.95,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": 4789395,
+     "home": "Al Riyadh SC",
+     "away": "Ittihad Jeddah",
+     "kickoff": "2026-12-17T16:45:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "ثمانية 1",
+       "name_ar": "ثمانية 1",
+       "name_en": "Thmanyah.1",
+       "channel_id": "thmanyah1",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Arabsat Badr 8",
+         "position": "26.0E",
+         "frequency": 11919.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "3/4",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "clear",
+         "service_name": null,
+         "transponder_id": null,
+         "primary": true,
+         "verified": true
+        },
+        {
+         "satellite": "Badr 8",
+         "position": "26.0E",
+         "frequency": 12016.2,
+         "polarity": "V",
+         "symbol_rate": 27500,
+         "fec": "3/4",
+         "standard": "DVB-S2",
+         "encryption": "Clear",
+         "service_name": "Thmanyah 1",
+         "transponder_id": "badr-8-120162v",
+         "primary": true,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "channels.json"
+       ]
+      }
+     ],
+     "satellites": [],
+     "home_ar": "الرياض",
+     "away_ar": "الاتحاد"
+    },
+    "b": {
+     "game_id": "espn-401900848",
+     "home": "Al Riyadh",
+     "away": "Al Ittihad",
+     "kickoff": "2026-12-17T14:45:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "sim_home": 1,
+    "sim_away": 0.95
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": 4789394,
+     "home": "Al Shabab Riyadh",
+     "away": "NEOM SC",
+     "kickoff": "2026-12-16T16:45:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "ثمانية 2",
+       "name_ar": "ثمانية 2",
+       "name_en": "Thmanyah.2",
+       "channel_id": "thmanyah2",
+       "platform": null,
+       "commentator": null,
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Arabsat Badr 8",
+         "position": "26.0E",
+         "frequency": 11919.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "3/4",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "clear",
+         "service_name": null,
+         "transponder_id": null,
+         "primary": true,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "channels.json"
+       ]
+      }
+     ],
+     "satellites": [],
+     "home_ar": "الشباب",
+     "away_ar": "نيوم"
+    },
+    "b": {
+     "game_id": "espn-401900847",
+     "home": "Al Shabab",
+     "away": "Neom SC",
+     "kickoff": "2026-12-16T14:45:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": "نيوم"
+    },
+    "sim_home": 0.95,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": 4789401,
+     "home": "Al Ahli Jeddah",
+     "away": "Al Ettifaq",
+     "kickoff": "2026-12-15T19:00:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "منصة ثمانية",
+       "name_ar": "منصة ثمانية",
+       "name_en": null,
+       "channel_id": null,
+       "platform": null,
+       "commentator": "جعفر الصليح",
+       "kind": null,
+       "satellites": [],
+       "sources": []
+      }
+     ],
+     "satellites": [],
+     "home_ar": "أهلي جدة",
+     "away_ar": "الاتفاق"
+    },
+    "b": {
+     "game_id": "espn-401900854",
+     "home": "Al Ahli",
+     "away": "Al Ettifaq",
+     "kickoff": "2026-12-15T17:00:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": "الاتفاق"
+    },
+    "sim_home": 0.95,
+    "sim_away": 1
+   },
+   {
+    "diff_min": 0.0,
+    "a": {
+     "game_id": 4789398,
+     "home": "Al Hazm",
+     "away": "Qadisiya",
+     "kickoff": "2026-12-15T16:50:00+02:00",
+     "source": "365scores.com",
+     "channels": [
+      {
+       "name": "ثمانية 2",
+       "name_ar": "ثمانية 2",
+       "name_en": "Thmanyah.2",
+       "channel_id": "thmanyah2",
+       "platform": null,
+       "commentator": "ماهر المصطفى",
+       "kind": "tv",
+       "satellites": [
+        {
+         "satellite": "Arabsat Badr 8",
+         "position": "26.0E",
+         "frequency": 11919.0,
+         "polarity": "H",
+         "symbol_rate": 27500,
+         "fec": "3/4",
+         "standard": "DVB-S2 8PSK",
+         "encryption": "clear",
+         "service_name": null,
+         "transponder_id": null,
+         "primary": true,
+         "verified": true
+        }
+       ],
+       "sources": [
+        "channels.json"
+       ]
+      }
+     ],
+     "satellites": [],
+     "home_ar": "الحزم",
+     "away_ar": "القادسية"
+    },
+    "b": {
+     "game_id": "espn-401900851",
+     "home": "Al Hazem",
+     "away": "Al Qadsiah",
+     "kickoff": "2026-12-15T14:50:00+00:00",
+     "source": "espn",
+     "channels": null,
+     "satellites": null,
+     "home_ar": null,
+     "away_ar": null
+    },
+    "sim_home": 0.889,
+    "sim_away": 0.8
+   }
+  ],
+  "null_ar_count": 16,
+  "null_ar": [
+   {
+    "game_id": "espn-401915731",
+    "side": "home",
+    "name": "Ajax Amsterdam",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915627",
+    "side": "home",
+    "name": "AS Monaco",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915614",
+    "side": "home",
+    "name": "Braga",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915614",
+    "side": "away",
+    "name": "Egnatia",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915625",
+    "side": "away",
+    "name": "Sint-Truidense",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915730",
+    "side": "away",
+    "name": "Hajduk Split",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915729",
+    "side": "away",
+    "name": "KuPS Kuopio",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915619",
+    "side": "home",
+    "name": "Inter D'Escaldes",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915619",
+    "side": "away",
+    "name": "AGF",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915617",
+    "side": "home",
+    "name": "Pafos",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915617",
+    "side": "away",
+    "name": "Heart of Midlothian",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915622",
+    "side": "home",
+    "name": "Red Star Belgrade",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915613",
+    "side": "home",
+    "name": "Universitatea Craiova",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401915613",
+    "side": "away",
+    "name": "F.C. København",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900850",
+    "side": "home",
+    "name": "Al Hilal",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900850",
+    "side": "away",
+    "name": "Abha",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900848",
+    "side": "home",
+    "name": "Al Riyadh",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900848",
+    "side": "away",
+    "name": "Al Ittihad",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900852",
+    "side": "home",
+    "name": "Al Fayha",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900852",
+    "side": "away",
+    "name": "Al Nassr",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900847",
+    "side": "home",
+    "name": "Al Shabab",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900854",
+    "side": "home",
+    "name": "Al Ahli",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900851",
+    "side": "home",
+    "name": "Al Hazem",
+    "team_name_ar": null
+   },
+   {
+    "game_id": "espn-401900851",
+    "side": "away",
+    "name": "Al Qadsiah",
+    "team_name_ar": null
+   }
+  ],
+  "no_channels": [
+   {
+    "game_id": 4828835,
+    "home": "SC Braga",
+    "away": "KF Egnatia",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": 4828837,
+    "home": "CS Universitatea Craiova",
+    "away": "FC Copenhagen",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": 4828839,
+    "home": "KAA Gent",
+    "away": "Brann",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": 4828840,
+    "home": "Inter Escaldes",
+    "away": "Aarhus",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": 4828842,
+    "home": "FK Jablonec",
+    "away": "FC Iberia 1999",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": 4828846,
+    "home": "Borac Banjaluka",
+    "away": "Riga",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": 4828847,
+    "home": "FC Midtjylland",
+    "away": "HNK Hajduk Split",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": 4828848,
+    "home": "FC Lugano",
+    "away": "STVV",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401915731",
+    "home": "Ajax Amsterdam",
+    "away": "Getafe",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401915627",
+    "home": "AS Monaco",
+    "away": "Lincoln Red Imps",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401915614",
+    "home": "Braga",
+    "away": "Egnatia",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401915625",
+    "home": "FC Lugano",
+    "away": "Sint-Truidense",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401915730",
+    "home": "FC Midtjylland",
+    "away": "Hajduk Split",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401915729",
+    "home": "FC Nordsjælland",
+    "away": "KuPS Kuopio",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401915619",
+    "home": "Inter D'Escaldes",
+    "away": "AGF",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401915617",
+    "home": "Pafos",
+    "away": "Heart of Midlothian",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401915622",
+    "home": "Red Star Belgrade",
+    "away": "Trabzonspor",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401915613",
+    "home": "Universitatea Craiova",
+    "away": "F.C. København",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401900850",
+    "home": "Al Hilal",
+    "away": "Abha",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401900848",
+    "home": "Al Riyadh",
+    "away": "Al Ittihad",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": 4906031,
+    "home": "Rayo Majadahonda",
+    "away": "Osasuna",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401900852",
+    "home": "Al Fayha",
+    "away": "Al Nassr",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401900847",
+    "home": "Al Shabab",
+    "away": "Neom SC",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401900854",
+    "home": "Al Ahli",
+    "away": "Al Ettifaq",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": "espn-401900851",
+    "home": "Al Hazem",
+    "away": "Al Qadsiah",
+    "source": "espn",
+    "channels": null
+   },
+   {
+    "game_id": 4741956,
+    "home": "Hull City",
+    "away": "Tottenham",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": 4804786,
+    "home": "Al Ahly SC",
+    "away": "Petrol Asyut",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": 4804784,
+    "home": "Zed FC",
+    "away": "Petrojet",
+    "source": "365scores.com",
+    "channels": null
+   },
+   {
+    "game_id": "openligadb-83269",
+    "home": "Hamburger SV",
+    "away": "FC Schalke 04",
+    "source": "openligadb",
+    "channels": null
+   },
+   {
+    "game_id": "openligadb-83264",
+    "home": "Borussia Dortmund",
+    "away": "FC Augsburg",
+    "source": "openligadb",
+    "channels": null
+   },
+   {
+    "game_id": "openligadb-83265",
+    "home": "VfB Stuttgart",
+    "away": "1. FC Union Berlin",
+    "source": "openligadb",
+    "channels": null
+   },
+   {
+    "game_id": "openligadb-83270",
+    "home": "1. FC Köln",
+    "away": "RB Leipzig",
+    "source": "openligadb",
+    "channels": null
+   },
+   {
+    "game_id": "openligadb-83272",
+    "home": "SC Paderborn 07",
+    "away": "SV 07 Elversberg",
+    "source": "openligadb",
+    "channels": null
+   },
+   {
+    "game_id": "openligadb-83268",
+    "home": "Borussia Mönchengladbach",
+    "away": "Eintracht Frankfurt",
+    "source": "openligadb",
+    "channels": null
+   },
+   {
+    "game_id": "openligadb-83267",
+    "home": "1. FSV Mainz 05",
+    "away": "SC Freiburg",
+    "source": "openligadb",
+    "channels": null
+   },
+   {
+    "game_id": "openligadb-83266",
+    "home": "TSG Hoffenheim",
+    "away": "FC Bayern München",
+    "source": "openligadb",
+    "channels": null
+   },
+   {
+    "game_id": "openligadb-83271",
+    "home": "SV Werder Bremen",
+    "away": "Bayer 04 Leverkusen",
+    "source": "openligadb",
+    "channels": null
+   }
+  ],
+  "att0": [
+   4828834,
+   4828838,
+   4828839,
+   4828841,
+   4828842,
+   4828844,
+   4828846,
+   4828849,
+   "espn-401915731",
+   "espn-401915627",
+   "espn-401915614",
+   "espn-401915625",
+   "espn-401915730",
+   "espn-401915729",
+   "espn-401915619",
+   "espn-401915617",
+   "espn-401915622",
+   "espn-401915613",
+   "espn-401900850",
+   "espn-401900852",
+   "espn-401900854",
+   "espn-401900851"
+  ],
+  "ghm": [],
+  "keys_sample": [
+   "attendance",
+   "away",
+   "away_ar",
+   "away_logo",
+   "away_score",
+   "channel",
+   "channel_ar",
+   "competition",
+   "competition_ar",
+   "country_ar",
+   "espn_id",
+   "game_id",
+   "goals",
+   "home",
+   "home_ar",
+   "home_logo",
+   "home_score",
+   "kickoff",
+   "lineup_source",
+   "lineups",
+   "lineups_available",
+   "referee",
+   "source",
+   "status",
+   "venue",
+   "venue_ar"
+  ],
+  "rich_sample": {
+   "game_id": 4828834,
+   "competition": "UEFA Conference League",
+   "competition_ar": "دوري المؤتمر الأوروبي",
+   "country_ar": "أوروبا",
+   "round": 6,
+   "stage": null,
+   "home": "Panathinaikos",
+   "away": "Brighton",
+   "home_ar": "باناثينايكوس",
+   "away_ar": "برايتون",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
+   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/38",
+   "kickoff": "2026-12-17T22:00:00+02:00",
+   "status": "finished",
+   "home_score": 1,
+   "away_score": 1,
+   "venue": "Olympiako Stadio Spyros Louis",
+   "venue_ar": "الملعب الأولمبي سبيروس لويس",
+   "referee": "Miloš Milanović",
+   "referee_ar": "ميلوش ميلانوفيتش",
+   "attendance": 0,
+   "channel": "beIN SPORTS 3",
+   "channel_ar": "بي إن سبورت 3",
+   "channel_en": "beIN SPORTS 3",
+   "commentator": "حسن العيدروس",
+   "commentator_ar": "حسن العيدروس",
+   "satellites": "list[0]",
+   "goals": "list[2]",
+   "cards": "list[4]",
+   "substitutions": "list[9]",
+   "statistics": {
+    "home": {
+     "possession": 44,
+     "expected_goals": 1.25,
+     "shots": 19,
+     "shots_on_target": 4,
+     "big_chances_created": 1,
+     "corners": 6,
+     "offsides": 2,
+     "passes_completed": 296,
+     "red_cards": 0,
+     "fouls": 11,
+     "yellow_cards": 2
+    },
+    "away": {
+     "possession": 56,
+     "expected_goals": 1.87,
+     "shots": 19,
+     "shots_on_target": 4,
+     "big_chances_created": 5,
+     "corners": 6,
+     "offsides": 3,
+     "passes_completed": 384,
+     "red_cards": 0,
+     "fouls": 21,
+     "yellow_cards": 2
+    },
+    "source": "365scores.com",
+    "updated_at": "2026-12-18T01:51:17.479637+02:00"
+   },
+   "lineup": null,
+   "source": "365scores.com",
+   "details_source": "madrid-live worker + 365scores (details)",
+   "details_checked_at": "2026-12-18T01:51:16.629073+02:00",
+   "channels": "list[1]",
+   "summary_text": "تعادل باناثينايكوس مع برايتون 1-1 — الأهداف: Charalampos Kostoulas (32') برايتون، Facundo Pellistri (62') باناثينايكوس",
+   "espn_id": "401915616"
+  }
+ }
+}
