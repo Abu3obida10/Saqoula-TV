@@ -1,0 +1,28 @@
+name: Peek A1b
+
+on:
+  push:
+    paths:
+      - '.github/workflows/pk-a1b.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run peek script
+        run: python3 tools/pk_a1.py
+      - name: Commit report
+        run: |
+          git config user.name saqoula-bot
+          git config user.email actions@users.noreply.github.com
+          rm -f .github/workflows/pk-a1.yml .github/workflows/pk-a1b.yml
+          git add peek-a1.md
+          git commit -m "docs: peek a1 [skip ci]" || true
+          git pull --rebase --autostash -X ours origin main || true
+          git push || (git pull --rebase --autostash -X ours origin main && git push)
