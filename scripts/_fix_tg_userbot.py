@@ -29,7 +29,7 @@ def build(m):
 
 n = len(list(pat.finditer(t)))
 t2 = pat.sub(build, t)
-assert n == 2, "expected 2 blocks, got %d" % n
+assert n == 1, "expected 1 block, got %d" % n
 assert "reset --soft" not in t2 and "git merge" not in t2
 assert "pull --rebase --autostash -X ours origin main" in t2
 Path(".github/wf_fix").mkdir(parents=True, exist_ok=True)
