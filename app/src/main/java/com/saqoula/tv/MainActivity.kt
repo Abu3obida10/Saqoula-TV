@@ -75,6 +75,7 @@ import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.FavoritesRepository
+import com.saqoula.tv.data.HomeAppsStore
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.LiveTicks
 import com.saqoula.tv.data.PrayerSettings
@@ -420,6 +421,8 @@ class MainActivity : ComponentActivity() {
         ScreenZoom.load(this)
         SaqoulaLook.load(this)
         FavoritesRepository.load(this)
+        // 0.90.x: تطبيقات الرئيسية اللي المستخدم ضافها بنفسه (SharedPreferences).
+        HomeAppsStore.load(this)
         // 0.65.0: تفضيلات الشاشة والبيانات (حجم الخط، الساعة، التحديث، الإشعارات).
         AppPrefs.load(this)
         // 0.65.0: إعدادات الصلوات من SharedPreferences (saqoula_prayer_settings).

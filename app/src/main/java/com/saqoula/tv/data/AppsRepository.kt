@@ -25,30 +25,10 @@ object AppsRepository {
     private const val ICON_SIZE_PX = 96
 
     /**
-     * 0.87.0: ترتيب التطبيقات المعروفة/الأكثر استخدامًا على شاشة TV — دول بياخدوا
-     * أول الصف، وباقي تطبيقات الجهاز بعدهم بالاسم. الترتيب ده للترتيب بس: مفيش أي
-     * تطبيق بيتعرض إلا لو هو متثبت فعلًا على الجهاز.
-     */
-    private val knownOrder = listOf(
-        "com.google.android.youtube.tv",
-        "com.google.android.youtube",
-        "com.netflix.ninja",
-        "com.shahid.mbc.androidtv",
-        "com.starzplay.tv",
-        "com.tod.tv",
-        "com.beinsports.androidtv",
-        "com.thmanyah.tv",
-        "com.ssc.tv",
-        "com.amazon.amazonvideo.factory.tv",
-        "com.google.android.apps.youtube.music",
-        "com.spotify.tv.android",
-        "com.android.vending",
-    )
-
-    /**
-     * 0.87.0: كل التطبيقات المتثبتة على الجهاز اللي ليها مدخل — سواء مدخل TV
+     * كل التطبيقات المتثبتة على الجهاز اللي ليها مدخل — سواء مدخل TV
      * (CATEGORY_LEANBACK_LAUNCHER) أو مدخل لانشر عادي (CATEGORY_LAUNCHER) — من
      * PackageManager نفسه، من غير تطبيقنا (com.saqoula.tv)، ومن غير أي قايمة ثابتة.
+     * الترتيب أبجدي عربي بالاسم بس — مفيش أي تطبيق «معروف» أو «مقترح» بياخد أول الصف.
      */
     fun launchableApps(context: Context): List<DeviceApp> {
         val manager = context.packageManager
@@ -80,26 +60,19 @@ object AppsRepository {
                 )
             }
         }
-        val order = knownOrder.withIndex().associate { (index, pkg) -> pkg to index }
         val collator = try {
             Collator.getInstance(Locale("ar", "EG"))
         } catch (error: Exception) {
             Collator.getInstance()
         }
         return found.values.sortedWith { a, b ->
-            val ka = order[a.packageName]
-            val kb = order[b.packageName]
-            when {
-                ka != null && kb != null -> ka.compareTo(kb)
-                ka != null -> -1
-                kb != null -> 1
-                else -> collator.compare(a.label, b.label)
-            }
+            val byLabel = collator.compare(a.label, b.label)
+            if (byLabel != 0) byLabel else a.packageName.compareTo(b.packageName)
         }
     }
 
     /**
-     * 0.87.0: يفتح التطبيق بـ getLaunchIntentForPackage الأول، وبالاحتياطي مدخل
+     * يفتح التطبيق بـ getLaunchIntentForPackage الأول، وبالاحتياطي مدخل
      * الـleanback لو التطبيق TV ما عندوش launch intent عادي.
      */
     fun launch(context: Context, packageName: String) {

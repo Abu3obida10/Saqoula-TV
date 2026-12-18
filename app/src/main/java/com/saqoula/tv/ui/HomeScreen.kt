@@ -502,16 +502,18 @@ fun HomeScreen(
     LaunchedEffect(Unit) {
         fixtureDetails = HomeFixtureDetails.load()
     }
-    val apps = remember { AppsRepository.launchableApps(context) }
 
     var cacheAge by remember { mutableStateOf<String?>(null) }
     var menuOpen by remember { mutableStateOf(false) }
     // 0.60.1: لوحة البحث من زرار البحث في الهيدر.
     var searchOpen by remember { mutableStateOf(false) }
+    // 0.90.x: شاشة «إضافة تطبيق» — المستخدم هو اللي بيختار تطبيقات الرئيسية.
+    var appsPickerOpen by remember { mutableStateOf(false) }
     // 0.58.0: الرجوع الأول بيقفل الدرج الجانبي لو مفتوح، وبعد كده بيتعامل
     // معاه المسار العام في MainActivity (رسالة الخروج على الرئيسية).
     BackHandler(enabled = menuOpen) { menuOpen = false }
     BackHandler(enabled = searchOpen) { searchOpen = false }
+    BackHandler(enabled = appsPickerOpen) { appsPickerOpen = false }
 
     val city = SaqoulaSettings.state.city
 
@@ -701,8 +703,9 @@ fun HomeScreen(
                         screenHeightDp = screenHeightDp,
                     ) {
                         HomeAppsRow(
-                            apps = apps,
                             context = context,
+                            pickerOpen = appsPickerOpen,
+                            onOpenPicker = { appsPickerOpen = true },
                         )
                     }
                     }
@@ -733,6 +736,13 @@ fun HomeScreen(
                 SearchOverlay(
                     onClose = { searchOpen = false },
                     onOpenRoute = onOpenRoute,
+                )
+            }
+
+            // 0.90.x: شاشة إضافة تطبيقات الرئيسية — فوق الرئيسية وشغالة بالريموت.
+            if (appsPickerOpen) {
+                HomeAppsPickerOverlay(
+                    onClose = { appsPickerOpen = false },
                 )
             }
 
