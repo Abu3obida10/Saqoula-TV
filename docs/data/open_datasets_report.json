@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-18T11:24:48+02:00",
+ "generated_at": "2026-12-18T11:29:00+02:00",
  "window": {
-  "from": "2026-12-11T11:24:48+02:00",
-  "to": "2026-12-25T11:24:48+02:00"
+  "from": "2026-12-11T11:29:00+02:00",
+  "to": "2026-12-25T11:29:00+02:00"
  },
  "sources": [
   {
@@ -428,16 +428,17 @@
    },
    "extracted": {
     "files_tested": 5,
-    "matches_extracted": 812,
-    "rows_window_merged": 13
+    "matches_extracted": 494,
+    "rows_window_merged": 4
    },
    "merged": {
-    "new_fixtures": 13,
-    "matched_fixtures": 16,
-    "fields_added": 16,
-    "skipped_outside_window": 791
+    "new_fixtures": 4,
+    "matched_fixtures": 12,
+    "fields_added": 12,
+    "skipped_outside_window": 484,
+    "skipped_past_no_score": 318
    },
-   "added_fields": 146,
+   "added_fields": 52,
    "notes": null
   },
   {
@@ -559,22 +560,22 @@
   "open_tested": 13,
   "open_ok": 12,
   "excluded_enterprise_paid_or_key": 20,
-  "added_fields_total": 1214,
-  "fixtures_count_now": 89,
+  "added_fields_total": 1120,
+  "fixtures_count_now": 78,
   "fixtures_results_count_now": 128,
   "results_recent_count_now": 128,
-  "fixtures_upcoming_count_now": 82,
+  "fixtures_upcoming_count_now": 71,
   "standings_rows_total": 1532
  },
  "cleanup_first_run": {
-  "removed_matches": 276,
+  "removed_matches": 191,
   "removed_rows": 4,
-  "removed_fields": 7
+  "removed_fields": 19
  },
  "fields_added_by_source": {
   "openligadb": 254,
   "open_matchday": 814,
-  "openfootball_json": 146
+  "openfootball_json": 52
  },
  "merge_stats": {
   "openligadb": {
@@ -611,11 +612,11 @@
    "skipped_outside_window": 0
   },
   "openfootball_json": {
-   "new_fixtures": 59,
+   "new_fixtures": 60,
    "new_results": 0,
-   "matched_fixtures": 56,
+   "matched_fixtures": 54,
    "matched_results": 0,
-   "fields_added": 531,
+   "fields_added": 540,
    "standings_fields_added": 0,
    "standings_rows_added": 0,
    "teams_fields_added": 0,
@@ -623,19 +624,20 @@
   }
  },
  "openfootball_fix_run": {
-  "at": "2026-12-18T11:25:06+02:00",
-  "removed_matches_or_rows": 118,
+  "at": "2026-12-18T11:29:20+02:00",
+  "removed_matches_or_rows": 120,
   "removed_fields": 0,
-  "added_fields": 146,
+  "added_fields": 52,
   "merge": {
-   "new_fixtures": 13,
+   "new_fixtures": 4,
    "new_results": 0,
-   "matched_fixtures": 16,
+   "matched_fixtures": 12,
    "matched_results": 0,
-   "fields_added": 16,
-   "skipped_outside_window": 791,
+   "fields_added": 12,
+   "skipped_outside_window": 484,
+   "skipped_past_no_score": 318,
    "files_tested": 5,
-   "matches_extracted": 812,
+   "matches_extracted": 494,
    "urls": 5
   }
  }
