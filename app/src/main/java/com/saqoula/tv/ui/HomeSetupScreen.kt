@@ -20,7 +20,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +39,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -68,12 +72,17 @@ object HomeLauncher {
     var overlayAllowed by mutableStateOf(false)
         private set
 
+    /** 0.90.27: true = خدمة «إمكانية الدخول» (TvHomeOverrideService) مفعّلة. */
+    var accessibilityActive by mutableStateOf(false)
+        private set
+
     fun refresh(context: Context) {
         val app = context.applicationContext
         isDefaultHome = runCatching {
             defaultHomePackage(app)?.equals(app.packageName, ignoreCase = true) == true
         }.getOrDefault(false)
         overlayAllowed = runCatching { Settings.canDrawOverlays(app) }.getOrDefault(false)
+        accessibilityActive = accessibilityEnabled(app)
     }
 
     /** مين اللانشر الافتراضي دلوقتي — بنقارن اسم الباكدج باسمنا. */
@@ -130,12 +139,17 @@ object HomeLauncher {
         )
     }
 
-    /** «إمكانية الدخول» — خدمة TvHomeOverrideService بتتفعّل من هنا. */
-    fun requestAccessibility(context: Context): Boolean = firstReachable(
-        context,
-        Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS),
-        Intent(Settings.ACTION_SETTINGS),
-    )
+    /** 0.90.27: «إمكانية الدخول» — بتفتح على شاشة الخدمة نفسها لو النظام قبل، وبعدها القايمة العادية. */
+    fun requestAccessibility(context: Context): Boolean {
+        val component = context.packageName + "/com.saqoula.tv.home.TvHomeOverrideService"
+        val details = Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS").apply {
+            putExtra(Intent.EXTRA_COMPONENT_NAME, component)
+        }
+        val list = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+            putExtra(Intent.EXTRA_COMPONENT_NAME, component)
+        }
+        return firstReachable(context, details, list, Intent(Settings.ACTION_SETTINGS))
+    }
 
     /** أول شاشة موجودة على الجهاز بنفتحها؛ اللي مش موجودة بنتخطاها من غير ما يقع. */
     private fun firstReachable(context: Context, vararg intents: Intent): Boolean {
@@ -211,7 +225,7 @@ CollapsibleBand(listState = listState) {
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "3 خطوات: الشاشة الرئيسية، الرسم فوق التطبيقات، وخدمة الدخول",
+                        text = "3 خطوات: إمكانية الدخول، الشاشة الرئيسية، والرسم فوق التطبيقات",
                         color = Muted,
                         fontSize = 10.sp,
                         maxLines = 1,
@@ -227,6 +241,18 @@ CollapsibleBand(listState = listState) {
                 contentPadding = PaddingValues(top = 0.dp),
                 verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             ) {
+                item {
+                    SetupStepCard(
+                        number = "★",
+                        title = "تفعيل الشاشة الرئيسية / إمكانية الدخول",
+                        done = accessibility,
+                        doneText = "✓ مفعّلة",
+                        notDoneText = "مش مفعّلة",
+                        hint = "اختصار مباشر يفتح شاشة «إمكانية الدخول» — فعّل Espi TV (TvHomeOverrideService) من القايمة، وبعدها الشاشة الرئيسية تفضل ثابتة.",
+                        actionLabel = "فتح إمكانية الدخول",
+                        onAction = { HomeLauncher.requestAccessibility(context) },
+                    )
+                }
                 item {
                     SetupStepCard(
                         number = "1",
@@ -252,8 +278,10 @@ CollapsibleBand(listState = listState) {
                         number = "3",
                         title = "خدمة الدخول",
                         done = accessibility,
+                        doneText = "✓ مفعّلة",
+                        notDoneText = "مش مفعّلة",
                         hint = "فعّلها من «إمكانية الدخول» عشان زر الهوم يرجع لـEspi TV من أي مكان.",
-                        actionLabel = "افتح إمكانية الدخول",
+                        actionLabel = "تفعيل إمكانية الدخول",
                         onAction = { HomeLauncher.requestAccessibility(context) },
                     )
                 }
@@ -278,6 +306,8 @@ private fun SetupStepCard(
     number: String,
     title: String,
     done: Boolean,
+    doneText: String = "✓ مفعّل",
+    notDoneText: String = "مش مفعّل",
     hint: String,
     actionLabel: String,
     onAction: () -> Unit,
@@ -312,7 +342,7 @@ private fun SetupStepCard(
                 modifier = Modifier.weight(1f),
             )
             Text(
-                text = if (done) "✓ مفعّل" else "مش مفعّل",
+                text = if (done) doneText else notDoneText,
                 color = if (done) Success else Muted,
                 fontSize = SaqoulaType.caption,
                 fontWeight = FontWeight.Bold,
@@ -327,5 +357,66 @@ private fun SetupStepCard(
             overflow = TextOverflow.Ellipsis,
         )
         ChipButton(label = actionLabel, onAction = onAction)
+    }
+}
+
+/** 0.90.27: حالة خدمة «إمكانية الدخول» — بتتحدث كل ثانية عشان الشاشة تعرض ✓ مفعّلة. */
+@Composable
+fun rememberAccessibilityActive(): Boolean {
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        while (true) {
+            HomeLauncher.refresh(context)
+            delay(1000L)
+        }
+    }
+    return HomeLauncher.accessibilityActive
+}
+
+/**
+ * 0.90.27: الاختصار البارز لتفعيل الشاشة الرئيسية / إمكانية الدخول.
+ * لو الخدمة مش مفعّلة بيعرض زر ذهبي بيفتح شاشة «إمكانية الدخول» على طول،
+ * ولو مفعّلة بيعرض ✓ مفعّلة.
+ */
+@Composable
+fun AccessibilityShortcut(
+    modifier: Modifier = Modifier,
+    compact: Boolean = false,
+    enabled: Boolean = rememberAccessibilityActive(),
+) {
+    val context = LocalContext.current
+    if (enabled) {
+        Text(
+            text = "✓ مفعّلة",
+            color = Success,
+            fontSize = if (compact) SaqoulaType.caption else SaqoulaType.body,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            softWrap = false,
+            modifier = modifier,
+        )
+        return
+    }
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    Box(
+        modifier = modifier
+            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .pressBounce()
+            .background(if (focused) SoftWhite else Gold, shape)
+            .border(2.dp, if (focused) SoftWhite else Gold, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { HomeLauncher.requestAccessibility(context) }
+            .padding(horizontal = if (compact) 8.dp else 12.dp, vertical = if (compact) 4.dp else 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = if (compact) "تفعيل إمكانية الدخول" else "تفعيل الشاشة الرئيسية / إمكانية الدخول",
+            color = Color(0xFF0E1626),
+            fontSize = if (compact) 11.sp else 12.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            softWrap = false,
+        )
     }
 }

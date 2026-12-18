@@ -133,6 +133,7 @@ fun SettingsScreen(
     val prefs = AppPrefs.state
     var sectionId by rememberSaveable { mutableStateOf(SECTIONS.first().id) }
     var note by remember { mutableStateOf<String?>(null) }
+    val accessibility = rememberAccessibilityActive()
 
     val listState = rememberLazyListState()
     rememberTvListFocus(listState)
@@ -200,6 +201,20 @@ fun SettingsScreen(
                     contentPadding = PaddingValues(top = 42.dp),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
+                    if (!accessibility && sectionId != "system") {
+                        item {
+                            SettingsCard(title = "إمكانية الدخول") {
+                                Text(
+                                    text = "الشاشة الرئيسية مش هتبقى ثابتة غير لما خدمة «إمكانية الدخول» تتفعّل. اضغط الزر وهتفتح شاشة النظام — فعّل Espi TV من القايمة.",
+                                    color = Muted,
+                                    fontSize = 10.sp,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                AccessibilityShortcut(enabled = accessibility)
+                            }
+                        }
+                    }
                     item {
                         when (sectionId) {
                             "prayer" -> PrayerSection(
@@ -218,6 +233,7 @@ fun SettingsScreen(
                                 onOpenDiagnostics = onOpenDiagnostics,
                                 onOpenAbout = onOpenAbout,
                                 onOpenHomeSetup = onOpenHomeSetup,
+                                accessibility = accessibility,
                             )
                         }
                     }
@@ -1199,6 +1215,7 @@ private fun SystemSection(
     onOpenDiagnostics: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenHomeSetup: () -> Unit = {},
+    accessibility: Boolean = false,
 ) {
     SettingsCard(title = "Espi TV شاشتك الرئيسية") {
         Text(
@@ -1208,6 +1225,7 @@ private fun SystemSection(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
+        AccessibilityShortcut(enabled = accessibility)
         ChipButton(label = "فعّل الشاشة الرئيسية", onAction = onOpenHomeSetup)
     }
 
