@@ -36,7 +36,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
+import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.H2HBlock
+import com.saqoula.tv.data.H2HMeeting
 import com.saqoula.tv.data.MatchPageExtras
 import com.saqoula.tv.data.StatPair
 import com.saqoula.tv.data.TeamResult
@@ -49,6 +51,7 @@ import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SoftWhite
+import java.util.Locale
 import kotlinx.coroutines.launch
 
 /**
@@ -100,7 +103,7 @@ fun LazyListScope.matchExtrasItems(
 
 @Composable
 private fun H2HSection(block: H2HBlock, homeName: String, awayName: String) {
-    ExtrasSection(title = "المواجهات") {
+    ExtrasSection(title = "وجه لوجه") {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -125,27 +128,118 @@ private fun H2HSection(block: H2HBlock, homeName: String, awayName: String) {
             }
         }
         block.meetings.take(5).forEach { meeting ->
-            val score = meeting.scoreLabel
-            val line = buildString {
-                if (meeting.dateLabel.isNotEmpty()) append(meeting.dateLabel).append(" · ")
-                append(meeting.homeAr.orEmpty())
-                if (score != null) append(" ").append(score)
-                append(" ").append(meeting.awayAr.orEmpty())
-                meeting.competitionAr?.let { competition ->
-                    append(" · ").append(competition)
-                }
-            }.trim()
-            Text(
-                text = line,
-                color = SoftWhite,
-                fontSize = ExtrasMetaSize,
-                lineHeight = ExtrasLine,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+            val line = h2hMeetingLine(meeting, homeName, awayName)
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-            )
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    text = ltr(meeting.dateLabel),
+                    color = Muted,
+                    fontSize = 10.sp,
+                    maxLines = 1,
+                    modifier = Modifier.width(62.dp),
+                )
+                Text(
+                    text = line.text,
+                    color = SoftWhite,
+                    fontSize = ExtrasMetaSize,
+                    lineHeight = ExtrasLine,
+                    maxLines = 1,
+                    modifier = Modifier.weight(1f),
+                )
+                if (line.result.isNotBlank()) {
+                    Text(
+                        text = line.result,
+                        color = line.color,
+                        fontSize = ExtrasMetaSize,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                    )
+                }
+            }
         }
     }
+}
+
+private data class H2HLine(
+    val text: String,
+    val result: String,
+    val color: Color,
+)
+
+private fun h2hNameKey(raw: String?): String {
+    if (raw == null) return ""
+    return raw.trim()
+        .lowercase(Locale.ROOT)
+        .replace(Regex("[\\u064B-\\u0652\\u0670\\u0640]"), "")
+        .replace('أ', 'ا')
+        .replace('إ', 'ا')
+        .replace('آ', 'ا')
+        .replace('ى', 'ي')
+        .replace('ة', 'ه')
+        .replace(Regex("[\\s\\p{P}\\p{S}]+"), "")
+        .let { if (it.length > 2 && it.startsWith("ال")) it.substring(2) else it }
+}
+
+private fun h2hNameMatches(first: String?, second: String?): Boolean {
+    val a = h2hNameKey(first)
+    val b = h2hNameKey(second)
+    if (a.isEmpty() || b.isEmpty()) return false
+    if (a == b) return true
+    val shorter = if (a.length <= b.length) a else b
+    val longer = if (a.length <= b.length) b else a
+    return shorter.length >= 3 && longer.contains(shorter)
+}
+
+private fun h2hMeetingLine(
+    meeting: H2HMeeting,
+    homeName: String,
+    awayName: String,
+): H2HLine {
+    val meetingHome = meeting.homeAr.orEmpty()
+    val meetingAway = meeting.awayAr.orEmpty()
+    val homeIsMeetingHome = h2hNameMatches(meetingHome, homeName)
+    val homeIsMeetingAway = h2hNameMatches(meetingAway, homeName)
+    val awayIsMeetingHome = h2hNameMatches(meetingHome, awayName)
+    val awayIsMeetingAway = h2hNameMatches(meetingAway, awayName)
+    val followHome = when {
+        homeIsMeetingHome && !homeIsMeetingAway -> true
+        homeIsMeetingAway && !homeIsMeetingHome -> false
+        awayIsMeetingAway && !awayIsMeetingHome -> true
+        awayIsMeetingHome && !awayIsMeetingAway -> false
+        else -> true
+    }
+    val opponentRaw = if (followHome) meetingAway else meetingHome
+    val opponent = ClubDirectory.arabicFor(opponentRaw)?.trim().orEmpty().ifBlank { opponentRaw }
+    val forGoals = if (followHome) meeting.scoreHome else meeting.scoreAway
+    val againstGoals = if (followHome) meeting.scoreAway else meeting.scoreHome
+    val score = if (forGoals != null && againstGoals != null) {
+        ltr("$forGoals - $againstGoals")
+    } else {
+        ""
+    }
+    val code = when {
+        forGoals == null || againstGoals == null -> "•"
+        forGoals > againstGoals -> "ف"
+        forGoals < againstGoals -> "خ"
+        else -> "ت"
+    }
+    val outcome = when (code) {
+        "ف" -> "فوز"
+        "خ" -> "خسارة"
+        "ت" -> "تعادل"
+        else -> ""
+    }
+    val color = when (code) {
+        "ف" -> WinGreen
+        "خ" -> LoseRed
+        else -> Muted
+    }
+    val text = if (score.isEmpty()) "ضد $opponent" else "ضد $opponent  $score"
+    val result = listOf(outcome, code).filter { it.isNotBlank() }.joinToString(" · ")
+    return H2HLine(text = text, result = result, color = color)
 }
 
 @Composable

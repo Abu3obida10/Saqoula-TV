@@ -1071,6 +1071,7 @@ def build_index(now: dt.datetime) -> int:
     # دمج ملخّص النتائج في fixtures.json من غير ما تتغير matches
     fixtures = load_json(FIXTURES_PATH, None)
     if isinstance(fixtures, dict):
+        fixtures["count"] = len(fixtures.get("matches") or [])
         fixtures["results"] = [slim_result(entry) for entry in result_matches]
         fixtures["results_count"] = len(result_matches)
         fixtures["results_window_days"] = PAST_DAYS

@@ -1,6 +1,7 @@
 package com.saqoula.tv.ui
 
 import androidx.compose.ui.graphics.Color
+import com.saqoula.tv.data.ClubDirectory
 import com.saqoula.tv.data.ClubMatch
 import com.saqoula.tv.data.TeamMatch
 import com.saqoula.tv.ui.theme.Gold
@@ -92,24 +93,65 @@ internal fun shortKickoff(kickoff: String?): String {
     }
 }
 
-/** سطر آخر مباراة من زاوية الفريق: ضد الخصم ونتيجته، ولون النتيجة. */
+/** سطر آخر مباراة من زاوية الفريق: الخصم الصحيح + النتيجة من منظوره + فوز/خسارة/تعادل. */
 internal data class TeamMatchLine(
     val date: String,
     val text: String,
     val result: String,
+    val outcome: String = "",
     val color: Color,
+    val selfMatch: Boolean = false,
 )
 
+private val teamWinColor = Color(0xFF3FA45B)
+private val teamLoseColor = Color(0xFFE23B3B)
+
+private fun teamNameKey(raw: String?): String {
+    if (raw == null) return ""
+    return raw.trim()
+        .lowercase(Locale.ROOT)
+        .replace(Regex("[\\u064B-\\u0652\\u0670\\u0640]"), "")
+        .replace('أ', 'ا')
+        .replace('إ', 'ا')
+        .replace('آ', 'ا')
+        .replace('ى', 'ي')
+        .replace('ة', 'ه')
+        .replace(Regex("[\\s\\p{P}\\p{S}]+"), "")
+        .let { if (it.length > 2 && it.startsWith("ال")) it.substring(2) else it }
+}
+
+private fun containsTeamKey(keys: List<String>, wanted: String): Boolean =
+    wanted.isNotEmpty() && keys.any { it == wanted }
+
 internal fun teamMatchLine(match: TeamMatch, teamName: String?): TeamMatchLine {
-    val isHome = teamName != null && match.home.trim().equals(teamName.trim(), ignoreCase = true)
+    val wanted = teamNameKey(teamName)
+    val homeKeys = listOfNotNull(match.homeNameAr, match.home)
+        .map(::teamNameKey)
+        .filter { it.isNotEmpty() }
+    val awayKeys = listOfNotNull(match.awayNameAr, match.away)
+        .map(::teamNameKey)
+        .filter { it.isNotEmpty() }
+    val homeIsUs = containsTeamKey(homeKeys, wanted)
+    val awayIsUs = containsTeamKey(awayKeys, wanted)
     val homeBlank = match.home.isBlank() && match.homeNameAr.isNullOrBlank()
     val awayBlank = match.away.isBlank() && match.awayNameAr.isNullOrBlank()
-    val opponent = when {
-        homeBlank -> matchTeamName(match.away, match.awayNameAr)
-        awayBlank -> matchTeamName(match.home, match.homeNameAr)
-        isHome -> matchTeamName(match.away, match.awayNameAr)
-        else -> matchTeamName(match.home, match.homeNameAr)
+    val betweenSidesSelf = homeKeys.any { it in awayKeys }
+    val isHome = when {
+        homeIsUs && !awayIsUs -> true
+        awayIsUs && !homeIsUs -> false
+        awayBlank && !homeBlank -> true
+        else -> false
     }
+    val rawOpponent = if (isHome) {
+        matchTeamName(match.away, match.awayNameAr)
+    } else {
+        matchTeamName(match.home, match.homeNameAr)
+    }
+    val translated = ClubDirectory.arabicFor(rawOpponent)?.trim().orEmpty().ifBlank { rawOpponent }
+    val opponent = translated.trim()
+    val opponentKey = teamNameKey(opponent)
+    val selfMatch = (homeIsUs && awayIsUs) || betweenSidesSelf ||
+        (wanted.isNotEmpty() && opponentKey == wanted)
     val forGoals = if (isHome) match.homeScore else match.awayScore
     val againstGoals = if (isHome) match.awayScore else match.homeScore
     val score = if (forGoals != null && againstGoals != null) ltr("$forGoals - $againstGoals") else ""
@@ -119,15 +161,23 @@ internal fun teamMatchLine(match: TeamMatch, teamName: String?): TeamMatchLine {
         forGoals < againstGoals -> "خ"
         else -> "ت"
     }
+    val outcome = when (result) {
+        "ف" -> "فوز"
+        "خ" -> "خسارة"
+        "ت" -> "تعادل"
+        else -> ""
+    }
     val color = when (result) {
-        "ف" -> Gold
-        "خ" -> Live
+        "ف" -> teamWinColor
+        "خ" -> teamLoseColor
         else -> Muted
     }
     return TeamMatchLine(
         date = shortKickoff(match.kickoff),
         text = if (score.isEmpty()) "ضد $opponent" else "ضد $opponent  $score",
         result = result,
+        outcome = outcome,
         color = color,
+        selfMatch = selfMatch,
     )
 }

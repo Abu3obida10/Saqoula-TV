@@ -38,7 +38,13 @@ data class H2HMeeting(
                 .getOrNull()
                 ?: runCatching { java.time.LocalDate.parse(raw.take(10)) }.getOrNull()
                 ?: return raw.take(10)
-            return "%02d/%02d/%04d".format(day.dayOfMonth, day.monthValue, day.year)
+            return String.format(
+                java.util.Locale.US,
+                "%02d/%02d/%04d",
+                day.dayOfMonth,
+                day.monthValue,
+                day.year,
+            )
         }
 
     /** «3 - 0» أو null لو النتيجة ناقصة. */

@@ -56,6 +56,10 @@ object TeamProfiles {
                     null
                 }
                 if (gf == null || ga == null) continue
+                if (opponent.isBlank()) continue
+                val ownKeys = listOf(name, label, nameAr).map { teamKey(it) }.filter { it.isNotEmpty() }
+                val opponentKey = teamKey(opponent)
+                if (opponentKey.isNotEmpty() && opponentKey in ownKeys) continue
                 val isHome = side == "home"
                 val kickoff = item.optString("kickoff").trim()
                     .ifBlank { item.optString("date").trim().ifBlank { null } }
@@ -101,6 +105,19 @@ object TeamProfiles {
             )
         }
         return rows
+    }
+
+    private fun teamKey(raw: String?): String {
+        val text = raw?.trim().orEmpty().lowercase()
+        if (text.isEmpty()) return ""
+        return text
+            .replace(Regex("[\\u064B-\\u0652\\u0670\\u0640]"), "")
+            .replace('أ', 'ا')
+            .replace('إ', 'ا')
+            .replace('آ', 'ا')
+            .replace('ى', 'ي')
+            .replace('ة', 'ه')
+            .replace(Regex("[\\s\\p{P}\\p{S}]+"), "")
     }
 
     private suspend fun load(file: String): String? {

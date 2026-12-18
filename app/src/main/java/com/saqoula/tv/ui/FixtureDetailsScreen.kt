@@ -1331,7 +1331,11 @@ private fun percentSuffix(stat: GameStatLine): String =
 
 @Composable
 private fun LastFiveColumn(teamName: String, matches: List<TeamMatch>, modifier: Modifier = Modifier) {
-    if (matches.isEmpty()) return
+    val lines = matches
+        .map { match -> teamMatchLine(match, teamName) }
+        .filterNot { line -> line.selfMatch }
+        .take(5)
+    if (lines.isEmpty()) return
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(1.dp)) {
         ShrinkText(
             text = refLtr(teamName),
@@ -1340,10 +1344,9 @@ private fun LastFiveColumn(teamName: String, matches: List<TeamMatch>, modifier:
             fontWeight = FontWeight.Bold,
             modifier = Modifier.fillMaxWidth(),
         )
-        matches.take(5).forEach { match ->
-            val line = teamMatchLine(match, teamName)
+        lines.forEach { line ->
             Row(
-                modifier = Modifier.fillMaxWidth().height(24.dp),
+                modifier = Modifier.fillMaxWidth().height(25.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -1352,7 +1355,7 @@ private fun LastFiveColumn(teamName: String, matches: List<TeamMatch>, modifier:
                     color = Muted,
                     maxFontSize = LabelSize,
                     minFontSize = 7.sp,
-                    modifier = Modifier.width(50.dp),
+                    modifier = Modifier.width(52.dp),
                 )
                 ShrinkText(
                     text = line.text,
@@ -1361,11 +1364,14 @@ private fun LastFiveColumn(teamName: String, matches: List<TeamMatch>, modifier:
                     minFontSize = 8.sp,
                     modifier = Modifier.weight(1f),
                 )
+                val resultLabel = listOf(line.outcome, line.result)
+                    .filter { it.isNotBlank() }
+                    .joinToString(" · ")
                 ShrinkText(
-                    text = line.result,
+                    text = resultLabel,
                     color = line.color,
                     maxFontSize = MetaSize,
-                    minFontSize = 9.sp,
+                    minFontSize = 8.sp,
                     fontWeight = FontWeight.Bold,
                 )
             }
