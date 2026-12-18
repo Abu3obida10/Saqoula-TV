@@ -73,10 +73,10 @@ android {
 val fontDir = layout.projectDirectory.dir("src/main/res/font")
 
 val fontSources: Map<String, String> = linkedMapOf(
-    "plex_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf",
-    "plex_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf",
-    "amiri_regular.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf",
-    "amiri_bold.ttf" to "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Bold.ttf",
+    "plex_regular.ttf" to "raw.githubusercontent.com [[personal-link-tjdntyt5h3xs-VEH9]]",
+    "plex_bold.ttf" to "raw.githubusercontent.com [[personal-link-fqxvm9e3uunh-FQWS]]",
+    "amiri_regular.ttf" to "raw.githubusercontent.com [[personal-link-lenbsvs8jxry-CW82]]",
+    "amiri_bold.ttf" to "raw.githubusercontent.com [[personal-link-vru58j88gn3d-J4M3]]",
 )
 
 val downloadFonts = tasks.register("downloadFonts") {
@@ -112,23 +112,23 @@ val adanDir = layout.projectDirectory.dir("src/main/res/raw")
 
 val adanSources: Map<String, List<String>> = linkedMapOf(
     "adan_makkah" to listOf(
-        "https://archive.org/download/AdhanMakkah1/AdhanMakkah.mp3",
-        "https://archive.org/download/AdhanMakkah2/AdhanMakkah2.mp3",
-        "https://archive.org/download/adhan-makkah/AdhanMakkah.mp3",
+        "archive.org [[personal-link-tvqsks2lyazb-S7PG]]",
+        "archive.org [[personal-link-5a3dm9jy87cl-7TDY]]",
+        "archive.org [[personal-link-t48x83y57w8t-T9VA]]",
     ),
     "adan_madinah" to listOf(
-        "https://archive.org/download/AdhanMadinah1/AdhanMadinah.mp3",
-        "https://archive.org/download/AdhanMadinah2/AdhanMadinah2.mp3",
-        "https://archive.org/download/adhan-madinah/AdhanMadinah.mp3",
+        "archive.org [[personal-link-enk97y9kk85e-KEZ6]]",
+        "archive.org [[personal-link-axfwjmhnd4zh-TC3N]]",
+        "archive.org [[personal-link-drbg5l7p2ztf-6HC4]]",
     ),
     "adan_misr" to listOf(
-        "https://archive.org/download/AdhanMisr1/AdhanMisr.mp3",
-        "https://archive.org/download/AdhanMisr2/AdhanMisr2.mp3",
-        "https://archive.org/download/AdhanMisr/AdhanMisr.mp3",
+        "archive.org [[personal-link-8h2jm7j34amj-FDXD]]",
+        "archive.org [[personal-link-trcu7tf5s34t-T9U3]]",
+        "archive.org [[personal-link-rmax79utznb7-WJHP]]",
     ),
     "adan_archive" to listOf(
-        "https://archive.org/download/AdhanArchive1/Adhan.mp3",
-        "https://archive.org/download/AdhanArchive2/Adhan.mp3",
+        "archive.org [[personal-link-nlfn9ym3uydr-M3LC]]",
+        "archive.org [[personal-link-7nw64sbf92jd-LF8T]]",
     ),
 )
 
