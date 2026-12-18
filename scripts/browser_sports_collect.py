@@ -228,6 +228,30 @@ def app_line(L,gid,home,away,src,proof,status,nowi):
     ao=((cur.get("away") or {}).get("starters") or []) if isinstance(cur.get("away"),dict) else []
     if len(ho)>=11 and len(home.get("starters") or [])<11: home=cur.get("home") or home
     if len(ao)>=11 and len(away.get("starters") or [])<11: away=cur.get("away") or away
+    def _keep_images(new_side, old_side):
+        old_by = {}
+        if isinstance(old_side, dict):
+            for bk in ("starters", "bench"):
+                for pl in old_side.get(bk) or []:
+                    if isinstance(pl, dict) and (pl.get("id") or pl.get("athlete_id")):
+                        old_by[str(pl.get("id") or pl.get("athlete_id"))] = pl
+        if isinstance(new_side, dict):
+            for bk in ("starters", "bench"):
+                for pl in new_side.get(bk) or []:
+                    if not isinstance(pl, dict):
+                        continue
+                    pid = str(pl.get("id") or pl.get("athlete_id") or "")
+                    old_pl = old_by.get(pid) or {}
+                    if not pl.get("image") and old_pl.get("image"):
+                        pl["image"] = old_pl.get("image")
+                    if not pl.get("name") and old_pl.get("name"):
+                        pl["name"] = old_pl.get("name")
+                    if not pl.get("number") and old_pl.get("number"):
+                        pl["number"] = old_pl.get("number")
+                    if not pl.get("position") and old_pl.get("position"):
+                        pl["position"] = old_pl.get("position")
+    _keep_images(home, cur.get("home"))
+    _keep_images(away, cur.get("away"))
     games[gid]={"status":status or cur.get("status"),"home":home,"away":away,"has_lineups":len(home.get("starters") or [])>=11 and len(away.get("starters") or [])>=11,"checked_at":nowi,"source":src,"proof":proof}
     return True
 def app_fields(e,f,src,proof):

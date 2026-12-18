@@ -1,0 +1,203 @@
+{
+  "updated_at": "2026-12-18T20:40:23.484462+02:00",
+  "issue": "تراجُع تغطية teams_rich في 19:46 + إيفان توني منسوب للأهلي المصري",
+  "cause": [
+    "collect_team_rich.py كان يستخدم athlete_id قبل id في lineups.json",
+    "load_lineups كان يطابق الأسماء العربية مباشرة فاختلط الأهلي المصري بأهلي جدة",
+    "collect_lineups.py كان يقلم lineups.json لمباريات النافذة (70 إلى 52)",
+    "teams_rich_report.json فقد teams_with_crest وحقول إثراء المزوّدين"
+  ],
+  "fixes": [
+    "id قبل athlete_id وربط الفريق من game_id عبر fixtures.json",
+    "دمج lineups القديمة واسترجاع الصور والشعارات",
+    "collect_lineups يحتفظ بالمباريات الحديثة 10 أيام وbrowser لا يمسح الصور",
+    "إرجاع teams_with_crest و crests_from_thesportsdb"
+  ],
+  "target_0713": {
+    "teams": 974,
+    "teams_with_table_numbers": 974,
+    "teams_with_recent_10": 963,
+    "teams_with_seasons_history": 187,
+    "teams_with_top_scorer": 155,
+    "teams_with_top_assister": 63,
+    "teams_with_squad": 188,
+    "teams_with_match_stats": 98,
+    "players": 2850,
+    "players_with_number": 1856,
+    "players_with_position": 1928,
+    "players_with_image": 2086,
+    "players_with_goals": 519,
+    "players_with_assists": 331,
+    "players_with_rating": 703,
+    "players_with_arabic_name": 2566,
+    "players_with_cards": 559,
+    "teams_with_crest": 922
+  },
+  "before_1946": {
+    "teams": 974,
+    "teams_with_table_numbers": 974,
+    "teams_with_recent_10": 963,
+    "teams_with_seasons_history": 187,
+    "teams_with_top_scorer": 158,
+    "teams_with_top_assister": 61,
+    "teams_with_squad": 180,
+    "teams_with_match_stats": 98,
+    "players": 2361,
+    "players_with_number": 1766,
+    "players_with_position": 1780,
+    "players_with_image": 1187,
+    "players_with_goals": 521,
+    "players_with_assists": 330,
+    "players_with_rating": 704,
+    "players_with_arabic_name": 2150,
+    "players_with_cards": 559,
+    "form_matches_total": 9219
+  },
+  "after": {
+    "teams": 974,
+    "teams_with_table_numbers": 974,
+    "teams_with_recent_10": 963,
+    "teams_with_seasons_history": 187,
+    "teams_with_top_scorer": 158,
+    "teams_with_top_assister": 63,
+    "teams_with_squad": 199,
+    "teams_with_match_stats": 98,
+    "players": 4239,
+    "players_with_number": 3266,
+    "players_with_position": 3316,
+    "players_with_image": 3033,
+    "players_with_goals": 522,
+    "players_with_assists": 331,
+    "players_with_rating": 704,
+    "players_with_arabic_name": 3958,
+    "players_with_cards": 559,
+    "form_matches_total": 9219,
+    "teams_with_crest": 973
+  },
+  "squad_sizes_before": {
+    "avg": 13.12,
+    "max": 43,
+    "min": 1
+  },
+  "squad_sizes_after": {
+    "avg": 21.3,
+    "max": 54,
+    "min": 1
+  },
+  "checks": {
+    "teams": {
+      "target_0713": 974,
+      "now": 974,
+      "ok": true
+    },
+    "teams_with_table_numbers": {
+      "target_0713": 974,
+      "now": 974,
+      "ok": true
+    },
+    "teams_with_recent_10": {
+      "target_0713": 963,
+      "now": 963,
+      "ok": true
+    },
+    "teams_with_seasons_history": {
+      "target_0713": 187,
+      "now": 187,
+      "ok": true
+    },
+    "teams_with_top_scorer": {
+      "target_0713": 155,
+      "now": 158,
+      "ok": true
+    },
+    "teams_with_top_assister": {
+      "target_0713": 63,
+      "now": 63,
+      "ok": true
+    },
+    "teams_with_squad": {
+      "target_0713": 188,
+      "now": 199,
+      "ok": true
+    },
+    "teams_with_match_stats": {
+      "target_0713": 98,
+      "now": 98,
+      "ok": true
+    },
+    "players": {
+      "target_0713": 2850,
+      "now": 4239,
+      "ok": true
+    },
+    "players_with_number": {
+      "target_0713": 1856,
+      "now": 3266,
+      "ok": true
+    },
+    "players_with_position": {
+      "target_0713": 1928,
+      "now": 3316,
+      "ok": true
+    },
+    "players_with_image": {
+      "target_0713": 2086,
+      "now": 3033,
+      "ok": true
+    },
+    "players_with_goals": {
+      "target_0713": 519,
+      "now": 522,
+      "ok": true
+    },
+    "players_with_assists": {
+      "target_0713": 331,
+      "now": 331,
+      "ok": true
+    },
+    "players_with_rating": {
+      "target_0713": 703,
+      "now": 704,
+      "ok": true
+    },
+    "players_with_arabic_name": {
+      "target_0713": 2566,
+      "now": 3958,
+      "ok": true
+    },
+    "players_with_cards": {
+      "target_0713": 559,
+      "now": 559,
+      "ok": true
+    },
+    "teams_with_crest": {
+      "target_0713": 922,
+      "now": 973,
+      "ok": true
+    }
+  },
+  "wrong_team_links": 0,
+  "duplicate_rosters": 0,
+  "sizes_before_bytes": {
+    "lineups.json": 850888,
+    "teams_rich.json": 1067327,
+    "team_form.json": 2421065,
+    "squads.json": 458758,
+    "players_rich.json": 1081033,
+    "teams_rich_report.json": 4891
+  },
+  "sizes_after_bytes": {
+    "lineups.json": 850888,
+    "teams_rich.json": 1069468,
+    "team_form.json": 2421065,
+    "squads.json": 884436,
+    "players_rich.json": 1219065,
+    "teams_rich_report.json": 4961
+  },
+  "sizes_0713_bytes": {
+    "lineups.json": 801263,
+    "teams_rich.json": 1066906,
+    "squads.json": 537030,
+    "players_rich.json": 775597
+  }
+}

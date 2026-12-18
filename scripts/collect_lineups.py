@@ -471,7 +471,17 @@ def main() -> int:
                         images_filled += 1
 
     # الكاش: مباريات النافذة بس، وصور اللاعبين اللي لسه مستخدمة
-    games = {key: value for key, value in games.items() if key in wanted}
+    _cutoff = now - dt.timedelta(days=10)
+    games = {
+        key: value
+        for key, value in games.items()
+        if key in wanted
+        or (
+            isinstance(value, dict)
+            and parse_iso(value.get("checked_at")) is not None
+            and parse_iso(value.get("checked_at")) >= _cutoff
+        )
+    }
     used = {
         str(player.get("athlete_id"))
         for row in games.values()

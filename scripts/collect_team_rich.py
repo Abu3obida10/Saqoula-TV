@@ -484,21 +484,69 @@ def load_scorers():
     return out
 
 
+def load_fixture_teams(teams: dict[int, dict]) -> dict[str, dict]:
+    raw = load_json(DATA_DIR / "fixtures.json", {})
+    matches = raw.get("matches") if isinstance(raw, dict) else None
+    matches = list(matches or []) + list((raw.get("results") if isinstance(raw, dict) else None) or [])
+    cand_en: dict[str, set[int]] = {}
+    cand_ar: dict[str, set[int]] = {}
+    for team_id, team in teams.items():
+        for key, bucket in ((team.get("name"), cand_en), (team.get("name_ar"), cand_ar)):
+            clean = norm_name(key)
+            if clean:
+                bucket.setdefault(clean, set()).add(team_id)
+
+    def resolve(name_en, name_ar):
+        for bucket, key in ((cand_en, name_en), (cand_en, name_ar), (cand_ar, name_ar), (cand_ar, name_en)):
+            clean = norm_name(key)
+            if not clean:
+                continue
+            ids = bucket.get(clean) or set()
+            if len(ids) == 1:
+                return next(iter(ids))
+        return None
+
+    out: dict[str, dict] = {}
+    for match in matches:
+        if not isinstance(match, dict) or match.get("game_id") is None:
+            continue
+        out[str(match.get("game_id"))] = {
+            "home": resolve(match.get("home"), match.get("home_ar")),
+            "away": resolve(match.get("away"), match.get("away_ar")),
+        }
+    return out
+
+
 def load_lineups(teams: dict[int, dict], by_ar: dict, by_en: dict):
     """lineups.json: أعضاء التشكيلات (رقم القميص/المركز/الصورة) لكل فريق."""
     raw = load_json(DATA_DIR / "lineups.json", {})
     games = raw.get("games") if isinstance(raw, dict) else None
+    fixture_teams = load_fixture_teams(teams)
+    name_candidates: dict[str, set[int]] = {}
+    for team_id, team in teams.items():
+        for key in (team.get("name"), team.get("name_ar")):
+            clean = norm_name(key)
+            if clean:
+                name_candidates.setdefault(clean, set()).add(team_id)
+
+    def team_for(game_id, side: str, block: dict):
+        mapped = fixture_teams.get(str(game_id)) or {}
+        team_id = mapped.get(side)
+        if team_id in teams:
+            return team_id
+        # fallback للأسماء الفريدة فقط: ممنوع تخمين فريقين بنفس الاسم زي «الأهلي»
+        ids = name_candidates.get(norm_name(block.get("team"))) or set()
+        return next(iter(ids)) if len(ids) == 1 else None
+
     squads: dict[int, dict[int, dict]] = {}
-    for game in (games or {}).values():
+    for game_id, game in (games or {}).items():
         if not isinstance(game, dict):
             continue
         for side in ("home", "away"):
             block = game.get(side)
             if not isinstance(block, dict):
                 continue
-            team_id = by_ar.get(norm_name(block.get("team")))
-            if team_id is None:
-                team_id = by_en.get(norm_name(block.get("team")))
+            team_id = team_for(game_id, side, block)
             if team_id is None:
                 continue
             bucket = squads.setdefault(team_id, {})
@@ -506,7 +554,8 @@ def load_lineups(teams: dict[int, dict], by_ar: dict, by_en: dict):
                 for player in block.get(group) or []:
                     if not isinstance(player, dict):
                         continue
-                    player_id = int_value(player.get("athlete_id") or player.get("id"))
+                    # id هو معرّف 365scores المستخدم في player_stats/scorers؛ athlete_id في بيانات المتصفح معرّف داخلي مختلف
+                    player_id = int_value(player.get("id")) or int_value(player.get("athlete_id"))
                     if player_id is None:
                         continue
                     current = bucket.setdefault(player_id, {})
@@ -781,6 +830,7 @@ def build_teams(
             "name": team.get("name"),
             "name_ar": team.get("name_ar"),
             "crest": team.get("crest"),
+            "crest_source": team.get("crest_source"),
             "competition_id": table["competition_id"],
             "competition": table.get("competition"),
             "competition_ar": table.get("competition_ar"),
@@ -983,6 +1033,50 @@ def main() -> int:
     )
 
     players = build_players(teams, squads_raw, player_stats, scorers, names_ar, by_en)
+
+    # استكمال الصور من آخر نسخة منشورة (إثراء مزوّدين) بدون تغطية أي بيانات جديدة
+    prev_players = load_json(OUT_PLAYERS, {})
+    prev_players = prev_players.get("players") if isinstance(prev_players, dict) else None
+    prev_squads = load_json(OUT_SQUADS, {})
+    prev_images = {}
+    if isinstance(prev_players, dict):
+        for pid, row in prev_players.items():
+            if isinstance(row, dict) and row.get("image"):
+                prev_images[str(pid)] = row
+    if isinstance(prev_squads, dict):
+        for rows in prev_squads.values():
+            for row in rows if isinstance(rows, list) else []:
+                if isinstance(row, dict) and row.get("image") and str(row.get("player_id")) not in prev_images:
+                    prev_images[str(row.get("player_id"))] = row
+    for player_id, entry in players.items():
+        if not entry.get("image"):
+            old = prev_images.get(str(player_id))
+            if old:
+                entry["image"] = old.get("image")
+                if old.get("image_source"):
+                    entry["image_source"] = old.get("image_source")
+    if isinstance(prev_players, dict):
+        for pid_raw, row in prev_players.items():
+            pid = int_value(pid_raw)
+            tid = int_value(row.get("team_id")) if isinstance(row, dict) else None
+            if pid is None or pid in players or tid not in teams:
+                continue
+            entry = dict(row)
+            entry.pop("team", None)
+            entry.pop("team_name_ar", None)
+            entry["team_id"] = tid
+            players[pid] = entry
+
+    prev_teams = load_json(OUT_TEAMS, {})
+    if isinstance(prev_teams, dict):
+        for team_id, team in teams.items():
+            if not team.get("crest"):
+                old_team = prev_teams.get(str(team_id))
+                if isinstance(old_team, dict) and old_team.get("crest"):
+                    team["crest"] = old_team.get("crest")
+                    if old_team.get("crest_source"):
+                        team["crest_source"] = old_team.get("crest_source")
+
     squads = build_squads(players, squads_raw)
     teams_rich, team_form = build_teams(
         teams, players, recent_games, history_cache.get("teams") or {}, recent_matches, team_maps, now
@@ -1020,7 +1114,11 @@ def main() -> int:
             "players_with_arabic_name": coverage(player_rows, "name_ar"),
             "players_with_cards": coverage(player_rows, "yellow_cards"),
             "form_matches_total": sum(len(rows.get("matches") or []) for rows in team_form.values()),
+            "teams_with_crest": coverage(list(teams_rich.values()), "crest"),
         },
+        "crests_from_thesportsdb": sum(
+            1 for row in teams_rich.values() if row.get("crest_source") == "thesportsdb.com"
+        ),
         "squad_sizes": {
             "avg": round2(sum(squad_counts.values()) / len(squad_counts)) if squad_counts else 0,
             "max": max(squad_counts.values()) if squad_counts else 0,
