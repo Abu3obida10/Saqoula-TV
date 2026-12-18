@@ -10,6 +10,7 @@
     <!-- 0.88.0: تشغيل الصوت في الخلفية بإشعار MediaSession -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <!-- 0.84.0: الجزيرة الديناميكية فوق كل التطبيقات وفوق شاشة النظام -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -151,6 +152,16 @@
             <intent-filter>
                 <action android:name="androidx.media3.session.MediaSessionService" />
             </intent-filter>
+        </service>
+
+        <!-- 0.90.x: الجزيرة فوق كل التطبيقات — نافذة عزل TYPE_APPLICATION_OVERLAY -->
+        <service
+            android:name=".island.IslandOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Dynamic island overlay above all apps" />
         </service>
 
         <provider

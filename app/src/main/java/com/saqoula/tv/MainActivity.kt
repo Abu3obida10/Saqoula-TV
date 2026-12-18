@@ -86,6 +86,7 @@ import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.XtreamSeed
 import com.saqoula.tv.diagnostics.ErrorLog
 import com.saqoula.tv.image.ImageDiskCache
+import com.saqoula.tv.island.IslandOverlay
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.AboutScreen
 import com.saqoula.tv.ui.AudioPlayerScreen
@@ -104,6 +105,7 @@ import com.saqoula.tv.ui.MatchChannelsScreen
 import com.saqoula.tv.ui.SaqoulaIsland
 import com.saqoula.tv.ui.IbtihalatScreen
 import com.saqoula.tv.ui.IptvScreen
+import com.saqoula.tv.ui.IslandTestScreen
 import com.saqoula.tv.ui.LocalReducedMotion
 import com.saqoula.tv.ui.MatchDetailsScreen
 import com.saqoula.tv.ui.MatchesScreen
@@ -207,6 +209,9 @@ sealed class Screen {
 
     /** 0.88.0: المشغل الصوتي الموحّد (قرآن / ابتهالات / إذاعات). */
     data object AudioPlayer : Screen()
+
+    /** 0.90.x: شاشة تجربة الجزيرة الديناميكية (هدف وهمي 45 ثانية). */
+    data object IslandTest : Screen()
 }
 
 /** مفتاح مباراة جاي من ضغطة على إشعار — بيتفتح عليه أول ما المباراة تبقى معانا. */
@@ -292,6 +297,7 @@ private fun screenFields(screen: Screen): List<String> = when (screen) {
     is Screen.Channels -> listOf("channels", screen.matchChannel)
     is Screen.Player -> listOf("player")
     is Screen.AudioPlayer -> listOf("audioplayer")
+    is Screen.IslandTest -> listOf("islandtest")
 }
 
 private const val SCREEN_FIELD_SEP = "\u001F"
@@ -344,6 +350,7 @@ private fun decodeScreen(raw: String): Screen? {
         "channels" -> Screen.Channels(saved.getOrElse(1) { "" })
         "player" -> Screen.Player
         "audioplayer" -> Screen.AudioPlayer
+        "islandtest" -> Screen.IslandTest
         else -> null
     }
 }
@@ -393,6 +400,7 @@ private fun screenStateKey(screen: Screen): String = when (screen) {
     is Screen.Channels -> "channels:${screen.matchChannel}"
     is Screen.Player -> "player"
     is Screen.AudioPlayer -> "audioplayer"
+    is Screen.IslandTest -> "islandtest"
 }
 
 class MainActivity : ComponentActivity() {
@@ -448,6 +456,7 @@ class MainActivity : ComponentActivity() {
         readNotificationIntent(intent)
         // 0.84.0: فحص اللانشر الافتراضي وصلاحية «فوق التطبيقات».
         HomeLauncher.refresh(this)
+        IslandOverlay.sync(this)
         setContent {
             val density = LocalDensity.current
             val settings = SaqoulaSettings.state
@@ -578,6 +587,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         HomeLauncher.refresh(this)
+        IslandOverlay.sync(this)
         // 0.90.9: الرجوع للتطبيق بيعيد تحديث حالة المباريات والنتائج على طول.
         RefreshBus.request()
     }
@@ -1064,9 +1074,14 @@ private fun SaqoulaApp() {
                 onOpenIptv = { pushScreen(Screen.Iptv) },
                 onOpenAbout = { pushScreen(Screen.About) },
                 onOpenHomeSetup = { pushScreen(Screen.HomeSetup) },
+                onOpenIslandTest = { pushScreen(Screen.IslandTest) },
             )
 
             is Screen.HomeSetup -> HomeSetupScreen(
+                onBack = goBack,
+            )
+
+            is Screen.IslandTest -> IslandTestScreen(
                 onBack = goBack,
             )
 
@@ -1084,7 +1099,10 @@ private fun SaqoulaApp() {
         val readingScreen = screen is Screen.Quran || screen is Screen.Reciters ||
             screen is Screen.Radio || screen is Screen.Ibtihalat || screen is Screen.Waaz ||
             screen is Screen.Athkar
-        if (screen !is Screen.Player && screen !is Screen.AudioPlayer && !readingScreen) {
+        // 0.90.x: لما العزل ماسك العرض فوق كل التطبيقات، بنشيل الجزيرة الجوهرية عشان ما تتكررش.
+        if (!IslandOverlay.attached && screen !is Screen.Player &&
+            screen !is Screen.AudioPlayer && !readingScreen
+        ) {
             SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))
         }
         // 0.90.15: أول ما الـAPK ينزل في الخلفية بنطلب من المستخدم التثبيت.

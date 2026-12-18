@@ -7,6 +7,7 @@ import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import com.saqoula.tv.MainActivity
+import com.saqoula.tv.island.IslandOverlay
 
 /**
  * 0.90.38: خدمة إمكانية الدخول اللي بتخلي زر الهوم في الريموت يرجّع لـEspi TV.
@@ -28,6 +29,8 @@ class TvHomeOverrideService : AccessibilityService() {
         super.onServiceConnected()
         applyServiceInfo()
         scanHomes(force = true)
+        // 0.90.x: الجزيرة فوق كل التطبيقات عن طريق إمكانية الدخول (بدون إذن إضافي).
+        IslandOverlay.attachAsAccessibility(this)
     }
 
     /** 0.90.38: نأكد إعدادات الخدمة من الكود كمان (الحدثين + فلتر المفاتيح). */
@@ -39,6 +42,16 @@ class TvHomeOverrideService : AccessibilityService() {
         info.notificationTimeout = 100
         info.flags = info.flags or AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
         serviceInfo = info
+    }
+
+    override fun onUnbind(intent: Intent?): Boolean {
+        IslandOverlay.detach(IslandOverlay.TAG_ACCESSIBILITY)
+        return super.onUnbind(intent)
+    }
+
+    override fun onDestroy() {
+        IslandOverlay.detach(IslandOverlay.TAG_ACCESSIBILITY)
+        super.onDestroy()
     }
 
     override fun onInterrupt() = Unit
