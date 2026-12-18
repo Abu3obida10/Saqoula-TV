@@ -19,5 +19,6 @@ jobs:
           python-version: '3.12'
       - name: Run one-shot rich teams repair
         run: |
+          python scripts/_tmp_patch_merge.py
           python scripts/_tmp_patch_restore.py
           python scripts/_tmp_fix_rich.py
