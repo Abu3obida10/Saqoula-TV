@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-18T11:27:26+02:00",
+  "updated_at": "2026-12-18T11:35:18+02:00",
   "rule": "دمج ESPN مع التوأم بالفريقين + وقت الانطلاق ±20 دقيقة (أسماء مرنة/aliases)، الصف الغني يفضل وصف ESPN المكرر يتمسح بعد نقل الحقول الناقصة (espn_id/شعارات).",
   "files": {
     "fixtures.json": {
       "rows_before": 149,
-      "rows_after": 89,
+      "rows_after": 78,
       "espn_rows_before": 15,
       "espn_rows_after": 1,
       "removed_duplicates": 14,
@@ -38,9 +38,9 @@
         }
       ],
       "rows_without_ar_espn": 0,
-      "rows_without_ar_total": 18,
+      "rows_without_ar_total": 9,
       "rows_without_channels_espn": 1,
-      "rows_without_channels_total": 19,
+      "rows_without_channels_total": 10,
       "attendance_removed": 42,
       "commentator_ghm_nulled": 4,
       "size_before": 559053,
@@ -261,7 +261,7 @@
     },
     "fixtures_upcoming.json": {
       "rows_before": 140,
-      "rows_after": 82,
+      "rows_after": 71,
       "espn_rows_before": 13,
       "espn_rows_after": 1,
       "removed_duplicates": 12,
@@ -295,9 +295,9 @@
         }
       ],
       "rows_without_ar_espn": 0,
-      "rows_without_ar_total": 19,
+      "rows_without_ar_total": 10,
       "rows_without_channels_espn": 1,
-      "rows_without_channels_total": 20,
+      "rows_without_channels_total": 11,
       "attendance_removed": 36,
       "commentator_ghm_nulled": 0,
       "size_before": 346126,
@@ -746,17 +746,22 @@
     }
   },
   "totals": {
-    "rows_before": 430,
-    "rows_after": 388,
+    "rows_before": 319,
+    "rows_after": 277,
     "removed_duplicates": 42,
     "duplicates_remaining": 0,
     "ar_filled": 8,
     "rows_without_ar_espn": 0,
-    "rows_without_ar_total": 104,
+    "rows_without_ar_total": 86,
     "rows_without_channels_espn": 11,
-    "rows_without_channels_total": 118,
+    "rows_without_channels_total": 100,
     "attendance_zero_removed": 129,
     "commentator_ghm_nulled": 4,
-    "game_details_attendance_removed": 0
+    "game_details_attendance_removed": 0,
+    "current_rows_by_file": {
+      "fixtures.json": 78,
+      "fixtures_upcoming.json": 71,
+      "results_recent.json": 128
+    }
   }
 }

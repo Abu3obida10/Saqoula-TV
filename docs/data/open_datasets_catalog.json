@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T11:24:48+02:00",
+ "generated_at": "2026-12-18T11:29:00+02:00",
  "sources": [
   {
    "id": "genius_sports",
@@ -424,16 +424,17 @@
    },
    "extracted": {
     "files_tested": 5,
-    "matches_extracted": 812,
-    "rows_window_merged": 13
+    "matches_extracted": 494,
+    "rows_window_merged": 4
    },
    "merged": {
-    "new_fixtures": 13,
-    "matched_fixtures": 16,
-    "fields_added": 16,
-    "skipped_outside_window": 791
+    "new_fixtures": 4,
+    "matched_fixtures": 12,
+    "fields_added": 12,
+    "skipped_outside_window": 484,
+    "skipped_past_no_score": 318
    },
-   "added_fields": 146,
+   "added_fields": 52,
    "notes": null
   },
   {

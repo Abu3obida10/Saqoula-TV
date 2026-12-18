@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-18T11:27:26+02:00",
+ "updated_at": "2026-12-18T11:29:20+02:00",
  "window_days": 7,
  "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
- "count": 89,
+ "count": 78,
  "competitions": [
   "الدوري المصري",
   "الدوري الإنجليزي",
@@ -126,163 +126,7 @@
    "channels_updated_at": "2026-12-18T04:06:15Z",
    "espn_id": "401900849",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21829.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png",
-   "last5_home": [
-    {
-     "game_id": 4789406,
-     "home": "الفيصلي",
-     "away": "الخليج",
-     "home_score": 3,
-     "away_score": 1,
-     "kickoff": "2026-12-10T16:45:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 15
-    },
-    {
-     "game_id": 4789416,
-     "home": "الخليج",
-     "away": "الاتحاد",
-     "home_score": 2,
-     "away_score": 2,
-     "kickoff": "2026-12-04T14:55:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 14
-    },
-    {
-     "game_id": 4891965,
-     "home": "الخلود",
-     "away": "الخليج",
-     "home_score": 2,
-     "away_score": 1,
-     "kickoff": "2026-11-27T14:15:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 13
-    },
-    {
-     "game_id": 4789422,
-     "home": "الخلود",
-     "away": "الخليج",
-     "home_score": null,
-     "away_score": null,
-     "kickoff": "2026-11-05T15:25:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 13
-    },
-    {
-     "game_id": 4789434,
-     "home": "الخليج",
-     "away": "الحزم",
-     "home_score": 4,
-     "away_score": 2,
-     "kickoff": "2026-10-29T17:35:00+03:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 12
-    }
-   ],
-   "field_sources": {
-    "last5_home": "browser-365scores",
-    "last5_away": "browser-365scores",
-    "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
-   },
-   "field_proofs": {
-    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=12138&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=13801&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_home": "https://webws.365scores.com/web/standings/?competitions=649&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=649&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
-   },
-   "last5_away": [
-    {
-     "game_id": 4789403,
-     "home": "الدرعية",
-     "away": "الفيحاء",
-     "home_score": 1,
-     "away_score": 1,
-     "kickoff": "2026-12-10T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 15
-    },
-    {
-     "game_id": 4789419,
-     "home": "الهلال",
-     "away": "الدرعية",
-     "home_score": 3,
-     "away_score": 0,
-     "kickoff": "2026-12-03T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 14
-    },
-    {
-     "game_id": 4891974,
-     "home": "الفيصلي",
-     "away": "الدرعية",
-     "home_score": 2,
-     "away_score": 2,
-     "kickoff": "2026-11-26T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 13
-    },
-    {
-     "game_id": 4789421,
-     "home": "الفيصلي",
-     "away": "الدرعية",
-     "home_score": null,
-     "away_score": null,
-     "kickoff": "2026-11-07T19:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 13
-    },
-    {
-     "game_id": 4789429,
-     "home": "الدرعية",
-     "away": "نيوم",
-     "home_score": 1,
-     "away_score": 2,
-     "kickoff": "2026-10-30T16:50:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 12
-    }
-   ],
-   "standings_home": {
-    "competition_id": 649,
-    "competition_name": "الدوري السعودي",
-    "season": 68,
-    "team": "الخليج",
-    "position": 11,
-    "points": 16,
-    "played": 15,
-    "wins": 3,
-    "draws": 7,
-    "losses": 5,
-    "goals_for": 18,
-    "goals_against": 26,
-    "rows_in_table": 18
-   },
-   "standings_away": {
-    "competition_id": 649,
-    "competition_name": "الدوري السعودي",
-    "season": 68,
-    "team": "الدرعية",
-    "position": 10,
-    "points": 17,
-    "played": 15,
-    "wins": 4,
-    "draws": 5,
-    "losses": 6,
-    "goals_for": 13,
-    "goals_against": 19,
-    "rows_in_table": 18
-   }
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png"
   },
   {
    "game_id": 4789393,
@@ -386,178 +230,7 @@
    "channels_updated_at": "2026-12-18T04:06:15Z",
    "espn_id": "401900846",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png",
-   "last5_home": [
-    {
-     "game_id": 4789402,
-     "home": "نيوم",
-     "away": "التعاون",
-     "home_score": 0,
-     "away_score": 0,
-     "kickoff": "2026-12-12T14:40:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 15
-    },
-    {
-     "game_id": 4818627,
-     "home": "الريان",
-     "away": "التعاون",
-     "home_score": 1,
-     "away_score": 3,
-     "kickoff": "2026-12-09T18:00:00+02:00",
-     "status": "finished",
-     "competition": "دوري أبطال آسيا 2",
-     "round": 6
-    },
-    {
-     "game_id": 4789412,
-     "home": "التعاون",
-     "away": "أبها",
-     "home_score": 2,
-     "away_score": 1,
-     "kickoff": "2026-12-03T16:45:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 14
-    },
-    {
-     "game_id": 4891973,
-     "home": "الأهلي",
-     "away": "التعاون",
-     "home_score": 3,
-     "away_score": 1,
-     "kickoff": "2026-11-28T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 13
-    },
-    {
-     "game_id": 4818646,
-     "home": "التعاون",
-     "away": "النهضة",
-     "home_score": 0,
-     "away_score": 0,
-     "kickoff": "2026-11-25T20:15:00+02:00",
-     "status": "finished",
-     "competition": "دوري أبطال آسيا 2",
-     "round": 5
-    }
-   ],
-   "field_sources": {
-    "last5_home": "browser-365scores",
-    "last5_away": "browser-365scores",
-    "h2h": "browser-365scores",
-    "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
-   },
-   "field_proofs": {
-    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=8941&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=8949&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "h2h": "https://www.365scores.com/ar/football/match/4789393",
-    "standings_home": "https://webws.365scores.com/web/standings/?competitions=649&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=649&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
-   },
-   "last5_away": [
-    {
-     "game_id": 4789406,
-     "home": "الفيصلي",
-     "away": "الخليج",
-     "home_score": 3,
-     "away_score": 1,
-     "kickoff": "2026-12-10T16:45:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 15
-    },
-    {
-     "game_id": 4789418,
-     "home": "الأهلي",
-     "away": "الفيصلي",
-     "home_score": 2,
-     "away_score": 1,
-     "kickoff": "2026-12-04T17:15:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 14
-    },
-    {
-     "game_id": 4891974,
-     "home": "الفيصلي",
-     "away": "الدرعية",
-     "home_score": 2,
-     "away_score": 2,
-     "kickoff": "2026-11-26T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 13
-    },
-    {
-     "game_id": 4789421,
-     "home": "الفيصلي",
-     "away": "الدرعية",
-     "home_score": null,
-     "away_score": null,
-     "kickoff": "2026-11-07T19:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 13
-    },
-    {
-     "game_id": 4789436,
-     "home": "الفيحاء",
-     "away": "الفيصلي",
-     "home_score": 4,
-     "away_score": 1,
-     "kickoff": "2026-10-31T16:55:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 12
-    }
-   ],
-   "h2h": [
-    {
-     "game_id": 4804966,
-     "home": "التعاون",
-     "away": "الفيصلي",
-     "home_score": 2,
-     "away_score": 1,
-     "kickoff": "2026-08-07T19:00:00+03:00",
-     "status": "finished",
-     "competition": "المباريات الودية للأندية",
-     "round": null
-    }
-   ],
-   "standings_home": {
-    "competition_id": 649,
-    "competition_name": "الدوري السعودي",
-    "season": 68,
-    "team": "التعاون",
-    "position": 16,
-    "points": 9,
-    "played": 15,
-    "wins": 1,
-    "draws": 6,
-    "losses": 8,
-    "goals_for": 9,
-    "goals_against": 24,
-    "rows_in_table": 18
-   },
-   "standings_away": {
-    "competition_id": 649,
-    "competition_name": "الدوري السعودي",
-    "season": 68,
-    "team": "الفيصلي",
-    "position": 13,
-    "points": 14,
-    "played": 15,
-    "wins": 3,
-    "draws": 5,
-    "losses": 7,
-    "goals_for": 19,
-    "goals_against": 29,
-    "rows_in_table": 18
-   }
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png"
   },
   {
    "game_id": 4886669,
@@ -575,7 +248,7 @@
    "channel": "beIN SPORTS 1",
    "venue": "30 June Air Defence Stadium",
    "venue_ar": "استاد 30 يونيو",
-   "referee": "جان-جاك نغامبو",
+   "referee": null,
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
@@ -617,71 +290,146 @@
    },
    "channels": [
     {
-     "name": "Bein Sport 1",
-     "name_ar": "beIN SPORTS 1",
-     "name_en": "Bein Sport 1",
-     "channel_id": "beinsport1",
+     "name": "beIN SPORTS 1",
+     "name_ar": "بي إن سبورت 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
      "platform": null,
      "commentator": "جواد بدة",
      "kind": "tv",
-     "online": false,
-     "sources": [
-      "live-feed.net/tv-guide"
-     ],
      "satellites": [
       {
-       "sat": "Badr 26.0E",
-       "tp": "10810 H 27500",
-       "satellite": "Badr 26.0E",
-       "frequency": 10810,
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
        "polarity": "H",
        "symbol_rate": 27500,
-       "modulation": null
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
       }
-     ]
+     ],
+     "sources": []
     },
     {
-     "name": "Bein Sport 1",
-     "name_ar": "beIN SPORTS 1",
-     "name_en": "Bein Sport 1",
-     "channel_id": "beinsport1",
+     "name": "بي إن سبورت 1",
+     "name_ar": "بي إن سبورت 1",
+     "name_en": "beIN Sports MENA 1",
+     "channel_id": "beinsports1",
      "platform": null,
      "commentator": "جواد بدة",
      "kind": "tv",
-     "online": false,
-     "sources": [
-      "live-feed.net/tv-guide"
-     ],
      "satellites": [
       {
-       "sat": "Nilesat 7.0W",
-       "tp": "11013 H 27500",
-       "satellite": "Nilesat 7.0W",
-       "frequency": 11013,
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11013.0,
        "polarity": "H",
        "symbol_rate": 27500,
-       "modulation": null
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "eutelsat-8-west-b-110128h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Astra 1N",
+       "position": "19.2E",
+       "frequency": 12168.7,
+       "polarity": "V",
+       "symbol_rate": 29700,
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": "Nagravision 3 Viaccess 4.0",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "astra-1n-121687v",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
+       "polarity": "H",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 1 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": false,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.2,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "BeIN Sport 1 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
       }
-     ]
-    },
-    {
-     "name": "Time Sport المصرية الارضية",
-     "name_ar": "Time Sport المصرية الارضية",
-     "name_en": "Time Sport المصرية الارضية",
-     "channel_id": "timesport",
-     "platform": null,
-     "commentator": "طارق حسن",
-     "kind": "app",
-     "online": true,
-     "sources": [
-      "live-feed.net/tv-guide"
      ],
-     "satellites": []
+     "sources": [
+      "ysscores page"
+     ]
     }
    ],
    "commentators": [
-    "جواد بدة",
-    "طارق حسن"
+    "جواد بدة"
    ],
    "satellites": [
     {
@@ -737,201 +485,10 @@
      "primary": false
     }
    ],
-   "channels_updated_at": "2026-12-18T09:40:54Z",
+   "channels_updated_at": "2026-12-18T04:06:15Z",
    "commentator_ar": "جواد بدة",
    "commentator_ar_source": "commentator",
-   "espn_id": "401932134",
-   "livefeed_channels": [
-    {
-     "name": "Bein Sport 1",
-     "name_ar": "beIN SPORTS 1",
-     "name_en": "Bein Sport 1",
-     "online": false,
-     "commentator": "جواد بدة",
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "10810 H 27500"
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "11013 H 27500"
-      }
-     ]
-    },
-    {
-     "name": "Time Sport المصرية الارضية",
-     "name_ar": "Time Sport المصرية الارضية",
-     "name_en": "Time Sport المصرية الارضية",
-     "online": true,
-     "commentator": "طارق حسن",
-     "satellites": []
-    }
-   ],
-   "livefeed_channels_count": 2,
-   "livefeed": {
-    "source": "live-feed.net/tv-guide",
-    "fetched_at": "2026-12-18T09:40:54.409260+00:00",
-    "method": "browser-playwright"
-   },
-   "last5_home": [
-    {
-     "game_id": 4804783,
-     "home": "بيراميدز",
-     "away": "البنك الاهلي",
-     "home_score": 2,
-     "away_score": 0,
-     "kickoff": "2026-12-14T20:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري المصري",
-     "round": 11
-    },
-    {
-     "game_id": 4804770,
-     "home": "منتخب السويس بتروجت",
-     "away": "بيراميدز",
-     "home_score": 0,
-     "away_score": 2,
-     "kickoff": "2026-12-10T17:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري المصري",
-     "round": 10
-    },
-    {
-     "game_id": 4886679,
-     "home": "حوريا",
-     "away": "بيراميدز",
-     "home_score": 0,
-     "away_score": 3,
-     "kickoff": "2026-12-06T18:00:00+02:00",
-     "status": "finished",
-     "competition": "دوري أبطال أفريقيا - المجموعات",
-     "round": 2
-    },
-    {
-     "game_id": 4805302,
-     "home": "بيراميدز",
-     "away": "مودرن سبورت",
-     "home_score": 4,
-     "away_score": 2,
-     "kickoff": "2026-12-01T20:00:00+02:00",
-     "status": "finished",
-     "competition": "كأس الرابطة المصرية",
-     "round": 3
-    },
-    {
-     "game_id": 4886687,
-     "home": "بيراميدز",
-     "away": "المغرب الفاسي",
-     "home_score": 2,
-     "away_score": 0,
-     "kickoff": "2026-11-28T18:00:00+02:00",
-     "status": "finished",
-     "competition": "دوري أبطال أفريقيا - المجموعات",
-     "round": 1
-    }
-   ],
-   "field_sources": {
-    "last5_home": "browser-365scores",
-    "last5_away": "browser-365scores",
-    "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores",
-    "referee": "browser-ysscores"
-   },
-   "field_proofs": {
-    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=22143&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=12778&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_home": "https://webws.365scores.com/web/standings/?competitions=624&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=624&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "referee": "https://www.ysscores.com/ar/match/47298014/Pyramids-FC-vs-Al-Hilal-Club-(Omdurman)"
-   },
-   "last5_away": [
-    {
-     "game_id": 4902762,
-     "home": "الأمل عطبرة",
-     "away": "الهلال السوداني",
-     "home_score": 0,
-     "away_score": 2,
-     "kickoff": "2026-12-16T18:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السوداني",
-     "round": 5
-    },
-    {
-     "game_id": 4902759,
-     "home": "الفلاح عطبرة",
-     "away": "الهلال السوداني",
-     "home_score": 0,
-     "away_score": 2,
-     "kickoff": "2026-12-11T15:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السوداني",
-     "round": 4
-    },
-    {
-     "game_id": 4886678,
-     "home": "المغرب الفاسي",
-     "away": "الهلال السوداني",
-     "home_score": 2,
-     "away_score": 2,
-     "kickoff": "2026-12-05T21:00:00+02:00",
-     "status": "finished",
-     "competition": "دوري أبطال أفريقيا - المجموعات",
-     "round": 2
-    },
-    {
-     "game_id": 4902753,
-     "home": "السهم الدامر",
-     "away": "الهلال السوداني",
-     "home_score": 1,
-     "away_score": 2,
-     "kickoff": "2026-12-05T15:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السوداني",
-     "round": 3
-    },
-    {
-     "game_id": 4900929,
-     "home": "الهلال كريمة",
-     "away": "الهلال السوداني",
-     "home_score": 0,
-     "away_score": 4,
-     "kickoff": "2026-12-01T15:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السوداني",
-     "round": 2
-    }
-   ],
-   "standings_home": {
-    "competition_id": 624,
-    "competition_name": "دوري أبطال أفريقيا - المجموعات",
-    "season": 67,
-    "team": "بيراميدز",
-    "position": 1,
-    "points": 6,
-    "played": 2,
-    "wins": 2,
-    "draws": 0,
-    "losses": 0,
-    "goals_for": 5,
-    "goals_against": 0,
-    "rows_in_table": 66
-   },
-   "standings_away": {
-    "competition_id": 624,
-    "competition_name": "دوري أبطال أفريقيا - المجموعات",
-    "season": 67,
-    "team": "الهلال السوداني",
-    "position": 2,
-    "points": 2,
-    "played": 2,
-    "wins": 0,
-    "draws": 2,
-    "losses": 0,
-    "goals_for": 2,
-    "goals_against": 2,
-    "rows_in_table": 66
-   }
+   "espn_id": "401932134"
   },
   {
    "game_id": 4732588,
@@ -965,249 +522,54 @@
    "commentator": "عبدالله السعدي",
    "channels": [
     {
-     "name": "Starzplay Sport 1",
-     "name_ar": null,
-     "name_en": "Starzplay Sport 1",
-     "channel_id": "starzplaysport1",
+     "name": "Starz Play App",
+     "name_ar": "تطبيق ستارز بلاي",
+     "name_en": null,
+     "channel_id": null,
      "platform": null,
      "commentator": "عبدالله السعدي",
+     "kind": null,
+     "satellites": [],
+     "sources": []
+    },
+    {
+     "name": "إس تي سي تي في",
+     "name_ar": "إس تي سي تي في",
+     "name_en": null,
+     "channel_id": "stc-tv",
+     "platform": "stc tv",
+     "commentator": "عبدالله السعدي",
      "kind": "app",
-     "online": true,
+     "satellites": [],
      "sources": [
-      "live-feed.net/tv-guide"
+      "goal.com/ar daily table 2026-12-18 (read 2026-12-17 21:33 UTC)"
      ],
-     "satellites": []
+     "platform_ar": "تلفزيون stc"
+    },
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": null,
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": "عبدالله السعدي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "ysscores"
+     ],
+     "platform_ar": "ستارزبلاي"
     }
    ],
    "commentators": [
     "عبدالله السعدي"
    ],
-   "channels_updated_at": "2026-12-18T09:40:54Z",
+   "channels_updated_at": "2026-12-18T04:06:15Z",
    "commentator_ar": "عبدالله السعدي",
    "commentator_ar_source": "commentator",
    "espn_id": "401875016",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-   "livefeed_channels": [
-    {
-     "name": "Starzplay Sport 1",
-     "name_ar": null,
-     "name_en": "Starzplay Sport 1",
-     "online": true,
-     "commentator": "عبدالله السعدي",
-     "satellites": []
-    }
-   ],
-   "livefeed_channels_count": 1,
-   "livefeed": {
-    "source": "live-feed.net/tv-guide",
-    "fetched_at": "2026-12-18T09:40:54.409260+00:00",
-    "method": "browser-playwright"
-   },
-   "injuries": {
-    "home": [
-     {
-      "name": "إيلاريو مونتيريسي",
-      "number": 30,
-      "id": 43872810
-     },
-     {
-      "name": "دانيال بيرليغا",
-      "number": 11,
-      "id": 65522591
-     }
-    ],
-    "away": [
-     {
-      "name": "الفونسو بيدرازا",
-      "number": 23,
-      "id": 647721
-     },
-     {
-      "name": "جوسيب شوتالو",
-      "number": 37,
-      "id": 41018240
-     },
-     {
-      "name": "أليسيو فورلانيتو",
-      "number": 55,
-      "id": 63157198
-     }
-    ]
-   },
-   "field_sources": {
-    "injuries": "browser-365scores",
-    "last5_home": "browser-365scores",
-    "last5_away": "browser-365scores",
-    "h2h": "browser-365scores",
-    "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
-   },
-   "field_proofs": {
-    "injuries": "https://www.365scores.com/ar/football/match/4732588",
-    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=254&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=236&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "h2h": "https://www.365scores.com/ar/football/match/4732588",
-    "standings_home": "https://webws.365scores.com/web/standings/?competitions=17&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=17&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
-   },
-   "last5_home": [
-    {
-     "game_id": 4732591,
-     "home": "أودينيزي",
-     "away": "فروزينوني",
-     "home_score": 2,
-     "away_score": 3,
-     "kickoff": "2026-12-11T21:45:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإيطالي",
-     "round": 15
-    },
-    {
-     "game_id": 4732608,
-     "home": "فروزينوني",
-     "away": "إنتر ميلان",
-     "home_score": 4,
-     "away_score": 4,
-     "kickoff": "2026-12-05T19:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإيطالي",
-     "round": 14
-    },
-    {
-     "game_id": 4732618,
-     "home": "فروزينوني",
-     "away": "بارما",
-     "home_score": 3,
-     "away_score": 0,
-     "kickoff": "2026-11-28T16:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإيطالي",
-     "round": 13
-    },
-    {
-     "game_id": 4732625,
-     "home": "ميلان",
-     "away": "فروزينوني",
-     "home_score": 5,
-     "away_score": 1,
-     "kickoff": "2026-11-22T19:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإيطالي",
-     "round": 12
-    },
-    {
-     "game_id": 4732640,
-     "home": "كالياري",
-     "away": "فروزينوني",
-     "home_score": 1,
-     "away_score": 0,
-     "kickoff": "2026-11-07T16:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإيطالي",
-     "round": 11
-    }
-   ],
-   "last5_away": [
-    {
-     "game_id": 4732595,
-     "home": "لاتسيو",
-     "away": "روما",
-     "home_score": 2,
-     "away_score": 1,
-     "kickoff": "2026-12-13T13:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإيطالي",
-     "round": 15
-    },
-    {
-     "game_id": 4732605,
-     "home": "لاتسيو",
-     "away": "أتالانتا",
-     "home_score": 2,
-     "away_score": 2,
-     "kickoff": "2026-12-06T16:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإيطالي",
-     "round": 14
-    },
-    {
-     "game_id": 4732613,
-     "home": "تورينو",
-     "away": "لاتسيو",
-     "home_score": 1,
-     "away_score": 2,
-     "kickoff": "2026-11-28T19:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإيطالي",
-     "round": 13
-    },
-    {
-     "game_id": 4732626,
-     "home": "لاتسيو",
-     "away": "ليتشي",
-     "home_score": 3,
-     "away_score": 0,
-     "kickoff": "2026-11-21T16:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإيطالي",
-     "round": 12
-    },
-    {
-     "game_id": 4732635,
-     "home": "نابولي",
-     "away": "لاتسيو",
-     "home_score": 1,
-     "away_score": 1,
-     "kickoff": "2026-11-08T13:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإيطالي",
-     "round": 11
-    }
-   ],
-   "h2h": [
-    {
-     "game_id": 4770006,
-     "home": "فروزينوني",
-     "away": "لاتسيو",
-     "home_score": 1,
-     "away_score": 2,
-     "kickoff": "2026-08-09T21:45:00+03:00",
-     "status": "finished",
-     "competition": "المباريات الودية للأندية",
-     "round": null
-    }
-   ],
-   "standings_home": {
-    "competition_id": 17,
-    "competition_name": "الدوري الإيطالي",
-    "season": 125,
-    "team": "فروزينوني",
-    "position": 6,
-    "points": 27,
-    "played": 15,
-    "wins": 8,
-    "draws": 3,
-    "losses": 4,
-    "goals_for": 35,
-    "goals_against": 26,
-    "rows_in_table": 20
-   },
-   "standings_away": {
-    "competition_id": 17,
-    "competition_name": "الدوري الإيطالي",
-    "season": 125,
-    "team": "لاتسيو",
-    "position": 1,
-    "points": 39,
-    "played": 15,
-    "wins": 12,
-    "draws": 3,
-    "losses": 0,
-    "goals_for": 34,
-    "goals_against": 13,
-    "rows_in_table": 20
-   }
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png"
   },
   {
    "game_id": 4886676,
@@ -1417,12 +779,12 @@
    "channel": "beIN SPORTS 5",
    "venue": "Stade de Nelson Mandela",
    "venue_ar": "ملعب نيلسون مانديلا",
-   "referee": "أنتسينو توانيانيوكوا",
+   "referee": null,
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
    "channel_ar": "بي إن سبورت 5",
-   "commentator": "حفيظ دراجي",
+   "commentator": null,
    "satellites_worker": [
     {
      "satellite": "Es'hail-2",
@@ -1450,57 +812,61 @@
    },
    "channels": [
     {
-     "name": "Bein Sport 5",
-     "name_ar": "beIN SPORTS 5",
-     "name_en": "Bein Sport 5",
-     "channel_id": "beinsport5",
+     "name": "beIN SPORTS 5",
+     "name_ar": "بي إن سبورت 5",
+     "name_en": "beIN Sports MENA 5",
+     "channel_id": "beinsports5",
      "platform": null,
-     "commentator": "حفيظ دراجي",
+     "commentator": null,
      "kind": "tv",
-     "online": false,
-     "sources": [
-      "live-feed.net/tv-guide"
-     ],
      "satellites": [
       {
-       "sat": "Badr 26.0E",
-       "tp": "10810 H 27500",
-       "satellite": "Badr 26.0E",
-       "frequency": 10810,
+       "satellite": "Es'hail-2",
+       "position": "26.0E",
+       "frequency": 10810.0,
        "polarity": "H",
        "symbol_rate": 27500,
-       "modulation": null
-      }
-     ]
-    },
-    {
-     "name": "Bein Sport 5",
-     "name_ar": "beIN SPORTS 5",
-     "name_en": "Bein Sport 5",
-     "channel_id": "beinsport5",
-     "platform": null,
-     "commentator": "حفيظ دراجي",
-     "kind": "tv",
-     "online": false,
-     "sources": [
-      "live-feed.net/tv-guide"
-     ],
-     "satellites": [
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "es-hail-2-108100h",
+       "primary": true,
+       "verified": true
+      },
       {
-       "sat": "Nilesat 7.0W",
-       "tp": "12188 H 27500",
-       "satellite": "Nilesat 7.0W",
-       "frequency": 12188,
+       "satellite": "Eutelsat 8 West B",
+       "position": "8.0W",
+       "frequency": 11054.2,
        "polarity": "H",
        "symbol_rate": 27500,
-       "modulation": null
+       "fec": "2/3",
+       "standard": "DVB-S2",
+       "encryption": null,
+       "service_name": "beIN Sports 5",
+       "transponder_id": "eutelsat-8-west-b-110542h",
+       "primary": true,
+       "verified": true
+      },
+      {
+       "satellite": "Eutelsat 7 West A",
+       "position": "7.3W",
+       "frequency": 12245.0,
+       "polarity": "V",
+       "symbol_rate": 27500,
+       "fec": "2/3",
+       "standard": "DVB-S2 8PSK",
+       "encryption": "encrypted",
+       "service_name": "beIN Sports 5 HD",
+       "transponder_id": "eutelsat-7-west-a-122452v",
+       "primary": false,
+       "verified": true
       }
-     ]
+     ],
+     "sources": []
     }
    ],
-   "commentators": [
-    "حفيظ دراجي"
-   ],
+   "commentators": null,
    "satellites": [
     {
      "satellite": "Es'hail-2",
@@ -1542,193 +908,10 @@
      "primary": false
     }
    ],
-   "channels_updated_at": "2026-12-18T09:40:54Z",
-   "commentator_ar": "حفيظ دراجي",
+   "channels_updated_at": "2026-12-18T04:06:15Z",
+   "commentator_ar": null,
    "commentator_ar_source": "commentator",
-   "espn_id": "401932111",
-   "livefeed_channels": [
-    {
-     "name": "Bein Sport 5",
-     "name_ar": "beIN SPORTS 5",
-     "name_en": "Bein Sport 5",
-     "online": false,
-     "commentator": "حفيظ دراجي",
-     "satellites": [
-      {
-       "sat": "Badr 26.0E",
-       "tp": "10810 H 27500"
-      },
-      {
-       "sat": "Nilesat 7.0W",
-       "tp": "12188 H 27500"
-      }
-     ]
-    }
-   ],
-   "livefeed_channels_count": 1,
-   "livefeed": {
-    "source": "live-feed.net/tv-guide",
-    "fetched_at": "2026-12-18T09:40:54.409260+00:00",
-    "method": "browser-playwright"
-   },
-   "last5_home": [
-    {
-     "game_id": 4904317,
-     "home": "شباب بلوزداد",
-     "away": "ريد أروس",
-     "home_score": 4,
-     "away_score": 0,
-     "kickoff": "2026-12-12T21:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية",
-     "round": 1
-    },
-    {
-     "game_id": 4904318,
-     "home": "سينجيدا بلاك ستارز",
-     "away": "شباب بلوزداد",
-     "home_score": 4,
-     "away_score": 0,
-     "kickoff": "2026-12-05T15:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية",
-     "round": 2
-    },
-    {
-     "game_id": 4902385,
-     "home": "شباب بلوزداد",
-     "away": "الجمعية الرياضية للجمارك",
-     "home_score": 6,
-     "away_score": 0,
-     "kickoff": "2026-12-01T21:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية",
-     "round": null
-    },
-    {
-     "game_id": 4895937,
-     "home": "شباب بلوزداد",
-     "away": "الجمعية الرياضية للجمارك",
-     "home_score": 0,
-     "away_score": 0,
-     "kickoff": "2026-11-27T21:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية",
-     "round": null
-    },
-    {
-     "game_id": 4859966,
-     "home": "الجمعية الرياضية للجمارك",
-     "away": "شباب بلوزداد",
-     "home_score": 0,
-     "away_score": 0,
-     "kickoff": "2026-11-23T19:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية - تصفيات",
-     "round": null
-    }
-   ],
-   "field_sources": {
-    "last5_home": "browser-365scores",
-    "last5_away": "browser-365scores",
-    "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores",
-    "referee": "browser-ysscores"
-   },
-   "field_proofs": {
-    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=8225&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=50818&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_home": "https://webws.365scores.com/web/standings/?competitions=627&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=627&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "referee": "https://www.ysscores.com/ar/match/49572903/CR-Belouizdad-vs-AS-Maniema-Union"
-   },
-   "last5_away": [
-    {
-     "game_id": 4886724,
-     "home": "ريد أروس",
-     "away": "مانييما يونيون",
-     "home_score": 1,
-     "away_score": 0,
-     "kickoff": "2026-12-05T15:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية",
-     "round": 2
-    },
-    {
-     "game_id": 4886731,
-     "home": "مانييما يونيون",
-     "away": "سينجيدا بلاك ستارز",
-     "home_score": 2,
-     "away_score": 0,
-     "kickoff": "2026-11-29T15:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية",
-     "round": 1
-    },
-    {
-     "game_id": 4855328,
-     "home": "مانييما يونيون",
-     "away": "كابوسكورب",
-     "home_score": 4,
-     "away_score": 1,
-     "kickoff": "2026-10-25T16:00:00+03:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية - تصفيات",
-     "round": null
-    },
-    {
-     "game_id": 4855332,
-     "home": "كابوسكورب",
-     "away": "مانييما يونيون",
-     "home_score": 1,
-     "away_score": 4,
-     "kickoff": "2026-10-18T18:00:00+03:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية - تصفيات",
-     "round": null
-    },
-    {
-     "game_id": 4674382,
-     "home": "اتحاد العاصمة",
-     "away": "مانييما يونيون",
-     "home_score": 1,
-     "away_score": 0,
-     "kickoff": "2026-03-22T21:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية - ربع النهائي",
-     "round": null
-    }
-   ],
-   "standings_home": {
-    "competition_id": 627,
-    "competition_name": "الكونفدرالية الافريقية",
-    "season": 24,
-    "team": "شباب بلوزداد",
-    "position": 3,
-    "points": 3,
-    "played": 2,
-    "wins": 1,
-    "draws": 0,
-    "losses": 1,
-    "goals_for": 4,
-    "goals_against": 4,
-    "rows_in_table": 57
-   },
-   "standings_away": {
-    "competition_id": 627,
-    "competition_name": "الكونفدرالية الافريقية",
-    "season": 24,
-    "team": "مانييما يونيون",
-    "position": 2,
-    "points": 3,
-    "played": 2,
-    "wins": 1,
-    "draws": 0,
-    "losses": 1,
-    "goals_for": 2,
-    "goals_against": 1,
-    "rows_in_table": 57
-   }
+   "espn_id": "401932111"
   },
   {
    "game_id": 4755309,
@@ -1762,24 +945,21 @@
    "commentator": "عصام عبده",
    "channels": [
     {
-     "name": "MBC Shahid",
-     "name_ar": "شاهد",
-     "name_en": "MBC Shahid",
-     "channel_id": "mbcshahid",
-     "platform": null,
+     "name": "MBC شاهد",
+     "name_ar": "إم بي سي شاهد رياضة",
+     "name_en": null,
+     "channel_id": "shahid",
+     "platform": "شاهد",
      "commentator": "عصام عبده",
      "kind": "app",
-     "online": true,
-     "sources": [
-      "live-feed.net/tv-guide"
-     ],
-     "satellites": []
+     "satellites": [],
+     "sources": []
     }
    ],
    "commentators": [
     "عصام عبده"
    ],
-   "channels_updated_at": "2026-12-18T09:40:54Z",
+   "channels_updated_at": "2026-12-18T04:06:15Z",
    "commentator_ar": "عصام عبده",
    "commentator_ar_source": "commentator",
    "field_sources": {
@@ -2038,23 +1218,7 @@
    "espn_id": "401884700",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
-   "source_id": 83273,
-   "livefeed_channels": [
-    {
-     "name": "MBC Shahid منصة شاهد",
-     "name_ar": "شاهد",
-     "name_en": "MBC Shahid",
-     "online": true,
-     "commentator": "عصام عبده",
-     "satellites": []
-    }
-   ],
-   "livefeed_channels_count": 1,
-   "livefeed": {
-    "source": "live-feed.net/tv-guide",
-    "fetched_at": "2026-12-18T09:40:54.409260+00:00",
-    "method": "browser-playwright"
-   }
+   "source_id": 83273
   },
   {
    "game_id": 4732586,
@@ -2087,69 +1251,51 @@
    "channel_ar": "تطبيق ستارز بلاي",
    "channels": [
     {
-     "name": "Starzplay Sport 1",
-     "name_ar": null,
-     "name_en": "Starzplay Sport 1",
-     "channel_id": "starzplaysport1",
+     "name": "Starz Play App",
+     "name_ar": "تطبيق ستارز بلاي",
+     "name_en": null,
+     "channel_id": null,
      "platform": null,
-     "commentator": "عيسى الحربين",
-     "kind": "app",
-     "online": true,
-     "sources": [
-      "live-feed.net/tv-guide"
-     ],
-     "satellites": []
+     "commentator": "عيسى الحربي",
+     "kind": null,
+     "satellites": [],
+     "sources": []
     },
     {
-     "name": "Unite8 Sports 1",
-     "name_ar": null,
-     "name_en": "Unite8 Sports 1",
-     "channel_id": "unite8sports1",
-     "platform": null,
-     "commentator": "SES 108.3E",
+     "name": "إس تي سي تي في",
+     "name_ar": "إس تي سي تي في",
+     "name_en": null,
+     "channel_id": "stc-tv",
+     "platform": "stc tv",
+     "commentator": "عيسى الحربي",
      "kind": "app",
-     "online": true,
+     "satellites": [],
      "sources": [
-      "live-feed.net/tv-guide"
+      "goal.com/ar daily table 2026-12-18 (read 2026-12-17 21:33 UTC)"
      ],
-     "satellites": []
+     "platform_ar": "تلفزيون stc"
+    },
+    {
+     "name": "StarzPlay",
+     "name_ar": "ستارزبلاي",
+     "name_en": null,
+     "channel_id": "starzplay-admn",
+     "platform": "StarzPlay",
+     "commentator": "عيسى الحربي",
+     "kind": "app",
+     "satellites": [],
+     "sources": [
+      "ysscores"
+     ],
+     "platform_ar": "ستارزبلاي"
     }
    ],
-   "channels_updated_at": "2026-12-18T09:40:54Z",
+   "channels_updated_at": "2026-12-18T04:06:15Z",
    "commentator_ar": "عيسى الحربي",
    "commentator_ar_source": "worker:match_center",
    "espn_id": "401874996",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-   "livefeed_channels": [
-    {
-     "name": "Starzplay Sport 1",
-     "name_ar": null,
-     "name_en": "Starzplay Sport 1",
-     "online": true,
-     "commentator": "عيسى الحربين",
-     "satellites": []
-    },
-    {
-     "name": "Unite8 Sports 1",
-     "name_ar": null,
-     "name_en": "Unite8 Sports 1",
-     "online": true,
-     "commentator": "SES 108.3E",
-     "satellites": []
-    }
-   ],
-   "livefeed_channels_count": 2,
-   "commentators": [
-    "عيسى الحربين",
-    "SES 108.3E"
-   ],
-   "commentator": "عيسى الحربين",
-   "livefeed": {
-    "source": "live-feed.net/tv-guide",
-    "fetched_at": "2026-12-18T09:40:54.409260+00:00",
-    "method": "browser-playwright"
-   }
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png"
   },
   {
    "game_id": "espn-401938809",
@@ -2944,163 +2090,7 @@
     }
    ],
    "channels_updated_at": "2026-12-18T04:06:15Z",
-   "espn_id": "401932116",
-   "last5_home": [
-    {
-     "game_id": 4904317,
-     "home": "شباب بلوزداد",
-     "away": "ريد أروس",
-     "home_score": 4,
-     "away_score": 0,
-     "kickoff": "2026-12-12T21:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية",
-     "round": 1
-    },
-    {
-     "game_id": 4886724,
-     "home": "ريد أروس",
-     "away": "مانييما يونيون",
-     "home_score": 1,
-     "away_score": 0,
-     "kickoff": "2026-12-05T15:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية",
-     "round": 2
-    },
-    {
-     "game_id": 4855301,
-     "home": "كايزر تشيفز",
-     "away": "ريد أروس",
-     "home_score": 1,
-     "away_score": 0,
-     "kickoff": "2026-10-23T19:00:00+03:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية - تصفيات",
-     "round": null
-    },
-    {
-     "game_id": 4855304,
-     "home": "ريد أروس",
-     "away": "كايزر تشيفز",
-     "home_score": 1,
-     "away_score": 0,
-     "kickoff": "2026-10-17T16:00:00+03:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية - تصفيات",
-     "round": null
-    },
-    {
-     "game_id": 4805230,
-     "home": "روج",
-     "away": "ريد أروس",
-     "home_score": 0,
-     "away_score": 2,
-     "kickoff": "2026-09-13T14:00:00+03:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية - تصفيات",
-     "round": null
-    }
-   ],
-   "field_sources": {
-    "last5_home": "browser-365scores",
-    "last5_away": "browser-365scores",
-    "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
-   },
-   "field_proofs": {
-    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=24604&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=82536&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_home": "https://webws.365scores.com/web/standings/?competitions=627&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=627&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
-   },
-   "last5_away": [
-    {
-     "game_id": 4782254,
-     "home": "سينجيدا بلاك ستارز",
-     "away": "يانج افريكانز",
-     "home_score": 0,
-     "away_score": 7,
-     "kickoff": "2026-12-11T15:15:00+02:00",
-     "status": "finished",
-     "competition": "دوري كو بارا التنزاني",
-     "round": 15
-    },
-    {
-     "game_id": 4904318,
-     "home": "سينجيدا بلاك ستارز",
-     "away": "شباب بلوزداد",
-     "home_score": 4,
-     "away_score": 0,
-     "kickoff": "2026-12-05T15:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية",
-     "round": 2
-    },
-    {
-     "game_id": 4886731,
-     "home": "مانييما يونيون",
-     "away": "سينجيدا بلاك ستارز",
-     "home_score": 2,
-     "away_score": 0,
-     "kickoff": "2026-11-29T15:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية",
-     "round": 1
-    },
-    {
-     "game_id": 4782273,
-     "home": "عزام يونايتد",
-     "away": "سينجيدا بلاك ستارز",
-     "home_score": 2,
-     "away_score": 4,
-     "kickoff": "2026-11-20T20:00:00+02:00",
-     "status": "finished",
-     "competition": "دوري كو بارا التنزاني",
-     "round": 12
-    },
-    {
-     "game_id": 4782283,
-     "home": "مبايا سيتي",
-     "away": "سينجيدا بلاك ستارز",
-     "home_score": 1,
-     "away_score": 0,
-     "kickoff": "2026-11-03T15:00:00+02:00",
-     "status": "finished",
-     "competition": "دوري كو بارا التنزاني",
-     "round": 11
-    }
-   ],
-   "standings_home": {
-    "competition_id": 627,
-    "competition_name": "الكونفدرالية الافريقية",
-    "season": 24,
-    "team": "ريد أروس",
-    "position": 4,
-    "points": 3,
-    "played": 2,
-    "wins": 1,
-    "draws": 0,
-    "losses": 1,
-    "goals_for": 1,
-    "goals_against": 4,
-    "rows_in_table": 57
-   },
-   "standings_away": {
-    "competition_id": 627,
-    "competition_name": "الكونفدرالية الافريقية",
-    "season": 24,
-    "team": "سينجيدا بلاك ستارز",
-    "position": 1,
-    "points": 3,
-    "played": 2,
-    "wins": 1,
-    "draws": 0,
-    "losses": 1,
-    "goals_for": 4,
-    "goals_against": 2,
-    "rows_in_table": 57
-   }
+   "espn_id": "401932116"
   },
   {
    "game_id": 4732583,
@@ -3273,11 +2263,7 @@
    "field_sources": {
     "lineups_sportmonks": "sportmonks",
     "sportmonks": "sportmonks",
-    "source_id": "openligadb",
-    "last5_home": "browser-365scores",
-    "last5_away": "browser-365scores",
-    "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "source_id": "openligadb"
    },
    "lineups_sportmonks": {
     "home": 11,
@@ -3530,157 +2516,7 @@
    "espn_id": "401884698",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
-   "source_id": 83275,
-   "last5_home": [
-    {
-     "game_id": 4755310,
-     "home": "فيردر بريمن",
-     "away": "باير ليفركوزن",
-     "home_score": 0,
-     "away_score": 3,
-     "kickoff": "2026-12-13T20:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الألماني",
-     "round": 13
-    },
-    {
-     "game_id": 4828665,
-     "home": "باير ليفركوزن",
-     "away": "بشكتاش",
-     "home_score": 4,
-     "away_score": 0,
-     "kickoff": "2026-12-10T22:15:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الأوروبي",
-     "round": 6
-    },
-    {
-     "game_id": 4755324,
-     "home": "باير ليفركوزن",
-     "away": "بوروسيا مونشنجلادباخ",
-     "home_score": 3,
-     "away_score": 1,
-     "kickoff": "2026-12-05T16:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الألماني",
-     "round": 12
-    },
-    {
-     "game_id": 4888750,
-     "home": "باير ليفركوزن",
-     "away": "لايبزيج",
-     "home_score": 4,
-     "away_score": 5,
-     "kickoff": "2026-12-02T19:00:00+02:00",
-     "status": "finished",
-     "competition": "كأس المانيا - دور ال 16",
-     "round": null
-    },
-    {
-     "game_id": 4755335,
-     "home": "بوروسيا دورتموند",
-     "away": "باير ليفركوزن",
-     "home_score": 1,
-     "away_score": 2,
-     "kickoff": "2026-11-29T20:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الألماني",
-     "round": 11
-    }
-   ],
-   "field_proofs": {
-    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=333&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=337&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_home": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
-   },
-   "last5_away": [
-    {
-     "game_id": 4755313,
-     "home": "بوروسيا مونشنجلادباخ",
-     "away": "آينتراخت فرانكفورت",
-     "home_score": 2,
-     "away_score": 2,
-     "kickoff": "2026-12-12T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الألماني",
-     "round": 13
-    },
-    {
-     "game_id": 4755322,
-     "home": "آينتراخت فرانكفورت",
-     "away": "فيردر بريمن",
-     "home_score": 2,
-     "away_score": 1,
-     "kickoff": "2026-12-05T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الألماني",
-     "round": 12
-    },
-    {
-     "game_id": 4888753,
-     "home": "آينتراخت فرانكفورت",
-     "away": "بوروسيا دورتموند",
-     "home_score": 5,
-     "away_score": 2,
-     "kickoff": "2026-12-02T21:45:00+02:00",
-     "status": "finished",
-     "competition": "كأس المانيا - دور ال 16",
-     "round": null
-    },
-    {
-     "game_id": 4755333,
-     "home": "شتوتجارت",
-     "away": "آينتراخت فرانكفورت",
-     "home_score": 2,
-     "away_score": 2,
-     "kickoff": "2026-11-28T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الألماني",
-     "round": 11
-    },
-    {
-     "game_id": 4755342,
-     "home": "آينتراخت فرانكفورت",
-     "away": "هوفنهايم",
-     "home_score": 1,
-     "away_score": 0,
-     "kickoff": "2026-11-21T16:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الألماني",
-     "round": 10
-    }
-   ],
-   "standings_home": {
-    "competition_id": 25,
-    "competition_name": "الدوري الألماني",
-    "season": 118,
-    "team": "باير ليفركوزن",
-    "position": 2,
-    "points": 28,
-    "played": 13,
-    "wins": 9,
-    "draws": 1,
-    "losses": 3,
-    "goals_for": 32,
-    "goals_against": 19,
-    "rows_in_table": 18
-   },
-   "standings_away": {
-    "competition_id": 25,
-    "competition_name": "الدوري الألماني",
-    "season": 118,
-    "team": "آينتراخت فرانكفورت",
-    "position": 6,
-    "points": 20,
-    "played": 13,
-    "wins": 5,
-    "draws": 5,
-    "losses": 3,
-    "goals_for": 22,
-    "goals_against": 25,
-    "rows_in_table": 18
-   }
+   "source_id": 83275
   },
   {
    "game_id": 4741944,
@@ -3788,11 +2624,7 @@
    "field_sources": {
     "lineups_sportmonks": "sportmonks",
     "sportmonks": "sportmonks",
-    "round": "openfootball_json",
-    "last5_home": "browser-365scores",
-    "last5_away": "browser-365scores",
-    "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "round": "openfootball_json"
    },
    "lineups_sportmonks": {
     "home": 11,
@@ -4045,157 +2877,7 @@
    "espn_id": "401879199",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-   "round": "Matchday 16",
-   "last5_home": [
-    {
-     "game_id": 4886862,
-     "home": "مانشستر سيتي",
-     "away": "برادفورد سيتي",
-     "home_score": 5,
-     "away_score": 0,
-     "kickoff": "2026-12-15T22:00:00+02:00",
-     "status": "finished",
-     "competition": "كأس الكاراباو - ربع النهائي",
-     "round": null
-    },
-    {
-     "game_id": 4741953,
-     "home": "مانشستر سيتي",
-     "away": "تشيلسي",
-     "home_score": 3,
-     "away_score": 3,
-     "kickoff": "2026-12-12T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 15
-    },
-    {
-     "game_id": 4828405,
-     "home": "برشلونة",
-     "away": "مانشستر سيتي",
-     "home_score": 2,
-     "away_score": 1,
-     "kickoff": "2026-12-08T22:00:00+02:00",
-     "status": "finished",
-     "competition": "دوري أبطال اوروبا",
-     "round": 6
-    },
-    {
-     "game_id": 4741969,
-     "home": "برينتفورد",
-     "away": "مانشستر سيتي",
-     "home_score": 1,
-     "away_score": 1,
-     "kickoff": "2026-12-05T22:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 14
-    },
-    {
-     "game_id": 4741974,
-     "home": "مانشستر سيتي",
-     "away": "ليدز يونايتد",
-     "home_score": 2,
-     "away_score": 0,
-     "kickoff": "2026-12-02T21:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 13
-    }
-   ],
-   "field_proofs": {
-    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=110&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_home": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
-   },
-   "last5_away": [
-    {
-     "game_id": 4741956,
-     "home": "هال سيتي",
-     "away": "توتنهام هوتسبر",
-     "home_score": 2,
-     "away_score": 0,
-     "kickoff": "2026-12-14T22:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 15
-    },
-    {
-     "game_id": 4741971,
-     "home": "بورنموث",
-     "away": "هال سيتي",
-     "home_score": 0,
-     "away_score": 2,
-     "kickoff": "2026-12-05T17:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 14
-    },
-    {
-     "game_id": 4741976,
-     "home": "هال سيتي",
-     "away": "نوتنجهام فورست",
-     "home_score": 1,
-     "away_score": 1,
-     "kickoff": "2026-12-02T21:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 13
-    },
-    {
-     "game_id": 4741989,
-     "home": "كريستال بالاس",
-     "away": "هال سيتي",
-     "home_score": 2,
-     "away_score": 3,
-     "kickoff": "2026-11-29T16:05:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 12
-    },
-    {
-     "game_id": 4741996,
-     "home": "هال سيتي",
-     "away": "برايتون",
-     "home_score": 2,
-     "away_score": 0,
-     "kickoff": "2026-11-22T16:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 11
-    }
-   ],
-   "standings_home": {
-    "competition_id": 7,
-    "competition_name": "الدوري الإنجليزي",
-    "season": 132,
-    "team": "مانشستر سيتي",
-    "position": 2,
-    "points": 28,
-    "played": 15,
-    "wins": 8,
-    "draws": 4,
-    "losses": 3,
-    "goals_for": 30,
-    "goals_against": 20,
-    "rows_in_table": 20
-   },
-   "standings_away": {
-    "competition_id": 7,
-    "competition_name": "الدوري الإنجليزي",
-    "season": 132,
-    "team": "هال سيتي",
-    "position": 6,
-    "points": 24,
-    "played": 15,
-    "wins": 6,
-    "draws": 6,
-    "losses": 3,
-    "goals_for": 21,
-    "goals_against": 14,
-    "rows_in_table": 20
-   }
+   "round": "Matchday 16"
   },
   {
    "game_id": 4741946,
@@ -4275,11 +2957,7 @@
    "field_sources": {
     "lineups_sportmonks": "sportmonks",
     "sportmonks": "sportmonks",
-    "round": "openfootball_json",
-    "last5_home": "browser-365scores",
-    "last5_away": "browser-365scores",
-    "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "round": "openfootball_json"
    },
    "lineups_sportmonks": {
     "home": 11,
@@ -4532,319 +3210,7 @@
    "espn_id": "401879201",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
-   "round": "Matchday 16",
-   "last5_home": [
-    {
-     "game_id": 4741954,
-     "home": "ليفربول",
-     "away": "ليدز يونايتد",
-     "home_score": 0,
-     "away_score": 0,
-     "kickoff": "2026-12-12T17:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 15
-    },
-    {
-     "game_id": 4741966,
-     "home": "ليدز يونايتد",
-     "away": "إبسويتش تاون",
-     "home_score": 2,
-     "away_score": 1,
-     "kickoff": "2026-12-05T17:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 14
-    },
-    {
-     "game_id": 4741974,
-     "home": "مانشستر سيتي",
-     "away": "ليدز يونايتد",
-     "home_score": 2,
-     "away_score": 0,
-     "kickoff": "2026-12-02T21:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 13
-    },
-    {
-     "game_id": 4741985,
-     "home": "ليدز يونايتد",
-     "away": "كوفنتري سيتي",
-     "home_score": 3,
-     "away_score": 0,
-     "kickoff": "2026-11-28T17:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 12
-    },
-    {
-     "game_id": 4741998,
-     "home": "تشيلسي",
-     "away": "ليدز يونايتد",
-     "home_score": 1,
-     "away_score": 4,
-     "kickoff": "2026-11-21T17:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 11
-    }
-   ],
-   "field_proofs": {
-    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=36&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=120&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_home": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
-   },
-   "last5_away": [
-    {
-     "game_id": 4741957,
-     "home": "فولهام",
-     "away": "برينتفورد",
-     "home_score": 0,
-     "away_score": 2,
-     "kickoff": "2026-12-12T17:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 15
-    },
-    {
-     "game_id": 4741967,
-     "home": "إيفرتون",
-     "away": "فولهام",
-     "home_score": 2,
-     "away_score": 2,
-     "kickoff": "2026-12-06T16:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 14
-    },
-    {
-     "game_id": 4741972,
-     "home": "توتنهام هوتسبر",
-     "away": "فولهام",
-     "home_score": 1,
-     "away_score": 1,
-     "kickoff": "2026-12-03T22:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 13
-    },
-    {
-     "game_id": 4741987,
-     "home": "فولهام",
-     "away": "بورنموث",
-     "home_score": 1,
-     "away_score": 2,
-     "kickoff": "2026-11-29T16:05:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 12
-    },
-    {
-     "game_id": 4741994,
-     "home": "مانشستر سيتي",
-     "away": "فولهام",
-     "home_score": 1,
-     "away_score": 1,
-     "kickoff": "2026-11-21T14:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإنجليزي",
-     "round": 11
-    }
-   ],
-   "standings_home": {
-    "competition_id": 7,
-    "competition_name": "الدوري الإنجليزي",
-    "season": 132,
-    "team": "ليدز يونايتد",
-    "position": 7,
-    "points": 24,
-    "played": 15,
-    "wins": 6,
-    "draws": 6,
-    "losses": 3,
-    "goals_for": 19,
-    "goals_against": 12,
-    "rows_in_table": 20
-   },
-   "standings_away": {
-    "competition_id": 7,
-    "competition_name": "الدوري الإنجليزي",
-    "season": 132,
-    "team": "فولهام",
-    "position": 16,
-    "points": 13,
-    "played": 15,
-    "wins": 2,
-    "draws": 7,
-    "losses": 6,
-    "goals_for": 15,
-    "goals_against": 20,
-    "rows_in_table": 20
-   }
-  },
-  {
-   "game_id": 4741951,
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Bournemouth",
-   "away": "Coventry",
-   "home_ar": "بورنموث",
-   "away_ar": "كوفنتري",
-   "kickoff": "2026-12-19T17:00:00+02:00",
-   "status": "scheduled",
-   "home_score": 0,
-   "away_score": 0,
-   "channel": "بى ان سبورت 1HD",
-   "venue": "Vitality Stadium",
-   "venue_ar": "فيتاليتي ستاديوم",
-   "referee": "Craig Pawson",
-   "referee_ar": "كريج باوسون",
-   "lineups_available": true,
-   "goals": [],
-   "lineups_365": {
-    "home": 11,
-    "away": 11,
-    "home_formation": "4-2-3-1",
-    "away_formation": "3-4-2-1",
-    "source": "365scores.com"
-   },
-   "lineup_source": "365scores.com",
-   "channel_ar": "بي إن سبورت 1 HD",
-   "channels": [
-    {
-     "name": "بى ان سبورت 1HD",
-     "name_ar": "بي إن سبورت 1",
-     "name_en": "beIN Sports MENA 1",
-     "channel_id": "beinsports1",
-     "platform": null,
-     "commentator": null,
-     "kind": "tv",
-     "satellites": [
-      {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true,
-       "verified": true
-      },
-      {
-       "satellite": "Astra 1N",
-       "position": "19.2E",
-       "frequency": 12168.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "astra-1n-121687v",
-       "primary": false,
-       "verified": true
-      },
-      {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false,
-       "verified": true
-      },
-      {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false,
-       "verified": true
-      }
-     ],
-     "sources": []
-    }
-   ],
-   "satellites": [
-    {
-     "satellite": "Eutelsat 8 West B",
-     "position": "8.0W",
-     "frequency": 11013.0,
-     "polarity": "H",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "encryption": "encrypted",
-     "service_name": "beIN Sports 1 HD",
-     "transponder_id": "eutelsat-8-west-b-110128h",
-     "primary": true
-    },
-    {
-     "satellite": "Astra 1N",
-     "position": "19.2E",
-     "frequency": 12168.7,
-     "polarity": "V",
-     "symbol_rate": 29700,
-     "fec": "2/3",
-     "standard": "DVB-S2",
-     "encryption": "Nagravision 3 Viaccess 4.0",
-     "service_name": "BeIN Sport 1 HD",
-     "transponder_id": "astra-1n-121687v",
-     "primary": false
-    },
-    {
-     "satellite": "Es'hail-2",
-     "position": "26.0E",
-     "frequency": 10810.0,
-     "polarity": "H",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "encryption": "encrypted",
-     "service_name": "beIN Sports 1 HD",
-     "transponder_id": "es-hail-2-108100h",
-     "primary": false
-    },
-    {
-     "satellite": "Eutelsat 7 West A",
-     "position": "7.3W",
-     "frequency": 12245.2,
-     "polarity": "V",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "encryption": "encrypted",
-     "service_name": "BeIN Sport 1 HD",
-     "transponder_id": "eutelsat-7-west-a-122452v",
-     "primary": false
-    }
-   ],
-   "channels_updated_at": "2026-12-18T04:06:15Z",
-   "espn_id": "401878740",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-   "round": "Matchday 16",
-   "field_sources": {
-    "round": "openfootball_json"
-   }
+   "round": "Matchday 16"
   },
   {
    "game_id": 4750742,
@@ -4948,163 +3314,7 @@
    "channels_updated_at": "2026-12-18T04:06:15Z",
    "espn_id": "401882757",
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
-   "last5_home": [
-    {
-     "game_id": 4906032,
-     "home": "سانت أندرو",
-     "away": "فالنسيا",
-     "home_score": 1,
-     "away_score": 2,
-     "kickoff": "2026-12-16T22:00:00+02:00",
-     "status": "finished",
-     "competition": "كأس ملك إسبانيا - الدور 3",
-     "round": null
-    },
-    {
-     "game_id": 4750761,
-     "home": "أتلتيكو مدريد",
-     "away": "فالنسيا",
-     "home_score": 2,
-     "away_score": 2,
-     "kickoff": "2026-12-13T15:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإسباني",
-     "round": 16
-    },
-    {
-     "game_id": 4750767,
-     "home": "خيتافي",
-     "away": "فالنسيا",
-     "home_score": 0,
-     "away_score": 3,
-     "kickoff": "2026-12-06T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإسباني",
-     "round": 15
-    },
-    {
-     "game_id": 4899395,
-     "home": "ريال جيان",
-     "away": "فالنسيا",
-     "home_score": 0,
-     "away_score": 2,
-     "kickoff": "2026-12-03T22:00:00+02:00",
-     "status": "finished",
-     "competition": "كأس ملك إسبانيا - الدور 2",
-     "round": null
-    },
-    {
-     "game_id": 4750772,
-     "home": "فالنسيا",
-     "away": "أوساسونا",
-     "home_score": 1,
-     "away_score": 1,
-     "kickoff": "2026-11-29T15:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإسباني",
-     "round": 14
-    }
-   ],
-   "field_sources": {
-    "last5_home": "browser-365scores",
-    "last5_away": "browser-365scores",
-    "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
-   },
-   "field_proofs": {
-    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=139&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=136&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_home": "https://webws.365scores.com/web/standings/?competitions=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
-   },
-   "last5_away": [
-    {
-     "game_id": 4750757,
-     "home": "إسبانيول",
-     "away": "سيلتا فيجو",
-     "home_score": 1,
-     "away_score": 1,
-     "kickoff": "2026-12-14T22:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإسباني",
-     "round": 16
-    },
-    {
-     "game_id": 4750771,
-     "home": "ألافيس",
-     "away": "إسبانيول",
-     "home_score": 2,
-     "away_score": 2,
-     "kickoff": "2026-12-04T22:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإسباني",
-     "round": 15
-    },
-    {
-     "game_id": 4750777,
-     "home": "إسبانيول",
-     "away": "خيتافي",
-     "home_score": 0,
-     "away_score": 0,
-     "kickoff": "2026-11-30T22:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإسباني",
-     "round": 14
-    },
-    {
-     "game_id": 4750790,
-     "home": "أتلتيك بلباو",
-     "away": "إسبانيول",
-     "home_score": 0,
-     "away_score": 1,
-     "kickoff": "2026-11-20T22:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإسباني",
-     "round": 13
-    },
-    {
-     "game_id": 4750798,
-     "home": "إسبانيول",
-     "away": "ديبورتيفو لاكورونيا",
-     "home_score": 0,
-     "away_score": 0,
-     "kickoff": "2026-11-07T17:15:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الإسباني",
-     "round": 12
-    }
-   ],
-   "standings_home": {
-    "competition_id": 11,
-    "competition_name": "الدوري الإسباني",
-    "season": 99,
-    "team": "فالنسيا",
-    "position": 15,
-    "points": 17,
-    "played": 16,
-    "wins": 4,
-    "draws": 5,
-    "losses": 7,
-    "goals_for": 15,
-    "goals_against": 23,
-    "rows_in_table": 20
-   },
-   "standings_away": {
-    "competition_id": 11,
-    "competition_name": "الدوري الإسباني",
-    "season": 99,
-    "team": "إسبانيول",
-    "position": 13,
-    "points": 18,
-    "played": 16,
-    "wins": 4,
-    "draws": 6,
-    "losses": 6,
-    "goals_for": 17,
-    "goals_against": 17,
-    "rows_in_table": 20
-   }
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png"
   },
   {
    "game_id": 4876356,
@@ -5262,147 +3472,7 @@
      "transponder_id": "eutelsat-8-west-b-110543v",
      "primary": false
     }
-   ],
-   "last5_home": [
-    {
-     "game_id": 4789398,
-     "home": "الحزم",
-     "away": "القادسية",
-     "home_score": 1,
-     "away_score": 6,
-     "kickoff": "2026-12-15T16:50:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 16
-    },
-    {
-     "game_id": 4789404,
-     "home": "القادسية",
-     "away": "الفتح",
-     "home_score": 2,
-     "away_score": 1,
-     "kickoff": "2026-12-11T13:40:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 15
-    },
-    {
-     "game_id": 4818347,
-     "home": "القادسية",
-     "away": "الشمال",
-     "home_score": 3,
-     "away_score": 2,
-     "kickoff": "2026-12-07T18:00:00+02:00",
-     "status": "finished",
-     "competition": "دوري أبطال آسيا للنخبة",
-     "round": 6
-    },
-    {
-     "game_id": 4789415,
-     "home": "النصر",
-     "away": "القادسية",
-     "home_score": 1,
-     "away_score": 0,
-     "kickoff": "2026-12-04T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 14
-    },
-    {
-     "game_id": 4822179,
-     "home": "القادسية",
-     "away": "نيوم",
-     "home_score": null,
-     "away_score": null,
-     "kickoff": "2026-12-01T19:00:00+02:00",
-     "status": "finished",
-     "competition": "كأس الملك - دور ال 16",
-     "round": null
-    }
-   ],
-   "field_sources": {
-    "last5_home": "browser-365scores",
-    "last5_away": "browser-365scores",
-    "h2h": "browser-365scores",
-    "commentator": "browser-ysscores"
-   },
-   "field_proofs": {
-    "last5_home": "https://webws.365scores.com/web/games/results/?competitors=8947&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "last5_away": "https://webws.365scores.com/web/games/results/?competitors=8946&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "h2h": "https://www.365scores.com/ar/football/match/4876356",
-    "commentator": "https://www.ysscores.com/ar/match/6141482/Qadsia-SC-vs-Al-Sahel-SC"
-   },
-   "last5_away": [
-    {
-     "game_id": 4789401,
-     "home": "الأهلي",
-     "away": "الاتفاق",
-     "home_score": 3,
-     "away_score": 1,
-     "kickoff": "2026-12-15T19:00:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 16
-    },
-    {
-     "game_id": 4789408,
-     "home": "الاتحاد",
-     "away": "الأهلي",
-     "home_score": 1,
-     "away_score": 1,
-     "kickoff": "2026-12-11T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 15
-    },
-    {
-     "game_id": 4818352,
-     "home": "الأهلي",
-     "away": "شباب الاهلي",
-     "home_score": 4,
-     "away_score": 0,
-     "kickoff": "2026-12-08T20:15:00+02:00",
-     "status": "finished",
-     "competition": "دوري أبطال آسيا للنخبة",
-     "round": 6
-    },
-    {
-     "game_id": 4789418,
-     "home": "الأهلي",
-     "away": "الفيصلي",
-     "home_score": 2,
-     "away_score": 1,
-     "kickoff": "2026-12-04T17:15:00+02:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 14
-    },
-    {
-     "game_id": 4822181,
-     "home": "العلا",
-     "away": "الأهلي",
-     "home_score": null,
-     "away_score": null,
-     "kickoff": "2026-12-01T15:40:00+02:00",
-     "status": "finished",
-     "competition": "كأس الملك - دور ال 16",
-     "round": null
-    }
-   ],
-   "h2h": [
-    {
-     "game_id": 4788287,
-     "home": "القادسية",
-     "away": "الأهلي",
-     "home_score": 3,
-     "away_score": 2,
-     "kickoff": "2026-09-08T21:00:00+03:00",
-     "status": "finished",
-     "competition": "الدوري السعودي",
-     "round": 6
-    }
-   ],
-   "commentator": "طارق الملا"
+   ]
   },
   {
    "game_id": 4886674,
@@ -8401,267 +6471,6 @@
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
    "round": "Matchday 16"
-  },
-  {
-   "game_id": 4741948,
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Brighton",
-   "away": "Ipswich",
-   "home_ar": "برايتون",
-   "away_ar": "إبسويتش",
-   "kickoff": "2026-12-20T16:00:00+02:00",
-   "status": "scheduled",
-   "home_score": 0,
-   "away_score": 0,
-   "channel": "بي إن سبورت 1",
-   "venue": "American Express Community Stadium",
-   "venue_ar": "ملعب مجتمع أمريكان إكسبريس",
-   "referee": "Adam Herczeg",
-   "referee_ar": "آدم هيرتزيج",
-   "lineups_available": true,
-   "goals": [],
-   "lineups_365": {
-    "home": 11,
-    "away": 11,
-    "home_formation": "4-2-3-1",
-    "away_formation": "4-2-3-1",
-    "source": "365scores.com"
-   },
-   "lineup_source": "365scores.com",
-   "channel_ar": "بي إن سبورت 1",
-   "channels": [
-    {
-     "name": "beIN SPORTS 1",
-     "name_ar": "بي إن سبورت 1",
-     "name_en": "beIN Sports MENA 1",
-     "channel_id": "beinsports1",
-     "platform": null,
-     "commentator": null,
-     "kind": "tv",
-     "satellites": [
-      {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "eutelsat-8-west-b-110128h",
-       "primary": true,
-       "verified": true
-      },
-      {
-       "satellite": "Astra 1N",
-       "position": "19.2E",
-       "frequency": 12168.7,
-       "polarity": "V",
-       "symbol_rate": 29700,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Nagravision 3 Viaccess 4.0",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "astra-1n-121687v",
-       "primary": false,
-       "verified": true
-      },
-      {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 1 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false,
-       "verified": true
-      },
-      {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "BeIN Sport 1 HD",
-       "transponder_id": "eutelsat-7-west-a-122452v",
-       "primary": false,
-       "verified": true
-      }
-     ],
-     "sources": [
-      "livefootballtv.info"
-     ]
-    },
-    {
-     "name": "beIN SPORTS Xtra 1",
-     "name_ar": "بي إن سبورت إكسترا 1",
-     "name_en": "beIN Sports Xtra 1",
-     "channel_id": "beinsportsxtra1",
-     "platform": null,
-     "commentator": null,
-     "kind": "tv",
-     "satellites": [
-      {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 12604.5,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports Xtra 1 HD",
-       "transponder_id": "eutelsat-8-west-b-126045h",
-       "primary": true,
-       "verified": true
-      },
-      {
-       "satellite": "Es'hail-2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports Xtra 1 HD",
-       "transponder_id": "es-hail-2-108100h",
-       "primary": false,
-       "verified": true
-      }
-     ],
-     "sources": [
-      "livefootballtv.info"
-     ]
-    },
-    {
-     "name": "beIN SPORTS 1 EN",
-     "name_ar": "بي إن سبورت 1 إنجليزية",
-     "name_en": "beIN SPORTS 1 EN",
-     "channel_id": "beinsportsen1",
-     "platform": null,
-     "commentator": null,
-     "kind": "tv",
-     "satellites": [
-      {
-       "satellite": "Es'hail 2",
-       "position": "26.0E",
-       "frequency": 10850.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Irdeto 2 VideoGuard",
-       "service_name": "beIN SPORTS EN 1",
-       "transponder_id": "es-hail-2-108500v",
-       "primary": true,
-       "verified": false
-      }
-     ],
-     "sources": [
-      "livefootballtv.info"
-     ]
-    }
-   ],
-   "channels_updated_at": "2026-12-18T04:06:15Z",
-   "channel_source": "history:b07fbf59f0",
-   "satellites": [
-    {
-     "satellite": "Eutelsat 8 West B",
-     "position": "8.0W",
-     "frequency": 11013.0,
-     "polarity": "H",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "encryption": "encrypted",
-     "service_name": "beIN Sports 1 HD",
-     "transponder_id": "eutelsat-8-west-b-110128h",
-     "primary": true
-    },
-    {
-     "satellite": "Astra 1N",
-     "position": "19.2E",
-     "frequency": 12168.7,
-     "polarity": "V",
-     "symbol_rate": 29700,
-     "fec": "2/3",
-     "standard": "DVB-S2",
-     "encryption": "Nagravision 3 Viaccess 4.0",
-     "service_name": "BeIN Sport 1 HD",
-     "transponder_id": "astra-1n-121687v",
-     "primary": false
-    },
-    {
-     "satellite": "Es'hail-2",
-     "position": "26.0E",
-     "frequency": 10810.0,
-     "polarity": "H",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "encryption": "encrypted",
-     "service_name": "beIN Sports 1 HD",
-     "transponder_id": "es-hail-2-108100h",
-     "primary": false
-    },
-    {
-     "satellite": "Eutelsat 7 West A",
-     "position": "7.3W",
-     "frequency": 12245.2,
-     "polarity": "V",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "encryption": "encrypted",
-     "service_name": "BeIN Sport 1 HD",
-     "transponder_id": "eutelsat-7-west-a-122452v",
-     "primary": false
-    },
-    {
-     "satellite": "Eutelsat 8 West B",
-     "position": "8.0W",
-     "frequency": 12604.5,
-     "polarity": "H",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "encryption": "encrypted",
-     "service_name": "beIN Sports Xtra 1 HD",
-     "transponder_id": "eutelsat-8-west-b-126045h",
-     "primary": true
-    },
-    {
-     "satellite": "Es'hail 2",
-     "position": "26.0E",
-     "frequency": 10850.0,
-     "polarity": "V",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2",
-     "encryption": "Irdeto 2 VideoGuard",
-     "service_name": "beIN SPORTS EN 1",
-     "transponder_id": "es-hail-2-108500v",
-     "primary": true
-    }
-   ],
-   "espn_id": "401878739",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-   "round": "Matchday 16",
-   "field_sources": {
-    "round": "openfootball_json"
-   }
   },
   {
    "game_id": 4750749,
@@ -12660,117 +10469,21 @@
    "competition": "Premier League",
    "competition_ar": "الدوري الإنجليزي",
    "country_ar": "إنجلترا",
-   "home": "Sunderland AFC",
-   "away": "Nottingham Forest FC",
-   "home_ar": null,
-   "away_ar": null,
-   "home_logo": null,
-   "away_logo": null,
-   "kickoff": "2026-12-12T17:00:00+02:00",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "venue": null,
-   "source_id": null,
-   "round": "Matchday 15",
-   "source": "openfootball_json",
-   "game_id": "openfootball_json-3819",
-   "field_sources": {
-    "competition": "openfootball_json",
-    "competition_ar": "openfootball_json",
-    "country_ar": "openfootball_json",
-    "home": "openfootball_json",
-    "away": "openfootball_json",
-    "kickoff": "openfootball_json",
-    "status": "openfootball_json",
-    "round": "openfootball_json",
-    "source": "openfootball_json",
-    "game_id": "openfootball_json"
-   }
-  },
-  {
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Crystal Palace FC",
-   "away": "Manchester United FC",
-   "home_ar": null,
-   "away_ar": null,
-   "home_logo": null,
-   "away_logo": null,
-   "kickoff": "2026-12-12T17:00:00+02:00",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "venue": null,
-   "source_id": null,
-   "round": "Matchday 15",
-   "source": "openfootball_json",
-   "game_id": "openfootball_json-531122103",
-   "field_sources": {
-    "competition": "openfootball_json",
-    "competition_ar": "openfootball_json",
-    "country_ar": "openfootball_json",
-    "home": "openfootball_json",
-    "away": "openfootball_json",
-    "kickoff": "openfootball_json",
-    "status": "openfootball_json",
-    "round": "openfootball_json",
-    "source": "openfootball_json",
-    "game_id": "openfootball_json"
-   }
-  },
-  {
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Hull City AFC",
-   "away": "Tottenham Hotspur FC",
-   "home_ar": null,
-   "away_ar": null,
-   "home_logo": null,
-   "away_logo": null,
-   "kickoff": "2026-12-12T17:00:00+02:00",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "venue": null,
-   "source_id": null,
-   "round": "Matchday 15",
-   "source": "openfootball_json",
-   "game_id": "openfootball_json-10674627",
-   "field_sources": {
-    "competition": "openfootball_json",
-    "competition_ar": "openfootball_json",
-    "country_ar": "openfootball_json",
-    "home": "openfootball_json",
-    "away": "openfootball_json",
-    "kickoff": "openfootball_json",
-    "status": "openfootball_json",
-    "round": "openfootball_json",
-    "source": "openfootball_json",
-    "game_id": "openfootball_json"
-   }
-  },
-  {
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
    "home": "Brighton & Hove Albion FC",
-   "away": "Everton FC",
+   "away": "Ipswich Town FC",
    "home_ar": null,
    "away_ar": null,
    "home_logo": null,
    "away_logo": null,
-   "kickoff": "2026-12-12T17:00:00+02:00",
+   "kickoff": "2026-12-19T17:00:00+02:00",
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
    "venue": null,
    "source_id": null,
-   "round": "Matchday 15",
+   "round": "Matchday 16",
    "source": "openfootball_json",
-   "game_id": "openfootball_json-91025639",
+   "game_id": "openfootball_json-888851786",
    "field_sources": {
     "competition": "openfootball_json",
     "competition_ar": "openfootball_json",
@@ -12788,181 +10501,21 @@
    "competition": "Premier League",
    "competition_ar": "الدوري الإنجليزي",
    "country_ar": "إنجلترا",
-   "home": "Ipswich Town FC",
-   "away": "Newcastle United FC",
+   "home": "AFC Bournemouth",
+   "away": "Coventry City FC",
    "home_ar": null,
    "away_ar": null,
    "home_logo": null,
    "away_logo": null,
-   "kickoff": "2026-12-12T17:00:00+02:00",
+   "kickoff": "2026-12-19T17:00:00+02:00",
    "status": "scheduled",
    "home_score": null,
    "away_score": null,
    "venue": null,
    "source_id": null,
-   "round": "Matchday 15",
+   "round": "Matchday 16",
    "source": "openfootball_json",
-   "game_id": "openfootball_json-891856472",
-   "field_sources": {
-    "competition": "openfootball_json",
-    "competition_ar": "openfootball_json",
-    "country_ar": "openfootball_json",
-    "home": "openfootball_json",
-    "away": "openfootball_json",
-    "kickoff": "openfootball_json",
-    "status": "openfootball_json",
-    "round": "openfootball_json",
-    "source": "openfootball_json",
-    "game_id": "openfootball_json"
-   }
-  },
-  {
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Coventry City FC",
-   "away": "Aston Villa FC",
-   "home_ar": null,
-   "away_ar": null,
-   "home_logo": null,
-   "away_logo": null,
-   "kickoff": "2026-12-12T17:00:00+02:00",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "venue": null,
-   "source_id": null,
-   "round": "Matchday 15",
-   "source": "openfootball_json",
-   "game_id": "openfootball_json-141006788",
-   "field_sources": {
-    "competition": "openfootball_json",
-    "competition_ar": "openfootball_json",
-    "country_ar": "openfootball_json",
-    "home": "openfootball_json",
-    "away": "openfootball_json",
-    "kickoff": "openfootball_json",
-    "status": "openfootball_json",
-    "round": "openfootball_json",
-    "source": "openfootball_json",
-    "game_id": "openfootball_json"
-   }
-  },
-  {
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Arsenal FC",
-   "away": "AFC Bournemouth",
-   "home_ar": null,
-   "away_ar": null,
-   "home_logo": null,
-   "away_logo": null,
-   "kickoff": "2026-12-12T17:00:00+02:00",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "venue": null,
-   "source_id": null,
-   "round": "Matchday 15",
-   "source": "openfootball_json",
-   "game_id": "openfootball_json-637669435",
-   "field_sources": {
-    "competition": "openfootball_json",
-    "competition_ar": "openfootball_json",
-    "country_ar": "openfootball_json",
-    "home": "openfootball_json",
-    "away": "openfootball_json",
-    "kickoff": "openfootball_json",
-    "status": "openfootball_json",
-    "round": "openfootball_json",
-    "source": "openfootball_json",
-    "game_id": "openfootball_json"
-   }
-  },
-  {
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Manchester City FC",
-   "away": "Chelsea FC",
-   "home_ar": null,
-   "away_ar": null,
-   "home_logo": null,
-   "away_logo": null,
-   "kickoff": "2026-12-12T17:00:00+02:00",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "venue": null,
-   "source_id": null,
-   "round": "Matchday 15",
-   "source": "openfootball_json",
-   "game_id": "openfootball_json-129742430",
-   "field_sources": {
-    "competition": "openfootball_json",
-    "competition_ar": "openfootball_json",
-    "country_ar": "openfootball_json",
-    "home": "openfootball_json",
-    "away": "openfootball_json",
-    "kickoff": "openfootball_json",
-    "status": "openfootball_json",
-    "round": "openfootball_json",
-    "source": "openfootball_json",
-    "game_id": "openfootball_json"
-   }
-  },
-  {
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Liverpool FC",
-   "away": "Leeds United FC",
-   "home_ar": null,
-   "away_ar": null,
-   "home_logo": null,
-   "away_logo": null,
-   "kickoff": "2026-12-12T17:00:00+02:00",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "venue": null,
-   "source_id": null,
-   "round": "Matchday 15",
-   "source": "openfootball_json",
-   "game_id": "openfootball_json-551096751",
-   "field_sources": {
-    "competition": "openfootball_json",
-    "competition_ar": "openfootball_json",
-    "country_ar": "openfootball_json",
-    "home": "openfootball_json",
-    "away": "openfootball_json",
-    "kickoff": "openfootball_json",
-    "status": "openfootball_json",
-    "round": "openfootball_json",
-    "source": "openfootball_json",
-    "game_id": "openfootball_json"
-   }
-  },
-  {
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Fulham FC",
-   "away": "Brentford FC",
-   "home_ar": null,
-   "away_ar": null,
-   "home_logo": null,
-   "away_logo": null,
-   "kickoff": "2026-12-12T17:00:00+02:00",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "venue": null,
-   "source_id": null,
-   "round": "Matchday 15",
-   "source": "openfootball_json",
-   "game_id": "openfootball_json-111301292",
+   "game_id": "openfootball_json-701750559",
    "field_sources": {
     "competition": "openfootball_json",
     "competition_ar": "openfootball_json",
@@ -12994,7 +10547,7 @@
    "source_id": null,
    "round": "Matchday 16",
    "source": "openfootball_json",
-   "game_id": "openfootball_json-674726738",
+   "game_id": "openfootball_json-998120148",
    "field_sources": {
     "competition": "openfootball_json",
     "competition_ar": "openfootball_json",
@@ -13026,39 +10579,7 @@
    "source_id": null,
    "round": "Matchday 16",
    "source": "openfootball_json",
-   "game_id": "openfootball_json-149787378",
-   "field_sources": {
-    "competition": "openfootball_json",
-    "competition_ar": "openfootball_json",
-    "country_ar": "openfootball_json",
-    "home": "openfootball_json",
-    "away": "openfootball_json",
-    "kickoff": "openfootball_json",
-    "status": "openfootball_json",
-    "round": "openfootball_json",
-    "source": "openfootball_json",
-    "game_id": "openfootball_json"
-   }
-  },
-  {
-   "competition": "Ligue 1",
-   "competition_ar": "الدوري الفرنسي",
-   "country_ar": "فرنسا",
-   "home": "Olympique Lyonnais",
-   "away": "Olympique de Marseille",
-   "home_ar": null,
-   "away_ar": null,
-   "home_logo": null,
-   "away_logo": null,
-   "kickoff": "2026-12-13T21:45:00+02:00",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "venue": null,
-   "source_id": null,
-   "round": "Matchday 14",
-   "source": "openfootball_json",
-   "game_id": "openfootball_json-554162755",
+   "game_id": "openfootball_json-294269933",
    "field_sources": {
     "competition": "openfootball_json",
     "competition_ar": "openfootball_json",
@@ -17206,7 +14727,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-431846434",
+   "game_id": "open_matchday-453095494",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17238,7 +14759,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-582990771",
+   "game_id": "open_matchday-52882958",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17270,7 +14791,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-405321812",
+   "game_id": "open_matchday-983839540",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17302,7 +14823,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-350022653",
+   "game_id": "open_matchday-439333878",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17334,7 +14855,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-695142898",
+   "game_id": "open_matchday-414665494",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17366,7 +14887,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-533672592",
+   "game_id": "open_matchday-835960633",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17398,7 +14919,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-234918712",
+   "game_id": "open_matchday-907344095",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17430,7 +14951,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-657000131",
+   "game_id": "open_matchday-536829350",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17462,7 +14983,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-476980583",
+   "game_id": "open_matchday-692673668",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17494,7 +15015,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-743811314",
+   "game_id": "open_matchday-183434884",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17526,7 +15047,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-851308620",
+   "game_id": "open_matchday-721818873",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17558,7 +15079,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-684298815",
+   "game_id": "open_matchday-473092401",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17590,7 +15111,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-322807797",
+   "game_id": "open_matchday-597212847",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17622,7 +15143,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-73590752",
+   "game_id": "open_matchday-202960073",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17654,7 +15175,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-82632484",
+   "game_id": "open_matchday-405977976",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17686,7 +15207,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-926973283",
+   "game_id": "open_matchday-91812793",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17718,7 +15239,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-295192841",
+   "game_id": "open_matchday-58548872",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17750,7 +15271,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-290454389",
+   "game_id": "open_matchday-81281012",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17782,7 +15303,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-754257062",
+   "game_id": "open_matchday-203015825",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17814,7 +15335,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-95134810",
+   "game_id": "open_matchday-98755319",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17846,7 +15367,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-162590273",
+   "game_id": "open_matchday-592854584",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17878,7 +15399,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-474247255",
+   "game_id": "open_matchday-60499247",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17910,7 +15431,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-725757231",
+   "game_id": "open_matchday-232812388",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17942,7 +15463,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-988740404",
+   "game_id": "open_matchday-670403934",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -17974,7 +15495,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-150632196",
+   "game_id": "open_matchday-395119172",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18006,7 +15527,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-395377857",
+   "game_id": "open_matchday-504270877",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18038,7 +15559,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-249982365",
+   "game_id": "open_matchday-768313668",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18070,7 +15591,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-267466905",
+   "game_id": "open_matchday-41678884",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18102,7 +15623,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-214396793",
+   "game_id": "open_matchday-568038275",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18134,7 +15655,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-798767823",
+   "game_id": "open_matchday-70125866",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18166,7 +15687,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-672221456",
+   "game_id": "open_matchday-689797109",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18198,7 +15719,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-405220566",
+   "game_id": "open_matchday-255634180",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18230,7 +15751,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-321254403",
+   "game_id": "open_matchday-417507298",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18262,7 +15783,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-661452595",
+   "game_id": "open_matchday-81661965",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18294,7 +15815,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-212187728",
+   "game_id": "open_matchday-613078700",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18326,7 +15847,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-476831746",
+   "game_id": "open_matchday-793306537",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18358,7 +15879,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-428293547",
+   "game_id": "open_matchday-189686607",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18390,7 +15911,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-443036218",
+   "game_id": "open_matchday-944832461",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18422,7 +15943,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-290701163",
+   "game_id": "open_matchday-145467341",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18454,7 +15975,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-940652082",
+   "game_id": "open_matchday-667985602",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18486,7 +16007,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-29140898",
+   "game_id": "open_matchday-417987527",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18518,7 +16039,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-658432256",
+   "game_id": "open_matchday-910379074",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18550,7 +16071,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-264888954",
+   "game_id": "open_matchday-553886913",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18582,7 +16103,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-94016269",
+   "game_id": "open_matchday-632746545",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18614,7 +16135,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-17561646",
+   "game_id": "open_matchday-85445810",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18646,7 +16167,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-38026387",
+   "game_id": "open_matchday-671454113",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18678,7 +16199,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-589149670",
+   "game_id": "open_matchday-423425355",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18710,7 +16231,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-452558136",
+   "game_id": "open_matchday-298561135",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18742,7 +16263,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-611943307",
+   "game_id": "open_matchday-384782289",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18774,7 +16295,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-79533514",
+   "game_id": "open_matchday-424875017",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18806,7 +16327,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-196886738",
+   "game_id": "open_matchday-304261623",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18838,7 +16359,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-645818820",
+   "game_id": "open_matchday-991546556",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18870,7 +16391,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-430490461",
+   "game_id": "open_matchday-984835102",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18902,7 +16423,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-807949383",
+   "game_id": "open_matchday-96275140",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18934,7 +16455,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-53933299",
+   "game_id": "open_matchday-159644686",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18966,7 +16487,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-952280112",
+   "game_id": "open_matchday-206710433",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -18998,7 +16519,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-130820960",
+   "game_id": "open_matchday-189542632",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19030,7 +16551,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-746053380",
+   "game_id": "open_matchday-462167483",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19062,7 +16583,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-224799530",
+   "game_id": "open_matchday-233303668",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19094,7 +16615,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-847908917",
+   "game_id": "open_matchday-972915696",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19126,7 +16647,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-114326552",
+   "game_id": "open_matchday-750835967",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19158,7 +16679,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-509970147",
+   "game_id": "open_matchday-809786426",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19190,7 +16711,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-555716303",
+   "game_id": "open_matchday-713530670",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19222,7 +16743,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-296261202",
+   "game_id": "open_matchday-878921182",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19254,7 +16775,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-842971570",
+   "game_id": "open_matchday-230199878",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19286,7 +16807,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-648842774",
+   "game_id": "open_matchday-205147060",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19318,7 +16839,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-444520731",
+   "game_id": "open_matchday-717006193",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19350,7 +16871,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-152079217",
+   "game_id": "open_matchday-405088171",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19382,7 +16903,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-61262003",
+   "game_id": "open_matchday-602109362",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19414,7 +16935,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-668239056",
+   "game_id": "open_matchday-376259030",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19446,7 +16967,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-920835629",
+   "game_id": "open_matchday-199989361",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19478,7 +16999,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-599626808",
+   "game_id": "open_matchday-50164978",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19510,7 +17031,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-30916344",
+   "game_id": "open_matchday-37459671",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19542,7 +17063,7 @@
    "venue": null,
    "source_id": null,
    "source": "open_matchday",
-   "game_id": "open_matchday-216189211",
+   "game_id": "open_matchday-286560597",
    "field_sources": {
     "competition": "open_matchday",
     "competition_ar": "open_matchday",
@@ -19564,7 +17085,5 @@
  "results_full_file": "docs/data/results_recent.json",
  "upcoming_7d_count": 67,
  "upcoming_7d_from": "2026-12-19",
- "upcoming_7d_to": "2026-12-25",
- "channels_updated_at": "2026-12-18T09:40:54Z",
- "browser_details_updated_at": "2026-12-18T09:45:02Z"
+ "upcoming_7d_to": "2026-12-25"
 }

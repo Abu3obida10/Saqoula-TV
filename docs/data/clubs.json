@@ -2726,8 +2726,9 @@
   {
     "name": "Club Africain",
     "name_ar": null,
-    "logo_url": null,
-    "competition": "دوري أبطال أفريقيا"
+    "logo_url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tunisia/Club_Africain.svg",
+    "competition": "دوري أبطال أفريقيا",
+    "logo_source": "github.com/JoseArroyave/football-logos"
   },
   {
     "name": "Colombe Sportiv Du Dja Et Lobo",
@@ -2762,8 +2763,9 @@
   {
     "name": "MC Alger",
     "name_ar": "مولودية الجزائر",
-    "logo_url": null,
-    "competition": "دوري أبطال أفريقيا"
+    "logo_url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/algeria/MC_Alger.svg",
+    "competition": "دوري أبطال أفريقيا",
+    "logo_source": "github.com/JoseArroyave/football-logos"
   },
   {
     "name": "Maghreb As De Fès",
@@ -2846,14 +2848,16 @@
   {
     "name": "Rivers United FC",
     "name_ar": null,
-    "logo_url": null,
-    "competition": "دوري أبطال أفريقيا"
+    "logo_url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/nigeria/Rivers_United.svg",
+    "competition": "دوري أبطال أفريقيا",
+    "logo_source": "github.com/JoseArroyave/football-logos"
   },
   {
     "name": "San Pédro",
     "name_ar": "سان بيدرو",
-    "logo_url": null,
-    "competition": "دوري أبطال أفريقيا"
+    "logo_url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/guatemala/San_Pedro_FC.svg",
+    "competition": "دوري أبطال أفريقيا",
+    "logo_source": "github.com/JoseArroyave/football-logos"
   },
   {
     "name": "Scottland Mabvuku",
@@ -2870,8 +2874,9 @@
   {
     "name": "Simba SC",
     "name_ar": "سيمبا",
-    "logo_url": null,
-    "competition": "دوري أبطال أفريقيا"
+    "logo_url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Simba_SC.svg",
+    "competition": "دوري أبطال أفريقيا",
+    "logo_source": "github.com/JoseArroyave/football-logos"
   },
   {
     "name": "Stade Malien",
@@ -2918,14 +2923,16 @@
   {
     "name": "Young Africans",
     "name_ar": "يانج أفريكانز",
-    "logo_url": null,
-    "competition": "دوري أبطال أفريقيا"
+    "logo_url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Young_Africans.svg",
+    "competition": "دوري أبطال أفريقيا",
+    "logo_source": "github.com/JoseArroyave/football-logos"
   },
   {
     "name": "AS FAR",
     "name_ar": null,
-    "logo_url": null,
-    "competition": "كأس الكونفدرالية الأفريقية"
+    "logo_url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/morocco/AS_FAR.svg",
+    "competition": "كأس الكونفدرالية الأفريقية",
+    "logo_source": "github.com/JoseArroyave/football-logos"
   },
   {
     "name": "ASPL 2000",
@@ -3038,8 +3045,9 @@
   {
     "name": "Singida Black Stars",
     "name_ar": "سينجيدا بلاك ستارز",
-    "logo_url": null,
-    "competition": "كأس الكونفدرالية الأفريقية"
+    "logo_url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Singida_Black_Stars.svg",
+    "competition": "كأس الكونفدرالية الأفريقية",
+    "logo_source": "github.com/JoseArroyave/football-logos"
   },
   {
     "name": "The Panthers FC",
@@ -3068,14 +3076,16 @@
   {
     "name": "USM Alger",
     "name_ar": "اتحاد العاصمة",
-    "logo_url": null,
-    "competition": "كأس الكونفدرالية الأفريقية"
+    "logo_url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/algeria/USM_Alger.svg",
+    "competition": "كأس الكونفدرالية الأفريقية",
+    "logo_source": "github.com/JoseArroyave/football-logos"
   },
   {
     "name": "Vitesse",
     "name_ar": null,
-    "logo_url": null,
-    "competition": "كأس الكونفدرالية الأفريقية"
+    "logo_url": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/netherlands/Vitesse.svg",
+    "competition": "كأس الكونفدرالية الأفريقية",
+    "logo_source": "github.com/JoseArroyave/football-logos"
   },
   {
     "name": "Welwalo Adigrat",

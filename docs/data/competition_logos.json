@@ -1,0 +1,25 @@
+{
+  "updated_at": "2026-12-18T11:34:45+02:00",
+  "competitions": [
+    {
+      "key": "egyptian_premier_league",
+      "name": "Egyptian Premier League",
+      "name_ar": "الدوري المصري",
+      "competition_id": 552,
+      "logo_url": null,
+      "source": null,
+      "verified": false,
+      "match": null
+    },
+    {
+      "key": "egypt_cup",
+      "name": "Egypt Cup",
+      "name_ar": "كأس مصر",
+      "competition_id": null,
+      "logo_url": null,
+      "source": null,
+      "verified": false,
+      "match": null
+    }
+  ]
+}

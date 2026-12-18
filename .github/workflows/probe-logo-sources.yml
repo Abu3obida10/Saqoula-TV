@@ -1,0 +1,35 @@
+name: Probe logo sources
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe sitemap
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, re, gzip
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
+          def raw(u):
+            try:
+              r=urllib.request.Request(u,headers={'User-Agent':UA,'Accept':'*/*'})
+              with urllib.request.urlopen(r,timeout=30) as resp:
+                b=resp.read()
+                if b[:2]==b'\x1f\x8b': b=gzip.decompress(b)
+                return resp.status,b
+            except Exception as e: return 0,str(e).encode()
+          s,b=raw('https://www.fotmob.com/sitemap.xml')
+          xml=b.decode('utf-8','replace')
+          locs=re.findall(r'<loc>(.*?)</loc>',xml)
+          print('index locs',len(locs),locs[:20])
+          for loc in locs[:6]:
+            st,bb=raw(loc)
+            t=bb.decode('utf-8','replace')
+            print('sub',loc,st,len(t),'urls',len(re.findall(r'<loc>',t)))
+            print('  sample',re.findall(r'<loc>(.*?)</loc>',t)[:3])
+            for m in re.findall(r'<loc>(.*?)</loc>',t):
+              if 'egypt' in m.lower() or 'zamalek' in m.lower() or 'al-ahly' in m.lower() or 'egypt-cup' in m.lower():
+                print('  HIT',m)
+          PY
