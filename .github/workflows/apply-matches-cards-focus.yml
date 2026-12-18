@@ -42,7 +42,8 @@ jobs:
             git fetch origin main
             if git rebase origin/main; then
               if git push origin HEAD:main; then echo "PUSHED $(git rev-parse HEAD)"; exit 0; fi
-              sleep 8; continue
+              sleep 8
+              continue
             fi
             if git status --porcelain | grep '^UU' | grep -vq 'app/build.gradle.kts'; then
               echo "other conflict, retry $attempt"
@@ -51,20 +52,7 @@ jobs:
               continue
             fi
             git checkout --ours app/build.gradle.kts
-            python3 - <<'PY'
-import re
-p = 'app/build.gradle.kts'
-t = open(p, encoding='utf-8').read()
-m = re.search(r"versionCode\s*=\s*(\d+)", t)
-n = re.search(r'versionName\s*=\s*"([0-9]+)\.([0-9]+)\.([0-9]+)"', t)
-if m and n:
-    code = int(m.group(1)) + 1
-    name = f"{n.group(1)}.{n.group(2)}.{int(n.group(3)) + 1}"
-    t = t[:m.start(1)] + str(code) + t[m.end(1):]
-    t = re.sub(r'versionName\s*=\s*"[0-9]+\.[0-9]+\.[0-9]+"', f'versionName = "{name}"', t, count=1)
-    open(p, 'w', encoding='utf-8').write(t)
-    print('rebumped to', code, name)
-PY
+            python3 -c "import re;p='app/build.gradle.kts';t=open(p,encoding='utf-8').read();m=re.search(r'versionCode\s*=\s*(\d+)',t);n=re.search(r'versionName\s*=\s*\"([0-9]+)\.([0-9]+)\.([0-9]+)\"',t);code=str(int(m.group(1))+1);name=n.group(1)+'.'+n.group(2)+'.'+str(int(n.group(3))+1);t=t[:m.start(1)]+code+t[m.end(1):];t=re.sub(r'versionName\s*=\s*\"[0-9]+\.[0-9]+\.[0-9]+\"','versionName = \"'+name+'\"',t,count=1);open(p,'w',encoding='utf-8').write(t);print('rebumped',code,name)"
             git add app/build.gradle.kts
             if ! GIT_EDITOR=true git rebase --continue; then
               echo "continue failed, retry $attempt"
