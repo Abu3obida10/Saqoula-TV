@@ -61,6 +61,12 @@ object LiveTicks {
     /** وبتفضل في النافذة 160 دقيقة بعد الانطلاق (وقت المباراة + الوقت بدل الضايع). */
     const val WINDOW_AFTER_MS = 160 * 60_000L
 
+    /**
+     * 0.90.9: أقصى عمر للتيك الجاري — بعده بنعتبره قديم ومش بنغطي بيه بيانات
+     * المباراة (عشان كارت مباراة خلصت ما يفضلش يقول «بين الشوطين» من كاش قديم).
+     */
+    const val LIVE_TICK_MAX_AGE_MS = 3 * 60_000L
+
     /** بعد كام قراءة فاشلة ورا بعض نبدأ نبطّأ. */
     private const val FAIL_THRESHOLD = 3
     private const val BACKOFF_START_MS = 60_000L
@@ -346,7 +352,8 @@ object LiveTicks {
         val array = JSONArray()
         map.values.forEach { tick ->
             val kickoff = tick.kickoffMs
-            val keep = tick.isLive || (kickoff != null && now - kickoff <= WINDOW_AFTER_MS) ||
+            val freshLive = tick.isLive && now - tick.fetchedAt <= LIVE_TICK_MAX_AGE_MS
+            val keep = freshLive || (kickoff != null && now - kickoff <= WINDOW_AFTER_MS) ||
                 (kickoff != null && kickoff - now <= WINDOW_BEFORE_MS)
             if (keep) array.put(tickToJson(tick))
         }
@@ -367,6 +374,8 @@ object LiveTicks {
             val item = runCatching { array.optJSONObject(index) }.getOrNull() ?: continue
             val tick = tickFromJson(item) ?: continue
             if (now - tick.fetchedAt > KEEP_STALE_MS) continue
+            // التيك الجاري القديم من الكاش ما يتحمّلش: بيانات المباراة الأساسية أدق منه.
+            if (tick.isLive && now - tick.fetchedAt > LIVE_TICK_MAX_AGE_MS) continue
             map[tick.gameId] = tick
         }
         if (map.isNotEmpty()) _ticks.value = map
@@ -437,6 +446,10 @@ data class LiveTick(
     /** المباراة خلصت أو اتأجلت أو اتوقفت (statusGroup = 4). */
     val isFinished: Boolean get() = statusGroup == 4
 
+    /** 0.90.9: تيك جاري وطازة (مش من كاش قديم). */
+    fun isFreshLive(nowMs: Long): Boolean =
+        isLive && nowMs - fetchedAt <= LiveTicks.LIVE_TICK_MAX_AGE_MS
+
     /**
      * حالة المباراة بالعربي اللي بتتعرض على الكارت: الشوط الأول / بين الشوطين /
      * الشوط الثاني / انتهت. المصدر بيكتب «شوط» للمباراة الواقفة على 45 دقيقة
@@ -496,6 +509,10 @@ data class LiveOverlay(
  */
 fun LiveTick.overlay(baseHome: Int?, baseAway: Int?, nowMs: Long): LiveOverlay? {
     if (statusGroup == 2) return null
+    // 0.90.9: تيك جاري قديم (كاش قديم أو قراءة وقفت) ما يغطّيش على بيانات المباراة؛
+    // التيك المنتهي بيتقبل لأنه بيقول الحالة النهائية والنتيجة النهائية.
+    if (statusGroup == 3 && nowMs - fetchedAt > LiveTicks.LIVE_TICK_MAX_AGE_MS) return null
+    if (statusGroup == 3 && minute == null && statusText == null && homeScore == null && awayScore == null) return null
     return LiveOverlay(
         homeScore = homeScore ?: baseHome,
         awayScore = awayScore ?: baseAway,

@@ -114,6 +114,12 @@ internal data class RefCardData(
     /** 0.61.0: الاسم الإنجليزي للقناة (للمطابقة في قوايم IPTV) وقمرها/ترددها. */
     val channelEn: String? = null,
     val satellite: String? = null,
+    /** 0.90.9: التاريخ العادي في أعلى الكارت «الجمعة 6:30 م» — أصفر دايمًا. */
+    val topDate: String? = null,
+    /** 0.90.9: عدّاد تنازلي لما يفضل ساعتين أو أقل (بيقل كل ثانية). */
+    val topCountdown: String? = null,
+    /** 0.90.9: تايمر أحمر للدقيقة الحية وقت المباراة «23'». */
+    val topLiveTimer: String? = null,
 )
 
 // ------------------------------------------------------------------
@@ -141,8 +147,8 @@ internal fun RefMatchCard(
             .padding(horizontal = 8.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        // 1) الدوري في اليمين، وبعده الحالة والعداد. 24dp فاضية في الآخر
-        //    مكان جرس التنبيه اللي بيترسم جوه الكارت.
+        // 1) الدوري في اليمين، وفي النص التاريخ الأصفر (أو العدّاد/التايمر الأحمر)،
+        //    وبعده الحالة. 24dp فاضية في الآخر مكان جرس التنبيه اللي بيترسم جوه الكارت.
         Row(
             modifier = Modifier.fillMaxWidth().padding(end = 24.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -156,18 +162,31 @@ internal fun RefMatchCard(
                 textAlign = TextAlign.Start,
             )
             RefLine(
-                text = data.stateLabel,
-                color = data.stateColor,
+                text = data.topDate,
+                color = Gold,
                 size = RefDetailSize,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.End,
             )
-            RefLine(
-                text = data.clockLine,
-                color = data.stateColor.copy(alpha = 0.85f),
-                size = RefDetailSize,
-                textAlign = TextAlign.End,
-            )
+            val topExtra = data.topLiveTimer?.takeIf { it.isNotBlank() }
+                ?: data.topCountdown?.takeIf { it.isNotBlank() }
+            if (topExtra != null) {
+                RefLine(
+                    text = topExtra,
+                    color = if (!data.topLiveTimer.isNullOrBlank()) Live else Gold,
+                    size = RefDetailSize,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.End,
+                )
+            } else {
+                RefLine(
+                    text = data.stateLabel,
+                    color = data.stateColor,
+                    size = RefDetailSize,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.End,
+                )
+            }
         }
 
         // 2) الشعارات والأسماء والنتيجة.
@@ -426,6 +445,92 @@ private fun refKickoffClock(raw: String?): String? {
     return refClockFormat.format(kickoff.atZoneSameInstant(refCairo))
 }
 
+/** 0.90.9: التاريخ العادي «الجمعة 6:30 م» بتوقيت القاهرة — أصفر أعلى الكارت دايمًا. */
+internal fun refTopDate(kickoffMs: Long?): String? {
+    if (kickoffMs == null) return null
+    val at = runCatching { java.time.Instant.ofEpochMilli(kickoffMs).atZone(refCairo) }.getOrNull()
+        ?: return null
+    val day = when (at.dayOfWeek.value) {
+        1 -> "الاثنين"; 2 -> "الثلاثاء"; 3 -> "الأربعاء"; 4 -> "الخميس"
+        5 -> "الجمعة"; 6 -> "السبت"; else -> "الأحد"
+    }
+    val hour24 = at.hour
+    val hour12 = if (hour24 % 12 == 0) 12 else hour24 % 12
+    val time = String.format(Locale.US, "%d:%02d", hour12, at.minute) +
+        " " + (if (hour24 < 12) "ص" else "م")
+    return day + " " + ltr(time)
+}
+
+/** 0.90.9: عدّاد تنازلي لما يفضل ساعتين أو أقل — «بعد 01:59:32» ويقل كل ثانية. */
+internal fun refTopCountdown(kickoffMs: Long?, nowMs: Long): String? {
+    if (kickoffMs == null) return null
+    val left = kickoffMs - nowMs
+    if (left <= 0L || left > 2 * 60 * 60_000L) return null
+    return "بعد " + ltr(countdownHms(left))
+}
+
+/** 0.90.9: تايمر أحمر للماتش الجاري — «23'» أو «90+7'» من ساعة التيك. */
+internal fun refLiveTimerText(clock: String?): String? {
+    val raw = clock?.trim().orEmpty()
+    if (raw.isEmpty()) return null
+    return when {
+        raw.contains(":") -> raw.substringBefore(":") + "'"
+        raw.endsWith("'") -> raw
+        else -> raw + "'"
+    }
+}
+
+/** 0.90.9: سطر أعلى الكارت في النص — التاريخ أصفر، وبعده عدّاد أصفر أو تايمر أحمر. */
+@Composable
+internal fun CardTopCenterLine(
+    date: String?,
+    countdown: String?,
+    liveTimer: String?,
+    dateSize: TextUnit,
+    extraSize: TextUnit,
+    modifier: Modifier = Modifier,
+) {
+    val shownDate = date?.trim().orEmpty()
+    val extra = liveTimer?.trim()?.takeIf { it.isNotEmpty() }
+        ?: countdown?.trim()?.takeIf { it.isNotEmpty() }
+    if (shownDate.isEmpty() && extra == null) return
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        if (shownDate.isNotEmpty()) {
+            Text(
+                text = shownDate,
+                color = Gold,
+                fontSize = dateSize,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
+        if (extra != null) {
+            if (shownDate.isNotEmpty()) {
+                Text(
+                    text = "  ·  ",
+                    color = Gold,
+                    fontSize = dateSize,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
+            Text(
+                text = extra,
+                color = if (!liveTimer.isNullOrBlank()) Live else Gold,
+                fontSize = extraSize,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
+    }
+}
+
 /** العدّاد النسبي للمباريات القريبة بس (≤ ساعتين)؛ بعد كده «الأحد 6:30 م». */
 private const val refRelativeCountdownMs = 2L * 60L * 60L * 1000L
 
@@ -456,8 +561,10 @@ internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCard
     val halftime = fixture.status == "halftime"
     val finished = fixture.status == "finished"
     val kickoffMs = refKickoffMillis(fixture.kickoff)
+    // 0.90.9: العدّاد التنازلي يشتغل بس في آخر ساعتين قبل الانطلاق.
     val soon = !live && !halftime && !finished &&
-        kickoffMs != null && kickoffMs > System.currentTimeMillis()
+        kickoffMs != null && kickoffMs > System.currentTimeMillis() &&
+        kickoffMs - System.currentTimeMillis() <= 2 * 60 * 60_000L
 
     // 0.57.0: التيك اللحظي لمباراة من fixtures.json (بالـgame_id).
     val ticks = rememberLiveTicks()
@@ -477,15 +584,20 @@ internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCard
         tick?.minute,
         tick?.statusGroup,
     )
-    val overlay = tick?.overlay(fixture.homeScore, fixture.awayScore, nowMs)
+    val baseFinished = fixture.status.equals("finished", ignoreCase = true)
+    val rawOverlay = tick?.overlay(fixture.homeScore, fixture.awayScore, nowMs)
+    // 0.90.9: مباراة خلصت ما يرجّعهاش تيك جاري لـ«بين الشوطين» — النهاية من المصدر الأحدث.
+    val overlay = if (baseFinished && rawOverlay?.live == true) null else rawOverlay
 
     var stateLabel: String
     var stateColor: Color
     var clockLine: String? = null
+    var liveTimerText: String? = null
     when {
         halftime -> {
             stateLabel = "بين الشوطين"
             stateColor = Live
+            liveTimerText = "45'"
         }
 
         live -> {
@@ -496,24 +608,21 @@ internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCard
             if (base != null) {
                 val stamp = fetchedAtMillis(fixture.fetchedAt) ?: nowMs
                 val extra = ((nowMs - stamp) / 60_000L).coerceAtLeast(0L).toInt()
-                clockLine = "الدقيقة " + (base + extra).coerceAtMost(130)
+                val shown = (base + extra).coerceAtMost(130)
+                clockLine = "الدقيقة " + shown
+                liveTimerText = shown.toString() + "'"
             }
         }
 
         finished -> {
-            stateLabel = "النهاية"
+            stateLabel = "انتهت"
             stateColor = Muted
         }
 
         else -> {
             stateLabel = "قادم"
             stateColor = Gold
-            val left = kickoffMs?.let { it - nowMs }
-            clockLine = if (left != null && left > 0L && left <= refRelativeCountdownMs) {
-                refCountdown(left)
-            } else {
-                refWeekdayClock(fixture.kickoff)
-            }
+            clockLine = refTopDate(kickoffMs)
         }
     }
 
@@ -524,7 +633,11 @@ internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCard
         stateLabel = live.stateLabel
         stateColor = if (live.live) Live else Muted
         clockLine = live.clock
+        liveTimerText = if (live.live) refLiveTimerText(live.clock) else null
     }
+
+    val liveNow = overlay?.live == true || (overlay == null && (live || halftime))
+    val finishedNow = (overlay != null && !overlay.live) || (overlay == null && finished)
 
     val homeName = matchTeamName(fixture.home, fixture.homeAr)
     val awayName = matchTeamName(fixture.away, fixture.awayAr)
@@ -550,6 +663,9 @@ internal fun refCardForFixture(fixture: Fixture, details: GameDetails?): RefCard
         commentator = fixture.commentator?.trim()?.takeUnless { it.isBlank() },
         channelEn = fixture.channelEn?.trim()?.takeUnless { it.isBlank() },
         satellite = satellitesCompact(fixture.satellites),
+        topDate = refTopDate(kickoffMs),
+        topCountdown = if (!liveNow && !finishedNow) refTopCountdown(kickoffMs, nowMs) else null,
+        topLiveTimer = if (liveNow) liveTimerText else null,
     )
 }
 
@@ -559,7 +675,8 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
     val live = isLiveMatch(match)
     val finished = match.status == "finished"
     val kickoffMs = refKickoffMillis(match.kickoff)
-    val soon = !live && !finished && kickoffMs != null && kickoffMs > System.currentTimeMillis()
+    val soon = !live && !finished && kickoffMs != null && kickoffMs > System.currentTimeMillis() &&
+        kickoffMs - System.currentTimeMillis() <= 2 * 60 * 60_000L
 
     // 0.57.0: نفس التيك لمباراة من matches.json (مفيش game_id، فالمطابقة بالوقت
     // واسمي الفريقين مع بعض عشان ما نعرضش نتيجة مباراة تانية).
@@ -581,37 +698,37 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
         tick?.minute,
         tick?.statusGroup,
     )
-    val overlay = tick?.overlay(match.homeScore, match.awayScore, nowMs)
+    val rawOverlay = tick?.overlay(match.homeScore, match.awayScore, nowMs)
+    // 0.90.9: مباراة خلصت ما يرجّعهاش تيك جاري لـ«بين الشوطين» — النهاية من المصدر الأحدث.
+    val overlay = if (finished && rawOverlay?.live == true) null else rawOverlay
 
     var stateLabel: String
     var stateColor: Color
     var clockLine: String? = null
+    var liveTimerText: String? = null
     when {
         match.status == "halftime" -> {
             stateLabel = "بين الشوطين"
             stateColor = Live
+            liveTimerText = "45'"
         }
 
         live -> {
             stateLabel = "مباشر"
             stateColor = Live
             clockLine = match.minute?.let { "الدقيقة " + it }
+            liveTimerText = match.minute?.let { it.toString() + "'" }
         }
 
         finished -> {
-            stateLabel = "النهاية"
+            stateLabel = "انتهت"
             stateColor = Muted
         }
 
         else -> {
             stateLabel = "قادم"
             stateColor = Gold
-            val left = kickoffMs?.let { it - nowMs }
-            clockLine = if (left != null && left > 0L && left <= refRelativeCountdownMs) {
-                refCountdown(left)
-            } else {
-                refWeekdayClock(match.kickoff)
-            }
+            clockLine = refTopDate(kickoffMs)
         }
     }
 
@@ -621,7 +738,11 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
         stateLabel = live.stateLabel
         stateColor = if (live.live) Live else Muted
         clockLine = live.clock
+        liveTimerText = if (live.live) refLiveTimerText(live.clock) else null
     }
+
+    val liveNow = overlay?.live == true || (overlay == null && (live || match.status == "halftime"))
+    val finishedNow = (overlay != null && !overlay.live) || (overlay == null && finished)
 
     val channel = match.channels.firstOrNull()
 
@@ -643,6 +764,9 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
         referee = match.referee?.trim()?.takeUnless { it.isBlank() },
         channel = channel?.name?.trim()?.takeUnless { it.isBlank() },
         commentator = channel?.commentator?.trim()?.takeUnless { it.isBlank() },
+        topDate = refTopDate(kickoffMs),
+        topCountdown = if (!liveNow && !finishedNow) refTopCountdown(kickoffMs, nowMs) else null,
+        topLiveTimer = if (liveNow) liveTimerText else null,
     )
 }
 

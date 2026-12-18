@@ -458,6 +458,8 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         HomeLauncher.refresh(this)
+        // 0.90.9: الرجوع للتطبيق بيعيد تحديث حالة المباريات والنتائج على طول.
+        RefreshBus.request()
     }
 
     // 0.88.0: التشغيل الصوتي بيكمل في الخلفية عن طريق AudioPlaybackService (MediaSession).
@@ -468,6 +470,14 @@ private fun SaqoulaApp() {
     val context = LocalContext.current
     var screen by rememberSaveable(stateSaver = screenSaver) { mutableStateOf<Screen>(Screen.Home) }
     var matches by remember { mutableStateOf(SeedRepository.matches(context)) }
+    // 0.90.9: نبضة كل دقيقة عشان الحالة والنتيجة تتحدث على الكارت.
+    var minuteTick by remember { mutableStateOf(0) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(60_000L)
+            minuteTick += 1
+        }
+    }
     // 0.55.0: قايمة «كل المباريات» — كارت الرئيسية بيفتح منها الصفحة الكاملة لو لقى مباراة مطابقة.
     var fixtures by remember { mutableStateOf<List<Fixture>>(emptyList()) }
     val reducedMotion = LocalReducedMotion.current
@@ -487,7 +497,7 @@ private fun SaqoulaApp() {
 
     // نسخة واحدة من قايمة المباريات بتتقرا من الشبكة مرة واحدة وبتتشارك بين الشاشات.
     // 0.25.0: المفتاح فيه RefreshBus.tick عشان زرار «تحديث» يجبر تنزيل جديد للمباريات.
-    LaunchedEffect(RefreshBus.tick) {
+    LaunchedEffect(RefreshBus.tick, minuteTick) {
         val fresh = RemoteData.matches()
         if (!fresh.isNullOrEmpty()) {
             matches = fresh
@@ -499,9 +509,31 @@ private fun SaqoulaApp() {
     }
 
     // 0.55.0: نفس قايمة fixtures.json اللي صفحة FixtureDetails بتقرا منها.
-    LaunchedEffect(RefreshBus.tick) {
+    LaunchedEffect(RefreshBus.tick, minuteTick) {
         val freshFixtures = RemoteData.fixtures()
         if (!freshFixtures.isNullOrEmpty()) fixtures = freshFixtures
+    }
+
+    // 0.90.9: الكارت ياخد الحالة والنتيجة من المصدر الأحدث — fixtures.json
+    // بيصحّح matches.json لو لسه فيه حالة قديمة (بين الشوطين/نتيجة قديمة).
+    val displayMatches = remember(matches, fixtures) {
+        matches.map { match ->
+            val twin = matchingFixture(fixtures, match) ?: return@map match
+            val fixtureFinished = twin.status.equals("finished", ignoreCase = true)
+            val fixtureLive = twin.status == "live" || twin.status == "halftime"
+            val status = when {
+                fixtureFinished -> "finished"
+                fixtureLive -> twin.status
+                match.status == "finished" -> "finished"
+                else -> match.status
+            }
+            val useScore = fixtureFinished || fixtureLive
+            match.copy(
+                status = status,
+                homeScore = if (useScore && twin.homeScore != null) twin.homeScore else match.homeScore,
+                awayScore = if (useScore && twin.awayScore != null) twin.awayScore else match.awayScore,
+            )
+        }
     }
 
     // دليل الأندية (الشعارات والأسماء العربية) بيتحمّل مرة واحدة، والشاشات بتقرأ منه على طول.
@@ -725,7 +757,7 @@ private fun SaqoulaApp() {
         screenStateHolder.SaveableStateProvider(screenStateKey(current)) {
         when (current) {
             is Screen.Home -> HomeScreen(
-                matches = matches,
+                matches = displayMatches,
                 onOpenRoute = openRoute,
                 onOpenMatch = openMatch,
                 onOpenNews = { screen = Screen.News },
@@ -733,7 +765,7 @@ private fun SaqoulaApp() {
             )
 
             is Screen.Matches -> MatchesScreen(
-                matches = matches,
+                matches = displayMatches,
                 onOpenMatch = { match ->
                     matchReturn = Screen.Matches
                     screen = Screen.MatchDetails(matchKeyOf(match))
@@ -754,7 +786,7 @@ private fun SaqoulaApp() {
             )
 
             is Screen.MatchDetails -> {
-                val match = matches.firstOrNull { matchKeyOf(it) == current.matchKey }
+                val match = displayMatches.firstOrNull { matchKeyOf(it) == current.matchKey }
                 if (match == null) {
                     LaunchedEffect(current.matchKey) { screen = Screen.Home }
                 } else {
@@ -797,7 +829,7 @@ private fun SaqoulaApp() {
             )
 
             is Screen.Favorites -> FavoritesScreen(
-                matches = matches,
+                matches = displayMatches,
                 onOpenMatch = { match ->
                     matchReturn = Screen.Favorites
                     screen = Screen.MatchDetails(matchKeyOf(match))

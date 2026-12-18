@@ -47,6 +47,7 @@ import com.saqoula.tv.alerts.MatchAlerts
 import com.saqoula.tv.alerts.SaqoulaNotifications
 import com.saqoula.tv.data.AppPrefs
 import com.saqoula.tv.data.ClubMatch
+import com.saqoula.tv.data.RefreshBus
 import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.LiveTick
@@ -65,6 +66,7 @@ import com.saqoula.tv.ui.theme.Muted
 import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SaqoulaSpace
 import com.saqoula.tv.ui.theme.SoftWhite
+import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.ZoneId
@@ -224,6 +226,22 @@ fun MatchesScreen(
         fixturesLoadedAt = System.currentTimeMillis()
         failed = loaded.isNullOrEmpty()
         loading = false
+    }
+
+    // 0.90.9: «كل المباريات» بتحدّث الحالة والنتائج كل دقيقة وكل ما التحديث يشتغل.
+    var fixturesTick by remember { mutableStateOf(0) }
+    LaunchedEffect(RefreshBus.tick) { fixturesTick += 1 }
+    LaunchedEffect(fixturesTick) {
+        if (fixturesTick == 0) return@LaunchedEffect
+        while (true) {
+            val fresh = RemoteData.fixtures()
+            if (!fresh.isNullOrEmpty()) {
+                fixtures = fresh
+                fixturesLoadedAt = System.currentTimeMillis()
+                failed = false
+            }
+            delay(60_000L)
+        }
     }
 
     LaunchedEffect(Unit) {
@@ -1236,12 +1254,11 @@ private fun filterAcceptsFixture(
         MatchesFilter.Favorites -> isFavoriteFixture(fixture, favoriteTeams, favoriteCompetitions)
         MatchesFilter.Live -> {
             val liveStatus = fixture.status == "live" || fixture.status == "halftime"
-            val tickLive = tick?.isLive == true ||
-                (tick?.minute != null && tick.statusGroup == 3)
+            val tickLive = tick?.isFreshLive(nowMs) == true
             liveStatus || tickLive
         }
         MatchesFilter.Finished -> {
-            val liveNow = tick?.isLive == true ||
+            val liveNow = tick?.isFreshLive(nowMs) == true ||
                 fixture.status == "live" || fixture.status == "halftime"
             val hasScore = fixture.homeScore != null && fixture.awayScore != null
             val kickoffMs = fixtureKickoffMs(fixture)
@@ -1254,7 +1271,7 @@ private fun filterAcceptsFixture(
         }
         MatchesFilter.Upcoming -> {
             val kickoffMs = fixtureKickoffMs(fixture)
-            val liveNow = tick?.isLive == true ||
+            val liveNow = tick?.isFreshLive(nowMs) == true ||
                 fixture.status == "live" || fixture.status == "halftime"
             !liveNow && fixture.status != "finished" && kickoffMs != null && kickoffMs > nowMs
         }
@@ -1274,12 +1291,11 @@ private fun filterAcceptsMatch(
         MatchesFilter.Favorites -> isFavoriteMatch(match, favoriteTeams, favoriteCompetitions)
         MatchesFilter.Live -> {
             val liveStatus = match.status == "live" || match.status == "halftime"
-            val tickLive = tick?.isLive == true ||
-                (tick?.minute != null && tick.statusGroup == 3)
+            val tickLive = tick?.isFreshLive(nowMs) == true
             liveStatus || tickLive
         }
         MatchesFilter.Finished -> {
-            val liveNow = tick?.isLive == true ||
+            val liveNow = tick?.isFreshLive(nowMs) == true ||
                 match.status == "live" || match.status == "halftime"
             val hasScore = match.homeScore != null && match.awayScore != null
             val kickoffMs = matchKickoffMs(match)
@@ -1292,7 +1308,7 @@ private fun filterAcceptsMatch(
         }
         MatchesFilter.Upcoming -> {
             val kickoffMs = matchKickoffMs(match)
-            val liveNow = tick?.isLive == true ||
+            val liveNow = tick?.isFreshLive(nowMs) == true ||
                 match.status == "live" || match.status == "halftime"
             !liveNow && match.status != "finished" && kickoffMs != null && kickoffMs > nowMs
         }

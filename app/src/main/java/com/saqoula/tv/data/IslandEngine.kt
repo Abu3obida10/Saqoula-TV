@@ -50,6 +50,7 @@ data class IslandFixture(
     val away: String,
     val homeAr: String?,
     val awayAr: String?,
+    val competition: String? = null,
     val kickoffRaw: String?,
     val status: String,
     val homeScore: Int?,
@@ -144,6 +145,7 @@ object IslandFixtures {
                 away = away,
                 homeAr = textOrNull(item, "home_ar"),
                 awayAr = textOrNull(item, "away_ar"),
+                competition = textOrNull(item, "competition_ar", "competition", "league_ar", "league"),
                 kickoffRaw = textOrNull(item, "kickoff"),
                 status = item.optString("status").trim(),
                 homeScore = intOrNull(item, "home_score"),
@@ -262,7 +264,7 @@ object IslandEngine {
         val favoriteLive = live.firstOrNull { tick ->
             fixtures.any { fixture ->
                 fixture.gameId == tick.gameId.toString() && favorites.any { team ->
-                    isTeam(team, fixture.home) || isTeam(team, fixture.away)
+                    favoriteInFixture(team, fixture)
                 }
             }
         }
@@ -290,19 +292,10 @@ object IslandEngine {
             val start = fixture.kickoff ?: return@filter false
             start.atZoneSameInstant(zone).toLocalDate() == today
         }
-        val forFavorites = todayFixtures.filter { fixture ->
-            favorites.any { team -> isTeam(team, fixture.home) || isTeam(team, fixture.away) }
-        }
-        val relevant = if (forFavorites.isNotEmpty()) {
-            forFavorites
-        } else {
-            // مفيش فرق مفضلة متسجّلة: الجزيرة بتغطي أقرب مباريات النهاردة بس.
-            todayFixtures.filter { fixture ->
-                val startMs = fixture.kickoff?.toInstant()?.toEpochMilli()
-                val tick = tickOf(tickMap, fixture)
-                tick?.isLive == true ||
-                    (startMs != null && startMs - nowMs <= 3 * 60 * 60_000L && startMs - nowMs >= -2 * 60 * 60_000L)
-            }.take(3)
+        // 0.90.9: التنبيهات والجزيرة للمفضلة بس — أي فريق تاني ما يطلعش إشعار،
+        // ومفيش بديل بيغطي مباريات مش من فرقه لما المفضلة فاضية.
+        val relevant = todayFixtures.filter { fixture ->
+            favorites.any { team -> favoriteInFixture(team, fixture) }
         }
 
         relevant.forEach { fixture ->
@@ -686,6 +679,40 @@ object IslandEngine {
         if (FavoritesRepository.sameTeam(known, candidate)) return true
         val arabic = ClubDirectory.arabicFor(candidate) ?: return false
         return FavoritesRepository.sameTeam(known, arabic)
+    }
+
+    // 0.90.9: مطابقة المفضلة بدقة — «الأهلي» المقصود بيه الأهلي المصري مش أهلي جدة.
+    private fun compactTeam(raw: String?): String = raw.orEmpty().trim().lowercase(Locale.ROOT)
+        .replace(Regex("[\\u064B-\\u0652\\u0670\\u0640]"), "")
+        .replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
+        .replace('ى', 'ي').replace('ة', 'ه')
+        .replace(Regex("[\\s\\p{P}\\p{S}]+"), "")
+
+    private fun isEgyptianAhly(raw: String?): Boolean =
+        compactTeam(raw) in setOf("الاهلي", "اهلي", "alahly", "ahly", "alahlysc")
+
+    private val saudiAhly = setOf(
+        "alahli", "alahlijeddah", "alahlisaudi", "alahlysaudi",
+        "الاهليالسعودي", "اهليجدة",
+    )
+
+    private val saudiCompetitionWords = listOf("السعودي", "روشن", "saudi", "roshn", "كأسالملك")
+
+    private fun favoriteInFixture(favorite: String, fixture: IslandFixture): Boolean {
+        val ahly = isEgyptianAhly(favorite)
+        val competition = compactTeam(fixture.competition)
+        if (ahly && saudiCompetitionWords.any { competition.contains(compactTeam(it)) }) return false
+        fun matches(candidate: String?): Boolean {
+            if (candidate.isNullOrBlank()) return false
+            if (ahly) {
+                val c = compactTeam(candidate)
+                if (c in saudiAhly) return false
+                if (c in setOf("alahly", "ahly", "alahlysc")) return true
+            }
+            return isTeam(favorite, candidate)
+        }
+        return matches(fixture.home) || matches(fixture.away) ||
+            matches(fixture.homeAr) || matches(fixture.awayAr)
     }
 
     private fun arabic(value: String?): String? {

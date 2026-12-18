@@ -1553,14 +1553,31 @@ private fun HomeMatchCard(
             ),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        // 1) اسم البطولة وحالة المباراة/العدّاد 18sp.
+        // 1) 0.90.9: التاريخ الأصفر في النص من فوق (دايمًا)، وبعده العدّاد
+        //    أو التايمر الأحمر؛ وتحته اسم البطولة والحالة.
         Column(modifier = Modifier.fillMaxWidth()) {
-            OneLineText(
-                text = data.competition.orEmpty(),
-                color = Muted.copy(alpha = 0.9f),
-                size = HomeLayout.CARD_COMP_DP.sp,
+            CardTopCenterLine(
+                date = data.topDate,
+                countdown = data.topCountdown,
+                liveTimer = data.topLiveTimer,
+                dateSize = 16.sp,
+                extraSize = 17.sp,
                 modifier = Modifier.fillMaxWidth(),
             )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(HomeLayout.CARD_COMP_DP.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                OneLineText(
+                    text = data.competition.orEmpty(),
+                    color = Muted.copy(alpha = 0.9f),
+                    size = HomeLayout.CARD_COMP_DP.sp,
+                    modifier = Modifier.weight(1f),
+                )
+            }
             Spacer(Modifier.height(HomeLayout.CARD_COMP_TO_STATUS_DP.dp))
             Row(
                 modifier = Modifier
@@ -1575,15 +1592,6 @@ private fun HomeMatchCard(
                     fontWeight = FontWeight.Bold,
                     size = HomeLayout.CARD_STATUS_SP.sp,
                 )
-                // العدّاد/الدقيقة بس مع سطر النتيجة؛ لو المباراة لسه ما بدأتش
-                // الوقت بيتعرض في سطر النتيجة الكبير تحت من غير تكرار.
-                if (hasScore) {
-                    OneLineText(
-                        text = data.clockLine?.let { ltrNumbersIn(it) }.orEmpty(),
-                        color = data.stateColor.copy(alpha = 0.85f),
-                        size = HomeLayout.CARD_STATUS_SP.sp,
-                    )
-                }
             }
         }
 
@@ -1642,7 +1650,7 @@ private fun HomeMatchCard(
                 )
             }
 
-            HomeScoreLine(score = data.score, timeFallback = data.clockLine)
+            HomeScoreLine(score = data.score, timeFallback = null)
         }
 
         // 3) أهداف + القناة والمعلق + الحكم والاستاد (15sp) + آخر النتائج لو متاحة.
@@ -1760,7 +1768,7 @@ private fun HomeScoreLine(score: String?, timeFallback: String?) {
         } else {
             val fallback = timeFallback?.trim().orEmpty()
             Text(
-                text = if (fallback.isNotEmpty()) ltrNumbersIn(fallback) else "-",
+                text = if (fallback.isNotEmpty()) ltrNumbersIn(fallback) else "VS",
                 color = if (fallback.isNotEmpty()) SoftWhite else Muted,
                 fontSize = HomeLayout.CARD_SCORE_SP.sp,
                 fontWeight = FontWeight.Bold,
