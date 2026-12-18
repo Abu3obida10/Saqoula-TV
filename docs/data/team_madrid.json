@@ -84,20 +84,20 @@
       "goals": []
     },
     {
-      "game_id": 4750724,
-      "home": "Real Madrid",
-      "away": "Levante",
+      "game_id": 4925159,
+      "home": "CE Europa",
+      "away": "Real Madrid",
       "home_score": null,
       "away_score": null,
-      "kickoff": "2027-01-09T22:00:00+02:00",
+      "kickoff": "2027-01-06T16:00:00+02:00",
       "status": "scheduled",
-      "competition": "LaLiga",
-      "round": 19,
-      "stage": "",
-      "home_name_ar": "ريال مدريد",
-      "away_name_ar": "ليفانتي",
-      "venue": "Estadio Bernabéu",
-      "venue_ar": "سانتياغو برنابيو",
+      "competition": "Copa del Rey - Round of 16",
+      "round": null,
+      "stage": "Round of 16",
+      "home_name_ar": "أوروبا",
+      "away_name_ar": "ريال مدريد",
+      "venue": "Camp Municipal de Futbol Nou Sardenya",
+      "venue_ar": "ملعب نو ساردينيا",
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
@@ -459,5 +459,5 @@
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-18T12:27:29.408472+02:00"
+  "fetched_at": "2026-12-18T18:28:14.873995+02:00"
 }

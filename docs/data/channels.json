@@ -1,14 +1,14 @@
 {
   "schema": "saqoula-channels/1",
-  "generated_at_utc": "2026-12-18T10:30:21Z",
+  "generated_at_utc": "2026-12-18T16:33:54Z",
   "source": "madrid-live worker: channels_frequencies.json + channel_sat_map.json + sat_frequencies.json + satellites.json",
   "note": "صف واحد لكل قناة. كل سطر قمر جاي من المصدر بنصه: التردد بالميجاهرتز، القطبية، معدل الرمز بالكيلو، FEC، والتشفير. الحقل الناقص null مش مخمّن. verified=false معناها السطر من مصدر واحد غير متحقق، وapp_only=true معناها منصة من غير بث قمر.",
   "counts": {
-    "channels": 945,
+    "channels": 946,
     "kind_discovered": 182,
-    "with_frequency": 757,
-    "frequency_lines": 949,
-    "kind_tv": 692,
+    "with_frequency": 758,
+    "frequency_lines": 950,
+    "kind_tv": 693,
     "kind_both": 3,
     "kind_terrestrial": 3,
     "app_only": 8,
@@ -72,7 +72,7 @@
     {
       "satellite": "Astra 1P",
       "position": "19.2E",
-      "channels": 126,
+      "channels": 127,
       "satellite_id": "astra-1p"
     },
     {
@@ -11656,7 +11656,7 @@
     },
     {
       "channel_id": "magentasport5",
-      "name_ar": null,
+      "name_ar": "Magenta Sport 5",
       "name_en": "Magenta Sport 5",
       "platform": null,
       "kind": "tv",
@@ -11678,11 +11678,12 @@
           "service_name": "Magenta Sport 5",
           "transponder_id": "hot-bird-13f-119384h",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ],
       "sources": [
-        "channel_sat_map"
+        "channel_sat_map",
+        "channels_frequencies"
       ]
     },
     {
@@ -16710,6 +16711,37 @@
           "transponder_id": null,
           "primary": true,
           "verified": false
+        }
+      ],
+      "sources": [
+        "channels_frequencies"
+      ]
+    },
+    {
+      "channel_id": "sat1",
+      "name_ar": "SAT.1",
+      "name_en": null,
+      "platform": null,
+      "kind": "tv",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "SAT.1"
+      ],
+      "satellites": [
+        {
+          "satellite": "Astra 1P",
+          "position": "19.2E",
+          "frequency": 11464.2,
+          "polarity": "H",
+          "symbol_rate": 22000,
+          "fec": "2/3",
+          "standard": "DVB-S2",
+          "encryption": "MarlinNagravision 3VideoGuard",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": true
         }
       ],
       "sources": [

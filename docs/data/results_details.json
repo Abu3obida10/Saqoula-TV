@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T12:30:23.077896+02:00",
-  "count": 61,
+  "updated_at": "2026-12-18T18:33:55.032459+02:00",
+  "count": 62,
   "entries": {
     "4845723": {
       "venue": "Stadio Renato Dall'Ara",
@@ -16176,6 +16176,99 @@
         "channel": "شاهد",
         "commentator": "عبدالله المحيسن",
         "satellites": []
+      }
+    },
+    "4789396": {
+      "venue": "Prince Mohammed Bin Fahd Stadium",
+      "venue_ar": "استاد الأمير محمد بن فهد",
+      "referee": "Sami Al Jurays",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [],
+      "statistics": null,
+      "checked_at": "2026-12-18T18:28:34.756083+02:00",
+      "attempts": 0,
+      "legacy_goals": [
+        {
+          "minute": 2,
+          "team": "away",
+          "player": "Enzo Millot",
+          "player_id": 15399181,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/72121",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 37,
+          "team": "away",
+          "player": "Darwin Nunez",
+          "player_id": 425177,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/53815",
+          "assist": "Adil Boulbina",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 39,
+          "team": "away",
+          "player": "Darwin Nunez",
+          "player_id": 425177,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/53815",
+          "assist": "Abdulaziz Al Faraj",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 53,
+          "team": "home",
+          "player": "Joshua King",
+          "player_id": 303257,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3960",
+          "assist": "Fawaz Al-Sagour",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 59,
+          "team": "away",
+          "player": "Idrissa Gueye",
+          "player_id": 148322,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/2002",
+          "assist": "Darwin Nunez",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 64,
+          "team": "away",
+          "player": "Darwin Nunez",
+          "player_id": 425177,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/53815",
+          "assist": "Óscar Rodríguez",
+          "own_goal": false,
+          "penalty": false
+        }
+      ],
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "ثمانية 2",
+        "commentator": null,
+        "satellites": [
+          {
+            "satellite": "Arabsat Badr 8",
+            "position": "26.0E",
+            "frequency": 11919.0,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S2 8PSK",
+            "encryption": "clear",
+            "service_name": null,
+            "transponder_id": null,
+            "primary": true
+          }
+        ]
       }
     }
   }

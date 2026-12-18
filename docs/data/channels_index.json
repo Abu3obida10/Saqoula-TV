@@ -1,10 +1,10 @@
 {
   "schema": "saqoula-channels-index/1",
-  "generated_at_utc": "2026-12-18T10:30:21Z",
+  "generated_at_utc": "2026-12-18T16:33:54Z",
   "note": "خريطة اسم القناة → كل أقمارها وتردداتها. by_name مفتاحه الاسم بعد التنضيف (من غير تشكيل ولا مسافات، والهمزات متوحدة) والقيمة معرّف القناة في channels.json.",
   "counts": {
-    "channels": 945,
-    "names": 1079
+    "channels": 946,
+    "names": 1080
   },
   "channels": {
     "vamos": {
@@ -8003,7 +8003,7 @@
       ]
     },
     "magentasport5": {
-      "name_ar": null,
+      "name_ar": "Magenta Sport 5",
       "name_en": "Magenta Sport 5",
       "platform": null,
       "kind": "tv",
@@ -8020,7 +8020,7 @@
           "service_name": "Magenta Sport 5",
           "transponder_id": "hot-bird-13f-119384h",
           "primary": true,
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -11517,6 +11517,28 @@
           "transponder_id": null,
           "primary": true,
           "verified": false
+        }
+      ]
+    },
+    "sat1": {
+      "name_ar": "SAT.1",
+      "name_en": null,
+      "platform": null,
+      "kind": "tv",
+      "satellites": [
+        {
+          "satellite": "Astra 1P",
+          "position": "19.2E",
+          "frequency": 11464.2,
+          "polarity": "H",
+          "symbol_rate": 22000,
+          "fec": "2/3",
+          "standard": "DVB-S2",
+          "encryption": "MarlinNagravision 3VideoGuard",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": true
         }
       ]
     },
@@ -21197,6 +21219,7 @@
     "redbulltv": "redbulltv",
     "ring": "ring",
     "ssport": "ssport",
+    "sat1": "sat1",
     "sk4": "sk4",
     "skesports": "skesports",
     "skfight": "skfight",

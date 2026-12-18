@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-18T12:28:07.002225+02:00",
+  "updated_at": "2026-12-18T18:28:55.787746+02:00",
   "source": "espn.com",
-  "targets": 12,
-  "groups": 5,
+  "targets": 11,
+  "groups": 4,
   "http_statuses": [
     200,
     400
@@ -29,8 +29,7 @@
     "egy.1:20261222": 400,
     "egy.1:20261223": 400,
     "egy.1:20261224": 400,
-    "esp.1:20261221": 200,
-    "uefa.champions:20261218": 200
+    "esp.1:20261221": 200
   },
   "shape_sample": {
     "top": [
@@ -84,13 +83,6 @@
       "status": 200,
       "json": true,
       "body_head": "{\"leagues\":[{\"id\":\"740\",\"uid\":\"s:600~l:740\",\"name\":\"Spanish LALIGA\",\"abbreviation\":\"LALIGA\",\"midsizeName\":\"ESP.1\",\"slug\":\"esp.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 Spanish LALIGA\",\"type\":{\"id\":\"1\",\"type\":14357,\"name\":\"2026-27 LA"
-    },
-    {
-      "endpoint": "scoreboard:uefa.champions:20261218",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261218",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"775\",\"uid\":\"s:600~l:775\",\"name\":\"UEFA Champions League\",\"abbreviation\":\"UEFA Champions League\",\"midsizeName\":\"UEFA.CHAMPIONS\",\"slug\":\"uefa.champions\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 UEFA Champions League\",\""
     },
     {
       "endpoint": "summary:esp.1:401882765",
@@ -216,13 +208,7 @@
       "away": "Al Ahly SC",
       "competition": "Premier League",
       "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 400)"
-    },
-    {
-      "home": "Pyramids",
-      "away": "Al Hilal Omdurman",
-      "competition": "CAF Champions League - Group Stage",
-      "reason": "مفيش أحداث من ESPN في اليوم ده (HTTP 200)"
     }
   ],
-  "unmatched_count": 11
+  "unmatched_count": 10
 }

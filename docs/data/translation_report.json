@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-18T15:55:51+02:00",
+  "updated_at": "2026-12-18T18:35:22+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "google": 128,
-    "mymemory": 48
+    "google": 37,
+    "mymemory": 9
   },
   "providers_order": [
     "google_unofficial",
@@ -18,78 +18,185 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 242,
-    "translated_now": 176,
-    "from_cache": 55,
-    "from_official_names": 4,
-    "skipped_already_arabic": 428,
-    "failed": 11,
-    "http_requests": 207,
-    "cache_entries": 2924,
-    "seconds": 602.5
+    "texts_considered": 485,
+    "translated_now": 46,
+    "from_cache": 439,
+    "from_official_names": 6,
+    "skipped_already_arabic": 0,
+    "failed": 0,
+    "http_requests": 73,
+    "cache_entries": 2970,
+    "seconds": 79.5
   },
   "files": {
-    "news.json": {
-      "translated": 176,
-      "from_cache": 49,
-      "official": 0,
-      "failed": 11,
-      "skipped_arabic": 212,
-      "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
-      "fields": {
-        "title_ar": 108,
-        "summary_ar": 103,
-        "body_ar": 14
-      },
-      "items": 400,
-      "items_before_filter": 400,
-      "non_sport_removed": 0,
-      "dupes_removed": 0,
-      "langs": {
-        "ar": 212,
-        "en": 63,
-        "es": 162
-      }
-    },
-    "news_telegram.json": {
-      "translated": 0,
-      "from_cache": 3,
-      "official": 0,
-      "failed": 0,
-      "skipped_arabic": 216,
-      "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
-      "fields": {
-        "title_ar": 3
-      },
-      "items": 227,
-      "items_before_filter": 227,
-      "non_sport_removed": 0,
-      "dupes_removed": 0,
-      "langs": {
-        "ar": 216,
-        "en": 3
-      }
-    },
     "match_previews.json": {
       "translated": 0,
+      "from_cache": 0,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 0,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {},
+      "items": 307
+    },
+    "fixtures.json": {
+      "translated": 46,
+      "from_cache": 436,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 0,
+      "ar_fields_fixed": 76,
+      "ar_fields_left": 0,
+      "fields": {
+        "referee_ar": 37,
+        "name_ar": 391,
+        "platform_ar": 16,
+        "venue_ar": 38
+      },
+      "items": 1672
+    },
+    "results_recent.json": {
+      "translated": 0,
       "from_cache": 3,
-      "official": 4,
+      "official": 6,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {
-        "channel_ar": 7
+        "referee_ar": 1,
+        "assist_ar": 6,
+        "platform_ar": 2
       },
-      "items": 307
+      "items": 1538
     }
   },
   "arabic_fields_fixed": {
-    "count": 0,
-    "samples_count": 0,
-    "samples": []
+    "count": 76,
+    "samples_count": 60,
+    "samples": [
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "5 Plus [Amos]",
+        "after": "5 بلس [عاموس]"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Starz Play App",
+        "after": "تطبيق ستارز بلاي"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Arena Premium 3 SRB",
+        "after": "ارينا بريميوم 3 SRB"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Arena Sport 3 HRV",
+        "after": "ارينا سبورت 3 اتش آر في"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "DAZN 1 GER",
+        "after": "دازن 1 جير"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Digi Sport 2",
+        "after": "ديجي سبورت 2"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Eleven Sports 1",
+        "after": "إحدى عشرة رياضة 1"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "MTV Urheilu 1",
+        "after": "ام تي في سبورتس 1"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Magenta Sport 5",
+        "after": "أرجواني سبورت 5"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Match 4",
+        "after": "المباراة 4"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Max Sport 3",
+        "after": "ماكس سبورت 3"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Prima Sport 2",
+        "after": "بريما سبورت 2"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Sky Sport Calcio",
+        "after": "سكاي سبورتس لكرة القدم"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Sport TV 1",
+        "after": "التلفزيون الرياضي 1"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "TV 4 Sportkanalen",
+        "after": "تلفزيون 4 قنوات رياضية"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Tring Sport 1",
+        "after": "ترينج سبورت 1"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Ziggo Sport 2",
+        "after": "زيجو سبورتس 2"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Arena Premium 1 SLO",
+        "after": "ارينا بريميوم 1 SLO"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "Arena Premium 2 BIH",
+        "after": "ارينا بريميوم 2 البوسنة والهرسك"
+      },
+      {
+        "file": "fixtures.json",
+        "field": "name_ar",
+        "before": "One 2 HD",
+        "after": "واحد 2 اتش دي"
+      }
+    ]
   },
   "arabic_fields_left_alone": {
     "count": 0,
@@ -97,56 +204,11 @@
   },
   "issues": [
     {
-      "issue": "نصوص فشلت من كل المصادر",
-      "count": 11,
-      "detail": "libretranslate: HTTPError: HTTP Error 429: Too Many Requests"
+      "issue": "أسماء لاعبين مش في القواميس العربية — null بقرار المشروع (مفيش ترجمة آلية)",
+      "count": 961,
+      "detail": "A. Camara، Aaron Bouwman، Abbas Al Hassan، Abdalellah Hawsawi، Abdalkareem Darsi، Abdallah Bakri، Abde Rebbach، Abdel Abqar"
     }
   ],
-  "failures": [
-    {
-      "text": "Does Andoni Iraola still need a midfielder in the January transfer window? How can Roberto De Zerbi fix Spurs' misfiring attack? We take a look in the latest Re",
-      "error": "libretranslate: HTTPError: HTTP Error 400: Bad Request"
-    },
-    {
-      "text": "Poch: Man Utd still more attractive than 90 per cent of clubs",
-      "error": "libretranslate: HTTPError: HTTP Error 400: Bad Request"
-    },
-    {
-      "text": "Mauricio Pochettino believes Manchester United are still more attractive to transfer targets than \"90 per cent of clubs\" - even when fighting relegation.",
-      "error": "libretranslate: HTTPError: HTTP Error 400: Bad Request"
-    },
-    {
-      "text": "Man Utd are 19th in the Premier League and could be last in the table on Christmas Day; Mauricio Pochettino feels United are still more attractive for players t",
-      "error": "libretranslate: HTTPError: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "text": "Man Utd set to make huge decision as Fabrizio Romano reveals double striker offer for 'big talent'",
-      "error": "libretranslate: HTTPError: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "text": "Man Utd set to make huge decision as Fabrizio Romano reveals double striker offer for 'big talent' Football365",
-      "error": "libretranslate: HTTPError: HTTP Error 400: Bad Request"
-    },
-    {
-      "text": "Imga es el futuro; Djaló, sentenciado",
-      "error": "libretranslate: HTTPError: HTTP Error 400: Bad Request"
-    },
-    {
-      "text": "Imga es el futuro; Djaló, sentenciado Diario AS",
-      "error": "libretranslate: HTTPError: HTTP Error 400: Bad Request"
-    },
-    {
-      "text": "Man Utd: Fabrizio Romano reveals final answer on Red Devils signing Nico Schlotterbeck in January",
-      "error": "libretranslate: HTTPError: HTTP Error 400: Bad Request"
-    },
-    {
-      "text": "Man Utd: Fabrizio Romano reveals final answer on Red Devils signing Nico Schlotterbeck in January Football365",
-      "error": "libretranslate: HTTPError: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "text": "The panel of Kate Tracey, Sam Boswell and Declan Rix paid special attention to Ascot’s Saturday feature, the Howden Long Walk Hurdle.",
-      "error": "libretranslate: HTTPError: HTTP Error 429: Too Many Requests"
-    }
-  ],
+  "failures": [],
   "mode": "live"
 }

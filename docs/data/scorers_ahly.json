@@ -19,12 +19,13 @@
       "player_id": 122017,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 7.4,
+      "yellow_cards": 1,
       "red_cards": null,
-      "assists": null,
+      "assists": 1,
       "matches_played": null,
-      "player_ar": "محمود ممدوح"
+      "player_ar": "محمود ممدوح",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 2,
@@ -35,13 +36,12 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51530",
       "player_id": 51530,
       "penalty_goals": 4,
-      "penalty_missed": null,
-      "rating": null,
+      "penalty_missed": 0,
+      "rating": 7.3,
       "yellow_cards": null,
       "red_cards": null,
       "assists": null,
-      "matches_played": null,
-      "player_ar": "صلاح محسن"
+      "matches_played": null
     },
     {
       "rank": 3,
@@ -53,12 +53,13 @@
       "player_id": 10675,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 7.0,
+      "yellow_cards": 2,
       "red_cards": null,
       "assists": null,
       "matches_played": null,
-      "player_ar": "حسام حسن"
+      "player_ar": "حسام حسن",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 4,
@@ -68,14 +69,15 @@
       "penalties": 0,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/105178",
       "player_id": 105178,
-      "penalty_goals": null,
+      "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
-      "red_cards": null,
-      "assists": null,
+      "rating": 7.2,
+      "yellow_cards": 2,
+      "red_cards": 1,
+      "assists": 1,
       "matches_played": null,
-      "player_ar": "إدريسا ثيام"
+      "player_ar": "إدريسا تيام",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 5,
@@ -87,12 +89,11 @@
       "player_id": 244979,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 7.1,
+      "yellow_cards": 2,
       "red_cards": null,
       "assists": null,
-      "matches_played": null,
-      "player_ar": "ماولي وايو"
+      "matches_played": null
     },
     {
       "rank": 6,
@@ -104,12 +105,11 @@
       "player_id": 122016,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
+      "rating": 7.2,
       "yellow_cards": null,
       "red_cards": null,
-      "assists": null,
-      "matches_played": null,
-      "player_ar": "مصطفى زيكو"
+      "assists": 2,
+      "matches_played": null
     },
     {
       "rank": 7,
@@ -120,13 +120,12 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4576",
       "player_id": 4576,
       "penalty_goals": 2,
-      "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "penalty_missed": 0,
+      "rating": 7.6,
+      "yellow_cards": 1,
       "red_cards": null,
-      "assists": null,
-      "matches_played": null,
-      "player_ar": "أحمد سيد زيزو"
+      "assists": 3,
+      "matches_played": null
     },
     {
       "rank": 8,
@@ -137,13 +136,12 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52852",
       "player_id": 52852,
       "penalty_goals": 2,
-      "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "penalty_missed": 0,
+      "rating": 7.0,
+      "yellow_cards": 1,
       "red_cards": null,
-      "assists": null,
-      "matches_played": null,
-      "player_ar": "أحمد ياسر ريان"
+      "assists": 1,
+      "matches_played": null
     },
     {
       "rank": 9,
@@ -153,14 +151,15 @@
       "penalties": 0,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/52811",
       "player_id": 52811,
-      "penalty_goals": null,
-      "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "penalty_goals": 0,
+      "penalty_missed": 1,
+      "rating": 7.3,
+      "yellow_cards": 2,
       "red_cards": null,
-      "assists": null,
+      "assists": 1,
       "matches_played": null,
-      "player_ar": "أشرف بن شرقي"
+      "player_ar": "أشرف بنشرقي",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 10,
@@ -172,12 +171,11 @@
       "player_id": 85833,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
+      "rating": 7.1,
       "yellow_cards": null,
       "red_cards": null,
-      "assists": null,
-      "matches_played": null,
-      "player_ar": "أحمد عاطف"
+      "assists": 3,
+      "matches_played": null
     },
     {
       "rank": 11,
@@ -189,12 +187,11 @@
       "player_id": 52905,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 7.0,
+      "yellow_cards": 1,
       "red_cards": null,
-      "assists": null,
-      "matches_played": null,
-      "player_ar": "أحمد بحبح"
+      "assists": 1,
+      "matches_played": null
     },
     {
       "rank": 12,
@@ -206,12 +203,13 @@
       "player_id": 138727,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 6.9,
+      "yellow_cards": 2,
       "red_cards": null,
-      "assists": null,
+      "assists": 1,
       "matches_played": null,
-      "player_ar": "شيكو بانزا"
+      "player_ar": "شيكو بانزا",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
@@ -223,12 +221,13 @@
       "player_id": 83180,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 7.1,
+      "yellow_cards": 1,
       "red_cards": null,
-      "assists": null,
+      "assists": 1,
       "matches_played": null,
-      "player_ar": "حسام غانم"
+      "player_ar": "حسام غانم",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 14,
@@ -240,12 +239,11 @@
       "player_id": 50180,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
+      "rating": 7.0,
       "yellow_cards": null,
       "red_cards": null,
-      "assists": null,
-      "matches_played": null,
-      "player_ar": "إسلام محارب"
+      "assists": 1,
+      "matches_played": null
     },
     {
       "rank": 15,
@@ -261,12 +259,11 @@
       "yellow_cards": 1,
       "red_cards": null,
       "assists": 2,
-      "matches_played": null,
-      "player_ar": "محمد رضا بوبو"
+      "matches_played": null
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-18T05:58:54.196841+02:00",
+  "fetched_at": "2026-12-18T18:28:15.886413+02:00",
   "stats_fields": {
     "penalty_goals": "ضربات الجزاء اللي سجلها (جدول Penalties Scored)",
     "penalty_missed": "اللي ضيّعها = سدد ناقص سجل (جدول Penalties Scored)؛ null لو اللاعب مش في الجدول",
@@ -278,10 +275,10 @@
   },
   "stats_coverage": {
     "players": 15,
-    "with_rating": 1,
-    "with_penalties": 1,
-    "with_cards": 1,
-    "with_assists": 1
+    "with_rating": 15,
+    "with_penalties": 15,
+    "with_cards": 11,
+    "with_assists": 12
   },
-  "stats_updated_at": "2026-12-18T12:29:22.413198+02:00"
+  "stats_updated_at": "2026-12-18T18:31:22.194970+02:00"
 }

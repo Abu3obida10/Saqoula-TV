@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-18T10:30:21Z",
+  "generated_at_utc": "2026-12-18T16:33:54Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -27,11 +27,11 @@
     }
   },
   "catalog": {
-    "channels": 945,
+    "channels": 946,
     "kind_discovered": 182,
-    "with_frequency": 757,
-    "frequency_lines": 949,
-    "kind_tv": 692,
+    "with_frequency": 758,
+    "frequency_lines": 950,
+    "kind_tv": 693,
     "kind_both": 3,
     "kind_terrestrial": 3,
     "app_only": 8,
@@ -40,71 +40,24 @@
   "satellites_covered": 32,
   "fixtures": {
     "total": 75,
-    "with_channels": 69,
-    "with_satellites": 59,
-    "without_channels": 6,
-    "channel_entries": 150,
+    "with_channels": 75,
+    "with_satellites": 60,
+    "without_channels": 0,
+    "channel_entries": 160,
     "matched_by_worker": {
       "unmatched": 29,
       "exact": 44,
       "fuzzy": 2
     },
-    "without_channel_reasons": {
-      "no_worker_row": 5,
-      "worker_row_without_pairs": 1
-    }
+    "without_channel_reasons": {}
   },
   "channels_resolution": {
-    "exact": 143,
-    "none": 7
+    "exact": 154,
+    "none": 6
   },
-  "without_channel": [
-    {
-      "home": "إلفرسبيرج",
-      "away": "هامبورج",
-      "kickoff": "2026-12-19T16:30:00+02:00",
-      "competition": "الدوري الألماني",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "ماينز 05",
-      "away": "كولن",
-      "kickoff": "2026-12-19T16:30:00+02:00",
-      "competition": "الدوري الألماني",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "أوجسبورج",
-      "away": "بادربورن 07",
-      "kickoff": "2026-12-19T16:30:00+02:00",
-      "competition": "الدوري الألماني",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "برايتون",
-      "away": "إبسويتش",
-      "kickoff": "2026-12-20T16:00:00+02:00",
-      "competition": "الدوري الإنجليزي",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "فرايبورج",
-      "away": "شتوتغارت",
-      "kickoff": "2026-12-20T16:30:00+02:00",
-      "competition": "الدوري الألماني",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "يونيون برلين",
-      "away": "هوفنهايم",
-      "kickoff": "2026-12-20T18:30:00+02:00",
-      "competition": "الدوري الألماني",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    }
-  ],
+  "without_channel": [],
   "unresolved_channel_names": [
     "الأردن الرياضية",
-    "Starz Play App",
-    "SAT.1"
+    "Starz Play App"
   ]
 }

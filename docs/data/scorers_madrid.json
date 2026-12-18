@@ -18,13 +18,14 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39789",
       "player_id": 39789,
       "penalty_goals": 5,
-      "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "penalty_missed": 0,
+      "rating": 8.1,
+      "yellow_cards": 1,
       "red_cards": null,
-      "assists": null,
+      "assists": 4,
       "matches_played": null,
-      "player_ar": "رافينيا"
+      "player_ar": "رافينيا",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 2,
@@ -35,13 +36,12 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39820",
       "player_id": 39820,
       "penalty_goals": 4,
-      "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "penalty_missed": 2,
+      "rating": 7.7,
+      "yellow_cards": 3,
       "red_cards": null,
-      "assists": null,
-      "matches_played": null,
-      "player_ar": "كيليان مبابي"
+      "assists": 3,
+      "matches_played": null
     },
     {
       "rank": 3,
@@ -51,14 +51,15 @@
       "penalties": 0,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/152287",
       "player_id": 152287,
-      "penalty_goals": null,
+      "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 7.1,
+      "yellow_cards": 4,
       "red_cards": null,
       "assists": null,
       "matches_played": null,
-      "player_ar": "ياسر الزبيري"
+      "player_ar": "ياسر الزابيري",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 4,
@@ -69,13 +70,14 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/131182",
       "player_id": 131182,
       "penalty_goals": 1,
-      "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "penalty_missed": 1,
+      "rating": 8.3,
+      "yellow_cards": 4,
       "red_cards": null,
-      "assists": null,
+      "assists": 11,
       "matches_played": null,
-      "player_ar": "لامين يامال"
+      "player_ar": "لامين يامال",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 5,
@@ -87,12 +89,13 @@
       "player_id": 104702,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
-      "red_cards": null,
-      "assists": null,
+      "rating": 7.7,
+      "yellow_cards": 4,
+      "red_cards": 1,
+      "assists": 6,
       "matches_played": null,
-      "player_ar": "فيرمين لوبيز"
+      "player_ar": "فيرمين لوبيز",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 6,
@@ -103,13 +106,14 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42614",
       "player_id": 42614,
       "penalty_goals": 5,
-      "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "penalty_missed": 0,
+      "rating": 7.0,
+      "yellow_cards": 2,
       "red_cards": null,
       "assists": null,
       "matches_played": null,
-      "player_ar": "أنتي بوديمير"
+      "player_ar": "انتي بوديمير",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 7,
@@ -121,12 +125,13 @@
       "player_id": 101119,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 6.9,
+      "yellow_cards": 1,
       "red_cards": null,
-      "assists": null,
+      "assists": 1,
       "matches_played": null,
-      "player_ar": "روبرتو فيرنانديز"
+      "player_ar": "روبرتو فيرنانديز",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 8,
@@ -137,13 +142,14 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/39937",
       "player_id": 39937,
       "penalty_goals": 5,
-      "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "penalty_missed": 0,
+      "rating": 7.3,
+      "yellow_cards": 1,
       "red_cards": null,
-      "assists": null,
+      "assists": 2,
       "matches_played": null,
-      "player_ar": "أليخاندرو جريمالدو"
+      "player_ar": "اليخاندرو جريمالدو",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 9,
@@ -155,12 +161,13 @@
       "player_id": 141992,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 7.0,
+      "yellow_cards": 1,
       "red_cards": null,
-      "assists": null,
+      "assists": 1,
       "matches_played": null,
-      "player_ar": "أدريان نينيو"
+      "player_ar": "أدريان نينيو",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 10,
@@ -172,12 +179,13 @@
       "player_id": 78052,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 7.3,
+      "yellow_cards": 4,
       "red_cards": null,
-      "assists": null,
+      "assists": 4,
       "matches_played": null,
-      "player_ar": "أليكس باينا"
+      "player_ar": "أليكس باينا",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 11,
@@ -187,14 +195,15 @@
       "penalties": 0,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/1858",
       "player_id": 1858,
-      "penalty_goals": null,
+      "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 7.2,
+      "yellow_cards": 1,
       "red_cards": null,
-      "assists": null,
+      "assists": 2,
       "matches_played": null,
-      "player_ar": "بيير إيمريك أوباميانغ"
+      "player_ar": "بيير إميريك أوباميانج",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 12,
@@ -204,14 +213,15 @@
       "penalties": 0,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73623",
       "player_id": 73623,
-      "penalty_goals": null,
+      "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 7.1,
+      "yellow_cards": 6,
       "red_cards": null,
-      "assists": null,
+      "assists": 2,
       "matches_played": null,
-      "player_ar": "سيرجيو كاميلو"
+      "player_ar": "سيرجيو كامييو",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 13,
@@ -228,7 +238,8 @@
       "red_cards": null,
       "assists": 1,
       "matches_played": null,
-      "player_ar": "لوكاس بوييه"
+      "player_ar": "لوكاس بويي",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 14,
@@ -238,14 +249,15 @@
       "penalties": 0,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/80670",
       "player_id": 80670,
-      "penalty_goals": null,
+      "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "rating": 7.2,
+      "yellow_cards": 4,
       "red_cards": null,
       "assists": null,
       "matches_played": null,
-      "player_ar": "لوكا سوسيتش"
+      "player_ar": "لوكا سوتشيتش",
+      "player_ar_source": "worker:player_names_ar"
     },
     {
       "rank": 15,
@@ -255,18 +267,19 @@
       "penalties": 1,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73879",
       "player_id": 73879,
-      "penalty_goals": null,
-      "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
+      "penalty_goals": 1,
+      "penalty_missed": 0,
+      "rating": 6.7,
+      "yellow_cards": 2,
       "red_cards": null,
       "assists": null,
       "matches_played": null,
-      "player_ar": "فيرناندو نينو"
+      "player_ar": "فيرناندو نينيو",
+      "player_ar_source": "worker:player_names_ar"
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-18T05:58:54.196841+02:00",
+  "fetched_at": "2026-12-18T18:28:15.886413+02:00",
   "stats_fields": {
     "penalty_goals": "ضربات الجزاء اللي سجلها (جدول Penalties Scored)",
     "penalty_missed": "اللي ضيّعها = سدد ناقص سجل (جدول Penalties Scored)؛ null لو اللاعب مش في الجدول",
@@ -278,10 +291,10 @@
   },
   "stats_coverage": {
     "players": 15,
-    "with_rating": 1,
-    "with_penalties": 1,
-    "with_cards": 1,
-    "with_assists": 1
+    "with_rating": 15,
+    "with_penalties": 15,
+    "with_cards": 15,
+    "with_assists": 11
   },
-  "stats_updated_at": "2026-12-18T12:29:22.413198+02:00"
+  "stats_updated_at": "2026-12-18T18:31:22.194970+02:00"
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T12:27:52.658811+02:00",
+  "updated_at": "2026-12-18T18:28:41.058864+02:00",
   "source": "fotmob",
   "window_days": {
     "back": 1,
@@ -7,9 +7,9 @@
   },
   "signing": {
     "ready": true,
-    "foo": "production:0e36f6b74d9ab65cfbbfdd4113ec238c9ed2535f",
-    "secret_chars": 39438,
-    "chunk": "https://static.fotmob.com/_next/static/chunks/pages/_app-1cbc008d809e71e5.js",
+    "foo": "production:14f100090abd67d0b39b0cac31185d0dcf590b27",
+    "secret_chars": 40668,
+    "chunk": "https://static.fotmob.com/_next/static/chunks/pages/_app-a68061b585213ee7.js",
     "problem": null
   },
   "endpoints": [
@@ -375,10 +375,10 @@
   "details_failed": 0,
   "lineups_any": 0,
   "lineups_complete": 0,
-  "referees": 29,
+  "referees": 37,
   "venues": 62,
   "venues_ar": 31,
-  "channels": 68,
+  "channels": 75,
   "attendance": 0,
   "var": 0,
   "tv_eg_matches": 0,

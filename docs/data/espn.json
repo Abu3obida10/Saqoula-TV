@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T12:28:07.002225+02:00",
+  "updated_at": "2026-12-18T18:28:55.787746+02:00",
   "source": "espn.com",
   "leagues": {
     "egy.1": {
@@ -16,10 +16,6 @@
           "fixture": "Athletic Bilbao × Real Betis"
         }
       ]
-    },
-    "uefa.champions": {
-      "name_ar": "دوري أبطال أوروبا",
-      "fixtures_matched": []
     }
   }
 }

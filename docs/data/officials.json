@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T12:29:48.865815+02:00",
+  "updated_at": "2026-12-18T18:33:01.618346+02:00",
   "note": "أسماء المعلقين والحكام والملاعب من مصادر نصية — مفيش تخمين",
   "entries": {
     "4886862": {
@@ -720,7 +720,10 @@
       "checked_at": "2026-12-17T13:51:08.553780+02:00",
       "venue_ar": "كامب نو",
       "venue_ar_source": "browser-365scores",
-      "venue_ar_proof": "https://www.365scores.com/ar/football/game/4750747"
+      "venue_ar_proof": "https://www.365scores.com/ar/football/game/4750747",
+      "referee_ar": "خوسيه أنطونيو لوبيز",
+      "referee_ar_source": "telegram:@Akhbar_Alkora",
+      "referee_ar_proof": "https://t.me/Akhbar_Alkora/240579"
     },
     "4732589": {
       "venue": "Stadio Artemio Franchi",

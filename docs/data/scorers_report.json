@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-18T12:27:13.959010+02:00",
-  "duration_sec": 15.4,
+  "generated_at": "2026-12-18T18:27:23.618111+02:00",
+  "duration_sec": 51.2,
   "mode": "auto",
-  "group": 1,
+  "group": 0,
   "stopped_early": false,
   "competitions_total": 23,
   "processed": 23,
-  "written": 19,
-  "players_total": 285,
-  "no_stats_count": 4,
+  "written": 21,
+  "players_total": 315,
+  "no_stats_count": 2,
   "failed_count": 0,
   "competitions": [
     {
@@ -36,10 +36,18 @@
       "name_ar": "الدوري الإسباني",
       "season": 99,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_11.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 7,
+        "with_penalties": 15,
+        "with_cards": 2,
+        "with_assists": 4,
+        "with_image": 15,
+        "with_name_ar": 15
+      }
     },
     {
       "competition_id": 17,
@@ -85,18 +93,10 @@
       "name_ar": "الدوري الفرنسي",
       "season": 94,
       "is_current_season": true,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_35.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 6,
-        "with_penalties": 15,
-        "with_cards": 3,
-        "with_assists": 3,
-        "with_image": 15,
-        "with_name_ar": 0
-      }
+      "tables": []
     },
     {
       "competition_id": 552,
@@ -104,10 +104,18 @@
       "name_ar": "الدوري المصري",
       "season": 74,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_552.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 7,
+        "with_penalties": 15,
+        "with_cards": 1,
+        "with_assists": 3,
+        "with_image": 15,
+        "with_name_ar": 15
+      }
     },
     {
       "competition_id": 565,
@@ -153,10 +161,18 @@
       "name_ar": "دوري أبطال أوروبا",
       "season": 74,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_572.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 7,
+        "with_penalties": 15,
+        "with_cards": 0,
+        "with_assists": 2,
+        "with_image": 15,
+        "with_name_ar": 5
+      }
     },
     {
       "competition_id": 573,
@@ -264,10 +280,10 @@
       "file": "scorers_649.json",
       "coverage": {
         "players": 15,
-        "with_rating": 10,
+        "with_rating": 9,
         "with_penalties": 15,
         "with_cards": 1,
-        "with_assists": 4,
+        "with_assists": 3,
         "with_image": 15,
         "with_name_ar": 0
       }
@@ -383,7 +399,7 @@
       "competition": "UEFA Conference League",
       "name_ar": "دوري المؤتمر الأوروبي",
       "season": 7,
-      "is_current_season": true,
+      "is_current_season": false,
       "status": "ok",
       "players": 15,
       "file": "scorers_7685.json",
