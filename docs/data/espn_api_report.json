@@ -1,0 +1,232 @@
+{
+  "updated_at": "2026-12-18T10:55:45.332262+02:00",
+  "source": "espn.com",
+  "mode": "full",
+  "window_days": 15,
+  "leagues": [
+    "egy.1",
+    "eng.1",
+    "esp.1",
+    "ita.1",
+    "ger.1",
+    "fra.1",
+    "ksa.1",
+    "uefa.champions",
+    "uefa.europa",
+    "uefa.europa.conf",
+    "caf.champions",
+    "caf.confed",
+    "fifa.world",
+    "arg.1",
+    "usa.1"
+  ],
+  "events_total": 143,
+  "events_by_league": {
+    "egy.1": 0,
+    "eng.1": 20,
+    "esp.1": 20,
+    "ita.1": 20,
+    "ger.1": 18,
+    "fra.1": 9,
+    "ksa.1": 17,
+    "uefa.champions": 0,
+    "uefa.europa": 0,
+    "uefa.europa.conf": 18,
+    "caf.champions": 8,
+    "caf.confed": 9,
+    "fifa.world": 0,
+    "arg.1": 1,
+    "usa.1": 3
+  },
+  "http_statuses": [
+    200,
+    400,
+    404
+  ],
+  "refused_families": [
+    {
+      "family": "scoreboard",
+      "statuses": {
+        "400": 30,
+        "200": 210
+      },
+      "calls": 240
+    },
+    {
+      "family": "standings",
+      "statuses": {
+        "400": 1,
+        "200": 14
+      },
+      "calls": 15
+    },
+    {
+      "family": "teams",
+      "statuses": {
+        "404": 1,
+        "200": 14
+      },
+      "calls": 15
+    },
+    {
+      "family": "leaders",
+      "statuses": {
+        "400": 15
+      },
+      "calls": 15
+    }
+  ],
+  "refused_calls": 47,
+  "endpoint_families": {
+    "scoreboard": {
+      "calls": 240,
+      "statuses": {
+        "400": 30,
+        "200": 210
+      },
+      "refused_sample": [
+        {
+          "endpoint": "scoreboard:egy.1:20261211-20261225",
+          "status": 400,
+          "body_head": "{\"code\":400,\"message\":\"Failed to get events endpoint.\"}"
+        },
+        {
+          "endpoint": "scoreboard:egy.1:20261211",
+          "status": 400,
+          "body_head": "{\"code\":400,\"message\":\"Failed to get events endpoint.\"}"
+        },
+        {
+          "endpoint": "scoreboard:egy.1:20261212",
+          "status": 400,
+          "body_head": "{\"code\":400,\"message\":\"Failed to get events endpoint.\"}"
+        },
+        {
+          "endpoint": "scoreboard:egy.1:20261213",
+          "status": 400,
+          "body_head": "{\"code\":400,\"message\":\"Failed to get events endpoint.\"}"
+        },
+        {
+          "endpoint": "scoreboard:egy.1:20261214",
+          "status": 400,
+          "body_head": "{\"code\":400,\"message\":\"Failed to get events endpoint.\"}"
+        }
+      ]
+    },
+    "summary": {
+      "calls": 80,
+      "statuses": {
+        "200": 80
+      },
+      "refused_sample": []
+    },
+    "standings": {
+      "calls": 15,
+      "statuses": {
+        "400": 1,
+        "200": 14
+      },
+      "refused_sample": [
+        {
+          "endpoint": "standings:egy.1",
+          "status": 400,
+          "body_head": "{\"code\":400,\"message\":\"Unable to retrieve any standings information for egy.1\"}"
+        }
+      ]
+    },
+    "teams": {
+      "calls": 15,
+      "statuses": {
+        "404": 1,
+        "200": 14
+      },
+      "refused_sample": [
+        {
+          "endpoint": "teams:egy.1",
+          "status": 404,
+          "body_head": "{\"code\":404,\"message\":\"404 NOT_FOUND \\\"League not found\\\"\"}"
+        }
+      ]
+    },
+    "leaders": {
+      "calls": 15,
+      "statuses": {
+        "400": 15
+      },
+      "refused_sample": [
+        {
+          "endpoint": "leaders:egy.1",
+          "status": 400,
+          "body_head": "{\"error\":{\"message\":\"Invalid sport/league combination (soccer/egy.1).\",\"code\":400}}"
+        },
+        {
+          "endpoint": "leaders:eng.1",
+          "status": 400,
+          "body_head": "{\"error\":{\"message\":\"getLeadersAllTime not supported for soccer/eng.1\",\"code\":400}}"
+        },
+        {
+          "endpoint": "leaders:esp.1",
+          "status": 400,
+          "body_head": "{\"error\":{\"message\":\"getLeadersAllTime not supported for soccer/esp.1\",\"code\":400}}"
+        },
+        {
+          "endpoint": "leaders:ita.1",
+          "status": 400,
+          "body_head": "{\"error\":{\"message\":\"getLeadersAllTime not supported for soccer/ita.1\",\"code\":400}}"
+        },
+        {
+          "endpoint": "leaders:ger.1",
+          "status": 400,
+          "body_head": "{\"error\":{\"message\":\"getLeadersAllTime not supported for soccer/ger.1\",\"code\":400}}"
+        }
+      ]
+    },
+    "officials": {
+      "calls": 20,
+      "statuses": {
+        "200": 20
+      },
+      "refused_sample": []
+    }
+  },
+  "fixtures": {
+    "updated": 42,
+    "added": 18,
+    "total": 93
+  },
+  "upcoming": {
+    "updated": 36,
+    "added": 16
+  },
+  "results": {
+    "updated": 13,
+    "added": 16
+  },
+  "summaries": {
+    "requested": 80,
+    "ok": 80
+  },
+  "game_details_updated": 0,
+  "standings": {
+    "competitions": 14,
+    "rows": 362,
+    "rows_added": 113,
+    "rows_updated": 0,
+    "competitions_added": 0
+  },
+  "teams": {
+    "leagues": 14,
+    "teams": 447,
+    "players": 0,
+    "logos_updated": 0,
+    "clubs_added": 231
+  },
+  "scorers": {
+    "competitions": 0,
+    "players_added": 0,
+    "players_updated": 0
+  },
+  "officials": {
+    "calls": 20,
+    "ok": 0
+  }
+}

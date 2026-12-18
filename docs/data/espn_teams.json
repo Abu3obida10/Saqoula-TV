@@ -1,0 +1,3205 @@
+{
+  "updated_at": "2026-12-18T10:55:45.332262+02:00",
+  "source": "espn.com",
+  "leagues": {
+    "eng.1": {
+      "name_ar": "الدوري الإنجليزي",
+      "teams": [
+        {
+          "team_id": "349",
+          "name": "AFC Bournemouth",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+          "athletes": []
+        },
+        {
+          "team_id": "359",
+          "name": "Arsenal",
+          "name_ar": "أرسنال",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+          "athletes": []
+        },
+        {
+          "team_id": "362",
+          "name": "Aston Villa",
+          "name_ar": "أستون فيلا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+          "athletes": []
+        },
+        {
+          "team_id": "337",
+          "name": "Brentford",
+          "name_ar": "برينتفورد",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+          "athletes": []
+        },
+        {
+          "team_id": "331",
+          "name": "Brighton & Hove Albion",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+          "athletes": []
+        },
+        {
+          "team_id": "363",
+          "name": "Chelsea",
+          "name_ar": "تشيلسي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+          "athletes": []
+        },
+        {
+          "team_id": "388",
+          "name": "Coventry City",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+          "athletes": []
+        },
+        {
+          "team_id": "384",
+          "name": "Crystal Palace",
+          "name_ar": "كريستال بالاس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+          "athletes": []
+        },
+        {
+          "team_id": "368",
+          "name": "Everton",
+          "name_ar": "إيفرتون",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+          "athletes": []
+        },
+        {
+          "team_id": "370",
+          "name": "Fulham",
+          "name_ar": "فولهام",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+          "athletes": []
+        },
+        {
+          "team_id": "306",
+          "name": "Hull City",
+          "name_ar": "هال سيتي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+          "athletes": []
+        },
+        {
+          "team_id": "373",
+          "name": "Ipswich Town",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+          "athletes": []
+        },
+        {
+          "team_id": "357",
+          "name": "Leeds United",
+          "name_ar": "ليدز يونايتد",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+          "athletes": []
+        },
+        {
+          "team_id": "364",
+          "name": "Liverpool",
+          "name_ar": "ليفربول",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+          "athletes": []
+        },
+        {
+          "team_id": "382",
+          "name": "Manchester City",
+          "name_ar": "مانشستر سيتي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+          "athletes": []
+        },
+        {
+          "team_id": "360",
+          "name": "Manchester United",
+          "name_ar": "مانشستر يونايتد",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+          "athletes": []
+        },
+        {
+          "team_id": "361",
+          "name": "Newcastle United",
+          "name_ar": "نيوكاسل يونايتد",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+          "athletes": []
+        },
+        {
+          "team_id": "393",
+          "name": "Nottingham Forest",
+          "name_ar": "نوتنجهام فورست",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+          "athletes": []
+        },
+        {
+          "team_id": "366",
+          "name": "Sunderland",
+          "name_ar": "سندرلاند",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+          "athletes": []
+        },
+        {
+          "team_id": "367",
+          "name": "Tottenham Hotspur",
+          "name_ar": "توتنهام",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+          "athletes": []
+        }
+      ]
+    },
+    "esp.1": {
+      "name_ar": "الدوري الإسباني",
+      "teams": [
+        {
+          "team_id": "96",
+          "name": "Alavés",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
+          "athletes": []
+        },
+        {
+          "team_id": "93",
+          "name": "Athletic Club",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+          "athletes": []
+        },
+        {
+          "team_id": "1068",
+          "name": "Atlético Madrid",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+          "athletes": []
+        },
+        {
+          "team_id": "83",
+          "name": "Barcelona",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+          "athletes": []
+        },
+        {
+          "team_id": "85",
+          "name": "Celta Vigo",
+          "name_ar": "سيلتا فيجو",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+          "athletes": []
+        },
+        {
+          "team_id": "90",
+          "name": "Deportivo",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3751",
+          "name": "Elche",
+          "name_ar": "إلتشي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+          "athletes": []
+        },
+        {
+          "team_id": "88",
+          "name": "Espanyol",
+          "name_ar": "إسبانيول",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2922",
+          "name": "Getafe",
+          "name_ar": "خيتافي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+          "athletes": []
+        },
+        {
+          "team_id": "1538",
+          "name": "Levante",
+          "name_ar": "ليفانتي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+          "athletes": []
+        },
+        {
+          "team_id": "99",
+          "name": "Málaga",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+          "athletes": []
+        },
+        {
+          "team_id": "97",
+          "name": "Osasuna",
+          "name_ar": "أوساسونا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+          "athletes": []
+        },
+        {
+          "team_id": "87",
+          "name": "Racing Santander",
+          "name_ar": "راسينج سانتاندير",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
+          "athletes": []
+        },
+        {
+          "team_id": "101",
+          "name": "Rayo Vallecano",
+          "name_ar": "رايو فاييكانو",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+          "athletes": []
+        },
+        {
+          "team_id": "244",
+          "name": "Real Betis",
+          "name_ar": "ريال بيتيس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+          "athletes": []
+        },
+        {
+          "team_id": "86",
+          "name": "Real Madrid",
+          "name_ar": "ريال مدريد",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "athletes": []
+        },
+        {
+          "team_id": "89",
+          "name": "Real Sociedad",
+          "name_ar": "ريال سوسيداد",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+          "athletes": []
+        },
+        {
+          "team_id": "243",
+          "name": "Sevilla",
+          "name_ar": "إشبيلية",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+          "athletes": []
+        },
+        {
+          "team_id": "94",
+          "name": "Valencia",
+          "name_ar": "فالنسيا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+          "athletes": []
+        },
+        {
+          "team_id": "102",
+          "name": "Villarreal",
+          "name_ar": "فياريال",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+          "athletes": []
+        }
+      ]
+    },
+    "ita.1": {
+      "name_ar": "الدوري الإيطالي",
+      "teams": [
+        {
+          "team_id": "103",
+          "name": "AC Milan",
+          "name_ar": "ميلان",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+          "athletes": []
+        },
+        {
+          "team_id": "104",
+          "name": "AS Roma",
+          "name_ar": "روما",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+          "athletes": []
+        },
+        {
+          "team_id": "105",
+          "name": "Atalanta",
+          "name_ar": "أتالانتا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+          "athletes": []
+        },
+        {
+          "team_id": "107",
+          "name": "Bologna",
+          "name_ar": "بولونيا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2925",
+          "name": "Cagliari",
+          "name_ar": "كالياري",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2572",
+          "name": "Como",
+          "name_ar": "كومو",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+          "athletes": []
+        },
+        {
+          "team_id": "109",
+          "name": "Fiorentina",
+          "name_ar": "فيورنتينا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+          "athletes": []
+        },
+        {
+          "team_id": "4057",
+          "name": "Frosinone",
+          "name_ar": "فروزينوني",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3263",
+          "name": "Genoa",
+          "name_ar": "جنوى",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+          "athletes": []
+        },
+        {
+          "team_id": "110",
+          "name": "Internazionale",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+          "athletes": []
+        },
+        {
+          "team_id": "111",
+          "name": "Juventus",
+          "name_ar": "يوفنتوس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "athletes": []
+        },
+        {
+          "team_id": "112",
+          "name": "Lazio",
+          "name_ar": "لاتسيو",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+          "athletes": []
+        },
+        {
+          "team_id": "113",
+          "name": "Lecce",
+          "name_ar": "ليتشي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+          "athletes": []
+        },
+        {
+          "team_id": "4007",
+          "name": "Monza",
+          "name_ar": "مونزا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+          "athletes": []
+        },
+        {
+          "team_id": "114",
+          "name": "Napoli",
+          "name_ar": "نابولي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+          "athletes": []
+        },
+        {
+          "team_id": "115",
+          "name": "Parma",
+          "name_ar": "بارما",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3997",
+          "name": "Sassuolo",
+          "name_ar": "ساسولو",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
+          "athletes": []
+        },
+        {
+          "team_id": "239",
+          "name": "Torino",
+          "name_ar": "تورينو",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+          "athletes": []
+        },
+        {
+          "team_id": "118",
+          "name": "Udinese",
+          "name_ar": "أودينيزي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+          "athletes": []
+        },
+        {
+          "team_id": "17530",
+          "name": "Venezia",
+          "name_ar": "فينيسيا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+          "athletes": []
+        }
+      ]
+    },
+    "ger.1": {
+      "name_ar": "الدوري الألماني",
+      "teams": [
+        {
+          "team_id": "598",
+          "name": "1. FC Union Berlin",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
+          "athletes": []
+        },
+        {
+          "team_id": "131",
+          "name": "Bayer Leverkusen",
+          "name_ar": "باير ليفركوزن",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+          "athletes": []
+        },
+        {
+          "team_id": "132",
+          "name": "Bayern Munich",
+          "name_ar": "بايرن ميونخ",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+          "athletes": []
+        },
+        {
+          "team_id": "124",
+          "name": "Borussia Dortmund",
+          "name_ar": "بوروسيا دورتموند",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+          "athletes": []
+        },
+        {
+          "team_id": "268",
+          "name": "Borussia Mönchengladbach",
+          "name_ar": "بوروسيا مونشنغلادباخ",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png",
+          "athletes": []
+        },
+        {
+          "team_id": "125",
+          "name": "Eintracht Frankfurt",
+          "name_ar": "آينتراخت فرانكفورت",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3841",
+          "name": "FC Augsburg",
+          "name_ar": "أوجسبورج",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png",
+          "athletes": []
+        },
+        {
+          "team_id": "122",
+          "name": "FC Cologne",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png",
+          "athletes": []
+        },
+        {
+          "team_id": "127",
+          "name": "Hamburg SV",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2950",
+          "name": "Mainz",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2950.png",
+          "athletes": []
+        },
+        {
+          "team_id": "11420",
+          "name": "RB Leipzig",
+          "name_ar": "لايبزيج",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
+          "athletes": []
+        },
+        {
+          "team_id": "126",
+          "name": "SC Freiburg",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3307",
+          "name": "SC Paderborn 07",
+          "name_ar": "بادربورن 07",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
+          "athletes": []
+        },
+        {
+          "team_id": "10388",
+          "name": "SV Elversberg",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png",
+          "athletes": []
+        },
+        {
+          "team_id": "133",
+          "name": "Schalke 04",
+          "name_ar": "شالكه 04",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
+          "athletes": []
+        },
+        {
+          "team_id": "7911",
+          "name": "TSG Hoffenheim",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
+          "athletes": []
+        },
+        {
+          "team_id": "134",
+          "name": "VfB Stuttgart",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+          "athletes": []
+        },
+        {
+          "team_id": "137",
+          "name": "Werder Bremen",
+          "name_ar": "فيردر بريمن",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
+          "athletes": []
+        }
+      ]
+    },
+    "fra.1": {
+      "name_ar": "الدوري الفرنسي",
+      "teams": [
+        {
+          "team_id": "172",
+          "name": "AJ Auxerre",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+          "athletes": []
+        },
+        {
+          "team_id": "174",
+          "name": "AS Monaco",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+          "athletes": []
+        },
+        {
+          "team_id": "7868",
+          "name": "Angers",
+          "name_ar": "أنجيه",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+          "athletes": []
+        },
+        {
+          "team_id": "6997",
+          "name": "Brest",
+          "name_ar": "بريست",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3236",
+          "name": "Le Havre AC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2697",
+          "name": "Le Mans",
+          "name_ar": "لو مان",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png",
+          "athletes": []
+        },
+        {
+          "team_id": "175",
+          "name": "Lens",
+          "name_ar": "لانس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+          "athletes": []
+        },
+        {
+          "team_id": "166",
+          "name": "Lille",
+          "name_ar": "ليل",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+          "athletes": []
+        },
+        {
+          "team_id": "273",
+          "name": "Lorient",
+          "name_ar": "لوريان",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
+          "athletes": []
+        },
+        {
+          "team_id": "167",
+          "name": "Lyon",
+          "name_ar": "ليون",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+          "athletes": []
+        },
+        {
+          "team_id": "176",
+          "name": "Marseille",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2502",
+          "name": "Nice",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
+          "athletes": []
+        },
+        {
+          "team_id": "6851",
+          "name": "Paris FC",
+          "name_ar": "باريس إف سي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+          "athletes": []
+        },
+        {
+          "team_id": "160",
+          "name": "Paris Saint-Germain",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+          "athletes": []
+        },
+        {
+          "team_id": "169",
+          "name": "Stade Rennais",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+          "athletes": []
+        },
+        {
+          "team_id": "180",
+          "name": "Strasbourg",
+          "name_ar": "ستراسبورج",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/180.png",
+          "athletes": []
+        },
+        {
+          "team_id": "179",
+          "name": "Toulouse",
+          "name_ar": "تولوز",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
+          "athletes": []
+        },
+        {
+          "team_id": "170",
+          "name": "Troyes",
+          "name_ar": "تروا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
+          "athletes": []
+        }
+      ]
+    },
+    "ksa.1": {
+      "name_ar": "الدوري السعودي",
+      "teams": [
+        {
+          "team_id": "21833",
+          "name": "Abha",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+          "athletes": []
+        },
+        {
+          "team_id": "8346",
+          "name": "Al Ahli",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
+          "athletes": []
+        },
+        {
+          "team_id": "131746",
+          "name": "Al Diriyah",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png",
+          "athletes": []
+        },
+        {
+          "team_id": "8363",
+          "name": "Al Ettifaq",
+          "name_ar": "الاتفاق",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
+          "athletes": []
+        },
+        {
+          "team_id": "21446",
+          "name": "Al Faisaly",
+          "name_ar": "الفيصلي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png",
+          "athletes": []
+        },
+        {
+          "team_id": "13033",
+          "name": "Al Fateh",
+          "name_ar": "الفتح",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
+          "athletes": []
+        },
+        {
+          "team_id": "21827",
+          "name": "Al Fayha",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
+          "athletes": []
+        },
+        {
+          "team_id": "21964",
+          "name": "Al Hazem",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
+          "athletes": []
+        },
+        {
+          "team_id": "929",
+          "name": "Al Hilal",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2276",
+          "name": "Al Ittihad",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
+          "athletes": []
+        },
+        {
+          "team_id": "21829",
+          "name": "Al Khaleej",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21829.png",
+          "athletes": []
+        },
+        {
+          "team_id": "22028",
+          "name": "Al Kholood",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
+          "athletes": []
+        },
+        {
+          "team_id": "817",
+          "name": "Al Nassr",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+          "athletes": []
+        },
+        {
+          "team_id": "22022",
+          "name": "Al Qadsiah",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22022.png",
+          "athletes": []
+        },
+        {
+          "team_id": "21965",
+          "name": "Al Riyadh",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png",
+          "athletes": []
+        },
+        {
+          "team_id": "793",
+          "name": "Al Shabab",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/793.png",
+          "athletes": []
+        },
+        {
+          "team_id": "18459",
+          "name": "Al Taawoun",
+          "name_ar": "التعاون",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
+          "athletes": []
+        },
+        {
+          "team_id": "130899",
+          "name": "Neom SC",
+          "name_ar": "نيوم",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+          "athletes": []
+        }
+      ]
+    },
+    "uefa.champions": {
+      "name_ar": "دوري أبطال أوروبا",
+      "teams": [
+        {
+          "team_id": "887",
+          "name": "AEK Athens",
+          "name_ar": "أيك أثينا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+          "athletes": []
+        },
+        {
+          "team_id": "104",
+          "name": "AS Roma",
+          "name_ar": "روما",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+          "athletes": []
+        },
+        {
+          "team_id": "359",
+          "name": "Arsenal",
+          "name_ar": "أرسنال",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+          "athletes": []
+        },
+        {
+          "team_id": "362",
+          "name": "Aston Villa",
+          "name_ar": "أستون فيلا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+          "athletes": []
+        },
+        {
+          "team_id": "1068",
+          "name": "Atlético Madrid",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+          "athletes": []
+        },
+        {
+          "team_id": "83",
+          "name": "Barcelona",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+          "athletes": []
+        },
+        {
+          "team_id": "132",
+          "name": "Bayern Munich",
+          "name_ar": "بايرن ميونخ",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2980",
+          "name": "Bodo/Glimt",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png",
+          "athletes": []
+        },
+        {
+          "team_id": "124",
+          "name": "Borussia Dortmund",
+          "name_ar": "بوروسيا دورتموند",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+          "athletes": []
+        },
+        {
+          "team_id": "570",
+          "name": "Club Brugge",
+          "name_ar": "كلوب بروج",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2572",
+          "name": "Como",
+          "name_ar": "كومو",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+          "athletes": []
+        },
+        {
+          "team_id": "437",
+          "name": "FC Porto",
+          "name_ar": "بورتو",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+          "athletes": []
+        },
+        {
+          "team_id": "436",
+          "name": "Fenerbahce",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
+          "athletes": []
+        },
+        {
+          "team_id": "142",
+          "name": "Feyenoord Rotterdam",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+          "athletes": []
+        },
+        {
+          "team_id": "432",
+          "name": "Galatasaray",
+          "name_ar": "جالطة سراي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+          "athletes": []
+        },
+        {
+          "team_id": "110",
+          "name": "Internazionale",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+          "athletes": []
+        },
+        {
+          "team_id": "4411",
+          "name": "LASK Linz",
+          "name_ar": "لاسك لينز",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png",
+          "athletes": []
+        },
+        {
+          "team_id": "175",
+          "name": "Lens",
+          "name_ar": "لانس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+          "athletes": []
+        },
+        {
+          "team_id": "166",
+          "name": "Lille",
+          "name_ar": "ليل",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+          "athletes": []
+        },
+        {
+          "team_id": "364",
+          "name": "Liverpool",
+          "name_ar": "ليفربول",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+          "athletes": []
+        },
+        {
+          "team_id": "382",
+          "name": "Manchester City",
+          "name_ar": "مانشستر سيتي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+          "athletes": []
+        },
+        {
+          "team_id": "360",
+          "name": "Manchester United",
+          "name_ar": "مانشستر يونايتد",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+          "athletes": []
+        },
+        {
+          "team_id": "114",
+          "name": "Napoli",
+          "name_ar": "نابولي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+          "athletes": []
+        },
+        {
+          "team_id": "148",
+          "name": "PSV Eindhoven",
+          "name_ar": "آيندهوفن",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
+          "athletes": []
+        },
+        {
+          "team_id": "160",
+          "name": "Paris Saint-Germain",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+          "athletes": []
+        },
+        {
+          "team_id": "11420",
+          "name": "RB Leipzig",
+          "name_ar": "لايبزيج",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
+          "athletes": []
+        },
+        {
+          "team_id": "244",
+          "name": "Real Betis",
+          "name_ar": "ريال بيتيس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+          "athletes": []
+        },
+        {
+          "team_id": "86",
+          "name": "Real Madrid",
+          "name_ar": "ريال مدريد",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+          "athletes": []
+        },
+        {
+          "team_id": "21922",
+          "name": "Sabah FK",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png",
+          "athletes": []
+        },
+        {
+          "team_id": "493",
+          "name": "Shakhtar Donetsk",
+          "name_ar": "شاختار دونيتسك",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png",
+          "athletes": []
+        },
+        {
+          "team_id": "494",
+          "name": "Slavia Prague",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+          "athletes": []
+        },
+        {
+          "team_id": "521",
+          "name": "Slovan Bratislava",
+          "name_ar": "سلوفان براتيسلافا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/521.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2250",
+          "name": "Sporting CP",
+          "name_ar": "سبورتينج لشبونة",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+          "athletes": []
+        },
+        {
+          "team_id": "134",
+          "name": "VfB Stuttgart",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+          "athletes": []
+        },
+        {
+          "team_id": "510",
+          "name": "Viking FK",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
+          "athletes": []
+        },
+        {
+          "team_id": "102",
+          "name": "Villarreal",
+          "name_ar": "فياريال",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+          "athletes": []
+        }
+      ]
+    },
+    "uefa.europa": {
+      "name_ar": "الدوري الأوروبي",
+      "teams": [
+        {
+          "team_id": "103",
+          "name": "AC Milan",
+          "name_ar": "ميلان",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+          "athletes": []
+        },
+        {
+          "team_id": "349",
+          "name": "AFC Bournemouth",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+          "athletes": []
+        },
+        {
+          "team_id": "140",
+          "name": "AZ Alkmaar",
+          "name_ar": "أز ألكمار",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+          "athletes": []
+        },
+        {
+          "team_id": "441",
+          "name": "Anderlecht",
+          "name_ar": "أندرلخت",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
+          "athletes": []
+        },
+        {
+          "team_id": "20024",
+          "name": "Ararat-Armenia",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
+          "athletes": []
+        },
+        {
+          "team_id": "131",
+          "name": "Bayer Leverkusen",
+          "name_ar": "باير ليفركوزن",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+          "athletes": []
+        },
+        {
+          "team_id": "1929",
+          "name": "Benfica",
+          "name_ar": "بنفيكا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+          "athletes": []
+        },
+        {
+          "team_id": "1895",
+          "name": "Besiktas",
+          "name_ar": "بشكتاش",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
+          "athletes": []
+        },
+        {
+          "team_id": "85",
+          "name": "Celta Vigo",
+          "name_ar": "سيلتا فيجو",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+          "athletes": []
+        },
+        {
+          "team_id": "256",
+          "name": "Celtic",
+          "name_ar": "سيلتيك",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+          "athletes": []
+        },
+        {
+          "team_id": "384",
+          "name": "Crystal Palace",
+          "name_ar": "كريستال بالاس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+          "athletes": []
+        },
+        {
+          "team_id": "597",
+          "name": "Dinamo Zagreb",
+          "name_ar": "دينامو زغرب",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/597.png",
+          "athletes": []
+        },
+        {
+          "team_id": "622",
+          "name": "Ferencvaros",
+          "name_ar": "فرينتسفاروش",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png",
+          "athletes": []
+        },
+        {
+          "team_id": "13083",
+          "name": "Hapoel Be'er",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13083.png",
+          "athletes": []
+        },
+        {
+          "team_id": "11505",
+          "name": "Jagiellonia Bialystok",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11505.png",
+          "athletes": []
+        },
+        {
+          "team_id": "111",
+          "name": "Juventus",
+          "name_ar": "يوفنتوس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2990",
+          "name": "Lech Poznan",
+          "name_ar": "لخ بوزنان",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+          "athletes": []
+        },
+        {
+          "team_id": "490",
+          "name": "Levski Sofia",
+          "name_ar": "ليفسكي صوفيا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/490.png",
+          "athletes": []
+        },
+        {
+          "team_id": "987",
+          "name": "Lillestrom",
+          "name_ar": "ليلستروم",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/987.png",
+          "athletes": []
+        },
+        {
+          "team_id": "167",
+          "name": "Lyon",
+          "name_ar": "ليون",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+          "athletes": []
+        },
+        {
+          "team_id": "176",
+          "name": "Marseille",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+          "athletes": []
+        },
+        {
+          "team_id": "147",
+          "name": "NEC Nijmegen",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3362",
+          "name": "NK Celje",
+          "name_ar": "تسيليه",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3362.png",
+          "athletes": []
+        },
+        {
+          "team_id": "1010",
+          "name": "OFI Crete",
+          "name_ar": "أوفي كريت",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
+          "athletes": []
+        },
+        {
+          "team_id": "435",
+          "name": "Olympiacos",
+          "name_ar": "أولمبياكوس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
+          "athletes": []
+        },
+        {
+          "team_id": "617",
+          "name": "Omonia Nicosia",
+          "name_ar": "أومونيا نيقوسيا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/617.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2790",
+          "name": "RB Salzburg",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2790.png",
+          "athletes": []
+        },
+        {
+          "team_id": "89",
+          "name": "Real Sociedad",
+          "name_ar": "ريال سوسيداد",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3746",
+          "name": "SK Sturm Graz",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
+          "athletes": []
+        },
+        {
+          "team_id": "433",
+          "name": "Sparta Prague",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/433.png",
+          "athletes": []
+        },
+        {
+          "team_id": "169",
+          "name": "Stade Rennais",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+          "athletes": []
+        },
+        {
+          "team_id": "366",
+          "name": "Sunderland",
+          "name_ar": "سندرلاند",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+          "athletes": []
+        },
+        {
+          "team_id": "7911",
+          "name": "TSG Hoffenheim",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
+          "athletes": []
+        },
+        {
+          "team_id": "21615",
+          "name": "Torreense",
+          "name_ar": "توريينسي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21615.png",
+          "athletes": []
+        },
+        {
+          "team_id": "5807",
+          "name": "Union St.-Gilloise",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png",
+          "athletes": []
+        },
+        {
+          "team_id": "11706",
+          "name": "Viktoria Plzen",
+          "name_ar": "فيكتوريا بلزن",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png",
+          "athletes": []
+        }
+      ]
+    },
+    "uefa.europa.conf": {
+      "name_ar": "دوري المؤتمر الأوروبي",
+      "teams": [
+        {
+          "team_id": "7853",
+          "name": "AGF",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7853.png",
+          "athletes": []
+        },
+        {
+          "team_id": "174",
+          "name": "AS Monaco",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+          "athletes": []
+        },
+        {
+          "team_id": "139",
+          "name": "Ajax Amsterdam",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
+          "athletes": []
+        },
+        {
+          "team_id": "105",
+          "name": "Atalanta",
+          "name_ar": "أتالانتا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+          "athletes": []
+        },
+        {
+          "team_id": "20710",
+          "name": "Borac Banja Luka",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20710.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2994",
+          "name": "Braga",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "athletes": []
+        },
+        {
+          "team_id": "331",
+          "name": "Brighton & Hove Albion",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+          "athletes": []
+        },
+        {
+          "team_id": "10834",
+          "name": "CSKA Sofia",
+          "name_ar": "سسكا صوفيا",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10834.png",
+          "athletes": []
+        },
+        {
+          "team_id": "21943",
+          "name": "Egnatia",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21943.png",
+          "athletes": []
+        },
+        {
+          "team_id": "909",
+          "name": "F.C. København",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png",
+          "athletes": []
+        },
+        {
+          "team_id": "7672",
+          "name": "FC Lugano",
+          "name_ar": "لوجانو",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7672.png",
+          "athletes": []
+        },
+        {
+          "team_id": "572",
+          "name": "FC Midtjylland",
+          "name_ar": "ميتيولاند",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/572.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3101",
+          "name": "FC Nordsjælland",
+          "name_ar": "نوردشيلاند",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3101.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3024",
+          "name": "FC Thun",
+          "name_ar": "ثون",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3024.png",
+          "athletes": []
+        },
+        {
+          "team_id": "152",
+          "name": "FC Twente",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2922",
+          "name": "Getafe",
+          "name_ar": "خيتافي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+          "athletes": []
+        },
+        {
+          "team_id": "489",
+          "name": "Hajduk Split",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/489.png",
+          "athletes": []
+        },
+        {
+          "team_id": "262",
+          "name": "Heart of Midlothian",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
+          "athletes": []
+        },
+        {
+          "team_id": "20025",
+          "name": "Iberia 1999",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20025.png",
+          "athletes": []
+        },
+        {
+          "team_id": "20703",
+          "name": "Inter D'Escaldes",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20703.png",
+          "athletes": []
+        },
+        {
+          "team_id": "7922",
+          "name": "Jablonec",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7922.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3611",
+          "name": "KAA Gent",
+          "name_ar": "جنت",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3611.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2528",
+          "name": "Kairat Almaty",
+          "name_ar": "كايرات ألماتي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2528.png",
+          "athletes": []
+        },
+        {
+          "team_id": "20028",
+          "name": "Kauno Zalgiris",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20028.png",
+          "athletes": []
+        },
+        {
+          "team_id": "8169",
+          "name": "KuPS Kuopio",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
+          "athletes": []
+        },
+        {
+          "team_id": "17856",
+          "name": "Lincoln Red Imps",
+          "name_ar": "لينكولن ريد إمبس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17856.png",
+          "athletes": []
+        },
+        {
+          "team_id": "20301",
+          "name": "Mjällby AIF",
+          "name_ar": "ميالبي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20301.png",
+          "athletes": []
+        },
+        {
+          "team_id": "22281",
+          "name": "Pafos",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22281.png",
+          "athletes": []
+        },
+        {
+          "team_id": "443",
+          "name": "Panathinaikos",
+          "name_ar": "باناثينايكوس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2290",
+          "name": "Red Star Belgrade",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2290.png",
+          "athletes": []
+        },
+        {
+          "team_id": "19246",
+          "name": "Riga FC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19246.png",
+          "athletes": []
+        },
+        {
+          "team_id": "126",
+          "name": "SC Freiburg",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
+          "athletes": []
+        },
+        {
+          "team_id": "620",
+          "name": "SK Brann",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/620.png",
+          "athletes": []
+        },
+        {
+          "team_id": "936",
+          "name": "Sint-Truidense",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/936.png",
+          "athletes": []
+        },
+        {
+          "team_id": "997",
+          "name": "Trabzonspor",
+          "name_ar": "طرابزون سبور",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
+          "athletes": []
+        },
+        {
+          "team_id": "8089",
+          "name": "Universitatea Craiova",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8089.png",
+          "athletes": []
+        }
+      ]
+    },
+    "caf.champions": {
+      "name_ar": "دوري أبطال أفريقيا",
+      "teams": [
+        {
+          "team_id": "132932",
+          "name": "15 de Agosto",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132916",
+          "name": "APR FC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132918",
+          "name": "AS Mangasport",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133210",
+          "name": "AS Port",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133220",
+          "name": "AS Sobemap",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132908",
+          "name": "ASC Kara",
+          "name_ar": "كارا",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "19217",
+          "name": "ASEC Mimosas",
+          "name_ar": "أسيك ميموزا",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132919",
+          "name": "African Stars",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132909",
+          "name": "Aigle Noir Makamba",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132931",
+          "name": "Aiglons FC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "18832",
+          "name": "Al Hilal Omdurman",
+          "name_ar": "الهلال السوداني",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "18831",
+          "name": "Al-Merrikh",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133222",
+          "name": "Asswehly SC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133219",
+          "name": "CFFA",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132933",
+          "name": "Canchungo",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "18816",
+          "name": "Club Africain",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132911",
+          "name": "Colombe Sportiv Du Dja Et Lobo",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "19220",
+          "name": "Djoliba",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133215",
+          "name": "El Merriekh Bentiu",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "8377",
+          "name": "Esperance Sportive de Tunis",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8377.png",
+          "athletes": []
+        },
+        {
+          "team_id": "132910",
+          "name": "FC Les Aigles Du Congo",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "20219",
+          "name": "FC Nouadhibou",
+          "name_ar": "نواذيبو",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132930",
+          "name": "Fomboni",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133213",
+          "name": "Foresters",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132917",
+          "name": "Gaborone United",
+          "name_ar": "جابورون يونايتد",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "8004",
+          "name": "Gor Mahia",
+          "name_ar": "جور ماهيا",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132934",
+          "name": "Heegan",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "18822",
+          "name": "Horoya",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "19417",
+          "name": "JS Saoura",
+          "name_ar": "شبيبة الساورة",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133223",
+          "name": "KVZ",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133218",
+          "name": "La Cure Waves",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133217",
+          "name": "Lijabatho",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "7501",
+          "name": "MC Alger",
+          "name_ar": "مولودية الجزائر",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132912",
+          "name": "Maghreb As De Fès",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "7084",
+          "name": "Mamelodi Sundowns",
+          "name_ar": "ماميلودي صن داونز",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7084.png",
+          "athletes": []
+        },
+        {
+          "team_id": "18601",
+          "name": "Medeama",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18601.png",
+          "athletes": []
+        },
+        {
+          "team_id": "133216",
+          "name": "Medina United",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133214",
+          "name": "Mighty Wanderers",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133221",
+          "name": "Nigelec",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132915",
+          "name": "Nsingizini Hotspurs",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "7085",
+          "name": "Orlando Pirates",
+          "name_ar": "أورلاندو بايرتس",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7085.png",
+          "athletes": []
+        },
+        {
+          "team_id": "19436",
+          "name": "Petro de Luanda",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "8054",
+          "name": "Power Dynamos",
+          "name_ar": "باور ديناموز",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "20220",
+          "name": "Pyramids FC",
+          "name_ar": "بيراميدز",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "19221",
+          "name": "RSB Berkane",
+          "name_ar": "نهضة بركان",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132913",
+          "name": "Rahimo FC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "17797",
+          "name": "Rangers International",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17797.png",
+          "athletes": []
+        },
+        {
+          "team_id": "17795",
+          "name": "Rivers United FC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "20216",
+          "name": "San Pédro",
+          "name_ar": "سان بيدرو",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "22563",
+          "name": "Scottland Mabvuku",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133224",
+          "name": "Sidama Coffee",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "19414",
+          "name": "Simba SC",
+          "name_ar": "سيمبا",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "22077",
+          "name": "Stade Malien",
+          "name_ar": "ملعب باماكو",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132935",
+          "name": "Star Sport Academy",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "10674",
+          "name": "TP Mazembe",
+          "name_ar": "تي بي مازيمبي",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "20854",
+          "name": "Teungueth",
+          "name_ar": "تونجيث",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "19222",
+          "name": "UD Songo",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "18628",
+          "name": "Vipers SC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132914",
+          "name": "Wiliete SC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "19223",
+          "name": "Young Africans",
+          "name_ar": "يانج أفريكانز",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "8392",
+          "name": "Zamalek",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        }
+      ]
+    },
+    "caf.confed": {
+      "name_ar": "كأس الكونفدرالية الأفريقية",
+      "teams": [
+        {
+          "team_id": "132880",
+          "name": "AFAD Plateau",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "21801",
+          "name": "AS FAR",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "22429",
+          "name": "AS Maniema Union",
+          "name_ar": "أس مانيما يونيون",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132881",
+          "name": "AS PSI",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133110",
+          "name": "AS ZAM",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "21806",
+          "name": "ASKO Kara",
+          "name_ar": "أسكو كارا",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133115",
+          "name": "ASPAC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133124",
+          "name": "ASPL 2000",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "18827",
+          "name": "Al Ahli Tripoli",
+          "name_ar": "أهلي طرابلس",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133117",
+          "name": "Al Ahli Wad Medani",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "10207",
+          "name": "Al Ahly",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10207.png",
+          "athletes": []
+        },
+        {
+          "team_id": "133123",
+          "name": "Al Hilal Port Sudan",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133113",
+          "name": "Al-Ghazal FC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "22425",
+          "name": "Associação Black Bulls",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133108",
+          "name": "Atomic Ngomé",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "131551",
+          "name": "Azam FC",
+          "name_ar": "أزام",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133112",
+          "name": "Bazar Brothers",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "19159",
+          "name": "CD Primeiro de Agosto",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132893",
+          "name": "CO Korhogo",
+          "name_ar": "كوروغو",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "20853",
+          "name": "CR Belouizdad",
+          "name_ar": "شباب بلوزداد",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "8380",
+          "name": "Club Sportif Sfaxien",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133122",
+          "name": "DC Virunga",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132896",
+          "name": "Diambars de Saly",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133109",
+          "name": "Diarra",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132891",
+          "name": "Djibouti Télécom",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133116",
+          "name": "Douanes",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "22348",
+          "name": "Durban City",
+          "name_ar": "ديربان سيتي",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22348.png",
+          "athletes": []
+        },
+        {
+          "team_id": "132882",
+          "name": "East End Lions",
+          "name_ar": "إيست إند ليونز",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "17796",
+          "name": "El Kanemi Warriors",
+          "name_ar": "كانيمي واريورز",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17796.png",
+          "athletes": []
+        },
+        {
+          "team_id": "133118",
+          "name": "Entente Boulet Rouge",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133107",
+          "name": "Esperence Sportive de Zarzis",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132890",
+          "name": "Green Mamba",
+          "name_ar": "جرين مامبا",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132885",
+          "name": "Hafia",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "21363",
+          "name": "Jwaneng Galaxy",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132889",
+          "name": "KMKM FC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133120",
+          "name": "Kabuscorp",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "7081",
+          "name": "Kaizer Chiefs",
+          "name_ar": "كايزر تشيفز",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7081.png",
+          "athletes": []
+        },
+        {
+          "team_id": "20839",
+          "name": "Kitara FC",
+          "name_ar": "كيتارا",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132888",
+          "name": "Mogadishu City Club",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "21984",
+          "name": "Nations",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132892",
+          "name": "Panthere FC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "8618",
+          "name": "Raja Casablanca",
+          "name_ar": "الرجاء البيضاوي",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "7979",
+          "name": "Rayon Sport",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "8062",
+          "name": "Red Arrows",
+          "name_ar": "ريد أروس",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132886",
+          "name": "Rukinzo",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "21800",
+          "name": "Réal Bamako",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "17807",
+          "name": "Shooting Stars SC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17807.png",
+          "athletes": []
+        },
+        {
+          "team_id": "131549",
+          "name": "Singida Black Stars",
+          "name_ar": "سينجيدا بلاك ستارز",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132884",
+          "name": "The Panthers FC",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "8534",
+          "name": "Tusker FC",
+          "name_ar": "تسكر",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133111",
+          "name": "UD Internacional",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133119",
+          "name": "UNAM",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "7517",
+          "name": "USM Alger",
+          "name_ar": "اتحاد العاصمة",
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133121",
+          "name": "Vitesse",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "133114",
+          "name": "Welwalo Adigrat",
+          "name_ar": null,
+          "logo": null,
+          "athletes": []
+        },
+        {
+          "team_id": "132883",
+          "name": "ZED FC",
+          "name_ar": "زد",
+          "logo": null,
+          "athletes": []
+        }
+      ]
+    },
+    "fifa.world": {
+      "name_ar": "كأس العالم",
+      "teams": [
+        {
+          "team_id": "624",
+          "name": "Algeria",
+          "name_ar": "الجزائر",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/alg.png",
+          "athletes": []
+        },
+        {
+          "team_id": "202",
+          "name": "Argentina",
+          "name_ar": "الأرجنتين",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
+          "athletes": []
+        },
+        {
+          "team_id": "628",
+          "name": "Australia",
+          "name_ar": "أستراليا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+          "athletes": []
+        },
+        {
+          "team_id": "474",
+          "name": "Austria",
+          "name_ar": "النمسا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/aut.png",
+          "athletes": []
+        },
+        {
+          "team_id": "459",
+          "name": "Belgium",
+          "name_ar": "بلجيكا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/bel.png",
+          "athletes": []
+        },
+        {
+          "team_id": "452",
+          "name": "Bosnia-Herzegovina",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/bih.png",
+          "athletes": []
+        },
+        {
+          "team_id": "205",
+          "name": "Brazil",
+          "name_ar": "البرازيل",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+          "athletes": []
+        },
+        {
+          "team_id": "206",
+          "name": "Canada",
+          "name_ar": "كندا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2597",
+          "name": "Cape Verde",
+          "name_ar": "الرأس الأخضر",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/cpv.png",
+          "athletes": []
+        },
+        {
+          "team_id": "208",
+          "name": "Colombia",
+          "name_ar": "كولومبيا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2850",
+          "name": "Congo DR",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/rdc.png",
+          "athletes": []
+        },
+        {
+          "team_id": "477",
+          "name": "Croatia",
+          "name_ar": "كرواتيا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/cro.png",
+          "athletes": []
+        },
+        {
+          "team_id": "11678",
+          "name": "Curaçao",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11678.png",
+          "athletes": []
+        },
+        {
+          "team_id": "450",
+          "name": "Czechia",
+          "name_ar": "التشيك",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/cze.png",
+          "athletes": []
+        },
+        {
+          "team_id": "209",
+          "name": "Ecuador",
+          "name_ar": "الإكوادور",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ecu.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2620",
+          "name": "Egypt",
+          "name_ar": "مصر",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/egy.png",
+          "athletes": []
+        },
+        {
+          "team_id": "448",
+          "name": "England",
+          "name_ar": "إنجلترا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+          "athletes": []
+        },
+        {
+          "team_id": "478",
+          "name": "France",
+          "name_ar": "فرنسا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+          "athletes": []
+        },
+        {
+          "team_id": "481",
+          "name": "Germany",
+          "name_ar": "ألمانيا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+          "athletes": []
+        },
+        {
+          "team_id": "4469",
+          "name": "Ghana",
+          "name_ar": "غانا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/gha.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2654",
+          "name": "Haiti",
+          "name_ar": "هايتي",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/hai.png",
+          "athletes": []
+        },
+        {
+          "team_id": "469",
+          "name": "Iran",
+          "name_ar": "إيران",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/irn.png",
+          "athletes": []
+        },
+        {
+          "team_id": "4375",
+          "name": "Iraq",
+          "name_ar": "العراق",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/irq.png",
+          "athletes": []
+        },
+        {
+          "team_id": "4789",
+          "name": "Ivory Coast",
+          "name_ar": "ساحل العاج",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/civ.png",
+          "athletes": []
+        },
+        {
+          "team_id": "627",
+          "name": "Japan",
+          "name_ar": "اليابان",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2917",
+          "name": "Jordan",
+          "name_ar": "الأردن",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/jor.png",
+          "athletes": []
+        },
+        {
+          "team_id": "203",
+          "name": "Mexico",
+          "name_ar": "المكسيك",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/mex.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2869",
+          "name": "Morocco",
+          "name_ar": "المغرب",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/mar.png",
+          "athletes": []
+        },
+        {
+          "team_id": "449",
+          "name": "Netherlands",
+          "name_ar": "هولندا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ned.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2666",
+          "name": "New Zealand",
+          "name_ar": "نيوزيلندا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/nzl.png",
+          "athletes": []
+        },
+        {
+          "team_id": "464",
+          "name": "Norway",
+          "name_ar": "النرويج",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/nor.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2659",
+          "name": "Panama",
+          "name_ar": "بنما",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/pan.png",
+          "athletes": []
+        },
+        {
+          "team_id": "210",
+          "name": "Paraguay",
+          "name_ar": "باراجواي",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/par.png",
+          "athletes": []
+        },
+        {
+          "team_id": "482",
+          "name": "Portugal",
+          "name_ar": "البرتغال",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/por.png",
+          "athletes": []
+        },
+        {
+          "team_id": "4398",
+          "name": "Qatar",
+          "name_ar": "قطر",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/qat.png",
+          "athletes": []
+        },
+        {
+          "team_id": "655",
+          "name": "Saudi Arabia",
+          "name_ar": "السعودية",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ksa.png",
+          "athletes": []
+        },
+        {
+          "team_id": "580",
+          "name": "Scotland",
+          "name_ar": "اسكتلندا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/sco.png",
+          "athletes": []
+        },
+        {
+          "team_id": "654",
+          "name": "Senegal",
+          "name_ar": "السنغال",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/sen.png",
+          "athletes": []
+        },
+        {
+          "team_id": "467",
+          "name": "South Africa",
+          "name_ar": "جنوب أفريقيا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/rsa.png",
+          "athletes": []
+        },
+        {
+          "team_id": "451",
+          "name": "South Korea",
+          "name_ar": "كوريا الجنوبية",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/kors.png",
+          "athletes": []
+        },
+        {
+          "team_id": "164",
+          "name": "Spain",
+          "name_ar": "إسبانيا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+          "athletes": []
+        },
+        {
+          "team_id": "466",
+          "name": "Sweden",
+          "name_ar": "السويد",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/swe.png",
+          "athletes": []
+        },
+        {
+          "team_id": "475",
+          "name": "Switzerland",
+          "name_ar": "سويسرا",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/sui.png",
+          "athletes": []
+        },
+        {
+          "team_id": "659",
+          "name": "Tunisia",
+          "name_ar": "تونس",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/tun.png",
+          "athletes": []
+        },
+        {
+          "team_id": "465",
+          "name": "Türkiye",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/tur.png",
+          "athletes": []
+        },
+        {
+          "team_id": "660",
+          "name": "United States",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "athletes": []
+        },
+        {
+          "team_id": "212",
+          "name": "Uruguay",
+          "name_ar": "أوروجواي",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/uru.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2570",
+          "name": "Uzbekistan",
+          "name_ar": "أوزبكستان",
+          "logo": "https://a.espncdn.com/i/teamlogos/countries/500/uzb.png",
+          "athletes": []
+        }
+      ]
+    },
+    "arg.1": {
+      "name_ar": "الدوري الأرجنتيني",
+      "teams": [
+        {
+          "team_id": "9739",
+          "name": "Aldosivi",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9739.png",
+          "athletes": []
+        },
+        {
+          "team_id": "3",
+          "name": "Argentinos Juniors",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3.png",
+          "athletes": []
+        },
+        {
+          "team_id": "9785",
+          "name": "Atlético Tucumán",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9785.png",
+          "athletes": []
+        },
+        {
+          "team_id": "235",
+          "name": "Banfield",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/235.png",
+          "athletes": []
+        },
+        {
+          "team_id": "10060",
+          "name": "Barracas Central",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10060.png",
+          "athletes": []
+        },
+        {
+          "team_id": "4",
+          "name": "Belgrano (Córdoba)",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4.png",
+          "athletes": []
+        },
+        {
+          "team_id": "5",
+          "name": "Boca Juniors",
+          "name_ar": "بوكا جونيورز",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5.png",
+          "athletes": []
+        },
+        {
+          "team_id": "11989",
+          "name": "Central Córdoba (Santiago del Estero)",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11989.png",
+          "athletes": []
+        },
+        {
+          "team_id": "8950",
+          "name": "Defensa y Justicia",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8950.png",
+          "athletes": []
+        },
+        {
+          "team_id": "17702",
+          "name": "Deportivo Riestra",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17702.png",
+          "athletes": []
+        },
+        {
+          "team_id": "8",
+          "name": "Estudiantes de La Plata",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8.png",
+          "athletes": []
+        },
+        {
+          "team_id": "19685",
+          "name": "Estudiantes de Río Cuarto",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19685.png",
+          "athletes": []
+        },
+        {
+          "team_id": "11972",
+          "name": "Gimnasia (Mendoza)",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11972.png",
+          "athletes": []
+        },
+        {
+          "team_id": "9",
+          "name": "Gimnasia La Plata",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9.png",
+          "athletes": []
+        },
+        {
+          "team_id": "10",
+          "name": "Huracán",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10.png",
+          "athletes": []
+        },
+        {
+          "team_id": "11",
+          "name": "Independiente",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11.png",
+          "athletes": []
+        },
+        {
+          "team_id": "9744",
+          "name": "Independiente Rivadavia",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9744.png",
+          "athletes": []
+        },
+        {
+          "team_id": "2975",
+          "name": "Instituto (Córdoba)",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2975.png",
+          "athletes": []
+        },
+        {
+          "team_id": "12",
+          "name": "Lanús",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12.png",
+          "athletes": []
+        },
+        {
+          "team_id": "14",
+          "name": "Newell's Old Boys",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/14.png",
+          "athletes": []
+        },
+        {
+          "team_id": "7764",
+          "name": "Platense",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7764.png",
+          "athletes": []
+        },
+        {
+          "team_id": "15",
+          "name": "Racing Club",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15.png",
+          "athletes": []
+        },
+        {
+          "team_id": "16",
+          "name": "River Plate",
+          "name_ar": "ريفربليت",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/16.png",
+          "athletes": []
+        },
+        {
+          "team_id": "17",
+          "name": "Rosario Central",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17.png",
+          "athletes": []
+        },
+        {
+          "team_id": "18",
+          "name": "San Lorenzo",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18.png",
+          "athletes": []
+        },
+        {
+          "team_id": "10158",
+          "name": "Sarmiento (Junín)",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10158.png",
+          "athletes": []
+        },
+        {
+          "team_id": "19",
+          "name": "Talleres (Córdoba)",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19.png",
+          "athletes": []
+        },
+        {
+          "team_id": "7767",
+          "name": "Tigre",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7767.png",
+          "athletes": []
+        },
+        {
+          "team_id": "20",
+          "name": "Unión (Santa Fe)",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20.png",
+          "athletes": []
+        },
+        {
+          "team_id": "21",
+          "name": "Vélez Sarsfield",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21.png",
+          "athletes": []
+        }
+      ]
+    },
+    "usa.1": {
+      "name_ar": "الدوري الأمريكي لكرة القدم",
+      "teams": [
+        {
+          "team_id": "18418",
+          "name": "Atlanta United FC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18418.png",
+          "athletes": []
+        },
+        {
+          "team_id": "20906",
+          "name": "Austin FC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20906.png",
+          "athletes": []
+        },
+        {
+          "team_id": "9720",
+          "name": "CF Montréal",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9720.png",
+          "athletes": []
+        },
+        {
+          "team_id": "21300",
+          "name": "Charlotte FC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21300.png",
+          "athletes": []
+        },
+        {
+          "team_id": "182",
+          "name": "Chicago Fire FC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/182.png",
+          "athletes": []
+        },
+        {
+          "team_id": "184",
+          "name": "Colorado Rapids",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/184.png",
+          "athletes": []
+        },
+        {
+          "team_id": "183",
+          "name": "Columbus Crew",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/183.png",
+          "athletes": []
+        },
+        {
+          "team_id": "193",
+          "name": "D.C. United",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/193.png",
+          "athletes": []
+        },
+        {
+          "team_id": "18267",
+          "name": "FC Cincinnati",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18267.png",
+          "athletes": []
+        },
+        {
+          "team_id": "185",
+          "name": "FC Dallas",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/185.png",
+          "athletes": []
+        },
+        {
+          "team_id": "6077",
+          "name": "Houston Dynamo FC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6077.png",
+          "athletes": []
+        },
+        {
+          "team_id": "20232",
+          "name": "Inter Miami CF",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20232.png",
+          "athletes": []
+        },
+        {
+          "team_id": "187",
+          "name": "LA Galaxy",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/187.png",
+          "athletes": []
+        },
+        {
+          "team_id": "18966",
+          "name": "LAFC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18966.png",
+          "athletes": []
+        },
+        {
+          "team_id": "17362",
+          "name": "Minnesota United FC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17362.png",
+          "athletes": []
+        },
+        {
+          "team_id": "18986",
+          "name": "Nashville SC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18986.png",
+          "athletes": []
+        },
+        {
+          "team_id": "189",
+          "name": "New England Revolution",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
+          "athletes": []
+        },
+        {
+          "team_id": "17606",
+          "name": "New York City FC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17606.png",
+          "athletes": []
+        },
+        {
+          "team_id": "12011",
+          "name": "Orlando City SC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12011.png",
+          "athletes": []
+        },
+        {
+          "team_id": "10739",
+          "name": "Philadelphia Union",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10739.png",
+          "athletes": []
+        },
+        {
+          "team_id": "9723",
+          "name": "Portland Timbers",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9723.png",
+          "athletes": []
+        },
+        {
+          "team_id": "4771",
+          "name": "Real Salt Lake",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4771.png",
+          "athletes": []
+        },
+        {
+          "team_id": "190",
+          "name": "Red Bull New York",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/190.png",
+          "athletes": []
+        },
+        {
+          "team_id": "22529",
+          "name": "San Diego FC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22529.png",
+          "athletes": []
+        },
+        {
+          "team_id": "191",
+          "name": "San Jose Earthquakes",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/191.png",
+          "athletes": []
+        },
+        {
+          "team_id": "9726",
+          "name": "Seattle Sounders FC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9726.png",
+          "athletes": []
+        },
+        {
+          "team_id": "186",
+          "name": "Sporting Kansas City",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/186.png",
+          "athletes": []
+        },
+        {
+          "team_id": "21812",
+          "name": "St. Louis CITY SC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21812.png",
+          "athletes": []
+        },
+        {
+          "team_id": "7318",
+          "name": "Toronto FC",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7318.png",
+          "athletes": []
+        },
+        {
+          "team_id": "9727",
+          "name": "Vancouver Whitecaps",
+          "name_ar": null,
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
+          "athletes": []
+        }
+      ]
+    }
+  }
+}
