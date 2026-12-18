@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T17:33:53+02:00",
+  "updated_at": "2026-12-18T17:37:53+02:00",
   "sources": [
     "same_game_id (fixtures_upcoming/fixtures/results_recent)",
     "existing verified logos in docs/data by exact English/Arabic team name",
@@ -7,15 +7,16 @@
     "docs/data/espn_teams.json",
     "docs/data/crests_worker.json",
     "ESPN teams API for the team's country leagues",
-    "thesportsdb.com (same country + exact name)"
+    "thesportsdb.com (same country + exact name)",
+    "github.com/JoseArroyave/football-logos (same country folder + exact name)"
   ],
   "files": {
     "fixtures.json": {
       "matches_total": 136,
-      "both_logos_before": 79,
-      "missing_logo_sides_before": 93,
-      "both_logos_after": 129,
-      "missing_logo_sides_after": 7
+      "both_logos_before": 129,
+      "missing_logo_sides_before": 7,
+      "both_logos_after": 136,
+      "missing_logo_sides_after": 0
     },
     "fixtures_upcoming.json": {
       "matches_total": 67,
@@ -26,190 +27,24 @@
     },
     "results_recent.json": {
       "matches_total": 61,
-      "both_logos_before": 43,
-      "missing_logo_sides_before": 21,
-      "both_logos_after": 54,
-      "missing_logo_sides_after": 7
+      "both_logos_before": 54,
+      "missing_logo_sides_before": 7,
+      "both_logos_after": 61,
+      "missing_logo_sides_after": 0
     }
   },
-  "filled_sides": 100,
+  "filled_sides": 14,
   "filled_by_source": {
-    "other_match:fixtures.json": 1,
-    "clubs.json": 4,
-    "same_game_id": 81,
-    "espn.com": 4,
-    "crests_worker.json": 10
+    "github.com/JoseArroyave/football-logos": 7,
+    "same_game_id": 7
   },
   "dead_links_removed": [],
   "dead_fields_cleared": 0,
   "unverified_existing_kept": [],
   "clubs_logos_filled": 0,
-  "clubs_added_with_verified_logo": 14,
-  "still_missing_sides": [
-    {
-      "file": "fixtures.json",
-      "game_id": 4906027,
-      "side": "home",
-      "name": "Arosa SC",
-      "name_ar": "أروسا إس سي",
-      "competition": "كأس ملك إسبانيا",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "fixtures.json",
-      "game_id": 4906031,
-      "side": "home",
-      "name": "Rayo Majadahonda",
-      "name_ar": "رايو ماجاداهوندا",
-      "competition": "كأس ملك إسبانيا",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "fixtures.json",
-      "game_id": 4906032,
-      "side": "home",
-      "name": "Sant Andreu",
-      "name_ar": "القديس أندرو",
-      "competition": "كأس ملك إسبانيا",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "fixtures.json",
-      "game_id": 4906029,
-      "side": "home",
-      "name": "Reus FC Reddis",
-      "name_ar": "ريوس إف سي ريديس",
-      "competition": "كأس ملك إسبانيا",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "fixtures.json",
-      "game_id": 4906030,
-      "side": "home",
-      "name": "Real Zaragoza",
-      "name_ar": "رويال سرقسطة",
-      "competition": "كأس ملك إسبانيا",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "fixtures.json",
-      "game_id": 4906039,
-      "side": "home",
-      "name": "Antequera CF",
-      "name_ar": "أنتقيرة CF",
-      "competition": "كأس ملك إسبانيا",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "fixtures.json",
-      "game_id": 4906035,
-      "side": "home",
-      "name": "Zamora CF",
-      "name_ar": "سامورا",
-      "competition": "كأس ملك إسبانيا",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "results_recent.json",
-      "game_id": 4906027,
-      "side": "home",
-      "name": "Arosa SC",
-      "name_ar": "أروسا إس سي",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "results_recent.json",
-      "game_id": 4906031,
-      "side": "home",
-      "name": "Rayo Majadahonda",
-      "name_ar": "رايو ماجاداهوندا",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "results_recent.json",
-      "game_id": 4906032,
-      "side": "home",
-      "name": "Sant Andreu",
-      "name_ar": "القديس أندرو",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "results_recent.json",
-      "game_id": 4906029,
-      "side": "home",
-      "name": "Reus FC Reddis",
-      "name_ar": "ريوس إف سي ريديس",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "results_recent.json",
-      "game_id": 4906030,
-      "side": "home",
-      "name": "Real Zaragoza",
-      "name_ar": "رويال سرقسطة",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "results_recent.json",
-      "game_id": 4906039,
-      "side": "home",
-      "name": "Antequera CF",
-      "name_ar": "أنتقيرة CF",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "no verified matching logo source"
-    },
-    {
-      "file": "results_recent.json",
-      "game_id": 4906035,
-      "side": "home",
-      "name": "Zamora CF",
-      "name_ar": "سامورا",
-      "competition": "Copa del Rey - 3rd Round",
-      "reason": "no verified matching logo source"
-    }
-  ],
-  "still_missing_unique_teams": [
-    [
-      "Antequera CF",
-      "أنتقيرة CF",
-      "no verified matching logo source"
-    ],
-    [
-      "Arosa SC",
-      "أروسا إس سي",
-      "no verified matching logo source"
-    ],
-    [
-      "Rayo Majadahonda",
-      "رايو ماجاداهوندا",
-      "no verified matching logo source"
-    ],
-    [
-      "Real Zaragoza",
-      "رويال سرقسطة",
-      "no verified matching logo source"
-    ],
-    [
-      "Reus FC Reddis",
-      "ريوس إف سي ريديس",
-      "no verified matching logo source"
-    ],
-    [
-      "Sant Andreu",
-      "القديس أندرو",
-      "no verified matching logo source"
-    ],
-    [
-      "Zamora CF",
-      "سامورا",
-      "no verified matching logo source"
-    ]
-  ],
-  "http_requests": 280,
-  "elapsed_seconds": 5.6
+  "clubs_added_with_verified_logo": 7,
+  "still_missing_sides": [],
+  "still_missing_unique_teams": [],
+  "http_requests": 288,
+  "elapsed_seconds": 11.6
 }

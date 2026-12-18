@@ -350,6 +350,68 @@ def resolve_tsdb(name: str, country: str | None):
     return None
 
 
+
+# ---------------------------------------------------------------- JoseArroyave/football-logos
+
+_FOOTBALL_LOGOS_INDEX: dict[str, list[tuple[str, str]]] | None = None
+COUNTRY_FOLDER = {
+    "Spain": "spain", "England": "england", "Italy": "italy", "Germany": "germany",
+    "France": "france", "Egypt": "egypt", "Saudi Arabia": "saudi-arabia", "Jordan": "jordan",
+    "Morocco": "morocco", "Algeria": "algeria", "Tunisia": "tunisia", "Tanzania": "tanzania",
+}
+
+
+def football_logos_index() -> dict[str, list[tuple[str, str]]]:
+    global _FOOTBALL_LOGOS_INDEX
+    if _FOOTBALL_LOGOS_INDEX is not None:
+        return _FOOTBALL_LOGOS_INDEX
+    idx: dict[str, list[tuple[str, str]]] = {}
+    data = json_get(
+        "https://api.github.com/repos/JoseArroyave/football-logos/git/trees/main?recursive=1",
+        timeout=40,
+    )
+    if isinstance(data, dict):
+        for item in data.get("tree") or []:
+            if not isinstance(item, dict) or item.get("type") != "blob":
+                continue
+            pp = item.get("path") or ""
+            if not pp.lower().endswith((".svg", ".png")):
+                continue
+            parts = pp.split("/")
+            if len(parts) < 3 or parts[0] != "logos":
+                continue
+            folder = parts[1].lower()
+            stem = pathlib.Path(pp).stem
+            idx.setdefault(folder, []).append((stem, pp))
+    _FOOTBALL_LOGOS_INDEX = idx
+    log(f"football-logos index folders: {len(idx)}")
+    return idx
+
+
+def resolve_football_logos(name: str, country: str | None):
+    if not country:
+        return None
+    folder = COUNTRY_FOLDER.get(country)
+    if not folder:
+        return None
+    idx = football_logos_index()
+    entries = idx.get(folder) or []
+    exact = []
+    loose = []
+    for stem, pp in entries:
+        if norm_tokens(stem) == norm_tokens(name):
+            exact.append((stem, pp))
+        elif names_match(name, stem):
+            loose.append((stem, pp))
+    pool = exact or loose
+    for stem, pp in pool:
+        url = "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/" + urllib.parse.quote(pp)
+        ok, status, ct = check_url(url)
+        if ok:
+            return {"url": url, "source": "github.com/JoseArroyave/football-logos", "match": stem, "league": folder}
+    return None
+
+
 # ---------------------------------------------------------------- أدوات الملفات
 
 def load_json(path: pathlib.Path):
@@ -585,6 +647,8 @@ def main() -> int:
         res = resolve_espn_remote(name, country)
         if not res:
             res = resolve_tsdb(name, country)
+        if not res:
+            res = resolve_football_logos(name, country)
         if res:
             log(f"  remote ✓ {name} ({country}) ← {res['source']} {res.get('match')} [{res.get('league')}]")
         else:
@@ -711,6 +775,7 @@ def main() -> int:
             "docs/data/crests_worker.json",
             "ESPN teams API for the team's country leagues",
             "thesportsdb.com (same country + exact name)",
+            "github.com/JoseArroyave/football-logos (same country folder + exact name)",
         ],
         "files": {},
         "filled_sides": filled_total,
