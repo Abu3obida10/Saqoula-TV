@@ -1,0 +1,108 @@
+name: Report sync 1218
+
+on:
+  push:
+    branches: [fix/report-sync-1218]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: report-sync-1218
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sync
+        run: |
+          git config user.name "saqoula-data"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin main
+          if git rebase origin/main; then :; else git rebase --abort || true; git merge --no-edit origin/main || true; fi
+          python - <<'PY'
+          import datetime as dt, json, pathlib
+          D = pathlib.Path('docs/data')
+          CAIRO = dt.timezone(dt.timedelta(hours=2))
+          now = dt.datetime.now(CAIRO).replace(microsecond=0).isoformat()
+
+          def load(name):
+              try: return json.loads((D / name).read_text(encoding='utf-8'))
+              except Exception: return None
+
+          def write(name, doc):
+              (D / name).write_text(json.dumps(doc, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+          counts = {}
+          for name in ('fixtures.json', 'fixtures_upcoming.json', 'results_recent.json'):
+              doc = load(name) or {}
+              counts[name] = len(doc.get('matches') or [])
+
+          rep = load('dedupe_report.json')
+          if isinstance(rep, dict):
+              files = rep.get('files') or {}
+              totals = rep.setdefault('totals', {})
+              for name, n in counts.items():
+                  if isinstance(files.get(name), dict):
+                      files[name]['rows_after'] = n
+              totals['rows_after'] = sum(v.get('rows_after', 0) for v in files.values() if isinstance(v, dict))
+              totals['rows_before'] = totals['rows_after'] + totals.get('removed_duplicates', 0)
+              totals['current_rows_by_file'] = counts
+              rep['updated_at'] = now
+              write('dedupe_report.json', rep)
+
+          fr = load('fixtures_report.json')
+          if isinstance(fr, dict):
+              for entry in fr.get('files') or []:
+                  if isinstance(entry, dict) and entry.get('file') == 'fixtures.json':
+                      entry['entries'] = counts['fixtures.json']
+                      entry['aware_iso'] = counts['fixtures.json']
+              if isinstance(fr.get('totals'), dict):
+                  fr['totals']['entries'] = sum(e.get('entries', 0) for e in fr.get('files') or [] if isinstance(e, dict))
+                  fr['totals']['aware_iso'] = sum(e.get('aware_iso', 0) for e in fr.get('files') or [] if isinstance(e, dict))
+              fr['updated_at'] = now
+              write('fixtures_report.json', fr)
+
+          er = load('espn_api_report.json')
+          if isinstance(er, dict):
+              if isinstance(er.get('fixtures'), dict): er['fixtures']['total'] = counts['fixtures.json']
+              if isinstance(er.get('upcoming'), dict): er['upcoming']['total'] = counts['fixtures_upcoming.json']
+              if isinstance(er.get('results'), dict): er['results']['total'] = counts['results_recent.json']
+              er.setdefault('dedupe', {})['updated_at'] = now
+              write('espn_api_report.json', er)
+
+          cr = load('cleanup_report.json')
+          if isinstance(cr, dict):
+              cr.setdefault('espn_dedupe', {})['updated_at'] = now
+              cr['espn_dedupe']['current_rows_by_file'] = counts
+              write('cleanup_report.json', cr)
+          print('counts synced:', counts)
+          PY
+      - name: Commit and push
+        run: |
+          git rm -f .github/workflows/report-sync-1218.yml
+          git add -A
+          CHANGED=$(git diff --cached --name-only)
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -q '^app/'; then echo 'app/ touched!'; exit 1; fi
+          if git diff --staged --quiet; then echo 'nothing'; exit 0; fi
+          git commit -m "data: sync reports to current counts (fixtures/upcoming/results)"
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 10
+          done
+          echo 'push failed'; exit 1
