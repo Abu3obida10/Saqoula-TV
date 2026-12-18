@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T20:53:07+02:00",
+ "updated_at": "2026-12-18T23:02:45+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -13,31 +13,31 @@
   "worker_entries": 572,
   "livefeed_entries": 43
  },
- "fixtures_rows": 78,
+ "fixtures_rows": 75,
  "upcoming_rows": 67,
  "coverage_week": {
   "before": {
    "window_from": "2026-12-18",
    "window_to": "2026-12-25",
-   "matches": 78,
-   "with_commentator": 24,
-   "percent": 30.8,
+   "matches": 75,
+   "with_commentator": 32,
+   "percent": 42.7,
    "by_day": {
     "2026-12-18": {
-     "matches": 9,
-     "with": 7
+     "matches": 8,
+     "with": 6
     },
     "2026-12-19": {
-     "matches": 27,
-     "with": 10
+     "matches": 26,
+     "with": 12
     },
     "2026-12-20": {
      "matches": 23,
-     "with": 6
+     "with": 12
     },
     "2026-12-21": {
-     "matches": 5,
-     "with": 1
+     "matches": 4,
+     "with": 2
     },
     "2026-12-22": {
      "matches": 4,
@@ -60,25 +60,25 @@
   "after": {
    "window_from": "2026-12-18",
    "window_to": "2026-12-25",
-   "matches": 78,
-   "with_commentator": 24,
-   "percent": 30.8,
+   "matches": 75,
+   "with_commentator": 32,
+   "percent": 42.7,
    "by_day": {
     "2026-12-18": {
-     "matches": 9,
-     "with": 7
+     "matches": 8,
+     "with": 6
     },
     "2026-12-19": {
-     "matches": 27,
-     "with": 10
+     "matches": 26,
+     "with": 12
     },
     "2026-12-20": {
      "matches": 23,
-     "with": 6
+     "with": 12
     },
     "2026-12-21": {
-     "matches": 5,
-     "with": 1
+     "matches": 4,
+     "with": 2
     },
     "2026-12-22": {
      "matches": 4,
@@ -109,7 +109,7 @@
    "added": 0,
    "already": 17,
    "matched": 27,
-   "unmatched": 51,
+   "unmatched": 48,
    "added_by_source": {}
   },
   "upcoming": {
