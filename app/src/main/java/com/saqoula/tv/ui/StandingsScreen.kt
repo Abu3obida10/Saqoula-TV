@@ -125,6 +125,7 @@ fun StandingsScreen(
 ) {
     BackHandler { onBack() }
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     val headerHidden = rememberHeaderHidden(listState)
 
     var tables by remember { mutableStateOf<List<CompetitionTable>>(emptyList()) }

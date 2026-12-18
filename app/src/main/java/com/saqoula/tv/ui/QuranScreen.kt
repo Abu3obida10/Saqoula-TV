@@ -135,6 +135,7 @@ fun QuranScreen(
         }
     }
     val surahListState = rememberLazyListState()
+    rememberTvListFocus(surahListState)
     LaunchedEffect(surahs, surahQuery) {
         if (surahQuery.isBlank()) {
             val savedIndex = surahs.indexOfFirst { it.id == lastPickedSurah }

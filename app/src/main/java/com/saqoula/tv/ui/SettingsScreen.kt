@@ -121,7 +121,19 @@ fun SettingsScreen(
     onOpenHomeSetup: () -> Unit = {},
 ) {
     var showPrayer by rememberSaveable { mutableStateOf(false) }
-    BackHandler { if (showPrayer) showPrayer = false else onBack() }
+    var sectionId by rememberSaveable { mutableStateOf(SECTIONS.first().id) }
+    var sectionHistory by remember { mutableStateOf(listOf<String>()) }
+    val goBackInSettings: () -> Unit = {
+        when {
+            showPrayer -> showPrayer = false
+            sectionHistory.isNotEmpty() -> {
+                sectionId = sectionHistory.last()
+                sectionHistory = sectionHistory.dropLast(1)
+            }
+            else -> onBack()
+        }
+    }
+    BackHandler { goBackInSettings() }
 
     if (showPrayer) {
         PrayerSettingsScreen(onBack = { showPrayer = false })
@@ -131,7 +143,6 @@ fun SettingsScreen(
     val context = LocalContext.current
     val settings = SaqoulaSettings.state
     val prefs = AppPrefs.state
-    var sectionId by rememberSaveable { mutableStateOf(SECTIONS.first().id) }
     var note by remember { mutableStateOf<String?>(null) }
     val accessibility = rememberAccessibilityActive()
 
@@ -156,7 +167,7 @@ fun SettingsScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
             ) {
-                ChipButton(label = "رجوع", onAction = onBack)
+                ChipButton(label = "رجوع", onAction = goBackInSettings)
                 Column {
                     Text(
                         text = "الإعدادات",
@@ -188,7 +199,10 @@ fun SettingsScreen(
                             section = section,
                             selected = section.id == sectionId,
                             onSelect = {
-                                sectionId = section.id
+                                if (section.id != sectionId) {
+                                    sectionHistory = (sectionHistory + sectionId).takeLast(12)
+                                    sectionId = section.id
+                                }
                                 note = null
                             },
                         )

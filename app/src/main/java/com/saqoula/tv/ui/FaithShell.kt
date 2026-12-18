@@ -512,7 +512,7 @@ fun repairArabicText(raw: String): String {
  */
 internal val FAITH_NAV = listOf(
     "radio" to "الإذاعات",
-    "ebtihalat" to "الابتهالات",
+    "ibtihalat" to "الابتهالات",
     "reciters" to "القرّاء",
     "waaz" to "الإنشاء والابتهالات",
     "quran" to "القرآن",

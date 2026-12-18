@@ -151,6 +151,7 @@ fun TeamScreen(
     val teamScorers = scorers
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     GradientBackdrop {
         Column(
             modifier = Modifier

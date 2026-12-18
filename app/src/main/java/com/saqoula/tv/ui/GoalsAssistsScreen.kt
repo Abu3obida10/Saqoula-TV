@@ -166,6 +166,7 @@ fun GoalsAssistsScreen(onBack: () -> Unit) {
 
     // كل الشاشة من اليمين للشمال، مهما كانت لغة الجهاز.
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     val headerHidden = rememberHeaderHidden(listState)
     var headerPx by remember { mutableIntStateOf(0) }
     val headerDp = with(LocalDensity.current) { headerPx.toDp() }

@@ -197,6 +197,7 @@ fun HomeSetupScreen(onBack: () -> Unit) {
     }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     GradientBackdrop {
         Column(
             modifier = Modifier

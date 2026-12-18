@@ -121,6 +121,7 @@ fun RecitersScreen(
 
     Box(modifier = Modifier.fillMaxSize()) {
         val listState = rememberLazyListState()
+        rememberTvListFocus(listState)
     GradientBackdrop {
             Column(
                 modifier = Modifier

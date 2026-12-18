@@ -70,6 +70,7 @@ fun AllAppsScreen(onBack: () -> Unit) {
     val apps = remember(attempt) { AppsRepository.launchableApps(context) }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     val gridState = rememberLazyGridState()
     GradientBackdrop {
         Column(

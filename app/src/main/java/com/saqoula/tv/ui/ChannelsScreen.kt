@@ -188,6 +188,7 @@ fun ChannelsScreen(
 
     Box(modifier = Modifier.fillMaxSize().background(DeepNavy)) {
         val listState = rememberLazyListState()
+        rememberTvListFocus(listState)
         val headerHidden = rememberHeaderHidden(listState)
         var headerPx by remember { mutableIntStateOf(0) }
         val headerDp = with(LocalDensity.current) { headerPx.toDp() }

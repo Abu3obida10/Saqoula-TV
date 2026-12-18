@@ -157,6 +157,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
 
     Box(modifier = Modifier.fillMaxSize()) {
         val listState = rememberLazyListState()
+        rememberTvListFocus(listState)
     GradientBackdrop {
             Column(
                 modifier = Modifier

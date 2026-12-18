@@ -732,7 +732,17 @@ private fun SaqoulaApp() {
     }
 
     val openRoute: (String) -> Unit = { route ->
-        val target = when (route) {
+        val trimmed = route.trim()
+        val target: Screen? = when {
+            trimmed.startsWith("fixture/") -> {
+                val key = trimmed.removePrefix("fixture/").trim()
+                if (key.isBlank()) null else Screen.FixtureDetails(key)
+            }
+            trimmed.startsWith("match/") -> {
+                val key = trimmed.removePrefix("match/").trim()
+                if (key.isBlank()) null else Screen.MatchDetails(key)
+            }
+            else -> when (trimmed) {
             "apps" -> Screen.AllApps
             "favorites" -> Screen.Favorites
             "matches" -> Screen.Matches
@@ -747,7 +757,9 @@ private fun SaqoulaApp() {
             "quran" -> Screen.Quran
             "radio" -> Screen.Radio
             "athkar" -> Screen.Athkar
+            "weather" -> Screen.Weather
             "ibtihalat" -> Screen.Ibtihalat
+            "ebtihalat" -> Screen.Ibtihalat
             // 0.64.0: مسارات شاشات الصوت التانية — كانت بترجع null فالضغطة مالهاش أثر.
             "reciters" -> Screen.Reciters
             "waaz" -> Screen.Waaz
@@ -757,6 +769,7 @@ private fun SaqoulaApp() {
             "diagnostics" -> Screen.Diagnostics
             "about" -> Screen.About
             else -> null
+            }
         }
         if (target != null) {
             // 0.90.16: أي مسار بيتزق فوق الحالي، والرجوع بيرجع للشاشة اللي فتحته.
