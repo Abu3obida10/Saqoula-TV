@@ -34,6 +34,16 @@ object AppsRepository {
         val manager = context.packageManager
         val own = setOf(context.packageName, "com.saqoula.tv")
         val found = LinkedHashMap<String, DeviceApp>()
+        fun add(pkg: String, rawLabel: CharSequence?) {
+            if (pkg.isBlank() || pkg in own || found.containsKey(pkg)) return
+            val label = rawLabel?.toString()?.trim().orEmpty()
+            found[pkg] = DeviceApp(
+                packageName = pkg,
+                label = label.ifBlank { pkg },
+                icon = loadIcon(manager, pkg),
+            )
+        }
+        // 1) كل التطبيقات المعلنة مدخل تشغيل: TV (LEANBACK) أو لانشر عادي (LAUNCHER)
         val categories = listOf(
             Intent.CATEGORY_LEANBACK_LAUNCHER,
             Intent.CATEGORY_LAUNCHER,
@@ -41,24 +51,51 @@ object AppsRepository {
         for (category in categories) {
             val intent = Intent(Intent.ACTION_MAIN).addCategory(category)
             val resolved = try {
-                manager.queryIntentActivities(intent, 0)
+                manager.queryIntentActivities(intent, PackageManager.MATCH_ALL)
             } catch (error: Exception) {
-                emptyList()
+                try {
+                    manager.queryIntentActivities(intent, 0)
+                } catch (second: Exception) {
+                    emptyList()
+                }
             }
             resolved.forEach { info ->
                 val pkg = info.activityInfo?.packageName ?: return@forEach
-                if (pkg in own || found.containsKey(pkg)) return@forEach
                 val label = try {
-                    info.loadLabel(manager).toString().trim()
+                    info.loadLabel(manager)
                 } catch (error: Exception) {
-                    ""
+                    null
                 }
-                found[pkg] = DeviceApp(
-                    packageName = pkg,
-                    label = label.ifBlank { pkg },
-                    icon = loadIcon(manager, pkg),
-                )
+                add(pkg, label)
             }
+        }
+        // 2) 0.90.44: كل التطبيقات المثبتة على الجهاز (نظام + مستخدم) اللي ليها واجهة تشغيل —
+        // getInstalledApplications بيضمن إن مفيش تطبيق مثبت بيتخفي بسبب فلترة الرؤية.
+        val installed = try {
+            manager.getInstalledApplications(PackageManager.MATCH_ALL)
+        } catch (error: Exception) {
+            try {
+                manager.getInstalledApplications(0)
+            } catch (second: Exception) {
+                emptyList()
+            }
+        }
+        installed.forEach { appInfo ->
+            val pkg = appInfo.packageName
+            if (pkg.isNullOrBlank() || pkg in own || found.containsKey(pkg)) return@forEach
+            val launchable = try {
+                manager.getLaunchIntentForPackage(pkg) != null ||
+                    manager.getLeanbackLaunchIntentForPackage(pkg) != null
+            } catch (error: Exception) {
+                false
+            }
+            if (!launchable) return@forEach
+            val label = try {
+                appInfo.loadLabel(manager)
+            } catch (error: Exception) {
+                null
+            }
+            add(pkg, label)
         }
         val collator = try {
             Collator.getInstance(Locale("ar", "EG"))

@@ -194,7 +194,7 @@ fun SettingsScreen(
             ) {
                 LazyColumn(
                     modifier = Modifier.weight(0.62f).fillMaxHeight().clipToBounds(),
-                    contentPadding = PaddingValues(top = 42.dp),
+                    contentPadding = PaddingValues(top = 42.dp, bottom = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
                 ) {
                     items(SECTIONS) { section ->
@@ -215,7 +215,7 @@ fun SettingsScreen(
                 LazyColumn(
                     state = listState,
                     modifier = Modifier.weight(1.45f).fillMaxHeight().clipToBounds(),
-                    contentPadding = PaddingValues(top = 42.dp),
+                    contentPadding = PaddingValues(top = 42.dp, bottom = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                 ) {
                     if (!accessibility && sectionId != "system") {

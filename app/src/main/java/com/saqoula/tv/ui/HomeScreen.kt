@@ -39,6 +39,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -110,6 +115,7 @@ import com.saqoula.tv.ui.theme.SaqoulaRadius
 import com.saqoula.tv.ui.theme.SoftWhite
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
@@ -1043,7 +1049,7 @@ private fun SearchOverlay(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 300.dp)
+                    .heightIn(max = 220.dp)
                     .clipToBounds(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
@@ -1126,28 +1132,44 @@ private fun MenuButton(onMenu: () -> Unit) {
     }
 }
 
-/** الدرج: عرض 240dp، صف 32dp، خط 13sp (0.38.0). */
+/**
+ * الدرج: عرض 240dp، صف 32dp، خط 13sp (0.38.0).
+ * 0.90.44: الدرج كله جوه حدود الشاشة بهوامش أمان، والقايمة مسجّلة لسكرول الريموت
+ * (آخر عنصر «عن التطبيق» بيبان وياخد فوكس)، ومفيش محتوى بيخرج برة.
+ */
 @Composable
 private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
     val focusRequester = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+    val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
+    LaunchedEffect(Unit) {
+        runCatching { listState.scrollToItem(0) }
+        delay(60)
+        runCatching { focusRequester.requestFocus() }
+    }
+    val safe = HomeMetrics.SAFE_INSET_DP.dp
 
-    Row(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .clipToBounds(),
+    ) {
         Box(
             modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
+                .fillMaxSize()
                 .background(Color(0xB3000000))
                 .clickable { onClose() },
         )
-
         Column(
             modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(vertical = safe, horizontal = safe)
                 .width(HomeMetrics.MENU_WIDTH_DP.dp)
                 .fillMaxHeight()
-                .background(DeepNavy)
-                .border(1.dp, Line)
-                .padding(vertical = 10.dp),
+                .clipToBounds()
+                .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.M))
+                .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
+                .padding(vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
@@ -1162,7 +1184,9 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
                     .padding(horizontal = 8.dp, vertical = 3.dp),
             )
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                contentPadding = PaddingValues(bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 items(items = menuItems) { item ->
@@ -1184,17 +1208,24 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun MenuRow(item: MenuItem, modifier: Modifier = Modifier, onOpen: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
+    val bringIntoView = remember { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
     val shape = RoundedCornerShape(SaqoulaRadius.S)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(HomeMetrics.MENU_ROW_DP.dp)
+            .bringIntoViewRequester(bringIntoView)
             .background(if (focused) Gold.copy(alpha = 0.16f) else Color.Transparent, shape)
             .border(1.dp, if (focused) Gold else Color.Transparent, shape)
-            .onFocusChanged { focused = it.isFocused }
+            .onFocusChanged {
+                focused = it.isFocused
+                if (it.isFocused) scope.launch { runCatching { bringIntoView.bringIntoView() } }
+            }
             .clickable { onOpen() }
             .padding(horizontal = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,

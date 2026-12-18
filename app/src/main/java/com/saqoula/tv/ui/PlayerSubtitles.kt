@@ -30,6 +30,13 @@ import java.net.URLEncoder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.LocalConfiguration
 
 /**
  * 0.58.3 — الترجمة الخارجية في المشغل من وركر صاحب المشروع:
@@ -171,8 +178,20 @@ fun SubtitleOverlay(
     hits.forEach { hit -> rows.add(SubtitleRow(hit.label(), hit.detail())) }
     rows.add(SubtitleRow("إغلاق", null))
 
+    // 0.90.44: اللوحة جوه حدود الشاشة دايمًا — ارتفاع أقصى من مقاس الشاشة الفعلي
+    // والقايمة بتسكرول مع الاختيار عشان آخر صف يوصل له وما يطلعش برة.
+    val maxHeight = (LocalConfiguration.current.screenHeightDp - 24).coerceAtLeast(180).dp
+    val listState = rememberLazyListState()
+    LaunchedEffect(selected, rows.size) {
+        if (rows.isNotEmpty()) {
+            runCatching { listState.animateScrollToItem(selected.coerceIn(0, rows.lastIndex)) }
+        }
+    }
+
     Column(
         modifier = modifier
+            .heightIn(max = maxHeight)
+            .clipToBounds()
             .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
             .border(1.dp, Gold.copy(alpha = 0.55f), RoundedCornerShape(SaqoulaRadius.M))
             .padding(horizontal = 14.dp, vertical = 10.dp),
@@ -207,42 +226,50 @@ fun SubtitleOverlay(
                 maxLines = 2,
             )
         }
-        rows.forEachIndexed { index, row ->
-            val active = index == selected
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(
-                        if (active) Gold.copy(alpha = 0.20f) else Color.Transparent,
-                        RoundedCornerShape(SaqoulaRadius.Xs),
-                    )
-                    .border(
-                        if (active) 1.dp else 0.dp,
-                        if (active) Gold else Color.Transparent,
-                        RoundedCornerShape(SaqoulaRadius.Xs),
-                    )
-                    .padding(horizontal = 8.dp, vertical = 3.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                AutoSizeText(
-                    text = row.title,
-                    color = if (active) Gold else SoftWhite,
-                    fontSize = 12.sp,
-                    fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
-                    modifier = Modifier.weight(1f, fill = false),
-                    expand = true
-                )
-                val detail = row.detail
-                if (detail != null) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxWidth().weight(1f, fill = false).clipToBounds(),
+            contentPadding = PaddingValues(bottom = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            items(rows.size) { index ->
+                val row = rows[index]
+                val active = index == selected
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            if (active) Gold.copy(alpha = 0.20f) else Color.Transparent,
+                            RoundedCornerShape(SaqoulaRadius.Xs),
+                        )
+                        .border(
+                            if (active) 1.dp else 0.dp,
+                            if (active) Gold else Color.Transparent,
+                            RoundedCornerShape(SaqoulaRadius.Xs),
+                        )
+                        .padding(horizontal = 8.dp, vertical = 3.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     AutoSizeText(
-                        text = detail,
-                        color = Muted,
-                        fontSize = 10.sp,
-                        textAlign = TextAlign.End,
-                        modifier = Modifier.weight(1f),
+                        text = row.title,
+                        color = if (active) Gold else SoftWhite,
+                        fontSize = 12.sp,
+                        fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
+                        modifier = Modifier.weight(1f, fill = false),
                         expand = true
                     )
+                    val detail = row.detail
+                    if (detail != null) {
+                        AutoSizeText(
+                            text = detail,
+                            color = Muted,
+                            fontSize = 10.sp,
+                            textAlign = TextAlign.End,
+                            modifier = Modifier.weight(1f),
+                            expand = true
+                        )
+                    }
                 }
             }
         }

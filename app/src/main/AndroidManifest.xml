@@ -3,6 +3,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- 0.90.44: كل التطبيقات المثبتة تظهر في شاشة «إضافة تطبيق» (أندرويد 11+ بيحجب غيرها بدون كده) -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
     <!-- 0.16.0: إشعارات المباريات والأذان -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -37,6 +39,15 @@
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.HOME" />
+        </intent>
+        <!-- 0.90.44: رؤية تطبيقات اللانشر والـTV المثبتة كلها -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
         </intent>
     </queries>
 

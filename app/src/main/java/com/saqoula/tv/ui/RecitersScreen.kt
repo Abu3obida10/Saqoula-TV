@@ -36,6 +36,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -237,6 +238,11 @@ private fun SurahPickerOverlay(
     onPick: (SurahItem) -> Unit,
     onClose: () -> Unit,
 ) {
+    // 0.90.44: اللوحة على مقاس الشاشة الفعلي — ما تطلعش برة ولا تتقص في أي جهاز.
+    val screenWidth = LocalConfiguration.current.screenWidthDp
+    val screenHeight = LocalConfiguration.current.screenHeightDp
+    val panelWidth = (screenWidth - 24).coerceIn(260, 780).dp
+    val panelHeight = (screenHeight - 24).coerceIn(200, 600).dp
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -246,8 +252,8 @@ private fun SurahPickerOverlay(
     ) {
         Column(
             modifier = Modifier
-                .width(780.dp)
-                .height(600.dp)
+                .width(panelWidth)
+                .height(panelHeight)
                 .background(CardNavy, RoundedCornerShape(10.dp))
                 .border(1.dp, Gold.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
                 .clickable { }
