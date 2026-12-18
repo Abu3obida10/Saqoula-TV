@@ -93,17 +93,8 @@ jobs:
           anchor = '# ---------------------------------------------------------------- أدوات الملفات'
           if 'resolve_football_logos' not in s:
               s = s.replace(anchor, insert + anchor, 1)
-              s = s.replace('''        res = resolve_espn_remote(name, country)
-                      if not res:
-                          res = resolve_tsdb(name, country)
-                      if res:''', '''        res = resolve_espn_remote(name, country)
-                      if not res:
-                          res = resolve_tsdb(name, country)
-                      if not res:
-                          res = resolve_football_logos(name, country)
-                      if res:''')
-              s = s.replace('''            "thesportsdb.com (same country + exact name)",''', '''            "thesportsdb.com (same country + exact name)",
-                      "github.com/JoseArroyave/football-logos (same country folder + exact name)",''')
+              s = s.replace("res = resolve_tsdb(name, country)", "res = resolve_tsdb(name, country)\n        if not res:\n            res = resolve_football_logos(name, country)")
+              s = s.replace('"thesportsdb.com (same country + exact name)",', '"thesportsdb.com (same country + exact name)",\n            "github.com/JoseArroyave/football-logos (same country folder + exact name)",')
               p.write_text(s, encoding='utf-8')
               print('patched script')
           else:
