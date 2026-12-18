@@ -1,0 +1,39 @@
+name: Restore 1218 channels and safe git
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restore-1218
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply restore, commit and push
+        run: |
+          git config user.name "saqoula-fix"
+          git config user.email "actions@users.noreply.github.com"
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 .github/workflows/restore_1218_runner.py apply
+            git add -A scripts docs/data .github/workflows
+            if git diff --staged --quiet; then echo "NOTHING_TO_COMMIT"; exit 0; fi
+            git commit -m "fix: استرجاع القنوات 75/75 + preserve_fields والدمج بالـgame_id + دمج آمن في الـworkflows"
+            if git push origin HEAD:main; then echo "PUSHED attempt=$attempt"; exit 0; fi
+            sleep 10
+          done
+          echo "PUSH_FAILED"; exit 1
