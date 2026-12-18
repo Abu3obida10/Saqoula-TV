@@ -1,0 +1,58 @@
+{
+  "updated_at": "2026-12-18T23:25:55.905103+02:00",
+  "finished_matches": 65,
+  "fixtures_empty_before": 0,
+  "fixtures_empty_after": 0,
+  "game_details_finished_empty_before": 0,
+  "game_details_finished_empty_after": 0,
+  "results_details_missing_goal_events_before": 7,
+  "results_details_missing_goal_events_after": 2,
+  "filled": 5,
+  "filled_records": [
+    {
+      "game_id": "4906028",
+      "where": "results_details.events",
+      "goals": 4,
+      "source": "365scores.com (legacy_goals)"
+    },
+    {
+      "game_id": "4789396",
+      "where": "results_details.events",
+      "goals": 6,
+      "source": "365scores.com (legacy_goals)"
+    },
+    {
+      "game_id": "4732588",
+      "where": "results_details.events",
+      "goals": 8,
+      "source": "365scores.com (legacy_goals)"
+    },
+    {
+      "game_id": "4886669",
+      "where": "results_details.events",
+      "goals": 2,
+      "source": "365scores.com (legacy_goals)"
+    },
+    {
+      "game_id": "4789393",
+      "where": "results_details.events",
+      "goals": 2,
+      "source": "365scores.com (legacy_goals)"
+    }
+  ],
+  "empty_fixture_ids_before": [],
+  "empty_fixture_ids_after": [],
+  "empty_results_details_ids_before": [
+    "4828840",
+    "4828847",
+    "4906028",
+    "4789396",
+    "4732588",
+    "4886669",
+    "4789393"
+  ],
+  "empty_results_details_ids_after": [
+    "4828840",
+    "4828847"
+  ]
+}
