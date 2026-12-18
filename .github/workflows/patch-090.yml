@@ -1,6 +1,9 @@
 name: patch-090
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/patch-090.yml
 permissions:
   contents: write
   actions: write
