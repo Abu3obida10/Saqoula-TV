@@ -1,9 +1,6 @@
 name: temp patch run 2
 
 on:
-  push:
-    paths:
-      - '.github/workflows/tmp-patch-run-2.yml'
   workflow_dispatch:
 
 permissions:
@@ -22,81 +19,81 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           curl -fsSL https://raw.githubusercontent.com/Abu3obida10/Saqoula-TV/main/.github/workflows/tmp-patch-cards-alerts.yml -o /tmp/old_wf.yml
           cat > /tmp/fix.py <<'FIXPY'
-import base64, lzma
-txt = open('/tmp/old_wf.yml', encoding='utf-8').read()
-part = txt.split("<<'B64'\n", 1)[1].split('\n          B64', 1)[0]
-src = lzma.decompress(base64.b64decode(''.join(part.split()))).decode('utf-8')
-src = src.replace('بدأتتش', 'بدأتش')
-start = src.index('# 4) MatchesScreen:')
-end = src.index('# 5) MainActivity:')
-replacement = r"""# 4) MatchesScreen: refresh every minute + fresh live ticks only.
-patch('app/src/main/java/com/saqoula/tv/ui/MatchesScreen.kt', [
-    (
-        'import com.saqoula.tv.data.AppPrefs\n'
-        'import com.saqoula.tv.data.ClubMatch\n',
-        'import com.saqoula.tv.data.AppPrefs\n'
-        'import com.saqoula.tv.data.ClubMatch\n'
-        'import com.saqoula.tv.data.RefreshBus\n'
-    ),
-    (
-        'import java.time.LocalDate\n',
-        'import kotlinx.coroutines.delay\n'
-        'import java.time.LocalDate\n'
-    ),
-    (
-        '    LaunchedEffect(attempt) {\n'
-        '        loading = true\n'
-        '        failed = false\n'
-        '        val loaded = RemoteData.fixtures()\n'
-        '        fixtures = loaded.orEmpty()\n'
-        '        fixturesLoadedAt = System.currentTimeMillis()\n'
-        '        failed = loaded.isNullOrEmpty()\n'
-        '        loading = false\n'
-        '    }\n',
-        '    LaunchedEffect(attempt) {\n'
-        '        loading = true\n'
-        '        failed = false\n'
-        '        val loaded = RemoteData.fixtures()\n'
-        '        fixtures = loaded.orEmpty()\n'
-        '        fixturesLoadedAt = System.currentTimeMillis()\n'
-        '        failed = loaded.isNullOrEmpty()\n'
-        '        loading = false\n'
-        '    }\n'
-        '\n'
-        '    // 0.90.9: «كل المباريات» بتحدّث الحالة والنتائج كل دقيقة وكل ما التحديث يشتغل.\n'
-        '    var fixturesTick by remember { mutableStateOf(0) }\n'
-        '    LaunchedEffect(RefreshBus.tick) { fixturesTick += 1 }\n'
-        '    LaunchedEffect(fixturesTick) {\n'
-        '        if (fixturesTick == 0) return@LaunchedEffect\n'
-        '        while (true) {\n'
-        '            val fresh = RemoteData.fixtures()\n'
-        '            if (!fresh.isNullOrEmpty()) {\n'
-        '                fixtures = fresh\n'
-        '                fixturesLoadedAt = System.currentTimeMillis()\n'
-        '                failed = false\n'
-        '            }\n'
-        '            delay(60_000L)\n'
-        '        }\n'
-        '    }\n'
-    ),
-])
-# global stale-tick replacements in MatchesScreen filters
-ms_path = 'app/src/main/java/com/saqoula/tv/ui/MatchesScreen.kt'
-ms = read(ms_path)
-old_tick_live = ('            val tickLive = tick?.isLive == true ||\n'
+          import base64, lzma
+          txt = open('/tmp/old_wf.yml', encoding='utf-8').read()
+          part = txt.split("<<'B64'\n", 1)[1].split('\n          B64', 1)[0]
+          src = lzma.decompress(base64.b64decode(''.join(part.split()))).decode('utf-8')
+          src = src.replace('بدأتتش', 'بدأتش')
+          start = src.index('# 4) MatchesScreen:')
+          end = src.index('# 5) MainActivity:')
+          replacement = r"""# 4) MatchesScreen: refresh every minute + fresh live ticks only.
+          patch('app/src/main/java/com/saqoula/tv/ui/MatchesScreen.kt', [
+              (
+                  'import com.saqoula.tv.data.AppPrefs\n'
+                  'import com.saqoula.tv.data.ClubMatch\n',
+                  'import com.saqoula.tv.data.AppPrefs\n'
+                  'import com.saqoula.tv.data.ClubMatch\n'
+                  'import com.saqoula.tv.data.RefreshBus\n'
+              ),
+              (
+                  'import java.time.LocalDate\n',
+                  'import kotlinx.coroutines.delay\n'
+                  'import java.time.LocalDate\n'
+              ),
+              (
+                  '    LaunchedEffect(attempt) {\n'
+                  '        loading = true\n'
+                  '        failed = false\n'
+                  '        val loaded = RemoteData.fixtures()\n'
+                  '        fixtures = loaded.orEmpty()\n'
+                  '        fixturesLoadedAt = System.currentTimeMillis()\n'
+                  '        failed = loaded.isNullOrEmpty()\n'
+                  '        loading = false\n'
+                  '    }\n',
+                  '    LaunchedEffect(attempt) {\n'
+                  '        loading = true\n'
+                  '        failed = false\n'
+                  '        val loaded = RemoteData.fixtures()\n'
+                  '        fixtures = loaded.orEmpty()\n'
+                  '        fixturesLoadedAt = System.currentTimeMillis()\n'
+                  '        failed = loaded.isNullOrEmpty()\n'
+                  '        loading = false\n'
+                  '    }\n'
+                  '\n'
+                  '    // 0.90.9: «كل المباريات» بتحدّث الحالة والنتائج كل دقيقة وكل ما التحديث يشتغل.\n'
+                  '    var fixturesTick by remember { mutableStateOf(0) }\n'
+                  '    LaunchedEffect(RefreshBus.tick) { fixturesTick += 1 }\n'
+                  '    LaunchedEffect(fixturesTick) {\n'
+                  '        if (fixturesTick == 0) return@LaunchedEffect\n'
+                  '        while (true) {\n'
+                  '            val fresh = RemoteData.fixtures()\n'
+                  '            if (!fresh.isNullOrEmpty()) {\n'
+                  '                fixtures = fresh\n'
+                  '                fixturesLoadedAt = System.currentTimeMillis()\n'
+                  '                failed = false\n'
+                  '            }\n'
+                  '            delay(60_000L)\n'
+                  '        }\n'
+                  '    }\n'
+              ),
+          ])
+          # global stale-tick replacements in MatchesScreen filters
+          ms_path = 'app/src/main/java/com/saqoula/tv/ui/MatchesScreen.kt'
+          ms = read(ms_path)
+          old_tick_live = ('            val tickLive = tick?.isLive == true ||\n'
                  '                (tick?.minute != null && tick.statusGroup == 3)\n')
-count_before = ms.count(old_tick_live)
-if count_before < 1:
-    raise SystemExit('NO tickLive blocks in MatchesScreen')
-ms = ms.replace(old_tick_live, '            val tickLive = tick?.isFreshLive(nowMs) == true\n')
-ms = ms.replace('tick?.isLive == true ||', 'tick?.isFreshLive(nowMs) == true ||')
-write(ms_path, ms)
+          count_before = ms.count(old_tick_live)
+          if count_before < 1:
+              raise SystemExit('NO tickLive blocks in MatchesScreen')
+          ms = ms.replace(old_tick_live, '            val tickLive = tick?.isFreshLive(nowMs) == true\n')
+          ms = ms.replace('tick?.isLive == true ||', 'tick?.isFreshLive(nowMs) == true ||')
+          write(ms_path, ms)
 
-"""
-src = src[:start] + replacement + src[end:]
-open('/tmp/patch.py', 'w', encoding='utf-8').write(src)
-print('patched script ready', len(src))
-FIXPY
+          """
+          src = src[:start] + replacement + src[end:]
+          open('/tmp/patch.py', 'w', encoding='utf-8').write(src)
+          print('patched script ready', len(src))
+          FIXPY
           python3 /tmp/fix.py
           python3 -c "import py_compile; py_compile.compile('/tmp/patch.py', doraise=True)"
           git fetch origin main
