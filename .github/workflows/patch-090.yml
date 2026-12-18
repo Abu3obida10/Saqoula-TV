@@ -1,4 +1,4 @@
-# patch-090 v2
+# patch-090 v3
 name: patch-090
 on:
   workflow_dispatch:
@@ -18,138 +18,137 @@ jobs:
       - name: Apply patch
         run: |
           cat > /tmp/patch.py <<'PYPATCH'
-import os, re, sys
+          import os, re, sys
 
-ROOT = os.getcwd()
-UI = os.path.join(ROOT, "app/src/main/java/com/saqoula/tv/ui")
-MAIN = os.path.join(ROOT, "app/src/main/java/com/saqoula/tv/MainActivity.kt")
-GRADLE = os.path.join(ROOT, "app/build.gradle.kts")
-
-
-def read(path):
-    with open(path, "r", encoding="utf-8") as f:
-        return f.read()
+          ROOT = os.getcwd()
+          UI = os.path.join(ROOT, "app/src/main/java/com/saqoula/tv/ui")
+          MAIN = os.path.join(ROOT, "app/src/main/java/com/saqoula/tv/MainActivity.kt")
+          GRADLE = os.path.join(ROOT, "app/build.gradle.kts")
 
 
-def write(path, text):
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text)
+          def read(path):
+              with open(path, "r", encoding="utf-8") as f:
+                  return f.read()
 
 
-def must(cond, msg):
-    if not cond:
-        print("PATCH FAILED:", msg)
-        sys.exit(1)
+          def write(path, text):
+              with open(path, "w", encoding="utf-8") as f:
+                  f.write(text)
 
 
-# 1) FaithShell.kt: compact fixed header + compact chips
-p = os.path.join(UI, "FaithShell.kt")
-s = read(p)
-must("const val FAITH_HEADER_DP = 46" in s, "header const not found")
-s = s.replace("const val FAITH_HEADER_DP = 46", "const val FAITH_HEADER_DP = 38", 1)
-s = s.replace("const val FAITH_CHIP_DP = 30", "const val FAITH_CHIP_DP = 26", 1)
-s = s.replace("const val FAITH_STATUS_DP = 22", "const val FAITH_STATUS_DP = 20", 1)
+          def must(cond, msg):
+              if not cond:
+                  print("PATCH FAILED:", msg)
+                  sys.exit(1)
 
-start = s.find("@Composable\nfun FaithHeader(")
-end = s.find("/** زرار 30dp")
-must(start >= 0 and end > start, "FaithHeader block not found")
-new_header = '''@Composable
-fun FaithHeader(
-    title: String,
-    subtitle: String?,
-    onBack: () -> Unit,
-    extra: (@Composable () -> Unit)? = null,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(FAITH_HEADER_DP.dp)
-            .clipToBounds()
-            .background(DeepNavy)
-            .padding(horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Row(
-            modifier = Modifier.weight(1f),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Text(
-                text = title,
-                color = Gold,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (!subtitle.isNullOrBlank()) {
-                Text(
-                    text = subtitle,
-                    color = Muted,
-                    fontSize = 11.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-        extra?.let { it() }
-        FaithBackButton(onBack = onBack)
-    }
-}
 
-'''
-s = s[:start] + new_header + s[end:]
+          # 1) FaithShell.kt: compact fixed header + compact chips
+          p = os.path.join(UI, "FaithShell.kt")
+          s = read(p)
+          must("const val FAITH_HEADER_DP = 46" in s, "header const not found")
+          s = s.replace("const val FAITH_HEADER_DP = 46", "const val FAITH_HEADER_DP = 38", 1)
+          s = s.replace("const val FAITH_CHIP_DP = 30", "const val FAITH_CHIP_DP = 26", 1)
+          s = s.replace("const val FAITH_STATUS_DP = 22", "const val FAITH_STATUS_DP = 20", 1)
 
-# FaithChip: smaller text/padding
-chip_start = s.find("fun FaithChip(")
-chip_end = s.find("/**\n * صف المحتوى", chip_start)
-must(chip_start >= 0 and chip_end > chip_start, "FaithChip block not found")
-chip = s[chip_start:chip_end]
-chip = chip.replace("fontSize = 13.sp", "fontSize = 12.sp")
-chip = chip.replace("padding(horizontal = 12.dp)", "padding(horizontal = 10.dp)")
-s = s[:chip_start] + chip + s[chip_end:]
-write(p, s)
+          start = s.find("@Composable\nfun FaithHeader(")
+          end = s.find("/** زرار 30dp")
+          must(start >= 0 and end > start, "FaithHeader block not found")
+          new_header = '''@Composable
+          fun FaithHeader(
+              title: String,
+              subtitle: String?,
+              onBack: () -> Unit,
+              extra: (@Composable () -> Unit)? = null,
+          ) {
+              Row(
+                  modifier = Modifier
+                      .fillMaxWidth()
+                      .height(FAITH_HEADER_DP.dp)
+                      .clipToBounds()
+                      .background(DeepNavy)
+                      .padding(horizontal = 8.dp),
+                  verticalAlignment = Alignment.CenterVertically,
+                  horizontalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                  Row(
+                      modifier = Modifier.weight(1f),
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(6.dp),
+                  ) {
+                      Text(
+                          text = title,
+                          color = Gold,
+                          fontSize = 16.sp,
+                          fontWeight = FontWeight.Bold,
+                          maxLines = 1,
+                          overflow = TextOverflow.Ellipsis,
+                      )
+                      if (!subtitle.isNullOrBlank()) {
+                          Text(
+                              text = subtitle,
+                              color = Muted,
+                              fontSize = 11.sp,
+                              maxLines = 1,
+                              overflow = TextOverflow.Ellipsis,
+                          )
+                      }
+                  }
+                  extra?.let { it() }
+                  FaithBackButton(onBack = onBack)
+              }
+          }
 
-# 2) IbtihalatScreen.kt: compact title sizes to fit 38dp header
-p = os.path.join(UI, "IbtihalatScreen.kt")
-s = read(p)
-must("fontSize = 18.sp" in s, "Ibtihalat title size not found")
-s = s.replace("fontSize = 18.sp", "fontSize = 16.sp", 1)
-s = s.replace("fontSize = 11.sp", "fontSize = 10.sp", 1)
-write(p, s)
+          '''
+          s = s[:start] + new_header + s[end:]
 
-# 3) MainActivity.kt: hide the floating island on reading / faith screens
-p = MAIN
-s = read(p)
-old = '''        if (screen !is Screen.Player && screen !is Screen.AudioPlayer) {
-            SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))
-        }'''
-must(old in s, "island condition not found")
-new = '''        val readingScreen = screen is Screen.Quran || screen is Screen.Reciters ||
-            screen is Screen.Radio || screen is Screen.Ibtihalat || screen is Screen.Waaz ||
-            screen is Screen.Athkar
-        if (screen !is Screen.Player && screen !is Screen.AudioPlayer && !readingScreen) {
-            SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))
-        }'''
-s = s.replace(old, new, 1)
-write(p, s)
+          # FaithChip: smaller text/padding
+          chip_start = s.find("fun FaithChip(")
+          chip_end = s.find("/**\n * صف المحتوى", chip_start)
+          must(chip_start >= 0 and chip_end > chip_start, "FaithChip block not found")
+          chip = s[chip_start:chip_end]
+          chip = chip.replace("fontSize = 13.sp", "fontSize = 12.sp")
+          chip = chip.replace("padding(horizontal = 12.dp)", "padding(horizontal = 10.dp)")
+          s = s[:chip_start] + chip + s[chip_end:]
+          write(p, s)
 
-# 4) Version bump (above 0.89.4 / 123)
-p = GRADLE
-s = read(p)
-must("versionCode = 123" in s and 'versionName = "0.89.4"' in s, "version lines not found")
-s = s.replace("versionCode = 123", "versionCode = 124", 1)
-s = s.replace('versionName = "0.89.4"', 'versionName = "0.90.0"', 1)
-write(p, s)
+          # 2) IbtihalatScreen.kt: compact title sizes to fit 38dp header
+          p = os.path.join(UI, "IbtihalatScreen.kt")
+          s = read(p)
+          must("fontSize = 18.sp" in s, "Ibtihalat title size not found")
+          s = s.replace("fontSize = 18.sp", "fontSize = 16.sp", 1)
+          s = s.replace("fontSize = 11.sp", "fontSize = 10.sp", 1)
+          write(p, s)
 
-# 5) Remove the temporary workflow from this repo copy
-temp_wf = os.path.join(ROOT, ".github/workflows/patch-090.yml")
-if os.path.exists(temp_wf):
-    os.remove(temp_wf)
+          # 3) MainActivity.kt: hide the floating island on reading / faith screens
+          p = MAIN
+          s = read(p)
+          old = '''        if (screen !is Screen.Player && screen !is Screen.AudioPlayer) {
+                      SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))
+                  }'''
+          must(old in s, "island condition not found")
+          new = '''        val readingScreen = screen is Screen.Quran || screen is Screen.Reciters ||
+                      screen is Screen.Radio || screen is Screen.Ibtihalat || screen is Screen.Waaz ||
+                      screen is Screen.Athkar
+                  if (screen !is Screen.Player && screen !is Screen.AudioPlayer && !readingScreen) {
+                      SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))
+                  }'''
+          s = s.replace(old, new, 1)
+          write(p, s)
 
-print("PATCH OK")
+          # 4) Version bump (above 0.89.4 / 123)
+          p = GRADLE
+          s = read(p)
+          must("versionCode = 123" in s and 'versionName = "0.89.4"' in s, "version lines not found")
+          s = s.replace("versionCode = 123", "versionCode = 124", 1)
+          s = s.replace('versionName = "0.89.4"', 'versionName = "0.90.0"', 1)
+          write(p, s)
 
+          # 5) Remove the temporary workflow from this repo copy
+          temp_wf = os.path.join(ROOT, ".github/workflows/patch-090.yml")
+          if os.path.exists(temp_wf):
+              os.remove(temp_wf)
+
+          print("PATCH OK")
 PYPATCH
           python3 /tmp/patch.py
       - name: Commit and push
