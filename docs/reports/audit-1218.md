@@ -1,0 +1,152 @@
+# Espi TV UI audit 2026-12-18
+
+## Screens (36 files)
+- AboutScreen.kt | lines=268 | header=zIndex | clip ellipsis=4 bad:لم يُعلن=1 bad:null)=3
+- AllAppsScreen.kt | lines=173 | header=zIndex | clip ellipsis=1 bad:null)=1
+- ArticleScreen.kt | lines=535 | header=zIndex | Lazy clip ellipsis=3 bad:null)=10
+- AthkarScreen.kt | lines=381 | header=NONE | Lazy ellipsis=2 bad:null)=5
+- AudioPlayerScreen.kt | lines=954 | header=h42 | Lazy ellipsis=11 bad:null)=5
+- ChannelsScreen.kt | lines=833 | header=zIndex | Lazy clip ellipsis=5 bad:null)=6
+- DiagnosticsScreen.kt | lines=406 | header=zIndex | Lazy clip ellipsis=6 bad:null)=2
+- EbtihalatScreen.kt | lines=132 | header=NONE | Lazy clip bad:null)=1
+- FavoritesScreen.kt | lines=635 | header=h40,zIndex | Lazy clip ellipsis=15 bad:null)=2
+- FixtureDetailsScreen.kt | lines=2136 | header=h38,h48,zIndex | Lazy clip ellipsis=18 bad:null)=29
+- GoalsAssistsScreen.kt | lines=487 | header=zIndex | Lazy clip ellipsis=4 bad:null)=1
+- HomeScreen.kt | lines=1921 | header=NONE | Lazy clip ellipsis=1 bad:null)=17
+- HomeSetupScreen.kt | lines=327 | header=h46,zIndex | Lazy clip ellipsis=4
+- IbtihalatScreen.kt | lines=239 | header=NONE | Lazy ellipsis=3 bad:null)=2
+- IptvPlaylistsScreen.kt | lines=972 | header=zIndex | Lazy clip ellipsis=23 bad:null)=6
+- IptvQrImportScreen.kt | lines=597 | header=NONE | ellipsis=6 bad:غير معروف=2 bad:null)=9
+- IptvScreen.kt | lines=1274 | header=zIndex | Lazy clip ellipsis=7 bad:null)=33
+- MatchChannelsScreen.kt | lines=266 | header=h46,zIndex | Lazy clip ellipsis=4 bad:null)=1
+- MatchDetailsScreen.kt | lines=750 | header=zIndex | clip ellipsis=5 bad:لم يُعلن=3 bad:null)=13
+- MatchesScreen.kt | lines=1326 | header=zIndex | Lazy clip ellipsis=7 bad:null)=11
+- MediaScreen.kt | lines=385 | header=zIndex | Lazy clip ellipsis=3 bad:غير معروف=1 bad:null)=9
+- MushafScreen.kt | lines=990 | header=NONE | clip ellipsis=3 bad:null)=5
+- NewsScreen.kt | lines=260 | header=zIndex | Lazy clip ellipsis=2 bad:غير معروف=1 bad:null)=5
+- PlatformsScreen.kt | lines=300 | header=zIndex | Lazy clip ellipsis=8 bad:null)=3
+- PrayerSettingsScreen.kt | lines=305 | header=h36,h46,zIndex | Lazy clip ellipsis=2 bad:null)=1
+- QuranScreen.kt | lines=502 | header=NONE | Lazy clip ellipsis=4 bad:null)=2
+- RadioScreen.kt | lines=179 | header=NONE | Lazy clip bad:null)=2
+- RecitersScreen.kt | lines=342 | header=NONE | Lazy clip bad:null)=1
+- SelfCheckScreen.kt | lines=403 | header=h40,zIndex | Lazy clip ellipsis=11 bad:null)=6
+- SettingsScreen.kt | lines=1301 | header=h46,zIndex | Lazy clip ellipsis=27 bad:null)=14
+- StandingsScreen.kt | lines=654 | header=zIndex | Lazy clip ellipsis=1 bad:null)=1
+- TeamScreen.kt | lines=434 | header=zIndex | Lazy clip ellipsis=5 bad:null)=6
+- TopScorersScreen.kt | lines=507 | header=zIndex | Lazy clip ellipsis=3 bad:null)=6
+- TvPlayerScreen.kt | lines=1767 | header=h36,h40 | ellipsis=3 bad:غير معروف=1 bad:null)=23
+- WaazScreen.kt | lines=168 | header=NONE | Lazy clip
+- WeatherDetailScreen.kt | lines=371 | header=NONE | ellipsis=6 bad:null)=1
+
+## All ui files quick scan
+- AboutScreen.kt: ellipsis=4 لم يُعلن=1
+- AllAppsScreen.kt: ellipsis=1
+- ArticleScreen.kt: ellipsis=3
+- AthkarScreen.kt: ellipsis=2
+- AudioBar.kt: ellipsis=2
+- AudioPlayerScreen.kt: ellipsis=11
+- ChannelWatchRow.kt: ellipsis=7
+- ChannelsScreen.kt: ellipsis=5
+- Controls.kt: ellipsis=1
+- DiagnosticsScreen.kt: ellipsis=6
+- DynamicIsland.kt: ellipsis=1
+- FaithShell.kt: ellipsis=7
+- FavoritesScreen.kt: ellipsis=15
+- FixtureDetailsScreen.kt: ellipsis=18
+- GoalClipPlayer.kt: ellipsis=1
+- GoalsAssistsScreen.kt: ellipsis=4
+- HomeAppsRow.kt: ellipsis=1
+- HomeScreen.kt: ellipsis=1
+- HomeSetupScreen.kt: ellipsis=4
+- IbtihalatScreen.kt: ellipsis=3
+- IptvPlaylistsScreen.kt: ellipsis=23
+- IptvQrImportScreen.kt: ellipsis=6 غير معروف=2
+- IptvScreen.kt: ellipsis=7
+- MatchChannelsScreen.kt: ellipsis=4
+- MatchDetailsScreen.kt: ellipsis=5 لم يُعلن=3
+- MatchExtras.kt: ellipsis=10
+- MatchRefCard.kt: لم يُعلن=1
+- MatchTabsBar.kt: ellipsis=1
+- MatchUiHelpers.kt: لم يُعلن=1
+- MatchesScreen.kt: ellipsis=7
+- MediaScreen.kt: ellipsis=3 غير معروف=1
+- MushafScreen.kt: ellipsis=3
+- NewsScreen.kt: ellipsis=2 غير معروف=1
+- PlatformsScreen.kt: ellipsis=8
+- PlayerSubtitles.kt: ellipsis=2
+- PrayerSettingsScreen.kt: ellipsis=2
+- QuranScreen.kt: ellipsis=4
+- ScreenStates.kt: ellipsis=6
+- SelfCheckScreen.kt: ellipsis=11
+- SettingsScreen.kt: ellipsis=27
+- StandingsScreen.kt: ellipsis=1
+- TeamScreen.kt: ellipsis=5
+- TopScorersScreen.kt: ellipsis=3
+- TvPlayerScreen.kt: ellipsis=3 غير معروف=1
+- WeatherDetailScreen.kt: ellipsis=6
+
+## Version on main
+- versionCode = 124
+- versionName = "0.90.0"
+
+## Files in app/src/main/java/com/saqoula/tv/ui
+- AboutScreen.kt 13276
+- AllAppsScreen.kt 6826
+- ArticleScreen.kt 22868
+- AthkarScreen.kt 15954
+- AudioBar.kt 7925
+- AudioPlayerScreen.kt 38714
+- ChannelNames.kt 3187
+- ChannelWatchRow.kt 23506
+- ChannelsScreen.kt 30572
+- Controls.kt 3087
+- DiagnosticsScreen.kt 14745
+- DynamicIsland.kt 14386
+- EbtihalatScreen.kt 5234
+- ErrorPanel.kt 6304
+- FaithShell.kt 18920
+- FavoritesScreen.kt 24410
+- FixtureDetailsScreen.kt 81162
+- GoalClipPlayer.kt 21591
+- GoalsAssistsScreen.kt 19315
+- HomeAppsRow.kt 8490
+- HomeScreen.kt 77395
+- HomeSetupScreen.kt 13766
+- IbtihalatScreen.kt 9588
+- IptvFormat.kt 2742
+- IptvPlaylistsScreen.kt 37074
+- IptvQrImportScreen.kt 26088
+- IptvScreen.kt 56166
+- LiveTickState.kt 1920
+- LtrText.kt 3041
+- MatchChannelsScreen.kt 11166
+- MatchDetailsScreen.kt 29835
+- MatchExtras.kt 16651
+- MatchRefCard.kt 26867
+- MatchTabsBar.kt 6212
+- MatchUiHelpers.kt 5398
+- MatchesScreen.kt 52397
+- MediaScreen.kt 15754
+- Motion.kt 13098
+- MushafScreen.kt 39956
+- NewsScreen.kt 10240
+- NotificationPermissionGate.kt 5125
+- PitchLineup.kt 17012
+- PlatformsScreen.kt 12045
+- PlayerNames.kt 10336
+- PlayerSubtitles.kt 10235
+- PrayerSettingsScreen.kt 13082
+- QuranScreen.kt 19953
+- RadioScreen.kt 7115
+- RecitersScreen.kt 13696
+- SatelliteLabels.kt 3661
+- ScreenStates.kt 9912
+- SelfCheckScreen.kt 16064
+- SettingsScreen.kt 54514
+- StandingsScreen.kt 24940
+- TeamScreen.kt 17162
+- TopScorersScreen.kt 20303
+- TvPlayerScreen.kt 76553
+- TvSafe.kt 4522
+- WaazScreen.kt 6576
+- WeatherDetailScreen.kt 13950
