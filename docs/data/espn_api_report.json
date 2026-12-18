@@ -191,12 +191,12 @@
   "fixtures": {
     "updated": 18,
     "added": 0,
-    "total": 89
+    "total": 78
   },
   "upcoming": {
     "updated": 16,
     "added": 0,
-    "total": 82
+    "total": 71
   },
   "results": {
     "updated": 14,
@@ -232,7 +232,7 @@
     "ok": 0
   },
   "dedupe": {
-    "updated_at": "2026-12-18T11:29:20+02:00",
+    "updated_at": "2026-12-18T11:35:18+02:00",
     "removed_espn_duplicates": 42,
     "duplicates_remaining": 0,
     "ar_filled": 8,
