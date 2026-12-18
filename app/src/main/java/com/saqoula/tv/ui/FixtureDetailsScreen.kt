@@ -910,15 +910,18 @@ private fun DetailsGrid(
             emptyList()
         }
     }
+    // 0.90.26: الكارت الجانبي يعرض القنوات العربية بس — الأجنبية والمشتركة (EN/4K)
+    // في صفحة «قنوات المباراة» بس. لو مفيش عربية يظهر زر «قنوات المباراة» لوحده.
+    val arabicChannels = channelRows.filter { isArabicChannel(it) }
     // 0.90.24: معلّق واحد مشترك على كل القنوات يتكتب مرة واحدة في المعلومات
     // بدل ما يتكرر 27 سطر في عمود القنوات.
-    val sharedCommentator = channelRows
+    val sharedCommentator = arabicChannels
         .mapNotNull { cleanName(it.commentator) }
         .distinct()
         .singleOrNull()
     val rowsWithCommentator = if (sharedCommentator != null) infoRows + ("المعلق" to refLtr(sharedCommentator)) else infoRows
-    val visibleChannels = channelRows.take(5)
-    val hiddenChannels = (channelRows.size - visibleChannels.size).coerceAtLeast(0)
+    val visibleChannels = arabicChannels.take(5)
+    val hiddenChannels = (arabicChannels.size - visibleChannels.size).coerceAtLeast(0)
 
     Row(
         modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
@@ -940,14 +943,7 @@ private fun DetailsGrid(
                 )
             }
             Spacer(Modifier.height(3.dp))
-            if (channelRows.isEmpty()) {
-                ShrinkText(
-                    text = "القناة لسه مش معلنة",
-                    color = Muted,
-                    maxFontSize = MetaSize,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            } else {
+            if (arabicChannels.isNotEmpty()) {
                 visibleChannels.forEach { row ->
                     ChannelInfoBlock(row, showCommentator = sharedCommentator == null)
                 }
