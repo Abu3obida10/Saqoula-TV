@@ -63,9 +63,11 @@ from collect_telegram import (  # noqa: E402
 )
 
 AUTH_FILE = pathlib.Path(os.environ.get("TG_AUTH_FILE") or (ROOT / ".tg-auth" / "state.enc"))
-CUTOFF_HOURS = 72
-MSG_LIMIT = int(os.environ.get("TG_USERBOT_MSG_LIMIT") or "80")
-MAX_DOWNLOADS = int(os.environ.get("TG_USERBOT_MAX_DOWNLOADS") or "50")
+CUTOFF_HOURS = int(os.environ.get("TG_USERBOT_CUTOFF_HOURS") or "168")
+KEEP_HOURS = int(os.environ.get("TG_USERBOT_KEEP_HOURS") or str(CUTOFF_HOURS))
+MSG_LIMIT = int(os.environ.get("TG_USERBOT_MSG_LIMIT") or "500")
+MAX_DOWNLOADS = int(os.environ.get("TG_USERBOT_MAX_DOWNLOADS") or "20")
+MAX_CLIPS_BYTES = int(os.environ.get("TG_USERBOT_MAX_CLIPS_BYTES") or "3000000")
 MAX_VIDEO_MB = int(os.environ.get("TG_USERBOT_MAX_MB") or "12")
 MAX_VIDEO_BYTES_USERBOT = MAX_VIDEO_MB * 1024 * 1024
 
@@ -554,6 +556,42 @@ async def cmd_scrape(folder_name: str = "", folder_id: int | None = None) -> int
                 f"folder_ok: {folder_info['name']} (id={folder_info['id']}) | "
                 f"{len(targets)} شات في الفولدر"
             )
+            sources = load_json(SOURCES_PATH, {})
+            handles: list[str] = []
+            if isinstance(sources, dict):
+                for item in sources.get("channels") or []:
+                    if isinstance(item, dict) and item.get("handle") and item.get("kind") != "private":
+                        handles.append(item["handle"])
+            if not handles:
+                handles = [seed["handle"] for seed in SEED_CHANNELS]
+            added_sources = 0
+            for handle in handles:
+                try:
+                    entity = await client.get_entity(handle)
+                except Exception as error:  # noqa: BLE001
+                    errors.append({"channel": handle, "error": type(error).__name__})
+                    continue
+                pid = int(entity.id)
+                if pid in seen_ids:
+                    continue
+                seen_ids.add(pid)
+                targets.append((entity, handle, False))
+                added_sources += 1
+            try:
+                async for dialog in client.iter_dialogs():
+                    entity = dialog.entity
+                    if not (dialog.is_channel or dialog.is_group):
+                        continue
+                    pid = int(entity.id)
+                    if pid in seen_ids:
+                        continue
+                    seen_ids.add(pid)
+                    targets.append(
+                        (entity, _channel_label(entity), not bool(getattr(entity, "username", None)))
+                    )
+            except Exception as error:  # noqa: BLE001
+                errors.append({"channel": "dialogs", "error": type(error).__name__})
+            print(f"wide_ok: +{added_sources} مصدر | إجمالي {len(targets)} شات")
         else:
             # 1) القنوات العامة من فهرس collect_telegram
             sources = load_json(SOURCES_PATH, {})
@@ -709,7 +747,7 @@ async def cmd_scrape(folder_name: str = "", folder_id: int | None = None) -> int
 
         # ---- تنزيل الفيديوهات والصور (حساب واحد: الفيديو الكامل اللي الويب مش شايفه)
         ordered = sorted(clips.values(), key=lambda c: c.get("published_at") or "", reverse=True)
-        window_start = now - dt.timedelta(hours=GOAL_WINDOW_HOURS)
+        window_start = now - dt.timedelta(hours=KEEP_HOURS)
         downloaded_videos = 0
         downloaded_thumbs = 0
         skipped_big = 0
@@ -785,7 +823,7 @@ async def cmd_scrape(folder_name: str = "", folder_id: int | None = None) -> int
         def payload_for(items: list[dict]) -> dict:
             return {
                 "updated_at": iso(now),
-                "window_hours": GOAL_WINDOW_HOURS,
+                "window_hours": KEEP_HOURS,
                 "note": "أهداف تيليجرام موحّدة (مفتاح: الفريقين + الدقيقة + اللاعب) — الأحدث الأول",
                 "count": len(items),
                 "items": items,
@@ -793,7 +831,7 @@ async def cmd_scrape(folder_name: str = "", folder_id: int | None = None) -> int
 
         trimmed = 0
         while (
-            len(json.dumps(payload_for(kept), ensure_ascii=False).encode("utf-8")) > MAX_CLIPS_JSON_BYTES
+            len(json.dumps(payload_for(kept), ensure_ascii=False).encode("utf-8")) > MAX_CLIPS_BYTES
             and len(kept) > 50
         ):
             kept = kept[:-25]
@@ -834,8 +872,10 @@ async def cmd_scrape(folder_name: str = "", folder_id: int | None = None) -> int
             "max_video_mb": MAX_VIDEO_MB,
             "trimmed_for_size": trimmed,
             "clips_total": len(kept),
+            "cutoff_hours": CUTOFF_HOURS,
+            "keep_hours": KEEP_HOURS,
             "errors": errors[:40],
-            "items": userbot_posts[-600:],
+            "items": userbot_posts[-4000:],
         }
         save_json(DATA_DIR / "telegram_userbot_goals.json", payload)
 
