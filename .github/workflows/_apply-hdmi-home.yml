@@ -1,0 +1,36 @@
+name: Apply HDMI home patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply patch
+        run: python scripts/_apply_hdmi_home.py
+      - name: Commit and push
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git diff --staged --quiet && echo "nothing to commit" && exit 0
+          git commit -m "0.90.x: أزرار HDMI 1/2 تفتح إعدادات مدخلات التلفاز + شريط الإذاعة في الهيدر + زر تفعيل الدخول مكانه"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main; then
+              if git push; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 10
+          done
+          exit 1
