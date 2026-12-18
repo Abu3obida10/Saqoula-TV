@@ -79,6 +79,14 @@ internal fun isBlockedChannelLabel(raw: String?): Boolean {
     if (text.contains('·')) return true
     if (text.length > 60) return true
     if (text.startsWith("تقام مباراة")) return true
+    // 0.90.24: أي قناة محكومة ميتة/مش حقيقية تتشال من العرض
+    val lower = text.lowercase()
+    val deadWords = listOf(
+        "قناة ميتة", "ميتة", "ميت", "dead", "offline", "غير متاح", "متوقف",
+        "مغلق", "محذوف", "لا يعمل", "not available", "unknown", "undefined",
+    )
+    if (deadWords.any { word -> lower.contains(word) }) return true
+    if (Regex("(^|\\s)(ميت|ميتة|dead|offline)(\\s|$)").containsMatchIn(lower)) return true
     return false
 }
 
@@ -176,6 +184,7 @@ fun MatchChannelsScreen(
     }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     val current = fixture
     val channels = remember(current?.gameId, current?.channel, current?.channels) {
         current?.let { cleanMatchChannels(it) }.orEmpty()

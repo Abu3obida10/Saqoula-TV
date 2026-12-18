@@ -188,6 +188,7 @@ fun MatchesScreen(
     val dayOffset = MatchesUiMemory.dayOffset
     val allDays = MatchesUiMemory.allDays
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     var restorePending by remember { mutableStateOf(true) }
     var launchedOnce by remember { mutableStateOf(false) }
     val filterIndex = when {

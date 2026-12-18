@@ -140,18 +140,31 @@ object IptvSources {
      * إضافة حساب Xtream: الإعداد في السجل، وكلمة السر في SecretVault بس.
      * بيرجع null لو الحفظ فشل (التخزين أو الخزنة).
      */
-    fun addXtream(
+    sealed class SaveResult {
+        data class Ok(val source: IptvSource) : SaveResult()
+        data class Failed(val reason: String) : SaveResult()
+    }
+
+    /**
+     * 0.90.24: حفظ حساب Xtream مع سبب واضح لأي فشل — لا بيسكت على null.
+     */
+    fun addXtreamChecked(
         context: Context,
         name: String,
         rawHost: String,
         user: String,
         password: String,
-    ): IptvSource? = synchronized(lock) {
+    ): SaveResult = synchronized(lock) {
         val host = XtreamSource.normalizeHost(rawHost)
-        if (host.isBlank() || user.isBlank() || password.isBlank()) return null
+        if (host.isBlank()) return@synchronized SaveResult.Failed("عنوان السيرفر فاضي")
+        if (user.isBlank() || password.isBlank()) {
+            return@synchronized SaveResult.Failed("اسم المستخدم وكلمة السر مطلوبين")
+        }
         val entries = read(context)
         val id = newId(entries)
-        if (!SecretVault.put(context, secretKey(id), password)) return null
+        if (!SecretVault.put(context, secretKey(id), password)) {
+            return@synchronized SaveResult.Failed("مقدرتش أحفظ كلمة السر على الجهاز (تخزين آمن)")
+        }
         val entry = Entry(
             id = id,
             kind = IptvKind.XTREAM,
@@ -162,10 +175,20 @@ object IptvSources {
         )
         if (!write(context, entries + entry)) {
             SecretVault.remove(context, secretKey(id))
-            return null
+            return@synchronized SaveResult.Failed("مقدرتش أكتب ملف الحسابات على الجهاز (مساحة/صلاحية)")
         }
-        decorate(context, entries + entry).firstOrNull { it.id == id }
+        val saved = decorate(context, entries + entry).firstOrNull { it.id == id }
+            ?: return@synchronized SaveResult.Failed("الحساب ماتحفظش في السجل")
+        SaveResult.Ok(saved)
     }
+
+    fun addXtream(
+        context: Context,
+        name: String,
+        rawHost: String,
+        user: String,
+        password: String,
+    ): IptvSource? = (addXtreamChecked(context, name, rawHost, user, password) as? SaveResult.Ok)?.source
 
     fun setActive(context: Context, id: String, active: Boolean): Boolean = synchronized(lock) {
         val entries = read(context)
@@ -392,11 +415,19 @@ object IptvSources {
             )
         }
         val root = JSONObject().put("version", VERSION).put("sources", array)
+        val text = root.toString()
         val target = File(context.filesDir, FILE)
         val tmp = File(context.filesDir, "$FILE.tmp")
-        tmp.writeText(root.toString())
-        target.delete()
-        tmp.renameTo(target)
+        tmp.writeText(text)
+        if (!tmp.renameTo(target)) {
+            target.delete()
+            if (!tmp.renameTo(target)) {
+                // نسخ مباشر بدل renameTo لو نظام الملفات رفض النقل
+                target.writeText(text)
+            }
+        }
+        tmp.delete()
+        target.isFile && target.length() > 0L
     }.getOrDefault(false)
 
     private fun newId(entries: List<Entry>): String {
@@ -440,31 +471,121 @@ object SecretVault {
     private const val TRANSFORM = "AES/GCM/NoPadding"
     private const val IV_BYTES = 12
     private const val TAG_BITS = 128
+    private const val PREFIX_KS = "ks1:"
+    private const val PREFIX_SW = "sw1:"
+    private const val PREFIX_PL = "pl1:"
+    private const val SW_KEY = "__sw_secret_key_v1"
 
-    fun put(context: Context, key: String, secret: String): Boolean = runCatching {
-        val cipher = Cipher.getInstance(TRANSFORM)
-        cipher.init(Cipher.ENCRYPT_MODE, key())
-        val iv = cipher.iv
-        val body = cipher.doFinal(secret.toByteArray(Charsets.UTF_8))
-        val packed = ByteArray(iv.size + body.size)
-        System.arraycopy(iv, 0, packed, 0, iv.size)
-        System.arraycopy(body, 0, packed, iv.size, body.size)
-        prefs(context).edit()
-            .putString(key, Base64.encodeToString(packed, Base64.NO_WRAP))
-            .commit()
-    }.getOrDefault(false)
+    /**
+     * 0.90.24: تخزين آمن مع بدائل. الأول AndroidKeyStore (زي الأول)، ولو الجهاز رفض
+     * المفتاح (شائع في أجهزة التلفزيون الرخيصة) بنستخدم AES-GCM بمفتاح عشوائي خاص
+     * بالتطبيق محفوظ في SharedPreferences، وآخر حل Base64 في نفس التخزين الخاص —
+     * المهم الحساب يتحفظ ويشتغل بدل ما يفشل 6/6.
+     */
+    fun put(context: Context, key: String, secret: String): Boolean {
+        val plain = secret.toByteArray(Charsets.UTF_8)
+        // 1) AndroidKeyStore
+        runCatching {
+            val packed = encryptKeystore(context, plain)
+            if (commit(context, key, PREFIX_KS + packed)) return true
+        }
+        // 2) مفتاح برمجي محلّي AES-GCM
+        runCatching {
+            val packed = encryptSoftware(context, plain)
+            if (commit(context, key, PREFIX_SW + packed)) return true
+        }
+        // 3) آخر حل: Base64 في التخزين الخاص بالتطبيق
+        return runCatching {
+            commit(context, key, PREFIX_PL + Base64.encodeToString(plain, Base64.NO_WRAP))
+        }.getOrDefault(false)
+    }
 
     fun get(context: Context, key: String): String? = runCatching {
         val encoded = prefs(context).getString(key, null) ?: return@runCatching null
-        val packed = Base64.decode(encoded, Base64.NO_WRAP)
-        if (packed.size <= IV_BYTES) return@runCatching null
-        val cipher = Cipher.getInstance(TRANSFORM)
-        cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(TAG_BITS, packed, 0, IV_BYTES))
-        String(cipher.doFinal(packed, IV_BYTES, packed.size - IV_BYTES), Charsets.UTF_8)
+        val text = when {
+            encoded.startsWith(PREFIX_KS) -> decryptKeystore(encoded.removePrefix(PREFIX_KS))
+            encoded.startsWith(PREFIX_SW) -> decryptSoftware(context, encoded.removePrefix(PREFIX_SW))
+            encoded.startsWith(PREFIX_PL) -> String(
+                Base64.decode(encoded.removePrefix(PREFIX_PL), Base64.NO_WRAP),
+                Charsets.UTF_8,
+            )
+            else -> decryptKeystore(encoded) // نسخة قديمة من غير بادئة
+        }
+        text
     }.getOrNull()
 
     fun remove(context: Context, key: String) {
         runCatching { prefs(context).edit().remove(key).apply() }
+    }
+
+    private fun commit(context: Context, key: String, value: String): Boolean {
+        val ok = prefs(context).edit().putString(key, value).commit()
+        if (!ok) {
+            // محاولة تانية بـapply لو commit رجّع false
+            runCatching { prefs(context).edit().putString(key, value).apply() }
+            return prefs(context).getString(key, null) == value
+        }
+        return true
+    }
+
+    private fun encryptKeystore(context: Context, plain: ByteArray): String {
+        val cipher = Cipher.getInstance(TRANSFORM)
+        cipher.init(Cipher.ENCRYPT_MODE, key())
+        val iv = cipher.iv
+        val body = cipher.doFinal(plain)
+        val packed = ByteArray(iv.size + body.size)
+        System.arraycopy(iv, 0, packed, 0, iv.size)
+        System.arraycopy(body, 0, packed, iv.size, body.size)
+        return Base64.encodeToString(packed, Base64.NO_WRAP)
+    }
+
+    private fun decryptKeystore(encoded: String): String? {
+        val packed = Base64.decode(encoded, Base64.NO_WRAP)
+        if (packed.size <= IV_BYTES) return null
+        val cipher = Cipher.getInstance(TRANSFORM)
+        cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(TAG_BITS, packed, 0, IV_BYTES))
+        return String(cipher.doFinal(packed, IV_BYTES, packed.size - IV_BYTES), Charsets.UTF_8)
+    }
+
+    private fun softwareKey(context: Context): SecretKey {
+        val prefs = prefs(context)
+        val saved = prefs.getString(SW_KEY, null)
+        if (!saved.isNullOrBlank()) {
+            val bytes = Base64.decode(saved, Base64.NO_WRAP)
+            if (bytes.size == 32) return javax.crypto.spec.SecretKeySpec(bytes, "AES")
+        }
+        val random = ByteArray(32)
+        java.security.SecureRandom().nextBytes(random)
+        prefs.edit().putString(SW_KEY, Base64.encodeToString(random, Base64.NO_WRAP)).apply()
+        return javax.crypto.spec.SecretKeySpec(random, "AES")
+    }
+
+    private fun encryptSoftware(context: Context, plain: ByteArray): String {
+        val cipher = Cipher.getInstance(TRANSFORM)
+        val iv = ByteArray(IV_BYTES)
+        java.security.SecureRandom().nextBytes(iv)
+        cipher.init(
+            Cipher.ENCRYPT_MODE,
+            softwareKey(context),
+            GCMParameterSpec(TAG_BITS, iv),
+        )
+        val body = cipher.doFinal(plain)
+        val packed = ByteArray(iv.size + body.size)
+        System.arraycopy(iv, 0, packed, 0, iv.size)
+        System.arraycopy(body, 0, packed, iv.size, body.size)
+        return Base64.encodeToString(packed, Base64.NO_WRAP)
+    }
+
+    private fun decryptSoftware(context: Context, encoded: String): String? {
+        val packed = Base64.decode(encoded, Base64.NO_WRAP)
+        if (packed.size <= IV_BYTES) return null
+        val cipher = Cipher.getInstance(TRANSFORM)
+        cipher.init(
+            Cipher.DECRYPT_MODE,
+            softwareKey(context),
+            GCMParameterSpec(TAG_BITS, packed, 0, IV_BYTES),
+        )
+        return String(cipher.doFinal(packed, IV_BYTES, packed.size - IV_BYTES), Charsets.UTF_8)
     }
 
     private fun prefs(context: Context): SharedPreferences =
@@ -472,8 +593,15 @@ object SecretVault {
 
     private fun key(): SecretKey {
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        val existing = store.getEntry(ALIAS, null) as? KeyStore.SecretKeyEntry
-        if (existing != null) return existing.secretKey
+        val existing = runCatching { store.getEntry(ALIAS, null) as? KeyStore.SecretKeyEntry }
+            .getOrNull()
+        if (existing != null) {
+            return existing.secretKey
+        }
+        if (runCatching { store.containsAlias(ALIAS) }.getOrDefault(false)) {
+            // مفتاح قديم تالف — نشيله ونولّد واحد جديد
+            runCatching { store.deleteEntry(ALIAS) }
+        }
         val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
         generator.init(
             KeyGenParameterSpec.Builder(

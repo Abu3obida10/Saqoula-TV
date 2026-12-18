@@ -525,12 +525,13 @@ object IslandEngine {
         }
         val scorer = PlayerNames.arabic(event.player) ?: arabic(event.player)
         val assist = PlayerNames.arabic(event.partner) ?: arabic(event.partner)
+        val teamName = if (event.side == MatchEventSide.HOME) fixture.homeName else fixture.awayName
         return IslandAlert(
             id = "${fixture.gameId ?: fixture.key}_${eventKey(event)}",
             kind = IslandKind.GOAL,
             priority = 1,
             title = "هدف! ⚽ ${scorer ?: "لاعب"} (د ${event.minuteLabel})",
-            detail = assist?.let { "صناعة: $it" } ?: "${fixture.homeName} × ${fixture.awayName}",
+            detail = listOfNotNull(teamName, assist?.let { "صناعة: $it" }).joinToString(" · "),
             icon = "⚽",
             score = scoreText,
             homeLogo = fixture.logoOf(true),
@@ -553,19 +554,20 @@ object IslandEngine {
     ): IslandAlert {
         val scorer = arabic(goal.playerAr) ?: PlayerNames.arabic(goal.player) ?: arabic(goal.player)
         val assist = arabic(goal.assistAr) ?: PlayerNames.arabic(goal.assist) ?: arabic(goal.assist)
+        val teamName = if (goal.home) fixture.homeName else fixture.awayName
         return IslandAlert(
             id = "${fixture.gameId ?: fixture.key}_goal_${goal.minute}",
             kind = IslandKind.GOAL,
             priority = 1,
             title = "هدف! ⚽ ${scorer ?: "لاعب"} (د ${goal.minute})",
-            detail = assist?.let { "صناعة: $it" } ?: "${fixture.homeName} × ${fixture.awayName}",
+            detail = listOfNotNull(teamName, assist?.let { "صناعة: $it" }).joinToString(" · "),
             icon = "⚽",
             score = scoreText,
             homeLogo = fixture.logoOf(true),
             awayLogo = fixture.logoOf(false),
             player = scorer,
             partner = assist,
-            playerPhoto = goal.image ?: photoOf(fixture, goal.assist),
+            playerPhoto = goal.image ?: photoOf(fixture, goal.player),
             partnerPhoto = photoOf(fixture, goal.assist),
             route = route,
             holdUntil = nowMs + LIVE_HOLD_MS,

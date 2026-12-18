@@ -299,7 +299,7 @@ private fun IslandPill(
                 Text(
                     text = line,
                     color = IslandInk,
-                    fontSize = 15.sp,
+                    fontSize = if (live) 13.sp else 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
