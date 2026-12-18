@@ -123,7 +123,8 @@ fun MatchChannelsScreen(
         val found = runCatching {
             RemoteData.fixtures().orEmpty().firstOrNull { MatchAlerts.fixtureKey(it) == fixtureKey }
         }.getOrNull()
-        fixture = found
+        val centerFound = runCatching { com.saqoula.tv.data.MatchCenterSource.lookup(found) }.getOrNull()
+        fixture = if (found != null && centerFound != null) found.withMatchCenter(centerFound) else found
         loading = false
     }
 

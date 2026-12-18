@@ -193,8 +193,7 @@ object MatchAlerts {
         val text = buildString {
             append("بتبدأ بعد $minutesBefore دقيقة")
             if (time.isNotBlank()) append(" • $time")
-            append(" • القناة: ")
-            append(channel ?: "لم يُعلن")
+            if (channel != null) append(" • القناة: $channel")
         }
 
         val alert = MatchAlert(
