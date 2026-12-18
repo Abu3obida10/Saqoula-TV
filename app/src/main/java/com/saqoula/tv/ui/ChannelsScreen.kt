@@ -96,7 +96,7 @@ import kotlinx.coroutines.launch
  * شريط واحد أفقي، والبحث فيه debounce 250ms عشان ما يعلقش على الجهاز.
  */
 
-private val ChannelsHeaderHeight = 46.dp
+private val ChannelsHeaderHeight = 44.dp
 private val ChannelsRowHeight = 56.dp
 private val ChannelsLogoSize = 30.dp
 private val ChannelsBarHeight = 30.dp

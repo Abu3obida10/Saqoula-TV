@@ -85,7 +85,7 @@ import kotlinx.coroutines.coroutineScope
  */
 
 // مقاسات الشاشة (أرقام صاحب المشروع بالحرف).
-private val HeaderHeight = 46.dp
+private val HeaderHeight = 44.dp
 private val ColumnHeaderHeight = 22.dp
 private val BandGap = SaqoulaSpace.S4
 private val TabsGap = 2.dp

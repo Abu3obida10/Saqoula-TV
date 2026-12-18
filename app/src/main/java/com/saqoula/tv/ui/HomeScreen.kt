@@ -373,6 +373,9 @@ private data class MenuItem(val title: String, val ready: Boolean, val route: St
 // 0.79.0: الدرج قصير وواضح — 13 مدخل بس. الترتيب والهدافين والأهداف والاسيست
 // موجودين في تبويبات «كل المباريات»، وفحص النظام جوه الإعدادات، والمنصات وIPTV
 // والأذكار ليها مداخل جوه شاشاتها. «الرئيسية» من غير مسار: بتقفل الدرج وبترجع للرئيسية.
+// 0.90.3: الدرج 13 مدخل بس — «الإنشاء والابتهالات» و«المشغل الصوتي» اتشالوا منه؛
+// «الإنشاء والابتهالات» تبويب جوه شاشات الدين، والمشغل الصوتي بيفتح من جوه
+// شاشات القرآن/القرّاء/الإذاعات/الابتهالات بس.
 private val menuItems = listOf(
     MenuItem("الرئيسية", ready = true),
     MenuItem("المفضلة", ready = true, route = "favorites"),
@@ -383,8 +386,6 @@ private val menuItems = listOf(
     MenuItem("القرّاء", ready = true, route = "reciters"),
     MenuItem("الابتهالات", ready = true, route = "ibtihalat"),
     MenuItem("الإذاعات", ready = true, route = "radio"),
-    MenuItem("الإنشاء والابتهالات", ready = true, route = "waaz"),
-    MenuItem("المشغل الصوتي", ready = true, route = "audioplayer"),
     MenuItem("الوسائط", ready = true, route = "media"),
     MenuItem("التطبيقات", ready = true, route = "apps"),
     MenuItem("الإعدادات", ready = true, route = "settings"),

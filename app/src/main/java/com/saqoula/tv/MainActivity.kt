@@ -622,11 +622,8 @@ private fun SaqoulaApp() {
             // 0.64.0: مسارات شاشات الصوت التانية — كانت بترجع null فالضغطة مالهاش أثر.
             "reciters" -> Screen.Reciters
             "waaz" -> Screen.Waaz
-            // 0.88.7: مدخل «المشغل الصوتي» من الدرج — شاشة المشغل الموحّد مباشرة.
-            "audioplayer" -> {
-                if (screen != Screen.AudioPlayer) audioReturn = screen
-                Screen.AudioPlayer
-            }
+            // 0.90.3: «المشغل الصوتي» اتشال من الدرج — بيفتح من جوه شاشات الدين بس
+            // (AudioPlayback.requestOpenPlayer)، فمفيش مسار مباشر ليه من openRoute.
             "settings" -> Screen.Settings
             "diagnostics" -> Screen.Diagnostics
             "about" -> Screen.About
