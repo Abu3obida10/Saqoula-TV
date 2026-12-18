@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-18T18:34:02.597129+02:00",
+  "updated_at": "2026-12-18T22:50:18.224024+02:00",
   "results": {
     "window_days": 4,
     "window_from": "2026-12-14",
     "window_to": "2026-12-18",
-    "matches": 62,
-    "competitions": 9,
-    "with_score": 62,
-    "with_goals": 60,
-    "goals_total": 227,
-    "with_assist": 141,
-    "with_penalty": 35,
+    "matches": 65,
+    "competitions": 10,
+    "with_score": 65,
+    "with_goals": 63,
+    "goals_total": 239,
+    "with_assist": 150,
+    "with_penalty": 36,
     "with_cards": 56,
     "cards_total": 268,
     "with_substitutions": 60,
     "substitutions_total": 567,
     "with_statistics": 60,
     "with_possession": 60,
-    "with_channel": 59,
-    "with_commentator": 53,
-    "with_satellites": 45,
-    "with_referee": 62,
-    "with_referee_ar": 61,
-    "with_venue": 62,
+    "with_channel": 62,
+    "with_commentator": 55,
+    "with_satellites": 48,
+    "with_referee": 65,
+    "with_referee_ar": 62,
+    "with_venue": 65,
     "with_attendance": 10,
-    "with_lineup": 1,
-    "with_logos": 62,
+    "with_lineup": 5,
+    "with_logos": 65,
     "complete": 57,
     "by_competition": [
       {
@@ -49,7 +49,7 @@
       },
       {
         "competition_ar": "الدوري السعودي",
-        "count": 8,
+        "count": 9,
         "rounds": [
           16
         ]
@@ -60,15 +60,23 @@
         "rounds": []
       },
       {
+        "competition_ar": "الدوري الإيطالي",
+        "count": 3,
+        "rounds": [
+          15,
+          16
+        ]
+      },
+      {
         "competition_ar": "كأس إيطاليا",
         "count": 2,
         "rounds": []
       },
       {
-        "competition_ar": "الدوري الإيطالي",
-        "count": 2,
+        "competition_ar": "دوري أبطال أفريقيا",
+        "count": 1,
         "rounds": [
-          15
+          3
         ]
       },
       {
@@ -94,10 +102,10 @@
     "matches": 67,
     "competitions": 10,
     "with_channel": 67,
-    "with_commentator": 17,
+    "with_commentator": 24,
     "with_satellites": 52,
-    "with_expected_lineups": 45,
-    "with_starters": 31,
+    "with_expected_lineups": 61,
+    "with_starters": 46,
     "with_venue": 54,
     "with_referee": 31,
     "with_logos": 67,

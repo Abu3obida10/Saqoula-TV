@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T18:33:01.618346+02:00",
+  "updated_at": "2026-12-18T22:49:35.078797+02:00",
   "note": "أسماء المعلقين والحكام والملاعب من مصادر نصية — مفيش تخمين",
   "entries": {
     "4886862": {
@@ -516,7 +516,10 @@
       "venue_ar_proof": "https://www.365scores.com/ar/football/game/4755309",
       "referee": "Gerach T.",
       "referee_source": "browser-flashscore",
-      "referee_proof": "https://www.flashscore.com/match/football/bayern-munich-nVp0wiqd/werder-bremen-Ig1f1fy3/"
+      "referee_proof": "https://www.flashscore.com/match/football/bayern-munich-nVp0wiqd/werder-bremen-Ig1f1fy3/",
+      "commentator_ar": "عصام عبده",
+      "commentator_ar_source": "telegram:@magicoo3",
+      "commentator_ar_proof": "https://t.me/magicoo3/36736"
     },
     "4732586": {
       "venue": "Stadio Ettore Giardiniero - Via del Mare",

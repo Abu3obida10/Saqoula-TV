@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-18T18:28:57.731604+02:00",
+  "updated_at": "2026-12-18T22:45:28.840356+02:00",
   "window_hours": {
     "before": 6.0,
     "after": 4.0
   },
-  "candidates": 7,
-  "matched": 4,
-  "summaries": 4,
-  "filled": 1,
-  "complete": 1,
+  "candidates": 5,
+  "matched": 3,
+  "summaries": 3,
+  "filled": 3,
+  "complete": 3,
   "http_statuses": [
     200
   ],
@@ -46,21 +46,7 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401874996",
       "status": 200,
       "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"113\",\"uid\":\"s:600~t:113\",\"slug\":\"ita.lecce\",\"location\":\"Lecce\",\"name\":\"Lecce\",\"abbreviation\":\"LEC\",\"displayName\":\"Lecce\",\"shortDisplayName\":\"Lecce\",\"color\":\"FCED0B\",\"alternateColor\":\"08305d\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/113.png\"},\"statisti"
-    },
-    {
-      "endpoint": "scoreboard:ksa.1:20261218",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261218",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"leagues\":[{\"id\":\"21231\",\"uid\":\"s:600~l:21231\",\"name\":\"Saudi Pro League\",\"abbreviation\":\"Saudi Pro League\",\"midsizeName\":\"KSA.1\",\"slug\":\"ksa.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-07-01T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Saudi Pro League\",\"type\":{\"id\":\"1\",\"type\":14436,"
-    },
-    {
-      "endpoint": "summary:ksa.1:401900849",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/summary?event=401900849",
-      "status": 200,
-      "json": true,
-      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"21829\",\"uid\":\"s:600~t:21829\",\"slug\":\"al_khaleej\",\"location\":\"Al Khaleej\",\"name\":\"Al Khaleej\",\"abbreviation\":\"KHA\",\"displayName\":\"Al Khaleej\",\"shortDisplayName\":\"Al Khaleej\",\"color\":\"196F3D\",\"alternateColor\":\"FFEE58\",\"logo\":\"https://a.espncdn.com/i/teamlogos/socce"
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"113\",\"uid\":\"s:600~t:113\",\"slug\":\"ita.lecce\",\"location\":\"Lecce\",\"name\":\"Lecce\",\"abbreviation\":\"LEC\",\"displayName\":\"Lecce\",\"shortDisplayName\":\"Lecce\",\"color\":\"FCED0B\",\"alternateColor\":\"08305d\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/113.png\",\"uniform\":"
     },
     {
       "endpoint": "scoreboard:uefa.champions:20261218",

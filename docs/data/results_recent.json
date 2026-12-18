@@ -1,112 +1,649 @@
 {
-  "updated_at": "2026-12-18T22:37:17.637752+02:00",
+  "updated_at": "2026-12-18T22:50:16.825623+02:00",
   "window_days": 4,
   "window_from": "2026-12-14",
   "window_to": "2026-12-18",
   "source": "365scores.com + madrid-live worker + 365scores (details) + yallakora.com + live-feed.net + madrid-live worker (channels)",
-  "count": 66,
+  "count": 65,
   "competitions": [
-    "دوري المؤتمر الأوروبي",
-    "كأس ملك إسبانيا",
-    "الدوري المصري",
-    "الدوري السعودي",
-    "كأس الرابطة الإنجليزية",
     "الدوري الإيطالي",
-    "كأس إيطاليا",
-    "الدوري الإنجليزي",
     "دوري أبطال أفريقيا",
+    "الدوري السعودي",
+    "دوري المؤتمر الأوروبي",
+    "كأس الرابطة الإنجليزية",
+    "كأس ملك إسبانيا",
+    "كأس إيطاليا",
+    "الدوري المصري",
+    "الدوري الإنجليزي",
     "الدوري الإسباني"
   ],
   "by_competition": [
     {
       "competition_ar": "دوري المؤتمر الأوروبي",
-      "count": 18
+      "count": 18,
+      "rounds": [
+        6
+      ]
     },
     {
       "competition_ar": "كأس ملك إسبانيا",
-      "count": 16
+      "count": 16,
+      "rounds": []
     },
     {
       "competition_ar": "الدوري المصري",
-      "count": 10
+      "count": 10,
+      "rounds": [
+        11
+      ]
     },
     {
       "competition_ar": "الدوري السعودي",
-      "count": 9
+      "count": 9,
+      "rounds": [
+        16
+      ]
     },
     {
       "competition_ar": "كأس الرابطة الإنجليزية",
-      "count": 4
+      "count": 4,
+      "rounds": []
     },
     {
       "competition_ar": "الدوري الإيطالي",
-      "count": 3
+      "count": 3,
+      "rounds": [
+        15,
+        16
+      ]
     },
     {
       "competition_ar": "كأس إيطاليا",
-      "count": 2
-    },
-    {
-      "competition_ar": "الدوري الإنجليزي",
-      "count": 2
+      "count": 2,
+      "rounds": []
     },
     {
       "competition_ar": "دوري أبطال أفريقيا",
-      "count": 1
+      "count": 1,
+      "rounds": [
+        3
+      ]
+    },
+    {
+      "competition_ar": "الدوري الإنجليزي",
+      "count": 1,
+      "rounds": [
+        15
+      ]
     },
     {
       "competition_ar": "الدوري الإسباني",
-      "count": 1
+      "count": 1,
+      "rounds": [
+        16
+      ]
     }
   ],
   "matches": [
     {
-      "game_id": "espn-401875016",
-      "espn_id": "401875016",
+      "game_id": 4732588,
       "competition": "Serie A",
       "competition_ar": "الدوري الإيطالي",
       "country_ar": "إيطاليا",
+      "round": 16,
+      "stage": null,
       "home": "Frosinone",
       "away": "Lazio",
       "home_ar": "فروزينوني",
       "away_ar": "لاتسيو",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-      "kickoff": "2026-12-18T17:30:00+00:00",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/254",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/236",
+      "kickoff": "2026-12-18T19:30:00+02:00",
       "status": "finished",
       "home_score": 2,
       "away_score": 6,
       "venue": "Stadio Benito Stirpe",
       "venue_ar": "ملعب بينيتو ستيربي",
-      "channel": null,
-      "source": "espn",
-      "referee": null,
-      "channel_ar": null,
-      "goals": []
+      "referee": "Simone Sozza",
+      "referee_ar": "سيموني سوزا",
+      "attendance": null,
+      "channel": "Starz Play App",
+      "channel_ar": "تطبيق ستارز بلاي",
+      "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "عبدالله السعدي",
+      "commentator_ar": "عبدالله السعدي",
+      "satellites": [
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 10721.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": null,
+          "transponder_id": "eutelsat-16d-107210h",
+          "primary": true
+        },
+        {
+          "satellite": "Hispasat 30W-5",
+          "position": "30.0W",
+          "frequency": 12398.8,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3",
+          "service_name": null,
+          "transponder_id": "hispasat-30w-5-123988h",
+          "primary": true
+        },
+        {
+          "satellite": "Thor 6",
+          "position": "0.8W",
+          "frequency": 12687.3,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S",
+          "encryption": "encrypted",
+          "service_name": "Digi Sport 2",
+          "transponder_id": "intelsat-10-02-126873h",
+          "primary": true
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 10796.0,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "5/6",
+          "standard": null,
+          "encryption": "Conax Irdeto 2 Mediaguard 3 Nagravision 3 Viaccess 3.0",
+          "service_name": "Eleven Sports 1 HD",
+          "transponder_id": "hot-bird-13g-107958v",
+          "primary": true
+        },
+        {
+          "satellite": "Thor 6",
+          "position": "0.8W",
+          "frequency": 12475.8,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 11938.4,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": "5/6",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2",
+          "service_name": "Magenta Sport 5",
+          "transponder_id": "hot-bird-13f-119384h",
+          "primary": true
+        },
+        {
+          "satellite": "Thor 6",
+          "position": "0.8W",
+          "frequency": 11958.0,
+          "polarity": "V",
+          "symbol_rate": 28000,
+          "fec": "7/8",
+          "standard": "DVB-S",
+          "encryption": "ConaxCryptoworksIrdeto 2Nagravision 3",
+          "service_name": "Match4",
+          "transponder_id": "thor-6-119580v",
+          "primary": true
+        },
+        {
+          "satellite": "Hot Bird 13G",
+          "position": "13.0E",
+          "frequency": 12666.5,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "encrypted",
+          "service_name": "MAX Sport 3 HD",
+          "transponder_id": "hot-bird-13f-126665v",
+          "primary": true
+        },
+        {
+          "satellite": "Hellas Sat 3",
+          "position": "39.0E",
+          "frequency": 12156.3,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": "5/6",
+          "standard": "DVB-S2",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false
+        },
+        {
+          "satellite": "Thor 6",
+          "position": "0.8W",
+          "frequency": 12723.3,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S",
+          "encryption": "encrypted",
+          "service_name": "Prima Sport 2",
+          "transponder_id": "intelsat-10-02-127233h",
+          "primary": true
+        },
+        {
+          "satellite": "Hellas Sat 3",
+          "position": "39.0E",
+          "frequency": 12565.6,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": "7/8",
+          "standard": "DVB-S",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false
+        },
+        {
+          "satellite": "Hot Bird 13G",
+          "position": "13.0E",
+          "frequency": 11957.3,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S",
+          "encryption": "encrypted",
+          "service_name": "Sky Sport Calcio HD",
+          "transponder_id": "hot-bird-13f-119573v",
+          "primary": true
+        },
+        {
+          "satellite": "Hispasat 30W-5",
+          "position": "30.0W",
+          "frequency": 12360.3,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3",
+          "service_name": "Sport TV 1 HD",
+          "transponder_id": "hispasat-30w-5-123603h",
+          "primary": true
+        },
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 11231.3,
+          "polarity": "V",
+          "symbol_rate": 42000,
+          "fec": "5/6",
+          "standard": "DVB-S2",
+          "encryption": "Irdeto 2VideoGuard",
+          "service_name": "Sport TV 1",
+          "transponder_id": "eutelsat-16d-112313v",
+          "primary": false
+        },
+        {
+          "satellite": "Thor 6",
+          "position": "0.8W",
+          "frequency": 10778.3,
+          "polarity": "H",
+          "symbol_rate": 25000,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "ConaxNagravision 3VideoGuard",
+          "service_name": "TV4 Sportkanalen HD",
+          "transponder_id": "thor-6-107783h",
+          "primary": true
+        },
+        {
+          "satellite": "Eutelsat 16D",
+          "position": "16.0E",
+          "frequency": 10804.0,
+          "polarity": "H",
+          "symbol_rate": 29950,
+          "fec": "2/3",
+          "standard": "DVB-S2",
+          "encryption": "encrypted",
+          "service_name": "Tring Sport 1 HD",
+          "transponder_id": "eutelsat-16d-108040h",
+          "primary": true
+        },
+        {
+          "satellite": "Astra 3C",
+          "position": "23.5E",
+          "frequency": 12129.1,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Mediaguard 3 Nagravision 3 Viaccess 5.0",
+          "service_name": "Ziggo Sport 2",
+          "transponder_id": "astra-3c-121291v",
+          "primary": true
+        }
+      ],
+      "goals": [
+        {
+          "minute": 29,
+          "added_time": null,
+          "team": "away",
+          "player": "Fisayo Dele-Bashiru",
+          "player_ar": null,
+          "assist": "Gustav Isaksen",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 44,
+          "added_time": null,
+          "team": "away",
+          "player": "Gustav Isaksen",
+          "player_ar": null,
+          "assist": "Fisayo Dele-Bashiru",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 46,
+          "added_time": null,
+          "team": "away",
+          "player": "Nicolo Rovella",
+          "player_ar": null,
+          "assist": null,
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 55,
+          "added_time": null,
+          "team": "away",
+          "player": "Nicolo Rovella",
+          "player_ar": null,
+          "assist": "Nuno Tavares",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 63,
+          "added_time": null,
+          "team": "away",
+          "player": "Mattia Zaccagni",
+          "player_ar": null,
+          "assist": "Davide Frattesi",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 64,
+          "added_time": null,
+          "team": "away",
+          "player": "Davide Frattesi",
+          "player_ar": null,
+          "assist": null,
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 82,
+          "added_time": null,
+          "team": "home",
+          "player": "Antonio Raimondo",
+          "player_ar": null,
+          "assist": null,
+          "penalty": true,
+          "own_goal": false
+        },
+        {
+          "minute": 86,
+          "added_time": null,
+          "team": "home",
+          "player": "Romano Schmid",
+          "player_ar": null,
+          "assist": "Alessio Zerbin",
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
+      "cards": [],
+      "substitutions": [],
+      "statistics": null,
+      "lineup": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-3-3",
+        "home_starters": 11,
+        "away_starters": 11,
+        "status": "مؤكد"
+      },
+      "source": "365scores.com",
+      "details_source": "game_details.json",
+      "details_checked_at": "2026-12-18T22:44:59.204775+02:00"
     },
     {
-      "game_id": "espn-401932134",
-      "espn_id": "401932134",
-      "competition": "CAF Champions League",
+      "game_id": 4886669,
+      "competition": "CAF Champions League - Group Stage",
       "competition_ar": "دوري أبطال أفريقيا",
       "country_ar": "أفريقيا",
-      "home": "Pyramids FC",
+      "round": 3,
+      "stage": "Group Stage",
+      "home": "Pyramids",
       "away": "Al Hilal Omdurman",
       "home_ar": "بيراميدز",
       "away_ar": "الهلال السوداني",
-      "home_logo": null,
-      "away_logo": null,
-      "kickoff": "2026-12-18T16:00:00+00:00",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/22143",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/12778",
+      "kickoff": "2026-12-18T18:00:00+02:00",
       "status": "finished",
       "home_score": 1,
       "away_score": 1,
-      "venue": "30 June Stadium",
-      "venue_ar": null,
-      "channel": null,
-      "source": "espn",
-      "referee": null,
-      "channel_ar": null,
-      "goals": []
+      "venue": "30 June Air Defence Stadium",
+      "venue_ar": "استاد 30 يونيو",
+      "referee": "Jean-Jacques Ngambo Ndala",
+      "referee_ar": "جان جاك نجامبو ندالا",
+      "attendance": null,
+      "channel": "beIN SPORTS 1",
+      "channel_ar": "بي إن سبورت 1",
+      "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "جواد بدة",
+      "commentator_ar": "جواد بدة",
+      "satellites": [
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 1 HD",
+          "transponder_id": "eutelsat-8-west-b-110128h",
+          "primary": true
+        },
+        {
+          "satellite": "Astra 1N",
+          "position": "19.2E",
+          "frequency": 12168.7,
+          "polarity": "V",
+          "symbol_rate": 29700,
+          "fec": "2/3",
+          "standard": "DVB-S2",
+          "encryption": "Nagravision 3 Viaccess 4.0",
+          "service_name": "BeIN Sport 1 HD",
+          "transponder_id": "astra-1n-121687v",
+          "primary": false
+        },
+        {
+          "satellite": "Es'hail-2",
+          "position": "26.0E",
+          "frequency": 10810.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "beIN Sports 1 HD",
+          "transponder_id": "es-hail-2-108100h",
+          "primary": false
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245.2,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": "BeIN Sport 1 HD",
+          "transponder_id": "eutelsat-7-west-a-122452v",
+          "primary": false
+        }
+      ],
+      "goals": [
+        {
+          "minute": 12,
+          "added_time": null,
+          "team": "home",
+          "player": "Ahmed Samy",
+          "player_ar": null,
+          "assist": "Mohamed Chibi",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 30,
+          "added_time": null,
+          "team": "away",
+          "player": "Ahmed Moctar",
+          "player_ar": null,
+          "assist": "Adama Coulibaly",
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
+      "cards": [],
+      "substitutions": [],
+      "statistics": null,
+      "lineup": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-4-2",
+        "home_starters": 11,
+        "away_starters": 11,
+        "status": "مؤكد"
+      },
+      "source": "365scores.com",
+      "details_source": "game_details.json",
+      "details_checked_at": "2026-12-18T22:44:59.204775+02:00"
+    },
+    {
+      "game_id": 4789393,
+      "competition": "Saudi League",
+      "competition_ar": "الدوري السعودي",
+      "country_ar": "السعودية",
+      "round": 16,
+      "stage": null,
+      "home": "Al Taawoun",
+      "away": "Al Faysaly",
+      "home_ar": "التعاون",
+      "away_ar": "الفيصلي",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8941",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8949",
+      "kickoff": "2026-12-18T16:45:00+02:00",
+      "status": "finished",
+      "home_score": 2,
+      "away_score": 0,
+      "venue": "King Abdullah Sport City Stadium",
+      "venue_ar": "مدينة الملك عبدالله الرياضية",
+      "referee": "Abdulsamad Bakri",
+      "referee_ar": "عبد الصمد بكري",
+      "attendance": null,
+      "channel": "ثمانية 1",
+      "channel_ar": "ثمانية 1",
+      "channel_en": "Thmanyah.1",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": null,
+      "commentator_ar": null,
+      "satellites": [
+        {
+          "satellite": "Arabsat Badr 8",
+          "position": "26.0E",
+          "frequency": 11919.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "clear",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true
+        },
+        {
+          "satellite": "Badr 8",
+          "position": "26.0E",
+          "frequency": 12016.2,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "3/4",
+          "standard": "DVB-S2",
+          "encryption": "Clear",
+          "service_name": "Thmanyah 1",
+          "transponder_id": "badr-8-120162v",
+          "primary": true
+        }
+      ],
+      "goals": [
+        {
+          "minute": 45,
+          "added_time": null,
+          "team": "home",
+          "player": "Younes El Bahraoui",
+          "player_ar": null,
+          "assist": "Faris Al-Ghamdi",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 49,
+          "added_time": null,
+          "team": "home",
+          "player": "Younes El Bahraoui",
+          "player_ar": null,
+          "assist": "Abderrazak Hamdallah",
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
+      "cards": [],
+      "substitutions": [],
+      "statistics": null,
+      "lineup": {
+        "home_formation": "4-3-3",
+        "away_formation": "4-3-3",
+        "home_starters": 11,
+        "away_starters": 11,
+        "status": "مؤكد"
+      },
+      "source": "365scores.com",
+      "details_source": "game_details.json",
+      "details_checked_at": "2026-12-18T22:44:59.204775+02:00"
     },
     {
       "game_id": 4789396,
@@ -129,9 +666,12 @@
       "venue_ar": "استاد الأمير محمد بن فهد",
       "referee": "Sami Al Jurays",
       "referee_ar": "سامي الجريس",
+      "attendance": null,
       "channel": "ثمانية 2",
       "channel_ar": "ثمانية 2",
       "channel_en": "Thmanyah.2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -253,33 +793,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز الدرعية على الخليج 5-1 — الأهداف: Enzo Millot (2') الدرعية، Darwin Nunez (37') الدرعية، Darwin Nunez (39') الدرعية، Joshua King (53') الخليج، Idrissa Gueye (59') الدرعية، Darwin Nunez (64') الدرعية",
-      "espn_id": "401900849"
-    },
-    {
-      "game_id": "espn-401900846",
-      "espn_id": "401900846",
-      "competition": "Saudi League",
-      "competition_ar": "الدوري السعودي",
-      "country_ar": "السعودية",
-      "home": "Al Taawoun",
-      "away": "Al Faisaly",
-      "home_ar": "التعاون",
-      "away_ar": "الفيصلي",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png",
-      "kickoff": "2026-12-18T14:45:00+00:00",
-      "status": "finished",
-      "home_score": 2,
-      "away_score": 0,
-      "venue": "Al Taawon Club Stadium",
-      "venue_ar": null,
-      "channel": null,
-      "source": "espn",
-      "referee": null,
-      "channel_ar": null,
-      "goals": []
+      ]
     },
     {
       "game_id": 4828834,
@@ -302,9 +816,12 @@
       "venue_ar": "الملعب الأولمبي سبيروس لويس",
       "referee": "Miloš Milanović",
       "referee_ar": "ميلوش ميلانوفيتش",
+      "attendance": null,
       "channel": "beIN SPORTS 3",
       "channel_ar": "بي إن سبورت 3",
       "channel_en": "beIN SPORTS 3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "حسن العيدروس",
       "commentator_ar": "حسن العيدروس",
       "satellites": [
@@ -513,9 +1030,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل باناثينايكوس مع برايتون 1-1 — الأهداف: Charalampos Kostoulas (32') برايتون، Facundo Pellistri (62') باناثينايكوس",
-      "espn_id": "401915616"
+      ]
     },
     {
       "game_id": 4828835,
@@ -538,9 +1053,12 @@
       "venue_ar": "ملعب براغا البلدي",
       "referee": "Martin Matoša",
       "referee_ar": "مارتن ماتوسا",
+      "attendance": null,
       "channel": "beIN Sports MENA 6",
       "channel_ar": "بي إن سبورت 6",
       "channel_en": "beIN Sports MENA 6",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "نوفل باشي",
       "commentator_ar": "نوفل باشي",
       "satellites": [
@@ -804,9 +1322,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز براغا على إغناتيا 4-2 — الأهداف: Pau Victor (9') براغا، Diogo Travassos (32') براغا، Daniel Adjessa (35') إغناتيا، Ildi Gruda (41') إغناتيا، Gabriel Silva (54') براغا، Ricardo Horta (68') براغا",
-      "espn_id": "401915614"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828836,
@@ -829,9 +1345,12 @@
       "venue_ar": "ألفاميغا ستاديوم",
       "referee": "Juan Martínez",
       "referee_ar": "خوان مارتينيز",
+      "attendance": null,
       "channel": "بي إن سبورت إكسترا 2",
       "channel_ar": "بي إن سبورت إكسترا 2",
       "channel_en": "beIN Sports Xtra 2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "سمير اليعقوبي",
       "commentator_ar": "سمير اليعقوبي",
       "satellites": [
@@ -1052,9 +1571,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز هارتس على بافوس 2-0 — الأهداف: Cláudio Braga (7' ض.ج) هارتس، Rogers Mato (86') هارتس",
-      "espn_id": "401915617"
+      ]
     },
     {
       "game_id": 4828837,
@@ -1077,9 +1594,12 @@
       "venue_ar": "المركب الرياضي في كرايوفا",
       "referee": "Damian Sylwestrzak",
       "referee_ar": "داميان سيلويسترزاك",
+      "attendance": null,
       "channel": "beIN Sports Xtra 1",
       "channel_ar": "بي إن سبورت إكسترا 1",
       "channel_en": "beIN Sports Xtra 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد نضال",
       "commentator_ar": "محمد نضال",
       "satellites": [
@@ -1302,9 +1822,7 @@
             }
           ]
         }
-      ],
-      "summary_text": "فاز كوبنهاجن على كرايوفا 3-0 — الأهداف: Thapelo Maseko (26') كوبنهاجن، Robert (50') كوبنهاجن، Mohamed Elyounoussi (71') كوبنهاجن",
-      "espn_id": "401915613"
+      ]
     },
     {
       "game_id": 4828838,
@@ -1327,9 +1845,12 @@
       "venue_ar": "ملعب الجيش البلغاري",
       "referee": "T. Stieler",
       "referee_ar": "تي ستيلر",
+      "attendance": null,
       "channel": "بي إن سبورت إكسترا 3",
       "channel_ar": "بي إن سبورت إكسترا 3",
       "channel_en": "beIN Sports Xtra 3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "بكر علوان",
       "commentator_ar": "بكر علوان",
       "satellites": [
@@ -1581,9 +2102,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز سسكا صوفيا على ثون 4-1 — الأهداف: Dinis Almeida (29') سسكا صوفيا، Ioannis Pittas (54') سسكا صوفيا، Tamimou Ouorou (62') سسكا صوفيا، Dorian Derbaci (76') ثون، Joël Zwarts (86') سسكا صوفيا",
-      "espn_id": "401915615"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828839,
@@ -1606,9 +2125,12 @@
       "venue_ar": "بلانيت غروب أرينا",
       "referee": "Nikola Dabanović",
       "referee_ar": "نيكولا دابانوفيتش",
+      "attendance": null,
       "channel": "beIN Sports MENA 7",
       "channel_ar": "بي إن سبورت 7",
       "channel_en": "beIN Sports MENA 7",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عامر الخوذيري",
       "commentator_ar": "عامر الخوذيري",
       "satellites": [
@@ -1838,9 +2360,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز جنت على بران 2-0 — الأهداف: Momodou Sonko (13') جنت، Ibrahima Cisse (48') جنت",
-      "espn_id": "401915618"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828840,
@@ -1863,9 +2383,12 @@
       "venue_ar": "ملعب اتحاد أندورا",
       "referee": "Dominik Stary",
       "referee_ar": "دومينيك ستاري",
+      "attendance": null,
       "channel": null,
       "channel_ar": null,
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -1988,9 +2511,7 @@
       "details_source": "madrid-live worker + 365scores (details)",
       "details_checked_at": "2026-12-18T01:51:16.629073+02:00",
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "تعادل إنتر إسكالديس مع آرهوس 0-0",
-      "espn_id": "401915619"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828841,
@@ -2013,9 +2534,12 @@
       "venue_ar": "ملعب داريوس وجيريناس",
       "referee": "Urs Schnyder",
       "referee_ar": "أورس شنايدر",
+      "attendance": null,
       "channel": "beIN SPORTS 8",
       "channel_ar": "بي إن سبورت 8",
       "channel_en": "beIN SPORTS 8",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد عبده",
       "commentator_ar": "أحمد عبده",
       "satellites": [
@@ -2237,9 +2761,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز فرايبورج على كاوناس زالجيري 3-0 — الأهداف: Matthias Ginter (43') فرايبورج، Vincenzo Grifo (45') فرايبورج، Max Rosenfelder (90') فرايبورج",
-      "espn_id": "401915620"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828842,
@@ -2262,9 +2784,12 @@
       "venue_ar": "ملعب ستشيلنيتسه",
       "referee": "Sascha Stegemann",
       "referee_ar": "ساشا ستيجمان",
+      "attendance": null,
       "channel": null,
       "channel_ar": null,
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -2473,9 +2998,7 @@
       "details_source": "madrid-live worker + 365scores (details)",
       "details_checked_at": "2026-12-18T01:51:16.629073+02:00",
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز يابلونيتس على نادي ايبيريا 1999 1-0 — الأهداف: Richard Sedláček (81') يابلونيتس",
-      "espn_id": "401915621"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828843,
@@ -2498,9 +3021,12 @@
       "venue_ar": "ملعب رايكو ميتيتش",
       "referee": "Luís Godinho",
       "referee_ar": "لويس جودينهو",
+      "attendance": null,
       "channel": "beIN SPORTS 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN SPORTS 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "علي محمد علي",
       "commentator_ar": "علي محمد علي",
       "satellites": [
@@ -2735,9 +3261,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز النجم الأحمر على طرابزون سبور 2-1 — الأهداف: Tim Jabol-Folcarelli (43') طرابزون سبور، Bamba Dieng (64') النجم الأحمر، Tomás Händel (85') النجم الأحمر",
-      "espn_id": "401915622"
+      ]
     },
     {
       "game_id": 4828844,
@@ -2760,9 +3284,12 @@
       "venue_ar": "دي غرولش فيسته",
       "referee": "Patrik Kolarić",
       "referee_ar": "باتريك كولاريتش",
+      "attendance": null,
       "channel": "BeIn Sports Xtra 8",
       "channel_ar": "بي إن سبورت 8",
       "channel_en": "BeIn Sports Xtra 8",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -2996,9 +3523,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز تفينتي على كايرات ألماتي 1-0 — الأهداف: Krzysztof Kurowski (12') تفينتي",
-      "espn_id": "401915624"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828845,
@@ -3021,9 +3546,12 @@
       "venue_ar": "رايت تو دريم بارك",
       "referee": "Mateo Erceg",
       "referee_ar": "ماتيو إرسيج",
+      "attendance": null,
       "channel": "منصة TOD",
       "channel_ar": "منصة TOD",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "تعليق انجليزي",
       "commentator_ar": "تعليق انجليزي",
       "satellites": [],
@@ -3247,9 +3775,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز نوردشيلاند على كوبس 5-1 — الأهداف: Ibrahim Adel (37') نوردشيلاند، Ibrahim Adel (44') نوردشيلاند، Prince Amoako (55') نوردشيلاند، Hjalte Rasmussen (72') نوردشيلاند، Ibrahim Adel (76' ض.ج) نوردشيلاند، Joslyn Luyeye-Lutumba (90') كوبس",
-      "espn_id": "401915729"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828846,
@@ -3272,9 +3798,12 @@
       "venue_ar": "الملعب البلدي",
       "referee": "W. Delajod",
       "referee_ar": "دبليو ديلجود",
+      "attendance": null,
       "channel": "beIN Sports Xtra 4",
       "channel_ar": "بي إن سبورت إكسترا 4",
       "channel_en": "beIN Sports Xtra 4",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد البلوشي",
       "commentator_ar": "أحمد البلوشي",
       "satellites": [
@@ -3521,9 +4050,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز ريجا على بوراتس بانيا لوكا 6-0 — الأهداف: Orlando Galo (5') ريجا، Muhammed Badamosi (49' ض.ج) ريجا، Caio Ferreira (53') ريجا، Samuel Pedro (60') ريجا، Meïssa Diop (71') ريجا، Ahmed Ankrah (81') ريجا",
-      "espn_id": "401915623"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828847,
@@ -3546,9 +4073,12 @@
       "venue_ar": "إيدراتسبارك",
       "referee": "Elçin Məsiyev",
       "referee_ar": "إلتشين ماسييف",
+      "attendance": null,
       "channel": "beIN Sports Xtra 5",
       "channel_ar": "بي إن سبورت إكسترا 5",
       "channel_en": "beIN Sports Xtra 5",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد فؤاد",
       "commentator_ar": "أحمد فؤاد",
       "satellites": [
@@ -3742,9 +4272,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "تعادل ميتيولاند مع هايدوك سبليت 0-0",
-      "espn_id": "401915730"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828848,
@@ -3767,9 +4295,12 @@
       "venue_ar": "إيه آي إل أرينا",
       "referee": "Vassilios Fotias",
       "referee_ar": "فاسيليوس فوتياس",
+      "attendance": null,
       "channel": "beIN Sports Xtra 7",
       "channel_ar": "بي إن سبورت إكسترا 7",
       "channel_en": "beIN Sports Xtra 7",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "باسم الزير",
       "commentator_ar": "باسم الزير",
       "satellites": [
@@ -4025,9 +4556,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز لوجانو على سينت ترويدن 2-0 — الأهداف: Antonios Papadopoulos (23') لوجانو، Leo Kokubo (28') لوجانو",
-      "espn_id": "401915625"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828849,
@@ -4050,9 +4579,12 @@
       "venue_ar": "نيو بالانس أرينا",
       "referee": "Manfredas Lukjančukas",
       "referee_ar": "مانفريد لوكيانشوك",
+      "attendance": null,
       "channel": "بي إن سبورت 5",
       "channel_ar": "بي إن سبورت 5",
       "channel_en": "beIN Sports MENA 5",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالله الغامدي",
       "commentator_ar": "عبدالله الغامدي",
       "satellites": [
@@ -4263,9 +4795,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز أتالانتا على ميالبي 4-0 — الأهداف: Gianluca Scamacca (7') أتالانتا، Lazar Samardzic (24') أتالانتا، Éderson (43' ض.ج) أتالانتا، Gianluca Scamacca (87') أتالانتا",
-      "espn_id": "401915626"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828850,
@@ -4288,9 +4818,12 @@
       "venue_ar": "ملعب لويس الثاني",
       "referee": "Oliver Reitala",
       "referee_ar": "أوليفر ريتالا",
+      "attendance": null,
       "channel": "beIN SPORTS 2",
       "channel_ar": "بي إن سبورت 2",
       "channel_en": "beIN SPORTS 2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "منتصر الأزهري",
       "commentator_ar": "منتصر الأزهري",
       "satellites": [
@@ -4566,9 +5099,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز موناكو على لينكولن ريد إمبس 6-0 — الأهداف: Edan Diop (10') موناكو، Folarin Balogun (27') موناكو، Matthis Abline (35') موناكو، Mathys Detourbet (41') موناكو، Jordan Teze (45') موناكو، Stanis Idumbo (86') موناكو",
-      "espn_id": "401915627"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828851,
@@ -4591,9 +5122,12 @@
       "venue_ar": "يوهان كرويف أرينا",
       "referee": "Antoni Bandić",
       "referee_ar": "أنتوني بانديتش",
+      "attendance": null,
       "channel": "beIN SPORTS 4",
       "channel_ar": "بي إن سبورت 4",
       "channel_en": "beIN SPORTS 4",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "جواد بدة",
       "commentator_ar": "جواد بدة",
       "satellites": [
@@ -4846,9 +5380,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز خيتافي على أياكس 2-1 — الأهداف: Aaron Bouwman (21') أياكس، Alberto Risco (83') خيتافي، Zaid Romero (87') خيتافي",
-      "espn_id": "401915731"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4887227,
@@ -4871,9 +5403,12 @@
       "venue_ar": "هايبري ستاديوم",
       "referee": "Ruebyn Ricardo",
       "referee_ar": "روبين ريكاردو",
+      "attendance": null,
       "channel": "beIN SPORTS 9",
       "channel_ar": "بي إن سبورت 9",
       "channel_en": "beIN SPORTS 9",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد بركات",
       "commentator_ar": "محمد بركات",
       "satellites": [
@@ -5086,8 +5621,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز إيفرتون على فليتوود تاون 4-0 — الأهداف: James Tarkowski (26') إيفرتون، Thierno Barry (49') إيفرتون، Thierno Barry (55') إيفرتون، Tyrique George (90') إيفرتون"
+      ]
     },
     {
       "game_id": 4906028,
@@ -5110,9 +5644,12 @@
       "venue_ar": "ملعب أدولفو سواريث البلدي",
       "referee": "Manuel Orellana",
       "referee_ar": "مانويل أوريانا",
+      "attendance": null,
       "channel": "MBC شاهد",
       "channel_ar": "MBC شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عصام عبده",
       "commentator_ar": "عصام عبده",
       "satellites": [
@@ -5171,7 +5708,13 @@
       "cards": [],
       "substitutions": [],
       "statistics": null,
-      "lineup": null,
+      "lineup": {
+        "home_formation": null,
+        "away_formation": "4-2-3-1",
+        "home_starters": 0,
+        "away_starters": 11,
+        "status": "confirmed"
+      },
       "source": "365scores.com",
       "details_source": "game_details.json",
       "details_checked_at": "2026-12-18T01:46:43.819928+02:00",
@@ -5189,8 +5732,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ريال مدريد على ريال أفيلا 3-1 — الأهداف: Denzel Dumfries (5') ريال مدريد، Carlos Espí (63') ريال مدريد، Vinicius Júnior (74') ريال مدريد، Andriy Lunin (90') ريال أفيلا"
+      ]
     },
     {
       "game_id": 4906037,
@@ -5213,9 +5755,12 @@
       "venue_ar": "ملعب لوس كارمينيس",
       "referee": "Francisco Hernández",
       "referee_ar": "فرانسيسكو هيرنانديز",
+      "attendance": null,
       "channel": "MBC شاهد",
       "channel_ar": "MBC شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "فهد عريشي",
       "commentator_ar": "فهد عريشي",
       "satellites": [
@@ -5432,8 +5977,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز أتلتيك بلباو على غرناطة 6-0 — الأهداف: Beñat Gerenabarrena (8') أتلتيك بلباو، Robert Navarro (28') أتلتيك بلباو، Nico Williams (33') أتلتيك بلباو، Jesús Areso (50') أتلتيك بلباو، Robert Navarro (57') أتلتيك بلباو، Maroan Sannadi (86') أتلتيك بلباو"
+      ]
     },
     {
       "game_id": 4906049,
@@ -5456,9 +6000,12 @@
       "venue_ar": "الملعب الوطني",
       "referee": "Germán Cid",
       "referee_ar": "سيد الألماني",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبد العزيز الزيد",
       "commentator_ar": "عبد العزيز الزيد",
       "satellites": [],
@@ -5756,8 +6303,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل أندورا سي إف مع تينيريفي 1-1 — الأهداف: Julian Rijkhoff (10') أندورا سي إف، Christian Gomis (51') تينيريفي"
+      ]
     },
     {
       "game_id": 4906050,
@@ -5780,9 +6326,12 @@
       "venue_ar": "ملعب نويفو ميرانديا",
       "referee": "Dámaso Arcediano",
       "referee_ar": "داماسو أرسيديانو",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالله المحيسن",
       "commentator_ar": "عبدالله المحيسن",
       "satellites": [],
@@ -6080,8 +6629,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز سبورتينج خيخون على قادش 4-2 — الأهداف: García Pascual (10') قادش، Aimar Duñabeitia (84') سبورتينج خيخون، Antonio Cordero (91') قادش، César Gelabert (97') سبورتينج خيخون، Antonio Casas (103') سبورتينج خيخون، Manu Rivera (105') سبورتينج خيخون"
+      ]
     },
     {
       "game_id": 4789397,
@@ -6104,9 +6652,12 @@
       "venue_ar": "كينغدم أرينا",
       "referee": "Sven Jablonski",
       "referee_ar": "سفين جابلونسكي",
+      "attendance": null,
       "channel": "ثمانية 1",
       "channel_ar": "ثمانية 1",
       "channel_en": "Thmanyah.1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -6273,9 +6824,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز الهلال على أبها 1-0 — الأهداف: Sergej Milinković-Savić (88') الهلال",
-      "espn_id": "401900850"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4789395,
@@ -6302,6 +6851,8 @@
       "channel": "ثمانية 1",
       "channel_ar": "ثمانية 1",
       "channel_en": "Thmanyah.1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -6528,9 +7079,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز الاتحاد على الرياض 2-0 — الأهداف: Youssef En-Nesyri (11') الاتحاد، Youssef En-Nesyri (23') الاتحاد",
-      "espn_id": "401900848"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4856829,
@@ -6553,9 +7102,12 @@
       "venue_ar": "ملعب دييغو أرماندو مارادونا",
       "referee": "Gianluca Manganiello",
       "referee_ar": "جيانلوكا مانجانيلو",
+      "attendance": null,
       "channel": "إم بي سي شاهد رياضة",
       "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "غازي العمري",
       "commentator_ar": "غازي العمري",
       "satellites": [
@@ -6864,8 +7416,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل نابولي مع فيورنتينا 1-1 — الأهداف: Alieu Njie (24') فيورنتينا، Costantino Favasuli (72') نابولي"
+      ]
     },
     {
       "game_id": 4886861,
@@ -6888,9 +7439,12 @@
       "venue_ar": "أنفيلد",
       "referee": "P. Tierney",
       "referee_ar": "بي تيرني",
+      "attendance": null,
       "channel": "بي إن سبورت 2",
       "channel_ar": "بي إن سبورت 2",
       "channel_en": "beIN Sports MENA 2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالله الغامدي",
       "commentator_ar": "عبدالله الغامدي",
       "satellites": [
@@ -7183,8 +7737,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ليفربول على بورنموث 4-2 — الأهداف: James McConnell (36') ليفربول، Víctor Muñoz (40') ليفربول، Víctor Muñoz (50') ليفربول، Trey Nyoni (58') ليفربول، Bafodé Diakite (62') بورنموث، Amine Adli (73') بورنموث"
+      ]
     },
     {
       "game_id": 4906027,
@@ -7207,9 +7760,12 @@
       "venue_ar": "ملعب ألومبا",
       "referee": "Miguel Sesma",
       "referee_ar": "ميغيل سيسما",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد حسين",
       "commentator_ar": "محمد حسين",
       "satellites": [],
@@ -7406,8 +7962,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز أتلتيكو مدريد على أروسا إس سي 5-0 — الأهداف: Cristian Romero (11') أتلتيكو مدريد، Arnau Ortiz (56') أتلتيكو مدريد، Arnau Ortiz (60') أتلتيكو مدريد، Arnau Ortiz (74') أتلتيكو مدريد، Arnau Ortiz (80') أتلتيكو مدريد"
+      ]
     },
     {
       "game_id": 4906031,
@@ -7430,9 +7985,12 @@
       "venue_ar": "ملعب سيرو ديل إسبينو",
       "referee": "César Soto",
       "referee_ar": "سيزار سوتو",
+      "attendance": null,
       "channel": null,
       "channel_ar": null,
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -7643,8 +8201,7 @@
       "lineup": null,
       "source": "365scores.com",
       "details_source": "madrid-live worker + 365scores (details)",
-      "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
-      "summary_text": "فاز رايو ماجاداهوندا على أوساسونا 2-1 — الأهداف: Jorge Herrando (52') رايو ماجاداهوندا، Rubén Quintanilla (58') رايو ماجاداهوندا، Raúl García (67') أوساسونا"
+      "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
     },
     {
       "game_id": 4906032,
@@ -7667,9 +8224,12 @@
       "venue_ar": "ملعب نارسيس سالا",
       "referee": "José Luis Munuera Montero",
       "referee_ar": "خوسيه لويس مونويرا مونتيرو",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عائد العصيمي",
       "commentator_ar": "عائد العصيمي",
       "satellites": [],
@@ -7846,8 +8406,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز فالنسيا على القديس أندرو 2-1 — الأهداف: Alexis García (31') القديس أندرو، Hugo Duro (58') فالنسيا، Hugo Duro (90' ض.ج) فالنسيا"
+      ]
     },
     {
       "game_id": 4906034,
@@ -7870,9 +8429,12 @@
       "venue_ar": "ملعب أندوفا",
       "referee": "Adrián Cordero",
       "referee_ar": "أدريان كورديرو",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد الخامسي",
       "commentator_ar": "محمد الخامسي",
       "satellites": [],
@@ -8090,8 +8652,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ديبورتيفو لاكورونيا على ميرانديس 2-1 — الأهداف: Raul Martínez (67') ميرانديس، Adama Traoré (73') ديبورتيفو لاكورونيا، Bil Nsongo (90') ديبورتيفو لاكورونيا"
+      ]
     },
     {
       "game_id": 4886863,
@@ -8118,6 +8679,8 @@
       "channel": "بي إن سبورت 3",
       "channel_ar": "بي إن سبورت 3",
       "channel_en": "beIN Sports MENA 3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد المبروكي",
       "commentator_ar": "محمد المبروكي",
       "satellites": [
@@ -8343,8 +8906,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز كريستال بالاس على سندرلاند 1-0 — الأهداف: Quinten Timber (42') كريستال بالاس"
+      ]
     },
     {
       "game_id": 4804799,
@@ -8367,9 +8929,12 @@
       "venue_ar": "استاد السلام",
       "referee": "Abdel Salah",
       "referee_ar": "عبد صلاح",
+      "attendance": null,
       "channel": "ON Sport MAX",
       "channel_ar": "أون سبورت ماكس",
       "channel_en": "ON Sport MAX",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد الغياتي",
       "commentator_ar": "محمد الغياتي",
       "satellites": [
@@ -8553,8 +9118,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز إنبي على طلائع الجيش 1-0 — الأهداف: Mohamed El Nahas (55') إنبي"
+      ]
     },
     {
       "game_id": 4804805,
@@ -8577,9 +9141,12 @@
       "venue_ar": "استاد السويس",
       "referee": "Mahmoud Wafa",
       "referee_ar": "محمود وفاء",
+      "attendance": null,
       "channel": "ON Sport",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد مصطفى عفيفي",
       "commentator_ar": "محمد مصطفى عفيفي",
       "satellites": [
@@ -8821,8 +9388,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل المصري مع غزل المحلة 2-2 — الأهداف: Mostafa Oufa (23') غزل المحلة، Ahmed Hamed Shousha (45' ض.ج) غزل المحلة، Kheir Eddine Toual (58') المصري، Ali Sulieman (90') المصري"
+      ]
     },
     {
       "game_id": 4906029,
@@ -8845,9 +9411,12 @@
       "venue_ar": "ملعب كامب نو البلدي",
       "referee": "Miguel Ortiz",
       "referee_ar": "ميغيل أورتيز",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبد العزيز الزيد",
       "commentator_ar": "عبد العزيز الزيد",
       "satellites": [],
@@ -9040,8 +9609,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ريال سوسيداد على ريوس إف سي ريديس 2-1 — الأهداف: Pol Fernández (31') ريوس إف سي ريديس، Orri Óskarsson (50') ريال سوسيداد، Jon Aramburu (65') ريال سوسيداد"
+      ]
     },
     {
       "game_id": 4906036,
@@ -9068,6 +9636,8 @@
       "channel": "MBC شاهد",
       "channel_ar": "MBC شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالعزيز السبر",
       "commentator_ar": "عبدالعزيز السبر",
       "satellites": [
@@ -9287,8 +9857,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ألافيس على جيرونا 3-0 — الأهداف: Miguel Rodríguez (6') ألافيس، Carles Aleñà (45') ألافيس، Carles Aleñà (54') ألافيس"
+      ]
     },
     {
       "game_id": 4906051,
@@ -9315,6 +9884,8 @@
       "channel": "MBC شاهد",
       "channel_ar": "MBC شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد إبراهيم",
       "commentator_ar": "أحمد إبراهيم",
       "satellites": [],
@@ -9550,8 +10121,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز كاستيون على ألباسيتي 3-1 — الأهداف: Álvaro García (5') كاستيون، Ilias Kostis (32') ألباسيتي، Álvaro García (49') كاستيون، Ilias Kostis (57') كاستيون"
+      ]
     },
     {
       "game_id": 4789399,
@@ -9574,9 +10144,12 @@
       "venue_ar": "مدينة المجمعة الرياضية",
       "referee": "Abdullah Al Owaydan",
       "referee_ar": "عبد الله العويدان",
+      "attendance": null,
       "channel": "ثمانية 1",
       "channel_ar": "ثمانية 1",
       "channel_en": "Thmanyah.1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -9792,9 +10365,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز النصر على الفيحاء 4-2 — الأهداف: Mohamed Simakan (8') النصر، Samú Costa (35') النصر، Lazaro (45') الفيحاء، Cristiano Ronaldo (66') النصر، Alfa Semedo (73') الفيحاء، Cristiano Ronaldo (82') النصر",
-      "espn_id": "401900852"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4804806,
@@ -9817,9 +10388,12 @@
       "venue_ar": "استاد المقاولون العرب",
       "referee": "Mohamed Abassa",
       "referee_ar": "محمد عباسة",
+      "attendance": null,
       "channel": "ON Sport",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "طارق الأدور",
       "commentator_ar": "طارق الأدور",
       "satellites": [
@@ -10086,8 +10660,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز مودرن سبورت على المقاولون العرب 3-1 — الأهداف: Mohamed Hamed (7') المقاولون العرب، Arnold Eba (75') مودرن سبورت، Mahmoud Mamdouh (86') مودرن سبورت، Adem Redjem (90') مودرن سبورت"
+      ]
     },
     {
       "game_id": 4789394,
@@ -10114,6 +10687,8 @@
       "channel": "ثمانية 2",
       "channel_ar": "ثمانية 2",
       "channel_en": "Thmanyah.2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10339,9 +10914,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز الشباب على نيوم 4-2 — الأهداف: Mohannad Mahmoud Abu Taha (42') نيوم، Roger Martínez (57') الشباب، Yannick Carrasco (66' ض.ج) الشباب، Said Benrahma (73' ض.ج) نيوم، Thomas Partey (83') الشباب، Yacine Adli (86') الشباب",
-      "espn_id": "401900847"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4789400,
@@ -10368,6 +10941,8 @@
       "channel": "ثمانية 3",
       "channel_ar": "ثمانية 3",
       "channel_en": "Thmanyah.3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد معنوزة",
       "commentator_ar": "محمد معنوزة",
       "satellites": [
@@ -10591,9 +11166,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز الخلود على الفتح 2-1 — الأهداف: Lukas Haraslín (35') الفتح، Guga (71') الخلود، Coba da Costa (89') الخلود",
-      "espn_id": "401900853"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4845723,
@@ -10616,9 +11189,12 @@
       "venue_ar": "ملعب ريناتو دالارا",
       "referee": "Alberto Ruben Arena",
       "referee_ar": "ألبرتو روبن أرينا",
+      "attendance": null,
       "channel": "MBC Action",
       "channel_ar": "إم بي سي أكشن",
       "channel_en": "MBC Action",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد أبو كبده",
       "commentator_ar": "محمد أبو كبده",
       "satellites": [
@@ -10876,8 +11452,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل بولونيا مع باليرمو 1-1 — الأهداف: Samuel Mbangula (35') بولونيا، Alessandro Gabrielloni (62') باليرمو"
+      ]
     },
     {
       "game_id": 4886862,
@@ -10900,9 +11475,12 @@
       "venue_ar": "ملعب الاتحاد",
       "referee": "Adam Herczeg",
       "referee_ar": "آدم هيرتزيج",
+      "attendance": null,
       "channel": "بي إن سبورت 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "حسن العيدروس",
       "commentator_ar": "حسن العيدروس",
       "satellites": [
@@ -11144,8 +11722,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز مانشستر سيتي على برادفورد سيتي 5-0 — الأهداف: Nico O'Reilly (3') مانشستر سيتي، Rico Lewis (33') مانشستر سيتي، Rayan Ait Nouri (47') مانشستر سيتي، Rayan Cherki (51') مانشستر سيتي، Macaulay Gillesphey (53') مانشستر سيتي"
+      ]
     },
     {
       "game_id": 4906030,
@@ -11168,9 +11745,12 @@
       "venue_ar": "ملعب إيبيركاخا",
       "referee": "Alejandro Quintero",
       "referee_ar": "أليخاندرو كوينتيرو",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد النفيسة",
       "commentator_ar": "أحمد النفيسة",
       "satellites": [],
@@ -11404,8 +11984,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز برشلونة على رويال سرقسطة 3-0 — الأهداف: Gabriel Jesus (7') برشلونة، Karim Adeyemi (12') برشلونة، Gabriel Jesus (42') برشلونة"
+      ]
     },
     {
       "game_id": 4906033,
@@ -11428,9 +12007,12 @@
       "venue_ar": "ملعب كارتاخونوفا",
       "referee": "Isidro Díaz de Mera Escuderos",
       "referee_ar": "إيسيدرو دياز دي ميرا إسكوديروس",
+      "attendance": null,
       "channel": "إم بي سي شاهد رياضة · تطبيق",
       "channel_ar": "إم بي سي شاهد رياضة · تطبيق",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالله الشهري",
       "commentator_ar": "عبدالله الشهري",
       "satellites": [],
@@ -11689,8 +12271,7 @@
           "satellites": [],
           "sources": []
         }
-      ],
-      "summary_text": "تعادل قرطاجنة مع إشبيلية 1-1 — الأهداف: Manu Bueno (42') إشبيلية، Iban Ribeiro (85') قرطاجنة"
+      ]
     },
     {
       "game_id": 4906039,
@@ -11713,9 +12294,12 @@
       "venue_ar": "ملعب الماولي",
       "referee": "José Sánchez",
       "referee_ar": "خوسيه سانشيز",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "نور الدين آيت علي",
       "commentator_ar": "نور الدين آيت علي",
       "satellites": [],
@@ -12009,8 +12593,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل أنتقيرة CF مع فياريال 1-1 — الأهداف: Gerard Moreno (20') فياريال، Adrià Gené (61') أنتقيرة CF"
+      ]
     },
     {
       "game_id": 4804787,
@@ -12033,9 +12616,12 @@
       "venue_ar": "استاد قناة السويس",
       "referee": "Mohamed Al Kalawy",
       "referee_ar": "محمد القلاوي",
+      "attendance": null,
       "channel": "ON Sport",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "بلال علام",
       "commentator_ar": "بلال علام",
       "satellites": [
@@ -12236,8 +12822,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز الاتحاد على القناة 2-0 — الأهداف: Nour Alaa (10') الاتحاد، Mohamed Tony (90') الاتحاد"
+      ]
     },
     {
       "game_id": 4804789,
@@ -12260,9 +12845,12 @@
       "venue_ar": "استاد السلام",
       "referee": "Ahmed Ghandour",
       "referee_ar": "أحمد غندور",
+      "attendance": null,
       "channel": "On Sport Max",
       "channel_ar": "أون سبورت ماكس",
       "channel_en": "On Sport Max",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "هشام معمر",
       "commentator_ar": "هشام معمر",
       "satellites": [
@@ -12460,8 +13048,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل وادي دجلة مع سيراميكا كليوباترا 1-1 — الأهداف: Mahmoud Diasty (56') وادي دجلة، Mohamed El Maghraby (80') سيراميكا كليوباترا"
+      ]
     },
     {
       "game_id": 4906035,
@@ -12484,9 +13071,12 @@
       "venue_ar": "ملعب روتا دي لا بلاتا",
       "referee": "Mateo Busquets",
       "referee_ar": "ماتيو بوسكيتس",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "فهد الدريبي",
       "commentator_ar": "فهد الدريبي",
       "satellites": [],
@@ -12688,8 +13278,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ريال بيتيس على سامورا 3-0 — الأهداف: Alvaro Fidalgo (33') ريال بيتيس، Aitor Ruibal (69') ريال بيتيس، Iker Losada (86') ريال بيتيس"
+      ]
     },
     {
       "game_id": 4906038,
@@ -12712,9 +13301,12 @@
       "venue_ar": "ملعب نو ساردينيا",
       "referee": "Carlos Muñiz",
       "referee_ar": "كارلوس مونييز",
+      "attendance": null,
       "channel": "MBC شاهد",
       "channel_ar": "MBC شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالعزيز السبر",
       "commentator_ar": "عبدالعزيز السبر",
       "satellites": [],
@@ -12912,8 +13504,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز أوروبا على مالقا 1-0 — الأهداف: Khalid Noureddine (81') أوروبا"
+      ]
     },
     {
       "game_id": 4789401,
@@ -12936,9 +13527,12 @@
       "venue_ar": "مدينة الملك عبدالله الرياضية",
       "referee": "Ali Al Qahtani",
       "referee_ar": "ريم علي القحطاني",
+      "attendance": null,
       "channel": "منصة ثمانية",
       "channel_ar": "منصة ثمانية",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "جعفر الصليح",
       "commentator_ar": "جعفر الصليح",
       "satellites": [],
@@ -13156,9 +13750,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز أهلي جدة على الاتفاق 3-1 — الأهداف: Matheus Gonçalves (19') أهلي جدة، Wenderson Galeno (41') أهلي جدة، Jack Hendry (45') الاتفاق، Ivan Toney (90' ض.ج) أهلي جدة",
-      "espn_id": "401900854"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4804785,
@@ -13181,9 +13773,12 @@
       "venue_ar": "استاد خالد بشارة",
       "referee": "Mohamed El Ghazi",
       "referee_ar": "محمد الغازي",
+      "attendance": null,
       "channel": "ON Sport",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد محمود عفيفي",
       "commentator_ar": "محمد محمود عفيفي",
       "satellites": [
@@ -13413,8 +14008,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل الجونة مع أبو قير للأسمدة 1-1 — الأهداف: Nour El Sayed (14' ض.ج) الجونة، Ziad Farag (90') أبو قير للأسمدة"
+      ]
     },
     {
       "game_id": 4789398,
@@ -13437,9 +14031,12 @@
       "venue_ar": "استاد الرس",
       "referee": "Shukri Al Hanfosh",
       "referee_ar": "شكري الحنفوش",
+      "attendance": null,
       "channel": "ثمانية 2",
       "channel_ar": "ثمانية 2",
       "channel_en": "Thmanyah.2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "ماهر المصطفى",
       "commentator_ar": "ماهر المصطفى",
       "satellites": [
@@ -13677,9 +14274,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز القادسية على الحزم 6-1 — الأهداف: Julian Quinones (4') القادسية، Mateo Retegui (6') القادسية، Aboubacar Diakité (30') الحزم، Julian Quinones (38') القادسية، Julian Quinones (64') القادسية، Nacho Fernández (73') القادسية، Abdullah Al Salem (76') القادسية",
-      "espn_id": "401900851"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4741956,
@@ -13706,6 +14301,8 @@
       "channel": "beIN Sports MENA 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "علي محمد علي",
       "commentator_ar": "علي محمد علي",
       "satellites": [
@@ -13959,8 +14556,7 @@
             }
           ]
         }
-      ],
-      "summary_text": "فاز هال سيتي على توتنهام 2-0 — الأهداف: Antonín Kinský (10') هال سيتي، Oliver McBurnie (21' ض.ج) هال سيتي"
+      ]
     },
     {
       "game_id": 4750757,
@@ -13987,6 +14583,8 @@
       "channel": "بي إن سبورت 2",
       "channel_ar": "بي إن سبورت 2",
       "channel_en": "beIN Sports MENA 2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عامر الخوذيري",
       "commentator_ar": "عامر الخوذيري",
       "satellites": [
@@ -14258,9 +14856,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "تعادل إسبانيول مع سيلتا فيجو 1-1 — الأهداف: Javi Hernández (16') إسبانيول، Ilaix Moriba (84') سيلتا فيجو",
-      "espn_id": "401882772"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4732596,
@@ -14287,6 +14883,8 @@
       "channel": "StarzPlay",
       "channel_ar": "ستارزبلاي",
       "channel_en": "StarzPlay",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "حازم عبدالسلام",
       "commentator_ar": "حازم عبدالسلام",
       "satellites": [
@@ -14509,9 +15107,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز مونزا على يوفنتوس 2-1 — الأهداف: Nick Woltemade (35') يوفنتوس، Idrissa Touré (77') مونزا، Federico Gatti (87') مونزا",
-      "espn_id": "401874783"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4804783,
@@ -14534,9 +15130,12 @@
       "venue_ar": "استاد 30 يونيو",
       "referee": "Tarek Magdy",
       "referee_ar": "طارق مجدي",
+      "attendance": null,
       "channel": "On Sport Max",
       "channel_ar": "أون سبورت ماكس",
       "channel_en": "On Sport Max",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد الشاذلي",
       "commentator_ar": "محمد الشاذلي",
       "satellites": [
@@ -14751,8 +15350,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز بيراميدز على البنك الأهلي 2-0 — الأهداف: Mostafa Ziko (30') بيراميدز، Abdelrahman Magdi (90') بيراميدز"
+      ]
     },
     {
       "game_id": 4804786,
@@ -14775,9 +15373,12 @@
       "venue_ar": "استاد السلام",
       "referee": "Ibrahim Ghuloum Mohamed",
       "referee_ar": "ابراهيم غلوم محمد",
+      "attendance": null,
       "channel": "ON Sport",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد الكواليني",
       "commentator_ar": "محمد الكواليني",
       "satellites": [
@@ -15007,51 +15608,6 @@
             }
           ]
         }
-      ],
-      "summary_text": "فاز الأهلي على بترول أسيوط 4-1 — الأهداف: Achraf Bencharki (7') الأهلي، Ali Mahmoud (61') الأهلي، Emam Ashour (63') الأهلي، Mohamed Eid (71') بترول أسيوط، Mohamed Hany (75') الأهلي"
-    },
-    {
-      "game_id": "espn-401879205",
-      "espn_id": "401879205",
-      "competition": "Premier League",
-      "competition_ar": "الدوري الإنجليزي",
-      "country_ar": "إنجلترا",
-      "home": "Hull City",
-      "away": "Tottenham Hotspur",
-      "home_ar": "هال سيتي",
-      "away_ar": "توتنهام",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-      "kickoff": "2026-12-14T20:00:00+00:00",
-      "status": "finished",
-      "home_score": 2,
-      "away_score": 0,
-      "venue": "The MKM Stadium",
-      "venue_ar": null,
-      "channel": null,
-      "source": "espn",
-      "referee": null,
-      "attendance": 24466,
-      "channel_ar": null,
-      "goals": [
-        {
-          "minute": 10,
-          "team": "home",
-          "player": "Antonín Kinsky",
-          "player_ar": null,
-          "assist": null,
-          "penalty": false,
-          "own_goal": true
-        },
-        {
-          "minute": 21,
-          "team": "home",
-          "player": "Oliver McBurnie",
-          "player_ar": null,
-          "assist": null,
-          "penalty": true,
-          "own_goal": false
-        }
       ]
     },
     {
@@ -15079,6 +15635,8 @@
       "channel": "StarzPlay",
       "channel_ar": "ستارزبلاي",
       "channel_en": "StarzPlay",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد خير",
       "commentator_ar": "أحمد خير",
       "satellites": [
@@ -15285,9 +15843,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز أتالانتا على جنوى 3-0 — الأهداف: Eljif Elmas (28') أتالانتا، Nikola Krstovic (56') أتالانتا، Gianluca Scamacca (90') أتالانتا",
-      "espn_id": "401875032"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4804782,
@@ -15310,9 +15866,12 @@
       "venue_ar": "استاد برج العرب",
       "referee": "Mohamed Maarouf",
       "referee_ar": "محمد معروف",
+      "attendance": null,
       "channel": "On Sport Plus",
       "channel_ar": "أون سبورت",
       "channel_en": "On Sport Plus",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أيمن الكاشف",
       "commentator_ar": "أيمن الكاشف",
       "satellites": [
@@ -15508,8 +16067,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز سموحة على الزمالك 1-0 — الأهداف: Mohamed Said Makrona (74') سموحة"
+      ]
     },
     {
       "game_id": 4804784,
@@ -15532,9 +16090,12 @@
       "venue_ar": "استاد المقاولون العرب",
       "referee": "Mahmoud Bassiouni",
       "referee_ar": "محمود بسيوني",
+      "attendance": null,
       "channel": "ON Sport",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "مؤمن حسن",
       "commentator_ar": "مؤمن حسن",
       "satellites": [
@@ -15776,8 +16337,7 @@
             }
           ]
         }
-      ],
-      "summary_text": "فاز زد على بتروجت 5-2 — الأهداف: Badr Mousa (10') بتروجت، Ahmed Atef (36') زد، Abdo Gouda (51') زد، Abdelrahman El Banouby (75') زد، Abdelrahman El Banouby (81') زد، Tarek Alaa (89') زد، Abubakar Liadi (90') بتروجت"
+      ]
     }
   ]
 }

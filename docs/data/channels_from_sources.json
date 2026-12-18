@@ -1,4 +1,29 @@
 {
-  "updated_at": "2026-12-18T18:33:01.509687+02:00",
-  "entries": []
+  "updated_at": "2026-12-18T22:49:34.950088+02:00",
+  "entries": [
+    {
+      "game_id": 4755309,
+      "match": "Bayern Munich x Werder Bremen",
+      "kickoff": "2026-12-18T21:30:00+02:00",
+      "channel": "MBC",
+      "already_set": "MBC شاهد",
+      "votes": 1,
+      "sources": [
+        "sport_news_6"
+      ],
+      "proof": "sport_news_6: 🚨 ⚽️ • بداية المُباراة [البوندسليغا — الجولة الرابعة عشر]: • [ ⚽️ ] البايرن ميونخ 🆚 فيردر بريمن [ ⚽️ ] 🌟 • [عصام عبده – MBC Shahid]"
+    },
+    {
+      "game_id": 4886669,
+      "match": "Pyramids x Al Hilal Omdurman",
+      "kickoff": "2026-12-18T18:00:00+02:00",
+      "channel": "beIN SPORTS",
+      "already_set": "beIN SPORTS 1",
+      "votes": 1,
+      "sources": [
+        "Ahly_News72"
+      ],
+      "proof": "Ahly_News72: هيثم فاروق ممثل نادي بيراميدز في ستوديو بين سبورت لمباراة بيراميدز والهلال السوداني: بيراميدز حقق 21 فوز متتالي خلال الموسم الحالي وده اللي خلى بعض الفرق صاحبة الشعبية الكبيرة والتاريخ الكبير والبطولات العديدة تخشى مواجه"
+    }
+  ]
 }

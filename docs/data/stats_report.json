@@ -1,26 +1,26 @@
 {
-  "updated_at": "2026-12-18T18:35:23.731015+02:00",
+  "updated_at": "2026-12-18T23:02:16.672136+02:00",
   "fixtures_total": 75,
-  "lineups_complete": 52,
-  "lineups_complete_pct": 69.3,
-  "lineups_partial": 0,
-  "lineups_available_flag": 52,
+  "lineups_complete": 63,
+  "lineups_complete_pct": 84.0,
+  "lineups_partial": 6,
+  "lineups_available_flag": 53,
   "lineups_complete_by_source": {
-    "365scores.com": 52
+    "365scores.com": 63
   },
-  "lineups_365_games": 52,
-  "lineups_starters_total": 1144,
-  "referee": 37,
-  "referee_ar": 37,
+  "lineups_365_games": 69,
+  "lineups_starters_total": 1452,
+  "referee": 39,
+  "referee_ar": 39,
   "venue": 62,
   "venue_ar": 69,
-  "attendance": 2,
+  "attendance": 4,
   "channel": 75,
   "channels_list": 75,
   "var_referees": 0,
-  "commentator": 44,
+  "commentator": 60,
   "fotmob_id": 0,
-  "espn_id": 1,
+  "espn_id": 3,
   "per_competition": {
     "الدوري الإيطالي": {
       "total": 10,
@@ -38,14 +38,14 @@
     },
     "الدوري الإسباني": {
       "total": 10,
-      "lineups_complete": 9,
+      "lineups_complete": 10,
       "referee": 4,
       "venue": 10,
       "channel": 10
     },
     "الدوري المصري": {
       "total": 10,
-      "lineups_complete": 0,
+      "lineups_complete": 7,
       "referee": 0,
       "venue": 1,
       "channel": 10
@@ -60,14 +60,14 @@
     "دوري أبطال أفريقيا": {
       "total": 8,
       "lineups_complete": 8,
-      "referee": 1,
+      "referee": 2,
       "venue": 8,
       "channel": 8
     },
     "كأس الكونفدرالية الأفريقية": {
       "total": 8,
-      "lineups_complete": 0,
-      "referee": 1,
+      "lineups_complete": 3,
+      "referee": 2,
       "venue": 8,
       "channel": 8
     },

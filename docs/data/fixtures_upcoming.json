@@ -1,51 +1,50 @@
 {
-  "updated_at": "2026-12-18T22:37:17.637752+02:00",
+  "updated_at": "2026-12-18T22:50:18.094220+02:00",
   "window_days": 7,
   "window_from": "2026-12-19",
   "window_to": "2026-12-25",
   "source": "365scores.com + yallakora.com + live-feed.net + madrid-live worker (channels)",
-  "count": 75,
+  "count": 67,
   "competitions": [
     "الدوري الإنجليزي",
     "الدوري الإسباني",
     "الدوري المصري",
-    "كأس الكونفدرالية الأفريقية",
-    "الدوري الألماني",
     "الدوري الإيطالي",
+    "الدوري الألماني",
+    "كأس الكونفدرالية الأفريقية",
     "دوري أبطال أفريقيا",
     "الدوري الأردني",
     "كأس السوبر السعودي",
-    "الدوري السعودي",
-    "الدوري الأمريكي لكرة القدم"
+    "الدوري السعودي"
   ],
   "by_competition": [
     {
       "competition_ar": "الدوري الإنجليزي",
-      "count": 11
+      "count": 10
     },
     {
       "competition_ar": "الدوري الإسباني",
-      "count": 11
+      "count": 10
     },
     {
       "competition_ar": "الدوري المصري",
       "count": 10
     },
     {
-      "competition_ar": "كأس الكونفدرالية الأفريقية",
-      "count": 9
+      "competition_ar": "الدوري الإيطالي",
+      "count": 8
     },
     {
       "competition_ar": "الدوري الألماني",
-      "count": 9
+      "count": 8
     },
     {
-      "competition_ar": "الدوري الإيطالي",
-      "count": 9
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "count": 7
     },
     {
       "competition_ar": "دوري أبطال أفريقيا",
-      "count": 7
+      "count": 6
     },
     {
       "competition_ar": "الدوري الأردني",
@@ -58,164 +57,10 @@
     {
       "competition_ar": "الدوري السعودي",
       "count": 2
-    },
-    {
-      "competition_ar": "الدوري الأمريكي لكرة القدم",
-      "count": 1
     }
   ],
   "note_ar": "countdown_seconds محسوب وقت بناء الملف — التطبيق يحسبه من kickoff عشان يفضل صح.",
   "matches": [
-    {
-      "game_id": "espn-401932154",
-      "espn_id": "401932154",
-      "competition": "CAF Champions League",
-      "competition_ar": "دوري أبطال أفريقيا",
-      "country_ar": "أفريقيا",
-      "home": "Esperance Sportive de Tunis",
-      "away": "Petro de Luanda",
-      "home_ar": "الترجي التونسي",
-      "away_ar": "بترو أتلتيكو",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8377.png",
-      "away_logo": null,
-      "kickoff": "2026-12-18T19:00:00+00:00",
-      "status": "live",
-      "home_score": 3,
-      "away_score": 3,
-      "venue": "Stade Olympique de Radès",
-      "venue_ar": null,
-      "channel": null,
-      "source": "espn",
-      "countdown_seconds": 0,
-      "channel_ar": null,
-      "channel_en": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
-      "channels": [],
-      "referee": null,
-      "lineups_available": false
-    },
-    {
-      "game_id": "espn-401932111",
-      "espn_id": "401932111",
-      "competition": "CAF Confederation Cup",
-      "competition_ar": "كأس الكونفدرالية الأفريقية",
-      "country_ar": "أفريقيا",
-      "home": "CR Belouizdad",
-      "away": "AS Maniema Union",
-      "home_ar": "شباب بلوزداد",
-      "away_ar": "أس مانيما يونيون",
-      "home_logo": null,
-      "away_logo": null,
-      "kickoff": "2026-12-18T19:00:00+00:00",
-      "status": "live",
-      "home_score": 2,
-      "away_score": 0,
-      "venue": "Stade de Nelson Mandela",
-      "venue_ar": "ملعب نيلسون مانديلا",
-      "channel": null,
-      "source": "espn",
-      "countdown_seconds": 0,
-      "channel_ar": null,
-      "channel_en": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
-      "channels": [],
-      "referee": null,
-      "lineups_available": false
-    },
-    {
-      "game_id": "espn-401884700",
-      "espn_id": "401884700",
-      "competition": "Bundesliga",
-      "competition_ar": "الدوري الألماني",
-      "country_ar": "ألمانيا",
-      "home": "Bayern Munich",
-      "away": "Werder Bremen",
-      "home_ar": "بايرن ميونخ",
-      "away_ar": "فيردر بريمن",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
-      "kickoff": "2026-12-18T19:30:00+00:00",
-      "status": "live",
-      "home_score": 1,
-      "away_score": 0,
-      "venue": "Allianz Arena",
-      "venue_ar": "أليانز أرينا",
-      "channel": null,
-      "source": "espn",
-      "countdown_seconds": 0,
-      "channel_ar": null,
-      "channel_en": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
-      "channels": [],
-      "referee": null,
-      "lineups_available": false
-    },
-    {
-      "game_id": "espn-401874996",
-      "espn_id": "401874996",
-      "competition": "Serie A",
-      "competition_ar": "الدوري الإيطالي",
-      "country_ar": "إيطاليا",
-      "home": "Lecce",
-      "away": "Internazionale",
-      "home_ar": "ليتشي",
-      "away_ar": null,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-      "kickoff": "2026-12-18T19:45:00+00:00",
-      "status": "halftime",
-      "home_score": 0,
-      "away_score": 3,
-      "venue": "Via Del Mare",
-      "venue_ar": null,
-      "channel": null,
-      "source": "espn",
-      "countdown_seconds": 0,
-      "channel_ar": null,
-      "channel_en": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
-      "channels": [],
-      "referee": null,
-      "lineups_available": false
-    },
-    {
-      "game_id": "espn-401938809",
-      "espn_id": "401938809",
-      "competition": "MLS",
-      "competition_ar": "الدوري الأمريكي لكرة القدم",
-      "country_ar": "الولايات المتحدة",
-      "home": "Vancouver Whitecaps",
-      "away": "New England Revolution",
-      "home_ar": "فانكوفر وايتكابس",
-      "away_ar": "نيو إنجلاند ريفولوشن",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
-      "kickoff": "2026-12-19T02:00:00+00:00",
-      "status": "scheduled",
-      "home_score": 0,
-      "away_score": 0,
-      "venue": "BC Place",
-      "venue_ar": null,
-      "channel": null,
-      "source": "espn",
-      "countdown_seconds": 19362,
-      "channel_ar": null,
-      "channel_en": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
-      "channels": [],
-      "referee": null,
-      "lineups_available": false
-    },
     {
       "game_id": 4741949,
       "competition": "Premier League",
@@ -229,10 +74,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/116",
       "kickoff": "2026-12-19T14:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 71757,
+      "countdown_seconds": 56381,
       "channel": "بي إن سبورت 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عصام الشوالي",
       "commentator_ar": "عصام الشوالي",
       "satellites": [
@@ -652,8 +499,7 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      },
-      "espn_id": "401879203"
+      }
     },
     {
       "game_id": 4750743,
@@ -668,10 +514,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/137",
       "kickoff": "2026-12-19T15:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 73557,
+      "countdown_seconds": 58181,
       "channel": "بى ان سبورت 1HD",
       "channel_ar": "بي إن سبورت 1 HD",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -836,8 +684,7 @@
         }
       },
       "source": "365scores.com",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401882758"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4886717,
@@ -852,10 +699,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82536",
       "kickoff": "2026-12-19T15:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 73557,
+      "countdown_seconds": 58181,
       "channel": "بي إن سبورت 5",
       "channel_ar": "بي إن سبورت 5",
       "channel_en": "beIN Sports MENA 5",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -957,10 +806,27 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "away": {
+          "formation": "4-3-3",
+          "status": "predicted",
+          "starters": [
+            "Yonna Geoffrey Amosi",
+            "Benjamin Tanimu",
+            "Hussein Rashid Bakari",
+            "Ibrahim Imoro",
+            "Abdulimalik Zakaria",
+            "Emmanuel Keyekeh",
+            "Shekhani Khamis",
+            "Ahmed Bakari Pipino",
+            "Exaucé Nzaou",
+            "Jeancy Mboma",
+            "Jonathan Sowah"
+          ]
+        }
+      },
       "source": "365scores.com",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401932116"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4732583,
@@ -975,10 +841,12 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
       "kickoff": "2026-12-19T16:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 77157,
+      "countdown_seconds": 61781,
       "channel": "StarzPlay",
       "channel_ar": "ستارزبلاي",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -1037,8 +905,7 @@
         }
       },
       "source": "365scores.com",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401874973"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4755300,
@@ -1053,10 +920,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/334",
       "kickoff": "2026-12-19T16:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 78957,
+      "countdown_seconds": 63581,
       "channel": "إم بي سي شاهد رياضة",
       "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": "MBC Shahid Sports",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -1097,17 +966,17 @@
           ]
         },
         "away": {
-          "formation": "3-4-2-1",
+          "formation": "3-5-2",
           "status": "ليس مؤكد",
           "starters": [
-            "Otto Stange",
+            "Patson Daka",
             "Alexander Røssing-Lelesiit",
-            "Fábio Vieira",
             "David Moller Wolfe",
             "Albert Grönbaek",
+            "Nicolás Capaldo",
             "Martin Adeline",
             "Zakaria El Ouahdi",
-            "Nicolás Capaldo",
+            "Jordan Torunarigha",
             "Mario Vuskovic",
             "Sebastiaan Bornauw",
             "Daniel Heuer"
@@ -1117,8 +986,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-18T04:06:15Z",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401884692"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4755303,
@@ -1133,10 +1001,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/350",
       "kickoff": "2026-12-19T16:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 78957,
+      "countdown_seconds": 63581,
       "channel": "إم بي سي شاهد رياضة",
       "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": "MBC Shahid Sports",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -1177,19 +1047,19 @@
           ]
         },
         "away": {
-          "formation": "4-4-2",
+          "formation": "3-5-2",
           "status": "ليس مؤكد",
           "starters": [
             "Said El Mala",
-            "Mikey Moore",
-            "Linton Maina",
-            "Tom Krauss",
-            "Paul Okon-Engstler",
-            "Ísak Jóhannesson",
+            "Ragnar Ache",
             "Borna Sosa",
+            "Linton Maina",
+            "Paul Okon-Engstler",
+            "Mikey Moore",
+            "Sebastian Sebulonsen",
             "Luka Lochoshvili",
             "Jahmai Simpson-Pusey",
-            "Sebastian Sebulonsen",
+            "Tom Krauss",
             "Ron-Robert Zieler"
           ]
         }
@@ -1197,8 +1067,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-18T04:06:15Z",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401884695"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4755304,
@@ -1213,10 +1082,12 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
       "kickoff": "2026-12-19T16:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 78957,
+      "countdown_seconds": 63581,
       "channel": "MBC شاهد",
       "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -1257,17 +1128,17 @@
           ]
         },
         "away": {
-          "formation": "3-5-2",
+          "formation": "3-4-2-1",
           "status": "ليس مؤكد",
           "starters": [
-            "Deniz Zeitler",
+            "Steffen Tigges",
             "Stefano Marino",
-            "Raphael Obermair",
-            "Tom Baack",
-            "Santiago Castaneda",
             "Ruben Müller",
-            "Clemens Lippmann",
+            "Raphael Obermair",
+            "Santiago Castaneda",
+            "Tom Baack",
             "Jano ter Horst",
+            "Jonah Sticker",
             "Tjark Scheller",
             "Felix Götze",
             "Nahuel Noll"
@@ -1276,8 +1147,7 @@
       },
       "source": "365scores.com",
       "channels_updated_at": "2026-12-18T04:06:15Z",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401884696"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4755306,
@@ -1292,10 +1162,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/337",
       "kickoff": "2026-12-19T16:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 78957,
+      "countdown_seconds": 63581,
       "channel": "MBC Action",
       "channel_ar": "إم بي سي أكشن",
       "channel_en": "MBC Action",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد الخامسي",
       "commentator_ar": "محمد الخامسي",
       "satellites": [
@@ -1377,7 +1249,7 @@
           "status": "ليس مؤكد",
           "starters": [
             "Facundo Medina",
-            "Christian Kofane",
+            "Patrik Schick",
             "Afonso Moreira",
             "Ibrahim Maza",
             "Moussa Diaby",
@@ -1664,8 +1536,7 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      },
-      "espn_id": "401884698"
+      }
     },
     {
       "game_id": 4741944,
@@ -1680,10 +1551,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/11",
       "kickoff": "2026-12-19T17:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 80757,
+      "countdown_seconds": 65381,
       "channel": "بي إن سبورت 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "حسن العيدروس",
       "commentator_ar": "حسن العيدروس",
       "satellites": [
@@ -2104,8 +1977,7 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      },
-      "espn_id": "401879199"
+      }
     },
     {
       "game_id": 4741946,
@@ -2120,10 +1992,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/120",
       "kickoff": "2026-12-19T17:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 80757,
+      "countdown_seconds": 65381,
       "channel": "بي إن سبورت 3",
       "channel_ar": "بي إن سبورت 3",
       "channel_en": "beIN Sports MENA 3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالله الغامدي",
       "commentator_ar": "عبدالله الغامدي",
       "satellites": [
@@ -2491,8 +2365,7 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      },
-      "espn_id": "401879201"
+      }
     },
     {
       "game_id": 4741951,
@@ -2507,10 +2380,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24",
       "kickoff": "2026-12-19T17:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 80757,
+      "countdown_seconds": 65381,
       "channel": "بى ان سبورت 1HD",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -2809,8 +2684,7 @@
         }
       },
       "source": "365scores.com",
-      "referee_ar_source": "worker:match_center",
-      "espn_id": "401878740"
+      "referee_ar_source": "worker:match_center"
     },
     {
       "game_id": 4750742,
@@ -2825,10 +2699,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/136",
       "kickoff": "2026-12-19T17:15:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 81657,
+      "countdown_seconds": 66281,
       "channel": "بى ان سبورت 3 HD",
       "channel_ar": "بي إن سبورت 3 HD",
       "channel_en": "beIN Sports MENA 3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -2997,39 +2873,8 @@
         }
       },
       "source": "365scores.com",
-      "venue_ar_source": "match_previews.json",
       "referee_ar_source": "worker:match_center",
-      "espn_id": "401882757"
-    },
-    {
-      "game_id": "espn-401879200",
-      "espn_id": "401879200",
-      "competition": "Premier League",
-      "competition_ar": "الدوري الإنجليزي",
-      "country_ar": "إنجلترا",
-      "home": "Liverpool",
-      "away": "Tottenham Hotspur",
-      "home_ar": "ليفربول",
-      "away_ar": "توتنهام",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-      "kickoff": "2026-12-19T17:30:00+00:00",
-      "status": "scheduled",
-      "home_score": 0,
-      "away_score": 0,
-      "venue": "Anfield",
-      "venue_ar": "أنفيلد",
-      "channel": null,
-      "source": "espn",
-      "countdown_seconds": 75162,
-      "channel_ar": null,
-      "channel_en": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
-      "channels": [],
-      "referee": null,
-      "lineups_available": false
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4876356,
@@ -3044,10 +2889,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8946",
       "kickoff": "2026-12-19T18:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 84357,
+      "countdown_seconds": 68981,
       "channel": "ثمانية 3",
       "channel_ar": "ثمانية 3",
       "channel_en": "Thmanyah.3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "فهد العتيبي",
       "commentator_ar": "فهد العتيبي",
       "satellites": [
@@ -3207,10 +3054,12 @@
       "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Young_Africans.svg",
       "kickoff": "2026-12-19T18:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 84357,
+      "countdown_seconds": 68981,
       "channel": "بي إن سبورت 2",
       "channel_ar": "بي إن سبورت 2",
       "channel_en": "beIN Sports MENA 2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -3377,8 +3226,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "referee_ar_source": "worker:match_center",
-      "espn_id": "401932152"
+      "referee_ar_source": "worker:match_center"
     },
     {
       "game_id": 4886675,
@@ -3393,10 +3241,12 @@
       "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/algeria/MC_Alger.svg",
       "kickoff": "2026-12-19T18:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 84357,
+      "countdown_seconds": 68981,
       "channel": "بي إن سبورت 5",
       "channel_ar": "بي إن سبورت 5",
       "channel_en": "beIN Sports MENA 5",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد فوزي",
       "commentator_ar": "محمد فوزي",
       "satellites": [
@@ -3537,8 +3387,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "referee_ar_source": "worker:match_center",
-      "espn_id": "401932153"
+      "referee_ar_source": "worker:match_center"
     },
     {
       "game_id": 4886719,
@@ -3553,10 +3402,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
       "kickoff": "2026-12-19T18:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 84357,
+      "countdown_seconds": 68981,
       "channel": "بي إن سبورت 6",
       "channel_ar": "بي إن سبورت 6",
       "channel_en": "beIN Sports MENA 6",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -3677,10 +3528,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10778",
       "kickoff": "2026-12-19T18:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 84357,
+      "countdown_seconds": 68981,
       "channel": "بي إن سبورت 7",
       "channel_ar": "بي إن سبورت 7",
       "channel_en": "beIN Sports MENA 7",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -3782,42 +3635,29 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "4-4-2",
+          "status": "predicted",
+          "starters": [
+            "Fernando Lopes De Almeida",
+            "Afonso Dos Santos Paxe",
+            "Bonifácio Francisco Caetano",
+            "Milton Cândido",
+            "Simão Dianzenza",
+            "Fernandinho",
+            "José Macaia",
+            "Kukila Venancio",
+            "António Mabiná",
+            "Axel Gaudencio",
+            "Dago Tshibamba Samu"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401932100"
-    },
-    {
-      "game_id": "espn-401932117",
-      "espn_id": "401932117",
-      "competition": "CAF Confederation Cup",
-      "competition_ar": "كأس الكونفدرالية الأفريقية",
-      "country_ar": "أفريقيا",
-      "home": "Durban City",
-      "away": "Al Ahli Tripoli",
-      "home_ar": "ديربان سيتي",
-      "away_ar": "أهلي طرابلس",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22348.png",
-      "away_logo": null,
-      "kickoff": "2026-12-19T19:00:00+00:00",
-      "status": "scheduled",
-      "home_score": 0,
-      "away_score": 0,
-      "venue": "11 June Stadium",
-      "venue_ar": null,
-      "channel": null,
-      "source": "espn",
-      "countdown_seconds": 80562,
-      "channel_ar": null,
-      "channel_en": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
-      "channels": [],
-      "referee": null,
-      "lineups_available": false
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4732585,
@@ -3832,10 +3672,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/6117",
       "kickoff": "2026-12-19T19:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 87957,
+      "countdown_seconds": 72581,
       "channel": "إس تي سي تي في",
       "channel_ar": "إس تي سي تي في",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -3910,8 +3752,7 @@
       "channel_source": "worker:match_center",
       "channels_updated_at": "2026-12-17T21:15:00Z",
       "referee_ar_source": "worker:match_center",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401875044"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4741945,
@@ -3926,10 +3767,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/114",
       "kickoff": "2026-12-19T19:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 89757,
+      "countdown_seconds": 74381,
       "channel": "beIN SPORTS 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "حفيظ دراجي",
       "commentator_ar": "حفيظ دراجي",
       "satellites": [
@@ -4363,10 +4206,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/133",
       "kickoff": "2026-12-19T19:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 89757,
+      "countdown_seconds": 74381,
       "channel": "بى ان سبورت 3 HD",
       "channel_ar": "بي إن سبورت 3 HD",
       "channel_en": "beIN Sports MENA 3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد السعدي",
       "commentator_ar": "محمد السعدي",
       "satellites": [
@@ -4479,8 +4324,7 @@
         }
       },
       "source": "365scores.com",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401882760"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4755307,
@@ -4495,10 +4339,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/341",
       "kickoff": "2026-12-19T19:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 89757,
+      "countdown_seconds": 74381,
       "channel": "إم بي سي شاهد رياضة",
       "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -4540,25 +4386,25 @@
           "starters": [
             "Rômulo",
             "Antonio Nusa",
-            "Christopher Nkunku",
+            "Christoph Baumgartner",
             "Brajan Gruda",
             "Neil El Aynaoui",
             "Ezechiel Banzuzi",
             "David Raum",
-            "Abdoul Koné",
+            "Castello Lukeba",
             "Willi Orban",
             "Ridle Baku",
             "Maarten Vandevoordt"
           ]
         },
         "away": {
-          "formation": "3-4-2-1",
+          "formation": "3-5-2",
           "status": "ليس مؤكد",
           "starters": [
             "Serhou Guirassy",
             "Fábio Silva",
-            "Konstantinos Karetsas",
             "Maximilian Beier",
+            "Carney Chukwuemeka",
             "Joey Veerman",
             "Jobe Bellingham",
             "Julian Ryerson",
@@ -4826,8 +4672,7 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      },
-      "espn_id": "401884699"
+      }
     },
     {
       "game_id": 4886671,
@@ -4842,10 +4687,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10476",
       "kickoff": "2026-12-19T21:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 95157,
+      "countdown_seconds": 79781,
       "channel": "بي إن سبورت 5",
       "channel_ar": "بي إن سبورت 5",
       "channel_en": "beIN Sports MENA 5",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -4986,8 +4833,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401932149"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4886672,
@@ -5002,10 +4848,12 @@
       "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Simba_SC.svg",
       "kickoff": "2026-12-19T21:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 95157,
+      "countdown_seconds": 79781,
       "channel": "بي إن سبورت 2",
       "channel_ar": "بي إن سبورت 2",
       "channel_en": "beIN Sports MENA 2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "جواد بدة",
       "commentator_ar": "جواد بدة",
       "satellites": [
@@ -5172,8 +5020,7 @@
       "source": "365scores.com",
       "channel_source": "worker:match_center",
       "referee_ar_source": "worker:match_center",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401932150"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4886718,
@@ -5188,10 +5035,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10537",
       "kickoff": "2026-12-19T21:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 95157,
+      "countdown_seconds": 79781,
       "channel": "بي إن سبورت 4",
       "channel_ar": "بي إن سبورت 4",
       "channel_en": "beIN Sports MENA 4",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -5297,8 +5146,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "match_previews.json",
-      "espn_id": "401932098"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4732584,
@@ -5313,10 +5161,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/226",
       "kickoff": "2026-12-19T21:45:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 97857,
+      "countdown_seconds": 82481,
       "channel": "إس تي سي تي في",
       "channel_ar": "إس تي سي تي في",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -5357,7 +5207,7 @@
           "status": "ليس مؤكد",
           "starters": [
             "Donyell Malen",
-            "Rodrigo Mora",
+            "Paulo Dybala",
             "Matías Soulé",
             "Emanuele Lulli",
             "Manu Kone",
@@ -5390,9 +5240,8 @@
       "source": "365scores.com",
       "channel_source": "worker:match_center",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "match_previews.json",
       "referee_ar_source": "worker:match_center",
-      "espn_id": "401874813"
+      "venue_ar_source": "match_previews.json"
     },
     {
       "game_id": 4750747,
@@ -5407,10 +5256,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/154",
       "kickoff": "2026-12-19T22:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 98757,
+      "countdown_seconds": 83381,
       "channel": "بى ان سبورت 1HD",
       "channel_ar": "بي إن سبورت 1 HD",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "علي سعيد الكعبي",
       "commentator_ar": "علي سعيد الكعبي",
       "satellites": [
@@ -5578,8 +5429,7 @@
       "commentator_ar_source": "x:@mi2040mim (post 2133906836818370597)",
       "field_sources": {
         "commentator": "x:@mi2040mim (post 2133906836818370597)"
-      },
-      "espn_id": "401882762"
+      }
     },
     {
       "game_id": 4732589,
@@ -5594,10 +5444,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/245",
       "kickoff": "2026-12-20T13:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 154557,
+      "countdown_seconds": 139181,
       "channel": "إس تي سي تي في",
       "channel_ar": "إس تي سي تي في",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -5658,8 +5510,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "worker:match_center",
-      "espn_id": "401874836"
+      "venue_ar_source": "worker:match_center"
     },
     {
       "game_id": 4750744,
@@ -5674,11 +5525,13 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/152",
       "kickoff": "2026-12-20T15:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 159957,
+      "countdown_seconds": 144581,
       "channel": "بى ان سبورت 3 HD",
       "channel_ar": "بي إن سبورت 3 HD",
       "channel_en": "beIN Sports MENA 3",
-      "commentator": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "محمد بركات",
       "commentator_ar": "محمد بركات",
       "satellites": [
         {
@@ -5790,9 +5643,8 @@
         }
       },
       "source": "365scores.com",
-      "venue_ar_source": "worker:match_center",
       "commentator_ar_source": "worker:match_center",
-      "espn_id": "401882759"
+      "venue_ar_source": "worker:match_center"
     },
     {
       "game_id": 4732581,
@@ -5807,10 +5659,12 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
       "kickoff": "2026-12-20T16:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 163557,
+      "countdown_seconds": 148181,
       "channel": "إس تي سي تي في",
       "channel_ar": "إس تي سي تي في",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -5871,8 +5725,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "same_venue:existing_row",
-      "espn_id": "401875118"
+      "venue_ar_source": "same_venue:existing_row"
     },
     {
       "game_id": 4732582,
@@ -5887,10 +5740,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/243",
       "kickoff": "2026-12-20T16:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 163557,
+      "countdown_seconds": 148181,
       "channel": "إس تي سي تي في",
       "channel_ar": "إس تي سي تي في",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -5951,8 +5806,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "worker:match_center",
-      "espn_id": "401874785"
+      "venue_ar_source": "worker:match_center"
     },
     {
       "game_id": 4741942,
@@ -5967,10 +5821,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10",
       "kickoff": "2026-12-20T16:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 163557,
+      "countdown_seconds": 148181,
       "channel": "بي إن سبورت 3",
       "channel_ar": "بي إن سبورت 3",
       "channel_en": "beIN Sports MENA 3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد المبروكي",
       "commentator_ar": "محمد المبروكي",
       "satellites": [
@@ -6085,6 +5941,7 @@
       "source": "365scores.com",
       "channel_source": "worker:match_center",
       "commentator_ar_source": "worker:match_center",
+      "referee_ar_source": "worker:match_center",
       "venue_ar_source": "worker:match_center",
       "field_sources": {
         "lineups_sportmonks": "sportmonks",
@@ -6338,9 +6195,7 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      },
-      "referee_ar_source": "worker:match_center",
-      "espn_id": "401878738"
+      }
     },
     {
       "game_id": 4741943,
@@ -6355,11 +6210,13 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/107",
       "kickoff": "2026-12-20T16:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 163557,
+      "countdown_seconds": 148181,
       "channel": "بي إن سبورت 4",
       "channel_ar": "بي إن سبورت 4",
       "channel_en": "beIN Sports MENA 4",
-      "commentator": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "محمد المبروكي",
       "commentator_ar": "محمد المبروكي",
       "satellites": [
         {
@@ -6499,6 +6356,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
+      "commentator_ar_source": "worker:match_center",
       "venue_ar_source": "worker:match_center",
       "field_sources": {
         "lineups_sportmonks": "sportmonks",
@@ -6752,9 +6610,7 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      },
-      "commentator_ar_source": "worker:match_center",
-      "espn_id": "401879198"
+      }
     },
     {
       "game_id": 4741948,
@@ -6769,10 +6625,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/9",
       "kickoff": "2026-12-20T16:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 163557,
+      "countdown_seconds": 148181,
       "channel": "بي إن سبورت 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -6991,8 +6849,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-18T04:06:15Z",
-      "venue_ar_source": "same_venue:existing_row",
-      "espn_id": "401878739"
+      "venue_ar_source": "same_venue:existing_row"
     },
     {
       "game_id": 4755305,
@@ -7007,10 +6864,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/338",
       "kickoff": "2026-12-20T16:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 165357,
+      "countdown_seconds": 149981,
       "channel": "إم بي سي شاهد رياضة",
       "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": "MBC Shahid Sports",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد النفيسة",
       "commentator_ar": "أحمد النفيسة",
       "satellites": [],
@@ -7035,13 +6894,37 @@
       "expected_lineups": {
         "home": {
           "formation": "4-2-3-1",
-          "status": "predicted",
-          "starters": []
+          "status": "ليس مؤكد",
+          "starters": [
+            "Lucas Höler",
+            "Vincenzo Grifo",
+            "Yuito Suzuki",
+            "Jan-Niklas Beste",
+            "Yannik Engelhardt",
+            "Maximilian Eggestein",
+            "Jordy Makengo",
+            "Philipp Lienhart",
+            "Matthias Ginter",
+            "Lukas Kübler",
+            "Mio Backhaus"
+          ]
         },
         "away": {
           "formation": "4-2-3-1",
-          "status": "predicted",
-          "starters": []
+          "status": "ليس مؤكد",
+          "starters": [
+            "Ermedin Demirovic",
+            "Chris Fuhrich",
+            "Bilel El Khanouss",
+            "Tiago Tomas",
+            "Angelo Stiller",
+            "Atakan Karazor",
+            "Maximilian Mittelstadt",
+            "Dan Axel Zagadou",
+            "Luca Jaquez",
+            "Lorenz Assignon",
+            "Dennis Seimen"
+          ]
         }
       },
       "source": "365scores.com",
@@ -7051,8 +6934,7 @@
       "venue_ar_source": "same_venue:existing_row",
       "field_sources": {
         "commentator": "x:@Tv74194108 (post 2133650350867673105)"
-      },
-      "espn_id": "401884697"
+      }
     },
     {
       "game_id": 4750749,
@@ -7067,10 +6949,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/134",
       "kickoff": "2026-12-20T17:15:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 168057,
+      "countdown_seconds": 152681,
       "channel": "بى ان سبورت 8 HD",
       "channel_ar": "بي إن سبورت 8 HD",
       "channel_en": "beIN Sports MENA 8",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "نوفل باشي",
       "commentator_ar": "نوفل باشي",
       "satellites": [
@@ -7141,7 +7025,7 @@
           "sources": []
         }
       ],
-      "venue": "Estadio Balaidos",
+      "venue": "Estadio Abanca-Balaídos",
       "venue_ar": "ستاد أبانكا-بالايدوس",
       "referee": null,
       "referee_ar": null,
@@ -7163,8 +7047,7 @@
       "venue_ar_source": "worker:match_center",
       "field_sources": {
         "commentator": "x:@mi2040mim (post 2133906836818370597)"
-      },
-      "espn_id": "401882764"
+      }
     },
     {
       "game_id": 4876357,
@@ -7179,10 +7062,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/55800",
       "kickoff": "2026-12-20T18:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 170757,
+      "countdown_seconds": 155381,
       "channel": "ثمانية 3",
       "channel_ar": "ثمانية 3",
       "channel_en": "Thmanyah.3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "مشاري القرني",
       "commentator_ar": "مشاري القرني",
       "satellites": [
@@ -7318,10 +7203,12 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7085.png",
       "kickoff": "2026-12-20T18:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 170757,
+      "countdown_seconds": 155381,
       "channel": "بي إن سبورت إكسترا 5",
       "channel_ar": "بي إن سبورت إكسترا 5",
       "channel_en": "beIN Sports Xtra 5",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -7412,8 +7299,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "same_venue:existing_row",
-      "espn_id": "401932151"
+      "venue_ar_source": "same_venue:existing_row"
     },
     {
       "game_id": 4886677,
@@ -7428,10 +7314,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/18964",
       "kickoff": "2026-12-20T18:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 170757,
+      "countdown_seconds": 155381,
       "channel": "بي إن سبورت إكسترا 6",
       "channel_ar": "بي إن سبورت إكسترا 6",
       "channel_en": "beIN Sports Xtra 6",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -7522,8 +7410,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "same_venue:existing_row",
-      "espn_id": "401932155"
+      "venue_ar_source": "same_venue:existing_row"
     },
     {
       "game_id": 4886716,
@@ -7538,11 +7425,13 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/71330",
       "kickoff": "2026-12-20T18:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 170757,
+      "countdown_seconds": 155381,
       "channel": "بي إن سبورت إكسترا 3",
       "channel_ar": "بي إن سبورت إكسترا 3",
       "channel_en": "beIN Sports Xtra 3",
-      "commentator": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "جواد بدة",
       "commentator_ar": "جواد بدة",
       "satellites": [
         {
@@ -7617,13 +7506,47 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": false,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "4-4-2",
+          "status": "predicted",
+          "starters": [
+            "Youssouf Koita",
+            "Abdoulaye Sissoko",
+            "Aly Keita",
+            "Emile Kone",
+            "Oumar Maiga",
+            "Boubacar Junior Traoré",
+            "Bourama Diallo",
+            "Fousseyni Tangara",
+            "Labasse Diallo",
+            "Moussa Coulibaly",
+            "Souraka Camara"
+          ]
+        },
+        "away": {
+          "formation": "4-3-3",
+          "status": "predicted",
+          "starters": [
+            "José Guirrugo",
+            "Celton Jamisse",
+            "Martinho",
+            "Guebuza",
+            "Pascal Nduka Eze",
+            "Cândinho",
+            "Danilo",
+            "Rume Akporoh",
+            "Cremildo",
+            "Khadre Guèye",
+            "Wisdom Mpinganjira"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "worker:match_center",
       "commentator_ar_source": "worker:match_center",
-      "espn_id": "401932097"
+      "venue_ar_source": "worker:match_center"
     },
     {
       "game_id": 4886720,
@@ -7638,10 +7561,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8204",
       "kickoff": "2026-12-20T18:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 170757,
+      "countdown_seconds": 155381,
       "channel": "بي إن سبورت 2",
       "channel_ar": "بي إن سبورت 2",
       "channel_en": "beIN Sports MENA 2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -7769,11 +7694,24 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": [
+            "Mostafa Shoubir",
+            "Achraf Dari",
+            "Mohamed Hany",
+            "Ali Mahmoud",
+            "Mahmoud Salah",
+            "Marawan Attia",
+            "Omar El Saaiy"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
-      "channels_updated_at": "2026-12-17T21:15:00Z",
-      "espn_id": "401932099"
+      "channels_updated_at": "2026-12-17T21:15:00Z"
     },
     {
       "game_id": 4741950,
@@ -7788,10 +7726,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/105",
       "kickoff": "2026-12-20T18:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 172557,
+      "countdown_seconds": 157181,
       "channel": "بي إن سبورت 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "علي سعيد الكعبي",
       "commentator_ar": "علي سعيد الكعبي",
       "satellites": [
@@ -8291,8 +8231,7 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      },
-      "espn_id": "401879204"
+      }
     },
     {
       "game_id": 4755302,
@@ -8307,10 +8246,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/351",
       "kickoff": "2026-12-20T18:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 172557,
+      "countdown_seconds": 157181,
       "channel": "إم بي سي شاهد رياضة",
       "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": "MBC Shahid Sports",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -8347,8 +8288,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-18T04:06:15Z",
-      "venue_ar_source": "worker:match_center",
-      "espn_id": "401884694"
+      "venue_ar_source": "worker:match_center"
     },
     {
       "game_id": 4732587,
@@ -8363,10 +8303,12 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
       "kickoff": "2026-12-20T19:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 174357,
+      "countdown_seconds": 158981,
       "channel": "إس تي سي تي في",
       "channel_ar": "إس تي سي تي في",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -8403,8 +8345,7 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "worker:match_center",
-      "espn_id": "401875045"
+      "venue_ar_source": "worker:match_center"
     },
     {
       "game_id": 4750746,
@@ -8419,11 +8360,13 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/150",
       "kickoff": "2026-12-20T19:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 176157,
+      "countdown_seconds": 160781,
       "channel": "بى ان سبورت 3 HD",
       "channel_ar": "بي إن سبورت 3 HD",
       "channel_en": "beIN Sports MENA 3",
-      "commentator": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "سمير اليعقوبي",
       "commentator_ar": "سمير اليعقوبي",
       "satellites": [
         {
@@ -8511,9 +8454,8 @@
         }
       },
       "source": "365scores.com",
-      "venue_ar_source": "worker:match_center",
       "commentator_ar_source": "worker:match_center",
-      "espn_id": "401882761"
+      "venue_ar_source": "worker:match_center"
     },
     {
       "game_id": 4750752,
@@ -8528,11 +8470,13 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/156",
       "kickoff": "2026-12-20T19:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 176157,
+      "countdown_seconds": 160781,
       "channel": "بى ان سبورت 3 HD",
       "channel_ar": "بي إن سبورت 3 HD",
       "channel_en": "beIN Sports MENA 3",
-      "commentator": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "عبدالله الغامدي",
       "commentator_ar": "عبدالله الغامدي",
       "satellites": [
         {
@@ -8620,9 +8564,8 @@
         }
       },
       "source": "365scores.com",
-      "venue_ar_source": "worker:match_center",
       "commentator_ar_source": "worker:match_center",
-      "espn_id": "401882766"
+      "venue_ar_source": "worker:match_center"
     },
     {
       "game_id": 4755301,
@@ -8637,10 +8580,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/349",
       "kickoff": "2026-12-20T20:30:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 179757,
+      "countdown_seconds": 164381,
       "channel": "إم بي سي شاهد رياضة",
       "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -8930,8 +8875,7 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      },
-      "espn_id": "401884693"
+      }
     },
     {
       "game_id": 4886715,
@@ -8946,11 +8890,13 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8232",
       "kickoff": "2026-12-20T21:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 181557,
+      "countdown_seconds": 166181,
       "channel": "ثمانية",
       "channel_ar": "ثمانية",
       "channel_en": "Thmanyah 4K",
-      "commentator": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "محمد بركات",
       "commentator_ar": "محمد بركات",
       "satellites": [
         {
@@ -8999,12 +8945,46 @@
       "referee": "Pacifique Ndabihawenimana",
       "referee_ar": null,
       "lineups_available": false,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": [
+            "Mohamed Hadid",
+            "Achraf Abada",
+            "Che Malone",
+            "Haithem Loucif",
+            "Saâdi Redouani",
+            "Ahmed Khaldi",
+            "Dhirar Bensaadallah",
+            "Etane Tendeng",
+            "Raouf Benguit",
+            "Farid Boulaya",
+            "Mohamed El Amine Ramdaoui"
+          ]
+        },
+        "away": {
+          "formation": "3-4-3",
+          "status": "predicted",
+          "starters": [
+            "Aymen Dahmen",
+            "Jacques Mbé",
+            "Kévin Mondeko",
+            "Youssef Habchia",
+            "Ali Maâloul",
+            "Hamza Mathlouthi",
+            "Hasamadou Ouédraogo",
+            "Ghaith Sghaier",
+            "Emmanuel Ogbole",
+            "Hakim Mutebi",
+            "Bouara Diara"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "worker:match_center",
-      "venue_ar_source": "worker:match_center",
       "commentator_ar_source": "worker:match_center",
-      "espn_id": "401932115"
+      "venue_ar_source": "worker:match_center"
     },
     {
       "game_id": 4732590,
@@ -9019,10 +8999,12 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
       "kickoff": "2026-12-20T21:45:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 184257,
+      "countdown_seconds": 168881,
       "channel": "إس تي سي تي في",
       "channel_ar": "إس تي سي تي في",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -9058,8 +9040,7 @@
       },
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
-      "channels_updated_at": "2026-12-17T21:15:00Z",
-      "espn_id": "401874777"
+      "channels_updated_at": "2026-12-17T21:15:00Z"
     },
     {
       "game_id": 4750748,
@@ -9074,10 +9055,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/131",
       "kickoff": "2026-12-20T22:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 185157,
+      "countdown_seconds": 169781,
       "channel": "بى ان سبورت 3 HD",
       "channel_ar": "بي إن سبورت 3 HD",
       "channel_en": "beIN Sports MENA 3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "حسن العيدروس",
       "commentator_ar": "حسن العيدروس",
       "satellites": [
@@ -9169,8 +9152,7 @@
       "commentator_ar_source": "x:@mi2040mim (post 2133906836818370597)",
       "field_sources": {
         "commentator": "x:@mi2040mim (post 2133906836818370597)"
-      },
-      "espn_id": "401882763"
+      }
     },
     {
       "game_id": 4876161,
@@ -9185,10 +9167,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/5457",
       "kickoff": "2026-12-21T16:45:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 252657,
+      "countdown_seconds": 237281,
       "channel": "قنوات ثمانية",
       "channel_ar": "قنوات ثمانية",
       "channel_en": "Thmanyah.1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -9302,8 +9286,7 @@
       },
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
-      "channels_updated_at": "2026-12-17T21:15:00Z",
-      "espn_id": "401900900"
+      "channels_updated_at": "2026-12-17T21:15:00Z"
     },
     {
       "game_id": 4876160,
@@ -9318,10 +9301,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8945",
       "kickoff": "2026-12-21T19:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 260757,
+      "countdown_seconds": 245381,
       "channel": "قنوات ثمانية",
       "channel_ar": "قنوات ثمانية",
       "channel_en": "Thmanyah.1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -9435,38 +9420,7 @@
       },
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
-      "channels_updated_at": "2026-12-17T21:15:00Z",
-      "espn_id": "401900903"
-    },
-    {
-      "game_id": "espn-401882765",
-      "espn_id": "401882765",
-      "competition": "LaLiga",
-      "competition_ar": "الدوري الإسباني",
-      "country_ar": "إسبانيا",
-      "home": "Athletic Club",
-      "away": "Real Betis",
-      "home_ar": null,
-      "away_ar": "ريال بيتيس",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-      "kickoff": "2026-12-21T20:00:00+00:00",
-      "status": "scheduled",
-      "home_score": 0,
-      "away_score": 0,
-      "venue": "San Mamés",
-      "venue_ar": null,
-      "channel": null,
-      "source": "espn",
-      "countdown_seconds": 256962,
-      "channel_ar": null,
-      "channel_en": null,
-      "commentator": null,
-      "commentator_ar": null,
-      "satellites": [],
-      "channels": [],
-      "referee": null,
-      "lineups_available": false
+      "channels_updated_at": "2026-12-17T21:15:00Z"
     },
     {
       "game_id": 4741947,
@@ -9481,10 +9435,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/109",
       "kickoff": "2026-12-21T22:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 271557,
+      "countdown_seconds": 256181,
       "channel": "بي إن سبورت 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "حفيظ دراجي",
       "commentator_ar": "حفيظ دراجي",
       "satellites": [
@@ -9984,8 +9940,7 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      },
-      "espn_id": "401879202"
+      }
     },
     {
       "game_id": 4750750,
@@ -10000,11 +9955,13 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/146",
       "kickoff": "2026-12-21T22:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 271557,
+      "countdown_seconds": 256181,
       "channel": "بى ان سبورت 3 HD",
       "channel_ar": "بي إن سبورت 3 HD",
       "channel_en": "beIN Sports MENA 3",
-      "commentator": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "باسم الزير",
       "commentator_ar": "باسم الزير",
       "satellites": [
         {
@@ -10079,10 +10036,21 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": []
+        },
+        "away": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": []
+        }
+      },
       "source": "365scores.com",
-      "venue_ar_source": "worker:match_center",
-      "commentator_ar_source": "worker:match_center"
+      "commentator_ar_source": "worker:match_center",
+      "venue_ar_source": "worker:match_center"
     },
     {
       "game_id": 4804814,
@@ -10097,10 +10065,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8300",
       "kickoff": "2026-12-22T17:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 339957,
+      "countdown_seconds": 324581,
       "channel": "أون سبورت",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10132,7 +10102,13 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "3-5-2",
+          "status": "predicted",
+          "starters": []
+        }
+      },
       "source": "365scores.com",
       "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز"
     },
@@ -10149,10 +10125,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8311",
       "kickoff": "2026-12-22T17:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 339957,
+      "countdown_seconds": 324581,
       "channel": "أون سبورت",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10184,7 +10162,31 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "4-5-1",
+          "status": "predicted",
+          "starters": [
+            "Ahmed Khaled",
+            "P. Tweneboah"
+          ]
+        },
+        "away": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": [
+            "Amr Hossam",
+            "Ahmed Reda",
+            "Omar Adly",
+            "Shady Maher",
+            "Seif Teka",
+            "Mohamed Abdel Aati",
+            "Ahmed Scholes",
+            "Ibrahim El Bahnasi",
+            "Youssef Oya"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز"
     },
@@ -10201,10 +10203,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8310",
       "kickoff": "2026-12-22T20:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 350757,
+      "countdown_seconds": 335381,
       "channel": "أون سبورت",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10236,7 +10240,28 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": []
+        },
+        "away": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": [
+            "Mohamed Fawzi",
+            "Mohamed Hamed",
+            "Nader Hesham",
+            "Ahmed Magdy Kahraba",
+            "Hassan Hussein",
+            "Anas Baniowuda",
+            "Omar El-Wahsh",
+            "Moustafa Gamal",
+            "Idrissa Thiam"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز"
     },
@@ -10253,10 +10278,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/12252",
       "kickoff": "2026-12-22T20:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 350757,
+      "countdown_seconds": 335381,
       "channel": "أون سبورت",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10288,7 +10315,40 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "5-4-1",
+          "status": "predicted",
+          "starters": [
+            "Abdel Aziz El Balouti",
+            "Mahmoud El Gazzar",
+            "Ahmed Meteb",
+            "Hesham Salah",
+            "Amir Medhat",
+            "Ali Hamdi",
+            "Bencharki",
+            "Anderson Ceará",
+            "Ahmed Yasser Rayyan"
+          ]
+        },
+        "away": {
+          "formation": "4-4-2",
+          "status": "predicted",
+          "starters": [
+            "Mohamed Shaaban",
+            "Mohamed El Shebini",
+            "Ossama El Nagar",
+            "Mohab Samy",
+            "Momen Mahdy",
+            "Hazem Abou Sena",
+            "Mahmoud Hersha",
+            "Mody Shalata",
+            "Mohamed El Kott",
+            "Mohamed Hamdi",
+            "Mohamed Sadek"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
       "venue_ar_source": "worker:match_center"
@@ -10306,10 +10366,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/76783",
       "kickoff": "2026-12-23T15:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 419157,
+      "countdown_seconds": 403781,
       "channel": "الأردن الرياضية",
       "channel_ar": "الأردن الرياضية",
       "channel_en": "Jordan Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10366,10 +10428,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8308",
       "kickoff": "2026-12-23T17:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 426357,
+      "countdown_seconds": 410981,
       "channel": "أون سبورت",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10401,7 +10465,23 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "away": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": [
+            "Ahmed Masoud",
+            "Ali El Zahdi",
+            "Saber El Shimi",
+            "Alpha Turay",
+            "Ahmed Belia",
+            "Belal El Sayed",
+            "Michael Egbemba",
+            "Nour El Sayed",
+            "Islam Hesham"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز",
       "venue_ar_source": "worker:match_center"
@@ -10419,10 +10499,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8277",
       "kickoff": "2026-12-23T18:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 429957,
+      "countdown_seconds": 414581,
       "channel": "الأردن الرياضية",
       "channel_ar": "الأردن الرياضية",
       "channel_en": "Jordan Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10479,10 +10561,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/22143",
       "kickoff": "2026-12-23T20:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 437157,
+      "countdown_seconds": 421781,
       "channel": "أون سبورت",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10514,7 +10598,30 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "4-1-4-1",
+          "status": "predicted",
+          "starters": []
+        },
+        "away": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": [
+            "Ahmed El Shenawy",
+            "Karim Hafez",
+            "Ahmed Samy",
+            "Mohamed Chibi",
+            "Mahmoud Marei",
+            "Mahmoud Saber",
+            "Otta",
+            "Nasser Maher",
+            "Abdelrahman Magdy",
+            "Ahmed Atef",
+            "Mostafa Zico"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز"
     },
@@ -10531,10 +10638,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8306",
       "kickoff": "2026-12-23T20:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 437157,
+      "countdown_seconds": 421781,
       "channel": "أون سبورت",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10566,7 +10675,16 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": [
+            "Abdallah Said",
+            "Ahmed Rabie"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز"
     },
@@ -10583,10 +10701,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8282",
       "kickoff": "2026-12-24T14:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 501957,
+      "countdown_seconds": 486581,
       "channel": "الأردن الرياضية",
       "channel_ar": "الأردن الرياضية",
       "channel_en": "Jordan Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10643,10 +10763,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/29732",
       "kickoff": "2026-12-24T17:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 512757,
+      "countdown_seconds": 497381,
       "channel": "أون سبورت",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10678,7 +10800,28 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": [
+            "Sobhy Soliman",
+            "Mostafa Ibrahim",
+            "Islam Abdellah",
+            "Momen Awad",
+            "Mazen Osama",
+            "Mahmoud Emad",
+            "Mohamed Fakhry",
+            "Ahmed Hamdi",
+            "Youssry Wahid"
+          ]
+        },
+        "away": {
+          "formation": "5-2-3",
+          "status": "predicted",
+          "starters": []
+        }
+      },
       "source": "365scores.com",
       "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز"
     },
@@ -10695,10 +10838,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/50877",
       "kickoff": "2026-12-24T20:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 523557,
+      "countdown_seconds": 508181,
       "channel": "أون سبورت",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10730,7 +10875,24 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "5-3-2",
+          "status": "predicted",
+          "starters": []
+        },
+        "away": {
+          "formation": "4-4-2",
+          "status": "predicted",
+          "starters": [
+            "Mostafa Makhlouf",
+            "Ahmed Youssef",
+            "Tito",
+            "Mahmoud El Halawani",
+            "Mahmoud Mamdouh"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز"
     },
@@ -10747,10 +10909,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8200",
       "kickoff": "2026-12-24T20:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 523557,
+      "countdown_seconds": 508181,
       "channel": "أون سبورت",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10782,7 +10946,36 @@
       "referee": null,
       "referee_ar": null,
       "lineups_available": null,
-      "expected_lineups": null,
+      "expected_lineups": {
+        "home": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": [
+            "Mohamed Bassam",
+            "Mohamed El Maghraby",
+            "Ahmed Hany",
+            "Arthur Justice",
+            "Hussein El Sayed",
+            "Amr Kalawa",
+            "Karim Nedved",
+            "Ahmed Belhadji",
+            "Nejc Gradišar"
+          ]
+        },
+        "away": {
+          "formation": "4-2-3-1",
+          "status": "predicted",
+          "starters": [
+            "Mostafa Shoubir",
+            "Achraf Dari",
+            "Mohamed Hany",
+            "Ali Mahmoud",
+            "Mahmoud Salah",
+            "Marawan Attia",
+            "Omar El Saaiy"
+          ]
+        }
+      },
       "source": "365scores.com",
       "channel_source": "youm7.com + misrnews.com + kooora.com (17 ديسمبر 2026): شبكة أون سبورت الناقل التلفزيوني للدوري المصري الممتاز"
     },
@@ -10799,10 +10992,12 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8275",
       "kickoff": "2026-12-25T16:00:00+02:00",
       "status": "scheduled",
-      "countdown_seconds": 595557,
+      "countdown_seconds": 580181,
       "channel": "الأردن الرياضية",
       "channel_ar": "الأردن الرياضية",
       "channel_en": "Jordan Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [

@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-18T18:33:01.618346+02:00",
+  "updated_at": "2026-12-18T22:49:35.078797+02:00",
   "matches_total": 75,
-  "commentator_before": 21,
-  "commentator_after": 22,
-  "referee_before": 37,
-  "referee_after": 37,
+  "commentator_before": 22,
+  "commentator_after": 30,
+  "referee_before": 39,
+  "referee_after": 39,
   "referee_arabic_before": 0,
   "referee_arabic_after": 1,
   "venue_before": 62,
@@ -13,15 +13,31 @@
   "venue_arabic_after": 31,
   "arabic_names_filled": 0,
   "matches_json_cards_linked": 3,
-  "game_details_fields_filled": 45,
+  "game_details_fields_filled": 59,
   "added_this_run": {
-    "commentator_ar": 0,
+    "commentator_ar": 1,
     "referee_ar": 1,
     "venue_ar": 0
   },
   "conflicts_skipped": [],
   "skipped_unmatched": [],
   "telegram_samples": [
+    {
+      "channel": "magicoo3",
+      "post": "https://t.me/magicoo3/36736",
+      "name": "عصام عبده",
+      "field": "commentator",
+      "matched": true,
+      "text": "🚨 🚨 🇩🇪 بداية المباراة [ البوندسليغا - الجولة الـ 14] : [ ⚽️ ] بايرن ميونيخ 🆚 فيردر بريمن [ ⚽️ ] 🏟️ • ملعب المباراة : الي"
+    },
+    {
+      "channel": "YSMSPRZ72",
+      "post": "https://t.me/YSMSPRZ72/124692",
+      "name": "عصام عبده",
+      "field": "commentator",
+      "matched": true,
+      "text": "🚨 🚨 🇩🇪 بداية المباراة [ البوندسليغا - الجولة الـ 14] : [ ⚽️ ] بايرن ميونيخ 🆚 فيردر بريمن [ ⚽️ ] 🏟️ • ملعب المباراة : الي"
+    },
     {
       "channel": "Akhbar_Alkora",
       "post": "https://t.me/Akhbar_Alkora/240579",
@@ -35,21 +51,14 @@
     {
       "name": "kooora.com (جدول مباريات اليوم والمعلقين)",
       "kind": "site",
-      "status": "ok",
-      "note": "1 مقالة"
-    },
-    {
-      "name": "kooora.com: القنوات الناقلة جدول مباريات اليوم الجمعة 18 ديسمبر 2026 .. القنوات الناقلة والم",
-      "kind": "site",
       "status": "empty",
-      "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-18-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D9%8A%D9%86/bltf23b3f587e04f0da",
-      "note": "مفيش جدول مقروء"
+      "note": "0 مقالة"
     },
     {
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "26 قناة، 446 بوست، 16 فيهم كلمة معلق/حكم، 1 فيهم اسم، 1 اتطبقوا"
+      "note": "26 قناة، 455 بوست، 17 فيهم كلمة معلق/حكم، 3 فيهم اسم، 3 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
@@ -59,6 +68,15 @@
     }
   ],
   "evidence": [
+    {
+      "game_id": 4755309,
+      "match": "Bayern Munich x Werder Bremen",
+      "kickoff": "2026-12-18T21:30:00+02:00",
+      "field": "commentator_ar",
+      "value": "عصام عبده",
+      "source": "telegram:@magicoo3",
+      "proof": "https://t.me/magicoo3/36736"
+    },
     {
       "game_id": 4750747,
       "match": "FC Barcelona x Real Sociedad",

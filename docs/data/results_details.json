@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T18:33:55.032459+02:00",
-  "count": 62,
+  "updated_at": "2026-12-18T22:50:16.825623+02:00",
+  "count": 65,
   "entries": {
     "4845723": {
       "venue": "Stadio Renato Dall'Ara",
@@ -16266,6 +16266,485 @@
             "encryption": "clear",
             "service_name": null,
             "transponder_id": null,
+            "primary": true
+          }
+        ]
+      }
+    },
+    "4732588": {
+      "venue": "Stadio Benito Stirpe",
+      "venue_ar": "ملعب بينيتو ستيربي",
+      "referee": "Simone Sozza",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [],
+      "statistics": null,
+      "checked_at": "2026-12-18T22:44:59.204775+02:00",
+      "attempts": 0,
+      "legacy_goals": [
+        {
+          "minute": 29,
+          "team": "away",
+          "player": "Fisayo Dele-Bashiru",
+          "player_id": 50947605,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/80595",
+          "assist": "Gustav Isaksen",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 44,
+          "team": "away",
+          "player": "Gustav Isaksen",
+          "player_id": 26815119,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/70603",
+          "assist": "Fisayo Dele-Bashiru",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 46,
+          "team": "away",
+          "player": "Nicolo Rovella",
+          "player_id": 43845039,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/74302",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 55,
+          "team": "away",
+          "player": "Nicolo Rovella",
+          "player_id": 43845039,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/74302",
+          "assist": "Nuno Tavares",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 63,
+          "team": "away",
+          "player": "Mattia Zaccagni",
+          "player_id": 510933,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/38259",
+          "assist": "Davide Frattesi",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 64,
+          "team": "away",
+          "player": "Davide Frattesi",
+          "player_id": 3071410,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/46992",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 82,
+          "team": "home",
+          "player": "Antonio Raimondo",
+          "player_id": 64797503,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/112947",
+          "assist": null,
+          "own_goal": false,
+          "penalty": true
+        },
+        {
+          "minute": 86,
+          "team": "home",
+          "player": "Romano Schmid",
+          "player_id": 3072025,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/56073",
+          "assist": "Alessio Zerbin",
+          "own_goal": false,
+          "penalty": false
+        }
+      ],
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "Starz Play App",
+        "commentator": "عبدالله السعدي",
+        "satellites": [
+          {
+            "satellite": "Eutelsat 16D",
+            "position": "16.0E",
+            "frequency": 10721.0,
+            "polarity": "H",
+            "symbol_rate": 30000,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "encryption": "Irdeto 2VideoGuard",
+            "service_name": null,
+            "transponder_id": "eutelsat-16d-107210h",
+            "primary": true
+          },
+          {
+            "satellite": "Hispasat 30W-5",
+            "position": "30.0W",
+            "frequency": 12398.8,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "encryption": "Nagravision 3",
+            "service_name": null,
+            "transponder_id": "hispasat-30w-5-123988h",
+            "primary": true
+          },
+          {
+            "satellite": "Thor 6",
+            "position": "0.8W",
+            "frequency": 12687.3,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S",
+            "encryption": "encrypted",
+            "service_name": "Digi Sport 2",
+            "transponder_id": "intelsat-10-02-126873h",
+            "primary": true
+          },
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 10796.0,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "5/6",
+            "standard": null,
+            "encryption": "Conax Irdeto 2 Mediaguard 3 Nagravision 3 Viaccess 3.0",
+            "service_name": "Eleven Sports 1 HD",
+            "transponder_id": "hot-bird-13g-107958v",
+            "primary": true
+          },
+          {
+            "satellite": "Thor 6",
+            "position": "0.8W",
+            "frequency": 12475.8,
+            "polarity": "H",
+            "symbol_rate": 30000,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "encryption": "encrypted",
+            "service_name": null,
+            "transponder_id": null,
+            "primary": true
+          },
+          {
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 11938.4,
+            "polarity": "H",
+            "symbol_rate": 30000,
+            "fec": "5/6",
+            "standard": "DVB-S2",
+            "encryption": "Irdeto 2",
+            "service_name": "Magenta Sport 5",
+            "transponder_id": "hot-bird-13f-119384h",
+            "primary": true
+          },
+          {
+            "satellite": "Thor 6",
+            "position": "0.8W",
+            "frequency": 11958.0,
+            "polarity": "V",
+            "symbol_rate": 28000,
+            "fec": "7/8",
+            "standard": "DVB-S",
+            "encryption": "ConaxCryptoworksIrdeto 2Nagravision 3",
+            "service_name": "Match4",
+            "transponder_id": "thor-6-119580v",
+            "primary": true
+          },
+          {
+            "satellite": "Hot Bird 13G",
+            "position": "13.0E",
+            "frequency": 12666.5,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "encryption": "encrypted",
+            "service_name": "MAX Sport 3 HD",
+            "transponder_id": "hot-bird-13f-126665v",
+            "primary": true
+          },
+          {
+            "satellite": "Hellas Sat 3",
+            "position": "39.0E",
+            "frequency": 12156.3,
+            "polarity": "H",
+            "symbol_rate": 30000,
+            "fec": "5/6",
+            "standard": "DVB-S2",
+            "encryption": "encrypted",
+            "service_name": null,
+            "transponder_id": null,
+            "primary": false
+          },
+          {
+            "satellite": "Thor 6",
+            "position": "0.8W",
+            "frequency": 12723.3,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S",
+            "encryption": "encrypted",
+            "service_name": "Prima Sport 2",
+            "transponder_id": "intelsat-10-02-127233h",
+            "primary": true
+          },
+          {
+            "satellite": "Hellas Sat 3",
+            "position": "39.0E",
+            "frequency": 12565.6,
+            "polarity": "V",
+            "symbol_rate": 30000,
+            "fec": "7/8",
+            "standard": "DVB-S",
+            "encryption": "encrypted",
+            "service_name": null,
+            "transponder_id": null,
+            "primary": false
+          },
+          {
+            "satellite": "Hot Bird 13G",
+            "position": "13.0E",
+            "frequency": 11957.3,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S",
+            "encryption": "encrypted",
+            "service_name": "Sky Sport Calcio HD",
+            "transponder_id": "hot-bird-13f-119573v",
+            "primary": true
+          },
+          {
+            "satellite": "Hispasat 30W-5",
+            "position": "30.0W",
+            "frequency": 12360.3,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "encryption": "Nagravision 3",
+            "service_name": "Sport TV 1 HD",
+            "transponder_id": "hispasat-30w-5-123603h",
+            "primary": true
+          },
+          {
+            "satellite": "Eutelsat 16D",
+            "position": "16.0E",
+            "frequency": 11231.3,
+            "polarity": "V",
+            "symbol_rate": 42000,
+            "fec": "5/6",
+            "standard": "DVB-S2",
+            "encryption": "Irdeto 2VideoGuard",
+            "service_name": "Sport TV 1",
+            "transponder_id": "eutelsat-16d-112313v",
+            "primary": false
+          },
+          {
+            "satellite": "Thor 6",
+            "position": "0.8W",
+            "frequency": 10778.3,
+            "polarity": "H",
+            "symbol_rate": 25000,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "encryption": "ConaxNagravision 3VideoGuard",
+            "service_name": "TV4 Sportkanalen HD",
+            "transponder_id": "thor-6-107783h",
+            "primary": true
+          },
+          {
+            "satellite": "Eutelsat 16D",
+            "position": "16.0E",
+            "frequency": 10804.0,
+            "polarity": "H",
+            "symbol_rate": 29950,
+            "fec": "2/3",
+            "standard": "DVB-S2",
+            "encryption": "encrypted",
+            "service_name": "Tring Sport 1 HD",
+            "transponder_id": "eutelsat-16d-108040h",
+            "primary": true
+          },
+          {
+            "satellite": "Astra 3C",
+            "position": "23.5E",
+            "frequency": 12129.1,
+            "polarity": "V",
+            "symbol_rate": 29900,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "encryption": "Mediaguard 3 Nagravision 3 Viaccess 5.0",
+            "service_name": "Ziggo Sport 2",
+            "transponder_id": "astra-3c-121291v",
+            "primary": true
+          }
+        ]
+      }
+    },
+    "4886669": {
+      "venue": "30 June Air Defence Stadium",
+      "venue_ar": "استاد 30 يونيو",
+      "referee": "Jean-Jacques Ngambo Ndala",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [],
+      "statistics": null,
+      "checked_at": "2026-12-18T22:44:59.204775+02:00",
+      "attempts": 0,
+      "legacy_goals": [
+        {
+          "minute": 12,
+          "team": "home",
+          "player": "Ahmed Samy",
+          "player_id": 1337924,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51608",
+          "assist": "Mohamed Chibi",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 30,
+          "team": "away",
+          "player": "Ahmed Moctar",
+          "player_id": 77187960,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/204744",
+          "assist": "Adama Coulibaly",
+          "own_goal": false,
+          "penalty": false
+        }
+      ],
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "beIN SPORTS 1",
+        "commentator": "جواد بدة",
+        "satellites": [
+          {
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013.0,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "standard": "DVB-S2 8PSK",
+            "encryption": "encrypted",
+            "service_name": "beIN Sports 1 HD",
+            "transponder_id": "eutelsat-8-west-b-110128h",
+            "primary": true
+          },
+          {
+            "satellite": "Astra 1N",
+            "position": "19.2E",
+            "frequency": 12168.7,
+            "polarity": "V",
+            "symbol_rate": 29700,
+            "fec": "2/3",
+            "standard": "DVB-S2",
+            "encryption": "Nagravision 3 Viaccess 4.0",
+            "service_name": "BeIN Sport 1 HD",
+            "transponder_id": "astra-1n-121687v",
+            "primary": false
+          },
+          {
+            "satellite": "Es'hail-2",
+            "position": "26.0E",
+            "frequency": 10810.0,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "standard": "DVB-S2 8PSK",
+            "encryption": "encrypted",
+            "service_name": "beIN Sports 1 HD",
+            "transponder_id": "es-hail-2-108100h",
+            "primary": false
+          },
+          {
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245.2,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "standard": "DVB-S2 8PSK",
+            "encryption": "encrypted",
+            "service_name": "BeIN Sport 1 HD",
+            "transponder_id": "eutelsat-7-west-a-122452v",
+            "primary": false
+          }
+        ]
+      }
+    },
+    "4789393": {
+      "venue": "King Abdullah Sport City Stadium",
+      "venue_ar": "مدينة الملك عبدالله الرياضية",
+      "referee": "Abdulsamad Bakri",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [],
+      "statistics": null,
+      "checked_at": "2026-12-18T22:44:59.204775+02:00",
+      "attempts": 0,
+      "legacy_goals": [
+        {
+          "minute": 45,
+          "team": "home",
+          "player": "Younes El Bahraoui",
+          "player_id": 77192223,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/219499",
+          "assist": "Faris Al-Ghamdi",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 49,
+          "team": "home",
+          "player": "Younes El Bahraoui",
+          "player_id": 77192223,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/219499",
+          "assist": "Abderrazak Hamdallah",
+          "own_goal": false,
+          "penalty": false
+        }
+      ],
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "ثمانية 1",
+        "commentator": null,
+        "satellites": [
+          {
+            "satellite": "Arabsat Badr 8",
+            "position": "26.0E",
+            "frequency": 11919.0,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S2 8PSK",
+            "encryption": "clear",
+            "service_name": null,
+            "transponder_id": null,
+            "primary": true
+          },
+          {
+            "satellite": "Badr 8",
+            "position": "26.0E",
+            "frequency": 12016.2,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "encryption": "Clear",
+            "service_name": "Thmanyah 1",
+            "transponder_id": "badr-8-120162v",
             "primary": true
           }
         ]
