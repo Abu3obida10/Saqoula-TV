@@ -928,7 +928,10 @@ private fun SaqoulaApp() {
         }
         }
     }
-        if (screen !is Screen.Player && screen !is Screen.AudioPlayer) {
+        val readingScreen = screen is Screen.Quran || screen is Screen.Reciters ||
+            screen is Screen.Radio || screen is Screen.Ibtihalat || screen is Screen.Waaz ||
+            screen is Screen.Athkar
+        if (screen !is Screen.Player && screen !is Screen.AudioPlayer && !readingScreen) {
             SaqoulaIsland(onOpenRoute = openRoute, modifier = Modifier.zIndex(50f))
         }
     }

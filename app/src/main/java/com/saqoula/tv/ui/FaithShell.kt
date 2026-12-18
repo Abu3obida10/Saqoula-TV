@@ -61,11 +61,11 @@ import com.saqoula.tv.ui.theme.SoftWhite
  *   • الخطوط والصفوف أكبر للقراءة من بعيد: صف 44dp، اسم 15sp، تلميح 12sp،
  *     أيقونة 30dp، عدّاد/حالة 12sp.
  */
-const val FAITH_HEADER_DP = 46
-const val FAITH_CHIP_DP = 30
+const val FAITH_HEADER_DP = 38
+const val FAITH_CHIP_DP = 26
 const val FAITH_ROW_DP = 44
 const val FAITH_SIDE_PAD_DP = 8
-const val FAITH_STATUS_DP = 22
+const val FAITH_STATUS_DP = 20
 private const val FAITH_BADGE_DP = 30
 private const val FAITH_GLYPH_DP = 30
 
@@ -110,19 +110,20 @@ fun FaithHeader(
             .fillMaxWidth()
             .height(FAITH_HEADER_DP.dp)
             .clipToBounds()
-            .zIndex(1f)
-            .background(DeepNavy),
+            .background(DeepNavy)
+            .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Column(
-            horizontalAlignment = Alignment.End,
+        Row(
             modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(
                 text = title,
                 color = Gold,
-                fontSize = 18.sp,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -131,7 +132,7 @@ fun FaithHeader(
                 Text(
                     text = subtitle,
                     color = Muted,
-                    fontSize = 12.sp,
+                    fontSize = 11.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -282,13 +283,13 @@ fun FaithChip(
             .border(if (selected || focused) 2.dp else 1.dp, if (selected || focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onAction() }
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = label,
             color = if (selected) Gold else SoftWhite,
-            fontSize = 13.sp,
+            fontSize = 12.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

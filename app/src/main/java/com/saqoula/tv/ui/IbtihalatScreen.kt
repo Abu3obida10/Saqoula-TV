@@ -78,7 +78,7 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                     Text(
                         text = "الابتهالات",
                         color = Gold,
-                        fontSize = 18.sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                     )
@@ -89,7 +89,7 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                             "$total ابتهال • ${sheikhs.size} منشدين"
                         },
                         color = Muted,
-                        fontSize = 11.sp,
+                        fontSize = 10.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
