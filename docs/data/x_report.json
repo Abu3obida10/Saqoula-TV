@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T20:36:10+02:00",
+ "updated_at": "2026-12-19T00:36:32+02:00",
  "accounts_before": 27,
  "accounts": [
   {
@@ -41,13 +41,9 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty",
+   "status": "empty_after_filter",
    "browser_note": "no_tweets_dom",
-   "notes": [
-    "empty",
-    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
-    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
-   ]
+   "fallback": "syndication"
   },
   {
    "handle": "thmanyahsports",
@@ -58,13 +54,9 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty",
+   "status": "empty_after_filter",
    "browser_note": "no_tweets_dom",
-   "notes": [
-    "empty",
-    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
-    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
-   ]
+   "fallback": "syndication"
   },
   {
    "handle": "JawlaSport",
@@ -75,13 +67,9 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty",
+   "status": "empty_after_filter",
    "browser_note": "no_tweets_dom",
-   "notes": [
-    "empty",
-    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
-    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
-   ]
+   "fallback": "syndication"
   },
   {
    "handle": "Fieldleague1",
@@ -122,8 +110,11 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty_after_filter",
-   "fallback": "syndication"
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
   },
   {
    "handle": "David_Ornstein",
@@ -134,8 +125,11 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty_after_filter",
-   "fallback": "syndication"
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
   },
   {
    "handle": "SkySportsNews",
@@ -421,15 +415,15 @@
   "goals_posts_total": 0,
   "goals_new_clips": 0,
   "goals_merged_into_existing": 0,
-  "goal_clips_total": 81,
-  "goal_clips_linked": 58,
+  "goal_clips_total": 64,
+  "goal_clips_linked": 51,
   "goal_clips_from_x": 0,
   "goal_clips_with_x_source": 0,
   "news_new_raw": 0,
-  "news_added_to_main": 15,
+  "news_added_to_main": 38,
   "news_x_total": 50,
   "summaries_new": 0,
   "downloads": 0
  },
- "duration_seconds": 1102.4
+ "duration_seconds": 1055.2
 }

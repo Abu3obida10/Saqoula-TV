@@ -19944,7 +19944,8 @@
    "has_statistics": false,
    "venue": "Stadio Benito Stirpe",
    "referee": "Simone Sozza",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز لاتسيو على فروزينوني 6-2 — الأهداف: Fisayo Dele-Bashiru (29') لاتسيو، Gustav Isaksen (44') لاتسيو، Nicolo Rovella (46') لاتسيو، Nicolo Rovella (55') لاتسيو، Mattia Zaccagni (63') لاتسيو، Davide Frattesi (64') لاتسيو، Antonio Raimondo (82' ض.ج) فروزينوني، Romano Schmid (86') فروزينوني"
   },
   {
    "game_id": 4886669,
@@ -20042,7 +20043,8 @@
    "has_statistics": false,
    "venue": "30 June Air Defence Stadium",
    "referee": "Jean-Jacques Ngambo Ndala",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل بيراميدز مع الهلال السوداني 1-1 — الأهداف: Ahmed Samy (12') بيراميدز، Ahmed Moctar (30') الهلال السوداني"
   },
   {
    "game_id": 4789393,
@@ -20114,7 +20116,8 @@
    "has_statistics": false,
    "venue": "King Abdullah Sport City Stadium",
    "referee": "Abdulsamad Bakri",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز التعاون على الفيصلي 2-0 — الأهداف: Younes El Bahraoui (45') التعاون، Younes El Bahraoui (49') التعاون"
   },
   {
    "game_id": 4789396,
@@ -20226,7 +20229,8 @@
    "has_statistics": false,
    "venue": "Prince Mohammed Bin Fahd Stadium",
    "referee": "Sami Al Jurays",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز الدرعية على الخليج 5-1 — الأهداف: Enzo Millot (2') الدرعية، Darwin Nunez (37') الدرعية، Darwin Nunez (39') الدرعية، Joshua King (53') الخليج، Idrissa Gueye (59') الدرعية، Darwin Nunez (64') الدرعية"
   },
   {
    "game_id": 4828834,
@@ -20303,7 +20307,8 @@
    "has_statistics": true,
    "venue": "Olympiako Stadio Spyros Louis",
    "referee": "Miloš Milanović",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل باناثينايكوس مع برايتون 1-1 — الأهداف: Charalampos Kostoulas (32') برايتون، Facundo Pellistri (62') باناثينايكوس"
   },
   {
    "game_id": 4828835,
@@ -20408,7 +20413,8 @@
    "has_statistics": true,
    "venue": "Estádio Municipal de Braga",
    "referee": "Martin Matoša",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز براغا على إغناتيا 4-2 — الأهداف: Pau Victor (9') براغا، Diogo Travassos (32') براغا، Daniel Adjessa (35') إغناتيا، Ildi Gruda (41') إغناتيا، Gabriel Silva (54') براغا، Ricardo Horta (68') براغا"
   },
   {
    "game_id": 4828836,
@@ -20499,7 +20505,8 @@
    "has_statistics": true,
    "venue": "Alphamega Stadium",
    "referee": "Juan Martínez",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز هارتس على بافوس 2-0 — الأهداف: Cláudio Braga (7' ض.ج) هارتس، Rogers Mato (86') هارتس"
   },
   {
    "game_id": 4828837,
@@ -20578,7 +20585,8 @@
    "has_statistics": true,
    "venue": "Complex Sportiv Craiova",
    "referee": "Damian Sylwestrzak",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز كوبنهاجن على كرايوفا 3-0 — الأهداف: Thapelo Maseko (26') كوبنهاجن، Robert (50') كوبنهاجن، Mohamed Elyounoussi (71') كوبنهاجن"
   },
   {
    "game_id": 4828838,
@@ -20683,7 +20691,8 @@
    "has_statistics": true,
    "venue": "Stadion Bâlgarska Armija",
    "referee": "T. Stieler",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز سسكا صوفيا على ثون 4-1 — الأهداف: Dinis Almeida (29') سسكا صوفيا، Ioannis Pittas (54') سسكا صوفيا، Tamimou Ouorou (62') سسكا صوفيا، Dorian Derbaci (76') ثون، Joël Zwarts (86') سسكا صوفيا"
   },
   {
    "game_id": 4828839,
@@ -20764,7 +20773,8 @@
    "has_statistics": true,
    "venue": "Planet Group Arena",
    "referee": "Nikola Dabanović",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز جنت على بران 2-0 — الأهداف: Momodou Sonko (13') جنت، Ibrahima Cisse (48') جنت"
   },
   {
    "game_id": 4828840,
@@ -20796,7 +20806,8 @@
    "has_statistics": true,
    "venue": "Estadi de la FAF d'Encamp",
    "referee": "Dominik Stary",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل إنتر إسكالديس مع آرهوس 0-0"
   },
   {
    "game_id": 4828841,
@@ -20879,7 +20890,8 @@
    "has_statistics": true,
    "venue": "S. Dariaus ir S. Girėno stadionas",
    "referee": "Urs Schnyder",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز فرايبورج على كاوناس زالجيري 3-0 — الأهداف: Matthias Ginter (43') فرايبورج، Vincenzo Grifo (45') فرايبورج، Max Rosenfelder (90') فرايبورج"
   },
   {
    "game_id": 4828842,
@@ -20918,7 +20930,8 @@
    "has_statistics": true,
    "venue": "Stadion Střelnice",
    "referee": "Sascha Stegemann",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز يابلونيتس على نادي ايبيريا 1999 1-0 — الأهداف: Richard Sedláček (81') يابلونيتس"
   },
   {
    "game_id": 4828843,
@@ -21017,7 +21030,8 @@
    "has_statistics": true,
    "venue": "Stadion Rajko Mitić",
    "referee": "Luís Godinho",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز النجم الأحمر على طرابزون سبور 2-1 — الأهداف: Tim Jabol-Folcarelli (43') طرابزون سبور، Bamba Dieng (64') النجم الأحمر، Tomás Händel (85') النجم الأحمر"
   },
   {
    "game_id": 4828844,
@@ -21088,7 +21102,8 @@
    "has_statistics": true,
    "venue": "De Grolsch Veste",
    "referee": "Patrik Kolarić",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز تفينتي على كايرات ألماتي 1-0 — الأهداف: Krzysztof Kurowski (12') تفينتي"
   },
   {
    "game_id": 4828845,
@@ -21169,7 +21184,8 @@
    "has_statistics": true,
    "venue": "Right to Dream Park",
    "referee": "Mateo Erceg",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز نوردشيلاند على كوبس 5-1 — الأهداف: Ibrahim Adel (37') نوردشيلاند، Ibrahim Adel (44') نوردشيلاند، Prince Amoako (55') نوردشيلاند، Hjalte Rasmussen (72') نوردشيلاند، Ibrahim Adel (76' ض.ج) نوردشيلاند، Joslyn Luyeye-Lutumba (90') كوبس"
   },
   {
    "game_id": 4828846,
@@ -21266,7 +21282,8 @@
    "has_statistics": true,
    "venue": "Gradski Stadion",
    "referee": "W. Delajod",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز ريجا على بوراتس بانيا لوكا 6-0 — الأهداف: Orlando Galo (5') ريجا، Muhammed Badamosi (49' ض.ج) ريجا، Caio Ferreira (53') ريجا، Samuel Pedro (60') ريجا، Meïssa Diop (71') ريجا، Ahmed Ankrah (81') ريجا"
   },
   {
    "game_id": 4828847,
@@ -21326,7 +21343,8 @@
    "has_statistics": true,
    "venue": "Idraetspark",
    "referee": "Elçin Məsiyev",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل ميتيولاند مع هايدوك سبليت 0-0"
   },
   {
    "game_id": 4828848,
@@ -21399,7 +21417,8 @@
    "has_statistics": true,
    "venue": "AIL Arena",
    "referee": "Vassilios Fotias",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز لوجانو على سينت ترويدن 2-0 — الأهداف: Antonios Papadopoulos (23') لوجانو، Leo Kokubo (28') لوجانو"
   },
   {
    "game_id": 4828849,
@@ -21502,7 +21521,8 @@
    "has_statistics": true,
    "venue": "New Balance Arena",
    "referee": "Manfredas Lukjančukas",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز أتالانتا على ميالبي 4-0 — الأهداف: Gianluca Scamacca (7') أتالانتا، Lazar Samardzic (24') أتالانتا، Éderson (43' ض.ج) أتالانتا، Gianluca Scamacca (87') أتالانتا"
   },
   {
    "game_id": 4828850,
@@ -21619,7 +21639,8 @@
    "has_statistics": true,
    "venue": "Stade Louis II",
    "referee": "Oliver Reitala",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز موناكو على لينكولن ريد إمبس 6-0 — الأهداف: Edan Diop (10') موناكو، Folarin Balogun (27') موناكو، Matthis Abline (35') موناكو، Mathys Detourbet (41') موناكو، Jordan Teze (45') موناكو، Stanis Idumbo (86') موناكو"
   },
   {
    "game_id": 4828851,
@@ -21710,7 +21731,8 @@
    "has_statistics": true,
    "venue": "Johan Cruijff Arena",
    "referee": "Antoni Bandić",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز خيتافي على أياكس 2-1 — الأهداف: Aaron Bouwman (21') أياكس، Alberto Risco (83') خيتافي، Zaid Romero (87') خيتافي"
   },
   {
    "game_id": 4887227,
@@ -21807,7 +21829,8 @@
    "has_statistics": true,
    "venue": "Highbury Stadium",
    "referee": "Ruebyn Ricardo",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز إيفرتون على فليتوود تاون 4-0 — الأهداف: James Tarkowski (26') إيفرتون، Thierno Barry (49') إيفرتون، Thierno Barry (55') إيفرتون، Tyrique George (90') إيفرتون"
   },
   {
    "game_id": 4906028,
@@ -21888,7 +21911,8 @@
    "has_statistics": false,
    "venue": "Estadio Municipal Adolfo Suárez",
    "referee": "Manuel Orellana",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز ريال مدريد على ريال أفيلا 3-1 — الأهداف: Denzel Dumfries (5') ريال مدريد، Carlos Espí (63') ريال مدريد، Vinicius Júnior (74') ريال مدريد، Andriy Lunin (90') ريال أفيلا"
   },
   {
    "game_id": 4906037,
@@ -21981,7 +22005,8 @@
    "has_statistics": true,
    "venue": "Estadio Nuevo Los Cármenes",
    "referee": "Francisco Hernández",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز أتلتيك بلباو على غرناطة 6-0 — الأهداف: Beñat Gerenabarrena (8') أتلتيك بلباو، Robert Navarro (28') أتلتيك بلباو، Nico Williams (33') أتلتيك بلباو، Jesús Areso (50') أتلتيك بلباو، Robert Navarro (57') أتلتيك بلباو، Maroan Sannadi (86') أتلتيك بلباو"
   },
   {
    "game_id": 4906049,
@@ -22064,7 +22089,8 @@
    "has_statistics": true,
    "venue": "Estadi Nacional",
    "referee": "Germán Cid",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل أندورا سي إف مع تينيريفي 1-1 — الأهداف: Julian Rijkhoff (10') أندورا سي إف، Christian Gomis (51') تينيريفي"
   },
   {
    "game_id": 4906050,
@@ -22147,7 +22173,8 @@
    "has_statistics": true,
    "venue": "Estadio Nuevo Mirandilla",
    "referee": "Dámaso Arcediano",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز سبورتينج خيخون على قادش 4-2 — الأهداف: García Pascual (10') قادش، Aimar Duñabeitia (84') سبورتينج خيخون، Antonio Cordero (91') قادش، César Gelabert (97') سبورتينج خيخون، Antonio Casas (103') سبورتينج خيخون، Manu Rivera (105') سبورتينج خيخون"
   },
   {
    "game_id": 4789397,
@@ -22218,7 +22245,8 @@
    "has_statistics": true,
    "venue": "Kingdom Arena",
    "referee": "Sven Jablonski",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز الهلال على أبها 1-0 — الأهداف: Sergej Milinković-Savić (88') الهلال"
   },
   {
    "game_id": 4789395,
@@ -22295,7 +22323,8 @@
    "has_statistics": true,
    "venue": "Prince Faisal bin Fahd Stadium",
    "referee": "Abdullah Saleh Al Harbi",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز الاتحاد على الرياض 2-0 — الأهداف: Youssef En-Nesyri (11') الاتحاد، Youssef En-Nesyri (23') الاتحاد"
   },
   {
    "game_id": 4856829,
@@ -22427,7 +22456,8 @@
    "has_statistics": true,
    "venue": "Stadio Diego Armando Maradona",
    "referee": "Gianluca Manganiello",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل نابولي مع فيورنتينا 1-1 — الأهداف: Alieu Njie (24') فيورنتينا، Costantino Favasuli (72') نابولي"
   },
   {
    "game_id": 4886861,
@@ -22555,7 +22585,8 @@
    "has_statistics": true,
    "venue": "Anfield",
    "referee": "P. Tierney",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز ليفربول على بورنموث 4-2 — الأهداف: James McConnell (36') ليفربول، Víctor Muñoz (40') ليفربول، Víctor Muñoz (50') ليفربول، Trey Nyoni (58') ليفربول، Bafodé Diakite (62') بورنموث، Amine Adli (73') بورنموث"
   },
   {
    "game_id": 4906027,
@@ -22632,7 +22663,8 @@
    "has_statistics": true,
    "venue": "Estadio A Lomba",
    "referee": "Miguel Sesma",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز أتلتيكو مدريد على أروسا إس سي 5-0 — الأهداف: Cristian Romero (11') أتلتيكو مدريد، Arnau Ortiz (56') أتلتيكو مدريد، Arnau Ortiz (60') أتلتيكو مدريد، Arnau Ortiz (74') أتلتيكو مدريد، Arnau Ortiz (80') أتلتيكو مدريد"
   },
   {
    "game_id": 4906031,
@@ -22683,7 +22715,8 @@
    "has_statistics": true,
    "venue": "Miniestadio Cerro del Espino",
    "referee": "César Soto",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز رايو ماجاداهوندا على أوساسونا 2-1 — الأهداف: Jorge Herrando (52') رايو ماجاداهوندا، Rubén Quintanilla (58') رايو ماجاداهوندا، Raúl García (67') أوساسونا"
   },
   {
    "game_id": 4906032,
@@ -22748,7 +22781,8 @@
    "has_statistics": true,
    "venue": "Camp Municipal Narcís Sala",
    "referee": "José Luis Munuera Montero",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز فالنسيا على القديس أندرو 2-1 — الأهداف: Alexis García (31') القديس أندرو، Hugo Duro (58') فالنسيا، Hugo Duro (90' ض.ج) فالنسيا"
   },
   {
    "game_id": 4906034,
@@ -22813,7 +22847,8 @@
    "has_statistics": true,
    "venue": "Estadio Municipal de Anduva",
    "referee": "Adrián Cordero",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز ديبورتيفو لاكورونيا على ميرانديس 2-1 — الأهداف: Raul Martínez (67') ميرانديس، Adama Traoré (73') ديبورتيفو لاكورونيا، Bil Nsongo (90') ديبورتيفو لاكورونيا"
   },
   {
    "game_id": 4886863,
@@ -22894,7 +22929,8 @@
    "has_statistics": true,
    "venue": "Selhurst Park",
    "referee": "Thomas Bramall",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز كريستال بالاس على سندرلاند 1-0 — الأهداف: Quinten Timber (42') كريستال بالاس"
   },
   {
    "game_id": 4804799,
@@ -22957,7 +22993,8 @@
    "has_statistics": true,
    "venue": "Al Salam Stadium",
    "referee": "Abdel Salah",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز إنبي على طلائع الجيش 1-0 — الأهداف: Mohamed El Nahas (55') إنبي"
   },
   {
    "game_id": 4804805,
@@ -23043,7 +23080,8 @@
    "has_statistics": true,
    "venue": "Suez Stadium",
    "referee": "Mahmoud Wafa",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل المصري مع غزل المحلة 2-2 — الأهداف: Mostafa Oufa (23') غزل المحلة، Ahmed Hamed Shousha (45' ض.ج) غزل المحلة، Kheir Eddine Toual (58') المصري، Ali Sulieman (90') المصري"
   },
   {
    "game_id": 4906029,
@@ -23108,7 +23146,8 @@
    "has_statistics": true,
    "venue": "Estadio Camp Nou Municipal",
    "referee": "Miguel Ortiz",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز ريال سوسيداد على ريوس إف سي ريديس 2-1 — الأهداف: Pol Fernández (31') ريوس إف سي ريديس، Orri Óskarsson (50') ريال سوسيداد، Jon Aramburu (65') ريال سوسيداد"
   },
   {
    "game_id": 4906036,
@@ -23183,7 +23222,8 @@
    "has_statistics": true,
    "venue": "Estadi Municipal de Montilivi",
    "referee": "Javier Alberola",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز ألافيس على جيرونا 3-0 — الأهداف: Miguel Rodríguez (6') ألافيس، Carles Aleñà (45') ألافيس، Carles Aleñà (54') ألافيس"
   },
   {
    "game_id": 4906051,
@@ -23254,7 +23294,8 @@
    "has_statistics": true,
    "venue": "Nou Estadi Castalia",
    "referee": "Rafael Sánchez",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز كاستيون على ألباسيتي 3-1 — الأهداف: Álvaro García (5') كاستيون، Ilias Kostis (32') ألباسيتي، Álvaro García (49') كاستيون، Ilias Kostis (57') كاستيون"
   },
   {
    "game_id": 4789399,
@@ -23355,7 +23396,8 @@
    "has_statistics": true,
    "venue": "Al Majma'ah Sports City Stadium",
    "referee": "Abdullah Al Owaydan",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز النصر على الفيحاء 4-2 — الأهداف: Mohamed Simakan (8') النصر، Samú Costa (35') النصر، Lazaro (45') الفيحاء، Cristiano Ronaldo (66') النصر، Alfa Semedo (73') الفيحاء، Cristiano Ronaldo (82') النصر"
   },
   {
    "game_id": 4804806,
@@ -23441,7 +23483,8 @@
    "has_statistics": true,
    "venue": "Arab Contractors Stadium (Osman Ahmed Osman Stadium)",
    "referee": "Mohamed Abassa",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز مودرن سبورت على المقاولون العرب 3-1 — الأهداف: Mohamed Hamed (7') المقاولون العرب، Arnold Eba (75') مودرن سبورت، Mahmoud Mamdouh (86') مودرن سبورت، Adem Redjem (90') مودرن سبورت"
   },
   {
    "game_id": 4789394,
@@ -23534,7 +23577,8 @@
    "has_statistics": true,
    "venue": "SHG Arena",
    "referee": "Abdullah Al-Kharbosh",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز الشباب على نيوم 4-2 — الأهداف: Mohannad Mahmoud Abu Taha (42') نيوم، Roger Martínez (57') الشباب، Yannick Carrasco (66' ض.ج) الشباب، Said Benrahma (73' ض.ج) نيوم، Thomas Partey (83') الشباب، Yacine Adli (86') الشباب"
   },
   {
    "game_id": 4789400,
@@ -23614,7 +23658,8 @@
    "has_statistics": true,
    "venue": "Maydan Tamweel Aloula",
    "referee": "Khald Alahmari",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز الخلود على الفتح 2-1 — الأهداف: Lukas Haraslín (35') الفتح، Guga (71') الخلود، Coba da Costa (89') الخلود"
   },
   {
    "game_id": 4845723,
@@ -23719,7 +23764,8 @@
    "has_statistics": true,
    "venue": "Stadio Renato Dall'Ara",
    "referee": "Alberto Ruben Arena",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل بولونيا مع باليرمو 1-1 — الأهداف: Samuel Mbangula (35') بولونيا، Alessandro Gabrielloni (62') باليرمو"
   },
   {
    "game_id": 4886862,
@@ -23841,7 +23887,8 @@
    "has_statistics": true,
    "venue": "Etihad Stadium",
    "referee": "Adam Herczeg",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز مانشستر سيتي على برادفورد سيتي 5-0 — الأهداف: Nico O'Reilly (3') مانشستر سيتي، Rico Lewis (33') مانشستر سيتي، Rayan Ait Nouri (47') مانشستر سيتي، Rayan Cherki (51') مانشستر سيتي، Macaulay Gillesphey (53') مانشستر سيتي"
   },
   {
    "game_id": 4906030,
@@ -23906,7 +23953,8 @@
    "has_statistics": true,
    "venue": "Ibercaja Estadio",
    "referee": "Alejandro Quintero",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز برشلونة على رويال سرقسطة 3-0 — الأهداف: Gabriel Jesus (7') برشلونة، Karim Adeyemi (12') برشلونة، Gabriel Jesus (42') برشلونة"
   },
   {
    "game_id": 4906033,
@@ -23975,7 +24023,8 @@
    "has_statistics": true,
    "venue": "Estadio Municipal Cartagonova",
    "referee": null,
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل قرطاجنة مع إشبيلية 1-1 — الأهداف: Manu Bueno (42') إشبيلية، Iban Ribeiro (85') قرطاجنة"
   },
   {
    "game_id": 4906039,
@@ -24070,7 +24119,8 @@
    "has_statistics": true,
    "venue": "Estadio El Maulí",
    "referee": "José Sánchez",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل أنتقيرة CF مع فياريال 1-1 — الأهداف: Gerard Moreno (20') فياريال، Adrià Gené (61') أنتقيرة CF"
   },
   {
    "game_id": 4804787,
@@ -24139,7 +24189,8 @@
    "has_statistics": true,
    "venue": "Suez Canal Stadium",
    "referee": "Mohamed Al Kalawy",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز الاتحاد على القناة 2-0 — الأهداف: Nour Alaa (10') الاتحاد، Mohamed Tony (90') الاتحاد"
   },
   {
    "game_id": 4804789,
@@ -24213,7 +24264,8 @@
    "has_statistics": true,
    "venue": "Al Salam Stadium",
    "referee": "Ahmed Ghandour",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل وادي دجلة مع سيراميكا كليوباترا 1-1 — الأهداف: Mahmoud Diasty (56') وادي دجلة، Mohamed El Maghraby (80') سيراميكا كليوباترا"
   },
   {
    "game_id": 4906035,
@@ -24278,7 +24330,8 @@
    "has_statistics": true,
    "venue": "Estadio Ruta de la Plata",
    "referee": "Mateo Busquets",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز ريال بيتيس على سامورا 3-0 — الأهداف: Alvaro Fidalgo (33') ريال بيتيس، Aitor Ruibal (69') ريال بيتيس، Iker Losada (86') ريال بيتيس"
   },
   {
    "game_id": 4906038,
@@ -24331,7 +24384,8 @@
    "has_statistics": true,
    "venue": "Camp Municipal de Futbol Nou Sardenya",
    "referee": "Carlos Muñiz",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز أوروبا على مالقا 1-0 — الأهداف: Khalid Noureddine (81') أوروبا"
   },
   {
    "game_id": 4789401,
@@ -24400,7 +24454,8 @@
    "has_statistics": true,
    "venue": "King Abdullah Sports City",
    "referee": "Ali Al Qahtani",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز أهلي جدة على الاتفاق 3-1 — الأهداف: Matheus Gonçalves (19') أهلي جدة، Wenderson Galeno (41') أهلي جدة، Jack Hendry (45') الاتفاق، Ivan Toney (90' ض.ج) أهلي جدة"
   },
   {
    "game_id": 4804785,
@@ -24474,7 +24529,8 @@
    "has_statistics": true,
    "venue": "Khaled Bichara Stadium",
    "referee": "Mohamed El Ghazi",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل الجونة مع أبو قير للأسمدة 1-1 — الأهداف: Nour El Sayed (14' ض.ج) الجونة، Ziad Farag (90') أبو قير للأسمدة"
   },
   {
    "game_id": 4789398,
@@ -24573,7 +24629,8 @@
    "has_statistics": true,
    "venue": "Ar-Rass Stadium (Al Hazm Club Stadium)",
    "referee": "Shukri Al Hanfosh",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز القادسية على الحزم 6-1 — الأهداف: Julian Quinones (4') القادسية، Mateo Retegui (6') القادسية، Aboubacar Diakité (30') الحزم، Julian Quinones (38') القادسية، Julian Quinones (64') القادسية، Nacho Fernández (73') القادسية، Abdullah Al Salem (76') القادسية"
   },
   {
    "game_id": 4741956,
@@ -25326,7 +25383,8 @@
       "home": 50
      }
     }
-   }
+   },
+   "summary_text": "فاز هال سيتي على توتنهام 2-0 — الأهداف: Antonín Kinský (10') هال سيتي، Oliver McBurnie (21' ض.ج) هال سيتي"
   },
   {
    "game_id": 4750757,
@@ -25430,7 +25488,8 @@
    "has_statistics": true,
    "venue": "RCDE Stadium",
    "referee": "César Soto",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "تعادل إسبانيول مع سيلتا فيجو 1-1 — الأهداف: Javi Hernández (16') إسبانيول، Ilaix Moriba (84') سيلتا فيجو"
   },
   {
    "game_id": 4732596,
@@ -25506,7 +25565,8 @@
    "has_statistics": true,
    "venue": "Allianz Stadium",
    "referee": "Matteo Marchetti",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز مونزا على يوفنتوس 2-1 — الأهداف: Nick Woltemade (35') يوفنتوس، Idrissa Touré (77') مونزا، Federico Gatti (87') مونزا"
   },
   {
    "game_id": 4804783,
@@ -25580,7 +25640,8 @@
    "has_statistics": true,
    "venue": "30 June Air Defence Stadium",
    "referee": "Tarek Magdy",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز بيراميدز على البنك الأهلي 2-0 — الأهداف: Mostafa Ziko (30') بيراميدز، Abdelrahman Magdi (90') بيراميدز"
   },
   {
    "game_id": 4804786,
@@ -25663,7 +25724,8 @@
    "has_statistics": true,
    "venue": "Al Salam Stadium",
    "referee": "Ibrahim Ghuloum Mohamed",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز الأهلي على بترول أسيوط 4-1 — الأهداف: Achraf Bencharki (7') الأهلي، Ali Mahmoud (61') الأهلي، Emam Ashour (63') الأهلي، Mohamed Eid (71') بترول أسيوط، Mohamed Hany (75') الأهلي"
   },
   {
    "game_id": 4732600,
@@ -25739,7 +25801,8 @@
    "has_statistics": true,
    "venue": "New Balance Arena",
    "referee": "L. Pairetto",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز أتالانتا على جنوى 3-0 — الأهداف: Eljif Elmas (28') أتالانتا، Nikola Krstovic (56') أتالانتا، Gianluca Scamacca (90') أتالانتا"
   },
   {
    "game_id": 4804782,
@@ -25807,7 +25870,8 @@
    "has_statistics": true,
    "venue": "Borg El Arab Stadium",
    "referee": "Mohamed Maarouf",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز سموحة على الزمالك 1-0 — الأهداف: Mohamed Said Makrona (74') سموحة"
   },
   {
    "game_id": 4804784,
@@ -25902,7 +25966,8 @@
    "has_statistics": true,
    "venue": "Arab Contractors Stadium (Osman Ahmed Osman Stadium)",
    "referee": "Mahmoud Bassiouni",
-   "details_file": "docs/data/results_recent.json"
+   "details_file": "docs/data/results_recent.json",
+   "summary_text": "فاز زد على بتروجت 5-2 — الأهداف: Badr Mousa (10') بتروجت، Ahmed Atef (36') زد، Abdo Gouda (51') زد، Abdelrahman El Banouby (75') زد، Abdelrahman El Banouby (81') زد، Tarek Alaa (89') زد، Abubakar Liadi (90') بتروجت"
   }
  ],
  "results_count": 65,
