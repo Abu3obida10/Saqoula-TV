@@ -1,0 +1,39 @@
+name: Fix tg-userbot commit step
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restore-1218b
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Patch tg-userbot
+        run: |
+          git config user.name "saqoula-fix"
+          git config user.email "actions@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/_fix_tg_userbot.py
+            git add -A scripts .github/wf_fix
+            if git diff --staged --quiet; then echo "NOTHING_TO_COMMIT"; exit 0; fi
+            git commit -m "ci: نسخة مصلحة من tg-userbot.yml (دمج آمن بدل reset --soft)"
+            if git push origin HEAD:main; then echo "PUSHED attempt=$attempt"; exit 0; fi
+            sleep 10
+          done
+          echo "PUSH_FAILED"; exit 1
