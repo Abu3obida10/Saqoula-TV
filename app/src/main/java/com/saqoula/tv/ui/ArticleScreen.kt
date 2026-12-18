@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import com.saqoula.tv.ui.theme.DeepNavy
 
 import androidx.compose.ui.draw.clipToBounds
@@ -155,14 +156,16 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
     val heroImage = page?.image ?: item?.images?.firstOrNull()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        GradientBackdrop {
+        val listState = rememberLazyListState()
+    GradientBackdrop {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = SaqoulaSpace.S16, vertical = SaqoulaSpace.S8),
                 verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
             ) {
-                Row(
+CollapsibleBand(listState = listState) {
+                                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .zIndex(1f)
@@ -194,6 +197,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                         WatchNowButton(onClick = { playing = goalClip })
                     }
                 }
+                }
 
                 when {
                     state == ArticleState.LOADING -> Text(
@@ -217,6 +221,7 @@ fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
                     else -> {
                         val current = page
                         LazyColumn(
+                            state = listState,
                             modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                             contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
@@ -512,7 +517,7 @@ internal object ArticleText {
             .replace("&lt;", "<")
             .replace("&gt;", ">")
             .replace("&hellip;", "…")
-            .replace("&mdash;", "—")
+            .replace("&mdash;", " - ")
             .replace("&ndash;", "–")
             .replace("&laquo;", "«")
             .replace("&raquo;", "»")

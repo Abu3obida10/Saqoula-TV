@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
 
@@ -149,6 +150,7 @@ fun TeamScreen(
     val teamProfile = profile
     val teamScorers = scorers
 
+    val listState = rememberLazyListState()
     GradientBackdrop {
         Column(
             modifier = Modifier
@@ -156,7 +158,8 @@ fun TeamScreen(
                 .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Row(
+CollapsibleBand(listState = listState) {
+                        Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(44.dp)
@@ -185,6 +188,7 @@ fun TeamScreen(
                     )
                 }
                 TeamFavoriteChip(name = display, context = context)
+            }
             }
 
             Row(
@@ -219,6 +223,7 @@ fun TeamScreen(
             }
 
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                 contentPadding = PaddingValues(top = 0.dp),
                 verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),

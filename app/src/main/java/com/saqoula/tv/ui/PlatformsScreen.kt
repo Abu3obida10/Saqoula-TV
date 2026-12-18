@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
 
@@ -74,6 +75,7 @@ fun PlatformsScreen(onBack: () -> Unit) {
     val platforms = remember { PlatformCatalog.load(context) }
     var notice by remember { mutableStateOf<String?>(null) }
 
+    val listState = rememberLazyListState()
     GradientBackdrop {
         Column(
             modifier = Modifier
@@ -81,7 +83,8 @@ fun PlatformsScreen(onBack: () -> Unit) {
                 .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
         ) {
-            Row(
+CollapsibleBand(listState = listState) {
+                        Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(44.dp)
@@ -108,6 +111,7 @@ fun PlatformsScreen(onBack: () -> Unit) {
                     )
                 }
             }
+            }
 
             if (platforms.isEmpty()) {
                 Text(
@@ -117,6 +121,7 @@ fun PlatformsScreen(onBack: () -> Unit) {
                 )
             } else {
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                     contentPadding = PaddingValues(top = 0.dp),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),

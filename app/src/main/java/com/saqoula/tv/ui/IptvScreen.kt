@@ -766,6 +766,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
 
                     IptvMode.Browser -> {
                         val current = sources.firstOrNull { it.id == selectedId }
+                        CollapsibleBand(listState = listState) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -821,6 +822,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                     },
                                 )
                             }
+                        }
                         }
 
                         if (busyId != null) {

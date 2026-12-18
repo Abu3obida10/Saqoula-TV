@@ -28,7 +28,7 @@ internal fun iptvCount(count: Int): String = String.format(Locale.US, "%,d", cou
 
 /** «2:31 م» — نفس شكل الرندر. */
 internal fun iptvClock(millis: Long): String {
-    if (millis <= 0L) return "—"
+    if (millis <= 0L) return "مش متاح"
     val calendar = Calendar.getInstance().apply { timeInMillis = millis }
     val hour24 = calendar.get(Calendar.HOUR_OF_DAY)
     val hour = when {

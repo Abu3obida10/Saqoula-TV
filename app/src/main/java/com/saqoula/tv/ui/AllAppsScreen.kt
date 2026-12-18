@@ -1,5 +1,7 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import com.saqoula.tv.ui.theme.DeepNavy
 
 import androidx.compose.ui.draw.clipToBounds
@@ -67,13 +69,16 @@ fun AllAppsScreen(onBack: () -> Unit) {
     var attempt by remember { mutableStateOf(0) }
     val apps = remember(attempt) { AppsRepository.launchableApps(context) }
 
+    val listState = rememberLazyListState()
+    val gridState = rememberLazyGridState()
     GradientBackdrop {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
-            Row(
+CollapsibleBand(gridState = gridState) {
+                        Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(FAITH_HEADER_DP.dp)
@@ -100,6 +105,7 @@ fun AllAppsScreen(onBack: () -> Unit) {
                 }
                 FaithBackButton(onBack = onBack)
             }
+            }
 
             if (apps.isEmpty()) {
                 TvEmptyState(
@@ -114,6 +120,7 @@ fun AllAppsScreen(onBack: () -> Unit) {
             } else {
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(8),
+                    state = gridState,
                     modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                     contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
                     horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),

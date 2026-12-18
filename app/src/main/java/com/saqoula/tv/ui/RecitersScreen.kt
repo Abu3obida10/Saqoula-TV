@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -119,12 +120,14 @@ fun RecitersScreen(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        GradientBackdrop {
+        val listState = rememberLazyListState()
+    GradientBackdrop {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
             ) {
+                CollapsibleBand(listState = listState) {
                 FaithHeader(
                     title = "القرّاء",
                     subtitle = if (loading) "بنحضّر القايمة…" else "${reciters.size} قارئ • ${suwar.size} سورة",
@@ -137,6 +140,7 @@ fun RecitersScreen(
                         )
                     },
                 )
+                }
 
                 FaithSearchField(
                     query = query,
@@ -172,6 +176,7 @@ fun RecitersScreen(
                     )
 
                     else -> LazyColumn(
+                        state = listState,
                         modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                         contentPadding = PaddingValues(top = 4.dp, bottom = 2.dp),

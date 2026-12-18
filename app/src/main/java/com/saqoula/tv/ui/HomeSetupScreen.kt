@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
 
 import com.saqoula.tv.ui.theme.DeepNavy
@@ -181,13 +182,15 @@ fun HomeSetupScreen(onBack: () -> Unit) {
         runCatching { roleLauncher.launch(intent) }.isSuccess
     }
 
+    val listState = rememberLazyListState()
     GradientBackdrop {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
         ) {
-            Row(
+CollapsibleBand(listState = listState) {
+                        Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(42.dp)
@@ -216,8 +219,10 @@ fun HomeSetupScreen(onBack: () -> Unit) {
                     )
                 }
             }
+            }
 
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                 contentPadding = PaddingValues(top = 0.dp),
                 verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),

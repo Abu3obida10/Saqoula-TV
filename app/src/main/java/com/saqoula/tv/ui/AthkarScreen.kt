@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -82,6 +83,7 @@ fun AthkarScreen(onBack: () -> Unit) {
         }
     }
 
+    val listState = rememberLazyListState()
     GradientBackdrop {
         Column(
             modifier = Modifier
@@ -89,7 +91,8 @@ fun AthkarScreen(onBack: () -> Unit) {
                 .padding(horizontal = SaqoulaSpace.S8),
         ) {
             val chapter: AthkarGroup? = chapters.getOrNull(selectedChapter)
-            Row(
+CollapsibleBand(listState = listState) {
+                        Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(HEADER_HEIGHT_DP.dp)
@@ -138,6 +141,7 @@ fun AthkarScreen(onBack: () -> Unit) {
                 }
                 ChipButton(label = "تصفير العدادات", onAction = { counters.clear() })
             }
+            }
 
             Spacer(Modifier.height(SaqoulaSpace.S8))
 
@@ -150,6 +154,7 @@ fun AthkarScreen(onBack: () -> Unit) {
                 )
             } else if (chapter != null) {
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier.fillMaxWidth().weight(1f),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
                     contentPadding = PaddingValues(bottom = 6.dp),
@@ -228,6 +233,7 @@ fun AthkarScreen(onBack: () -> Unit) {
                     )
                 } else {
                     LazyColumn(
+                        state = listState,
                         modifier = Modifier.fillMaxWidth().weight(1f),
                         verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
                         contentPadding = PaddingValues(bottom = 6.dp),

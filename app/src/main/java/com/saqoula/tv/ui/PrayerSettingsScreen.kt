@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
 
 import com.saqoula.tv.ui.theme.DeepNavy
@@ -65,6 +66,7 @@ fun PrayerSettingsScreen(onBack: () -> Unit) {
     val sounds: List<AdhanSound> = remember { PrayerSounds.catalog(context) }
     var note by remember { mutableStateOf<String?>(null) }
 
+    val listState = rememberLazyListState()
     GradientBackdrop {
         Column(
             modifier = Modifier
@@ -72,7 +74,8 @@ fun PrayerSettingsScreen(onBack: () -> Unit) {
                 .padding(horizontal = SaqoulaSpace.S24, vertical = SaqoulaSpace.S12),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Row(
+CollapsibleBand(listState = listState) {
+                        Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(42.dp)
@@ -98,6 +101,7 @@ fun PrayerSettingsScreen(onBack: () -> Unit) {
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+            }
             }
 
             // مفتاح عام: نفس الاختيار على الخمس صلوات
@@ -161,6 +165,7 @@ fun PrayerSettingsScreen(onBack: () -> Unit) {
             }
 
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                 contentPadding = PaddingValues(top = 0.dp),
                 verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),

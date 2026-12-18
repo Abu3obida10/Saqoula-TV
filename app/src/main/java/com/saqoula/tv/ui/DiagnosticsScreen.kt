@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.zIndex
@@ -153,13 +154,15 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
         else -> "${snapshot.ok} ✅ • ${snapshot.warn} ⚠️ • ${snapshot.fail} ❌"
     }
 
+    val listState = rememberLazyListState()
     GradientBackdrop {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 8.dp),
         ) {
-            Row(
+CollapsibleBand(listState = listState) {
+                        Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(HEADER_HEIGHT_DP.dp)
@@ -188,6 +191,7 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
                     )
                 }
             }
+            }
 
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = SaqoulaSpace.S8),
@@ -212,6 +216,7 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
             }
 
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                 contentPadding = PaddingValues(top = SaqoulaSpace.S8),
                 verticalArrangement = Arrangement.spacedBy(2.dp),

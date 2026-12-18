@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -141,13 +142,15 @@ fun SelfCheckScreen(onBack: () -> Unit) {
             "${current.matchesWithGaps} مباراة فيها نقص من ${current.totalMatchesChecked}"
     }
 
+    val listState = rememberLazyListState()
     GradientBackdrop {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 8.dp),
         ) {
-            Row(
+CollapsibleBand(listState = listState) {
+                        Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(HEADER_HEIGHT_DP.dp)
@@ -176,6 +179,7 @@ fun SelfCheckScreen(onBack: () -> Unit) {
                     )
                 }
             }
+            }
 
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = SaqoulaSpace.S8),
@@ -196,6 +200,7 @@ fun SelfCheckScreen(onBack: () -> Unit) {
             }
 
             LazyColumn(
+                state = listState,
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
@@ -379,7 +384,7 @@ private fun SelfCheckMatchRow(gap: SelfCheck.MatchGap) {
             modifier = Modifier.weight(1.2f),
         )
         Text(
-            text = if (gap.missing.isEmpty()) "—" else gap.missing.joinToString("، "),
+            text = if (gap.missing.isEmpty()) "مفيش" else gap.missing.joinToString("، "),
             color = Live,
             fontSize = 12.sp,
             maxLines = 1,

@@ -166,6 +166,7 @@ fun QuranScreen(
                 .fillMaxSize()
                 .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
+            CollapsibleBand(listState = surahListState) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -195,6 +196,7 @@ fun QuranScreen(
                 ChipButton(label = "المصحف", selected = false, onAction = { mode = "mushaf" })
                 ChipButton(label = "التلاوة", selected = true, onAction = { surahQuery = "" })
                 ChipButton(label = "الإذاعات", selected = false, onAction = onOpenRadios)
+            }
             }
 
             Row(

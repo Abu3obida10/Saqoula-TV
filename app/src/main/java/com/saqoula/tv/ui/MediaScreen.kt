@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
 
 import com.saqoula.tv.ui.theme.DeepNavy
@@ -137,13 +138,15 @@ fun MediaScreen(onBack: () -> Unit) {
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        GradientBackdrop {
+        val listState = rememberLazyListState()
+    GradientBackdrop {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = 8.dp),
             ) {
-                Row(
+CollapsibleBand(listState = listState) {
+                                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .zIndex(1f)
@@ -194,6 +197,7 @@ fun MediaScreen(onBack: () -> Unit) {
                         }
                     }
                 }
+                }
 
                 Spacer(Modifier.height(SaqoulaSpace.S12))
 
@@ -234,6 +238,7 @@ fun MediaScreen(onBack: () -> Unit) {
                         )
 
                         else -> LazyColumn(
+                            state = listState,
                             modifier = Modifier.fillMaxSize().clipToBounds(),
                             contentPadding = PaddingValues(top = 0.dp),
                             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),

@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
 
 import androidx.compose.ui.draw.clipToBounds
@@ -174,6 +175,7 @@ fun MatchChannelsScreen(
         loading = false
     }
 
+    val listState = rememberLazyListState()
     val current = fixture
     val channels = remember(current?.gameId, current?.channel, current?.channels) {
         current?.let { cleanMatchChannels(it) }.orEmpty()
@@ -191,7 +193,8 @@ fun MatchChannelsScreen(
                 .padding(horizontal = 8.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
         ) {
-            Row(
+CollapsibleBand(listState = listState) {
+                        Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(42.dp)
@@ -225,6 +228,7 @@ fun MatchChannelsScreen(
                     )
                 }
             }
+            }
 
             when {
                 loading -> Text(
@@ -240,6 +244,7 @@ fun MatchChannelsScreen(
                 )
 
                 else -> LazyColumn(
+                    state = listState,
                     modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                     contentPadding = PaddingValues(top = 0.dp),
                     verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),

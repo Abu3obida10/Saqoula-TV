@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.draw.clipToBounds
 
 import androidx.activity.compose.BackHandler
@@ -75,17 +76,20 @@ fun RadioScreen(
         }
     }
 
+    val listState = rememberLazyListState()
     GradientBackdrop {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
+            CollapsibleBand(listState = listState) {
             FaithHeader(
                 title = "الإذاعات",
                 subtitle = "${radios.size} إذاعة",
                 onBack = onBack,
             )
+            }
 
             FaithSearchField(
                 query = query,
@@ -119,6 +123,7 @@ fun RadioScreen(
                 )
 
                 else -> LazyColumn(
+                    state = listState,
                     modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                     contentPadding = PaddingValues(top = 0.dp, bottom = 4.dp),

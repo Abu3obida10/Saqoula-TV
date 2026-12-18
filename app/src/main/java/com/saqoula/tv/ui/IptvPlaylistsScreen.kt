@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
 
 import com.saqoula.tv.ui.theme.DeepNavy
@@ -146,6 +147,8 @@ internal fun IptvPlaylistsPanel(
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
+        val listState = rememberLazyListState()
+        CollapsibleBand(listState = listState) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -189,6 +192,7 @@ internal fun IptvPlaylistsPanel(
                 SmallButton(label = "استيراد من ملف", enabled = idle, onAction = onImport)
                 SmallButton(label = "استيراد من الموبايل (QR)", enabled = idle, onAction = onQr)
             }
+        }
         }
 
         // 0.69.0: التقرير على اليمين وزرار الزرع اليدوي على الشمال.
@@ -260,6 +264,7 @@ internal fun IptvPlaylistsPanel(
             EmptyHint(modifier = Modifier.weight(1f))
         } else {
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                 contentPadding = PaddingValues(top = 0.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -375,7 +380,7 @@ private fun XtreamAccountRow(
 ) {
     val status = iptvStatusLine(source)
     val host = source.endpoint.removePrefix("http://").removePrefix("https://")
-    val user = source.user.orEmpty().ifBlank { "—" }
+    val user = source.user.orEmpty().ifBlank { "مش متاح" }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -598,7 +603,7 @@ internal fun IptvProgressBar(
             text = buildString {
                 append(prefix)
                 append(' ')
-                append(if (percent >= 0) "$percent%" else "—")
+                append(if (percent >= 0) "$percent%" else "مش متاح")
                 if (scanned > 0) {
                     append(" • ")
                     append(iptvCount(scanned))

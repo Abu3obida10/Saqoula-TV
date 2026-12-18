@@ -1,5 +1,6 @@
 package com.saqoula.tv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -97,12 +98,14 @@ fun IbtihalatScreen(onBack: () -> Unit) {
         }
     }
 
+    val listState = rememberLazyListState()
     GradientBackdrop {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = FAITH_SIDE_PAD_DP.dp),
         ) {
+            CollapsibleBand(listState = listState) {
             FaithHeader(
                 title = "الابتهالات",
                 subtitle = if (total == 0) {
@@ -112,6 +115,7 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                 },
                 onBack = onBack,
             )
+            }
 
             FaithSearchField(
                 query = query,
@@ -157,6 +161,7 @@ fun IbtihalatScreen(onBack: () -> Unit) {
                 )
 
                 else -> LazyColumn(
+                    state = listState,
                     modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                     contentPadding = PaddingValues(top = 0.dp, bottom = 4.dp),

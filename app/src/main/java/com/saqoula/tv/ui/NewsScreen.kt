@@ -129,15 +129,14 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
 
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(top = FAITH_HEADER_DP.dp),
+                        .fillMaxSize(),
                 ) {
                 when {
                     items.isNotEmpty() -> LazyColumn(
                         state = listState,
                         modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
-                        contentPadding = PaddingValues(top = 0.dp, bottom = 2.dp),
+                        contentPadding = PaddingValues(top = FAITH_HEADER_DP.dp, bottom = 2.dp),
                     ) {
                         itemsIndexed(items = items) { index, item ->
                             NewsRow(
@@ -158,13 +157,13 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                         actionLabel = "حدّث البيانات",
                         onAction = { attempt += 1 },
                         tech = "news.json • ${items.size} خبر",
-                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        modifier = Modifier.fillMaxWidth().weight(1f).padding(top = FAITH_HEADER_DP.dp),
                     )
 
                     else -> TvLoadingState(
                         label = "بنجيب الأخبار…",
                         rows = 7,
-                        modifier = Modifier.fillMaxWidth().weight(1f),
+                        modifier = Modifier.fillMaxWidth().weight(1f).padding(top = FAITH_HEADER_DP.dp),
                     )
                 }
 
