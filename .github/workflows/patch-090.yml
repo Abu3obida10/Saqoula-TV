@@ -1,4 +1,4 @@
-# patch-090 v4
+# patch-090 v5
 name: patch-090
 on:
   workflow_dispatch:
@@ -149,7 +149,7 @@ jobs:
               os.remove(temp_wf)
 
           print("PATCH OK")
-PYPATCH
+          PYPATCH
           python3 /tmp/patch.py
       - name: Commit and push
         run: |
