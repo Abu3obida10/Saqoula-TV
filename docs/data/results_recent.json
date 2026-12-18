@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T10:55:45.332262+02:00",
+  "updated_at": "2026-12-18T11:01:22.631656+02:00",
   "window_days": 4,
   "window_from": "2026-12-14",
   "window_to": "2026-12-18",
@@ -8765,7 +8765,417 @@
           "penalty": false,
           "own_goal": false
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "140740",
+            "name": "Marc-André ter Stegen",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/140740.png",
+            "number": "1",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "384127",
+            "name": "Aaron Bouwman",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/384127.png",
+            "number": "30",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "214401",
+            "name": "Thilo Kehrer",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/214401.png",
+            "number": "6",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "305590",
+            "name": "Youri Baas",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/305590.png",
+            "number": "15",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "351281",
+            "name": "Lucas Rosa",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/351281.png",
+            "number": "2",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "195226",
+            "name": "Sofyan Amrabat",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/195226.png",
+            "number": "4",
+            "position": "CM",
+            "grid": "4"
+          },
+          {
+            "player_id": "197628",
+            "name": "Julian Brandt",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/197628.png",
+            "number": "8",
+            "position": "LM",
+            "grid": "8"
+          },
+          {
+            "player_id": "397492",
+            "name": "Rayane Bounida",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/397492.png",
+            "number": "43",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "305372",
+            "name": "Tolu Arokodare",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/305372.png",
+            "number": "99",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "325609",
+            "name": "Oscar Gloukh",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/325609.png",
+            "number": "10",
+            "position": "LF",
+            "grid": "11"
+          },
+          {
+            "player_id": "212231",
+            "name": "Viktor Tsygankov",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/212231.png",
+            "number": "11",
+            "position": "RF",
+            "grid": "10"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "196339",
+            "name": "David Soria",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "300111",
+            "name": "Zaid Romero",
+            "name_ar": null,
+            "image": null,
+            "number": "24",
+            "position": "CD",
+            "grid": "5"
+          },
+          {
+            "player_id": "277876",
+            "name": "Abdel Abqar",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "CD-L",
+            "grid": "4"
+          },
+          {
+            "player_id": "136673",
+            "name": "Nemanja Gudelj",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "CD-R",
+            "grid": "6"
+          },
+          {
+            "player_id": "406832",
+            "name": "Davinchi",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "356080",
+            "name": "Andrés García",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "357147",
+            "name": "Mario Martín",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "CM",
+            "grid": "8"
+          },
+          {
+            "player_id": "359826",
+            "name": "Sebastián Boselli",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "CM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "307186",
+            "name": "Francho Serrano",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "CM-R",
+            "grid": "7"
+          },
+          {
+            "player_id": "218122",
+            "name": "Enes Ünal",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "CF-L",
+            "grid": "9"
+          },
+          {
+            "player_id": "310259",
+            "name": "Ivan Azón",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "formation_home": "4-3-3",
+        "formation_away": "5-3-2",
+        "subs_home": [
+          {
+            "player_id": "238919",
+            "name": "Maarten Paes",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/238919.png",
+            "number": "26",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "417684",
+            "name": "Mohamed Abdalla",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/417684.png",
+            "number": "67",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "397257",
+            "name": "Diego Pugno",
+            "name_ar": null,
+            "image": null,
+            "number": "49",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "403927",
+            "name": "Abdellah Ouazane",
+            "name_ar": null,
+            "image": null,
+            "number": "68",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "396040",
+            "name": "Joeri Heerkens",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/396040.png",
+            "number": "22",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "317404",
+            "name": "Simon Adingra",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/317404.png",
+            "number": "7",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "333312",
+            "name": "Anton Gaaei",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/333312.png",
+            "number": "3",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "240353",
+            "name": "Caio Henrique",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/240353.png",
+            "number": "12",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "403588",
+            "name": "Jofre Torrents",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/403588.png",
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "304571",
+            "name": "Marcos Leonardo",
+            "name_ar": null,
+            "image": null,
+            "number": "38",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "168993",
+            "name": "Davy Klaassen",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/168993.png",
+            "number": "18",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "3101327",
+            "name": "Sebastián Salazar Trujillo",
+            "name_ar": null,
+            "image": null,
+            "number": "37",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "388898",
+            "name": "Diego Ferrer",
+            "name_ar": null,
+            "image": null,
+            "number": "35",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "173247",
+            "name": "Johan Mojica",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "417541",
+            "name": "Adrián Riquelme",
+            "name_ar": null,
+            "image": null,
+            "number": "43",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "383912",
+            "name": "Alberto Risco",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "344245",
+            "name": "Jirí Letácek",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "314403",
+            "name": "Saba Sazonov",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "284854",
+            "name": "Martín Satriano",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "395479",
+            "name": "Jean Ives Valou",
+            "name_ar": null,
+            "image": null,
+            "number": "26",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "218793",
+            "name": "Borja Mayoral",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3121757",
+            "name": "Marcos Pachón Sánchez",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": "espn-401915627",
@@ -8845,7 +9255,426 @@
           "penalty": false,
           "own_goal": false
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "134169",
+            "name": "Lukas Hradecky",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "155532",
+            "name": "Eric Dier",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "222628",
+            "name": "Denis Zakaria",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "350525",
+            "name": "Christian Mawissa",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "240660",
+            "name": "Jordan Teze",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/240660.png",
+            "number": "4",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "345645",
+            "name": "Edan Diop",
+            "name_ar": null,
+            "image": null,
+            "number": "37",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "38721",
+            "name": "Lamine Camara",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "CM-R",
+            "grid": "4"
+          },
+          {
+            "player_id": "397994",
+            "name": "Mathys Detourbet",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "LM",
+            "grid": "11"
+          },
+          {
+            "player_id": "5334104",
+            "name": "Ilies Belmokhtar",
+            "name_ar": null,
+            "image": null,
+            "number": "48",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "318389",
+            "name": "Matthis Abline",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "CF-L",
+            "grid": "9"
+          },
+          {
+            "player_id": "282643",
+            "name": "Folarin Balogun",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "194917",
+            "name": "Nauzet Santana",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "250760",
+            "name": "Christian Rutjens",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "214567",
+            "name": "Bernardo Lopes",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "140295",
+            "name": "Nano González",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "303810",
+            "name": "Gabri Cardozo",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "231228",
+            "name": "Joe",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "CM",
+            "grid": "4"
+          },
+          {
+            "player_id": "158254",
+            "name": "Mandi",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "CM-L",
+            "grid": "7"
+          },
+          {
+            "player_id": "237643",
+            "name": "Toni",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "CM-R",
+            "grid": "8"
+          },
+          {
+            "player_id": "257871",
+            "name": "Enrique Gómez",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "250756",
+            "name": "Alejandro Mula",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "CF-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "418398",
+            "name": "Yussef Flalhi Idrissi",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "formation_home": "4-4-2",
+        "formation_away": "4-3-2-1",
+        "subs_home": [
+          {
+            "player_id": "5334547",
+            "name": "Melvin Gomes Da Veiga",
+            "name_ar": null,
+            "image": null,
+            "number": "52",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "411027",
+            "name": "Ilane Touré",
+            "name_ar": null,
+            "image": null,
+            "number": "49",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "362288",
+            "name": "Sadibou Sané",
+            "name_ar": null,
+            "image": null,
+            "number": "72",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "356925",
+            "name": "Stanis Idumbo",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3124794",
+            "name": "Safouane Benzahra",
+            "name_ar": null,
+            "image": null,
+            "number": "47",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "208518",
+            "name": "Mamadou Coulibaly",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3124795",
+            "name": "Anis Soubeir",
+            "name_ar": null,
+            "image": null,
+            "number": "46",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "388329",
+            "name": "Jules Stawiecki",
+            "name_ar": null,
+            "image": null,
+            "number": "40",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "316559",
+            "name": "Názinho",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "258875",
+            "name": "Philipp Köhn",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "159348",
+            "name": "Takumi Minamino",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "308552",
+            "name": "Mika Biereth",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/308552.png",
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "238953",
+            "name": "Ethan Britto",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "201100",
+            "name": "Lee Casciaro",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "376028",
+            "name": "Facundo Álvarez",
+            "name_ar": null,
+            "image": null,
+            "number": "32",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "194630",
+            "name": "Álvaro Romero",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "238955",
+            "name": "Jaylan Hankins",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "255549",
+            "name": "Graeme Torrilla",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "218248",
+            "name": "Ethan Jolley",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3102141",
+            "name": "Mark Hamm",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "304636",
+            "name": "Julliani Eersteling",
+            "name_ar": null,
+            "image": null,
+            "number": "66",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3102140",
+            "name": "Manu Toledano",
+            "name_ar": null,
+            "image": null,
+            "number": "44",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "409625",
+            "name": "Nico Pinto",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": "espn-401915614",
@@ -8925,7 +9754,417 @@
           "penalty": false,
           "own_goal": false
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "340560",
+            "name": "Bernardo",
+            "name_ar": null,
+            "image": null,
+            "number": "31",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "301417",
+            "name": "Bright Arrey-Mbi",
+            "name_ar": null,
+            "image": null,
+            "number": "26",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "310231",
+            "name": "Sergio Barcia",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "352651",
+            "name": "Diogo Travassos",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "265984",
+            "name": "Víctor Gómez",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "303808",
+            "name": "Pau Víctor",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "50959",
+            "name": "João Moutinho",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "326029",
+            "name": "Gorby",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "364204",
+            "name": "Jovan Milosevic",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "98573",
+            "name": "Gabri Martínez",
+            "name_ar": null,
+            "image": null,
+            "number": "77",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "184423",
+            "name": "Ricardo Horta",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "241783",
+            "name": "Mario Dajsinani",
+            "name_ar": null,
+            "image": null,
+            "number": "98",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "406976",
+            "name": "Numan Ajetovikj",
+            "name_ar": null,
+            "image": null,
+            "number": "24",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "275672",
+            "name": "Enea Bitri",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "363993",
+            "name": "Andrey Yago",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "283819",
+            "name": "Guillem Jaime",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "271044",
+            "name": "Albano Aleksi",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "304768",
+            "name": "Alessandro Albanese",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "CM-R",
+            "grid": "4"
+          },
+          {
+            "player_id": "231325",
+            "name": "Fernando Medeiros",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "LM",
+            "grid": "11"
+          },
+          {
+            "player_id": "239360",
+            "name": "Karim Loukili",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "305350",
+            "name": "Ildi Gruda",
+            "name_ar": null,
+            "image": null,
+            "number": "77",
+            "position": "CF-L",
+            "grid": "9"
+          },
+          {
+            "player_id": "3099337",
+            "name": "Daniel Claude Junior Adjessa",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "formation_home": "4-2-3-1",
+        "formation_away": "4-4-2",
+        "subs_home": [
+          {
+            "player_id": "151272",
+            "name": "Tiago Sá",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "370134",
+            "name": "João Carvalho",
+            "name_ar": null,
+            "image": null,
+            "number": "78",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "285434",
+            "name": "Fran Navarro",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "422037",
+            "name": "Afonso Sousa",
+            "name_ar": null,
+            "image": null,
+            "number": "96",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "343969",
+            "name": "Denis Huseinbasic",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "297080",
+            "name": "Gabriel Silva",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3113464",
+            "name": "Flinto Augusto Patrão Da Costa",
+            "name_ar": null,
+            "image": null,
+            "number": "98",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "338057",
+            "name": "Adrian Bajrami",
+            "name_ar": null,
+            "image": null,
+            "number": "44",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "250906",
+            "name": "Vítor Carvalho",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "347459",
+            "name": "Mario Dorgeles",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "398386",
+            "name": "Diego Rodrigues",
+            "name_ar": null,
+            "image": null,
+            "number": "50",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "328795",
+            "name": "Demir Ege Tiknaz",
+            "name_ar": null,
+            "image": null,
+            "number": "34",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "322513",
+            "name": "Geralb Smajli",
+            "name_ar": null,
+            "image": null,
+            "number": "55",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "419920",
+            "name": "Ibrahim Diabaté",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "360706",
+            "name": "Levan Tandilashvili",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "363891",
+            "name": "Alessandro Kacbufi",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "338208",
+            "name": "Bruno Puja",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "310828",
+            "name": "Jurguens Montenegro",
+            "name_ar": null,
+            "image": null,
+            "number": "99",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "307687",
+            "name": "Zamiq Aliyev",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "306340",
+            "name": "Ledio Beqja",
+            "name_ar": null,
+            "image": null,
+            "number": "80",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "298407",
+            "name": "Altin Kryeziu",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "220904",
+            "name": "Edison Ndreca",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": "espn-401915625",
@@ -8969,7 +10208,408 @@
           "penalty": false,
           "own_goal": true
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "199378",
+            "name": "David Von Ballmoos",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "259126",
+            "name": "Lukas Mai",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "CD",
+            "grid": "5"
+          },
+          {
+            "player_id": "360185",
+            "name": "Joel Bichsel",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "CD-L",
+            "grid": "4"
+          },
+          {
+            "player_id": "291966",
+            "name": "Antonios Papadopoulos",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "CD-R",
+            "grid": "6"
+          },
+          {
+            "player_id": "319631",
+            "name": "Daniel Correia",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "341382",
+            "name": "Uran Bislimi",
+            "name_ar": null,
+            "image": null,
+            "number": "25",
+            "position": "CM-R",
+            "grid": "7"
+          },
+          {
+            "player_id": "323117",
+            "name": "Mattia Zanotti",
+            "name_ar": null,
+            "image": null,
+            "number": "46",
+            "position": "AM",
+            "grid": "11"
+          },
+          {
+            "player_id": "364127",
+            "name": "Martim Marques",
+            "name_ar": null,
+            "image": null,
+            "number": "26",
+            "position": "LM",
+            "grid": "3"
+          },
+          {
+            "player_id": "376370",
+            "name": "Behruzjon Karimov",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "RM",
+            "grid": "2"
+          },
+          {
+            "player_id": "406463",
+            "name": "Dereck Moncada",
+            "name_ar": null,
+            "image": null,
+            "number": "30",
+            "position": "CF-L",
+            "grid": "9"
+          },
+          {
+            "player_id": "193462",
+            "name": "Renato Steffen",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "327161",
+            "name": "Leo Brian Kokubo",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "222063",
+            "name": "Visar Musliu",
+            "name_ar": null,
+            "image": null,
+            "number": "26",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "328492",
+            "name": "Kota Takai",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "297569",
+            "name": "Taiga Hata",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "363541",
+            "name": "Robert-Jan Vanwesemael",
+            "name_ar": null,
+            "image": null,
+            "number": "60",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "417984",
+            "name": "Shion Shinkawa",
+            "name_ar": null,
+            "image": null,
+            "number": "99",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "336494",
+            "name": "Nelson Ishiwatari",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "406299",
+            "name": "Ryan Merlen",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "322244",
+            "name": "Samed Bazdar",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "330042",
+            "name": "Ilias Sebaoui",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "257897",
+            "name": "Arbnor Muja",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "formation_home": "3-5-2",
+        "formation_away": "4-2-3-1",
+        "subs_home": [
+          {
+            "player_id": "406347",
+            "name": "Damian Kelvin",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "315387",
+            "name": "Ahmed Kendouci",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "200759",
+            "name": "Diego Mina",
+            "name_ar": null,
+            "image": null,
+            "number": "99",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "398192",
+            "name": "Elias Pihlström",
+            "name_ar": null,
+            "image": null,
+            "number": "24",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "305659",
+            "name": "Yanis Cimignani",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "304227",
+            "name": "Felix Gebhardt",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3099078",
+            "name": "Christian Raffa",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "202100",
+            "name": "Albian Ajeti",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "194800",
+            "name": "Ezgjan Alioski",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "334103",
+            "name": "Beckham Castro",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "5337617",
+            "name": "Matice Vandegaer",
+            "name_ar": null,
+            "image": null,
+            "number": "40",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "241304",
+            "name": "Abdoulage Sissako",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "240551",
+            "name": "Wolke Janssens",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "297239",
+            "name": "Ryotaro Araki",
+            "name_ar": null,
+            "image": null,
+            "number": "71",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "291750",
+            "name": "Nathanaël Mbuku",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "346680",
+            "name": "Matt Lendfers",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "406998",
+            "name": "Kaito Matsuzawa",
+            "name_ar": null,
+            "image": null,
+            "number": "38",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "372094",
+            "name": "Ben Achour Ilyes",
+            "name_ar": null,
+            "image": null,
+            "number": "31",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "202728",
+            "name": "Shogo Taniguchi",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "251089",
+            "name": "Joederik Pupe",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3131084",
+            "name": "Nkima Yanis Ngoy",
+            "name_ar": null,
+            "image": null,
+            "number": "35",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": "espn-401915730",
@@ -8994,7 +10634,426 @@
       "referee": null,
       "attendance": 0,
       "channel_ar": null,
-      "goals": []
+      "goals": [],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "260843",
+            "name": "Elias Ólafsson",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "216579",
+            "name": "Martin Erlic",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "CD",
+            "grid": "5"
+          },
+          {
+            "player_id": "239004",
+            "name": "Mads Bech Sørensen",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "CD-L",
+            "grid": "4"
+          },
+          {
+            "player_id": "301297",
+            "name": "Magnus Jensen",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "CD-R",
+            "grid": "6"
+          },
+          {
+            "player_id": "368628",
+            "name": "Mikel Gogorza",
+            "name_ar": null,
+            "image": null,
+            "number": "41",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "192660",
+            "name": "Philip Billing",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "CM-R",
+            "grid": "7"
+          },
+          {
+            "player_id": "365788",
+            "name": "Kjell-Arik Wätjen",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "AM",
+            "grid": "9"
+          },
+          {
+            "player_id": "320879",
+            "name": "Viktor Bak",
+            "name_ar": null,
+            "image": null,
+            "number": "55",
+            "position": "LM",
+            "grid": "3"
+          },
+          {
+            "player_id": "234787",
+            "name": "Rasmus Kristensen",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "RM",
+            "grid": "2"
+          },
+          {
+            "player_id": "303464",
+            "name": "Cho Gue-Sung",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "CF-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "333739",
+            "name": "Friday Etim",
+            "name_ar": null,
+            "image": null,
+            "number": "90",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "322096",
+            "name": "Toni Silic",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "405682",
+            "name": "Ron Raqi",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "182680",
+            "name": "Leander Dendoncker",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "363661",
+            "name": "Simun Hrgovic",
+            "name_ar": null,
+            "image": null,
+            "number": "32",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "238294",
+            "name": "Dario Maresic",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "344231",
+            "name": "Khalil Fayad",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "307163",
+            "name": "Adrion Pajaziti",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "299212",
+            "name": "Alberto Del Moral",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "274574",
+            "name": "Michele Sego",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "324192",
+            "name": "Carlos Martín",
+            "name_ar": null,
+            "image": null,
+            "number": "77",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "217374",
+            "name": "Dario Melnjak",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "formation_home": "3-4-1-2",
+        "formation_away": "4-2-3-1",
+        "subs_home": [
+          {
+            "player_id": "277224",
+            "name": "Nordin Bakker",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/277224.png",
+            "number": "25",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "328742",
+            "name": "Denil Castillo",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "392978",
+            "name": "Sofus Johannesen",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "370490",
+            "name": "Stanley Iheanacho",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "357141",
+            "name": "Mileta Rajovic",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "393751",
+            "name": "Abdou Ndiaye",
+            "name_ar": null,
+            "image": null,
+            "number": "34",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "379260",
+            "name": "Djé Beni",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "310290",
+            "name": "Ovie Ejeheri",
+            "name_ar": null,
+            "image": null,
+            "number": "30",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "316526",
+            "name": "Pedro Bravo",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "203926",
+            "name": "Mikkel Uhre",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/203926.png",
+            "number": "17",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "418783",
+            "name": "Julius Emefile",
+            "name_ar": null,
+            "image": null,
+            "number": "38",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "357804",
+            "name": "Ousmane Diao",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "358699",
+            "name": "Mathieu Acapandié",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3098581",
+            "name": "Roko Gabric",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "385890",
+            "name": "Luka Hodak",
+            "name_ar": null,
+            "image": null,
+            "number": "38",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "363572",
+            "name": "Etnik Brruti",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "289363",
+            "name": "Alec Van Hoorenbeeck",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "300713",
+            "name": "Dali",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3098720",
+            "name": "Adam Abdelilah Guram",
+            "name_ar": null,
+            "image": null,
+            "number": "26",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3098721",
+            "name": "Peter Nnaemeka Ugwuodo",
+            "name_ar": null,
+            "image": null,
+            "number": "42",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3098582",
+            "name": "Anđelo Šutalo",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "191253",
+            "name": "Dante Stipica",
+            "name_ar": null,
+            "image": null,
+            "number": "44",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "346678",
+            "name": "Davyd Fesyuk",
+            "name_ar": null,
+            "image": null,
+            "number": "99",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": "espn-401915729",
@@ -9074,7 +11133,390 @@
           "penalty": false,
           "own_goal": false
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "145645",
+            "name": "Andreas Hansen",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "241138",
+            "name": "Victor Nelsson",
+            "name_ar": null,
+            "image": null,
+            "number": "25",
+            "position": "CD",
+            "grid": "5"
+          },
+          {
+            "player_id": "238412",
+            "name": "Tobias Salquist",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "CD-L",
+            "grid": "4"
+          },
+          {
+            "player_id": "146803",
+            "name": "Peter Ankersen",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "CD-R",
+            "grid": "6"
+          },
+          {
+            "player_id": "387494",
+            "name": "Justin Janssen",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "238401",
+            "name": "Mark Brink Christensen",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "CM-R",
+            "grid": "7"
+          },
+          {
+            "player_id": "372632",
+            "name": "Juho Lähteenmäki",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "LM",
+            "grid": "3"
+          },
+          {
+            "player_id": "312960",
+            "name": "Runar Norheim",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "RM",
+            "grid": "2"
+          },
+          {
+            "player_id": "402527",
+            "name": "Hjalte Boe Rasmussen",
+            "name_ar": null,
+            "image": null,
+            "number": "40",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "362789",
+            "name": "Prince Amoako",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "CF-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "299619",
+            "name": "Ibrahim Adel",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "219318",
+            "name": "Johannes Kreidl",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "363064",
+            "name": "Arttu Lotjonen",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "212534",
+            "name": "Kasim Nuhu",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "308238",
+            "name": "Ricardo Araujo",
+            "name_ar": null,
+            "image": null,
+            "number": "30",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "275714",
+            "name": "Saku Savolainen",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "259165",
+            "name": "Julius Eskesen",
+            "name_ar": null,
+            "image": null,
+            "number": "34",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "345797",
+            "name": "Valentín Gasc",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "289683",
+            "name": "Tommi Jyry",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "150441",
+            "name": "Piotr Parzyszek",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "346564",
+            "name": "Ayman Aiki",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "385662",
+            "name": "Joslyn Luyeye-Lutumba",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "formation_home": "3-4-3",
+        "formation_away": "4-2-3-1",
+        "subs_home": [
+          {
+            "player_id": "400779",
+            "name": "Markus Walker",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "411357",
+            "name": "Villads Rutkjær",
+            "name_ar": null,
+            "image": null,
+            "number": "35",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "415466",
+            "name": "Andreas Søndenbroe",
+            "name_ar": null,
+            "image": null,
+            "number": "31",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "411356",
+            "name": "Victor Gustafsen",
+            "name_ar": null,
+            "image": null,
+            "number": "32",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3107702",
+            "name": "William Suljemani Faber",
+            "name_ar": null,
+            "image": null,
+            "number": "49",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "420445",
+            "name": "Matej Tuka",
+            "name_ar": null,
+            "image": null,
+            "number": "42",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "401465",
+            "name": "Villum Berthelsen",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "206030",
+            "name": "Carljohan Eriksson",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "406537",
+            "name": "Malte Heyde",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "274974",
+            "name": "Clinton Antwi",
+            "name_ar": null,
+            "image": null,
+            "number": "25",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "414673",
+            "name": "Akseli Puukko",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "305906",
+            "name": "Hemmo Riihimäki",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "305907",
+            "name": "Arttu Heinonen",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "304949",
+            "name": "Saikou Touray",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "199030",
+            "name": "Jaime Moreno",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "360348",
+            "name": "Niilo Kujasalo",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "305480",
+            "name": "Taneli Hämäläinen",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "186483",
+            "name": "Gustav Engvall",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "364040",
+            "name": "Saku Heiskanen",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": "espn-401915619",
@@ -9099,7 +11541,390 @@
       "referee": null,
       "attendance": 0,
       "channel_ar": null,
-      "goals": []
+      "goals": [],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "96595",
+            "name": "Javier Díaz",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "411685",
+            "name": "Anwar Hernández",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "112048",
+            "name": "Álex Sánchez",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "196982",
+            "name": "Jilmar Torres",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "296885",
+            "name": "Maurizio Pochettino",
+            "name_ar": null,
+            "image": null,
+            "number": "24",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "385442",
+            "name": "Pablo Molina",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "354456",
+            "name": "David López",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "413048",
+            "name": "Mamadou Diaby",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "344576",
+            "name": "Faysal Choaib",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "387041",
+            "name": "Rafinha",
+            "name_ar": null,
+            "image": null,
+            "number": "99",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "363935",
+            "name": "Domi Berlanga",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "257639",
+            "name": "Mads Hedenstad Christiansen",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "279135",
+            "name": "Colin Rösler",
+            "name_ar": null,
+            "image": null,
+            "number": "25",
+            "position": "CD",
+            "grid": "5"
+          },
+          {
+            "player_id": "296461",
+            "name": "Eric Kahl",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "CD-L",
+            "grid": "4"
+          },
+          {
+            "player_id": "274979",
+            "name": "Tobias Henriksen",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "CD-R",
+            "grid": "6"
+          },
+          {
+            "player_id": "287274",
+            "name": "Magnus Knudsen",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "307481",
+            "name": "Kristian Malt Arnstad",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "CM-R",
+            "grid": "7"
+          },
+          {
+            "player_id": "384470",
+            "name": "Frederik Emmery",
+            "name_ar": null,
+            "image": null,
+            "number": "39",
+            "position": "LM",
+            "grid": "3"
+          },
+          {
+            "player_id": "214373",
+            "name": "Jacob Andersen",
+            "name_ar": null,
+            "image": null,
+            "number": "26",
+            "position": "RM",
+            "grid": "2"
+          },
+          {
+            "player_id": "398701",
+            "name": "James Bogere",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "228279",
+            "name": "Callum McCowatt",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "CF-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "288813",
+            "name": "Tobias Bech",
+            "name_ar": null,
+            "image": null,
+            "number": "31",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "formation_home": "4-2-3-1",
+        "formation_away": "3-4-3",
+        "subs_home": [
+          {
+            "player_id": "210415",
+            "name": "Robin Lafarge",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "166785",
+            "name": "Pol",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3099342",
+            "name": "Borja Arellano Monedero",
+            "name_ar": null,
+            "image": null,
+            "number": "70",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "75689",
+            "name": "Victor Alonso",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3099332",
+            "name": "Alex Prelado Leitao",
+            "name_ar": null,
+            "image": null,
+            "number": "44",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3102253",
+            "name": "Rodrigo Rosária Fernandes",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "360927",
+            "name": "Marc Rodríguez",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "182466",
+            "name": "Jens Jonsson",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3115812",
+            "name": "Otto Andreas Neergaard Lyhne",
+            "name_ar": null,
+            "image": null,
+            "number": "41",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "403046",
+            "name": "Marius Van Der Raad",
+            "name_ar": null,
+            "image": null,
+            "number": "42",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3102991",
+            "name": "Mouhammade Camara",
+            "name_ar": null,
+            "image": null,
+            "number": "44",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "403523",
+            "name": "Tómas Kristjánsson",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "250697",
+            "name": "Mikkel Anderson",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "403062",
+            "name": "Stefen Tchamche",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "383942",
+            "name": "Luka Callo",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "290107",
+            "name": "Markus Solbakken",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "265366",
+            "name": "Gift Links",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "290034",
+            "name": "Sebastian Jorgensen",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "290035",
+            "name": "Rasmus Carstensen",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": "espn-401915617",
@@ -9143,7 +11968,381 @@
           "penalty": false,
           "own_goal": false
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "238952",
+            "name": "Radoslaw Majecki",
+            "name_ar": null,
+            "image": null,
+            "number": "99",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "98398",
+            "name": "David Luiz",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "206782",
+            "name": "Samy Mmaee",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "186004",
+            "name": "Ken Sema",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "202422",
+            "name": "David Goldar",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "314835",
+            "name": "Gabriel Teixeira",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "155143",
+            "name": "Pêpê",
+            "name_ar": null,
+            "image": null,
+            "number": "88",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "397119",
+            "name": "Alexandre Brito",
+            "name_ar": null,
+            "image": null,
+            "number": "50",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "333936",
+            "name": "Lelê",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "236708",
+            "name": "Domingos Quina",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "107995",
+            "name": "João Correia",
+            "name_ar": null,
+            "image": null,
+            "number": "77",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "277882",
+            "name": "Beau Reus",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "198906",
+            "name": "Stuart Findlay",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/198906.png",
+            "number": "17",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "225632",
+            "name": "Jamie McCart",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "252741",
+            "name": "Christian Borchgrevink",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "367663",
+            "name": "Jordi Altena",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "408614",
+            "name": "Laurent Mendy",
+            "name_ar": null,
+            "image": null,
+            "number": "78",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "405748",
+            "name": "Tómas Magnússon",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "CM-R",
+            "grid": "4"
+          },
+          {
+            "player_id": "271194",
+            "name": "Joshua McPake",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "LM",
+            "grid": "11"
+          },
+          {
+            "player_id": "407780",
+            "name": "Sabah Kerjota",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "315335",
+            "name": "Pierre Landry Kabore",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "405624",
+            "name": "Cláudio Braga",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "RCF",
+            "grid": "10"
+          }
+        ],
+        "formation_home": "4-2-3-1",
+        "formation_away": "4-4-1-1",
+        "subs_home": [
+          {
+            "player_id": "36807",
+            "name": "Anderson Silva",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3106891",
+            "name": "Melinos Kais",
+            "name_ar": null,
+            "image": null,
+            "number": "61",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "305499",
+            "name": "Charalambos Kyriakides",
+            "name_ar": null,
+            "image": null,
+            "number": "98",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "410135",
+            "name": "Murad Mammadov",
+            "name_ar": null,
+            "image": null,
+            "number": "47",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "417366",
+            "name": "Georgios Michael",
+            "name_ar": null,
+            "image": null,
+            "number": "42",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "385385",
+            "name": "Christos Efzona",
+            "name_ar": null,
+            "image": null,
+            "number": "60",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "238899",
+            "name": "Guga",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "240871",
+            "name": "Michalis Papastylianou",
+            "name_ar": null,
+            "image": null,
+            "number": "71",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3098711",
+            "name": "Kosmas Ioannou",
+            "name_ar": null,
+            "image": null,
+            "number": "72",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "366334",
+            "name": "Severin Sabri Guendouz",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "222211",
+            "name": "Ryan Fulton",
+            "name_ar": null,
+            "image": null,
+            "number": "30",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "387534",
+            "name": "Matthew Gillies",
+            "name_ar": null,
+            "image": null,
+            "number": "39",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "284643",
+            "name": "Oisin McEntee",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "256238",
+            "name": "Jerome Williams",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/256238.png",
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "239312",
+            "name": "Kieran Wright",
+            "name_ar": null,
+            "image": null,
+            "number": "34",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "365869",
+            "name": "Gus Stevenson",
+            "name_ar": null,
+            "image": null,
+            "number": "38",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "362560",
+            "name": "James Wilson",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "333609",
+            "name": "Rogers Mato",
+            "name_ar": null,
+            "image": null,
+            "number": "74",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": "espn-401915622",
@@ -9694,7 +12893,381 @@
           "penalty": false,
           "own_goal": false
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "175149",
+            "name": "Yassine Bounou",
+            "name_ar": null,
+            "image": null,
+            "number": "37",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "150312",
+            "name": "Kalidou Koulibaly",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "256666",
+            "name": "Hassan Al-Tambakti",
+            "name_ar": null,
+            "image": null,
+            "number": "87",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "233621",
+            "name": "Theo Hernández",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "367659",
+            "name": "Mohammed Mahzari",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "211141",
+            "name": "Sergej Milinkovic-Savic",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "270417",
+            "name": "Nasser Al-Dawsari",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "208128",
+            "name": "Rúben Neves",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "198825",
+            "name": "Ollie Watkins",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "163850",
+            "name": "Salem Al-Dawsari",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "269844",
+            "name": "Gabriel Martinelli",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "164165",
+            "name": "Donovan Léon",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "125188",
+            "name": "Abdou Diallo",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "357591",
+            "name": "Abdullah Al Fahad",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "380200",
+            "name": "Safwan Saud S",
+            "name_ar": null,
+            "image": null,
+            "number": "80",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "286049",
+            "name": "Mohammad Al-Dawsari",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "395382",
+            "name": "Mateo Borrell",
+            "name_ar": null,
+            "image": null,
+            "number": "55",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "276127",
+            "name": "Loreintz Rosier",
+            "name_ar": null,
+            "image": null,
+            "number": "32",
+            "position": "CM-R",
+            "grid": "4"
+          },
+          {
+            "player_id": "192055",
+            "name": "Georges-Kévin N'Koudou",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "LM",
+            "grid": "11"
+          },
+          {
+            "player_id": "238392",
+            "name": "Alimani Gory",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "156479",
+            "name": "Michy Batshuayi",
+            "name_ar": null,
+            "image": null,
+            "number": "44",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "189025",
+            "name": "Nabil Fekir",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "RCF",
+            "grid": "10"
+          }
+        ],
+        "formation_home": "4-2-3-1",
+        "formation_away": "4-4-1-1",
+        "subs_home": [
+          {
+            "player_id": "320482",
+            "name": "Hamad Al-Yami",
+            "name_ar": null,
+            "image": null,
+            "number": "88",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "373097",
+            "name": "Murad Al Hawsawi",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "284792",
+            "name": "Crysencio Summerville",
+            "name_ar": null,
+            "image": null,
+            "number": "38",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "262468",
+            "name": "Mohamed Kanno",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "247018",
+            "name": "Mohammed Al-Owais",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "391785",
+            "name": "Sabri Abdu Dahal",
+            "name_ar": null,
+            "image": null,
+            "number": "72",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "367512",
+            "name": "Nawaf Al-Habshi",
+            "name_ar": null,
+            "image": null,
+            "number": "77",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "296972",
+            "name": "Ali Lajami",
+            "name_ar": null,
+            "image": null,
+            "number": "78",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "287054",
+            "name": "Sultan Mandash",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "280862",
+            "name": "Abdulbasit Hindi",
+            "name_ar": null,
+            "image": null,
+            "number": "37",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "391947",
+            "name": "Amar Al Yuhaybi",
+            "name_ar": null,
+            "image": null,
+            "number": "90",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "372814",
+            "name": "Majed Dawran",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "340767",
+            "name": "Bader Al Mutairi",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "384215",
+            "name": "Feras Al Ghamdi",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "372853",
+            "name": "Abdulkarim Darisi",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "373132",
+            "name": "Koshaim Al Karani",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "282090",
+            "name": "Mustafa Malaika",
+            "name_ar": null,
+            "image": null,
+            "number": "26",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "341474",
+            "name": "Faisal Al Sibyani",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": "espn-401900848",
@@ -9738,7 +13311,381 @@
           "penalty": false,
           "own_goal": false
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "157292",
+            "name": "Milan Borjan",
+            "name_ar": null,
+            "image": null,
+            "number": "82",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "218262",
+            "name": "Rodrigo Abascal",
+            "name_ar": null,
+            "image": null,
+            "number": "26",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "313422",
+            "name": "Mohammed Alkhaibari",
+            "name_ar": null,
+            "image": null,
+            "number": "67",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "329133",
+            "name": "Hussain Salem",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "408237",
+            "name": "Awad Dahal",
+            "name_ar": null,
+            "image": null,
+            "number": "32",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "376223",
+            "name": "Bernard Mensah",
+            "name_ar": null,
+            "image": null,
+            "number": "43",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "392653",
+            "name": "Hussain Al Shurafaa",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "320951",
+            "name": "Abdul Keita",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "373566",
+            "name": "Leandro Antunes",
+            "name_ar": null,
+            "image": null,
+            "number": "77",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "157825",
+            "name": "Trézéguet",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "255773",
+            "name": "Teddy Okou",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "192126",
+            "name": "Predrag Rajkovic",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "202276",
+            "name": "Ahmed Sharahili",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "76717",
+            "name": "Danilo Pereira",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "268468",
+            "name": "Abdi Faris",
+            "name_ar": null,
+            "image": null,
+            "number": "25",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "286009",
+            "name": "Muhannad Al-Shanqiti",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "241116",
+            "name": "Houssem Aouar",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "243630",
+            "name": "Mukhtar Ali",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "287477",
+            "name": "Dion Lopy",
+            "name_ar": null,
+            "image": null,
+            "number": "30",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "242736",
+            "name": "Youssef En-Nesyri",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "207542",
+            "name": "Steven Bergwijn",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/207542.png",
+            "number": "34",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "347037",
+            "name": "Marwan Al-Sahafi",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "formation_home": "4-2-3-1",
+        "formation_away": "4-2-3-1",
+        "subs_home": [
+          {
+            "player_id": "3127964",
+            "name": "Abdulilah Al Tale",
+            "name_ar": null,
+            "image": null,
+            "number": "24",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "307749",
+            "name": "Hassan Hashim Al Ali",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "392639",
+            "name": "Fahad Al Jayzani",
+            "name_ar": null,
+            "image": null,
+            "number": "79",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "392567",
+            "name": "Battal Al Harthi",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "381007",
+            "name": "Sultan Alessa",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "373411",
+            "name": "Essam Bahri",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "331921",
+            "name": "Sulaiman Hazazi",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "371781",
+            "name": "Emad Fidaa",
+            "name_ar": null,
+            "image": null,
+            "number": "97",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "392632",
+            "name": "Hussain Al Raqwani",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "410395",
+            "name": "Suhaib Al Hawsawi",
+            "name_ar": null,
+            "image": null,
+            "number": "38",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "361707",
+            "name": "Ahmed Al-Julaydan",
+            "name_ar": null,
+            "image": null,
+            "number": "32",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "355861",
+            "name": "Jan-Carlo Simic",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "362868",
+            "name": "Rakan Kaabi",
+            "name_ar": null,
+            "image": null,
+            "number": "60",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "357522",
+            "name": "Ahmed Al Ghamdi",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "357108",
+            "name": "George Ilenikhena",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "177897",
+            "name": "Saleh Al-Shehri",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "356106",
+            "name": "Muath",
+            "name_ar": null,
+            "image": null,
+            "number": "42",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "336153",
+            "name": "Mohammed Alabsi",
+            "name_ar": null,
+            "image": null,
+            "number": "50",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": 4856829,
@@ -14409,7 +18356,381 @@
           "penalty": false,
           "own_goal": false
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "191806",
+            "name": "Orlando Mosquera",
+            "name_ar": null,
+            "image": null,
+            "number": "52",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "174016",
+            "name": "Omar Colley",
+            "name_ar": null,
+            "image": null,
+            "number": "25",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "286012",
+            "name": "Ziyad Al Sahafi",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "373114",
+            "name": "Rayan Enad",
+            "name_ar": null,
+            "image": null,
+            "number": "77",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "278537",
+            "name": "Mohammed Al Baqawi",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "269924",
+            "name": "Hugo Moura",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "259963",
+            "name": "Alfa Semedo",
+            "name_ar": null,
+            "image": null,
+            "number": "30",
+            "position": "CM-R",
+            "grid": "4"
+          },
+          {
+            "player_id": "389767",
+            "name": "Ali Al Hussain",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "LM",
+            "grid": "11"
+          },
+          {
+            "player_id": "361582",
+            "name": "Yago Souza",
+            "name_ar": null,
+            "image": null,
+            "number": "40",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "256640",
+            "name": "Fashion Sakala",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "CF-L",
+            "grid": "9"
+          },
+          {
+            "player_id": "289907",
+            "name": "Lázaro",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "301748",
+            "name": "Bento",
+            "name_ar": null,
+            "image": null,
+            "number": "24",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "336161",
+            "name": "Nader Al Sharari",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "277306",
+            "name": "Mohamed Simakan",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "341476",
+            "name": "Salem Al Najdi",
+            "name_ar": null,
+            "image": null,
+            "number": "83",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "331918",
+            "name": "Nawaf Boushal",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "276350",
+            "name": "João Félix",
+            "name_ar": null,
+            "image": null,
+            "number": "79",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "183466",
+            "name": "Samú Costa",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "404665",
+            "name": "Rakan Al Ghamdi",
+            "name_ar": null,
+            "image": null,
+            "number": "56",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "22774",
+            "name": "Cristiano Ronaldo",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "169797",
+            "name": "Sadio Mané",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "309275",
+            "name": "Ângelo Gabriel",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "formation_home": "4-4-2",
+        "formation_away": "4-2-3-1",
+        "subs_home": [
+          {
+            "player_id": "371420",
+            "name": "Mohammed Al Dowaish",
+            "name_ar": null,
+            "image": null,
+            "number": "47",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "371413",
+            "name": "Abdulraouf Al Dakheel",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "5323354",
+            "name": "Hameed Shoei Hazazi",
+            "name_ar": null,
+            "image": null,
+            "number": "84",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "349836",
+            "name": "Nawaf Al-Harthi",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "371293",
+            "name": "Turki Al Jaadi",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "288758",
+            "name": "Mansor Faiez Al-Beshe",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "411283",
+            "name": "Sultan Al Jarbi",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "417249",
+            "name": "Danyal Al Habeeb",
+            "name_ar": null,
+            "image": null,
+            "number": "67",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "302750",
+            "name": "Malek Al Abdulmonam",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "362745",
+            "name": "Hayder Abdulkareem",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "256668",
+            "name": "Sami Al-Najei",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "271461",
+            "name": "Abdullah Al-Khaibari",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "294239",
+            "name": "Abdullah Al-Hamdan",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "296602",
+            "name": "Aiman Yahya",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "270910",
+            "name": "Raghid Al-Najjar",
+            "name_ar": null,
+            "image": null,
+            "number": "36",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "270415",
+            "name": "Abdulrahman Ghareeb",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "380395",
+            "name": "Saad Haqawi",
+            "name_ar": null,
+            "image": null,
+            "number": "60",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "313147",
+            "name": "Saad Al Nasser",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": "espn-401900847",
@@ -14489,7 +18810,381 @@
           "penalty": false,
           "own_goal": false
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "197631",
+            "name": "Mory Diaw",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "253195",
+            "name": "Ali Al-Bulayhi",
+            "name_ar": null,
+            "image": null,
+            "number": "55",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "367368",
+            "name": "Mohammed Al Shwirekh",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "357671",
+            "name": "Dhari Al Anazi",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "357664",
+            "name": "Abdullah Al Hawsawi",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "265911",
+            "name": "Yacine Adli",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "194557",
+            "name": "Josh Brownhill",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "CM-R",
+            "grid": "4"
+          },
+          {
+            "player_id": "174893",
+            "name": "Yannick Carrasco",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "LM",
+            "grid": "11"
+          },
+          {
+            "player_id": "213924",
+            "name": "Daniel Podence",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "192180",
+            "name": "Roger Martínez",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "CF-L",
+            "grid": "9"
+          },
+          {
+            "player_id": "361364",
+            "name": "Ricardo Mathias",
+            "name_ar": null,
+            "image": null,
+            "number": "49",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "256604",
+            "name": "Luís Maximiano",
+            "name_ar": null,
+            "image": null,
+            "number": "81",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "356293",
+            "name": "Nathan Zeze",
+            "name_ar": null,
+            "image": null,
+            "number": "44",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "240438",
+            "name": "Malang Sarr",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "357651",
+            "name": "Islam Hawsawi",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "337325",
+            "name": "Abdulmalik Al Oyayari",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "357523",
+            "name": "Faisal Al-Ghamdi",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "211667",
+            "name": "Valentin Vada",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "CM-R",
+            "grid": "4"
+          },
+          {
+            "player_id": "317847",
+            "name": "Mohannad Abu Taha",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "LM",
+            "grid": "11"
+          },
+          {
+            "player_id": "239483",
+            "name": "Georgios Masouras",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "194543",
+            "name": "Saïd Benrahma",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "CF-L",
+            "grid": "9"
+          },
+          {
+            "player_id": "273590",
+            "name": "Haroune Camara",
+            "name_ar": null,
+            "image": null,
+            "number": "70",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "formation_home": "4-4-2",
+        "formation_away": "4-4-2",
+        "subs_home": [
+          {
+            "player_id": "349150",
+            "name": "Awad Al Nashri",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "357668",
+            "name": "Mohammed Al Mahasna",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "409771",
+            "name": "Sultan",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "367513",
+            "name": "Mohammed Al Thani",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "383084",
+            "name": "Hammam Al-Hammami",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "189972",
+            "name": "Thomas Partey",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "336157",
+            "name": "Abdullah Saeed",
+            "name_ar": null,
+            "image": null,
+            "number": "37",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "357659",
+            "name": "Ali Makki",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "256672",
+            "name": "Ali Al-Asmari",
+            "name_ar": null,
+            "image": null,
+            "number": "40",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "404976",
+            "name": "Abdulrhman Daghreeri",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "371659",
+            "name": "Muhannad Al-Saad",
+            "name_ar": null,
+            "image": null,
+            "number": "77",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "421308",
+            "name": "Ahmed Al Anazi",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "389695",
+            "name": "Abdulaziz Al Othman",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "357660",
+            "name": "Ala Al-Hajji",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "131752",
+            "name": "Alexandre Lacazette",
+            "name_ar": null,
+            "image": null,
+            "number": "91",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "251569",
+            "name": "Mohammed Al-Burayk",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "373156",
+            "name": "Mohammed Al Dossari",
+            "name_ar": null,
+            "image": null,
+            "number": "55",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "367653",
+            "name": "Abbas Al Hassan",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": 4845723,
@@ -17475,7 +22170,381 @@
           "penalty": true,
           "own_goal": false
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "238362",
+            "name": "Édouard Mendy",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "259835",
+            "name": "Roger Ibañez",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "267178",
+            "name": "Merih Demiral",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "349151",
+            "name": "Zakaria Al Hawsawi",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "367948",
+            "name": "Saeed Baattia",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "274159",
+            "name": "Francisco Trincão",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "307806",
+            "name": "Eduard Spertsyan",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "357059",
+            "name": "Naif Masoud",
+            "name_ar": null,
+            "image": null,
+            "number": "66",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "180639",
+            "name": "Ivan Toney",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "259732",
+            "name": "Galeno",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "334379",
+            "name": "Matheus Gonçalves",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "194970",
+            "name": "Marek Rodák",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "207454",
+            "name": "Jack Hendry",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "202485",
+            "name": "Pedro Henrique",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "278536",
+            "name": "Abdullah Khateeb",
+            "name_ar": null,
+            "image": null,
+            "number": "70",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "367517",
+            "name": "Radhi Al-Otaibi",
+            "name_ar": null,
+            "image": null,
+            "number": "61",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "393554",
+            "name": "Yasir Shammari",
+            "name_ar": null,
+            "image": null,
+            "number": "58",
+            "position": "AM",
+            "grid": "10"
+          },
+          {
+            "player_id": "232681",
+            "name": "Abdoulaye Kanté",
+            "name_ar": null,
+            "image": null,
+            "number": "42",
+            "position": "LM",
+            "grid": "4"
+          },
+          {
+            "player_id": "200986",
+            "name": "Álvaro Medrán",
+            "name_ar": null,
+            "image": "https://a.espncdn.com/i/headshots/soccer/players/full/200986.png",
+            "number": "10",
+            "position": "RM",
+            "grid": "8"
+          },
+          {
+            "player_id": "215152",
+            "name": "Bersant Celina",
+            "name_ar": null,
+            "image": null,
+            "number": "43",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "288570",
+            "name": "Khalid Al-Ghannam",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "AM-L",
+            "grid": "11"
+          },
+          {
+            "player_id": "206072",
+            "name": "Ondrej Duda",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "AM-R",
+            "grid": "7"
+          }
+        ],
+        "formation_home": "4-2-3-1",
+        "formation_away": "4-2-3-1",
+        "subs_home": [
+          {
+            "player_id": "307639",
+            "name": "Saad Balobaid",
+            "name_ar": null,
+            "image": null,
+            "number": "31",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "341463",
+            "name": "Mohammed Sulaiman",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "371797",
+            "name": "Waheb Saleh",
+            "name_ar": null,
+            "image": null,
+            "number": "47",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "367983",
+            "name": "Meshal Ibrahim Al Mutairi",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "283331",
+            "name": "Feras Al-Brikan",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3132732",
+            "name": "Wael Khalid Al Johani",
+            "name_ar": null,
+            "image": null,
+            "number": "37",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "367660",
+            "name": "Mohammed Yousef",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "325035",
+            "name": "Rayane Hamidou",
+            "name_ar": null,
+            "image": null,
+            "number": "46",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "307748",
+            "name": "Abdulrahman Al-Sanbi",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "367728",
+            "name": "Abdulelah Hawsawi",
+            "name_ar": null,
+            "image": null,
+            "number": "77",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "5334902",
+            "name": "Wafi Sheikh Sharif Mohamed",
+            "name_ar": null,
+            "image": null,
+            "number": "36",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "372196",
+            "name": "Marzouq Tambakti",
+            "name_ar": null,
+            "image": null,
+            "number": "78",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "357536",
+            "name": "Turki Baaljawsh",
+            "name_ar": null,
+            "image": null,
+            "number": "92",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "236088",
+            "name": "Abdullah Madu",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "417994",
+            "name": "Sultan Ali Harun",
+            "name_ar": null,
+            "image": null,
+            "number": "99",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "331917",
+            "name": "Meshal Sibyani",
+            "name_ar": null,
+            "image": null,
+            "number": "87",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "253196",
+            "name": "Riyadh Sharahili",
+            "name_ar": null,
+            "image": null,
+            "number": "26",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "391775",
+            "name": "Turki Al Madani",
+            "name_ar": null,
+            "image": null,
+            "number": "39",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": 4789398,
@@ -17837,7 +22906,381 @@
           "penalty": false,
           "own_goal": false
         }
-      ]
+      ],
+      "lineups_available": true,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "199988",
+            "name": "Jindrich Stanek",
+            "name_ar": null,
+            "image": null,
+            "number": "36",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "365531",
+            "name": "Abdurahman Al-Dakheel",
+            "name_ar": null,
+            "image": null,
+            "number": "34",
+            "position": "CD",
+            "grid": "5"
+          },
+          {
+            "player_id": "296982",
+            "name": "Mohamed Amine Ben Hamida",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "CD-L",
+            "grid": "4"
+          },
+          {
+            "player_id": "367515",
+            "name": "Sultan Tanker",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "CD-R",
+            "grid": "6"
+          },
+          {
+            "player_id": "306689",
+            "name": "Ahmed Al-Nakhli",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "373164",
+            "name": "Saud Al Rashed",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "333441",
+            "name": "Bonheur Mugisha",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "CM-L",
+            "grid": "10"
+          },
+          {
+            "player_id": "409773",
+            "name": "Aboubacar Bah",
+            "name_ar": null,
+            "image": null,
+            "number": "24",
+            "position": "CM-R",
+            "grid": "8"
+          },
+          {
+            "player_id": "396763",
+            "name": "Aboubacar Diakite",
+            "name_ar": null,
+            "image": null,
+            "number": "29",
+            "position": "LM",
+            "grid": "11"
+          },
+          {
+            "player_id": "286015",
+            "name": "Abdulaziz Aldhuwayhi",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "189615",
+            "name": "Amir Sayoud",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "F",
+            "grid": "9"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "140079",
+            "name": "Koen Casteels",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "157710",
+            "name": "Nacho",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "CD",
+            "grid": "5"
+          },
+          {
+            "player_id": "195753",
+            "name": "Gastón Álvarez",
+            "name_ar": null,
+            "image": null,
+            "number": "17",
+            "position": "CD-L",
+            "grid": "4"
+          },
+          {
+            "player_id": "171877",
+            "name": "Yasser Al-Shahrani",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "CD-R",
+            "grid": "6"
+          },
+          {
+            "player_id": "324942",
+            "name": "Mohammed Al-Qahtani",
+            "name_ar": null,
+            "image": null,
+            "number": "15",
+            "position": "CM-L",
+            "grid": "8"
+          },
+          {
+            "player_id": "411470",
+            "name": "Eyad Houssa",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "CM-R",
+            "grid": "7"
+          },
+          {
+            "player_id": "200192",
+            "name": "Julian Weigl",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "AM",
+            "grid": "11"
+          },
+          {
+            "player_id": "387845",
+            "name": "Sani Suleiman",
+            "name_ar": null,
+            "image": null,
+            "number": "70",
+            "position": "LM",
+            "grid": "3"
+          },
+          {
+            "player_id": "361692",
+            "name": "Mohammed Abu Al-Shamat",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "RM",
+            "grid": "2"
+          },
+          {
+            "player_id": "233075",
+            "name": "Julián Quiñones",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "CF-L",
+            "grid": "9"
+          },
+          {
+            "player_id": "268703",
+            "name": "Mateo Retegui",
+            "name_ar": null,
+            "image": null,
+            "number": "32",
+            "position": "CF-R",
+            "grid": "10"
+          }
+        ],
+        "formation_home": "5-4-1",
+        "formation_away": "3-5-2",
+        "subs_home": [
+          {
+            "player_id": "365541",
+            "name": "Abdulaziz Al-Harbi",
+            "name_ar": null,
+            "image": null,
+            "number": "82",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "309321",
+            "name": "Abdullah Al-Shanqiti",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3136132",
+            "name": "Jaser Muneer Shleaah Ateeq",
+            "name_ar": null,
+            "image": null,
+            "number": "95",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "365537",
+            "name": "Farhan Al-Azmi",
+            "name_ar": null,
+            "image": null,
+            "number": "12",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3098237",
+            "name": "Mohammed Turki Al Hamdani",
+            "name_ar": null,
+            "image": null,
+            "number": "77",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "146710",
+            "name": "Ibrahim Zaid",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "261209",
+            "name": "Mory Konaté",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3094905",
+            "name": "Khalid Faisal Hasan Abduljawad",
+            "name_ar": null,
+            "image": null,
+            "number": "88",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "259154",
+            "name": "Afimico Pululu",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "341471",
+            "name": "Abdulmalik Al Jaber",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "341460",
+            "name": "Abdulaziz Al-Aliwa",
+            "name_ar": null,
+            "image": null,
+            "number": "46",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "171878",
+            "name": "Ahmed Al-Kassar",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "409584",
+            "name": "Mahamadou Sangaré",
+            "name_ar": null,
+            "image": null,
+            "number": "30",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "5337065",
+            "name": "Basel Al Abaadi",
+            "name_ar": null,
+            "image": null,
+            "number": "83",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "5326474",
+            "name": "Elyas Abu Bakr Mohmoud Shaikh",
+            "name_ar": null,
+            "image": null,
+            "number": "86",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "286249",
+            "name": "Abdullah Al-Salem",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "283330",
+            "name": "Turki Al-Ammar",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "418040",
+            "name": "Ahmed Al Siyahi",
+            "name_ar": null,
+            "image": null,
+            "number": "35",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     {
       "game_id": 4741956,

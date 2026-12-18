@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T10:56:30.222532+02:00",
+  "updated_at": "2026-12-18T11:01:22.631656+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
   "count": 93,
@@ -59,7 +59,8 @@
       "venue": "Al Taawon Club Stadium",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4789396,
@@ -529,7 +530,8 @@
       "venue": "Stade Olympique de Radès",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4732588,
@@ -1359,7 +1361,8 @@
       "venue": "BC Place",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": "espn-401884695",
@@ -1380,7 +1383,8 @@
       "venue": "MEWA ARENA",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": "espn-401884692",
@@ -1401,7 +1405,8 @@
       "venue": "URSAPHARM-Arena an der Kaiserlinde",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4741949,
@@ -1862,7 +1867,8 @@
       "venue": "Vitality Stadium",
       "venue_ar": "فيتاليتي ستاديوم",
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4750743,
@@ -2218,7 +2224,8 @@
       "venue": "Stade Olympique de Radès",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4732583,
@@ -4464,7 +4471,8 @@
       "venue": "Stade d'honneur de Meknès",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": "espn-401932098",
@@ -4485,7 +4493,8 @@
       "venue": "Stade Prince Moulay Abdallah",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4732585,
@@ -6008,7 +6017,8 @@
       "venue": "American Express Stadium",
       "venue_ar": "ملعب أمكس",
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": "espn-401884697",
@@ -6029,7 +6039,8 @@
       "venue": "Europa-Park Stadion",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4750744,
@@ -6155,7 +6166,8 @@
       "venue": "Stade Omnisport Ahmadou Ahidjo",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": "espn-401932097",
@@ -6176,7 +6188,8 @@
       "venue": "Stade du 26 Mars",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4732581,
@@ -7300,7 +7313,8 @@
       "venue": "Stadion An der Alten Försterei",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4755305,
@@ -8725,7 +8739,8 @@
       "venue": "Stade du 5 Juillet",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4732587,
@@ -9020,7 +9035,8 @@
       "venue": "Riazor",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4755301,
@@ -9553,7 +9569,8 @@
       "venue": "Prince Faisal bin Fahd Stadium",
       "venue_ar": "استاد الأمير فيصل بن فهد",
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4876161,
@@ -9631,7 +9648,8 @@
       "venue": "Prince Abdullah Al-Faisal Stadium",
       "venue_ar": null,
       "channel": null,
-      "source": "espn"
+      "source": "espn",
+      "attendance": 0
     },
     {
       "game_id": 4876160,

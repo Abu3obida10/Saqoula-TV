@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T10:56:30.222532+02:00",
+  "updated_at": "2026-12-18T11:01:53.485664+02:00",
   "source": "fotmob",
   "dates": [
     "20261217",
@@ -25,7 +25,7 @@
     "ratings": 0
   },
   "images_verified": 2,
-  "images_merged": 1,
+  "images_merged": 0,
   "endpoint_families": {
     "matches": {
       "calls": 10,

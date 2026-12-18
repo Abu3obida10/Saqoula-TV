@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T10:55:45.332262+02:00",
+  "updated_at": "2026-12-18T11:01:22.631656+02:00",
   "window_days": 7,
   "window_from": "2026-12-19",
   "window_to": "2026-12-25",
@@ -94,7 +94,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": "espn-401884695",
@@ -124,7 +125,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": "espn-401884692",
@@ -154,7 +156,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": 4741949,
@@ -600,7 +603,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": 4750743,
@@ -938,7 +942,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": 4732583,
@@ -3275,7 +3280,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": "espn-401932098",
@@ -3305,7 +3311,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": 4732585,
@@ -4898,7 +4905,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": "espn-401884697",
@@ -4928,7 +4936,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": 4750744,
@@ -5068,7 +5077,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": "espn-401932097",
@@ -5098,7 +5108,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": 4732581,
@@ -6264,7 +6275,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": 4755305,
@@ -7797,7 +7809,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": 4732587,
@@ -8118,7 +8131,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": 4755301,
@@ -8712,7 +8726,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": 4876161,
@@ -8834,7 +8849,8 @@
       "satellites": [],
       "channels": [],
       "referee": null,
-      "lineups_available": false
+      "lineups_available": false,
+      "attendance": 0
     },
     {
       "game_id": 4876160,

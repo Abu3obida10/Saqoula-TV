@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T10:55:45.332262+02:00",
+  "updated_at": "2026-12-18T11:01:22.631656+02:00",
   "source": "espn.com",
   "mode": "full",
   "window_days": 15,
@@ -181,25 +181,25 @@
       ]
     },
     "officials": {
-      "calls": 20,
+      "calls": 12,
       "statuses": {
-        "200": 20
+        "200": 12
       },
       "refused_sample": []
     }
   },
   "fixtures": {
-    "updated": 42,
-    "added": 18,
+    "updated": 18,
+    "added": 0,
     "total": 93
   },
   "upcoming": {
-    "updated": 36,
-    "added": 16
+    "updated": 16,
+    "added": 0
   },
   "results": {
-    "updated": 13,
-    "added": 16
+    "updated": 14,
+    "added": 0
   },
   "summaries": {
     "requested": 80,
@@ -209,7 +209,7 @@
   "standings": {
     "competitions": 14,
     "rows": 362,
-    "rows_added": 113,
+    "rows_added": 0,
     "rows_updated": 0,
     "competitions_added": 0
   },
@@ -218,7 +218,7 @@
     "teams": 447,
     "players": 0,
     "logos_updated": 0,
-    "clubs_added": 231
+    "clubs_added": 0
   },
   "scorers": {
     "competitions": 0,
@@ -226,7 +226,7 @@
     "players_updated": 0
   },
   "officials": {
-    "calls": 20,
+    "calls": 12,
     "ok": 0
   }
 }
