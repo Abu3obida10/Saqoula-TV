@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T11:09:31+02:00",
+ "generated_at": "2026-12-18T11:16:55+02:00",
  "sources": [
   {
    "id": "genius_sports",
@@ -206,14 +206,15 @@
     "scorers_extracted": 186
    },
    "merged": {
-    "new_fixtures": 1,
-    "new_results": 18,
-    "matched_fixtures": 17,
-    "fields_added": 302,
-    "standings_fields_added": 4,
+    "new_fixtures": 3,
+    "new_results": 9,
+    "matched_fixtures": 13,
+    "fields_added": 193,
+    "standings_fields_added": 22,
+    "standings_rows_added": 2,
     "skipped_outside_window": 288
    },
-   "added_fields": 406,
+   "added_fields": 215,
    "notes": null
   },
   {
@@ -358,14 +359,11 @@
     "standings_http": 200
    },
    "extracted": {
-    "matches_extracted": 0,
-    "standings_extracted": 1
+    "standings_extracted": 20,
+    "matches_extracted": 0
    },
-   "merged": {
-    "standings_fields_added": 1,
-    "standings_rows_added": 1
-   },
-   "added_fields": 1,
+   "merged": {},
+   "added_fields": 0,
    "notes": null
   },
   {
@@ -381,15 +379,16 @@
    },
    "extracted": {
     "league_folders": 148,
-    "csv_downloaded": 12,
-    "rows_extracted": 2139,
-    "rows_window_merged": 49
+    "csv_downloaded": 8,
+    "rows_extracted": 1204,
+    "rows_window_merged": 83
    },
    "merged": {
-    "new_fixtures": 98,
-    "fields_added": 784
+    "new_results": 58,
+    "matched_results": 53,
+    "fields_added": 670
    },
-   "added_fields": 784,
+   "added_fields": 670,
    "notes": null
   },
   {
@@ -399,7 +398,7 @@
    "type": "open",
    "runnable": true,
    "url": "https://github.com/withqwerty/open-football",
-   "status": null,
+   "status": "ok",
    "http": {
     "openfootball_repo_http": 200,
     "openfootball_readme_http": 200,
@@ -418,19 +417,19 @@
    "type": "open",
    "runnable": true,
    "url": "https://github.com/openfootball/football.json",
-   "status": null,
+   "status": "ok",
    "http": {
     "openfootball_json_repo_http": 200,
     "openfootball_json_readme_http": 200
    },
    "extracted": {},
    "merged": {
-    "new_fixtures": 100,
-    "matched_fixtures": 22,
-    "fields_added": 800,
-    "skipped_outside_window": 1177
+    "new_fixtures": 59,
+    "matched_fixtures": 56,
+    "fields_added": 531,
+    "skipped_outside_window": 1665
    },
-   "added_fields": 800,
+   "added_fields": 531,
    "notes": null
   },
   {
@@ -440,13 +439,13 @@
    "type": "open",
    "runnable": true,
    "url": "https://footballcsv.github.io/",
-   "status": "index_only",
+   "status": "ok",
    "http": {
     "index_http": 200
    },
    "extracted": {
-    "files_ok": 0,
-    "rows_extracted": 0,
+    "files_ok": 1,
+    "rows_extracted": 380,
     "rows_window_merged": 0
    },
    "merged": {},
@@ -460,11 +459,15 @@
    "type": "open",
    "runnable": true,
    "url": "https://github.com/datasets/football-datasets",
-   "status": "failed",
+   "status": "ok",
    "http": {
-    "datapackage_http": 404
+    "repo_http": 200,
+    "tree_http": 200
    },
-   "extracted": {},
+   "extracted": {
+    "files_count": 247,
+    "rows_extracted": 306
+   },
    "merged": {},
    "added_fields": 0,
    "notes": null
