@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""المصادر الجديدة (Enterprise + Open datasets): اختبار المفتوح والمجاني + دمج في docs/data.
+"""المصادر المفتوحة: تنظيف إضافات التشغيل الأول + اختبار ودمج في docs/data.
 
 scripts/ و docs/data/ بس — ممنوع لمس app/.
 """
@@ -15,6 +15,9 @@ W0, W1 = NOW - timedelta(days=7), NOW + timedelta(days=7)
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 F1, F2 = "enterprise_and_high_performance_football_apis.txt", "additional_football_apis_and_open_datasets.txt"
+
+OWN = {"openligadb", "worldcup26", "open_matchday", "openfootball", "openfootball_json", "football_csv",
+       "datahub_football", "statsbomb_open_data", "schochastics_mega", "football_data_topic", "football_api_examples"}
 
 CAT = [
  ("genius_sports","Genius Sports",F1,"enterprise",0,"https://www.geniussports.com/sports-data/football/","Official Data/Push برخص enterprise"),
@@ -52,13 +55,14 @@ CAT = [
  ("open_football_map","Curated Map of Open Football Data",F2,"open",1,"https://github.com/withqwerty/open-football",None),
 ]
 REP, SAMPLES, FIELDS = {}, {}, {}
+CLEAN = {"removed_matches": 0, "removed_rows": 0, "removed_fields": 0}
 
 
 def nf(src, n=1):
     FIELDS[src] = FIELDS.get(src, 0) + n
 
 
-def pause(a=1.0, b=2.2):
+def pause(a=0.8, b=1.9):
     time.sleep(random.uniform(a, b))
 
 
@@ -84,24 +88,24 @@ def fetch(url, src, github=False, timeout=25, max_bytes=5_000_000):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 body = r.read(max_bytes); ct = r.headers.get("Content-Type", ""); st = r.status
-                rec["attempts"].append({"a": attempt, "http": st, "bytes": len(body), "ctype": ct})
+                rec["attempts"].append({"a": attempt, "http": st, "bytes": len(body)})
                 last = (st, body, ct)
                 if st == 200:
                     break
         except urllib.error.HTTPError as e:
             try:
-                body = e.read(150_000)
+                body = e.read(120_000)
             except Exception:
                 body = b""
             ct = (e.headers or {}).get("Content-Type", "") if e.headers else ""
-            rec["attempts"].append({"a": attempt, "http": e.code, "bytes": len(body), "ctype": ct})
+            rec["attempts"].append({"a": attempt, "http": e.code, "bytes": len(body)})
             last = (e.code, body, ct)
             if e.code not in (403, 406, 429):
                 break
         except Exception as e:  # noqa: BLE001
-            rec["attempts"].append({"a": attempt, "http": 0, "error": str(e)[:160]})
+            rec["attempts"].append({"a": attempt, "http": 0, "error": str(e)[:150]})
             last = (0, str(e).encode("utf-8", "ignore"), "")
-        pause(0.8, 1.7)
+        pause(0.7, 1.5)
     st, body, ct = last
     rec.update({"status": st, "bytes": len(body)})
     REP.setdefault(src, {"requests": []})["requests"].append(rec)
@@ -116,7 +120,7 @@ def jl(b):
 
 
 DROP = {"fc","cf","sc","sv","vfl","vfb","tsg","tsv","fsv","ssc","ac","as","us","ss","club","de","ev","1.","04","1899","1846","05","07","09","munchen"}
-ALIAS = {"bayern munich":"bayern","bayern":"bayern","borussia dortmund":"dortmund","dortmund":"dortmund","rb leipzig":"leipzig","bayer leverkusen":"leverkusen","eintracht frankfurt":"frankfurt","borussia monchengladbach":"monchengladbach","monchengladbach":"monchengladbach","union berlin":"union berlin","werder bremen":"bremen","st pauli":"st pauli","hamburger":"hamburg","hamburg":"hamburg","koln":"koln"}
+ALIAS = {"bayern munich":"bayern","bayern":"bayern","borussia dortmund":"dortmund","dortmund":"dortmund","rb leipzig":"leipzig","bayer leverkusen":"leverkusen","eintracht frankfurt":"frankfurt","borussia monchengladbach":"monchengladbach","monchengladbach":"monchengladbach","union berlin":"union berlin","werder bremen":"bremen","st pauli":"st pauli","hamburger":"hamburg","hamburg":"hamburg","koln":"koln","manchester city":"manchester city","manchester united":"manchester united","nottingham forest":"nottingham forest","wolverhampton":"wolves","wolves":"wolves"}
 
 
 def norm(s):
@@ -184,6 +188,30 @@ def save(n, o):
     os.replace(t, p)
 
 
+def clean_records(arr, counter_key="removed_matches"):
+    out = []
+    for m in arr:
+        if not isinstance(m, dict):
+            continue
+        gid = str(m.get("game_id", ""))
+        fs0 = m.get("field_sources")
+        only_ours = isinstance(fs0, dict) and bool(fs0) and all(v in OWN for v in fs0.values())
+        if m.get("source") in OWN or only_ours or any(gid.startswith(o + "-") for o in OWN):
+            CLEAN[counter_key] += 1
+            continue
+        fs = m.get("field_sources")
+        if isinstance(fs, dict):
+            for k in [k for k, v in fs.items() if v in OWN]:
+                fs.pop(k, None)
+                if k in m:
+                    m.pop(k, None)
+                    CLEAN["removed_fields"] += 1
+            if not fs:
+                m.pop("field_sources", None)
+        out.append(m)
+    return out
+
+
 class Merger:
     def __init__(self):
         self.fx = load("fixtures.json", {})
@@ -191,7 +219,45 @@ class Merger:
         self.rs = load("results_recent.json", {})
         self.stg = load("standings.json", [])
         self.tr = load("teams_rich.json", {})
-        self.changed = set(); self.stats = {}
+        self.changed = set(); self.stats = {}; self.counted = set()
+
+    def cleanup(self):
+        for key in ("matches", "results"):
+            arr = self.fx.get(key)
+            if isinstance(arr, list):
+                new = clean_records(arr)
+                if len(new) != len(arr):
+                    self.fx[key] = new; self.changed.add("fixtures")
+        for d, key in ((self.up, "matches"), (self.rs, "matches")):
+            arr = d.get(key)
+            if isinstance(arr, list):
+                new = clean_records(arr)
+                if len(new) != len(arr):
+                    d[key] = new
+                    self.changed.add("results" if d is self.rs else "fixtures")
+        for c in self.stg:
+            if not isinstance(c, dict):
+                continue
+            rows = c.get("rows")
+            if isinstance(rows, list):
+                new = clean_records(rows, "removed_rows")
+                if len(new) != len(rows):
+                    c["rows"] = new; self.changed.add("standings")
+        for tid, t in self.tr.items():
+            if not isinstance(t, dict):
+                continue
+            fs = t.get("field_sources")
+            if isinstance(fs, dict):
+                for k in [k for k, v in fs.items() if v in OWN]:
+                    fs.pop(k, None)
+                    if k in t:
+                        t.pop(k, None); CLEAN["removed_fields"] += 1
+                if not fs:
+                    t.pop("field_sources", None)
+                else:
+                    t["field_sources"] = fs
+        if self.changed:
+            self.flush()
 
     def st(self, s):
         return self.stats.setdefault(s, {"new_fixtures": 0, "new_results": 0, "matched_fixtures": 0,
@@ -210,7 +276,7 @@ class Merger:
                 return m
         return None
 
-    def mfields(self, tgt, src, src_id):
+    def mfields(self, tgt, src, sid):
         fs = tgt.get("field_sources") or {}
         n = 0
         for k, v in src.items():
@@ -218,7 +284,7 @@ class Merger:
                 continue
             c = tgt.get(k)
             if c is None or c == "" or c == []:
-                tgt[k] = v; fs[k] = src_id; n += 1; nf(src_id)
+                tgt[k] = v; fs[k] = sid; n += 1; nf(sid)
         if n:
             tgt["field_sources"] = fs
         return n
@@ -232,11 +298,7 @@ class Merger:
             s["skipped_outside_window"] += 1
             return
         res = src.get("status") == "finished" and k < NOW
-        targets = []
-        if res:
-            targets = [(self.fx.setdefault("results", []), "res"), (self.rs.setdefault("matches", []), "res")]
-        else:
-            targets = [(self.fx.setdefault("matches", []), "fix"), (self.up.setdefault("matches", []), "fix")]
+        targets = [(self.fx.setdefault("results", []), "res"), (self.rs.setdefault("matches", []), "res")] if res else [(self.fx.setdefault("matches", []), "fix"), (self.up.setdefault("matches", []), "fix")]
         seen = set()
         for lst, kind in targets:
             if id(lst) in seen:
@@ -251,22 +313,28 @@ class Merger:
             else:
                 rec = dict(src)
                 rec["source"] = sid
-                rec["game_id"] = f"{sid}-{src.get('source_id') or src.get('game_id') or abs(hash((str(src.get('home')), str(src.get('away')), str(src.get('kickoff'))))) % 10**9}"
+                raw_id = src.get("source_id") or src.get("game_id") or abs(hash((str(src.get("home")), str(src.get("away")), str(src.get("kickoff"))))) % 10**9
+                rec["game_id"] = f"{sid}-{raw_id}"
                 rec["field_sources"] = {kk: sid for kk, vv in rec.items() if kk != "field_sources" and vv not in (None, "", [])}
-                n = len(rec["field_sources"])
                 lst.append(rec)
-                s["fields_added"] += n
-                nf(sid, n)
-                if kind == "res":
-                    s["new_results"] += 1; self.changed.add("results")
-                else:
-                    s["new_fixtures"] += 1; self.changed.add("fixtures")
+                lk = (sid, rec["game_id"], res)
+                if lk not in self.counted:
+                    self.counted.add(lk)
+                    n = len(rec["field_sources"])
+                    s["fields_added"] += n; nf(sid, n)
+                    if res:
+                        s["new_results"] += 1
+                    else:
+                        s["new_fixtures"] += 1
+                self.changed.add("results" if res else "fixtures")
 
-    def standings(self, rows, sid, snapshot=None):
+    def standings(self, rows, sid, comp_id, comp_name, comp_ar, snapshot=None):
+        if not rows:
+            return
         s = self.st(sid)
-        comp = next((c for c in self.stg if isinstance(c, dict) and (str(c.get("competition_id")) == "25" or (c.get("competition") == "Bundesliga" and "ألمان" in str(c.get("competition_ar"))))), None)
+        comp = next((c for c in self.stg if isinstance(c, dict) and str(c.get("competition_id")) == str(comp_id)), None)
         if comp is None:
-            comp = {"competition_id": 25, "competition": "Bundesliga", "competition_ar": "الدوري الألماني",
+            comp = {"competition_id": comp_id, "competition": comp_name, "competition_ar": comp_ar,
                     "season": 2026, "updated_at": isoc(NOW), "source": sid, "rows": []}
             self.stg.append(comp); self.changed.add("standings")
         cr = comp.setdefault("rows", [])
@@ -289,8 +357,8 @@ class Merger:
                     ex["field_sources"] = fs
                     s["standings_fields_added"] += n; self.changed.add("standings")
         if snapshot:
-            save(snapshot, {"updated_at": isoc(NOW), "source": sid, "competition": "Bundesliga",
-                            "competition_ar": "الدوري الألماني", "season": 2026, "rows": rows})
+            save(snapshot, {"updated_at": isoc(NOW), "source": sid, "competition": comp_name,
+                            "competition_ar": comp_ar, "season": 2026, "rows": rows})
 
     def team(self, name, fields, sid):
         t = next((v for v in self.tr.values() if isinstance(v, dict) and sim(v.get("name"), name)), None)
@@ -400,7 +468,7 @@ def test_openligadb(M):
                          "goal_diff": r.get("goalDiff"), "points": r.get("points"), "logo_url": r.get("teamIconUrl")})
     o["table_extracted"] = len(rows)
     if rows:
-        M.standings(rows, sid, snapshot="standings_openligadb.json")
+        M.standings(rows, sid, 25, "Bundesliga", "الدوري الألماني", snapshot="standings_openligadb.json")
         for r in rows:
             if r.get("logo_url"):
                 M.team(r["team"], {"crest": r["logo_url"]}, sid)
@@ -410,44 +478,53 @@ def test_openligadb(M):
     save("scorers_openligadb.json", {"updated_at": isoc(NOW), "source": sid, "competition": "Bundesliga",
          "competition_ar": "الدوري الألماني", "season": 2026, "count": len(ranking), "players": ranking[:100]})
     if ranking:
-        o["scorers_extracted"] = len(ranking); nf(sid, min(len(ranking), 100))
+        o["scorers_extracted"] = len(ranking)
     o["result"] = "ok" if (stm == 200 and n) else ("empty" if stm == 200 else f"http_{stm}")
     REP.setdefault(sid, {}).update(o)
 
 
-def generic_matches(data):
-    items = []
-    if isinstance(data, list):
-        items = data
-    elif isinstance(data, dict):
-        for k in ("matches", "events", "data", "results", "games", "items"):
+def wc26_standings_rows(data):
+    rows = []
+    tops = data if isinstance(data, list) else []
+    if isinstance(data, dict):
+        for k in ("leagues", "standings", "data", "children"):
             if isinstance(data.get(k), list):
-                items = data[k]; break
-        if not items and data and all(isinstance(v, list) for v in data.values()):
-            items = next(iter(data.values()))
-    out = []
-    for it in items:
-        if not isinstance(it, dict):
+                tops = data[k]; break
+        if not tops:
+            tops = [data]
+    def ival(stats, *names):
+        for n in names:
+            if n in stats:
+                try:
+                    return int(float(str(stats[n])))
+                except Exception:
+                    return stats[n]
+        return None
+    for top in tops:
+        if not isinstance(top, dict):
             continue
-        h = it.get("home") or it.get("homeTeam") or it.get("team1") or it.get("home_team")
-        a = it.get("away") or it.get("awayTeam") or it.get("team2") or it.get("away_team")
-        if isinstance(h, dict):
-            h = h.get("name") or h.get("teamName") or h.get("title")
-        if isinstance(a, dict):
-            a = a.get("name") or (a.get("teamName") if isinstance(a, dict) else None) or a.get("title")
-        d = it.get("date") or it.get("utcDate") or it.get("startTime") or it.get("kickoff") or it.get("datetime") or it.get("time")
-        hs = it.get("homeScore") if it.get("homeScore") is not None else (it.get("home_score") or it.get("scoreHome"))
-        as_ = it.get("awayScore") if it.get("awayScore") is not None else (it.get("away_score") or it.get("scoreAway"))
-        if isinstance(it.get("score"), dict):
-            scd = it["score"]; ft = scd.get("fullTime") if isinstance(scd.get("fullTime"), dict) else scd
-            hs = hs if hs is not None else (ft.get("home") if isinstance(ft, dict) else None)
-            as_ = as_ if as_ is not None else (ft.get("away") if isinstance(ft, dict) else None)
-        if isinstance(hs, dict): hs = hs.get("current") or hs.get("total") or hs.get("score")
-        if isinstance(as_, dict): as_ = as_.get("current") or as_.get("total") or as_.get("score")
-        if h and a and d:
-            out.append({"id": it.get("id") or it.get("matchId"), "home": h, "away": a, "date": d,
-                        "home_score": hs, "away_score": as_, "status": it.get("status") or it.get("state"), "venue": it.get("venue")})
-    return out
+        children = top.get("children") if isinstance(top.get("children"), list) else [top]
+        for ch in children:
+            std = ch.get("standings") if isinstance(ch.get("standings"), dict) else {}
+            entries = std.get("entries") or ch.get("entries") or []
+            for e in entries:
+                if not isinstance(e, dict):
+                    continue
+                team = e.get("team") if isinstance(e.get("team"), dict) else {}
+                name = team.get("name") or team.get("displayName") or e.get("teamName")
+                if not name:
+                    continue
+                stats = {}
+                for s in (e.get("stats") or []):
+                    if isinstance(s, dict) and s.get("name"):
+                        stats[s["name"]] = s.get("displayValue")
+                rows.append({"position": ival(stats, "rank"), "team": name,
+                             "played": ival(stats, "gamesPlayed"), "wins": ival(stats, "wins"),
+                             "draws": ival(stats, "ties"), "losses": ival(stats, "losses"),
+                             "goals_for": ival(stats, "pointsFor"), "goals_against": ival(stats, "pointsAgainst"),
+                             "goal_diff": ival(stats, "pointDifferential"), "points": ival(stats, "points"),
+                             "logo_url": team.get("logo") or None})
+    return rows
 
 
 def test_worldcup26(M):
@@ -458,52 +535,25 @@ def test_worldcup26(M):
         st, b, _ = fetch(base + path, sid)
         o[label + "_http"] = st
         data = jl(b) if st == 200 else None
-        if data is not None:
-            o[label + "_keys"] = list(data.keys())[:8] if isinstance(data, dict) else f"list[{len(data)}]"
-            SAMPLES.setdefault(sid, {})[label] = data[:1] if isinstance(data, list) else data
-            if label == "scoreboard":
-                gms = generic_matches(data); o["matches_extracted"] = len(gms)
-                for m in gms:
-                    dt = piso(m["date"])
-                    if not dt:
-                        continue
-                    fin = str(m.get("status")).lower() in ("finished", "ft", "ended", "complete") or (isinstance(m.get("home_score"), int) and dt < NOW)
-                    hs = m.get("home_score") if isinstance(m.get("home_score"), int) else None
-                    as_ = m.get("away_score") if isinstance(m.get("away_score"), int) else None
-                    M.match(mk(sid, m.get("id"), "Premier League", "الدوري الإنجليزي", "إنجلترا", m["home"], m["away"],
-                               isoc(dt), "finished" if fin else "scheduled", hs, as_, venue=m.get("venue")), sid)
-            if label == "standings":
-                raw = None
-                if isinstance(data, dict):
-                    for k in ("standings", "table", "rows", "data", "teams"):
-                        if isinstance(data.get(k), list):
-                            raw = data[k]; break
-                    if raw is None:
-                        raw = next((v for v in data.values() if isinstance(v, list)), None)
-                elif isinstance(data, list):
-                    raw = data
-                rows = []
-                for r in (raw or []):
-                    if not isinstance(r, dict):
-                        continue
-                    team = r.get("team") or r.get("teamName") or r.get("name")
-                    if isinstance(team, dict):
-                        team = team.get("name")
-                    if not team:
-                        continue
-                    rows.append({"position": r.get("rank") or r.get("position") or r.get("place"), "team": team,
-                                 "played": r.get("played") or r.get("matches") or r.get("games"),
-                                 "wins": r.get("won") or r.get("wins"), "draws": r.get("draw") or r.get("draws"),
-                                 "losses": r.get("lost") or r.get("losses"),
-                                 "goals_for": r.get("goalsFor") or r.get("gf") or r.get("goals_for"),
-                                 "goals_against": r.get("goalsAgainst") or r.get("ga") or r.get("goals_against"),
-                                 "goal_diff": r.get("goalDiff") or r.get("gd"),
-                                 "points": r.get("points") or r.get("pts")})
-                o["standings_extracted"] = len(rows)
-                if rows:
-                    M.standings(rows, sid)
+        if data is None:
+            continue
+        o[label + "_keys"] = list(data.keys())[:8] if isinstance(data, dict) else f"list[{len(data)}]"
+        SAMPLES.setdefault(sid, {})[label] = data[:1] if isinstance(data, list) else {k: data[k] for k in list(data)[:3]}
+        if label == "standings":
+            rows = wc26_standings_rows(data)
+            o["standings_extracted"] = len(rows)
+            if len(rows) >= 5:
+                M.standings(rows, sid, 7, "Premier League", "الدوري الإنجليزي", snapshot="standings_worldcup26.json")
+                for r in rows:
+                    if r.get("logo_url"):
+                        M.team(r["team"], {"crest": r["logo_url"]}, sid)
+        if label == "leagues" and isinstance(data, dict):
+            lgs = data.get("leagues") or []
+            o["leagues_count"] = len(lgs) if isinstance(lgs, list) else 0
+            SAMPLES.setdefault(sid, {})["leagues"] = lgs[:2]
     parsed = any(k.endswith("_keys") for k in o)
     o["result"] = "ok" if parsed else ("http_200_non_json" if any(o.get(k) == 200 for k in o if k.endswith("_http")) else "failed")
+    o["matches_extracted"] = 0
     REP.setdefault(sid, {}).update(o)
 
 
@@ -520,9 +570,10 @@ def parse_csv(text, sid, comp, comp_ar, country, M):
         return None
     ch = pick("hometeam", "home_team", "home team", "home")
     ca = pick("awayteam", "away_team", "away team", "away")
-    cd = pick("date", "kickoff", "datetime", "time")
-    chs = pick("fthg", "homescore", "home_goals", "home score", "hg")
-    cas = pick("ftag", "awayscore", "away_goals", "away score", "ag")
+    cd = pick("date", "kickoff", "datetime")
+    ct = pick("time", "kickoff_time")
+    chs = pick("fthg", "ft_home", "homescore", "home_goals", "home score", "hg")
+    cas = pick("ftag", "ft_away", "awayscore", "away_goals", "away score", "ag")
     cr = pick("round", "matchday", "week")
     if not (ch and ca and cd):
         return 0, 0, rdr.fieldnames[:12]
@@ -532,6 +583,8 @@ def parse_csv(text, sid, comp, comp_ar, country, M):
         home, away, raw = (r.get(ch) or "").strip(), (r.get(ca) or "").strip(), (r.get(cd) or "").strip()
         if not (home and away and raw):
             continue
+        if ct and r.get(ct) and ":" not in raw:
+            raw = raw + " " + (r.get(ct) or "").strip()
         dt = None
         for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d", "%d/%m/%Y %H:%M", "%d/%m/%Y"):
             try:
@@ -566,13 +619,16 @@ def test_open_matchday(M):
     meta = {"ENG_1": ("Premier League", "الدوري الإنجليزي", "إنجلترا"), "ESP_1": ("LaLiga", "الدوري الإسباني", "إسبانيا"),
             "ITA_1": ("Serie A", "الدوري الإيطالي", "إيطاليا"), "GER_1": ("Bundesliga", "الدوري الألماني", "ألمانيا"),
             "FRA_1": ("Ligue 1", "الدوري الفرنسي", "فرنسا"), "EGY_1": ("Premier League", "الدوري المصري", "مصر"),
-            "SAU_1": ("Saudi League", "الدوري السعودي", "السعودية"), "UCL_1": ("UEFA Champions League", "دوري أبطال أوروبا", "أوروبا")}
+            "SAU_1": ("Saudi League", "الدوري السعودي", "السعودية"), "UCL_1": ("UEFA Champions League", "دوري أبطال أوروبا", "أوروبا"),
+            "ENG_2": ("Championship", "دوري الدرجة الأولى الإنجليزي", "إنجلترا")}
     total = merged = dl = 0
     for it in items:
         if it.get("type") != "dir":
             continue
         folder = it.get("name", ""); code = "_".join(folder.split("_")[:2])
-        comp, comp_ar, country = meta.get(code, (folder, folder, None))
+        if code not in meta:
+            continue
+        comp, comp_ar, country = meta[code]
         raw = f"https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/{folder}/results_2627.csv"
         stf, bf, _ = fetch(raw, sid, timeout=20, max_bytes=3_000_000)
         if stf != 200:
@@ -582,12 +638,12 @@ def test_open_matchday(M):
             dl += 1
             text = bf.decode("utf-8-sig", "replace")
             if dl <= 3:
-                SAMPLES.setdefault(sid, {}).setdefault("csv", {})[folder] = text[:1000]
+                SAMPLES.setdefault(sid, {}).setdefault("csv", {})[folder] = text[:900]
             rows, mrg, hdr = parse_csv(text, sid, comp, comp_ar, country, M)
             total += rows; merged += mrg
             if hdr and dl <= 3:
                 SAMPLES.setdefault(sid, {}).setdefault("headers", {})[folder] = hdr
-        if dl >= 12:
+        if dl >= 10:
             break
     o.update({"csv_downloaded": dl, "rows_extracted": total, "rows_window_merged": merged,
               "result": "ok" if dl else "empty"})
@@ -613,30 +669,48 @@ def test_openfootball(M):
             sr, brd, _ = fetch(f"https://raw.githubusercontent.com/{owner}/{repo}/{br}/{rd}", sid)
             o[sid + "_readme_http"] = sr
             if sr == 200:
-                SAMPLES.setdefault(sid, {})["readme"] = brd.decode("utf-8", "replace")[:1000]
+                SAMPLES.setdefault(sid, {})["readme"] = brd.decode("utf-8", "replace")[:900]
         if repo == "football.json":
+            mapping = {"en.1": ("Premier League", "الدوري الإنجليزي", "إنجلترا"),
+                       "es.1": ("LaLiga", "الدوري الإسباني", "إسبانيا"),
+                       "de.1": ("Bundesliga", "الدوري الألماني", "ألمانيا"),
+                       "it.1": ("Serie A", "الدوري الإيطالي", "إيطاليا"),
+                       "fr.1": ("Ligue 1", "الدوري الفرنسي", "فرنسا")}
             tested = 0; sm_count = 0
             for p in paths:
-                if "2026-27" in p and p.endswith(".json"):
-                    sj, bj, _ = fetch(f"https://raw.githubusercontent.com/{owner}/{repo}/{br}/{p}", sid)
-                    tested += 1
-                    if sj == 200:
-                        gms = generic_matches(jl(bj)); sm_count += len(gms)
-                        for m in gms:
-                            dt = piso(m["date"])
-                            if not dt:
-                                continue
-                            fin = isinstance(m.get("home_score"), int) and dt < NOW
-                            M.match(mk(sid, m.get("id"), "Football.json", "Football.json", None, m["home"], m["away"],
-                                       isoc(dt), "finished" if fin else "scheduled",
-                                       m.get("home_score") if isinstance(m.get("home_score"), int) else None,
-                                       m.get("away_score") if isinstance(m.get("away_score"), int) else None), sid)
-                    if tested >= 3:
-                        break
+                m = re.match(r"^2026-27/([a-z]{2}\.1)\.json$", p)
+                if not m or m.group(1) not in mapping:
+                    continue
+                sj, bj, _ = fetch(f"https://raw.githubusercontent.com/{owner}/{repo}/{br}/{p}", sid)
+                tested += 1
+                if sj == 200:
+                    comp, comp_ar, country = mapping[m.group(1)]
+                    data = jl(bj); gms = data.get("matches") if isinstance(data, dict) and isinstance(data.get("matches"), list) else []
+                    for gm in gms:
+                        if not isinstance(gm, dict):
+                            continue
+                        h = gm.get("team1") or gm.get("home")
+                        a = gm.get("team2") or gm.get("away")
+                        h = h if isinstance(h, str) else (h.get("name") if isinstance(h, dict) else None)
+                        a = a if isinstance(a, str) else (a.get("name") if isinstance(a, dict) else None)
+                        dt = piso(gm.get("date") or gm.get("utcDate"))
+                        scd = gm.get("score") if isinstance(gm.get("score"), dict) else {}
+                        ft = scd.get("ft") if isinstance(scd.get("ft"), list) else []
+                        hs = ft[0] if len(ft) == 2 else None; as_ = ft[1] if len(ft) == 2 else None
+                        if not (h and a and dt):
+                            continue
+                        sm_count += 1
+                        fin = hs is not None and as_ is not None and dt < NOW
+                        M.match(mk(sid, gm.get("num") or gm.get("id"), comp, comp_ar, country, h, a,
+                                   isoc(dt), "finished" if fin else "scheduled", hs, as_), sid)
+                if tested >= 5:
+                    break
             o[sid + "_files_tested"] = tested; o[sid + "_sample_matches"] = sm_count
         o[sid + "_result"] = "ok"
     REP.setdefault("openfootball", {}).update({k: v for k, v in o.items() if k.startswith("openfootball_")})
+    REP["openfootball"]["result"] = o.get("openfootball_result", "ok")
     REP.setdefault("openfootball_json", {}).update({k: v for k, v in o.items() if k.startswith("openfootball_json_")})
+    REP["openfootball_json"]["result"] = o.get("openfootball_json_result", "ok")
 
 
 def test_football_csv(M):
@@ -644,29 +718,40 @@ def test_football_csv(M):
     st, b, _ = fetch("https://footballcsv.github.io/", sid)
     o["index_http"] = st
     html = b.decode("utf-8", "replace")
-    SAMPLES.setdefault(sid, {})["index_head"] = html[:700]
-    cands = [
-        ("https://raw.githubusercontent.com/footballcsv/england/master/2020s/2026-27/eng.1.csv", ("Premier League", "الدوري الإنجليزي", "إنجلترا")),
-        ("https://raw.githubusercontent.com/footballcsv/england/master/2020s/2025-26/eng.1.csv", ("Premier League", "الدوري الإنجليزي", "إنجلترا")),
-        ("https://raw.githubusercontent.com/footballcsv/espana/master/2020s/2026-27/esp.1.csv", ("LaLiga", "الدوري الإسباني", "إسبانيا")),
-        ("https://raw.githubusercontent.com/footballcsv/italy/master/2020s/2026-27/ita.1.csv", ("Serie A", "الدوري الإيطالي", "إيطاليا")),
-        ("https://raw.githubusercontent.com/footballcsv/germany/master/2020s/2026-27/deu.1.csv", ("Bundesliga", "الدوري الألماني", "ألمانيا")),
-        ("https://raw.githubusercontent.com/footballcsv/france/master/2020s/2026-27/fra.1.csv", ("Ligue 1", "الدوري الفرنسي", "فرنسا")),
-    ]
+    SAMPLES.setdefault(sid, {})["index_head"] = html[:600]
+    leagues = [("england", "eng.1.csv", "Premier League", "الدوري الإنجليزي", "إنجلترا"),
+               ("espana", "esp.1.csv", "LaLiga", "الدوري الإسباني", "إسبانيا"),
+               ("italy", "ita.1.csv", "Serie A", "الدوري الإيطالي", "إيطاليا"),
+               ("germany", "deu.1.csv", "Bundesliga", "الدوري الألماني", "ألمانيا"),
+               ("france", "fra.1.csv", "Ligue 1", "الدوري الفرنسي", "فرنسا")]
     ok = rows_t = merged_t = 0; o["http"] = {}
-    for url, meta in cands:
-        sf, bf, _ = fetch(url, sid)
-        o["http"][url.rsplit("/", 1)[-1] + "@" + url.split("/")[4]] = sf
+    tested = 0
+    for repo, fname, comp, comp_ar, country in leagues:
+        sti, bi, _ = fetch(f"https://api.github.com/repos/footballcsv/{repo}", sid, github=True)
+        if sti != 200:
+            o["http"][repo] = sti; continue
+        br = (jl(bi) or {}).get("default_branch") or "master"
+        stt, bt, _ = fetch(f"https://api.github.com/repos/footballcsv/{repo}/git/trees/{br}?recursive=1", sid, github=True)
+        paths = [t.get("path") for t in ((jl(bt) or {}).get("tree", []) if stt == 200 else []) if t.get("type") == "blob"]
+        cands = sorted([p for p in paths if p.endswith(fname)], reverse=True)
+        if not cands:
+            o["http"][repo] = "no_csv"; continue
+        p = cands[0]
+        sf, bf, _ = fetch(f"https://raw.githubusercontent.com/footballcsv/{repo}/{br}/{p}", sid)
+        o["http"][repo] = sf
         if sf == 200 and len(bf) > 50:
             ok += 1; text = bf.decode("utf-8-sig", "replace")
             if ok <= 2:
-                SAMPLES.setdefault(sid, {}).setdefault("csv", {})[url.rsplit("/", 1)[-1]] = text[:700]
-            rows, mrg, hdr = parse_csv(text, sid, meta[0], meta[1], meta[2], M)
+                SAMPLES.setdefault(sid, {}).setdefault("csv", {})[p] = text[:600]
+            rows, mrg, hdr = parse_csv(text, sid, comp, comp_ar, country, M)
             if rows == 0:
                 rdr = list(csv.reader(io.StringIO(text)))
                 rows = max(0, len(rdr) - 1)
-                SAMPLES.setdefault(sid, {}).setdefault("headers", {})[url.rsplit("/", 1)[-1]] = rdr[0][:12] if rdr else []
+                SAMPLES.setdefault(sid, {}).setdefault("headers", {})[p] = rdr[0][:12] if rdr else []
             rows_t += rows; merged_t += mrg
+        tested += 1
+        if tested >= 5:
+            break
     o.update({"files_ok": ok, "rows_extracted": rows_t, "rows_window_merged": merged_t,
               "result": "ok" if ok else ("index_only" if st == 200 else f"http_{st}")})
     REP.setdefault(sid, {}).update(o)
@@ -674,26 +759,25 @@ def test_football_csv(M):
 
 def test_datahub(M):
     sid = "datahub_football"; o = {}
-    data = None
-    for br in ("main", "master"):
-        st, b, _ = fetch(f"https://raw.githubusercontent.com/datasets/football-datasets/{br}/datapackage.json", sid)
-        o["datapackage_http"] = st
-        if st == 200:
-            data = jl(b); break
-    if not isinstance(data, dict):
-        o["result"] = "failed"; REP.setdefault(sid, {}).update(o); return
-    res = data.get("resources") or []; o["resources_count"] = len(res)
-    SAMPLES.setdefault(sid, {})["datapackage"] = {"name": data.get("name"), "resources": [r.get("path") for r in res[:10]]}
+    st, b, _ = fetch("https://api.github.com/repos/datasets/football-datasets", sid, github=True)
+    o["repo_http"] = st
+    if st != 200:
+        o["result"] = f"http_{st}"; REP.setdefault(sid, {}).update(o); return
+    d = jl(b) or {}; br = d.get("default_branch") or "main"
+    stt, bt, _ = fetch(f"https://api.github.com/repos/datasets/football-datasets/git/trees/{br}?recursive=1", sid, github=True)
+    paths = [t.get("path") for t in ((jl(bt) or {}).get("tree", []) if stt == 200 else []) if t.get("type") == "blob"]
+    o["tree_http"] = stt; o["files_count"] = len(paths); o["sample_files"] = paths[:12]
     rows_t = 0; tested = 0
-    for r in res[:6]:
-        p = r.get("path")
-        if not p:
+    for p in paths[:40]:
+        if not (p.endswith(".csv") or p.endswith(".json")):
             continue
-        u = "https://raw.githubusercontent.com/datasets/football-datasets/main/" + p.lstrip("/")
-        st, b, _ = fetch(u, sid, max_bytes=3_000_000); tested += 1
-        if st == 200 and p.endswith(".csv"):
-            rows_t += max(0, sum(1 for _ in csv.reader(io.StringIO(b.decode("utf-8-sig", "replace")))) - 1)
-    o.update({"resources_tested": tested, "rows_extracted": rows_t, "result": "ok"})
+        u = f"https://raw.githubusercontent.com/datasets/football-datasets/{br}/{p}"
+        sf, bf, _ = fetch(u, sid, max_bytes=2_000_000); tested += 1
+        if sf == 200 and p.endswith(".csv"):
+            rows_t += max(0, sum(1 for _ in csv.reader(io.StringIO(bf.decode("utf-8-sig", "replace")))) - 1)
+        if tested >= 3:
+            break
+    o.update({"resources_tested": tested, "rows_extracted": rows_t, "result": "ok" if paths else "empty"})
     REP.setdefault(sid, {}).update(o)
 
 
@@ -728,8 +812,8 @@ def test_repo_readme(owner, repo, sid):
         o["readme_http"] = s2
         if s2 == 200:
             txt = b2.decode("utf-8", "replace")
-            SAMPLES.setdefault(sid, {})["readme"] = txt[:1000]
-            o["endpoints_found"] = re.findall(r'https?://[^\s)"\']+', txt)[:15]
+            SAMPLES.setdefault(sid, {})["readme"] = txt[:900]
+            o["endpoints_found"] = re.findall(r'https?://[^\s)"\']+', txt)[:12]
         o["result"] = "ok"
     else:
         o["result"] = f"http_{st}"
@@ -749,7 +833,7 @@ def test_schochastics():
             br = it.get("default_branch") or "main"
             s2, b2, _ = fetch(f"https://api.github.com/repos/{owner}/{repo}/git/trees/{br}?recursive=1", sid, github=True)
             paths = [t.get("path") for t in ((jl(b2) or {}).get("tree", []) if s2 == 200 else []) if t.get("type") == "blob"]
-            o["files_count"] = len(paths); o["sample_files"] = paths[:12]
+            o["files_count"] = len(paths); o["sample_files"] = paths[:10]
             o["result"] = "ok" if paths else "empty"
         else:
             o["result"] = "not_found"
@@ -788,14 +872,22 @@ def test_examples():
 
 def main():
     M = Merger()
+    M.cleanup()
     for fn, name in ((test_openligadb, "openligadb"), (test_worldcup26, "worldcup26"), (test_open_matchday, "open_matchday"),
-                     (test_openfootball, "openfootball"), (test_football_csv, "football_csv"), (test_datahub, "datahub_football"),
+                     (test_football_csv, "football_csv"), (test_datahub, "datahub_football"),
                      (test_statsbomb, "statsbomb_open_data"), (test_schochastics, "schochastics_mega"),
                      (test_topic, "football_data_topic"), (test_examples, "football_api_examples")):
         try:
-            fn(M) if name not in ("schochastics_mega", "football_data_topic", "football_api_examples") else fn()
+            if name in ("schochastics_mega", "football_data_topic", "football_api_examples"):
+                fn()
+            else:
+                fn(M)
         except Exception as e:  # noqa: BLE001
             REP.setdefault(name, {})["error"] = str(e)[:300]; REP[name]["result"] = "error"
+    try:
+        test_openfootball(M)
+    except Exception as e:  # noqa: BLE001
+        REP.setdefault("openfootball_json", {})["error"] = str(e)[:300]; REP["openfootball_json"]["result"] = "error"
     for args in (("Open-Football-Project", "open-football-api", "open_football_project"),
                  ("withqwerty", "open-football", "open_football_map")):
         try:
@@ -828,11 +920,12 @@ def main():
                          "results_recent_count_now": len(M.rs.get("matches") or []),
                          "fixtures_upcoming_count_now": len(M.up.get("matches") or []),
                          "standings_rows_total": sum(len(c.get("rows") or []) for c in M.stg if isinstance(c, dict))},
-              "fields_added_by_source": FIELDS, "merge_stats": M.stats}
+              "cleanup_first_run": CLEAN, "fields_added_by_source": FIELDS, "merge_stats": M.stats}
     save("open_datasets_report.json", report)
     save("open_datasets_catalog.json", {"generated_at": isoc(NOW), "sources": srcs})
     save("open_datasets_extracted.json", {"generated_at": isoc(NOW), "samples": SAMPLES})
     print(json.dumps(report["totals"], ensure_ascii=False, indent=1))
+    print("cleanup:", CLEAN)
     for e in srcs:
         print(f"- {e['id']}: {e['type']} / {e['status']} / +{e['added_fields']} / {e['extracted']}")
 
