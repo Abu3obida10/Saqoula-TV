@@ -233,7 +233,7 @@ private fun TeamStateColumn(
         } else {
             results.forEach { result -> TeamResultRow(result) }
             AutoSizeText(
-                text = "أهداف " + status?.goalsFor ?: 0 + " / عليه " + status?.goalsAgainst ?: 0 + " في آخر " + results.size,
+                text = "أهداف " + (status?.goalsFor ?: 0) + " / عليه " + (status?.goalsAgainst ?: 0) + " في آخر " + results.size,
                 color = SoftWhite,
                 fontSize = ExtrasMetaSize,
                 maxLines = 1,
