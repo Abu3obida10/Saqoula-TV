@@ -26,8 +26,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python -m py_compile scripts/open_datasets_merge.py
+          python -m py_compile scripts/open_datasets_merge.py scripts/openfootball_fix.py
           python scripts/open_datasets_merge.py
+          python scripts/openfootball_fix.py
 
       - name: Commit data
         if: always()
@@ -36,7 +37,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add docs/data
           if git diff --staged --quiet; then echo "no data changes"; exit 0; fi
-          git commit -m "data: open datasets test + merge (OpenLigaDB/WorldCup26/Open-Matchday/...)"
+          git commit -m "data: open datasets test + merge (OpenLigaDB/WorldCup26/Open-Matchday/OpenFootball/...)"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             if git pull --rebase --autostash origin main; then
