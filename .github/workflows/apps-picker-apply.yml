@@ -1,0 +1,40 @@
+name: Apply home apps picker
+
+on:
+  push:
+    branches: [ apps-picker-v1 ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apps-picker-v1
+      - name: Copy templates
+        run: |
+          rm -rf /tmp/apps_picker
+          cp -r scripts/tmp_apps_picker /tmp/apps_picker
+      - name: Apply patch to main and push
+        run: |
+          git config user.name "pally-bot"
+          git config user.email "pally@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B work origin/main
+            python3 /tmp/apps_picker/apply.py . /tmp/apps_picker
+            git add -A
+            git commit -m "تطبيقات الرئيسية اللي المستخدم ضيفها بنفسه: شاشة إضافة مع بحث وحذف + تخزين"
+            if git push origin HEAD:main; then
+              echo PUSHED
+              exit 0
+            fi
+            echo "push race, retry $attempt"
+            sleep 5
+          done
+          echo FAILED
+          exit 1
