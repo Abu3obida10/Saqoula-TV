@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-18T12:37:47+02:00",
+ "updated_at": "2026-12-18T15:10:00+02:00",
  "note": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
- "entries_count": 600,
+ "entries_count": 609,
  "entries": {
   "اودينيزي|فيورنتينا|2026-11-29": {
    "home_ar": "أودينيزي",
@@ -10340,16 +10340,15 @@
    "away_ar": "نيوكاسل يونايتد",
    "date": "2026-12-19",
    "channel": "بي إن سبورت 1",
-   "channel_id": "beinsports1",
-   "commentator": null,
-   "source": "ys:ysscores",
+   "channel_id": null,
+   "commentator": "عصام الشوالي",
+   "source": "x:@mi2040mim (post 2133906320545685590)",
    "sources": [
-    "ys:ysscores",
-    "ysscores"
+    "x:@mi2040mim",
+    "x:@1SlM2"
    ],
-   "feed": "worker:match_channels",
-   "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-18T12:37:47+02:00"
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
   },
   "اشبيليه|راسينغ|2026-12-19": {
    "home_ar": "إشبيلية",
@@ -10403,17 +10402,15 @@
    "home_ar": "باير ليفركوزن",
    "away_ar": "آينتراخت فرانكفورت",
    "date": "2026-12-19",
-   "channel": "MBC Action",
-   "channel_id": "mbcaction",
-   "commentator": null,
-   "source": "ys:ysscores",
+   "channel": "إم بي سي أكشن",
+   "channel_id": null,
+   "commentator": "محمد الخامسي",
+   "source": "x:@Tv74194108 (post 2133649579446841681)",
    "sources": [
-    "ys:ysscores",
-    "ysscores"
+    "x:@Tv74194108"
    ],
-   "feed": "worker:match_channels",
-   "competition_ar": "الدوري الألماني",
-   "seen_at": "2026-12-18T12:37:47+02:00"
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
   },
   "ريد اروس|سينجيدا|2026-12-19": {
    "home_ar": "ريد أروس",
@@ -10468,16 +10465,15 @@
    "away_ar": "هال سيتي",
    "date": "2026-12-19",
    "channel": "بي إن سبورت 1",
-   "channel_id": "beinsports1",
-   "commentator": null,
-   "source": "ys:ysscores",
+   "channel_id": null,
+   "commentator": "حسن العيدروس",
+   "source": "x:@mi2040mim (post 2133906320545685590)",
    "sources": [
-    "ys:ysscores",
-    "ysscores"
+    "x:@mi2040mim",
+    "x:@1SlM2"
    ],
-   "feed": "worker:match_channels",
-   "competition_ar": "الدوري الإنجليزي",
-   "seen_at": "2026-12-18T12:37:47+02:00"
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
   },
   "الفيرسبيرغ|هامبورج|2026-12-19": {
    "home_ar": "إلفيرسبيرغ",
@@ -10542,6 +10538,145 @@
    "feed": "worker:match_channels",
    "competition_ar": "الدوري التركي الممتاز",
    "seen_at": "2026-12-18T12:37:47+02:00"
+  },
+  "القادسيه|اهلي جده|2026-12-19": {
+   "home_ar": "القادسية",
+   "away_ar": "أهلي جدة",
+   "date": "2026-12-19",
+   "channel": "ثمانية 3",
+   "channel_id": null,
+   "commentator": "فهد العتيبي",
+   "source": "x:@mnbrQadsiah (post 2133640792430232049)",
+   "sources": [
+    "x:@mnbrQadsiah",
+    "x:@mr_revok",
+    "x:@Studio_Rosha7",
+    "x:@MnbrAlahlisa",
+    "x:mcwh71"
+   ],
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
+  },
+  "ليفربول|توتنهام|2026-12-19": {
+   "home_ar": "ليفربول",
+   "away_ar": "توتنهام",
+   "date": "2026-12-19",
+   "channel": "بي إن سبورت 1",
+   "channel_id": null,
+   "commentator": "حفيظ دراجي",
+   "source": "x:@mi2040mim (post 2133906320545685590)",
+   "sources": [
+    "x:@mi2040mim",
+    "x:@1SlM2"
+   ],
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
+  },
+  "برشلونه|ريال سوسيداد|2026-12-19": {
+   "home_ar": "برشلونة",
+   "away_ar": "ريال سوسيداد",
+   "date": "2026-12-19",
+   "channel": "بي إن سبورت 1 HD",
+   "channel_id": null,
+   "commentator": "علي سعيد الكعبي",
+   "source": "x:@mi2040mim (post 2133906836818370597)",
+   "sources": [
+    "x:@mi2040mim",
+    "x:@ballNewsHD"
+   ],
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
+  },
+  "فرايبورج|شتوتغارت|2026-12-20": {
+   "home_ar": "فرايبورج",
+   "away_ar": "شتوتغارت",
+   "date": "2026-12-20",
+   "channel": "إم بي سي شاهد رياضة",
+   "channel_id": null,
+   "commentator": "أحمد النفيسة",
+   "source": "x:@Tv74194108 (post 2133650350867673105)",
+   "sources": [
+    "x:@Tv74194108"
+   ],
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
+  },
+  "سيلتا فيجو|اتلتيكو مدريد|2026-12-20": {
+   "home_ar": "سيلتا فيجو",
+   "away_ar": "أتلتيكو مدريد",
+   "date": "2026-12-20",
+   "channel": "بي إن سبورت 8 HD",
+   "channel_id": null,
+   "commentator": "نوفل باشي",
+   "source": "x:@mi2040mim (post 2133906836818370597)",
+   "sources": [
+    "x:@mi2040mim",
+    "x:@ballNewsHD"
+   ],
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
+  },
+  "النصر|الخلود|2026-12-20": {
+   "home_ar": "النصر",
+   "away_ar": "الخلود",
+   "date": "2026-12-20",
+   "channel": "ثمانية 3",
+   "channel_id": null,
+   "commentator": "مشاري القرني",
+   "source": "x:@mr_revok (post 2133895967690592756)",
+   "sources": [
+    "x:@mr_revok",
+    "x:@foryou12316",
+    "x:@Studio_Rosha7"
+   ],
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
+  },
+  "ارسنال|مانشستر يونايتد|2026-12-20": {
+   "home_ar": "أرسنال",
+   "away_ar": "مانشستر يونايتد",
+   "date": "2026-12-20",
+   "channel": "بي إن سبورت 1",
+   "channel_id": null,
+   "commentator": "علي سعيد الكعبي",
+   "source": "x:@TrendEPL (post 2133908457132609683)",
+   "sources": [
+    "x:@TrendEPL",
+    "x:@ballNewsHD",
+    "x:@mi2040mim",
+    "x:@1SlM2"
+   ],
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
+  },
+  "ديبورتيفو لاكورونيا|ريال مدريد|2026-12-20": {
+   "home_ar": "ديبورتيفو لاكورونيا",
+   "away_ar": "ريال مدريد",
+   "date": "2026-12-20",
+   "channel": "بي إن سبورت 3 HD",
+   "channel_id": null,
+   "commentator": "حسن العيدروس",
+   "source": "x:@mi2040mim (post 2133906836818370597)",
+   "sources": [
+    "x:@mi2040mim",
+    "x:@ballNewsHD"
+   ],
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
+  },
+  "تشيلسي|استون فيلا|2026-12-21": {
+   "home_ar": "تشيلسي",
+   "away_ar": "أستون فيلا",
+   "date": "2026-12-21",
+   "channel": "بي إن سبورت 1",
+   "channel_id": null,
+   "commentator": "حفيظ دراجي",
+   "source": "x:@mi2040mim (post 2133907119531508092)",
+   "sources": [
+    "x:@mi2040mim"
+   ],
+   "feed": "x",
+   "seen_at": "2026-12-18T15:10:00+02:00"
   }
  }
 }
