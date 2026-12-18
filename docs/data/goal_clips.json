@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T15:47:02+02:00",
+  "updated_at": "2026-12-18T16:07:45+02:00",
   "window_hours": 48,
   "note": "أهداف تيليجرام موحّدة (مفتاح: الفريقين + الدقيقة + اللاعب) — الأحدث الأول",
   "count": 81,
@@ -497,7 +497,7 @@
       "thumb": "https://cdn4.telesco.pe/file/I2aAlomeyoEE7xH19x6by9h2Ass_IXXdmL6ZRLTet7ywIRXFSPZL8ON8_ouBdbRu_NlIoZyhT3LT7YQhuMy-yxpakyHcsMY-N5VFjHDORILPKgaY8p6vmAFrnFPEpC2uz3-LL618A6LVhA1I28c_8-INH2LV9nN0M1oX2gHVEJ6oh1iv-xoD5HjSkzJXLIYmcARONm1q1_UMliE-Ya7P2FzpJ1c4VmSkYO9-vYt7YTiQQ1mKVRaWyTondT1FuKNIOEff1zUfW3FBWn98vhChy-wFdEbu7Zw10nq1WN7IfQ7oX9RtY9iAlADD9I-9pVFYljKZO32O7mO4SiKSHQOZkA",
       "thumb_local": "docs/assets/goals/tg-57f2def84b/7268.jpg",
       "raw_text": "د87' | هدف ثانٍ لـ خيتافي ضد أياكس أمستردام. [2-1] ⚽️ زيد روميرو. 🎯 بورخا مايورال.",
-      "media_kind": "none"
+      "media_kind": "thumb"
     },
     {
       "id": "db41f3b51369",
@@ -784,14 +784,17 @@
       "fingerprint": "58f8932a319a",
       "channel": "MEDIAYSMSPORTS1",
       "channels": [
-        "MEDIAYSMSPORTS1"
+        "MEDIAYSMSPORTS1",
+        "OffsideOffside1"
       ],
       "sources": [
-        "https://t.me/MEDIAYSMSPORTS1/5246"
+        "https://t.me/MEDIAYSMSPORTS1/5246",
+        "https://t.me/OffsideOffside1/7271"
       ],
-      "sources_count": 1,
+      "sources_count": 2,
       "alt_posts": [
-        "https://t.me/MEDIAYSMSPORTS1/5246"
+        "https://t.me/MEDIAYSMSPORTS1/5246",
+        "https://t.me/OffsideOffside1/7271"
       ],
       "published_at": "2026-12-17T23:48:36+02:00",
       "date": "2026-12-17",
@@ -1034,7 +1037,7 @@
       "thumb": "https://cdn4.telesco.pe/file/objR8hzrBwCnculFI08D5i512-5BxQNOIb6fjXA7m9Xji1iTxVjsKzDruho8xTXXD3eyUfgEKHRI1Ic3tbWskUoVxPiuAG8dnlykuKAR7hlmgnGTI31B76ihSNw8EjO8-CXkQDSo4uken1ioOcMHqU6d82nabx13fl73nviEohX7cNLBsdtbl5_PmsmS7N-VigFaBMgBIz_b_WgrerkZ72hHm7mX3DnTRBLXdDmyVke609nKRUMeh2IO1-5z4pu4oY6HqC4kjqrtVpmOJ0EFDnCefdAsidxx273JBRza_snYeAwdCbW4bmPLwyqjLmIiJhx7aZpR284OAPQynQGNFw",
       "thumb_local": "docs/assets/goals/tg-8e3866671d/7265.jpg",
       "raw_text": "د86' | هدف ثانٍ لـ سرفينا زفيردا ضد طرابزون سبور. [2-1] ⚽️ توماس هاندل. 🎯 رادي كرونيتش.",
-      "media_kind": "none"
+      "media_kind": "thumb"
     },
     {
       "id": "5c6f5c5ab1e4",
@@ -4336,7 +4339,7 @@
       "thumb": "https://cdn4.telesco.pe/file/FyzqQjWaAZZ8ItPEsifSFrlP02CjZegIJaBh8Skn7XasDXYkBoicXUaNIKLGja0CiPJ0fi-ckDrbq-So11Q86OeTvfhplhLCza3rtpwoV2pMyFF1LtGDjivg0gGuDBX40z3LEPCXzhrYZxYe6TfbTEXTSPTctQPD1w3kBm_tToW5RGmTqEaCxAvueUfOlyS8sOwsjFVeoYWAUCRIZAsWMm--o1mk_ObbHRzHtugmhdA_BZJu9797aLc3eVvt4t0G7ykmx0VZyagNpTbJIQTQOFoGtaUuJRvXs2_d5WkiGB-R-oUQ-uRKwgzadK9bpvXrY0Zn6hIeV1CP_ew0iyAXJw",
       "thumb_local": "docs/assets/goals/tg-58d2e50d37/42662.jpg",
       "raw_text": "د11' | هدف أول لـ الاتحاد ضد الرياض. [1-0] ⚽️ يوسف النصيري. 🎯 ستيفن بيرخفين.",
-      "media_kind": "none"
+      "media_kind": "thumb"
     },
     {
       "id": "ce96ed90c11c",
@@ -8289,7 +8292,7 @@
       "thumb": "https://cdn4.telesco.pe/file/CH48IRG7uW-Uu7p8WC3EE1pBkNV2KL6y_Vc6QpMEb_UcNLZbJI0DVyIbWheJfc0EV4ZxS1ZZK29-7C3xiBM7p7frlIM7Etiz1vEFuoera6TG89fGq_A7YFLHEz_6dZ3F_l2DLcARk5pltyFTVEDiDb58hu25sP_EJPAna2bNe0a9Oul_GWE0-BM0G3p1d9cGaE-GrKlBsXJyddRT1NWMAvj_7ufJL0eu8KGE8GgbcmOP5-JBu00V0Aa2rceXwujJvL21338F0xI3vlJhtRdug9dHxByOvWVEtD8i5VjHLZl4jEeChj-YSHHu_6kp-a4TfeC28PDoowC179gsc2UgtA",
       "thumb_local": "docs/assets/goals/tg-92b501ed27/22333.jpg",
       "raw_text": "د86' | هدف ثانٍ لـ مودرن سبورت ضد مقاولون العرب. [2-1] ⚽ محمود ممدوح. 🎯 أرنولد إيبا.",
-      "media_kind": "none"
+      "media_kind": "thumb"
     },
     {
       "id": "27c5609956ed",
