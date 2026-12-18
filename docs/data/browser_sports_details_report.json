@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T04:27:25.796582+02:00",
+ "updated_at": "2026-12-18T11:40:54.541600+02:00",
  "mode": "details",
  "sites": {
   "discovery": {
@@ -15,11 +15,11 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T02:27:26Z"
+   "started_at": "2026-12-18T09:40:54Z"
   },
   "365scores": {
    "status": "ok",
-   "requests": 47,
+   "requests": 54,
    "errors": [],
    "http": [
     {
@@ -98,6 +98,26 @@
      "a": 1
     },
     {
+     "u": "https://webws.365scores.com/web/game/stats/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/games/results/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/games/results/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/standings/",
+     "s": 200,
+     "a": 1
+    },
+    {
      "u": "https://webws.365scores.com/web/game/",
      "s": 200,
      "a": 1
@@ -148,6 +168,11 @@
      "a": 1
     },
     {
+     "u": "https://webws.365scores.com/web/game/",
+     "s": 200,
+     "a": 1
+    },
+    {
      "u": "https://webws.365scores.com/web/game/stats/",
      "s": 200,
      "a": 1
@@ -159,6 +184,11 @@
     },
     {
      "u": "https://webws.365scores.com/web/games/results/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/standings/",
      "s": 200,
      "a": 1
     },
@@ -204,6 +234,11 @@
     },
     {
      "u": "https://webws.365scores.com/web/games/results/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/standings/",
      "s": 200,
      "a": 1
     },
@@ -258,11 +293,11 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T02:27:28Z"
+   "started_at": "2026-12-18T09:40:57Z"
   },
   "openmeteo": {
    "status": "pending",
-   "requests": 10,
+   "requests": 11,
    "errors": [],
    "http": [
     {
@@ -314,9 +349,14 @@
      "u": "https://geocoding-api.open-meteo.com/v1/search",
      "s": 200,
      "a": 1
+    },
+    {
+     "u": "https://geocoding-api.open-meteo.com/v1/search",
+     "s": 200,
+     "a": 1
     }
    ],
-   "started_at": "2026-12-18T02:27:31Z"
+   "started_at": "2026-12-18T09:41:01Z"
   },
   "fotmob": {
    "status": "empty",
@@ -347,29 +387,21 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T02:28:10Z"
+   "started_at": "2026-12-18T09:41:52Z"
   },
   "ysscores": {
-   "status": "error",
-   "requests": 1,
-   "errors": [
-    "goto https://www.ysscores.com/ar/ -> http_500"
-   ],
-   "http": [
-    {
-     "u": "https://www.ysscores.com/ar/",
-     "s": 500,
-     "a": 1
-    }
-   ],
-   "started_at": "2026-12-18T02:28:13Z"
+   "status": "ok",
+   "requests": 5,
+   "errors": [],
+   "http": [],
+   "started_at": "2026-12-18T09:41:55Z"
   },
   "flashscore": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:28:14Z"
+   "started_at": "2026-12-18T09:42:15Z"
   },
   "sofascore": {
    "status": "blocked",
@@ -384,56 +416,56 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T02:28:26Z"
+   "started_at": "2026-12-18T09:42:27Z"
   },
   "kooora": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:28:28Z"
+   "started_at": "2026-12-18T09:42:30Z"
   },
   "yallakora": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:28:39Z"
+   "started_at": "2026-12-18T09:42:43Z"
   },
   "filgoal": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:28:51Z"
+   "started_at": "2026-12-18T09:42:56Z"
   },
   "btolat": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:29:01Z"
+   "started_at": "2026-12-18T09:43:07Z"
   },
   "elbotola": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:29:14Z"
+   "started_at": "2026-12-18T09:43:20Z"
   },
   "goal": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:29:25Z"
+   "started_at": "2026-12-18T09:43:32Z"
   },
   "soccerway": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:29:44Z"
+   "started_at": "2026-12-18T09:43:46Z"
   },
   "besoccer": {
    "status": "blocked",
@@ -448,7 +480,7 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T02:30:02Z"
+   "started_at": "2026-12-18T09:44:02Z"
   },
   "worldfootball": {
    "status": "blocked",
@@ -463,43 +495,35 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T02:30:03Z"
+   "started_at": "2026-12-18T09:44:05Z"
   },
   "livescore": {
    "status": "ok",
-   "requests": 1,
+   "requests": 2,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:30:05Z"
+   "started_at": "2026-12-18T09:44:07Z"
   },
   "espn": {
    "status": "ok",
    "requests": 1,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:30:09Z"
+   "started_at": "2026-12-18T09:44:15Z"
   },
   "bbc": {
    "status": "ok",
-   "requests": 1,
+   "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:30:13Z"
+   "started_at": "2026-12-18T09:44:19Z"
   },
   "skysports": {
    "status": "ok",
    "requests": 3,
-   "errors": [
-    "goto https://www.skysports.com/sv-07-elversberg -> http_500"
-   ],
-   "http": [
-    {
-     "u": "https://www.skysports.com/sv-07-elversberg",
-     "s": 500,
-     "a": 1
-    }
-   ],
-   "started_at": "2026-12-18T02:30:17Z"
+   "errors": [],
+   "http": [],
+   "started_at": "2026-12-18T09:44:31Z"
   },
   "whoscored": {
    "status": "blocked",
@@ -514,14 +538,14 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T02:30:28Z"
+   "started_at": "2026-12-18T09:44:43Z"
   },
   "transfermarkt": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T02:30:30Z"
+   "started_at": "2026-12-18T09:44:45Z"
   },
   "liveonsat": {
    "status": "blocked",
@@ -530,7 +554,7 @@
     "blocked:https://liveonsat.com/"
    ],
    "http": [],
-   "started_at": "2026-12-18T02:30:42Z"
+   "started_at": "2026-12-18T09:44:58Z"
   }
  },
  "targets": [
@@ -550,24 +574,6 @@
    "game_id": 4886717,
    "match": "Red Arrows x Singida Black Stars SC",
    "kickoff": "2026-12-19T15:00:00+02:00",
-   "favorite": false
-  },
-  {
-   "game_id": 4755300,
-   "match": "SV 07 Elversberg x Hamburger SV",
-   "kickoff": "2026-12-19T16:30:00+02:00",
-   "favorite": false
-  },
-  {
-   "game_id": 4755303,
-   "match": "Mainz 05 x 1. FC Köln",
-   "kickoff": "2026-12-19T16:30:00+02:00",
-   "favorite": false
-  },
-  {
-   "game_id": 4755304,
-   "match": "FC Augsburg x SC Paderborn 07",
-   "kickoff": "2026-12-19T16:30:00+02:00",
    "favorite": false
   },
   {
@@ -605,6 +611,24 @@
    "match": "Qadisiya x Al Ahli Jeddah",
    "kickoff": "2026-12-19T18:00:00+02:00",
    "favorite": false
+  },
+  {
+   "game_id": 4789396,
+   "match": "Al Khaleej Club x Diriyah",
+   "kickoff": "2026-12-18T15:00:00+02:00",
+   "favorite": false
+  },
+  {
+   "game_id": 4789393,
+   "match": "Al Taawoun x Al Faysaly",
+   "kickoff": "2026-12-18T16:45:00+02:00",
+   "favorite": false
+  },
+  {
+   "game_id": 4732588,
+   "match": "Frosinone x Lazio",
+   "kickoff": "2026-12-18T19:30:00+02:00",
+   "favorite": false
   }
  ],
  "targets_total": 12,
@@ -617,18 +641,18 @@
  "collectors": {
   "365scores": {
    "targets": 12,
-   "fetched": 10,
-   "lineups": 0,
+   "fetched": 11,
+   "lineups": 1,
    "complete": 0,
    "fields": 0,
    "goals": 0,
    "cards": 0,
    "subs": 0,
    "statistics": 0,
-   "last5": 20,
-   "h2h": 1,
-   "standings": 18,
-   "injuries": 0,
+   "last5": 22,
+   "h2h": 3,
+   "standings": 20,
+   "injuries": 1,
    "bench": 0,
    "weather": 0
   },
@@ -641,38 +665,38 @@
    "fields": 0
   },
   "ysscores": {
-   "pages": 0,
-   "matched": 0,
-   "fields": 0
+   "pages": 5,
+   "matched": 3,
+   "fields": 3
   },
   "html_sites": {
    "sites_tried": 18,
-   "pages": 32,
-   "matched": 9,
+   "pages": 36,
+   "matched": 13,
    "fields": 0,
    "skipped": 6
   }
  },
  "after": {
-  "fixtures_total": 75,
-  "lineups_available": 49,
-  "referee": 29,
-  "venue": 62,
-  "commentator": 6,
+  "fixtures_total": 89,
+  "lineups_available": 44,
+  "referee": 26,
+  "venue": 58,
+  "commentator": 7,
   "goals": 0,
   "cards": 0,
   "substitutions": 0,
   "statistics": 0,
-  "last5": 36,
-  "h2h": 4,
-  "standings": 34,
-  "injuries": 2,
+  "last5": 22,
+  "h2h": 3,
+  "standings": 20,
+  "injuries": 1,
   "bench": 0,
   "weather": 0,
   "lineups_json_games": 70,
   "lineups_json_complete": 62
  },
- "lineups_written_this_run": 0,
- "finished_at": "2026-12-18T02:30:45Z",
- "elapsed_s": 200.1
+ "lineups_written_this_run": 1,
+ "finished_at": "2026-12-18T09:45:02Z",
+ "elapsed_s": 247.6
 }

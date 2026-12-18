@@ -441,7 +441,7 @@
   "4789396": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-18T03:12:06.268520+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "lineups_home": 0,
      "lineups_away": 0,
      "has_real_lineups": false,
@@ -453,20 +453,20 @@
      "fields": []
     },
     "browser-bbc": {
-     "checked_at": "2026-12-18T03:12:06.268520+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.bbc.com/sport/football/live/cqlyjl27ryp8t",
      "fields": [
       "venue"
      ]
     }
    },
-   "checked_at": "2026-12-18T03:12:06.268520+02:00",
-   "last_run": "2026-12-18T01:15:24Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z"
   },
   "4789393": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-18T03:12:06.268520+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "lineups_home": 0,
      "lineups_away": 0,
      "has_real_lineups": false,
@@ -478,55 +478,78 @@
      "fields": []
     },
     "browser-bbc": {
-     "checked_at": "2026-12-18T03:12:06.268520+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.bbc.com/sport/football/live/cwn83m125l2nt",
      "fields": [
       "venue"
      ]
     }
    },
-   "checked_at": "2026-12-18T03:12:06.268520+02:00",
-   "last_run": "2026-12-18T01:15:24Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z"
   },
   "4886669": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "lineups_home": 0,
      "lineups_away": 0,
      "has_real_lineups": false,
      "proof": "https://www.365scores.com/ar/football/match/4886669"
     },
     "browser-filgoal": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.filgoal.com/matches/379247/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%AF%D8%B2-%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84-%D9%81%D9%8A-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A5%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7",
      "fields": []
     },
     "browser-btolat": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.btolat.com/team/news/23165/asyouty-sport",
      "fields": [
       "commentator"
      ]
     },
     "browser-elbotola": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://m.elbotola.com/analytics/match/6ypq3nhk0oy8md7/",
      "fields": []
     },
     "browser-yallakora": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.yallakora.com/african-champions-league/3050/match/114145/%d8%a8%d9%8a%d8%b1%d8%a7%d9%85%d9%8a%d8%af%d8%b2-%d8%a7%d9%84%d9%87%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a-%d8%af%d9%88%d8%b1%d9%8a-%d8%a3%d8%a8%d8%b7%d8%a7%d9%84-%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a7#matchesclip",
      "fields": []
+    },
+    "ysscores": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "url": "https://www.ysscores.com/ar/match/47298014/Pyramids-FC-vs-Al-Hilal-Club-(Omdurman)",
+     "fields": [
+      "referee",
+      "commentator"
+     ]
+    },
+    "browser-kooora": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%AF%D8%B2-v-%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84-%D8%A7%D9%94%D9%85-%D8%AF%D8%B1%D9%85%D8%A7%D9%86/cnuvjg3aLwyvIUtTtnJpe",
+     "fields": [
+      "referee",
+      "venue"
+     ]
+    },
+    "browser-goal": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "url": "https://www.goal.com/ar/%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%AF%D8%B2-%D8%B6%D8%AF-%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84-%D8%A7%D9%94%D9%85-%D8%AF%D8%B1%D9%85%D8%A7%D9%86/cnuvjg3aLwyvIUtTtnJpe",
+     "fields": [
+      "commentator"
+     ]
     }
    },
-   "checked_at": "2026-12-18T04:27:25.796582+02:00",
-   "last_run": "2026-12-18T02:30:45Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z"
   },
   "4732588": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-18T03:12:06.268520+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "lineups_home": 0,
      "lineups_away": 1,
      "has_real_lineups": true,
@@ -545,7 +568,7 @@
      ]
     },
     "browser-livescore": {
-     "checked_at": "2026-12-18T03:12:06.268520+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.livescore.com/en/football/italy/serie-a/frosinone-vs-lazio/1785468/",
      "fields": []
     },
@@ -562,8 +585,8 @@
      ]
     }
    },
-   "checked_at": "2026-12-18T03:12:06.268520+02:00",
-   "last_run": "2026-12-18T01:15:24Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z"
   },
   "4886676": {
    "sources": {
@@ -581,15 +604,31 @@
   "4904316": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "lineups_home": 0,
      "lineups_away": 0,
      "has_real_lineups": false,
      "proof": "https://www.365scores.com/ar/football/match/4904316"
+    },
+    "ysscores": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "url": "https://www.ysscores.com/ar/match/49572903/CR-Belouizdad-vs-AS-Maniema-Union",
+     "fields": [
+      "referee",
+      "commentator"
+     ]
+    },
+    "browser-kooora": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%B4%D8%A8%D8%A7%D8%A8-%D8%A8%D9%84%D9%88%D8%B2%D8%AF%D8%A7%D8%AF-v-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D9%85%D8%A7%D9%86%D9%8A%D9%85%D8%A7/T9kQ_6naIT2eD4ViJW0cj",
+     "fields": [
+      "referee",
+      "venue"
+     ]
     }
    },
-   "checked_at": "2026-12-18T04:27:25.796582+02:00",
-   "last_run": "2026-12-18T02:30:45Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z"
   },
   "4755309": {
    "sources": {
@@ -660,15 +699,15 @@
   "4886717": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "lineups_home": 0,
      "lineups_away": 0,
      "has_real_lineups": false,
      "proof": "https://www.365scores.com/ar/football/match/4886717"
     }
    },
-   "checked_at": "2026-12-18T04:27:25.796582+02:00",
-   "last_run": "2026-12-18T02:30:45Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z"
   },
   "4732583": {
    "sources": {
@@ -738,14 +777,14 @@
   "4755306": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "lineups_home": 0,
      "lineups_away": 0,
      "has_real_lineups": false,
      "proof": "https://www.365scores.com/ar/football/match/4755306"
     },
     "browser-flashscore": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.flashscore.com/match/football/bayer-leverkusen-4jcj2zMd/eintracht-frankfurt-8vndvXTk/",
      "fields": [
       "referee",
@@ -753,28 +792,40 @@
      ]
     },
     "browser-soccerway": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://us.soccerway.com/game/bayer-leverkusen-4jcj2zMd/eintracht-frankfurt-8vndvXTk/",
      "fields": [
       "referee",
       "venue"
      ]
+    },
+    "browser-skysports": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "url": "https://www.skysports.com/bayer-leverkusen",
+     "fields": []
+    },
+    "browser-transfermarkt": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "url": "https://www.transfermarkt.com/eintracht-frankfurt/startseite/verein/24",
+     "fields": [
+      "venue"
+     ]
     }
    },
-   "checked_at": "2026-12-18T04:27:25.796582+02:00",
-   "last_run": "2026-12-18T02:30:45Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z"
   },
   "4741944": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "lineups_home": 0,
      "lineups_away": 0,
      "has_real_lineups": false,
      "proof": "https://www.365scores.com/ar/football/match/4741944"
     },
     "browser-flashscore": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.flashscore.com/match/football/hull-city-S66R0t75/manchester-city-Wtn9Stg0/",
      "fields": [
       "referee",
@@ -789,56 +840,73 @@
      ]
     },
     "browser-yallakora": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.yallakora.com/uefa/3049/reels/577015/%d9%85%d9%85%d9%86%d9%88%d8%b9-%d8%a7%d9%84%d8%aa%d8%ac%d8%b3%d8%b3-%d8%ae%d8%b7%d8%a9-%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d8%b3%d9%8a%d8%aa%d9%8a-%d9%82%d8%a8%d9%84-%d9%85%d9%88%d8%a7%d8%ac%d9%87%d8%a9-%d8%a8%d8%b1%d8%b4%d9%84%d9%88%d9%86%d8%a9",
      "fields": []
     },
     "browser-filgoal": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.filgoal.com/teams/94/%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1-%D8%B3%D9%8A%D8%AA%D9%8A?UTM_Source=FeaturedTeamsSlider",
      "fields": []
     },
     "browser-btolat": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.btolat.com/team/news/9259/manchester-city",
      "fields": []
     },
     "browser-goal": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://www.goal.com/ar/%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D9%82/%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1-%D8%B3%D9%8A%D8%AA%D9%8A/a3nyxabgsqlnqfkeg41m6tnpp",
      "fields": [
       "venue"
      ]
     },
     "browser-soccerway": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://us.soccerway.com/game/hull-city-S66R0t75/manchester-city-Wtn9Stg0/",
      "fields": [
       "referee",
       "venue"
      ]
+    },
+    "ysscores": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "url": "https://www.ysscores.com/ar/team/8456/Manchester-City",
+     "fields": []
+    },
+    "browser-skysports": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "url": "https://www.skysports.com/manchester-city",
+     "fields": []
+    },
+    "browser-transfermarkt": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "url": "https://www.transfermarkt.com/manchester-city/startseite/verein/281",
+     "fields": [
+      "venue"
+     ]
     }
    },
-   "checked_at": "2026-12-18T04:27:25.796582+02:00",
-   "last_run": "2026-12-18T02:30:45Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z"
   },
   "4741946": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "lineups_home": 0,
      "lineups_away": 0,
      "has_real_lineups": false,
      "proof": "https://www.365scores.com/ar/football/match/4741946"
     },
     "browser-elbotola": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "url": "https://m.elbotola.com/article/2026-12-17-20-56-636.html",
      "fields": []
     }
    },
-   "checked_at": "2026-12-18T04:27:25.796582+02:00",
-   "last_run": "2026-12-18T02:30:45Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z"
   },
   "4741951": {
    "sources": {
@@ -850,13 +918,13 @@
      "proof": "https://www.365scores.com/ar/football/match/4741951"
     }
    },
-   "checked_at": "2026-12-18T04:27:25.796582+02:00",
-   "last_run": "2026-12-18T02:30:45Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z"
   },
   "4876356": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
      "lineups_home": 0,
      "lineups_away": 0,
      "has_real_lineups": false,
@@ -866,10 +934,17 @@
      "checked_at": "2026-12-18T04:27:25.796582+02:00",
      "url": "https://www.goal.com/ar/%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D9%82/%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D8%B3%D9%8A%D8%A9/90k2kbbkk2cj55yhkivdqn0ym",
      "fields": []
+    },
+    "ysscores": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "url": "https://www.ysscores.com/ar/match/6141482/Qadsia-SC-vs-Al-Sahel-SC",
+     "fields": [
+      "commentator"
+     ]
     }
    },
-   "checked_at": "2026-12-18T04:27:25.796582+02:00",
-   "last_run": "2026-12-18T02:30:45Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z"
   },
   "4755300": {
    "sources": {
@@ -885,8 +960,17 @@
    "last_run": "2026-12-18T02:30:45Z"
   },
   "4750742": {
-   "checked_at": "2026-12-18T04:27:25.796582+02:00",
-   "last_run": "2026-12-18T02:30:45Z"
+   "checked_at": "2026-12-18T11:40:54.541600+02:00",
+   "last_run": "2026-12-18T09:45:02Z",
+   "sources": {
+    "365scores": {
+     "checked_at": "2026-12-18T11:40:54.541600+02:00",
+     "lineups_home": 0,
+     "lineups_away": 0,
+     "has_real_lineups": false,
+     "proof": "https://www.365scores.com/ar/football/match/4750742"
+    }
+   }
   }
  },
  "geocode": {
@@ -1019,6 +1103,10 @@
    "lon": null
   },
   "Jaber Al-Ahmad International Stadium": {
+   "lat": null,
+   "lon": null
+  },
+  "Estadio de Mestalla": {
    "lat": null,
    "lon": null
   }
