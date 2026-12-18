@@ -7,18 +7,22 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -29,8 +33,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -60,18 +72,34 @@ import java.util.Locale
 import kotlinx.coroutines.delay
 
 /**
- * 0.88.6 — مشغّل أهداف المباريات ملء الشاشة:
+ * 0.90.7 — مشغّل أهداف المباريات ملء الشاشة:
  *
- * - الفيديو ملء الشاشة Crop-to-fill (RESIZE_MODE_ZOOM) — مفيش حواف سودا يمين ولا شمال
- *   ولا نص شاشة فاضي.
- * - تحكم كامل بالريموت: تشغيل/إيقاف · -10 ثواني · +10 ثواني · السابق/التالي ·
- *   شريط تقدّم ذهبي + الوقت LTR، وشريط علوي (رجوع + عنوان + المصدر).
- * - الضغط على الفيديو يظهر/يخفي التحكم والشريط العلوي من غير ما يوقف البث.
- * - «أهداف أكث» شريط أفقي صغير تحت؛ لو مفيش أهداف تانية بيختفي وياخد الفيديو الشاشة.
+ * - الفيديو بيفتح «ملء الشاشة» (Crop/Zoom) افتراضيًا، وزرار «المقاس» بيبدّل بين:
+ *   ملء الشاشة (Zoom) · احتواء (Fit — النسبة الأصلية) · تمديد (Stretch).
+ * - شريط تقدّم ذهبي ظاهر مع التحكم دايمًا: وقت الحالي/المدة LTR، ومقبض بيتحرك،
+ *   والريموت يمين/شمال = +10/-10 ثواني، و«موافقة» = تشغيل/إيقاف (أو إظهار التحكم).
+ * - شريط الأزرار العائم أسفل الفيديو (مش في نص الشاشة) وبخلفية شفافة أخف عشان
+ *   ما يغطّيش نص الفيديو، ومطوي تحته شريط التقدّم وبعده شريط «أهداف أكتر».
+ * - سهم فوق = تنقّل بين الأزرار، وتحت = رجوع للتحكم المباشر.
+ * - الضغط على الفيديو يظهر/يخفي التحكم من غير ما يوقف البث.
+ * - «أهداف أكتر» و«بدائل تانية» زي ما هم.
  */
 
 private const val PLAYER_BLACK = 0xFF05080F
 private const val SEEK_STEP_MS = 10_000L
+
+/** أوضاع مقاس الفيديو في مشغّل الأهداف. */
+private enum class GoalSizeMode(val label: String, val resizeMode: Int) {
+    FILL("ملء الشاشة", AspectRatioFrameLayout.RESIZE_MODE_ZOOM),
+    FIT("احتواء", AspectRatioFrameLayout.RESIZE_MODE_FIT),
+    STRETCH("تمديد", AspectRatioFrameLayout.RESIZE_MODE_FILL);
+
+    fun next(): GoalSizeMode = when (this) {
+        FILL -> FIT
+        FIT -> STRETCH
+        STRETCH -> FILL
+    }
+}
 
 @Composable
 fun GoalClipPlayerScreen(
@@ -136,6 +164,11 @@ fun GoalClipPlayerScreen(
     var durationMs by remember(current.id) { mutableStateOf(0L) }
     var positionMs by remember(current.id) { mutableStateOf(0L) }
     var controlsVisible by remember(current.id) { mutableStateOf(true) }
+    var controlsTick by remember(current.id) { mutableStateOf(0) }
+    var sizeMode by remember { mutableStateOf(GoalSizeMode.FILL) }
+    var rootFocused by remember { mutableStateOf(false) }
+    val rootFocus = remember { FocusRequester() }
+    val padFocus = remember { FocusRequester() }
 
     val exo = remember(current.id) { ExoPlayer.Builder(context).build() }
 
@@ -187,15 +220,21 @@ fun GoalClipPlayerScreen(
             if (liveDuration > 0L) durationMs = liveDuration
             val livePosition = exo.currentPosition
             if (livePosition >= 0L) positionMs = livePosition
-            delay(300L)
+            delay(200L)
         }
     }
 
-    LaunchedEffect(controlsVisible, isPlaying, current.id) {
+    // التحكم يختفي لوحده بعد 6 ثواني من آخر تفاعل وهو شغّال.
+    LaunchedEffect(controlsVisible, isPlaying, current.id, controlsTick) {
         if (controlsVisible && isPlaying) {
-            delay(4_000L)
+            delay(6_000L)
             controlsVisible = false
         }
+    }
+
+    // الفوكس يبقى على التحكم المباشر (الأسهم = تقديم/تأخير) كل ما التحكم يظهر.
+    LaunchedEffect(current.id, controlsVisible) {
+        runCatching { rootFocus.requestFocus() }
     }
 
     fun togglePlay() {
@@ -203,45 +242,95 @@ fun GoalClipPlayerScreen(
     }
 
     fun seekBy(deltaMs: Long) {
-        val target = (exo.currentPosition + deltaMs).coerceAtLeast(0L)
-        val limit = if (durationMs > 0L) durationMs else target
-        exo.seekTo(target.coerceAtMost(limit))
+        val limit = if (durationMs > 0L) durationMs else Long.MAX_VALUE
+        val target = (exo.currentPosition + deltaMs).coerceAtLeast(0L).coerceAtMost(limit)
+        exo.seekTo(target)
         positionMs = target
+    }
+
+    fun touch() {
+        controlsTick += 1
+        controlsVisible = true
     }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(PLAYER_BLACK)),
+            .background(Color(PLAYER_BLACK))
+            .focusRequester(rootFocus)
+            .onFocusChanged { rootFocused = it.isFocused }
+            .onPreviewKeyEvent { event ->
+                if (!rootFocused) return@onPreviewKeyEvent false
+                val handledKey = event.key == Key.DirectionLeft ||
+                    event.key == Key.DirectionRight ||
+                    event.key == Key.DirectionCenter ||
+                    event.key == Key.DirectionUp ||
+                    event.key == Key.Enter
+                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent handledKey
+                when (event.key) {
+                    Key.DirectionLeft -> {
+                        touch()
+                        seekBy(-SEEK_STEP_MS)
+                        true
+                    }
+                    Key.DirectionRight -> {
+                        touch()
+                        seekBy(SEEK_STEP_MS)
+                        true
+                    }
+                    Key.DirectionCenter, Key.Enter -> {
+                        if (controlsVisible) {
+                            touch()
+                            togglePlay()
+                        } else {
+                            touch()
+                        }
+                        true
+                    }
+                    Key.DirectionUp -> {
+                        if (controlsVisible) {
+                            touch()
+                            runCatching { padFocus.requestFocus() }
+                            true
+                        } else {
+                            false
+                        }
+                    }
+                    else -> false
+                }
+            }
+            .focusable(),
     ) {
-        // الفيديو نفسه: Crop-to-fill عشان يملا الشاشة كلها من غير حواف سودا.
+        // الفيديو نفسه: المقاس بيتغيّر حسب الوضع (ملء الشاشة افتراضيًا).
         AndroidView(
             factory = { ctx ->
                 PlayerView(ctx).apply {
                     useController = false
                     setShowNextButton(false)
                     setShowPreviousButton(false)
-                    resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+                    resizeMode = sizeMode.resizeMode
                     setBackgroundColor(android.graphics.Color.BLACK)
                     keepScreenOn = true
                     player = exo
                 }
             },
             update = { view ->
-                view.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+                view.resizeMode = sizeMode.resizeMode
                 view.player = exo
             },
             modifier = Modifier.fillMaxSize(),
         )
 
-        // طبقة الضغط: تظهر/تخفي التحكم من غير ما تلمس البث.
+        // طبقة الضغط: تظهر/تخفي التحكم من غير ما تاخد الفوكس ولا تلمس البث.
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                ) { controlsVisible = !controlsVisible },
+                .pointerInput(Unit) {
+                    detectTapGestures {
+                        controlsVisible = !controlsVisible
+                        controlsTick += 1
+                    }
+                },
         )
 
         if (failed) {
@@ -318,109 +407,187 @@ fun GoalClipPlayerScreen(
                     )
                 }
             }
-
-            // أزرار التحكم في النص.
-            Row(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .background(Color(0xB305080F), RoundedCornerShape(SaqoulaRadius.M))
-                    .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                PlayerActionButton(
-                    label = "السابق",
-                    enabled = previous != null,
-                    onClick = { previous?.let { currentId = it.id } },
-                )
-                PlayerActionButton(label = "-10 ث", onClick = { seekBy(-SEEK_STEP_MS) })
-                PlayerActionButton(
-                    label = if (exo.isPlaying) "إيقاف" else "تشغيل",
-                    primary = true,
-                    onClick = { togglePlay() },
-                )
-                PlayerActionButton(label = "+10 ث", onClick = { seekBy(SEEK_STEP_MS) })
-                PlayerActionButton(
-                    label = "التالي",
-                    enabled = next != null,
-                    onClick = { next?.let { currentId = it.id } },
-                )
-            }
-
-            // شريط التقدّم الذهبي + الوقت LTR.
-            Column(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = if (others.isEmpty()) 12.dp else 4.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                val fraction = if (durationMs > 0L) {
-                    (positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f)
-                } else {
-                    0f
-                }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(6.dp)
-                        .background(Line, RoundedCornerShape(3.dp)),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(fraction)
-                            .height(6.dp)
-                            .background(Gold, RoundedCornerShape(3.dp)),
-                    )
-                }
-                Text(
-                    text = ltr(
-                        String.format(
-                            Locale.US,
-                            "%s / %s",
-                            formatClock(positionMs),
-                            formatClock(durationMs),
-                        ),
-                    ),
-                    color = SoftWhite,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                )
-            }
         }
 
-        // «أهداف أكث» — شريط أفقي صغير تحت، وبيختفي لو مفيش أهداف تانية.
-        if (others.isNotEmpty()) {
+        // الجزء السفلي: شريط الأزرار العائم، وتحته شريط التقدّم، وبعده «أهداف أكتر».
+        if (controlsVisible || others.isNotEmpty()) {
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .background(if (controlsVisible) Color(0xE605080F) else Color(0x9905080F))
-                    .padding(vertical = 3.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
+                    .fillMaxWidth(),
             ) {
-                Text(
-                    text = "أهداف أكتر",
-                    color = Gold,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    modifier = Modifier.padding(horizontal = 14.dp),
-                )
-                LazyRow(
-                    modifier = Modifier.fillMaxWidth().height(30.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp),
-                ) {
-                    items(others, key = { it.id }) { clip ->
-                        MoreGoalChip(clip = clip, onPlay = { currentId = clip.id })
+                if (controlsVisible) {
+                    // شريط الأزرار تحت الفيديو (مش في نص الشاشة) وبشفافية أخف.
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(Color(0x7305080F))
+                            .onPreviewKeyEvent { event ->
+                                if (event.type == KeyEventType.KeyDown &&
+                                    event.key == Key.DirectionDown
+                                ) {
+                                    touch()
+                                    runCatching { rootFocus.requestFocus() }
+                                    true
+                                } else {
+                                    false
+                                }
+                            }
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                    ) {
+                        PlayerActionButton(
+                            label = "السابق",
+                            enabled = previous != null,
+                            onClick = {
+                                touch()
+                                previous?.let { currentId = it.id }
+                            },
+                        )
+                        PlayerActionButton(
+                            label = "-10 ث",
+                            onClick = {
+                                touch()
+                                seekBy(-SEEK_STEP_MS)
+                            },
+                        )
+                        PlayerActionButton(
+                            label = if (isPlaying) "إيقاف" else "تشغيل",
+                            primary = true,
+                            onClick = {
+                                touch()
+                                togglePlay()
+                            },
+                        )
+                        PlayerActionButton(
+                            label = "+10 ث",
+                            onClick = {
+                                touch()
+                                seekBy(SEEK_STEP_MS)
+                            },
+                        )
+                        PlayerActionButton(
+                            label = "المقاس: " + sizeMode.label,
+                            modifier = Modifier.focusRequester(padFocus),
+                            onClick = {
+                                touch()
+                                sizeMode = sizeMode.next()
+                            },
+                        )
+                        PlayerActionButton(
+                            label = "التالي",
+                            enabled = next != null,
+                            onClick = {
+                                touch()
+                                next?.let { currentId = it.id }
+                            },
+                        )
+                    }
+
+                    // شريط تقدّم الهدف — ظاهر مع التحكم دايمًا وبيتسحب بالريموت يمين/شمال.
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(Color(0x8005080F))
+                            .padding(horizontal = 14.dp, vertical = 6.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        GoalSeekBar(
+                            positionMs = positionMs,
+                            durationMs = durationMs,
+                            focused = rootFocused,
+                        )
+                        Text(
+                            text = ltr(
+                                String.format(
+                                    Locale.US,
+                                    "%s / %s",
+                                    formatClock(positionMs),
+                                    formatClock(durationMs),
+                                ),
+                            ),
+                            color = SoftWhite,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                        )
+                    }
+                }
+
+                // «أهداف أكتر» — شريط أفقي صغير تحت، وبيختفي لو مفيش أهداف تانية.
+                if (others.isNotEmpty()) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(if (controlsVisible) Color(0xE605080F) else Color(0x9905080F))
+                            .padding(vertical = 3.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Text(
+                            text = "أهداف أكتر",
+                            color = Gold,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            modifier = Modifier.padding(horizontal = 14.dp),
+                        )
+                        LazyRow(
+                            modifier = Modifier.fillMaxWidth().height(30.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp),
+                        ) {
+                            items(others, key = { it.id }) { clip ->
+                                MoreGoalChip(clip = clip, onPlay = { currentId = clip.id })
+                            }
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+/** شريط تقدّم الهدف: خلفية + جزء ذهبي متحرك + مقبض، والوقت جنبه. */
+@Composable
+private fun GoalSeekBar(
+    positionMs: Long,
+    durationMs: Long,
+    focused: Boolean,
+) {
+    val fraction = if (durationMs > 0L) {
+        (positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f)
+    } else {
+        0f
+    }
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(26.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        val trackHeight = if (focused) 10.dp else 8.dp
+        val thumbSize = if (focused) 18.dp else 14.dp
+        val shape = RoundedCornerShape(trackHeight / 2)
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(trackHeight)
+                .background(Line, shape),
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(fraction.coerceAtLeast(0.02f))
+                .height(trackHeight)
+                .background(Gold, shape),
+        )
+        Box(
+            modifier = Modifier
+                .offset(x = (maxWidth - thumbSize) * fraction)
+                .size(thumbSize)
+                .background(if (focused) Gold else SoftWhite, CircleShape),
+        )
     }
 }
 
@@ -429,15 +596,16 @@ private fun PlayerActionButton(
     label: String,
     primary: Boolean = false,
     enabled: Boolean = true,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.Pill)
     val background = when {
         !enabled -> DeepNavy.copy(alpha = 0.45f)
-        focused -> Gold.copy(alpha = 0.30f)
-        primary -> Gold.copy(alpha = 0.22f)
-        else -> DeepNavy
+        focused -> Gold.copy(alpha = 0.34f)
+        primary -> Gold.copy(alpha = 0.24f)
+        else -> DeepNavy.copy(alpha = 0.72f)
     }
     val borderColor = when {
         !enabled -> Line.copy(alpha = 0.4f)
@@ -445,7 +613,7 @@ private fun PlayerActionButton(
         else -> Line
     }
     Box(
-        modifier = Modifier
+        modifier = modifier
             .height(if (primary) 40.dp else 34.dp)
             .onFocusChanged { focused = it.isFocused }
             .background(background, shape)
