@@ -31,6 +31,8 @@ data class GoalClip(
     val id: String,
     val gameId: String? = null,
     val matchId: String? = null,
+    /** 0.90.20: match_key من ملف الأهداف (365-<gameId> أو tg-…). */
+    val matchKey: String? = null,
     /** طرفي المباراة زي ما القناة كتبتهم — أساس الربط الصح. */
     val homeAr: String? = null,
     val awayAr: String? = null,
@@ -125,10 +127,16 @@ object GoalClipsFeed {
         if (playerAr == null && playerEn == null) return null
         val rawId = textOf(item, "id", "clip_id")
         val id = rawId ?: "clip-$index-" + normalizeArabic(playerAr ?: playerEn).replace(' ', '-')
+        val matchId = textOf(item, "match_id", "matchId")
+        val rawMatchKey = textOf(item, "match_key", "matchKey")
+        val gameId = textOf(item, "game_id", "gameId")
+            ?: rawMatchKey?.removePrefix("365-")?.takeIf { key -> key.isNotEmpty() && key.all { it.isDigit() } }
+            ?: matchId?.takeIf { key -> key.isNotEmpty() && key.all { it.isDigit() } }
         return GoalClip(
             id = id,
-            gameId = textOf(item, "game_id", "gameId"),
-            matchId = textOf(item, "match_id", "matchId"),
+            gameId = gameId,
+            matchId = matchId,
+            matchKey = rawMatchKey,
             homeAr = textOf(item, "home_ar", "home", "team_home_ar"),
             awayAr = textOf(item, "away_ar", "away", "team_away_ar"),
             team = textOf(item, "team", "team_ar", "teamAr", "team_name_ar"),
@@ -294,7 +302,12 @@ object GoalLink {
         if (clips.isEmpty()) return emptyList()
         val id = gameId?.trim().orEmpty()
         if (id.isNotEmpty()) {
-            val byId = clips.filter { it.gameId == id || it.matchId == id }
+            val prefixed = "365-$id"
+            val byId = clips.filter { clip ->
+                clip.gameId == id || clip.matchId == id ||
+                    clip.matchKey == id || clip.matchKey == prefixed ||
+                    clip.matchId == prefixed
+            }
             if (byId.isNotEmpty()) return sortAndDedupe(byId)
         }
         val matchDay = dayOf(kickoff) ?: return emptyList()
@@ -350,7 +363,16 @@ object GoalLink {
             .filter { (_, score) -> score >= PLAYER_MATCH }
             .maxByOrNull { (_, score) -> score }
         if (byName != null) return byName.first
-        return pool.singleOrNull()
+        // 0.90.20: الأسماء في التايملاين إنجليزي والأهداف من تيليجرام عربي —
+        // لو فيه هدف واحد بس في نفس الدقيقة لنفس الفريق نربطه حتى لو الاسمين بلغتين.
+        val exactMinute = if (minute != null) pool.filter { it.minute == minute } else emptyList()
+        if (exactMinute.size == 1) return exactMinute.first()
+        if (pool.size == 1) return pool.first()
+        val nearName = pool
+            .map { clip -> clip to playerSimilarity(clip, playerName) }
+            .filter { (_, score) -> score >= 0.55 }
+            .maxByOrNull { (_, score) -> score }
+        return nearName?.first
     }
 
     /** خبر فيه نفس لينك بوست الهدف. */

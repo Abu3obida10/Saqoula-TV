@@ -66,6 +66,14 @@ data class LineupPlayer(
     val position: String?,
     val rating: Double?,
     val image: String? = null,
+    /** دور اللاعب في الخطة من المصدر: «Left Back» · «Centre Back» · «Right Forward» … */
+    val role: String? = null,
+    /** خط اللاعب في الخطة (1 حارس، 2 دفاع، 3/4 وسط/هجوم …) لو المصدر بعته. */
+    val line: Int? = null,
+    /** الإحداثي الأفقي على الملعب 0..100 (يسار ← يمين) لو المصدر بعته. */
+    val fieldX: Float? = null,
+    /** العمق على الملعب 0..100 (0 مرمى الفريق ← 100 مرمى الخصم) لو المصدر بعته. */
+    val fieldY: Float? = null,
 ) {
     val displayName: String
         get() = cleanName(nameAr) ?: cleanName(name) ?: ""
@@ -268,6 +276,22 @@ object GameDetailsRepository {
                 players += LineupPlayer(plain, null, null, null, null)
                 continue
             }
+            val yard = item.optJSONObject("yard_formation")
+            val fieldPosition = item.opt("field_position")
+            var fieldX: Float? = null
+            var fieldY: Float? = null
+            val line = readInt(item, "line") ?: yard?.let { readInt(it, "line") }
+            when (fieldPosition) {
+                is JSONObject -> {
+                    fieldX = optFloat(fieldPosition, "x")
+                    fieldY = optFloat(fieldPosition, "y")
+                }
+                is Number -> fieldX = fieldPosition.toFloat()
+                is String -> fieldPosition.trim().toFloatOrNull()?.let { fieldX = it }
+            }
+            if (fieldX == null) fieldX = yard?.let { optFloat(it, "field_position") }
+            if (fieldX == null) fieldX = yard?.let { optFloat(it, "fieldSide") }
+            if (fieldY == null) fieldY = yard?.let { optFloat(it, "fieldLine") }
             players += LineupPlayer(
                 name = cleanName(item.optString("name")),
                 nameAr = cleanName(item.optString("name_ar")),
@@ -277,6 +301,11 @@ object GameDetailsRepository {
                 image = cleanName(item.optString("image"))
                     ?: cleanName(item.optString("photo"))
                     ?: cleanName(item.optString("photo_url")),
+                role = cleanName(item.optString("role"))
+                    ?: cleanName(item.optString("formation_role")),
+                line = line,
+                fieldX = fieldX,
+                fieldY = fieldY,
             )
         }
         return players
@@ -360,6 +389,12 @@ object GameDetailsRepository {
         if (!item.has(key) || item.isNull(key)) return null
         val value = item.optDouble(key, Double.NaN)
         return if (value.isNaN()) null else value
+    }
+
+    private fun optFloat(item: JSONObject, key: String): Float? {
+        if (!item.has(key) || item.isNull(key)) return null
+        val value = item.optDouble(key, Double.NaN)
+        return if (value.isNaN()) null else value.toFloat()
     }
 }
 

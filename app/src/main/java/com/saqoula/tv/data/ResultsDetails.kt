@@ -27,6 +27,7 @@ data class ResultEvent(
     val player: String?,
     val playerAr: String?,
     val related: List<String>,
+    val penalty: Boolean = false,
 ) {
     val minuteLabel: String
         get() {
@@ -41,8 +42,9 @@ data class ResultEvent(
     val partner: String?
         get() = related.mapNotNull { cleanName(it) }.firstOrNull()
 
-    val isGoal: Boolean get() = type == "goal" || type == "own_goal"
+    val isGoal: Boolean get() = type == "goal" || type == "penalty" || type == "own_goal"
     val isOwnGoal: Boolean get() = type == "own_goal"
+    val isPenaltyGoal: Boolean get() = type == "penalty" || penalty
     val isYellow: Boolean get() = type == "yellow_card"
     val isRed: Boolean get() = type == "red_card"
     val isSubstitution: Boolean get() = type == "substitution"
@@ -54,6 +56,7 @@ data class ResultEvent(
     val kindLabel: String
         get() = when {
             isOwnGoal -> "هدف عكسي"
+            isGoal && isPenaltyGoal -> "هدف من ضربة جزاء"
             isGoal -> "هدف"
             isYellow -> "إنذار"
             isRed -> "طرد"
@@ -70,6 +73,8 @@ data class ResultDetails(
     val refereeAr: String?,
     val attendance: Int?,
     val events: List<ResultEvent>,
+    /** 0.90.20: إحصائيات المباراة المنتهية (استحواذ/تسديدات/…) من نفس الملف. */
+    val stats: List<GameStatLine> = emptyList(),
 ) {
     val venueLabel: String?
         get() = cleanName(venueAr) ?: cleanName(venue)
@@ -86,6 +91,20 @@ data class ResultDetails(
 }
 
 object ResultsDetailsRepository {
+
+    private val statOrder: List<Pair<String, String>> = listOf(
+        "possession" to "الاستحواذ",
+        "shots" to "التسديدات",
+        "shots_on_target" to "على المرمى",
+        "corners" to "الركنيات",
+        "fouls" to "الأخطاء",
+        "offsides" to "التسلل",
+        "yellow_cards" to "بطاقات صفراء",
+        "red_cards" to "بطاقات حمراء",
+        "expected_goals" to "الأهداف المتوقعة",
+        "big_chances_created" to "الفرص الكبيرة",
+        "passes_completed" to "التمريرات",
+    )
 
     fun parse(text: String): Map<String, ResultDetails> {
         val body = text.trim()
@@ -105,6 +124,7 @@ object ResultsDetailsRepository {
                 refereeAr = cleanName(item.optString("referee_ar")),
                 attendance = readInt(item, "attendance"),
                 events = readEvents(item.optJSONArray("events")),
+                stats = readStats(item.optJSONObject("statistics")),
             )
         }
         return result
@@ -122,6 +142,7 @@ object ResultsDetailsRepository {
                     cleanName(list.optString(position))?.let { related += it }
                 }
             }
+            val detail = cleanName(item.optString("detail"))
             events += ResultEvent(
                 minute = readInt(item, "minute"),
                 addedTime = readInt(item, "added_time") ?: 0,
@@ -130,9 +151,30 @@ object ResultsDetailsRepository {
                 player = cleanName(item.optString("player")),
                 playerAr = cleanName(item.optString("player_ar")),
                 related = related,
+                penalty = detail?.contains("penalty", ignoreCase = true) == true,
             )
         }
         return events.sortedBy { (it.minute ?: Int.MAX_VALUE) }
+    }
+
+    private fun readStats(raw: JSONObject?): List<GameStatLine> {
+        if (raw == null) return emptyList()
+        val home = raw.optJSONObject("home") ?: return emptyList()
+        val away = raw.optJSONObject("away") ?: return emptyList()
+        val rows = mutableListOf<GameStatLine>()
+        statOrder.forEach { (key, label) ->
+            val homeValue = numberOf(home, key)
+            val awayValue = numberOf(away, key)
+            if (homeValue == null && awayValue == null) return@forEach
+            rows += GameStatLine(label = label, home = homeValue, away = awayValue)
+        }
+        return rows
+    }
+
+    private fun numberOf(item: JSONObject, key: String): Int? {
+        if (!item.has(key) || item.isNull(key)) return null
+        val value = item.optDouble(key, Double.NaN)
+        return if (value.isNaN()) null else Math.round(value).toInt()
     }
 
     private fun readInt(item: JSONObject, key: String): Int? {

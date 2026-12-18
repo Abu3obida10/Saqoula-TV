@@ -89,6 +89,7 @@ import com.saqoula.tv.data.TeamMatch
 import com.saqoula.tv.data.TeamProfile
 import com.saqoula.tv.data.TeamProfiles
 import com.saqoula.tv.data.cleanName
+import com.saqoula.tv.data.normalizeArabic
 import com.saqoula.tv.data.findTick
 import com.saqoula.tv.data.hasArabicLetters
 import com.saqoula.tv.data.kickoffAt
@@ -387,14 +388,53 @@ private fun FixtureDetailsBody(
 
     val goals = details?.goals.orEmpty()
     val cards = details?.cards.orEmpty()
-    val lineup = details?.lineup
-    val stats = details?.stats.orEmpty()
     val resultEvents = results?.matchEvents.orEmpty()
     val hasLastFive = homeProfile?.lastMatches.orEmpty().isNotEmpty() ||
         awayProfile?.lastMatches.orEmpty().isNotEmpty()
 
+    // 0.90.20: بث 365scores بيتجاب مرة واحدة للصفحة: منه الأحداث الحية والتشكيلة
+    // الكاملة (formation + role + line + field positions) لكل مباراة ليها gameId،
+    // حتى لو game_details ما فيهاش تشكيلة (زي المباريات المنتهية).
+    val gameId = fixture.gameId?.trim().takeUnless { it.isNullOrBlank() }
+    val liveNow = fixtureIsLive(fixture)
+    var feed by remember(gameId) { mutableStateOf<MatchEventsFeed?>(null) }
+    var feedLoading by remember(gameId) { mutableStateOf(gameId != null) }
+    var feedUnreachable by remember(gameId) { mutableStateOf(false) }
+    LaunchedEffect(gameId, liveNow) {
+        if (gameId == null) {
+            feedLoading = false
+            return@LaunchedEffect
+        }
+        while (true) {
+            val loaded = RemoteData.matchEvents(gameId)
+            if (loaded != null) {
+                feed = loaded
+                feedUnreachable = false
+            } else if (feed == null) {
+                feedUnreachable = true
+            }
+            feedLoading = false
+            if (!liveNow) break
+            if (loaded != null && !loaded.isLive) break
+            delay(EVENT_REFRESH_MS)
+        }
+    }
+
+    val lineup = details?.lineup?.takeIf { it.home.isNotEmpty() || it.away.isNotEmpty() }
+        ?: feed?.lineup?.takeIf { it.home.isNotEmpty() || it.away.isNotEmpty() }
+    val stats = details?.stats.orEmpty().ifEmpty { results?.stats.orEmpty() }
+    val timeline = remember(goals, cards, resultEvents, feed, clips, homeName, awayName) {
+        buildTimelineEvents(goals, cards, resultEvents, feed, homeName, awayName, clips)
+    }
+    val marks = remember(timeline) { buildLineupMarks(timeline) }
+
     var extras by remember(fixture.gameId) { mutableStateOf(MatchPageExtras()) }
     LaunchedEffect(fixture.gameId) { extras = MatchExtrasSource.load(fixture.gameId) }
+    val extrasForUi = if (stats.isNotEmpty() && extras.stats.isNotEmpty()) {
+        extras.copy(stats = emptyList())
+    } else {
+        extras
+    }
 
     // 0.87.0: أول 3 هدافين لكل فريق من ملف هدافين البطولة (scorers_index → scorers_<id>.json).
     // لو البطولة مالّهاش ملف، الكارت بيختفي خالص.
@@ -458,7 +498,15 @@ private fun FixtureDetailsBody(
                     lineup = lineup,
                     homeName = homeName,
                     awayName = awayName,
+                    homeMarks = marks.first,
+                    awayMarks = marks.second,
                 )
+            }
+        } else if (lineup == null && feedLoading && gameId != null) {
+            item(key = "lineupPitchLoading") {
+                DetailSection(title = "التشكيل") {
+                    Text(text = "بنجيب التشكيل…", color = Muted, fontSize = MetaSize)
+                }
             }
         }
 
@@ -483,9 +531,10 @@ private fun FixtureDetailsBody(
                     fixture = fixture,
                     homeName = homeName,
                     awayName = awayName,
-                    goals = goals,
-                    cards = cards,
-                    resultEvents = resultEvents,
+                    events = timeline,
+                    feed = feed,
+                    loading = feedLoading,
+                    unreachable = feedUnreachable,
                     clips = clips,
                     onPlayClip = onPlayClip,
                 )
@@ -496,7 +545,7 @@ private fun FixtureDetailsBody(
             item(key = "stats") { StatsSection(stats, homeName, awayName) }
         }
 
-        matchExtrasItems(extras = extras, homeName = homeName, awayName = awayName)
+        matchExtrasItems(extras = extrasForUi, homeName = homeName, awayName = awayName)
 
         if (hasLastFive) {
             item(key = "last5") {
@@ -1540,8 +1589,25 @@ private fun mergeTimeline(raw: List<TimelineEvent>): List<TimelineEvent> {
     val merged = LinkedHashMap<String, TimelineEvent>()
     raw.forEach { event ->
         val key = timelineKey(event)
-        val kept = merged[key]
-        merged[key] = if (kept == null) {
+        val existingKey = if (merged.containsKey(key)) {
+            key
+        } else {
+            merged.entries.firstOrNull { (_, other) ->
+                val sameKind = (if (other.kind == TimelineKind.OWN_GOAL) "GOAL" else other.kind.name) ==
+                    (if (event.kind == TimelineKind.OWN_GOAL) "GOAL" else event.kind.name)
+                val sameMinute = (other.minute ?: -1) == (event.minute ?: -1)
+                val sameSide = other.side.trim().lowercase(Locale.ROOT) ==
+                    event.side.trim().lowercase(Locale.ROOT)
+                if (!sameKind || !sameMinute || !sameSide) return@firstOrNull false
+                val a = timelineNameKey(other.player ?: other.playerAr)
+                val b = timelineNameKey(event.player ?: event.playerAr)
+                a.isEmpty() || b.isEmpty() || a == b ||
+                    (a.length >= 3 && b.length >= 3 && (a.contains(b) || b.contains(a)))
+            }?.key
+        }
+        val targetKey = existingKey ?: key
+        val kept = merged[targetKey]
+        merged[targetKey] = if (kept == null) {
             event
         } else {
             TimelineEvent(
@@ -1591,9 +1657,22 @@ private fun buildTimelineEvents(
 ): List<TimelineEvent> {
     val raw = mutableListOf<TimelineEvent>()
     fun teamOf(side: String): String = if (side == "away") awayName else homeName
-    fun clipFor(team: String, minute: Int?, english: String?, arabic: String?): GoalClip? =
-        GoalLink.clipFor(clips, team, minute, english)
-            ?: arabic?.let { GoalLink.clipFor(clips, team, minute, it) }
+    fun clipFor(team: String, minute: Int?, english: String?, arabic: String?): GoalClip? {
+        val candidates = buildList {
+            cleanName(english)?.let { add(it) }
+            cleanName(arabic)?.let { add(it) }
+            cleanName(english)?.let { name ->
+                if (!hasArabicLetters(name)) PlayerNames.arabic(name)?.let { add(it) }
+            }
+            cleanName(arabic)?.let { name ->
+                if (!hasArabicLetters(name)) PlayerNames.arabic(name)?.let { add(it) }
+            }
+        }.distinct()
+        candidates.forEach { name ->
+            GoalLink.clipFor(clips, team, minute, name)?.let { return it }
+        }
+        return GoalLink.clipFor(clips, team, minute, null)
+    }
 
     goals.forEach { goal ->
         val side = if (goal.side.trim().startsWith("a", ignoreCase = true)) "away" else "home"
@@ -1648,7 +1727,7 @@ private fun buildTimelineEvents(
             playerAr = cleanName(event.playerAr),
             partner = event.partner,
             partnerAr = null,
-            penalty = false,
+            penalty = event.isPenaltyGoal,
             clip = if (kind == TimelineKind.GOAL || kind == TimelineKind.OWN_GOAL) {
                 clipFor(team, event.minute, cleanName(event.player), cleanName(event.playerAr))
             } else {
@@ -1694,9 +1773,10 @@ private fun MatchEventsCard(
     fixture: Fixture,
     homeName: String,
     awayName: String,
-    goals: List<GameGoal> = emptyList(),
-    cards: List<GameCard> = emptyList(),
-    resultEvents: List<ResultEvent> = emptyList(),
+    events: List<TimelineEvent>,
+    feed: MatchEventsFeed?,
+    loading: Boolean,
+    unreachable: Boolean,
     clips: List<GoalClip> = emptyList(),
     onPlayClip: (GoalClip) -> Unit = {},
 ) {
@@ -1705,39 +1785,12 @@ private fun MatchEventsCard(
         PlayerNames.ensureLoaded(context)
         true
     }
-    val gameId = fixture.gameId?.trim().takeUnless { it.isNullOrBlank() }
     val liveNow = fixtureIsLive(fixture)
     val finished = fixture.status == "finished"
     if (!liveNow && !finished) return
-
-    var feed by remember(gameId) { mutableStateOf<MatchEventsFeed?>(null) }
-    var loading by remember(gameId) { mutableStateOf(true) }
-    var unreachable by remember(gameId) { mutableStateOf(false) }
-
-    LaunchedEffect(gameId, liveNow) {
-        if (gameId == null) {
-            loading = false
-            return@LaunchedEffect
-        }
-        while (true) {
-            val loaded = RemoteData.matchEvents(gameId)
-            if (loaded != null) {
-                feed = loaded
-                unreachable = false
-            } else if (feed == null) {
-                unreachable = true
-            }
-            loading = false
-            if (!liveNow) break
-            if (loaded != null && !loaded.isLive) break
-            delay(EVENT_REFRESH_MS)
-        }
-    }
-
-    val events = remember(goals, cards, resultEvents, feed, clips, homeName, awayName) {
-        buildTimelineEvents(goals, cards, resultEvents, feed, homeName, awayName, clips)
-    }
     val liveMinute = feed?.takeIf { it.isLive }?.minute
+    val usedClipIds = remember(events) { events.mapNotNull { it.clip?.id }.toSet() }
+    val extraClips = remember(clips, usedClipIds) { clips.filter { it.id !in usedClipIds } }
 
     DetailSection(title = "أحداث المباراة", focusable = events.isNotEmpty()) {
         Row(
@@ -1785,7 +1838,68 @@ private fun MatchEventsCard(
 
             else -> Text(text = "مفيش أحداث لسه", color = SoftWhite, fontSize = MetaSize)
         }
+
+        // 0.90.20: أي هدف فيديو للمباراة مش مربوط بحدث في التايملاين يظهر هنا
+        // بزر ▶ برضه — عشان كل الأهداف اللي عندنا تتشغل.
+        if (extraClips.isNotEmpty()) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "فيديوهات الأهداف",
+                color = Gold,
+                fontSize = MetaSize,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+            )
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    extraClips.forEach { clip ->
+                        GoalClipRow(clip = clip, onPlay = onPlayClip)
+                    }
+                }
+            }
+        }
     }
+}
+
+/** علامات ⚽ (هداف) و👟 (صاحب أسيست) لكل فريق من التايملاين الموحد. */
+private fun buildLineupMarks(
+    timeline: List<TimelineEvent>,
+): Pair<Map<String, LineupMark>, Map<String, LineupMark>> {
+    val home = LinkedHashMap<String, LineupMark>()
+    val away = LinkedHashMap<String, LineupMark>()
+    fun addNames(map: MutableMap<String, LineupMark>, names: List<String?>, goal: Boolean, assist: Boolean) {
+        val keys = names.mapNotNull { cleanName(it) }
+            .map { normalizeArabic(it) }
+            .filter { it.isNotEmpty() }
+            .distinct()
+        keys.forEach { key ->
+            val current = map[key] ?: LineupMark()
+            map[key] = current.copy(
+                goals = current.goals + if (goal) 1 else 0,
+                assists = current.assists + if (assist) 1 else 0,
+            )
+        }
+    }
+    timeline.forEach { event ->
+        if (event.kind != TimelineKind.GOAL) return@forEach
+        val map = if (event.side == "away") away else home
+        val scorerNames = listOf(
+            event.player,
+            event.playerAr,
+            timelineDisplayName(event.playerAr, event.player),
+        )
+        addNames(map, scorerNames, goal = true, assist = false)
+        val partnerRaw = cleanTimelinePartner(event.partner)
+        val assistNames = listOf(
+            partnerRaw,
+            event.partnerAr,
+            timelineDisplayName(event.partnerAr, partnerRaw),
+        )
+        if (assistNames.any { !cleanName(it).isNullOrBlank() }) {
+            addNames(map, assistNames, goal = false, assist = true)
+        }
+    }
+    return home to away
 }
 
 @Composable

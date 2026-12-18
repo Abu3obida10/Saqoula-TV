@@ -36,6 +36,7 @@ import androidx.tv.material3.Text
 import coil.compose.AsyncImage
 import com.saqoula.tv.data.GameLineup
 import com.saqoula.tv.data.LineupPlayer
+import com.saqoula.tv.data.normalizeArabic
 import com.saqoula.tv.ui.theme.CardNavy
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Line
@@ -61,11 +62,19 @@ private val NumberInk = Color(0xFF10231C)
 private val PitchHeight = 356.dp
 private val PlayerCircle = 40.dp
 
+/** علامات لاعب واحد: عدد أهدافه وعدد الأسيستات من أحداث المباراة. */
+data class LineupMark(
+    val goals: Int = 0,
+    val assists: Int = 0,
+)
+
 @Composable
 fun LineupPitchCard(
     lineup: GameLineup,
     homeName: String,
     awayName: String,
+    homeMarks: Map<String, LineupMark> = emptyMap(),
+    awayMarks: Map<String, LineupMark> = emptyMap(),
     modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(SaqoulaRadius.M)
@@ -90,6 +99,7 @@ fun LineupPitchCard(
                 players = lineup.home,
                 formation = lineup.homeFormation ?: lineup.formation,
                 bench = lineup.homeBench,
+                marks = homeMarks,
                 accent = Gold,
                 attackUp = true,
             )
@@ -100,6 +110,7 @@ fun LineupPitchCard(
                 players = lineup.away,
                 formation = lineup.awayFormation ?: lineup.formation,
                 bench = lineup.awayBench,
+                marks = awayMarks,
                 accent = SoftWhite,
                 attackUp = false,
             )
@@ -113,11 +124,14 @@ private fun PitchTeamBlock(
     players: List<LineupPlayer>,
     formation: String?,
     bench: List<LineupPlayer>,
+    marks: Map<String, LineupMark> = emptyMap(),
     accent: Color,
     attackUp: Boolean,
 ) {
-    val lines = formationLines(players, formation)
-    val ordered = if (attackUp) lines.reversed() else lines
+    val plan = androidx.compose.runtime.remember(players, formation) {
+        buildPitchPlan(players, formation)
+    }
+    val ordered = if (attackUp) plan.rows.reversed() else plan.rows
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -134,12 +148,13 @@ private fun PitchTeamBlock(
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
             )
-            val plan = formation?.trim().orEmpty()
-            if (plan.isNotEmpty()) {
+            val planLabel = plan.label
+            if (!planLabel.isNullOrBlank()) {
                 Text(
-                    text = plan,
-                    color = SoftWhite.copy(alpha = 0.75f),
+                    text = "الخطة " + planLabel,
+                    color = SoftWhite.copy(alpha = 0.85f),
                     fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
             }
@@ -161,7 +176,7 @@ private fun PitchTeamBlock(
                         horizontalArrangement = Arrangement.SpaceEvenly,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        row.forEach { player -> PlayerOnPitch(player) }
+                        row.forEach { player -> PlayerOnPitch(player, markFor(player, marks)) }
                     }
                 }
             }
@@ -173,17 +188,31 @@ private fun PitchTeamBlock(
 }
 
 @Composable
-private fun PlayerOnPitch(player: LineupPlayer) {
+private fun PlayerOnPitch(player: LineupPlayer, mark: LineupMark?) {
     val name = player.displayName.ifBlank { "لاعب" }
     val shown = shortPlayerName(name)
     val photo = player.image?.trim().orEmpty()
     val numberText = player.number?.toString().orEmpty()
     val nameSize = playerNameSize(shown)
+    val markLine = markText(mark)
     Column(
         modifier = Modifier.width(116.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
+        Box(modifier = Modifier.height(12.dp), contentAlignment = Alignment.Center) {
+            if (markLine.isNotEmpty()) {
+                Text(
+                    text = markLine,
+                    color = Gold,
+                    fontSize = 9.sp,
+                    lineHeight = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
+        }
         Box(modifier = Modifier.size(PlayerCircle)) {
             Box(
                 modifier = Modifier
@@ -243,6 +272,37 @@ private fun PlayerOnPitch(player: LineupPlayer) {
             modifier = Modifier.fillMaxWidth(),
         )
     }
+}
+
+/** «⚽» أو «⚽×2» مع «👟» لصاحب الأسيست (جزمة كورة) — والاتنين لو الاتنين. */
+private fun markText(mark: LineupMark?): String {
+    if (mark == null) return ""
+    val parts = mutableListOf<String>()
+    if (mark.goals > 0) parts += if (mark.goals > 1) "⚽×${mark.goals}" else "⚽"
+    if (mark.assists > 0) parts += if (mark.assists > 1) "👟×${mark.assists}" else "👟"
+    return parts.joinToString(" ")
+}
+
+private fun markFor(player: LineupPlayer, marks: Map<String, LineupMark>): LineupMark? {
+    if (marks.isEmpty()) return null
+    val keys = listOfNotNull(player.displayName, player.name, player.nameAr)
+        .map { normalizeArabic(it) }
+        .filter { it.isNotEmpty() }
+        .distinct()
+    keys.forEach { key ->
+        val hit = marks[key]
+        if (hit != null && (hit.goals > 0 || hit.assists > 0)) return hit
+    }
+    keys.forEach { key ->
+        if (key.length >= 4) {
+            val hit = marks.entries.firstOrNull { (name, mark) ->
+                (mark.goals > 0 || mark.assists > 0) && name.length >= 4 &&
+                    (name == key || name.contains(key) || key.contains(name))
+            }
+            if (hit != null) return hit.value
+        }
+    }
+    return null
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -334,59 +394,145 @@ private fun DrawScope.drawPitch() {
     drawCircle(PitchLineColor, spot, Offset(midX, bottom - boxHeight * 0.68f))
 }
 
-/** صفوف الخطة من أول حارس المرمى لآخر خط هجوم. */
-private fun formationLines(
-    players: List<LineupPlayer>,
-    formation: String?,
-): List<List<LineupPlayer>> {
+private data class PitchPlan(
+    val label: String?,
+    val rows: List<List<LineupPlayer>>,
+)
+
+/**
+ * صفوف الخطة من أول حارس المرمى لآخر خط هجوم + اسم الخطة المعروض.
+ * الترتيب بيعتمد على الخطة (4-3-3 …) ومركز كل لاعب ودوره/خطه من المصدر،
+ * ولو الخطة ناقصة بتتستنتج من عدد المدافعين والوسط والمهاجمين (GK=1, DEF, MID, FWD).
+ */
+private fun buildPitchPlan(players: List<LineupPlayer>, formation: String?): PitchPlan {
     val starters = players.take(11)
-    if (starters.isEmpty()) return emptyList()
-    val keeperIndex = starters.indexOfFirst { positionGroup(it.position) == 0 }
+    if (starters.isEmpty()) return PitchPlan(null, emptyList())
+    val keeperIndex = starters.indexOfFirst { zoneOf(it) == 0 }
     val keeper = starters.getOrNull(keeperIndex) ?: starters.first()
-    val skipIndex = if (keeperIndex >= 0) keeperIndex else 0
-    val rest = starters.filterIndexed { index, _ -> index != skipIndex }
-    if (rest.isEmpty()) return listOf(listOf(keeper))
+    val keeperPos = if (keeperIndex >= 0) keeperIndex else 0
+    val outfield = starters.filterIndexed { index, _ -> index != keeperPos }
+    if (outfield.isEmpty()) return PitchPlan("1", listOf(listOf(keeper)))
 
-    val counts = formation
-        ?.split('-', '–', '—', ' ')
-        ?.mapNotNull { it.trim().toIntOrNull() }
-        ?.filter { it > 0 }
-        .orEmpty()
-    if (counts.size in 1..4 && counts.sum() == rest.size) {
-        val lines = mutableListOf<List<LineupPlayer>>()
-        var start = 0
-        counts.forEach { count ->
-            lines += rest.subList(start, start + count)
-            start += count
+    val zones = outfield.map { zoneOf(it) }
+    val defs = outfield.filterIndexed { index, _ -> zones[index] == 1 }.sortedBy { sideOf(it) }
+    val fwds = outfield.filterIndexed { index, _ -> zones[index] == 3 }.sortedBy { sideOf(it) }
+    val mids = outfield.filterIndexed { index, _ -> zones[index] != 1 && zones[index] != 3 }
+        .sortedWith(compareBy({ midDepthRank(it) }, { sideOf(it) }))
+    val allUnknown = defs.isEmpty() && fwds.isEmpty()
+
+    val supplied = parseFormation(formation)?.takeIf { it.sum() == outfield.size }
+    val counts = supplied ?: when {
+        allUnknown -> defaultCounts(outfield.size)
+        else -> {
+            val inferred = listOfNotNull(
+                defs.size.takeIf { it > 0 },
+                mids.size.takeIf { it > 0 },
+                fwds.size.takeIf { it > 0 },
+            )
+            if (inferred.isNotEmpty() && inferred.sum() == outfield.size) inferred
+            else defaultCounts(outfield.size)
         }
-        return listOf(listOf(keeper)) + lines
+    }
+    val planLabel = counts.joinToString("-")
+
+    if (counts.size <= 1) {
+        val row = (defs + mids + fwds).sortedBy { sideOf(it) }
+        return PitchPlan(planLabel, listOf(listOf(keeper), row))
     }
 
-    val defenders = rest.filter { positionGroup(it.position) == 1 }.toMutableList()
-    val midfielders = rest.filter { positionGroup(it.position) == 2 }.toMutableList()
-    val forwards = rest.filter { positionGroup(it.position) == 3 }.toMutableList()
-    val unknown = rest.filter { positionGroup(it.position) !in 1..3 }
-    if (defenders.isEmpty() && midfielders.isEmpty() && forwards.isEmpty()) {
-        val lines = mutableListOf<List<LineupPlayer>>()
-        var start = 0
-        defaultCounts(rest.size).forEach { count ->
-            lines += rest.subList(start, start + count)
-            start += count
+    val rows = MutableList(counts.size) { mutableListOf<LineupPlayer>() }
+    val defsLeft = defs.toMutableList()
+    val defNeed = counts.first()
+    while (rows[0].size < defNeed && defsLeft.isNotEmpty()) rows[0] += defsLeft.removeAt(0)
+
+    val last = counts.size - 1
+    val fwdsLeft = fwds.toMutableList()
+    val fwdNeed = counts.last()
+    while (rows[last].size < fwdNeed && fwdsLeft.isNotEmpty()) rows[last] += fwdsLeft.removeAt(0)
+
+    val middle = (mids + defsLeft + fwdsLeft)
+        .sortedWith(compareBy({ midDepthRank(it) }, { sideOf(it) }))
+    var cursor = 0
+    for (rowIndex in 1 until last) {
+        val need = counts[rowIndex]
+        while (rows[rowIndex].size < need && cursor < middle.size) {
+            rows[rowIndex] += middle[cursor]
+            cursor++
         }
-        return listOf(listOf(keeper)) + lines
     }
-    if (unknown.isNotEmpty()) {
-        when {
-            midfielders.isNotEmpty() -> midfielders.addAll(unknown)
-            defenders.isNotEmpty() -> defenders.addAll(unknown)
-            forwards.isNotEmpty() -> forwards.addAll(unknown)
-            else -> forwards.addAll(unknown)
+    while (cursor < middle.size) {
+        val player = middle[cursor]
+        cursor++
+        val target = when (zoneOf(player)) {
+            1 -> 0
+            3 -> last
+            else -> 1.coerceAtMost(last - 1)
         }
+        rows[target].add(player)
     }
-    val rows = listOf(defenders, midfielders, forwards)
+
+    val orderedRows = rows
+        .map { row -> row.sortedBy { sideOf(it) } }
         .filter { it.isNotEmpty() }
-        .map { it.toList() }
-    return listOf(listOf(keeper)) + rows
+    return PitchPlan(planLabel, listOf(listOf(keeper)) + orderedRows)
+}
+
+private fun parseFormation(formation: String?): List<Int>? {
+    val raw = formation?.trim().orEmpty()
+    if (raw.isEmpty()) return null
+    val counts = raw.split('-', '–', '—', ' ', '/')
+        .mapNotNull { it.trim().toIntOrNull() }
+        .filter { it > 0 && it <= 10 }
+    return counts.takeIf { it.isNotEmpty() && it.size <= 4 }
+}
+
+private fun zoneOf(player: LineupPlayer): Int {
+    val byPosition = positionGroup(player.position)
+    if (byPosition in 0..3) return byPosition
+    val role = player.role.orEmpty().lowercase(Locale.ROOT)
+    if (role.isNotEmpty()) {
+        return when {
+            role.contains("goalkeep") || role.contains("keeper") || role.contains("حارس") -> 0
+            role.contains("back") || role.contains("defend") || role.contains("دفاع") -> 1
+            role.contains("midfield") || role.contains("middle") || role.contains("وسط") -> 2
+            role.contains("forward") || role.contains("striker") || role.contains("winger") ||
+                role.contains("attack") || role.contains("هجوم") || role.contains("مهاجم") -> 3
+            else -> -1
+        }
+    }
+    val line = player.line ?: return -1
+    return when {
+        line <= 1 -> 0
+        line == 2 -> 1
+        line == 3 || line == 4 -> 2
+        else -> 3
+    }
+}
+
+private fun midDepthRank(player: LineupPlayer): Int {
+    val role = player.role.orEmpty().lowercase(Locale.ROOT)
+    val fromRole = when {
+        role.contains("defensive") || role.contains("holding") || role.contains("anchor") -> 0
+        role.contains("attacking") || role.contains("offensive") -> 3
+        role.contains("central") || role.contains("midfield") -> 1
+        role.isEmpty() -> null
+        else -> 2
+    }
+    val fromDepth = player.fieldY?.let { (it / 20f).toInt().coerceIn(0, 5) }
+    val fromLine = player.line?.let { (it - 2).coerceIn(0, 4) }
+    return fromDepth ?: fromRole ?: fromLine ?: 2
+}
+
+private fun sideOf(player: LineupPlayer): Float {
+    player.fieldX?.let { value ->
+        if (value in 0f..100f) return value
+    }
+    val role = player.role.orEmpty().lowercase(Locale.ROOT)
+    return when {
+        role.contains("left") || role.contains("أيسر") || role.contains("يسار") -> 20f
+        role.contains("right") || role.contains("أيمن") || role.contains("يمين") -> 80f
+        else -> 50f
+    }
 }
 
 private fun defaultCounts(outfield: Int): List<Int> = when {
@@ -394,11 +540,11 @@ private fun defaultCounts(outfield: Int): List<Int> = when {
     outfield == 1 -> listOf(1)
     outfield == 2 -> listOf(1, 1)
     outfield == 3 -> listOf(1, 1, 1)
-    outfield == 4 -> listOf(2, 1, 1)
-    outfield == 5 -> listOf(2, 2, 1)
-    outfield == 6 -> listOf(2, 2, 2)
-    outfield == 7 -> listOf(3, 2, 2)
-    outfield == 8 -> listOf(3, 3, 2)
+    outfield == 4 -> listOf(3, 1)
+    outfield == 5 -> listOf(3, 1, 1)
+    outfield == 6 -> listOf(3, 2, 1)
+    outfield == 7 -> listOf(4, 2, 1)
+    outfield == 8 -> listOf(4, 3, 1)
     outfield == 9 -> listOf(4, 3, 2)
     else -> listOf(4, 4, (outfield - 8).coerceAtLeast(1))
 }

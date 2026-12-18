@@ -67,6 +67,8 @@ data class MatchEventsFeed(
     val homeScore: Int?,
     val awayScore: Int?,
     val events: List<MatchEvent>,
+    /** 0.90.20: التشكيلة الأساسية والبدلاء من نفس رد المصدر (Away/Home formation). */
+    val lineup: GameLineup? = null,
 ) {
     /** المباراة شغالة دلوقتي (1st Half / 2nd Half / Halftime). */
     val isLive: Boolean get() = statusGroup == 3
@@ -84,6 +86,9 @@ object MatchEventsRepository {
     private const val TYPE_PENALTY_MISS = 6
     private const val TYPE_SUBSTITUTION = 1000
 
+    private const val STATUS_STARTING = 1
+    private const val STATUS_SUBSTITUTE = 2
+
     fun parse(text: String, requestedGameId: String? = null): MatchEventsFeed? {
         val body = text.trim()
         if (body.isEmpty()) return null
@@ -95,7 +100,8 @@ object MatchEventsRepository {
         val awayId = away.optLong("id", -1L)
         if (homeId <= 0L || awayId <= 0L) return null
 
-        val names = memberNames(game.optJSONArray("members"))
+        val memberTable = memberTable(game.optJSONArray("members"))
+        val names = memberTable.mapValues { it.value.first }
         val events = mutableListOf<MatchEvent>()
         val raw = game.optJSONArray("events")
         if (raw != null) {
@@ -114,6 +120,7 @@ object MatchEventsRepository {
             homeScore = scoreOf(home),
             awayScore = scoreOf(away),
             events = events.sortedBy { it.order },
+            lineup = readLineup(home, away, memberTable),
         )
     }
 
@@ -127,18 +134,89 @@ object MatchEventsRepository {
         return if (score >= 0.0) score.toInt() else null
     }
 
-    private fun memberNames(members: JSONArray?): Map<Long, String> {
+    /** id اللاعب → (الاسم، رقم القميص). */
+    private fun memberTable(members: JSONArray?): Map<Long, Pair<String, Int?>> {
         if (members == null) return emptyMap()
-        val names = HashMap<Long, String>(members.length())
+        val table = HashMap<Long, Pair<String, Int?>>(members.length())
         for (index in 0 until members.length()) {
             val member = members.optJSONObject(index) ?: continue
             val id = member.optLong("id", -1L)
             if (id <= 0L) continue
             val name = member.optString("name").trim()
                 .ifBlank { member.optString("shortName").trim() }
-            if (name.isNotBlank()) names[id] = name
+            val number = member.optInt("jerseyNumber", -1).takeIf { it > 0 }
+            if (name.isNotBlank()) table[id] = name to number
         }
-        return names
+        return table
+    }
+
+    private fun readLineup(
+        home: JSONObject,
+        away: JSONObject,
+        members: Map<Long, Pair<String, Int?>>,
+    ): GameLineup? {
+        val homeBlock = readSide(home.optJSONObject("lineups"), members)
+        val awayBlock = readSide(away.optJSONObject("lineups"), members)
+        val homeStarters = homeBlock?.first.orEmpty()
+        val awayStarters = awayBlock?.first.orEmpty()
+        if (homeStarters.isEmpty() && awayStarters.isEmpty()) return null
+        val homeFormation = homeBlock?.third
+        val awayFormation = awayBlock?.third
+        return GameLineup(
+            formation = homeFormation ?: awayFormation,
+            home = homeStarters,
+            away = awayStarters,
+            homeBench = homeBlock?.second.orEmpty(),
+            awayBench = awayBlock?.second.orEmpty(),
+            homeFormation = homeFormation,
+            awayFormation = awayFormation,
+        )
+    }
+
+    /** (الأساسيين، البدلاء، الخطة) لفريق واحد من كتلة lineups. */
+    private fun readSide(
+        lineups: JSONObject?,
+        members: Map<Long, Pair<String, Int?>>,
+    ): Triple<List<LineupPlayer>, List<LineupPlayer>, String?>? {
+        if (lineups == null) return null
+        val formation = lineups.optString("formation").trim().ifBlank { null }
+        val starters = mutableListOf<LineupPlayer>()
+        val bench = mutableListOf<LineupPlayer>()
+        val array = lineups.optJSONArray("members") ?: return Triple(emptyList(), emptyList(), formation)
+        for (index in 0 until array.length()) {
+            val member = array.optJSONObject(index) ?: continue
+            val status = member.optInt("status", 0)
+            if (status != STATUS_STARTING && status != STATUS_SUBSTITUTE) continue
+            val id = member.optLong("id", -1L)
+            val info = members[id]
+            val rawName = info?.first
+                ?: member.optString("name").trim().ifBlank { null }
+                ?: continue
+            val position = member.optJSONObject("position")?.optString("shortName")?.trim()
+                ?.ifBlank { null }
+            val role = member.optJSONObject("formation")?.optString("shortName")?.trim()
+                ?.ifBlank { null }
+            val yard = member.optJSONObject("yardFormation")
+            val line = yard?.optInt("line", -1)?.takeIf { it > 0 }
+            val fieldPosition = yard?.optInt("fieldPosition", -1)?.takeIf { it > 0 }
+            val fieldSide = yard?.optInt("fieldSide", -1)?.takeIf { it >= 0 }?.toFloat()
+            val fieldLine = yard?.optInt("fieldLine", -1)?.takeIf { it >= 0 }?.toFloat()
+            val ranking = member.optDouble("ranking", -1.0).takeIf { it > 0.0 }
+            val player = LineupPlayer(
+                name = rawName,
+                nameAr = if (hasArabicLetters(rawName)) rawName else null,
+                number = info?.second,
+                position = position,
+                rating = ranking,
+                image = null,
+                role = role,
+                line = line,
+                fieldX = fieldSide ?: fieldPosition?.toFloat(),
+                fieldY = fieldLine,
+            )
+            if (status == STATUS_STARTING) starters += player else bench += player
+        }
+        return Triple(starters, bench, formation)
     }
 
     private fun readEvent(
