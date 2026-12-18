@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-17T22:13:05+02:00",
- "count": 14,
+ "updated_at": "2026-12-18T02:04:32+02:00",
+ "count": 17,
  "note": "أخبار X الرياضية الخام (source_kind=x) — بتتدمج في news.json",
  "items": [
   {
@@ -240,6 +240,66 @@
    "cat": "news",
    "fingerprint": "671356cdddc5d7bf",
    "lang": "en"
+  },
+  {
+   "title": "HUGE shock at the World Darts Championship 🤯",
+   "summary": "HUGE shock at the World Darts Championship 🤯\n\nWorld number three Gerwyn Price is out after a 3-2 loss to Raymond Smith in the first round ❌\n\n#BBCDarts",
+   "body": "HUGE shock at the World Darts Championship 🤯\n\nWorld number three Gerwyn Price is out after a 3-2 loss to Raymond Smith in the first round ❌\n\n#BBCDarts",
+   "full_text": "HUGE shock at the World Darts Championship 🤯\n\nWorld number three Gerwyn Price is out after a 3-2 loss to Raymond Smith in the first round ❌\n\n#BBCDarts",
+   "image": "docs/assets/x/BBCSport/2133687412903563666.jpg",
+   "source": "BBCSport",
+   "source_kind": "x",
+   "account": "BBCSport",
+   "tweet_id": "2133687412903563666",
+   "link": "https://x.com/BBCSport/status/2133687412903563666",
+   "url": "https://x.com/BBCSport/status/2133687412903563666",
+   "published_at": "2026-12-18T00:14:55+02:00",
+   "cat": "news",
+   "fingerprint": "ff797e75abcca612",
+   "lang": "en",
+   "title_ar": "صدمة كبيرة في بطولة العالم للرمي بالسهام 🤯",
+   "body_ar": "صدمة كبيرة في بطولة العالم للدارتس 🤯 خرج المصنف الثالث عالميًا جيروين برايس بعد خسارته 3-2 أمام رايموند سميث في الجولة الأولى ❌ #BBCDarts",
+   "summary_ar": "صدمة كبيرة في بطولة العالم للدارتس 🤯 خرج المصنف الثالث عالميًا جيروين برايس بعد خسارته 3-2 أمام رايموند سميث في الجولة الأولى ❌ #BBCDarts"
+  },
+  {
+   "title": "Brighton secure a top-eight finish in the Conference League ✅",
+   "summary": "Brighton secure a top-eight finish in the Conference League ✅\n\nIt's straight into the last 16 for the Seagulls 👏",
+   "body": "Brighton secure a top-eight finish in the Conference League ✅\n\nIt's straight into the last 16 for the Seagulls 👏",
+   "full_text": "Brighton secure a top-eight finish in the Conference League ✅\n\nIt's straight into the last 16 for the Seagulls 👏",
+   "image": "docs/assets/x/BBCSport/2133684822275154277.jpg",
+   "source": "BBCSport",
+   "source_kind": "x",
+   "account": "BBCSport",
+   "tweet_id": "2133684822275154277",
+   "link": "https://x.com/BBCSport/status/2133684822275154277",
+   "url": "https://x.com/BBCSport/status/2133684822275154277",
+   "published_at": "2026-12-18T00:04:38+02:00",
+   "cat": "news",
+   "fingerprint": "2c958c49f4874045",
+   "lang": "en",
+   "title_ar": "برايتون يضمن إنهاء الموسم ضمن المراكز الثمانية الأولى في دوري المؤتمر ✅",
+   "body_ar": "يضمن برايتون إنهاء الموسم ضمن المراكز الثمانية الأولى في دوري المؤتمر ✅ يتأهل \"الطائر النورس\" مباشرة إلى دور الـ 16 👏",
+   "summary_ar": "يضمن برايتون إنهاء الموسم ضمن المراكز الثمانية الأولى في دوري المؤتمر ✅ يتأهل \"الطائر النورس\" مباشرة إلى دور الـ 16 👏"
+  },
+  {
+   "title": "Liam Livingstone has announced his retirement from the IPL.",
+   "summary": "Liam Livingstone has announced his retirement from the IPL.",
+   "body": "Liam Livingstone has announced his retirement from the IPL.",
+   "full_text": "Liam Livingstone has announced his retirement from the IPL.",
+   "image": "docs/assets/x/BBCSport/2133627676439314930.jpg",
+   "source": "BBCSport",
+   "source_kind": "x",
+   "account": "BBCSport",
+   "tweet_id": "2133627676439314930",
+   "link": "https://x.com/BBCSport/status/2133627676439314930",
+   "url": "https://x.com/BBCSport/status/2133627676439314930",
+   "published_at": "2026-12-17T20:17:33+02:00",
+   "cat": "news",
+   "fingerprint": "193c41741aa99f94",
+   "lang": "en",
+   "title_ar": "أعلن ليام ليفينغستون اعتزاله من الدوري الهندي الممتاز للكريكيت.",
+   "body_ar": "أعلن ليام ليفينغستون اعتزاله من الدوري الهندي الممتاز للكريكيت.",
+   "summary_ar": "أعلن ليام ليفينغستون اعتزاله من الدوري الهندي الممتاز للكريكيت."
   }
  ]
 }
