@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-15T20:15:06.793978+02:00",
+  "updated_at": "2026-12-18T11:21:42+02:00",
   "verdict": "كل الأوقات مكتوبة ISO بمنطقة صريحة (UTC+02:00) ومفيش ولا وقت محلي بدون منطقة، فالتطبيق بيحوّلها للقاهرة صح. اتضاف kickoff_utc (UTC مع Z) لكل مباراة عشان ما يبقاش فيه اعتماد على شكل المصدر.",
   "files": [
     {
       "file": "fixtures.json",
-      "entries": 109,
-      "aware_iso": 109,
+      "entries": 135,
+      "aware_iso": 135,
       "naive_local_fixed": 0,
       "unparsable": 0,
       "offset_mismatch": 0,
@@ -40,8 +40,8 @@
     }
   ],
   "totals": {
-    "entries": 195,
-    "aware_iso": 195,
+    "entries": 221,
+    "aware_iso": 221,
     "naive_local_fixed": 0,
     "unparsable": 0,
     "offset_mismatch": 0

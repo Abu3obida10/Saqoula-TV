@@ -207,3 +207,102 @@ def find_match(entry: dict, candidates: list[dict], home_field: str, away_field:
     if len(hits) > 1:
         return None, f"{len(hits)} مرشحين مطابقين"
     return hits[0], "ok"
+
+
+# ---------------------------------------------------------------- مطابقة مرنة للمباريات (ESPN ↔ الباقي)
+CLUB_STOP = {
+    "fc", "cf", "sc", "ac", "afc", "ssc", "cd", "ca", "cs", "sk", "fk", "if", "bk",
+    "club", "football", "futbol", "calcio", "the", "de", "du", "et",
+}
+
+CLUB_ALIASES = {
+    "al faysaly": "faisaly", "faysaly": "faisaly", "al faisaly": "faisaly", "faisaly": "faisaly",
+    "al taawoun": "taawoun", "taawoun": "taawoun",
+    "sv elversberg": "elversberg", "sv 07 elversberg": "elversberg", "elversberg": "elversberg",
+    "hamburg sv": "hamburg", "hamburger sv": "hamburg", "hamburg": "hamburg",
+    "afc bournemouth": "bournemouth", "bournemouth": "bournemouth",
+    "coventry city": "coventry", "coventry": "coventry",
+    "club africain": "club africain", "club africain tunis": "club africain",
+    "maghreb as de fes": "maghreb fes", "maghreb fes": "maghreb fes",
+    "horoya": "horoya", "horoya ac": "horoya",
+    "as far": "as far rabat", "as far rabat": "as far rabat",
+    "azam fc": "azam", "azam": "azam",
+    "brighton and hove albion": "brighton", "brighton": "brighton",
+    "ipswich town": "ipswich", "ipswich": "ipswich",
+    "sc freiburg": "freiburg", "freiburg": "freiburg",
+    "vfb stuttgart": "stuttgart", "stuttgart": "stuttgart",
+    "colombe sportiv du dja et lobo": "colombe", "colombe": "colombe",
+    "orlando pirates": "orlando pirates",
+    "1 fc union berlin": "union berlin", "union berlin": "union berlin",
+    "tsg hoffenheim": "hoffenheim", "hoffenheim": "hoffenheim",
+    "usm alger": "usm alger",
+    "club sportif sfaxien": "sfaxien", "cs sfaxien": "sfaxien",
+    "al riyadh": "riyadh", "al riyadh sc": "riyadh",
+    "al hilal": "hilal", "al hilal riyadh": "hilal",
+    "al ittihad": "ittihad", "ittihad jeddah": "ittihad", "al ittihad jeddah": "ittihad",
+    "al shabab": "shabab", "al shabab riyadh": "shabab",
+    "esperance sportive de tunis": "esperance", "esperance st": "esperance",
+    "petro de luanda": "petro luanda", "petro luanda": "petro luanda",
+    "mainz": "mainz", "mainz 05": "mainz", "1 fsv mainz 05": "mainz",
+    "fc cologne": "koln", "cologne": "koln", "1 fc koln": "koln",
+    "real bamako": "real bamako", "as real bamako": "real bamako",
+    "associacao black bulls": "black bulls", "black bulls maputo": "black bulls", "black bulls": "black bulls",
+    "deportivo": "deportivo", "deportivo a coruna": "deportivo",
+    "real madrid": "real madrid",
+    "ajax amsterdam": "ajax", "ajax": "ajax",
+    "as monaco": "monaco", "monaco": "monaco",
+    "braga": "braga", "sc braga": "braga",
+    "egnatia": "egnatia", "kf egnatia": "egnatia",
+    "fc lugano": "lugano", "lugano": "lugano",
+    "sint truidense": "sint truidense", "stvv": "sint truidense",
+    "fc midtjylland": "midtjylland", "midtjylland": "midtjylland",
+    "hnk hajduk split": "hajduk split", "hajduk split": "hajduk split",
+    "fc nordsjælland": "nordsjaelland", "fc nordsjaelland": "nordsjaelland", "nordsjaelland": "nordsjaelland", "nordsjælland": "nordsjaelland",
+    "kups kuopio": "kups", "kups": "kups",
+    "inter d escaldes": "inter escaldes", "inter escaldes": "inter escaldes",
+    "agf": "aarhus", "aarhus": "aarhus",
+    "pafos": "pafos", "pafos fc": "pafos",
+    "heart of midlothian": "hearts", "hearts": "hearts",
+    "red star belgrade": "crvena zvezda", "fk crvena zvezda": "crvena zvezda", "crvena zvezda": "crvena zvezda",
+    "universitatea craiova": "universitatea craiova", "cs universitatea craiova": "universitatea craiova",
+    "f c københavn": "copenhagen", "fc københavn": "copenhagen", "fc copenhagen": "copenhagen", "copenhagen": "copenhagen",
+    "abha": "abha", "abha club": "abha",
+    "al ahli": "ahli", "al ahli jeddah": "ahli", "ahli jeddah": "ahli",
+    "al ettifaq": "ettifaq",
+    "al fayha": "fayha", "al feiha": "fayha",
+    "al nassr": "nassr", "al nassr fc riyadh": "nassr", "al nassr riyadh": "nassr",
+    "al hazem": "hazm", "al hazm": "hazm",
+    "al qadsiah": "qadisiya", "al qadisiya": "qadisiya", "qadisiya": "qadisiya",
+    "neom sc": "neom", "neom": "neom",
+    "vancouver whitecaps": "vancouver whitecaps",
+    "new england revolution": "new england revolution",
+}
+
+
+def club_key(name: str | None) -> str:
+    flat = norm(name)
+    if not flat:
+        return ""
+    if flat in CLUB_ALIASES:
+        return CLUB_ALIASES[flat]
+    parts = [tok for tok in flat.split() if tok not in CLUB_STOP]
+    joined = " ".join(parts)
+    if joined in CLUB_ALIASES:
+        return CLUB_ALIASES[joined]
+    if len(parts) > 1 and parts[0] in ("al", "el"):
+        without = " ".join(parts[1:])
+        if without in CLUB_ALIASES:
+            return CLUB_ALIASES[without]
+        return without
+    return joined
+
+
+def clubs_match(left: str | None, right: str | None) -> bool:
+    a, b = club_key(left), club_key(right)
+    if not a or not b:
+        return same_team(left, right)
+    if a == b:
+        return True
+    if len(a) >= 5 and len(b) >= 5 and difflib.SequenceMatcher(None, a, b).ratio() >= 0.88:
+        return True
+    return False

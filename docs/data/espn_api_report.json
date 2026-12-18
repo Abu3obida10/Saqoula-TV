@@ -191,15 +191,17 @@
   "fixtures": {
     "updated": 18,
     "added": 0,
-    "total": 93
+    "total": 135
   },
   "upcoming": {
     "updated": 16,
-    "added": 0
+    "added": 0,
+    "total": 128
   },
   "results": {
     "updated": 14,
-    "added": 0
+    "added": 0,
+    "total": 125
   },
   "summaries": {
     "requested": 80,
@@ -228,5 +230,13 @@
   "officials": {
     "calls": 12,
     "ok": 0
+  },
+  "dedupe": {
+    "updated_at": "2026-12-18T11:21:42+02:00",
+    "removed_espn_duplicates": 42,
+    "duplicates_remaining": 0,
+    "ar_filled": 4,
+    "attendance_zero_removed": 129,
+    "commentator_ghm_nulled": 3
   }
 }

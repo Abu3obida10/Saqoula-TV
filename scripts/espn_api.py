@@ -20,7 +20,7 @@ import argparse, datetime as dt, gzip, json, pathlib, sys, urllib.error, urllib.
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from preserve_fields import merge_by_game_id  # noqa: E402
-from team_match import find_match, same_team  # noqa: E402
+from team_match import find_match, same_team, clubs_match  # noqa: E402
 from team_names import team_name_ar  # noqa: E402
 from venue_names import venue_name_ar  # noqa: E402
 try:
@@ -38,6 +38,7 @@ GAME_DETAILS = DATA_DIR / "game_details.json"
 ESPN_STANDINGS = DATA_DIR / "espn_standings.json"
 ESPN_TEAMS = DATA_DIR / "espn_teams.json"
 REPORT = DATA_DIR / "espn_api_report.json"
+MATCH_WINDOW_MINUTES = 20
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 SITE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 CORE = "https://site.api.espn.com/apis/v2/sports/soccer"
@@ -193,7 +194,7 @@ def parse_scoreboard(payload: object, slug: str) -> list[dict]:
             "home_score": sides["home"]["score"], "away_score": sides["away"]["score"],
             "kickoff": ko.isoformat() if ko else None, "status": status, "minute": minute if status == "live" else None,
             "venue": clean(venue.get("fullName")),
-            "attendance": comp.get("attendance") if isinstance(comp.get("attendance"), int) else None,
+            "attendance": comp.get("attendance") if isinstance(comp.get("attendance"), int) and comp.get("attendance") > 0 else None,
         })
     return events
 
@@ -297,21 +298,39 @@ def parse_summary(payload: object, ev: dict) -> dict:
         "lineups": {"home": hs, "away": as_, "formation_home": hf, "formation_away": af, "subs_home": hsub, "subs_away": asub},
         "goals": goals, "referee": referee, "venue": venue,
         "venue_ar": venue_name_ar(venue) if venue else None,
-        "attendance": att if isinstance(att, int) else None,
+        "attendance": att if isinstance(att, int) and att > 0 else None,
     }
 
 
 def find_fixture(ev: dict, entries: list[dict], tz) -> dict | None:
-    for e in entries:
-        if isinstance(e, dict) and (clean(str(e.get("espn_id") or "")) == ev["espn_id"] or str(e.get("game_id")) == str(ev["espn_id"])):
-            return e
+    """المباراة الموجودة بنفس الفريقين ووقت الانطلاق (±20 دقيقة بتوقيت القاهرة)."""
+    ev_id = str(ev.get("espn_id") or "")
+    if ev_id:
+        for e in entries:
+            if isinstance(e, dict) and (clean(str(e.get("espn_id") or "")) == ev_id or str(e.get("game_id")) == f"espn-{ev_id}"):
+                return e
     ko = parse_iso(ev.get("kickoff"))
     if ko is None:
         return None
-    day = (in_cairo(ko, tz) or ko).date()
-    cands = [e for e in entries if isinstance(e, dict) and parse_iso(e.get("kickoff")) is not None and (in_cairo(parse_iso(e.get("kickoff")), tz)).date() == day]
-    hit, _ = find_match(ev, cands, "home", "away", "home", "away")
-    return hit
+    ko_c = in_cairo(ko, tz)
+    hits = []
+    for e in entries:
+        if not isinstance(e, dict):
+            continue
+        ek = parse_iso(e.get("kickoff"))
+        if ek is None:
+            continue
+        if abs((in_cairo(ek, tz) - ko_c).total_seconds()) > MATCH_WINDOW_MINUTES * 60:
+            continue
+        if clubs_match(ev.get("home"), e.get("home")) and clubs_match(ev.get("away"), e.get("away")):
+            hits.append(e)
+    if len(hits) == 1:
+        return hits[0]
+    if len(hits) > 1:
+        non_espn = [h for h in hits if not (str(h.get("game_id") or "").startswith("espn-") or h.get("source") == "espn")]
+        pool = non_espn or hits
+        return max(pool, key=lambda h: sum(1 for v in h.values() if v not in (None, "", [], {})))
+    return None
 
 
 def apply_event(e: dict, ev: dict, detail: dict | None) -> bool:
@@ -330,7 +349,9 @@ def apply_event(e: dict, ev: dict, detail: dict | None) -> bool:
     fill("kickoff", ev.get("kickoff"))
     fill("venue", ev.get("venue"))
     fill("venue_ar", venue_name_ar(e.get("venue") or ev.get("venue")))
-    fill("attendance", ev.get("attendance"))
+    _att = ev.get("attendance")
+    if isinstance(_att, int) and _att > 0:
+        fill("attendance", _att)
     st = ev.get("status")
     if st and st != "scheduled":
         for k, v in (("status", st), ("minute", ev.get("minute")), ("home_score", ev.get("home_score")), ("away_score", ev.get("away_score"))):
@@ -341,10 +362,14 @@ def apply_event(e: dict, ev: dict, detail: dict | None) -> bool:
         if detail.get("lineups_available") and not e.get("lineups_available"):
             e["lineups_available"], e["lineups"], e["lineup_source"] = True, detail["lineups"], "espn"
             changed = True
-        for k in ("referee", "venue", "venue_ar", "attendance"):
+        for k in ("referee", "venue", "venue_ar"):
             if e.get(k) in (None, "") and detail.get(k) not in (None, ""):
                 e[k] = detail[k]
                 changed = True
+        _datt = detail.get("attendance")
+        if e.get("attendance") in (None, "") and isinstance(_datt, int) and _datt > 0:
+            e["attendance"] = _datt
+            changed = True
         if not e.get("goals") and detail.get("goals"):
             e["goals"] = detail["goals"]
             changed = True
@@ -371,7 +396,7 @@ def new_upcoming(ev: dict, now: dt.datetime) -> dict:
 
 def new_result(ev: dict, detail: dict | None) -> dict:
     b = base_entry(ev)
-    return {**b, "status": "finished", "venue": (detail or {}).get("venue") or b["venue"], "venue_ar": (detail or {}).get("venue_ar") or b["venue_ar"], "referee": (detail or {}).get("referee"), "attendance": (detail or {}).get("attendance") or ev.get("attendance"), "channel_ar": None, "goals": (detail or {}).get("goals") or []}
+    return {**b, "status": "finished", "venue": (detail or {}).get("venue") or b["venue"], "venue_ar": (detail or {}).get("venue_ar") or b["venue_ar"], "referee": (detail or {}).get("referee"), "attendance": ((detail or {}).get("attendance") if isinstance((detail or {}).get("attendance"), int) and (detail or {}).get("attendance") > 0 else (ev.get("attendance") if isinstance(ev.get("attendance"), int) and ev.get("attendance") > 0 else None)), "channel_ar": None, "goals": (detail or {}).get("goals") or []}
 
 
 def refresh_counts(doc: dict) -> None:
@@ -853,6 +878,64 @@ def main() -> int:
         write_json(REPORT, report)
     print(f"ESPN API ({mode}): أحداث {len(all_events)} • fixtures +{len(added_ids)}/~{len(updated_ids)} • upcoming +{up_added}/~{up_updated} • results +{res_added}/~{res_updated} • ملخصات {summaries_ok}/{summaries} • ترتيب {st_meta['rows']} • فرق {tm_meta['teams']} • HTTP {statuses} • مرفوض {refused_calls}")
     return 0
+
+
+def _clean_attendance(node) -> bool:
+    changed = False
+    if isinstance(node, dict):
+        for k, v in list(node.items()):
+            if k == "attendance":
+                if not (isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0):
+                    node.pop(k, None)
+                    changed = True
+            elif isinstance(v, (dict, list)):
+                if _clean_attendance(v):
+                    changed = True
+    elif isinstance(node, list):
+        for it in node:
+            if _clean_attendance(it):
+                changed = True
+    return changed
+
+
+def _clean_commentators(node) -> bool:
+    changed = False
+    if isinstance(node, dict):
+        for k, v in list(node.items()):
+            if isinstance(v, str) and "commentator" in str(k).lower():
+                if "غير مدرج" in v:
+                    node[k] = None
+                    changed = True
+            elif isinstance(v, (dict, list)):
+                if _clean_commentators(v):
+                    changed = True
+    elif isinstance(node, list):
+        for it in node:
+            if _clean_commentators(it):
+                changed = True
+    return changed
+
+
+def sanitize_doc(doc) -> bool:
+    changed = _clean_attendance(doc)
+    if _clean_commentators(doc):
+        changed = True
+    return changed
+
+
+_espn_main_impl = main
+
+
+def main() -> int:
+    rc = _espn_main_impl()
+    for path in (FIXTURES, UPCOMING, RESULTS):
+        doc = load_json(path, None)
+        if isinstance(doc, dict) and isinstance(doc.get("matches"), list) and sanitize_doc(doc):
+            write_json(path, doc)
+    gd = load_json(GAME_DETAILS, None)
+    if isinstance(gd, dict) and isinstance(gd.get("games"), dict) and sanitize_doc(gd):
+        write_json(GAME_DETAILS, gd)
+    return rc
 
 
 if __name__ == "__main__":

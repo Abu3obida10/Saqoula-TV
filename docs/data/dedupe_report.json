@@ -1,0 +1,738 @@
+{
+  "updated_at": "2026-12-18T11:21:42+02:00",
+  "rule": "دمج ESPN مع التوأم بالفريقين + وقت الانطلاق ±20 دقيقة (أسماء مرنة/aliases)، الصف الغني يفضل وصف ESPN المكرر يتمسح بعد نقل الحقول الناقصة (espn_id/شعارات).",
+  "files": {
+    "fixtures.json": {
+      "rows_before": 149,
+      "rows_after": 135,
+      "espn_rows_before": 15,
+      "espn_rows_after": 1,
+      "removed_duplicates": 14,
+      "merged_fields_total": 57,
+      "duplicates_remaining": 0,
+      "duplicate_pairs_remaining": [],
+      "ar_filled": [
+        {
+          "game_id": "espn-401938809",
+          "side": "home",
+          "name": "Vancouver Whitecaps",
+          "ar": "فانكوفر وايتكابس"
+        },
+        {
+          "game_id": "espn-401938809",
+          "side": "away",
+          "name": "New England Revolution",
+          "ar": "نيو إنجلاند ريفولوشن"
+        }
+      ],
+      "rows_without_ar_espn": 0,
+      "rows_without_ar_total": 61,
+      "rows_without_channels_espn": 1,
+      "rows_without_channels_total": 62,
+      "attendance_removed": 42,
+      "commentator_ghm_nulled": 3,
+      "size_before": 559053,
+      "size_after": 640642,
+      "pairs": [
+        {
+          "espn_game_id": "espn-401900846",
+          "home": "Al Taawoun",
+          "away": "Al Faisaly",
+          "kickoff": "2026-12-18T14:45:00+00:00",
+          "merged_into": 4789393,
+          "twin_home": "Al Taawoun",
+          "twin_away": "Al Faysaly",
+          "merged_fields": [
+            "espn_id",
+            "home_logo",
+            "away_logo",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932154",
+          "home": "Esperance Sportive de Tunis",
+          "away": "Petro de Luanda",
+          "kickoff": "2026-12-18T19:00:00+00:00",
+          "merged_into": 4886676,
+          "twin_home": "Esperance ST",
+          "twin_away": "Petro Luanda",
+          "merged_fields": [
+            "espn_id",
+            "home_logo",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401884695",
+          "home": "Mainz",
+          "away": "FC Cologne",
+          "kickoff": "2026-12-19T14:30:00+00:00",
+          "merged_into": "openligadb-83278",
+          "twin_home": "1. FSV Mainz 05",
+          "twin_away": "1. FC Köln",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score",
+            "venue"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401878740",
+          "home": "AFC Bournemouth",
+          "away": "Coventry City",
+          "kickoff": "2026-12-19T15:00:00+00:00",
+          "merged_into": 4741951,
+          "twin_home": "Bournemouth",
+          "twin_away": "Coventry",
+          "merged_fields": [
+            "espn_id",
+            "home_logo",
+            "away_logo",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932153",
+          "home": "Club Africain",
+          "away": "MC Alger",
+          "kickoff": "2026-12-19T16:00:00+00:00",
+          "merged_into": 4886675,
+          "twin_home": "Club Africain Tunis",
+          "twin_away": "MC Alger",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932149",
+          "home": "Maghreb As De Fès",
+          "away": "Horoya",
+          "kickoff": "2026-12-19T19:00:00+00:00",
+          "merged_into": 4886671,
+          "twin_home": "Maghreb Fès",
+          "twin_away": "Horoya AC",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932098",
+          "home": "AS FAR",
+          "away": "Azam FC",
+          "kickoff": "2026-12-19T19:00:00+00:00",
+          "merged_into": 4886718,
+          "twin_home": "AS Far Rabat",
+          "twin_away": "Azam FC",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401878739",
+          "home": "Brighton & Hove Albion",
+          "away": "Ipswich Town",
+          "kickoff": "2026-12-20T14:00:00+00:00",
+          "merged_into": 4741948,
+          "twin_home": "Brighton",
+          "twin_away": "Ipswich",
+          "merged_fields": [
+            "espn_id",
+            "home_logo",
+            "away_logo",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932151",
+          "home": "Colombe Sportiv Du Dja Et Lobo",
+          "away": "Orlando Pirates",
+          "kickoff": "2026-12-20T16:00:00+00:00",
+          "merged_into": 4886673,
+          "twin_home": "Colombe",
+          "twin_away": "Orlando Pirates",
+          "merged_fields": [
+            "espn_id",
+            "away_logo",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932097",
+          "home": "Réal Bamako",
+          "away": "Associação Black Bulls",
+          "kickoff": "2026-12-20T16:00:00+00:00",
+          "merged_into": 4886716,
+          "twin_home": "AS Real Bamako",
+          "twin_away": "Black Bulls Maputo",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932115",
+          "home": "USM Alger",
+          "away": "Club Sportif Sfaxien",
+          "kickoff": "2026-12-20T19:00:00+00:00",
+          "merged_into": 4886715,
+          "twin_home": "USM Alger",
+          "twin_away": "CS Sfaxien",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401882763",
+          "home": "Deportivo",
+          "away": "Real Madrid",
+          "kickoff": "2026-12-20T20:00:00+00:00",
+          "merged_into": 4750748,
+          "twin_home": "Deportivo A Coruña",
+          "twin_away": "Real Madrid",
+          "merged_fields": [
+            "espn_id",
+            "home_logo",
+            "away_logo",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401900900",
+          "home": "Al Riyadh",
+          "away": "Al Hilal",
+          "kickoff": "2026-12-21T14:45:00+00:00",
+          "merged_into": 4876161,
+          "twin_home": "Al Riyadh SC",
+          "twin_away": "Al Hilal Riyadh",
+          "merged_fields": [
+            "espn_id",
+            "home_logo",
+            "away_logo",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401900903",
+          "home": "Al Ittihad",
+          "away": "Al Shabab",
+          "kickoff": "2026-12-21T17:00:00+00:00",
+          "merged_into": 4876160,
+          "twin_home": "Ittihad Jeddah",
+          "twin_away": "Al Shabab Riyadh",
+          "merged_fields": [
+            "espn_id",
+            "home_logo",
+            "away_logo",
+            "home_score",
+            "away_score"
+          ]
+        }
+      ]
+    },
+    "fixtures_upcoming.json": {
+      "rows_before": 140,
+      "rows_after": 128,
+      "espn_rows_before": 13,
+      "espn_rows_after": 1,
+      "removed_duplicates": 12,
+      "merged_fields_total": 44,
+      "duplicates_remaining": 0,
+      "duplicate_pairs_remaining": [],
+      "ar_filled": [
+        {
+          "game_id": "espn-401938809",
+          "side": "home",
+          "name": "Vancouver Whitecaps",
+          "ar": "فانكوفر وايتكابس"
+        },
+        {
+          "game_id": "espn-401938809",
+          "side": "away",
+          "name": "New England Revolution",
+          "ar": "نيو إنجلاند ريفولوشن"
+        }
+      ],
+      "rows_without_ar_espn": 0,
+      "rows_without_ar_total": 62,
+      "rows_without_channels_espn": 1,
+      "rows_without_channels_total": 63,
+      "attendance_removed": 36,
+      "commentator_ghm_nulled": 0,
+      "size_before": 346126,
+      "size_after": 395965,
+      "pairs": [
+        {
+          "espn_game_id": "espn-401884695",
+          "home": "Mainz",
+          "away": "FC Cologne",
+          "kickoff": "2026-12-19T14:30:00+00:00",
+          "merged_into": "openligadb-83278",
+          "twin_home": "1. FSV Mainz 05",
+          "twin_away": "1. FC Köln",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score",
+            "venue",
+            "lineups_available"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401878740",
+          "home": "AFC Bournemouth",
+          "away": "Coventry City",
+          "kickoff": "2026-12-19T15:00:00+00:00",
+          "merged_into": 4741951,
+          "twin_home": "Bournemouth",
+          "twin_away": "Coventry",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932153",
+          "home": "Club Africain",
+          "away": "MC Alger",
+          "kickoff": "2026-12-19T16:00:00+00:00",
+          "merged_into": 4886675,
+          "twin_home": "Club Africain Tunis",
+          "twin_away": "MC Alger",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932149",
+          "home": "Maghreb As De Fès",
+          "away": "Horoya",
+          "kickoff": "2026-12-19T19:00:00+00:00",
+          "merged_into": 4886671,
+          "twin_home": "Maghreb Fès",
+          "twin_away": "Horoya AC",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932098",
+          "home": "AS FAR",
+          "away": "Azam FC",
+          "kickoff": "2026-12-19T19:00:00+00:00",
+          "merged_into": 4886718,
+          "twin_home": "AS Far Rabat",
+          "twin_away": "Azam FC",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score",
+            "lineups_available"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401878739",
+          "home": "Brighton & Hove Albion",
+          "away": "Ipswich Town",
+          "kickoff": "2026-12-20T14:00:00+00:00",
+          "merged_into": 4741948,
+          "twin_home": "Brighton",
+          "twin_away": "Ipswich",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932151",
+          "home": "Colombe Sportiv Du Dja Et Lobo",
+          "away": "Orlando Pirates",
+          "kickoff": "2026-12-20T16:00:00+00:00",
+          "merged_into": 4886673,
+          "twin_home": "Colombe",
+          "twin_away": "Orlando Pirates",
+          "merged_fields": [
+            "espn_id",
+            "away_logo",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932097",
+          "home": "Réal Bamako",
+          "away": "Associação Black Bulls",
+          "kickoff": "2026-12-20T16:00:00+00:00",
+          "merged_into": 4886716,
+          "twin_home": "AS Real Bamako",
+          "twin_away": "Black Bulls Maputo",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score",
+            "lineups_available"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401932115",
+          "home": "USM Alger",
+          "away": "Club Sportif Sfaxien",
+          "kickoff": "2026-12-20T19:00:00+00:00",
+          "merged_into": 4886715,
+          "twin_home": "USM Alger",
+          "twin_away": "CS Sfaxien",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score",
+            "lineups_available"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401882763",
+          "home": "Deportivo",
+          "away": "Real Madrid",
+          "kickoff": "2026-12-20T20:00:00+00:00",
+          "merged_into": 4750748,
+          "twin_home": "Deportivo A Coruña",
+          "twin_away": "Real Madrid",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401900900",
+          "home": "Al Riyadh",
+          "away": "Al Hilal",
+          "kickoff": "2026-12-21T14:45:00+00:00",
+          "merged_into": 4876161,
+          "twin_home": "Al Riyadh SC",
+          "twin_away": "Al Hilal Riyadh",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score",
+            "lineups_available"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401900903",
+          "home": "Al Ittihad",
+          "away": "Al Shabab",
+          "kickoff": "2026-12-21T17:00:00+00:00",
+          "merged_into": 4876160,
+          "twin_home": "Ittihad Jeddah",
+          "twin_away": "Al Shabab Riyadh",
+          "merged_fields": [
+            "espn_id",
+            "home_score",
+            "away_score",
+            "lineups_available"
+          ]
+        }
+      ]
+    },
+    "results_recent.json": {
+      "rows_before": 141,
+      "rows_after": 125,
+      "espn_rows_before": 16,
+      "espn_rows_after": 0,
+      "removed_duplicates": 16,
+      "merged_fields_total": 66,
+      "duplicates_remaining": 0,
+      "duplicate_pairs_remaining": [],
+      "ar_filled": [],
+      "rows_without_ar_espn": 0,
+      "rows_without_ar_total": 64,
+      "rows_without_channels_espn": 0,
+      "rows_without_channels_total": 76,
+      "attendance_removed": 51,
+      "commentator_ghm_nulled": 0,
+      "size_before": 671638,
+      "size_after": 789706,
+      "pairs": [
+        {
+          "espn_game_id": "espn-401915731",
+          "home": "Ajax Amsterdam",
+          "away": "Getafe",
+          "kickoff": "2026-12-17T20:00:00+00:00",
+          "merged_into": 4828851,
+          "twin_home": "Ajax",
+          "twin_away": "Getafe",
+          "merged_fields": [
+            "espn_id",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401915627",
+          "home": "AS Monaco",
+          "away": "Lincoln Red Imps",
+          "kickoff": "2026-12-17T20:00:00+00:00",
+          "merged_into": 4828850,
+          "twin_home": "Monaco",
+          "twin_away": "Lincoln Red Imps",
+          "merged_fields": [
+            "espn_id",
+            "home_logo",
+            "away_logo",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401915614",
+          "home": "Braga",
+          "away": "Egnatia",
+          "kickoff": "2026-12-17T20:00:00+00:00",
+          "merged_into": 4828835,
+          "twin_home": "SC Braga",
+          "twin_away": "KF Egnatia",
+          "merged_fields": [
+            "espn_id",
+            "home_logo",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401915625",
+          "home": "FC Lugano",
+          "away": "Sint-Truidense",
+          "kickoff": "2026-12-17T20:00:00+00:00",
+          "merged_into": 4828848,
+          "twin_home": "FC Lugano",
+          "twin_away": "STVV",
+          "merged_fields": [
+            "espn_id",
+            "away_logo",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401915730",
+          "home": "FC Midtjylland",
+          "away": "Hajduk Split",
+          "kickoff": "2026-12-17T20:00:00+00:00",
+          "merged_into": 4828847,
+          "twin_home": "FC Midtjylland",
+          "twin_away": "HNK Hajduk Split",
+          "merged_fields": [
+            "espn_id",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401915729",
+          "home": "FC Nordsjælland",
+          "away": "KuPS Kuopio",
+          "kickoff": "2026-12-17T20:00:00+00:00",
+          "merged_into": 4828845,
+          "twin_home": "FC Nordsjælland",
+          "twin_away": "KuPS",
+          "merged_fields": [
+            "espn_id",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401915619",
+          "home": "Inter D'Escaldes",
+          "away": "AGF",
+          "kickoff": "2026-12-17T20:00:00+00:00",
+          "merged_into": 4828840,
+          "twin_home": "Inter Escaldes",
+          "twin_away": "Aarhus",
+          "merged_fields": [
+            "espn_id",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401915617",
+          "home": "Pafos",
+          "away": "Heart of Midlothian",
+          "kickoff": "2026-12-17T20:00:00+00:00",
+          "merged_into": 4828836,
+          "twin_home": "Pafos FC",
+          "twin_away": "Hearts",
+          "merged_fields": [
+            "espn_id",
+            "home_logo",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401915622",
+          "home": "Red Star Belgrade",
+          "away": "Trabzonspor",
+          "kickoff": "2026-12-17T20:00:00+00:00",
+          "merged_into": 4828843,
+          "twin_home": "FK Crvena zvezda",
+          "twin_away": "Trabzonspor",
+          "merged_fields": [
+            "espn_id",
+            "away_logo"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401915613",
+          "home": "Universitatea Craiova",
+          "away": "F.C. København",
+          "kickoff": "2026-12-17T20:00:00+00:00",
+          "merged_into": 4828837,
+          "twin_home": "CS Universitatea Craiova",
+          "twin_away": "FC Copenhagen",
+          "merged_fields": [
+            "espn_id"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401900850",
+          "home": "Al Hilal",
+          "away": "Abha",
+          "kickoff": "2026-12-17T16:00:00+00:00",
+          "merged_into": 4789397,
+          "twin_home": "Al Hilal Riyadh",
+          "twin_away": "Abha Club",
+          "merged_fields": [
+            "espn_id",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401900848",
+          "home": "Al Riyadh",
+          "away": "Al Ittihad",
+          "kickoff": "2026-12-17T14:45:00+00:00",
+          "merged_into": 4789395,
+          "twin_home": "Al Riyadh SC",
+          "twin_away": "Ittihad Jeddah",
+          "merged_fields": [
+            "espn_id",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401900852",
+          "home": "Al Fayha",
+          "away": "Al Nassr",
+          "kickoff": "2026-12-16T16:00:00+00:00",
+          "merged_into": 4789399,
+          "twin_home": "Al Feiha",
+          "twin_away": "Al Nassr FC Riyadh",
+          "merged_fields": [
+            "espn_id",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401900847",
+          "home": "Al Shabab",
+          "away": "Neom SC",
+          "kickoff": "2026-12-16T14:45:00+00:00",
+          "merged_into": 4789394,
+          "twin_home": "Al Shabab Riyadh",
+          "twin_away": "NEOM SC",
+          "merged_fields": [
+            "espn_id",
+            "away_logo",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401900854",
+          "home": "Al Ahli",
+          "away": "Al Ettifaq",
+          "kickoff": "2026-12-15T17:00:00+00:00",
+          "merged_into": 4789401,
+          "twin_home": "Al Ahli Jeddah",
+          "twin_away": "Al Ettifaq",
+          "merged_fields": [
+            "espn_id",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        },
+        {
+          "espn_game_id": "espn-401900851",
+          "home": "Al Hazem",
+          "away": "Al Qadsiah",
+          "kickoff": "2026-12-15T14:50:00+00:00",
+          "merged_into": 4789398,
+          "twin_home": "Al Hazm",
+          "twin_away": "Qadisiya",
+          "merged_fields": [
+            "espn_id",
+            "away_logo",
+            "lineups_available",
+            "lineups",
+            "lineup_source"
+          ]
+        }
+      ]
+    }
+  },
+  "totals": {
+    "rows_before": 430,
+    "rows_after": 388,
+    "removed_duplicates": 42,
+    "duplicates_remaining": 0,
+    "ar_filled": 4,
+    "rows_without_ar_espn": 0,
+    "rows_without_ar_total": 187,
+    "rows_without_channels_espn": 2,
+    "rows_without_channels_total": 201,
+    "attendance_zero_removed": 129,
+    "commentator_ghm_nulled": 3,
+    "game_details_attendance_removed": 0
+  }
+}
