@@ -112,8 +112,10 @@ import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 
@@ -175,6 +177,18 @@ private val venueArabicNames: Map<String, String> = mapOf(
     "prince mohammed bin fahd stadium" to "ملعب الأمير محمد بن فهد",
 )
 
+/** 0.90.20: كاش جلسة لملفات الداتا التقيلة — الرجوع لنفس المباراة يبقى فوري. */
+private object DetailsSession {
+    val detailsByGame = java.util.concurrent.ConcurrentHashMap<String, GameDetails>()
+    val resultsByGame = java.util.concurrent.ConcurrentHashMap<String, ResultDetails>()
+    val extrasByGame = java.util.concurrent.ConcurrentHashMap<String, MatchPageExtras>()
+    @Volatile var form: Map<String, List<TeamMatch>> = emptyMap()
+    @Volatile var recent: List<TeamMatch> = emptyList()
+    @Volatile var standings: List<CompetitionTable> = emptyList()
+    @Volatile var clips: List<GoalClip>? = null
+    @Volatile var loadedForms: Boolean = false
+}
+
 @Composable
 fun FixtureDetailsScreen(
     fixtureKey: String,
@@ -191,6 +205,7 @@ fun FixtureDetailsScreen(
     var homeStanding by remember(fixtureKey) { mutableStateOf<StandingRow?>(null) }
     var awayStanding by remember(fixtureKey) { mutableStateOf<StandingRow?>(null) }
     var loading by remember(fixtureKey) { mutableStateOf(true) }
+    var detailsPending by remember(fixtureKey) { mutableStateOf(true) }
     var attempt by remember(fixtureKey) { mutableStateOf(0) }
     // 0.74.0: أهداف المباراة كفيديو (goal_clips.json) والمشغّل الداخلي.
     var goalClips by remember(fixtureKey) { mutableStateOf<List<GoalClip>>(emptyList()) }
@@ -199,45 +214,98 @@ fun FixtureDetailsScreen(
     val context = LocalContext.current
     LaunchedEffect(fixtureKey, attempt) {
         loading = true
-        val found = RemoteData.fixtures().orEmpty()
-            .firstOrNull { MatchAlerts.fixtureKey(it) == fixtureKey }
-        fixture = found
-        val gameId = found?.gameId?.trim()?.takeUnless { it.isBlank() }
-        val dictionary = GameDetailsSource.load()
-        details = gameId?.let { id -> dictionary?.get(id) }
-        results = gameId?.let { id -> ResultsDetailsSource.load(id) }
-
-        if (found != null) {
-            val tables = RemoteData.standings().orEmpty()
-            val followed = runCatching { SeedRepository.matches(context) }.getOrDefault(emptyList())
-            val formTable = runCatching { TeamProfiles.teamForm() }.getOrNull().orEmpty()
-            val recentResults = runCatching { TeamProfiles.recentResults() }.getOrNull().orEmpty()
-            homeProfile = withFallbackMatches(
-                profileFor(followed, found.home, found.homeAr),
-                listOfNotNull(found.home, found.homeAr),
-                formTable,
-                recentResults,
-            )
-            awayProfile = withFallbackMatches(
-                profileFor(followed, found.away, found.awayAr),
-                listOfNotNull(found.away, found.awayAr),
-                formTable,
-                recentResults,
-            )
-            homeStanding = standingRowFor(tables, found.home, found.homeAr)
-            awayStanding = standingRowFor(tables, found.away, found.awayAr)
-            // 0.74.0: game_id الأول، وإلا الفريق + نفس اليوم ± يوم (GoalLink).
-            val everyClip = runCatching { GoalClipsRepository.all() }.getOrDefault(emptyList())
-            goalClips = GoalLink.forFixture(
-                clips = everyClip,
-                gameId = found.gameId,
-                teamNames = listOfNotNull(found.homeAr, found.awayAr, found.home, found.away),
-                kickoff = found.kickoff,
-            )
-        } else {
-            goalClips = emptyList()
+        detailsPending = true
+        val found = withContext(Dispatchers.IO) {
+            runCatching {
+                RemoteData.fixtures().orEmpty()
+                    .firstOrNull { MatchAlerts.fixtureKey(it) == fixtureKey }
+            }.getOrNull()
         }
+        fixture = found
+        // 0.90.20: أول إطار يعرض الأسماء والنتيجة/الموعد والقناة والملعب من الكاش فورًا.
         loading = false
+        if (found == null) {
+            detailsPending = false
+            return@LaunchedEffect
+        }
+        val gameId = found.gameId?.trim()?.takeUnless { it.isBlank() }
+
+        // التفاصيل التقيلة (الأحداث · التشكيل · الإحصائيات) — كاش الجلسة الأول وبعده الخلفية.
+        val cachedDetails = gameId?.let { DetailsSession.detailsByGame[it] }
+        if (cachedDetails != null) {
+            details = cachedDetails
+        } else if (gameId != null) {
+            val loaded = withContext(Dispatchers.IO) {
+                runCatching { GameDetailsSource.load()?.get(gameId) }.getOrNull()
+            }
+            if (loaded != null) {
+                DetailsSession.detailsByGame[gameId] = loaded
+                details = loaded
+            }
+        }
+        val cachedResults = gameId?.let { DetailsSession.resultsByGame[it] }
+        if (cachedResults != null) {
+            results = cachedResults
+        } else if (gameId != null) {
+            val loaded = withContext(Dispatchers.IO) {
+                runCatching { ResultsDetailsSource.load(gameId) }.getOrNull()
+            }
+            if (loaded != null) {
+                DetailsSession.resultsByGame[gameId] = loaded
+                results = loaded
+            }
+        }
+        detailsPending = false
+
+        if (DetailsSession.standings.isEmpty()) {
+            DetailsSession.standings = withContext(Dispatchers.IO) {
+                runCatching { RemoteData.standings() }.getOrNull().orEmpty()
+            }
+        }
+        val tables = DetailsSession.standings
+        if (!DetailsSession.loadedForms) {
+            val forms = withContext(Dispatchers.IO) {
+                val form = runCatching { TeamProfiles.teamForm() }.getOrNull().orEmpty()
+                val recent = runCatching { TeamProfiles.recentResults() }.getOrNull().orEmpty()
+                form to recent
+            }
+            DetailsSession.form = forms.first
+            DetailsSession.recent = forms.second
+            DetailsSession.loadedForms = true
+        }
+        val followed = withContext(Dispatchers.IO) {
+            runCatching { SeedRepository.matches(context) }.getOrDefault(emptyList())
+        }
+        val homeFull = withContext(Dispatchers.IO) {
+            runCatching { profileFor(followed, found.home, found.homeAr) }.getOrNull()
+        }
+        val awayFull = withContext(Dispatchers.IO) {
+            runCatching { profileFor(followed, found.away, found.awayAr) }.getOrNull()
+        }
+        homeProfile = withFallbackMatches(
+            homeFull,
+            listOfNotNull(found.home, found.homeAr),
+            DetailsSession.form,
+            DetailsSession.recent,
+        )
+        awayProfile = withFallbackMatches(
+            awayFull,
+            listOfNotNull(found.away, found.awayAr),
+            DetailsSession.form,
+            DetailsSession.recent,
+        )
+        homeStanding = standingRowFor(tables, found.home, found.homeAr)
+        awayStanding = standingRowFor(tables, found.away, found.awayAr)
+        // 0.74.0: game_id الأول، وإلا الفريق + نفس اليوم ± يوم (GoalLink).
+        val everyClip = DetailsSession.clips ?: withContext(Dispatchers.IO) {
+            runCatching { GoalClipsRepository.all() }.getOrDefault(emptyList())
+        }.also { DetailsSession.clips = it }
+        goalClips = GoalLink.forFixture(
+            clips = everyClip,
+            gameId = found.gameId,
+            teamNames = listOfNotNull(found.homeAr, found.awayAr, found.home, found.away),
+            kickoff = found.kickoff,
+        )
     }
 
     val current = fixture
@@ -318,6 +386,7 @@ fun FixtureDetailsScreen(
                     fixture = current,
                     details = details,
                     results = results,
+                    detailsPending = detailsPending,
                     onOpenChannels = onOpenChannels,
                     clips = goalClips,
                     onPlayClip = { playingClip = it },
@@ -349,6 +418,7 @@ private fun FixtureDetailsBody(
     fixture: Fixture,
     details: GameDetails?,
     results: ResultDetails?,
+    detailsPending: Boolean = false,
     onOpenChannels: (String?) -> Unit = {},
     clips: List<GoalClip> = emptyList(),
     onPlayClip: (GoalClip) -> Unit = {},
@@ -389,8 +459,6 @@ private fun FixtureDetailsBody(
     val goals = details?.goals.orEmpty()
     val cards = details?.cards.orEmpty()
     val resultEvents = results?.matchEvents.orEmpty()
-    val hasLastFive = homeProfile?.lastMatches.orEmpty().isNotEmpty() ||
-        awayProfile?.lastMatches.orEmpty().isNotEmpty()
 
     // 0.90.20: بث 365scores بيتجاب مرة واحدة للصفحة: منه الأحداث الحية والتشكيلة
     // الكاملة (formation + role + line + field positions) لكل مباراة ليها gameId،
@@ -428,8 +496,28 @@ private fun FixtureDetailsBody(
     }
     val marks = remember(timeline) { buildLineupMarks(timeline) }
 
-    var extras by remember(fixture.gameId) { mutableStateOf(MatchPageExtras()) }
-    LaunchedEffect(fixture.gameId) { extras = MatchExtrasSource.load(fixture.gameId) }
+    var extras by remember(fixture.gameId) {
+        mutableStateOf(
+            fixture.gameId?.trim()?.takeUnless { it.isBlank() }
+                ?.let { DetailsSession.extrasByGame[it] } ?: MatchPageExtras(),
+        )
+    }
+    var extrasPending by remember(fixture.gameId) { mutableStateOf(extras.isEmpty) }
+    LaunchedEffect(fixture.gameId) {
+        val key = fixture.gameId?.trim()?.takeUnless { it.isBlank() }
+        if (key != null && DetailsSession.extrasByGame.containsKey(key)) {
+            extras = DetailsSession.extrasByGame.getValue(key)
+            extrasPending = false
+            return@LaunchedEffect
+        }
+        extrasPending = true
+        val loaded = withContext(Dispatchers.IO) {
+            runCatching { MatchExtrasSource.load(fixture.gameId) }.getOrDefault(MatchPageExtras())
+        }
+        if (key != null && !loaded.isEmpty) DetailsSession.extrasByGame[key] = loaded
+        extras = loaded
+        extrasPending = false
+    }
     val extrasForUi = if (stats.isNotEmpty() && extras.stats.isNotEmpty()) {
         extras.copy(stats = emptyList())
     } else {
@@ -547,26 +635,9 @@ private fun FixtureDetailsBody(
 
         matchExtrasItems(extras = extrasForUi, homeName = homeName, awayName = awayName)
 
-        if (hasLastFive) {
-            item(key = "last5") {
-                DetailSection(title = "آخر 5 مباريات") {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S12),
-                    ) {
-                        LastFiveColumn(
-                            teamName = homeName,
-                            matches = homeProfile?.lastMatches.orEmpty(),
-                            modifier = Modifier.weight(1f),
-                        )
-                        LastFiveColumn(
-                            teamName = awayName,
-                            matches = awayProfile?.lastMatches.orEmpty(),
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-            }
+        // 0.90.20: هيكل خفيف لحد ما التفاصيل التقيلة توصل (بدل شاشة فاضية) — وآخر 5 مرة واحدة بس.
+        if (detailsPending || (extrasPending && extras.isEmpty)) {
+            item(key = "skeleton") { DetailsSkeleton() }
         }
 
         if (homeStanding != null || awayStanding != null) {
@@ -1357,7 +1428,8 @@ private fun percentSuffix(stat: GameStatLine): String =
 private fun LastFiveColumn(teamName: String, matches: List<TeamMatch>, modifier: Modifier = Modifier) {
     val lines = matches
         .map { match -> teamMatchLine(match, teamName) }
-        .filterNot { line -> line.selfMatch }
+        .filterNot { line -> line.selfMatch || line.text.isBlank() }
+        .distinctBy { line -> line.date + "|" + line.text }
         .take(5)
     if (lines.isEmpty()) return
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -2386,6 +2458,25 @@ private fun goalTypeLabel(goal: GameGoal): String? {
         raw.contains("free") -> "ضربة حرة"
         raw.contains("volley") -> "تسديدة طايرة"
         else -> null
+    }
+}
+
+/** هيكل خفيف (Skeleton) لحد ما التفاصيل التقيلة توصل. */
+@Composable
+private fun DetailsSkeleton() {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
+        verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8),
+    ) {
+        listOf(72.dp, 56.dp, 44.dp).forEach { boxHeight ->
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(boxHeight)
+                    .background(CardNavy, RoundedCornerShape(SaqoulaRadius.S))
+                    .border(1.dp, Line.copy(alpha = 0.35f), RoundedCornerShape(SaqoulaRadius.S)),
+            )
+        }
     }
 }
 

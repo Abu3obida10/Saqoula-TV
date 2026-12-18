@@ -7,8 +7,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -217,6 +219,9 @@ object ImageDiskCache {
  * - ولو مفيش، بتحمّل من الشبكة في LaunchedEffect على IO (بحد 6 ثواني) وتحفظها على القرص.
  * - بتقصّر الصورة لـ256 بكسل قبل ما تتحول ImageBitmap (الجهاز 1 جيجا).
  * - لو مفيش لينك أو التحميل فشل: دايرة ذهبية بالحرف.
+ *
+ * 0.90.20: الشعار بكامل صورته (ContentScale.Fit) مع هامش داخلي خفيف وقص-rounded
+ * ناعم بدل Crop/الدايرة اللي كانوا بيقصّوا أطراف الشعارات.
  */
 @Composable
 fun RemoteImage(
@@ -248,8 +253,11 @@ fun RemoteImage(
             Image(
                 bitmap = bitmap,
                 contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().clip(CircleShape),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(2.dp)
+                    .clip(RoundedCornerShape(percent = 16)),
             )
         } else {
             Box(

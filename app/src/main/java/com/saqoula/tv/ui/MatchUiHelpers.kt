@@ -152,8 +152,9 @@ internal fun teamMatchLine(match: TeamMatch, teamName: String?): TeamMatchLine {
     val opponentKey = teamNameKey(opponent)
     val selfMatch = (homeIsUs && awayIsUs) || betweenSidesSelf ||
         (wanted.isNotEmpty() && opponentKey == wanted)
-    val forGoals = if (isHome) match.homeScore else match.awayScore
-    val againstGoals = if (isHome) match.awayScore else match.homeScore
+    // 0.90.20: النتيجة السالبة (-1) معناها «مش معروفة» في الداتا — تتشال بدل ما تطلع «-1 - -1».
+    val forGoals = (if (isHome) match.homeScore else match.awayScore)?.takeIf { it >= 0 }
+    val againstGoals = (if (isHome) match.awayScore else match.homeScore)?.takeIf { it >= 0 }
     val score = if (forGoals != null && againstGoals != null) ltr("$forGoals - $againstGoals") else ""
     val result = when {
         forGoals == null || againstGoals == null -> "•"
