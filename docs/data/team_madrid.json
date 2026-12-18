@@ -132,7 +132,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/42691",
           "assist": "Brahim Diaz",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": null,
+          "assist_ar": null
         },
         {
           "minute": 63,
@@ -142,7 +144,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/152810",
           "assist": "Endrick",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "كارلوس إسبي",
+          "assist_ar": null
         },
         {
           "minute": 74,
@@ -152,7 +156,9 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48298",
           "assist": "Alvaro Carreras",
           "own_goal": false,
-          "penalty": false
+          "penalty": false,
+          "player_ar": "فينيسيوس جونيور",
+          "assist_ar": null
         },
         {
           "minute": 90,
@@ -162,7 +168,8 @@
           "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48804",
           "assist": null,
           "own_goal": true,
-          "penalty": false
+          "penalty": false,
+          "player_ar": null
         }
       ]
     },
@@ -452,5 +459,5 @@
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-18T01:46:12.299487+02:00"
+  "fetched_at": "2026-12-18T05:58:51.886261+02:00"
 }

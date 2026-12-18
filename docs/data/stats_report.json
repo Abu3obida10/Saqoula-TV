@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T01:52:01.453015+02:00",
+  "updated_at": "2026-12-18T06:06:18.020133+02:00",
   "fixtures_total": 75,
   "lineups_complete": 49,
   "lineups_complete_pct": 65.3,
@@ -15,8 +15,8 @@
   "venue": 62,
   "venue_ar": 67,
   "attendance": 1,
-  "channel": 20,
-  "channels_list": 20,
+  "channel": 25,
+  "channels_list": 25,
   "var_referees": 0,
   "commentator": 5,
   "fotmob_id": 0,
@@ -27,14 +27,14 @@
       "lineups_complete": 10,
       "referee": 10,
       "venue": 10,
-      "channel": 2
+      "channel": 3
     },
     "الدوري الإنجليزي": {
       "total": 10,
       "lineups_complete": 10,
       "referee": 10,
       "venue": 10,
-      "channel": 2
+      "channel": 3
     },
     "الدوري الإسباني": {
       "total": 10,
@@ -55,7 +55,7 @@
       "lineups_complete": 9,
       "referee": 9,
       "venue": 9,
-      "channel": 1
+      "channel": 3
     },
     "دوري أبطال أفريقيا": {
       "total": 8,
@@ -69,7 +69,7 @@
       "lineups_complete": 0,
       "referee": 0,
       "venue": 8,
-      "channel": 1
+      "channel": 2
     },
     "الدوري السعودي": {
       "total": 4,

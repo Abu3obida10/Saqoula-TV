@@ -1,2282 +1,2287 @@
 {
- "updated_at": "2026-12-18T02:25:11+02:00",
- "window_hours": 48,
- "fixtures_source": "fixtures_upcoming.json + fixtures.json",
- "count": 34,
- "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
- "matches": [
-  {
-   "game_id": 4789396,
-   "competition": "Saudi League",
-   "competition_ar": "الدوري السعودي",
-   "kickoff": "2026-12-18T15:00:00+02:00",
-   "status": "scheduled",
-   "home": "الخليج",
-   "away": "الدرعية",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/12138",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/13801",
-   "channel": "ثمانية 2",
-   "venue_ar": "استاد الأمير محمد بن فهد",
-   "form_home": "LWLDL",
-   "form_away": "LLDLD",
-   "table": {
-    "home": {
-     "position": 11,
-     "points": 16,
-     "played": 15,
-     "points_per_game": 1.07
+  "updated_at": "2026-12-18T02:25:11+02:00",
+  "window_hours": 48,
+  "fixtures_source": "fixtures_upcoming.json + fixtures.json",
+  "count": 34,
+  "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+  "matches": [
+    {
+      "game_id": 4789396,
+      "competition": "Saudi League",
+      "competition_ar": "الدوري السعودي",
+      "kickoff": "2026-12-18T15:00:00+02:00",
+      "status": "scheduled",
+      "home": "الخليج",
+      "away": "الدرعية",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/12138",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/13801",
+      "channel": "ثمانية 2",
+      "venue_ar": "استاد الأمير محمد بن فهد",
+      "form_home": "LWLDL",
+      "form_away": "LLDLD",
+      "table": {
+        "home": {
+          "position": 11,
+          "points": 16,
+          "played": 15,
+          "points_per_game": 1.07
+        },
+        "away": {
+          "position": 10,
+          "points": 17,
+          "played": 15,
+          "points_per_game": 1.13
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 44,
+        "draw_pct": 26,
+        "away_win_pct": 30,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
     },
-    "away": {
-     "position": 10,
-     "points": 17,
-     "played": 15,
-     "points_per_game": 1.13
+    {
+      "game_id": 4789393,
+      "competition": "Saudi League",
+      "competition_ar": "الدوري السعودي",
+      "kickoff": "2026-12-18T16:45:00+02:00",
+      "status": "scheduled",
+      "home": "التعاون",
+      "away": "الفيصلي",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8941",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8949",
+      "channel": "ثمانية 1",
+      "venue_ar": "مدينة الملك عبدالله الرياضية",
+      "form_home": "LDLWD",
+      "form_away": "WLDLW",
+      "table": {
+        "home": {
+          "position": 16,
+          "points": 9,
+          "played": 15,
+          "points_per_game": 0.6
+        },
+        "away": {
+          "position": 13,
+          "points": 14,
+          "played": 15,
+          "points_per_game": 0.93
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2025-09-21",
+          "home": "الفيصلي",
+          "away": "التعاون",
+          "score": "0-4",
+          "competition": "كأس الملك السعودي",
+          "round": null
+        },
+        {
+          "date": "2022-03-10",
+          "home": "التعاون",
+          "away": "الفيصلي",
+          "score": "2-2",
+          "competition": "الدوري السعودي للمحترفين",
+          "round": null
+        },
+        {
+          "date": "2021-10-22",
+          "home": "الفيصلي",
+          "away": "التعاون",
+          "score": "2-2",
+          "competition": "الدوري السعودي للمحترفين",
+          "round": null
+        },
+        {
+          "date": "2021-05-27",
+          "home": "التعاون",
+          "away": "الفيصلي",
+          "score": "2-3",
+          "competition": "كأس الملك السعودي",
+          "round": null
+        },
+        {
+          "date": "2021-01-30",
+          "home": "الفيصلي",
+          "away": "التعاون",
+          "score": "0-0",
+          "competition": "الدوري السعودي للمحترفين",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 35,
+        "draw_pct": 26,
+        "away_win_pct": 39,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "away"
+      }
+    },
+    {
+      "game_id": 4886669,
+      "competition": "CAF Champions League - Group Stage",
+      "competition_ar": "دوري أبطال أفريقيا",
+      "kickoff": "2026-12-18T18:00:00+02:00",
+      "status": "scheduled",
+      "home": "بيراميدز",
+      "away": "الهلال السوداني",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/22143",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/12778",
+      "channel": "beIN SPORTS 1",
+      "venue_ar": "استاد 30 يونيو",
+      "form_home": "WWWWW",
+      "form_away": "WWWDD",
+      "table": {
+        "home": {
+          "position": 1,
+          "points": 6,
+          "played": 2,
+          "points_per_game": 3.0
+        },
+        "away": {
+          "position": 2,
+          "points": 2,
+          "played": 2,
+          "points_per_game": 1.0
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [
+          {
+            "title": "عودة ثنائي و5 غيابات تضرب بيراميدز قبل مواجهة الهلال في دوري أبطال أفريقيا",
+            "source": "يلا كورة",
+            "link": "https://news.google.com/rss/articles/CBMi8ARBVV95cUxPYm5qb1RSYXhPYzN0OVZuM1c1VkRESnBHak1uM0JWVEl1Vm5kZFROMkFfejBIRVB0c1FmamRuUS1lZU1qeVNCSS0waWpJcFZMZzBKLVhpazNuc1dTbkticWJ0ZHhXQ05uNU01UU1tMVB2TXJSUlVDaFR2dDVsdEUwLXVGdS1jSFRwTHBIZFJOb052dTAya3k4OUNJVFkxa1pxQlA5eHVDNmF5REN6R2R5dWwxNXVOUEFfU0V4RHpuUnRGOTdkUzg2ZlBBeXNqNmZpZElRaXFJVTFONHJuMlhTVWZ1OWNQUncydGdhWV9pXzR3OHE1Mm9KSVR1ZVltM0JjN1dxOUpBRlkwMTlYQXFUcTFoU2ViTVlVZTVMY3Q2V3A3QUs3cDRvaENwZmZ4cktUWVlUQnRBS3VKdzRMeUN1QzlmUkJfUEh5dGpMNXItbzRwTzdyZ21kRF9tQXNnZmdFZmFfMlJDRzhIZ3g1MEVkMFhrWXFFQUVNUEZLU1FiNFVDYzlRR1VlaDBaWFRCWEJpZXc1QWRtYWlna3h4QlhDdHlvVjVJUVJIT0tVVkhvWnBPa2JZYnQ2VVdoVElRUEZjejFhbDZ0Vk9KQkFCOGVpaDVNOHp3dVEyZ0JBMXJqT2pBOTNDWGlFM3czQUNmNHlJYVlkT1MwZG9UUTVCUnVZdmJKY05GS19INEpRTmFoMzlIdHhVZEd4Y3VfaW0zS3E2cEQyNy1hNU5fY3FJTmwwQ0pYTGhOclp2WFBBeDJZeVUzVXNfdlhoeng5dDJHNnpsMDhRX1gyNDNoc2NCQWFiN2FOUnV4YmdfU0kxaks4TTDSAfYEQVVfeXFMUG1PTnlCc1k2U0NBMkc0eDNRR1NKMXVQMWZudGxNa25wc2R1WkZGVHFPWVZzVUNHc0JBUFhDS0I5aW5nUWt3cGJXcTMwa1FPTWdkQzYxcDFNRmJNTXBpVEU5ZmpJOFh6Z1pzdnlCRlpuMFIzZHlOTkhvRFlsZEtFU2g2a1VWWVNLaVQxajdvM0VCb0xsMlQwUGttMzYyM2pVV3ZvQ1d1ZXdzOFhDcnltS0dmMUtzanVZNmZ3MGJnNE1tamtkMEd0NDB3TEhtX1Q2Ui1IRUlUeWpaSTlMbV81NDB6a1BzMHh0UFBvRlVFMHh2ZFRCYnhQUm91SU4tdk92WGdnYkFIVlIzSG5MUnlDa2FubG9ONl95ODljOHN6NFdCSjNwVmNadjRlQWUzM0R5eHV6a1RrNFVBMlByYVdWRU11OTZ5NDVRbzJKQk5qSVduVnVOVG04cHZkeTlWS1R4VUlRMWMwbEJYamtua2RmRWdQU0tkUFZEUFJHRkpyRnFENHh4LVM2QTlUcC1qM3psOUdCS0xOUl9HOHBPNmc0NFp3bkVlRHpGWUw1M18zVHdMTHBxQWdza1JNaTIxcGgyQmFjN1FRWm84SjkxSDU4WVJ1U09TSGxjMDhwbEdJME1ncFFJeVhtOG9hV3gyTTIwVENxQ0VHODdla0U2aHlhbm5tTC1YQmZSSEhlTk1COTNwVjdpMl8wSmVDOHlGMFdoWThQWnZxc3NydlhwQ2lPMDdjV3VBeG5UaXpfbFROOE1PeU5LYlVPTFJCQVIwaVFVVWxxUC1udEhjVFM4NnVQS293RngyNjljRHhFWnQ4dmhtaGlZbmxR?oc=5",
+            "published_at": "2026-12-17T21:35:00+02:00"
+          },
+          {
+            "title": "غيابات بيراميدز في مباراة الهلال السوداني بدوري أبطال أفريقيا",
+            "source": "اليوم السابع",
+            "link": "https://news.google.com/rss/articles/CBMijgRBVV95cUxOVERMdXF6YTBSRS1fN1dvU1lndU5pcmdGbEFGa3NRYXA5WDVVQnFhR2J2eEx4TXBGUEcycm9ic1pRQkozUkNtMGRvRG43ajNKb1JrX1B3X0ljenJpbjVPVUtaNFBQX0dCR3FGckVXZnNHcFhMQmNWc3RjVmVfbjVFOUpSeWo4ZmFUdjJQTHZNS1l5M1RJaEdGSUEwWk5EWllOS0hXUWVHT2FtWlF1YUV0Q2dpd25OQVFrbmIyRE1MMnFFbV9nNlhoWUx6eW9ETG4yZ1RlSFFfdEk4Y3FQOGVrekpMMlhuTWR3bVNENEtwc1g0UFNUQnMyY2VlRXJNU3dvbUVFLVBReGRBZUR6ektRV3loV1NWZ2VPVWhfS3BFa0JtWXdUTmllVWhGUHVFZ1c5MVdxTkRacEJ0anlqOTVnVXN6amVzYkJLNzVkdUN0MFpRcDExZTE4OGxXTlFHaUZkSVhEUUJSczY5YnJSYmYwNHI2SzZueWI0bGxRS2thN2FxZlNDMm45Q1FQMUdaOTJLSERrOXliUUw1TXZFVlFHNnVxam9FeWhTSVBpNG5sWGhWMmZFX2pOVlRCdy1ON0xvRzdOZVVKMHF0N3lJaTl0RkFFX05OWUdnMWN3MVpZOTlUM3lzajR3T2lZS2VVQ2FFb0Z5bl9DOTRaQmYtQy1EcmxhTmlGak0yRThPM0RB0gGIBEFVX3lxTE5ObkctaGhPRUJySERHOV8yeDVySTdySURpU012Vy1XdFV6SEw3b1pmdkFrcjB0ZlV0Vkd4a0pGdXF4MG1YWnpDWW9sZ28wQXBwalFjN2VpSmJ4RksxdERCLXNxRGI1ZkhNRnFuNlctMUtaT2NsYUxuVmhuTGVJZjF1SmU1ekVKLW1vMGJRdDRzbkJXcGRZSU5zaE1NTTVZQWVXN3lsNWFBaFFOb3Z5bmNBaHJzT25iR0lxTXVDZmVtLXdSTTlkVC1VNWxKMm1FU2xMcTl2Z3RBVkhmVVZ6NURCMEVTYVV5Z2tienRCWDQtUVh6cV9leUQtc0x0MktDdGpXUS10VFBkNU9oQjU1b0Z1ZF9ORGIzYXZQZXg0VmN3NUtqT2ZBRzAza3l6bmZKaWpLcEtwZkJTa2RVMEtTUXBRZ1pDZ1VwOVdnUzJITC0ybm5fdzBDaXY5aE1JV2NjODJET3ZoQWlRRWdzNFBBYmdqUmlmUG9DSU5INTJpSDNndkpPZGl3M0RkNzhETTF4c1FTSmtqTDc3QTVKVkU1eTlLRGlMYWdwOVRjaDgtUzEzbWJDckZjSUFmVlNXYlhucGRITzg0bW9BbjV0c2pwa2VzMUlCY1dHTXRaR3ZySUUtT3ZqSGxvd0pmQnYtM2FTLV9nNnZKc0c4Rkk2ZElvdVhza0pkQW5TNzQ?oc=5",
+            "published_at": "2026-12-17T21:23:00+02:00"
+          }
+        ],
+        "away": [
+          {
+            "title": "جدول ترتيب هدافي دوري روشن السعودي 2026-2027",
+            "source": "كووورة",
+            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8-%D9%87%D8%AF%D8%A7%D9%81%D9%8A-%D8%AF%D9%88%D8%B1%D9%8A-%D8%B1%D9%88%D8%B4%D9%86-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-2026-2027/blt3dcca7a9c6c8ab90?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+            "published_at": "2026-12-18T00:13:00+02:00"
+          },
+          {
+            "title": "عودة ثنائي و5 غيابات تضرب بيراميدز قبل مواجهة الهلال في دوري أبطال أفريقيا",
+            "source": "يلا كورة",
+            "link": "https://news.google.com/rss/articles/CBMi8ARBVV95cUxPYm5qb1RSYXhPYzN0OVZuM1c1VkRESnBHak1uM0JWVEl1Vm5kZFROMkFfejBIRVB0c1FmamRuUS1lZU1qeVNCSS0waWpJcFZMZzBKLVhpazNuc1dTbkticWJ0ZHhXQ05uNU01UU1tMVB2TXJSUlVDaFR2dDVsdEUwLXVGdS1jSFRwTHBIZFJOb052dTAya3k4OUNJVFkxa1pxQlA5eHVDNmF5REN6R2R5dWwxNXVOUEFfU0V4RHpuUnRGOTdkUzg2ZlBBeXNqNmZpZElRaXFJVTFONHJuMlhTVWZ1OWNQUncydGdhWV9pXzR3OHE1Mm9KSVR1ZVltM0JjN1dxOUpBRlkwMTlYQXFUcTFoU2ViTVlVZTVMY3Q2V3A3QUs3cDRvaENwZmZ4cktUWVlUQnRBS3VKdzRMeUN1QzlmUkJfUEh5dGpMNXItbzRwTzdyZ21kRF9tQXNnZmdFZmFfMlJDRzhIZ3g1MEVkMFhrWXFFQUVNUEZLU1FiNFVDYzlRR1VlaDBaWFRCWEJpZXc1QWRtYWlna3h4QlhDdHlvVjVJUVJIT0tVVkhvWnBPa2JZYnQ2VVdoVElRUEZjejFhbDZ0Vk9KQkFCOGVpaDVNOHp3dVEyZ0JBMXJqT2pBOTNDWGlFM3czQUNmNHlJYVlkT1MwZG9UUTVCUnVZdmJKY05GS19INEpRTmFoMzlIdHhVZEd4Y3VfaW0zS3E2cEQyNy1hNU5fY3FJTmwwQ0pYTGhOclp2WFBBeDJZeVUzVXNfdlhoeng5dDJHNnpsMDhRX1gyNDNoc2NCQWFiN2FOUnV4YmdfU0kxaks4TTDSAfYEQVVfeXFMUG1PTnlCc1k2U0NBMkc0eDNRR1NKMXVQMWZudGxNa25wc2R1WkZGVHFPWVZzVUNHc0JBUFhDS0I5aW5nUWt3cGJXcTMwa1FPTWdkQzYxcDFNRmJNTXBpVEU5ZmpJOFh6Z1pzdnlCRlpuMFIzZHlOTkhvRFlsZEtFU2g2a1VWWVNLaVQxajdvM0VCb0xsMlQwUGttMzYyM2pVV3ZvQ1d1ZXdzOFhDcnltS0dmMUtzanVZNmZ3MGJnNE1tamtkMEd0NDB3TEhtX1Q2Ui1IRUlUeWpaSTlMbV81NDB6a1BzMHh0UFBvRlVFMHh2ZFRCYnhQUm91SU4tdk92WGdnYkFIVlIzSG5MUnlDa2FubG9ONl95ODljOHN6NFdCSjNwVmNadjRlQWUzM0R5eHV6a1RrNFVBMlByYVdWRU11OTZ5NDVRbzJKQk5qSVduVnVOVG04cHZkeTlWS1R4VUlRMWMwbEJYamtua2RmRWdQU0tkUFZEUFJHRkpyRnFENHh4LVM2QTlUcC1qM3psOUdCS0xOUl9HOHBPNmc0NFp3bkVlRHpGWUw1M18zVHdMTHBxQWdza1JNaTIxcGgyQmFjN1FRWm84SjkxSDU4WVJ1U09TSGxjMDhwbEdJME1ncFFJeVhtOG9hV3gyTTIwVENxQ0VHODdla0U2aHlhbm5tTC1YQmZSSEhlTk1COTNwVjdpMl8wSmVDOHlGMFdoWThQWnZxc3NydlhwQ2lPMDdjV3VBeG5UaXpfbFROOE1PeU5LYlVPTFJCQVIwaVFVVWxxUC1udEhjVFM4NnVQS293RngyNjljRHhFWnQ4dmhtaGlZbmxR?oc=5",
+            "published_at": "2026-12-17T21:35:00+02:00"
+          },
+          {
+            "title": "غيابات بيراميدز في مباراة الهلال السوداني بدوري أبطال أفريقيا",
+            "source": "اليوم السابع",
+            "link": "https://news.google.com/rss/articles/CBMijgRBVV95cUxOVERMdXF6YTBSRS1fN1dvU1lndU5pcmdGbEFGa3NRYXA5WDVVQnFhR2J2eEx4TXBGUEcycm9ic1pRQkozUkNtMGRvRG43ajNKb1JrX1B3X0ljenJpbjVPVUtaNFBQX0dCR3FGckVXZnNHcFhMQmNWc3RjVmVfbjVFOUpSeWo4ZmFUdjJQTHZNS1l5M1RJaEdGSUEwWk5EWllOS0hXUWVHT2FtWlF1YUV0Q2dpd25OQVFrbmIyRE1MMnFFbV9nNlhoWUx6eW9ETG4yZ1RlSFFfdEk4Y3FQOGVrekpMMlhuTWR3bVNENEtwc1g0UFNUQnMyY2VlRXJNU3dvbUVFLVBReGRBZUR6ektRV3loV1NWZ2VPVWhfS3BFa0JtWXdUTmllVWhGUHVFZ1c5MVdxTkRacEJ0anlqOTVnVXN6amVzYkJLNzVkdUN0MFpRcDExZTE4OGxXTlFHaUZkSVhEUUJSczY5YnJSYmYwNHI2SzZueWI0bGxRS2thN2FxZlNDMm45Q1FQMUdaOTJLSERrOXliUUw1TXZFVlFHNnVxam9FeWhTSVBpNG5sWGhWMmZFX2pOVlRCdy1ON0xvRzdOZVVKMHF0N3lJaTl0RkFFX05OWUdnMWN3MVpZOTlUM3lzajR3T2lZS2VVQ2FFb0Z5bl9DOTRaQmYtQy1EcmxhTmlGak0yRThPM0RB0gGIBEFVX3lxTE5ObkctaGhPRUJySERHOV8yeDVySTdySURpU012Vy1XdFV6SEw3b1pmdkFrcjB0ZlV0Vkd4a0pGdXF4MG1YWnpDWW9sZ28wQXBwalFjN2VpSmJ4RksxdERCLXNxRGI1ZkhNRnFuNlctMUtaT2NsYUxuVmhuTGVJZjF1SmU1ekVKLW1vMGJRdDRzbkJXcGRZSU5zaE1NTTVZQWVXN3lsNWFBaFFOb3Z5bmNBaHJzT25iR0lxTXVDZmVtLXdSTTlkVC1VNWxKMm1FU2xMcTl2Z3RBVkhmVVZ6NURCMEVTYVV5Z2tienRCWDQtUVh6cV9leUQtc0x0MktDdGpXUS10VFBkNU9oQjU1b0Z1ZF9ORGIzYXZQZXg0VmN3NUtqT2ZBRzAza3l6bmZKaWpLcEtwZkJTa2RVMEtTUXBRZ1pDZ1VwOVdnUzJITC0ybm5fdzBDaXY5aE1JV2NjODJET3ZoQWlRRWdzNFBBYmdqUmlmUG9DSU5INTJpSDNndkpPZGl3M0RkNzhETTF4c1FTSmtqTDc3QTVKVkU1eTlLRGlMYWdwOVRjaDgtUzEzbWJDckZjSUFmVlNXYlhucGRITzg0bW9BbjV0c2pwa2VzMUlCY1dHTXRaR3ZySUUtT3ZqSGxvd0pmQnYtM2FTLV9nNnZKc0c4Rkk2ZElvdVhza0pkQW5TNzQ?oc=5",
+            "published_at": "2026-12-17T21:23:00+02:00"
+          }
+        ]
+      },
+      "prediction": {
+        "home_win_pct": 56,
+        "draw_pct": 18,
+        "away_win_pct": 26,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      },
+      "channel_ar": "بي إن سبورت 1"
+    },
+    {
+      "game_id": 4732588,
+      "competition": "Serie A",
+      "competition_ar": "الدوري الإيطالي",
+      "kickoff": "2026-12-18T19:30:00+02:00",
+      "status": "scheduled",
+      "home": "فروزينوني",
+      "away": "لاتسيو",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/254",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/236",
+      "channel": "Starz Play App",
+      "venue_ar": "ملعب بينيتو ستيربي",
+      "form_home": "LLWDW",
+      "form_away": "DWWDW",
+      "table": {
+        "home": {
+          "position": 6,
+          "points": 27,
+          "played": 15,
+          "points_per_game": 1.8
+        },
+        "away": {
+          "position": 1,
+          "points": 39,
+          "played": 15,
+          "points_per_game": 2.6
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-08-09",
+          "home": "فروزينوني",
+          "away": "لاتسيو",
+          "score": "1-2",
+          "competition": "ودية الأندية",
+          "round": null
+        },
+        {
+          "date": "2024-08-03",
+          "home": "فروزينوني",
+          "away": "لاتسيو",
+          "score": "0-2",
+          "competition": "ودية الأندية",
+          "round": null
+        },
+        {
+          "date": "2024-03-16",
+          "home": "فروزينوني",
+          "away": "لاتسيو",
+          "score": "2-3",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2023-12-29",
+          "home": "لاتسيو",
+          "away": "فروزينوني",
+          "score": "3-1",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2020-09-12",
+          "home": "فروزينوني",
+          "away": "لاتسيو",
+          "score": "0-1",
+          "competition": "ودية الأندية",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 36,
+        "draw_pct": 18,
+        "away_win_pct": 46,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "away"
+      },
+      "channel_ar": "تطبيق ستارز بلاي"
+    },
+    {
+      "game_id": 4886676,
+      "competition": "CAF Champions League - Group Stage",
+      "competition_ar": "دوري أبطال أفريقيا",
+      "kickoff": "2026-12-18T21:00:00+02:00",
+      "status": "scheduled",
+      "home": "الترجي التونسي",
+      "away": "بترو أتلتيكو",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8235",
+      "away_logo": null,
+      "channel": "بي إن سبورت 1",
+      "venue_ar": "استاد حمادي العقربي",
+      "form_home": "LWWW",
+      "form_away": "DLWDW",
+      "table": {
+        "home": {
+          "position": 1,
+          "points": 6,
+          "played": 2,
+          "points_per_game": 3.0
+        },
+        "away": {
+          "position": 2,
+          "points": 4,
+          "played": 2,
+          "points_per_game": 2.0
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 49,
+        "draw_pct": 18,
+        "away_win_pct": 33,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4904316,
+      "competition": "CAF Confederation Cup",
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "kickoff": "2026-12-18T21:00:00+02:00",
+      "status": "scheduled",
+      "home": "شباب بلوزداد",
+      "away": "أس مانيما يونيون",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8225",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/50818",
+      "channel": "beIN SPORTS 5",
+      "venue_ar": "ملعب نيلسون مانديلا",
+      "form_home": "DWLW",
+      "form_away": "WWWL",
+      "table": {
+        "home": {
+          "position": 3,
+          "points": 3,
+          "played": 2,
+          "points_per_game": 1.5
+        },
+        "away": {
+          "position": 2,
+          "points": 3,
+          "played": 2,
+          "points_per_game": 1.5
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 38,
+        "draw_pct": 26,
+        "away_win_pct": 36,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      },
+      "channel_ar": "بي إن سبورت 5"
+    },
+    {
+      "game_id": 4755309,
+      "competition": "Bundesliga",
+      "competition_ar": "الدوري الألماني",
+      "kickoff": "2026-12-18T21:30:00+02:00",
+      "status": "scheduled",
+      "home": "بايرن ميونخ",
+      "away": "فيردر بريمن",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/331",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/332",
+      "channel": "MBC شاهد",
+      "venue_ar": "أليانز أرينا",
+      "form_home": "WDDWL",
+      "form_away": "LWDLL",
+      "table": {
+        "home": {
+          "position": 4,
+          "points": 26,
+          "played": 13,
+          "points_per_game": 2.0
+        },
+        "away": {
+          "position": 7,
+          "points": 19,
+          "played": 13,
+          "points_per_game": 1.46
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-02-14",
+          "home": "فيردر بريمن",
+          "away": "بايرن ميونخ",
+          "score": "0-3",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2025-09-26",
+          "home": "بايرن ميونخ",
+          "away": "فيردر بريمن",
+          "score": "4-0",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2025-02-07",
+          "home": "بايرن ميونخ",
+          "away": "فيردر بريمن",
+          "score": "3-0",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2024-09-21",
+          "home": "فيردر بريمن",
+          "away": "بايرن ميونخ",
+          "score": "0-5",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2024-01-21",
+          "home": "بايرن ميونخ",
+          "away": "فيردر بريمن",
+          "score": "0-1",
+          "competition": "الدوري الألماني",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [
+          {
+            "title": "كومباني مرتاح وبايرن يرحب.. تطورات عودة صيباري من الإصابة",
+            "source": "الجزيرة نت",
+            "link": "https://www.aljazeera.net/sport/2026/12/18/%d9%83%d9%88%d9%85%d8%a8%d8%a7%d9%86%d9%8a-%d9%85%d8%b1%d8%aa%d8%a7%d8%ad-%d9%88%d8%a8%d8%a7%d9%8a%d8%b1%d9%86-%d9%8a%d8%b1%d8%ad%d8%a8-%d8%aa%d8%b7%d9%88%d8%b1%d8%a7%d8%aa-%d8%b9%d9%88%d8%af%d8%a9?traffic_source=rss",
+            "published_at": "2026-12-17T21:30:00+02:00"
+          },
+          {
+            "title": "الأنباء السيئة تحاصر كومباني.. وصيباري الاستثناء الوحيد",
+            "source": "كووورة",
+            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A7%D9%94%D9%86%D8%A8%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%8A%D9%8A%D9%94%D8%A9-%D8%AA%D8%AD%D8%A7%D8%B5%D8%B1-%D9%83%D9%88%D9%85%D8%A8%D8%A7%D9%86%D9%8A--%D9%88%D8%B5%D9%8A%D8%A8%D8%A7%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF/bltc20017760de7c136?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+            "published_at": "2026-12-17T15:36:42+02:00"
+          }
+        ],
+        "away": [
+          {
+            "title": "⚽️ • شكوك حول تواجد مايكل أوليسي (ألم في القدم) & لينارت كارل (يعاني من اصابة طفيفة) & لويس دياز (ليس بكامل الجاهزية) عن مباراة فيردر بريمن",
+            "source": "تيليجرام",
+            "link": "https://t.me/Akhbar_Alkora/240479",
+            "published_at": "2026-12-17T16:23:09+02:00"
+          },
+          {
+            "title": "الأنباء السيئة تحاصر كومباني.. وصيباري الاستثناء الوحيد",
+            "source": "كووورة",
+            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A7%D9%94%D9%86%D8%A8%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%8A%D9%8A%D9%94%D8%A9-%D8%AA%D8%AD%D8%A7%D8%B5%D8%B1-%D9%83%D9%88%D9%85%D8%A8%D8%A7%D9%86%D9%8A--%D9%88%D8%B5%D9%8A%D8%A8%D8%A7%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF/bltc20017760de7c136?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+            "published_at": "2026-12-17T15:36:42+02:00"
+          }
+        ]
+      },
+      "prediction": {
+        "home_win_pct": 52,
+        "draw_pct": 18,
+        "away_win_pct": 30,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4732586,
+      "competition": "Serie A",
+      "competition_ar": "الدوري الإيطالي",
+      "kickoff": "2026-12-18T21:45:00+02:00",
+      "status": "scheduled",
+      "home": "ليتشي",
+      "away": "إنتر ميلان",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/246",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/224",
+      "channel": "Starz Play App",
+      "venue_ar": "ملعب إيتوري جياردينيرو - فيا ديل ماري",
+      "form_home": "DLLWL",
+      "form_away": "WDWDD",
+      "table": {
+        "home": {
+          "position": 15,
+          "points": 13,
+          "played": 15,
+          "points_per_game": 0.87
+        },
+        "away": {
+          "position": 2,
+          "points": 34,
+          "played": 15,
+          "points_per_game": 2.27
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-02-21",
+          "home": "ليتشي",
+          "away": "إنتر ميلان",
+          "score": "0-2",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2026-01-14",
+          "home": "إنتر ميلان",
+          "away": "ليتشي",
+          "score": "1-0",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2025-01-26",
+          "home": "ليتشي",
+          "away": "إنتر ميلان",
+          "score": "0-4",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2024-08-24",
+          "home": "إنتر ميلان",
+          "away": "ليتشي",
+          "score": "2-0",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2024-02-25",
+          "home": "ليتشي",
+          "away": "إنتر ميلان",
+          "score": "0-4",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [
+          {
+            "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
+            "source": "كووورة",
+            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+            "published_at": "2026-12-17T14:39:00+02:00"
+          }
+        ],
+        "away": [
+          {
+            "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
+            "source": "كووورة",
+            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+            "published_at": "2026-12-17T14:39:00+02:00"
+          },
+          {
+            "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
+            "source": "كووورة",
+            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+            "published_at": "2026-12-17T14:39:00+02:00"
+          }
+        ]
+      },
+      "prediction": {
+        "home_win_pct": 28,
+        "draw_pct": 18,
+        "away_win_pct": 54,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "away"
+      },
+      "channel_ar": "تطبيق ستارز بلاي"
+    },
+    {
+      "game_id": 4741949,
+      "competition": "Premier League",
+      "competition_ar": "الدوري الإنجليزي",
+      "kickoff": "2026-12-19T14:30:00+02:00",
+      "status": "scheduled",
+      "home": "برينتفورد",
+      "away": "نيوكاسل يونايتد",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/63",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/116",
+      "channel": "بي إن سبورت 1",
+      "venue_ar": "جيتك كوميونيتي ستاديوم",
+      "form_home": "WWDDW",
+      "form_away": "DWWLW",
+      "table": {
+        "home": {
+          "position": 5,
+          "points": 25,
+          "played": 15,
+          "points_per_game": 1.67
+        },
+        "away": {
+          "position": 10,
+          "points": 22,
+          "played": 15,
+          "points_per_game": 1.47
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-02-07",
+          "home": "نيوكاسل يونايتد",
+          "away": "برينتفورد",
+          "score": "2-3",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        },
+        {
+          "date": "2025-11-09",
+          "home": "برينتفورد",
+          "away": "نيوكاسل يونايتد",
+          "score": "3-1",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        },
+        {
+          "date": "2025-04-02",
+          "home": "نيوكاسل يونايتد",
+          "away": "برينتفورد",
+          "score": "2-1",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        },
+        {
+          "date": "2024-12-18",
+          "home": "نيوكاسل يونايتد",
+          "away": "برينتفورد",
+          "score": "3-1",
+          "competition": "كأس رابطة الأندية الإنجليزية",
+          "round": null
+        },
+        {
+          "date": "2024-12-07",
+          "home": "برينتفورد",
+          "away": "نيوكاسل يونايتد",
+          "score": "4-2",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 41,
+        "draw_pct": 26,
+        "away_win_pct": 33,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4750743,
+      "competition": "LaLiga",
+      "competition_ar": "الدوري الإسباني",
+      "kickoff": "2026-12-19T15:00:00+02:00",
+      "status": "scheduled",
+      "home": "إشبيلية",
+      "away": "راسينج سانتاندير",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/135",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/137",
+      "channel": "بى ان سبورت 1HD",
+      "venue_ar": "ملعب رامون سانشيز بيزخوان",
+      "form_home": "DDWWD",
+      "form_away": "WWWLD",
+      "table": {
+        "home": {
+          "position": 5,
+          "points": 26,
+          "played": 16,
+          "points_per_game": 1.62
+        },
+        "away": {
+          "position": 10,
+          "points": 21,
+          "played": 16,
+          "points_per_game": 1.31
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 41,
+        "draw_pct": 26,
+        "away_win_pct": 33,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4886717,
+      "competition": "CAF Confederation Cup",
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "kickoff": "2026-12-19T15:00:00+02:00",
+      "status": "scheduled",
+      "home": "ريد أروس",
+      "away": "سينجيدا بلاك ستارز",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/24604",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/82536",
+      "channel": null,
+      "venue_ar": "ملعب الأبطال الوطنيين",
+      "form_home": "WWLWL",
+      "form_away": "WWDLW",
+      "table": {
+        "home": {
+          "position": 4,
+          "points": 3,
+          "played": 2,
+          "points_per_game": 1.5
+        },
+        "away": {
+          "position": 1,
+          "points": 3,
+          "played": 2,
+          "points_per_game": 1.5
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 39,
+        "draw_pct": 26,
+        "away_win_pct": 35,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4732583,
+      "competition": "Serie A",
+      "competition_ar": "الدوري الإيطالي",
+      "kickoff": "2026-12-19T16:00:00+02:00",
+      "status": "scheduled",
+      "home": "ساسولو",
+      "away": "بارما",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/266",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/241",
+      "channel": "ستارزبلاي · تطبيق",
+      "venue_ar": "استاد مابي",
+      "form_home": "LLDLW",
+      "form_away": "LLLLW",
+      "table": {
+        "home": {
+          "position": 17,
+          "points": 12,
+          "played": 15,
+          "points_per_game": 0.8
+        },
+        "away": {
+          "position": 18,
+          "points": 11,
+          "played": 15,
+          "points_per_game": 0.73
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-05-24",
+          "home": "بارما",
+          "away": "ساسولو",
+          "score": "1-0",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2026-01-03",
+          "home": "ساسولو",
+          "away": "بارما",
+          "score": "1-1",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2023-08-02",
+          "home": "بارما",
+          "away": "ساسولو",
+          "score": "1-0",
+          "competition": "ودية الأندية",
+          "round": null
+        },
+        {
+          "date": "2021-08-01",
+          "home": "بارما",
+          "away": "ساسولو",
+          "score": "0-3",
+          "competition": "ودية الأندية",
+          "round": null
+        },
+        {
+          "date": "2021-05-16",
+          "home": "بارما",
+          "away": "ساسولو",
+          "score": "1-3",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 45,
+        "draw_pct": 26,
+        "away_win_pct": 29,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4755300,
+      "competition": "Bundesliga",
+      "competition_ar": "الدوري الألماني",
+      "kickoff": "2026-12-19T16:30:00+02:00",
+      "status": "scheduled",
+      "home": "إلفرسبيرج",
+      "away": "هامبورج",
+      "home_logo": null,
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/334",
+      "channel": null,
+      "venue_ar": "ساحة URSAPHARM في Kaiserlinde",
+      "form_home": "LLLWW",
+      "form_away": "WLDWL",
+      "table": {
+        "home": {
+          "position": 8,
+          "points": 19,
+          "played": 13,
+          "points_per_game": 1.46
+        },
+        "away": {
+          "position": 14,
+          "points": 16,
+          "played": 13,
+          "points_per_game": 1.23
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 41,
+        "draw_pct": 26,
+        "away_win_pct": 33,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4755303,
+      "competition": "Bundesliga",
+      "competition_ar": "الدوري الألماني",
+      "kickoff": "2026-12-19T16:30:00+02:00",
+      "status": "scheduled",
+      "home": "ماينز 05",
+      "away": "كولن",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/352",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/350",
+      "channel": null,
+      "venue_ar": "ساحة ميوا",
+      "form_home": "LLWWL",
+      "form_away": "LDWLW",
+      "table": {
+        "home": {
+          "position": 12,
+          "points": 16,
+          "played": 13,
+          "points_per_game": 1.23
+        },
+        "away": {
+          "position": 11,
+          "points": 16,
+          "played": 13,
+          "points_per_game": 1.23
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 39,
+        "draw_pct": 26,
+        "away_win_pct": 35,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4755304,
+      "competition": "Bundesliga",
+      "competition_ar": "الدوري الألماني",
+      "kickoff": "2026-12-19T16:30:00+02:00",
+      "status": "scheduled",
+      "home": "أوجسبورج",
+      "away": "بادربورن 07",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/358",
+      "away_logo": null,
+      "channel": null,
+      "venue_ar": "ساحة WWK",
+      "form_home": "LWWWL",
+      "form_away": "DLWLL",
+      "table": {
+        "home": {
+          "position": 9,
+          "points": 18,
+          "played": 13,
+          "points_per_game": 1.38
+        },
+        "away": {
+          "position": 15,
+          "points": 13,
+          "played": 13,
+          "points_per_game": 1.0
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 54,
+        "draw_pct": 18,
+        "away_win_pct": 28,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4755306,
+      "competition": "Bundesliga",
+      "competition_ar": "الدوري الألماني",
+      "kickoff": "2026-12-19T16:30:00+02:00",
+      "status": "scheduled",
+      "home": "باير ليفركوزن",
+      "away": "آينتراخت فرانكفورت",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/333",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/337",
+      "channel": null,
+      "venue_ar": "باي ارينا",
+      "form_home": "WWWWW",
+      "form_away": "DWDWD",
+      "table": {
+        "home": {
+          "position": 2,
+          "points": 28,
+          "played": 13,
+          "points_per_game": 2.15
+        },
+        "away": {
+          "position": 6,
+          "points": 20,
+          "played": 13,
+          "points_per_game": 1.54
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-01-31",
+          "home": "آينتراخت فرانكفورت",
+          "away": "باير ليفركوزن",
+          "score": "1-3",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2025-09-12",
+          "home": "باير ليفركوزن",
+          "away": "آينتراخت فرانكفورت",
+          "score": "3-1",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2025-03-01",
+          "home": "آينتراخت فرانكفورت",
+          "away": "باير ليفركوزن",
+          "score": "1-4",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2024-10-19",
+          "home": "باير ليفركوزن",
+          "away": "آينتراخت فرانكفورت",
+          "score": "2-1",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2024-05-05",
+          "home": "آينتراخت فرانكفورت",
+          "away": "باير ليفركوزن",
+          "score": "1-5",
+          "competition": "الدوري الألماني",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 51,
+        "draw_pct": 18,
+        "away_win_pct": 31,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4741944,
+      "competition": "Premier League",
+      "competition_ar": "الدوري الإنجليزي",
+      "kickoff": "2026-12-19T17:00:00+02:00",
+      "status": "scheduled",
+      "home": "مانشستر سيتي",
+      "away": "هال سيتي",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/110",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/11",
+      "channel": "بي إن سبورت 1",
+      "venue_ar": "ملعب الاتحاد",
+      "form_home": "DDWDD",
+      "form_away": "WWDWW",
+      "table": {
+        "home": {
+          "position": 2,
+          "points": 28,
+          "played": 15,
+          "points_per_game": 1.87
+        },
+        "away": {
+          "position": 6,
+          "points": 24,
+          "played": 15,
+          "points_per_game": 1.6
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2017-04-08",
+          "home": "مانشستر سيتي",
+          "away": "هال سيتي",
+          "score": "3-1",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        },
+        {
+          "date": "2016-12-26",
+          "home": "هال سيتي",
+          "away": "مانشستر سيتي",
+          "score": "0-3",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        },
+        {
+          "date": "2015-12-01",
+          "home": "مانشستر سيتي",
+          "away": "هال سيتي",
+          "score": "4-1",
+          "competition": null,
+          "round": null
+        },
+        {
+          "date": "2015-02-07",
+          "home": "مانشستر سيتي",
+          "away": "هال سيتي",
+          "score": "1-1",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        },
+        {
+          "date": "2014-09-27",
+          "home": "هال سيتي",
+          "away": "مانشستر سيتي",
+          "score": "2-4",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 36,
+        "draw_pct": 26,
+        "away_win_pct": 38,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "away"
+      }
+    },
+    {
+      "game_id": 4741946,
+      "competition": "Premier League",
+      "competition_ar": "الدوري الإنجليزي",
+      "kickoff": "2026-12-19T17:00:00+02:00",
+      "status": "scheduled",
+      "home": "ليدز يونايتد",
+      "away": "فولهام",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/36",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/120",
+      "channel": "بي إن سبورت 3",
+      "venue_ar": "إيلاند رود",
+      "form_home": "WWLWD",
+      "form_away": "DLDDL",
+      "table": {
+        "home": {
+          "position": 7,
+          "points": 24,
+          "played": 15,
+          "points_per_game": 1.6
+        },
+        "away": {
+          "position": 16,
+          "points": 13,
+          "played": 15,
+          "points_per_game": 0.87
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-01-17",
+          "home": "ليدز يونايتد",
+          "away": "فولهام",
+          "score": "1-0",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        },
+        {
+          "date": "2025-09-13",
+          "home": "فولهام",
+          "away": "ليدز يونايتد",
+          "score": "1-0",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        },
+        {
+          "date": "2023-04-22",
+          "home": "فولهام",
+          "away": "ليدز يونايتد",
+          "score": "2-1",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        },
+        {
+          "date": "2023-02-28",
+          "home": "فولهام",
+          "away": "ليدز يونايتد",
+          "score": "2-0",
+          "competition": "كأس الاتحاد الإنجليزي",
+          "round": null
+        },
+        {
+          "date": "2022-10-23",
+          "home": "ليدز يونايتد",
+          "away": "فولهام",
+          "score": "2-3",
+          "competition": "الدوري الإنجليزي الممتاز",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 59,
+        "draw_pct": 18,
+        "away_win_pct": 23,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4741951,
+      "competition": "Premier League",
+      "competition_ar": "الدوري الإنجليزي",
+      "kickoff": "2026-12-19T17:00:00+02:00",
+      "status": "scheduled",
+      "home": "بورنموث",
+      "away": "كوفنتري",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/50",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24",
+      "channel": "بى ان سبورت 1HD",
+      "venue_ar": "فيتاليتي ستاديوم",
+      "form_home": "WWDLL",
+      "form_away": "WLWLL",
+      "table": {
+        "home": {
+          "position": 11,
+          "points": 22,
+          "played": 15,
+          "points_per_game": 1.47
+        },
+        "away": {
+          "position": 15,
+          "points": 15,
+          "played": 15,
+          "points_per_game": 1.0
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2022-04-18",
+          "home": "كوفنتري",
+          "away": "بورنموث",
+          "score": "0-3",
+          "competition": "دوري البطولة الإنجليزي",
+          "round": null
+        },
+        {
+          "date": "2021-11-27",
+          "home": "بورنموث",
+          "away": "كوفنتري",
+          "score": "2-2",
+          "competition": "دوري البطولة الإنجليزي",
+          "round": null
+        },
+        {
+          "date": "2021-04-10",
+          "home": "بورنموث",
+          "away": "كوفنتري",
+          "score": "4-1",
+          "competition": "دوري البطولة الإنجليزي",
+          "round": null
+        },
+        {
+          "date": "2020-10-02",
+          "home": "كوفنتري",
+          "away": "بورنموث",
+          "score": "1-3",
+          "competition": "دوري البطولة الإنجليزي",
+          "round": null
+        },
+        {
+          "date": "2013-02-26",
+          "home": "بورنموث",
+          "away": "كوفنتري",
+          "score": "0-2",
+          "competition": "الدوري الإنجليزي الدرجة الأولى",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 50,
+        "draw_pct": 18,
+        "away_win_pct": 32,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4750742,
+      "competition": "LaLiga",
+      "competition_ar": "الدوري الإسباني",
+      "kickoff": "2026-12-19T17:15:00+02:00",
+      "status": "scheduled",
+      "home": "فالنسيا",
+      "away": "إسبانيول",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/139",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/136",
+      "channel": "بى ان سبورت 3 HD",
+      "venue_ar": "ميستايا",
+      "form_home": "LWDWD",
+      "form_away": "DWDDD",
+      "table": {
+        "home": {
+          "position": 15,
+          "points": 17,
+          "played": 16,
+          "points_per_game": 1.06
+        },
+        "away": {
+          "position": 13,
+          "points": 18,
+          "played": 16,
+          "points_per_game": 1.12
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-01-24",
+          "home": "فالنسيا",
+          "away": "إسبانيول",
+          "score": "3-2",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2025-09-23",
+          "home": "إسبانيول",
+          "away": "فالنسيا",
+          "score": "2-2",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2025-04-22",
+          "home": "فالنسيا",
+          "away": "إسبانيول",
+          "score": "1-1",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2024-12-18",
+          "home": "إسبانيول",
+          "away": "فالنسيا",
+          "score": "1-1",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2023-05-28",
+          "home": "فالنسيا",
+          "away": "إسبانيول",
+          "score": "2-2",
+          "competition": "الدوري الإسباني",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 41,
+        "draw_pct": 26,
+        "away_win_pct": 33,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4876356,
+      "competition": "Super Cup - Semi Finals",
+      "competition_ar": "كأس السوبر السعودي",
+      "kickoff": "2026-12-19T18:00:00+02:00",
+      "status": "scheduled",
+      "home": "القادسية",
+      "away": "أهلي جدة",
+      "home_logo": null,
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8946",
+      "channel": null,
+      "venue_ar": "استاد جابر الأحمد الدولي",
+      "form_home": "DWWWW",
+      "form_away": "W",
+      "table": {
+        "home": {
+          "position": null,
+          "points": null,
+          "played": null,
+          "points_per_game": null
+        },
+        "away": {
+          "position": null,
+          "points": null,
+          "played": null,
+          "points_per_game": null
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 69,
+        "draw_pct": 18,
+        "away_win_pct": 13,
+        "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4886674,
+      "competition": "CAF Champions League - Group Stage",
+      "competition_ar": "دوري أبطال أفريقيا",
+      "kickoff": "2026-12-19T18:00:00+02:00",
+      "status": "scheduled",
+      "home": "الزمالك",
+      "away": "يانج أفريكانز",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8201",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/18957",
+      "channel": null,
+      "venue_ar": "استاد القاهرة الدولي",
+      "form_home": "WWWWW",
+      "form_away": "WWWLL",
+      "table": {
+        "home": {
+          "position": 1,
+          "points": 6,
+          "played": 2,
+          "points_per_game": 3.0
+        },
+        "away": {
+          "position": 4,
+          "points": 0,
+          "played": 2,
+          "points_per_game": 0.0
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [
+          {
+            "title": "6 غيابات في قائمة الزمالك أمام يانج أفريكانز بدوري أبطال أفريقيا",
+            "source": "اليوم السابع",
+            "link": "https://news.google.com/rss/articles/CBMi2ANBVV95cUxNX3Zyd3RZT3NxeF9UWFZETk5jb3FzX3RNTTZLYzV6NmJnNW1DN3B1YTlnMzRhdnVXczEySHl3TnY1RWRxVWI4TF8xT1d3aTU2cmQ5d1U3ME5EOS1nQzlzazZGRW8yWWNjUl9pSG9XR1VYSFJlYzNpVUNEeDlOLTBMLUVHTjZrRDllV19PaF95Tl9QZjgwTVVFbkpnaUVTSFdaZFREOUE2V3k3dm92V1RrQkxWVmYxOC13clZCTHA4S1Rla2pmbExYOWdEVVFfZmlDZXZqZk14WDB5Q2F6TDV1eGIzTDhNOVJjaW9sOFNNelVfeFUxYWxoWnc3cTJUMDlGRXRNSXdYRTBtWmI3V004RlJWMHpvWnlaV2x4WllsUzdTbGZsbDA4WHNmeGRnMkV1eUxDcmtoT0lRbU9RUk91eHNTUi1LYktvclEzRUN2amR0QUdvMlRnOUYxVXl0UDl2YWp2eXFaODlQdGNHMkJwRm9WaldDWl9Gc3VkUEJ0d2ozRDU0N25oTHAtZE5XLXdtQ3VBRTgxMk1KdmJZWXZkZ3ZQaTV0anU0VjUwVjdhRHBvNjhoNl9rUlktUklhaUJkRkNvWjlFODNEZE52ZXl0VTdDR2hVRzJF0gHTA0FVX3lxTE0zYzhWRVdGSllNcVM3SzVHR3hvd0FMaHp3SW9sSExxMUZIcFdkYXFPcUkzLV82V1hpNEFTc3N1eVg4WG1JclM2Z3c2RldBeHVyRGhPbVRhVjZDSjJEcUZOVUVRd0RYbWtsMkhmZnhPUUR6RS12TmlNYzJSZTZ4MUZLbjNSeENZVE4zZ1N3U2ZqNUh1aFlaclhueHd6eS1JZy00TGtBd3FfckN0dnk1QlZfbVduVkN0VEh5bExxaHMzS185WVhiaTVYd0g5eWRmR1Z4V1ktMTZtUlR2OEZVeWNDeDY4UXg3Uko0akVfZXh0OXd3ZEZ2NkZheGRva1hfbFZmejNQY1AtZHI2ZHVLZDhNSllqdEk0ZE93cm5aY3hlbDQyZ0wwaVBZX05TUll6MG80QlFIRjhtbG85el8xOUVOS3hDZ3lXYUFlRWxhQ1hPbmdSWmFiVlZuaHpBUnpfVTktMWNjMTlZOVdxWmZPZDVBM3R5NDNTSTZrTHJfWk0wdFo1X1JuV2k0T01TQmRZOVB4TjBhQTJmUGRlbjJaZVkwZzk0M0NKWk4yYkNIeGJndDlpaFpoMFdNZFdvSDdPZ19jNGJpWmMxeHRmZU1SbVN3YXZN?oc=5",
+            "published_at": "2026-12-17T21:30:00+02:00"
+          },
+          {
+            "title": "كاف يخطر الزمالك بإيقاف لاعبه عن مباراة يانج أفريكانز التنزاني",
+            "source": "يلا كورة",
+            "link": "https://news.google.com/rss/articles/CBMiqwRBVV95cUxPbzVhSjZPdUNTUThBZFA5aXdMRGhNQVZJek4yRTdVc1RYZkxITE1kYURoYzJZc1hDWDhvSFRMQjlsSzJhUDQ3aWFFVjNuTGtEci1FZVlRV0V1Y1EyZ25HdUFVRkFEbk9YdjZVenZjVWRYcWxBcGd1SE96N2IzZjlCOGx4Q3RveVQybU5zZGdqRGF0ZGxpY1FZV3h4ckF2MW5FaTBJcjBpOWFUWmtBd24wei1aLTN3N2kyOV8ycHY4UXFVOTZkNEJObUl3b0xSVVZzUUxhUGxnT0ZUbkt4RkZvaXJpd0NGWnFPai1MemVsRnJSOWtTVXB2X01mVy1LYlZFNXh2OXJWbnhqSVhkSzA0bWR1bG5WYmxwTG1nUEZsaURqQVROaktCaDh3X1RXS0hodUt3Q2U0eEdONFlic202UHo5WmdxZ0sxZHM1b2c1dmZFd29MYkp2X25jM21ZWWw2QWlpaU81MzVENFpsSW5VUU90bXdycm1PVEtMVkZ0VWVGenZ0V3hnUmNOSHZjTEJPTjJVY2RFZFlrbDZ0UXV4SGh1cERZM2tzOWN4UlRNRTVsN1c2MWpDVm5UMGp3dVplSF8tTUNiUk04aC1pajhEVk9ONEtyMUtndUxKdTMxelhMMDJqMGlCbEtWOGlTTDczcVpSYmRUUVFIZnJkQURCT1NNUEgzb1o5Tk5wNjNMY0dfcE1EazN1RG1zanBqZ095SU9tVDNhTVhldEXSAbAEQVVfeXFMTktpbkc0MzhwcVNDb1QyQ3I5LUNXQ05qdnZvLXVXZW85VVd1S2ZMVmVUMk83SEJid21aUXowQk44UjVjY2FWSkpfWXRqWmJVNzI2UXpwd3lIWHZmbHBtTnJOQmFpZXRpb2xwNEx6MUFXbEpXMmJ3VHlwZHhVRkZzR2swelN4elEwUzR2SHZzcWZfVWpSY3FkbWNBQnlUbEVhdDF6SVdjclRkNTRtTlY4X0dvQzdwTFd5bGNsekJEVnIyWFVFN0NLWHlEWk5FMVdTVkpGZVRKdE5PREpHZWRQZ3hEYUROY1ZqZGlOTHFCNkROb3VYd0VteW1PUjF1WHNVT0tBTmd6LU1heERyQzVqX1VaWEFsdzBWUWlheEVmM0U2ZnkyMGplcGxLTFdHeHFoZF82dnIxNjgtbm5oQm5hekdsMUI3UWZCRnpYd29HUC1xZjQtM2tVR0tXSk9UQkZ5bFpZTVhFZ2x3LV9rYVRnTFk2TS0zdHN5SEphQXQxRkhSSmdPbkI5aVMxbTZBOE5DWnBoLUd1eDVrOHlvRWg3dXo4ZDc5OUdvdEI4X25HaDhzQWQ2MVZpcmFsUUk2a0JnMGZ2bWlaTUtOOGU5TjN2UzB0azV2QjZxdGNHelJGOWU3ajhSWkRiLWJZY3Vnd3FiZFdMOFp6ekM4UVlvdWpPcE1tSlRlbTlsNm9waG5KRU9ZeHcwQlhyWWo2NEt4cWRFRVNHWVpINDZuLXB3YXhkel8?oc=5",
+            "published_at": "2026-12-17T17:01:00+02:00"
+          }
+        ],
+        "away": [
+          {
+            "title": "6 غيابات في قائمة الزمالك أمام يانج أفريكانز بدوري أبطال أفريقيا",
+            "source": "اليوم السابع",
+            "link": "https://news.google.com/rss/articles/CBMi2ANBVV95cUxNX3Zyd3RZT3NxeF9UWFZETk5jb3FzX3RNTTZLYzV6NmJnNW1DN3B1YTlnMzRhdnVXczEySHl3TnY1RWRxVWI4TF8xT1d3aTU2cmQ5d1U3ME5EOS1nQzlzazZGRW8yWWNjUl9pSG9XR1VYSFJlYzNpVUNEeDlOLTBMLUVHTjZrRDllV19PaF95Tl9QZjgwTVVFbkpnaUVTSFdaZFREOUE2V3k3dm92V1RrQkxWVmYxOC13clZCTHA4S1Rla2pmbExYOWdEVVFfZmlDZXZqZk14WDB5Q2F6TDV1eGIzTDhNOVJjaW9sOFNNelVfeFUxYWxoWnc3cTJUMDlGRXRNSXdYRTBtWmI3V004RlJWMHpvWnlaV2x4WllsUzdTbGZsbDA4WHNmeGRnMkV1eUxDcmtoT0lRbU9RUk91eHNTUi1LYktvclEzRUN2amR0QUdvMlRnOUYxVXl0UDl2YWp2eXFaODlQdGNHMkJwRm9WaldDWl9Gc3VkUEJ0d2ozRDU0N25oTHAtZE5XLXdtQ3VBRTgxMk1KdmJZWXZkZ3ZQaTV0anU0VjUwVjdhRHBvNjhoNl9rUlktUklhaUJkRkNvWjlFODNEZE52ZXl0VTdDR2hVRzJF0gHTA0FVX3lxTE0zYzhWRVdGSllNcVM3SzVHR3hvd0FMaHp3SW9sSExxMUZIcFdkYXFPcUkzLV82V1hpNEFTc3N1eVg4WG1JclM2Z3c2RldBeHVyRGhPbVRhVjZDSjJEcUZOVUVRd0RYbWtsMkhmZnhPUUR6RS12TmlNYzJSZTZ4MUZLbjNSeENZVE4zZ1N3U2ZqNUh1aFlaclhueHd6eS1JZy00TGtBd3FfckN0dnk1QlZfbVduVkN0VEh5bExxaHMzS185WVhiaTVYd0g5eWRmR1Z4V1ktMTZtUlR2OEZVeWNDeDY4UXg3Uko0akVfZXh0OXd3ZEZ2NkZheGRva1hfbFZmejNQY1AtZHI2ZHVLZDhNSllqdEk0ZE93cm5aY3hlbDQyZ0wwaVBZX05TUll6MG80QlFIRjhtbG85el8xOUVOS3hDZ3lXYUFlRWxhQ1hPbmdSWmFiVlZuaHpBUnpfVTktMWNjMTlZOVdxWmZPZDVBM3R5NDNTSTZrTHJfWk0wdFo1X1JuV2k0T01TQmRZOVB4TjBhQTJmUGRlbjJaZVkwZzk0M0NKWk4yYkNIeGJndDlpaFpoMFdNZFdvSDdPZ19jNGJpWmMxeHRmZU1SbVN3YXZN?oc=5",
+            "published_at": "2026-12-17T21:30:00+02:00"
+          },
+          {
+            "title": "كاف يخطر الزمالك بإيقاف لاعبه عن مباراة يانج أفريكانز التنزاني",
+            "source": "يلا كورة",
+            "link": "https://news.google.com/rss/articles/CBMiqwRBVV95cUxPbzVhSjZPdUNTUThBZFA5aXdMRGhNQVZJek4yRTdVc1RYZkxITE1kYURoYzJZc1hDWDhvSFRMQjlsSzJhUDQ3aWFFVjNuTGtEci1FZVlRV0V1Y1EyZ25HdUFVRkFEbk9YdjZVenZjVWRYcWxBcGd1SE96N2IzZjlCOGx4Q3RveVQybU5zZGdqRGF0ZGxpY1FZV3h4ckF2MW5FaTBJcjBpOWFUWmtBd24wei1aLTN3N2kyOV8ycHY4UXFVOTZkNEJObUl3b0xSVVZzUUxhUGxnT0ZUbkt4RkZvaXJpd0NGWnFPai1MemVsRnJSOWtTVXB2X01mVy1LYlZFNXh2OXJWbnhqSVhkSzA0bWR1bG5WYmxwTG1nUEZsaURqQVROaktCaDh3X1RXS0hodUt3Q2U0eEdONFlic202UHo5WmdxZ0sxZHM1b2c1dmZFd29MYkp2X25jM21ZWWw2QWlpaU81MzVENFpsSW5VUU90bXdycm1PVEtMVkZ0VWVGenZ0V3hnUmNOSHZjTEJPTjJVY2RFZFlrbDZ0UXV4SGh1cERZM2tzOWN4UlRNRTVsN1c2MWpDVm5UMGp3dVplSF8tTUNiUk04aC1pajhEVk9ONEtyMUtndUxKdTMxelhMMDJqMGlCbEtWOGlTTDczcVpSYmRUUVFIZnJkQURCT1NNUEgzb1o5Tk5wNjNMY0dfcE1EazN1RG1zanBqZ095SU9tVDNhTVhldEXSAbAEQVVfeXFMTktpbkc0MzhwcVNDb1QyQ3I5LUNXQ05qdnZvLXVXZW85VVd1S2ZMVmVUMk83SEJid21aUXowQk44UjVjY2FWSkpfWXRqWmJVNzI2UXpwd3lIWHZmbHBtTnJOQmFpZXRpb2xwNEx6MUFXbEpXMmJ3VHlwZHhVRkZzR2swelN4elEwUzR2SHZzcWZfVWpSY3FkbWNBQnlUbEVhdDF6SVdjclRkNTRtTlY4X0dvQzdwTFd5bGNsekJEVnIyWFVFN0NLWHlEWk5FMVdTVkpGZVRKdE5PREpHZWRQZ3hEYUROY1ZqZGlOTHFCNkROb3VYd0VteW1PUjF1WHNVT0tBTmd6LU1heERyQzVqX1VaWEFsdzBWUWlheEVmM0U2ZnkyMGplcGxLTFdHeHFoZF82dnIxNjgtbm5oQm5hekdsMUI3UWZCRnpYd29HUC1xZjQtM2tVR0tXSk9UQkZ5bFpZTVhFZ2x3LV9rYVRnTFk2TS0zdHN5SEphQXQxRkhSSmdPbkI5aVMxbTZBOE5DWnBoLUd1eDVrOHlvRWg3dXo4ZDc5OUdvdEI4X25HaDhzQWQ2MVZpcmFsUUk2a0JnMGZ2bWlaTUtOOGU5TjN2UzB0azV2QjZxdGNHelJGOWU3ajhSWkRiLWJZY3Vnd3FiZFdMOFp6ekM4UVlvdWpPcE1tSlRlbTlsNm9waG5KRU9ZeHcwQlhyWWo2NEt4cWRFRVNHWVpINDZuLXB3YXhkel8?oc=5",
+            "published_at": "2026-12-17T17:01:00+02:00"
+          },
+          {
+            "title": "غياب ديارا وعقم هجومي.. الصحافة التنزانية تكشف مخاوف يانج أفريكانز قبل مباراة الزمالك",
+            "source": "يلا كورة",
+            "link": "https://news.google.com/rss/articles/CBMivwVBVV95cUxPcS1ibDVBbGdaajdSQjF5a2wxRzIya2ZuSVZIa0otN2ZNNEFIT2ltTTFXZ1hyNUc3aEloSGs2Y0tiaHdGTXZtVk9Xb2V0UWdfWU5JRU9fY2E4dkdqOGVWblNQdzc3NWJpVGM3YUxrU2JZQ3M0Y3Izck1GUTRiaWtLQzJnN1NEMWRMS0lGai12UlY0TGNJTm1aNlU3SmF4bWNVWmVwVTltM01fZ1VGYjJSY2V6TXNaQ0RqX1k5d0hlN1RxOG9PUEhrd2ozeGlqaFVEYVBjLTJIbDRqOWp5eUtFTU1xZ2EzMWpKQUdlVG9tZENNZXY5V0ZyTksxdUNBLWZhVFo3am5EUUk5SjFweWZwT1J2RWV4cWVnT2JQcms0QjIzVmxrZFpDX2ZGVXdLanIzdTBNRXNiaVFoNktLMkhXZWZuTlFJVHdhX2hPaUtHdWhTc3p4T3Z6dDAxdHg2QVVENE5Lak45ZWR5cWJIMWtvLU5Nb0pyMjFBd0JncVFxb1FyUmhlUkktTU05QmhaNHVZbDMxVnNmVkVIRFMyRHhURTU2VHFYN2lZTHhtWVdDRDRMellYZm1talROdXc5dkE1NDJZQnJsMDh5eW1FSGw5RFAzRVgyYUVQMXlCWG90UVQ4OGVnZ21hRlQ1dDJ5S1ppeTJGblhSUDRhUHA4LUtwdUhta2JVZnZ5SXp4YXhGcHhyM01vRnZfODh1YzVOcFhxeTJ5dG1CUkpVNU12cExVLWpHckNCTjJYWUdNTzFycG0zY0RDdWZvcjJUU1RUWXhCeHhYUUpxclpKOUM5YU5HY005REQwaUJYRU85Uk4wVmRjMFJUakZBRk1rTEFLUU1LLWxqYk1ld0dLbzdDbzNxYVVpZTczc3J0S3dfX01ONGNlYl9KWXk2M2V0MXRGdDEyS3QteXA1VERORklwRF9B0gHEBUFVX3lxTE9BZHoyQWg0UEwyRm1kTVBCcnNGZzktQ21zZTU5Q1AwU3hxVDF5ZWl6ejQ4N05KZnRvdHRDUEctcGtvNEJBd1dDTGhYZUk1UmpQV2lpNTkwWFEwbkxXOF9nYUt2b0pnbWRTSE05QU5abmZGUmMxR0dRd1V5VzFVdHF0RFhfekJYYW4wWi1yRWV0NjZRTVRlckpZWnQ4d3ZLQWFwME5YZHZVa1N2Ynh2clpuUDBpSzBOQ3dEdDQwcTNyR1ZDOTRGemd2MDR1aTRNeWt1UWhDOGpxNUZKS0s0aWdRclBvT1JNM2xNb2N6M215SHoxSVZ5WGd4cW9EaWpzdEJLYUFqZURDSEx5dzNuYTZCbE1hLTlRdzRwOWtLRnBYbnRwY3plZTRxM19LcWM1bllZWUtEM1FZLUUzcjRFeWZITUdSSE9tWFJZdk1ZQnAtV2JITEEtZjZnV09LUUhSb09NbWZoZWtiMDExVGlXOHR5czFkVUtpQWRSRmxSUzFoRndtc2NobjM3LTN4aGhERkFZWFphODFwTFBMajBISU9yNjlKN1VFcGRqRlF6ODlFcEk5XzlsWFYwQV9NVjRhV05KUnNoUDdSaEJ4cWVMQmRHd044ZGd5QjlLS2hVa21QRjU5NzRYX0gzWklheVdoeWhwR3hmbUVFZFNYaDg1SXJsSGYya3FETDBtbjdSeHJZVTZUXzdjek9CM2xsZUVRUFJjWFFESlF4b3BuVGE5eFZWdk9UZThfVVFsR2lKYWdqVHdySm5kRlhDXzVWNHVHcnljMFJQcnp5dF94aWRsY1l0bE9FNTJLZlE5RDRWZWZDLUlYaVdCSlZqT0VBVTUxTnpaSzl5allRNUN1RzJHblJzTXcxb0M1Qmp1RGhMYTg4Z3RGOTZSRUJSajVNYWk4TmFINkVzSXFTVFZMOVpVbVBjY2RXdw?oc=5",
+            "published_at": "2026-12-17T16:37:00+02:00"
+          }
+        ]
+      },
+      "prediction": {
+        "home_win_pct": 67,
+        "draw_pct": 18,
+        "away_win_pct": 15,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4886675,
+      "competition": "CAF Champions League - Group Stage",
+      "competition_ar": "دوري أبطال أفريقيا",
+      "kickoff": "2026-12-19T18:00:00+02:00",
+      "status": "scheduled",
+      "home": "النادي الإفريقي",
+      "away": "مولودية الجزائر",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8239",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/8218",
+      "channel": null,
+      "venue_ar": "استاد حمادي العقربي",
+      "form_home": "DDWLW",
+      "form_away": "WLWWL",
+      "table": {
+        "home": {
+          "position": 2,
+          "points": 3,
+          "played": 2,
+          "points_per_game": 1.5
+        },
+        "away": {
+          "position": 3,
+          "points": 3,
+          "played": 2,
+          "points_per_game": 1.5
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 39,
+        "draw_pct": 26,
+        "away_win_pct": 35,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4886719,
+      "competition": "CAF Confederation Cup",
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "kickoff": "2026-12-19T18:00:00+02:00",
+      "status": "scheduled",
+      "home": "ديربان سيتي",
+      "away": "أهلي طرابلس",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82528",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
+      "channel": null,
+      "venue_ar": "ملعب 11 يونيو",
+      "form_home": "WWWLL",
+      "form_away": "WWWWW",
+      "table": {
+        "home": {
+          "position": 4,
+          "points": 0,
+          "played": 2,
+          "points_per_game": 0.0
+        },
+        "away": {
+          "position": 1,
+          "points": 6,
+          "played": 2,
+          "points_per_game": 3.0
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 20,
+        "draw_pct": 18,
+        "away_win_pct": 62,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "away"
+      }
+    },
+    {
+      "game_id": 4886721,
+      "competition": "CAF Confederation Cup",
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "kickoff": "2026-12-19T18:00:00+02:00",
+      "status": "scheduled",
+      "home": "بريميرو دي أغوستو",
+      "away": "أسكو كارا",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/18408",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10778",
+      "channel": null,
+      "venue_ar": "ملعب 11 نوفمبر",
+      "form_home": "WWWLW",
+      "form_away": "WLWDL",
+      "table": {
+        "home": {
+          "position": 2,
+          "points": 3,
+          "played": 2,
+          "points_per_game": 1.5
+        },
+        "away": {
+          "position": 4,
+          "points": 1,
+          "played": 2,
+          "points_per_game": 0.5
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 58,
+        "draw_pct": 18,
+        "away_win_pct": 24,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4732585,
+      "competition": "Serie A",
+      "competition_ar": "الدوري الإيطالي",
+      "kickoff": "2026-12-19T19:00:00+02:00",
+      "status": "scheduled",
+      "home": "ميلان",
+      "away": "كومو",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/227",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/6117",
+      "channel": "ستارزبلاي · تطبيق",
+      "venue_ar": "جوزيبي مياتزا",
+      "form_home": "WWWWD",
+      "form_away": "LWWLW",
+      "table": {
+        "home": {
+          "position": 3,
+          "points": 34,
+          "played": 15,
+          "points_per_game": 2.27
+        },
+        "away": {
+          "position": 5,
+          "points": 32,
+          "played": 15,
+          "points_per_game": 2.13
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-02-18",
+          "home": "ميلان",
+          "away": "كومو",
+          "score": "1-1",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2026-01-15",
+          "home": "كومو",
+          "away": "ميلان",
+          "score": "1-3",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2025-03-15",
+          "home": "ميلان",
+          "away": "كومو",
+          "score": "2-1",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2025-01-14",
+          "home": "كومو",
+          "away": "ميلان",
+          "score": "1-2",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [
+          {
+            "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
+            "source": "كووورة",
+            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+            "published_at": "2026-12-17T14:39:00+02:00"
+          },
+          {
+            "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
+            "source": "كووورة",
+            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+            "published_at": "2026-12-17T14:39:00+02:00"
+          }
+        ],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 47,
+        "draw_pct": 18,
+        "away_win_pct": 35,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4741945,
+      "competition": "Premier League",
+      "competition_ar": "الدوري الإنجليزي",
+      "kickoff": "2026-12-19T19:30:00+02:00",
+      "status": "scheduled",
+      "home": "ليفربول",
+      "away": "توتنهام",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/108",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/114",
+      "channel": "beIN SPORTS 1",
+      "venue_ar": "أنفيلد",
+      "form_home": "WDWLD",
+      "form_away": "WWDDL",
+      "table": {
+        "home": {
+          "position": 4,
+          "points": 26,
+          "played": 15,
+          "points_per_game": 1.73
+        },
+        "away": {
+          "position": 12,
+          "points": 20,
+          "played": 15,
+          "points_per_game": 1.33
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 42,
+        "draw_pct": 26,
+        "away_win_pct": 32,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      },
+      "channel_ar": "بي إن سبورت 1"
+    },
+    {
+      "game_id": 4750745,
+      "competition": "LaLiga",
+      "competition_ar": "الدوري الإسباني",
+      "kickoff": "2026-12-19T19:30:00+02:00",
+      "status": "scheduled",
+      "home": "أوساسونا",
+      "away": "فياريال",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/143",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/133",
+      "channel": "بى ان سبورت 3 HD",
+      "venue_ar": "السادار",
+      "form_home": "DWDWL",
+      "form_away": "WLWWW",
+      "table": {
+        "home": {
+          "position": 12,
+          "points": 19,
+          "played": 16,
+          "points_per_game": 1.19
+        },
+        "away": {
+          "position": 8,
+          "points": 24,
+          "played": 16,
+          "points_per_game": 1.5
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-01-31",
+          "home": "أوساسونا",
+          "away": "فياريال",
+          "score": "2-2",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2025-09-20",
+          "home": "فياريال",
+          "away": "أوساسونا",
+          "score": "2-1",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2025-05-03",
+          "home": "فياريال",
+          "away": "أوساسونا",
+          "score": "4-2",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2024-11-24",
+          "home": "أوساسونا",
+          "away": "فياريال",
+          "score": "2-2",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2024-05-25",
+          "home": "أوساسونا",
+          "away": "فياريال",
+          "score": "1-1",
+          "competition": "الدوري الإسباني",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 34,
+        "draw_pct": 26,
+        "away_win_pct": 40,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "away"
+      }
+    },
+    {
+      "game_id": 4755307,
+      "competition": "Bundesliga",
+      "competition_ar": "الدوري الألماني",
+      "kickoff": "2026-12-19T19:30:00+02:00",
+      "status": "scheduled",
+      "home": "لايبزيج",
+      "away": "بوروسيا دورتموند",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/7171",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/341",
+      "channel": null,
+      "venue_ar": "ملعب ريد بول أرينا",
+      "form_home": "WWDLL",
+      "form_away": "WWLWW",
+      "table": {
+        "home": {
+          "position": 5,
+          "points": 22,
+          "played": 13,
+          "points_per_game": 1.69
+        },
+        "away": {
+          "position": 1,
+          "points": 30,
+          "played": 13,
+          "points_per_game": 2.31
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-02-21",
+          "home": "لايبزيج",
+          "away": "بوروسيا دورتموند",
+          "score": "2-2",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2025-10-04",
+          "home": "بوروسيا دورتموند",
+          "away": "لايبزيج",
+          "score": "1-1",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2025-03-15",
+          "home": "لايبزيج",
+          "away": "بوروسيا دورتموند",
+          "score": "2-0",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2024-11-02",
+          "home": "بوروسيا دورتموند",
+          "away": "لايبزيج",
+          "score": "2-1",
+          "competition": "الدوري الألماني",
+          "round": null
+        },
+        {
+          "date": "2024-04-27",
+          "home": "لايبزيج",
+          "away": "بوروسيا دورتموند",
+          "score": "4-1",
+          "competition": "الدوري الألماني",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": [
+          {
+            "title": "الأنباء السيئة تحاصر كومباني.. وصيباري الاستثناء الوحيد",
+            "source": "كووورة",
+            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A7%D9%94%D9%86%D8%A8%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%8A%D9%8A%D9%94%D8%A9-%D8%AA%D8%AD%D8%A7%D8%B5%D8%B1-%D9%83%D9%88%D9%85%D8%A8%D8%A7%D9%86%D9%8A--%D9%88%D8%B5%D9%8A%D8%A8%D8%A7%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF/bltc20017760de7c136?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+            "published_at": "2026-12-17T15:36:42+02:00"
+          }
+        ]
+      },
+      "prediction": {
+        "home_win_pct": 36,
+        "draw_pct": 18,
+        "away_win_pct": 46,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "away"
+      }
+    },
+    {
+      "game_id": 4886671,
+      "competition": "CAF Champions League - Group Stage",
+      "competition_ar": "دوري أبطال أفريقيا",
+      "kickoff": "2026-12-19T21:00:00+02:00",
+      "status": "scheduled",
+      "home": "المغرب الفاسي",
+      "away": "هورويا",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/8321",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10476",
+      "channel": null,
+      "venue_ar": "الملعب الفخري",
+      "form_home": "DDWLD",
+      "form_away": "WWLDL",
+      "table": {
+        "home": {
+          "position": 3,
+          "points": 1,
+          "played": 2,
+          "points_per_game": 0.5
+        },
+        "away": {
+          "position": 4,
+          "points": 1,
+          "played": 2,
+          "points_per_game": 0.5
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 40,
+        "draw_pct": 26,
+        "away_win_pct": 34,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4886672,
+      "competition": "CAF Champions League - Group Stage",
+      "competition_ar": "دوري أبطال أفريقيا",
+      "kickoff": "2026-12-19T21:00:00+02:00",
+      "status": "scheduled",
+      "home": "نهضة بركان",
+      "away": "سيمبا",
+      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/9974",
+      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/10464",
+      "channel": "بي إن سبورت 2",
+      "venue_ar": "الملعب البلدي بركان",
+      "form_home": "WWWD",
+      "form_away": "WWWDD",
+      "table": {
+        "home": {
+          "position": 1,
+          "points": 4,
+          "played": 2,
+          "points_per_game": 2.0
+        },
+        "away": {
+          "position": 3,
+          "points": 2,
+          "played": 2,
+          "points_per_game": 1.0
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2025-05-25",
+          "home": "سيمبا",
+          "away": "نهضة بركان",
+          "score": "1-1",
+          "competition": null,
+          "round": null
+        },
+        {
+          "date": "2025-05-17",
+          "home": "نهضة بركان",
+          "away": "سيمبا",
+          "score": "2-0",
+          "competition": null,
+          "round": null
+        },
+        {
+          "date": "2022-03-13",
+          "home": "سيمبا",
+          "away": "نهضة بركان",
+          "score": "1-0",
+          "competition": null,
+          "round": null
+        },
+        {
+          "date": "2022-02-27",
+          "home": "نهضة بركان",
+          "away": "سيمبا",
+          "score": "2-0",
+          "competition": null,
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 49,
+        "draw_pct": 18,
+        "away_win_pct": 33,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4886718,
+      "competition": "CAF Confederation Cup",
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "kickoff": "2026-12-19T21:00:00+02:00",
+      "status": "scheduled",
+      "home": "الجيش الملكي",
+      "away": "أزام",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/5455",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10537",
+      "channel": null,
+      "venue_ar": "ملعب الأمير مولاي عبد الله",
+      "form_home": "DWWL",
+      "form_away": "DWLW",
+      "table": {
+        "home": {
+          "position": 2,
+          "points": 3,
+          "played": 2,
+          "points_per_game": 1.5
+        },
+        "away": {
+          "position": 3,
+          "points": 3,
+          "played": 2,
+          "points_per_game": 1.5
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 40,
+        "draw_pct": 26,
+        "away_win_pct": 34,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4732584,
+      "competition": "Serie A",
+      "competition_ar": "الدوري الإيطالي",
+      "kickoff": "2026-12-19T21:45:00+02:00",
+      "status": "scheduled",
+      "home": "روما",
+      "away": "يوفنتوس",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/225",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/226",
+      "channel": "ستارزبلاي · تطبيق",
+      "venue_ar": "روم",
+      "form_home": "WWWLL",
+      "form_away": "DWLWL",
+      "table": {
+        "home": {
+          "position": 4,
+          "points": 33,
+          "played": 15,
+          "points_per_game": 2.2
+        },
+        "away": {
+          "position": 7,
+          "points": 24,
+          "played": 15,
+          "points_per_game": 1.6
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-03-01",
+          "home": "روما",
+          "away": "يوفنتوس",
+          "score": "3-3",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2025-12-20",
+          "home": "يوفنتوس",
+          "away": "روما",
+          "score": "2-1",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2025-04-06",
+          "home": "روما",
+          "away": "يوفنتوس",
+          "score": "1-1",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2024-09-01",
+          "home": "يوفنتوس",
+          "away": "روما",
+          "score": "0-0",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        },
+        {
+          "date": "2024-05-05",
+          "home": "روما",
+          "away": "يوفنتوس",
+          "score": "1-1",
+          "competition": "الدوري الإيطالي",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 49,
+        "draw_pct": 18,
+        "away_win_pct": 33,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
+    {
+      "game_id": 4750747,
+      "competition": "LaLiga",
+      "competition_ar": "الدوري الإسباني",
+      "kickoff": "2026-12-19T22:00:00+02:00",
+      "status": "scheduled",
+      "home": "برشلونة",
+      "away": "ريال سوسيداد",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/132",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/154",
+      "channel": "بى ان سبورت 1HD",
+      "venue_ar": "كامب نو",
+      "form_home": "WWWWW",
+      "form_away": "LLLLW",
+      "table": {
+        "home": {
+          "position": 1,
+          "points": 48,
+          "played": 17,
+          "points_per_game": 2.82
+        },
+        "away": {
+          "position": 6,
+          "points": 25,
+          "played": 17,
+          "points_per_game": 1.47
+        }
+      },
+      "head_to_head": [
+        {
+          "date": "2026-01-18",
+          "home": "ريال سوسيداد",
+          "away": "برشلونة",
+          "score": "2-1",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2025-09-28",
+          "home": "برشلونة",
+          "away": "ريال سوسيداد",
+          "score": "2-1",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2025-03-02",
+          "home": "برشلونة",
+          "away": "ريال سوسيداد",
+          "score": "4-0",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2024-11-10",
+          "home": "ريال سوسيداد",
+          "away": "برشلونة",
+          "score": "1-0",
+          "competition": "الدوري الإسباني",
+          "round": null
+        },
+        {
+          "date": "2024-05-13",
+          "home": "برشلونة",
+          "away": "ريال سوسيداد",
+          "score": "2-0",
+          "competition": "الدوري الإسباني",
+          "round": null
+        }
+      ],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 60,
+        "draw_pct": 18,
+        "away_win_pct": 22,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
     }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 44,
-    "draw_pct": 26,
-    "away_win_pct": 30,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4789393,
-   "competition": "Saudi League",
-   "competition_ar": "الدوري السعودي",
-   "kickoff": "2026-12-18T16:45:00+02:00",
-   "status": "scheduled",
-   "home": "التعاون",
-   "away": "الفيصلي",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8941",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8949",
-   "channel": "ثمانية 1",
-   "venue_ar": "مدينة الملك عبدالله الرياضية",
-   "form_home": "LDLWD",
-   "form_away": "WLDLW",
-   "table": {
-    "home": {
-     "position": 16,
-     "points": 9,
-     "played": 15,
-     "points_per_game": 0.6
-    },
-    "away": {
-     "position": 13,
-     "points": 14,
-     "played": 15,
-     "points_per_game": 0.93
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2025-09-21",
-     "home": "الفيصلي",
-     "away": "التعاون",
-     "score": "0-4",
-     "competition": "كأس الملك السعودي",
-     "round": null
-    },
-    {
-     "date": "2022-03-10",
-     "home": "التعاون",
-     "away": "الفيصلي",
-     "score": "2-2",
-     "competition": "الدوري السعودي للمحترفين",
-     "round": null
-    },
-    {
-     "date": "2021-10-22",
-     "home": "الفيصلي",
-     "away": "التعاون",
-     "score": "2-2",
-     "competition": "الدوري السعودي للمحترفين",
-     "round": null
-    },
-    {
-     "date": "2021-05-27",
-     "home": "التعاون",
-     "away": "الفيصلي",
-     "score": "2-3",
-     "competition": "كأس الملك السعودي",
-     "round": null
-    },
-    {
-     "date": "2021-01-30",
-     "home": "الفيصلي",
-     "away": "التعاون",
-     "score": "0-0",
-     "competition": "الدوري السعودي للمحترفين",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 35,
-    "draw_pct": 26,
-    "away_win_pct": 39,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "away"
-   }
-  },
-  {
-   "game_id": 4886669,
-   "competition": "CAF Champions League - Group Stage",
-   "competition_ar": "دوري أبطال أفريقيا",
-   "kickoff": "2026-12-18T18:00:00+02:00",
-   "status": "scheduled",
-   "home": "بيراميدز",
-   "away": "الهلال السوداني",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/22143",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/12778",
-   "channel": "beIN SPORTS 1",
-   "venue_ar": "استاد 30 يونيو",
-   "form_home": "WWWWW",
-   "form_away": "WWWDD",
-   "table": {
-    "home": {
-     "position": 1,
-     "points": 6,
-     "played": 2,
-     "points_per_game": 3.0
-    },
-    "away": {
-     "position": 2,
-     "points": 2,
-     "played": 2,
-     "points_per_game": 1.0
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [
-     {
-      "title": "عودة ثنائي و5 غيابات تضرب بيراميدز قبل مواجهة الهلال في دوري أبطال أفريقيا",
-      "source": "يلا كورة",
-      "link": "https://news.google.com/rss/articles/CBMi8ARBVV95cUxPYm5qb1RSYXhPYzN0OVZuM1c1VkRESnBHak1uM0JWVEl1Vm5kZFROMkFfejBIRVB0c1FmamRuUS1lZU1qeVNCSS0waWpJcFZMZzBKLVhpazNuc1dTbkticWJ0ZHhXQ05uNU01UU1tMVB2TXJSUlVDaFR2dDVsdEUwLXVGdS1jSFRwTHBIZFJOb052dTAya3k4OUNJVFkxa1pxQlA5eHVDNmF5REN6R2R5dWwxNXVOUEFfU0V4RHpuUnRGOTdkUzg2ZlBBeXNqNmZpZElRaXFJVTFONHJuMlhTVWZ1OWNQUncydGdhWV9pXzR3OHE1Mm9KSVR1ZVltM0JjN1dxOUpBRlkwMTlYQXFUcTFoU2ViTVlVZTVMY3Q2V3A3QUs3cDRvaENwZmZ4cktUWVlUQnRBS3VKdzRMeUN1QzlmUkJfUEh5dGpMNXItbzRwTzdyZ21kRF9tQXNnZmdFZmFfMlJDRzhIZ3g1MEVkMFhrWXFFQUVNUEZLU1FiNFVDYzlRR1VlaDBaWFRCWEJpZXc1QWRtYWlna3h4QlhDdHlvVjVJUVJIT0tVVkhvWnBPa2JZYnQ2VVdoVElRUEZjejFhbDZ0Vk9KQkFCOGVpaDVNOHp3dVEyZ0JBMXJqT2pBOTNDWGlFM3czQUNmNHlJYVlkT1MwZG9UUTVCUnVZdmJKY05GS19INEpRTmFoMzlIdHhVZEd4Y3VfaW0zS3E2cEQyNy1hNU5fY3FJTmwwQ0pYTGhOclp2WFBBeDJZeVUzVXNfdlhoeng5dDJHNnpsMDhRX1gyNDNoc2NCQWFiN2FOUnV4YmdfU0kxaks4TTDSAfYEQVVfeXFMUG1PTnlCc1k2U0NBMkc0eDNRR1NKMXVQMWZudGxNa25wc2R1WkZGVHFPWVZzVUNHc0JBUFhDS0I5aW5nUWt3cGJXcTMwa1FPTWdkQzYxcDFNRmJNTXBpVEU5ZmpJOFh6Z1pzdnlCRlpuMFIzZHlOTkhvRFlsZEtFU2g2a1VWWVNLaVQxajdvM0VCb0xsMlQwUGttMzYyM2pVV3ZvQ1d1ZXdzOFhDcnltS0dmMUtzanVZNmZ3MGJnNE1tamtkMEd0NDB3TEhtX1Q2Ui1IRUlUeWpaSTlMbV81NDB6a1BzMHh0UFBvRlVFMHh2ZFRCYnhQUm91SU4tdk92WGdnYkFIVlIzSG5MUnlDa2FubG9ONl95ODljOHN6NFdCSjNwVmNadjRlQWUzM0R5eHV6a1RrNFVBMlByYVdWRU11OTZ5NDVRbzJKQk5qSVduVnVOVG04cHZkeTlWS1R4VUlRMWMwbEJYamtua2RmRWdQU0tkUFZEUFJHRkpyRnFENHh4LVM2QTlUcC1qM3psOUdCS0xOUl9HOHBPNmc0NFp3bkVlRHpGWUw1M18zVHdMTHBxQWdza1JNaTIxcGgyQmFjN1FRWm84SjkxSDU4WVJ1U09TSGxjMDhwbEdJME1ncFFJeVhtOG9hV3gyTTIwVENxQ0VHODdla0U2aHlhbm5tTC1YQmZSSEhlTk1COTNwVjdpMl8wSmVDOHlGMFdoWThQWnZxc3NydlhwQ2lPMDdjV3VBeG5UaXpfbFROOE1PeU5LYlVPTFJCQVIwaVFVVWxxUC1udEhjVFM4NnVQS293RngyNjljRHhFWnQ4dmhtaGlZbmxR?oc=5",
-      "published_at": "2026-12-17T21:35:00+02:00"
-     },
-     {
-      "title": "غيابات بيراميدز في مباراة الهلال السوداني بدوري أبطال أفريقيا",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMijgRBVV95cUxOVERMdXF6YTBSRS1fN1dvU1lndU5pcmdGbEFGa3NRYXA5WDVVQnFhR2J2eEx4TXBGUEcycm9ic1pRQkozUkNtMGRvRG43ajNKb1JrX1B3X0ljenJpbjVPVUtaNFBQX0dCR3FGckVXZnNHcFhMQmNWc3RjVmVfbjVFOUpSeWo4ZmFUdjJQTHZNS1l5M1RJaEdGSUEwWk5EWllOS0hXUWVHT2FtWlF1YUV0Q2dpd25OQVFrbmIyRE1MMnFFbV9nNlhoWUx6eW9ETG4yZ1RlSFFfdEk4Y3FQOGVrekpMMlhuTWR3bVNENEtwc1g0UFNUQnMyY2VlRXJNU3dvbUVFLVBReGRBZUR6ektRV3loV1NWZ2VPVWhfS3BFa0JtWXdUTmllVWhGUHVFZ1c5MVdxTkRacEJ0anlqOTVnVXN6amVzYkJLNzVkdUN0MFpRcDExZTE4OGxXTlFHaUZkSVhEUUJSczY5YnJSYmYwNHI2SzZueWI0bGxRS2thN2FxZlNDMm45Q1FQMUdaOTJLSERrOXliUUw1TXZFVlFHNnVxam9FeWhTSVBpNG5sWGhWMmZFX2pOVlRCdy1ON0xvRzdOZVVKMHF0N3lJaTl0RkFFX05OWUdnMWN3MVpZOTlUM3lzajR3T2lZS2VVQ2FFb0Z5bl9DOTRaQmYtQy1EcmxhTmlGak0yRThPM0RB0gGIBEFVX3lxTE5ObkctaGhPRUJySERHOV8yeDVySTdySURpU012Vy1XdFV6SEw3b1pmdkFrcjB0ZlV0Vkd4a0pGdXF4MG1YWnpDWW9sZ28wQXBwalFjN2VpSmJ4RksxdERCLXNxRGI1ZkhNRnFuNlctMUtaT2NsYUxuVmhuTGVJZjF1SmU1ekVKLW1vMGJRdDRzbkJXcGRZSU5zaE1NTTVZQWVXN3lsNWFBaFFOb3Z5bmNBaHJzT25iR0lxTXVDZmVtLXdSTTlkVC1VNWxKMm1FU2xMcTl2Z3RBVkhmVVZ6NURCMEVTYVV5Z2tienRCWDQtUVh6cV9leUQtc0x0MktDdGpXUS10VFBkNU9oQjU1b0Z1ZF9ORGIzYXZQZXg0VmN3NUtqT2ZBRzAza3l6bmZKaWpLcEtwZkJTa2RVMEtTUXBRZ1pDZ1VwOVdnUzJITC0ybm5fdzBDaXY5aE1JV2NjODJET3ZoQWlRRWdzNFBBYmdqUmlmUG9DSU5INTJpSDNndkpPZGl3M0RkNzhETTF4c1FTSmtqTDc3QTVKVkU1eTlLRGlMYWdwOVRjaDgtUzEzbWJDckZjSUFmVlNXYlhucGRITzg0bW9BbjV0c2pwa2VzMUlCY1dHTXRaR3ZySUUtT3ZqSGxvd0pmQnYtM2FTLV9nNnZKc0c4Rkk2ZElvdVhza0pkQW5TNzQ?oc=5",
-      "published_at": "2026-12-17T21:23:00+02:00"
-     }
-    ],
-    "away": [
-     {
-      "title": "جدول ترتيب هدافي دوري روشن السعودي 2026-2027",
-      "source": "كووورة",
-      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8-%D9%87%D8%AF%D8%A7%D9%81%D9%8A-%D8%AF%D9%88%D8%B1%D9%8A-%D8%B1%D9%88%D8%B4%D9%86-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-2026-2027/blt3dcca7a9c6c8ab90?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-      "published_at": "2026-12-18T00:13:00+02:00"
-     },
-     {
-      "title": "عودة ثنائي و5 غيابات تضرب بيراميدز قبل مواجهة الهلال في دوري أبطال أفريقيا",
-      "source": "يلا كورة",
-      "link": "https://news.google.com/rss/articles/CBMi8ARBVV95cUxPYm5qb1RSYXhPYzN0OVZuM1c1VkRESnBHak1uM0JWVEl1Vm5kZFROMkFfejBIRVB0c1FmamRuUS1lZU1qeVNCSS0waWpJcFZMZzBKLVhpazNuc1dTbkticWJ0ZHhXQ05uNU01UU1tMVB2TXJSUlVDaFR2dDVsdEUwLXVGdS1jSFRwTHBIZFJOb052dTAya3k4OUNJVFkxa1pxQlA5eHVDNmF5REN6R2R5dWwxNXVOUEFfU0V4RHpuUnRGOTdkUzg2ZlBBeXNqNmZpZElRaXFJVTFONHJuMlhTVWZ1OWNQUncydGdhWV9pXzR3OHE1Mm9KSVR1ZVltM0JjN1dxOUpBRlkwMTlYQXFUcTFoU2ViTVlVZTVMY3Q2V3A3QUs3cDRvaENwZmZ4cktUWVlUQnRBS3VKdzRMeUN1QzlmUkJfUEh5dGpMNXItbzRwTzdyZ21kRF9tQXNnZmdFZmFfMlJDRzhIZ3g1MEVkMFhrWXFFQUVNUEZLU1FiNFVDYzlRR1VlaDBaWFRCWEJpZXc1QWRtYWlna3h4QlhDdHlvVjVJUVJIT0tVVkhvWnBPa2JZYnQ2VVdoVElRUEZjejFhbDZ0Vk9KQkFCOGVpaDVNOHp3dVEyZ0JBMXJqT2pBOTNDWGlFM3czQUNmNHlJYVlkT1MwZG9UUTVCUnVZdmJKY05GS19INEpRTmFoMzlIdHhVZEd4Y3VfaW0zS3E2cEQyNy1hNU5fY3FJTmwwQ0pYTGhOclp2WFBBeDJZeVUzVXNfdlhoeng5dDJHNnpsMDhRX1gyNDNoc2NCQWFiN2FOUnV4YmdfU0kxaks4TTDSAfYEQVVfeXFMUG1PTnlCc1k2U0NBMkc0eDNRR1NKMXVQMWZudGxNa25wc2R1WkZGVHFPWVZzVUNHc0JBUFhDS0I5aW5nUWt3cGJXcTMwa1FPTWdkQzYxcDFNRmJNTXBpVEU5ZmpJOFh6Z1pzdnlCRlpuMFIzZHlOTkhvRFlsZEtFU2g2a1VWWVNLaVQxajdvM0VCb0xsMlQwUGttMzYyM2pVV3ZvQ1d1ZXdzOFhDcnltS0dmMUtzanVZNmZ3MGJnNE1tamtkMEd0NDB3TEhtX1Q2Ui1IRUlUeWpaSTlMbV81NDB6a1BzMHh0UFBvRlVFMHh2ZFRCYnhQUm91SU4tdk92WGdnYkFIVlIzSG5MUnlDa2FubG9ONl95ODljOHN6NFdCSjNwVmNadjRlQWUzM0R5eHV6a1RrNFVBMlByYVdWRU11OTZ5NDVRbzJKQk5qSVduVnVOVG04cHZkeTlWS1R4VUlRMWMwbEJYamtua2RmRWdQU0tkUFZEUFJHRkpyRnFENHh4LVM2QTlUcC1qM3psOUdCS0xOUl9HOHBPNmc0NFp3bkVlRHpGWUw1M18zVHdMTHBxQWdza1JNaTIxcGgyQmFjN1FRWm84SjkxSDU4WVJ1U09TSGxjMDhwbEdJME1ncFFJeVhtOG9hV3gyTTIwVENxQ0VHODdla0U2aHlhbm5tTC1YQmZSSEhlTk1COTNwVjdpMl8wSmVDOHlGMFdoWThQWnZxc3NydlhwQ2lPMDdjV3VBeG5UaXpfbFROOE1PeU5LYlVPTFJCQVIwaVFVVWxxUC1udEhjVFM4NnVQS293RngyNjljRHhFWnQ4dmhtaGlZbmxR?oc=5",
-      "published_at": "2026-12-17T21:35:00+02:00"
-     },
-     {
-      "title": "غيابات بيراميدز في مباراة الهلال السوداني بدوري أبطال أفريقيا",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMijgRBVV95cUxOVERMdXF6YTBSRS1fN1dvU1lndU5pcmdGbEFGa3NRYXA5WDVVQnFhR2J2eEx4TXBGUEcycm9ic1pRQkozUkNtMGRvRG43ajNKb1JrX1B3X0ljenJpbjVPVUtaNFBQX0dCR3FGckVXZnNHcFhMQmNWc3RjVmVfbjVFOUpSeWo4ZmFUdjJQTHZNS1l5M1RJaEdGSUEwWk5EWllOS0hXUWVHT2FtWlF1YUV0Q2dpd25OQVFrbmIyRE1MMnFFbV9nNlhoWUx6eW9ETG4yZ1RlSFFfdEk4Y3FQOGVrekpMMlhuTWR3bVNENEtwc1g0UFNUQnMyY2VlRXJNU3dvbUVFLVBReGRBZUR6ektRV3loV1NWZ2VPVWhfS3BFa0JtWXdUTmllVWhGUHVFZ1c5MVdxTkRacEJ0anlqOTVnVXN6amVzYkJLNzVkdUN0MFpRcDExZTE4OGxXTlFHaUZkSVhEUUJSczY5YnJSYmYwNHI2SzZueWI0bGxRS2thN2FxZlNDMm45Q1FQMUdaOTJLSERrOXliUUw1TXZFVlFHNnVxam9FeWhTSVBpNG5sWGhWMmZFX2pOVlRCdy1ON0xvRzdOZVVKMHF0N3lJaTl0RkFFX05OWUdnMWN3MVpZOTlUM3lzajR3T2lZS2VVQ2FFb0Z5bl9DOTRaQmYtQy1EcmxhTmlGak0yRThPM0RB0gGIBEFVX3lxTE5ObkctaGhPRUJySERHOV8yeDVySTdySURpU012Vy1XdFV6SEw3b1pmdkFrcjB0ZlV0Vkd4a0pGdXF4MG1YWnpDWW9sZ28wQXBwalFjN2VpSmJ4RksxdERCLXNxRGI1ZkhNRnFuNlctMUtaT2NsYUxuVmhuTGVJZjF1SmU1ekVKLW1vMGJRdDRzbkJXcGRZSU5zaE1NTTVZQWVXN3lsNWFBaFFOb3Z5bmNBaHJzT25iR0lxTXVDZmVtLXdSTTlkVC1VNWxKMm1FU2xMcTl2Z3RBVkhmVVZ6NURCMEVTYVV5Z2tienRCWDQtUVh6cV9leUQtc0x0MktDdGpXUS10VFBkNU9oQjU1b0Z1ZF9ORGIzYXZQZXg0VmN3NUtqT2ZBRzAza3l6bmZKaWpLcEtwZkJTa2RVMEtTUXBRZ1pDZ1VwOVdnUzJITC0ybm5fdzBDaXY5aE1JV2NjODJET3ZoQWlRRWdzNFBBYmdqUmlmUG9DSU5INTJpSDNndkpPZGl3M0RkNzhETTF4c1FTSmtqTDc3QTVKVkU1eTlLRGlMYWdwOVRjaDgtUzEzbWJDckZjSUFmVlNXYlhucGRITzg0bW9BbjV0c2pwa2VzMUlCY1dHTXRaR3ZySUUtT3ZqSGxvd0pmQnYtM2FTLV9nNnZKc0c4Rkk2ZElvdVhza0pkQW5TNzQ?oc=5",
-      "published_at": "2026-12-17T21:23:00+02:00"
-     }
-    ]
-   },
-   "prediction": {
-    "home_win_pct": 56,
-    "draw_pct": 18,
-    "away_win_pct": 26,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4732588,
-   "competition": "Serie A",
-   "competition_ar": "الدوري الإيطالي",
-   "kickoff": "2026-12-18T19:30:00+02:00",
-   "status": "scheduled",
-   "home": "فروزينوني",
-   "away": "لاتسيو",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/254",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/236",
-   "channel": "Starz Play App",
-   "venue_ar": "ملعب بينيتو ستيربي",
-   "form_home": "LLWDW",
-   "form_away": "DWWDW",
-   "table": {
-    "home": {
-     "position": 6,
-     "points": 27,
-     "played": 15,
-     "points_per_game": 1.8
-    },
-    "away": {
-     "position": 1,
-     "points": 39,
-     "played": 15,
-     "points_per_game": 2.6
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-08-09",
-     "home": "فروزينوني",
-     "away": "لاتسيو",
-     "score": "1-2",
-     "competition": "ودية الأندية",
-     "round": null
-    },
-    {
-     "date": "2024-08-03",
-     "home": "فروزينوني",
-     "away": "لاتسيو",
-     "score": "0-2",
-     "competition": "ودية الأندية",
-     "round": null
-    },
-    {
-     "date": "2024-03-16",
-     "home": "فروزينوني",
-     "away": "لاتسيو",
-     "score": "2-3",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2023-12-29",
-     "home": "لاتسيو",
-     "away": "فروزينوني",
-     "score": "3-1",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2020-09-12",
-     "home": "فروزينوني",
-     "away": "لاتسيو",
-     "score": "0-1",
-     "competition": "ودية الأندية",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 36,
-    "draw_pct": 18,
-    "away_win_pct": 46,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "away"
-   }
-  },
-  {
-   "game_id": 4886676,
-   "competition": "CAF Champions League - Group Stage",
-   "competition_ar": "دوري أبطال أفريقيا",
-   "kickoff": "2026-12-18T21:00:00+02:00",
-   "status": "scheduled",
-   "home": "الترجي التونسي",
-   "away": "بترو أتلتيكو",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8235",
-   "away_logo": null,
-   "channel": "بي إن سبورت 1",
-   "venue_ar": "استاد حمادي العقربي",
-   "form_home": "LWWW",
-   "form_away": "DLWDW",
-   "table": {
-    "home": {
-     "position": 1,
-     "points": 6,
-     "played": 2,
-     "points_per_game": 3.0
-    },
-    "away": {
-     "position": 2,
-     "points": 4,
-     "played": 2,
-     "points_per_game": 2.0
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 49,
-    "draw_pct": 18,
-    "away_win_pct": 33,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4904316,
-   "competition": "CAF Confederation Cup",
-   "competition_ar": "كأس الكونفدرالية الأفريقية",
-   "kickoff": "2026-12-18T21:00:00+02:00",
-   "status": "scheduled",
-   "home": "شباب بلوزداد",
-   "away": "أس مانيما يونيون",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8225",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/50818",
-   "channel": "beIN SPORTS 5",
-   "venue_ar": "ملعب نيلسون مانديلا",
-   "form_home": "DWLW",
-   "form_away": "WWWL",
-   "table": {
-    "home": {
-     "position": 3,
-     "points": 3,
-     "played": 2,
-     "points_per_game": 1.5
-    },
-    "away": {
-     "position": 2,
-     "points": 3,
-     "played": 2,
-     "points_per_game": 1.5
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 38,
-    "draw_pct": 26,
-    "away_win_pct": 36,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4755309,
-   "competition": "Bundesliga",
-   "competition_ar": "الدوري الألماني",
-   "kickoff": "2026-12-18T21:30:00+02:00",
-   "status": "scheduled",
-   "home": "بايرن ميونخ",
-   "away": "فيردر بريمن",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/331",
-   "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/332",
-   "channel": "MBC شاهد",
-   "venue_ar": "أليانز أرينا",
-   "form_home": "WDDWL",
-   "form_away": "LWDLL",
-   "table": {
-    "home": {
-     "position": 4,
-     "points": 26,
-     "played": 13,
-     "points_per_game": 2.0
-    },
-    "away": {
-     "position": 7,
-     "points": 19,
-     "played": 13,
-     "points_per_game": 1.46
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-02-14",
-     "home": "فيردر بريمن",
-     "away": "بايرن ميونخ",
-     "score": "0-3",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2025-09-26",
-     "home": "بايرن ميونخ",
-     "away": "فيردر بريمن",
-     "score": "4-0",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2025-02-07",
-     "home": "بايرن ميونخ",
-     "away": "فيردر بريمن",
-     "score": "3-0",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2024-09-21",
-     "home": "فيردر بريمن",
-     "away": "بايرن ميونخ",
-     "score": "0-5",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2024-01-21",
-     "home": "بايرن ميونخ",
-     "away": "فيردر بريمن",
-     "score": "0-1",
-     "competition": "الدوري الألماني",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [
-     {
-      "title": "كومباني مرتاح وبايرن يرحب.. تطورات عودة صيباري من الإصابة",
-      "source": "الجزيرة نت",
-      "link": "https://www.aljazeera.net/sport/2026/12/18/%d9%83%d9%88%d9%85%d8%a8%d8%a7%d9%86%d9%8a-%d9%85%d8%b1%d8%aa%d8%a7%d8%ad-%d9%88%d8%a8%d8%a7%d9%8a%d8%b1%d9%86-%d9%8a%d8%b1%d8%ad%d8%a8-%d8%aa%d8%b7%d9%88%d8%b1%d8%a7%d8%aa-%d8%b9%d9%88%d8%af%d8%a9?traffic_source=rss",
-      "published_at": "2026-12-17T21:30:00+02:00"
-     },
-     {
-      "title": "الأنباء السيئة تحاصر كومباني.. وصيباري الاستثناء الوحيد",
-      "source": "كووورة",
-      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A7%D9%94%D9%86%D8%A8%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%8A%D9%8A%D9%94%D8%A9-%D8%AA%D8%AD%D8%A7%D8%B5%D8%B1-%D9%83%D9%88%D9%85%D8%A8%D8%A7%D9%86%D9%8A--%D9%88%D8%B5%D9%8A%D8%A8%D8%A7%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF/bltc20017760de7c136?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-      "published_at": "2026-12-17T15:36:42+02:00"
-     }
-    ],
-    "away": [
-     {
-      "title": "⚽️ • شكوك حول تواجد مايكل أوليسي (ألم في القدم) & لينارت كارل (يعاني من اصابة طفيفة) & لويس دياز (ليس بكامل الجاهزية) عن مباراة فيردر بريمن",
-      "source": "تيليجرام",
-      "link": "https://t.me/Akhbar_Alkora/240479",
-      "published_at": "2026-12-17T16:23:09+02:00"
-     },
-     {
-      "title": "الأنباء السيئة تحاصر كومباني.. وصيباري الاستثناء الوحيد",
-      "source": "كووورة",
-      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A7%D9%94%D9%86%D8%A8%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%8A%D9%8A%D9%94%D8%A9-%D8%AA%D8%AD%D8%A7%D8%B5%D8%B1-%D9%83%D9%88%D9%85%D8%A8%D8%A7%D9%86%D9%8A--%D9%88%D8%B5%D9%8A%D8%A8%D8%A7%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF/bltc20017760de7c136?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-      "published_at": "2026-12-17T15:36:42+02:00"
-     }
-    ]
-   },
-   "prediction": {
-    "home_win_pct": 52,
-    "draw_pct": 18,
-    "away_win_pct": 30,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4732586,
-   "competition": "Serie A",
-   "competition_ar": "الدوري الإيطالي",
-   "kickoff": "2026-12-18T21:45:00+02:00",
-   "status": "scheduled",
-   "home": "ليتشي",
-   "away": "إنتر ميلان",
-   "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/246",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/224",
-   "channel": "Starz Play App",
-   "venue_ar": "ملعب إيتوري جياردينيرو - فيا ديل ماري",
-   "form_home": "DLLWL",
-   "form_away": "WDWDD",
-   "table": {
-    "home": {
-     "position": 15,
-     "points": 13,
-     "played": 15,
-     "points_per_game": 0.87
-    },
-    "away": {
-     "position": 2,
-     "points": 34,
-     "played": 15,
-     "points_per_game": 2.27
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-02-21",
-     "home": "ليتشي",
-     "away": "إنتر ميلان",
-     "score": "0-2",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2026-01-14",
-     "home": "إنتر ميلان",
-     "away": "ليتشي",
-     "score": "1-0",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2025-01-26",
-     "home": "ليتشي",
-     "away": "إنتر ميلان",
-     "score": "0-4",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2024-08-24",
-     "home": "إنتر ميلان",
-     "away": "ليتشي",
-     "score": "2-0",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2024-02-25",
-     "home": "ليتشي",
-     "away": "إنتر ميلان",
-     "score": "0-4",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [
-     {
-      "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
-      "source": "كووورة",
-      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-      "published_at": "2026-12-17T14:39:00+02:00"
-     }
-    ],
-    "away": [
-     {
-      "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
-      "source": "كووورة",
-      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-      "published_at": "2026-12-17T14:39:00+02:00"
-     },
-     {
-      "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
-      "source": "كووورة",
-      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-      "published_at": "2026-12-17T14:39:00+02:00"
-     }
-    ]
-   },
-   "prediction": {
-    "home_win_pct": 28,
-    "draw_pct": 18,
-    "away_win_pct": 54,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "away"
-   }
-  },
-  {
-   "game_id": 4741949,
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "kickoff": "2026-12-19T14:30:00+02:00",
-   "status": "scheduled",
-   "home": "برينتفورد",
-   "away": "نيوكاسل يونايتد",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/63",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/116",
-   "channel": "بي إن سبورت 1",
-   "venue_ar": "جيتك كوميونيتي ستاديوم",
-   "form_home": "WWDDW",
-   "form_away": "DWWLW",
-   "table": {
-    "home": {
-     "position": 5,
-     "points": 25,
-     "played": 15,
-     "points_per_game": 1.67
-    },
-    "away": {
-     "position": 10,
-     "points": 22,
-     "played": 15,
-     "points_per_game": 1.47
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-02-07",
-     "home": "نيوكاسل يونايتد",
-     "away": "برينتفورد",
-     "score": "2-3",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    },
-    {
-     "date": "2025-11-09",
-     "home": "برينتفورد",
-     "away": "نيوكاسل يونايتد",
-     "score": "3-1",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    },
-    {
-     "date": "2025-04-02",
-     "home": "نيوكاسل يونايتد",
-     "away": "برينتفورد",
-     "score": "2-1",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    },
-    {
-     "date": "2024-12-18",
-     "home": "نيوكاسل يونايتد",
-     "away": "برينتفورد",
-     "score": "3-1",
-     "competition": "كأس رابطة الأندية الإنجليزية",
-     "round": null
-    },
-    {
-     "date": "2024-12-07",
-     "home": "برينتفورد",
-     "away": "نيوكاسل يونايتد",
-     "score": "4-2",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 41,
-    "draw_pct": 26,
-    "away_win_pct": 33,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4750743,
-   "competition": "LaLiga",
-   "competition_ar": "الدوري الإسباني",
-   "kickoff": "2026-12-19T15:00:00+02:00",
-   "status": "scheduled",
-   "home": "إشبيلية",
-   "away": "راسينج سانتاندير",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/135",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/137",
-   "channel": "بى ان سبورت 1HD",
-   "venue_ar": "ملعب رامون سانشيز بيزخوان",
-   "form_home": "DDWWD",
-   "form_away": "WWWLD",
-   "table": {
-    "home": {
-     "position": 5,
-     "points": 26,
-     "played": 16,
-     "points_per_game": 1.62
-    },
-    "away": {
-     "position": 10,
-     "points": 21,
-     "played": 16,
-     "points_per_game": 1.31
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 41,
-    "draw_pct": 26,
-    "away_win_pct": 33,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4886717,
-   "competition": "CAF Confederation Cup",
-   "competition_ar": "كأس الكونفدرالية الأفريقية",
-   "kickoff": "2026-12-19T15:00:00+02:00",
-   "status": "scheduled",
-   "home": "ريد أروس",
-   "away": "سينجيدا بلاك ستارز",
-   "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/24604",
-   "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/82536",
-   "channel": null,
-   "venue_ar": "ملعب الأبطال الوطنيين",
-   "form_home": "WWLWL",
-   "form_away": "WWDLW",
-   "table": {
-    "home": {
-     "position": 4,
-     "points": 3,
-     "played": 2,
-     "points_per_game": 1.5
-    },
-    "away": {
-     "position": 1,
-     "points": 3,
-     "played": 2,
-     "points_per_game": 1.5
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 39,
-    "draw_pct": 26,
-    "away_win_pct": 35,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4732583,
-   "competition": "Serie A",
-   "competition_ar": "الدوري الإيطالي",
-   "kickoff": "2026-12-19T16:00:00+02:00",
-   "status": "scheduled",
-   "home": "ساسولو",
-   "away": "بارما",
-   "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/266",
-   "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/241",
-   "channel": "ستارزبلاي · تطبيق",
-   "venue_ar": "استاد مابي",
-   "form_home": "LLDLW",
-   "form_away": "LLLLW",
-   "table": {
-    "home": {
-     "position": 17,
-     "points": 12,
-     "played": 15,
-     "points_per_game": 0.8
-    },
-    "away": {
-     "position": 18,
-     "points": 11,
-     "played": 15,
-     "points_per_game": 0.73
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-05-24",
-     "home": "بارما",
-     "away": "ساسولو",
-     "score": "1-0",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2026-01-03",
-     "home": "ساسولو",
-     "away": "بارما",
-     "score": "1-1",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2023-08-02",
-     "home": "بارما",
-     "away": "ساسولو",
-     "score": "1-0",
-     "competition": "ودية الأندية",
-     "round": null
-    },
-    {
-     "date": "2021-08-01",
-     "home": "بارما",
-     "away": "ساسولو",
-     "score": "0-3",
-     "competition": "ودية الأندية",
-     "round": null
-    },
-    {
-     "date": "2021-05-16",
-     "home": "بارما",
-     "away": "ساسولو",
-     "score": "1-3",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 45,
-    "draw_pct": 26,
-    "away_win_pct": 29,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4755300,
-   "competition": "Bundesliga",
-   "competition_ar": "الدوري الألماني",
-   "kickoff": "2026-12-19T16:30:00+02:00",
-   "status": "scheduled",
-   "home": "إلفرسبيرج",
-   "away": "هامبورج",
-   "home_logo": null,
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/334",
-   "channel": null,
-   "venue_ar": "ساحة URSAPHARM في Kaiserlinde",
-   "form_home": "LLLWW",
-   "form_away": "WLDWL",
-   "table": {
-    "home": {
-     "position": 8,
-     "points": 19,
-     "played": 13,
-     "points_per_game": 1.46
-    },
-    "away": {
-     "position": 14,
-     "points": 16,
-     "played": 13,
-     "points_per_game": 1.23
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 41,
-    "draw_pct": 26,
-    "away_win_pct": 33,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4755303,
-   "competition": "Bundesliga",
-   "competition_ar": "الدوري الألماني",
-   "kickoff": "2026-12-19T16:30:00+02:00",
-   "status": "scheduled",
-   "home": "ماينز 05",
-   "away": "كولن",
-   "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/352",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/350",
-   "channel": null,
-   "venue_ar": "ساحة ميوا",
-   "form_home": "LLWWL",
-   "form_away": "LDWLW",
-   "table": {
-    "home": {
-     "position": 12,
-     "points": 16,
-     "played": 13,
-     "points_per_game": 1.23
-    },
-    "away": {
-     "position": 11,
-     "points": 16,
-     "played": 13,
-     "points_per_game": 1.23
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 39,
-    "draw_pct": 26,
-    "away_win_pct": 35,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4755304,
-   "competition": "Bundesliga",
-   "competition_ar": "الدوري الألماني",
-   "kickoff": "2026-12-19T16:30:00+02:00",
-   "status": "scheduled",
-   "home": "أوجسبورج",
-   "away": "بادربورن 07",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/358",
-   "away_logo": null,
-   "channel": null,
-   "venue_ar": "ساحة WWK",
-   "form_home": "LWWWL",
-   "form_away": "DLWLL",
-   "table": {
-    "home": {
-     "position": 9,
-     "points": 18,
-     "played": 13,
-     "points_per_game": 1.38
-    },
-    "away": {
-     "position": 15,
-     "points": 13,
-     "played": 13,
-     "points_per_game": 1.0
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 54,
-    "draw_pct": 18,
-    "away_win_pct": 28,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4755306,
-   "competition": "Bundesliga",
-   "competition_ar": "الدوري الألماني",
-   "kickoff": "2026-12-19T16:30:00+02:00",
-   "status": "scheduled",
-   "home": "باير ليفركوزن",
-   "away": "آينتراخت فرانكفورت",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/333",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/337",
-   "channel": null,
-   "venue_ar": "باي ارينا",
-   "form_home": "WWWWW",
-   "form_away": "DWDWD",
-   "table": {
-    "home": {
-     "position": 2,
-     "points": 28,
-     "played": 13,
-     "points_per_game": 2.15
-    },
-    "away": {
-     "position": 6,
-     "points": 20,
-     "played": 13,
-     "points_per_game": 1.54
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-01-31",
-     "home": "آينتراخت فرانكفورت",
-     "away": "باير ليفركوزن",
-     "score": "1-3",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2025-09-12",
-     "home": "باير ليفركوزن",
-     "away": "آينتراخت فرانكفورت",
-     "score": "3-1",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2025-03-01",
-     "home": "آينتراخت فرانكفورت",
-     "away": "باير ليفركوزن",
-     "score": "1-4",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2024-10-19",
-     "home": "باير ليفركوزن",
-     "away": "آينتراخت فرانكفورت",
-     "score": "2-1",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2024-05-05",
-     "home": "آينتراخت فرانكفورت",
-     "away": "باير ليفركوزن",
-     "score": "1-5",
-     "competition": "الدوري الألماني",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 51,
-    "draw_pct": 18,
-    "away_win_pct": 31,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4741944,
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "kickoff": "2026-12-19T17:00:00+02:00",
-   "status": "scheduled",
-   "home": "مانشستر سيتي",
-   "away": "هال سيتي",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/110",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/11",
-   "channel": "بي إن سبورت 1",
-   "venue_ar": "ملعب الاتحاد",
-   "form_home": "DDWDD",
-   "form_away": "WWDWW",
-   "table": {
-    "home": {
-     "position": 2,
-     "points": 28,
-     "played": 15,
-     "points_per_game": 1.87
-    },
-    "away": {
-     "position": 6,
-     "points": 24,
-     "played": 15,
-     "points_per_game": 1.6
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2017-04-08",
-     "home": "مانشستر سيتي",
-     "away": "هال سيتي",
-     "score": "3-1",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    },
-    {
-     "date": "2016-12-26",
-     "home": "هال سيتي",
-     "away": "مانشستر سيتي",
-     "score": "0-3",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    },
-    {
-     "date": "2015-12-01",
-     "home": "مانشستر سيتي",
-     "away": "هال سيتي",
-     "score": "4-1",
-     "competition": null,
-     "round": null
-    },
-    {
-     "date": "2015-02-07",
-     "home": "مانشستر سيتي",
-     "away": "هال سيتي",
-     "score": "1-1",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    },
-    {
-     "date": "2014-09-27",
-     "home": "هال سيتي",
-     "away": "مانشستر سيتي",
-     "score": "2-4",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 36,
-    "draw_pct": 26,
-    "away_win_pct": 38,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "away"
-   }
-  },
-  {
-   "game_id": 4741946,
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "kickoff": "2026-12-19T17:00:00+02:00",
-   "status": "scheduled",
-   "home": "ليدز يونايتد",
-   "away": "فولهام",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/36",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/120",
-   "channel": "بي إن سبورت 3",
-   "venue_ar": "إيلاند رود",
-   "form_home": "WWLWD",
-   "form_away": "DLDDL",
-   "table": {
-    "home": {
-     "position": 7,
-     "points": 24,
-     "played": 15,
-     "points_per_game": 1.6
-    },
-    "away": {
-     "position": 16,
-     "points": 13,
-     "played": 15,
-     "points_per_game": 0.87
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-01-17",
-     "home": "ليدز يونايتد",
-     "away": "فولهام",
-     "score": "1-0",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    },
-    {
-     "date": "2025-09-13",
-     "home": "فولهام",
-     "away": "ليدز يونايتد",
-     "score": "1-0",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    },
-    {
-     "date": "2023-04-22",
-     "home": "فولهام",
-     "away": "ليدز يونايتد",
-     "score": "2-1",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    },
-    {
-     "date": "2023-02-28",
-     "home": "فولهام",
-     "away": "ليدز يونايتد",
-     "score": "2-0",
-     "competition": "كأس الاتحاد الإنجليزي",
-     "round": null
-    },
-    {
-     "date": "2022-10-23",
-     "home": "ليدز يونايتد",
-     "away": "فولهام",
-     "score": "2-3",
-     "competition": "الدوري الإنجليزي الممتاز",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 59,
-    "draw_pct": 18,
-    "away_win_pct": 23,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4741951,
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "kickoff": "2026-12-19T17:00:00+02:00",
-   "status": "scheduled",
-   "home": "بورنموث",
-   "away": "كوفنتري",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/50",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24",
-   "channel": "بى ان سبورت 1HD",
-   "venue_ar": "فيتاليتي ستاديوم",
-   "form_home": "WWDLL",
-   "form_away": "WLWLL",
-   "table": {
-    "home": {
-     "position": 11,
-     "points": 22,
-     "played": 15,
-     "points_per_game": 1.47
-    },
-    "away": {
-     "position": 15,
-     "points": 15,
-     "played": 15,
-     "points_per_game": 1.0
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2022-04-18",
-     "home": "كوفنتري",
-     "away": "بورنموث",
-     "score": "0-3",
-     "competition": "دوري البطولة الإنجليزي",
-     "round": null
-    },
-    {
-     "date": "2021-11-27",
-     "home": "بورنموث",
-     "away": "كوفنتري",
-     "score": "2-2",
-     "competition": "دوري البطولة الإنجليزي",
-     "round": null
-    },
-    {
-     "date": "2021-04-10",
-     "home": "بورنموث",
-     "away": "كوفنتري",
-     "score": "4-1",
-     "competition": "دوري البطولة الإنجليزي",
-     "round": null
-    },
-    {
-     "date": "2020-10-02",
-     "home": "كوفنتري",
-     "away": "بورنموث",
-     "score": "1-3",
-     "competition": "دوري البطولة الإنجليزي",
-     "round": null
-    },
-    {
-     "date": "2013-02-26",
-     "home": "بورنموث",
-     "away": "كوفنتري",
-     "score": "0-2",
-     "competition": "الدوري الإنجليزي الدرجة الأولى",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 50,
-    "draw_pct": 18,
-    "away_win_pct": 32,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4750742,
-   "competition": "LaLiga",
-   "competition_ar": "الدوري الإسباني",
-   "kickoff": "2026-12-19T17:15:00+02:00",
-   "status": "scheduled",
-   "home": "فالنسيا",
-   "away": "إسبانيول",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/139",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/136",
-   "channel": "بى ان سبورت 3 HD",
-   "venue_ar": "ميستايا",
-   "form_home": "LWDWD",
-   "form_away": "DWDDD",
-   "table": {
-    "home": {
-     "position": 15,
-     "points": 17,
-     "played": 16,
-     "points_per_game": 1.06
-    },
-    "away": {
-     "position": 13,
-     "points": 18,
-     "played": 16,
-     "points_per_game": 1.12
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-01-24",
-     "home": "فالنسيا",
-     "away": "إسبانيول",
-     "score": "3-2",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2025-09-23",
-     "home": "إسبانيول",
-     "away": "فالنسيا",
-     "score": "2-2",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2025-04-22",
-     "home": "فالنسيا",
-     "away": "إسبانيول",
-     "score": "1-1",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2024-12-18",
-     "home": "إسبانيول",
-     "away": "فالنسيا",
-     "score": "1-1",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2023-05-28",
-     "home": "فالنسيا",
-     "away": "إسبانيول",
-     "score": "2-2",
-     "competition": "الدوري الإسباني",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 41,
-    "draw_pct": 26,
-    "away_win_pct": 33,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4876356,
-   "competition": "Super Cup - Semi Finals",
-   "competition_ar": "كأس السوبر السعودي",
-   "kickoff": "2026-12-19T18:00:00+02:00",
-   "status": "scheduled",
-   "home": "القادسية",
-   "away": "أهلي جدة",
-   "home_logo": null,
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8946",
-   "channel": null,
-   "venue_ar": "استاد جابر الأحمد الدولي",
-   "form_home": "DWWWW",
-   "form_away": "W",
-   "table": {
-    "home": {
-     "position": null,
-     "points": null,
-     "played": null,
-     "points_per_game": null
-    },
-    "away": {
-     "position": null,
-     "points": null,
-     "played": null,
-     "points_per_game": null
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 69,
-    "draw_pct": 18,
-    "away_win_pct": 13,
-    "basis": "الفورمة من آخر النتايج بس (مفيش جدول للبطولة دي)",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4886674,
-   "competition": "CAF Champions League - Group Stage",
-   "competition_ar": "دوري أبطال أفريقيا",
-   "kickoff": "2026-12-19T18:00:00+02:00",
-   "status": "scheduled",
-   "home": "الزمالك",
-   "away": "يانج أفريكانز",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8201",
-   "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/18957",
-   "channel": null,
-   "venue_ar": "استاد القاهرة الدولي",
-   "form_home": "WWWWW",
-   "form_away": "WWWLL",
-   "table": {
-    "home": {
-     "position": 1,
-     "points": 6,
-     "played": 2,
-     "points_per_game": 3.0
-    },
-    "away": {
-     "position": 4,
-     "points": 0,
-     "played": 2,
-     "points_per_game": 0.0
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [
-     {
-      "title": "6 غيابات في قائمة الزمالك أمام يانج أفريكانز بدوري أبطال أفريقيا",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi2ANBVV95cUxNX3Zyd3RZT3NxeF9UWFZETk5jb3FzX3RNTTZLYzV6NmJnNW1DN3B1YTlnMzRhdnVXczEySHl3TnY1RWRxVWI4TF8xT1d3aTU2cmQ5d1U3ME5EOS1nQzlzazZGRW8yWWNjUl9pSG9XR1VYSFJlYzNpVUNEeDlOLTBMLUVHTjZrRDllV19PaF95Tl9QZjgwTVVFbkpnaUVTSFdaZFREOUE2V3k3dm92V1RrQkxWVmYxOC13clZCTHA4S1Rla2pmbExYOWdEVVFfZmlDZXZqZk14WDB5Q2F6TDV1eGIzTDhNOVJjaW9sOFNNelVfeFUxYWxoWnc3cTJUMDlGRXRNSXdYRTBtWmI3V004RlJWMHpvWnlaV2x4WllsUzdTbGZsbDA4WHNmeGRnMkV1eUxDcmtoT0lRbU9RUk91eHNTUi1LYktvclEzRUN2amR0QUdvMlRnOUYxVXl0UDl2YWp2eXFaODlQdGNHMkJwRm9WaldDWl9Gc3VkUEJ0d2ozRDU0N25oTHAtZE5XLXdtQ3VBRTgxMk1KdmJZWXZkZ3ZQaTV0anU0VjUwVjdhRHBvNjhoNl9rUlktUklhaUJkRkNvWjlFODNEZE52ZXl0VTdDR2hVRzJF0gHTA0FVX3lxTE0zYzhWRVdGSllNcVM3SzVHR3hvd0FMaHp3SW9sSExxMUZIcFdkYXFPcUkzLV82V1hpNEFTc3N1eVg4WG1JclM2Z3c2RldBeHVyRGhPbVRhVjZDSjJEcUZOVUVRd0RYbWtsMkhmZnhPUUR6RS12TmlNYzJSZTZ4MUZLbjNSeENZVE4zZ1N3U2ZqNUh1aFlaclhueHd6eS1JZy00TGtBd3FfckN0dnk1QlZfbVduVkN0VEh5bExxaHMzS185WVhiaTVYd0g5eWRmR1Z4V1ktMTZtUlR2OEZVeWNDeDY4UXg3Uko0akVfZXh0OXd3ZEZ2NkZheGRva1hfbFZmejNQY1AtZHI2ZHVLZDhNSllqdEk0ZE93cm5aY3hlbDQyZ0wwaVBZX05TUll6MG80QlFIRjhtbG85el8xOUVOS3hDZ3lXYUFlRWxhQ1hPbmdSWmFiVlZuaHpBUnpfVTktMWNjMTlZOVdxWmZPZDVBM3R5NDNTSTZrTHJfWk0wdFo1X1JuV2k0T01TQmRZOVB4TjBhQTJmUGRlbjJaZVkwZzk0M0NKWk4yYkNIeGJndDlpaFpoMFdNZFdvSDdPZ19jNGJpWmMxeHRmZU1SbVN3YXZN?oc=5",
-      "published_at": "2026-12-17T21:30:00+02:00"
-     },
-     {
-      "title": "كاف يخطر الزمالك بإيقاف لاعبه عن مباراة يانج أفريكانز التنزاني",
-      "source": "يلا كورة",
-      "link": "https://news.google.com/rss/articles/CBMiqwRBVV95cUxPbzVhSjZPdUNTUThBZFA5aXdMRGhNQVZJek4yRTdVc1RYZkxITE1kYURoYzJZc1hDWDhvSFRMQjlsSzJhUDQ3aWFFVjNuTGtEci1FZVlRV0V1Y1EyZ25HdUFVRkFEbk9YdjZVenZjVWRYcWxBcGd1SE96N2IzZjlCOGx4Q3RveVQybU5zZGdqRGF0ZGxpY1FZV3h4ckF2MW5FaTBJcjBpOWFUWmtBd24wei1aLTN3N2kyOV8ycHY4UXFVOTZkNEJObUl3b0xSVVZzUUxhUGxnT0ZUbkt4RkZvaXJpd0NGWnFPai1MemVsRnJSOWtTVXB2X01mVy1LYlZFNXh2OXJWbnhqSVhkSzA0bWR1bG5WYmxwTG1nUEZsaURqQVROaktCaDh3X1RXS0hodUt3Q2U0eEdONFlic202UHo5WmdxZ0sxZHM1b2c1dmZFd29MYkp2X25jM21ZWWw2QWlpaU81MzVENFpsSW5VUU90bXdycm1PVEtMVkZ0VWVGenZ0V3hnUmNOSHZjTEJPTjJVY2RFZFlrbDZ0UXV4SGh1cERZM2tzOWN4UlRNRTVsN1c2MWpDVm5UMGp3dVplSF8tTUNiUk04aC1pajhEVk9ONEtyMUtndUxKdTMxelhMMDJqMGlCbEtWOGlTTDczcVpSYmRUUVFIZnJkQURCT1NNUEgzb1o5Tk5wNjNMY0dfcE1EazN1RG1zanBqZ095SU9tVDNhTVhldEXSAbAEQVVfeXFMTktpbkc0MzhwcVNDb1QyQ3I5LUNXQ05qdnZvLXVXZW85VVd1S2ZMVmVUMk83SEJid21aUXowQk44UjVjY2FWSkpfWXRqWmJVNzI2UXpwd3lIWHZmbHBtTnJOQmFpZXRpb2xwNEx6MUFXbEpXMmJ3VHlwZHhVRkZzR2swelN4elEwUzR2SHZzcWZfVWpSY3FkbWNBQnlUbEVhdDF6SVdjclRkNTRtTlY4X0dvQzdwTFd5bGNsekJEVnIyWFVFN0NLWHlEWk5FMVdTVkpGZVRKdE5PREpHZWRQZ3hEYUROY1ZqZGlOTHFCNkROb3VYd0VteW1PUjF1WHNVT0tBTmd6LU1heERyQzVqX1VaWEFsdzBWUWlheEVmM0U2ZnkyMGplcGxLTFdHeHFoZF82dnIxNjgtbm5oQm5hekdsMUI3UWZCRnpYd29HUC1xZjQtM2tVR0tXSk9UQkZ5bFpZTVhFZ2x3LV9rYVRnTFk2TS0zdHN5SEphQXQxRkhSSmdPbkI5aVMxbTZBOE5DWnBoLUd1eDVrOHlvRWg3dXo4ZDc5OUdvdEI4X25HaDhzQWQ2MVZpcmFsUUk2a0JnMGZ2bWlaTUtOOGU5TjN2UzB0azV2QjZxdGNHelJGOWU3ajhSWkRiLWJZY3Vnd3FiZFdMOFp6ekM4UVlvdWpPcE1tSlRlbTlsNm9waG5KRU9ZeHcwQlhyWWo2NEt4cWRFRVNHWVpINDZuLXB3YXhkel8?oc=5",
-      "published_at": "2026-12-17T17:01:00+02:00"
-     }
-    ],
-    "away": [
-     {
-      "title": "6 غيابات في قائمة الزمالك أمام يانج أفريكانز بدوري أبطال أفريقيا",
-      "source": "اليوم السابع",
-      "link": "https://news.google.com/rss/articles/CBMi2ANBVV95cUxNX3Zyd3RZT3NxeF9UWFZETk5jb3FzX3RNTTZLYzV6NmJnNW1DN3B1YTlnMzRhdnVXczEySHl3TnY1RWRxVWI4TF8xT1d3aTU2cmQ5d1U3ME5EOS1nQzlzazZGRW8yWWNjUl9pSG9XR1VYSFJlYzNpVUNEeDlOLTBMLUVHTjZrRDllV19PaF95Tl9QZjgwTVVFbkpnaUVTSFdaZFREOUE2V3k3dm92V1RrQkxWVmYxOC13clZCTHA4S1Rla2pmbExYOWdEVVFfZmlDZXZqZk14WDB5Q2F6TDV1eGIzTDhNOVJjaW9sOFNNelVfeFUxYWxoWnc3cTJUMDlGRXRNSXdYRTBtWmI3V004RlJWMHpvWnlaV2x4WllsUzdTbGZsbDA4WHNmeGRnMkV1eUxDcmtoT0lRbU9RUk91eHNTUi1LYktvclEzRUN2amR0QUdvMlRnOUYxVXl0UDl2YWp2eXFaODlQdGNHMkJwRm9WaldDWl9Gc3VkUEJ0d2ozRDU0N25oTHAtZE5XLXdtQ3VBRTgxMk1KdmJZWXZkZ3ZQaTV0anU0VjUwVjdhRHBvNjhoNl9rUlktUklhaUJkRkNvWjlFODNEZE52ZXl0VTdDR2hVRzJF0gHTA0FVX3lxTE0zYzhWRVdGSllNcVM3SzVHR3hvd0FMaHp3SW9sSExxMUZIcFdkYXFPcUkzLV82V1hpNEFTc3N1eVg4WG1JclM2Z3c2RldBeHVyRGhPbVRhVjZDSjJEcUZOVUVRd0RYbWtsMkhmZnhPUUR6RS12TmlNYzJSZTZ4MUZLbjNSeENZVE4zZ1N3U2ZqNUh1aFlaclhueHd6eS1JZy00TGtBd3FfckN0dnk1QlZfbVduVkN0VEh5bExxaHMzS185WVhiaTVYd0g5eWRmR1Z4V1ktMTZtUlR2OEZVeWNDeDY4UXg3Uko0akVfZXh0OXd3ZEZ2NkZheGRva1hfbFZmejNQY1AtZHI2ZHVLZDhNSllqdEk0ZE93cm5aY3hlbDQyZ0wwaVBZX05TUll6MG80QlFIRjhtbG85el8xOUVOS3hDZ3lXYUFlRWxhQ1hPbmdSWmFiVlZuaHpBUnpfVTktMWNjMTlZOVdxWmZPZDVBM3R5NDNTSTZrTHJfWk0wdFo1X1JuV2k0T01TQmRZOVB4TjBhQTJmUGRlbjJaZVkwZzk0M0NKWk4yYkNIeGJndDlpaFpoMFdNZFdvSDdPZ19jNGJpWmMxeHRmZU1SbVN3YXZN?oc=5",
-      "published_at": "2026-12-17T21:30:00+02:00"
-     },
-     {
-      "title": "كاف يخطر الزمالك بإيقاف لاعبه عن مباراة يانج أفريكانز التنزاني",
-      "source": "يلا كورة",
-      "link": "https://news.google.com/rss/articles/CBMiqwRBVV95cUxPbzVhSjZPdUNTUThBZFA5aXdMRGhNQVZJek4yRTdVc1RYZkxITE1kYURoYzJZc1hDWDhvSFRMQjlsSzJhUDQ3aWFFVjNuTGtEci1FZVlRV0V1Y1EyZ25HdUFVRkFEbk9YdjZVenZjVWRYcWxBcGd1SE96N2IzZjlCOGx4Q3RveVQybU5zZGdqRGF0ZGxpY1FZV3h4ckF2MW5FaTBJcjBpOWFUWmtBd24wei1aLTN3N2kyOV8ycHY4UXFVOTZkNEJObUl3b0xSVVZzUUxhUGxnT0ZUbkt4RkZvaXJpd0NGWnFPai1MemVsRnJSOWtTVXB2X01mVy1LYlZFNXh2OXJWbnhqSVhkSzA0bWR1bG5WYmxwTG1nUEZsaURqQVROaktCaDh3X1RXS0hodUt3Q2U0eEdONFlic202UHo5WmdxZ0sxZHM1b2c1dmZFd29MYkp2X25jM21ZWWw2QWlpaU81MzVENFpsSW5VUU90bXdycm1PVEtMVkZ0VWVGenZ0V3hnUmNOSHZjTEJPTjJVY2RFZFlrbDZ0UXV4SGh1cERZM2tzOWN4UlRNRTVsN1c2MWpDVm5UMGp3dVplSF8tTUNiUk04aC1pajhEVk9ONEtyMUtndUxKdTMxelhMMDJqMGlCbEtWOGlTTDczcVpSYmRUUVFIZnJkQURCT1NNUEgzb1o5Tk5wNjNMY0dfcE1EazN1RG1zanBqZ095SU9tVDNhTVhldEXSAbAEQVVfeXFMTktpbkc0MzhwcVNDb1QyQ3I5LUNXQ05qdnZvLXVXZW85VVd1S2ZMVmVUMk83SEJid21aUXowQk44UjVjY2FWSkpfWXRqWmJVNzI2UXpwd3lIWHZmbHBtTnJOQmFpZXRpb2xwNEx6MUFXbEpXMmJ3VHlwZHhVRkZzR2swelN4elEwUzR2SHZzcWZfVWpSY3FkbWNBQnlUbEVhdDF6SVdjclRkNTRtTlY4X0dvQzdwTFd5bGNsekJEVnIyWFVFN0NLWHlEWk5FMVdTVkpGZVRKdE5PREpHZWRQZ3hEYUROY1ZqZGlOTHFCNkROb3VYd0VteW1PUjF1WHNVT0tBTmd6LU1heERyQzVqX1VaWEFsdzBWUWlheEVmM0U2ZnkyMGplcGxLTFdHeHFoZF82dnIxNjgtbm5oQm5hekdsMUI3UWZCRnpYd29HUC1xZjQtM2tVR0tXSk9UQkZ5bFpZTVhFZ2x3LV9rYVRnTFk2TS0zdHN5SEphQXQxRkhSSmdPbkI5aVMxbTZBOE5DWnBoLUd1eDVrOHlvRWg3dXo4ZDc5OUdvdEI4X25HaDhzQWQ2MVZpcmFsUUk2a0JnMGZ2bWlaTUtOOGU5TjN2UzB0azV2QjZxdGNHelJGOWU3ajhSWkRiLWJZY3Vnd3FiZFdMOFp6ekM4UVlvdWpPcE1tSlRlbTlsNm9waG5KRU9ZeHcwQlhyWWo2NEt4cWRFRVNHWVpINDZuLXB3YXhkel8?oc=5",
-      "published_at": "2026-12-17T17:01:00+02:00"
-     },
-     {
-      "title": "غياب ديارا وعقم هجومي.. الصحافة التنزانية تكشف مخاوف يانج أفريكانز قبل مباراة الزمالك",
-      "source": "يلا كورة",
-      "link": "https://news.google.com/rss/articles/CBMivwVBVV95cUxPcS1ibDVBbGdaajdSQjF5a2wxRzIya2ZuSVZIa0otN2ZNNEFIT2ltTTFXZ1hyNUc3aEloSGs2Y0tiaHdGTXZtVk9Xb2V0UWdfWU5JRU9fY2E4dkdqOGVWblNQdzc3NWJpVGM3YUxrU2JZQ3M0Y3Izck1GUTRiaWtLQzJnN1NEMWRMS0lGai12UlY0TGNJTm1aNlU3SmF4bWNVWmVwVTltM01fZ1VGYjJSY2V6TXNaQ0RqX1k5d0hlN1RxOG9PUEhrd2ozeGlqaFVEYVBjLTJIbDRqOWp5eUtFTU1xZ2EzMWpKQUdlVG9tZENNZXY5V0ZyTksxdUNBLWZhVFo3am5EUUk5SjFweWZwT1J2RWV4cWVnT2JQcms0QjIzVmxrZFpDX2ZGVXdLanIzdTBNRXNiaVFoNktLMkhXZWZuTlFJVHdhX2hPaUtHdWhTc3p4T3Z6dDAxdHg2QVVENE5Lak45ZWR5cWJIMWtvLU5Nb0pyMjFBd0JncVFxb1FyUmhlUkktTU05QmhaNHVZbDMxVnNmVkVIRFMyRHhURTU2VHFYN2lZTHhtWVdDRDRMellYZm1talROdXc5dkE1NDJZQnJsMDh5eW1FSGw5RFAzRVgyYUVQMXlCWG90UVQ4OGVnZ21hRlQ1dDJ5S1ppeTJGblhSUDRhUHA4LUtwdUhta2JVZnZ5SXp4YXhGcHhyM01vRnZfODh1YzVOcFhxeTJ5dG1CUkpVNU12cExVLWpHckNCTjJYWUdNTzFycG0zY0RDdWZvcjJUU1RUWXhCeHhYUUpxclpKOUM5YU5HY005REQwaUJYRU85Uk4wVmRjMFJUakZBRk1rTEFLUU1LLWxqYk1ld0dLbzdDbzNxYVVpZTczc3J0S3dfX01ONGNlYl9KWXk2M2V0MXRGdDEyS3QteXA1VERORklwRF9B0gHEBUFVX3lxTE9BZHoyQWg0UEwyRm1kTVBCcnNGZzktQ21zZTU5Q1AwU3hxVDF5ZWl6ejQ4N05KZnRvdHRDUEctcGtvNEJBd1dDTGhYZUk1UmpQV2lpNTkwWFEwbkxXOF9nYUt2b0pnbWRTSE05QU5abmZGUmMxR0dRd1V5VzFVdHF0RFhfekJYYW4wWi1yRWV0NjZRTVRlckpZWnQ4d3ZLQWFwME5YZHZVa1N2Ynh2clpuUDBpSzBOQ3dEdDQwcTNyR1ZDOTRGemd2MDR1aTRNeWt1UWhDOGpxNUZKS0s0aWdRclBvT1JNM2xNb2N6M215SHoxSVZ5WGd4cW9EaWpzdEJLYUFqZURDSEx5dzNuYTZCbE1hLTlRdzRwOWtLRnBYbnRwY3plZTRxM19LcWM1bllZWUtEM1FZLUUzcjRFeWZITUdSSE9tWFJZdk1ZQnAtV2JITEEtZjZnV09LUUhSb09NbWZoZWtiMDExVGlXOHR5czFkVUtpQWRSRmxSUzFoRndtc2NobjM3LTN4aGhERkFZWFphODFwTFBMajBISU9yNjlKN1VFcGRqRlF6ODlFcEk5XzlsWFYwQV9NVjRhV05KUnNoUDdSaEJ4cWVMQmRHd044ZGd5QjlLS2hVa21QRjU5NzRYX0gzWklheVdoeWhwR3hmbUVFZFNYaDg1SXJsSGYya3FETDBtbjdSeHJZVTZUXzdjek9CM2xsZUVRUFJjWFFESlF4b3BuVGE5eFZWdk9UZThfVVFsR2lKYWdqVHdySm5kRlhDXzVWNHVHcnljMFJQcnp5dF94aWRsY1l0bE9FNTJLZlE5RDRWZWZDLUlYaVdCSlZqT0VBVTUxTnpaSzl5allRNUN1RzJHblJzTXcxb0M1Qmp1RGhMYTg4Z3RGOTZSRUJSajVNYWk4TmFINkVzSXFTVFZMOVpVbVBjY2RXdw?oc=5",
-      "published_at": "2026-12-17T16:37:00+02:00"
-     }
-    ]
-   },
-   "prediction": {
-    "home_win_pct": 67,
-    "draw_pct": 18,
-    "away_win_pct": 15,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4886675,
-   "competition": "CAF Champions League - Group Stage",
-   "competition_ar": "دوري أبطال أفريقيا",
-   "kickoff": "2026-12-19T18:00:00+02:00",
-   "status": "scheduled",
-   "home": "النادي الإفريقي",
-   "away": "مولودية الجزائر",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8239",
-   "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/8218",
-   "channel": null,
-   "venue_ar": "استاد حمادي العقربي",
-   "form_home": "DDWLW",
-   "form_away": "WLWWL",
-   "table": {
-    "home": {
-     "position": 2,
-     "points": 3,
-     "played": 2,
-     "points_per_game": 1.5
-    },
-    "away": {
-     "position": 3,
-     "points": 3,
-     "played": 2,
-     "points_per_game": 1.5
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 39,
-    "draw_pct": 26,
-    "away_win_pct": 35,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4886719,
-   "competition": "CAF Confederation Cup",
-   "competition_ar": "كأس الكونفدرالية الأفريقية",
-   "kickoff": "2026-12-19T18:00:00+02:00",
-   "status": "scheduled",
-   "home": "ديربان سيتي",
-   "away": "أهلي طرابلس",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82528",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
-   "channel": null,
-   "venue_ar": "ملعب 11 يونيو",
-   "form_home": "WWWLL",
-   "form_away": "WWWWW",
-   "table": {
-    "home": {
-     "position": 4,
-     "points": 0,
-     "played": 2,
-     "points_per_game": 0.0
-    },
-    "away": {
-     "position": 1,
-     "points": 6,
-     "played": 2,
-     "points_per_game": 3.0
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 20,
-    "draw_pct": 18,
-    "away_win_pct": 62,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "away"
-   }
-  },
-  {
-   "game_id": 4886721,
-   "competition": "CAF Confederation Cup",
-   "competition_ar": "كأس الكونفدرالية الأفريقية",
-   "kickoff": "2026-12-19T18:00:00+02:00",
-   "status": "scheduled",
-   "home": "بريميرو دي أغوستو",
-   "away": "أسكو كارا",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/18408",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10778",
-   "channel": null,
-   "venue_ar": "ملعب 11 نوفمبر",
-   "form_home": "WWWLW",
-   "form_away": "WLWDL",
-   "table": {
-    "home": {
-     "position": 2,
-     "points": 3,
-     "played": 2,
-     "points_per_game": 1.5
-    },
-    "away": {
-     "position": 4,
-     "points": 1,
-     "played": 2,
-     "points_per_game": 0.5
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 58,
-    "draw_pct": 18,
-    "away_win_pct": 24,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4732585,
-   "competition": "Serie A",
-   "competition_ar": "الدوري الإيطالي",
-   "kickoff": "2026-12-19T19:00:00+02:00",
-   "status": "scheduled",
-   "home": "ميلان",
-   "away": "كومو",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/227",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/6117",
-   "channel": "ستارزبلاي · تطبيق",
-   "venue_ar": "جوزيبي مياتزا",
-   "form_home": "WWWWD",
-   "form_away": "LWWLW",
-   "table": {
-    "home": {
-     "position": 3,
-     "points": 34,
-     "played": 15,
-     "points_per_game": 2.27
-    },
-    "away": {
-     "position": 5,
-     "points": 32,
-     "played": 15,
-     "points_per_game": 2.13
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-02-18",
-     "home": "ميلان",
-     "away": "كومو",
-     "score": "1-1",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2026-01-15",
-     "home": "كومو",
-     "away": "ميلان",
-     "score": "1-3",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2025-03-15",
-     "home": "ميلان",
-     "away": "كومو",
-     "score": "2-1",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2025-01-14",
-     "home": "كومو",
-     "away": "ميلان",
-     "score": "1-2",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [
-     {
-      "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
-      "source": "كووورة",
-      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-      "published_at": "2026-12-17T14:39:00+02:00"
-     },
-     {
-      "title": "تفوق تاريخي للنيراتزوري.. إنتر يريد إيقاف نزيف النقاط أمام ليتشي",
-      "source": "كووورة",
-      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%81%D9%88%D9%82-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%84%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D8%AA%D8%B2%D9%88%D8%B1%D9%8A--%D8%A7%D9%95%D9%86%D8%AA%D8%B1-%D9%8A%D8%B1%D9%8A%D8%AF-%D8%A7%D9%95%D9%8A%D9%82%D8%A7%D9%81-%D9%86%D8%B2%D9%8A%D9%81-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%B7-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%84%D9%8A%D8%AA%D8%B4%D9%8A/blt23c48dbd85e76425?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-      "published_at": "2026-12-17T14:39:00+02:00"
-     }
-    ],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 47,
-    "draw_pct": 18,
-    "away_win_pct": 35,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4741945,
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "kickoff": "2026-12-19T19:30:00+02:00",
-   "status": "scheduled",
-   "home": "ليفربول",
-   "away": "توتنهام",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/108",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/114",
-   "channel": "beIN SPORTS 1",
-   "venue_ar": "أنفيلد",
-   "form_home": "WDWLD",
-   "form_away": "WWDDL",
-   "table": {
-    "home": {
-     "position": 4,
-     "points": 26,
-     "played": 15,
-     "points_per_game": 1.73
-    },
-    "away": {
-     "position": 12,
-     "points": 20,
-     "played": 15,
-     "points_per_game": 1.33
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 42,
-    "draw_pct": 26,
-    "away_win_pct": 32,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4750745,
-   "competition": "LaLiga",
-   "competition_ar": "الدوري الإسباني",
-   "kickoff": "2026-12-19T19:30:00+02:00",
-   "status": "scheduled",
-   "home": "أوساسونا",
-   "away": "فياريال",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/143",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/133",
-   "channel": "بى ان سبورت 3 HD",
-   "venue_ar": "السادار",
-   "form_home": "DWDWL",
-   "form_away": "WLWWW",
-   "table": {
-    "home": {
-     "position": 12,
-     "points": 19,
-     "played": 16,
-     "points_per_game": 1.19
-    },
-    "away": {
-     "position": 8,
-     "points": 24,
-     "played": 16,
-     "points_per_game": 1.5
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-01-31",
-     "home": "أوساسونا",
-     "away": "فياريال",
-     "score": "2-2",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2025-09-20",
-     "home": "فياريال",
-     "away": "أوساسونا",
-     "score": "2-1",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2025-05-03",
-     "home": "فياريال",
-     "away": "أوساسونا",
-     "score": "4-2",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2024-11-24",
-     "home": "أوساسونا",
-     "away": "فياريال",
-     "score": "2-2",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2024-05-25",
-     "home": "أوساسونا",
-     "away": "فياريال",
-     "score": "1-1",
-     "competition": "الدوري الإسباني",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 34,
-    "draw_pct": 26,
-    "away_win_pct": 40,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "away"
-   }
-  },
-  {
-   "game_id": 4755307,
-   "competition": "Bundesliga",
-   "competition_ar": "الدوري الألماني",
-   "kickoff": "2026-12-19T19:30:00+02:00",
-   "status": "scheduled",
-   "home": "لايبزيج",
-   "away": "بوروسيا دورتموند",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/7171",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/341",
-   "channel": null,
-   "venue_ar": "ملعب ريد بول أرينا",
-   "form_home": "WWDLL",
-   "form_away": "WWLWW",
-   "table": {
-    "home": {
-     "position": 5,
-     "points": 22,
-     "played": 13,
-     "points_per_game": 1.69
-    },
-    "away": {
-     "position": 1,
-     "points": 30,
-     "played": 13,
-     "points_per_game": 2.31
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-02-21",
-     "home": "لايبزيج",
-     "away": "بوروسيا دورتموند",
-     "score": "2-2",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2025-10-04",
-     "home": "بوروسيا دورتموند",
-     "away": "لايبزيج",
-     "score": "1-1",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2025-03-15",
-     "home": "لايبزيج",
-     "away": "بوروسيا دورتموند",
-     "score": "2-0",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2024-11-02",
-     "home": "بوروسيا دورتموند",
-     "away": "لايبزيج",
-     "score": "2-1",
-     "competition": "الدوري الألماني",
-     "round": null
-    },
-    {
-     "date": "2024-04-27",
-     "home": "لايبزيج",
-     "away": "بوروسيا دورتموند",
-     "score": "4-1",
-     "competition": "الدوري الألماني",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": [
-     {
-      "title": "الأنباء السيئة تحاصر كومباني.. وصيباري الاستثناء الوحيد",
-      "source": "كووورة",
-      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A7%D9%94%D9%86%D8%A8%D8%A7%D8%A1-%D8%A7%D9%84%D8%B3%D9%8A%D9%8A%D9%94%D8%A9-%D8%AA%D8%AD%D8%A7%D8%B5%D8%B1-%D9%83%D9%88%D9%85%D8%A8%D8%A7%D9%86%D9%8A--%D9%88%D8%B5%D9%8A%D8%A8%D8%A7%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF/bltc20017760de7c136?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-      "published_at": "2026-12-17T15:36:42+02:00"
-     }
-    ]
-   },
-   "prediction": {
-    "home_win_pct": 36,
-    "draw_pct": 18,
-    "away_win_pct": 46,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "away"
-   }
-  },
-  {
-   "game_id": 4886671,
-   "competition": "CAF Champions League - Group Stage",
-   "competition_ar": "دوري أبطال أفريقيا",
-   "kickoff": "2026-12-19T21:00:00+02:00",
-   "status": "scheduled",
-   "home": "المغرب الفاسي",
-   "away": "هورويا",
-   "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/8321",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10476",
-   "channel": null,
-   "venue_ar": "الملعب الفخري",
-   "form_home": "DDWLD",
-   "form_away": "WWLDL",
-   "table": {
-    "home": {
-     "position": 3,
-     "points": 1,
-     "played": 2,
-     "points_per_game": 0.5
-    },
-    "away": {
-     "position": 4,
-     "points": 1,
-     "played": 2,
-     "points_per_game": 0.5
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 40,
-    "draw_pct": 26,
-    "away_win_pct": 34,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4886672,
-   "competition": "CAF Champions League - Group Stage",
-   "competition_ar": "دوري أبطال أفريقيا",
-   "kickoff": "2026-12-19T21:00:00+02:00",
-   "status": "scheduled",
-   "home": "نهضة بركان",
-   "away": "سيمبا",
-   "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/9974",
-   "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/10464",
-   "channel": "بي إن سبورت 2",
-   "venue_ar": "الملعب البلدي بركان",
-   "form_home": "WWWD",
-   "form_away": "WWWDD",
-   "table": {
-    "home": {
-     "position": 1,
-     "points": 4,
-     "played": 2,
-     "points_per_game": 2.0
-    },
-    "away": {
-     "position": 3,
-     "points": 2,
-     "played": 2,
-     "points_per_game": 1.0
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2025-05-25",
-     "home": "سيمبا",
-     "away": "نهضة بركان",
-     "score": "1-1",
-     "competition": null,
-     "round": null
-    },
-    {
-     "date": "2025-05-17",
-     "home": "نهضة بركان",
-     "away": "سيمبا",
-     "score": "2-0",
-     "competition": null,
-     "round": null
-    },
-    {
-     "date": "2022-03-13",
-     "home": "سيمبا",
-     "away": "نهضة بركان",
-     "score": "1-0",
-     "competition": null,
-     "round": null
-    },
-    {
-     "date": "2022-02-27",
-     "home": "نهضة بركان",
-     "away": "سيمبا",
-     "score": "2-0",
-     "competition": null,
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 49,
-    "draw_pct": 18,
-    "away_win_pct": 33,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4886718,
-   "competition": "CAF Confederation Cup",
-   "competition_ar": "كأس الكونفدرالية الأفريقية",
-   "kickoff": "2026-12-19T21:00:00+02:00",
-   "status": "scheduled",
-   "home": "الجيش الملكي",
-   "away": "أزام",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/5455",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10537",
-   "channel": null,
-   "venue_ar": "ملعب الأمير مولاي عبد الله",
-   "form_home": "DWWL",
-   "form_away": "DWLW",
-   "table": {
-    "home": {
-     "position": 2,
-     "points": 3,
-     "played": 2,
-     "points_per_game": 1.5
-    },
-    "away": {
-     "position": 3,
-     "points": 3,
-     "played": 2,
-     "points_per_game": 1.5
-    }
-   },
-   "head_to_head": [],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 40,
-    "draw_pct": 26,
-    "away_win_pct": 34,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4732584,
-   "competition": "Serie A",
-   "competition_ar": "الدوري الإيطالي",
-   "kickoff": "2026-12-19T21:45:00+02:00",
-   "status": "scheduled",
-   "home": "روما",
-   "away": "يوفنتوس",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/225",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/226",
-   "channel": "ستارزبلاي · تطبيق",
-   "venue_ar": "روم",
-   "form_home": "WWWLL",
-   "form_away": "DWLWL",
-   "table": {
-    "home": {
-     "position": 4,
-     "points": 33,
-     "played": 15,
-     "points_per_game": 2.2
-    },
-    "away": {
-     "position": 7,
-     "points": 24,
-     "played": 15,
-     "points_per_game": 1.6
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-03-01",
-     "home": "روما",
-     "away": "يوفنتوس",
-     "score": "3-3",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2025-12-20",
-     "home": "يوفنتوس",
-     "away": "روما",
-     "score": "2-1",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2025-04-06",
-     "home": "روما",
-     "away": "يوفنتوس",
-     "score": "1-1",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2024-09-01",
-     "home": "يوفنتوس",
-     "away": "روما",
-     "score": "0-0",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    },
-    {
-     "date": "2024-05-05",
-     "home": "روما",
-     "away": "يوفنتوس",
-     "score": "1-1",
-     "competition": "الدوري الإيطالي",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 49,
-    "draw_pct": 18,
-    "away_win_pct": 33,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  },
-  {
-   "game_id": 4750747,
-   "competition": "LaLiga",
-   "competition_ar": "الدوري الإسباني",
-   "kickoff": "2026-12-19T22:00:00+02:00",
-   "status": "scheduled",
-   "home": "برشلونة",
-   "away": "ريال سوسيداد",
-   "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/132",
-   "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/154",
-   "channel": "بى ان سبورت 1HD",
-   "venue_ar": "كامب نو",
-   "form_home": "WWWWW",
-   "form_away": "LLLLW",
-   "table": {
-    "home": {
-     "position": 1,
-     "points": 48,
-     "played": 17,
-     "points_per_game": 2.82
-    },
-    "away": {
-     "position": 6,
-     "points": 25,
-     "played": 17,
-     "points_per_game": 1.47
-    }
-   },
-   "head_to_head": [
-    {
-     "date": "2026-01-18",
-     "home": "ريال سوسيداد",
-     "away": "برشلونة",
-     "score": "2-1",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2025-09-28",
-     "home": "برشلونة",
-     "away": "ريال سوسيداد",
-     "score": "2-1",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2025-03-02",
-     "home": "برشلونة",
-     "away": "ريال سوسيداد",
-     "score": "4-0",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2024-11-10",
-     "home": "ريال سوسيداد",
-     "away": "برشلونة",
-     "score": "1-0",
-     "competition": "الدوري الإسباني",
-     "round": null
-    },
-    {
-     "date": "2024-05-13",
-     "home": "برشلونة",
-     "away": "ريال سوسيداد",
-     "score": "2-0",
-     "competition": "الدوري الإسباني",
-     "round": null
-    }
-   ],
-   "absences": {
-    "home": [],
-    "away": []
-   },
-   "prediction": {
-    "home_win_pct": 60,
-    "draw_pct": 18,
-    "away_win_pct": 22,
-    "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-    "label_ar": "تقدير آلي — مش حقيقة",
-    "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-    "favourite": "home"
-   }
-  }
- ]
+  ]
 }

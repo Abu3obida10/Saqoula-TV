@@ -1,9 +1,7 @@
 {
-  "updated_at": "2026-12-18T01:52:01+02:00",
+  "updated_at": "2026-12-18T06:06:17+02:00",
   "engine": "scripts/translate.py",
-  "sources_used": {
-    "google": 21
-  },
+  "sources_used": {},
   "providers_order": [
     "google_unofficial",
     "mymemory",
@@ -17,61 +15,63 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 233,
-    "translated_now": 21,
-    "from_cache": 212,
-    "from_official_names": 78,
+    "texts_considered": 237,
+    "translated_now": 0,
+    "from_cache": 237,
+    "from_official_names": 42,
     "skipped_already_arabic": 0,
     "failed": 0,
-    "http_requests": 21,
+    "http_requests": 0,
     "cache_entries": 2001,
-    "seconds": 41.6
+    "seconds": 0.1
   },
   "files": {
     "match_previews.json": {
       "translated": 0,
-      "from_cache": 0,
-      "official": 0,
+      "from_cache": 2,
+      "official": 3,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
-      "ar_fields_left": 1,
-      "fields": {},
-      "items": 341
+      "ar_fields_left": 0,
+      "fields": {
+        "channel_ar": 5
+      },
+      "items": 308
     },
     "fixtures.json": {
-      "translated": 21,
-      "from_cache": 135,
-      "official": 65,
+      "translated": 0,
+      "from_cache": 158,
+      "official": 17,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 2,
       "ar_fields_left": 0,
       "fields": {
-        "channel_ar": 11,
+        "channel_ar": 22,
         "referee_ar": 90,
         "name_ar": 2,
-        "platform_ar": 4,
-        "venue_ar": 100,
+        "platform_ar": 5,
+        "venue_ar": 42,
         "home_ar": 12,
         "away_ar": 2
       },
-      "items": 557
+      "items": 623
     },
     "results_recent.json": {
       "translated": 0,
       "from_cache": 77,
-      "official": 13,
+      "official": 22,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
       "ar_fields_left": 0,
       "fields": {
         "referee_ar": 61,
+        "channel_ar": 18,
         "home_ar": 10,
         "away_ar": 1,
         "assist_ar": 6,
-        "channel_ar": 9,
         "venue_ar": 3
       },
       "items": 1341
@@ -96,22 +96,10 @@
     ]
   },
   "arabic_fields_left_alone": {
-    "count": 1,
-    "samples": [
-      {
-        "file": "match_previews.json",
-        "field": "venue_ar",
-        "value": "Stadio Ettore Giardiniero - Via del Mare",
-        "reason": "no_source"
-      }
-    ]
+    "count": 0,
+    "samples": []
   },
   "issues": [
-    {
-      "issue": "حقول عربية فيها قيمة مش عربية ومش نسخة من الإنجليزي — اتسابت زي ما هي (مفيش دهس)",
-      "count": 1,
-      "detail": "match_previews.json:venue_ar=Stadio Ettore Giardiniero - Via del Mare"
-    },
     {
       "issue": "أسماء لاعبين مش في القواميس العربية — null بقرار المشروع (مفيش ترجمة آلية)",
       "count": 949,

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T01:51:19.680593+02:00",
+  "updated_at": "2026-12-18T06:06:17.779700+02:00",
   "results": {
     "window_days": 4,
     "window_from": "2026-12-14",
@@ -17,8 +17,8 @@
     "substitutions_total": 567,
     "with_statistics": 60,
     "with_possession": 60,
-    "with_channel": 23,
-    "with_commentator": 23,
+    "with_channel": 49,
+    "with_commentator": 44,
     "with_satellites": 21,
     "with_referee": 61,
     "with_referee_ar": 0,
@@ -26,7 +26,7 @@
     "with_attendance": 10,
     "with_lineup": 1,
     "with_logos": 30,
-    "complete": 22,
+    "complete": 48,
     "by_competition": [
       {
         "competition_ar": "دوري المؤتمر الأوروبي",
@@ -93,9 +93,9 @@
     "window_to": "2026-12-25",
     "matches": 67,
     "competitions": 10,
-    "with_channel": 12,
+    "with_channel": 17,
     "with_commentator": 0,
-    "with_satellites": 12,
+    "with_satellites": 15,
     "with_expected_lineups": 61,
     "with_starters": 16,
     "with_venue": 54,

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T23:51:15Z",
+  "generated_at_utc": "2026-12-18T04:06:15Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -40,46 +40,25 @@
   "satellites_covered": 32,
   "fixtures": {
     "total": 75,
-    "with_channels": 20,
-    "with_satellites": 17,
-    "without_channels": 55,
-    "channel_entries": 25,
+    "with_channels": 25,
+    "with_satellites": 20,
+    "without_channels": 50,
+    "channel_entries": 30,
     "matched_by_worker": {
-      "unmatched": 31,
-      "exact": 42,
+      "unmatched": 30,
+      "exact": 43,
       "fuzzy": 2
     },
     "without_channel_reasons": {
-      "worker_row_without_pairs": 31,
-      "no_worker_row": 24
+      "no_worker_row": 21,
+      "worker_row_without_pairs": 29
     }
   },
   "channels_resolution": {
-    "exact": 23,
+    "exact": 28,
     "none": 2
   },
   "without_channel": [
-    {
-      "home": "برينتفورد",
-      "away": "نيوكاسل يونايتد",
-      "kickoff": "2026-12-19T14:30:00+02:00",
-      "competition": "الدوري الإنجليزي",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
-    {
-      "home": "ريد أروس",
-      "away": "سينجيدا بلاك ستارز",
-      "kickoff": "2026-12-19T15:00:00+02:00",
-      "competition": "كأس الكونفدرالية الأفريقية",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "ساسولو",
-      "away": "بارما",
-      "kickoff": "2026-12-19T16:00:00+02:00",
-      "competition": "الدوري الإيطالي",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
-    },
     {
       "home": "إلفرسبيرج",
       "away": "هامبورج",
@@ -93,20 +72,6 @@
       "kickoff": "2026-12-19T16:30:00+02:00",
       "competition": "الدوري الألماني",
       "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "أوجسبورج",
-      "away": "بادربورن 07",
-      "kickoff": "2026-12-19T16:30:00+02:00",
-      "competition": "الدوري الألماني",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
-    },
-    {
-      "home": "باير ليفركوزن",
-      "away": "آينتراخت فرانكفورت",
-      "kickoff": "2026-12-19T16:30:00+02:00",
-      "competition": "الدوري الألماني",
-      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     },
     {
       "home": "مانشستر سيتي",
@@ -442,7 +407,7 @@
       "away": "الوحدات",
       "kickoff": "2026-12-25T16:00:00+02:00",
       "competition": "الدوري الأردني",
-      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
     }
   ],
   "unresolved_channel_names": [

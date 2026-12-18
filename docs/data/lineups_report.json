@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T01:47:03.629398+02:00",
+  "updated_at": "2026-12-18T06:00:44.079191+02:00",
   "source": "365scores.com",
   "endpoint_used": "webws.365scores.com/web/game/?gameId=<id>&langId=27 (الأسماء الإنجليزية من langId=1)",
   "endpoint_missing": "webws.365scores.com/web/game/lineups/?gameId= → 404 (مش موجود في المصدر)",
@@ -68,7 +68,7 @@
   "applied_to_game_details": 49,
   "applied_to_fixtures": 49,
   "fixtures_complete_after": 49,
-  "images_filled_this_run": 436,
+  "images_filled_this_run": 1,
   "players_without_image": 1,
   "image_budget_left": 598
 }
