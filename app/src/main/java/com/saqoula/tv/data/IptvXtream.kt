@@ -279,13 +279,13 @@ object XtreamSource {
             }
         }
 
-        val addStream: (JSONObject, String) -> Unit = { item, defaultGroup ->
+        fun addStream(item: JSONObject, defaultGroup: String) {
             val type = item.optString("stream_type").trim().lowercase(Locale.ROOT)
-            if (type == "radio") return@addStream
+            if (type == "radio") return
             val streamId = item.optString("stream_id").trim().ifBlank {
                 item.optString("num").trim()
             }
-            if (streamId.isEmpty() || !seen.add(streamId)) return@addStream
+            if (streamId.isEmpty() || !seen.add(streamId)) return
             val name = item.optString("name").trim().ifBlank { "قناة $streamId" }
             val group = groupNames[item.optString("category_id").trim()] ?: defaultGroup
             val logo = item.optString("stream_icon").trim().ifBlank { null }
