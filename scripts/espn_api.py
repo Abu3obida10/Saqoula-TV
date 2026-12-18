@@ -900,12 +900,25 @@ def _clean_attendance(node) -> bool:
 
 def _clean_commentators(node) -> bool:
     changed = False
+
+    def ghm(value) -> bool:
+        return isinstance(value, str) and "غير مدرج" in value
+
     if isinstance(node, dict):
         for k, v in list(node.items()):
-            if isinstance(v, str) and "commentator" in str(k).lower():
-                if "غير مدرج" in v:
-                    node[k] = None
-                    changed = True
+            if "commentator" in str(k).lower():
+                if isinstance(v, str):
+                    if ghm(v):
+                        node[k] = None
+                        changed = True
+                elif isinstance(v, list):
+                    kept = [item for item in v if not ghm(item)]
+                    if len(kept) != len(v):
+                        node[k] = kept if kept else None
+                        changed = True
+                elif isinstance(v, dict):
+                    if _clean_commentators(v):
+                        changed = True
             elif isinstance(v, (dict, list)):
                 if _clean_commentators(v):
                     changed = True

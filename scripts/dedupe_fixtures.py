@@ -119,14 +119,26 @@ def clean_attendance(node) -> int:
     return removed
 
 
+def _ghm_text(value) -> bool:
+    return isinstance(value, str) and "غير مدرج" in value
+
+
 def clean_commentators(node) -> int:
     fixed = 0
     if isinstance(node, dict):
         for key, value in list(node.items()):
-            if isinstance(value, str) and "commentator" in str(key).lower():
-                if "غير مدرج" in value:
-                    node[key] = None
-                    fixed += 1
+            if "commentator" in str(key).lower():
+                if isinstance(value, str):
+                    if _ghm_text(value):
+                        node[key] = None
+                        fixed += 1
+                elif isinstance(value, list):
+                    kept = [item for item in value if not _ghm_text(item)]
+                    if len(kept) != len(value):
+                        fixed += len(value) - len(kept)
+                        node[key] = kept if kept else None
+                elif isinstance(value, dict):
+                    fixed += clean_commentators(value)
             elif isinstance(value, (dict, list)):
                 fixed += clean_commentators(value)
     elif isinstance(node, list):

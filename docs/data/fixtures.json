@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T11:21:42+02:00",
+  "updated_at": "2026-12-18T11:24:56+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
   "count": 135,
@@ -866,9 +866,7 @@
           "sources": []
         }
       ],
-      "commentators": [
-        "غير مدرج"
-      ],
+      "commentators": null,
       "satellites": [
         {
           "satellite": "Es'hail-2",
@@ -10909,8 +10907,8 @@
       "country_ar": "ألمانيا",
       "home": "1. FSV Mainz 05",
       "away": "1. FC Köln",
-      "home_ar": null,
-      "away_ar": null,
+      "home_ar": "ماينز 05",
+      "away_ar": "كولن",
       "home_logo": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Logo_Mainz_05.svg",
       "away_logo": "https://upload.wikimedia.org/wikipedia/commons/0/01/1._FC_Koeln_Logo_2014%E2%80%93.svg",
       "kickoff": "2026-12-19T16:30:00+02:00",
