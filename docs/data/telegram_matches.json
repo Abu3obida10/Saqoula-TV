@@ -1,8 +1,59 @@
 {
-  "updated_at": "2026-12-18T16:07:45+02:00",
+  "updated_at": "2026-12-18T20:50:15+02:00",
   "note": "مباريات اكتشفناها من بوستات تيليجرام ومش في fixtures.json (نفس شكل match في fixtures عشان التطبيق يدمجها)",
-  "count": 52,
+  "count": 55,
   "items": [
+    {
+      "game_id": "tg-27fb98f1a4",
+      "home_ar": "اتسيو",
+      "away_ar": "فروزينوني",
+      "kickoff": "2026-12-18T00:00:00+02:00",
+      "time_known": false,
+      "competition": null,
+      "score_home": 0,
+      "score_away": 1,
+      "in_fixtures": false,
+      "source": "telegram",
+      "channel": "MEDIAYSMSPORTS1",
+      "post_url": "https://t.me/MEDIAYSMSPORTS1/5259",
+      "first_seen": "2026-12-18T20:03:52+02:00",
+      "last_post_at": "2026-12-18T20:38:50+02:00",
+      "goal_count": 8
+    },
+    {
+      "game_id": "tg-209b46f57e",
+      "home_ar": "العين",
+      "away_ar": "السد",
+      "kickoff": "2026-12-18T00:00:00+02:00",
+      "time_known": false,
+      "competition": null,
+      "score_home": 1,
+      "score_away": 0,
+      "in_fixtures": false,
+      "source": "telegram",
+      "channel": "Koortk_Goals",
+      "post_url": "https://t.me/Koortk_Goals/42674",
+      "first_seen": "2026-12-18T18:38:32+02:00",
+      "last_post_at": "2026-12-18T19:14:50+02:00",
+      "goal_count": 4
+    },
+    {
+      "game_id": "tg-55ec64a99a",
+      "home_ar": "السد",
+      "away_ar": "العين",
+      "kickoff": "2026-12-18T00:00:00+02:00",
+      "time_known": false,
+      "competition": null,
+      "score_home": 1,
+      "score_away": 1,
+      "in_fixtures": false,
+      "source": "telegram",
+      "channel": "Koortk_Goals",
+      "post_url": "https://t.me/Koortk_Goals/42675",
+      "first_seen": "2026-12-18T19:02:13+02:00",
+      "last_post_at": "2026-12-18T19:14:50+02:00",
+      "goal_count": 4
+    },
     {
       "game_id": "tg-e26c6eea65",
       "home_ar": "نوردشيللان",
@@ -18,7 +69,24 @@
       "post_url": "https://t.me/MEDIAYSMSPORTS1/5250",
       "first_seen": "2026-12-18T00:00:17+02:00",
       "last_post_at": "2026-12-18T00:00:17+02:00",
-      "goal_count": 8
+      "goal_count": 9
+    },
+    {
+      "game_id": "tg-4bb8633440",
+      "home_ar": "موناكو",
+      "away_ar": "ينكولن ريد امبس",
+      "kickoff": "2026-12-17T00:00:00+02:00",
+      "time_known": false,
+      "competition": null,
+      "score_home": 1,
+      "score_away": 0,
+      "in_fixtures": false,
+      "source": "telegram",
+      "channel": "MEDIAYSMSPORTS1",
+      "post_url": "https://t.me/MEDIAYSMSPORTS1/5221",
+      "first_seen": "2026-12-17T22:26:31+02:00",
+      "last_post_at": "2026-12-17T23:58:28+02:00",
+      "goal_count": 43
     },
     {
       "game_id": "tg-85148cffcc",
@@ -35,7 +103,7 @@
       "post_url": "https://t.me/MEDIAYSMSPORTS1/5219",
       "first_seen": "2026-12-17T22:11:16+02:00",
       "last_post_at": "2026-12-17T23:52:58+02:00",
-      "goal_count": 27
+      "goal_count": 29
     },
     {
       "game_id": "tg-9ff708d9ca",
@@ -52,7 +120,7 @@
       "post_url": "https://t.me/MEDIAYSMSPORTS1/5245",
       "first_seen": "2026-12-17T23:47:01+02:00",
       "last_post_at": "2026-12-17T23:52:19+02:00",
-      "goal_count": 14
+      "goal_count": 16
     },
     {
       "game_id": "tg-57f2def84b",
@@ -69,7 +137,7 @@
       "post_url": "https://t.me/Offsideahdaff/397356",
       "first_seen": "2026-12-17T23:50:54+02:00",
       "last_post_at": "2026-12-17T23:50:54+02:00",
-      "goal_count": 28
+      "goal_count": 30
     },
     {
       "game_id": "tg-71a77fce00",
@@ -86,7 +154,7 @@
       "post_url": "https://t.me/Offsideahdaff/397358",
       "first_seen": "2026-12-17T23:52:17+02:00",
       "last_post_at": "2026-12-17T23:49:44+02:00",
-      "goal_count": 28
+      "goal_count": 30
     },
     {
       "game_id": "tg-38be9faaa2",
@@ -103,7 +171,7 @@
       "post_url": "https://t.me/OffsideOffside1/7271",
       "first_seen": "2026-12-17T23:52:15+02:00",
       "last_post_at": "2026-12-17T23:48:36+02:00",
-      "goal_count": 38
+      "goal_count": 40
     },
     {
       "game_id": "tg-8e3866671d",
@@ -120,7 +188,24 @@
       "post_url": "https://t.me/OffsideOffside1/7257",
       "first_seen": "2026-12-17T23:25:25+02:00",
       "last_post_at": "2026-12-17T23:46:53+02:00",
-      "goal_count": 16
+      "goal_count": 17
+    },
+    {
+      "game_id": "tg-561ebc9f9d",
+      "home_ar": "ريال مدريد",
+      "away_ar": "ريال أفيلا",
+      "kickoff": "2026-12-17T00:00:00+02:00",
+      "time_known": false,
+      "competition": null,
+      "score_home": 1,
+      "score_away": 0,
+      "in_fixtures": false,
+      "source": "telegram",
+      "channel": "Koortk_Goals",
+      "post_url": "https://t.me/Koortk_Goals/42666",
+      "first_seen": "2026-12-17T22:42:44+02:00",
+      "last_post_at": "2026-12-17T23:46:03+02:00",
+      "goal_count": 80
     },
     {
       "game_id": "tg-95bc6ed3d9",
@@ -137,7 +222,7 @@
       "post_url": "https://t.me/MEDIAYSMSPORTS1/5238",
       "first_seen": "2026-12-17T23:23:58+02:00",
       "last_post_at": "2026-12-17T23:45:00+02:00",
-      "goal_count": 19
+      "goal_count": 20
     },
     {
       "game_id": "tg-93ea97d5f4",
@@ -154,24 +239,7 @@
       "post_url": "https://t.me/MEDIAYSMSPORTS1/5242",
       "first_seen": "2026-12-17T23:38:45+02:00",
       "last_post_at": "2026-12-17T23:38:50+02:00",
-      "goal_count": 16
-    },
-    {
-      "game_id": "tg-561ebc9f9d",
-      "home_ar": "ريال مدريد",
-      "away_ar": "ريال أفيلا",
-      "kickoff": "2026-12-17T00:00:00+02:00",
-      "time_known": false,
-      "competition": null,
-      "score_home": 1,
-      "score_away": 0,
-      "in_fixtures": false,
-      "source": "telegram",
-      "channel": "Koortk_Goals",
-      "post_url": "https://t.me/Koortk_Goals/42666",
-      "first_seen": "2026-12-17T22:42:44+02:00",
-      "last_post_at": "2026-12-17T23:32:18+02:00",
-      "goal_count": 77
+      "goal_count": 18
     },
     {
       "game_id": "tg-4d75a0e7be",
@@ -206,23 +274,6 @@
       "first_seen": "2026-12-17T23:23:44+02:00",
       "last_post_at": "2026-12-17T23:23:44+02:00",
       "goal_count": 11
-    },
-    {
-      "game_id": "tg-4bb8633440",
-      "home_ar": "موناكو",
-      "away_ar": "ينكولن ريد امبس",
-      "kickoff": "2026-12-17T00:00:00+02:00",
-      "time_known": false,
-      "competition": null,
-      "score_home": 1,
-      "score_away": 0,
-      "in_fixtures": false,
-      "source": "telegram",
-      "channel": "MEDIAYSMSPORTS1",
-      "post_url": "https://t.me/MEDIAYSMSPORTS1/5221",
-      "first_seen": "2026-12-17T22:26:31+02:00",
-      "last_post_at": "2026-12-17T22:51:45+02:00",
-      "goal_count": 42
     },
     {
       "game_id": "tg-0a59851e97",
@@ -545,7 +596,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22338",
       "first_seen": "2026-12-16T21:40:36+02:00",
       "last_post_at": "2026-12-16T22:03:11+02:00",
-      "goal_count": 44
+      "goal_count": 46
     },
     {
       "game_id": "tg-360563b66d",
@@ -562,7 +613,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22337",
       "first_seen": "2026-12-16T21:40:36+02:00",
       "last_post_at": "2026-12-16T21:40:36+02:00",
-      "goal_count": 24
+      "goal_count": 25
     },
     {
       "game_id": "tg-3356798967",
@@ -579,7 +630,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22335",
       "first_seen": "2026-12-16T21:40:36+02:00",
       "last_post_at": "2026-12-16T21:40:36+02:00",
-      "goal_count": 43
+      "goal_count": 45
     },
     {
       "game_id": "tg-da83744a04",
@@ -647,7 +698,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22332",
       "first_seen": "2026-12-16T19:05:24+02:00",
       "last_post_at": "2026-12-16T19:14:09+02:00",
-      "goal_count": 63
+      "goal_count": 66
     },
     {
       "game_id": "tg-552d8b88be",
@@ -681,7 +732,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22331",
       "first_seen": "2026-12-16T18:38:04+02:00",
       "last_post_at": "2026-12-16T18:38:04+02:00",
-      "goal_count": 19
+      "goal_count": 20
     },
     {
       "game_id": "tg-885114af4b",
@@ -732,7 +783,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22323",
       "first_seen": "2026-12-15T21:40:34+02:00",
       "last_post_at": "2026-12-15T22:01:04+02:00",
-      "goal_count": 50
+      "goal_count": 51
     },
     {
       "game_id": "tg-d5a7cf99c3",
@@ -749,7 +800,7 @@
       "post_url": "https://t.me/FASTERGOALEGYY/22325",
       "first_seen": "2026-12-15T21:46:15+02:00",
       "last_post_at": "2026-12-15T21:46:15+02:00",
-      "goal_count": 26
+      "goal_count": 27
     },
     {
       "game_id": "tg-11ee76de62",
