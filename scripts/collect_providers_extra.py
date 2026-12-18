@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+import collections
 import datetime as dt
 import difflib
 import json
@@ -29,6 +30,7 @@ from collect_news import (  # noqa: E402
     item_link, parse_date, parse_feed, title_hash, tidy_title, TeamIndex, child_text,
 )
 from sport_filter import fingerprint as news_fingerprint, is_sports, primary_team  # noqa: E402
+from translate import Engine, is_arabic  # noqa: E402
 
 DATA = pathlib.Path("docs/data")
 NEWS = DATA / "news.json"
@@ -104,7 +106,7 @@ def rss_nodes(root):
             or root.findall(f".//{RSS1}item") or [])
 
 
-def feed_items(url: str, label: str, now: dt.datetime, cutoff: dt.datetime):
+def feed_items(url: str, label: str, now: dt.datetime, cutoff: dt.datetime, lang: str = "ar"):
     root = parse_feed(fetch(url))
     out = []
     for node in rss_nodes(root):
@@ -121,7 +123,7 @@ def feed_items(url: str, label: str, now: dt.datetime, cutoff: dt.datetime):
         out.append({
             "title": title[:220], "summary": summary[:400], "link": link,
             "published": published, "image": item_image(node),
-            "publisher": publisher, "source": label,
+            "publisher": publisher, "source": label, "lang": lang,
         })
     return out, None
 
@@ -147,7 +149,7 @@ def collect_news(now: dt.datetime, report: dict) -> None:
                 url = urls_fn(query, lang)
                 nstats[key]["queries"] += 1
                 try:
-                    got, _ = feed_items(url, label, now, cutoff)
+                    got, _ = feed_items(url, label, now, cutoff, lang)
                     nstats[key]["raw_in_48h"] += len(got)
                     nstats[key]["status"][f"{lang}:{query}"] = len(got)
                     fetched.extend(got)
@@ -158,9 +160,15 @@ def collect_news(now: dt.datetime, report: dict) -> None:
     fetched.sort(key=lambda row: row["published"], reverse=True)
     added: list[dict] = []
     skipped_non_sport = skipped_dup = 0
+    quotas = {("Google News", "ar"): 70, ("Google News", "en"): 55,
+              ("Bing News", "ar"): 30, ("Bing News", "en"): 25}
+    used = {key: 0 for key in quotas}
     for row in fetched:
         if not is_sports(row["title"], row["summary"], "", row["source"]):
             skipped_non_sport += 1
+            continue
+        quota_key = (row["source"], row.get("lang") or "ar")
+        if used.get(quota_key, 0) >= quotas.get(quota_key, 30):
             continue
         link = row["link"]
         day = row["published"].astimezone(TZ).date().isoformat()
@@ -170,9 +178,11 @@ def collect_news(now: dt.datetime, report: dict) -> None:
             skipped_dup += 1
             continue
         teams_found = teams.find(f"{row['title']} {row['summary']}")
+        summary_text = row["summary"] or row["title"]
+        lang = "ar" if is_arabic(row["title"] + " " + summary_text) else (row.get("lang") or "en")
         entry = {
             "title": row["title"],
-            "summary": row["summary"] or row["title"],
+            "summary": summary_text,
             "full_text": row["summary"] or "",
             "full_text_chars": len(row["summary"] or ""),
             "image": row.get("image") or "",
@@ -187,8 +197,13 @@ def collect_news(now: dt.datetime, report: dict) -> None:
             "teams": teams_found,
             "hash": h,
             "fingerprint": fp,
+            "lang": lang,
+            "title_ar": row["title"],
+            "summary_ar": summary_text,
+            "body_ar": summary_text,
         }
         added.append(entry)
+        used[quota_key] = used.get(quota_key, 0) + 1
         existing_links.add(link)
         existing_fps.add(fp)
         existing_hashes.add(h)
@@ -197,6 +212,49 @@ def collect_news(now: dt.datetime, report: dict) -> None:
 
     items = added + items
     items.sort(key=lambda it: it.get("published_at") or "", reverse=True)
+
+    # تعبئة/ترجمة title_ar و summary_ar لكل اللي ناقص (عربي: نسخ فوري، أجنبي: محرك translate)
+    tr_stats = {"arabic_copied": 0, "translated": 0, "failed": 0}
+    engine = None
+    for it in items:
+        title = it.get("title") or ""
+        summary = it.get("summary") or title
+        if not title:
+            continue
+        if is_arabic(title) or is_arabic(summary):
+            if not it.get("title_ar"):
+                it["title_ar"] = title
+            if not it.get("summary_ar"):
+                it["summary_ar"] = summary[:400]
+            if not it.get("body_ar"):
+                it["body_ar"] = it.get("summary_ar") or title
+            it.setdefault("lang", "ar")
+            it.setdefault("title", title)
+            tr_stats["arabic_copied"] += 1
+        elif not it.get("title_ar") or not it.get("summary_ar"):
+            if engine is None:
+                engine = Engine(cache_path=DATA / ".translate_cache.json", delay=0.1,
+                                max_retries=1, timeout=6, max_requests=80)
+            if not it.get("title_ar"):
+                res = engine.translate(title)
+                if res and res.get("ar"):
+                    it["title_ar"] = res["ar"][:300]
+                    tr_stats["translated"] += 1
+                else:
+                    it["title_ar"] = title
+                    tr_stats["failed"] += 1
+            if not it.get("summary_ar"):
+                res = engine.translate(summary[:400]) if summary else None
+                if res and res.get("ar"):
+                    it["summary_ar"] = res["ar"][:400]
+                else:
+                    it["summary_ar"] = it.get("title_ar") or summary[:400]
+            if not it.get("body_ar"):
+                it["body_ar"] = it.get("summary_ar") or it.get("title_ar") or title
+            it.setdefault("lang", "en")
+    if engine is not None:
+        engine.save_cache()
+    report["translation"] = tr_stats
     cats: dict[str, int] = {}
     per_source: dict[str, int] = {}
     for it in items:
@@ -272,27 +330,6 @@ def tsdb_search_team(name: str):
     return None
 
 
-def tsdb_search_player(name: str):
-    try:
-        data = http_json(f"{TSDB}/searchplayers.php?p={urllib.parse.quote(name)}")
-    except Exception:  # noqa: BLE001
-        return None
-    players = (data or {}).get("player") or []
-    if not isinstance(players, list):
-        return None
-    target = norm_name(name)
-    best, best_score = None, 0.0
-    for cand in players:
-        if not isinstance(cand, dict):
-            continue
-        score = difflib.SequenceMatcher(None, target, norm_name(cand.get("strPlayer") or "")).ratio()
-        if score > best_score:
-            best_score, best = score, cand
-    if best and best_score >= 0.72 and (best.get("strCutout") or best.get("strThumb")):
-        return best
-    return None
-
-
 ARAB_WORDS = (
     "مصر", "السعود", "الإمارات", "الامارات", "قطر", "الكويت", "البحرين", "عمان", "عُمان",
     "الأردن", "الاردن", "العراق", "المغرب", "الجزائر", "تونس", "ليبيا", "السودان",
@@ -319,6 +356,7 @@ def collect_thesportsdb(report: dict) -> None:
     stats["teams_missing_before"] = sum(1 for t in teams.values() if not t.get("crest"))
     stats["players_missing_before"] = sum(1 for p in players.values() if not p.get("image"))
 
+    team_cache: dict = {}
     missing_teams = [t for t in teams.values() if not t.get("crest") and t.get("name")]
     for team in missing_teams[:70]:
         if stats["blocked"]:
@@ -326,10 +364,11 @@ def collect_thesportsdb(report: dict) -> None:
         stats["teams_checked"] += 1
         stats["requests"] += 1
         cand = tsdb_search_team(team["name"])
-        time.sleep(random.uniform(1.0, 2.0))
+        time.sleep(random.uniform(0.8, 1.5))
         if not cand:
             continue
-        badge = cand.get("strTeamBadge") or cand.get("strTeamLogo")
+        team_cache[str(team.get("team_id"))] = cand
+        badge = cand.get("strBadge") or cand.get("strTeamBadge") or cand.get("strLogo") or cand.get("strTeamLogo")
         if not badge:
             continue
         team["crest"] = badge
@@ -350,28 +389,7 @@ def collect_thesportsdb(report: dict) -> None:
         comp = team_comp.get(str(pid_team_id), "")
         return any(w in comp for w in ARAB_WORDS)
 
-    missing_players = [p for p in players.values() if not p.get("image")]
-    missing_players.sort(key=lambda p: (0 if is_arab(p.get("team_id")) else 1))
-    for player in missing_players[:120]:
-        if stats["blocked"]:
-            break
-        name_en = ar_to_en.get(player.get("name_ar") or "")
-        if not name_en:
-            continue
-        stats["players_checked"] += 1
-        stats["requests"] += 1
-        cand = tsdb_search_player(name_en)
-        time.sleep(random.uniform(1.0, 2.0))
-        if not cand:
-            continue
-        image = cand.get("strCutout") or cand.get("strThumb")
-        if not image:
-            continue
-        cand_team = norm_name(cand.get("strTeam") or "")
-        own_team = norm_name(team_name.get(str(player.get("team_id")), ""))
-        if cand_team and own_team and cand_team != own_team:
-            if difflib.SequenceMatcher(None, norm_name(name_en), norm_name(cand.get("strPlayer") or "")).ratio() < 0.9:
-                continue
+    def set_image(player: dict, image: str) -> None:
         player["image"] = image
         player["image_source"] = "thesportsdb"
         stats["player_images_added"] += 1
@@ -381,6 +399,76 @@ def collect_thesportsdb(report: dict) -> None:
                 if sp.get("player_id") == player.get("player_id"):
                     sp["image"] = image
                     sp["image_source"] = "thesportsdb"
+
+    pos_group = {"GK": "goal", "DF": "def", "DEF": "def", "MF": "mid", "MID": "mid", "FW": "for", "ST": "for"}
+
+    def tsdb_pos_group(value: str) -> str:
+        v = (value or "").lower()
+        if "goal" in v or v == "gk":
+            return "goal"
+        if "def" in v or v in ("df", "cb", "lb", "rb"):
+            return "def"
+        if "mid" in v or v in ("mf", "cm", "dm", "am"):
+            return "mid"
+        if "for" in v or "striker" in v or v in ("fw", "st", "cf", "lw", "rw"):
+            return "for"
+        return ""
+
+    missing_players = [p for p in players.values() if not p.get("image")]
+    groups: dict = collections.defaultdict(list)
+    for p in missing_players:
+        groups[p.get("team_id")].append(p)
+    ordered = sorted(groups.items(), key=lambda kv: (0 if is_arab(kv[0]) else 1, -len(kv[1])))
+    for tid, plist in ordered[:40]:
+        if stats["blocked"]:
+            break
+        tname = team_name.get(str(tid))
+        if not tname:
+            continue
+        cand = team_cache.get(str(tid))
+        if cand is None:
+            stats["requests"] += 1
+            cand = tsdb_search_team(tname)
+            time.sleep(random.uniform(0.8, 1.5))
+            if cand:
+                team_cache[str(tid)] = cand
+        if not cand or not cand.get("idTeam"):
+            continue
+        stats["requests"] += 1
+        try:
+            roster_data = http_json(f"{TSDB}/lookup_all_players.php?id={cand['idTeam']}")
+        except Exception:  # noqa: BLE001
+            roster_data = None
+        time.sleep(random.uniform(0.8, 1.5))
+        roster = (roster_data or {}).get("player") or []
+        if not isinstance(roster, list) or not roster:
+            continue
+        for player in plist:
+            name_en = ar_to_en.get(player.get("name_ar") or "")
+            pnum = str(player.get("number")) if player.get("number") is not None else ""
+            pgrp = pos_group.get((player.get("position") or "").upper(), "")
+            match = None
+            if name_en:
+                best, score = None, 0.0
+                for cand_p in roster:
+                    if not isinstance(cand_p, dict):
+                        continue
+                    sc = difflib.SequenceMatcher(None, norm_name(name_en), norm_name(cand_p.get("strPlayer") or "")).ratio()
+                    if sc > score:
+                        best, score = cand_p, sc
+                if best and score >= 0.78:
+                    match = best
+            if match is None and pnum:
+                same = [cp for cp in roster if isinstance(cp, dict) and str(cp.get("strNumber") or "") == pnum
+                        and (not pgrp or tsdb_pos_group(cp.get("strPosition") or "") == pgrp)]
+                if len(same) == 1:
+                    match = same[0]
+            if match is None:
+                continue
+            image = match.get("strCutout") or match.get("strThumb") or match.get("strRender")
+            if image:
+                stats["players_checked"] += 1
+                set_image(player, image)
 
     if stats["player_images_added"]:
         players_payload["players"] = players
@@ -413,15 +501,16 @@ def wiki_summary(lang: str, query: str):
 
 
 def guess_season(text: str, now: dt.datetime) -> str:
-    match = re.search(r"(20\d{2})\s*[–\-/]\s*((?:20)?\d{2})", text or "")
-    if match:
-        start, end = match.group(1), match.group(2)
-        if len(end) == 2:
-            end = start[:2] + end
-        return f"{start}-{end}"
-    match = re.search(r"\b(20\d{2})\b", text or "")
-    if match:
-        return match.group(1)
+    years = re.findall(r"(20\d{2})", text or "")
+    recent = sorted({int(y) for y in years if 2020 <= int(y) <= 2030})
+    if recent:
+        match = re.search(r"(20\d{2})\s*[–\-/]\s*((?:20)?\d{2})", text or "")
+        if match:
+            start, end = match.group(1), match.group(2)
+            if len(end) == 2:
+                end = start[:2] + end
+            return f"{start}-{end}"
+        return str(recent[-1])
     year = now.year
     if now.month >= 7:
         return f"{year}-{str(year + 1)[-2:]}"
