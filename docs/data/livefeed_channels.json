@@ -1,57 +1,15 @@
 {
- "updated_at": "2026-12-18T17:31:35.828082+00:00",
+ "updated_at": "2026-12-18T21:24:58.814309+00:00",
  "source": "https://live-feed.net/tv-guide",
  "method": "playwright-chromium-mobile-single-session",
  "days": [
   "Fri 18 Dec",
   "Sat 19 Dec"
  ],
- "count": 15,
+ "count": 9,
  "matches": [
   {
    "id": "2026-12-18:match-0",
-   "game_id": null,
-   "home": "Amedspor",
-   "away": "Göztepe",
-   "teams": "Amedspor x Göztepe",
-   "date": "2026-12-18",
-   "day_label": "Fri 18 Dec",
-   "kickoff": "2026-12-18T19:00:00+02:00",
-   "primary_channel": "",
-   "primary_commentator": "",
-   "channels_count": 0,
-   "channels": []
-  },
-  {
-   "id": "2026-12-18:match-1",
-   "game_id": null,
-   "home": "Kasımpaşa",
-   "away": "Fenerbahçe",
-   "teams": "Kasımpaşa x Fenerbahçe",
-   "date": "2026-12-18",
-   "day_label": "Fri 18 Dec",
-   "kickoff": "2026-12-18T19:00:00+02:00",
-   "primary_channel": "",
-   "primary_commentator": "عبدالله الغامدي",
-   "channels_count": 0,
-   "channels": []
-  },
-  {
-   "id": "2026-12-18:match-2",
-   "game_id": 4789393,
-   "home": "Al-Taawoun",
-   "away": "Al Faisaly",
-   "teams": "Al-Taawoun x Al Faisaly",
-   "date": "2026-12-18",
-   "day_label": "Fri 18 Dec",
-   "kickoff": "2026-12-18T16:45:00+02:00",
-   "primary_channel": "",
-   "primary_commentator": "",
-   "channels_count": 0,
-   "channels": []
-  },
-  {
-   "id": "2026-12-18:match-3",
    "game_id": null,
    "home": "West Brom",
    "away": "Sheffield Utd",
@@ -65,7 +23,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-4",
+   "id": "2026-12-18:match-1",
    "game_id": 4904316,
    "home": "Belouizdad",
    "away": "Maniema Union",
@@ -79,7 +37,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-5",
+   "id": "2026-12-18:match-2",
    "game_id": 4732588,
    "home": "Frosinone",
    "away": "Lazio",
@@ -93,8 +51,8 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-6",
-   "game_id": "espn-401874996",
+   "id": "2026-12-18:match-3",
+   "game_id": 4732586,
    "home": "Lecce",
    "away": "Inter",
    "teams": "Lecce x Inter",
@@ -107,21 +65,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-7",
-   "game_id": 4886669,
-   "home": "Pyramids",
-   "away": "Al-Hilal",
-   "teams": "Pyramids x Al-Hilal",
-   "date": "2026-12-18",
-   "day_label": "Fri 18 Dec",
-   "kickoff": "2026-12-18T18:00:00+02:00",
-   "primary_channel": "",
-   "primary_commentator": "جواد بدة",
-   "channels_count": 0,
-   "channels": []
-  },
-  {
-   "id": "2026-12-18:match-8",
+   "id": "2026-12-18:match-4",
    "game_id": null,
    "home": "EST",
    "away": "Petro de Luanda",
@@ -135,7 +79,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-9",
+   "id": "2026-12-18:match-5",
    "game_id": 4755309,
    "home": "Bayern",
    "away": "Bremen",
@@ -149,21 +93,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-10",
-   "game_id": null,
-   "home": "Nice",
-   "away": "Toulouse",
-   "teams": "Nice x Toulouse",
-   "date": "2026-12-18",
-   "day_label": "Fri 18 Dec",
-   "kickoff": "2026-12-18T19:00:00+02:00",
-   "primary_channel": "",
-   "primary_commentator": "نوفل باشي",
-   "channels_count": 0,
-   "channels": []
-  },
-  {
-   "id": "2026-12-18:match-11",
+   "id": "2026-12-18:match-6",
    "game_id": null,
    "home": "S. Bordelais",
    "away": "Lorient",
@@ -177,7 +107,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-12",
+   "id": "2026-12-18:match-7",
    "game_id": null,
    "home": "Oberlauterbach Eberbach",
    "away": "Strasbourg",
@@ -191,7 +121,7 @@
    "channels": []
   },
   {
-   "id": "2026-12-18:match-13",
+   "id": "2026-12-18:match-8",
    "game_id": null,
    "home": "Pontarlier",
    "away": "Saint-Étienne",
@@ -201,20 +131,6 @@
    "kickoff": "2026-12-18T22:00:00+02:00",
    "primary_channel": "",
    "primary_commentator": "",
-   "channels_count": 0,
-   "channels": []
-  },
-  {
-   "id": "2026-12-18:match-14",
-   "game_id": null,
-   "home": "Al-Ain",
-   "away": "Al-Sadd",
-   "teams": "Al-Ain x Al-Sadd",
-   "date": "2026-12-18",
-   "day_label": "Fri 18 Dec",
-   "kickoff": "2026-12-18T18:00:00+02:00",
-   "primary_channel": "",
-   "primary_commentator": "فارس عوض",
    "channels_count": 0,
    "channels": []
   }

@@ -1,50 +1,17 @@
 {
- "updated_at": "2026-12-18T17:31:35.828082+00:00",
+ "updated_at": "2026-12-18T21:24:58.814309+00:00",
  "source": "https://live-feed.net/tv-guide",
  "days": [
   "Fri 18 Dec",
   "Sat 19 Dec"
  ],
- "matches_on_page": 15,
+ "matches_on_page": 9,
  "merged_into_fixtures": 0,
  "rows": [
   {
-   "match": "Amedspor x Göztepe",
-   "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-0",
-   "channels": 0,
-   "channel_rows": 0,
-   "list_count": 1,
-   "detail_count": 1,
-   "matched": null,
-   "game_id": null
-  },
-  {
-   "match": "Kasımpaşa x Fenerbahçe",
-   "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-1",
-   "channels": 0,
-   "channel_rows": 0,
-   "list_count": 12,
-   "detail_count": 12,
-   "matched": null,
-   "game_id": null
-  },
-  {
-   "match": "Al-Taawoun x Al Faisaly",
-   "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-2",
-   "channels": 0,
-   "channel_rows": 0,
-   "list_count": 1,
-   "detail_count": 1,
-   "matched": "Al Taawoun x Al Faysaly",
-   "game_id": 4789393
-  },
-  {
    "match": "West Brom x Sheffield Utd",
    "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-3",
+   "id": "2026-12-18:match-0",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 19,
@@ -55,7 +22,7 @@
   {
    "match": "Belouizdad x Maniema Union",
    "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-4",
+   "id": "2026-12-18:match-1",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 2,
@@ -66,7 +33,7 @@
   {
    "match": "Frosinone x Lazio",
    "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-5",
+   "id": "2026-12-18:match-2",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 34,
@@ -77,29 +44,18 @@
   {
    "match": "Lecce x Inter",
    "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-6",
+   "id": "2026-12-18:match-3",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 37,
    "detail_count": 37,
-   "matched": "Lecce x Internazionale",
-   "game_id": "espn-401874996"
-  },
-  {
-   "match": "Pyramids x Al-Hilal",
-   "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-7",
-   "channels": 0,
-   "channel_rows": 0,
-   "list_count": 3,
-   "detail_count": 3,
-   "matched": "Pyramids x Al Hilal Omdurman",
-   "game_id": 4886669
+   "matched": "Lecce x Inter Milan",
+   "game_id": 4732586
   },
   {
    "match": "EST x Petro de Luanda",
    "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-8",
+   "id": "2026-12-18:match-4",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 3,
@@ -110,7 +66,7 @@
   {
    "match": "Bayern x Bremen",
    "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-9",
+   "id": "2026-12-18:match-5",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 26,
@@ -119,20 +75,9 @@
    "game_id": 4755309
   },
   {
-   "match": "Nice x Toulouse",
-   "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-10",
-   "channels": 0,
-   "channel_rows": 0,
-   "list_count": 5,
-   "detail_count": 5,
-   "matched": null,
-   "game_id": null
-  },
-  {
    "match": "S. Bordelais x Lorient",
    "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-11",
+   "id": "2026-12-18:match-6",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 3,
@@ -143,7 +88,7 @@
   {
    "match": "Oberlauterbach Eberbach x Strasbourg",
    "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-12",
+   "id": "2026-12-18:match-7",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 2,
@@ -154,18 +99,7 @@
   {
    "match": "Pontarlier x Saint-Étienne",
    "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-13",
-   "channels": 0,
-   "channel_rows": 0,
-   "list_count": 3,
-   "detail_count": 3,
-   "matched": null,
-   "game_id": null
-  },
-  {
-   "match": "Al-Ain x Al-Sadd",
-   "day": "Fri 18 Dec",
-   "id": "2026-12-18:match-14",
+   "id": "2026-12-18:match-8",
    "channels": 0,
    "channel_rows": 0,
    "list_count": 3,

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T19:31:35.959620+02:00",
+ "updated_at": "2026-12-18T23:24:58.932875+02:00",
  "mode": "details",
  "sites": {
   "discovery": {
@@ -15,11 +15,11 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T17:31:36Z"
+   "started_at": "2026-12-18T21:24:59Z"
   },
   "365scores": {
    "status": "ok",
-   "requests": 56,
+   "requests": 54,
    "errors": [],
    "http": [
     {
@@ -33,51 +33,6 @@
      "a": 1
     },
     {
-     "u": "https://webws.365scores.com/web/game/stats/",
-     "s": 200,
-     "a": 1
-    },
-    {
-     "u": "https://webws.365scores.com/web/games/results/",
-     "s": 200,
-     "a": 1
-    },
-    {
-     "u": "https://webws.365scores.com/web/games/results/",
-     "s": 200,
-     "a": 1
-    },
-    {
-     "u": "https://webws.365scores.com/web/standings/",
-     "s": 200,
-     "a": 1
-    },
-    {
-     "u": "https://webws.365scores.com/web/game/",
-     "s": 200,
-     "a": 1
-    },
-    {
-     "u": "https://webws.365scores.com/web/game/stats/",
-     "s": 200,
-     "a": 1
-    },
-    {
-     "u": "https://webws.365scores.com/web/games/results/",
-     "s": 200,
-     "a": 1
-    },
-    {
-     "u": "https://webws.365scores.com/web/games/results/",
-     "s": 200,
-     "a": 1
-    },
-    {
-     "u": "https://webws.365scores.com/web/standings/",
-     "s": 200,
-     "a": 1
-    },
-    {
      "u": "https://webws.365scores.com/web/game/",
      "s": 200,
      "a": 1
@@ -124,6 +79,11 @@
     },
     {
      "u": "https://webws.365scores.com/web/games/results/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/standings/",
      "s": 200,
      "a": 1
     },
@@ -198,17 +158,47 @@
      "a": 1
     },
     {
+     "u": "https://webws.365scores.com/web/game/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/game/stats/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/games/results/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/games/results/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/game/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/game/stats/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/games/results/",
+     "s": 200,
+     "a": 1
+    },
+    {
+     "u": "https://webws.365scores.com/web/games/results/",
+     "s": 200,
+     "a": 1
+    },
+    {
      "u": "https://webws.365scores.com/web/standings/",
-     "s": 200,
-     "a": 1
-    },
-    {
-     "u": "https://webws.365scores.com/web/game/",
-     "s": 200,
-     "a": 1
-    },
-    {
-     "u": "https://webws.365scores.com/web/game/",
      "s": 200,
      "a": 1
     },
@@ -303,7 +293,7 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T17:31:38Z"
+   "started_at": "2026-12-18T21:25:02Z"
   },
   "openmeteo": {
    "status": "pending",
@@ -366,7 +356,7 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T17:31:42Z"
+   "started_at": "2026-12-18T21:25:06Z"
   },
   "fotmob": {
    "status": "empty",
@@ -397,100 +387,92 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T17:32:26Z"
+   "started_at": "2026-12-18T21:25:50Z"
   },
   "ysscores": {
    "status": "ok",
    "requests": 5,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:32:29Z"
+   "started_at": "2026-12-18T21:25:53Z"
   },
   "flashscore": {
    "status": "ok",
    "requests": 1,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:32:49Z"
+   "started_at": "2026-12-18T21:26:12Z"
   },
   "sofascore": {
-   "status": "blocked",
+   "status": "ok",
    "requests": 1,
-   "errors": [
-    "goto https://www.sofascore.com/ -> http_403"
-   ],
-   "http": [
-    {
-     "u": "https://www.sofascore.com/",
-     "s": 403,
-     "a": 1
-    }
-   ],
-   "started_at": "2026-12-18T17:32:55Z"
+   "errors": [],
+   "http": [],
+   "started_at": "2026-12-18T21:26:15Z"
   },
   "kooora": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:32:57Z"
+   "started_at": "2026-12-18T21:26:18Z"
   },
   "yallakora": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:33:13Z"
+   "started_at": "2026-12-18T21:26:31Z"
   },
   "filgoal": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:33:25Z"
+   "started_at": "2026-12-18T21:26:41Z"
   },
   "btolat": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:33:38Z"
+   "started_at": "2026-12-18T21:26:53Z"
   },
   "elbotola": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:33:50Z"
+   "started_at": "2026-12-18T21:27:05Z"
   },
   "goal": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:34:03Z"
+   "started_at": "2026-12-18T21:27:16Z"
   },
   "soccerway": {
    "status": "ok",
-   "requests": 3,
+   "requests": 1,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:34:18Z"
+   "started_at": "2026-12-18T21:27:29Z"
   },
   "besoccer": {
-   "status": "blocked",
+   "status": "error",
    "requests": 1,
    "errors": [
-    "goto https://www.besoccer.com/ -> http_403"
+    "goto https://www.besoccer.com/ -> http_406"
    ],
    "http": [
     {
      "u": "https://www.besoccer.com/",
-     "s": 403,
+     "s": 406,
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T17:34:31Z"
+   "started_at": "2026-12-18T21:27:34Z"
   },
   "worldfootball": {
    "status": "blocked",
@@ -505,73 +487,83 @@
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T17:34:33Z"
+   "started_at": "2026-12-18T21:27:35Z"
   },
   "livescore": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:34:35Z"
+   "started_at": "2026-12-18T21:27:37Z"
   },
   "espn": {
    "status": "ok",
    "requests": 1,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:34:44Z"
+   "started_at": "2026-12-18T21:27:49Z"
   },
   "bbc": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:34:49Z"
+   "started_at": "2026-12-18T21:27:53Z"
   },
   "skysports": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:35:00Z"
+   "started_at": "2026-12-18T21:28:05Z"
   },
   "whoscored": {
-   "status": "blocked",
-   "requests": 1,
+   "status": "ok",
+   "requests": 3,
    "errors": [
-    "goto https://www.whoscored.com/ -> http_403"
+    "goto https://www.whoscored.com/teams/79/show/italy-lecce -> http_403",
+    "goto https://www.whoscored.com/teams/37/show/germany-bayern-munich -> http_403"
    ],
    "http": [
     {
-     "u": "https://www.whoscored.com/",
+     "u": "https://www.whoscored.com/teams/79/show/italy-lecce",
+     "s": 403,
+     "a": 1
+    },
+    {
+     "u": "https://www.whoscored.com/teams/37/show/germany-bayern-munich",
      "s": 403,
      "a": 1
     }
    ],
-   "started_at": "2026-12-18T17:35:16Z"
+   "started_at": "2026-12-18T21:28:19Z"
   },
   "transfermarkt": {
    "status": "ok",
    "requests": 3,
    "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:35:18Z"
+   "started_at": "2026-12-18T21:28:27Z"
   },
   "liveonsat": {
-   "status": "blocked",
+   "status": "ok",
    "requests": 1,
-   "errors": [
-    "blocked:https://liveonsat.com/"
-   ],
+   "errors": [],
    "http": [],
-   "started_at": "2026-12-18T17:35:30Z"
+   "started_at": "2026-12-18T21:28:39Z"
   }
  },
  "targets": [
   {
-   "game_id": 4732588,
-   "match": "Frosinone x Lazio",
-   "kickoff": "2026-12-18T19:30:00+02:00",
+   "game_id": 4732586,
+   "match": "Lecce x Inter Milan",
+   "kickoff": "2026-12-18T21:45:00+02:00",
+   "favorite": false
+  },
+  {
+   "game_id": 4755309,
+   "match": "Bayern Munich x Werder Bremen",
+   "kickoff": "2026-12-18T21:30:00+02:00",
    "favorite": false
   },
   {
@@ -587,62 +579,56 @@
    "favorite": false
   },
   {
-   "game_id": 4886669,
-   "match": "Pyramids x Al Hilal Omdurman",
-   "kickoff": "2026-12-18T18:00:00+02:00",
-   "favorite": false
-  },
-  {
-   "game_id": 4789393,
-   "match": "Al Taawoun x Al Faysaly",
-   "kickoff": "2026-12-18T16:45:00+02:00",
-   "favorite": false
-  },
-  {
    "game_id": 4886717,
    "match": "Red Arrows x Singida Black Stars SC",
    "kickoff": "2026-12-19T15:00:00+02:00",
    "favorite": false
   },
   {
-   "game_id": 4755303,
-   "match": "Mainz 05 x 1. FC Köln",
+   "game_id": 4755300,
+   "match": "SV 07 Elversberg x Hamburger SV",
    "kickoff": "2026-12-19T16:30:00+02:00",
    "favorite": false
   },
   {
-   "game_id": 4755304,
-   "match": "FC Augsburg x SC Paderborn 07",
+   "game_id": 4755306,
+   "match": "Bayer Leverkusen x Eintracht Frankfurt",
    "kickoff": "2026-12-19T16:30:00+02:00",
    "favorite": false
   },
   {
-   "game_id": 4755309,
-   "match": "Bayern Munich x Werder Bremen",
-   "kickoff": "2026-12-18T21:30:00+02:00",
+   "game_id": 4741944,
+   "match": "Manchester City x Hull City",
+   "kickoff": "2026-12-19T17:00:00+02:00",
    "favorite": false
   },
   {
-   "game_id": 4732586,
-   "match": "Lecce x Inter Milan",
-   "kickoff": "2026-12-18T21:45:00+02:00",
+   "game_id": 4741946,
+   "match": "Leeds United x Fulham",
+   "kickoff": "2026-12-19T17:00:00+02:00",
    "favorite": false
   },
   {
-   "game_id": 4741949,
-   "match": "Brentford x Newcastle United",
-   "kickoff": "2026-12-19T14:30:00+02:00",
+   "game_id": 4741951,
+   "match": "Bournemouth x Coventry",
+   "kickoff": "2026-12-19T17:00:00+02:00",
    "favorite": false
   },
   {
-   "game_id": 4750743,
-   "match": "Sevilla x Racing Santander",
-   "kickoff": "2026-12-19T15:00:00+02:00",
+   "game_id": 4750742,
+   "match": "Valencia x Espanyol",
+   "kickoff": "2026-12-19T17:15:00+02:00",
+   "favorite": false
+  },
+  {
+   "game_id": 4876356,
+   "match": "Qadisiya x Al Ahli Jeddah",
+   "kickoff": "2026-12-19T18:00:00+02:00",
    "favorite": false
   }
  ],
  "targets_total": 12,
- "near_kickoff": 5,
+ "near_kickoff": 4,
  "favorites_targets": 0,
  "sites_registry": {
   "total": 28,
@@ -652,17 +638,17 @@
   "365scores": {
    "targets": 12,
    "fetched": 11,
-   "lineups": 4,
+   "lineups": 3,
    "complete": 3,
-   "fields": 4,
+   "fields": 3,
    "goals": 0,
    "cards": 0,
-   "subs": 11,
+   "subs": 24,
    "statistics": 0,
    "last5": 22,
-   "h2h": 2,
-   "standings": 22,
-   "injuries": 3,
+   "h2h": 4,
+   "standings": 20,
+   "injuries": 2,
    "bench": 3,
    "weather": 0
   },
@@ -676,37 +662,37 @@
   },
   "ysscores": {
    "pages": 5,
-   "matched": 4,
-   "fields": 1
+   "matched": 3,
+   "fields": 0
   },
   "html_sites": {
    "sites_tried": 18,
-   "pages": 35,
-   "matched": 18,
+   "pages": 36,
+   "matched": 6,
    "fields": 0,
    "skipped": 6
   }
  },
  "after": {
-  "fixtures_total": 78,
-  "lineups_available": 52,
-  "referee": 34,
-  "venue": 65,
-  "commentator": 23,
-  "goals": 1,
+  "fixtures_total": 75,
+  "lineups_available": 53,
+  "referee": 39,
+  "venue": 62,
+  "commentator": 30,
+  "goals": 8,
   "cards": 0,
-  "substitutions": 2,
+  "substitutions": 3,
   "statistics": 0,
-  "last5": 34,
-  "h2h": 2,
+  "last5": 36,
+  "h2h": 4,
   "standings": 34,
-  "injuries": 3,
+  "injuries": 2,
   "bench": 3,
   "weather": 0,
-  "lineups_json_games": 52,
-  "lineups_json_complete": 52
+  "lineups_json_games": 70,
+  "lineups_json_complete": 63
  },
- "lineups_written_this_run": 4,
- "finished_at": "2026-12-18T17:35:34Z",
- "elapsed_s": 238.6
+ "lineups_written_this_run": 3,
+ "finished_at": "2026-12-18T21:28:44Z",
+ "elapsed_s": 225.6
 }
