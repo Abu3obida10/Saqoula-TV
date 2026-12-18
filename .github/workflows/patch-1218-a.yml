@@ -1,6 +1,9 @@
 name: Patch 1218 A
 
 on:
+  push:
+    paths:
+      - .github/workflows/patch-1218-a.yml
   workflow_dispatch:
 
 permissions:
@@ -31,7 +34,6 @@ jobs:
               wr(name, s)
               log.append('OK ' + name + ': ' + old[:50].replace('\n', ' '))
 
-          # 1) Standings: compressed 40dp header + fit subtitle (no ellipsis)
           rep('StandingsScreen.kt', 'private val HeaderHeight = 62.dp', 'private val HeaderHeight = 40.dp')
           rep('StandingsScreen.kt',
               '''            Text(
@@ -63,7 +65,6 @@ jobs:
                 modifier = Modifier.weight(1f, fill = false),
             )''')
 
-          # 2) Athkar: sticky header (zIndex+clip) and no top/bottom padding
           s = rd('AthkarScreen.kt')
           if 'import androidx.compose.ui.zIndex' not in s:
               s = s.replace('import androidx.compose.ui.Modifier\n', 'import androidx.compose.ui.Modifier\nimport androidx.compose.ui.draw.clipToBounds\nimport androidx.compose.ui.zIndex\n', 1)
@@ -76,7 +77,6 @@ jobs:
           wr('AthkarScreen.kt', s)
           log.append('OK AthkarScreen.kt: header sticky + padding')
 
-          # 3) WeatherDetail: solid sticky header
           s = rd('WeatherDetailScreen.kt')
           if 'import androidx.compose.ui.zIndex' not in s:
               s = s.replace('import androidx.compose.ui.Modifier\n', 'import androidx.compose.ui.Modifier\nimport androidx.compose.ui.draw.clipToBounds\nimport androidx.compose.ui.zIndex\n', 1)
@@ -90,7 +90,6 @@ jobs:
           wr('WeatherDetailScreen.kt', s)
           log.append('OK WeatherDetailScreen.kt: sticky solid header')
 
-          # 4) News: hide missing source instead of placeholder
           rep('NewsScreen.kt',
               '''        Text(
             text = item.source ?: "مصدر غير معروف",
@@ -107,18 +106,9 @@ jobs:
             )
         }''')
 
-          # 5) Media: no placeholder size text
           rep('MediaScreen.kt', 'if (bytes <= 0L) return "مقاس غير معروف"', 'if (bytes <= 0L) return ""')
-
-          # 6) TvPlayer: no placeholder error code
           rep('TvPlayerScreen.kt', 'text = "كود الخطأ: " + (errorCode ?: "غير معروف"),', 'text = errorCode?.let { "كود الخطأ: $it" }.orEmpty(),')
 
-          # 7) MatchDetails comments cleanup (no placeholder wording in source)
-          s = rd('MatchDetailsScreen.kt')
-          s = s.replace('\u00abلم \u064a\u064f\u0639\u0644\u0646\u00bb', '\u0645\u0641\u064a\u0634 \u0646\u0635 \u0648\u0647\u0645\u064a')
-          wr('MatchDetailsScreen.kt', s)
-
-          # 8) Version bump above what's on main
           g = open('app/build.gradle.kts', encoding='utf-8').read()
           m = re.search(r'versionCode\s*=\s*(\d+)', g)
           code = int(m.group(1)) + 1 if m else 126
@@ -150,4 +140,3 @@ jobs:
             git pull --rebase origin main && git push && echo PUSHED && break
             echo retry $i; sleep 3
           done
-          git status --short
