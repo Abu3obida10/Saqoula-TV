@@ -84,6 +84,7 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
     }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     val headerHidden = rememberHeaderHidden(listState)
     Box(modifier = Modifier.fillMaxSize()) {
         GradientBackdrop {

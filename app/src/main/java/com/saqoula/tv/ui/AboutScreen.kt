@@ -186,6 +186,14 @@ fun AboutScreen(onBack: () -> Unit) {
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    Spacer(Modifier.height(SaqoulaSpace.S4))
+                    Text(
+                        text = "إمكانية الدخول",
+                        color = Gold,
+                        fontSize = SaqoulaType.caption,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    AccessibilityShortcut()
                     ChipButton(
                         label = "انسخ لينك الريبو",
                         onAction = {
@@ -204,6 +212,7 @@ fun AboutScreen(onBack: () -> Unit) {
 
 /** سجل مختصر: رقم النسخة + أهم حاجة فيها. آخر 5 نسخ بس. */
 private val changelog: List<Pair<String, String>> = listOf(
+    "0.90.27" to "إصلاح بناء 0.90.24 + اختصار «تفعيل الشاشة الرئيسية / إمكانية الدخول» في الرئيسية والإعدادات وصفحة الشاشة الرئيسية",
     "0.90.3" to "الدرج بقى 13 مدخل: اتشال «الإنشاء والابتهالات» و«المشغل الصوتي»، والمشغل الصوتي بيفتح من جوه شاشات الدين، وهيدر القنوات والهدافين 44dp",
     "0.84.1" to "إزالة كل «لم يُعلن» و«—» من شاشات المباريات، وقنوات المباراة بقت زرار واحد في صفحة المباراة",
     "0.84.0" to "اسم التطبيق Espi TV باللوجو الجديد + اللانشر الأساسي وشاشة التفعيل + شاشة قنوات المباراة",

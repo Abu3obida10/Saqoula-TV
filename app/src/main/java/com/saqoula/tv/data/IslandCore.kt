@@ -616,8 +616,12 @@ object IslandCore {
     }
 
     private fun isHalftime(tick: LiveTick): Boolean {
-        val text = tick.statusText?.lowercase(Locale.ROOT).orEmpty()
-        return text.contains("half")
+        // 0.90.28: «2nd Half» مش بين الشوطين — بس النصوص اللي معناها استراحة.
+        val text = tick.statusText?.lowercase(Locale.ROOT).orEmpty().trim()
+        if (text.isEmpty()) return false
+        if (text == "ht" || text == "halftime" || text == "half time" || text == "half-time") return true
+        if (text.contains("halftime") || text.contains("half time") || text.contains("half-time")) return true
+        return text.contains("بين الشوطين") || text.contains("استراحة")
     }
 
     private fun isFinished(fixture: IslandFixture): Boolean {
@@ -756,8 +760,8 @@ class IslandPresenter {
             return
         }
 
-        // مفيش جديد: لو لسه فيه حاجة معروضة ومخبية، نفضل مخبيين لحد ما ييجي جديد.
-        if (!visible && cur != null && cur.id !in lastAlerts) {
+        // 0.90.28: مفيش جديد — بعد ما مدة العرض تخلص الجزيرة تختفي والتنبيه يتفضّى.
+        if (!visible) {
             current = null
         }
     }

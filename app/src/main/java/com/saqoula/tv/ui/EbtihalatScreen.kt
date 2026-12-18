@@ -65,6 +65,7 @@ fun EbtihalatScreen(
     }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     GradientBackdrop {
         Column(
             modifier = Modifier

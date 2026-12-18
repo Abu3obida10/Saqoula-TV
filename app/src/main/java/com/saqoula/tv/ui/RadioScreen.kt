@@ -77,6 +77,7 @@ fun RadioScreen(
     }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     GradientBackdrop {
         Column(
             modifier = Modifier

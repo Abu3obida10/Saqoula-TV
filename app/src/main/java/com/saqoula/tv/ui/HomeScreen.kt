@@ -817,6 +817,7 @@ private fun HeaderBar(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(start = 10.dp),
         ) {
+            AccessibilityShortcut(modifier = Modifier.padding(start = 8.dp))
             MenuButton(onMenu)
             HdmiButton(input = "1")
             HdmiButton(input = "2")

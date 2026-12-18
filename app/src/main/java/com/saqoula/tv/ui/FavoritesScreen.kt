@@ -91,6 +91,7 @@ fun FavoritesScreen(
     }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     val headerHidden = rememberHeaderHidden(listState)
     GradientBackdrop {
         Box(

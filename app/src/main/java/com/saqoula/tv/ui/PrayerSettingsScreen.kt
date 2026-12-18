@@ -67,6 +67,7 @@ fun PrayerSettingsScreen(onBack: () -> Unit) {
     var note by remember { mutableStateOf<String?>(null) }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     GradientBackdrop {
         Column(
             modifier = Modifier

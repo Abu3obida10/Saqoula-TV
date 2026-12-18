@@ -1,14 +1,14 @@
 # Screens audit details
 
 ## grep: ميت / ميتة / dead
-- ui/AboutScreen.kt:211: "0.60.0" to "شاشة «الابتهالات» المستقلة من صف التطبيقات، وتنظيف الكود الميت والفروع القديمة",
+- ui/AboutScreen.kt:220: "0.60.0" to "شاشة «الابتهالات» المستقلة من صف التطبيقات، وتنظيف الكود الميت والفروع القديمة",
 - ui/MatchChannelsScreen.kt:84: val deadWords = listOf(
 - ui/MatchChannelsScreen.kt:85: "قناة ميتة", "ميتة", "ميت", "dead", "offline", "غير متاح", "متوقف",
 - ui/MatchChannelsScreen.kt:88: if (deadWords.any { word -> lower.contains(word) }) return true
 - ui/MatchChannelsScreen.kt:89: if (Regex("(^|\\s)(ميت|ميتة|dead|offline)(\\s|$)").containsMatchIn(lower)) return true
 
 ## grep: dash/null/unknown placeholders in UI strings
-- HomeScreen.kt:1813: text = "-",
+- HomeScreen.kt:1814: text = "-",
 - MatchChannelsScreen.kt:85: "قناة ميتة", "ميتة", "ميت", "dead", "offline", "غير متاح", "متوقف",
 - PlayerNames.kt:208: if (value.isNotEmpty() && value != "null") return value
 - PlayerSubtitles.kt:148: if (text.isEmpty() || text == "null") return null
@@ -18,37 +18,44 @@
 ## SettingsScreen structure
 - L16: import androidx.activity.compose.BackHandler
 - L123: var showPrayer by rememberSaveable { mutableStateOf(false) }
-- L124: BackHandler { if (showPrayer) showPrayer = false else onBack() }
-- L126: if (showPrayer) {
-- L127: PrayerSettingsScreen(onBack = { showPrayer = false })
-- L134: var sectionId by rememberSaveable { mutableStateOf(SECTIONS.first().id) }
-- L135: var note by remember { mutableStateOf<String?>(null) }
-- L185: items(SECTIONS) { section ->
-- L188: selected = section.id == sectionId,
-- L189: onSelect = {
-- L190: sectionId = section.id
-- L204: when (sectionId) {
-- L206: onOpen = { showPrayer = true },
-- L232: private val SECTIONS = listOf(
-- L245: private fun SectionRow(section: SettingsSection, selected: Boolean, onSelect: () -> Unit) {
-- L246: var focused by remember { mutableStateOf(false) }
-- L263: .clickable { onSelect() }
-- L381: private fun CityChip(city: PrayerCity, selected: Boolean, onSelect: () -> Unit) {
-- L382: ChipButton(label = city.name, selected = selected, onAction = onSelect)
-- L436: label = if (prefs.showSeconds) "الثواني: ظاهرة" else "الثواني: مخفية",
-- L437: selected = prefs.showSeconds,
-- L439: AppPrefs.setShowSeconds(context, !prefs.showSeconds)
-- L440: onNote(if (!prefs.showSeconds) "الثواني بتظهر في الساعة" else "الثواني اتخفت")
-- L533: var draftName by remember { mutableStateOf(settings.userName) }
-- L580: var cacheSummary by remember { mutableStateOf<String?>(null) }
-- L581: var cacheTick by remember { mutableStateOf(0) }
-- L698: var backupPath by remember { mutableStateOf<String?>(null) }
-- L810: var granted by remember { mutableStateOf(SaqoulaNotifications.canPost(context)) }
-- L811: var scheduled by remember { mutableStateOf(MatchAlerts.count(context)) }
-- L812: var exactOk by remember { mutableStateOf(Alarms.exactAllowed(context)) }
-- L1041: var folderName by remember { mutableStateOf(MediaLibrary.savedName(context)) }
-- L1042: var count by remember { mutableStateOf<Int?>(null) }
-- L1108: var installNote by remember { mutableStateOf<String?>(null) }
+- L124: var sectionId by rememberSaveable { mutableStateOf(SECTIONS.first().id) }
+- L125: var sectionHistory by remember { mutableStateOf(listOf<String>()) }
+- L128: showPrayer -> showPrayer = false
+- L130: sectionId = sectionHistory.last()
+- L133: else -> onBack()
+- L136: BackHandler { goBackInSettings() }
+- L138: if (showPrayer) {
+- L139: PrayerSettingsScreen(onBack = { showPrayer = false })
+- L146: var note by remember { mutableStateOf<String?>(null) }
+- L197: items(SECTIONS) { section ->
+- L200: selected = section.id == sectionId,
+- L201: onSelect = {
+- L202: if (section.id != sectionId) {
+- L203: sectionHistory = (sectionHistory + sectionId).takeLast(12)
+- L204: sectionId = section.id
+- L218: if (!accessibility && sectionId != "system") {
+- L233: when (sectionId) {
+- L235: onOpen = { showPrayer = true },
+- L262: private val SECTIONS = listOf(
+- L275: private fun SectionRow(section: SettingsSection, selected: Boolean, onSelect: () -> Unit) {
+- L276: var focused by remember { mutableStateOf(false) }
+- L293: .clickable { onSelect() }
+- L411: private fun CityChip(city: PrayerCity, selected: Boolean, onSelect: () -> Unit) {
+- L412: ChipButton(label = city.name, selected = selected, onAction = onSelect)
+- L466: label = if (prefs.showSeconds) "الثواني: ظاهرة" else "الثواني: مخفية",
+- L467: selected = prefs.showSeconds,
+- L469: AppPrefs.setShowSeconds(context, !prefs.showSeconds)
+- L470: onNote(if (!prefs.showSeconds) "الثواني بتظهر في الساعة" else "الثواني اتخفت")
+- L563: var draftName by remember { mutableStateOf(settings.userName) }
+- L610: var cacheSummary by remember { mutableStateOf<String?>(null) }
+- L611: var cacheTick by remember { mutableStateOf(0) }
+- L728: var backupPath by remember { mutableStateOf<String?>(null) }
+- L840: var granted by remember { mutableStateOf(SaqoulaNotifications.canPost(context)) }
+- L841: var scheduled by remember { mutableStateOf(MatchAlerts.count(context)) }
+- L842: var exactOk by remember { mutableStateOf(Alarms.exactAllowed(context)) }
+- L1071: var folderName by remember { mutableStateOf(MediaLibrary.savedName(context)) }
+- L1072: var count by remember { mutableStateOf<Int?>(null) }
+- L1138: var installNote by remember { mutableStateOf<String?>(null) }
 
 ## About / Weather / MatchDetails / HomeSetup structure
 ### AboutScreen.kt
@@ -71,11 +78,12 @@
 - L167: overflow = TextOverflow.Ellipsis,
 - L181: Spacer(Modifier.height(SaqoulaSpace.S4))
 - L187: overflow = TextOverflow.Ellipsis,
-- L232: private fun AboutCard(
-- L237: Column(
-- L252: TvSafeScroll(modifier = Modifier.fillMaxWidth().weight(1f)) {
-- L258: private fun copyLink(context: Context, link: String): Boolean = try {
-  (total matching lines: 23)
+- L189: Spacer(Modifier.height(SaqoulaSpace.S4))
+- L241: private fun AboutCard(
+- L246: Column(
+- L261: TvSafeScroll(modifier = Modifier.fillMaxWidth().weight(1f)) {
+- L267: private fun copyLink(context: Context, link: String): Boolean = try {
+  (total matching lines: 24)
 ### WeatherDetailScreen.kt
 - L3: import androidx.activity.compose.BackHandler
 - L6: import androidx.compose.foundation.clickable
@@ -172,31 +180,36 @@
   (total matching lines: 69)
 ### HomeSetupScreen.kt
 - L18: import androidx.activity.compose.BackHandler
-- L30: import androidx.compose.foundation.lazy.LazyColumn
-- L71: fun refresh(context: Context) {
-- L80: fun defaultHomePackage(context: Context): String? = runCatching {
-- L89: fun accessibilityEnabled(context: Context): Boolean = runCatching {
-- L101: fun requestHomeRole(context: Context, launch: (Intent) -> Boolean): Boolean {
-- L115: fun requestHomeFallback(context: Context): Boolean = firstReachable(
-- L123: fun requestOverlay(context: Context): Boolean {
-- L134: fun requestAccessibility(context: Context): Boolean = firstReachable(
-- L141: private fun firstReachable(context: Context, vararg intents: Intent): Boolean {
-- L157: fun HomeSetupScreen(onBack: () -> Unit) {
-- L159: BackHandler { onBack() }
-- L187: Column(
-- L193: Row(
-- L196: .height(42.dp)
-- L211: overflow = TextOverflow.Ellipsis,
-- L218: overflow = TextOverflow.Ellipsis,
-- L224: LazyColumn(
-- L226: modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
-- L277: private fun SetupStepCard(
-- L286: Column(
-- L294: Row(
-- L311: overflow = TextOverflow.Ellipsis,
-- L312: modifier = Modifier.weight(1f),
-- L327: overflow = TextOverflow.Ellipsis,
-  (total matching lines: 25)
+- L23: import androidx.compose.foundation.clickable
+- L32: import androidx.compose.foundation.lazy.LazyColumn
+- L79: fun refresh(context: Context) {
+- L89: fun defaultHomePackage(context: Context): String? = runCatching {
+- L98: fun accessibilityEnabled(context: Context): Boolean = runCatching {
+- L110: fun requestHomeRole(context: Context, launch: (Intent) -> Boolean): Boolean {
+- L124: fun requestHomeFallback(context: Context): Boolean = firstReachable(
+- L132: fun requestOverlay(context: Context): Boolean {
+- L143: fun requestAccessibility(context: Context): Boolean {
+- L155: private fun firstReachable(context: Context, vararg intents: Intent): Boolean {
+- L171: fun HomeSetupScreen(onBack: () -> Unit) {
+- L173: BackHandler { onBack() }
+- L202: Column(
+- L208: Row(
+- L211: .height(42.dp)
+- L226: overflow = TextOverflow.Ellipsis,
+- L233: overflow = TextOverflow.Ellipsis,
+- L239: LazyColumn(
+- L241: modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+- L306: private fun SetupStepCard(
+- L317: Column(
+- L325: Row(
+- L342: overflow = TextOverflow.Ellipsis,
+- L343: modifier = Modifier.weight(1f),
+- L358: overflow = TextOverflow.Ellipsis,
+- L366: fun rememberAccessibilityActive(): Boolean {
+- L383: fun AccessibilityShortcut(
+- L403: Box(
+- L410: .clickable { HomeLauncher.requestAccessibility(context) }
+  (total matching lines: 30)
 ### ArticleScreen.kt
 - L14: import androidx.activity.compose.BackHandler
 - L23: import androidx.compose.foundation.layout.Spacer
@@ -206,35 +219,35 @@
 - L107: fun ArticleScreen(title: String, link: String, onBack: () -> Unit) {
 - L118: BackHandler {
 - L158: Box(modifier = Modifier.fillMaxSize()) {
-- L161: Column(
-- L168: Row(
-- L179: Column(modifier = Modifier.weight(1f)) {
-- L186: overflow = TextOverflow.Ellipsis,
-- L193: overflow = TextOverflow.Ellipsis,
-- L209: state == ArticleState.FAILED -> Box(
-- L210: modifier = Modifier.fillMaxWidth().weight(1f),
-- L223: LazyColumn(
-- L225: modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
-- L230: Column(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
-- L251: .height(200.dp),
-- L269: Row(
-- L281: overflow = TextOverflow.Ellipsis,
-- L295: Row(
-- L304: Spacer(Modifier.height(SaqoulaSpace.S8))
-- L313: Box(
-- L329: private fun ArticleHero(url: String, modifier: Modifier = Modifier) {
-- L337: Box(
-- L353: private fun articleMetaLine(item: NewsItem?): String {
-- L361: private fun normalLink(link: String?): String =
-- L400: fun paragraphsOf(text: String): List<String> = text
-- L407: suspend fun fetch(link: String): ArticlePage? = withContext(Dispatchers.IO) {
-- L413: fun fromHtml(html: String): ArticlePage {
-- L434: suspend fun loadImage(url: String): ImageBitmap? = withContext(Dispatchers.IO) {
-- L467: private fun download(link: String): String? {
-- L489: private fun cleanHtml(chunk: String): String {
-- L494: private fun fallbackParagraphs(scope: String): List<String> {
-- L510: private fun decodeEntities(text: String): String {
-- L537: private fun codePoint(code: Int): String? =
+- L162: Column(
+- L169: Row(
+- L180: Column(modifier = Modifier.weight(1f)) {
+- L187: overflow = TextOverflow.Ellipsis,
+- L194: overflow = TextOverflow.Ellipsis,
+- L210: state == ArticleState.FAILED -> Box(
+- L211: modifier = Modifier.fillMaxWidth().weight(1f),
+- L224: LazyColumn(
+- L226: modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+- L231: Column(verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4)) {
+- L252: .height(200.dp),
+- L270: Row(
+- L282: overflow = TextOverflow.Ellipsis,
+- L296: Row(
+- L305: Spacer(Modifier.height(SaqoulaSpace.S8))
+- L314: Box(
+- L330: private fun ArticleHero(url: String, modifier: Modifier = Modifier) {
+- L338: Box(
+- L354: private fun articleMetaLine(item: NewsItem?): String {
+- L362: private fun normalLink(link: String?): String =
+- L401: fun paragraphsOf(text: String): List<String> = text
+- L408: suspend fun fetch(link: String): ArticlePage? = withContext(Dispatchers.IO) {
+- L414: fun fromHtml(html: String): ArticlePage {
+- L435: suspend fun loadImage(url: String): ImageBitmap? = withContext(Dispatchers.IO) {
+- L468: private fun download(link: String): String? {
+- L490: private fun cleanHtml(chunk: String): String {
+- L495: private fun fallbackParagraphs(scope: String): List<String> {
+- L511: private fun decodeEntities(text: String): String {
+- L538: private fun codePoint(code: Int): String? =
   (total matching lines: 37)
 ### MatchExtras.kt
 - L6: import androidx.compose.foundation.focusable
@@ -290,45 +303,45 @@
 - L18: import androidx.compose.foundation.lazy.LazyColumn
 - L122: fun StandingsScreen(
 - L126: BackHandler { onBack() }
-- L159: Box(
-- L203: Column(
-- L217: Spacer(Modifier.height(BandGap))
-- L232: Spacer(Modifier.height(TabsBandHeight))
-- L234: Spacer(Modifier.height(TabsGap))
-- L236: TableHeaderRow(table = if (showingRestList) null else table)
-- L238: Spacer(Modifier.height(ColumnHeaderHeight))
-- L240: Spacer(Modifier.height(BandGap))
-- L247: private fun namedTables(tables: List<CompetitionTable>): List<CompetitionTable> =
-- L251: private fun restTables(
-- L261: private fun StateNote(text: String, modifier: Modifier = Modifier) {
-- L262: Box(
-- L278: private fun StandingsHeader(
-- L285: Row(
-- L289: .height(HeaderHeight)
-- L294: Row(
-- L295: modifier = Modifier.weight(1f),
-- L319: modifier = Modifier.weight(1f, fill = false),
-- L336: private fun StandingsTable(
-- L343: LazyColumn(
-- L361: private fun RestTablesList(
-- L367: LazyColumn(
-- L384: private fun RestTableLine(
-- L393: Row(
-- L396: .height(StandingRowHeight)
-- L403: .clickable { onOpen() }
-- L415: modifier = Modifier.weight(1f),
-- L435: private fun StandingLine(
-- L445: Row(
-- L448: .height(StandingRowHeight)
-- L455: .clickable { onOpen() }
-- L460: Box(
-- L463: .height(20.dp)
-- L469: Spacer(Modifier.width(SaqoulaSpace.S4))
-- L481: Spacer(Modifier.width(SaqoulaSpace.S4))
-- L489: modifier = Modifier.weight(1f),
-- L511: private fun TableHeaderRow(table: CompetitionTable?) {
-- L512: Row(
-- L515: .height(ColumnHeaderHeight)
+- L160: Box(
+- L204: Column(
+- L218: Spacer(Modifier.height(BandGap))
+- L233: Spacer(Modifier.height(TabsBandHeight))
+- L235: Spacer(Modifier.height(TabsGap))
+- L237: TableHeaderRow(table = if (showingRestList) null else table)
+- L239: Spacer(Modifier.height(ColumnHeaderHeight))
+- L241: Spacer(Modifier.height(BandGap))
+- L248: private fun namedTables(tables: List<CompetitionTable>): List<CompetitionTable> =
+- L252: private fun restTables(
+- L262: private fun StateNote(text: String, modifier: Modifier = Modifier) {
+- L263: Box(
+- L279: private fun StandingsHeader(
+- L286: Row(
+- L290: .height(HeaderHeight)
+- L295: Row(
+- L296: modifier = Modifier.weight(1f),
+- L320: modifier = Modifier.weight(1f, fill = false),
+- L337: private fun StandingsTable(
+- L344: LazyColumn(
+- L362: private fun RestTablesList(
+- L368: LazyColumn(
+- L385: private fun RestTableLine(
+- L394: Row(
+- L397: .height(StandingRowHeight)
+- L404: .clickable { onOpen() }
+- L416: modifier = Modifier.weight(1f),
+- L436: private fun StandingLine(
+- L446: Row(
+- L449: .height(StandingRowHeight)
+- L456: .clickable { onOpen() }
+- L461: Box(
+- L464: .height(20.dp)
+- L470: Spacer(Modifier.width(SaqoulaSpace.S4))
+- L482: Spacer(Modifier.width(SaqoulaSpace.S4))
+- L490: modifier = Modifier.weight(1f),
+- L512: private fun TableHeaderRow(table: CompetitionTable?) {
+- L513: Row(
+- L516: .height(ColumnHeaderHeight)
   (total matching lines: 62)
 ### TopScorersScreen.kt
 - L3: import androidx.activity.compose.BackHandler
@@ -336,53 +349,53 @@
 - L12: import androidx.compose.foundation.layout.Spacer
 - L19: import androidx.compose.foundation.lazy.LazyColumn
 - L109: fun TopScorersScreen(onBack: () -> Unit) {
-- L122: BackHandler {
-- L162: Box(modifier = Modifier.fillMaxSize()) {
-- L166: table != null && rows.isNotEmpty() -> LazyColumn(
-- L204: Column(
-- L216: Spacer(Modifier.height(BandGap))
-- L228: Spacer(Modifier.height(TabsBandHeight))
-- L230: Spacer(Modifier.height(TabsGap))
-- L231: ScorersHeaderRow()
-- L232: Spacer(Modifier.height(BandGap))
-- L246: private fun StateNote(text: String, modifier: Modifier = Modifier) {
-- L247: Box(
-- L262: private fun ScorersHeader(
-- L267: Row(
-- L270: .height(HeaderHeight)
-- L291: overflow = TextOverflow.Ellipsis,
-- L292: modifier = Modifier.weight(1f),
-- L300: private fun ScorersHeaderRow() {
-- L301: Row(
-- L304: .height(ColumnHeaderHeight)
-- L310: Spacer(Modifier.size(PlayerPhotoSize))
-- L317: modifier = Modifier.weight(1f),
-- L326: private fun ScorerLine(
-- L336: Row(
-- L339: .height(ScorerRowHeight)
-- L350: .clickable { onOpen() }
-- L376: modifier = Modifier.weight(1f),
-- L392: internal fun scorerLabel(raw: String): Pair<String, TextUnit> {
-- L406: private fun ScoreCell(
-- L424: private fun HeaderCell(text: String, width: Dp) {
-- L429: private fun ScorersBackChip(onBack: () -> Unit) {
-- L432: Box(
-- L434: .height(28.dp)
-- L440: .clickable { onBack() }
-- L456: private fun PlayerCard(player: PlayerStatRow, onClose: () -> Unit) {
-- L457: Box(
-- L464: Column(
-- L480: overflow = TextOverflow.Ellipsis,
-- L489: overflow = TextOverflow.Ellipsis,
-- L505: private fun sortedRows(table: PlayerStatsTable?): List<PlayerStatRow> {
+- L123: BackHandler {
+- L163: Box(modifier = Modifier.fillMaxSize()) {
+- L167: table != null && rows.isNotEmpty() -> LazyColumn(
+- L205: Column(
+- L217: Spacer(Modifier.height(BandGap))
+- L229: Spacer(Modifier.height(TabsBandHeight))
+- L231: Spacer(Modifier.height(TabsGap))
+- L232: ScorersHeaderRow()
+- L233: Spacer(Modifier.height(BandGap))
+- L247: private fun StateNote(text: String, modifier: Modifier = Modifier) {
+- L248: Box(
+- L263: private fun ScorersHeader(
+- L268: Row(
+- L271: .height(HeaderHeight)
+- L292: overflow = TextOverflow.Ellipsis,
+- L293: modifier = Modifier.weight(1f),
+- L301: private fun ScorersHeaderRow() {
+- L302: Row(
+- L305: .height(ColumnHeaderHeight)
+- L311: Spacer(Modifier.size(PlayerPhotoSize))
+- L318: modifier = Modifier.weight(1f),
+- L327: private fun ScorerLine(
+- L337: Row(
+- L340: .height(ScorerRowHeight)
+- L351: .clickable { onOpen() }
+- L377: modifier = Modifier.weight(1f),
+- L393: internal fun scorerLabel(raw: String): Pair<String, TextUnit> {
+- L407: private fun ScoreCell(
+- L425: private fun HeaderCell(text: String, width: Dp) {
+- L430: private fun ScorersBackChip(onBack: () -> Unit) {
+- L433: Box(
+- L435: .height(28.dp)
+- L441: .clickable { onBack() }
+- L457: private fun PlayerCard(player: PlayerStatRow, onClose: () -> Unit) {
+- L458: Box(
+- L465: Column(
+- L481: overflow = TextOverflow.Ellipsis,
+- L490: overflow = TextOverflow.Ellipsis,
+- L506: private fun sortedRows(table: PlayerStatsTable?): List<PlayerStatRow> {
   (total matching lines: 44)
 
 ## ChannelWatchRow / ChannelsScreen strings (status/error/dead)
 ### ChannelWatchRow.kt
 ### ChannelsScreen.kt
-- L298: label = "كل الأقمار",
-- L668: state.hits.size.toString() + " نسخة — الأعلى جودة الأول"
-- L685: text = "ضيف حساب Xtream أو قايمة M3U من شاشة IPTV الأول",
+- L299: label = "كل الأقمار",
+- L669: state.hits.size.toString() + " نسخة — الأعلى جودة الأول"
+- L686: text = "ضيف حساب Xtream أو قايمة M3U من شاشة IPTV الأول",
 ### TvPlayerScreen.kt
 - L200: -> "المصدر رد بخطأ — يمكن القناة اتقفلت أو الرابط اتغيّر"
 - L335: listOf(PlayerSource("المصدر الأساسي", url.trim()))
@@ -417,7 +430,7 @@
 - GoalsAssistsScreen.kt: cell, visibleColumns, GoalsAssistsScreen, ScreenHeader, HeaderButton, CompetitionTabs, TabChip, TableHeader, HeadCell, PlayerRow, sortRows
 - HomeAppsRow.kt: HomeAppsRow, onReceive, AppTile
 - HomeScreen.kt: compactFont, shrinkForLength, OneLineText, AutoFitOneLineText, ScaledDensity, rememberMinuteClock, rememberSecondClock, HomeScreen, BackdropWatermark, HeaderBar, HdmiButton, openHdmiInput, SearchButton, PrayerCountdownBar, countdownText, SearchOverlay, RefreshButton, MenuButton, SideMenu, MenuRow, MatchCardPlaceholder, PrayerCard, WeatherCard, NewsTicker, StaticNewsLine
-- HomeSetupScreen.kt: refresh, defaultHomePackage, accessibilityEnabled, requestHomeRole, requestHomeFallback, requestOverlay, requestAccessibility, firstReachable, HomeSetupScreen, SetupStepCard
+- HomeSetupScreen.kt: refresh, defaultHomePackage, accessibilityEnabled, requestHomeRole, requestHomeFallback, requestOverlay, requestAccessibility, firstReachable, HomeSetupScreen, SetupStepCard, rememberAccessibilityActive, AccessibilityShortcut
 - IbtihalatScreen.kt: IbtihalatScreen, IbtihalRow, trackLength
 - IptvFormat.kt: iptvCount, iptvClock, iptvDaysLeft, iptvStatusLine
 - IptvPlaylistsScreen.kt: IptvPlaylistsPanel, SectionTitle, EmptyHint, XtreamAccountRow, SourceCard, StatusPill, GoldButton, SmallButton, IptvProgressBar, FormField, IptvM3uForm, IptvXtreamForm, IptvImportPanel

@@ -76,6 +76,7 @@ fun PlatformsScreen(onBack: () -> Unit) {
     var notice by remember { mutableStateOf<String?>(null) }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     GradientBackdrop {
         Column(
             modifier = Modifier

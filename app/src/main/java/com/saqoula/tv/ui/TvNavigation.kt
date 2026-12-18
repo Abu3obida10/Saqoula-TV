@@ -108,7 +108,10 @@ fun Modifier.tvRootNavigation(
                 }.getOrDefault(false)
                 if (!moved) {
                     if (!TvScrollBus.scroll(1)) {
-                        runCatching { focusManager.moveFocus(FocusDirection.Enter) }
+                        val entered = runCatching {
+                            focusManager.moveFocus(FocusDirection.Enter)
+                        }.getOrDefault(false)
+                        if (!entered) return@onPreviewKeyEvent false
                     }
                 }
                 true
@@ -119,7 +122,10 @@ fun Modifier.tvRootNavigation(
                 }.getOrDefault(false)
                 if (!moved) {
                     if (!TvScrollBus.scroll(-1)) {
-                        runCatching { focusManager.moveFocus(FocusDirection.Enter) }
+                        val entered = runCatching {
+                            focusManager.moveFocus(FocusDirection.Enter)
+                        }.getOrDefault(false)
+                        if (!entered) return@onPreviewKeyEvent false
                     }
                 }
                 true

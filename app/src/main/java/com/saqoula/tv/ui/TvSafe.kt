@@ -2,15 +2,28 @@ package com.saqoula.tv.ui
 
 import androidx.compose.ui.draw.clipToBounds
 
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
 import com.saqoula.tv.ui.theme.SaqoulaSpace
+import kotlinx.coroutines.launch
 
 /*
  * 0.28.0 — قاعدة حماية أبعاد شاشة التلفزيون.
@@ -88,8 +101,35 @@ fun TvSafeScroll(
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(SaqoulaSpace.S8),
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val scroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
+    var selfFocused by remember { mutableStateOf(false) }
     Column(
-        modifier = modifier.clipToBounds().verticalScroll(rememberScrollState()),
+        modifier = modifier
+            .clipToBounds()
+            .verticalScroll(scroll)
+            .onFocusChanged { selfFocused = it.isFocused }
+            .focusable()
+            .onKeyEvent { event ->
+                if (!selfFocused || event.type != KeyEventType.KeyDown) return@onKeyEvent false
+                val step = 180f
+                when (event.key) {
+                    Key.DirectionDown -> {
+                        if (scroll.value >= scroll.maxValue) false
+                        else { scope.launch { scroll.scroll { scrollBy(step) } }; true }
+                    }
+                    Key.DirectionUp -> {
+                        if (scroll.value <= 0) false
+                        else { scope.launch { scroll.scroll { scrollBy(-step) } }; true }
+                    }
+                    Key.PageDown -> { scope.launch { scroll.scroll { scrollBy(step * 4) } }; true }
+                    Key.PageUp -> {
+                        if (scroll.value <= 0) false
+                        else { scope.launch { scroll.scroll { scrollBy(-step * 4) } }; true }
+                    }
+                    else -> false
+                }
+            },
         verticalArrangement = verticalArrangement,
         content = content,
     )

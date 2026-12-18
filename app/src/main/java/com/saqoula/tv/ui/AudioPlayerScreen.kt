@@ -961,6 +961,7 @@ private fun PlaylistPanel(
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     val headerHidden = rememberHeaderHidden(listState)
     LaunchedEffect(queue.size) {
         if (queue.isNotEmpty()) {

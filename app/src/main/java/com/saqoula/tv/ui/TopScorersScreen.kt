@@ -117,6 +117,7 @@ fun TopScorersScreen(onBack: () -> Unit) {
     var attempt by remember { mutableStateOf(0) }
     var openedPlayer by remember { mutableStateOf<PlayerStatRow?>(null) }
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     val headerHidden = rememberHeaderHidden(listState)
 
     BackHandler {

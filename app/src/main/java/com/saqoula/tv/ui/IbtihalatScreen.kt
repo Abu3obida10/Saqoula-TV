@@ -99,6 +99,7 @@ fun IbtihalatScreen(onBack: () -> Unit) {
     }
 
     val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
     GradientBackdrop {
         Column(
             modifier = Modifier
