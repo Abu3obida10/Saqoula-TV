@@ -213,6 +213,7 @@ object Diagnostics {
         startedAt: Long,
         finishedAt: Long,
         logLines: List<String>,
+        slowScreens: List<PerfWatchdog.SlowScreen> = emptyList(),
     ): String {
         val start = if (startedAt > 0L) startedAt else System.currentTimeMillis()
         val end = if (finishedAt > 0L) finishedAt else System.currentTimeMillis()
@@ -226,6 +227,10 @@ object Diagnostics {
             appendLine("تقرير فحص النظام — Espi TV ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
             appendLine("${stamp(start)} • استغرق $seconds ثانية")
             appendLine("النتيجة: $ok ✅ • $warn ⚠️ • $fail ❌" + if (pending > 0) " • $pending لسه" else "")
+            if (slowScreens.isNotEmpty()) {
+                val top = slowScreens.first()
+                appendLine("⚠️ تنبيه أداء: أبطأ شاشة ${top.screen} وقفت ${PerfWatchdog.formatMs(top.maxMs)}")
+            }
             appendLine()
             var group = ""
             items.forEach { item ->
@@ -236,7 +241,19 @@ object Diagnostics {
                 appendLine("${icon(item.state)} ${item.title}: ${item.detail.ifBlank { "مش متاح" }}")
             }
             appendLine()
-            appendLine("--- سجل الأخطاء (آخر ${logLines.size} سطر) ---")
+            appendLine("--- أبطء شاشات ---")
+            if (slowScreens.isEmpty()) {
+                appendLine("مفيش تجميد مسجل (الحد ${PerfWatchdog.STALL_MS} مللي)")
+            } else {
+                slowScreens.forEach { screen ->
+                    appendLine(
+                        "${screen.screen}: ${screen.count} تجميد • أقصى ${PerfWatchdog.formatMs(screen.maxMs)}" +
+                            " • إجمالي ${PerfWatchdog.formatMs(screen.totalMs)}",
+                    )
+                }
+            }
+            appendLine()
+            appendLine("--- سجل الفحص والأخطاء (آخر ${logLines.size} سطر) ---")
             if (logLines.isEmpty()) appendLine("مفيش أخطاء مسجلة") else logLines.forEach { appendLine(it) }
             appendLine()
             appendLine("الجهاز: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} • أندرويد ${android.os.Build.VERSION.RELEASE}")

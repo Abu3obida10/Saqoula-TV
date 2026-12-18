@@ -85,6 +85,7 @@ import com.saqoula.tv.data.ScreenZoom
 import com.saqoula.tv.data.SeedRepository
 import com.saqoula.tv.data.XtreamSeed
 import com.saqoula.tv.diagnostics.ErrorLog
+import com.saqoula.tv.diagnostics.PerfWatchdog
 import com.saqoula.tv.image.ImageDiskCache
 import com.saqoula.tv.island.IslandOverlay
 import com.saqoula.tv.net.RemoteData
@@ -266,6 +267,41 @@ private fun teamNameMatches(first: String?, second: String?): Boolean {
     return left == right || left.contains(right) || right.contains(left)
 }
 
+/** 0.90.44: اسم الشاشة بالعربي لمراقب الأداء/التجميد. */
+internal fun screenLabel(screen: Screen): String = when (screen) {
+    is Screen.Home -> "الرئيسية"
+    is Screen.Matches -> "المباريات"
+    is Screen.MatchDetails -> "تفاصيل مباراة"
+    is Screen.FixtureDetails -> "تفاصيل مباراة"
+    is Screen.Standings -> "الترتيب"
+    is Screen.TopScorers -> "الهدافين"
+    is Screen.GoalsAssists -> "الأهداف والاسيست"
+    is Screen.Weather -> "الطقس"
+    is Screen.TeamDetails -> "الفريق"
+    is Screen.Favorites -> "المفضلة"
+    is Screen.News -> "الأخبار"
+    is Screen.Article -> "خبر"
+    is Screen.Media -> "الوسائط"
+    is Screen.Quran -> "القرآن"
+    is Screen.Radio -> "الإذاعات"
+    is Screen.Athkar -> "الأذكار"
+    is Screen.Ibtihalat -> "الابتهالات"
+    is Screen.Reciters -> "القرّاء"
+    is Screen.Waaz -> "الإنشاء والابتهالات"
+    is Screen.AllApps -> "التطبيقات"
+    is Screen.Iptv -> "IPTV"
+    is Screen.Settings -> "الإعدادات"
+    is Screen.HomeSetup -> "الشاشة الرئيسية"
+    is Screen.MatchChannels -> "قنوات المباراة"
+    is Screen.Diagnostics -> "فحص النظام"
+    is Screen.About -> "عن التطبيق"
+    is Screen.Platforms -> "المنصات"
+    is Screen.Channels -> "القنوات"
+    is Screen.Player -> "المشغل"
+    is Screen.AudioPlayer -> "المشغل الصوتي"
+    is Screen.IslandTest -> "تجربة الجزيرة"
+}
+
 private fun screenFields(screen: Screen): List<String> = when (screen) {
     is Screen.Home -> listOf("home")
     is Screen.Matches -> listOf("matches")
@@ -440,6 +476,8 @@ class MainActivity : ComponentActivity() {
         ImageDiskCache.attach(this)
         // 0.60.0: سجل الأخطاء — أي كراش أو فشل شبكة/JSON بيتكتب في filesDir/logs/errors.log.
         ErrorLog.install(this)
+        // 0.90.44: مراقب التجميد — بيقيس الفريمات ويكتب logs/freezes.log + سطر في السجل.
+        PerfWatchdog.attach(this)
         // 0.64.0: المشغّل الصوتي المشترك — context مرة واحدة، ومشغّل واحد للتطبيق كله.
         AudioPlayback.attach(this)
         // قنوات الإشعارات بتتعمل بدري، ولو فتحنا التطبيق من ضغطة على إشعار بنحفظ المباراة.
@@ -576,11 +614,13 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         LiveTicks.setForeground(true)
+        PerfWatchdog.start()
     }
 
     override fun onStop() {
         super.onStop()
         LiveTicks.setForeground(false)
+        PerfWatchdog.stop()
     }
 
     /** 0.84.0: كل رجوع للتطبيق بيعيد فحص اللانشر والصلاحية. */
@@ -603,6 +643,8 @@ private fun SaqoulaApp() {
         mutableStateOf(listOf<Screen>(Screen.Home))
     }
     val screen = screenStack.lastOrNull() ?: Screen.Home
+    // 0.90.44: مراقب التجميد عارف الشاشة الحالية.
+    LaunchedEffect(screen) { PerfWatchdog.setScreen(screenLabel(screen)) }
     val pushScreen: (Screen) -> Unit = { next ->
         if (screenStack.lastOrNull() != next) screenStack = screenStack + next
     }

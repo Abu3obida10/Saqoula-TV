@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.saqoula.tv.diagnostics.Diagnostics
 import com.saqoula.tv.diagnostics.ErrorLog
+import com.saqoula.tv.diagnostics.PerfWatchdog
 import com.saqoula.tv.ui.theme.CardNavyHigh
 import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Live
@@ -87,10 +88,15 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
     var finishedAt by remember { mutableStateOf(0L) }
     var reportPath by remember { mutableStateOf<String?>(null) }
     var logLines by remember { mutableStateOf<List<String>>(emptyList()) }
+    var slowScreens by remember { mutableStateOf<List<PerfWatchdog.SlowScreen>>(emptyList()) }
 
     fun reloadLog() {
         scope.launch {
-            logLines = withContext(Dispatchers.IO) { ErrorLog.tail(20) }
+            val loaded = withContext(Dispatchers.IO) {
+                ErrorLog.tail(20) to PerfWatchdog.snapshot(5)
+            }
+            logLines = loaded.first
+            slowScreens = loaded.second
         }
     }
 
@@ -115,13 +121,19 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
     }
 
     fun saveReport() {
-        val text = Diagnostics.reportText(
-            items = board.flatten(),
-            startedAt = startedAt,
-            finishedAt = finishedAt,
-            logLines = logLines,
-        )
         scope.launch {
+            val fresh = withContext(Dispatchers.IO) {
+                ErrorLog.tail(20) to PerfWatchdog.snapshot(5)
+            }
+            logLines = fresh.first
+            slowScreens = fresh.second
+            val text = Diagnostics.reportText(
+                items = board.flatten(),
+                startedAt = startedAt,
+                finishedAt = finishedAt,
+                logLines = fresh.first,
+                slowScreens = fresh.second,
+            )
             val path = withContext(Dispatchers.IO) { Diagnostics.saveReport(context, text) }
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
             runCatching { clipboard?.setPrimaryClip(ClipData.newPlainText("فحص النظام", text)) }
@@ -135,8 +147,12 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
 
     fun clearLog() {
         scope.launch {
-            withContext(Dispatchers.IO) { ErrorLog.clear() }
+            withContext(Dispatchers.IO) {
+                ErrorLog.clear()
+                PerfWatchdog.clear()
+            }
             logLines = emptyList()
+            slowScreens = emptyList()
             tick += 1
         }
     }
@@ -225,8 +241,38 @@ CollapsibleBand(listState = listState) {
                     }
                 }
 
+                // 0.90.44: قسم «أبطء شاشات» — أعلى الشاشات اللي وقفت/جمّدت من مراقب الأداء.
+                item(key = "perf-header") {
+                    GroupHeader("أبطء شاشات")
+                }
+                if (slowScreens.isEmpty()) {
+                    item(key = "perf-empty") {
+                        ResultRow(
+                            Diagnostics.Item(
+                                id = "perf_empty",
+                                group = "",
+                                title = "مفيش تجميد مسجل",
+                                state = Diagnostics.State.OK,
+                                detail = "الحد ${PerfWatchdog.STALL_MS} مللي",
+                            ),
+                        )
+                    }
+                } else {
+                    items(items = slowScreens, key = { screen -> "perf:" + screen.screen }) { screen ->
+                        ResultRow(
+                            Diagnostics.Item(
+                                id = "perf:" + screen.screen,
+                                group = "",
+                                title = screen.screen,
+                                state = Diagnostics.State.WARN,
+                                detail = "أقصى ${PerfWatchdog.formatMs(screen.maxMs)} • ${screen.count} تجميد",
+                            ),
+                        )
+                    }
+                }
+
                 item(key = "log-header") {
-                    GroupHeader("سجل الأخطاء (آخر 20 سطر)")
+                    GroupHeader("سجل الفحص والأخطاء (آخر 20 سطر)")
                 }
                 if (logLines.isEmpty()) {
                     item(key = "log-empty") {
