@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# triggered: 1
 import os, re
 
 UI = 'app/src/main/java/com/saqoula/tv/ui'
@@ -13,7 +14,6 @@ def rep(t, a, b, label):
     if n != 1: raise SystemExit(f'PATTERN ERROR [{label}]: {n}')
     return t.replace(a, b)
 
-# ---------- TvFocus.kt (new)
 TVFOCUS = '''package com.saqoula.tv.ui
 
 import androidx.compose.foundation.focusable
@@ -116,7 +116,6 @@ fun Modifier.tvDpadScroll(state: LazyListState): Modifier {
 '''
 wr(os.path.join(UI, 'TvFocus.kt'), TVFOCUS)
 
-# ---------- MainActivity.kt
 t = rd(MAIN)
 t = rep(t, 'import com.saqoula.tv.ui.TvPlayerScreen\n', 'import com.saqoula.tv.ui.TvPlayerScreen\nimport com.saqoula.tv.ui.TvScreenFocusHost\n', 'main-import')
 old_open = '''    val openRoute: (String) -> Unit = { route ->
@@ -211,7 +210,6 @@ t = rep(t,
   'main-host-close')
 wr(MAIN, t)
 
-# ---------- TvSafe.kt
 t = rd(os.path.join(UI, 'TvSafe.kt'))
 old_imp = 'import androidx.compose.ui.draw.clipToBounds\n\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.ColumnScope\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.verticalScroll\nimport androidx.compose.runtime.Composable\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.unit.dp\nimport com.saqoula.tv.ui.theme.SaqoulaSpace\n'
 new_imp = 'import androidx.compose.ui.draw.clipToBounds\n\nimport androidx.compose.foundation.focusable\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.ColumnScope\nimport androidx.compose.foundation.rememberScrollState\nimport androidx.compose.foundation.verticalScroll\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.getValue\nimport androidx.compose.runtime.mutableStateOf\nimport androidx.compose.runtime.remember\nimport androidx.compose.runtime.rememberCoroutineScope\nimport androidx.compose.runtime.setValue\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.focus.onFocusChanged\nimport androidx.compose.ui.input.key.Key\nimport androidx.compose.ui.input.key.KeyEventType\nimport androidx.compose.ui.input.key.key\nimport androidx.compose.ui.input.key.onKeyEvent\nimport androidx.compose.ui.input.key.type\nimport androidx.compose.ui.unit.dp\nimport com.saqoula.tv.ui.theme.SaqoulaSpace\nimport kotlinx.coroutines.launch\n'
@@ -272,27 +270,23 @@ fun TvSafeScroll(
 t = rep(t, old_fn, new_fn, 'tvsafe-fn')
 wr(os.path.join(UI, 'TvSafe.kt'), t)
 
-# ---------- ArticleScreen.kt
 p = os.path.join(UI, 'ArticleScreen.kt')
 t = rd(p)
 t = rep(t, '                            state = listState,\n                            modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),\n',
         '                            state = listState,\n                            modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds().tvDpadScroll(listState),\n', 'article-lazy')
 wr(p, t)
 
-# ---------- TeamScreen.kt
 p = os.path.join(UI, 'TeamScreen.kt')
 t = rd(p)
 t = rep(t, '                state = listState,\n                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),\n                contentPadding = PaddingValues(top = 0.dp),\n',
         '                state = listState,\n                modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds().tvDpadScroll(listState),\n                contentPadding = PaddingValues(top = 0.dp),\n', 'team-lazy')
 wr(p, t)
 
-# ---------- FaithShell.kt
 p = os.path.join(UI, 'FaithShell.kt')
 t = rd(p)
 t = rep(t, '"ebtihalat" to "الابتهالات",', '"ibtihalat" to "الابتهالات",', 'faith-route')
 wr(p, t)
 
-# ---------- SettingsScreen.kt
 p = os.path.join(UI, 'SettingsScreen.kt')
 t = rd(p)
 old_head = '''    var showPrayer by remember { mutableStateOf(false) }
@@ -342,7 +336,6 @@ t = rep(t,
   '                            onSelect = {\n                                if (section.id != sectionId) {\n                                    sectionHistory = (sectionHistory + sectionId).takeLast(12)\n                                    sectionId = section.id\n                                }\n                                note = null\n                            },\n', 'settings-select')
 wr(p, t)
 
-# ---------- version bump
 bg = 'app/build.gradle.kts'
 t = rd(bg)
 m_code = re.search(r'versionCode\s*=\s*(\d+)', t)
@@ -360,7 +353,6 @@ wr(bg, t)
 print('version', old_name, old_code, '->', new_name, new_code)
 wr('/tmp/commit_msg.txt', f'{new_name}: مراجعة كل الشاشات — فوكس أولي بالريموت + سكرول + رجوع الإعدادات + مسارات ميتة (app/ + docs)')
 
-# ---------- report
 report = f'''# مراجعة كل شاشات Espi TV — 18 ديسمبر 2026
 
 النسخة: {new_name} ({new_code}) — مبنية على main.

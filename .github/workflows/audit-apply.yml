@@ -6,6 +6,10 @@ on:
         description: patch script name
         required: false
         default: audit_patch_1.py
+  push:
+    branches: [audit-screens-1218]
+    paths:
+      - 'scripts/audit_patch_*.py'
 permissions:
   contents: write
 jobs:
@@ -18,7 +22,8 @@ jobs:
       - name: Fetch patch script from audit branch
         run: |
           git fetch origin audit-screens-1218
-          git show origin/audit-screens-1218:scripts/${{ inputs.script || 'audit_patch_1.py' }} > /tmp/patch.py
+          SCRIPT="${{ inputs.script || 'audit_patch_1.py' }}"
+          git show origin/audit-screens-1218:scripts/$SCRIPT > /tmp/patch.py
           wc -c /tmp/patch.py
       - uses: actions/setup-python@v5
         with:
