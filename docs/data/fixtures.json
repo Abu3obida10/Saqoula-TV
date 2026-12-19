@@ -56517,7 +56517,7 @@
     "علي سعيد الكعبي"
    ],
    "referee": "Francisco Hernández",
-   "referee_ar": "خوسيه أنطونيو لوبيز",
+   "referee_ar": "فرانسيسكو خوسيه هيرنانديز",
    "referee_ar_source": "telegram:@Akhbar_Alkora",
    "venue": "Spotify Camp Nou",
    "venue_ar": "كامب نو",
@@ -64283,8 +64283,8 @@
    "commentators": [
     "حسن العيدروس"
    ],
-   "referee": "لم يحدد",
-   "referee_ar": "لم يحدد",
+   "referee": null,
+   "referee_ar": null,
    "venue": "Estadio Abanca-Riazor",
    "venue_ar": "ملعب ريازور",
    "lineups_available": true,
