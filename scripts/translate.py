@@ -661,7 +661,8 @@ class Runner:
                             or item.get("title_ar") or item.get("title"))
                 if isinstance(fallback, str) and fallback:
                     item["summary_ar"] = fallback[:400]
-            if not item.get("body_ar"):
+            body_source = item.get("full_text") or item.get("body") or item.get("text") or item.get("caption")
+            if not item.get("body_ar") or (not body_source and is_arabic(item.get("summary_ar") or "") and not is_arabic(item.get("body_ar") or "")):
                 item["body_ar"] = item.get("summary_ar") or item.get("title_ar") or item.get("title") or ""
             item["lang"] = detected or detect_lang(clean_text(item.get("title") or ""))
         write_json(path, payload)
