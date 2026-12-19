@@ -777,10 +777,10 @@
   "4741949": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4741949"
     },
     "browser-livescore": {
@@ -803,16 +803,16 @@
      ]
     }
    },
-   "checked_at": "2026-12-19T10:06:52.766412+02:00",
-   "last_run": "2026-12-19T08:10:19Z"
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z"
   },
   "4750743": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-19T03:03:04.433098+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4750743"
     },
     "browser-btolat": {
@@ -850,16 +850,16 @@
      ]
     }
    },
-   "checked_at": "2026-12-19T03:03:04.433098+02:00",
-   "last_run": "2026-12-19T01:06:22Z"
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z"
   },
   "4886717": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4886717"
     },
     "browser-kooora": {
@@ -868,26 +868,34 @@
      "fields": []
     }
    },
-   "checked_at": "2026-12-19T10:06:52.766412+02:00",
-   "last_run": "2026-12-19T08:10:19Z"
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z"
   },
   "4732583": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-19T03:03:04.433098+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4732583"
     },
     "browser-goal": {
      "checked_at": "2026-12-18T03:12:06.268520+02:00",
      "url": "https://www.goal.com/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%85%D8%A7-%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%B3%D8%A7%D8%B3%D9%88%D9%88%D9%84%D9%88-%D9%88%D8%A8%D8%A7%D8%B1%D9%85%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D9%95%D9%8A%D8%B7%D8%A7%D9%84%D9%8A-2026-2027-%D9%88%D9%83%D9%8A%D9%81-%D8%AA%D8%B4%D8%A7%D9%87%D8%AF%D9%87%D8%A7-%D8%B9%D8%A8%D8%B1-%D8%A7%D9%84%D8%A7%D9%95%D9%86%D8%AA%D8%B1%D9%86%D8%AA/blt90bd0b110d401148",
      "fields": []
+    },
+    "ysscores": {
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "url": "https://www.ysscores.com/ar/match/5749797/US-Sassuolo-vs-Parma-Calcio-1913",
+     "fields": [
+      "referee",
+      "commentator"
+     ]
     }
    },
-   "checked_at": "2026-12-19T03:03:04.433098+02:00",
-   "last_run": "2026-12-19T01:06:22Z"
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z"
   },
   "4732586": {
    "checked_at": "2026-12-18T23:24:58.932875+02:00",
@@ -964,53 +972,77 @@
   "4755303": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-19T03:03:04.433098+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4755303"
     },
     "browser-kooora": {
-     "checked_at": "2026-12-18T04:27:25.796582+02:00",
-     "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D9%85%D9%88%D9%86%D8%A7%D9%83%D9%88-v-%D9%84%D9%8A%D9%86%D9%83%D9%88%D9%84%D9%86-%D8%B1%D9%8A%D8%AF-%D8%A7%D9%85%D8%A8%D8%B3/SlkKWxsHGuhB2rKHoFnER",
-     "fields": []
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D9%85%D8%A7%D9%8A%D9%86%D8%AA%D8%B3-v-%D9%83%D9%88%D9%84%D9%86/xHc_lvRcXhxoeSRg_XeLG",
+     "fields": [
+      "referee",
+      "venue"
+     ]
     },
     "browser-transfermarkt": {
-     "checked_at": "2026-12-18T19:31:35.959620+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.transfermarkt.com/1-fsv-mainz-05/startseite/verein/39",
      "fields": [
       "venue"
      ]
+    },
+    "ysscores": {
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "url": "https://www.ysscores.com/ar/match/5881265/1.FSV-Mainz-05-vs-1.FC-K%C3%B6ln",
+     "fields": [
+      "referee",
+      "commentator"
+     ]
+    },
+    "browser-goal": {
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "url": "https://www.goal.com/ar/%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D9%85%D8%A7%D9%8A%D9%86%D8%AA%D8%B3-%D8%B6%D8%AF-%D9%83%D9%88%D9%84%D9%86/xHc_lvRcXhxoeSRg_XeLG",
+     "fields": []
+    },
+    "browser-bbc": {
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "url": "https://www.bbc.com/sport/football/live/cm742k2kpx1pt",
+     "fields": [
+      "referee",
+      "venue"
+     ]
     }
    },
-   "checked_at": "2026-12-19T03:03:04.433098+02:00",
-   "last_run": "2026-12-19T01:06:22Z"
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z"
   },
   "4755304": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-19T03:03:04.433098+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4755304"
     },
     "browser-skysports": {
-     "checked_at": "2026-12-18T19:31:35.959620+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.skysports.com/fc-augsburg",
      "fields": []
     }
    },
-   "checked_at": "2026-12-19T03:03:04.433098+02:00",
-   "last_run": "2026-12-19T01:06:22Z"
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z"
   },
   "4755306": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4755306"
     },
     "browser-flashscore": {
@@ -1042,7 +1074,7 @@
      ]
     },
     "ysscores": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.ysscores.com/ar/match/5881261/Bayer-04-Leverkusen-vs-Eintracht-Frankfurt",
      "fields": [
       "referee",
@@ -1057,16 +1089,16 @@
      ]
     }
    },
-   "checked_at": "2026-12-19T10:06:52.766412+02:00",
-   "last_run": "2026-12-19T08:10:19Z"
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z"
   },
   "4741944": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4741944"
     },
     "browser-flashscore": {
@@ -1086,17 +1118,17 @@
      ]
     },
     "browser-yallakora": {
-     "checked_at": "2026-12-18T11:40:54.541600+02:00",
-     "url": "https://www.yallakora.com/uefa/3049/reels/577015/%d9%85%d9%85%d9%86%d9%88%d8%b9-%d8%a7%d9%84%d8%aa%d8%ac%d8%b3%d8%b3-%d8%ae%d8%b7%d8%a9-%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d8%b3%d9%8a%d8%aa%d9%8a-%d9%82%d8%a8%d9%84-%d9%85%d9%88%d8%a7%d8%ac%d9%87%d8%a9-%d8%a8%d8%b1%d8%b4%d9%84%d9%88%d9%86%d8%a9",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "url": "https://www.yallakora.com/epl/3033/match/115071/%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d8%b3%d9%8a%d8%aa%d9%8a-%d9%87%d8%a7%d9%84-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a#matchesclip",
      "fields": []
     },
     "browser-filgoal": {
-     "checked_at": "2026-12-19T04:21:23.082676+02:00",
-     "url": "https://www.filgoal.com/teams/94/%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1-%D8%B3%D9%8A%D8%AA%D9%8A?UTM_Source=FeaturedTeamsSlider",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "url": "https://www.filgoal.com/articles/544455/%D8%AA%D8%B4%D9%83%D9%8A%D9%84-%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1-%D8%B3%D9%8A%D8%AA%D9%8A-%D9%87%D8%A7%D9%84%D8%A7%D9%86%D8%AF-%D9%8A%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D9%87%D8%AC%D9%88%D9%85-%D8%A3%D9%85%D8%A7%D9%85-%D9%87%D8%A7%D9%84-%D9%88%D8%AF%D9%88%D9%83%D9%88-%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A",
      "fields": []
     },
     "browser-btolat": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.btolat.com/team/news/9259/manchester-city",
      "fields": []
     },
@@ -1117,7 +1149,7 @@
      ]
     },
     "ysscores": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.ysscores.com/ar/team/8456/Manchester-City",
      "fields": []
     },
@@ -1139,16 +1171,16 @@
      "fields": []
     }
    },
-   "checked_at": "2026-12-19T10:06:52.766412+02:00",
-   "last_run": "2026-12-19T08:10:19Z"
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z"
   },
   "4741946": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4741946"
     },
     "browser-elbotola": {
@@ -1157,7 +1189,7 @@
      "fields": []
     },
     "browser-livescore": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.livescore.com/en/football/england/premier-league/leeds-united-vs-fulham/1793724/",
      "fields": []
     },
@@ -1170,16 +1202,16 @@
      ]
     }
    },
-   "checked_at": "2026-12-19T10:06:52.766412+02:00",
-   "last_run": "2026-12-19T08:10:19Z"
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z"
   },
   "4741951": {
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4741951"
     },
     "browser-goal": {
@@ -1190,7 +1222,7 @@
      ]
     },
     "browser-livescore": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.livescore.com/en/football/england/premier-league/afc-bournemouth-vs-coventry-city/1793719/",
      "fields": [
       "venue"
@@ -1203,10 +1235,15 @@
       "referee",
       "commentator"
      ]
+    },
+    "browser-yallakora": {
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "url": "https://www.yallakora.com/carabao-cup/3060/album/1524922/%d9%84%d9%82%d8%b7%d8%a7%d8%aa-%d9%85%d9%86-%d9%85%d8%a8%d8%a7%d8%b1%d8%a7%d8%a9-%d9%84%d9%8a%d9%81%d8%b1%d8%a8%d9%88%d9%84-%d9%88%d8%a8%d9%88%d8%b1%d9%86%d9%85%d9%88%d8%ab-%d9%81%d9%8a-%d9%83%d8%a3%d8%b3-%d9%83%d8%a7%d8%b1%d8%a7%d8%a8%d8%a7%d9%88-%d8%b5%d9%88%d8%b1-#hp_multimedia",
+     "fields": []
     }
    },
-   "checked_at": "2026-12-19T10:06:52.766412+02:00",
-   "last_run": "2026-12-19T08:10:19Z"
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z"
   },
   "4876356": {
    "sources": {
@@ -1237,51 +1274,53 @@
   "4755300": {
    "sources": {
     "browser-transfermarkt": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.transfermarkt.com/sv-07-elversberg/startseite/verein/64",
      "fields": [
       "venue"
      ]
     },
     "365scores": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4755300"
     },
     "browser-bbc": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.bbc.com/sport/football/live/crx20z0z35n8t",
      "fields": [
+      "referee",
       "venue"
      ]
     },
     "browser-kooora": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D9%95%D9%8A%D9%84%D9%81%D9%8A%D8%B1%D8%B3%D8%A8%D9%8A%D8%B1%D8%AC-v-%D9%87%D8%A7%D9%85%D8%A8%D9%88%D8%B1%D8%AC/oduX9-tItsUeLHp1E9RAx",
-     "fields": []
+     "fields": [
+      "referee",
+      "venue"
+     ]
     },
     "browser-goal": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.goal.com/ar/%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9/%D8%A7%D9%95%D9%8A%D9%84%D9%81%D9%8A%D8%B1%D8%B3%D8%A8%D9%8A%D8%B1%D8%AC-%D8%B6%D8%AF-%D9%87%D8%A7%D9%85%D8%A8%D9%88%D8%B1%D8%AC/oduX9-tItsUeLHp1E9RAx",
-     "fields": [
-      "referee"
-     ]
+     "fields": []
     }
    },
-   "checked_at": "2026-12-19T10:06:52.766412+02:00",
-   "last_run": "2026-12-19T08:10:19Z"
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z"
   },
   "4750742": {
-   "checked_at": "2026-12-19T10:06:52.766412+02:00",
-   "last_run": "2026-12-19T08:10:19Z",
+   "checked_at": "2026-12-19T16:21:20.022829+02:00",
+   "last_run": "2026-12-19T14:25:35Z",
    "sources": {
     "365scores": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
-     "lineups_home": 0,
-     "lineups_away": 0,
-     "has_real_lineups": false,
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
+     "lineups_home": 11,
+     "lineups_away": 11,
+     "has_real_lineups": true,
      "proof": "https://www.365scores.com/ar/football/match/4750742"
     },
     "browser-kooora": {
@@ -1290,7 +1329,7 @@
      "fields": []
     },
     "browser-btolat": {
-     "checked_at": "2026-12-19T10:06:52.766412+02:00",
+     "checked_at": "2026-12-19T16:21:20.022829+02:00",
      "url": "https://www.btolat.com/matches/details/227840",
      "fields": []
     }

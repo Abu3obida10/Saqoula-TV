@@ -1212,9 +1212,10 @@
     "away": 11,
     "home_formation": "4-2-3-1",
     "away_formation": "4-2-3-1",
-    "source": "365scores.com"
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4741957,
@@ -1369,13 +1370,23 @@
     "standings_home": "browser-365scores",
     "standings_away": "browser-365scores",
     "home_score": "sportmonks",
-    "away_score": "sportmonks"
+    "away_score": "sportmonks",
+    "attendance": "browser-365scores",
+    "lineups_365": "browser-365scores",
+    "events": "browser-365scores",
+    "substitutions": "browser-365scores",
+    "bench": "browser-365scores",
+    "injuries": "browser-365scores"
    },
    "field_proofs": {
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=63&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=116&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "events": "https://www.365scores.com/ar/football/match/4741949",
+    "substitutions": "https://www.365scores.com/ar/football/match/4741949",
+    "bench": "https://www.365scores.com/ar/football/match/4741949",
+    "injuries": "https://www.365scores.com/ar/football/match/4741949"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
@@ -2204,7 +2215,372 @@
     ]
    },
    "espn_id": "401879203",
-   "satellites_source": "channels.json — صف القناة نفسها بس"
+   "satellites_source": "channels.json — صف القناة نفسها بس",
+   "attendance": 17187,
+   "events": [
+    {
+     "minute": 33,
+     "added_time": 0,
+     "side": "home",
+     "type": "substitution",
+     "detail": null,
+     "player": "هكون فالديمارسون",
+     "player_id": 49578463,
+     "related": [
+      "ميكيل دامسجارد"
+     ]
+    },
+    {
+     "minute": 59,
+     "added_time": 0,
+     "side": "away",
+     "type": "substitution",
+     "detail": null,
+     "player": "جوزيف ويلوك",
+     "player_id": 3659747,
+     "related": [
+      "جويلاينتون"
+     ]
+    },
+    {
+     "minute": 59,
+     "added_time": 0,
+     "side": "away",
+     "type": "substitution",
+     "detail": null,
+     "player": "سفين بوتمان",
+     "player_id": 15244078,
+     "related": [
+      "دان بيرن"
+     ]
+    },
+    {
+     "minute": 63,
+     "added_time": 0,
+     "side": "home",
+     "type": "substitution",
+     "detail": null,
+     "player": "يهور يارموليوك",
+     "player_id": 49513842,
+     "related": [
+      "مامادو سانغاري"
+     ]
+    },
+    {
+     "minute": 63,
+     "added_time": 0,
+     "side": "home",
+     "type": "substitution",
+     "detail": null,
+     "player": "كيفن شادي",
+     "player_id": 51392565,
+     "related": [
+      "دانجو واتارا"
+     ]
+    },
+    {
+     "minute": 63,
+     "added_time": 0,
+     "side": "home",
+     "type": "substitution",
+     "detail": null,
+     "player": "الحاج مالك ضيوف",
+     "player_id": 71010985,
+     "related": [
+      "كيني لويس-بوتير"
+     ]
+    },
+    {
+     "minute": 76,
+     "added_time": 0,
+     "side": "away",
+     "type": "substitution",
+     "detail": null,
+     "player": "ألادجي بامبا",
+     "player_id": 75535506,
+     "related": [
+      "نيكولاس جونزاليس"
+     ]
+    },
+    {
+     "minute": 77,
+     "added_time": 0,
+     "side": "away",
+     "type": "substitution",
+     "detail": null,
+     "player": "ويسا يوان",
+     "player_id": 906906,
+     "related": [
+      "ماتياس باردو"
+     ]
+    },
+    {
+     "minute": 81,
+     "added_time": 0,
+     "side": "home",
+     "type": "substitution",
+     "detail": null,
+     "player": "ماثياس ينسين",
+     "player_id": 3517523,
+     "related": [
+      "تياغو"
+     ]
+    },
+    {
+     "minute": 83,
+     "added_time": 0,
+     "side": "away",
+     "type": "substitution",
+     "detail": null,
+     "player": "أنثوني إيلانجا",
+     "player_id": 57787354,
+     "related": [
+      "جاكوب ميرفي"
+     ]
+    }
+   ],
+   "substitutions": [
+    {
+     "minute": 33,
+     "added_time": 0,
+     "team": "home",
+     "player": "هكون فالديمارسون",
+     "player_id": 49578463,
+     "with": "ميكيل دامسجارد"
+    },
+    {
+     "minute": 59,
+     "added_time": 0,
+     "team": "away",
+     "player": "جوزيف ويلوك",
+     "player_id": 3659747,
+     "with": "جويلاينتون"
+    },
+    {
+     "minute": 59,
+     "added_time": 0,
+     "team": "away",
+     "player": "سفين بوتمان",
+     "player_id": 15244078,
+     "with": "دان بيرن"
+    },
+    {
+     "minute": 63,
+     "added_time": 0,
+     "team": "home",
+     "player": "يهور يارموليوك",
+     "player_id": 49513842,
+     "with": "مامادو سانغاري"
+    },
+    {
+     "minute": 63,
+     "added_time": 0,
+     "team": "home",
+     "player": "كيفن شادي",
+     "player_id": 51392565,
+     "with": "دانجو واتارا"
+    },
+    {
+     "minute": 63,
+     "added_time": 0,
+     "team": "home",
+     "player": "الحاج مالك ضيوف",
+     "player_id": 71010985,
+     "with": "كيني لويس-بوتير"
+    },
+    {
+     "minute": 76,
+     "added_time": 0,
+     "team": "away",
+     "player": "ألادجي بامبا",
+     "player_id": 75535506,
+     "with": "نيكولاس جونزاليس"
+    },
+    {
+     "minute": 77,
+     "added_time": 0,
+     "team": "away",
+     "player": "ويسا يوان",
+     "player_id": 906906,
+     "with": "ماتياس باردو"
+    },
+    {
+     "minute": 81,
+     "added_time": 0,
+     "team": "home",
+     "player": "ماثياس ينسين",
+     "player_id": 3517523,
+     "with": "تياغو"
+    },
+    {
+     "minute": 83,
+     "added_time": 0,
+     "team": "away",
+     "player": "أنثوني إيلانجا",
+     "player_id": 57787354,
+     "with": "جاكوب ميرفي"
+    }
+   ],
+   "bench": {
+    "home": [
+     {
+      "name": "El Hadji Malick Diouf",
+      "name_ar": "الحاج مالك ضيوف",
+      "number": 25,
+      "position": "Defender"
+     },
+     {
+      "name": "Mathias Jensen",
+      "name_ar": "ماثياس ينسين",
+      "number": 8,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Kevin Schade",
+      "name_ar": "كيفن شادي",
+      "number": 7,
+      "position": "Attacker"
+     },
+     {
+      "name": "Hákon Rafn Valdimarsson",
+      "name_ar": "هكون فالديمارسون",
+      "number": 12,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Yegor Yarmolyuk",
+      "name_ar": "يهور يارموليوك",
+      "number": 6,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Josh Dasilva",
+      "name_ar": "جوش داسيلفا",
+      "number": 10,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Fabio Carvalho",
+      "name_ar": "فابيو كارفالو",
+      "number": 14,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Kim Ji-Soo",
+      "name_ar": "كيم جي سو",
+      "number": 36,
+      "position": "Defender"
+     },
+     {
+      "name": "Gustavo Nunes",
+      "name_ar": "جوستافو نونيس",
+      "number": 39,
+      "position": "Attacker"
+     }
+    ],
+    "away": [
+     {
+      "name": "Aladji Bamba",
+      "name_ar": "ألادجي بامبا",
+      "number": 8,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Sven Botman",
+      "name_ar": "سفين بوتمان",
+      "number": 4,
+      "position": "Defender"
+     },
+     {
+      "name": "Anthony Elanga",
+      "name_ar": "أنثوني إيلانجا",
+      "number": 19,
+      "position": "Attacker"
+     },
+     {
+      "name": "Joe Willock",
+      "name_ar": "جوزيف ويلوك",
+      "number": 28,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Yoane Wissa",
+      "name_ar": "ويسا يوان",
+      "number": 9,
+      "position": "Attacker"
+     },
+     {
+      "name": "William Osula",
+      "name_ar": "ويليام أوسولا",
+      "number": 10,
+      "position": "Attacker"
+     },
+     {
+      "name": "Nick Pope",
+      "name_ar": "نيك بوب",
+      "number": 1,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Fabian Schär",
+      "name_ar": "فابيان شار",
+      "number": 5,
+      "position": "Defender"
+     },
+     {
+      "name": "Bazoumana Toure",
+      "name_ar": "بازومانا توريه",
+      "number": 17,
+      "position": "Attacker"
+     }
+    ]
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "ارون هيكي",
+      "number": 2,
+      "id": 12234457
+     },
+     {
+      "name": "كالوم ويلسون",
+      "number": 13,
+      "id": 333533
+     },
+     {
+      "name": "يانيك شوستر",
+      "number": 44,
+      "id": 77044444
+     },
+     {
+      "name": "ناثان كولينز",
+      "number": 22,
+      "id": 15960415
+     },
+     {
+      "name": "ريكو هنري",
+      "number": 3,
+      "id": 573040
+     },
+     {
+      "name": "كاي فورو",
+      "number": 47,
+      "id": 75532604
+     }
+    ],
+    "away": [
+     {
+      "name": "فالنتينو ليفرامينتو",
+      "number": 2,
+      "id": 54119174
+     },
+     {
+      "name": "إيوين جاون",
+      "number": 24,
+      "id": 67967937
+     }
+    ]
+   }
   },
   {
    "game_id": 4750743,
@@ -2522,9 +2898,10 @@
     "away": 11,
     "home_formation": "4-2-3-1",
     "away_formation": "4-2-3-1",
-    "source": "365scores.com"
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4906033,
@@ -2675,14 +3052,23 @@
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
     "standings_away": "browser-365scores",
-    "referee_ar": "متصفح-365scores"
+    "referee_ar": "متصفح-365scores",
+    "lineups_365": "browser-365scores",
+    "events": "browser-365scores",
+    "substitutions": "browser-365scores",
+    "bench": "browser-365scores",
+    "injuries": "browser-365scores"
    },
    "field_proofs": {
     "referee": "https://www.365scores.com/ar/football/match/4750743",
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=135&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=137&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "events": "https://www.365scores.com/ar/football/match/4750743",
+    "substitutions": "https://www.365scores.com/ar/football/match/4750743",
+    "bench": "https://www.365scores.com/ar/football/match/4750743",
+    "injuries": "https://www.365scores.com/ar/football/match/4750743"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
@@ -2701,7 +3087,270 @@
    "commentator_ar": null,
    "satellites_source": "channels.json — صف القناة نفسها بس",
    "espn_id": "401882758",
-   "minute": 21
+   "minute": 21,
+   "events": [
+    {
+     "minute": 46,
+     "added_time": 0,
+     "side": "away",
+     "type": "substitution",
+     "detail": null,
+     "player": "ارون مارتين",
+     "player_id": 3051727,
+     "related": [
+      "فاكوندو جونزاليس"
+     ]
+    },
+    {
+     "minute": 46,
+     "added_time": 0,
+     "side": "away",
+     "type": "substitution",
+     "detail": null,
+     "player": "جورج كاستيلانوس",
+     "player_id": 70950979,
+     "related": [
+      "إيكر لوك"
+     ]
+    },
+    {
+     "minute": 58,
+     "added_time": 0,
+     "side": "away",
+     "type": "substitution",
+     "detail": null,
+     "player": "أسيير فيلاليبري",
+     "player_id": 916755,
+     "related": [
+      "سيرخيو كاناليس"
+     ]
+    }
+   ],
+   "substitutions": [
+    {
+     "minute": 46,
+     "added_time": 0,
+     "team": "away",
+     "player": "ارون مارتين",
+     "player_id": 3051727,
+     "with": "فاكوندو جونزاليس"
+    },
+    {
+     "minute": 46,
+     "added_time": 0,
+     "team": "away",
+     "player": "جورج كاستيلانوس",
+     "player_id": 70950979,
+     "with": "إيكر لوك"
+    },
+    {
+     "minute": 58,
+     "added_time": 0,
+     "team": "away",
+     "player": "أسيير فيلاليبري",
+     "player_id": 916755,
+     "with": "سيرخيو كاناليس"
+    }
+   ],
+   "bench": {
+    "home": [
+     {
+      "name": "Manu Bueno",
+      "name_ar": "مانو بوينو",
+      "number": 14,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Julio Díaz",
+      "name_ar": "خوليو دياز",
+      "number": 3,
+      "position": "Defender"
+     },
+     {
+      "name": "Chidera Ejuke",
+      "name_ar": "شيديرا إجوكي",
+      "number": 21,
+      "position": "Attacker"
+     },
+     {
+      "name": "Fran González",
+      "name_ar": "فران جونزاليس",
+      "number": 13,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Giorgi Kochorashvili",
+      "name_ar": "جيورجي كوشوراشفيلي",
+      "number": 8,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Tamiou Kpebane",
+      "name_ar": "تاميو كبيباني",
+      "number": 45,
+      "position": "Defender"
+     },
+     {
+      "name": "Iker Ortín",
+      "name_ar": "ايكر أورتين",
+      "number": 34,
+      "position": "Defender"
+     },
+     {
+      "name": "Adrian Perez",
+      "name_ar": "أدريان بيريز",
+      "number": 48,
+      "position": "Defender"
+     },
+     {
+      "name": "Isaac Romero",
+      "name_ar": "إسحاق روميرو",
+      "number": 16,
+      "position": "Attacker"
+     },
+     {
+      "name": "Arouna Sangante",
+      "name_ar": "أرونا سانجانتي",
+      "number": 12,
+      "position": "Defender"
+     },
+     {
+      "name": "Marc Scuri",
+      "name_ar": "مارك سكوري",
+      "number": 46,
+      "position": "Attacker"
+     },
+     {
+      "name": "Lucas Stassin",
+      "name_ar": "لوكاس ستاسين",
+      "number": 19,
+      "position": "Attacker"
+     }
+    ],
+    "away": [
+     {
+      "name": "Jorge Castellanos",
+      "name_ar": "جورج كاستيلانوس",
+      "number": 33,
+      "position": "Attacker"
+     },
+     {
+      "name": "Aaron Martín",
+      "name_ar": "ارون مارتين",
+      "number": 3,
+      "position": "Defender"
+     },
+     {
+      "name": "Asier Villalibre",
+      "name_ar": "أسيير فيلاليبري",
+      "number": 12,
+      "position": "Attacker"
+     },
+     {
+      "name": "Juan Carlos Arana",
+      "name_ar": "خوان كارلوس أرانا",
+      "number": 9,
+      "position": "Attacker"
+     },
+     {
+      "name": "Simon Eriksson",
+      "name_ar": "سيمون إريكسون",
+      "number": 1,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Giorgi Guliashvili",
+      "name_ar": "جيورجي جولياشفيلي",
+      "number": 7,
+      "position": "Attacker"
+     },
+     {
+      "name": "Manu Hernando",
+      "name_ar": "مانو هيرناندو",
+      "number": 4,
+      "position": "Defender"
+     },
+     {
+      "name": "Matteo Prati",
+      "name_ar": "ماتيو براتي",
+      "number": 18,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Hugo Pérez",
+      "name_ar": "هوغو بيريز",
+      "number": 38,
+      "position": "Attacker"
+     },
+     {
+      "name": "Íñigo Sainz-Maza",
+      "name_ar": "إينيغو ساينز مازا",
+      "number": 6,
+      "position": "Midfielder"
+     }
+    ]
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "بيكي فرنانديز",
+      "number": 10,
+      "id": 66308855
+     },
+     {
+      "name": "ميغيل سييرا",
+      "number": 30,
+      "id": 77391342
+     },
+     {
+      "name": "ألفونسو غونزاليس",
+      "number": 7,
+      "id": 7072649
+     },
+     {
+      "name": "خوسيه كارمونا",
+      "number": 22,
+      "id": 61095913
+     },
+     {
+      "name": "نيكو غيلين",
+      "number": 27,
+      "id": 76708558
+     },
+     {
+      "name": "فابيو كاردوسو",
+      "number": 15,
+      "id": 450199
+     }
+    ],
+    "away": [
+     {
+      "name": "بابلو غارسيا",
+      "number": 15,
+      "id": 75389364
+     },
+     {
+      "name": "بابلو رامون",
+      "number": 5,
+      "id": 10526467
+     },
+     {
+      "name": "ألفارو مانتيا",
+      "number": 2,
+      "id": 66566911
+     },
+     {
+      "name": "ماجيت غوي",
+      "number": 14,
+      "id": 67626870
+     },
+     {
+      "name": "أندريس",
+      "number": 11,
+      "id": 9634326
+     }
+    ]
+   }
   },
   {
    "game_id": 4886717,
@@ -2917,18 +3566,19 @@
    "venue": "National Heroes Stadium",
    "venue_ar": "ملعب الأبطال الوطنيين",
    "lineups_365": {
-    "home": 0,
-    "away": 0,
-    "home_formation": null,
-    "away_formation": null,
-    "source": "365scores.com"
+    "home": 11,
+    "away": 11,
+    "home_formation": "4-3-3",
+    "away_formation": "4-3-3",
+    "source": "browser-365scores",
+    "complete": true
    },
    "lineups_worker": {
     "home": 0,
     "away": 11,
     "source": "worker:expected_lineups"
    },
-   "lineup_source": "espn",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4904317,
@@ -3077,17 +3727,22 @@
     "last5_home": "browser-365scores",
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "referee": "browser-365scores",
+    "lineups_365": "browser-365scores",
+    "bench": "browser-365scores"
    },
    "field_proofs": {
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=24604&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=82536&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=627&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=627&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=627&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "referee": "https://www.365scores.com/ar/football/match/4886717",
+    "bench": "https://www.365scores.com/ar/football/match/4886717"
    },
    "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24604",
    "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82536",
-   "referee": null,
+   "referee": "Mustapha Kechaf",
    "referee_ar": null,
    "lineups_available": true,
    "goals": [
@@ -3475,6 +4130,120 @@
       "number": "39",
       "position": "SUB",
       "grid": "0"
+     }
+    ]
+   },
+   "bench": {
+    "home": [
+     {
+      "name": "Lazarous Chishimba",
+      "name_ar": "لازاروس تشيشيمبا",
+      "number": 19,
+      "position": "Midfielder"
+     },
+     {
+      "name": "John Kabwe",
+      "name_ar": "جون كابوي",
+      "number": 33,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Kebson Kamanga",
+      "name_ar": "كيبسون كامانجا",
+      "number": 30,
+      "position": "Defender"
+     },
+     {
+      "name": "Angel Lubamba",
+      "name_ar": "أنجيل لوبامبا",
+      "number": 14,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Luka Mainza",
+      "name_ar": "لوكا ماينزا",
+      "number": 1,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Eliya Mandanji",
+      "name_ar": "إليا ماندنجي",
+      "number": 20,
+      "position": "Attacker"
+     },
+     {
+      "name": "Cedric Onyumbe",
+      "name_ar": "سيدريك أونيومبي",
+      "number": 4,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Munda Phiri",
+      "name_ar": "موندا فيري",
+      "number": 11,
+      "position": "Attacker"
+     },
+     {
+      "name": "Joseph Phiri",
+      "name_ar": "جوزيف فيري",
+      "number": 10,
+      "position": "Attacker"
+     }
+    ],
+    "away": [
+     {
+      "name": "Frank Assinki",
+      "name_ar": "فرانك أسينكي",
+      "number": 36,
+      "position": "Defender"
+     },
+     {
+      "name": "Metacha Mnata",
+      "name_ar": "ميتاشا مناتا",
+      "number": 23,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Ande Cirille",
+      "name_ar": "أندي سيريل",
+      "number": 21,
+      "position": "Defender"
+     },
+     {
+      "name": "Henry David",
+      "name_ar": "هنري ديفيد",
+      "number": 14,
+      "position": "Attacker"
+     },
+     {
+      "name": "Mirajy Hassan",
+      "name_ar": "ميراجي حسن",
+      "number": 33,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Deus Kaseke",
+      "name_ar": "ديوس كاسيكي",
+      "number": 27,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Abdul Nasir Asaa Mohammed",
+      "name_ar": "عبدالناصر عيسى محمد",
+      "number": 37,
+      "position": "Attacker"
+     },
+     {
+      "name": "Pomi Nzaou",
+      "name_ar": "بومي نزاو",
+      "number": 7,
+      "position": "Attacker"
+     },
+     {
+      "name": "Adam Yusuph",
+      "name_ar": "آدم يوسف",
+      "number": 39,
+      "position": "Midfielder"
      }
     ]
    }
@@ -4372,9 +5141,10 @@
     "away": 11,
     "home_formation": "4-3-3",
     "away_formation": "3-5-2",
-    "source": "365scores.com"
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4732594,
@@ -4524,21 +5294,260 @@
     "last5_away": "browser-365scores",
     "h2h": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "lineups_365": "browser-365scores",
+    "bench": "browser-365scores",
+    "injuries": "browser-365scores"
    },
    "field_proofs": {
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=266&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=241&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "h2h": "https://www.365scores.com/ar/football/match/4732583",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=17&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=17&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=17&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "bench": "https://www.365scores.com/ar/football/match/4732583",
+    "injuries": "https://www.365scores.com/ar/football/match/4732583"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
    "referee_ar": null,
    "goals": [],
    "satellites_source": "channels.json — صف القناة نفسها بس",
-   "espn_id": "401874973"
+   "espn_id": "401874973",
+   "bench": {
+    "home": [
+     {
+      "name": "Stefano Turati",
+      "name_ar": "ستيفانو توارتي",
+      "number": 80,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Darryl Bakola",
+      "name_ar": "داريل باكولا",
+      "number": 50,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Kieron Bowie",
+      "name_ar": "كيرون بوي",
+      "number": 9,
+      "position": "Attacker"
+     },
+     {
+      "name": "Fali Cande",
+      "name_ar": "فالي كاندي",
+      "number": 5,
+      "position": "Defender"
+     },
+     {
+      "name": "Simone Cinquegrano",
+      "name_ar": "سيموني تشينكويجرانو",
+      "number": 46,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Josh Doig",
+      "name_ar": "جوش دويج",
+      "number": 3,
+      "position": "Defender"
+     },
+     {
+      "name": "Benja Domínguez",
+      "name_ar": "بنجامين دومينغيز",
+      "number": 25,
+      "position": "Attacker"
+     },
+     {
+      "name": "Andrea Ghion",
+      "name_ar": "أندريا غيون",
+      "number": 8,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Luca Lipani",
+      "name_ar": "لوكا ليباني",
+      "number": 35,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Cas Odenthal",
+      "name_ar": "كاس أودنتال",
+      "number": 26,
+      "position": "Defender"
+     },
+     {
+      "name": "Edoardo Pieragnolo",
+      "name_ar": "إدواردو بيراجنولو",
+      "number": 70,
+      "position": "Defender"
+     },
+     {
+      "name": "Giacomo Satalino",
+      "name_ar": "جياكومو ساتالينو",
+      "number": 12,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Cristian Volpato",
+      "name_ar": "كريستيان فولباتو",
+      "number": 7,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Sebastian Walukiewicz",
+      "name_ar": "سيباستيان والوكيفتش",
+      "number": 6,
+      "position": "Defender"
+     },
+     {
+      "name": "Laurs Skjellerup",
+      "name_ar": "لورز سكيلروب",
+      "number": 19,
+      "position": "Attacker"
+     }
+    ],
+    "away": [
+     {
+      "name": "Franco Carboni",
+      "name_ar": "فرانكو كاربوني",
+      "number": 29,
+      "position": "Defender"
+     },
+     {
+      "name": "Edoardo Corvi",
+      "name_ar": "إدواردو كورفي",
+      "number": 40,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Benjamín Cremaschi",
+      "name_ar": "بنيامين كريماشي",
+      "number": 8,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Djibril Diallo",
+      "name_ar": "جبريل ديالو",
+      "number": 70,
+      "position": "Defender"
+     },
+     {
+      "name": "Ousmane Diallo",
+      "name_ar": "عثمان ديالو",
+      "number": 7,
+      "position": "Attacker"
+     },
+     {
+      "name": "Dominik Drobnič",
+      "name_ar": "دومينيك دروبيتش",
+      "number": 72,
+      "position": "Defender"
+     },
+     {
+      "name": "Matija Frigan",
+      "name_ar": "ماتيا فريغان",
+      "number": 20,
+      "position": "Attacker"
+     },
+     {
+      "name": "Simone Ghidotti",
+      "name_ar": "سيمون غيدوتي",
+      "number": 22,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Abdou-Salam Konate",
+      "name_ar": "عبدو سلام كوناتي",
+      "number": 47,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Christian Ordóñez",
+      "name_ar": "كريستيان أوردونيز",
+      "number": 32,
+      "position": "Midfielder"
+     },
+     {
+      "name": "David Romero",
+      "name_ar": "ديفيد روميرو",
+      "number": 9,
+      "position": "Attacker"
+     },
+     {
+      "name": "Vincent Sierro",
+      "name_ar": "فنسنت سيرو",
+      "number": 4,
+      "position": "Midfielder"
+     },
+     {
+      "name": "El Bilal Toure",
+      "name_ar": "البلال توريه",
+      "number": 19,
+      "position": "Attacker"
+     },
+     {
+      "name": "Ludovico Varali",
+      "name_ar": "لودوفيكو فارالي",
+      "number": 73,
+      "position": "Defender"
+     }
+    ]
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "فاسيلي أدزيتش",
+      "number": 17,
+      "id": 70206104
+     },
+     {
+      "name": "فيدي ليسين",
+      "number": 16,
+      "id": 61387706
+     },
+     {
+      "name": "إسماعيل كونيه",
+      "number": 90,
+      "id": 49026923
+     },
+     {
+      "name": "دانيال بولوكا",
+      "number": 11,
+      "id": 53243487
+     }
+    ],
+    "away": [
+     {
+      "name": "جيوفاني فابيان",
+      "number": 80,
+      "id": 62341759
+     },
+     {
+      "name": "ساشا بريتشج",
+      "number": 27,
+      "id": 76776961
+     },
+     {
+      "name": "ديجو كارلوس",
+      "number": 34,
+      "id": 292380
+     }
+    ]
+   },
+   "h2h": [
+    {
+     "game_id": 4782584,
+     "home": "ساسولو",
+     "away": "بارما",
+     "home_score": 0,
+     "away_score": 0,
+     "kickoff": "2026-07-25T21:30:00+03:00",
+     "status": "finished",
+     "competition": "المباريات الودية للأندية",
+     "round": null
+    }
+   ]
   },
   {
    "game_id": 4755300,
@@ -4582,9 +5591,10 @@
     "away": 11,
     "home_formation": "4-2-3-1",
     "away_formation": "3-5-2",
-    "source": "365scores.com"
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4755308,
@@ -4733,13 +5743,18 @@
     "last5_home": "browser-365scores",
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "lineups_365": "browser-365scores",
+    "bench": "browser-365scores",
+    "injuries": "browser-365scores"
    },
    "field_proofs": {
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=418&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=334&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "bench": "https://www.365scores.com/ar/football/match/4755300",
+    "injuries": "https://www.365scores.com/ar/football/match/4755300"
    },
    "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/418",
    "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/334",
@@ -4748,7 +5763,152 @@
    "commentator_ar": null,
    "satellites": [],
    "satellites_source": "channels.json — صف القناة نفسها بس",
-   "espn_id": "401884692"
+   "espn_id": "401884692",
+   "bench": {
+    "home": [
+     {
+      "name": "Raif Adam",
+      "name_ar": "رايف آدم",
+      "number": 15,
+      "position": "Attacker"
+     },
+     {
+      "name": "Tim Boss",
+      "name_ar": "تيم بوس",
+      "number": 28,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Amara Conde",
+      "name_ar": "أمارا كوندي",
+      "number": 6,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Noah Darvich",
+      "name_ar": "نوح درويش",
+      "number": 10,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Maurice Krattenmacher",
+      "name_ar": "موريس كراتينماخر",
+      "number": 7,
+      "position": "Attacker"
+     },
+     {
+      "name": "Florian Le Joncour",
+      "name_ar": "فلوريان لو جونكور",
+      "number": 3,
+      "position": "Defender"
+     },
+     {
+      "name": "David Mokwa",
+      "name_ar": "ديفيد موكوا",
+      "number": 42,
+      "position": "Attacker"
+     },
+     {
+      "name": "Frederik Schmahl",
+      "name_ar": "فريدريك شمل",
+      "number": 17,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Luca Schnellbacher",
+      "name_ar": "لوكا شنيلباشر",
+      "number": 24,
+      "position": "Attacker"
+     }
+    ],
+    "away": [
+     {
+      "name": "Fernando Dickes",
+      "name_ar": "ديكس",
+      "number": 41,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Fábio Vieira",
+      "name_ar": "فابيو فييرا",
+      "number": 20,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Bakery Jatta",
+      "name_ar": "باكيري جاتا",
+      "number": 18,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Louis Lemke",
+      "name_ar": "لويس ليمكي",
+      "number": 37,
+      "position": "Defender"
+     },
+     {
+      "name": "Terem Moffi",
+      "name_ar": "تيرم موفي",
+      "number": 9,
+      "position": "Attacker"
+     },
+     {
+      "name": "Shafiq Nandja",
+      "name_ar": "شفيق ناندجا",
+      "number": 43,
+      "position": "Defender"
+     },
+     {
+      "name": "Yussuf Poulsen",
+      "name_ar": "يوسف بولسن",
+      "number": 15,
+      "position": "Attacker"
+     },
+     {
+      "name": "Albert Sambi Lokonga",
+      "name_ar": "ألبيرت لوكونجا",
+      "number": 6,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Otto Stange",
+      "name_ar": "أوتو ستانج",
+      "number": 19,
+      "position": "Attacker"
+     }
+    ]
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "كول كامبل",
+      "number": 39,
+      "id": 70951425
+     }
+    ],
+    "away": [
+     {
+      "name": "وارمد عمري",
+      "number": 17,
+      "id": 52901773
+     },
+     {
+      "name": "ميرو موهييم",
+      "number": 28,
+      "id": 951739
+     },
+     {
+      "name": "نيكولاي ريمبرج",
+      "number": 21,
+      "id": 70762401
+     },
+     {
+      "name": "بلال نادر",
+      "number": 4,
+      "id": 61123536
+     }
+    ]
+   }
   },
   {
    "game_id": 4755303,
@@ -4791,9 +5951,10 @@
     "away": 11,
     "home_formation": "3-5-2",
     "away_formation": "3-5-2",
-    "source": "365scores.com"
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4755314,
@@ -4942,23 +6103,210 @@
     "last5_home": "browser-365scores",
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "lineups_365": "browser-365scores",
+    "bench": "browser-365scores",
+    "injuries": "browser-365scores",
+    "commentator": "browser-ysscores"
    },
    "field_proofs": {
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=352&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=350&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "bench": "https://www.365scores.com/ar/football/match/4755303",
+    "injuries": "https://www.365scores.com/ar/football/match/4755303",
+    "commentator": "https://www.ysscores.com/ar/match/5881265/1.FSV-Mainz-05-vs-1.FC-K%C3%B6ln"
    },
    "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/352",
    "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/350",
    "referee_ar": null,
    "goals": [],
-   "commentator": null,
+   "commentator": "نور الدين آيت علي",
    "commentator_ar": null,
    "satellites": [],
    "satellites_source": "channels.json — صف القناة نفسها بس",
-   "espn_id": "401884695"
+   "espn_id": "401884695",
+   "bench": {
+    "home": [
+     {
+      "name": "Stefan Bell",
+      "name_ar": "ستيفان بيل",
+      "number": 16,
+      "position": "Defender"
+     },
+     {
+      "name": "Benedict Hollerbach",
+      "name_ar": "بينيديكت هوليرباخ",
+      "number": 17,
+      "position": "Attacker"
+     },
+     {
+      "name": "Sota Kawasaki",
+      "name_ar": "سوتا كاواساكي",
+      "number": 24,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Ransford Königsdörffer",
+      "name_ar": "رانسفورد كونيجسدورفر",
+      "number": 11,
+      "position": "Attacker"
+     },
+     {
+      "name": "Lennard Maloney",
+      "name_ar": "لينارد مالوني",
+      "number": 15,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Rael Nakuzola",
+      "name_ar": "ريال ناكوزولا",
+      "number": 47,
+      "position": "Defender"
+     },
+     {
+      "name": "Paul Nebel",
+      "name_ar": "باول نيبل",
+      "number": 8,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Otto Ruoppi",
+      "name_ar": "أوتو روبي",
+      "number": 20,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Alexander Schwolow",
+      "name_ar": "اليكساندر شفولو",
+      "number": 1,
+      "position": "Goalkeeper"
+     }
+    ],
+    "away": [
+     {
+      "name": "Marius Bulter",
+      "name_ar": "ماريوس بولتير",
+      "number": 30,
+      "position": "Attacker"
+     },
+     {
+      "name": "Malek El Mala",
+      "name_ar": "مالك المالا",
+      "number": 19,
+      "position": "Attacker"
+     },
+     {
+      "name": "Nilas Yacobi",
+      "name_ar": "Nilas Yacobi",
+      "number": 36,
+      "position": "Attacker"
+     },
+     {
+      "name": "Reigan Heskey",
+      "name_ar": "ريجان هيسكي",
+      "number": 11,
+      "position": "Attacker"
+     },
+     {
+      "name": "Martin James",
+      "name_ar": "مارتن جيمس",
+      "number": 21,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Assad Kotya-Fofana",
+      "name_ar": "كوتيا-فوفانا",
+      "number": 46,
+      "position": "Defender"
+     },
+     {
+      "name": "Linton Maina",
+      "name_ar": "لينتون مينا",
+      "number": 37,
+      "position": "Attacker"
+     },
+     {
+      "name": "Gideon Mensah",
+      "name_ar": "جيديون مينساه",
+      "number": 14,
+      "position": "Defender"
+     },
+     {
+      "name": "Jan Thielmann",
+      "name_ar": "يان تيلمان",
+      "number": 29,
+      "position": "Attacker"
+     }
+    ]
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "كايشو سانو",
+      "number": 6,
+      "id": 67774532
+     },
+     {
+      "name": "كاسبر بوتولسكي",
+      "number": 48,
+      "id": 77401906
+     },
+     {
+      "name": "دومينيك كوهر",
+      "number": 31,
+      "id": 348454
+     },
+     {
+      "name": "سيلاس وامانجيتوكا",
+      "number": 26,
+      "id": 37915789
+     }
+    ],
+    "away": [
+     {
+      "name": "مارفن شوب",
+      "number": 1,
+      "id": 541007
+     },
+     {
+      "name": "أليسيو كاسترو-مونتيس",
+      "number": 17,
+      "id": 3071867
+     },
+     {
+      "name": "جويل شميد",
+      "number": 2,
+      "id": 51403495
+     },
+     {
+      "name": "إلياس السخيري",
+      "number": 6,
+      "id": 545022
+     },
+     {
+      "name": "تهيجس دالينجا",
+      "number": 27,
+      "id": 32246406
+     },
+     {
+      "name": "عماد رونديك",
+      "number": 15,
+      "id": 47898983
+     },
+     {
+      "name": "تيمو هوبيرز",
+      "number": 4,
+      "id": 944264
+     },
+     {
+      "name": "راف فان دين بيرج",
+      "number": 33,
+      "id": 55382747
+     }
+    ]
+   }
   },
   {
    "game_id": 4755304,
@@ -4999,9 +6347,10 @@
     "away": 11,
     "home_formation": "3-4-2-1",
     "away_formation": "3-4-2-1",
-    "source": "365scores.com"
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4755317,
@@ -5150,13 +6499,18 @@
     "last5_home": "browser-365scores",
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "lineups_365": "browser-365scores",
+    "bench": "browser-365scores",
+    "injuries": "browser-365scores"
    },
    "field_proofs": {
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=358&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=366&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "bench": "https://www.365scores.com/ar/football/match/4755304",
+    "injuries": "https://www.365scores.com/ar/football/match/4755304"
    },
    "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/358",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
@@ -5166,7 +6520,167 @@
    "commentator_ar": null,
    "satellites": [],
    "satellites_source": "channels.json — صف القناة نفسها بس",
-   "espn_id": "401884696"
+   "espn_id": "401884696",
+   "bench": {
+    "home": [
+     {
+      "name": "رودريجو ريبيرو",
+      "name_ar": "رودريجو ريبيرو",
+      "number": 9,
+      "position": "Attacker"
+     },
+     {
+      "name": "روبن فيلهاور",
+      "name_ar": "روبن فيلهاور",
+      "number": 19,
+      "position": "Midfielder"
+     },
+     {
+      "name": "جيفري جويليو",
+      "name_ar": "جيفري جويليو",
+      "number": 6,
+      "position": "Defender"
+     },
+     {
+      "name": "آريخون إبراهيموفيتش",
+      "name_ar": "آريخون إبراهيموفيتش",
+      "number": 21,
+      "position": "Attacker"
+     },
+     {
+      "name": "ميرت كومور",
+      "name_ar": "ميرت كومور",
+      "number": 10,
+      "position": "Midfielder"
+     },
+     {
+      "name": "نيديليكو لابروفيتش",
+      "name_ar": "نيديليكو لابروفيتش",
+      "number": 22,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "أوشينا أوجوندو",
+      "name_ar": "أوشينا أوجوندو",
+      "number": 39,
+      "position": "Attacker"
+     },
+     {
+      "name": "تيم شنيتزر",
+      "name_ar": "تيم شنيتزر",
+      "number": 37,
+      "position": "Midfielder"
+     },
+     {
+      "name": "سيول وونغ يو",
+      "name_ar": "سيول وونغ يو",
+      "number": 7,
+      "position": "Defender"
+     }
+    ],
+    "away": [
+     {
+      "name": "اوليفر ميير",
+      "name_ar": "اوليفر ميير",
+      "number": 7,
+      "position": "Attacker"
+     },
+     {
+      "name": "مارسيل هوفماير",
+      "name_ar": "مارسيل هوفماير",
+      "number": 33,
+      "position": "Defender"
+     },
+     {
+      "name": "كليمنس ليبمان",
+      "name_ar": "كليمنس ليبمان",
+      "number": 29,
+      "position": "Midfielder"
+     },
+     {
+      "name": "روبن مولر",
+      "name_ar": "روبن مولر",
+      "number": 2,
+      "position": "Defender"
+     },
+     {
+      "name": "ريان فيليب",
+      "name_ar": "ريان فيليب",
+      "number": 9,
+      "position": "Attacker"
+     },
+     {
+      "name": "مارفن بيرينجر",
+      "name_ar": "مارفن بيرينجر",
+      "number": 18,
+      "position": "Attacker"
+     },
+     {
+      "name": "ماركوس شوبيرت",
+      "name_ar": "ماركوس شوبيرت",
+      "number": 1,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "لورين أولريش",
+      "name_ar": "لورين أولريش",
+      "number": 28,
+      "position": "Midfielder"
+     },
+     {
+      "name": "غابرييل فيدوفيتش",
+      "name_ar": "غابرييل فيدوفيتش",
+      "number": 40,
+      "position": "Attacker"
+     }
+    ]
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "كريسلاين ماتسيما",
+      "number": 5,
+      "id": 15399180
+     },
+     {
+      "name": "نواخاي بانكس",
+      "number": 40,
+      "id": 71095264
+     },
+     {
+      "name": "ستيف موني",
+      "number": 15,
+      "id": 533080
+     },
+     {
+      "name": "فايق صقر",
+      "number": 23,
+      "id": 76632725
+     }
+    ],
+    "away": [
+     {
+      "name": "ماتيس هانسن",
+      "number": 22,
+      "id": 68323301
+     },
+     {
+      "name": "لورين كوردا",
+      "number": 17,
+      "id": 70776744
+     },
+     {
+      "name": "Sebastian Klaas",
+      "number": 26,
+      "id": 3517953
+     },
+     {
+      "name": "نيامكيي أوورتوي-غرانت",
+      "number": 4,
+      "id": 77360338
+     }
+    ]
+   }
   },
   {
    "game_id": 4755306,
@@ -5327,9 +6841,10 @@
     "away": 11,
     "home_formation": "4-2-3-1",
     "away_formation": "4-4-2",
-    "source": "365scores.com"
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4755310,
@@ -5482,13 +6997,18 @@
     "last5_home": "browser-365scores",
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "lineups_365": "browser-365scores",
+    "bench": "browser-365scores",
+    "injuries": "browser-365scores"
    },
    "field_proofs": {
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=333&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=337&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=25&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "bench": "https://www.365scores.com/ar/football/match/4755306",
+    "injuries": "https://www.365scores.com/ar/football/match/4755306"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
@@ -5742,7 +7262,152 @@
    },
    "goals": [],
    "satellites_source": "channels.json — صف القناة نفسها بس",
-   "espn_id": "401884698"
+   "espn_id": "401884698",
+   "bench": {
+    "home": [
+     {
+      "name": "Montrell Culbreath",
+      "name_ar": "مونتريل كولبريث",
+      "number": 42,
+      "position": "Attacker"
+     },
+     {
+      "name": "Loïc Badé",
+      "name_ar": "لويك بادي",
+      "number": 5,
+      "position": "Defender"
+     },
+     {
+      "name": "Janis Blaswich",
+      "name_ar": "يانيس بلاسفيتش",
+      "number": 28,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Guéla Doué",
+      "name_ar": "جيلا دوي",
+      "number": 20,
+      "position": "Defender"
+     },
+     {
+      "name": "Jonas Hofmann",
+      "name_ar": "جوناس هوفمان",
+      "number": 7,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Christian Kofane",
+      "name_ar": "كريستيان كوفاني",
+      "number": 35,
+      "position": "Attacker"
+     },
+     {
+      "name": "Nathan Tella",
+      "name_ar": "ناثان تيلا",
+      "number": 23,
+      "position": "Attacker"
+     },
+     {
+      "name": "Malik Tillman",
+      "name_ar": "مالك تيلمان",
+      "number": 10,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Lucas Vázquez",
+      "name_ar": "لوكاس فاسكيز",
+      "number": 17,
+      "position": "Defender"
+     }
+    ],
+    "away": [
+     {
+      "name": "Ayoube Amaimouni",
+      "name_ar": "أيوب أميموني",
+      "number": 29,
+      "position": "Attacker"
+     },
+     {
+      "name": "Love Arrhov",
+      "name_ar": "لوف أرهوف",
+      "number": 31,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Nnamdi Collins",
+      "name_ar": "نامدي كولينز",
+      "number": 34,
+      "position": "Defender"
+     },
+     {
+      "name": "Younes Ebnoutalib",
+      "name_ar": "يونس بن طالب",
+      "number": 11,
+      "position": "Attacker"
+     },
+     {
+      "name": "Malik Pimpong",
+      "name_ar": "مالك بيمبونغ",
+      "number": 35,
+      "position": "Attacker"
+     },
+     {
+      "name": "Jens Grahl",
+      "name_ar": "جينس جراهل",
+      "number": 33,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Niko Iličević",
+      "name_ar": "نيكو إيليتشفيتش",
+      "number": 23,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Keita Kosugi",
+      "name_ar": "كيتا كوسوجي",
+      "number": 26,
+      "position": "Defender"
+     },
+     {
+      "name": "Oscar Höjlund",
+      "name_ar": "أوسكار هويلوند",
+      "number": 6,
+      "position": "Midfielder"
+     }
+    ]
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "روبرت أندريخ",
+      "number": 8,
+      "id": 3085403
+     },
+     {
+      "name": "فيكتور بونيفاس",
+      "number": 22,
+      "id": 38971849
+     },
+     {
+      "name": "إلياس بن صغير",
+      "number": 29,
+      "id": 66308794
+     }
+    ],
+    "away": [
+     {
+      "name": "روبين كوخ",
+      "number": 4,
+      "id": 3155273
+     },
+     {
+      "name": "جيسيك نغانكام",
+      "number": 0,
+      "id": 49444994
+     }
+    ]
+   }
   },
   {
    "game_id": 4741944,
@@ -7059,10 +8724,11 @@
     "home": 11,
     "away": 11,
     "home_formation": "4-2-3-1",
-    "away_formation": "5-4-1",
-    "source": "365scores.com"
+    "away_formation": "5-3-2",
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4886862,
@@ -7215,13 +8881,18 @@
     "last5_home": "browser-365scores",
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "lineups_365": "browser-365scores",
+    "bench": "browser-365scores",
+    "injuries": "browser-365scores"
    },
    "field_proofs": {
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=110&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "bench": "https://www.365scores.com/ar/football/match/4741944",
+    "injuries": "https://www.365scores.com/ar/football/match/4741944"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
@@ -7475,7 +9146,162 @@
    },
    "goals": [],
    "satellites_source": "channels.json — صف القناة نفسها بس",
-   "espn_id": "401879199"
+   "espn_id": "401879199",
+   "bench": {
+    "home": [
+     {
+      "name": "Allan Elias",
+      "name_ar": "آلان إلياس",
+      "number": 37,
+      "position": "Attacker"
+     },
+     {
+      "name": "Ayyoub Bouaddi",
+      "name_ar": "أيوب بوعدي",
+      "number": 32,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Phil Foden",
+      "name_ar": "فيل فودين",
+      "number": 47,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Rico Lewis",
+      "name_ar": "ريكو لويس",
+      "number": 82,
+      "position": "Defender"
+     },
+     {
+      "name": "Matheus Nunes",
+      "name_ar": "ماثيوس نونيس",
+      "number": 27,
+      "position": "Defender"
+     },
+     {
+      "name": "Nico O'Reilly",
+      "name_ar": "نيكو أوريلي",
+      "number": 33,
+      "position": "Defender"
+     },
+     {
+      "name": "Geronimo Rulli",
+      "name_ar": "جيرونيمو رولي",
+      "number": 28,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Antoine Semenyo",
+      "name_ar": "أنطوان سيمنيو",
+      "number": 42,
+      "position": "Attacker"
+     },
+     {
+      "name": "Vitor Reis",
+      "name_ar": "فيتور ريس",
+      "number": 22,
+      "position": "Defender"
+     }
+    ],
+    "away": [
+     {
+      "name": "Ilyas Ansah",
+      "name_ar": "إلياس أنساه",
+      "number": 28,
+      "position": "Attacker"
+     },
+     {
+      "name": "Jack Butland",
+      "name_ar": "جاك بوتلاند",
+      "number": 1,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Mohamed-Ali Cho",
+      "name_ar": "محمد علي شو",
+      "number": 50,
+      "position": "Attacker"
+     },
+     {
+      "name": "Paddy McNair",
+      "name_ar": "بي. ماكناير",
+      "number": 17,
+      "position": "Defender"
+     },
+     {
+      "name": "Joe Gelhardt",
+      "name_ar": "جو غيلهاردت",
+      "number": 11,
+      "position": "Attacker"
+     },
+     {
+      "name": "Lucas Herrington",
+      "name_ar": "لوكاس هيرينغتون",
+      "number": 22,
+      "position": "Defender"
+     },
+     {
+      "name": "Jens Hjerto-Dahl",
+      "name_ar": "ينس هيرتو دال",
+      "number": 14,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Charlie Hughes",
+      "name_ar": "تشارلي هيوز",
+      "number": 4,
+      "position": "Defender"
+     },
+     {
+      "name": "Robinio Vaz",
+      "name_ar": "روبينيو فاز",
+      "number": 47,
+      "position": "Attacker"
+     }
+    ]
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "ماتيو كوفاسيتش",
+      "number": 8,
+      "id": 346826
+     },
+     {
+      "name": "ماركوس بيتنلي",
+      "number": 13,
+      "id": 503297
+     }
+    ],
+    "away": [
+     {
+      "name": "إليوت ستراود",
+      "number": 21,
+      "id": 60362691
+     },
+     {
+      "name": "تيم إيرويجبونام",
+      "number": 42,
+      "id": 62416928
+     },
+     {
+      "name": "هيديماسا موريتا",
+      "number": 5,
+      "id": 6688408
+     },
+     {
+      "name": "ماثيو تارجيت",
+      "number": 23,
+      "id": 504852
+     },
+     {
+      "name": "إليوت ماتازو",
+      "number": 8,
+      "id": 50725845
+     }
+    ]
+   }
   },
   {
    "game_id": 4741946,
@@ -8636,9 +10462,10 @@
     "away": 11,
     "home_formation": "3-4-2-1",
     "away_formation": "4-2-3-1",
-    "source": "365scores.com"
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4741954,
@@ -8790,13 +10617,18 @@
     "last5_home": "browser-365scores",
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "lineups_365": "browser-365scores",
+    "bench": "browser-365scores",
+    "injuries": "browser-365scores"
    },
    "field_proofs": {
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=36&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=120&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "bench": "https://www.365scores.com/ar/football/match/4741946",
+    "injuries": "https://www.365scores.com/ar/football/match/4741946"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
@@ -9050,7 +10882,172 @@
    },
    "goals": [],
    "satellites_source": "channels.json — صف القناة نفسها بس",
-   "espn_id": "401879201"
+   "espn_id": "401879201",
+   "bench": {
+    "home": [
+     {
+      "name": "Jean Bahoya",
+      "name_ar": "جان ماتيو باهويا نجوس",
+      "number": 23,
+      "position": "Attacker"
+     },
+     {
+      "name": "Melvin Bard",
+      "name_ar": "ملفين بارد",
+      "number": 26,
+      "position": "Defender"
+     },
+     {
+      "name": "Jaka Bijol",
+      "name_ar": "ياكا بيول",
+      "number": 15,
+      "position": "Defender"
+     },
+     {
+      "name": "Ilia Gruev",
+      "name_ar": "إيليا جروف",
+      "number": 44,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Daniel James",
+      "name_ar": "دانيال جيمس",
+      "number": 7,
+      "position": "Attacker"
+     },
+     {
+      "name": "Lukas Nmecha",
+      "name_ar": "لوكاس نميتشا",
+      "number": 14,
+      "position": "Attacker"
+     },
+     {
+      "name": "Joe Rodon",
+      "name_ar": "جو رودون",
+      "number": 6,
+      "position": "Defender"
+     },
+     {
+      "name": "Anton Stach",
+      "name_ar": "أنتون ستاخ",
+      "number": 18,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Michael Zetterer",
+      "name_ar": "ميكائيل زيترر",
+      "number": 16,
+      "position": "Goalkeeper"
+     }
+    ],
+    "away": [
+     {
+      "name": "Macauley Zepa",
+      "name_ar": "ماكولي زيپا",
+      "number": 35,
+      "position": "Attacker"
+     },
+     {
+      "name": "Joachim Andersen",
+      "name_ar": "يواكيم أندرسن",
+      "number": 5,
+      "position": "Defender"
+     },
+     {
+      "name": "Dan Casey",
+      "name_ar": "Dan Casey",
+      "number": 47,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Gonzalo García",
+      "name_ar": "جونزالو جارسيا",
+      "number": 7,
+      "position": "Attacker"
+     },
+     {
+      "name": "Dino Kaiser",
+      "name_ar": "دينو قيصر",
+      "number": 37,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Manuel Ángel",
+      "name_ar": "مانويل آنخيل",
+      "number": 20,
+      "position": "Midfielder"
+     },
+     {
+      "name": "César Palacios",
+      "name_ar": "سيزار بالاسيوس",
+      "number": 8,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Harrison Reed",
+      "name_ar": "هاريسون ريد",
+      "number": 6,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Kevin",
+      "name_ar": "كيفين",
+      "number": 11,
+      "position": "Attacker"
+     }
+    ]
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "نوا أوكافور",
+      "number": 19,
+      "id": 4264302
+     },
+     {
+      "name": "بريندن آرونسون",
+      "number": 11,
+      "id": 13895915
+     },
+     {
+      "name": "ماتيو فيرنانديز",
+      "number": 0,
+      "id": 66882511
+     }
+    ],
+    "away": [
+     {
+      "name": "جوشوا كينج",
+      "number": 24,
+      "id": 75402193
+     },
+     {
+      "name": "أوسكار بوب",
+      "number": 14,
+      "id": 61717953
+     },
+     {
+      "name": "ريان سيسنيون",
+      "number": 30,
+      "id": 3135907
+     },
+     {
+      "name": "هوغو لارسون",
+      "number": 15,
+      "id": 65246896
+     },
+     {
+      "name": "ايميلي سميث روي",
+      "number": 32,
+      "id": 3340299
+     },
+     {
+      "name": "بنجامين ليكومت",
+      "number": 23,
+      "id": 489241
+     }
+    ]
+   }
   },
   {
    "game_id": 4741951,
@@ -9995,9 +11992,10 @@
     "away": 11,
     "home_formation": "4-2-3-1",
     "away_formation": "3-4-2-1",
-    "source": "365scores.com"
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4886861,
@@ -10146,19 +12144,174 @@
     "last5_home": "browser-365scores",
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
-    "standings_away": "browser-365scores"
+    "standings_away": "browser-365scores",
+    "lineups_365": "browser-365scores",
+    "bench": "browser-365scores",
+    "injuries": "browser-365scores"
    },
    "field_proofs": {
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=50&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=24&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=7&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "bench": "https://www.365scores.com/ar/football/match/4741951",
+    "injuries": "https://www.365scores.com/ar/football/match/4741951"
    },
    "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/50",
    "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24",
    "goals": [],
    "satellites_source": "channels.json — صف القناة نفسها بس",
-   "espn_id": "401878740"
+   "espn_id": "401878740",
+   "bench": {
+    "home": [
+     {
+      "name": "David Brooks",
+      "name_ar": "ديفيد بروكس",
+      "number": 7,
+      "position": "Attacker"
+     },
+     {
+      "name": "Ryan Christie",
+      "name_ar": "ريان كريستي",
+      "number": 10,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Lewis Cook",
+      "name_ar": "لويس كوك",
+      "number": 4,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Michele Di Gregorio",
+      "name_ar": "ميكيلي دي جريجوريو",
+      "number": 20,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Bafodé Diakite",
+      "name_ar": "بافودي دياكيتي",
+      "number": 18,
+      "position": "Defender"
+     },
+     {
+      "name": "Ben Doak",
+      "name_ar": "بين دوك",
+      "number": 11,
+      "position": "Attacker"
+     },
+     {
+      "name": "Eli Kroupi",
+      "name_ar": "إيلي كروبي",
+      "number": 22,
+      "position": "Attacker"
+     },
+     {
+      "name": "Rayan",
+      "name_ar": "ريان فيتور",
+      "number": 37,
+      "position": "Attacker"
+     },
+     {
+      "name": "Julio Soler",
+      "name_ar": "خوليو سولير",
+      "number": 6,
+      "position": "Defender"
+     }
+    ],
+    "away": [
+     {
+      "name": "Daniel Bentley",
+      "name_ar": "دانييل بنتلي",
+      "number": 25,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Sidiki Cherif",
+      "name_ar": "سديكي شريف",
+      "number": 49,
+      "position": "Attacker"
+     },
+     {
+      "name": "Jay Dasilva",
+      "name_ar": "جاي داسيلفا",
+      "number": 3,
+      "position": "Defender"
+     },
+     {
+      "name": "Yann Gboho",
+      "name_ar": "يان جبوهو",
+      "number": 34,
+      "position": "Attacker"
+     },
+     {
+      "name": "Matt Grimes",
+      "name_ar": "مات غرايمز",
+      "number": 6,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Joël Latibeaudiere",
+      "name_ar": "جويل لاتيبودير",
+      "number": 22,
+      "position": "Defender"
+     },
+     {
+      "name": "Ephron Mason-Clark",
+      "name_ar": "إفرون ماسون-كلارك",
+      "number": 10,
+      "position": "Attacker"
+     },
+     {
+      "name": "Frank Onyeka",
+      "name_ar": "فرانك أونيكا",
+      "number": 16,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Tatsuhiro Sakamoto",
+      "name_ar": "تاتسوهيرو ساكاموتو",
+      "number": 7,
+      "position": "Attacker"
+     }
+    ]
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "أليكس توث",
+      "number": 27,
+      "id": 67836235
+     },
+     {
+      "name": "خوانلو سانشيز",
+      "number": 24,
+      "id": 49537670
+     },
+     {
+      "name": "جوليان أروخو",
+      "number": 2,
+      "id": 14540391
+     }
+    ],
+    "away": [
+     {
+      "name": "تايوو أونيي",
+      "number": 14,
+      "id": 739210
+     },
+     {
+      "name": "جوش إيكلس",
+      "number": 28,
+      "id": 50359984
+     },
+     {
+      "name": "حاجي رايت",
+      "number": 11,
+      "id": 1086728
+     }
+    ]
+   }
   },
   {
    "game_id": 4750742,
@@ -10501,10 +12654,11 @@
     "home": 11,
     "away": 11,
     "home_formation": "4-4-2",
-    "away_formation": "3-4-1-2",
-    "source": "365scores.com"
+    "away_formation": "3-4-3",
+    "source": "browser-365scores",
+    "complete": true
    },
-   "lineup_source": "365scores.com",
+   "lineup_source": "browser-365scores",
    "last5_home": [
     {
      "game_id": 4906032,
@@ -10655,20 +12809,216 @@
     "last5_away": "browser-365scores",
     "standings_home": "browser-365scores",
     "standings_away": "browser-365scores",
-    "referee_ar": "متصفح-365scores"
+    "referee_ar": "متصفح-365scores",
+    "lineups_365": "browser-365scores",
+    "bench": "browser-365scores",
+    "injuries": "browser-365scores"
    },
    "field_proofs": {
     "referee": "https://www.365scores.com/ar/football/match/4750742",
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=139&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=136&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "standings_home": "https://webws.365scores.com/web/standings/?competitions=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "standings_away": "https://webws.365scores.com/web/standings/?competitions=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63"
+    "standings_away": "https://webws.365scores.com/web/standings/?competitions=11&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
+    "bench": "https://www.365scores.com/ar/football/match/4750742",
+    "injuries": "https://www.365scores.com/ar/football/match/4750742"
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
    "goals": [],
    "satellites_source": "channels.json — صف القناة نفسها بس",
-   "espn_id": "401882757"
+   "espn_id": "401882757",
+   "bench": {
+    "home": [
+     {
+      "name": "Aimar Blázquez",
+      "name_ar": "أيمار بلازكيز",
+      "number": 37,
+      "position": "Attacker"
+     },
+     {
+      "name": "Mouctar Diakhaby",
+      "name_ar": "مختار دياخابي",
+      "number": 4,
+      "position": "Defender"
+     },
+     {
+      "name": "Harvey Elliott",
+      "name_ar": "هارفي ايليوت",
+      "number": 10,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Dimitri Foulquier",
+      "name_ar": "ديميتري فولكييه",
+      "number": 20,
+      "position": "Defender"
+     },
+     {
+      "name": "Pepelu",
+      "name_ar": "بيبيلو",
+      "number": 18,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Arnau Martinez",
+      "name_ar": "أرنو مارتينيز",
+      "number": 22,
+      "position": "Defender"
+     },
+     {
+      "name": "Aaron Mayol",
+      "name_ar": "آرون مايول",
+      "number": 33,
+      "position": "Defender"
+     },
+     {
+      "name": "David Otorbi",
+      "name_ar": "ديفيد أوتوربي",
+      "number": 27,
+      "position": "Attacker"
+     },
+     {
+      "name": "Dani Raba",
+      "name_ar": "داني ربا",
+      "number": 19,
+      "position": "Attacker"
+     },
+     {
+      "name": "Jesús Vázquez",
+      "name_ar": "خيسوس فاسكيز",
+      "number": 21,
+      "position": "Defender"
+     },
+     {
+      "name": "Justin de Haas",
+      "name_ar": "جاستن دي هاس",
+      "number": 12,
+      "position": "Defender"
+     },
+     {
+      "name": "Kayne van Oevelen",
+      "name_ar": "كاين فان أوفيلين",
+      "number": 25,
+      "position": "Goalkeeper"
+     }
+    ],
+    "away": [
+     {
+      "name": "Rafel Bauzà",
+      "name_ar": "رافيل باوزا",
+      "number": 26,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Leandro Cabrera",
+      "name_ar": "لياندرو كابريرا",
+      "number": 6,
+      "position": "Defender"
+     },
+     {
+      "name": "Jofre Carreras",
+      "name_ar": "خوفري كاريراس",
+      "number": 17,
+      "position": "Attacker"
+     },
+     {
+      "name": "Marko Dmitrović",
+      "name_ar": "ماركو دميتروفيتش",
+      "number": 13,
+      "position": "Goalkeeper"
+     },
+     {
+      "name": "Tyrhys Dolan",
+      "name_ar": "تيريس دولان",
+      "number": 24,
+      "position": "Attacker"
+     },
+     {
+      "name": "Marcos Fernández",
+      "name_ar": "ماركوس فرنانديز",
+      "number": 18,
+      "position": "Attacker"
+     },
+     {
+      "name": "Urko González",
+      "name_ar": "أوركو جونزاليس",
+      "number": 4,
+      "position": "Midfielder"
+     },
+     {
+      "name": "Makar Kotovshchikov",
+      "name_ar": "ماكار كوتوفتشيكوف",
+      "number": 34,
+      "position": "Attacker"
+     },
+     {
+      "name": "Pere Milla",
+      "name_ar": "بيري ميلا",
+      "number": 11,
+      "position": "Attacker"
+     },
+     {
+      "name": "Unai Núñez",
+      "name_ar": "أوناي نونيز",
+      "number": 14,
+      "position": "Defender"
+     },
+     {
+      "name": "Javi Puado",
+      "name_ar": "خافي بوادو",
+      "number": 7,
+      "position": "Attacker"
+     },
+     {
+      "name": "Alejandro Santiago",
+      "name_ar": "أليخاندرو سانتياغو",
+      "number": 36,
+      "position": "Attacker"
+     }
+    ]
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "هوجو دورو",
+      "number": 9,
+      "id": 5247024
+     },
+     {
+      "name": "أليو ديانج",
+      "number": 15,
+      "id": 6774199
+     },
+     {
+      "name": "دييغو لوبيز",
+      "number": 16,
+      "id": 61341563
+     },
+     {
+      "name": "سيرجي كانوس",
+      "number": 0,
+      "id": 941077
+     }
+    ],
+    "away": [
+     {
+      "name": "أليكس كالاترافا",
+      "number": 22,
+      "id": 70887742
+     },
+     {
+      "name": "غابريل موسكاردو",
+      "number": 20,
+      "id": 70554634
+     },
+     {
+      "name": "إنريكي جارسيا كيكي",
+      "number": 19,
+      "id": 329325
+     }
+    ]
+   }
   },
   {
    "game_id": "espn-401879200",
@@ -34296,5 +36646,6 @@
  "results_full_file": "docs/data/results_recent.json",
  "upcoming_7d_count": 49,
  "upcoming_7d_from": "2026-12-20",
- "upcoming_7d_to": "2026-12-26"
+ "upcoming_7d_to": "2026-12-26",
+ "browser_details_updated_at": "2026-12-19T14:25:35Z"
 }
