@@ -173,6 +173,18 @@ def looks_translatable(text: str) -> bool:
     return True
 
 
+NEWS_LINK_RE = re.compile(r"(https?://\S+|www\.\S+|(?<!\w)@[A-Za-z0-9_]+)")
+
+
+def split_news_links(text: str) -> tuple[str, list[str]]:
+    """يفصل اللينكات والمنشن عن نص الخبر قبل الترجمة ويرجّعهم زي ما هم."""
+    links = NEWS_LINK_RE.findall(text or "")
+    if not links:
+        return text, []
+    body = re.sub(r"\s+", " ", NEWS_LINK_RE.sub(" ", text or "")).strip()
+    return body, links
+
+
 def chunk_text(text: str, limit: int) -> list[str]:
     """تقسيم النص لدفعات في حدود limit من غير ما نقطع كلمة في النص العادي."""
     text = text.strip()
@@ -625,16 +637,20 @@ class Runner:
             detected = ""
             for source_key, target_key in NEWS_FIELDS:
                 value = item.get(source_key)
-                if not isinstance(value, str) or not looks_translatable(value):
+                if not isinstance(value, str):
+                    continue
+                body_text, links = split_news_links(value)
+                if not looks_translatable(body_text):
                     continue
                 existing = item.get(target_key)
                 if isinstance(existing, str) and clean_text(existing):
-                    # عربي أصلًا أو قيمة مختلفة → نسيبها؛ نسخة حرفية من الإنجليزي → تتترجم
                     if is_arabic(existing) or clean_text(existing).lower() != clean_text(value).lower():
                         continue
-                arabic, _source = self._translate_field(filename, "text", value)
-                detected = detected or detect_lang(value)
+                arabic, _source = self._translate_field(filename, "text", body_text)
+                detected = detected or detect_lang(body_text)
                 if arabic:
+                    if links:
+                        arabic = arabic.rstrip() + " " + " ".join(links)
                     item[target_key] = arabic
                     self._note_field(filename, target_key)
                     stats["langs"][detected] = stats["langs"].get(detected, 0) + 1
