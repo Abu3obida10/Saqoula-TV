@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-18T22:38:17.903619+02:00",
+  "updated_at": "2026-12-19T02:42:05.300902+02:00",
   "source": "fotmob",
   "dates": [
-    "20261217",
     "20261218",
     "20261219",
     "20261220",
-    "20261221"
+    "20261221",
+    "20261222"
   ],
   "http_statuses": [
     200,
@@ -35,16 +35,6 @@
       },
       "refused_sample": [
         {
-          "endpoint": "matches:20261217:legacy",
-          "status": 404,
-          "body_head": ""
-        },
-        {
-          "endpoint": "matches:20261217:data",
-          "status": 403,
-          "body_head": "{\"code\":\"TURNSTILE_SILENT\"}"
-        },
-        {
           "endpoint": "matches:20261218:legacy",
           "status": 404,
           "body_head": ""
@@ -56,6 +46,16 @@
         },
         {
           "endpoint": "matches:20261219:legacy",
+          "status": 404,
+          "body_head": ""
+        },
+        {
+          "endpoint": "matches:20261219:data",
+          "status": 403,
+          "body_head": "{\"code\":\"TURNSTILE_SILENT\"}"
+        },
+        {
+          "endpoint": "matches:20261220:legacy",
           "status": 404,
           "body_head": ""
         }
@@ -108,24 +108,6 @@
     }
   },
   "endpoints": [
-    {
-      "endpoint": "matches:20261217:legacy",
-      "url": "https://www.fotmob.com/api/matches?date=20261217&timezone=Africa%2FCairo",
-      "status": 404,
-      "json": false,
-      "bytes": 0,
-      "etag": false,
-      "body_head": ""
-    },
-    {
-      "endpoint": "matches:20261217:data",
-      "url": "https://www.fotmob.com/api/data/matches?date=20261217&timezone=Africa%2FCairo",
-      "status": 403,
-      "json": false,
-      "bytes": 27,
-      "etag": false,
-      "body_head": "{\"code\":\"TURNSTILE_SILENT\"}"
-    },
     {
       "endpoint": "matches:20261218:legacy",
       "url": "https://www.fotmob.com/api/matches?date=20261218&timezone=Africa%2FCairo",
@@ -192,6 +174,24 @@
     {
       "endpoint": "matches:20261221:data",
       "url": "https://www.fotmob.com/api/data/matches?date=20261221&timezone=Africa%2FCairo",
+      "status": 403,
+      "json": false,
+      "bytes": 27,
+      "etag": false,
+      "body_head": "{\"code\":\"TURNSTILE_SILENT\"}"
+    },
+    {
+      "endpoint": "matches:20261222:legacy",
+      "url": "https://www.fotmob.com/api/matches?date=20261222&timezone=Africa%2FCairo",
+      "status": 404,
+      "json": false,
+      "bytes": 0,
+      "etag": false,
+      "body_head": ""
+    },
+    {
+      "endpoint": "matches:20261222:data",
+      "url": "https://www.fotmob.com/api/data/matches?date=20261222&timezone=Africa%2FCairo",
       "status": 403,
       "json": false,
       "bytes": 27,
