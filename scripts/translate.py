@@ -627,8 +627,11 @@ class Runner:
                 value = item.get(source_key)
                 if not isinstance(value, str) or not looks_translatable(value):
                     continue
-                if item.get(target_key):
-                    continue
+                existing = item.get(target_key)
+                if isinstance(existing, str) and clean_text(existing):
+                    # عربي أصلًا أو قيمة مختلفة → نسيبها؛ نسخة حرفية من الإنجليزي → تتترجم
+                    if is_arabic(existing) or clean_text(existing).lower() != clean_text(value).lower():
+                        continue
                 arabic, _source = self._translate_field(filename, "text", value)
                 detected = detected or detect_lang(value)
                 if arabic:
