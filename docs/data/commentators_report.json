@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T02:11:36+02:00",
+ "updated_at": "2026-12-19T04:07:31+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -8,31 +8,31 @@
  "fetch": [
   "worker: fetched"
  ],
- "cache_entries": 625,
+ "cache_entries": 632,
  "cache": {
-  "worker_entries": 574,
+  "worker_entries": 581,
   "livefeed_entries": 43
  },
- "fixtures_rows": 75,
- "upcoming_rows": 49,
+ "fixtures_rows": 80,
+ "upcoming_rows": 51,
  "coverage_week": {
   "before": {
    "window_from": "2026-12-19",
    "window_to": "2026-12-26",
-   "matches": 75,
-   "with_commentator": 33,
-   "percent": 44.0,
+   "matches": 80,
+   "with_commentator": 37,
+   "percent": 46.2,
    "by_day": {
     "2026-12-19": {
-     "matches": 26,
-     "with": 18
+     "matches": 29,
+     "with": 20
     },
     "2026-12-20": {
      "matches": 23,
-     "with": 13
+     "with": 15
     },
     "2026-12-21": {
-     "matches": 4,
+     "matches": 5,
      "with": 2
     },
     "2026-12-22": {
@@ -52,7 +52,7 @@
      "with": 0
     },
     "2026-12-26": {
-     "matches": 8,
+     "matches": 9,
      "with": 0
     }
    }
@@ -60,20 +60,20 @@
   "after": {
    "window_from": "2026-12-19",
    "window_to": "2026-12-26",
-   "matches": 75,
-   "with_commentator": 33,
-   "percent": 44.0,
+   "matches": 80,
+   "with_commentator": 38,
+   "percent": 47.5,
    "by_day": {
     "2026-12-19": {
-     "matches": 26,
-     "with": 18
+     "matches": 29,
+     "with": 21
     },
     "2026-12-20": {
      "matches": 23,
-     "with": 13
+     "with": 15
     },
     "2026-12-21": {
-     "matches": 4,
+     "matches": 5,
      "with": 2
     },
     "2026-12-22": {
@@ -93,31 +93,54 @@
      "with": 0
     },
     "2026-12-26": {
-     "matches": 8,
+     "matches": 9,
      "with": 0
     }
    }
   }
  },
- "added": 0,
- "already_had": 21,
- "matched_rows": 29,
- "conflicts": [],
- "added_by_source": {},
+ "added": 5,
+ "already_had": 25,
+ "matched_rows": 40,
+ "conflicts": [
+  {
+   "match": "سندرلاند × كريستال بالاس",
+   "date": "2026-12-20",
+   "kept": "محمد المبروكي",
+   "skipped": "علي محمد علي",
+   "source": "ys:ysscores"
+  },
+  {
+   "match": "سندرلاند × كريستال بالاس",
+   "date": "2026-12-20",
+   "kept": "محمد المبروكي",
+   "skipped": "علي محمد علي",
+   "source": "ys:ysscores"
+  }
+ ],
+ "added_by_source": {
+  "x:@mi2040mim (post 2133906320545685590)": 1,
+  "ys:ysscores": 4
+ },
  "per_file": {
   "fixtures": {
-   "added": 0,
-   "already": 15,
-   "matched": 23,
-   "unmatched": 52,
-   "added_by_source": {}
+   "added": 3,
+   "already": 17,
+   "matched": 29,
+   "unmatched": 51,
+   "added_by_source": {
+    "x:@mi2040mim (post 2133906320545685590)": 1,
+    "ys:ysscores": 2
+   }
   },
   "upcoming": {
-   "added": 0,
-   "already": 6,
-   "matched": 6,
-   "unmatched": 43,
-   "added_by_source": {}
+   "added": 2,
+   "already": 8,
+   "matched": 11,
+   "unmatched": 40,
+   "added_by_source": {
+    "ys:ysscores": 2
+   }
   }
  }
 }

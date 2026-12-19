@@ -2,7 +2,7 @@
  "updated_at": "2026-12-19T02:41:13.626191+02:00",
  "window_days": 7,
  "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
- "count": 80,
+ "count": 61,
  "competitions": [
   "الدوري المصري",
   "الدوري الإنجليزي",
@@ -57,11 +57,12 @@
    "home_score": 0,
    "away_score": 0,
    "venue": "BC Place",
-   "venue_ar": null,
+   "venue_ar": "BC Place",
    "channel": null,
    "source": "espn",
    "channels": [],
-   "channels_updated_at": "2026-12-19T01:15:18Z"
+   "channels_updated_at": "2026-12-19T01:15:18Z",
+   "venue_ar_source": "match_previews.json"
   },
   {
    "game_id": 4741949,
@@ -1061,7 +1062,7 @@
      "name_en": null,
      "channel_id": "arenapremium1srb",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "tv",
      "satellites": [
       {
@@ -1289,7 +1290,7 @@
      "name_en": "Canal+ Extra 1",
      "channel_id": "canalextra1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "tv",
      "satellites": [
       {
@@ -1417,7 +1418,7 @@
      "name_en": "Diema Sport 2",
      "channel_id": "diemasport2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "tv",
      "satellites": [
       {
@@ -1606,7 +1607,7 @@
      "name_en": "Novasports Premier League",
      "channel_id": "novasportspremierleague",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "tv",
      "satellites": [
       {
@@ -1732,7 +1733,7 @@
      "name_en": "Sky Sport Austria 2",
      "channel_id": "skysportaustria2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "tv",
      "satellites": [
       {
@@ -1881,7 +1882,7 @@
      "name_en": "Sky Sport Premier League",
      "channel_id": "skysportpremierleague",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "tv",
      "satellites": [
       {
@@ -2071,7 +2072,7 @@
      "name_en": "SuperSport -3",
      "channel_id": "supersport3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "tv",
      "satellites": [
       {
@@ -2236,7 +2237,7 @@
      "name_en": "TNT Sports 1",
      "channel_id": "tntsports1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -2462,7 +2463,7 @@
      "name_en": "V Sport Premier League",
      "channel_id": "vsportpremierleague",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "tv",
      "satellites": [
       {
@@ -2588,7 +2589,7 @@
      "name_en": null,
      "channel_id": "arenapremium1bih",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -2694,7 +2695,7 @@
      "name_en": null,
      "channel_id": "arenasport1hrv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -2904,7 +2905,7 @@
      "name_en": null,
      "channel_id": "arenasport1slo",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -3112,7 +3113,7 @@
      "name_en": null,
      "channel_id": "dazn1spa",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -3279,7 +3280,7 @@
      "name_en": null,
      "channel_id": "idmantv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -3449,7 +3450,7 @@
      "name_en": null,
      "channel_id": "setantasports1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -3595,7 +3596,7 @@
      "name_en": null,
      "channel_id": "skysportuno",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -3744,7 +3745,7 @@
      "name_en": null,
      "channel_id": "spilertv1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -3870,7 +3871,7 @@
      "name_en": null,
      "channel_id": "sport1amos",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -4016,7 +4017,7 @@
      "name_en": null,
      "channel_id": "starsportsselect1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -4122,7 +4123,7 @@
      "name_en": null,
      "channel_id": "supersportmximo1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -4313,7 +4314,7 @@
      "name_en": null,
      "channel_id": "vsportpremium",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عصام الشوالي",
      "kind": "discovered",
      "satellites": [
       {
@@ -5904,7 +5905,7 @@
      "name_en": null,
      "channel_id": "arenasport2hrv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "tv",
      "satellites": [
       {
@@ -6070,7 +6071,7 @@
      "name_en": null,
      "channel_id": "dazn1ita",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "tv",
      "satellites": [
       {
@@ -6220,7 +6221,7 @@
      "name_en": "Digi Sport 4",
      "channel_id": "digisport4",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "tv",
      "satellites": [
       {
@@ -6452,7 +6453,7 @@
      "name_en": "Eleven Sports 2",
      "channel_id": "elevensports2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "tv",
      "satellites": [
       {
@@ -6679,7 +6680,7 @@
      "name_en": null,
      "channel_id": "mtvurheilu1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "tv",
      "satellites": [
       {
@@ -6781,7 +6782,7 @@
      "name_en": "MAX Sport 3",
      "channel_id": "maxsport3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "tv",
      "satellites": [
       {
@@ -6964,7 +6965,7 @@
      "name_en": null,
      "channel_id": "primasport4",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "tv",
      "satellites": [
       {
@@ -7154,7 +7155,7 @@
      "name_en": "Sport TV 1",
      "channel_id": "sporttv1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "tv",
      "satellites": [
       {
@@ -7319,7 +7320,7 @@
      "name_en": "Tring Sport 1",
      "channel_id": "tringsport1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "tv",
      "satellites": [
       {
@@ -7462,7 +7463,7 @@
      "name_en": null,
      "channel_id": "arenapremium2bih",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "discovered",
      "satellites": [
       {
@@ -7585,7 +7586,7 @@
      "name_en": null,
      "channel_id": "arenasport2srb",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "discovered",
      "satellites": [
       {
@@ -7692,7 +7693,7 @@
      "name_en": null,
      "channel_id": "kanal1sport",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "discovered",
      "satellites": [
       {
@@ -7875,7 +7876,7 @@
      "name_en": null,
      "channel_id": "magentasport1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "discovered",
      "satellites": [
       {
@@ -7957,7 +7958,7 @@
      "name_en": null,
      "channel_id": "matchfutbol1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "discovered",
      "satellites": [
       {
@@ -8123,7 +8124,7 @@
      "name_en": null,
      "channel_id": "one2hd",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "discovered",
      "satellites": [
       {
@@ -8224,7 +8225,7 @@
      "name_en": null,
      "channel_id": "premiersport1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "discovered",
      "satellites": [
       {
@@ -8371,7 +8372,7 @@
      "name_en": null,
      "channel_id": "sport1cze",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "discovered",
      "satellites": [
       {
@@ -8623,7 +8624,7 @@
      "name_en": null,
      "channel_id": "supersportfootball",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "discovered",
      "satellites": [
       {
@@ -8750,7 +8751,7 @@
      "name_en": null,
      "channel_id": "truepremierfootball3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "discovered",
      "satellites": [
       {
@@ -8873,7 +8874,7 @@
      "name_en": null,
      "channel_id": "unite8sports1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "discovered",
      "satellites": [
       {
@@ -8975,7 +8976,7 @@
      "name_en": null,
      "channel_id": "stc-tv",
      "platform": "stc tv",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "app",
      "satellites": [
       {
@@ -9037,7 +9038,7 @@
      "name_en": null,
      "channel_id": "starzplay-admn",
      "platform": "StarzPlay",
-     "commentator": null,
+     "commentator": "أحمد الخير",
      "kind": "app",
      "satellites": [
       {
@@ -11624,7 +11625,7 @@
      "name_en": null,
      "channel_id": "shahid",
      "platform": "شاهد",
-     "commentator": null,
+     "commentator": "محمد الخامسي",
      "kind": "app",
      "satellites": [
       {
@@ -12990,7 +12991,7 @@
      "name_en": null,
      "channel_id": "arenapremium1srb",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "tv",
      "satellites": [
       {
@@ -13218,7 +13219,7 @@
      "name_en": "Canal+ Extra 1",
      "channel_id": "canalextra1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "tv",
      "satellites": [
       {
@@ -13346,7 +13347,7 @@
      "name_en": "Diema Sport 2",
      "channel_id": "diemasport2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "tv",
      "satellites": [
       {
@@ -13535,7 +13536,7 @@
      "name_en": "Novasports Premier League",
      "channel_id": "novasportspremierleague",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "tv",
      "satellites": [
       {
@@ -13661,7 +13662,7 @@
      "name_en": "Sky Sport Austria 2",
      "channel_id": "skysportaustria2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "tv",
      "satellites": [
       {
@@ -13810,7 +13811,7 @@
      "name_en": "Sky Sport Premier League",
      "channel_id": "skysportpremierleague",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "tv",
      "satellites": [
       {
@@ -14000,7 +14001,7 @@
      "name_en": "SuperSport -3",
      "channel_id": "supersport3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "tv",
      "satellites": [
       {
@@ -14165,7 +14166,7 @@
      "name_en": "V Sport Premier League",
      "channel_id": "vsportpremierleague",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "tv",
      "satellites": [
       {
@@ -14483,7 +14484,7 @@
      "name_en": "beIN Sports MENA 1",
      "channel_id": "beinsports1",
      "platform": null,
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "tv",
      "satellites": [
       {
@@ -14680,7 +14681,7 @@
      "name_en": null,
      "channel_id": "arenapremium1bih",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -14786,7 +14787,7 @@
      "name_en": null,
      "channel_id": "arenapremium1slo",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -14936,7 +14937,7 @@
      "name_en": null,
      "channel_id": "arenasport1hrv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -15146,7 +15147,7 @@
      "name_en": null,
      "channel_id": "crtvsportshd",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -15252,7 +15253,7 @@
      "name_en": null,
      "channel_id": "dazn1spa",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -15419,7 +15420,7 @@
      "name_en": null,
      "channel_id": "premiersports1uk",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -15565,7 +15566,7 @@
      "name_en": null,
      "channel_id": "setantasports1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -15711,7 +15712,7 @@
      "name_en": null,
      "channel_id": "skysportuno",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -15860,7 +15861,7 @@
      "name_en": null,
      "channel_id": "spilertv1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -15986,7 +15987,7 @@
      "name_en": null,
      "channel_id": "sport1amos",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -16132,7 +16133,7 @@
      "name_en": null,
      "channel_id": "sportytv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -16384,7 +16385,7 @@
      "name_en": null,
      "channel_id": "starsportsselect1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -16490,7 +16491,7 @@
      "name_en": null,
      "channel_id": "supersportlaliga",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -16661,7 +16662,7 @@
      "name_en": null,
      "channel_id": "tvm",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -16767,7 +16768,7 @@
      "name_en": null,
      "channel_id": "vsportpremium",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -16893,7 +16894,7 @@
      "name_en": null,
      "channel_id": "ytv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "حسن العيدروس",
      "kind": "discovered",
      "satellites": [
       {
@@ -18034,7 +18035,7 @@
      "name_en": null,
      "channel_id": "arenapremium2srb",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -18285,7 +18286,7 @@
      "name_en": null,
      "channel_id": "arenapremium3srb",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -18495,7 +18496,7 @@
      "name_en": "Arena Sport 1 BIH",
      "channel_id": "arenasport1bih",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -18730,7 +18731,7 @@
      "name_en": null,
      "channel_id": "arenasport10hrv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -18839,7 +18840,7 @@
      "name_en": null,
      "channel_id": "arenasport3hrv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -19110,7 +19111,7 @@
      "name_en": "Nova Sports 2",
      "channel_id": "novasports2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -19258,7 +19259,7 @@
      "name_en": "NovaSports 4",
      "channel_id": "novasports4",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -19408,7 +19409,7 @@
      "name_en": null,
      "channel_id": "primasport4",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -19598,7 +19599,7 @@
      "name_en": "SuperSport -3",
      "channel_id": "supersport3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -19763,7 +19764,7 @@
      "name_en": "Viaplay Sport News",
      "channel_id": "viaplaysportnews",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -20001,7 +20002,7 @@
      "name_en": "beIN Sports MENA 3",
      "channel_id": "beinsports3",
      "platform": null,
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "tv",
      "satellites": [
       {
@@ -20156,7 +20157,7 @@
      "name_en": null,
      "channel_id": "dazn2spa",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "discovered",
      "satellites": [
       {
@@ -20306,7 +20307,7 @@
      "name_en": null,
      "channel_id": "novasportbul",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "discovered",
      "satellites": [
       {
@@ -20439,7 +20440,7 @@
      "name_en": null,
      "channel_id": "setantasports2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "discovered",
      "satellites": [
       {
@@ -20565,7 +20566,7 @@
      "name_en": null,
      "channel_id": "skysport257",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "discovered",
      "satellites": [
       {
@@ -20674,7 +20675,7 @@
      "name_en": null,
      "channel_id": "skysportmixger",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "discovered",
      "satellites": [
       {
@@ -20804,7 +20805,7 @@
      "name_en": null,
      "channel_id": "sport1amos",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "discovered",
      "satellites": [
       {
@@ -20950,7 +20951,7 @@
      "name_en": null,
      "channel_id": "sport4amos",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "discovered",
      "satellites": [
       {
@@ -21179,7 +21180,7 @@
      "name_en": null,
      "channel_id": "starsportsselect2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "discovered",
      "satellites": [
       {
@@ -21309,7 +21310,7 @@
      "name_en": null,
      "channel_id": "supersportfootball",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "discovered",
      "satellites": [
       {
@@ -21436,7 +21437,7 @@
      "name_en": null,
      "channel_id": "supersportvariety1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "discovered",
      "satellites": [
       {
@@ -21546,7 +21547,7 @@
      "name_en": null,
      "channel_id": null,
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": null,
      "satellites": [],
      "sources": [
@@ -21564,7 +21565,7 @@
      "name_en": null,
      "channel_id": "vsportfootball",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "عبدالله الغامدي",
      "kind": "discovered",
      "satellites": [
       {
@@ -22649,7 +22650,7 @@
      "name_en": null,
      "channel_id": "arenapremium5srb",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "tv",
      "satellites": [
       {
@@ -22860,7 +22861,7 @@
      "name_en": null,
      "channel_id": "arenasport5hrv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "tv",
      "satellites": [
       {
@@ -22990,7 +22991,7 @@
      "name_en": "CANAL+ EXTRA 3",
      "channel_id": "canalextra3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "tv",
      "satellites": [
       {
@@ -23116,7 +23117,7 @@
      "name_en": null,
      "channel_id": "dazn4por",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "tv",
      "satellites": [
       {
@@ -23242,7 +23243,7 @@
      "name_en": "Match4",
      "channel_id": "match4",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "tv",
      "satellites": [
       {
@@ -23595,7 +23596,7 @@
      "name_en": "Novasports Start",
      "channel_id": "novasportsstart",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "tv",
      "satellites": [
       {
@@ -23786,7 +23787,7 @@
      "name_en": "Sky Sport Max",
      "channel_id": "skysportmax",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "tv",
      "satellites": [
       {
@@ -24241,7 +24242,7 @@
      "name_en": "beIN Sports MENA 4",
      "channel_id": "beinsports4",
      "platform": null,
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "tv",
      "satellites": [
       {
@@ -24387,7 +24388,7 @@
      "name_en": null,
      "channel_id": "dazn3spa",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "discovered",
      "satellites": [
       {
@@ -24497,7 +24498,7 @@
      "name_en": null,
      "channel_id": "supersport5",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "discovered",
      "satellites": [
       {
@@ -24607,7 +24608,7 @@
      "name_en": null,
      "channel_id": "supersportfootballplus",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "discovered",
      "satellites": [
       {
@@ -24712,7 +24713,7 @@
      "name_en": null,
      "channel_id": "supersportmximo1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "discovered",
      "satellites": [
       {
@@ -24903,7 +24904,7 @@
      "name_en": null,
      "channel_id": "vsport1sverige",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "باسم الزير",
      "kind": "discovered",
      "satellites": [
       {
@@ -25551,7 +25552,7 @@
      "name_en": "beIN Sports MENA 9",
      "channel_id": "beinsports9",
      "platform": null,
-     "commentator": null,
+     "commentator": "منتصر الأزهري",
      "kind": "tv",
      "satellites": [
       {
@@ -25833,29 +25834,6 @@
    ],
    "espn_id": "401882757",
    "satellites_source": "channels.json + match_channels + fixtures.json"
-  },
-  {
-   "game_id": "espn-401879200",
-   "espn_id": "401879200",
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Liverpool",
-   "away": "Tottenham Hotspur",
-   "home_ar": "ليفربول",
-   "away_ar": "توتنهام",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-   "kickoff": "2026-12-19T17:30:00+00:00",
-   "status": "scheduled",
-   "home_score": 0,
-   "away_score": 0,
-   "venue": "Anfield",
-   "venue_ar": "أنفيلد",
-   "channel": null,
-   "source": "espn",
-   "channels": [],
-   "channels_updated_at": "2026-12-19T01:15:18Z"
   },
   {
    "game_id": 4876356,
@@ -26990,8 +26968,8 @@
    "away_ar": "أهلي طرابلس",
    "kickoff": "2026-12-19T18:00:00+02:00",
    "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 0,
+   "away_score": 0,
    "channel": "beIN SPORTS 6",
    "channel_ar": "بي إن سبورت 6",
    "channel_en": "beIN Sports MENA 6",
@@ -27712,7 +27690,10 @@
     "goals_against": 1,
     "rows_in_table": 57
    },
-   "satellites_source": "channels.json + match_channels + fixtures.json"
+   "satellites_source": "channels.json + match_channels + fixtures.json",
+   "espn_id": "401932117",
+   "source": "espn",
+   "venue_ar_source": "match_previews.json"
   },
   {
    "game_id": 4886721,
@@ -28174,367 +28155,6 @@
    "satellites_source": "channels.json + match_channels + fixtures.json"
   },
   {
-   "game_id": "espn-401932117",
-   "espn_id": "401932117",
-   "competition": "CAF Confederation Cup",
-   "competition_ar": "كأس الكونفدرالية الأفريقية",
-   "country_ar": "أفريقيا",
-   "home": "Durban City",
-   "away": "Al Ahli Tripoli",
-   "home_ar": "ديربان سيتي",
-   "away_ar": "أهلي طرابلس",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22348.png",
-   "away_logo": null,
-   "kickoff": "2026-12-19T19:00:00+00:00",
-   "status": "scheduled",
-   "home_score": 0,
-   "away_score": 0,
-   "venue": "11 June Stadium",
-   "venue_ar": null,
-   "channel": "بي إن سبورت 6",
-   "source": "espn",
-   "channels": [
-    {
-     "name": "بي إن سبورت 6",
-     "name_ar": "بي إن سبورت 6",
-     "name_en": "beIN Sports MENA 6",
-     "channel_id": "beinsports6",
-     "platform": null,
-     "commentator": "محمد بركات",
-     "kind": "tv",
-     "satellites": [
-      {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": "beIN Sports 6 HD",
-       "transponder_id": "eutelsat-8-west-b-110542h",
-       "primary": true,
-       "verified": true,
-       "source": "fixtures.json+channels.json+match_channels",
-       "sources": [
-        "fixtures.json"
-       ],
-       "tp": "11054 H 27500"
-      },
-      {
-       "satellite": "Es'hail 2",
-       "position": "26.0E",
-       "frequency": 11386.5,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Irdeto 2 VideoGuard",
-       "service_name": "beIN Sports 6 HD",
-       "transponder_id": "es-hail-2-113865v",
-       "primary": false,
-       "verified": true,
-       "source": "fixtures.json+channels.json",
-       "sources": [
-        "fixtures.json"
-       ],
-       "tp": "11386.5 V 27500"
-      },
-      {
-       "satellite": "Es'hail 2",
-       "position": "26.0E",
-       "frequency": 11390.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": false,
-       "verified": true,
-       "source": "fixtures.json+channels.json+match_channels",
-       "sources": [
-        "fixtures.json"
-       ],
-       "tp": "11390 V 27500"
-      },
-      {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11013.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": true,
-       "verified": false,
-       "source": "channels.json",
-       "sources": [
-        "KingOfSat",
-        "LyngSat",
-        "bein.com/en/frequencies",
-        "channels.json",
-        "cne-eg.com beIN tuning page"
-       ],
-       "tp": "11013 H 27500"
-      },
-      {
-       "satellite": "Eutelsat 8 West B",
-       "position": "8.0W",
-       "frequency": 11054.2,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2",
-       "encryption": "Irdeto 2 VideoGuard",
-       "service_name": "beIN Sports 6 HD",
-       "transponder_id": "eutelsat-8-west-b-110542h",
-       "primary": true,
-       "verified": false,
-       "source": "channels.json",
-       "sources": [
-        "channels.json",
-        "https://en.kingofsat.net/pos-26E",
-        "https://en.kingofsat.net/pos-8W",
-        "sat_frequencies:beIN Sports 6 HD"
-       ],
-       "tp": "11054.2 H 27500"
-      },
-      {
-       "satellite": "Badr 8",
-       "position": "26.0E",
-       "frequency": 11390.0,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": null,
-       "standard": null,
-       "encryption": null,
-       "service_name": null,
-       "transponder_id": null,
-       "primary": false,
-       "verified": false,
-       "source": "channels.json",
-       "sources": [
-        "channels.json",
-        "goal",
-        "live-feed.net/tv-guide (A7Sats)",
-        "liveonsat",
-        "sofascore",
-        "telegram_image",
-        "ysscores"
-       ],
-       "tp": "11390 V 27500"
-      },
-      {
-       "satellite": "Es'hail 2",
-       "position": "26.0E",
-       "frequency": 10810.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": false,
-       "verified": false,
-       "source": "channels.json",
-       "sources": [
-        "KingOfSat",
-        "bein.com/en/frequencies",
-        "channels.json",
-        "cne-eg.com beIN tuning page"
-       ],
-       "tp": "10810 H 27500"
-      },
-      {
-       "satellite": "Eutelsat 7 West A",
-       "position": "7.3W",
-       "frequency": 12245.2,
-       "polarity": "V",
-       "symbol_rate": 27500,
-       "fec": "2/3",
-       "standard": "DVB-S2 8PSK",
-       "encryption": "encrypted",
-       "service_name": null,
-       "transponder_id": null,
-       "primary": false,
-       "verified": false,
-       "source": "channels.json",
-       "sources": [
-        "KingOfSat https://en.kingofsat.net/pos-7.0W (read 2026-12-13T09:20:00Z): KingOfSat 7.0W: 12245.20 V 27500 2/3 lists beIN Sport 1 HD and beIN Sport 2 HD",
-        "channels.json"
-       ],
-       "tp": "12245.2 V 27500"
-      },
-      {
-       "satellite": "Nilesat 201",
-       "position": "7.0W",
-       "frequency": 11054.0,
-       "polarity": "H",
-       "symbol_rate": 27500,
-       "fec": null,
-       "standard": null,
-       "encryption": null,
-       "service_name": null,
-       "transponder_id": null,
-       "primary": false,
-       "verified": false,
-       "source": "channels.json",
-       "sources": [
-        "channels.json",
-        "goal",
-        "live-feed.net/tv-guide (A7Sats)",
-        "liveonsat",
-        "sofascore",
-        "telegram_image",
-        "ysscores"
-       ],
-       "tp": "11054 H 27500"
-      }
-     ],
-     "sources": [
-      "channels.json",
-      "fixtures.json",
-      "match_channels",
-      "ysscores"
-     ],
-     "source": "channels.json + fixtures.json + match_channels + ysscores",
-     "field_sources": {
-      "name": "fixtures.json/worker",
-      "satellites": "channels.json + match_channels + fixtures.json",
-      "satellites.fields": "source+sources على كل سطر قمر"
-     }
-    }
-   ],
-   "commentators": [
-    "محمد بركات"
-   ],
-   "satellites": [
-    {
-     "satellite": "Eutelsat 8 West B",
-     "position": "8.0W",
-     "frequency": 11054.0,
-     "polarity": "H",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "encryption": "encrypted",
-     "service_name": "beIN Sports 6 HD",
-     "transponder_id": "eutelsat-8-west-b-110542h",
-     "primary": true,
-     "source": "fixtures.json"
-    },
-    {
-     "satellite": "Es'hail 2",
-     "position": "26.0E",
-     "frequency": 11386.5,
-     "polarity": "V",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2",
-     "encryption": "Irdeto 2 VideoGuard",
-     "service_name": "beIN Sports 6 HD",
-     "transponder_id": "es-hail-2-113865v",
-     "primary": false,
-     "source": "fixtures.json"
-    },
-    {
-     "satellite": "Es'hail-2",
-     "position": "26.0E",
-     "frequency": 11390.0,
-     "polarity": "V",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "encryption": "encrypted",
-     "service_name": null,
-     "transponder_id": null,
-     "primary": false,
-     "source": "fixtures.json"
-    },
-    {
-     "sat": "Eutelsat 8 West B 8.0W",
-     "tp": "11013 H 27500",
-     "satellite": "Eutelsat 8 West B",
-     "position": "8.0W",
-     "frequency": 11013.0,
-     "polarity": "H",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "source": "channels.json"
-    },
-    {
-     "sat": "Eutelsat 8 West B 8.0W",
-     "tp": "11054.2 H 27500",
-     "satellite": "Eutelsat 8 West B",
-     "position": "8.0W",
-     "frequency": 11054.2,
-     "polarity": "H",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2",
-     "source": "channels.json"
-    },
-    {
-     "sat": "Badr 8 26.0E",
-     "tp": "11390 V 27500",
-     "satellite": "Badr 8",
-     "position": "26.0E",
-     "frequency": 11390.0,
-     "polarity": "V",
-     "symbol_rate": 27500,
-     "fec": null,
-     "standard": null,
-     "source": "channels.json"
-    },
-    {
-     "sat": "Es'hail 2 26.0E",
-     "tp": "10810 H 27500",
-     "satellite": "Es'hail 2",
-     "position": "26.0E",
-     "frequency": 10810.0,
-     "polarity": "H",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "source": "channels.json"
-    },
-    {
-     "sat": "Eutelsat 7 West A 7.3W",
-     "tp": "12245.2 V 27500",
-     "satellite": "Eutelsat 7 West A",
-     "position": "7.3W",
-     "frequency": 12245.2,
-     "polarity": "V",
-     "symbol_rate": 27500,
-     "fec": "2/3",
-     "standard": "DVB-S2 8PSK",
-     "source": "channels.json"
-    },
-    {
-     "sat": "Nilesat 201 7.0W",
-     "tp": "11054 H 27500",
-     "satellite": "Nilesat 201",
-     "position": "7.0W",
-     "frequency": 11054.0,
-     "polarity": "H",
-     "symbol_rate": 27500,
-     "fec": null,
-     "standard": null,
-     "source": "channels.json"
-    }
-   ],
-   "channels_updated_at": "2026-12-19T01:15:18Z",
-   "satellites_source": "channels.json + match_channels + fixtures.json"
-  },
-  {
    "game_id": 4732585,
    "competition": "Serie A",
    "competition_ar": "الدوري الإيطالي",
@@ -28573,7 +28193,7 @@
      "name_en": null,
      "channel_id": "arenapremium2srb",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -28824,7 +28444,7 @@
      "name_en": null,
      "channel_id": "arenasport2hrv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -28990,7 +28610,7 @@
      "name_en": null,
      "channel_id": "dazn1ita",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -29140,7 +28760,7 @@
      "name_en": "Digi Sport 3",
      "channel_id": "digisport3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -29368,7 +28988,7 @@
      "name_en": "Eleven Sports 1",
      "channel_id": "elevensports1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -29551,7 +29171,7 @@
      "name_en": null,
      "channel_id": "mtvurheilu1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -29653,7 +29273,7 @@
      "name_en": "Match4",
      "channel_id": "match4",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -30006,7 +29626,7 @@
      "name_en": "MAX Sport 3",
      "channel_id": "maxsport3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -30189,7 +29809,7 @@
      "name_en": null,
      "channel_id": "primasport3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -30441,7 +30061,7 @@
      "name_en": "Sport TV 1",
      "channel_id": "sporttv1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -30606,7 +30226,7 @@
      "name_en": "Tring Sport 1",
      "channel_id": "tringsport1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "tv",
      "satellites": [
       {
@@ -30749,7 +30369,7 @@
      "name_en": null,
      "channel_id": "arenapremium2bih",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -30872,7 +30492,7 @@
      "name_en": null,
      "channel_id": "arenasport1slo",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -31080,7 +30700,7 @@
      "name_en": null,
      "channel_id": "go3sport1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -31290,7 +30910,7 @@
      "name_en": null,
      "channel_id": "kanal1sport",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -31473,7 +31093,7 @@
      "name_en": null,
      "channel_id": "magentasport1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -31555,7 +31175,7 @@
      "name_en": null,
      "channel_id": "matchfutbol1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -31721,7 +31341,7 @@
      "name_en": null,
      "channel_id": "premiersport1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -31868,7 +31488,7 @@
      "name_en": null,
      "channel_id": "sport1cze",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -32120,7 +31740,7 @@
      "name_en": null,
      "channel_id": "sport4amos",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -32349,7 +31969,7 @@
      "name_en": null,
      "channel_id": "supersportfootball",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -32476,7 +32096,7 @@
      "name_en": null,
      "channel_id": "supersportmximo1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -32667,7 +32287,7 @@
      "name_en": null,
      "channel_id": "truepremierfootball3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -32790,7 +32410,7 @@
      "name_en": null,
      "channel_id": "unite8sports1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "discovered",
      "satellites": [
       {
@@ -32892,7 +32512,7 @@
      "name_en": null,
      "channel_id": "stc-tv",
      "platform": "stc tv",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "app",
      "satellites": [
       {
@@ -32954,7 +32574,7 @@
      "name_en": null,
      "channel_id": "starzplay-admn",
      "platform": "StarzPlay",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "app",
      "satellites": [
       {
@@ -34066,8 +33686,8 @@
    "away_ar": "توتنهام",
    "kickoff": "2026-12-19T19:30:00+02:00",
    "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 0,
+   "away_score": 0,
    "channel": "beIN SPORTS 1",
    "channel_ar": "بي إن سبورت 1",
    "channel_en": "beIN Sports MENA 1",
@@ -34648,7 +34268,10 @@
     "source": "sportmonks"
    },
    "goals": [],
-   "satellites_source": "channels.json + match_channels + fixtures.json"
+   "satellites_source": "channels.json + match_channels + fixtures.json",
+   "espn_id": "401879200",
+   "source": "espn",
+   "commentator_source": "x:@mi2040mim (post 2133906320545685590)"
   },
   {
    "game_id": 4750745,
@@ -35283,7 +34906,7 @@
      "name_en": null,
      "channel_id": "shahid",
      "platform": "شاهد",
-     "commentator": null,
+     "commentator": "محمد حسين",
      "kind": "app",
      "satellites": [
       {
@@ -37016,7 +36639,7 @@
      "name_en": "Arena 4",
      "channel_id": "arena4",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "tv",
      "satellites": [
       {
@@ -37138,7 +36761,7 @@
      "name_en": null,
      "channel_id": "arenapremium2srb",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "tv",
      "satellites": [
       {
@@ -37389,7 +37012,7 @@
      "name_en": "Digi Sport 2",
      "channel_id": "digisport2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "tv",
      "satellites": [
       {
@@ -37662,7 +37285,7 @@
      "name_en": "Eleven Sports 1",
      "channel_id": "elevensports1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "tv",
      "satellites": [
       {
@@ -37845,7 +37468,7 @@
      "name_en": null,
      "channel_id": "mtvurheilu1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "tv",
      "satellites": [
       {
@@ -37947,7 +37570,7 @@
      "name_en": "MAX Sport 3",
      "channel_id": "maxsport3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "tv",
      "satellites": [
       {
@@ -38130,7 +37753,7 @@
      "name_en": "Prima Sport 2",
      "channel_id": "primasport2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "tv",
      "satellites": [
       {
@@ -38442,7 +38065,7 @@
      "name_en": "Sky Sport Arena",
      "channel_id": "skysportarena",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "tv",
      "satellites": [
       {
@@ -38695,7 +38318,7 @@
      "name_en": "Sport TV 3",
      "channel_id": "sporttv3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "tv",
      "satellites": [
       {
@@ -38841,7 +38464,7 @@
      "name_en": "Tring Sport 1",
      "channel_id": "tringsport1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "tv",
      "satellites": [
       {
@@ -38984,7 +38607,7 @@
      "name_en": "Ziggo Sport 2",
      "channel_id": "ziggosport2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -39252,7 +38875,7 @@
      "name_en": null,
      "channel_id": "arenapremium2bih",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -39375,7 +38998,7 @@
      "name_en": null,
      "channel_id": "arenasport1hrv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -39585,7 +39208,7 @@
      "name_en": null,
      "channel_id": "arenasport1slo",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -39793,7 +39416,7 @@
      "name_en": null,
      "channel_id": "go3sport2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -39899,7 +39522,7 @@
      "name_en": null,
      "channel_id": "kanal1sport",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -40082,7 +39705,7 @@
      "name_en": null,
      "channel_id": "magentasport1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -40164,7 +39787,7 @@
      "name_en": null,
      "channel_id": "matchfutbol1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -40330,7 +39953,7 @@
      "name_en": null,
      "channel_id": "one2hd",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -40431,7 +40054,7 @@
      "name_en": null,
      "channel_id": "premiersport1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -40578,7 +40201,7 @@
      "name_en": null,
      "channel_id": "qazsport",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -40780,7 +40403,7 @@
      "name_en": null,
      "channel_id": "skysport251",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -40842,7 +40465,7 @@
      "name_en": null,
      "channel_id": "skysportuno",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -40991,7 +40614,7 @@
      "name_en": null,
      "channel_id": "sport1cze",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -41243,7 +40866,7 @@
      "name_en": null,
      "channel_id": "supersportfootball",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -41370,7 +40993,7 @@
      "name_en": null,
      "channel_id": "supersportmximo1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -41561,7 +41184,7 @@
      "name_en": null,
      "channel_id": "truepremierfootball3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -41684,7 +41307,7 @@
      "name_en": null,
      "channel_id": "unite8sports1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "discovered",
      "satellites": [
       {
@@ -41786,7 +41409,7 @@
      "name_en": null,
      "channel_id": "stc-tv",
      "platform": "stc tv",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "app",
      "satellites": [
       {
@@ -41848,7 +41471,7 @@
      "name_en": null,
      "channel_id": "starzplay-admn",
      "platform": "StarzPlay",
-     "commentator": null,
+     "commentator": "فارس عوض",
      "kind": "app",
      "satellites": [
       {
@@ -43536,7 +43159,7 @@
      "name_en": null,
      "channel_id": "arenapremium1srb",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "tv",
      "satellites": [
       {
@@ -43764,7 +43387,7 @@
      "name_en": "CANAL+ SPORT 6",
      "channel_id": "canalsport6",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "tv",
      "satellites": [
       {
@@ -43976,7 +43599,7 @@
      "name_en": null,
      "channel_id": "dazn1ita",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "tv",
      "satellites": [
       {
@@ -44126,7 +43749,7 @@
      "name_en": "Magenta Sport 3 League",
      "channel_id": "magentasport3league",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "tv",
      "satellites": [
       {
@@ -44276,7 +43899,7 @@
      "name_en": "MAX Sport 4",
      "channel_id": "maxsport4",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "tv",
      "satellites": [
       {
@@ -44527,7 +44150,7 @@
      "name_en": null,
      "channel_id": "onehd",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "tv",
      "satellites": [
       {
@@ -44697,7 +44320,7 @@
      "name_en": null,
      "channel_id": "ssport",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "tv",
      "satellites": [
       {
@@ -44888,7 +44511,7 @@
      "name_en": "SuperSport -2",
      "channel_id": "supersport2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "tv",
      "satellites": [
       {
@@ -45528,7 +45151,7 @@
      "name_en": null,
      "channel_id": "arenapremium3bih",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "discovered",
      "satellites": [
       {
@@ -45779,7 +45402,7 @@
      "name_en": null,
      "channel_id": "go3sport1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "discovered",
      "satellites": [
       {
@@ -45989,7 +45612,7 @@
      "name_en": null,
      "channel_id": "idmantv",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "discovered",
      "satellites": [
       {
@@ -46159,7 +45782,7 @@
      "name_en": null,
      "channel_id": "matchfutbol2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "discovered",
      "satellites": [
       {
@@ -46351,7 +45974,7 @@
      "name_en": null,
      "channel_id": "nwsport3",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "discovered",
      "satellites": [
       {
@@ -46457,7 +46080,7 @@
      "name_en": null,
      "channel_id": "novasport4cz",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "discovered",
      "satellites": [
       {
@@ -46668,7 +46291,7 @@
      "name_en": null,
      "channel_id": "setantasports1",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "discovered",
      "satellites": [
       {
@@ -46814,7 +46437,7 @@
      "name_en": null,
      "channel_id": "spilertv2",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "discovered",
      "satellites": [
       {
@@ -46985,7 +46608,7 @@
      "name_en": null,
      "channel_id": "sportklub1slo",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "discovered",
      "satellites": [
       {
@@ -47156,7 +46779,7 @@
      "name_en": null,
      "channel_id": "supersportlaliga",
      "platform": "unknown",
-     "commentator": null,
+     "commentator": "علي سعيد الكعبي",
      "kind": "discovered",
      "satellites": [
       {
@@ -47375,7 +46998,7 @@
      "name_en": null,
      "channel_id": "stc-tv",
      "platform": "stc tv",
-     "commentator": null,
+     "commentator": "محمد الشامسي",
      "kind": "app",
      "satellites": [
       {
@@ -47607,7 +47230,10 @@
      "source": "channels.json"
     }
    ],
-   "satellites_source": "channels.json + match_channels + fixtures.json"
+   "satellites_source": "channels.json + match_channels + fixtures.json",
+   "commentator": "محمد الشامسي",
+   "commentator_ar": "محمد الشامسي",
+   "commentator_source": "ys:ysscores"
   },
   {
    "game_id": 4750744,
@@ -48247,7 +47873,7 @@
      "name_en": null,
      "channel_id": "stc-tv",
      "platform": "stc tv",
-     "commentator": null,
+     "commentator": "أحمد الحامد",
      "kind": "app",
      "satellites": [
       {
@@ -48479,7 +48105,10 @@
      "source": "channels.json"
     }
    ],
-   "satellites_source": "channels.json + match_channels + fixtures.json"
+   "satellites_source": "channels.json + match_channels + fixtures.json",
+   "commentator": "أحمد الحامد",
+   "commentator_ar": "أحمد الحامد",
+   "commentator_source": "ys:ysscores"
   },
   {
    "game_id": 4741942,
@@ -52203,7 +51832,7 @@
      "name_en": "MBC Shahid Sports",
      "channel_id": "shahid",
      "platform": "شاهد",
-     "commentator": null,
+     "commentator": "أحمد إبراهيم",
      "kind": "app",
      "satellites": [
       {
@@ -52496,7 +52125,9 @@
      "source": "channels.json"
     }
    ],
-   "satellites_source": "channels.json + match_channels + fixtures.json"
+   "satellites_source": "channels.json + match_channels + fixtures.json",
+   "commentator_ar": "أحمد إبراهيم",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4732587,
@@ -52521,7 +52152,7 @@
      "name_en": null,
      "channel_id": "stc-tv",
      "platform": "stc tv",
-     "commentator": null,
+     "commentator": "فيصل الهندي",
      "kind": "app",
      "satellites": [
       {
@@ -52621,7 +52252,9 @@
      "source": "channels.json"
     }
    ],
-   "satellites_source": "channels.json + match_channels + fixtures.json"
+   "satellites_source": "channels.json + match_channels + fixtures.json",
+   "commentator_ar": "فيصل الهندي",
+   "commentator_ar_source": "worker:match_center"
   },
   {
    "game_id": 4750746,
@@ -57973,25 +57606,6 @@
    "venue_ar": "ملعب توتنهام هوتسبير",
    "channel": null,
    "source": "espn",
-   "channels": [],
-   "channels_updated_at": "2026-12-19T01:15:18Z"
-  },
-  {
-   "game_id": 4741932,
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Tottenham",
-   "away": "Bournemouth",
-   "home_ar": "توتنهام",
-   "away_ar": "بورنموث",
-   "kickoff": "2026-12-26T17:00:00+02:00",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "channel": null,
-   "venue": "Tottenham Hotspur Stadium",
-   "venue_ar": "ملعب توتنهام هوتسبير",
    "channels": [],
    "channels_updated_at": "2026-12-19T01:15:18Z",
    "field_sources": {
