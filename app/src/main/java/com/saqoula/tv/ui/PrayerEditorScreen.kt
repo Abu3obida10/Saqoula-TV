@@ -29,7 +29,6 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
@@ -101,12 +100,11 @@ fun PrayerEditorScreen(prayer: String, onBack: () -> Unit) {
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                     )
-                    Text(
+                    AutoSizeText(
                         text = note ?: "تنبيه قبل الصلاة · وقت الصلاة · الإقامة · الصوت",
                         color = Muted,
                         fontSize = 10.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
             }
@@ -333,12 +331,11 @@ private fun SoundPickRow(
                 maxLines = 1,
             )
             if (hint.isNotBlank()) {
-                Text(
+                AutoSizeText(
                     text = hint,
                     color = Muted,
                     fontSize = 10.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }
@@ -363,13 +360,11 @@ private fun EditorHint(text: String) {
 private fun EditorChip(label: String, selected: Boolean = false, onAction: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.S)
-    Text(
+    AutoSizeText(
         text = label,
         color = if (selected || focused) Gold else SoftWhite,
         fontSize = 13.sp,
         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
         modifier = Modifier
             .background(if (selected) Gold.copy(alpha = 0.20f) else CardNavyHigh, shape)
             .border(
