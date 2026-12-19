@@ -1,21 +1,168 @@
 {
- "updated_at": "2026-12-19T09:02:24+02:00",
- "window_hours": 72,
- "max_items": 400,
- "count": 700,
- "with_full_text": 147,
- "sources": [
-  {
-   "source": "كووورة",
-   "status": "ok",
-   "items": 20,
-   "url": "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick",
-   "tried": [
-    "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick"
-   ],
-   "error": null,
-   "skipped_old": 0,
-   "skipped_undated": 0
+  "updated_at": "2026-12-19T08:55:32+02:00",
+  "window_hours": 72,
+  "max_items": 400,
+  "count": 641,
+  "with_full_text": 147,
+  "sources": [
+    {
+      "source": "كووورة",
+      "status": "ok",
+      "items": 20,
+      "url": "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick",
+      "tried": [
+        "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick"
+      ],
+      "error": null,
+      "skipped_old": 0,
+      "skipped_undated": 0
+    },
+    {
+      "source": "يلا كورة",
+      "status": "ok",
+      "items": 87,
+      "url": "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar",
+      "tried": [
+        "https://www.yallakora.com/rss/1.0/news.aspx",
+        "https://news.google.com/rss/search?q=site:yallakora.com&hl=ar&gl=EG&ceid=EG:ar"
+      ],
+      "error": "ParseError: not well-formed (invalid token): line 8, column 18",
+      "skipped_old": 13,
+      "skipped_undated": 0
+    },
+    {
+      "source": "في الجول",
+      "status": "ok",
+      "items": 100,
+      "url": "https://news.google.com/rss/search?q=site:filgoal.com&hl=ar&gl=EG&ceid=EG:ar",
+      "tried": [
+        "https://www.filgoal.com/rss/news",
+        "https://news.google.com/rss/search?q=site:filgoal.com&hl=ar&gl=EG&ceid=EG:ar"
+      ],
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "skipped_old": 0,
+      "skipped_undated": 0
+    },
+    {
+      "source": "اليوم السابع",
+      "status": "ok",
+      "items": 91,
+      "url": "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar",
+      "tried": [
+        "https://youm7.com/rss/SectionRss?SectionID=298",
+        "https://news.google.com/rss/search?q=site:youm7.com&hl=ar&gl=EG&ceid=EG:ar"
+      ],
+      "error": null,
+      "skipped_old": 9,
+      "skipped_undated": 20
+    },
+    {
+      "source": "الجزيرة نت",
+      "status": "ok",
+      "items": 6,
+      "url": "https://www.aljazeera.net/rss",
+      "tried": [
+        "https://www.aljazeera.net/rss"
+      ],
+      "error": null,
+      "skipped_old": 0,
+      "skipped_undated": 0
+    },
+    {
+      "source": "بي بي سي عربي",
+      "status": "ok",
+      "items": 12,
+      "url": "https://feeds.bbci.co.uk/arabic/sport/rss.xml",
+      "tried": [
+        "https://feeds.bbci.co.uk/arabic/sport/rss.xml"
+      ],
+      "error": null,
+      "skipped_old": 12,
+      "skipped_undated": 0
+    },
+    {
+      "source": "سكاي سبورت عربي",
+      "status": "failed",
+      "items": 0,
+      "url": "https://news.google.com/rss/search?q=site:skysportsarabic.com&hl=ar&gl=EG&ceid=EG:ar",
+      "tried": [
+        "https://www.skysportsarabic.com/feed/",
+        "https://news.google.com/rss/search?q=site:skysportsarabic.com&hl=ar&gl=EG&ceid=EG:ar"
+      ],
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+      "skipped_old": 0,
+      "skipped_undated": 0
+    },
+    {
+      "source": "Marca",
+      "status": "ok",
+      "items": 69,
+      "url": "https://e00-marca.uecdn.es/rss/portada.xml",
+      "tried": [
+        "https://e00-marca.uecdn.es/rss/portada.xml"
+      ],
+      "error": null,
+      "skipped_old": 1,
+      "skipped_undated": 0
+    },
+    {
+      "source": "AS",
+      "status": "ok",
+      "items": 100,
+      "url": "https://news.google.com/rss/search?q=site:as.com&hl=es&gl=ES&ceid=ES:es",
+      "tried": [
+        "https://feeds.as.com/as/portada",
+        "https://news.google.com/rss/search?q=site:as.com&hl=es&gl=ES&ceid=ES:es"
+      ],
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "skipped_old": 0,
+      "skipped_undated": 0
+    },
+    {
+      "source": "ESPN",
+      "status": "failed",
+      "items": 0,
+      "url": null,
+      "tried": [
+        "https://www.espn.com/espn/rss/news"
+      ],
+      "error": "ParseError: mismatched tag: line 21, column 2",
+      "skipped_old": 0,
+      "skipped_undated": 0
+    },
+    {
+      "source": "Sky Sports",
+      "status": "ok",
+      "items": 19,
+      "url": "https://www.skysports.com/rss/12040",
+      "tried": [
+        "https://www.skysports.com/rss/12040"
+      ],
+      "error": null,
+      "skipped_old": 1,
+      "skipped_undated": 0
+    },
+    {
+      "source": "Fabrizio Romano",
+      "status": "ok",
+      "items": 31,
+      "url": "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en",
+      "tried": [
+        "https://nitter.net/FabrizioRomano/rss",
+        "https://news.google.com/rss/search?q=%22Fabrizio+Romano%22+transfer&hl=en&gl=US&ceid=US:en"
+      ],
+      "error": "HTTPError: HTTP Error 410: Gone",
+      "skipped_old": 69,
+      "skipped_undated": 0
+    }
+  ],
+  "categories": {
+    "مباراة": 161,
+    "خبر": 149,
+    "ميركاتو": 28,
+    "إصابة": 24,
+    "تصريح": 20,
+    "تحليل": 18
   },
   {
    "source": "يلا كورة",
