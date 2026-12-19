@@ -13,15 +13,25 @@ import com.saqoula.tv.data.FixtureSatellite
 private val satelliteNames: List<Pair<String, String>> = listOf(
     "nilesat" to "نايل سات",
     "badrsat" to "بدر سات",
+    "badr" to "بدر",
     "arabsat" to "عرب سات",
     "hotbird" to "هوت بيرد",
     "eutelsat" to "يوتلسات",
     "hellassat" to "هيلاس سات",
+    "hellas" to "هيلاس سات",
     "turksat" to "ترك سات",
     "intelsat" to "إنتل سات",
     "yamal" to "يامال",
     "astra" to "أسترا",
     "express" to "إكسبريس",
+    "eshail" to "إسهيل",
+    "amos" to "عاموس",
+    "azerspace" to "آزرسبيس",
+    "bulgariasat" to "بلغاريا سات",
+    "thaicom" to "ثايكوم",
+    "kazsat" to "كاز سات",
+    "dror" to "درور",
+    "hispasat" to "هسباسات",
 )
 
 /** آخر جزء في اسم القمر: الدرجة والاتجاه («7.0W»، «26.0E»). */

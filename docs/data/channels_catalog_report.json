@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-19T00:10:44Z",
+  "generated_at_utc": "2026-12-19T01:15:20Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -28,43 +28,72 @@
   },
   "catalog": {
     "channels": 946,
-    "kind_discovered": 182,
-    "with_frequency": 758,
-    "frequency_lines": 950,
+    "with_frequency": 942,
+    "frequency_lines": 2773,
     "kind_tv": 693,
-    "kind_both": 3,
-    "kind_terrestrial": 3,
+    "kind_discovered": 182,
     "app_only": 8,
-    "kind_app": 8
+    "kind_app": 8,
+    "kind_both": 3,
+    "kind_terrestrial": 3
   },
-  "satellites_covered": 32,
+  "satellites_covered": 50,
   "fixtures": {
-    "total": 75,
-    "with_channels": 67,
-    "with_satellites": 52,
-    "without_channels": 8,
-    "channel_entries": 83,
+    "total": 80,
+    "with_channels": 68,
+    "with_satellites": 56,
+    "without_channels": 12,
+    "channel_entries": 256,
     "matched_by_worker": {
+      "unmatched": 32,
       "exact": 45,
-      "unmatched": 28,
-      "fuzzy": 2
+      "fuzzy": 3
     },
     "without_channel_reasons": {
-      "worker_row_without_pairs": 5,
-      "no_worker_row": 3
+      "no_worker_row": 7,
+      "worker_row_without_pairs": 5
     }
   },
   "channels_resolution": {
-    "exact": 76,
-    "none": 7
+    "exact": 248,
+    "none": 7,
+    "ambiguous": 1
   },
   "without_channel": [
+    {
+      "home": "فانكوفر وايتكابس",
+      "away": "نيو إنجلاند ريفولوشن",
+      "kickoff": "2026-12-19T02:00:00+00:00",
+      "competition": "الدوري الأمريكي لكرة القدم",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
+    {
+      "home": "ليفربول",
+      "away": "توتنهام",
+      "kickoff": "2026-12-19T17:30:00+00:00",
+      "competition": "الدوري الإنجليزي",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
+    {
+      "home": "Athletic Club",
+      "away": "ريال بيتيس",
+      "kickoff": "2026-12-21T20:00:00+00:00",
+      "competition": "الدوري الإسباني",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
     {
       "home": "أستون فيلا",
       "away": "ليدز يونايتد",
       "kickoff": "2026-12-26T14:30:00+02:00",
       "competition": "الدوري الإنجليزي",
       "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
+    },
+    {
+      "home": "توتنهام",
+      "away": "بورنموث",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "competition": "الدوري الإنجليزي",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
     },
     {
       "home": "توتنهام",
@@ -118,6 +147,30 @@
   ],
   "unresolved_channel_names": [
     "الأردن الرياضية",
-    "Starz Play App"
-  ]
+    "Starz Play App",
+    "SuperSport Variety 2"
+  ],
+  "satellites_completed": {
+    "before": {
+      "channels": 946,
+      "with_satellites": 758,
+      "satellite_lines": 950,
+      "distinct_satellites": 28
+    },
+    "after": {
+      "channels": 946,
+      "with_satellites": 942,
+      "satellite_lines": 2773,
+      "distinct_satellites": 49
+    },
+    "sources": [
+      "channels_frequencies",
+      "channel_sat_map",
+      "match_channels",
+      "match_satellite",
+      "sat_frequencies",
+      "satellites"
+    ],
+    "note": "كل سطر قمر عليه source و sources؛ مفيش حذف لسطر موجود ولا اختراع قيمة."
+  }
 }

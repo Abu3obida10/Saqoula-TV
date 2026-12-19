@@ -77,7 +77,7 @@ object IptvRepository {
 
     const val MAX_CHANNELS = 1_500_000
     const val PAGE_SIZE = 200
-    const val MAX_SEARCH_HITS = 60_000
+    const val MAX_SEARCH_HITS = MAX_CHANNELS
     const val ALL_GROUPS = -1
 
     /** معرّف المصدر القديم (القائمة الواحدة اللي كانت على الجهاز). */
@@ -453,9 +453,11 @@ object IptvRepository {
     private fun search(dir: File, ids: Set<Int>?, query: String, start: Int, size: Int): IptvPage {
         val gids = DataInputStream(BufferedInputStream(FileInputStream(File(dir, GROUP_IDS)), 1 shl 16))
         val lines = LineStream(BufferedInputStream(FileInputStream(File(dir, DATA)), 1 shl 16))
-        val needle = query.lowercase(Locale.ROOT)
+        val wanted = query.trim()
+        val needle = wanted.lowercase(Locale.ROOT)
+        val queryTokens = IptvSearch.tokens(wanted)
         try {
-            val result = ArrayList<IptvChannel>(size)
+            val result = ArrayList<IptvChannel>(minOf(size, 4096))
             var matched = 0
             var hasMore = false
             var capped = false
@@ -468,7 +470,7 @@ object IptvRepository {
                 val line = lines.nextLine() ?: break
                 if (ids != null && !ids.contains(gid)) continue
                 val name = line.substringBefore('\t')
-                if (!name.lowercase(Locale.ROOT).contains(needle)) continue
+                if (!IptvSearch.matches(name, wanted, queryTokens)) continue
                 if (matched >= start) {
                     if (result.size >= size) {
                         hasMore = true

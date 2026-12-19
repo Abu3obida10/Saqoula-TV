@@ -994,6 +994,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                                             ChannelRow(
                                                 row = row,
                                                 showSource = selectedId == null,
+                                                sourceLabel = visible.firstOrNull { it.id == row.sourceId }?.name,
                                                 modifier = if (index == 0) {
                                                     Modifier.focusRequester(firstChannelFocus)
                                                 } else {
@@ -1297,6 +1298,7 @@ private fun ChannelRow(
     showSource: Boolean,
     modifier: Modifier = Modifier,
     onPlay: () -> Unit,
+    sourceLabel: String? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     Row(
@@ -1317,11 +1319,30 @@ private fun ChannelRow(
     ) {
         RemoteImage(url = row.channel.logo, size = IPTV_LOGO_SIZE, letter = row.channel.name)
         if (showSource) SourceBadge(slot = row.slot)
+        val meta = buildString {
+            if (showSource && !sourceLabel.isNullOrBlank()) {
+                append("#").append(row.slot).append(" ").append(sourceLabel)
+            }
+            val groupText = groupLabel(row.channel.group)
+            if (groupText.isNotBlank()) {
+                if (isNotEmpty()) append(" · ")
+                append(groupText)
+            }
+        }
+        if (meta.isNotBlank()) {
+            AutoSizeText(
+                text = refLtr(meta),
+                color = Gold,
+                fontSize = 10.sp,
+                modifier = Modifier.weight(0.45f),
+                expand = true
+            )
+        }
         AutoSizeText(
-            text = row.channel.name,
+            text = refLtr(row.channel.name),
             color = SoftWhite,
             fontSize = 12.sp,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(if (meta.isNotBlank()) 0.55f else 1f),
             expand = true
         )
         Box(

@@ -847,6 +847,12 @@ def main() -> int:
     )
     if report["fixtures"]:
         print("fixtures:", json.dumps(report["fixtures"], ensure_ascii=False))
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        import complete_satellites
+        complete_satellites.main(["--from-dir", args.from_dir] if args.from_dir else [])
+    except Exception as error:  # noqa: BLE001
+        print("complete_satellites:", error)
     return 0
 
 

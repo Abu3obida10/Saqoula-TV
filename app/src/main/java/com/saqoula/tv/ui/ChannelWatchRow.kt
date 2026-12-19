@@ -238,7 +238,7 @@ private fun playerRequestOf(
     hit: ChannelHit,
     siblings: List<ChannelHit>,
 ): PlayerRequest = PlayerRequest(
-    title = channelArabicLabel(hit.name) ?: hit.name,
+    title = hit.name,
     url = IptvSources.playUrl(context, rowOf(hit)),
     subtitle = hitSubtitle(hit),
     isLive = true,
@@ -455,21 +455,28 @@ private fun HitRow(hit: ChannelHit, onPick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
+        // 0.91.1: السورس/الجروب الأول والاسم زي المصدر بالحرف (مفيش تعريب بيشيل كلمات).
+        val sourceGroup = buildString {
+            append("#").append(hit.sourceSlot).append(" ").append(hit.sourceName)
+            val g = hit.group.trim()
+            if (g.isNotEmpty()) append(" · ").append(g)
+        }
+        AutoSizeText(
+            text = refLtr(sourceGroup),
+            color = Gold,
+            fontSize = 9.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.weight(0.45f),
+            expand = true
+        )
         QualityBadge(hit = hit, focused = focused)
         AutoSizeText(
-            text = refLtr(channelArabicLabel(hit.name) ?: hit.name),
+            text = refLtr(hit.name),
             color = SoftWhite,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(0.55f),
             expand = true
-        )
-        AutoSizeText(
-            text = "#" + hit.sourceSlot + " " + hit.sourceName,
-            color = Muted,
-            fontSize = 9.sp,
-            textAlign = TextAlign.End,
-            modifier = Modifier.widthIn(max = 120.dp)
         )
     }
 }

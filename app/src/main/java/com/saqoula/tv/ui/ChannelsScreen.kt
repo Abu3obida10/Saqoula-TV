@@ -323,7 +323,7 @@ fun ChannelsScreen(
         is WatchPanel.Playing -> ChannelsOverlay(onClose = { panel = null }) {
             val hit = current.hit
             TvPlayerScreen(
-                title = channelArabicLabel(hit.name) ?: hit.name,
+                title = hit.name,
                 subtitle = hitSubtitle(hit),
                 url = IptvSources.playUrl(context, rowOf(hit)),
                 isLive = true,
@@ -652,7 +652,7 @@ private fun ChannelsPicker(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 AutoSizeText(
-                    text = refLtr(channelArabicLabel(state.label) ?: state.label),
+                    text = refLtr(state.label),
                     color = Gold,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold
@@ -712,6 +712,20 @@ private fun ChannelHitRow(hit: ChannelHit, onPick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
+        // 0.91.1: النتيجة بتبدأ بالسورس/الجروب، والاسم زي ما هو في المصدر بالحرف.
+        val sourceGroup = buildString {
+            append("#").append(hit.sourceSlot).append(" ").append(hit.sourceName)
+            val g = hit.group.trim()
+            if (g.isNotEmpty()) append(" · ").append(g)
+        }
+        AutoSizeText(
+            text = refLtr(sourceGroup),
+            color = Gold,
+            fontSize = 9.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.weight(0.45f),
+            expand = true
+        )
         Box(
             modifier = Modifier
                 .width(28.dp)
@@ -732,18 +746,12 @@ private fun ChannelHitRow(hit: ChannelHit, onPick: () -> Unit) {
             }
         }
         AutoSizeText(
-            text = refLtr(channelArabicLabel(hit.name) ?: hit.name),
+            text = refLtr(hit.name),
             color = SoftWhite,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(0.55f),
             expand = true
-        )
-        AutoSizeText(
-            text = "#" + hit.sourceSlot + " " + hit.sourceName,
-            color = Muted,
-            fontSize = 9.sp,
-            modifier = Modifier.widthIn(max = 140.dp)
         )
     }
 }

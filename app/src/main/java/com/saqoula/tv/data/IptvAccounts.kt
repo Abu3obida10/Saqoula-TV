@@ -295,16 +295,28 @@ object IptvSources {
         start: Int,
         size: Int,
     ): IptvRows {
-        val wanted = start + size
-        val collected = ArrayList<IptvRow>(wanted)
+        // 0.91.1: كل النتايج من كل المصادر — من غير حد لكل قائمة ولا وقوف عند أول مصدر.
+        val collected = ArrayList<IptvRow>()
         var capped = false
         for (source in sources) {
             if (source.total <= 0) continue
-            val page = IptvRepository.page(context, source.id, null, query, 0, wanted)
-            if (page.searchCapped || page.hasMore) capped = true
+            val page = IptvRepository.page(
+                context = context,
+                sourceId = source.id,
+                groupIds = null,
+                query = query,
+                start = 0,
+                size = IptvRepository.MAX_SEARCH_HITS,
+            )
+            if (page.searchCapped) capped = true
             page.channels.forEach { collected.add(IptvRow(it, source.id, source.slot)) }
-            if (collected.size >= wanted) break
         }
+        // الترتيب: المصدر الأول ثم الجروب ثم الاسم — أول النتايج بالسورس/الجروب.
+        collected.sortWith(
+            compareBy<IptvRow> { it.slot }
+                .thenBy { it.channel.group.lowercase() }
+                .thenBy { it.channel.name.lowercase() },
+        )
         val slice = if (start >= collected.size) {
             emptyList<IptvRow>()
         } else {

@@ -66,121 +66,102 @@ object ChannelIptvBridge {
 
     private const val DATA = "channels.dat"
 
-    /** سقف الفهرس في الذاكرة — الجهاز 1 جيجا رام بـ192 ميجا heap. */
-    private const val MAX_CHANNELS = 30_000
-    private const val MAX_PER_KEY = 12
-    private const val MAX_KEYS_PER_TOKEN = 400
     private const val MIN_COVERAGE = 60
-
-    private val lock = Mutex()
-
-    @Volatile
-    private var signature: String = ""
-
-    @Volatile
-    private var exact: Map<String, List<ChannelHit>> = emptyMap()
-
-    @Volatile
-    private var tokens: Map<String, List<String>> = emptyMap()
 
     @Volatile
     private var indexed: Int = 0
 
-    /** عدد القنوات المفهرسة دلوقتي (0 لو لسه مفيش فهرس). */
+    /** عدد القنوات في المصادر النشطة (من غير ما نحمّل الفهرس كله في الذاكرة). */
     fun indexedCount(): Int = indexed
 
     /**
-     * بناء الفهرس مرة واحدة لشاشة المباراة (بيتنادى عند فتح الشاشة/الكارت).
-     * بيرجع عدد القنوات المفهرسة.
+     * 0.91.1: البحث بقى بيمر على كل ملفات المصادر النشطة سطر سطر — من غير سقف
+     * 30 ألف قناة (كان بيرمي باقي حساب Xtream) ومن غير حد 12 نسخة للاسم.
+     * الذاكرة ثابتة صغيرة على أجهزة 1 جيجا، وكل النتايج المطابقة بترجع.
      */
     suspend fun prepare(context: Context): Int = withContext(Dispatchers.IO) {
-        val sources = activeSources(context)
-        ensureIndex(context, sources)
+        indexed = activeSources(context).sumOf { it.total }
         indexed
     }
 
     /**
-     * البحث عن قناة المباراة: [names] هي كل الأشكال اللي عارفينها للاسم
-     * (المعروض + الإنجليزي) وبنطابق على أي واحد فيهم.
+     * البحث عن قناة المباراة: [names] كل الأشكال المعروفة للاسم.
+     * بيرجع كل النسخ المطابقة من كل المصادر — RAW/HD/FHD/4K/EN — ومن غير حد،
+     * والأسماء زي ما هي في المصدر بالحرف.
      */
     suspend fun lookup(context: Context, vararg names: String?): ChannelMatch =
         withContext(Dispatchers.IO) {
             val sources = activeSources(context)
             if (sources.isEmpty()) return@withContext ChannelMatch.NoSources
-            ensureIndex(context, sources)
-            val index = exact
-            if (index.isEmpty()) return@withContext ChannelMatch.Missing(emptyList())
-            val tokenIndex = tokens
-
-            val queries = ArrayList<String>(names.size)
+            indexed = sources.sumOf { it.total }
+            val queries = ArrayList<String>()
+            val queryTokens = ArrayList<List<String>>()
             for (raw in names) {
                 val text = raw?.trim().orEmpty()
                 if (text.isEmpty()) continue
                 val key = keyOf(text)
-                if (key.isNotEmpty() && !queries.contains(key)) queries.add(key)
+                if (key.isNotEmpty() && !queries.contains(key)) {
+                    queries.add(key)
+                    queryTokens.add(key.split(' ').filter { it.isNotBlank() })
+                }
             }
             if (queries.isEmpty()) return@withContext ChannelMatch.Missing(emptyList())
 
-            // 1) تطابق تام بعد التطبيع.
-            val found = LinkedHashMap<String, ChannelHit>()
-            for (query in queries) {
-                index[query].orEmpty().forEach { hit ->
-                    if (!found.containsKey(hit.url)) found[hit.url] = hit
-                }
-            }
-            if (found.isNotEmpty()) {
-                return@withContext ChannelMatch.Found(ranked(found.values))
-            }
-
-            // 2) تطابق جزئي: بنلمّ الأسماء اللي فيها كلمات الاسم من فهرس الكلمات.
-            val scores = HashMap<String, Int>()
-            for (query in queries) {
-                val wanted = query.split(' ')
-                if (wanted.isEmpty()) continue
-                var seeds = 0
-                for (word in wanted) {
-                    if (word.length < 2) continue
-                    seeds += 1
-                    tokenIndex[word].orEmpty().forEach { key ->
-                        if (key != query) {
-                            val keyTokens = key.split(' ')
-                            var matched = 0
-                            for (token in keyTokens) {
-                                if (wanted.contains(token)) matched += 1
+            val exact = LinkedHashMap<String, ChannelHit>()
+            val partial = LinkedHashMap<String, ChannelHit>()
+            val near = LinkedHashMap<String, ChannelHit>()
+            var bestScore = -1
+            for (source in sources) {
+                val file = File(IptvSources.dir(context, source.id), DATA)
+                if (!file.isFile) continue
+                runCatching {
+                    BufferedReader(
+                        InputStreamReader(FileInputStream(file), Charsets.UTF_8),
+                        1 shl 15,
+                    ).use { reader ->
+                        while (true) {
+                            val line = reader.readLine() ?: break
+                            if (line.isEmpty()) continue
+                            val parts = line.split('\t')
+                            if (parts.size < 4) continue
+                            val name = parts[0].trim()
+                            val url = parts[3].trim()
+                            if (name.isEmpty() || url.isEmpty()) continue
+                            var score = -1
+                            for (i in queries.indices) {
+                                val value = IptvSearch.score(name, queries[i], queryTokens[i])
+                                if (value > score) score = value
                             }
-                            if (matched > 0) {
-                                val coverage = matched * 100 / wanted.size
-                                val surplus = (keyTokens.size - wanted.size).coerceAtLeast(0)
-                                val score = coverage - surplus * 6
-                                val previous = scores[key]
-                                if (previous == null || score > previous) scores[key] = score
+                            if (score < 0) continue
+                            if (score > bestScore) bestScore = score
+                            val hit = ChannelHit(
+                                name = name,
+                                quality = qualityOf(name),
+                                sourceId = source.id,
+                                sourceSlot = source.slot,
+                                sourceName = source.name,
+                                group = parts[1].trim(),
+                                url = url,
+                            )
+                            val bucket = when {
+                                score >= 200 -> exact
+                                score >= MIN_COVERAGE -> partial
+                                else -> near
                             }
+                            if (!bucket.containsKey(url)) bucket[url] = hit
                         }
                     }
-                    if (seeds >= 2) break
                 }
             }
-
-            if (scores.isEmpty()) {
-                return@withContext ChannelMatch.Missing(emptyList())
-            }
-
-            val ordered = scores.entries.sortedByDescending { it.value }
-            val best = ordered.first()
-            val collected = LinkedHashMap<String, ChannelHit>()
-            var used = 0
-            for (entry in ordered) {
-                if (used >= 3) break
-                index[entry.key].orEmpty().forEach { hit ->
-                    if (!collected.containsKey(hit.url)) collected[hit.url] = hit
-                }
-                used += 1
-            }
-            val hits = ranked(collected.values)
-            if (best.value >= MIN_COVERAGE) {
-                ChannelMatch.Found(hits)
-            } else {
-                ChannelMatch.Missing(hits.take(6))
+            val all = LinkedHashMap<String, ChannelHit>()
+            exact.values.forEach { all[it.url] = it }
+            partial.values.forEach { all.putIfAbsent(it.url, it) }
+            near.values.forEach { all.putIfAbsent(it.url, it) }
+            val hits = ranked(all.values)
+            when {
+                exact.isNotEmpty() || partial.isNotEmpty() -> ChannelMatch.Found(hits)
+                hits.isNotEmpty() -> ChannelMatch.Missing(hits.take(30))
+                else -> ChannelMatch.Missing(emptyList())
             }
         }
 
@@ -326,90 +307,13 @@ object ChannelIptvBridge {
             .getOrDefault(emptyList())
             .filter { it.active && it.total > 0 }
 
-    private suspend fun ensureIndex(context: Context, sources: List<IptvSource>) {
-        val sig = sources.joinToString("|") { it.id + ":" + it.total + ":" + it.builtAtMs }
-        if (sig == signature) return
-        lock.withLock {
-            if (sig == signature) return@withLock
-            val built = build(context, sources)
-            exact = built.first
-            tokens = built.second
-            indexed = built.third
-            signature = sig
-        }
-    }
-
-    private fun build(
-        context: Context,
-        sources: List<IptvSource>,
-    ): Triple<Map<String, List<ChannelHit>>, Map<String, List<String>>, Int> {
-        val byKey = HashMap<String, MutableList<ChannelHit>>(4096)
-        val byToken = HashMap<String, MutableList<String>>(4096)
-        var count = 0
-        for (source in sources) {
-            if (count >= MAX_CHANNELS) break
-            val file = File(IptvSources.dir(context, source.id), DATA)
-            if (!file.isFile) continue
-            runCatching {
-                val reader = BufferedReader(
-                    InputStreamReader(FileInputStream(file), Charsets.UTF_8),
-                    1 shl 15,
-                )
-                try {
-                    while (count < MAX_CHANNELS) {
-                        val line = reader.readLine() ?: break
-                        if (line.isEmpty()) continue
-                        val parts = line.split('\t')
-                        if (parts.size < 4) continue
-                        val name = parts[0].trim()
-                        val url = parts[3].trim()
-                        if (name.isEmpty() || url.isEmpty()) continue
-                        val key = keyOf(name)
-                        if (key.isEmpty()) continue
-                        val hit = ChannelHit(
-                            name = name,
-                            quality = qualityOf(name),
-                            sourceId = source.id,
-                            sourceSlot = source.slot,
-                            sourceName = source.name,
-                            group = parts[1].trim(),
-                            url = url,
-                        )
-                        val bucket = byKey[key]
-                        if (bucket == null) {
-                            byKey[key] = arrayListOf(hit)
-                        } else if (bucket.size < MAX_PER_KEY && bucket.none { it.url == url }) {
-                            bucket.add(hit)
-                        }
-                        for (token in key.split(' ')) {
-                            if (token.length < 2) continue
-                            val keys = byToken[token]
-                            if (keys == null) {
-                                byToken[token] = arrayListOf(key)
-                            } else if (keys.size < MAX_KEYS_PER_TOKEN && keys.none { it == key }) {
-                                keys.add(key)
-                            }
-                        }
-                        count += 1
-                    }
-                } finally {
-                    runCatching { reader.close() }
-                }
-            }
-        }
-        val exactIndex = HashMap<String, List<ChannelHit>>(byKey.size)
-        byKey.forEach { (key, value) -> exactIndex[key] = value.toList() }
-        val tokenIndex = HashMap<String, List<String>>(byToken.size)
-        byToken.forEach { (key, value) -> tokenIndex[key] = value.toList() }
-        return Triple(exactIndex, tokenIndex, count)
-    }
-
-    /** ترتيب: الأعلى جودة الأول، وبعدين ترتيب القايمة، وبعدين الاسم الأقصر. */
+    /** ترتيب: المصدر ثم الجروب ثم الأعلى جودة ثم الاسم — البداية بالسورس/الجروب. */
     private fun ranked(hits: Collection<ChannelHit>): List<ChannelHit> {
         val list = ArrayList<ChannelHit>(hits)
         list.sortWith(
-            compareByDescending<ChannelHit> { it.quality.rank }
-                .thenBy { it.sourceSlot }
+            compareBy<ChannelHit> { it.sourceSlot }
+                .thenBy { it.group.lowercase(Locale.ROOT) }
+                .thenByDescending { it.quality.rank }
                 .thenBy { it.name.length }
                 .thenBy { it.name },
         )
