@@ -1,0 +1,55 @@
+name: Apply 1219 data fix retry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply fix and verify
+        run: |
+          python - <<'PY'
+          import pathlib, re, base64, hashlib, zlib, traceback
+          p = pathlib.Path('scripts/_apply_fix_1219.py')
+          s = p.read_text(encoding='utf-8')
+          m = re.search(r'B = """(.*?)"""', s, flags=re.S)
+          data = base64.b64decode(m.group(1))
+          print('sha256:', hashlib.sha256(data).hexdigest())
+          try:
+              src = zlib.decompress(data).decode('utf-8')
+          except Exception:
+              traceback.print_exc()
+              raise SystemExit(1)
+          print('decompressed chars:', len(src))
+          exec(compile(src, 'apply_all_fix.py', 'exec'), {'__name__': '__main__', '__file__': str(p.resolve())})
+          PY
+          python -m py_compile scripts/translate.py scripts/collect_x.py scripts/team_names.py scripts/venue_names.py scripts/espn_api.py scripts/build_channels_catalog.py
+          rm -f scripts/_apply_fix_1219.py .github/workflows/_apply-fix-1219.yml .github/workflows/_apply-fix-1219-retry.yml
+      - name: Commit and push
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A docs/data scripts .github/workflows
+          if git diff --staged --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data: ترجمة 11 خبر أجنبي + ESPN (أتلتيك بلباو/ريال بيتيس) + شيل platform unknown (109 صف)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git pull --rebase --autostash -X ours origin main; then
+              if git push origin HEAD:main; then echo pushed; exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 12
+          done
+          echo "push failed after 5 attempts"
+          exit 1
