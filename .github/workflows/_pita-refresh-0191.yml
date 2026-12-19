@@ -1,0 +1,164 @@
+name: tmp pita 0.91.9 fix
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/_pita-refresh-0191.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch
+        run: |
+          python3 - <<'PY'
+          import io, sys
+
+          def read(p):
+              with io.open(p, encoding='utf-8') as f:
+                  return f.read()
+
+          def write(p, s):
+              with io.open(p, 'w', encoding='utf-8') as f:
+                  f.write(s)
+
+          def sub(path, old, new, label):
+              s = read(path)
+              if old not in s:
+                  sys.exit('anchor missing (%s) in %s' % (label, path))
+              if s.count(old) != 1:
+                  sys.exit('anchor not unique (%s) in %s' % (label, path))
+              write(path, s.replace(old, new, 1))
+              print('patched %s: %s' % (path, label))
+
+          # 1) version bump — partial replace only
+          g = 'app/build.gradle.kts'
+          s = read(g)
+          if 'versionCode = 185' not in s or 'versionName = "0.91.8"' not in s:
+              sys.exit('version markers not found')
+          write(g, s.replace('versionCode = 185', 'versionCode = 186', 1)
+                   .replace('versionName = "0.91.8"', 'versionName = "0.91.9"', 1))
+          print('patched %s: 186 / 0.91.9' % g)
+
+          # 2) PitaTvSeed — retry + honest log + refresh + retry key bump
+          p = 'app/src/main/java/com/saqoula/tv/data/PitaTvSeed.kt'
+          sub(p,
+              '\nimport android.util.Log\n',
+              '\nimport android.util.Log\nimport kotlinx.coroutines.delay\n',
+              'delay import')
+
+          sub(p,
+              '    private const val KEY_DONE = "pita_seed_v1"\n',
+              '    private const val KEY_DONE = "pita_seed_v2"\n    private const val ATTEMPTS = 3\n',
+              'retry key + attempts')
+
+          old_run = '\n'.join([
+              '    suspend fun runIfNeeded(context: Context) {',
+              '        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)',
+              '        if (prefs.getBoolean(KEY_DONE, false)) return',
+              '        if (running) return',
+              '        running = true',
+              '        try {',
+              '            if (seed(context)) {',
+              '                prefs.edit().putBoolean(KEY_DONE, true).apply()',
+              '                Log.i(TAG, "PITA TV source ready")',
+              '            } else {',
+              '                Log.w(TAG, "PITA TV seed failed — will retry next launch")',
+              '            }',
+              '        } catch (error: Exception) {',
+              '            Log.w(TAG, "PITA TV seed error: ${error.message}")',
+              '        } finally {',
+              '            running = false',
+              '        }',
+              '    }',
+          ]) + '\n'
+          new_run = '\n'.join([
+              '    suspend fun runIfNeeded(context: Context) {',
+              '        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)',
+              '        if (prefs.getBoolean(KEY_DONE, false)) return',
+              '        if (running) return',
+              '        running = true',
+              '        try {',
+              '            var attempt = 1',
+              '            while (attempt <= ATTEMPTS) {',
+              '                val ok = runCatching { seed(context) }.getOrElse { error ->',
+              '                    Log.w(TAG, "PITA TV seed error: ${error.message}")',
+              '                    false',
+              '                }',
+              '                if (ok) {',
+              '                    prefs.edit().putBoolean(KEY_DONE, true).apply()',
+              '                    Log.i(TAG, "PITA TV source ready")',
+              '                    RefreshBus.request()',
+              '                    return',
+              '                }',
+              '                Log.w(TAG, "PITA TV seed attempt $attempt/$ATTEMPTS failed")',
+              '                if (attempt < ATTEMPTS) delay(4_000L * attempt)',
+              '                attempt += 1',
+              '            }',
+              '            Log.w(TAG, "PITA TV seed failed after $ATTEMPTS attempts — next launch")',
+              '        } finally {',
+              '            running = false',
+              '        }',
+              '    }',
+          ]) + '\n'
+          sub(p, old_run, new_run, 'retry loop')
+
+          sub(p,
+              '\n'.join([
+                  '        val ok = seed(context)',
+                  '        if (ok) {',
+                  '            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)',
+                  '                .edit().putBoolean(KEY_DONE, true).apply()',
+                  '        }',
+                  '        return ok',
+              ]) + '\n',
+              '\n'.join([
+                  '        val ok = seed(context)',
+                  '        if (ok) {',
+                  '            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)',
+                  '                .edit().putBoolean(KEY_DONE, true).apply()',
+                  '            RefreshBus.request()',
+                  '        }',
+                  '        return ok',
+              ]) + '\n',
+              'seedNow refresh')
+
+          # 3) IptvScreen — reload the list when the background seed finishes
+          i = 'app/src/main/java/com/saqoula/tv/ui/IptvScreen.kt'
+          anchor = '\n'.join([
+              '    LaunchedEffect(Unit) {',
+              '        sources = withContext(Dispatchers.IO) { IptvSources.bootstrap(context) }',
+              '    }',
+          ]) + '\n'
+          extra = anchor + '\n'.join([
+              '',
+              '    // 0.91.9: مصدر PITA بيتسجل في الخلفية بعد فتح الشاشة — القايمة تتحدث لوحدها.',
+              '    LaunchedEffect(com.saqoula.tv.data.RefreshBus.tick) {',
+              '        if (com.saqoula.tv.data.RefreshBus.tick == 0) return@LaunchedEffect',
+              '        sources = withContext(Dispatchers.IO) { IptvSources.bootstrap(context) }',
+              '    }',
+          ]) + '\n'
+          sub(i, anchor, extra, 'sources refresh on tick')
+
+          print('done')
+          PY
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name saqoula-bot
+          git config user.email saqoula-bot@users.noreply.github.com
+          git rm -q .github/workflows/_pita-refresh-0191.yml
+          git add -A
+          git commit -m "fix(0.91.9): PITA TV 3 محاولات وتحديث القايمة بدون إعادة تشغيل"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
