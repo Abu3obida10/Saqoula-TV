@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-19T13:34:47.873285+02:00",
+  "updated_at": "2026-12-19T18:06:24.565286+02:00",
   "results": {
     "window_days": 4,
     "window_from": "2026-12-15",
     "window_to": "2026-12-19",
-    "matches": 61,
-    "competitions": 10,
-    "with_score": 61,
-    "with_goals": 59,
-    "goals_total": 231,
-    "with_assist": 150,
-    "with_penalty": 36,
+    "matches": 65,
+    "competitions": 12,
+    "with_score": 65,
+    "with_goals": 63,
+    "goals_total": 247,
+    "with_assist": 162,
+    "with_penalty": 37,
     "with_cards": 55,
     "cards_total": 257,
     "with_substitutions": 60,
     "substitutions_total": 555,
     "with_statistics": 60,
     "with_possession": 60,
-    "with_channel": 56,
-    "with_commentator": 49,
-    "with_satellites": 42,
-    "with_referee": 61,
+    "with_channel": 60,
+    "with_commentator": 51,
+    "with_satellites": 46,
+    "with_referee": 65,
     "with_referee_ar": 61,
-    "with_venue": 61,
+    "with_venue": 65,
     "with_attendance": 6,
-    "with_lineup": 9,
-    "with_logos": 61,
+    "with_lineup": 13,
+    "with_logos": 63,
     "complete": 55,
     "by_competition": [
       {
@@ -61,9 +61,16 @@
       },
       {
         "competition_ar": "الدوري الإيطالي",
-        "count": 2,
+        "count": 3,
         "rounds": [
           16
+        ]
+      },
+      {
+        "competition_ar": "كأس الكونفدرالية الأفريقية",
+        "count": 2,
+        "rounds": [
+          3
         ]
       },
       {
@@ -79,17 +86,24 @@
         "rounds": []
       },
       {
+        "competition_ar": "الدوري الإسباني",
+        "count": 1,
+        "rounds": [
+          17
+        ]
+      },
+      {
+        "competition_ar": "الدوري الإنجليزي",
+        "count": 1,
+        "rounds": [
+          16
+        ]
+      },
+      {
         "competition_ar": "الدوري الألماني",
         "count": 1,
         "rounds": [
           14
-        ]
-      },
-      {
-        "competition_ar": "كأس الكونفدرالية الأفريقية",
-        "count": 1,
-        "rounds": [
-          3
         ]
       }
     ]
@@ -100,13 +114,13 @@
     "window_to": "2026-12-26",
     "matches": 49,
     "competitions": 10,
-    "with_channel": 41,
+    "with_channel": 49,
     "with_commentator": 19,
-    "with_satellites": 41,
+    "with_satellites": 49,
     "with_expected_lineups": 24,
     "with_starters": 24,
     "with_venue": 42,
-    "with_referee": 14,
+    "with_referee": 15,
     "with_logos": 49,
     "first_kickoff": "2026-12-20T13:30:00+02:00",
     "last_kickoff": "2026-12-26T22:00:00+02:00",

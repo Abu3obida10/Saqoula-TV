@@ -35,6 +35,14 @@
     },
     {
       "rank": 4,
+      "name": "Harvey Barnes",
+      "team": "Newcastle United",
+      "goals": 8,
+      "penalties": 1,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605"
+    },
+    {
+      "rank": 5,
       "name": "Alexander Isak",
       "team": "Liverpool",
       "goals": 7,
@@ -42,7 +50,7 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/46509"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "name": "Thierno Barry",
       "team": "Everton",
       "goals": 7,
@@ -50,7 +58,7 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/135259"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "name": "Oliver McBurnie",
       "team": "Hull City",
       "goals": 7,
@@ -58,7 +66,7 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/27709"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "name": "Alysson",
       "team": "Aston Villa",
       "goals": 6,
@@ -66,7 +74,7 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/172522"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "name": "Evanilson",
       "team": "Bournemouth",
       "goals": 6,
@@ -74,7 +82,7 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/71258"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "name": "Marcus Tavernier",
       "team": "Bournemouth",
       "goals": 6,
@@ -82,20 +90,12 @@
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/51914"
     },
     {
-      "rank": 10,
+      "rank": 11,
       "name": "Morgan Rogers",
       "team": "Chelsea",
       "goals": 6,
       "penalties": 0,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/88459"
-    },
-    {
-      "rank": 11,
-      "name": "Harvey Barnes",
-      "team": "Newcastle United",
-      "goals": 6,
-      "penalties": 1,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605"
     },
     {
       "rank": 12,
@@ -131,5 +131,5 @@
     }
   ],
   "source": "365scores.com",
-  "fetched_at": "2026-12-19T07:36:38.740548+02:00"
+  "fetched_at": "2026-12-19T18:02:00.152039+02:00"
 }

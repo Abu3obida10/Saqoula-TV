@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-19T11:34:46Z",
+  "generated_at_utc": "2026-12-19T16:06:23Z",
   "before": {
     "channels": 949,
     "with_satellites": 759,
@@ -86,8 +86,8 @@
     "sat_frequencies"
   ],
   "fixtures_channels": {
-    "channels": 279,
-    "with_satellites": 153,
+    "channels": 287,
+    "with_satellites": 161,
     "unknown_platform": 0,
     "cleaned_fields": 185
   },

@@ -65,6 +65,23 @@
     },
     {
       "rank": 4,
+      "name": "Harvey Barnes",
+      "player_ar": "هارفي بارنز",
+      "player_id": 50605,
+      "team": "Newcastle United",
+      "team_ar": "نيوكاسل يونايتد",
+      "goals": 8,
+      "assists": null,
+      "penalty_goals": 1,
+      "penalty_missed": 0,
+      "rating": 7.5,
+      "yellow_cards": null,
+      "red_cards": null,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
+      "matches_played": null
+    },
+    {
+      "rank": 5,
       "name": "Alexander Isak",
       "player_ar": "ألكسندر إيزاك",
       "player_id": 46509,
@@ -81,7 +98,7 @@
       "matches_played": null
     },
     {
-      "rank": 5,
+      "rank": 6,
       "name": "Thierno Barry",
       "player_ar": "تيرنو باري",
       "player_id": 135259,
@@ -98,7 +115,7 @@
       "matches_played": null
     },
     {
-      "rank": 6,
+      "rank": 7,
       "name": "Oliver McBurnie",
       "player_ar": "أوليفر مكبورني",
       "player_id": 27709,
@@ -115,7 +132,7 @@
       "matches_played": null
     },
     {
-      "rank": 7,
+      "rank": 8,
       "name": "Alysson",
       "player_ar": "أليسون",
       "player_id": 172522,
@@ -132,7 +149,7 @@
       "matches_played": null
     },
     {
-      "rank": 8,
+      "rank": 9,
       "name": "Evanilson",
       "player_ar": "إيفانيلسون",
       "player_id": 71258,
@@ -149,7 +166,7 @@
       "matches_played": null
     },
     {
-      "rank": 9,
+      "rank": 10,
       "name": "Marcus Tavernier",
       "player_ar": "ماركوس تافيرنييه",
       "player_id": 51914,
@@ -166,7 +183,7 @@
       "matches_played": null
     },
     {
-      "rank": 10,
+      "rank": 11,
       "name": "Morgan Rogers",
       "player_ar": "مورجان روجرز",
       "player_id": 88459,
@@ -180,23 +197,6 @@
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/88459",
-      "matches_played": null
-    },
-    {
-      "rank": 11,
-      "name": "Harvey Barnes",
-      "player_ar": "هارفي بارنز",
-      "player_id": 50605,
-      "team": "Newcastle United",
-      "team_ar": "نيوكاسل يونايتد",
-      "goals": 6,
-      "assists": null,
-      "penalty_goals": 1,
-      "penalty_missed": 0,
-      "rating": 7.3,
-      "yellow_cards": null,
-      "red_cards": null,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
       "matches_played": null
     },
     {
@@ -297,7 +297,7 @@
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-19T07:36:19.054626+02:00",
+  "fetched_at": "2026-12-19T18:01:41.661786+02:00",
   "sportmonks": {
     "season_id": 28083,
     "league_id": 8,

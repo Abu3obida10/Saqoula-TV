@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T13:30:50.873969+02:00",
+  "updated_at": "2026-12-19T18:02:18.752282+02:00",
   "source": "fotmob",
   "window_days": {
     "back": 1,
@@ -375,10 +375,10 @@
   "details_failed": 0,
   "lineups_any": 0,
   "lineups_complete": 0,
-  "referees": 31,
+  "referees": 35,
   "venues": 68,
   "venues_ar": 29,
-  "channels": 67,
+  "channels": 75,
   "attendance": 0,
   "var": 0,
   "tv_eg_matches": 0,
@@ -484,17 +484,17 @@
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Club Africain Tunis",
-      "away": "MC Alger",
-      "kickoff": "2026-12-19T18:00:00+02:00",
-      "competition": "CAF Champions League - Group Stage",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
       "home": "Primeiro De Agosto",
       "away": "ASKO Kara",
       "kickoff": "2026-12-19T18:00:00+02:00",
       "competition": "CAF Confederation Cup",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Club Africain Tunis",
+      "away": "MC Alger",
+      "kickoff": "2026-12-19T18:15:00+02:00",
+      "competition": "CAF Champions League - Group Stage",
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {

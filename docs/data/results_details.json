@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T13:34:46.810875+02:00",
-  "count": 61,
+  "updated_at": "2026-12-19T18:06:23.484743+02:00",
+  "count": 65,
   "entries": {
     "4845723": {
       "venue": "Stadio Renato Dall'Ara",
@@ -15961,6 +15961,1077 @@
       "checked_at": "2026-12-19T02:10:45.179647+02:00",
       "attempts": 1,
       "details_source": "madrid-live worker + 365scores (details)"
+    },
+    "4732583": {
+      "venue": "MAPEI Stadium - Città del Tricolore",
+      "venue_ar": null,
+      "referee": "Rosario Abisso",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [],
+      "statistics": null,
+      "checked_at": "2026-12-19T18:02:12.251512+02:00",
+      "attempts": 0,
+      "legacy_goals": [
+        {
+          "minute": 40,
+          "team": "away",
+          "player": "Emanuele Valeri",
+          "player_id": 51582567,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/81380",
+          "assist": "Enrico Del Prato",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 68,
+          "team": "home",
+          "player": "Sebastiano Esposito",
+          "player_id": 29951241,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/68401",
+          "assist": null,
+          "own_goal": false,
+          "penalty": true
+        },
+        {
+          "minute": 89,
+          "team": "home",
+          "player": "Kristian Thorstvedt",
+          "player_id": 7527370,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/66851",
+          "assist": "Jay Idzes",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 90,
+          "team": "home",
+          "player": "Emanuele Valeri",
+          "player_id": 51582567,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/81380",
+          "assist": null,
+          "own_goal": true,
+          "penalty": false
+        },
+        {
+          "minute": 90,
+          "team": "home",
+          "player": "Benja Domínguez",
+          "player_id": 64350651,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/108674",
+          "assist": "Kieron Bowie",
+          "own_goal": false,
+          "penalty": false
+        }
+      ],
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "Starz Play App",
+        "commentator": "أحمد الخير",
+        "satellites": [
+          {
+            "sat": "Eutelsat 16D 16.0E",
+            "tp": "11429.3 V 28330",
+            "satellite": "Eutelsat 16D",
+            "position": "16.0E",
+            "frequency": 11429.3,
+            "polarity": "V",
+            "symbol_rate": 28330,
+            "fec": "3/5",
+            "standard": "DVB-S2",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat Eutelsat 16D 23 11429.3 V Arena Sport 2 HD (directory row \"Arena Sport 2 HD\", read 2026-12-16T11:03:25Z)",
+              "channels_frequencies:arenasport2hrv"
+            ]
+          },
+          {
+            "sat": "Hot Bird 13F 13.0E",
+            "tp": "11843 V 29900",
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 11843.0,
+            "polarity": "V",
+            "symbol_rate": 29900,
+            "fec": null,
+            "standard": null,
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "channels_frequencies:dazn1ita",
+              "live-feed.net tv-guide card (tp + satellite group) for DAZN 1 ITA: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+            ]
+          },
+          {
+            "sat": "Intelsat 10-02 0.8W",
+            "tp": "12687.3 H",
+            "satellite": "Intelsat 10-02",
+            "position": "0.8W",
+            "frequency": 12687.3,
+            "polarity": "H",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "Digi Sport 4",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:digisport4",
+              "https://en.kingofsat.net/pos-0.8W"
+            ]
+          },
+          {
+            "sat": "Thor 6 0.8W",
+            "tp": "12687.3 H 27500",
+            "satellite": "Thor 6",
+            "position": "0.8W",
+            "frequency": 12687.3,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat channel directory https://en.kingofsat.net/pos-0.8W (0.8W 12687.3 H 27500, read 2026-12-15T03:00:54Z)",
+              "channels_frequencies:digisport4"
+            ]
+          },
+          {
+            "sat": "Hot Bird 13F 13.0E",
+            "tp": "10796 V 27500",
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 10796.0,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": null,
+            "standard": null,
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "channels_frequencies:elevensports2",
+              "live-feed.net tv-guide card (tp + satellite group) for Eleven Sports 2: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+            ]
+          },
+          {
+            "sat": "Hot Bird 13G 13.0E",
+            "tp": "10795.8 V",
+            "satellite": "Hot Bird 13G",
+            "position": "13.0E",
+            "frequency": 10795.8,
+            "polarity": "V",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "Eleven Sports 2 HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:elevensports2",
+              "https://en.kingofsat.net/pos-13E"
+            ]
+          },
+          {
+            "sat": "Thor 6 0.8W",
+            "tp": "12475.8 H 30000",
+            "satellite": "Thor 6",
+            "position": "0.8W",
+            "frequency": 12475.8,
+            "polarity": "H",
+            "symbol_rate": 30000,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat channel directory https://en.kingofsat.net/pos-0.8W (0.8W 12475.8 H 30000, read 2026-12-15T03:00:54Z)",
+              "channels_frequencies:mtvurheilu1"
+            ]
+          },
+          {
+            "sat": "Hot Bird 13F 13.0E",
+            "tp": "12666.5 V",
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 12666.5,
+            "polarity": "V",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "MAX Sport 3 HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:maxsport3",
+              "https://en.kingofsat.net/pos-13E"
+            ]
+          },
+          {
+            "sat": "Hot Bird 13G 13.0E",
+            "tp": "12666.5 V 27500",
+            "satellite": "Hot Bird 13G",
+            "position": "13.0E",
+            "frequency": 12666.5,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat channel directory https://en.kingofsat.net/pos-13E (13.0E 12666.5 V 27500, read 2026-12-15T03:00:52Z)",
+              "channels_frequencies:maxsport3"
+            ]
+          },
+          {
+            "sat": "Hellas Sat 3 39.0E",
+            "tp": "12156.3 H 30000",
+            "satellite": "Hellas Sat 3",
+            "position": "39.0E",
+            "frequency": 12156.3,
+            "polarity": "H",
+            "symbol_rate": 30000,
+            "fec": "5/6",
+            "standard": "DVB-S2",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat channel directory https://en.kingofsat.net/pos-39E (39.0E 12156.3 H 30000, read 2026-12-15T03:01:07Z)",
+              "channels_frequencies:maxsport3"
+            ]
+          },
+          {
+            "sat": "Hellas Sat 3 39.0E",
+            "tp": "12405.8 V 30000",
+            "satellite": "Hellas Sat 3",
+            "position": "39.0E",
+            "frequency": 12405.8,
+            "polarity": "V",
+            "symbol_rate": 30000,
+            "fec": "7/8",
+            "standard": "DVB-S",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat channel directory https://en.kingofsat.net/pos-39E (39.0E 12405.8 V 30000, read 2026-12-15T03:01:07Z)",
+              "channels_frequencies:primasport4"
+            ]
+          },
+          {
+            "sat": "Eutelsat 16D 16.0E",
+            "tp": "11231.3 V 42000",
+            "satellite": "Eutelsat 16D",
+            "position": "16.0E",
+            "frequency": 11231.3,
+            "polarity": "V",
+            "symbol_rate": 42000,
+            "fec": "5/6",
+            "standard": "DVB-S2",
+            "service_name": "Sport TV 1",
+            "source": "channels.json:channel_sat_map+channels_frequencies",
+            "sources": [
+              "KingOfSat Eutelsat 16D 26 11231.3 V Sport TV 1 (directory row \"Sport TV 1\", read 2026-12-16T11:03:25Z)",
+              "channel_sat_map:sporttv1",
+              "channels_frequencies:sporttv1",
+              "https://en.kingofsat.net/pos-16E",
+              "https://en.kingofsat.net/pos-30W"
+            ]
+          },
+          {
+            "sat": "Hispasat 30W-5 30.0W",
+            "tp": "12360.3 H 27500",
+            "satellite": "Hispasat 30W-5",
+            "position": "30.0W",
+            "frequency": 12360.3,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "service_name": "Sport TV 1 HD",
+            "source": "channels.json:channel_sat_map+channels_frequencies",
+            "sources": [
+              "KingOfSat Hispasat 30W-5 63 12360.3 H Sport TV 1 HD (directory row \"Sport TV 1 HD\", read 2026-12-16T11:03:23Z)",
+              "channel_sat_map:sporttv1",
+              "channels_frequencies:sporttv1",
+              "https://en.kingofsat.net/pos-16E",
+              "https://en.kingofsat.net/pos-30W"
+            ]
+          },
+          {
+            "sat": "Eutelsat 16D 16.0E",
+            "tp": "10804 H 29950",
+            "satellite": "Eutelsat 16D",
+            "position": "16.0E",
+            "frequency": 10804.0,
+            "polarity": "H",
+            "symbol_rate": 29950,
+            "fec": "2/3",
+            "standard": "DVB-S2",
+            "service_name": "Tring Sport 1 HD",
+            "source": "channels.json:channel_sat_map+channels_frequencies",
+            "sources": [
+              "KingOfSat channel directory https://en.kingofsat.net/pos-16E (16.0E 10804.0 H 29950, read 2026-12-15T03:00:50Z)",
+              "channel_sat_map:tringsport1",
+              "channels_frequencies:tringsport1",
+              "https://en.kingofsat.net/pos-16E"
+            ]
+          },
+          {
+            "sat": "Badr 8 26.0E",
+            "tp": "12035.3 H",
+            "satellite": "Badr 8",
+            "position": "26.0E",
+            "frequency": 12035.3,
+            "polarity": "H",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "StarzPlay Sports 1",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:starzplay-admn",
+              "https://en.kingofsat.net/pos-26E"
+            ]
+          }
+        ]
+      }
+    },
+    "4750743": {
+      "venue": "Estadio Ramón Sánchez Pizjuán",
+      "venue_ar": null,
+      "referee": "César Soto",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [],
+      "statistics": null,
+      "checked_at": "2026-12-19T18:02:12.251512+02:00",
+      "attempts": 0,
+      "legacy_goals": [
+        {
+          "minute": 14,
+          "team": "home",
+          "player": "Robbie Ure",
+          "player_id": 66608690,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/117107",
+          "assist": "Youssouf Fofana",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 34,
+          "team": "home",
+          "player": "Ruben Vargas",
+          "player_id": 3520611,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/49938",
+          "assist": "Jon Guridi",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 83,
+          "team": "home",
+          "player": "Giorgi Kochorashvili",
+          "player_id": 49581346,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/78369",
+          "assist": "Chidera Ejuke",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 90,
+          "team": "home",
+          "player": "Marc Scuri",
+          "player_id": 80801936,
+          "player_image": null,
+          "assist": "Giorgi Kochorashvili",
+          "own_goal": false,
+          "penalty": false
+        }
+      ],
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "بى ان سبورت 1HD",
+        "commentator": null,
+        "satellites": [
+          {
+            "sat": "Eutelsat 7 West A 7.0W",
+            "tp": "12245.2 V",
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.0W",
+            "frequency": 12245.2,
+            "polarity": "V",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "BeIN Sport 1 HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:beinsports1",
+              "https://en.kingofsat.net/pos-19.2E",
+              "https://en.kingofsat.net/pos-26E",
+              "https://en.kingofsat.net/pos-7W",
+              "https://en.kingofsat.net/pos-8W"
+            ]
+          },
+          {
+            "sat": "Eutelsat 8 West B 8.0W",
+            "tp": "11013 H 27500",
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013.0,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "standard": "DVB-S2 8PSK",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat",
+              "LyngSat",
+              "bein.com/en/frequencies",
+              "channels_frequencies:beinsports1",
+              "cne-eg.com beIN tuning page"
+            ]
+          },
+          {
+            "sat": "Astra 1N 19.2E",
+            "tp": "12168.7 V",
+            "satellite": "Astra 1N",
+            "position": "19.2E",
+            "frequency": 12168.7,
+            "polarity": "V",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "BeIN Sport 1 HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:beinsports1",
+              "https://en.kingofsat.net/pos-19.2E",
+              "https://en.kingofsat.net/pos-26E",
+              "https://en.kingofsat.net/pos-7W",
+              "https://en.kingofsat.net/pos-8W"
+            ]
+          },
+          {
+            "sat": "Es'hail 2 26.0E",
+            "tp": "10810 H 27500",
+            "satellite": "Es'hail 2",
+            "position": "26.0E",
+            "frequency": 10810.0,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "standard": "DVB-S2 8PSK",
+            "service_name": "beIN Sports 1 HD",
+            "source": "channels.json:channel_sat_map+channels_frequencies",
+            "sources": [
+              "KingOfSat",
+              "bein.com/en/frequencies",
+              "channel_sat_map:beinsports1",
+              "channels_frequencies:beinsports1",
+              "cne-eg.com beIN tuning page",
+              "https://en.kingofsat.net/pos-19.2E",
+              "https://en.kingofsat.net/pos-26E",
+              "https://en.kingofsat.net/pos-7W",
+              "https://en.kingofsat.net/pos-8W"
+            ]
+          },
+          {
+            "sat": "Eutelsat 7 West A 7.3W",
+            "tp": "12245.2 V 27500",
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245.2,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "standard": "DVB-S2 8PSK",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat https://en.kingofsat.net/pos-7.0W (read 2026-12-13T09:20:00Z): KingOfSat 7.0W: 12245.20 V 27500 2/3 lists beIN Sport 1 HD and beIN Sport 2 HD",
+              "channels_frequencies:beinsports1"
+            ]
+          },
+          {
+            "sat": "Eutelsat 8 West B 8.0W",
+            "tp": "11012.8 H",
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11012.8,
+            "polarity": "H",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "beIN Sports 1 HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:beinsports1",
+              "https://en.kingofsat.net/pos-19.2E",
+              "https://en.kingofsat.net/pos-26E",
+              "https://en.kingofsat.net/pos-7W",
+              "https://en.kingofsat.net/pos-8W"
+            ]
+          }
+        ]
+      }
+    },
+    "4886717": {
+      "venue": "National Heroes Stadium",
+      "venue_ar": null,
+      "referee": "Mustapha Kechaf",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [],
+      "statistics": null,
+      "checked_at": "2026-12-19T18:02:12.251512+02:00",
+      "attempts": 0,
+      "legacy_goals": [
+        {
+          "minute": 23,
+          "team": "away",
+          "player": "Ibrahim Imoro",
+          "player_id": 57178932,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/90754",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 41,
+          "team": "home",
+          "player": "Alassane Diarra",
+          "player_id": 81140955,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/272327",
+          "assist": null,
+          "own_goal": false,
+          "penalty": false
+        }
+      ],
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "beIN SPORTS 5",
+        "commentator": null,
+        "satellites": [
+          {
+            "sat": "Es'hail 2 26.0E",
+            "tp": "10810 H 27500",
+            "satellite": "Es'hail 2",
+            "position": "26.0E",
+            "frequency": 10810.0,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "standard": "DVB-S2 8PSK",
+            "service_name": "beIN Sports 5 HD",
+            "source": "channels.json:channel_sat_map+channels_frequencies",
+            "sources": [
+              "KingOfSat",
+              "bein.com/en/frequencies",
+              "channel_sat_map:beinsports5",
+              "channels_frequencies:beinsports5",
+              "cne-eg.com beIN tuning page",
+              "https://en.kingofsat.net/pos-26E",
+              "https://en.kingofsat.net/pos-7W"
+            ]
+          },
+          {
+            "sat": "Eutelsat 8 West B 8.0W",
+            "tp": "11054.2 H",
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11054.2,
+            "polarity": "H",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "beIN Sports 5",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:beinsports5",
+              "https://en.kingofsat.net/pos-26E",
+              "https://en.kingofsat.net/pos-7W"
+            ]
+          },
+          {
+            "sat": "Eutelsat 7 West A 7.3W",
+            "tp": "12245 V 27500",
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245.0,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "standard": "DVB-S2 8PSK",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat",
+              "LyngSat",
+              "bein.com/en/frequencies",
+              "channels_frequencies:beinsports5",
+              "cne-eg.com beIN tuning page"
+            ]
+          },
+          {
+            "sat": "Eutelsat 7 West A 7.0W",
+            "tp": "12245.2 V",
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.0W",
+            "frequency": 12245.2,
+            "polarity": "V",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "beIN Sports 5 HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:beinsports5",
+              "https://en.kingofsat.net/pos-26E",
+              "https://en.kingofsat.net/pos-7W"
+            ]
+          }
+        ]
+      }
+    },
+    "4741949": {
+      "venue": "Gtech Community Stadium",
+      "venue_ar": "جيتك كوميونيتي ستاديوم",
+      "referee": "Thomas Bramall",
+      "referee_ar": null,
+      "attendance": null,
+      "events": [],
+      "statistics": null,
+      "checked_at": "2026-12-19T18:02:12.251512+02:00",
+      "attempts": 0,
+      "legacy_goals": [
+        {
+          "minute": 4,
+          "team": "home",
+          "player": "Dango Ouattara",
+          "player_id": 61456616,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/100597",
+          "assist": "Igor Thiago",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 34,
+          "team": "away",
+          "player": "Harvey Barnes",
+          "player_id": 3153841,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
+          "assist": "Lewis Hall",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 47,
+          "team": "away",
+          "player": "Joelinton",
+          "player_id": 481823,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3038",
+          "assist": "Harvey Barnes",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 51,
+          "team": "away",
+          "player": "Harvey Barnes",
+          "player_id": 3153841,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
+          "assist": "Jacob Ramsey",
+          "own_goal": false,
+          "penalty": false
+        },
+        {
+          "minute": 57,
+          "team": "away",
+          "player": "Matias Fernandez-Pardo",
+          "player_id": 67761276,
+          "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/127249",
+          "assist": "Jacob Murphy",
+          "own_goal": false,
+          "penalty": false
+        }
+      ],
+      "details_source": "game_details.json",
+      "channel_info": {
+        "channel": "بي إن سبورت 1",
+        "commentator": "عصام الشوالي",
+        "satellites": [
+          {
+            "sat": "Eutelsat 7 West A 7.0W",
+            "tp": "12245.2 V",
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.0W",
+            "frequency": 12245.2,
+            "polarity": "V",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "BeIN Sport 1 HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:beinsports1",
+              "https://en.kingofsat.net/pos-19.2E",
+              "https://en.kingofsat.net/pos-26E",
+              "https://en.kingofsat.net/pos-7W",
+              "https://en.kingofsat.net/pos-8W"
+            ]
+          },
+          {
+            "sat": "Eutelsat 8 West B 8.0W",
+            "tp": "11013 H 27500",
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11013.0,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "standard": "DVB-S2 8PSK",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat",
+              "LyngSat",
+              "bein.com/en/frequencies",
+              "channels_frequencies:beinsports1",
+              "cne-eg.com beIN tuning page"
+            ]
+          },
+          {
+            "sat": "Astra 1N 19.2E",
+            "tp": "12168.7 V",
+            "satellite": "Astra 1N",
+            "position": "19.2E",
+            "frequency": 12168.7,
+            "polarity": "V",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "BeIN Sport 1 HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:beinsports1",
+              "https://en.kingofsat.net/pos-19.2E",
+              "https://en.kingofsat.net/pos-26E",
+              "https://en.kingofsat.net/pos-7W",
+              "https://en.kingofsat.net/pos-8W"
+            ]
+          },
+          {
+            "sat": "Es'hail 2 26.0E",
+            "tp": "10810 H 27500",
+            "satellite": "Es'hail 2",
+            "position": "26.0E",
+            "frequency": 10810.0,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "standard": "DVB-S2 8PSK",
+            "service_name": "beIN Sports 1 HD",
+            "source": "channels.json:channel_sat_map+channels_frequencies",
+            "sources": [
+              "KingOfSat",
+              "bein.com/en/frequencies",
+              "channel_sat_map:beinsports1",
+              "channels_frequencies:beinsports1",
+              "cne-eg.com beIN tuning page",
+              "https://en.kingofsat.net/pos-19.2E",
+              "https://en.kingofsat.net/pos-26E",
+              "https://en.kingofsat.net/pos-7W",
+              "https://en.kingofsat.net/pos-8W"
+            ]
+          },
+          {
+            "sat": "Eutelsat 7 West A 7.3W",
+            "tp": "12245.2 V 27500",
+            "satellite": "Eutelsat 7 West A",
+            "position": "7.3W",
+            "frequency": 12245.2,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": "2/3",
+            "standard": "DVB-S2 8PSK",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat https://en.kingofsat.net/pos-7.0W (read 2026-12-13T09:20:00Z): KingOfSat 7.0W: 12245.20 V 27500 2/3 lists beIN Sport 1 HD and beIN Sport 2 HD",
+              "channels_frequencies:beinsports1"
+            ]
+          },
+          {
+            "sat": "Eutelsat 8 West B 8.0W",
+            "tp": "11012.8 H",
+            "satellite": "Eutelsat 8 West B",
+            "position": "8.0W",
+            "frequency": 11012.8,
+            "polarity": "H",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "beIN Sports 1 HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:beinsports1",
+              "https://en.kingofsat.net/pos-19.2E",
+              "https://en.kingofsat.net/pos-26E",
+              "https://en.kingofsat.net/pos-7W",
+              "https://en.kingofsat.net/pos-8W"
+            ]
+          },
+          {
+            "sat": "Eutelsat 16D 16.0E",
+            "tp": "11366.3 V 30000",
+            "satellite": "Eutelsat 16D",
+            "position": "16.0E",
+            "frequency": 11366.3,
+            "polarity": "V",
+            "symbol_rate": 30000,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat Eutelsat 16D 27 11366.3 V Arena Premium 1 (directory row \"Arena Premium 1\", read 2026-12-16T11:03:25Z)",
+              "channels_frequencies:arenapremium1srb"
+            ]
+          },
+          {
+            "sat": "Hot Bird 13F 13.0E",
+            "tp": "10719 V 27500",
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 10719.0,
+            "polarity": "V",
+            "symbol_rate": 27500,
+            "fec": null,
+            "standard": null,
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "channels_frequencies:canalextra1",
+              "live-feed.net tv-guide card (tp + satellite group) for Canal+ Extra 1: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+            ]
+          },
+          {
+            "sat": "Hot Bird 13G 13.0E",
+            "tp": "10719 V",
+            "satellite": "Hot Bird 13G",
+            "position": "13.0E",
+            "frequency": 10719.0,
+            "polarity": "V",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "Canal+ Extra 1",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:canalextra1",
+              "https://en.kingofsat.net/pos-13E"
+            ]
+          },
+          {
+            "sat": "Hispasat 30W-5 30.0W",
+            "tp": "12398.8 H 27500",
+            "satellite": "Hispasat 30W-5",
+            "position": "30.0W",
+            "frequency": 12398.8,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat Hispasat 30W-5 55 12398.8 H DAZN 1 HD (directory row \"DAZN 1 HD\", read 2026-12-16T11:03:23Z)",
+              "channels_frequencies:dazn1por"
+            ]
+          },
+          {
+            "sat": "Hot Bird 13F 13.0E",
+            "tp": "12666.5 V",
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 12666.5,
+            "polarity": "V",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "Diema Sport 2 HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:diemasport2",
+              "https://en.kingofsat.net/pos-13E"
+            ]
+          },
+          {
+            "sat": "Hot Bird 13F 13.0E",
+            "tp": "12673 V 30000",
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 12673.0,
+            "polarity": "V",
+            "symbol_rate": 30000,
+            "fec": null,
+            "standard": null,
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "channels_frequencies:diemasport2",
+              "live-feed.net tv-guide card (tp + satellite group) for Diema Sport 2: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+            ]
+          },
+          {
+            "sat": "Hot Bird 13F 13.0E",
+            "tp": "11804.2 V 30000",
+            "satellite": "Hot Bird 13F",
+            "position": "13.0E",
+            "frequency": 11804.2,
+            "polarity": "V",
+            "symbol_rate": 30000,
+            "fec": "5/6",
+            "standard": "DVB-S2",
+            "service_name": "Novasports Premier League",
+            "source": "channels.json:channel_sat_map+channels_frequencies",
+            "sources": [
+              "KingOfSat Hot Bird 13F 23 11804.2 V Novasports Premier League (directory row \"Novasports Premier League\", read 2026-12-16T11:03:22Z)",
+              "channel_sat_map:novasportspremierleague",
+              "channels_frequencies:novasportspremierleague",
+              "https://en.kingofsat.net/pos-13E"
+            ]
+          },
+          {
+            "sat": "Astra 1P 19.2E",
+            "tp": "11993.2 H 27500",
+            "satellite": "Astra 1P",
+            "position": "19.2E",
+            "frequency": 11993.2,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "9/10",
+            "standard": "DVB-S2",
+            "service_name": "Sky Sport Austria 2",
+            "source": "channels.json:channel_sat_map+channels_frequencies",
+            "sources": [
+              "KingOfSat Astra 1P 8 11993.2 H Sky Sport Austria 2 (directory row \"Sky Sport Austria 2\", read 2026-12-18T07:08:24Z)",
+              "channel_sat_map:skysportaustria2",
+              "channels_frequencies:skysportaustria2",
+              "https://en.kingofsat.net/pos-19.2E"
+            ]
+          },
+          {
+            "sat": "Astra 1P 19.2E",
+            "tp": "12032.2 H 27500",
+            "satellite": "Astra 1P",
+            "position": "19.2E",
+            "frequency": 12032.2,
+            "polarity": "H",
+            "symbol_rate": 27500,
+            "fec": "9/10",
+            "standard": "DVB-S2",
+            "service_name": "Sky Sport Premier League HD",
+            "source": "channels.json:channel_sat_map+channels_frequencies",
+            "sources": [
+              "KingOfSat channel directory https://en.kingofsat.net/pos-19.2E (19.2E 12032.2 H 27500, read 2026-12-15T03:00:58Z)",
+              "channel_sat_map:skysportpremierleague",
+              "channels_frequencies:skysportpremierleague",
+              "https://en.kingofsat.net/pos-19.2E"
+            ]
+          },
+          {
+            "sat": "Astra 2E 28.2E",
+            "tp": "12012 V",
+            "satellite": "Astra 2E",
+            "position": "28.2E",
+            "frequency": 12012.0,
+            "polarity": "V",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "Sky Sports Premier League HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:skysportpremierleague",
+              "https://en.kingofsat.net/pos-28.2E"
+            ]
+          },
+          {
+            "sat": "Eutelsat 16D 16.0E",
+            "tp": "10845.5 H 30000",
+            "satellite": "Eutelsat 16D",
+            "position": "16.0E",
+            "frequency": 10845.5,
+            "polarity": "H",
+            "symbol_rate": 30000,
+            "fec": "3/5",
+            "standard": "DVB-S2",
+            "service_name": "SuperSport HD-3",
+            "source": "channels.json:channel_sat_map+channels_frequencies",
+            "sources": [
+              "KingOfSat Eutelsat 16D 21 10845.5 H SuperSport HD-3 (directory row \"SuperSport HD-3\", read 2026-12-16T11:03:25Z)",
+              "channel_sat_map:supersport3",
+              "channels_frequencies:supersport3",
+              "https://en.kingofsat.net/pos-16E"
+            ]
+          },
+          {
+            "sat": "Hellas Sat 4 39.0E",
+            "tp": "10930 H 30000",
+            "satellite": "Hellas Sat 4",
+            "position": "39.0E",
+            "frequency": 10930.0,
+            "polarity": "H",
+            "symbol_rate": 30000,
+            "fec": "5/6",
+            "standard": "DVB-S2",
+            "service_name": null,
+            "source": "channels.json:channels_frequencies",
+            "sources": [
+              "KingOfSat Hellas Sat 4 35 10930.0 H SuperSport HD-3 (directory row \"SuperSport HD-3\", read 2026-12-16T11:03:24Z)",
+              "channels_frequencies:supersport3"
+            ]
+          },
+          {
+            "sat": "Astra 2E 28.2E",
+            "tp": "11426.5 V",
+            "satellite": "Astra 2E",
+            "position": "28.2E",
+            "frequency": 11426.5,
+            "polarity": "V",
+            "symbol_rate": null,
+            "fec": null,
+            "standard": null,
+            "service_name": "TNT Sports 1 HD",
+            "source": "channels.json:channel_sat_map",
+            "sources": [
+              "channel_sat_map:tntsports1",
+              "https://en.kingofsat.net/pos-28.2E"
+            ]
+          },
+          {
+            "sat": "Thor 6 0.8W",
+            "tp": "10809.4 H 25000",
+            "satellite": "Thor 6",
+            "position": "0.8W",
+            "frequency": 10809.4,
+            "polarity": "H",
+            "symbol_rate": 25000,
+            "fec": "3/4",
+            "standard": "DVB-S2",
+            "service_name": "V Sport Premier League HD",
+            "source": "channels.json:channel_sat_map+channels_frequencies",
+            "sources": [
+              "KingOfSat channel directory https://en.kingofsat.net/pos-0.8W (0.8W 10809.4 H 25000, read 2026-12-15T03:00:54Z)",
+              "channel_sat_map:vsportpremierleague",
+              "channels_frequencies:vsportpremierleague",
+              "https://en.kingofsat.net/pos-0.8W"
+            ]
+          }
+        ]
+      }
     }
   }
 }

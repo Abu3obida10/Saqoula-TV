@@ -1,6 +1,6 @@
 {
   "schema": "saqoula-channels/1",
-  "generated_at_utc": "2026-12-19T11:34:46Z",
+  "generated_at_utc": "2026-12-19T16:06:23Z",
   "source": "madrid-live worker: channels_frequencies.json + channel_sat_map.json (جدول كل قناة نفسها)",
   "note": "صف واحد لكل قناة، وسطور الأقمار من جدول القناة نفسها بس (channels_frequencies + channel_sat_map). match_channels ومستوى المباراة ما بيكتبوش على صفوف القنوات. الحقل الناقص null مش مخمّن، وأي قيمة زي unknown بتتشال.",
   "counts": {
