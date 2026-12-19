@@ -29,8 +29,8 @@ android {
         // بدل «X شيوخ • Y محاضرة»، ونصوص الشاشة كلها تواشيح ومنشدين.
         // 0.80.0: شاشة «الترتيب» — الهيدر والتبويبات وصف العناوين ثابتين فوق بخلفية صلبة، والقايمة contentPadding قد الباند، صفوف 44dp.
         // 0.90.37: إصلاح ForegroundServiceDidNotStartInTimeException في AudioPlaybackService
-        versionCode = 185
-        versionName = "0.91.8"
+        versionCode = 186
+        versionName = "0.91.9"
     }
 
     signingConfigs {

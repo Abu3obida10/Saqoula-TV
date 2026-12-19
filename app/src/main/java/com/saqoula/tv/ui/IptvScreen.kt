@@ -167,6 +167,12 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
         sources = withContext(Dispatchers.IO) { IptvSources.bootstrap(context) }
     }
 
+    // 0.91.9: مصدر PITA بيتسجل في الخلفية بعد فتح الشاشة — القايمة تتحدث لوحدها.
+    LaunchedEffect(com.saqoula.tv.data.RefreshBus.tick) {
+        if (com.saqoula.tv.data.RefreshBus.tick == 0) return@LaunchedEffect
+        sources = withContext(Dispatchers.IO) { IptvSources.bootstrap(context) }
+    }
+
     val runImport: (List<Uri>) -> Unit = { uris ->
         if (!importBusy && busyId == null) {
             importBusy = true
