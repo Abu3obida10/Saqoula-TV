@@ -575,7 +575,7 @@
     "starting_at": "2026-12-20 14:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 212,
      "name": "Stadium of Light",
@@ -988,7 +988,7 @@
     "starting_at": "2026-12-20 14:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 542,
      "name": "The City Ground",
@@ -2662,7 +2662,7 @@
     "starting_at": "2026-12-20 16:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 204,
      "name": "Emirates Stadium",
@@ -3416,7 +3416,7 @@
     "starting_at": "2026-12-20 18:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 2138,
      "name": "Veltins-Arena",
@@ -4509,7 +4509,7 @@
     "starting_at": "2026-12-21 20:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 321614,
      "name": "Stamford Bridge",
@@ -5675,7 +5675,27 @@
    "referee_ar": null,
    "lineups_available": null,
    "expected_lineups": null,
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722043,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 12:30:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 5,
+     "name": "Villa Park",
+     "city_name": "Birmingham",
+     "capacity": 43205,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/core/venues/5/5.png"
+    }
+   }
   },
   {
    "game_id": 4741932,
@@ -5704,7 +5724,27 @@
    "referee_ar": null,
    "lineups_available": null,
    "expected_lineups": null,
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722034,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 15:00:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 281313,
+     "name": "Tottenham Hotspur Stadium",
+     "city_name": "London",
+     "capacity": 62850,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/core/venues/1/281313.png"
+    }
+   }
   },
   {
    "game_id": 4741935,
@@ -5762,7 +5802,27 @@
    "referee_ar": null,
    "lineups_available": null,
    "expected_lineups": null,
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722039,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 15:00:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 485,
+     "name": "Craven Cottage",
+     "city_name": "London",
+     "capacity": 27782,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/soccer/venues/5/485.png"
+    }
+   }
   },
   {
    "game_id": 4741938,
@@ -5792,7 +5852,26 @@
    "lineups_available": null,
    "expected_lineups": null,
    "source": "365scores.com",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722040,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 15:00:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 343762,
+     "name": "Hill Dickinson Stadium",
+     "capacity": 52769,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/core/venues/18/343762.png"
+    }
+   }
   },
   {
    "game_id": 4892092,
@@ -5851,7 +5930,27 @@
    "lineups_available": null,
    "expected_lineups": null,
    "source": "365scores.com",
-   "venue_ar_source": "worker:match_center"
+   "venue_ar_source": "worker:match_center",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722038,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 17:30:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 199,
+     "name": "MKM Stadium",
+     "city_name": "Hull",
+     "capacity": 25586,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/soccer/venues/7/199.png"
+    }
+   }
   },
   {
    "game_id": 4741933,
@@ -5880,7 +5979,27 @@
    "referee_ar": null,
    "lineups_available": null,
    "expected_lineups": null,
-   "source": "365scores.com"
+   "source": "365scores.com",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722035,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 20:00:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 449,
+     "name": "St. James' Park",
+     "city_name": "Newcastle upon Tyne",
+     "capacity": 52409,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/soccer/venues/1/449.png"
+    }
+   }
   }
  ]
 }

@@ -394,7 +394,7 @@
     "starting_at": "2026-12-19 12:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 338817,
      "name": "Gtech Community Stadium",
@@ -2124,7 +2124,7 @@
     "starting_at": "2026-12-19 14:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 1947,
      "name": "BayArena",
@@ -2206,6 +2206,16 @@
        "image": "https://cdn.sportmonks.com/images/soccer/players/3/766659.png"
       },
       {
+       "player_id": 80675,
+       "name": "Patrik Schick",
+       "number": 14,
+       "position_id": 27,
+       "formation_field": "5:1",
+       "formation_position": 11,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/3/80675.png"
+      },
+      {
        "player_id": 432913,
        "name": "Moussa Diaby",
        "number": 19,
@@ -2234,16 +2244,6 @@
        "formation_position": 9,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/17/37645233.png"
-      },
-      {
-       "player_id": 37912237,
-       "name": "Christian Kofane",
-       "number": 35,
-       "position_id": 27,
-       "formation_field": "5:1",
-       "formation_position": 11,
-       "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/13/37912237.png"
       }
      ],
      "away": [
@@ -2763,7 +2763,7 @@
     "starting_at": "2026-12-19 15:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 151,
      "name": "Etihad Stadium",
@@ -2887,14 +2887,14 @@
      ],
      "away": [
       {
-       "player_id": 14338473,
-       "name": "Ryan Giles",
-       "number": 3,
+       "player_id": 37392977,
+       "name": "Charlie Hughes",
+       "number": 4,
        "position_id": 25,
-       "formation_field": "2:1",
-       "formation_position": 6,
+       "formation_field": "2:2",
+       "formation_position": 5,
        "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/9/14338473.png"
+       "image": "https://cdn.sportmonks.com/images/soccer/players/17/37392977.png"
       },
       {
        "player_id": 3066,
@@ -2915,16 +2915,6 @@
        "formation_position": 10,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/18/18226.png"
-      },
-      {
-       "player_id": 4746,
-       "name": "Oli McBurnie",
-       "number": 9,
-       "position_id": 27,
-       "formation_field": "4:1",
-       "formation_position": 11,
-       "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/10/4746.png"
       },
       {
        "player_id": 3305,
@@ -2977,6 +2967,16 @@
        "image": "https://cdn.sportmonks.com/images/soccer/players/18/455410.png"
       },
       {
+       "player_id": 37645082,
+       "name": "Ilyas Ansah",
+       "number": 28,
+       "position_id": 27,
+       "formation_field": "4:1",
+       "formation_position": 11,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/26/37645082.png"
+      },
+      {
        "player_id": 37342617,
        "name": "Lucas Gourna-Douath",
        "number": 29,
@@ -2991,8 +2991,8 @@
        "name": "Nobel Mendy",
        "number": 32,
        "position_id": 25,
-       "formation_field": "2:2",
-       "formation_position": 5,
+       "formation_field": "2:1",
+       "formation_position": 6,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/18/37622162.png"
       }
@@ -3321,7 +3321,7 @@
     "starting_at": "2026-12-19 15:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 488,
      "name": "Elland Road",
@@ -5466,7 +5466,7 @@
     "starting_at": "2026-12-19 17:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 230,
      "name": "Anfield",
@@ -5930,7 +5930,7 @@
     "starting_at": "2026-12-19 17:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 2171,
      "name": "Red Bull Arena",
@@ -7345,7 +7345,7 @@
     "starting_at": "2026-12-20 14:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 212,
      "name": "Stadium of Light",
@@ -7733,7 +7733,7 @@
     "starting_at": "2026-12-20 14:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 542,
      "name": "The City Ground",
@@ -9244,7 +9244,7 @@
     "starting_at": "2026-12-20 16:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 204,
      "name": "Emirates Stadium",
@@ -9856,7 +9856,7 @@
     "starting_at": "2026-12-20 18:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 2138,
      "name": "Veltins-Arena",
@@ -10844,7 +10844,7 @@
     "starting_at": "2026-12-21 20:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 321614,
      "name": "Stamford Bridge",
@@ -12066,7 +12066,27 @@
    "venue_ar": "فيلا بارك",
    "attendance": 0,
    "channels": [],
-   "channels_updated_at": "2026-12-19T00:10:44Z"
+   "channels_updated_at": "2026-12-19T00:10:44Z",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722043,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 12:30:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 5,
+     "name": "Villa Park",
+     "city_name": "Birmingham",
+     "capacity": 43205,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/core/venues/5/5.png"
+    }
+   }
   },
   {
    "game_id": 4741932,
@@ -12086,7 +12106,27 @@
    "venue_ar": "ملعب توتنهام هوتسبير",
    "attendance": 0,
    "channels": [],
-   "channels_updated_at": "2026-12-19T00:10:44Z"
+   "channels_updated_at": "2026-12-19T00:10:44Z",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722034,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 15:00:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 281313,
+     "name": "Tottenham Hotspur Stadium",
+     "city_name": "London",
+     "capacity": 62850,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/core/venues/1/281313.png"
+    }
+   }
   },
   {
    "game_id": 4741935,
@@ -12124,7 +12164,27 @@
    "venue_ar": "كرافن كوتيدج",
    "attendance": 0,
    "channels": [],
-   "channels_updated_at": "2026-12-19T00:10:44Z"
+   "channels_updated_at": "2026-12-19T00:10:44Z",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722039,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 15:00:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 485,
+     "name": "Craven Cottage",
+     "city_name": "London",
+     "capacity": 27782,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/soccer/venues/5/485.png"
+    }
+   }
   },
   {
    "game_id": 4741938,
@@ -12144,7 +12204,26 @@
    "attendance": 0,
    "venue_ar": "ملعب هيل ديكنسون",
    "channels": [],
-   "channels_updated_at": "2026-12-19T00:10:44Z"
+   "channels_updated_at": "2026-12-19T00:10:44Z",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722040,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 15:00:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 343762,
+     "name": "Hill Dickinson Stadium",
+     "capacity": 52769,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/core/venues/18/343762.png"
+    }
+   }
   },
   {
    "game_id": 4892092,
@@ -12182,7 +12261,27 @@
    "attendance": 0,
    "venue_ar": "ملعب إم كيه إم",
    "channels": [],
-   "channels_updated_at": "2026-12-19T00:10:44Z"
+   "channels_updated_at": "2026-12-19T00:10:44Z",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722038,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 17:30:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 199,
+     "name": "MKM Stadium",
+     "city_name": "Hull",
+     "capacity": 25586,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/soccer/venues/7/199.png"
+    }
+   }
   },
   {
    "game_id": 4741933,
@@ -12202,7 +12301,27 @@
    "venue_ar": "سانت جيمس بارك",
    "attendance": 0,
    "channels": [],
-   "channels_updated_at": "2026-12-19T00:10:44Z"
+   "channels_updated_at": "2026-12-19T00:10:44Z",
+   "field_sources": {
+    "sportmonks": "sportmonks"
+   },
+   "sportmonks": {
+    "fixture_id": 19722035,
+    "league_id": 8,
+    "season_id": 28083,
+    "starting_at": "2026-12-26 20:00:00",
+    "state": "Not Started",
+    "source": "sportmonks",
+    "updated_at": "2026-12-19T02:31:26+02:00",
+    "venue": {
+     "id": 449,
+     "name": "St. James' Park",
+     "city_name": "Newcastle upon Tyne",
+     "capacity": 52409,
+     "surface": "grass",
+     "image_path": "https://cdn.sportmonks.com/images/soccer/venues/1/449.png"
+    }
+   }
   }
  ],
  "results": [
@@ -12353,9 +12472,9 @@
     "league_id": 82,
     "season_id": 28321,
     "starting_at": "2026-12-18 19:30:00",
-    "state": "Half Time",
+    "state": "Full Time",
     "source": "sportmonks",
-    "updated_at": "2026-12-18T22:32:41+02:00",
+    "updated_at": "2026-12-19T02:31:26+02:00",
     "venue": {
      "id": 53,
      "name": "Allianz Arena",
@@ -12365,7 +12484,7 @@
      "image_path": "https://cdn.sportmonks.com/images/soccer/venues/21/53.png"
     },
     "scores": {
-     "home": 1,
+     "home": 2,
      "away": 0
     },
     "events": [
@@ -12380,6 +12499,84 @@
       "team": "home",
       "result": "1-0",
       "sort": 1
+     },
+     {
+      "id": 159006922,
+      "minute": 66,
+      "type_id": 14,
+      "type": "Goal",
+      "player_id": 33685,
+      "player": "Dayot Upamecano",
+      "related_player": "Tom Bischof",
+      "team": "home",
+      "result": "2-0",
+      "sort": 2
+     },
+     {
+      "id": 159006941,
+      "minute": 68,
+      "type_id": 18,
+      "type": "Substitution",
+      "player_id": 37674248,
+      "player": "Paul Erevbenagie",
+      "related_player": "Justin Njinmah",
+      "team": "away",
+      "sort": 1
+     },
+     {
+      "id": 159007049,
+      "minute": 75,
+      "type_id": 18,
+      "type": "Substitution",
+      "player_id": 37764552,
+      "player": "Noah Codjo-Evora",
+      "related_player": "Serge Gnabry",
+      "team": "home",
+      "sort": 2
+     },
+     {
+      "id": 159007185,
+      "minute": 81,
+      "type_id": 18,
+      "type": "Substitution",
+      "player_id": 38212654,
+      "player": "Bara Sapoko Ndiaye",
+      "related_player": "Lennart Karl",
+      "team": "home",
+      "sort": 3
+     },
+     {
+      "id": 159007237,
+      "minute": 85,
+      "type_id": 18,
+      "type": "Substitution",
+      "player_id": 465580,
+      "player": "Hiroki Ito",
+      "related_player": "Alphonso Davies",
+      "team": "home",
+      "sort": 4
+     },
+     {
+      "id": 159007248,
+      "minute": 86,
+      "type_id": 18,
+      "type": "Substitution",
+      "player_id": 3861479,
+      "player": "Felix Agu",
+      "related_player": "Arthur",
+      "team": "away",
+      "sort": 5
+     },
+     {
+      "id": 159007242,
+      "minute": 86,
+      "type_id": 18,
+      "type": "Substitution",
+      "player_id": 37589995,
+      "player": "Chuki",
+      "related_player": "Eren Dinkçi",
+      "team": "away",
+      "sort": 6
      }
     ],
     "lineups": {
@@ -12791,23 +12988,23 @@
     "statistics": {
      "Corners": {
       "away": 1,
-      "home": 4
+      "home": 8
      },
      "Ball Possession %": {
-      "away": 27,
-      "home": 73
+      "away": 36,
+      "home": 64
      },
      "Goals": {
       "away": 0,
-      "home": 1
+      "home": 2
      },
      "Assists": {
       "away": 0,
-      "home": 1
+      "home": 2
      },
      "Successful Dribbles Percentage": {
-      "away": 0,
-      "home": 50
+      "away": 54,
+      "home": 52
      }
     }
    }

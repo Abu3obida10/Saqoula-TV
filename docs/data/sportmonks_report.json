@@ -1,23 +1,30 @@
 {
- "updated_at": "2026-12-18T22:32:41+02:00",
+ "updated_at": "2026-12-19T02:31:26+02:00",
  "source": "sportmonks",
- "requests_sent": 1,
- "cache_hits": 10,
+ "requests_sent": 8,
+ "cache_hits": 4,
  "request_log": [
-  "fixtures_between_p1"
+  "fixtures_between_p1",
+  "fixtures_between_p2",
+  "standings_s28083",
+  "standings_s28321",
+  "standings_s28275",
+  "topscorers_s28083",
+  "topscorers_s28321",
+  "topscorers_s28275"
  ],
  "errors": [],
  "rejected": [],
  "skipped_cached_errors": [],
  "rate_limit": {
-  "remaining": 179,
-  "resets_in_seconds": 3600,
-  "requested_entity": "Fixture"
+  "remaining": 177,
+  "resets_in_seconds": 3599,
+  "requested_entity": "Topscorer"
  },
  "fixtures": {
   "endpoint": "fixtures/between",
   "fetch_include": "participants;league;venue;scores;events;events.type;lineups;lineups.player;statistics;statistics.type;referees;coaches;state",
-  "fetched": 48
+  "fetched": 60
  },
  "standings": {
   "seasons_fetched": 3
@@ -34,13 +41,13 @@
  "players": {
   "fetched": 1488
  },
- "requests_in_last_hour": 1,
+ "requests_in_last_hour": 8,
  "budget": {
   "max_per_hour": 170,
   "max_per_run": 120
  },
  "dataset_sizes": {
-  "fixtures": 48,
+  "fixtures": 60,
   "standings_seasons": 3,
   "topscorers_seasons": 3,
   "teams": 50,
@@ -55,35 +62,35 @@
    "teams_rich.json"
   ],
   "fixtures": {
-   "matched": 13,
-   "unmatched": 35,
-   "ambiguous": 0,
-   "kickoff": 0,
-   "venue": 0,
-   "referee": 0,
-   "scores": 1,
-   "goals": 1,
-   "lineups": 13,
-   "lineups_detail": 13,
-   "events": 2,
-   "statistics": 2,
-   "files_written": [
-    "fixtures.json"
-   ],
-   "matched_results": 1,
-   "matched_matches": 12
-  },
-  "fixtures_upcoming": {
-   "matched": 11,
-   "unmatched": 37,
+   "matched": 18,
+   "unmatched": 42,
    "ambiguous": 0,
    "kickoff": 0,
    "venue": 0,
    "referee": 0,
    "scores": 0,
    "goals": 0,
-   "lineups": 11,
-   "lineups_detail": 11,
+   "lineups": 12,
+   "lineups_detail": 12,
+   "events": 1,
+   "statistics": 1,
+   "files_written": [
+    "fixtures.json"
+   ],
+   "matched_results": 1,
+   "matched_matches": 17
+  },
+  "fixtures_upcoming": {
+   "matched": 11,
+   "unmatched": 49,
+   "ambiguous": 0,
+   "kickoff": 0,
+   "venue": 0,
+   "referee": 0,
+   "scores": 0,
+   "goals": 0,
+   "lineups": 5,
+   "lineups_detail": 5,
    "events": 0,
    "statistics": 0,
    "files_written": [
@@ -128,7 +135,7 @@
   "players": {
    "matched": 99,
    "unmatched": 1410,
-   "images_filled": 1,
+   "images_filled": 0,
    "files_written": [
     "players_rich.json"
    ]
@@ -236,6 +243,32 @@
    "location",
    "participant_id",
    "type",
+   "type_id"
+  ],
+  "standings_row_keys": [
+   "group_id",
+   "id",
+   "league_id",
+   "participant",
+   "participant_id",
+   "points",
+   "position",
+   "result",
+   "round_id",
+   "season_id",
+   "sport_id",
+   "stage_id",
+   "standing_rule_id"
+  ],
+  "topscorer_row_keys": [
+   "id",
+   "participant",
+   "participant_id",
+   "player",
+   "player_id",
+   "position",
+   "season_id",
+   "total",
    "type_id"
   ]
  },
