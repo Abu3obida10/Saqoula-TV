@@ -1,0 +1,33 @@
+name: run iptv apply
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: iptv-full-sats
+          fetch-depth: 0
+      - name: Run embedded apply script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          text = pathlib.Path('.github/workflows/_apply_iptv_sats.yml').read_text(encoding='utf-8')
+          lines = text.splitlines()
+          start = next(i for i, l in enumerate(lines) if l.strip() == 'run: |') + 1
+          body = []
+          for l in lines[start:]:
+              if l.startswith('          '):
+                  body.append(l[10:])
+              elif l.strip() == '':
+                  body.append('')
+              else:
+                  break
+          pathlib.Path('/tmp/run.sh').write_text('\n'.join(body) + '\n', encoding='utf-8')
+          PY
+          bash /tmp/run.sh
