@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-12-19T09:45:57+02:00",
+ "updated_at": "2026-12-19T16:01:49+02:00",
  "window_hours": 48,
- "fixtures_read": 80,
+ "fixtures_read": 82,
  "fixtures_without_time": 0,
- "previews": 51,
- "with_both_forms": 41,
- "with_both_tables": 48,
- "with_head_to_head": 24,
+ "previews": 47,
+ "with_both_forms": 37,
+ "with_both_tables": 44,
+ "with_head_to_head": 23,
  "with_absences": 3,
  "history_matches_available": 703,
- "news_teams_available": 100,
+ "news_teams_available": 101,
  "fixtures_source": "fixtures_upcoming.json + fixtures.json"
 }

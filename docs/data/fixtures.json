@@ -2,7 +2,7 @@
  "updated_at": "2026-12-19T15:23:16.710001+02:00",
  "window_days": 7,
  "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
- "count": 79,
+ "count": 61,
  "competitions": [
   "الدوري المصري",
   "الدوري الإنجليزي",
@@ -5310,244 +5310,11 @@
    },
    "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
    "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
-   "referee_ar": null,
+   "referee_ar": "روزاريو أبيسو",
    "goals": [],
    "satellites_source": "channels.json — صف القناة نفسها بس",
    "espn_id": "401874973",
-   "bench": {
-    "home": [
-     {
-      "name": "Stefano Turati",
-      "name_ar": "ستيفانو توارتي",
-      "number": 80,
-      "position": "Goalkeeper"
-     },
-     {
-      "name": "Darryl Bakola",
-      "name_ar": "داريل باكولا",
-      "number": 50,
-      "position": "Midfielder"
-     },
-     {
-      "name": "Kieron Bowie",
-      "name_ar": "كيرون بوي",
-      "number": 9,
-      "position": "Attacker"
-     },
-     {
-      "name": "Fali Cande",
-      "name_ar": "فالي كاندي",
-      "number": 5,
-      "position": "Defender"
-     },
-     {
-      "name": "Simone Cinquegrano",
-      "name_ar": "سيموني تشينكويجرانو",
-      "number": 46,
-      "position": "Midfielder"
-     },
-     {
-      "name": "Josh Doig",
-      "name_ar": "جوش دويج",
-      "number": 3,
-      "position": "Defender"
-     },
-     {
-      "name": "Benja Domínguez",
-      "name_ar": "بنجامين دومينغيز",
-      "number": 25,
-      "position": "Attacker"
-     },
-     {
-      "name": "Andrea Ghion",
-      "name_ar": "أندريا غيون",
-      "number": 8,
-      "position": "Midfielder"
-     },
-     {
-      "name": "Luca Lipani",
-      "name_ar": "لوكا ليباني",
-      "number": 35,
-      "position": "Midfielder"
-     },
-     {
-      "name": "Cas Odenthal",
-      "name_ar": "كاس أودنتال",
-      "number": 26,
-      "position": "Defender"
-     },
-     {
-      "name": "Edoardo Pieragnolo",
-      "name_ar": "إدواردو بيراجنولو",
-      "number": 70,
-      "position": "Defender"
-     },
-     {
-      "name": "Giacomo Satalino",
-      "name_ar": "جياكومو ساتالينو",
-      "number": 12,
-      "position": "Goalkeeper"
-     },
-     {
-      "name": "Cristian Volpato",
-      "name_ar": "كريستيان فولباتو",
-      "number": 7,
-      "position": "Midfielder"
-     },
-     {
-      "name": "Sebastian Walukiewicz",
-      "name_ar": "سيباستيان والوكيفتش",
-      "number": 6,
-      "position": "Defender"
-     },
-     {
-      "name": "Laurs Skjellerup",
-      "name_ar": "لورز سكيلروب",
-      "number": 19,
-      "position": "Attacker"
-     }
-    ],
-    "away": [
-     {
-      "name": "Franco Carboni",
-      "name_ar": "فرانكو كاربوني",
-      "number": 29,
-      "position": "Defender"
-     },
-     {
-      "name": "Edoardo Corvi",
-      "name_ar": "إدواردو كورفي",
-      "number": 40,
-      "position": "Goalkeeper"
-     },
-     {
-      "name": "Benjamín Cremaschi",
-      "name_ar": "بنيامين كريماشي",
-      "number": 8,
-      "position": "Midfielder"
-     },
-     {
-      "name": "Djibril Diallo",
-      "name_ar": "جبريل ديالو",
-      "number": 70,
-      "position": "Defender"
-     },
-     {
-      "name": "Ousmane Diallo",
-      "name_ar": "عثمان ديالو",
-      "number": 7,
-      "position": "Attacker"
-     },
-     {
-      "name": "Dominik Drobnič",
-      "name_ar": "دومينيك دروبيتش",
-      "number": 72,
-      "position": "Defender"
-     },
-     {
-      "name": "Matija Frigan",
-      "name_ar": "ماتيا فريغان",
-      "number": 20,
-      "position": "Attacker"
-     },
-     {
-      "name": "Simone Ghidotti",
-      "name_ar": "سيمون غيدوتي",
-      "number": 22,
-      "position": "Goalkeeper"
-     },
-     {
-      "name": "Abdou-Salam Konate",
-      "name_ar": "عبدو سلام كوناتي",
-      "number": 47,
-      "position": "Midfielder"
-     },
-     {
-      "name": "Christian Ordóñez",
-      "name_ar": "كريستيان أوردونيز",
-      "number": 32,
-      "position": "Midfielder"
-     },
-     {
-      "name": "David Romero",
-      "name_ar": "ديفيد روميرو",
-      "number": 9,
-      "position": "Attacker"
-     },
-     {
-      "name": "Vincent Sierro",
-      "name_ar": "فنسنت سيرو",
-      "number": 4,
-      "position": "Midfielder"
-     },
-     {
-      "name": "El Bilal Toure",
-      "name_ar": "البلال توريه",
-      "number": 19,
-      "position": "Attacker"
-     },
-     {
-      "name": "Ludovico Varali",
-      "name_ar": "لودوفيكو فارالي",
-      "number": 73,
-      "position": "Defender"
-     }
-    ]
-   },
-   "injuries": {
-    "home": [
-     {
-      "name": "فاسيلي أدزيتش",
-      "number": 17,
-      "id": 70206104
-     },
-     {
-      "name": "فيدي ليسين",
-      "number": 16,
-      "id": 61387706
-     },
-     {
-      "name": "إسماعيل كونيه",
-      "number": 90,
-      "id": 49026923
-     },
-     {
-      "name": "دانيال بولوكا",
-      "number": 11,
-      "id": 53243487
-     }
-    ],
-    "away": [
-     {
-      "name": "جيوفاني فابيان",
-      "number": 80,
-      "id": 62341759
-     },
-     {
-      "name": "ساشا بريتشج",
-      "number": 27,
-      "id": 76776961
-     },
-     {
-      "name": "ديجو كارلوس",
-      "number": 34,
-      "id": 292380
-     }
-    ]
-   },
-   "h2h": [
-    {
-     "game_id": 4782584,
-     "home": "ساسولو",
-     "away": "بارما",
-     "home_score": 0,
-     "away_score": 0,
-     "kickoff": "2026-07-25T21:30:00+03:00",
-     "status": "finished",
-     "competition": "المباريات الودية للأندية",
-     "round": null
-    }
-   ]
+   "referee_ar_source": "worker:match_center"
   },
   {
    "game_id": 4755300,
@@ -13021,27 +12788,6 @@
    }
   },
   {
-   "game_id": "espn-401879200",
-   "espn_id": "401879200",
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Liverpool",
-   "away": "Tottenham Hotspur",
-   "home_ar": "ليفربول",
-   "away_ar": "توتنهام",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-   "kickoff": "2026-12-19T17:30:00+00:00",
-   "status": "scheduled",
-   "home_score": 0,
-   "away_score": 0,
-   "venue": "Anfield",
-   "venue_ar": "أنفيلد",
-   "channel": null,
-   "source": "espn"
-  },
-  {
    "game_id": 4876356,
    "competition": "Super Cup - Semi Finals",
    "competition_ar": "كأس السوبر السعودي",
@@ -15529,8 +15275,8 @@
    "away_ar": "توتنهام",
    "kickoff": "2026-12-19T19:30:00+02:00",
    "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 0,
+   "away_score": 0,
    "channel": "beIN SPORTS 1",
    "channel_ar": "بي إن سبورت 1",
    "channel_en": "beIN Sports MENA 1",
@@ -16072,7 +15818,10 @@
     "source": "sportmonks"
    },
    "goals": [],
-   "satellites_source": "channels.json — صف القناة نفسها بس"
+   "satellites_source": "channels.json — صف القناة نفسها بس",
+   "espn_id": "401879200",
+   "source": "espn",
+   "commentator_source": "x:@mi2040mim (post 2133906320545685590)"
   },
   {
    "game_id": 4750745,
@@ -29037,27 +28786,6 @@
    "espn_id": "401878737"
   },
   {
-   "game_id": "espn-401878731",
-   "espn_id": "401878731",
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Tottenham Hotspur",
-   "away": "AFC Bournemouth",
-   "home_ar": "توتنهام",
-   "away_ar": "بورنموث",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-   "kickoff": "2026-12-26T15:00:00+00:00",
-   "status": "scheduled",
-   "home_score": 0,
-   "away_score": 0,
-   "venue": "Tottenham Hotspur Stadium",
-   "venue_ar": "ملعب توتنهام هوتسبير",
-   "channel": null,
-   "source": "espn"
-  },
-  {
    "game_id": 4741932,
    "competition": "Premier League",
    "competition_ar": "الدوري الإنجليزي",
@@ -29068,8 +28796,8 @@
    "away_ar": "بورنموث",
    "kickoff": "2026-12-26T17:00:00+02:00",
    "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 0,
+   "away_score": 0,
    "channel": "بي إن سبورت 1",
    "channels_updated_at": "2026-12-19T12:30:00Z",
    "venue": "Tottenham Hotspur Stadium",
@@ -29364,7 +29092,11 @@
    "satellites_source": "channels.json — صف القناة نفسها بس",
    "channel_ar": "بي إن سبورت 1",
    "channel_en": "beIN Sports MENA 1",
-   "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795584/Tottenham-Hotspur-vs-AFC-Bournemouth"
+   "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795584/Tottenham-Hotspur-vs-AFC-Bournemouth",
+   "espn_id": "401878731",
+   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+   "source": "espn"
   },
   {
    "game_id": 4741935,

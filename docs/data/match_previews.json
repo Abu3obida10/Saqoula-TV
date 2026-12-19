@@ -1,181 +1,10 @@
 {
-  "updated_at": "2026-12-19T09:45:57+02:00",
+  "updated_at": "2026-12-19T16:01:49+02:00",
   "window_hours": 48,
   "fixtures_source": "fixtures_upcoming.json + fixtures.json",
-  "count": 51,
+  "count": 47,
   "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
   "matches": [
-    {
-      "game_id": 4741949,
-      "competition": "Premier League",
-      "competition_ar": "الدوري الإنجليزي",
-      "kickoff": "2026-12-19T14:30:00+02:00",
-      "status": "scheduled",
-      "home": "برينتفورد",
-      "away": "نيوكاسل يونايتد",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/63",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/116",
-      "channel": "بي إن سبورت 1",
-      "venue_ar": "جيتك كوميونيتي ستاديوم",
-      "form_home": "WWDDW",
-      "form_away": "DWWLW",
-      "table": {
-        "home": {
-          "position": 5,
-          "points": 25,
-          "played": 15,
-          "points_per_game": 1.67
-        },
-        "away": {
-          "position": 10,
-          "points": 22,
-          "played": 15,
-          "points_per_game": 1.47
-        }
-      },
-      "head_to_head": [
-        {
-          "date": "2026-02-07",
-          "home": "نيوكاسل يونايتد",
-          "away": "برينتفورد",
-          "score": "2-3",
-          "competition": "الدوري الإنجليزي الممتاز",
-          "round": null
-        },
-        {
-          "date": "2025-11-09",
-          "home": "برينتفورد",
-          "away": "نيوكاسل يونايتد",
-          "score": "3-1",
-          "competition": "الدوري الإنجليزي الممتاز",
-          "round": null
-        },
-        {
-          "date": "2025-04-02",
-          "home": "نيوكاسل يونايتد",
-          "away": "برينتفورد",
-          "score": "2-1",
-          "competition": "الدوري الإنجليزي الممتاز",
-          "round": null
-        },
-        {
-          "date": "2024-12-18",
-          "home": "نيوكاسل يونايتد",
-          "away": "برينتفورد",
-          "score": "3-1",
-          "competition": "كأس رابطة الأندية الإنجليزية",
-          "round": null
-        },
-        {
-          "date": "2024-12-07",
-          "home": "برينتفورد",
-          "away": "نيوكاسل يونايتد",
-          "score": "4-2",
-          "competition": "الدوري الإنجليزي الممتاز",
-          "round": null
-        }
-      ],
-      "absences": {
-        "home": [],
-        "away": []
-      },
-      "prediction": {
-        "home_win_pct": 41,
-        "draw_pct": 26,
-        "away_win_pct": 33,
-        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-        "label_ar": "تقدير آلي — مش حقيقة",
-        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "home"
-      }
-    },
-    {
-      "game_id": 4750743,
-      "competition": "LaLiga",
-      "competition_ar": "الدوري الإسباني",
-      "kickoff": "2026-12-19T15:00:00+02:00",
-      "status": "scheduled",
-      "home": "إشبيلية",
-      "away": "راسينج سانتاندير",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/135",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/137",
-      "channel": "بى ان سبورت 1HD",
-      "venue_ar": "ملعب رامون سانشيز بيزخوان",
-      "form_home": "DDWWD",
-      "form_away": "WWWLD",
-      "table": {
-        "home": {
-          "position": 5,
-          "points": 26,
-          "played": 16,
-          "points_per_game": 1.62
-        },
-        "away": {
-          "position": 10,
-          "points": 21,
-          "played": 16,
-          "points_per_game": 1.31
-        }
-      },
-      "head_to_head": [],
-      "absences": {
-        "home": [],
-        "away": []
-      },
-      "prediction": {
-        "home_win_pct": 41,
-        "draw_pct": 26,
-        "away_win_pct": 33,
-        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-        "label_ar": "تقدير آلي — مش حقيقة",
-        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "home"
-      }
-    },
-    {
-      "game_id": 4886717,
-      "competition": "CAF Confederation Cup",
-      "competition_ar": "كأس الكونفدرالية الأفريقية",
-      "kickoff": "2026-12-19T15:00:00+02:00",
-      "status": "scheduled",
-      "home": "ريد أروس",
-      "away": "سينجيدا بلاك ستارز",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24604",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82536",
-      "channel": "beIN SPORTS 5",
-      "venue_ar": "ملعب الأبطال الوطنيين",
-      "form_home": "WWLWL",
-      "form_away": "WWDLW",
-      "table": {
-        "home": {
-          "position": 4,
-          "points": 3,
-          "played": 2,
-          "points_per_game": 1.5
-        },
-        "away": {
-          "position": 2,
-          "points": 3,
-          "played": 2,
-          "points_per_game": 1.5
-        }
-      },
-      "head_to_head": [],
-      "absences": {
-        "home": [],
-        "away": []
-      },
-      "prediction": {
-        "home_win_pct": 39,
-        "draw_pct": 26,
-        "away_win_pct": 35,
-        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-        "label_ar": "تقدير آلي — مش حقيقة",
-        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "home"
-      },
-      "channel_ar": "بي إن سبورت 5"
-    },
     {
       "game_id": 4732583,
       "competition": "Serie A",
@@ -184,8 +13,8 @@
       "status": "scheduled",
       "home": "ساسولو",
       "away": "بارما",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/266",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/241",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
       "channel": "Starz Play App",
       "venue_ar": "ملعب مابي - مدينة التريكولور",
       "form_home": "LLDLW",
@@ -356,7 +185,7 @@
       "home": "أوجسبورج",
       "away": "بادربورن 07",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/358",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/366",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
       "channel": "MBC شاهد",
       "venue_ar": "ساحة WWK",
       "form_home": "LWWWL",
@@ -632,7 +461,15 @@
       ],
       "absences": {
         "home": [],
-        "away": []
+        "away": [
+          {
+            "title": "Bassey returns from suspension for Fulham at Leeds LIVE!",
+            "source": "Sky Sports",
+            "link": "https://www.skysports.com/football/leeds-united-vs-fulham/live/559599",
+            "published_at": "2026-12-19T15:00:00+02:00",
+            "title_ar": "يعود باسي من الإيقاف ليلعب مع فولهام ضد ليدز لايف!"
+          }
+        ]
       },
       "prediction": {
         "home_win_pct": 59,
@@ -888,16 +725,10 @@
       "absences": {
         "home": [
           {
-            "title": "بينهم أحمد حسام وصبحي.. يلا كورة يكشف أبرز غيابات الزمالك أمام يانج أفريكانز",
-            "source": "يلا كورة",
-            "link": "https://news.google.com/rss/articles/CBMi9wRBVV95cUxPWnRNRWpLUWo3NzZBNDVNdm8wSFhQRnE3Y2JObXZkWXhwWTlwS05fSll6NVBEYThjbjBfaU9Iell5SFpGQWM1SmQyT1NJWk1VbXpBWm55Yy1IRHBmeFFuZ242M0dqMUFrLWF4ZHFzVjZ0cnloRGtCZFdpc0JzZXcxcHVhZ2RZaWxkamxuSHJKLTZXSHpxS3VCdHNOUTljV1FiSVRiaUVNSDZTQ3RvanZ2SzhSX3h3dFJqOWE0SzJ3ZkZXUERQSWdiY3dfZ0stZ2sydFJJQXZvSHlrS1VPUDhEaTVCMk1iLWExZU1EWXI4Yk9lRGNodV92N3N3dnd1WjBpcENPYm40cnU1NWFvOVI1b0ZVSTA2QTNDN05yNnRHNDBRTkN3bUdVakthX2dHQVJfNDFCWjhKRWVoNVl0Mi1tWWJfUlNLdkx0alA2RWFSWHppZ2p6UHNlN0x0SDhvbHEwcDFlMldxWEN4azNZRlA3N2JuT0ZSTDNLWGZWM0djTVhyUGtFV0dOdmM4ajNBc2FOS1B1eFp4eUxOaVQ3S2RCSkRzNGxRYUZseEFialdYYmg0clZoOTUzUHRQcGE2NC1PQ2k3NkxiN3JUd2V4VHJTS05wTjRDTUk5MUg5QjktaHdjbDZLSzJoME5pT2VEOGsxZjE3ekE4LVJXT1YtTlFWVnF5SEw1eFdwdDltR3FFYVNWRVhDdkhIRVd4NEMtZWtwOHByNFMxVmw3cXZadDNIS2pJSExyR2swajBZcFR5TXhwSnNVSXAxUDdUd241TVVDaHRIa3pOTWZjcTF4ZmhYbU1KU0ZSZGVUTGtqVE8yWURYX0hWbnA40gH8BEFVX3lxTE1uSW9mRk5VcnpDSk1SOFJoT0hMU0JhX3RJRnpXaXVxTHBmUDF0VDlBa2dDeVBaVTNuYm1TMWlwU1I3THRjOUY2ZG9ZR0Z5Znd4dFl0ZTh2ZkM4UXhQNVhiYmx2WFpCbzlSejZLOTZFb2tmQllYMUtWOHhkQWJLYXZLeHdSWUlCbk1qOVFpVnQxU1U4N1R5SU9OV3IwdW1TbXZuRGtxZ2d1TjExR18wQ2RiTFFNb0YzNDc5N0p6TWRUb2tsRklFUFFrZF9CUFhHNnY4Y1o1ZWVVcWtpNEVPYUZPeGcwVFpZMGRmTFl6aDBLdllPWWZxdkFVa0xKLU9hS19hMEpuRXcyMUJJRkNPdUF1aXoxMndtQWZTZm9pblVQY0NIdVZadVEwdXNDN1VPemF2RWIzcWNfOEhUZkFSRThDVzVmcWllcWRYR1pmeDJRWDYwS2dkaG16ZzN1UkVKdXU0M21BWjJYdERhZ3hPTFFwbThwQkpIWUVCb2gzUHowVmJwZjJJVGNSS2JFa1QtOW55UWc0MDRqSTBIWXQ3TEdiejM3cTNGSVd2c1MxcXRkSHJXWElXN2VpYUJZV2w2ejc4bGlhV3BKV3F2WTJULVl2UTFVNW5uZTZJdldDVUFNS1V5YnZsTGVxZ3lXeFJXZGxNSlFRNUh3LU5pVXhrbXFYUDQ0U0x5c3Q0VU15cTBka2R5Uk9Od2x0R0x5cjBvWXl0OWpMVGlXSm9sdTY1NEh6STJsUjdoWWRtc2VQLXFCcUVCWGlRazV6VnZGLVhzREdBbUhGbkJZMXV2UkljWk9TV0x4YWJkVnNQQUl1S0lfRHVTY2kwVTBmSVlidg?oc=5",
-            "published_at": "2026-12-19T01:44:00+02:00"
-          },
-          {
-            "title": "في الجول يكشف غيابات الزمالك ضد يانج أفريكانز",
-            "source": "في الجول",
-            "link": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxPdGxPUFVZLUNKZ3VaZzFYaUF0MEpjdVlKVFJqR3NRN0tYSFNmVEFzNFc5YXRSTWhSUVBodzBFRmlCaEMzVnVHZXJVQjFnSnM0bXY3RkJaRXhzbjJjN3F6QjhVNWRrNzFuckJ2aldkX21LWDlYdjRZNDhBQ2dob0VqRk1UTHQxUmpodHpqblB6VC1zOEo1TV9ORVBpYjFGei1heXNIRHNJdllwUUFUaERkQzd6aFN5akJlRV9GX3UtRm13MDdwRW9XaHlLel84U0RrN1AzQ2VTV2d1S184MC12UWxwdUJXZTV5YVhPMU1yTE43WERlMjFsX1lkOWdoQXduRFBsUHVlWWRycFhSZlBlTEZYeF9objFpNnZpVEV0YU85Ni01dHJhUVpxM1lZVkhxRjVnRjhEbllTUUExaHFHZ28yMXZrWEdJUkRNcUxQRnZMOXZnNVB1TFdQeFBKMmtheTBCbHlpRjRvd1U3Q2lBNHNybGJkXzVWekFtV0xkZDdacnY4bzhBTTRpVdIBkANBVV95cUxOeTluZVVRaWlGOXVFb1cxamRDdE1zdVRqa0dYT2ozaE0xcUxEYUJWdVBqNzBIUGhTLUxzendjZXJ5cHc2clZEaU5nYXk0R0xfeHg4V0RfUXBaWkFmdUpKTmZCTG5DRnF5Qy0walhlOEhNSFFYRGtQZUdOUGM3X1NOaXhlQUdkRnM0QXhZUWlEZ0ducDRJTS1fSW40U2FQZzBOZVFKQ1cyLXlSU0FtSkN1aW95S1NuMnJfdDEzWkdEa1Btc0tsUDJqZm0wMm5pSkdKYVFNNVo3aUdLVzQ5Mks1THIzSS03cHdnclNOTUdFX2FZRWRlN25ySHZ4RWk3QVFwS0p4OG12Nll3U2s4MDFBTlljdnQ1OHNaVDlpQVotemJJZGdmdnRrTDd3RFVhZUVFNW9aUnFqWHFSYlNEa2F6WXNnbUJVV0JLSU5Qc1FqZW1qemRoclIwUExEemtPSkxKQ19JRWp3MnpuQXNBRTBuYlFrbDRDUmZLcTVsWl9lMzVtSDFZY3hFYl9Uc0kyX0R5?oc=5",
-            "published_at": "2026-12-19T01:03:00+02:00"
+            "title": "معتمد جمال قبل مباراة يانغ أفريكانز: ألتمس العذر للاعبي الزمالك.. ولا نريد حسابات \"الورقة والقلم\"",
+            "source": "الجزيرة نت",
+            "link": "https://www.aljazeera.net/sport/2026/12/19/%d9%85%d8%b9%d8%aa%d9%85%d8%af-%d8%ac%d9%85%d8%a7%d9%84-%d9%82%d8%a8%d9%84-%d9%85%d8%a8%d8%a7%d8%b1%d8%a7%d8%a9-%d9%8a%d8%a7%d9%86%d8%ba-%d8%a3%d9%81%d8%b1%d9%8a%d9%83%d8%a7%d9%86%d8%b2?traffic_source=rss",
+            "published_at": "2026-12-19T12:25:00+02:00"
           }
         ],
         "away": [
@@ -967,50 +798,6 @@
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "away"
       }
-    },
-    {
-      "game_id": 4886719,
-      "competition": "CAF Confederation Cup",
-      "competition_ar": "كأس الكونفدرالية الأفريقية",
-      "kickoff": "2026-12-19T18:00:00+02:00",
-      "status": "scheduled",
-      "home": "ديربان سيتي",
-      "away": "أهلي طرابلس",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82528",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
-      "channel": "beIN SPORTS 6",
-      "venue_ar": "ملعب 11 يونيو",
-      "form_home": "WWWLL",
-      "form_away": "WWWWW",
-      "table": {
-        "home": {
-          "position": 4,
-          "points": 0,
-          "played": 2,
-          "points_per_game": 0.0
-        },
-        "away": {
-          "position": 1,
-          "points": 6,
-          "played": 2,
-          "points_per_game": 3.0
-        }
-      },
-      "head_to_head": [],
-      "absences": {
-        "home": [],
-        "away": []
-      },
-      "prediction": {
-        "home_win_pct": 20,
-        "draw_pct": 18,
-        "away_win_pct": 62,
-        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-        "label_ar": "تقدير آلي — مش حقيقة",
-        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "away"
-      },
-      "channel_ar": "بي إن سبورت 6"
     },
     {
       "game_id": 4886721,
@@ -1389,49 +1176,6 @@
       }
     },
     {
-      "game_id": "espn-401932117",
-      "competition": "CAF Confederation Cup",
-      "competition_ar": "كأس الكونفدرالية الأفريقية",
-      "kickoff": "2026-12-19T21:00:00+02:00",
-      "status": "scheduled",
-      "home": "ديربان سيتي",
-      "away": "أهلي طرابلس",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82528",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
-      "channel": null,
-      "venue_ar": "11 June Stadium",
-      "form_home": "WWWLL",
-      "form_away": "WWWWW",
-      "table": {
-        "home": {
-          "position": 4,
-          "points": 0,
-          "played": 2,
-          "points_per_game": 0.0
-        },
-        "away": {
-          "position": 1,
-          "points": 6,
-          "played": 2,
-          "points_per_game": 3.0
-        }
-      },
-      "head_to_head": [],
-      "absences": {
-        "home": [],
-        "away": []
-      },
-      "prediction": {
-        "home_win_pct": 20,
-        "draw_pct": 18,
-        "away_win_pct": 62,
-        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-        "label_ar": "تقدير آلي — مش حقيقة",
-        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "away"
-      }
-    },
-    {
       "game_id": 4886671,
       "competition": "CAF Champions League - Group Stage",
       "competition_ar": "دوري أبطال أفريقيا",
@@ -1595,6 +1339,50 @@
       }
     },
     {
+      "game_id": 4886719,
+      "competition": "CAF Confederation Cup",
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "kickoff": "2026-12-19T21:00:00+02:00",
+      "status": "scheduled",
+      "home": "ديربان سيتي",
+      "away": "أهلي طرابلس",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82528",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
+      "channel": "beIN SPORTS 6",
+      "venue_ar": "ملعب 11 يونيو",
+      "form_home": "WWWLL",
+      "form_away": "WWWWW",
+      "table": {
+        "home": {
+          "position": 4,
+          "points": 0,
+          "played": 2,
+          "points_per_game": 0.0
+        },
+        "away": {
+          "position": 1,
+          "points": 6,
+          "played": 2,
+          "points_per_game": 3.0
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 20,
+        "draw_pct": 18,
+        "away_win_pct": 62,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "away"
+      },
+      "channel_ar": "بي إن سبورت 6"
+    },
+    {
       "game_id": 4732584,
       "competition": "Serie A",
       "competition_ar": "الدوري الإيطالي",
@@ -1750,14 +1538,7 @@
         }
       ],
       "absences": {
-        "home": [
-          {
-            "title": "بالفيديو: فليك يجثو على ركبتيه أمام جافي.. والسر \"عادة غريبة\"",
-            "source": "كووورة",
-            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%81%D9%84%D9%8A%D9%83-%D9%8A%D8%AC%D8%AB%D9%88-%D8%B9%D9%84%D9%89-%D8%B1%D9%83%D8%A8%D8%AA%D9%8A%D9%87-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D8%AC%D8%A7%D9%81%D9%8A--%D9%88%D8%A7%D9%84%D8%B3%D8%B1-%D8%B9%D8%A7%D8%AF%D8%A9-%D8%BA%D8%B1%D9%8A%D8%A8%D8%A9/bltd9aab875e1d2f307?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-            "published_at": "2026-12-19T00:22:52+02:00"
-          }
-        ],
+        "home": [],
         "away": []
       },
       "prediction": {
@@ -1947,8 +1728,8 @@
       "status": "scheduled",
       "home": "فينيسيا",
       "away": "مونزا",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/308",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/293",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
       "channel": "إس تي سي تي في",
       "venue_ar": "ملعب بييرلويجي بينزو",
       "form_home": "WLDWD",
@@ -1990,7 +1771,7 @@
       "status": "scheduled",
       "home": "تورينو",
       "away": "كالياري",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/235",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/243",
       "channel": "إس تي سي تي في",
       "venue_ar": "تورينو الأولمبي",
@@ -2469,7 +2250,7 @@
       "home": "حمامة",
       "away": "أورلاندو بايرتس",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/46995",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/5450",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7085.png",
       "channel": "بي إن سبورت إكسترا 5",
       "venue_ar": "ملعب أومنيسبورت أحمدو أهيدجو",
       "form_home": null,
@@ -2809,7 +2590,7 @@
       "home": "جنوى",
       "away": "أودينيزي",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/231",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/229",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
       "channel": "إس تي سي تي في",
       "venue_ar": "لويجي فيراريس",
       "form_home": "LWLDL",
@@ -3060,7 +2841,7 @@
       "status": "scheduled",
       "home": "شالكه 04",
       "away": "بوروسيا مونشنغلادباخ",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/335",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/349",
       "channel": "إم بي سي شاهد رياضة",
       "venue_ar": "فيلتين أرينا",
@@ -3147,7 +2928,7 @@
       "home": "أتالانتا",
       "away": "نابولي",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/232",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/234",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
       "channel": "إس تي سي تي في",
       "venue_ar": "نيو بالانس أرينا",
       "form_home": "WDWDW",
