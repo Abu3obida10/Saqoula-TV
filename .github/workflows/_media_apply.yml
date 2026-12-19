@@ -1,0 +1,54 @@
+name: _media_apply
+
+# workflow مؤقت: يطبق «أفلام ومسلسلات» (0.92.2) على آخر main في كوميت واحد.
+on:
+  push:
+    branches: [ media-content-apply ]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: media-content-apply
+          fetch-depth: 0
+
+      - name: Apply media content on latest main
+        run: |
+          set -e
+          git config user.name "saqoula-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git show origin/media-content-apply:scripts/_media_patch.py > /tmp/_media_patch.py
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main media-content-apply
+            git checkout -B work origin/main
+            mkdir -p docs/data scripts app/src/main/java/com/saqoula/tv/data app/src/main/java/com/saqoula/tv/ui .github/workflows
+            git checkout origin/media-content-apply -- \
+              scripts/sync_media_content.py \
+              .github/workflows/media-content.yml \
+              docs/MEDIA-CONTENT.md \
+              app/src/main/java/com/saqoula/tv/data/MediaContent.kt \
+              app/src/main/java/com/saqoula/tv/ui/MediaContentScreen.kt
+            python3 scripts/sync_media_content.py
+            test -s docs/data/media_content.json
+            python3 -c "import json;d=json.load(open('docs/data/media_content.json',encoding='utf-8'));c=d['counts'];assert c['categories']>=90 and c['episodes']>0,c;print('MEDIA_COUNTS',json.dumps(c,ensure_ascii=False))"
+            python3 /tmp/_media_patch.py
+            git add -A
+            if git diff --cached --quiet; then
+              echo "no changes"; exit 0
+            fi
+            python3 -c "import json;c=json.load(open('docs/data/media_content.json',encoding='utf-8'))['counts'];print('COUNTS',json.dumps(c,ensure_ascii=False))"
+            git commit -m "0.92.2 (Espi TV): أفلام ومسلسلات — كتالوج Mood TV + شاشة جديدة + مزامنة كل ساعة"
+            if git push origin HEAD:main; then
+              echo "PUSHED_OK"
+              exit 0
+            fi
+            echo "push رفض — إعادة من main الجديد"
+            sleep 8
+          done
+          echo "PUSH_FAILED"
+          exit 1
