@@ -23,7 +23,6 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git checkout -B work origin/main
-            git rm -q .github/workflows/tmp-prayer-ui.yml
             python3 /tmp/patch_prayer_ui.py settings
             git add app/src/main/java/com/saqoula/tv/ui/SettingsScreen.kt
             git commit -m "fix(prayer): صفوف الصلوات في الإعدادات تفتح إعدادات الصلاة نفسها"
@@ -31,7 +30,8 @@ jobs:
             git add app/src/main/java/com/saqoula/tv/ui/PrayerEditorScreen.kt
             git commit -m "fix(prayer): استبدال Ellipsis بـAutoSizeText في شاشة إعداد الصلاة"
             python3 /tmp/patch_prayer_ui.py version
-            git add app/build.gradle.kts .github/workflows/tmp-prayer-ui.yml
+            git rm -q .github/workflows/tmp-prayer-ui.yml
+            git add app/build.gradle.kts
             git commit -m "chore: النسخة الجديدة + إزالة الوركفلو المؤقت"
             if git push origin HEAD:main; then
               echo "PUSHED"
