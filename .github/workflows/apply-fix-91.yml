@@ -1,0 +1,38 @@
+name: Fix design 0.91 imports
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Add missing imports and push
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "bot@users.noreply.github.com"
+          python3 - <<'EOF'
+p = 'app/src/main/java/com/saqoula/tv/ui/HomeScreen.kt'
+s = open(p, encoding='utf-8').read()
+for imp in ['com.saqoula.tv.ui.theme.SaqoulaMotion', 'com.saqoula.tv.ui.theme.SaqoulaEase']:
+    line = 'import ' + imp
+    if line not in s:
+        idx = s.rfind('\nimport ')
+        end = s.find('\n', idx + 1)
+        s = s[:end + 1] + line + '\n' + s[end + 1:]
+open(p, 'w', encoding='utf-8').write(s)
+print('imports fixed')
+EOF
+          git rm --quiet .github/workflows/apply-fix-91.yml
+          git add app/src/main/java/com/saqoula/tv/ui/HomeScreen.kt
+          git commit -m "0.91.0: استيراد SaqoulaMotion/SaqoulaEase في HomeScreen (إصلاح بناء)"
+          git pull --rebase origin main
+          git push origin HEAD:main
