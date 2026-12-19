@@ -3,6 +3,48 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from browser_sports_collect import *  # noqa
 
+try:  # حارس last5 المشترك (scripts/last5_guard.py): ممنوع مستقبلي/من غير نتيجة/سالب/مكرر
+    import last5_guard as _l5
+except Exception:  # pragma: no cover
+    _l5 = None
+
+
+def last5_rows(games, now, limit=5):
+    """آخر 5 مباريات خلصت فعلًا — من صفوف games الخام لـ365 عبر mrow، وممرّرة على last5_guard.
+
+    نفس قاعدة last5_guard.clean_rows: statusGroup=4 (finished) بس، وكيك أوفه قبل دلوقتي
+    (ممنوع ماتش مستقبلي)، ونتيجة موجودة غير سالبة (ممنوع null أو -1--1)، وبدون تكرار،
+    الأحدث أولًا وآخر limit صفوف.
+    """
+    rows = [mrow(x) for x in games or [] if isinstance(x, dict)]
+    if _l5 is not None:
+        kept, _dropped = _l5.clean_rows(rows, now=now, limit=limit)
+        return kept
+    # احتياطي لو الحارس مش موجود: نفس القاعدة محليًا
+    done = {"finished", "ft", "ended", "fulltime", "full-time", "full_time", "انتهت", "aet", "pen"}
+    kept, seen = [], set()
+    for r in rows:
+        if str(r.get("status") or "").strip().lower() not in done:
+            continue
+        ko = piso(r.get("kickoff"))
+        if ko is None:
+            continue
+        if ko.tzinfo is None:
+            ko = ko.replace(tzinfo=now.tzinfo)
+        if ko > now:
+            continue
+        hs, as_ = r.get("home_score"), r.get("away_score")
+        if not isinstance(hs, int) or not isinstance(as_, int) or hs < 0 or as_ < 0:
+            continue
+        key = str(r.get("game_id")) if r.get("game_id") is not None else None
+        if key is not None and key in seen:
+            continue
+        if key is not None:
+            seen.add(key)
+        kept.append(r)
+    kept.sort(key=lambda r: piso(r.get("kickoff")) or now, reverse=True)
+    return kept[:limit] if limit is not None else kept
+
 def c365(S,targets,L,cache,now):
     site={"live":f"{API}/games/allscores/?{AP}&sports=1","game":f"{API}/game/?gameId={{gid}}&langId={{lid}}&timezoneName=Africa/Cairo&userCountryId=63","stats":f"{API}/game/stats/?games={{gid}}&{AP}","results":f"{API}/games/results/?competitors={{cid}}&{AP}","standings":f"{API}/standings/?competitions={{comp}}&{AP}"}
     st={"targets":len(targets),"fetched":0,"lineups":0,"complete":0,"fields":0,"goals":0,"cards":0,"subs":0,"statistics":0,"last5":0,"h2h":0,"standings":0,"injuries":0,"bench":0,"weather":0}
@@ -81,8 +123,8 @@ def c365(S,targets,L,cache,now):
         if isinstance(hid,int) and isinstance(aid,int):
             hgs,ags=team_res(hid),team_res(aid)
             for sk,gs_,fid in (("home",hgs,hid),("away",ags,aid)):
-                rec=sorted([x for x in gs_ if isinstance(x,dict) and x.get("statusGroup")==4],key=lambda x:piso(x.get("startTime")) or now,reverse=True)[:5]
-                if rec: setf(e,f"last5_{sk}",[mrow(x) for x in rec],"browser-365scores",site["results"].format(cid=fid),True); st["last5"]+=1
+                rec=last5_rows(gs_,now,5)
+                if rec: setf(e,f"last5_{sk}",rec,"browser-365scores",site["results"].format(cid=fid),True); st["last5"]+=1
             h2h=[]; seen=set()
             for x in hgs+ags:
                 if not isinstance(x,dict): continue
@@ -304,6 +346,12 @@ def run_details(args):
     for gid in list(cache["matches"]):
         c=cache["matches"][gid]; ch=piso(c.get("checked_at")) if isinstance(c,dict) else None
         if ch and (now-ch.astimezone(tz))>dt.timedelta(days=4): cache["matches"].pop(gid,None)
+    # حارس last5 قبل الكتابة: أي صف مستقبلي أو من غير نتيجة/سالب أو مكرر يتشال (حتى لو قديم من نسخة سابقة)
+    if _l5 is not None:
+        try:
+            for e in entries:
+                if isinstance(e,dict): _l5.clean_last5(e,now)
+        except Exception as ex: rep["last5_guard_error"]=f"{type(ex).__name__}: {str(ex)[:200]}"
     cnt=lambda k:sum(1 for e in entries if e.get(k))
     rep["after"]={"fixtures_total":len(entries),"lineups_available":cnt("lineups_available"),"referee":cnt("referee"),"venue":cnt("venue"),"commentator":cnt("commentator"),"goals":cnt("goals"),"cards":cnt("cards"),"substitutions":cnt("substitutions"),"statistics":cnt("statistics"),"last5":cnt("last5_home")+cnt("last5_away"),"h2h":cnt("h2h"),"standings":cnt("standings_home")+cnt("standings_away"),"injuries":cnt("injuries"),"bench":cnt("bench"),"weather":cnt("weather"),"lineups_json_games":len(L.get("games") or {}),"lineups_json_complete":sum(1 for r in (L.get("games") or {}).values() if isinstance(r,dict) and len(((r.get("home") or {}).get("starters") or []))>=11 and len(((r.get("away") or {}).get("starters") or []))>=11)}
     rep["lineups_written_this_run"]=sum((rep.get("collectors",{}).get(k,{}) or {}).get("lineups",0) for k in ("365scores","fotmob","ysscores","html_sites"))
