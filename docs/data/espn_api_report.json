@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T02:41:13.626191+02:00",
+  "updated_at": "2026-12-19T08:27:53.540791+02:00",
   "source": "espn.com",
   "mode": "full",
   "window_days": 15,
@@ -199,7 +199,7 @@
   },
   "results": {
     "updated": 32,
-    "added": 1
+    "added": 2
   },
   "summaries": {
     "requested": 80,
@@ -218,7 +218,7 @@
     "teams": 447,
     "players": 0,
     "logos_updated": 1,
-    "clubs_added": 124
+    "clubs_added": 231
   },
   "scorers": {
     "competitions": 0,
