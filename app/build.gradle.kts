@@ -29,8 +29,8 @@ android {
         // بدل «X شيوخ • Y محاضرة»، ونصوص الشاشة كلها تواشيح ومنشدين.
         // 0.80.0: شاشة «الترتيب» — الهيدر والتبويبات وصف العناوين ثابتين فوق بخلفية صلبة، والقايمة contentPadding قد الباند، صفوف 44dp.
         // 0.90.37: إصلاح ForegroundServiceDidNotStartInTimeException في AudioPlaybackService
-        versionCode = 181
-        versionName = "0.91.4"
+        versionCode = 182
+        versionName = "0.91.5"
     }
 
     signingConfigs {
@@ -113,23 +113,17 @@ val adanDir = layout.projectDirectory.dir("src/main/res/raw")
 
 val adanSources: Map<String, List<String>> = linkedMapOf(
     "adan_makkah" to listOf(
-        "archive.org [[personal-link-tvqsks2lyazb-S7PG]]",
-        "archive.org [[personal-link-5a3dm9jy87cl-7TDY]]",
-        "archive.org [[personal-link-t48x83y57w8t-T9VA]]",
+        "https://archive.org/download/adhan_201605/adhan.mp3",
     ),
     "adan_madinah" to listOf(
-        "archive.org [[personal-link-enk97y9kk85e-KEZ6]]",
-        "archive.org [[personal-link-axfwjmhnd4zh-TC3N]]",
-        "archive.org [[personal-link-drbg5l7p2ztf-6HC4]]",
+        "https://archive.org/download/31813MadinahFajrAdhanSheikhSunbul/31-8-13%20Madinah%20Fajr%20Adhan%20Sheikh%20Sunbul.mp3",
     ),
     "adan_misr" to listOf(
-        "archive.org [[personal-link-8h2jm7j34amj-FDXD]]",
-        "archive.org [[personal-link-trcu7tf5s34t-T9U3]]",
-        "archive.org [[personal-link-rmax79utznb7-WJHP]]",
+        "https://archive.org/download/EgyptAdhan/Egypt%20Adhan.mp3",
     ),
     "adan_archive" to listOf(
-        "archive.org [[personal-link-nlfn9ym3uydr-M3LC]]",
-        "archive.org [[personal-link-7nw64sbf92jd-LF8T]]",
+        "https://www.islamcan.com/audio/adhan/azan1.mp3",
+        "https://www.islamcan.com/audio/adhan/azan2.mp3",
     ),
 )
 

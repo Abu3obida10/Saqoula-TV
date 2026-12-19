@@ -7,7 +7,13 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
+import android.media.MediaPlayer
+import android.media.RingtoneManager
 import android.net.Uri
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.saqoula.tv.MainActivity
@@ -49,6 +55,8 @@ object PrayerAdhan {
     private const val CHANNEL_IQAMA = "saqoula_iqama"
     private const val CHANNEL_FALLBACK = "saqoula_adhan_default"
     private const val CHANNEL_PREFIX = "saqoula_adhan_"
+    private const val CHANNEL_DEVICE_PREFIX = "saqoula_prayer_device_"
+    private const val CHANNEL_VIBRATE = "saqoula_prayer_vibrate"
 
     private const val ID_PRE_BASE = 2_620
     private const val ID_ADHAN_BASE = 2_630
@@ -172,20 +180,15 @@ object PrayerAdhan {
     fun postPre(context: Context, name: String, atMillis: Long) {
         val rule = PrayerSettings.state.rule(name)
         if (rule.preMinutes <= 0) return
-        val channel = if (rule.soundId == PrayerSounds.SILENT_ID) {
-            ensureStaticChannels(context)
-            CHANNEL_PRE
-        } else {
-            ensurePreChannel(context)
-            CHANNEL_PRE
-        }
+        val vibrateOnly = rule.soundMode == PrayerSounds.MODE_VIBRATE
+        val channel = if (vibrateOnly) ensureVibrateChannel(context) else ensurePreChannel(context)
         show(
             context = context,
             id = preNotificationId(name),
             channel = channel,
             title = "فاضل ${rule.preMinutes} دقيقة لصلاة $name",
             text = timeText(context, name, atMillis) + " • " + locationLine(),
-            silent = rule.soundId == PrayerSounds.SILENT_ID,
+            silent = false,
         )
     }
 
@@ -194,7 +197,7 @@ object PrayerAdhan {
         ensureStaticChannels(context)
         val rule = PrayerSettings.state.rule(name)
         if (rule.adhanOn) {
-            val channel = channelForSound(context, rule.soundId)
+            val channel = channelForRule(context, rule, iqama = false)
             show(
                 context = context,
                 id = adhanNotificationId(name),
@@ -202,7 +205,7 @@ object PrayerAdhan {
                 title = "أذان $name",
                 text = "حان الآن وقت صلاة $name" +
                     timeText(context, name, atMillis) + " • " + locationLine(),
-                silent = rule.soundId == PrayerSounds.SILENT_ID,
+                silent = isSilentRule(rule.soundMode, rule.soundId),
                 stopRepeats = true,
             )
         }
@@ -231,10 +234,10 @@ object PrayerAdhan {
         show(
             context = context,
             id = iqamaNotificationId(name),
-            channel = CHANNEL_IQAMA,
+            channel = channelForRule(context, rule, iqama = true),
             title = "الإقامة — $name",
             text = "أقيمت صلاة $name" + timeText(context, name, atMillis),
-            silent = true,
+            silent = isSilentRule(rule.iqamaSoundMode, rule.iqamaSoundId),
         )
     }
 
@@ -271,14 +274,14 @@ object PrayerAdhan {
         ensureStaticChannels(context)
         val rule = PrayerSettings.state.rule("الفجر")
         if (!rule.repeatFajr || !rule.adhanOn) return
-        val channel = channelForSound(context, rule.soundId)
+        val channel = channelForRule(context, rule, iqama = false)
         show(
             context = context,
             id = adhanNotificationId("الفجر"),
             channel = channel,
             title = "تذكير — صلاة الفجر",
             text = "لسه فاضل وقت للإجابة • اضغط «إيقاف التكرار» لو صحيت",
-            silent = false,
+            silent = isSilentRule(rule.soundMode, rule.soundId),
             stopRepeats = true,
         )
     }
@@ -406,6 +409,163 @@ object PrayerAdhan {
         manager.createNotificationChannel(iqama)
         ensurePreChannel(context)
         return CHANNEL_IQAMA
+    }
+
+    private fun isSilentRule(mode: String, soundId: String): Boolean =
+        mode == PrayerSounds.MODE_ADHAN && soundId == PrayerSounds.SILENT_ID
+
+    /** قناة الإشعار حسب نوع الصوت المختار للصلاة (أذان / نغمة جهاز / اهتزاز). */
+    fun channelForRule(context: Context, rule: PrayerRule, iqama: Boolean): String {
+        val mode = if (iqama) rule.iqamaSoundMode else rule.soundMode
+        val soundId = if (iqama) rule.iqamaSoundId else rule.soundId
+        val deviceUri = if (iqama) rule.iqamaDeviceSoundUri else rule.deviceSoundUri
+        return when (PrayerSettings.normalizeMode(mode)) {
+            PrayerSounds.MODE_VIBRATE -> ensureVibrateChannel(context)
+            PrayerSounds.MODE_DEVICE -> channelForDeviceSound(context, deviceUri)
+            else -> channelForSound(context, soundId)
+        }
+    }
+
+    private fun ensureVibrateChannel(context: Context): String {
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            ?: return CHANNEL_VIBRATE
+        val channel = NotificationChannel(
+            CHANNEL_VIBRATE,
+            "تنبيهات الصلاة بالاهتزاز",
+            NotificationManager.IMPORTANCE_HIGH,
+        ).apply {
+            description = "تنبيهات الصلاة بالاهتزاز من غير صوت"
+            setSound(null, null)
+            enableVibration(true)
+            vibrationPattern = longArrayOf(0L, 600L, 350L, 600L)
+        }
+        manager.createNotificationChannel(channel)
+        return CHANNEL_VIBRATE
+    }
+
+    /** قناة تنبيه بنغمة جهاز المستخدم (Ringtone/Notification) — قناة لكل رابط نغمة. */
+    private fun channelForDeviceSound(context: Context, uriText: String): String {
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            ?: return channelForSound(context, PrayerSounds.DEFAULT_ID)
+        ensureStaticChannels(context)
+        val raw = uriText.trim()
+        val uri = if (raw.isBlank()) {
+            runCatching { RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION) }.getOrNull()
+        } else {
+            runCatching { Uri.parse(raw) }.getOrNull()
+        }
+        if (uri == null) return channelForSound(context, PrayerSounds.DEFAULT_ID)
+        val safeId = Integer.toHexString(uri.toString().hashCode())
+        val channelId = CHANNEL_DEVICE_PREFIX + safeId
+        if (manager.getNotificationChannel(channelId) != null) return channelId
+        val attributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+        val channel = NotificationChannel(
+            channelId,
+            "تنبيه الصلاة — نغمة من الجهاز",
+            NotificationManager.IMPORTANCE_HIGH,
+        ).apply {
+            description = "تنبيه وقت الصلاة بنغمة مختارة من نغمات الجهاز"
+            setSound(uri, attributes)
+            enableVibration(true)
+        }
+        manager.createNotificationChannel(channel)
+        return channelId
+    }
+
+    private var previewPlayer: MediaPlayer? = null
+    private var previewRingtone: android.media.Ringtone? = null
+
+    /** بيشغل الصوت المختار مرة واحدة عشان المستخدم يسمعه قبل الحفظ. */
+    fun preview(context: Context, mode: String, soundId: String, deviceUri: String = "") {
+        stopPreview()
+        when (PrayerSettings.normalizeMode(mode)) {
+            PrayerSounds.MODE_VIBRATE -> {
+                vibrateNow(context)
+                return
+            }
+            PrayerSounds.MODE_DEVICE -> {
+                val raw = deviceUri.trim()
+                val uri = if (raw.isBlank()) {
+                    runCatching { RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION) }.getOrNull()
+                } else {
+                    runCatching { Uri.parse(raw) }.getOrNull()
+                }
+                playUri(context, uri)
+            }
+            else -> {
+                val sound = PrayerSounds.find(context, soundId)
+                val rawId = PrayerSounds.rawId(context, sound?.rawName)
+                val uri = when {
+                    rawId != 0 -> Uri.parse("android.resource://" + context.packageName + "/" + rawId)
+                    soundId == PrayerSounds.DEFAULT_ID || soundId == PrayerSounds.SILENT_ID -> null
+                    else -> runCatching {
+                        RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+                    }.getOrNull()
+                }
+                if (uri == null) vibrateNow(context) else playUri(context, uri)
+            }
+        }
+    }
+
+    fun stopPreview() {
+        runCatching { previewPlayer?.stop() }
+        runCatching { previewPlayer?.release() }
+        previewPlayer = null
+        runCatching { previewRingtone?.stop() }
+        previewRingtone = null
+    }
+
+    private fun playUri(context: Context, uri: Uri?) {
+        if (uri == null) {
+            vibrateNow(context)
+            return
+        }
+        val started = runCatching {
+            val player = MediaPlayer()
+            val attributes = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
+            player.setAudioAttributes(attributes)
+            player.setDataSource(context, uri)
+            player.setOnCompletionListener { done ->
+                runCatching { done.release() }
+                if (previewPlayer === done) previewPlayer = null
+            }
+            player.prepare()
+            player.start()
+            previewPlayer = player
+        }.isSuccess
+        if (!started) {
+            runCatching {
+                val ringtone = RingtoneManager.getRingtone(context, uri)
+                ringtone.play()
+                previewRingtone = ringtone
+            }.onFailure { vibrateNow(context) }
+        }
+    }
+
+    private fun vibrateNow(context: Context) {
+        runCatching {
+            val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val manager = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+                manager?.defaultVibrator
+            } else {
+                @Suppress("DEPRECATION")
+                context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+            }
+            if (vibrator != null && vibrator.hasVibrator()) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    vibrator.vibrate(VibrationEffect.createOneShot(700L, VibrationEffect.DEFAULT_AMPLITUDE))
+                } else {
+                    @Suppress("DEPRECATION")
+                    vibrator.vibrate(700L)
+                }
+            }
+        }
     }
 
     /**

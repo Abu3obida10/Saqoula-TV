@@ -514,6 +514,7 @@ fun HomeScreen(
     onOpenMatch: (ClubMatch) -> Unit,
     onOpenNews: () -> Unit,
     onOpenWeather: () -> Unit = {},
+    onOpenPrayerSettings: (String?) -> Unit = {},
 ) {
     val context = LocalContext.current
     val latestMatches by rememberUpdatedState(matches)
@@ -710,6 +711,7 @@ fun HomeScreen(
                             PrayerCard(
                                 prayer = prayer,
                                 verse = verse,
+                                onOpenSettings = onOpenPrayerSettings,
                                 modifier = Modifier.weight(HomeLayout.PRAYER_WEIGHT),
                             )
                         }
@@ -1578,10 +1580,16 @@ private fun MatchCardPlaceholder(index: Int, modifier: Modifier = Modifier) {
  * والصلاة الجاية بلون ذهبي.
  */
 @Composable
-private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = Modifier) {
+private fun PrayerCard(
+    prayer: PrayerTimes,
+    verse: Verse?,
+    onOpenSettings: (String?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val now = rememberMinuteClock()
     val progress = prayerProgress(prayer.times, now.toLocalTime())
     val nextName = progress?.nextName
+    var headerFocused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
         modifier = modifier
@@ -1591,7 +1599,20 @@ private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = 
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    if (headerFocused) Gold.copy(alpha = 0.18f) else Color.Transparent,
+                    RoundedCornerShape(SaqoulaRadius.S),
+                )
+                .border(
+                    if (headerFocused) 2.dp else 0.dp,
+                    if (headerFocused) Gold else Color.Transparent,
+                    RoundedCornerShape(SaqoulaRadius.S),
+                )
+                .onFocusChanged { headerFocused = it.isFocused }
+                .clickable { onOpenSettings(null) }
+                .padding(horizontal = 6.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -1632,36 +1653,13 @@ private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = 
             verticalAlignment = Alignment.CenterVertically,
         ) {
             prayer.times.forEach { (name, time) ->
-                val isNext = name == nextName
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .background(
-                            color = if (isNext) Gold.copy(alpha = 0.18f) else CardNavyHigh.copy(alpha = 0.45f),
-                            shape = RoundedCornerShape(SaqoulaRadius.S),
-                        )
-                        .border(
-                            width = 1.dp,
-                            color = if (isNext) Gold.copy(alpha = 0.85f) else Line.copy(alpha = 0.45f),
-                            shape = RoundedCornerShape(SaqoulaRadius.S),
-                        ),
-                ) {
-                    OneLineText(
-                        text = name,
-                        color = if (isNext) Gold else Muted,
-                        fontWeight = if (isNext) FontWeight.Bold else FontWeight.Normal,
-                        size = 15.sp,
-                    )
-                    OneLineText(
-                        text = ltr(prayerTimeFormat.format(time)),
-                        color = if (isNext) Gold else SoftWhite,
-                        fontWeight = FontWeight.SemiBold,
-                        size = 24.sp,
-                    )
-                }
+                PrayerTimeCell(
+                    name = name,
+                    time = time,
+                    isNext = name == nextName,
+                    modifier = Modifier.weight(1f),
+                    onClick = { onOpenSettings(name) },
+                )
             }
         }
 
@@ -1686,6 +1684,57 @@ private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = 
                 }
             }
         }
+    }
+}
+
+/** صلاة واحدة في كارت المواقيت: فوكس واضح بالريموت والضغط يفتح إعدادات الصلاة دي. */
+@Composable
+private fun PrayerTimeCell(
+    name: String,
+    time: LocalTime,
+    isNext: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+        modifier = modifier
+            .fillMaxHeight()
+            .background(
+                color = when {
+                    focused -> Gold.copy(alpha = 0.28f)
+                    isNext -> Gold.copy(alpha = 0.18f)
+                    else -> CardNavyHigh.copy(alpha = 0.45f)
+                },
+                shape = shape,
+            )
+            .border(
+                width = if (focused) 2.dp else 1.dp,
+                color = when {
+                    focused -> Gold
+                    isNext -> Gold.copy(alpha = 0.85f)
+                    else -> Line.copy(alpha = 0.45f)
+                },
+                shape = shape,
+            )
+            .onFocusChanged { focused = it.isFocused }
+            .clickable { onClick() },
+    ) {
+        OneLineText(
+            text = name,
+            color = if (focused || isNext) Gold else Muted,
+            fontWeight = if (isNext) FontWeight.Bold else FontWeight.Normal,
+            size = 15.sp,
+        )
+        OneLineText(
+            text = ltr(prayerTimeFormat.format(time)),
+            color = if (focused || isNext) Gold else SoftWhite,
+            fontWeight = FontWeight.SemiBold,
+            size = 24.sp,
+        )
     }
 }
 

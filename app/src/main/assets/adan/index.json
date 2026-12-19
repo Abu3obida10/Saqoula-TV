@@ -1,6 +1,30 @@
 [
-  { "id": "makkah", "label": "أذان الحرم المكي", "raw": "adan_makkah" },
-  { "id": "madinah", "label": "أذان المسجد النبوي", "raw": "adan_madinah" },
-  { "id": "misr", "label": "أذان مصري", "raw": "adan_misr" },
-  { "id": "archive", "label": "أذان (تسجيل أرشيف)", "raw": "adan_archive" }
+  {
+    "id": "makkah",
+    "label": "أذان الحرم المكي",
+    "raw": "adan_makkah",
+    "source": "https://archive.org/download/adhan_201605/adhan.mp3",
+    "origin": "archive.org — أذان الحرم المكي (adhan_201605)"
+  },
+  {
+    "id": "madinah",
+    "label": "أذان المسجد النبوي",
+    "raw": "adan_madinah",
+    "source": "https://archive.org/download/31813MadinahFajrAdhanSheikhSunbul/31-8-13%20Madinah%20Fajr%20Adhan%20Sheikh%20Sunbul.mp3",
+    "origin": "archive.org — أذان المسجد النبوي (الشيخ سنبل)"
+  },
+  {
+    "id": "misr",
+    "label": "أذان مصري",
+    "raw": "adan_misr",
+    "source": "https://archive.org/download/EgyptAdhan/Egypt%20Adhan.mp3",
+    "origin": "archive.org — أذان مصري (islamweb.net)"
+  },
+  {
+    "id": "archive",
+    "label": "أذان إضافي (IslamCan)",
+    "raw": "adan_archive",
+    "source": "https://www.islamcan.com/audio/adhan/azan1.mp3",
+    "origin": "islamcan.com — تسجيلات أذان"
+  }
 ]

@@ -118,6 +118,8 @@ import com.saqoula.tv.ui.NewsScreen
 import com.saqoula.tv.ui.NotificationPermissionGate
 import com.saqoula.tv.ui.PlayerNames
 import com.saqoula.tv.ui.PlatformsScreen
+import com.saqoula.tv.ui.PrayerEditorScreen
+import com.saqoula.tv.ui.PrayerSettingsScreen
 import com.saqoula.tv.ui.PlayerLaunch
 import com.saqoula.tv.ui.TvPlayerScreen
 import com.saqoula.tv.ui.QuranScreen
@@ -192,6 +194,9 @@ sealed class Screen {
     data object AllApps : Screen()
     data object Iptv : Screen()
     data object Settings : Screen()
+
+    /** 0.90.x: إعدادات صلاة معيّنة من كارت المواقيت (أو null للإعدادات العامة). */
+    data class PrayerSettings(val prayer: String? = null) : Screen()
 
     /** 0.84.0: «Espi TV شاشتك الرئيسية» — اللانشر وفوق التطبيقات وخدمة الدخول. */
     data object HomeSetup : Screen()
@@ -335,6 +340,7 @@ internal fun screenLabel(screen: Screen): String = when (screen) {
     is Screen.AllApps -> "التطبيقات"
     is Screen.Iptv -> "IPTV"
     is Screen.Settings -> "الإعدادات"
+    is Screen.PrayerSettings -> if (screen.prayer != null) "إعدادات صلاة ${screen.prayer}" else "إعدادات الصلوات"
     is Screen.HomeSetup -> "الشاشة الرئيسية"
     is Screen.MatchChannels -> "قنوات المباراة"
     is Screen.Diagnostics -> "فحص النظام"
@@ -369,6 +375,7 @@ private fun screenFields(screen: Screen): List<String> = when (screen) {
     is Screen.AllApps -> listOf("apps")
     is Screen.Iptv -> listOf("iptv")
     is Screen.Settings -> listOf("settings")
+    is Screen.PrayerSettings -> listOf("prayer", screen.prayer.orEmpty())
     is Screen.HomeSetup -> listOf("homesetup")
     is Screen.MatchChannels -> listOf("matchchannels", screen.fixtureKey)
     is Screen.Diagnostics -> listOf("diagnostics")
@@ -422,6 +429,7 @@ private fun decodeScreen(raw: String): Screen? {
         "apps" -> Screen.AllApps
         "iptv" -> Screen.Iptv
         "settings" -> Screen.Settings
+        "prayer" -> Screen.PrayerSettings(saved.getOrElse(1) { "" }.ifBlank { null })
         "homesetup" -> Screen.HomeSetup
         "matchchannels" -> Screen.MatchChannels(saved.getOrElse(1) { "" })
         "diagnostics" -> Screen.Diagnostics
@@ -472,6 +480,7 @@ private fun screenStateKey(screen: Screen): String = when (screen) {
     is Screen.AllApps -> "apps"
     is Screen.Iptv -> "iptv"
     is Screen.Settings -> "settings"
+    is Screen.PrayerSettings -> "prayer:${screen.prayer.orEmpty()}"
     is Screen.HomeSetup -> "homesetup"
     is Screen.MatchChannels -> "matchchannels:${screen.fixtureKey}"
     is Screen.Diagnostics -> "diagnostics"
@@ -884,6 +893,7 @@ private fun SaqoulaApp() {
             // 0.90.3: «المشغل الصوتي» اتشال من الدرج — بيفتح من جوه شاشات الدين بس
             // (AudioPlayback.requestOpenPlayer)، فمفيش مسار مباشر ليه من openRoute.
             "settings" -> Screen.Settings
+            "prayer" -> Screen.PrayerSettings()
             "diagnostics" -> Screen.Diagnostics
             "about" -> Screen.About
             else -> null
@@ -985,6 +995,7 @@ private fun SaqoulaApp() {
                 onOpenMatch = openMatch,
                 onOpenNews = { pushScreen(Screen.News) },
                 onOpenWeather = { pushScreen(Screen.Weather) },
+                onOpenPrayerSettings = { prayer -> pushScreen(Screen.PrayerSettings(prayer)) },
             )
 
             is Screen.Matches -> MatchesScreen(
@@ -1163,6 +1174,15 @@ private fun SaqoulaApp() {
                 onOpenHomeSetup = { pushScreen(Screen.HomeSetup) },
                 onOpenIslandTest = { pushScreen(Screen.IslandTest) },
             )
+
+            is Screen.PrayerSettings -> {
+                val target = current.prayer
+                if (target.isNullOrBlank()) {
+                    PrayerSettingsScreen(onBack = goBack)
+                } else {
+                    PrayerEditorScreen(prayer = target, onBack = goBack)
+                }
+            }
 
             is Screen.HomeSetup -> HomeSetupScreen(
                 onBack = goBack,
