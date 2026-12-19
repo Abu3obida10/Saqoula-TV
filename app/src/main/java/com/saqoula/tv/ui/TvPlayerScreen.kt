@@ -395,6 +395,8 @@ fun TvPlayerScreen(
     var resumeAsked by remember(url) { mutableStateOf(false) }
     // 0.58.3: الترجمة الخارجية من وركر صاحب المشروع (بحث ← تنزيل SRT ← ربط بالميديا).
     var subsOpen by remember { mutableStateOf(false) }
+    // 0.92.3: قايمة بدائل القناة جوه المشغل.
+    var sourceMenuOpen by remember { mutableStateOf(false) }
     var subsLoading by remember { mutableStateOf(false) }
     var subsMessage by remember { mutableStateOf<String?>(null) }
     var subsHits by remember { mutableStateOf<List<SubtitleHit>>(emptyList()) }
@@ -689,7 +691,8 @@ fun TvPlayerScreen(
         val next = index + 1
         if (next < plan.size && next < maxTries) {
             sourceIndex = next
-            errorText = null
+            errorText = TRYING_OTHER_SOURCE
+            errorHint = "بندوّر على سيرفر تاني لنفس القناة"
             errorCode = null
             note = "محاولة " + (next + 1) + " من " + maxTries
             activeUrl = plan[next].url
@@ -702,6 +705,9 @@ fun TvPlayerScreen(
 
     fun activate(index: Int) {
         when (index) {
+            11 -> {
+                if (sources.size > 1) sourceMenuOpen = true else note = "مفيش بدائل تانية للقناة دي"
+            }
             0 -> togglePlay()
             1 -> seekBy(-seekStepSeconds * 1000L)
             2 -> seekBy(seekStepSeconds * 1000L)
@@ -754,8 +760,12 @@ fun TvPlayerScreen(
 
     LaunchedEffect(exo, activeUrl, attempt) {
         SaqoulaAudio.stop()
-        errorText = null
-        errorHint = DEFAULT_ERROR_HINT
+        // 0.92.3: رسالة «بندوّر على سيرفر تاني» تفضل ظاهرة لحد ما أول فريم يوصل.
+        val searchingOther = errorText == TRYING_OTHER_SOURCE
+        if (!searchingOther) {
+            errorText = null
+            errorHint = DEFAULT_ERROR_HINT
+        }
         showCode = false
         hasFrame = false
         ready = false
@@ -849,13 +859,14 @@ fun TvPlayerScreen(
 
     // 0.63.0: مهل التحميل: 15 ثانية من غير أول فريم ← «القناة مش بترد» + أزرار،
     // و30 ثانية من غير فريم ← رجوع تلقائي للقناة السابقة.
-    LaunchedEffect(exo, url, attempt) {
+    LaunchedEffect(exo, activeUrl, attempt) {
         loadSeconds = 0
         while (true) {
             delay(1_000)
             if (hasFrame || videoWidth() > 0) {
                 if (firstFrameMs == 0L) firstFrameMs = System.currentTimeMillis()
                 StreamHealth.markOk(context, activeUrl)
+                if (errorText == TRYING_OTHER_SOURCE) errorText = null
                 break
             }
             loadSeconds += 1
@@ -880,6 +891,7 @@ fun TvPlayerScreen(
 
             override fun onRenderedFirstFrame() {
                 hasFrame = true
+                if (errorText == TRYING_OTHER_SOURCE) errorText = null
                 // 0.81.0: ملء الشاشة مرة واحدة بس بعد أول فريم — مش مع أي ضغطة.
                 if (!fullscreenApplied[0]) {
                     fullscreenApplied[0] = true
@@ -1013,8 +1025,8 @@ fun TvPlayerScreen(
     }
 
     // 0.60.0: أول خيار في القايمة المفتوحة بياخد الفوكس عشان الريموت يشتغل على طول.
-    LaunchedEffect(timerMenuOpen, seekMenuOpen, resumeAskMs) {
-        if (timerMenuOpen || seekMenuOpen || resumeAskMs > 0L) {
+    LaunchedEffect(timerMenuOpen, seekMenuOpen, sourceMenuOpen, resumeAskMs) {
+        if (timerMenuOpen || seekMenuOpen || sourceMenuOpen || resumeAskMs > 0L) {
             delay(60)
             runCatching { menuFocus.requestFocus() }
         }
@@ -1054,7 +1066,9 @@ fun TvPlayerScreen(
     }
 
     BackHandler {
-        if (timerMenuOpen) {
+        if (sourceMenuOpen) {
+            sourceMenuOpen = false
+        } else if (timerMenuOpen) {
             timerMenuOpen = false
         } else if (seekMenuOpen) {
             seekMenuOpen = false
@@ -1087,7 +1101,9 @@ fun TvPlayerScreen(
                 // 0.58.0: الرجوع الأول بيخفي الشرائط، والتاني بيوقف ويعمل release
                 // (onClose بيشيل المشغّل فبيتنفذ onDispose) ويرجع للقنوات.
                 if (event.key == Key.Back) {
-                    if (timerMenuOpen) {
+                    if (sourceMenuOpen) {
+                        sourceMenuOpen = false
+                    } else if (timerMenuOpen) {
                         timerMenuOpen = false
                     } else if (seekMenuOpen) {
                         seekMenuOpen = false
@@ -1104,7 +1120,7 @@ fun TvPlayerScreen(
                 }
                 // 0.60.0: القوايم المفتوحة (المؤقت/الثواني/الاستكمال) بتاخد الريموت
                 // بفوكس عادي على أزرارها، فسايبين الأسهم تعدي.
-                if (timerMenuOpen || seekMenuOpen || resumeAskMs > 0L) {
+                if (timerMenuOpen || seekMenuOpen || sourceMenuOpen || resumeAskMs > 0L) {
                     return@onPreviewKeyEvent false
                 }
                 if (subsOpen) {
@@ -1196,7 +1212,7 @@ fun TvPlayerScreen(
                 .pointerInput(Unit) {
                     detectTapGestures(
                         onTap = {
-                            if (errorText == null && !timerMenuOpen && !seekMenuOpen && !subsOpen && resumeAskMs <= 0L) {
+                            if (errorText == null && !timerMenuOpen && !seekMenuOpen && !sourceMenuOpen && !subsOpen && resumeAskMs <= 0L) {
                                 if (chromeVisible) {
                                     chromeVisible = false
                                     selectedBar = -1
@@ -1271,6 +1287,9 @@ fun TvPlayerScreen(
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (sources.size > 1) {
+                        ChipButton(label = "بدائل القناة", onAction = { sourceMenuOpen = true })
+                    }
                     ChipButton(
                         label = "حاول تاني",
                         modifier = Modifier.focusRequester(listFocus),
@@ -1526,6 +1545,11 @@ fun TvPlayerScreen(
                     selected = selectedBar == 10,
                     onAction = { selectedBar = 10; activate(10) },
                 )
+                PlayerBarButton(
+                    label = "البدائل",
+                    selected = selectedBar == 11 || sourceMenuOpen,
+                    onAction = { selectedBar = 11; activate(11) },
+                )
             }
         }
 
@@ -1581,6 +1605,30 @@ fun TvPlayerScreen(
             )
         }
 
+        // 0.92.3: قايمة بدائل القناة — أي سيرفر/نسخة تانية تتشغّل بضغطة.
+        if (sourceMenuOpen) {
+            val alternatives = remember(sources) { sources.distinctBy { it.url } }
+            PlayerMenuOverlay(
+                title = "بدائل القناة",
+                options = alternatives.map { it.label },
+                selected = -1,
+                firstFocus = menuFocus,
+                onPick = { index ->
+                    sourceMenuOpen = false
+                    val picked = alternatives.getOrNull(index)?.url
+                    val planAt = plan.indexOfFirst { it.url == picked }
+                    if (planAt >= 0) {
+                        errorText = null
+                        errorCode = null
+                        tried = emptyList()
+                        sourceIndex = planAt
+                        activeUrl = plan[planAt].url
+                    }
+                },
+                onClose = { sourceMenuOpen = false },
+            )
+        }
+
         if (subsOpen) {
             SubtitleOverlay(
                 modifier = Modifier
@@ -1619,7 +1667,7 @@ private fun GoldSpinner(size: Dp = 14.dp, stroke: Dp = 2.dp) {
     }
 }
 
-private const val PLAYER_BAR_COUNT = 11
+private const val PLAYER_BAR_COUNT = 12
 
 /**
  * 0.60.0: زرار الشريط السفلي — فوكس بتكبير 1.06 وهالة ذهبية في 120ms (زي ما التصميم
