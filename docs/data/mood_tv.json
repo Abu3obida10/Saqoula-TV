@@ -1,0 +1,21 @@
+{
+ "source": "https://firestore.googleapis.com/v1/projects/vividplayer-92cdc/databases/(default)/documents",
+ "source_file": "Mood TV_1.5.apk (4.9 MB) — resources.arsc google_api_key (kept out of repo)",
+ "fetched_at": "2026-12-19T16:10:00+02:00",
+ "note": "Mood TV (com.tvmd.app, v1.5). Data lives in open Firestore project vividplayer-92cdc: categories (93 doc: 58 channels-type, 20 movies, 14 series, 1 animation), episodes, series, settings/entryPage. Root 'channels' collection returned empty; live channel streams are not in Firestore (likely Xtream/M3U source configured server-side). API keys from APK omitted.",
+ "counts": {"channels": 0, "servers": 0, "playable_servers": 0, "stream_channels": 0, "page_only_channels": 0, "groups": 93},
+ "groups": [{"id": "firestore_categories", "label": "Firestore categories", "count": 93}],
+ "endpoints": [
+  "https://firestore.googleapis.com/v1/projects/vividplayer-92cdc/databases/(default)/documents/categories",
+  "https://firestore.googleapis.com/v1/projects/vividplayer-92cdc/databases/(default)/documents/series",
+  "https://firestore.googleapis.com/v1/projects/vividplayer-92cdc/databases/(default)/documents/episodes",
+  "https://firestore.googleapis.com/v1/projects/vividplayer-92cdc/databases/(default)/documents/settings/entryPage",
+  "https://api.themoviedb.org/3/movie/",
+  "https://api.themoviedb.org/3/tv/",
+  "https://image.tmdb.org/t/p/w500",
+  "https://t.me/mood_serv"
+ ],
+ "channels": [],
+ "source_app": "Mood TV_1.5.apk (4.9 MB) com.tvmd.app v1.5",
+ "server_hosts": ["vividplayer-92cdc.firebasestorage.app", "api.themoviedb.org", "image.tmdb.org", "bcdnxw.hakunaymatata.com", "top.cloud-ip.cc:8443", "t.me"]
+}

@@ -1,0 +1,12 @@
+{
+ "source": "https://ostoraapp.firebaseio.com",
+ "source_file": "base-bab621.apk (12.5 MB) — ostoraapp Firebase project",
+ "fetched_at": "2026-12-19T16:10:00+02:00",
+ "note": "Ostora TV (com.t4w.ostora516, v7.0). Dex paths /api/v6.2/main?page=, /api/v6.2/category/, /api/v6.2/matches/ found; API host is encrypted in dex/native (SecureEncryptor). Firebase project ostoraapp (RTDB ostoraapp.firebaseio.com, appspot ostoraapp.appspot.com) turned away automated reads; Firestore channels/matches/settings/config returned empty. No plaintext playlist or channels in APK.",
+ "counts": {"channels": 0, "servers": 3, "playable_servers": 0, "stream_channels": 0, "page_only_channels": 0, "groups": 0},
+ "groups": [],
+ "endpoints": ["/api/v6.2/main?page=", "/api/v6.2/category/", "/api/v6.2/matches/", "https://ostoraapp.firebaseio.com/.json", "https://ostoraapp.appspot.com"],
+ "channels": [],
+ "source_app": "base-bab621.apk (12.5 MB) com.t4w.ostora516 v7.0",
+ "server_hosts": ["ostoraapp.firebaseio.com", "ostoraapp.appspot.com", "bzoukasoft.com"]
+}

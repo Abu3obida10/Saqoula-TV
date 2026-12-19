@@ -1,0 +1,12 @@
+{
+ "source": "",
+ "source_file": "base (1).apk (17.3 MB) — info.t4w.vp (Alostora Player)",
+ "fetched_at": "2026-12-19T16:10:00+02:00",
+ "note": "Alostora Player / المشغل الأسطورة (info.t4w.vp, v4.0): WebView/video player only (urlplayer:// and urlvplayer:// schemes, DLNA cast, FFmpeg JNI). No channels, servers or playlists inside the APK; app code mostly in lib/arm64-v8a/libfuck.so (15 MB).",
+ "counts": {"channels": 0, "servers": 0, "playable_servers": 0, "stream_channels": 0, "page_only_channels": 0, "groups": 0},
+ "groups": [],
+ "endpoints": ["urlplayer://", "urlvplayer://"],
+ "channels": [],
+ "source_app": "base (1).apk (17.3 MB) info.t4w.vp v4.0",
+ "server_hosts": []
+}
