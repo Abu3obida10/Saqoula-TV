@@ -1,10 +1,53 @@
 {
-  "updated_at": "2026-12-19T00:42:15+02:00",
+  "updated_at": "2026-12-19T03:59:39+02:00",
   "window_hours": 48,
   "fixtures_source": "fixtures_upcoming.json + fixtures.json",
-  "count": 49,
+  "count": 52,
   "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
   "matches": [
+    {
+      "game_id": "espn-401938809",
+      "competition": "MLS",
+      "competition_ar": "الدوري الأمريكي لكرة القدم",
+      "kickoff": "2026-12-19T04:00:00+02:00",
+      "status": "scheduled",
+      "home": "فانكوفر وايتكابس",
+      "away": "نيو إنجلاند ريفولوشن",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
+      "channel": null,
+      "venue_ar": "BC Place",
+      "form_home": null,
+      "form_away": null,
+      "table": {
+        "home": {
+          "position": 1,
+          "points": 64,
+          "played": 34,
+          "points_per_game": 1.88
+        },
+        "away": {
+          "position": 3,
+          "points": 58,
+          "played": 34,
+          "points_per_game": 1.71
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 42,
+        "draw_pct": 26,
+        "away_win_pct": 32,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
+      }
+    },
     {
       "game_id": 4741949,
       "competition": "Premier League",
@@ -140,9 +183,9 @@
       "status": "scheduled",
       "home": "ريد أروس",
       "away": "سينجيدا بلاك ستارز",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/24604",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/82536",
-      "channel": "بي إن سبورت 5",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24604",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82536",
+      "channel": "beIN SPORTS 5",
       "venue_ar": "ملعب الأبطال الوطنيين",
       "form_home": "WWLWL",
       "form_away": "WWDLW",
@@ -173,7 +216,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
-      }
+      },
+      "channel_ar": "بي إن سبورت 5"
     },
     {
       "game_id": 4732583,
@@ -183,10 +227,10 @@
       "status": "scheduled",
       "home": "ساسولو",
       "away": "بارما",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
-      "channel": "StarzPlay",
-      "venue_ar": "استاد مابي",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/266",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/241",
+      "channel": "Starz Play App",
+      "venue_ar": "ملعب مابي - مدينة التريكولور",
       "form_home": "LLDLW",
       "form_away": "LLLLW",
       "table": {
@@ -258,7 +302,7 @@
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
       },
-      "channel_ar": "ستارزبلاي"
+      "channel_ar": "تطبيق ستارز بلاي"
     },
     {
       "game_id": 4755300,
@@ -272,7 +316,7 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/334",
       "channel": "إم بي سي شاهد رياضة",
       "venue_ar": "ساحة URSAPHARM في Kaiserlinde",
-      "form_home": "LLLWW",
+      "form_home": null,
       "form_away": "WLDWL",
       "table": {
         "home": {
@@ -294,13 +338,13 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 41,
+        "home_win_pct": 34,
         "draw_pct": 26,
-        "away_win_pct": 33,
+        "away_win_pct": 40,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "home"
+        "favourite": "away"
       }
     },
     {
@@ -311,12 +355,12 @@
       "status": "scheduled",
       "home": "ماينز 05",
       "away": "كولن",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/352",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/352",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/350",
       "channel": "إم بي سي شاهد رياضة",
       "venue_ar": "ساحة ميوا",
       "form_home": "LLWWL",
-      "form_away": "LDWLW",
+      "form_away": "DDDWW",
       "table": {
         "home": {
           "position": 12,
@@ -337,9 +381,9 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 39,
+        "home_win_pct": 37,
         "draw_pct": 26,
-        "away_win_pct": 35,
+        "away_win_pct": 37,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -355,7 +399,7 @@
       "home": "أوجسبورج",
       "away": "بادربورن 07",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/358",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/366",
       "channel": "MBC شاهد",
       "venue_ar": "ساحة WWK",
       "form_home": "LWWWL",
@@ -484,7 +528,7 @@
       "away": "هال سيتي",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/110",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/11",
-      "channel": "بي إن سبورت 1",
+      "channel": "beIN SPORTS 1",
       "venue_ar": "ملعب الاتحاد",
       "form_home": "DDWDD",
       "form_away": "WWDWW",
@@ -556,7 +600,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "away"
-      }
+      },
+      "channel_ar": "بي إن سبورت 1"
     },
     {
       "game_id": 4741946,
@@ -568,7 +613,7 @@
       "away": "فولهام",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/36",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/120",
-      "channel": "بي إن سبورت 3",
+      "channel": "beIN SPORTS 3",
       "venue_ar": "إيلاند رود",
       "form_home": "WWLWD",
       "form_away": "DLDDL",
@@ -640,7 +685,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
-      }
+      },
+      "channel_ar": "بي إن سبورت 3"
     },
     {
       "game_id": 4741951,
@@ -655,7 +701,7 @@
       "channel": "بى ان سبورت 1HD",
       "venue_ar": "فيتاليتي ستاديوم",
       "form_home": "WWDLL",
-      "form_away": "WLWLL",
+      "form_away": "WLLDL",
       "table": {
         "home": {
           "position": 11,
@@ -717,9 +763,9 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 50,
+        "home_win_pct": 53,
         "draw_pct": 18,
-        "away_win_pct": 32,
+        "away_win_pct": 29,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -737,7 +783,7 @@
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/139",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/136",
       "channel": "بى ان سبورت 3 HD",
-      "venue_ar": "ميستايا",
+      "venue_ar": "ملعب ميستايا",
       "form_home": "LWDWD",
       "form_away": "DWDDD",
       "table": {
@@ -862,7 +908,7 @@
       "home": "الزمالك",
       "away": "يانج أفريكانز",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8201",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/18957",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/18957",
       "channel": "بي إن سبورت 2",
       "venue_ar": "استاد القاهرة الدولي",
       "form_home": "WWWWW",
@@ -885,13 +931,32 @@
       "absences": {
         "home": [
           {
-            "title": "الزمالك يكشف تفاصيل إصابة رباعي السلة",
+            "title": "بينهم أحمد حسام وصبحي.. يلا كورة يكشف أبرز غيابات الزمالك أمام يانج أفريكانز",
             "source": "يلا كورة",
-            "link": "https://news.google.com/rss/articles/CBMigANBVV95cUxNMm9QbVV5d080RTQ2MFEzY0ZmaW81c25LT3pEQzZDRERhZVJIMWR3dXZiRS10UjhQOHFrRnduVXdHUngtRjFqNTcxVjdsVVdqU3IyQlltY01WWEVjZ1VvV2hJWER1TTBBekdncl9NaUk0SE9KbUdpMFZiR3ByOTZZZFpEUzNWTHg1YVlyaEVsb09XRWRPcGtHcEZhaVhyQXdnYzdDcVRPNWtnWUh1TjdHZnFZZksxTmlPeFhmYVcwcV9YRE9WOWxvSHR4QUc3WGtOTTczTEFVNWx6RENUZElYU3RHaVdDdlZJQWhzWEV5b3FOaGp1MkxiSDVmamQ1RjlYdjdSSWRsT0tIM3YwQjZFR3lDaV8tX281Y19VbWZVYXFQdE9IZFl6dUhrOFNqWFF2dXpRVDhqck96UEszNE82dGxDRlJGYVBzODRCVGJMUjJLQ3FtblRuSWlYUXVRXzVhY0R4aV9vOWk3MDRzVnVMLVAwRG15ZzBfNzdYV1ZRVDDSAYYDQVVfeXFMTWhXb2FWUFJfMmpUYjBQZnc1dHp4SEJtendKT2RWdXp5RUdWZGlycjAwVDdnTnpleFJtYkJUVHNfeXk2UTd4azRoRG5nMEItamFaZUFaQ0k4c0pTYzBxR1VnQjMxVTYzOGR1NnBpd05RV0tEVVFxcHNPU3FEYkdPLTNNLVdnZjZzaF80UWdMRktpZTFUZGJZTk9vWmthVXVONEthdm1VNFlvT21qRlJMNmZkLTNMQ3RuRFVMWHZqb2JISUtVUEZyTUFVdXhmU2lKcjN4UjN0dTJIVEMyYWh6OFA1X0wxZF9MYzBkWkd0SkxMMzlVVDhzYVpjOFZwS1NiQkpwOGpRLV84VzBmbjdjZldOc1V4VC0yeHVXNzlFYjN0blRSaVB4TElCVnFSaC1qR2xGYnpfYWRhZl9ZZWtHRHlwajU2V2szQ1AtWHJYVHZ1NEFQOGk5NDBvT2JWR2NuSVoxLUNsc0VjQXEyanB2QXdQY3ZZZmZvSkdZaURDX3N5SWU5cWNR?oc=5",
-            "published_at": "2026-12-18T17:33:00+02:00"
+            "link": "https://news.google.com/rss/articles/CBMi9wRBVV95cUxPWnRNRWpLUWo3NzZBNDVNdm8wSFhQRnE3Y2JObXZkWXhwWTlwS05fSll6NVBEYThjbjBfaU9Iell5SFpGQWM1SmQyT1NJWk1VbXpBWm55Yy1IRHBmeFFuZ242M0dqMUFrLWF4ZHFzVjZ0cnloRGtCZFdpc0JzZXcxcHVhZ2RZaWxkamxuSHJKLTZXSHpxS3VCdHNOUTljV1FiSVRiaUVNSDZTQ3RvanZ2SzhSX3h3dFJqOWE0SzJ3ZkZXUERQSWdiY3dfZ0stZ2sydFJJQXZvSHlrS1VPUDhEaTVCMk1iLWExZU1EWXI4Yk9lRGNodV92N3N3dnd1WjBpcENPYm40cnU1NWFvOVI1b0ZVSTA2QTNDN05yNnRHNDBRTkN3bUdVakthX2dHQVJfNDFCWjhKRWVoNVl0Mi1tWWJfUlNLdkx0alA2RWFSWHppZ2p6UHNlN0x0SDhvbHEwcDFlMldxWEN4azNZRlA3N2JuT0ZSTDNLWGZWM0djTVhyUGtFV0dOdmM4ajNBc2FOS1B1eFp4eUxOaVQ3S2RCSkRzNGxRYUZseEFialdYYmg0clZoOTUzUHRQcGE2NC1PQ2k3NkxiN3JUd2V4VHJTS05wTjRDTUk5MUg5QjktaHdjbDZLSzJoME5pT2VEOGsxZjE3ekE4LVJXT1YtTlFWVnF5SEw1eFdwdDltR3FFYVNWRVhDdkhIRVd4NEMtZWtwOHByNFMxVmw3cXZadDNIS2pJSExyR2swajBZcFR5TXhwSnNVSXAxUDdUd241TVVDaHRIa3pOTWZjcTF4ZmhYbU1KU0ZSZGVUTGtqVE8yWURYX0hWbnA40gH8BEFVX3lxTE1uSW9mRk5VcnpDSk1SOFJoT0hMU0JhX3RJRnpXaXVxTHBmUDF0VDlBa2dDeVBaVTNuYm1TMWlwU1I3THRjOUY2ZG9ZR0Z5Znd4dFl0ZTh2ZkM4UXhQNVhiYmx2WFpCbzlSejZLOTZFb2tmQllYMUtWOHhkQWJLYXZLeHdSWUlCbk1qOVFpVnQxU1U4N1R5SU9OV3IwdW1TbXZuRGtxZ2d1TjExR18wQ2RiTFFNb0YzNDc5N0p6TWRUb2tsRklFUFFrZF9CUFhHNnY4Y1o1ZWVVcWtpNEVPYUZPeGcwVFpZMGRmTFl6aDBLdllPWWZxdkFVa0xKLU9hS19hMEpuRXcyMUJJRkNPdUF1aXoxMndtQWZTZm9pblVQY0NIdVZadVEwdXNDN1VPemF2RWIzcWNfOEhUZkFSRThDVzVmcWllcWRYR1pmeDJRWDYwS2dkaG16ZzN1UkVKdXU0M21BWjJYdERhZ3hPTFFwbThwQkpIWUVCb2gzUHowVmJwZjJJVGNSS2JFa1QtOW55UWc0MDRqSTBIWXQ3TEdiejM3cTNGSVd2c1MxcXRkSHJXWElXN2VpYUJZV2w2ejc4bGlhV3BKV3F2WTJULVl2UTFVNW5uZTZJdldDVUFNS1V5YnZsTGVxZ3lXeFJXZGxNSlFRNUh3LU5pVXhrbXFYUDQ0U0x5c3Q0VU15cTBka2R5Uk9Od2x0R0x5cjBvWXl0OWpMVGlXSm9sdTY1NEh6STJsUjdoWWRtc2VQLXFCcUVCWGlRazV6VnZGLVhzREdBbUhGbkJZMXV2UkljWk9TV0x4YWJkVnNQQUl1S0lfRHVTY2kwVTBmSVlidg?oc=5",
+            "published_at": "2026-12-19T01:44:00+02:00"
+          },
+          {
+            "title": "في الجول يكشف غيابات الزمالك ضد يانج أفريكانز",
+            "source": "في الجول",
+            "link": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxPdGxPUFVZLUNKZ3VaZzFYaUF0MEpjdVlKVFJqR3NRN0tYSFNmVEFzNFc5YXRSTWhSUVBodzBFRmlCaEMzVnVHZXJVQjFnSnM0bXY3RkJaRXhzbjJjN3F6QjhVNWRrNzFuckJ2aldkX21LWDlYdjRZNDhBQ2dob0VqRk1UTHQxUmpodHpqblB6VC1zOEo1TV9ORVBpYjFGei1heXNIRHNJdllwUUFUaERkQzd6aFN5akJlRV9GX3UtRm13MDdwRW9XaHlLel84U0RrN1AzQ2VTV2d1S184MC12UWxwdUJXZTV5YVhPMU1yTE43WERlMjFsX1lkOWdoQXduRFBsUHVlWWRycFhSZlBlTEZYeF9objFpNnZpVEV0YU85Ni01dHJhUVpxM1lZVkhxRjVnRjhEbllTUUExaHFHZ28yMXZrWEdJUkRNcUxQRnZMOXZnNVB1TFdQeFBKMmtheTBCbHlpRjRvd1U3Q2lBNHNybGJkXzVWekFtV0xkZDdacnY4bzhBTTRpVdIBkANBVV95cUxOeTluZVVRaWlGOXVFb1cxamRDdE1zdVRqa0dYT2ozaE0xcUxEYUJWdVBqNzBIUGhTLUxzendjZXJ5cHc2clZEaU5nYXk0R0xfeHg4V0RfUXBaWkFmdUpKTmZCTG5DRnF5Qy0walhlOEhNSFFYRGtQZUdOUGM3X1NOaXhlQUdkRnM0QXhZUWlEZ0ducDRJTS1fSW40U2FQZzBOZVFKQ1cyLXlSU0FtSkN1aW95S1NuMnJfdDEzWkdEa1Btc0tsUDJqZm0wMm5pSkdKYVFNNVo3aUdLVzQ5Mks1THIzSS03cHdnclNOTUdFX2FZRWRlN25ySHZ4RWk3QVFwS0p4OG12Nll3U2s4MDFBTlljdnQ1OHNaVDlpQVotemJJZGdmdnRrTDd3RFVhZUVFNW9aUnFqWHFSYlNEa2F6WXNnbUJVV0JLSU5Qc1FqZW1qemRoclIwUExEemtPSkxKQ19JRWp3MnpuQXNBRTBuYlFrbDRDUmZLcTVsWl9lMzVtSDFZY3hFYl9Uc0kyX0R5?oc=5",
+            "published_at": "2026-12-19T01:03:00+02:00"
           }
         ],
-        "away": []
+        "away": [
+          {
+            "title": "بينهم أحمد حسام وصبحي.. يلا كورة يكشف أبرز غيابات الزمالك أمام يانج أفريكانز",
+            "source": "يلا كورة",
+            "link": "https://news.google.com/rss/articles/CBMi9wRBVV95cUxPWnRNRWpLUWo3NzZBNDVNdm8wSFhQRnE3Y2JObXZkWXhwWTlwS05fSll6NVBEYThjbjBfaU9Iell5SFpGQWM1SmQyT1NJWk1VbXpBWm55Yy1IRHBmeFFuZ242M0dqMUFrLWF4ZHFzVjZ0cnloRGtCZFdpc0JzZXcxcHVhZ2RZaWxkamxuSHJKLTZXSHpxS3VCdHNOUTljV1FiSVRiaUVNSDZTQ3RvanZ2SzhSX3h3dFJqOWE0SzJ3ZkZXUERQSWdiY3dfZ0stZ2sydFJJQXZvSHlrS1VPUDhEaTVCMk1iLWExZU1EWXI4Yk9lRGNodV92N3N3dnd1WjBpcENPYm40cnU1NWFvOVI1b0ZVSTA2QTNDN05yNnRHNDBRTkN3bUdVakthX2dHQVJfNDFCWjhKRWVoNVl0Mi1tWWJfUlNLdkx0alA2RWFSWHppZ2p6UHNlN0x0SDhvbHEwcDFlMldxWEN4azNZRlA3N2JuT0ZSTDNLWGZWM0djTVhyUGtFV0dOdmM4ajNBc2FOS1B1eFp4eUxOaVQ3S2RCSkRzNGxRYUZseEFialdYYmg0clZoOTUzUHRQcGE2NC1PQ2k3NkxiN3JUd2V4VHJTS05wTjRDTUk5MUg5QjktaHdjbDZLSzJoME5pT2VEOGsxZjE3ekE4LVJXT1YtTlFWVnF5SEw1eFdwdDltR3FFYVNWRVhDdkhIRVd4NEMtZWtwOHByNFMxVmw3cXZadDNIS2pJSExyR2swajBZcFR5TXhwSnNVSXAxUDdUd241TVVDaHRIa3pOTWZjcTF4ZmhYbU1KU0ZSZGVUTGtqVE8yWURYX0hWbnA40gH8BEFVX3lxTE1uSW9mRk5VcnpDSk1SOFJoT0hMU0JhX3RJRnpXaXVxTHBmUDF0VDlBa2dDeVBaVTNuYm1TMWlwU1I3THRjOUY2ZG9ZR0Z5Znd4dFl0ZTh2ZkM4UXhQNVhiYmx2WFpCbzlSejZLOTZFb2tmQllYMUtWOHhkQWJLYXZLeHdSWUlCbk1qOVFpVnQxU1U4N1R5SU9OV3IwdW1TbXZuRGtxZ2d1TjExR18wQ2RiTFFNb0YzNDc5N0p6TWRUb2tsRklFUFFrZF9CUFhHNnY4Y1o1ZWVVcWtpNEVPYUZPeGcwVFpZMGRmTFl6aDBLdllPWWZxdkFVa0xKLU9hS19hMEpuRXcyMUJJRkNPdUF1aXoxMndtQWZTZm9pblVQY0NIdVZadVEwdXNDN1VPemF2RWIzcWNfOEhUZkFSRThDVzVmcWllcWRYR1pmeDJRWDYwS2dkaG16ZzN1UkVKdXU0M21BWjJYdERhZ3hPTFFwbThwQkpIWUVCb2gzUHowVmJwZjJJVGNSS2JFa1QtOW55UWc0MDRqSTBIWXQ3TEdiejM3cTNGSVd2c1MxcXRkSHJXWElXN2VpYUJZV2w2ejc4bGlhV3BKV3F2WTJULVl2UTFVNW5uZTZJdldDVUFNS1V5YnZsTGVxZ3lXeFJXZGxNSlFRNUh3LU5pVXhrbXFYUDQ0U0x5c3Q0VU15cTBka2R5Uk9Od2x0R0x5cjBvWXl0OWpMVGlXSm9sdTY1NEh6STJsUjdoWWRtc2VQLXFCcUVCWGlRazV6VnZGLVhzREdBbUhGbkJZMXV2UkljWk9TV0x4YWJkVnNQQUl1S0lfRHVTY2kwVTBmSVlidg?oc=5",
+            "published_at": "2026-12-19T01:44:00+02:00"
+          },
+          {
+            "title": "في الجول يكشف غيابات الزمالك ضد يانج أفريكانز",
+            "source": "في الجول",
+            "link": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxPdGxPUFVZLUNKZ3VaZzFYaUF0MEpjdVlKVFJqR3NRN0tYSFNmVEFzNFc5YXRSTWhSUVBodzBFRmlCaEMzVnVHZXJVQjFnSnM0bXY3RkJaRXhzbjJjN3F6QjhVNWRrNzFuckJ2aldkX21LWDlYdjRZNDhBQ2dob0VqRk1UTHQxUmpodHpqblB6VC1zOEo1TV9ORVBpYjFGei1heXNIRHNJdllwUUFUaERkQzd6aFN5akJlRV9GX3UtRm13MDdwRW9XaHlLel84U0RrN1AzQ2VTV2d1S184MC12UWxwdUJXZTV5YVhPMU1yTE43WERlMjFsX1lkOWdoQXduRFBsUHVlWWRycFhSZlBlTEZYeF9objFpNnZpVEV0YU85Ni01dHJhUVpxM1lZVkhxRjVnRjhEbllTUUExaHFHZ28yMXZrWEdJUkRNcUxQRnZMOXZnNVB1TFdQeFBKMmtheTBCbHlpRjRvd1U3Q2lBNHNybGJkXzVWekFtV0xkZDdacnY4bzhBTTRpVdIBkANBVV95cUxOeTluZVVRaWlGOXVFb1cxamRDdE1zdVRqa0dYT2ozaE0xcUxEYUJWdVBqNzBIUGhTLUxzendjZXJ5cHc2clZEaU5nYXk0R0xfeHg4V0RfUXBaWkFmdUpKTmZCTG5DRnF5Qy0walhlOEhNSFFYRGtQZUdOUGM3X1NOaXhlQUdkRnM0QXhZUWlEZ0ducDRJTS1fSW40U2FQZzBOZVFKQ1cyLXlSU0FtSkN1aW95S1NuMnJfdDEzWkdEa1Btc0tsUDJqZm0wMm5pSkdKYVFNNVo3aUdLVzQ5Mks1THIzSS03cHdnclNOTUdFX2FZRWRlN25ySHZ4RWk3QVFwS0p4OG12Nll3U2s4MDFBTlljdnQ1OHNaVDlpQVotemJJZGdmdnRrTDd3RFVhZUVFNW9aUnFqWHFSYlNEa2F6WXNnbUJVV0JLSU5Qc1FqZW1qemRoclIwUExEemtPSkxKQ19JRWp3MnpuQXNBRTBuYlFrbDRDUmZLcTVsWl9lMzVtSDFZY3hFYl9Uc0kyX0R5?oc=5",
+            "published_at": "2026-12-19T01:03:00+02:00"
+          }
+        ]
       },
       "prediction": {
         "home_win_pct": 67,
@@ -912,10 +977,10 @@
       "home": "النادي الإفريقي",
       "away": "مولودية الجزائر",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8239",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/8218",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8218",
       "channel": "بي إن سبورت 5",
       "venue_ar": "استاد حمادي العقربي",
-      "form_home": "DDWLW",
+      "form_home": null,
       "form_away": "WLWWL",
       "table": {
         "home": {
@@ -937,13 +1002,13 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 39,
+        "home_win_pct": 31,
         "draw_pct": 26,
-        "away_win_pct": 35,
+        "away_win_pct": 43,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "home"
+        "favourite": "away"
       }
     },
     {
@@ -956,7 +1021,7 @@
       "away": "أهلي طرابلس",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82528",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
-      "channel": "بي إن سبورت 6",
+      "channel": "beIN SPORTS 6",
       "venue_ar": "ملعب 11 يونيو",
       "form_home": "WWWLL",
       "form_away": "WWWWW",
@@ -987,7 +1052,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "away"
-      }
+      },
+      "channel_ar": "بي إن سبورت 6"
     },
     {
       "game_id": 4886721,
@@ -1042,8 +1108,8 @@
       "away": "كومو",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/227",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/6117",
-      "channel": "إس تي سي تي في",
-      "venue_ar": "جوزيبي مياتزا",
+      "channel": "Starz Play App",
+      "venue_ar": "ملعب سان سيرو",
       "form_home": "WWWWD",
       "form_away": "LWWLW",
       "table": {
@@ -1106,6 +1172,50 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
+      },
+      "channel_ar": "تطبيق ستارز بلاي"
+    },
+    {
+      "game_id": "espn-401879200",
+      "competition": "Premier League",
+      "competition_ar": "الدوري الإنجليزي",
+      "kickoff": "2026-12-19T19:30:00+02:00",
+      "status": "scheduled",
+      "home": "ليفربول",
+      "away": "توتنهام",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/108",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/114",
+      "channel": null,
+      "venue_ar": "أنفيلد",
+      "form_home": "WDWLD",
+      "form_away": "WWDDL",
+      "table": {
+        "home": {
+          "position": 4,
+          "points": 26,
+          "played": 15,
+          "points_per_game": 1.73
+        },
+        "away": {
+          "position": 12,
+          "points": 20,
+          "played": 15,
+          "points_per_game": 1.33
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 42,
+        "draw_pct": 26,
+        "away_win_pct": 32,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "home"
       }
     },
     {
@@ -1162,8 +1272,8 @@
       "away": "فياريال",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/143",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/133",
-      "channel": "بى ان سبورت 3 HD",
-      "venue_ar": "السادار",
+      "channel": "beIN SPORTS 3",
+      "venue_ar": "ملعب الصدر",
       "form_home": "DWDWL",
       "form_away": "WLWWW",
       "table": {
@@ -1234,7 +1344,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "away"
-      }
+      },
+      "channel_ar": "بي إن سبورت 3"
     },
     {
       "game_id": 4755307,
@@ -1247,7 +1358,7 @@
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/7171",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/341",
       "channel": "إم بي سي شاهد رياضة",
-      "venue_ar": "ملعب ريد بول أرينا",
+      "venue_ar": "ريد بول أرينا (فالس-سيزينهايم)",
       "form_home": "WWDLL",
       "form_away": "WWLWW",
       "table": {
@@ -1321,6 +1432,49 @@
       }
     },
     {
+      "game_id": "espn-401932117",
+      "competition": "CAF Confederation Cup",
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "kickoff": "2026-12-19T21:00:00+02:00",
+      "status": "scheduled",
+      "home": "ديربان سيتي",
+      "away": "أهلي طرابلس",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82528",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
+      "channel": "بي إن سبورت 6",
+      "venue_ar": "11 June Stadium",
+      "form_home": "WWWLL",
+      "form_away": "WWWWW",
+      "table": {
+        "home": {
+          "position": 4,
+          "points": 0,
+          "played": 2,
+          "points_per_game": 0.0
+        },
+        "away": {
+          "position": 1,
+          "points": 6,
+          "played": 2,
+          "points_per_game": 3.0
+        }
+      },
+      "head_to_head": [],
+      "absences": {
+        "home": [],
+        "away": []
+      },
+      "prediction": {
+        "home_win_pct": 20,
+        "draw_pct": 18,
+        "away_win_pct": 62,
+        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
+        "label_ar": "تقدير آلي — مش حقيقة",
+        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
+        "favourite": "away"
+      }
+    },
+    {
       "game_id": 4886671,
       "competition": "CAF Champions League - Group Stage",
       "competition_ar": "دوري أبطال أفريقيا",
@@ -1328,11 +1482,11 @@
       "status": "scheduled",
       "home": "المغرب الفاسي",
       "away": "هورويا",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/8321",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8321",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10476",
       "channel": "بي إن سبورت 5",
       "venue_ar": "الملعب الفخري",
-      "form_home": "DDWLD",
+      "form_home": null,
       "form_away": "WWLDL",
       "table": {
         "home": {
@@ -1354,13 +1508,13 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 40,
+        "home_win_pct": 29,
         "draw_pct": 26,
-        "away_win_pct": 34,
+        "away_win_pct": 45,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "home"
+        "favourite": "away"
       }
     },
     {
@@ -1371,10 +1525,10 @@
       "status": "scheduled",
       "home": "نهضة بركان",
       "away": "سيمبا",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/9974",
-      "away_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/10464",
-      "channel": "بي إن سبورت 2",
-      "venue_ar": "الملعب البلدي بركان",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/9974",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10464",
+      "channel": "beIN SPORTS 2",
+      "venue_ar": "الملعب البلدي في بركان",
       "form_home": "WWWD",
       "form_away": "WWWDD",
       "table": {
@@ -1437,7 +1591,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
-      }
+      },
+      "channel_ar": "بي إن سبورت 2"
     },
     {
       "game_id": 4886718,
@@ -1451,7 +1606,7 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/10537",
       "channel": "بي إن سبورت 4",
       "venue_ar": "ملعب الأمير مولاي عبد الله",
-      "form_home": "DWWL",
+      "form_home": null,
       "form_away": "DWLW",
       "table": {
         "home": {
@@ -1473,13 +1628,13 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 40,
+        "home_win_pct": 33,
         "draw_pct": 26,
-        "away_win_pct": 34,
+        "away_win_pct": 41,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "home"
+        "favourite": "away"
       }
     },
     {
@@ -1492,8 +1647,8 @@
       "away": "يوفنتوس",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/225",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/226",
-      "channel": "إس تي سي تي في",
-      "venue_ar": "روم",
+      "channel": "Starz Play App",
+      "venue_ar": "الملعب الأولمبي (روما)",
       "form_home": "WWWLL",
       "form_away": "DWLWL",
       "table": {
@@ -1564,7 +1719,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
-      }
+      },
+      "channel_ar": "تطبيق ستارز بلاي"
     },
     {
       "game_id": 4750747,
@@ -1576,7 +1732,7 @@
       "away": "ريال سوسيداد",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/132",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/154",
-      "channel": "بى ان سبورت 1HD",
+      "channel": "beIN SPORTS 1",
       "venue_ar": "كامب نو",
       "form_home": "WWWWW",
       "form_away": "LLLLW",
@@ -1661,7 +1817,8 @@
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
         "favourite": "home"
-      }
+      },
+      "channel_ar": "بي إن سبورت 1"
     },
     {
       "game_id": 4732589,
@@ -1839,8 +1996,8 @@
       "status": "scheduled",
       "home": "فينيسيا",
       "away": "مونزا",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/308",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/293",
       "channel": "إس تي سي تي في",
       "venue_ar": "ملعب بييرلويجي بينزو",
       "form_home": "WLDWD",
@@ -1882,7 +2039,7 @@
       "status": "scheduled",
       "home": "تورينو",
       "away": "كالياري",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/235",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/243",
       "channel": "إس تي سي تي في",
       "venue_ar": "تورينو الأولمبي",
@@ -2147,7 +2304,7 @@
       "channel": "بي إن سبورت 1",
       "venue_ar": "ملعب مجتمع أمريكان إكسبريس",
       "form_home": "LLDDW",
-      "form_away": "LDLLL",
+      "form_away": null,
       "table": {
         "home": {
           "position": 3,
@@ -2168,9 +2325,9 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 62,
+        "home_win_pct": 64,
         "draw_pct": 18,
-        "away_win_pct": 20,
+        "away_win_pct": 18,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -2190,7 +2347,7 @@
       "channel": "إم بي سي شاهد رياضة",
       "venue_ar": "ملعب أوروبا بارك",
       "form_home": "WWDDW",
-      "form_away": "WDDLW",
+      "form_away": null,
       "table": {
         "home": {
           "position": 4,
@@ -2211,9 +2368,9 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 51,
+        "home_win_pct": 62,
         "draw_pct": 18,
-        "away_win_pct": 31,
+        "away_win_pct": 20,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -2336,6 +2493,12 @@
       "absences": {
         "home": [
           {
+            "title": "صدمة لجماهير الهلال.. رقم قياسي غير مسبوق في تاريخ السوبر السعودي",
+            "source": "كووورة",
+            "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B5%D8%AF%D9%85%D8%A9-%D9%84%D8%AC%D9%85%D8%A7%D9%87%D9%8A%D8%B1-%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84--%D8%B1%D9%82%D9%85-%D9%82%D9%8A%D8%A7%D8%B3%D9%8A-%D8%BA%D9%8A%D8%B1-%D9%85%D8%B3%D8%A8%D9%88%D9%82-%D9%81%D9%8A-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A/blt8188429eb8cf5da6?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+            "published_at": "2026-12-19T01:13:11+02:00"
+          },
+          {
             "title": "جدول ترتيب هدافي دوري روشن السعودي 2026-2027",
             "source": "كووورة",
             "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%88%D9%84-%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8-%D9%87%D8%AF%D8%A7%D9%81%D9%8A-%D8%AF%D9%88%D8%B1%D9%8A-%D8%B1%D9%88%D8%B4%D9%86-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-2026-2027/blt3dcca7a9c6c8ab90?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
@@ -2363,17 +2526,17 @@
       "home": "حمامة",
       "away": "أورلاندو بايرتس",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/46995",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7085.png",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/5450",
       "channel": "بي إن سبورت إكسترا 5",
       "venue_ar": "ملعب أومنيسبورت أحمدو أهيدجو",
       "form_home": null,
       "form_away": "WWWDD",
       "table": {
         "home": {
-          "position": null,
-          "points": null,
-          "played": null,
-          "points_per_game": null
+          "position": 4,
+          "points": 1,
+          "played": 2,
+          "points_per_game": 0.5
         },
         "away": {
           "position": 2,
@@ -2388,13 +2551,13 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 37,
-        "draw_pct": 26,
-        "away_win_pct": 37,
+        "home_win_pct": 22,
+        "draw_pct": 18,
+        "away_win_pct": 60,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "home"
+        "favourite": "away"
       }
     },
     {
@@ -2452,8 +2615,8 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/71330",
       "channel": "بي إن سبورت إكسترا 3",
       "venue_ar": "26 مارس",
-      "form_home": "DWDLL",
-      "form_away": "DWDLL",
+      "form_home": null,
+      "form_away": null,
       "table": {
         "home": {
           "position": 4,
@@ -2474,9 +2637,9 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 46,
+        "home_win_pct": 74,
         "draw_pct": 26,
-        "away_win_pct": 28,
+        "away_win_pct": 0,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -2618,12 +2781,12 @@
       "status": "scheduled",
       "home": "يونيون برلين",
       "away": "هوفنهايم",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/392",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/392",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/351",
       "channel": "إم بي سي شاهد رياضة",
       "venue_ar": "الملعب ان دير التن فوريستراي",
       "form_home": "LLLLL",
-      "form_away": "WLLDW",
+      "form_away": "LLLWW",
       "table": {
         "home": {
           "position": 17,
@@ -2685,9 +2848,9 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 25,
+        "home_win_pct": 26,
         "draw_pct": 18,
-        "away_win_pct": 57,
+        "away_win_pct": 56,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
@@ -2703,7 +2866,7 @@
       "home": "جنوى",
       "away": "أودينيزي",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/231",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/229",
       "channel": "إس تي سي تي في",
       "venue_ar": "لويجي فيراريس",
       "form_home": "LWLDL",
@@ -2954,7 +3117,7 @@
       "status": "scheduled",
       "home": "شالكه 04",
       "away": "بوروسيا مونشنغلادباخ",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/335",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/349",
       "channel": "إم بي سي شاهد رياضة",
       "venue_ar": "فيلتين أرينا",
@@ -2997,12 +3160,12 @@
       "status": "scheduled",
       "home": "اتحاد العاصمة",
       "away": "الصفاقسي",
-      "home_logo": "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco,dpr_2/v1/Competitors/8220",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8220",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8232",
       "channel": "ثمانية",
       "venue_ar": "ملعب 5 جويلية 1962",
       "form_home": "WW",
-      "form_away": "WDWWW",
+      "form_away": null,
       "table": {
         "home": {
           "position": 2,
@@ -3023,13 +3186,13 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 35,
-        "draw_pct": 26,
-        "away_win_pct": 39,
+        "home_win_pct": 48,
+        "draw_pct": 18,
+        "away_win_pct": 34,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "away"
+        "favourite": "home"
       }
     },
     {
@@ -3041,7 +3204,7 @@
       "home": "أتالانتا",
       "away": "نابولي",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/232",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/234",
       "channel": "إس تي سي تي في",
       "venue_ar": "نيو بالانس أرينا",
       "form_home": "WDWDW",
@@ -3087,7 +3250,7 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/131",
       "channel": "بى ان سبورت 3 HD",
       "venue_ar": "ملعب ريازور",
-      "form_home": "DLLWD",
+      "form_home": "W",
       "form_away": "WLWDW",
       "table": {
         "home": {
@@ -3109,9 +3272,9 @@
         "away": []
       },
       "prediction": {
-        "home_win_pct": 31,
+        "home_win_pct": 29,
         "draw_pct": 18,
-        "away_win_pct": 51,
+        "away_win_pct": 53,
         "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
         "label_ar": "تقدير آلي — مش حقيقة",
         "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",

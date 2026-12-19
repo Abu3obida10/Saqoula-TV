@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-19T02:10:51+02:00",
+  "updated_at": "2026-12-19T04:00:56+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "google": 4
+    "google": 59
   },
   "providers_order": [
     "google_unofficial",
@@ -17,95 +17,105 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 352,
-    "translated_now": 4,
-    "from_cache": 348,
-    "from_official_names": 1,
-    "skipped_already_arabic": 0,
+    "texts_considered": 207,
+    "translated_now": 59,
+    "from_cache": 148,
+    "from_official_names": 9,
+    "skipped_already_arabic": 612,
     "failed": 0,
-    "http_requests": 4,
-    "cache_entries": 3298,
-    "seconds": 4.5
+    "http_requests": 63,
+    "cache_entries": 3379,
+    "seconds": 77.3
   },
   "files": {
+    "news.json": {
+      "translated": 57,
+      "from_cache": 136,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 293,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {
+        "title_ar": 93,
+        "summary_ar": 90,
+        "body_ar": 10
+      },
+      "items": 400,
+      "items_before_filter": 400,
+      "non_sport_removed": 0,
+      "dupes_removed": 0,
+      "langs": {
+        "es": 119,
+        "ar": 293,
+        "en": 74
+      }
+    },
+    "news_telegram.json": {
+      "translated": 2,
+      "from_cache": 8,
+      "official": 0,
+      "failed": 0,
+      "skipped_arabic": 319,
+      "ar_fields_fixed": 0,
+      "ar_fields_left": 0,
+      "fields": {
+        "title_ar": 5,
+        "summary_ar": 3,
+        "body_ar": 2
+      },
+      "items": 336,
+      "items_before_filter": 336,
+      "non_sport_removed": 0,
+      "dupes_removed": 0,
+      "langs": {
+        "ar": 319,
+        "es": 1,
+        "en": 9
+      }
+    },
     "match_previews.json": {
       "translated": 0,
-      "from_cache": 0,
-      "official": 0,
+      "from_cache": 4,
+      "official": 9,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
-      "fields": {},
-      "items": 418
-    },
-    "fixtures.json": {
-      "translated": 4,
-      "from_cache": 342,
-      "official": 0,
-      "failed": 0,
-      "skipped_arabic": 0,
-      "ar_fields_fixed": 3,
-      "ar_fields_left": 0,
+      "ar_fields_left": 2,
       "fields": {
-        "referee_ar": 34,
-        "name_ar": 255,
-        "venue_ar": 45,
-        "platform_ar": 11,
-        "channel_ar": 1
+        "channel_ar": 12,
+        "title_ar": 1
       },
-      "items": 1502
-    },
-    "results_recent.json": {
-      "translated": 0,
-      "from_cache": 6,
-      "official": 1,
-      "failed": 0,
-      "skipped_arabic": 0,
-      "ar_fields_fixed": 0,
-      "ar_fields_left": 0,
-      "fields": {
-        "venue_ar": 1,
-        "referee_ar": 4,
-        "channel_ar": 1,
-        "assist_ar": 1
-      },
-      "items": 1513
+      "items": 440
     }
   },
   "arabic_fields_fixed": {
-    "count": 3,
-    "samples_count": 3,
+    "count": 0,
+    "samples_count": 0,
+    "samples": []
+  },
+  "arabic_fields_left_alone": {
+    "count": 2,
     "samples": [
       {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Starz Play App",
-        "after": "تطبيق ستارز بلاي"
+        "file": "match_previews.json",
+        "field": "venue_ar",
+        "value": "BC Place",
+        "reason": "no_source"
       },
       {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Starz Play App",
-        "after": "تطبيق ستارز بلاي"
-      },
-      {
-        "file": "fixtures.json",
-        "field": "name_ar",
-        "before": "Starz Play App",
-        "after": "تطبيق ستارز بلاي"
+        "file": "match_previews.json",
+        "field": "venue_ar",
+        "value": "11 June Stadium",
+        "reason": "no_source"
       }
     ]
   },
-  "arabic_fields_left_alone": {
-    "count": 0,
-    "samples": []
-  },
   "issues": [
     {
-      "issue": "أسماء لاعبين مش في القواميس العربية — null بقرار المشروع (مفيش ترجمة آلية)",
-      "count": 960,
-      "detail": "A. Camara، A. Djakalé، Aaron Bouwman، Abbas Al Hassan، Abdalellah Hawsawi، Abdalkareem Darsi، Abde Rebbach، Abdel Abqar"
+      "issue": "حقول عربية فيها قيمة مش عربية ومش نسخة من الإنجليزي — اتسابت زي ما هي (مفيش دهس)",
+      "count": 2,
+      "detail": "match_previews.json:venue_ar=BC Place، match_previews.json:venue_ar=11 June Stadium"
     }
   ],
   "failures": [],
