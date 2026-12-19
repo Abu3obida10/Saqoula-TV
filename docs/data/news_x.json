@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-19T09:02:24+02:00",
- "count": 66,
+ "updated_at": "2026-12-19T15:48:24+02:00",
+ "count": 68,
  "note": "أخبار X الرياضية الخام (source_kind=x) — بتتدمج في news.json",
  "items": [
   {
@@ -1235,6 +1235,40 @@
    "title_ar": "العودة إلى طرق الفوز! 🙌 بايرن ميونخ يختتم عام 2026 بفوزه 2-0 على فيردر بريمن، منهيًا مباراتين خاسرتين",
    "body_ar": "العودة إلى طرق الفوز! 🙌 أنهى بايرن ميونخ عام 2026 بفوزه 2-0 على فيردر بريمن، منهيًا سلسلة من الهزائم المتتالية في مباراتين ويتقدم إلى المركز الثاني - بفارق نقطة واحدة فقط عن دورتموند 📈",
    "summary_ar": "العودة إلى طرق الفوز! 🙌 أنهى بايرن ميونخ عام 2026 بفوزه 2-0 على فيردر بريمن، منهيًا سلسلة من الهزائم المتتالية في مباراتين ويتقدم إلى المركز الثاني - بفارق نقطة واحدة فقط عن دورتموند 📈"
+  },
+  {
+   "title": "On matchday at Tottenham, you will find Simon and Natalie. They are specially trained, and employed by the club to talk to fans and share information about",
+   "summary": "On matchday at Tottenham, you will find Simon and Natalie. They are specially trained, and employed by the club to talk to fans and share information about mental health services.\n \nThey have told BBC Sport the scheme has already produced some positive results ❤️\n \nAhead",
+   "body": "On matchday at Tottenham, you will find Simon and Natalie. They are specially trained, and employed by the club to talk to fans and share information about mental health services.\n \nThey have told BBC Sport the scheme has already produced some positive results ❤️\n \nAhead",
+   "full_text": "On matchday at Tottenham, you will find Simon and Natalie. They are specially trained, and employed by the club to talk to fans and share information about mental health services.\n \nThey have told BBC Sport the scheme has already produced some positive results ❤️\n \nAhead",
+   "image": "docs/assets/x/BBCSport/2134222270315004241.jpg",
+   "source": "BBCSport",
+   "source_kind": "x",
+   "account": "BBCSport",
+   "tweet_id": "2134222270315004241",
+   "link": "https://x.com/BBCSport/status/2134222270315004241",
+   "url": "https://x.com/BBCSport/status/2134222270315004241",
+   "published_at": "2026-12-19T11:40:15+02:00",
+   "cat": "news",
+   "fingerprint": "5d78e2eddff7825e",
+   "lang": "en"
+  },
+  {
+   "title": "No centre-back in Europe's top five leagues has scored more than Dayot Upamecano this season (6 goals in all competitions) 🔥",
+   "summary": "No centre-back in Europe's top five leagues has scored more than Dayot Upamecano this season (6 goals in all competitions) 🔥\n\nHe's even matched Harry Kane with 4 goals in the Bundesliga! 😅",
+   "body": "No centre-back in Europe's top five leagues has scored more than Dayot Upamecano this season (6 goals in all competitions) 🔥\n\nHe's even matched Harry Kane with 4 goals in the Bundesliga! 😅",
+   "full_text": "No centre-back in Europe's top five leagues has scored more than Dayot Upamecano this season (6 goals in all competitions) 🔥\n\nHe's even matched Harry Kane with 4 goals in the Bundesliga! 😅",
+   "image": "docs/assets/x/goal/2134185257280979067.jpg",
+   "source": "goal",
+   "source_kind": "x",
+   "account": "goal",
+   "tweet_id": "2134185257280979067",
+   "link": "https://x.com/goal/status/2134185257280979067",
+   "url": "https://x.com/goal/status/2134185257280979067",
+   "published_at": "2026-12-19T09:13:11+02:00",
+   "cat": "news",
+   "fingerprint": "aa0697043e694967",
+   "lang": "en"
   }
  ]
 }

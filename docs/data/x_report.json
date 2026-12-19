@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T09:02:24+02:00",
+ "updated_at": "2026-12-19T15:48:24+02:00",
  "accounts_before": 27,
  "accounts": [
   {
@@ -126,8 +126,11 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty_after_filter",
-   "fallback": "syndication"
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
   },
   {
    "handle": "David_Ornstein",
@@ -138,8 +141,11 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty_after_filter",
-   "fallback": "syndication"
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
   },
   {
    "handle": "SkySportsNews",
@@ -150,14 +156,17 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty_after_filter",
-   "fallback": "syndication"
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
   },
   {
    "handle": "BBCSport",
    "kind": "news",
    "priority": false,
-   "tweets": 18,
+   "tweets": 19,
    "goals": 0,
    "news": 14,
    "summaries": 0,
@@ -198,8 +207,11 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty_after_filter",
-   "fallback": "syndication"
+   "status": "empty",
+   "notes": [
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
   },
   {
    "handle": "Transfermarkt",
@@ -412,19 +424,19 @@
   "accounts_ok": 3,
   "accounts_login_wall": 0,
   "accounts_empty_or_blocked": 24,
-  "tweets": 40,
+  "tweets": 41,
   "goals_posts_total": 0,
   "goals_new_clips": 0,
   "goals_merged_into_existing": 0,
-  "goal_clips_total": 70,
-  "goal_clips_linked": 53,
+  "goal_clips_total": 28,
+  "goal_clips_linked": 24,
   "goal_clips_from_x": 0,
   "goal_clips_with_x_source": 0,
-  "news_new_raw": 3,
-  "news_added_to_main": 60,
-  "news_x_total": 66,
+  "news_new_raw": 2,
+  "news_added_to_main": 61,
+  "news_x_total": 68,
   "summaries_new": 0,
-  "downloads": 3
+  "downloads": 2
  },
- "duration_seconds": 966.9
+ "duration_seconds": 1091.4
 }
