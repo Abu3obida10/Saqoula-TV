@@ -173,7 +173,7 @@ def looks_translatable(text: str) -> bool:
     return True
 
 
-NEWS_LINK_RE = re.compile(r"(https?://\S+|www\.\S+|(?<!\w)@[A-Za-z0-9_]+)")
+NEWS_LINK_RE = re.compile(r"(https?://\S+|www\.\S+|(?<!\w)@[A-Za-z0-9_]+|\b[A-Za-z0-9-]+\.(?:com|net|org|dev|io|me|ly|co|tv|info|app)\b)")
 
 
 def split_news_links(text: str) -> tuple[str, list[str]]:
