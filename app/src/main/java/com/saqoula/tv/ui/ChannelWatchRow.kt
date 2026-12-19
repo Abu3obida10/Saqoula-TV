@@ -61,20 +61,8 @@ import kotlinx.coroutines.launch
 
 /**
  * 0.61.0 — قناة المباراة بقت قابلة للضغط.
- *
- * كل صف هنا فيه عنصر فوكس مستقل لزر «شاهد» (زي باقي أزرار الشاشة — ممنوع فوكس جوه
- * فوكس): القناة نفسها عنصر، و«شاهد» عنصر تاني جنبها، والريموت بينقل بينهم بالعرض.
- *
- * الضغط على «شاهد» بيدوّر في فهرس IPTV (ChannelIptvBridge) على القناة:
- *  - نسخة واحدة ← بتفتح على طول في المشغّل.
- *  - أكتر من نسخة ← قائمة صغيرة (الجودة + الاسم + المصدر) مرتبة من الأعلى جودة للأقل.
- *  - مفيش ← «القناة مش موجودة في قوايمك — تقدر تضيف قائمة IPTV من الإعدادات» مع أقرب
- *    النتائج (لو فيه) وزر «افتح IPTV».
- *
- * والضغط على اسم القناة بيفتح شاشة IPTV على نفس الاسم (بحث جاهز).
+ * 0.92.3: أول نتيجة (الأقرب) بتتشغّل تلقائيًا، والباقي بدائل جوه المشغل.
  */
-
-/** بيانات الحوار المفتوح دلوقتي على قناة واحدة. */
 private sealed class WatchState {
     data class Picker(val label: String, val hits: List<ChannelHit>) : WatchState()
     data class Missing(val label: String, val hits: List<ChannelHit>) : WatchState()
@@ -88,9 +76,6 @@ private sealed class WatchState {
 private val WatchChipHeight = 20.dp
 private val WatchRowHeight = 26.dp
 
-/**
- * صف قناة في صفحة المباراة: اسم القناة (فوكس) + القمر/التردد + زر «شاهد» (فوكس).
- */
 @Composable
 internal fun ChannelWatchRow(
     name: String?,
@@ -123,10 +108,6 @@ internal fun ChannelWatchRow(
     }
 }
 
-/**
- * نسخة كارت المباراة: اسم القناة + «شاهد» بس — القمر/التردد في شاشة قنوات المباراة (0.90.30).
- * زر «شاهد» هو عنصر الفوكس هنا (الكارت نفسه بيفتح التفاصيل).
- */
 @Composable
 internal fun ChannelCardWatch(
     name: String?,
@@ -155,10 +136,6 @@ internal fun ChannelCardWatch(
     }
 }
 
-// ------------------------------------------------------------------
-// الهيكل: الحالة + الحوارات
-// ------------------------------------------------------------------
-
 @Composable
 private fun WatchScaffold(
     name: String?,
@@ -171,7 +148,6 @@ private fun WatchScaffold(
     var state by remember(label) { mutableStateOf<WatchState?>(null) }
     var busy by remember(label) { mutableStateOf(false) }
 
-    // فهرس القوايم بيتبني مرة واحدة عند فتح الشاشة، مش مع كل ضغطة.
     LaunchedEffect(name, nameEn) { ChannelIptvBridge.prepare(context) }
 
     val browse: () -> Unit = { state = WatchState.Browsing(label) }
@@ -185,13 +161,7 @@ private fun WatchScaffold(
                 }.getOrDefault(ChannelMatch.NoSources)
                 busy = false
                 state = when (found) {
-                    is ChannelMatch.Found ->
-                        if (found.hits.size == 1) {
-                            WatchState.Playing(found.hits.first(), found.hits)
-                        } else {
-                            WatchState.Picker(label, found.hits)
-                        }
-
+                    is ChannelMatch.Found -> WatchState.Playing(found.hits.first(), found.hits)
                     is ChannelMatch.Missing -> WatchState.Missing(label, found.suggestions)
                     ChannelMatch.NoSources -> WatchState.Missing(label, emptyList())
                 }
@@ -204,8 +174,6 @@ private fun WatchScaffold(
     when (val current = state) {
         null -> Unit
 
-        // 0.81.0: المشغل بقى شاشة route كاملة في MainActivity — مفيش Dialog ولا overlay
-        // حوالين البث، فمافيش حواف ولا تعديل نافذة بيقطع الصورة.
         is WatchState.Playing -> {
             val hit = current.hit
             LaunchedEffect(hit) {
@@ -232,7 +200,6 @@ private fun WatchScaffold(
     }
 }
 
-/** 0.81.0: طلب فتح المشغل كشاشة كاملة — الرابط وكل المصادر بتتحسب مرة واحدة هنا. */
 private fun playerRequestOf(
     context: Context,
     hit: ChannelHit,
@@ -282,11 +249,6 @@ private fun hitSubtitle(hit: ChannelHit): String {
 
 private fun ChannelHit.sourceNumberLabel(): String = "#" + sourceSlot
 
-// ------------------------------------------------------------------
-// عناصر صغيرة
-// ------------------------------------------------------------------
-
-/** اسم القناة — عنصر فوكس مستقل، والضغط بيفتح IPTV على نفس الاسم. */
 @Composable
 private fun ChannelNameChip(label: String, onOpen: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
@@ -312,7 +274,6 @@ private fun ChannelNameChip(label: String, onOpen: () -> Unit) {
     }
 }
 
-/** زر «شاهد» — عنصر فوكس مستقل جنب اسم القناة. */
 @Composable
 private fun WatchChip(
     busy: Boolean,
@@ -345,11 +306,6 @@ private fun WatchChip(
     }
 }
 
-/**
- * 0.63.0: حوار المشغل بيغطي الشاشة كلها — من غير حواف ولا أي جزء من الشاشة اللي ورا:
- * usePlatformDefaultWidth = false + decorFitsSystemWindows = false، والنافذة MATCH_PARENT
- * بـFLAG_LAYOUT_NO_LIMITS. بيتطبق مرة واحدة عند الفتح بس.
- */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun FullScreenOverlay(onClose: () -> Unit, content: @Composable () -> Unit) {
@@ -386,7 +342,6 @@ private fun FullScreenOverlay(onClose: () -> Unit, content: @Composable () -> Un
     }
 }
 
-/** قائمة صغيرة: كل نسخ القناة مرتبة من الأعلى جودة للأقل. */
 @Composable
 private fun PickerDialog(
     state: WatchState.Picker,
@@ -438,7 +393,6 @@ private fun PickerDialog(
     }
 }
 
-/** صف نسخة واحدة: علامة الجودة + الاسم + المصدر. */
 @Composable
 private fun HitRow(hit: ChannelHit, onPick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
@@ -455,7 +409,6 @@ private fun HitRow(hit: ChannelHit, onPick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        // 0.91.1: السورس/الجروب الأول والاسم زي المصدر بالحرف (مفيش تعريب بيشيل كلمات).
         val sourceGroup = buildString {
             append("#").append(hit.sourceSlot).append(" ").append(hit.sourceName)
             val g = hit.group.trim()
@@ -510,7 +463,6 @@ private fun QualityBadge(hit: ChannelHit, focused: Boolean) {
     }
 }
 
-/** مفيش نسخة مطابقة: الرسالة + أقرب النتائج + «افتح IPTV». */
 @Composable
 private fun MissingDialog(
     state: WatchState.Missing,
@@ -607,8 +559,6 @@ private fun DialogButton(label: String, strong: Boolean, onAction: () -> Unit) {
     }
 }
 
-
-/** 0.90.30: زر «شاهد» كبير لكارت قنوات المباراة — نفس مسار البحث والتشغيل بتاع ChannelWatchRow. */
 @Composable
 internal fun ChannelWatchBigButton(
     name: String?,
