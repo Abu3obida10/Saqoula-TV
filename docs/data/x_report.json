@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T03:47:28+02:00",
+ "updated_at": "2026-12-19T09:02:24+02:00",
  "accounts_before": 27,
  "accounts": [
   {
@@ -92,9 +92,13 @@
    "news": 0,
    "summaries": 0,
    "method": null,
-   "status": "empty_after_filter",
+   "status": "empty",
    "browser_note": "no_tweets_dom",
-   "fallback": "syndication"
+   "notes": [
+    "empty",
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
+    "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
+   ]
   },
   {
    "handle": "arbhdd",
@@ -109,7 +113,7 @@
    "browser_note": "no_tweets_dom",
    "notes": [
     "empty",
-    "syndication_failed:cdn.syndication.twimg.com:200",
+    "syndication_failed:syndication.twitter.com:429,cdn.syndication.twimg.com:200",
     "nitter_failed:https://nitter.privacyredirect.com:403,https://nitter.tiekoetter.com:200,https://lightbrd.com:403"
    ]
   },
@@ -179,7 +183,7 @@
    "priority": false,
    "tweets": 18,
    "goals": 0,
-   "news": 14,
+   "news": 15,
    "summaries": 0,
    "method": "syndication",
    "status": "ok",
@@ -412,15 +416,15 @@
   "goals_posts_total": 0,
   "goals_new_clips": 0,
   "goals_merged_into_existing": 0,
-  "goal_clips_total": 65,
+  "goal_clips_total": 70,
   "goal_clips_linked": 53,
   "goal_clips_from_x": 0,
   "goal_clips_with_x_source": 0,
-  "news_new_raw": 13,
-  "news_added_to_main": 57,
-  "news_x_total": 63,
+  "news_new_raw": 3,
+  "news_added_to_main": 60,
+  "news_x_total": 66,
   "summaries_new": 0,
-  "downloads": 10
+  "downloads": 3
  },
- "duration_seconds": 993.4
+ "duration_seconds": 966.9
 }
