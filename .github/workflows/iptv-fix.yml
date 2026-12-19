@@ -1,0 +1,39 @@
+name: iptv fix 0.92
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply patch
+        run: python3 scripts/tmp_iptv_fix.py
+
+      - name: Remove temp files
+        run: rm -f .github/workflows/iptv-fix.yml scripts/tmp_iptv_fix.py scripts/IptvSearch.new.kt
+
+      - name: Commit and push
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "saqoula-bot@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "fix(iptv): بحث فوري بلا تعليق + أعداد حقيقية + هيدرز المشغل وfallback تلقائي"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+            fi
+            sleep 5
+          done
+          echo "push failed"
+          exit 1
