@@ -1,0 +1,70 @@
+{
+ "updated": "2026-12-19T15:06:12Z",
+ "sig": "bb1d1918b472fb3d",
+ "source": "Mood TV (com.tvmd.app) Firestore vividplayer-92cdc — قراءة عامة بدون مفاتيح",
+ "collections": {
+  "categories": 93,
+  "series": 738,
+  "episodes": 37141
+ },
+ "counts": {
+  "categories": 93,
+  "items": 738,
+  "movies": 0,
+  "series": 738,
+  "anime": 0,
+  "episodes": 36988
+ },
+ "categories_by_type": {
+  "movies": 20,
+  "series": 14,
+  "channels": 58,
+  "animation": 1
+ },
+ "items_by_kind": {
+  "series": 738
+ },
+ "episodes_skipped_no_url": 153,
+ "episodes_orphans": 18305,
+ "stream_hosts": {
+  "bcdnxw.hakunaymatata.com": 43997,
+  "arox.tv:80": 8835,
+  "top.cloud-ip.cc:8443": 5867,
+  "bcdnxw2.hakunaymatata.com": 594,
+  "bcdnw.hakunaymatata.com": 473,
+  "sbcdnw2.hakunaymatata.com": 201
+ },
+ "top_categories": [
+  {
+   "id": "SBSvScoUTIRoVOMNplO3",
+   "name": "TURKISH SERIES",
+   "type": "series",
+   "items": 286
+  },
+  {
+   "id": "dTVqHhR3N0VRhlYdS3IJ",
+   "name": "FRANCE SERIES",
+   "type": "series",
+   "items": 273
+  },
+  {
+   "id": "4TKO3L23iJ2vVubX1xR3",
+   "name": "EGYPTIAN SERIES",
+   "type": "series",
+   "items": 148
+  },
+  {
+   "id": "0n9eflUqtFtX4Vk5JiQn",
+   "name": "TURKISH SERIES [مدبلج]",
+   "type": "series",
+   "items": 22
+  },
+  {
+   "id": "b5kphvzPNYdKZkIiF8ZP",
+   "name": "ENGLISH SERIES",
+   "type": "series",
+   "items": 9
+  }
+ ],
+ "file_bytes": 12837724
+}

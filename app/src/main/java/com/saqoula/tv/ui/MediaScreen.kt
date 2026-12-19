@@ -74,7 +74,7 @@ import java.util.Locale
  * ملف تالف أو صيغة مش مدعومة بتظهر رسالة عربية بدل أي كراش.
  */
 @Composable
-fun MediaScreen(onBack: () -> Unit) {
+fun MediaScreen(onBack: () -> Unit, onOpenMediaContent: (() -> Unit)? = null) {
     val context = LocalContext.current
 
     var folder by remember { mutableStateOf(MediaLibrary.savedFolder(context)) }
@@ -180,6 +180,10 @@ CollapsibleBand(listState = listState) {
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(SaqoulaSpace.S8)) {
                         ChipButton(label = "اختار مجلد", onAction = openPicker)
+                        if (onOpenMediaContent != null) {
+                            ChipButton(label = "أفلام ومسلسلات", onAction = onOpenMediaContent)
+                        }
+                        
                         if (folder != null) {
                             ChipButton(label = "تحديث", onAction = { refresh += 1 })
                             ChipButton(

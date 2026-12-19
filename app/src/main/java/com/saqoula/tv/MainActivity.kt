@@ -182,6 +182,8 @@ sealed class Screen {
     data object News : Screen()
     data class Article(val title: String, val link: String) : Screen()
     data object Media : Screen()
+    /** 0.92.2: «أفلام ومسلسلات» — كتالوج المحتوى من Mood TV Firestore. */
+    data object MediaContent : Screen()
     data object Quran : Screen()
     data object Radio : Screen()
     data object Athkar : Screen()
@@ -331,6 +333,7 @@ internal fun screenLabel(screen: Screen): String = when (screen) {
     is Screen.News -> "الأخبار"
     is Screen.Article -> "خبر"
     is Screen.Media -> "الوسائط"
+    is Screen.MediaContent -> "أفلام ومسلسلات"
     is Screen.Quran -> "القرآن"
     is Screen.Radio -> "الإذاعات"
     is Screen.Athkar -> "الأذكار"
@@ -366,6 +369,7 @@ private fun screenFields(screen: Screen): List<String> = when (screen) {
     is Screen.News -> listOf("news")
     is Screen.Article -> listOf("article", screen.title, screen.link)
     is Screen.Media -> listOf("media")
+    is Screen.MediaContent -> listOf("media_content")
     is Screen.Quran -> listOf("quran")
     is Screen.Radio -> listOf("radio")
     is Screen.Athkar -> listOf("athkar")
@@ -420,6 +424,7 @@ private fun decodeScreen(raw: String): Screen? {
             link = saved.getOrElse(2) { "" },
         )
         "media" -> Screen.Media
+            "media_content" -> Screen.MediaContent
         "quran" -> Screen.Quran
         "radio" -> Screen.Radio
         "athkar" -> Screen.Athkar
@@ -471,6 +476,7 @@ private fun screenStateKey(screen: Screen): String = when (screen) {
     is Screen.News -> "news"
     is Screen.Article -> "article:${screen.link}"
     is Screen.Media -> "media"
+    is Screen.MediaContent -> "media_content"
     is Screen.Quran -> "quran"
     is Screen.Radio -> "radio"
     is Screen.Athkar -> "athkar"
@@ -882,6 +888,7 @@ private fun SaqoulaApp() {
             "goals" -> Screen.GoalsAssists
             "news" -> Screen.News
             "media" -> Screen.Media
+            "media_content" -> Screen.MediaContent
             "iptv" -> Screen.Iptv
             "platforms" -> Screen.Platforms
             "channels" -> Screen.Channels("")
@@ -1088,6 +1095,11 @@ private fun SaqoulaApp() {
             )
 
             is Screen.Media -> MediaScreen(
+                onBack = goBack,
+                onOpenMediaContent = { pushScreen(Screen.MediaContent) },
+            )
+
+            is Screen.MediaContent -> com.saqoula.tv.ui.MediaContentScreen(
                 onBack = goBack,
             )
 

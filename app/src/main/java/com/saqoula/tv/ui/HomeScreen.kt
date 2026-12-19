@@ -466,6 +466,7 @@ private val menuItems = listOf(
     MenuItem("الابتهالات", ready = true, route = "ibtihalat"),
     MenuItem("الإذاعات", ready = true, route = "radio"),
     MenuItem("الوسائط", ready = true, route = "media"),
+    MenuItem("أفلام ومسلسلات", ready = true, route = "media_content"),
     MenuItem("التطبيقات", ready = true, route = "apps"),
     MenuItem("الإعدادات", ready = true, route = "settings"),
     MenuItem("عن التطبيق", ready = true, route = "about"),
@@ -1289,7 +1290,7 @@ private fun sideMenuKey(event: KeyEvent, index: Int, lastIndex: Int): Boolean {
 
 /** 0.91.0: أيقونة كل مدخل في الدرج — بنفس ترتيب menuItems بالظبط. */
 private val menuIcons = listOf(
-    "🏠", "⭐", "⚽", "📺", "📰", "📖", "🎙", "🕌", "📻", "🎬", "🧩", "⚙", "ℹ",
+    "🏠", "⭐", "⚽", "📺", "📰", "📖", "🎙", "🕌", "📻", "🎬", "🎞", "🧩", "⚙", "ℹ",
 )
 
 /**
