@@ -31429,7 +31429,20 @@
    "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8946",
    "referee_ar": null,
    "goals": [],
-   "satellites_source": "channels.json + match_channels + fixtures.json"
+   "satellites_source": "channels.json + match_channels + fixtures.json",
+   "h2h": [
+    {
+     "game_id": 4788287,
+     "home": "القادسية",
+     "away": "الأهلي",
+     "home_score": 3,
+     "away_score": 2,
+     "kickoff": "2026-09-08T21:00:00+03:00",
+     "status": "finished",
+     "competition": "الدوري السعودي",
+     "round": 6
+    }
+   ]
   },
   {
    "game_id": 4886674,
@@ -32744,6 +32757,28 @@
    "venue_ar_source": "match_previews.json",
    "last5_home": [
     {
+     "game_id": 4795345,
+     "home": "كايزر تشيفز",
+     "away": "ديربان سيتي",
+     "home_score": null,
+     "away_score": null,
+     "kickoff": "2027-01-05T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الممتاز الجنوب أفريقي",
+     "round": 15
+    },
+    {
+     "game_id": 4795353,
+     "home": "ديربان سيتي",
+     "away": "شيبا يونايتد",
+     "home_score": null,
+     "away_score": null,
+     "kickoff": "2026-12-23T19:30:00+02:00",
+     "status": "finished",
+     "competition": "الدوري الممتاز الجنوب أفريقي",
+     "round": 14
+    },
+    {
      "game_id": 4795364,
      "home": "ديربان سيتي",
      "away": "مارومو جالانتس",
@@ -32775,28 +32810,6 @@
      "status": "finished",
      "competition": "الكونفدرالية الافريقية",
      "round": 2
-    },
-    {
-     "game_id": 4886733,
-     "home": "الجيش الملكي",
-     "away": "ديربان سيتي",
-     "home_score": 3,
-     "away_score": 1,
-     "kickoff": "2026-11-28T21:00:00+02:00",
-     "status": "finished",
-     "competition": "الكونفدرالية الافريقية",
-     "round": 1
-    },
-    {
-     "game_id": 4795384,
-     "home": "ديربان سيتي",
-     "away": "باي يونايتد",
-     "home_score": 3,
-     "away_score": 1,
-     "kickoff": "2026-11-24T19:30:00+02:00",
-     "status": "finished",
-     "competition": "الدوري الممتاز الجنوب أفريقي",
-     "round": 11
     }
    ],
    "last5_away": [
@@ -73745,5 +73758,6 @@
  "results_full_file": "docs/data/results_recent.json",
  "upcoming_7d_count": 49,
  "upcoming_7d_from": "2026-12-20",
- "upcoming_7d_to": "2026-12-26"
+ "upcoming_7d_to": "2026-12-26",
+ "browser_details_updated_at": "2026-12-19T08:10:19Z"
 }
