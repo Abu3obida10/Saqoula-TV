@@ -1,0 +1,43 @@
+name: Prayer UI Patch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply prayer UI patch
+        run: |
+          set -e
+          git config user.name "saqoula-bot"
+          git config user.email "saqoula-bot@users.noreply.github.com"
+          echo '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' | base64 -d | gunzip > /tmp/patch_prayer_ui.py
+          python3 -c "import hashlib;print('patch sha1', hashlib.sha1(open('/tmp/patch_prayer_ui.py','rb').read()).hexdigest())"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B work origin/main
+            git rm -q .github/workflows/tmp-prayer-ui.yml
+            python3 /tmp/patch_prayer_ui.py settings
+            git add app/src/main/java/com/saqoula/tv/ui/SettingsScreen.kt
+            git commit -m "fix(prayer): صفوف الصلوات في الإعدادات تفتح إعدادات الصلاة نفسها"
+            python3 /tmp/patch_prayer_ui.py editor
+            git add app/src/main/java/com/saqoula/tv/ui/PrayerEditorScreen.kt
+            git commit -m "fix(prayer): استبدال Ellipsis بـAutoSizeText في شاشة إعداد الصلاة"
+            python3 /tmp/patch_prayer_ui.py version
+            git add app/build.gradle.kts .github/workflows/tmp-prayer-ui.yml
+            git commit -m "chore: النسخة الجديدة + إزالة الوركفلو المؤقت"
+            if git push origin HEAD:main; then
+              echo "PUSHED"
+              exit 0
+            fi
+            echo "push rejected, retrying on fresh main"
+            sleep 10
+          done
+          exit 1
