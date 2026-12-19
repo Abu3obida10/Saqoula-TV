@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T09:52:02+02:00",
+ "updated_at": "2026-12-19T11:43:41+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -13,18 +13,18 @@
   "worker_entries": 598,
   "livefeed_entries": 43
  },
- "fixtures_rows": 80,
- "upcoming_rows": 51,
+ "fixtures_rows": 77,
+ "upcoming_rows": 50,
  "coverage_week": {
   "before": {
    "window_from": "2026-12-19",
    "window_to": "2026-12-26",
-   "matches": 80,
+   "matches": 77,
    "with_commentator": 38,
-   "percent": 47.5,
+   "percent": 49.4,
    "by_day": {
     "2026-12-19": {
-     "matches": 29,
+     "matches": 27,
      "with": 19
     },
     "2026-12-20": {
@@ -52,7 +52,7 @@
      "with": 0
     },
     "2026-12-26": {
-     "matches": 9,
+     "matches": 8,
      "with": 0
     }
    }
@@ -60,13 +60,13 @@
   "after": {
    "window_from": "2026-12-19",
    "window_to": "2026-12-26",
-   "matches": 80,
-   "with_commentator": 39,
-   "percent": 48.8,
+   "matches": 77,
+   "with_commentator": 38,
+   "percent": 49.4,
    "by_day": {
     "2026-12-19": {
-     "matches": 29,
-     "with": 20
+     "matches": 27,
+     "with": 19
     },
     "2026-12-20": {
      "matches": 23,
@@ -93,15 +93,15 @@
      "with": 0
     },
     "2026-12-26": {
-     "matches": 9,
+     "matches": 8,
      "with": 0
     }
    }
   }
  },
- "added": 1,
+ "added": 0,
  "already_had": 44,
- "matched_rows": 54,
+ "matched_rows": 53,
  "conflicts": [
   {
    "match": "سندرلاند × كريستال بالاس",
@@ -118,24 +118,20 @@
    "source": "ys:ysscores"
   }
  ],
- "added_by_source": {
-  "x:@mi2040mim (post 2133906320545685590)": 1
- },
+ "added_by_source": {},
  "per_file": {
   "fixtures": {
-   "added": 1,
+   "added": 0,
    "already": 27,
-   "matched": 36,
-   "unmatched": 44,
-   "added_by_source": {
-    "x:@mi2040mim (post 2133906320545685590)": 1
-   }
+   "matched": 35,
+   "unmatched": 42,
+   "added_by_source": {}
   },
   "upcoming": {
    "added": 0,
    "already": 17,
    "matched": 18,
-   "unmatched": 33,
+   "unmatched": 32,
    "added_by_source": {}
   }
  }

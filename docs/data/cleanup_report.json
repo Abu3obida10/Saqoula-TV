@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-19T09:52:05+02:00",
+ "updated_at": "2026-12-19T11:43:44+02:00",
  "rule": "التنظيف بيشيل اللي ميت بس: صف مكرر، حقل تزييني فاضي في كل الصفوف (SAFE_STRIP)، ورابط بيرجع 404/410. حقول التطبيق الأساسية ما بتتشالش. مفيش حقل بيتملى بقيمة مخترعة.",
  "files": {
   "fixtures.json#matches": {
-   "rows_before": 80,
+   "rows_before": 77,
    "rows_after": 77
   },
   "fixtures.json#results": {
@@ -11,7 +11,7 @@
    "rows_after": 61
   },
   "fixtures_upcoming.json#matches": {
-   "rows_before": 51,
+   "rows_before": 50,
    "rows_after": 50
   },
   "results_recent.json#matches": {
@@ -27,43 +27,11 @@
    "rows_after": 59
   }
  },
- "duplicates": [
-  {
-   "file": "fixtures.json#matches",
-   "key": "ليفربول|توتنهام|2026-12-19",
-   "rows": 2,
-   "kept_game_id": 4741945
-  },
-  {
-   "file": "fixtures.json#matches",
-   "key": "ديربان سيتي|اهلي طرابلس|2026-12-19",
-   "rows": 2,
-   "kept_game_id": 4886719
-  },
-  {
-   "file": "fixtures.json#matches",
-   "key": "توتنهام|بورنموث|2026-12-26",
-   "rows": 2,
-   "kept_game_id": "espn-401878731"
-  },
-  {
-   "file": "fixtures_upcoming.json#matches",
-   "key": "توتنهام|بورنموث|2026-12-26",
-   "rows": 2,
-   "kept_game_id": "espn-401878731"
-  }
- ],
- "duplicates_merged": 4,
- "fields_merged": 14,
- "fields_removed": [
-  {
-   "file": "matches.json",
-   "fields": [
-    "referee_ar"
-   ]
-  }
- ],
- "fields_removed_count": 1,
+ "duplicates": [],
+ "duplicates_merged": 0,
+ "fields_merged": 0,
+ "fields_removed": [],
+ "fields_removed_count": 0,
  "links_checked": 300,
  "links_dead": [],
  "links_removed": 0,
@@ -72,11 +40,11 @@
  "errors": [],
  "bad_names_cleaned": [],
  "totals": {
-  "rows_before": 317,
+  "rows_before": 313,
   "rows_after": 313,
-  "duplicates_merged": 4,
-  "fields_merged": 14,
-  "fields_removed": 1,
+  "duplicates_merged": 0,
+  "fields_merged": 0,
+  "fields_removed": 0,
   "links_checked": 300,
   "links_removed": 0,
   "assets_removed": 0

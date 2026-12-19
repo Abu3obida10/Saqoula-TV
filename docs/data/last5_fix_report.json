@@ -1,0 +1,357 @@
+{
+ "updated_at": "2026-12-19T11:43:42+02:00",
+ "rule_ar": "last5_home/last5_away (وteam_form وteam_rich_cache): ممنوع ماتش في المستقبل أو finished من غير نتيجة حقيقية أو صف مكرر — الأحدث أولًا وآخر 5.",
+ "restored_from": "docs/data/fixtures.json @ git e9f29a4 (قبل browser-collect 2026-12-19T08:10Z)",
+ "files": {
+  "fixtures.json": {
+   "changed": false
+  },
+  "fixtures_upcoming.json": {
+   "changed": false
+  },
+  "team_form.json": {
+   "changed": true
+  },
+  "team_rich_cache.json": {
+   "changed": true
+  }
+ },
+ "changes": [
+  {
+   "file": "team_form.json",
+   "team_id": "5457",
+   "team": "الهلال",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "LWWDWWWDW",
+   "points": 20
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "7549",
+   "team": "النصر",
+   "after": 8,
+   "dropped": {
+    "no_result": 2
+   },
+   "form": "WLWWWWWW",
+   "points": 21
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "8947",
+   "team": "القادسية",
+   "after": 8,
+   "dropped": {
+    "no_result": 2
+   },
+   "form": "WWWWLWWW",
+   "points": 21
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "8946",
+   "team": "أهلي جدة",
+   "after": 8,
+   "dropped": {
+    "no_result": 2
+   },
+   "form": "DWLWWWDW",
+   "points": 17
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "8593",
+   "team": "الاتحاد",
+   "after": 8,
+   "dropped": {
+    "no_result": 2
+   },
+   "form": "DLWWDLDW",
+   "points": 12
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "8945",
+   "team": "الشباب",
+   "after": 8,
+   "dropped": {
+    "no_result": 2
+   },
+   "form": "WDWWWWLW",
+   "points": 19
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "55793",
+   "team": "نيوم",
+   "after": 8,
+   "dropped": {
+    "no_result": 2
+   },
+   "form": "WWLLLWDL",
+   "points": 10
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "55800",
+   "team": "الخلود",
+   "after": 7,
+   "dropped": {
+    "no_result": 3
+   },
+   "form": "LLWWDDW",
+   "points": 11
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "8943",
+   "team": "الاتفاق",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "LDWWLLWWL",
+   "points": 13
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "13801",
+   "team": "الدرعية",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "LDWLLDLDW",
+   "points": 9
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "12138",
+   "team": "الخليج",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "DWWLWLDLL",
+   "points": 11
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "20733",
+   "team": "الفيحاء",
+   "after": 8,
+   "dropped": {
+    "no_result": 2
+   },
+   "form": "LLDWLWDL",
+   "points": 8
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "8949",
+   "team": "الفيصلي",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "WDLWLDLWL",
+   "points": 11
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "14895",
+   "team": "الحزم",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "DLLDLLWLL",
+   "points": 5
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "12135",
+   "team": "الرياض",
+   "after": 7,
+   "dropped": {
+    "no_result": 3
+   },
+   "form": "LWLLLDL",
+   "points": 4
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "8941",
+   "team": "التعاون",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "WDWDLWWDW",
+   "points": 18
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "8942",
+   "team": "الفتح",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "LWLLLWLLL",
+   "points": 6
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "14898",
+   "team": "أبها",
+   "after": 8,
+   "dropped": {
+    "no_result": 2
+   },
+   "form": "LLDLLDDL",
+   "points": 3
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "8285",
+   "team": "الحسين إربد",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "WLDLWWWDW",
+   "points": 17
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "76783",
+   "team": "دوقرة",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "DLLLDLWLL",
+   "points": 5
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "1955",
+   "team": "شاختار دونيتسك",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "WWLDDLDDW",
+   "points": 13
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "2277",
+   "team": "ليفسكي صوفيا",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "WWLWLLDDW",
+   "points": 14
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "2276",
+   "team": "سسكا صوفيا",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "DLWDLWWWW",
+   "points": 17
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "2249",
+   "team": "هايدوك سبليت",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "WDWLWWLLD",
+   "points": 14
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "8235",
+   "team": "الترجي التونسي",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "LWDWDWWWD",
+   "points": 18
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "8239",
+   "team": "النادي الإفريقي",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "WWLDDLWDW",
+   "points": 15
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "5450",
+   "team": "أورلاندو بايرتس",
+   "after": 8,
+   "dropped": {
+    "no_result": 2
+   },
+   "form": "WWWWDDWD",
+   "points": 18
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "18957",
+   "team": "يانج أفريكانز",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "WWDWWWLLW",
+   "points": 19
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "46995",
+   "team": "Colombe",
+   "after": 9,
+   "dropped": {
+    "no_result": 1
+   },
+   "form": "WDWDDLDDL",
+   "points": 11
+  },
+  {
+   "file": "team_form.json",
+   "team_id": "6994",
+   "team": "ريفرز يونايتد",
+   "after": 7,
+   "dropped": {
+    "no_result": 3
+   },
+   "form": "DDWDWWW",
+   "points": 15
+  }
+ ],
+ "dropped": 0,
+ "restored": 0,
+ "team_form_teams": 149,
+ "team_form_dropped": 221,
+ "cache_dropped": 395,
+ "changed": true
+}
