@@ -27,7 +27,14 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_DATA_DIR = ROOT / "docs" / "data"
 
 PERSON_FIELDS = ("referee", "referee_ar", "commentator", "commentator_ar")
+OFFICIAL_FIELDS = ("referee", "referee_ar", "commentator", "commentator_ar", "venue", "venue_ar", "coach")
 CHANNEL_FIELDS = ("channel", "channel_ar")
+
+PLACEHOLDER_VALUES = {
+    "", "-", "--", "—", "–", "؟", "?", "null", "none", "n/a", "nan", "0",
+    "لم يحدد", "لم يعلن", "لم تحدد", "لم يحدد", "لم يُحدد", "لم يُعلن",
+    "غير معروف", "غير محدد", "غير معلن", "بدون", "لا يوجد",
+}
 
 # قيم اتأكدنا إنها مش أسماء أشخاص (ترجمة آلية غلط أو أسماء فرق/تطبيقات/أقمار)
 BAD_PERSON_VALUES = {
@@ -54,12 +61,41 @@ def _clean(value: str) -> str:
     return re.sub(r"\s+", " ", (value or "").strip())
 
 
+def _norm_label(value: str) -> str:
+    text = re.sub("[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]", "", value or "")
+    text = re.sub(r"[أإآٱ]", "ا", text)
+    text = re.sub(r"[ىي]", "ي", text)
+    text = re.sub(r"[ةه]", "ه", text)
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+PLACEHOLDER_NORM = {_norm_label(item) for item in PLACEHOLDER_VALUES}
+
+
+def is_placeholder(value) -> bool:
+    """أي قيمة بديلة ممنوعة في الداتا: لم يحدد/لم يُعلن/—/-/null/0..."""
+    if value is None:
+        return True
+    if not isinstance(value, str):
+        return False
+    v = _clean(value).strip(" -–—|:")
+    if not v:
+        return True
+    if v.lower() in ("null", "none", "n/a", "nan"):
+        return True
+    if re.fullmatch(r"0+(?:[.,]0+)?", v):
+        return True
+    return _norm_label(v) in PLACEHOLDER_NORM
+
+
 def is_person_name(value) -> bool:
     """True لو النص شكله اسم شخص طبيعي (حكم/معلق) مش جملة ولا رقم ولا رمز."""
     if not isinstance(value, str):
         return False
     v = _clean(value)
     if not v or len(v) > 45:
+        return False
+    if is_placeholder(v):
         return False
     if v in BAD_PERSON_VALUES:
         return False
@@ -120,6 +156,14 @@ def _clean_entry(entry: dict, scope: str, officials_entry: dict | None, changes:
                 "scope": scope, "game_id": game_id, "field": field,
                 "old": value, "new": replacement,
                 "why": "اسم مشبه للجملة/رقم/رمز" if replacement is None else "تصحيح من officials.json",
+            })
+    for field in ("venue", "venue_ar", "coach"):
+        value = entry.get(field)
+        if isinstance(value, str) and is_placeholder(value):
+            entry[field] = None
+            changes.append({
+                "scope": scope, "game_id": game_id, "field": field,
+                "old": value, "new": None, "why": "قيمة placeholder",
             })
     for field in CHANNEL_FIELDS:
         value = entry.get(field)
@@ -194,13 +238,17 @@ def sanitize_officials_cache(entries: dict) -> list[dict]:
     for gid, entry in entries.items():
         if not isinstance(entry, dict):
             continue
-        for field in PERSON_FIELDS:
+        for field in OFFICIAL_FIELDS:
             value = entry.get(field)
-            if isinstance(value, str) and not is_person_name(value):
+            bad_person = field in PERSON_FIELDS and isinstance(value, str) and not is_person_name(value)
+            bad_placeholder = field not in PERSON_FIELDS and isinstance(value, str) and is_placeholder(value)
+            if isinstance(value, str) and (bad_person or bad_placeholder):
                 entry.pop(field, None)
+                entry.pop(f"{field}_source", None)
+                entry.pop(f"{field}_proof", None)
                 changes.append({
                     "scope": "officials.json", "game_id": gid, "field": field,
-                    "old": value, "new": None, "why": "اسم مشوه في الكاش",
+                    "old": value, "new": None, "why": "اسم مشوه في الكاش" if bad_person else "قيمة placeholder في الكاش",
                 })
     return changes
 
@@ -217,6 +265,10 @@ def validate_fixture_doc(doc: dict) -> list[dict]:
             for field in PERSON_FIELDS:
                 value = row.get(field)
                 if isinstance(value, str) and not is_person_name(value):
+                    bad.append({"scope": key, "game_id": row.get("game_id"), "field": field, "value": value})
+            for field in ("venue", "venue_ar", "coach"):
+                value = row.get(field)
+                if isinstance(value, str) and is_placeholder(value):
                     bad.append({"scope": key, "game_id": row.get("game_id"), "field": field, "value": value})
             for field in CHANNEL_FIELDS:
                 value = row.get(field)
