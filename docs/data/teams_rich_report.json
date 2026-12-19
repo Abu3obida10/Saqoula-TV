@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T20:40:23.484462+02:00",
+  "updated_at": "2026-12-19T07:02:43.423790+02:00",
   "source": "365scores.com",
   "windows": {
     "results_cache_ttl_hours": 12,
@@ -14,22 +14,22 @@
     "teams_with_top_scorer": 158,
     "teams_with_top_assister": 63,
     "teams_with_squad": 199,
-    "teams_with_match_stats": 98,
-    "players": 4239,
-    "players_with_number": 3266,
-    "players_with_position": 3316,
-    "players_with_image": 3033,
-    "players_with_goals": 522,
-    "players_with_assists": 331,
-    "players_with_rating": 704,
-    "players_with_arabic_name": 3958,
+    "teams_with_match_stats": 99,
+    "players": 4401,
+    "players_with_number": 3469,
+    "players_with_position": 3470,
+    "players_with_image": 3194,
+    "players_with_goals": 530,
+    "players_with_assists": 332,
+    "players_with_rating": 707,
+    "players_with_arabic_name": 4117,
     "players_with_cards": 559,
-    "form_matches_total": 9219,
+    "form_matches_total": 9225,
     "teams_with_crest": 973
   },
   "crests_from_thesportsdb": 0,
   "squad_sizes": {
-    "avg": 21.3,
+    "avg": 22.12,
     "max": 54,
     "min": 1
   },
@@ -67,10 +67,10 @@
         "players": 46,
         "with_number": 26,
         "with_image": 30,
-        "goalkeepers": 4,
-        "defenders": 9,
-        "midfielders": 8,
-        "forwards": 5
+        "goalkeepers": 2,
+        "defenders": 0,
+        "midfielders": 1,
+        "forwards": 0
       },
       "seasons_history": 5
     },
@@ -144,22 +144,22 @@
         "assists": 4
       },
       "squad": {
-        "players": 41,
-        "with_number": 19,
-        "with_image": 37,
-        "goalkeepers": 2,
-        "defenders": 7,
-        "midfielders": 6,
-        "forwards": 5
+        "players": 42,
+        "with_number": 20,
+        "with_image": 38,
+        "goalkeepers": 0,
+        "defenders": 1,
+        "midfielders": 0,
+        "forwards": 0
       },
       "seasons_history": 5
     }
   },
   "file_sizes_kb": {
-    "teams_rich.json": 1044,
-    "team_form.json": 2364,
-    "squads.json": 864,
-    "players_rich.json": 1190
+    "teams_rich.json": 1045,
+    "team_form.json": 2366,
+    "squads.json": 923,
+    "players_rich.json": 1260
   },
   "sources_used": [
     "standings.json",
