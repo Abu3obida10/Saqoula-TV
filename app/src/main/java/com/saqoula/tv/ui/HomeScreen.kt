@@ -138,6 +138,14 @@ import java.time.format.DecimalStyle
 import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.roundToInt
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 
 private val arabicLocale = Locale("ar", "EG")
 
@@ -368,8 +376,8 @@ internal object HomeBands {
     // 0.85.0: الفجوة اللي تحت صف التطبيقات اتشالت — صف التطبيقات لازق في شريط
     // الأخبار مباشرة، وفاضل فاصل رفيع واحد بس بين الكروت والطقس والصلاة.
     // المجموع: 0.10 + 0.49 + 0.015 + 0.175 + 0.165 + 0.055 = 1.00
-    const val HEADER = 0.10f
-    const val CARDS = 0.455f
+    const val HEADER = 0.085f
+    const val CARDS = 0.47f
     const val WEATHER_PRAYER = 0.175f
     const val APPS = 0.16f
     const val NEWS = 0.055f
@@ -380,7 +388,7 @@ internal object HomeBands {
     const val RADIO = 0.04f
 
     /** مرجع ارتفاع محتوى كل باند بالـdp (مقاسات 0.59.0) — عليه بيتحسب معامل التصغير. */
-    const val HEADER_REF_DP = 96f
+    const val HEADER_REF_DP = 82f
     const val CARDS_REF_DP = 394f
     const val WEATHER_PRAYER_REF_DP = 158f
     const val APPS_REF_DP = 124f
@@ -748,12 +756,11 @@ fun HomeScreen(
                 }
             }
 
-            if (menuOpen) {
-                SideMenu(
-                    onClose = { menuOpen = false },
-                    onOpenRoute = onOpenRoute,
-                )
-            }
+            SideMenu(
+                visible = menuOpen,
+                onClose = { menuOpen = false },
+                onOpenRoute = onOpenRoute,
+            )
 
             if (searchOpen) {
                 SearchOverlay(
@@ -784,18 +791,54 @@ fun HomeScreen(
     }
 }
 
-/** شعار التطبيق watermark في الركن: 6% شفافية. */
+/** 0.91.0: طبقة الخلفية — شبكة خطوط خفيفة جدًا + وهج ذهبي + تعتيم سفلي + علامة Espi TV. */
 @Composable
 private fun BackdropWatermark() {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomEnd) {
-        Image(
-            painter = painterResource(id = R.drawable.logo_mark),
-            contentDescription = null,
-            modifier = Modifier
-                .size(460.dp)
-                .offset(x = 70.dp, y = 50.dp)
-                .alpha(0.06f),
-        )
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .drawBehind {
+                val w = size.width
+                val h = size.height
+                val rows = 10
+                for (i in 1 until rows) {
+                    val y = h * i / rows
+                    drawLine(
+                        color = Color(0x08FFFFFF),
+                        start = Offset(0f, y),
+                        end = Offset(w, y),
+                        strokeWidth = 1.dp.toPx(),
+                    )
+                }
+                val glowRadius = w * 0.55f
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(Gold.copy(alpha = 0.10f), Color.Transparent),
+                        center = Offset(w, 0f),
+                        radius = glowRadius,
+                    ),
+                    radius = glowRadius,
+                    center = Offset(w, 0f),
+                )
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        colors = listOf(Color.Transparent, Color(0x55000000)),
+                        startY = h * 0.62f,
+                        endY = h,
+                    ),
+                )
+            },
+    ) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomEnd) {
+            Image(
+                painter = painterResource(id = R.drawable.logo_mark),
+                contentDescription = null,
+                modifier = Modifier
+                    .size(460.dp)
+                    .offset(x = 70.dp, y = 50.dp)
+                    .alpha(0.06f),
+            )
+        }
     }
 }
 
@@ -824,60 +867,68 @@ private fun HeaderBar(
         ltrNumbersIn("$gregorian • $hijri")
     }
     val progress = prayerProgress(prayer.times, now.toLocalTime())
+    val shape = RoundedCornerShape(SaqoulaRadius.M)
 
-    Row(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(DeepNavy)
-            .padding(horizontal = 10.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+            .padding(vertical = 4.dp),
     ) {
-        // 0.65.0: عدّاد الصلاة أول حاجة من اليمين، وبعده الساعة.
-        PrayerCountdownBar(progress = progress)
-        Spacer(Modifier.width(10.dp))
-        OneLineText(
-            text = remember(tick) { ltr(clockSecondsFormat.format(tick)) },
-            color = SoftWhite,
-            fontWeight = FontWeight.Bold,
-            size = 26.sp,
-        )
-        Spacer(Modifier.width(10.dp))
-        Column(modifier = Modifier.weight(1f)) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .glassPanel(shape = shape, strong = true, showAccent = false)
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            // 0.91.0: عدّاد الصلاة، وبعده الساعة الكبيرة.
+            PrayerCountdownBar(progress = progress)
+            Spacer(Modifier.width(12.dp))
             OneLineText(
-                text = name,
-                color = Gold,
+                text = remember(tick) { ltr(clockSecondsFormat.format(tick)) },
+                color = SoftWhite,
                 fontWeight = FontWeight.Bold,
-                size = 24.sp,
-                modifier = Modifier.fillMaxWidth(),
+                size = 28.sp,
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OneLineText(text = dateLine, color = Muted, size = 13.sp)
-                if (notice != null) {
-                    OneLineText(text = ltrNumbersIn(notice), color = Live, size = 12.sp)
+            Spacer(Modifier.width(12.dp))
+            // الاسم (Madrid) والتاريخ — في النص، والاسم ذهبي.
+            Column(modifier = Modifier.weight(1f)) {
+                OneLineText(
+                    text = name,
+                    color = Gold,
+                    fontWeight = FontWeight.Bold,
+                    size = 24.sp,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    OneLineText(text = dateLine, color = Muted, size = 13.sp)
+                    if (notice != null) {
+                        OneLineText(text = ltrNumbersIn(notice), color = Live, size = 12.sp)
+                    }
                 }
             }
-        }
 
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(start = 10.dp),
-        ) {
-            MenuButton(onMenu)
-            HdmiButton(input = "1")
-            HdmiButton(input = "2")
-            // شريط «الإذاعة» (إذاعة القرآن + ⋮) في نفس سطر HDMI 1 / HDMI 2.
-            HomeRadioBar(
-                modifier = Modifier.width(360.dp).height(44.dp),
-                onOpenRadios = onOpenRadios,
-            )
-            SearchButton(onSearch = onSearch)
-            RefreshButton(refreshing = refreshing, onRefresh = onRefresh)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(start = 10.dp),
+            ) {
+                MenuButton(onMenu)
+                HdmiButton(input = "1")
+                HdmiButton(input = "2")
+                // شريط «الإذاعة» (إذاعة القرآن + ⋮) في نفس سطر HDMI 1 / HDMI 2.
+                HomeRadioBar(
+                    modifier = Modifier.width(360.dp).height(44.dp),
+                    onOpenRadios = onOpenRadios,
+                )
+                SearchButton(onSearch = onSearch)
+                RefreshButton(refreshing = refreshing, onRefresh = onRefresh)
+            }
         }
     }
 }
@@ -901,9 +952,16 @@ private fun HdmiButton(input: String) {
         modifier = Modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .size(width = 54.dp, height = 34.dp)
-            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
-            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
+            .size(width = 58.dp, height = 40.dp)
+            .background(
+                brush = if (focused) {
+                    Brush.verticalGradient(listOf(GoldSoft, Gold))
+                } else {
+                    Brush.verticalGradient(listOf(CardNavyHigh.copy(alpha = 0.92f), CardNavy.copy(alpha = 0.92f)))
+                },
+                shape = shape,
+            )
+            .border(if (focused) 2.dp else 1.dp, if (focused) SoftWhite else Line.copy(alpha = 0.9f), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { openHdmiInput(context, input) },
         contentAlignment = Alignment.Center,
@@ -915,7 +973,7 @@ private fun HdmiButton(input: String) {
         ) {
             Text(
                 text = "HDMI $input",
-                color = if (focused) Gold else SoftWhite,
+                color = if (focused) HomeGlass.inkDark else SoftWhite,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -924,7 +982,7 @@ private fun HdmiButton(input: String) {
             if (chosenLabel != null) {
                 AutoSizeText(
                     text = chosenLabel,
-                    color = if (focused) Gold else GoldSoft,
+                    color = if (focused) HomeGlass.inkDark else GoldSoft,
                     fontSize = 8.sp,
                     minFontSize = 5.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -978,9 +1036,16 @@ private fun SearchButton(onSearch: () -> Unit) {
         modifier = Modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .size(32.dp)
-            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
+            .size(40.dp)
+            .background(
+                brush = if (focused) {
+                    Brush.verticalGradient(listOf(GoldSoft, Gold))
+                } else {
+                    Brush.verticalGradient(listOf(CardNavyHigh.copy(alpha = 0.92f), CardNavy.copy(alpha = 0.92f)))
+                },
+                shape = shape,
+            )
+            .border(if (focused) 2.dp else 1.dp, if (focused) SoftWhite else Line.copy(alpha = 0.9f), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onSearch() },
         contentAlignment = Alignment.Center,
@@ -988,7 +1053,7 @@ private fun SearchButton(onSearch: () -> Unit) {
         Text(
             text = "🔍",
             color = SoftWhite,
-            fontSize = 14.sp,
+            fontSize = 15.sp,
             maxLines = 1,
             softWrap = false,
         )
@@ -1140,17 +1205,24 @@ private fun RefreshButton(refreshing: Boolean, onRefresh: () -> Unit) {
         modifier = Modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .size(36.dp)
-            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
+            .size(40.dp)
+            .background(
+                brush = if (focused) {
+                    Brush.verticalGradient(listOf(GoldSoft, Gold))
+                } else {
+                    Brush.verticalGradient(listOf(CardNavyHigh.copy(alpha = 0.92f), CardNavy.copy(alpha = 0.92f)))
+                },
+                shape = shape,
+            )
+            .border(if (focused) 2.dp else 1.dp, if (focused) SoftWhite else Line.copy(alpha = 0.9f), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onRefresh() },
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = "⟳",
-            color = if (refreshing) Gold else SoftWhite,
-            fontSize = 16.sp,
+            color = if (focused) HomeGlass.inkDark else if (refreshing) Gold else SoftWhite,
+            fontSize = 17.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.rotate(angle),
         )
@@ -1165,18 +1237,27 @@ private fun MenuButton(onMenu: () -> Unit) {
         modifier = Modifier
             .focusLift(focused, cornerRadius = SaqoulaRadius.S)
             .pressBounce()
-            .size(36.dp)
-            .background(if (focused) Gold.copy(alpha = 0.25f) else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
+            .size(40.dp)
+            .background(
+                brush = if (focused) {
+                    Brush.verticalGradient(listOf(GoldSoft, Gold))
+                } else {
+                    Brush.verticalGradient(listOf(CardNavyHigh.copy(alpha = 0.92f), CardNavy.copy(alpha = 0.92f)))
+                },
+                shape = shape,
+            )
+            .border(if (focused) 2.dp else 1.dp, if (focused) SoftWhite else Line.copy(alpha = 0.9f), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onMenu() },
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = "≡",
-            color = SoftWhite,
-            fontSize = 16.sp,
+            color = if (focused) HomeGlass.inkDark else SoftWhite,
+            fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            softWrap = false,
         )
     }
 }
@@ -1201,8 +1282,52 @@ private fun sideMenuKey(event: KeyEvent, index: Int, lastIndex: Int): Boolean {
     }
 }
 
+/** 0.91.0: أيقونة كل مدخل في الدرج — بنفس ترتيب menuItems بالظبط. */
+private val menuIcons = listOf(
+    "🏠", "⭐", "⚽", "📺", "📰", "📖", "🎙", "🕌", "📻", "🎬", "🧩", "⚙", "ℹ",
+)
+
+/**
+ * 0.91.0 — الدرج الديناميكي:
+ * - لوحة زجاجية عايمة من ناحية الـEnd بعرض 304dp وارتفاعها كامل مساحة الأمان
+ *   (overscan 54dp)، وحركة دخول/خروج 220ms بـgraphicsLayer (مفيش blur).
+ * - كل مدخل: أيقونة في مربع + الاسم + شريط ذهبي للصفحة النشطة (الرئيسية).
+ * - الفوكس: خلفية ذهبية متدرجة كاملة + إطار أبيض 2dp + شريط غامق — واضح من بعيد.
+ * - الفوكس محبوس جوّه الدرج (TvModal + الخلفية canFocus=false + sideMenuKey).
+ * - النصوص جوّه LazyColumn عادية (مفيش AutoSizeText جوّه قايمة) عشان 1GB رام.
+ */
 @Composable
-private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
+private fun SideMenu(visible: Boolean, onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
+    var composed by remember { mutableStateOf(visible) }
+    var opened by remember { mutableStateOf(false) }
+    LaunchedEffect(visible) {
+        if (visible) {
+            composed = true
+            opened = false
+            delay(24)
+            opened = true
+        } else if (composed) {
+            opened = false
+            delay(210)
+            composed = false
+        }
+    }
+    if (!composed) return
+
+    val reduced = LocalReducedMotion.current
+    val progress by animateFloatAsState(
+        targetValue = if (opened) 1f else 0f,
+        animationSpec = tween(
+            durationMillis = if (reduced) 0 else SaqoulaMotion.l,
+            easing = SaqoulaEase.standard,
+        ),
+        label = "sideMenuProgress",
+    )
+    val direction = LocalLayoutDirection.current
+    val slideSign = if (direction == LayoutDirection.Rtl) -1f else 1f
+    val panelWidth = 304.dp
+    val panelWidthPx = with(LocalDensity.current) { panelWidth.toPx() }
+
     val focusRequester = remember { FocusRequester() }
     val listState = rememberLazyListState()
     var menuIndex by remember { mutableStateOf(0) }
@@ -1211,12 +1336,15 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
         onDispose { TvModal.exit() }
     }
     rememberTvListFocus(listState)
-    LaunchedEffect(Unit) {
-        runCatching { listState.scrollToItem(0) }
-        delay(60)
-        runCatching { focusRequester.requestFocus() }
+    LaunchedEffect(opened) {
+        if (opened) {
+            runCatching { listState.scrollToItem(0) }
+            delay(70)
+            runCatching { focusRequester.requestFocus() }
+        }
     }
     val safe = HomeMetrics.SAFE_INSET_DP.dp
+    val panelShape = RoundedCornerShape(SaqoulaRadius.L)
 
     Box(
         modifier = Modifier
@@ -1226,6 +1354,7 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .graphicsLayer { alpha = progress.coerceIn(0f, 1f) }
                 .background(Color(0xB3000000))
                 .clickable { onClose() }
                 .focusProperties { canFocus = false },
@@ -1234,37 +1363,75 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
             modifier = Modifier
                 .align(Alignment.CenterEnd)
                 .padding(vertical = safe, horizontal = safe)
-                .width(HomeMetrics.MENU_WIDTH_DP.dp)
+                .width(panelWidth)
                 .fillMaxHeight()
-                .clipToBounds()
-                .background(DeepNavy, RoundedCornerShape(SaqoulaRadius.M))
-                .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-                .padding(vertical = 8.dp)
+                .graphicsLayer {
+                    translationX = slideSign * (1f - progress) * panelWidthPx
+                    alpha = 0.35f + 0.65f * progress
+                }
+                .clip(panelShape)
+                .background(
+                    brush = Brush.verticalGradient(listOf(Color(0xFF16294A), DeepNavy)),
+                    shape = panelShape,
+                )
+                .border(1.dp, Gold.copy(alpha = 0.35f), panelShape)
                 .onPreviewKeyEvent { event ->
                     sideMenuKey(event, menuIndex, menuItems.lastIndex)
                 },
-            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text(
-                text = "الأقسام",
-                color = Gold,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                softWrap = false,
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 3.dp),
+                    .padding(horizontal = 16.dp)
+                    .padding(top = 14.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.logo_mark),
+                    contentDescription = null,
+                    modifier = Modifier.size(34.dp),
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Espi TV",
+                        color = Gold,
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
+                    Text(
+                        text = "القائمة الرئيسية",
+                        color = Muted,
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
+                }
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp)
+                    .height(1.dp)
+                    .background(
+                        brush = Brush.horizontalGradient(
+                            listOf(Color.Transparent, Gold.copy(alpha = 0.65f), Color.Transparent)
+                        )
+                    ),
             )
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
-                contentPadding = PaddingValues(bottom = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 itemsIndexed(items = menuItems) { index, item ->
                     MenuRow(
                         item = item,
+                        icon = menuIcons.getOrElse(index) { "•" },
+                        active = index == 0,
                         index = index,
                         onFocused = { menuIndex = it },
                         modifier = if (index == 0) {
@@ -1287,6 +1454,8 @@ private fun SideMenu(onClose: () -> Unit, onOpenRoute: (String) -> Unit) {
 @Composable
 private fun MenuRow(
     item: MenuItem,
+    icon: String = "•",
+    active: Boolean = false,
     modifier: Modifier = Modifier,
     index: Int = -1,
     onFocused: (Int) -> Unit = {},
@@ -1295,14 +1464,33 @@ private fun MenuRow(
     var focused by remember { mutableStateOf(false) }
     val bringIntoView = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
-    val shape = RoundedCornerShape(SaqoulaRadius.S)
+    val shape = RoundedCornerShape(14.dp)
+    val bgBrush = if (focused) {
+        Brush.horizontalGradient(listOf(GoldSoft, Gold.copy(alpha = 0.96f)))
+    } else {
+        Brush.horizontalGradient(listOf(Color.Transparent, Color.Transparent))
+    }
+    val labelColor = when {
+        focused -> HomeGlass.inkDark
+        active -> Gold
+        else -> SoftWhite
+    }
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(HomeMetrics.MENU_ROW_DP.dp)
+            .height(46.dp)
             .bringIntoViewRequester(bringIntoView)
-            .background(if (focused) Gold.copy(alpha = 0.16f) else Color.Transparent, shape)
-            .border(1.dp, if (focused) Gold else Color.Transparent, shape)
+            .clip(shape)
+            .background(brush = bgBrush, shape = shape)
+            .border(
+                width = if (focused) 2.dp else 1.dp,
+                color = when {
+                    focused -> SoftWhite
+                    active -> Gold.copy(alpha = 0.55f)
+                    else -> Color.Transparent
+                },
+                shape = shape,
+            )
             .onFocusChanged {
                 focused = it.isFocused
                 if (it.isFocused) {
@@ -1312,18 +1500,55 @@ private fun MenuRow(
             }
             .clickable { onOpen() }
             .padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        OneLineText(
+        Box(
+            modifier = Modifier
+                .width(4.dp)
+                .height(24.dp)
+                .background(
+                    color = when {
+                        focused -> HomeGlass.inkDark
+                        active -> Gold
+                        else -> Color.Transparent
+                    },
+                    shape = RoundedCornerShape(2.dp),
+                ),
+        )
+        Spacer(Modifier.width(8.dp))
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .background(
+                    color = if (focused) Color(0x33000000) else CardNavyHigh.copy(alpha = 0.85f),
+                    shape = RoundedCornerShape(10.dp),
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = icon,
+                fontSize = 16.sp,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        Text(
             text = item.title,
-            color = if (focused) Gold else SoftWhite,
-            fontWeight = FontWeight.SemiBold,
-            size = 13.sp,
+            color = labelColor,
+            fontSize = 15.sp,
+            fontWeight = if (focused || active) FontWeight.Bold else FontWeight.SemiBold,
+            maxLines = 1,
+            softWrap = false,
             modifier = Modifier.weight(1f),
         )
-        if (!item.ready) {
-            OneLineText(text = "قريباً", color = Muted.copy(alpha = 0.7f), size = 11.sp)
+        if (active && !focused) {
+            Box(
+                modifier = Modifier
+                    .size(7.dp)
+                    .background(Gold, RoundedCornerShape(4.dp)),
+            )
+            Spacer(Modifier.width(6.dp))
         }
     }
 }
@@ -1335,9 +1560,7 @@ private fun MatchCardPlaceholder(index: Int, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .entranceStagger(index)
-            .background(CardNavy.copy(alpha = 0.55f), shape)
-            .border(1.dp, Line, shape)
-            .padding(8.dp),
+            .glassPanel(shape = shape, showAccent = true),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -1356,19 +1579,25 @@ private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = 
     val now = rememberMinuteClock()
     val progress = prayerProgress(prayer.times, now.toLocalTime())
     val nextName = progress?.nextName
+    val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
         modifier = modifier
             .fillMaxHeight()
-            .background(CardNavy, RoundedCornerShape(SaqoulaRadius.M))
-            .border(1.dp, Line, RoundedCornerShape(SaqoulaRadius.M))
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .glassPanel(shape = shape, showAccent = true)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .height(16.dp)
+                    .background(Gold, RoundedCornerShape(2.dp)),
+            )
+            Spacer(Modifier.width(6.dp))
             OneLineText(
                 text = "مواقيت الصلاة • ${prayer.city}",
                 color = Gold,
@@ -1377,45 +1606,68 @@ private fun PrayerCard(prayer: PrayerTimes, verse: Verse?, modifier: Modifier = 
                 modifier = Modifier.weight(1f),
             )
             if (progress != null) {
-                OneLineText(
-                    text = "${progress.nextName} بعد ${ltrNumbersIn(minutesLeftText(progress.minutesLeft))}",
-                    color = Muted,
-                    size = 15.sp,
-                )
+                Box(
+                    modifier = Modifier
+                        .background(Gold.copy(alpha = 0.14f), RoundedCornerShape(SaqoulaRadius.Pill))
+                        .border(1.dp, Gold.copy(alpha = 0.45f), RoundedCornerShape(SaqoulaRadius.Pill))
+                        .padding(horizontal = 10.dp, vertical = 3.dp),
+                ) {
+                    OneLineText(
+                        text = "${progress.nextName} بعد ${ltrNumbersIn(minutesLeftText(progress.minutesLeft))}",
+                        color = SoftWhite,
+                        fontWeight = FontWeight.SemiBold,
+                        size = 14.sp,
+                    )
+                }
             }
         }
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(HomeMetrics.PRAYER_TIMES_DP.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             prayer.times.forEach { (name, time) ->
+                val isNext = name == nextName
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .background(
+                            color = if (isNext) Gold.copy(alpha = 0.18f) else CardNavyHigh.copy(alpha = 0.45f),
+                            shape = RoundedCornerShape(SaqoulaRadius.S),
+                        )
+                        .border(
+                            width = 1.dp,
+                            color = if (isNext) Gold.copy(alpha = 0.85f) else Line.copy(alpha = 0.45f),
+                            shape = RoundedCornerShape(SaqoulaRadius.S),
+                        ),
                 ) {
                     OneLineText(
                         text = name,
-                        color = if (name == nextName) Gold else Muted,
-                        fontWeight = if (name == nextName) FontWeight.Bold else FontWeight.Normal,
-                        size = 16.sp,
+                        color = if (isNext) Gold else Muted,
+                        fontWeight = if (isNext) FontWeight.Bold else FontWeight.Normal,
+                        size = 15.sp,
                     )
                     OneLineText(
                         text = ltr(prayerTimeFormat.format(time)),
-                        color = if (name == nextName) Gold else SoftWhite,
+                        color = if (isNext) Gold else SoftWhite,
                         fontWeight = FontWeight.SemiBold,
-                        size = 26.sp,
+                        size = 24.sp,
                     )
                 }
             }
         }
 
-        // 0.62.0: الآية بقت سطر صغير جوه كارت الصلاة (كانت باند 5% لوحده)، وبتتغير كل ساعة.
         if (verse != null) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Gold.copy(alpha = 0.08f), RoundedCornerShape(SaqoulaRadius.S))
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,
             ) {
@@ -1446,42 +1698,75 @@ private fun WeatherCard(
     Column(
         modifier = modifier
             .fillMaxHeight()
+            .glassPanel(shape = shape, focused = focused)
             .focusLift(focused, cornerRadius = SaqoulaRadius.M)
             .pressBounce()
-            .background(if (focused) CardNavyHigh else CardNavy, shape)
-            .border(1.dp, if (focused) Gold else Line, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { onClick() }
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = ltr("${weather.now.tempC}°"),
-                color = Gold,
-                fontSize = 30.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                softWrap = false,
-            )
-            Spacer(Modifier.width(14.dp))
-            Column {
-                OneLineText(text = weather.now.condition, color = SoftWhite, size = 18.sp)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = ltr("${weather.now.tempC}°"),
+                    color = Gold,
+                    fontSize = 32.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+                Spacer(Modifier.width(14.dp))
+                Column {
+                    OneLineText(
+                        text = weather.now.condition,
+                        color = SoftWhite,
+                        fontWeight = FontWeight.SemiBold,
+                        size = 18.sp,
+                    )
+                    val feels = weather.now.feelsLikeC
+                    if (feels != null) {
+                        OneLineText(
+                            text = ltrNumbersIn("بيحس زي $feels°"),
+                            color = Muted,
+                            size = 14.sp,
+                        )
+                    }
+                }
+            }
+            Box(
+                modifier = Modifier
+                    .background(Gold.copy(alpha = 0.12f), RoundedCornerShape(SaqoulaRadius.Pill))
+                    .border(1.dp, Gold.copy(alpha = 0.35f), RoundedCornerShape(SaqoulaRadius.Pill))
+                    .padding(horizontal = 10.dp, vertical = 3.dp),
+            ) {
                 OneLineText(
-                    text = ltrNumbersIn(weather.now.feelsLikeC?.let { "بيحس زي $it°" } ?: weather.city),
-                    color = Muted,
-                    size = 15.sp,
+                    text = ltrNumbersIn(weather.city),
+                    color = GoldSoft,
+                    fontWeight = FontWeight.SemiBold,
+                    size = 14.sp,
                 )
             }
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             weather.forecast.take(5).forEach { day ->
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    OneLineText(text = ltrNumbersIn(day.day), color = Muted, size = 15.sp)
-                    OneLineText(text = ltr("${day.high}°"), color = SoftWhite, size = 20.sp)
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .weight(1f)
+                        .background(CardNavyHigh.copy(alpha = 0.55f), RoundedCornerShape(SaqoulaRadius.S))
+                        .border(1.dp, Line.copy(alpha = 0.55f), RoundedCornerShape(SaqoulaRadius.S))
+                        .padding(vertical = 4.dp),
+                ) {
+                    OneLineText(text = ltrNumbersIn(day.day), color = Muted, size = 14.sp)
+                    OneLineText(text = ltr("${day.high}°"), color = SoftWhite, fontWeight = FontWeight.SemiBold, size = 19.sp)
                 }
             }
         }
@@ -1511,16 +1796,22 @@ private fun NewsTicker(news: List<String>, onClick: () -> Unit, modifier: Modifi
     }
     val empty = news.isEmpty()
 
+    val tickerShape = RoundedCornerShape(14.dp)
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .focusLift(focused, cornerRadius = SaqoulaRadius.S)
+            .focusLift(focused, cornerRadius = 14.dp)
             .pressBounce()
-            .background(NewsYellow, RoundedCornerShape(SaqoulaRadius.S))
+            .background(
+                brush = Brush.horizontalGradient(
+                    listOf(Color(0xFFF8D45E), NewsYellow, Color(0xFFE5AE2B))
+                ),
+                shape = tickerShape,
+            )
             .border(
-                width = if (focused) 2.dp else 0.dp,
-                color = if (focused) DeepNavy else Color.Transparent,
-                shape = RoundedCornerShape(SaqoulaRadius.S),
+                width = if (focused) 2.dp else 1.dp,
+                color = if (focused) SoftWhite else Color(0x66FFFFFF),
+                shape = tickerShape,
             )
             .onFocusChanged { focused = it.isFocused }
             .clickable { onClick() }
@@ -1764,8 +2055,7 @@ private fun HomeMatchCard(
     Column(
         modifier = modifier
             .clipToBounds()
-            .background(CardNavy, shape)
-            .border(if (focused) 2.dp else 1.dp, if (focused) Gold else Line, shape)
+            .glassPanel(shape = shape, focused = focused)
             .focusLift(focused, cornerRadius = SaqoulaRadius.Card)
             .pressBounce()
             .onFocusChanged { focused = it.isFocused }
@@ -1909,7 +2199,17 @@ private fun HomeMatchCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(HomeLayout.CARD_DETAILS_BAR_DP.dp)
-                .background(Gold.copy(alpha = 0.14f), RoundedCornerShape(SaqoulaRadius.S)),
+                .background(
+                    brush = Brush.horizontalGradient(
+                        listOf(
+                            Gold.copy(alpha = 0.10f),
+                            Gold.copy(alpha = 0.26f),
+                            Gold.copy(alpha = 0.10f),
+                        )
+                    ),
+                    shape = RoundedCornerShape(SaqoulaRadius.S),
+                )
+                .border(1.dp, Gold.copy(alpha = 0.35f), RoundedCornerShape(SaqoulaRadius.S)),
             contentAlignment = Alignment.Center,
         ) {
             OneLineText(
