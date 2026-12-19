@@ -1618,7 +1618,7 @@
     "starting_at": "2026-12-20 14:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-19T08:14:05+02:00",
+    "updated_at": "2026-12-19T11:36:49+02:00",
     "venue": {
      "id": 212,
      "name": "Stadium of Light",
@@ -1629,16 +1629,6 @@
     },
     "lineups": {
      "home": [
-      {
-       "player_id": 33079,
-       "name": "Kevin Danso",
-       "number": 4,
-       "position_id": 25,
-       "formation_field": "2:2",
-       "formation_position": 3,
-       "type_id": 11,
-       "image": "https://cdn.sportmonks.com/images/soccer/players/23/33079.png"
-      },
       {
        "player_id": 7330507,
        "name": "Brian Brobbey",
@@ -1698,6 +1688,16 @@
        "formation_position": 5,
        "type_id": 11,
        "image": "https://cdn.sportmonks.com/images/soccer/players/4/163108.png"
+      },
+      {
+       "player_id": 97669,
+       "name": "Nordi Mukiele",
+       "number": 20,
+       "position_id": 25,
+       "formation_field": "2:2",
+       "formation_position": 3,
+       "type_id": 11,
+       "image": "https://cdn.sportmonks.com/images/soccer/players/5/97669.png"
       },
       {
        "player_id": 37397144,
@@ -2144,7 +2144,7 @@
     "starting_at": "2026-12-20 14:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-19T08:14:05+02:00",
+    "updated_at": "2026-12-19T11:36:49+02:00",
     "venue": {
      "id": 542,
      "name": "The City Ground",
@@ -5167,7 +5167,7 @@
     "starting_at": "2026-12-20 16:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-19T08:14:05+02:00",
+    "updated_at": "2026-12-19T11:36:49+02:00",
     "venue": {
      "id": 204,
      "name": "Emirates Stadium",
@@ -7442,7 +7442,7 @@
     "starting_at": "2026-12-20 18:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-19T08:14:05+02:00",
+    "updated_at": "2026-12-19T11:36:49+02:00",
     "venue": {
      "id": 2138,
      "name": "Veltins-Arena",
@@ -9118,7 +9118,7 @@
     "starting_at": "2026-12-21 20:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-19T08:14:05+02:00",
+    "updated_at": "2026-12-19T11:36:49+02:00",
     "venue": {
      "id": 321614,
      "name": "Stamford Bridge",
@@ -11640,7 +11640,7 @@
     "starting_at": "2026-12-26 12:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-19T08:14:05+02:00",
+    "updated_at": "2026-12-19T11:36:49+02:00",
     "venue": {
      "id": 5,
      "name": "Villa Park",
@@ -11691,7 +11691,7 @@
     "starting_at": "2026-12-26 15:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-19T08:14:05+02:00",
+    "updated_at": "2026-12-19T11:36:49+02:00",
     "venue": {
      "id": 281313,
      "name": "Tottenham Hotspur Stadium",
@@ -11770,7 +11770,7 @@
     "starting_at": "2026-12-26 15:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-19T08:14:05+02:00",
+    "updated_at": "2026-12-19T11:36:49+02:00",
     "venue": {
      "id": 485,
      "name": "Craven Cottage",
@@ -11821,7 +11821,7 @@
     "starting_at": "2026-12-26 15:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-19T08:14:05+02:00",
+    "updated_at": "2026-12-19T11:36:49+02:00",
     "venue": {
      "id": 343762,
      "name": "Hill Dickinson Stadium",
@@ -11900,7 +11900,7 @@
     "starting_at": "2026-12-26 17:30:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-19T08:14:05+02:00",
+    "updated_at": "2026-12-19T11:36:49+02:00",
     "venue": {
      "id": 199,
      "name": "MKM Stadium",
@@ -11950,7 +11950,7 @@
     "starting_at": "2026-12-26 20:00:00",
     "state": "Not Started",
     "source": "sportmonks",
-    "updated_at": "2026-12-19T08:14:05+02:00",
+    "updated_at": "2026-12-19T11:36:49+02:00",
     "venue": {
      "id": 449,
      "name": "St. James' Park",

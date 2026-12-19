@@ -1,19 +1,25 @@
 {
- "updated_at": "2026-12-19T08:14:05+02:00",
+ "updated_at": "2026-12-19T11:36:49+02:00",
  "source": "sportmonks",
- "requests_sent": 2,
- "cache_hits": 10,
+ "requests_sent": 8,
+ "cache_hits": 4,
  "request_log": [
   "fixtures_between_p1",
-  "fixtures_between_p2"
+  "fixtures_between_p2",
+  "standings_s28083",
+  "standings_s28321",
+  "standings_s28275",
+  "topscorers_s28083",
+  "topscorers_s28321",
+  "topscorers_s28275"
  ],
  "errors": [],
  "rejected": [],
  "skipped_cached_errors": [],
  "rate_limit": {
-  "remaining": 178,
-  "resets_in_seconds": 3599,
-  "requested_entity": "Fixture"
+  "remaining": 177,
+  "resets_in_seconds": 3598,
+  "requested_entity": "Topscorer"
  },
  "fixtures": {
   "endpoint": "fixtures/between",
@@ -35,7 +41,7 @@
  "players": {
   "fetched": 1488
  },
- "requests_in_last_hour": 2,
+ "requests_in_last_hour": 8,
  "budget": {
   "max_per_hour": 170,
   "max_per_run": 120
@@ -93,7 +99,7 @@
    "matched_matches": 11
   },
   "standings": {
-   "rows_updated": 30,
+   "rows_updated": 34,
    "tables_matched": 2,
    "seasons_unmatched": 1,
    "fields_position": 0,
@@ -127,8 +133,8 @@
    ]
   },
   "players": {
-   "matched": 146,
-   "unmatched": 1342,
+   "matched": 148,
+   "unmatched": 1340,
    "images_filled": 0,
    "files_written": [
     "players_rich.json"
@@ -237,6 +243,32 @@
    "location",
    "participant_id",
    "type",
+   "type_id"
+  ],
+  "standings_row_keys": [
+   "group_id",
+   "id",
+   "league_id",
+   "participant",
+   "participant_id",
+   "points",
+   "position",
+   "result",
+   "round_id",
+   "season_id",
+   "sport_id",
+   "stage_id",
+   "standing_rule_id"
+  ],
+  "topscorer_row_keys": [
+   "id",
+   "participant",
+   "participant_id",
+   "player",
+   "player_id",
+   "position",
+   "season_id",
+   "total",
    "type_id"
   ]
  },
