@@ -1,0 +1,36 @@
+name: Prayer Route Patch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply prayer settings patch
+        run: |
+          set -e
+          git config user.name "saqoula-bot"
+          git config user.email "saqoula-bot@users.noreply.github.com"
+          echo 'H4sICLBsJmsCA3BhdGNoX3ByYXllcl9yb3V0ZS5weQDtWN1u3EQUvvdTHBzUtVPHm7QUwqItgoiqFbSJGuCGQjVez26msT3uzHjTqIqEShpQ1Eu45gJVaYJQAakX8CTrW56AR+DM2N44ib0NEhIC1dLG9vE3Z87Pd2bOZO61biZFN2BJlyZjSLfVBk8uW3OwML8AAx6yZNSDTA0XlrXEsm170X/7kr/YA0mVwq8SrkIqyDYVwFOaSFAbtBLILI6J2IaQCTpQ0bYHPAohyJTiCQga8zENfVRpsTjlQkFK1EbEgupVUMtKoV+J/TW8Ox2Spl0pBt2YoM33yJh0BzzuSnKfZxHpqnE3Y9310rb1gaA08TdVx7Wk1uQLSsK7ij5QDk0K9/od4x4iLCukQ5w1ddBMDxK65WEIskT1l9yeBXiNIh6QCKR5IVJStFL6BqPHuNDvFyM80O+f9ZYXP/dOIFwzVNsi0ZY0IgM6nU1bMAdLLrxPBpvXSRJGVPQgFDw1QS0DVgb37jT+MgsWQirxhSjGE0s7YGbpQO2yTw2zvamIhkxxYcPC1Upkd7x2Dc1wV9t+yYWaJbDFhOFPSQccUDFiiyHPMmX8OuZEVz9O/RIIoDVvOk3WGDPWzON6FhT5LvD1K+GKYsj1zTvzkSe3is/FQxNAJwQBD0941wdbc9CGnaYhq1gMpV2VQw0KTiflZbqMjoTEFN0+A9RXofADk6JrXOM1uhHabEqZ3TMjGgyLmFTripjYFaM/qiQnwa41k4m1FJ6oW6c98FXyd5pV1yi6VgtIqRaZ5P23KfV/osE5cmXWlssuSCODiAQ0giG6VV8Wj5eLTivL7MlBvjt5Ovlt8nxyYH5H8MeXv8MpkUG9yHfzb/SrfSfpeMgVY8Ub7mlqgGQjDF8maA/Z0Fj5JxaxVLCxDtYwS5pZpinVg3Wl1853iwgWNOqBU0pd7cwnCVPVZ80m/HxGftaW2ajpFMeYerX8S7a3WWUycsUtKTDdTOyZ6QR9Q8EPk5/xvmdP+xG+9Q4MmZAKqTXIJIw4xW6GG7WFHCGt+5G+mKKxs0m3a3WkeyLbhYeNpVfl5DbfchoB+lJMRbq0/p5XXqu+DZYoo+4o35s8y/fzryF/hA+7kydQDdePT1F6kD+eHOILKn+BP5xlN/8q3wU9L856OGMaNijWkz+//+7JDNiYRJnx7grUKq4dH2PPNmRmBWRDcKZrj28y9CmTLIjoDczDjSSkD3Q/tggXLkA7DtnLo2h1OMSFwsDbklVdN0sLfMOS2/R+hgsoFY5RfE3L3NbxO0AjSc85QbuW9vDwZCViZmNpqv3mcWfN3bHOwewBU9v/ELORZc+RiHuTQ8Pq/LEh86N8fyYVKuqsF61/NaUvTZ61eb7e9F5eCbXpDf9+wgpDS37Ex2eTo8lhD7A89vJ9QOCvKPzFPncg21qNVzE9Z0xf1fzMmm+jHO6Mqb8lkGLFYVd60HDenYM3XRhTIXXvF2Rx2oPidA/O0vJbLrZG34I+MJstcJAJQTG5Q4YEQ7xuVAEPqWYgkEDvwExZo8YDe5CxKPRHguCZFo/jEmfXNBmd4zyOObobsYQ6GuUBFoxX0LQ8k+NkmAq91whkKI9TtM8RnS+cO3K+Axf1APwrOvjax5/rz7+O7Rxib7r1Y3ypxpeUiMGGmcw1sxmQoNjgJcegLHAiEgchgbgHMTrGs9TBk/vFwjQPCmOr/x6gK9rdY1ewnyzjvsJDqttLDHgZlCbULSw6jSr/+2IjdFTPr2rML7ZriXI6a+99vHIdVj9E0V/GGExL7xEAAA==' | base64 -d | gunzip > /tmp/patch_prayer_route.py
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B work origin/main
+            python3 /tmp/patch_prayer_route.py
+            git rm -q .github/workflows/tmp-prayer-route.yml
+            git add app/src/main/java/com/saqoula/tv/ui/SettingsScreen.kt app/build.gradle.kts
+            git commit -m "fix(prayer): Settings > prayer opens the prayer summary directly, old button removed + 0.92.0 (187)"
+            if git push origin HEAD:main; then
+              echo "PUSHED"
+              exit 0
+            fi
+            echo "push rejected, retrying on fresh main"
+            sleep 10
+          done
+          exit 1
