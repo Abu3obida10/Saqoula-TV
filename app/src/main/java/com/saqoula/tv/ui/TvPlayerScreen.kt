@@ -802,7 +802,9 @@ fun TvPlayerScreen(
         val lower = clean.lowercase(Locale.US)
         val source = runCatching {
             when {
-                lower.contains(".m3u8") ->
+                // 0.92.1: مصدر ONE+ بيخدم ماستر بلاي‌ليست HLS بامتداد .css
+                // (زي /assets/.../1325.css) — النوع بيتحدد من المحتوى مش من الاسم.
+                lower.contains(".m3u8") || lower.contains(".css") ->
                     HlsMediaSource.Factory(sourceFactory).createMediaSource(item)
 
                 lower.contains(".ts") ->

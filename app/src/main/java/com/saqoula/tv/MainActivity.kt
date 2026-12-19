@@ -541,6 +541,10 @@ class MainActivity : ComponentActivity() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             runCatching { com.saqoula.tv.data.PitaTvSeed.runIfNeeded(applicationContext) }
         }
+        // 0.92.1: ONE+ — مصدر IPTV (docs/data/one_plus.m3u) بيتسجل ويفهرس أول تشغيل.
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            runCatching { com.saqoula.tv.data.OnePlusSeed.runIfNeeded(applicationContext) }
+        }
         // 0.65.0: جدولة تنبيه قبل الصلاة والأذان والإقامة من الإعدادات المحفوظة.
         PrayerAdhan.start(this)
         // 0.68.0: زرع حسابات Xtream المبدئية على أول تشغيل بس — في الخلفية، مش بيوقف الفتح.

@@ -1,0 +1,122 @@
+#EXTM3U
+# ONE+ — مصدر IPTV من تطبيق One+ (المصدر: oneplus-bot.nullsave-ai.workers.dev/catalog.json + apklive.web.app/catalog.json)
+# الملف الأصلي: docs/data/one_plus.json (61 قناة / 61 سيرفر) — هنا القنوات اللي المشغل الداخلي (HLS) بيشغّلها.
+# اتشالوا: 8 نسخ «سيرفر 2» بنفس الرابط بالظبط (Alkass 1–4 + Shoof + ثمانية 1–3)
+#           و3 قنوات «ثمانية» روابطها DASH (.mpd / wv-pr) — المشغل الحالي HLS/progressive مش DASH.
+# روابط .css دي HLS حقيقي (ماستر بلاي‌ليست) — المشغل بيعاملها HLS من 0.92.1.
+
+# ===== beIN SPORTS HD (10) =====
+#EXTINF:-1 tvg-name="beIN SPORTS NEWS HD" tvg-logo="https://api.ossccaarr111.online/uploads/channels/a097c34e337a8c9294d62cdfc17bb577.webp" group-title="beIN SPORTS HD",beIN SPORTS NEWS HD
+https://bein-xtra-bein.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-name="beIN SPORTS 1 HD" tvg-logo="https://api.myychann.site/uploads/channels/a097c34e337a8c9294d62cdfc17bb577.webp" group-title="beIN SPORTS HD",beIN SPORTS 1 HD
+https://get.newjavalibrary.world/assets/res2/java2/900050.css
+#EXTINF:-1 tvg-name="beIN SPORTS 2 HD" tvg-logo="https://api.myychann.site/uploads/channels/06dc8a8bae7d49bc3033271575498a7e.webp" group-title="beIN SPORTS HD",beIN SPORTS 2 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1325.css
+#EXTINF:-1 tvg-name="beIN SPORTS 3 HD" tvg-logo="https://api.myychann.site/uploads/channels/305e84a2db716775c64388f60741decb.webp" group-title="beIN SPORTS HD",beIN SPORTS 3 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1334.css
+#EXTINF:-1 tvg-name="beIN SPORTS 4 HD" tvg-logo="https://api.myychann.site/uploads/channels/449d45498946dd728453b1a4041b67c7.webp" group-title="beIN SPORTS HD",beIN SPORTS 4 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1343.css
+#EXTINF:-1 tvg-name="beIN SPORTS 5 HD" tvg-logo="https://api.myychann.site/uploads/channels/7f1ec6d635bc895634c24c181120e80d.webp" group-title="beIN SPORTS HD",beIN SPORTS 5 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1571.css
+#EXTINF:-1 tvg-name="beIN SPORTS 6 HD" tvg-logo="https://api.myychann.site/uploads/channels/ff919dc1e73746e934dfd9f078d7e59d.webp" group-title="beIN SPORTS HD",beIN SPORTS 6 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1361.css
+#EXTINF:-1 tvg-name="beIN SPORTS 7 HD" tvg-logo="https://api.myychann.site/uploads/channels/fcec8d4f6e2e146452bb1f3b8e0aec67.webp" group-title="beIN SPORTS HD",beIN SPORTS 7 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1370.css
+#EXTINF:-1 tvg-name="beIN SPORTS 8 HD" tvg-logo="https://api.myychann.site/uploads/channels/5bc41cfd7a99da0bbec15f9c6c12a4b5.webp" group-title="beIN SPORTS HD",beIN SPORTS 8 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1379.css
+#EXTINF:-1 tvg-name="beIN SPORTS 9 HD" tvg-logo="https://api.myychann.site/uploads/channels/4d06ba05a00291f30f21ad8ad4ab4e1c.webp" group-title="beIN SPORTS HD",beIN SPORTS 9 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1388.css
+
+# ===== Alkass Sports HD (5) =====
+#EXTINF:-1 tvg-name="Alkass 1 HD" tvg-logo="https://api.myychann.site/uploads/channels/42cf49229c816ec7d185ef544c722b7b.webp" group-title="Alkass Sports HD",Alkass 1 HD
+https://liveeu-gcps.alkassdigital.net/alkass1-p/main.m3u8
+#EXTINF:-1 tvg-name="Alkass 2 HD" tvg-logo="https://api.myychann.site/uploads/channels/f2219a0eb15101600b96fcca7341bf98.webp" group-title="Alkass Sports HD",Alkass 2 HD
+https://liveeu-gcps.alkassdigital.net/alkass2-p/main.m3u8
+#EXTINF:-1 tvg-name="Alkass 3 HD" tvg-logo="https://api.myychann.site/uploads/channels/ad5d0ebbd674d12fe5b7d91f733cc4cd.webp" group-title="Alkass Sports HD",Alkass 3 HD
+https://liveeu-gcps.alkassdigital.net/alkass3-p/main.m3u8
+#EXTINF:-1 tvg-name="Alkass 4 HD" tvg-logo="https://api.myychann.site/uploads/channels/27def98e8b30fcedf93cb7b1badbf7ac.webp" group-title="Alkass Sports HD",Alkass 4 HD
+https://liveeu-gcps.alkassdigital.net/alkass4-p/main.m3u8
+#EXTINF:-1 tvg-name="Alkass Shoof HD" tvg-logo="https://www.alkass.net/images/shoof1.png" group-title="Alkass Sports HD",Alkass Shoof HD
+https://liveakgrns.alkassdigital.net/hls/live/2097037/shooflivevssaua/master.m3u8
+
+# ===== قنوات ثمانية (3) =====
+
+# ===== باقة قنوات TOD (9) =====
+#EXTINF:-1 tvg-name="TOD 1 HD" tvg-logo="https://mid-east.info/wp-content/uploads/2023/03/63727821-0-LOGO-TOD-Full-Color.png" group-title="باقة قنوات TOD",TOD 1 HD
+https://get.newjavalibrary.world/assets/res2/java2/900050.css
+#EXTINF:-1 tvg-name="TOD 2 HD" tvg-logo="https://mid-east.info/wp-content/uploads/2023/03/63727821-0-LOGO-TOD-Full-Color.png" group-title="باقة قنوات TOD",TOD 2 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1325.css
+#EXTINF:-1 tvg-name="TOD 3 HD" tvg-logo="https://mid-east.info/wp-content/uploads/2023/03/63727821-0-LOGO-TOD-Full-Color.png" group-title="باقة قنوات TOD",TOD 3 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1334.css
+#EXTINF:-1 tvg-name="TOD 4 HD" tvg-logo="https://mid-east.info/wp-content/uploads/2023/03/63727821-0-LOGO-TOD-Full-Color.png" group-title="باقة قنوات TOD",TOD 4 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1343.css
+#EXTINF:-1 tvg-name="TOD 5 HD" tvg-logo="https://mid-east.info/wp-content/uploads/2023/03/63727821-0-LOGO-TOD-Full-Color.png" group-title="باقة قنوات TOD",TOD 5 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1571.css
+#EXTINF:-1 tvg-name="TOD 6 HD" tvg-logo="https://mid-east.info/wp-content/uploads/2023/03/63727821-0-LOGO-TOD-Full-Color.png" group-title="باقة قنوات TOD",TOD 6 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1361.css
+#EXTINF:-1 tvg-name="TOD 7 HD" tvg-logo="https://mid-east.info/wp-content/uploads/2023/03/63727821-0-LOGO-TOD-Full-Color.png" group-title="باقة قنوات TOD",TOD 7 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1370.css
+#EXTINF:-1 tvg-name="TOD 8 HD" tvg-logo="https://mid-east.info/wp-content/uploads/2023/03/63727821-0-LOGO-TOD-Full-Color.png" group-title="باقة قنوات TOD",TOD 8 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1379.css
+#EXTINF:-1 tvg-name="TOD 9 HD" tvg-logo="https://mid-east.info/wp-content/uploads/2023/03/63727821-0-LOGO-TOD-Full-Color.png" group-title="باقة قنوات TOD",TOD 9 HD
+https://still-dust-c9ae.manon-lol2000.workers.dev/t/tnl24/xui/assets/79768337/22315546/1388.css
+
+# ===== قنوات رياضية وإخبارية (4) =====
+#EXTINF:-1 tvg-name="الجزيرة الإخبارية HD" group-title="قنوات رياضية وإخبارية",الجزيرة الإخبارية HD
+https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8
+#EXTINF:-1 tvg-name="الجزيرة مباشر" group-title="قنوات رياضية وإخبارية",الجزيرة مباشر
+https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8
+#EXTINF:-1 tvg-name="العربية HD" group-title="قنوات رياضية وإخبارية",العربية HD
+https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8
+#EXTINF:-1 tvg-name="سكاي نيوز عربية HD" group-title="قنوات رياضية وإخبارية",سكاي نيوز عربية HD
+https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8
+
+# ===== شبكة قنوات MBC (7) =====
+#EXTINF:-1 tvg-name="MBC 1 HD" group-title="شبكة قنوات MBC",MBC 1 HD
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8
+#EXTINF:-1 tvg-name="MBC 4 HD" group-title="شبكة قنوات MBC",MBC 4 HD
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8
+#EXTINF:-1 tvg-name="MBC مصر HD" group-title="شبكة قنوات MBC",MBC مصر HD
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8
+#EXTINF:-1 tvg-name="MBC مصر 2 HD" group-title="شبكة قنوات MBC",MBC مصر 2 HD
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8
+#EXTINF:-1 tvg-name="MBC دراما HD" group-title="شبكة قنوات MBC",MBC دراما HD
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8
+#EXTINF:-1 tvg-name="MBC 5 HD" group-title="شبكة قنوات MBC",MBC 5 HD
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8
+#EXTINF:-1 tvg-name="MBC العراق HD" group-title="شبكة قنوات MBC",MBC العراق HD
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8
+
+# ===== مسلسلات ومنوعات (6) =====
+#EXTINF:-1 tvg-name="أفلام أكشن Movies Action" group-title="مسلسلات ومنوعات",أفلام أكشن Movies Action
+https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8
+#EXTINF:-1 tvg-name="قناة أفلام Aflam HD" group-title="مسلسلات ومنوعات",قناة أفلام Aflam HD
+https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8
+#EXTINF:-1 tvg-name="قناة باب الحارة HD" group-title="مسلسلات ومنوعات",قناة باب الحارة HD
+https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8
+#EXTINF:-1 tvg-name="قناة مرايا HD" group-title="مسلسلات ومنوعات",قناة مرايا HD
+https://shd-amg-fast.edgenextcdn.net/tx008/playlist.m3u8
+#EXTINF:-1 tvg-name="الشرق ديسكفري HD" group-title="مسلسلات ومنوعات",الشرق ديسكفري HD
+https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist.m3u8
+#EXTINF:-1 tvg-name="الشرق الوثائقية HD" group-title="مسلسلات ومنوعات",الشرق الوثائقية HD
+https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary/playlist.m3u8
+
+# ===== قنوات العراق 🇮🇶 (9) =====
+#EXTINF:-1 tvg-name="قناة UTV العراق HD" tvg-logo="https://img.youtube.com/vi/b_57qZ04j5Q/hqdefault.jpg" group-title="قنوات العراق 🇮🇶",قناة UTV العراق HD
+https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8
+#EXTINF:-1 tvg-name="قناة الشرقية HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e0/Al_Sharqiya_Logo.png" group-title="قنوات العراق 🇮🇶",قناة الشرقية HD
+https://indexforce.com/tvhighres/mystream/playlist.m3u8
+#EXTINF:-1 tvg-name="قناة الشرقية نيوز HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e0/Al_Sharqiya_Logo.png" group-title="قنوات العراق 🇮🇶",قناة الشرقية نيوز HD
+https://indexforce.com/newshighres/mystream/playlist.m3u8
+#EXTINF:-1 tvg-name="قناة دجلة الفضائية HD" tvg-logo="https://dijlah.tv/static/images/logo.png" group-title="قنوات العراق 🇮🇶",قناة دجلة الفضائية HD
+https://ghaasiflu.online/Dijlah/index.m3u8
+#EXTINF:-1 tvg-name="قناة الرشيد الفضائية HD" tvg-logo="https://alrasheedmedia.com/wp-content/uploads/2021/04/cropped-alrasheed-logo-1.png" group-title="قنوات العراق 🇮🇶",قناة الرشيد الفضائية HD
+https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8
+#EXTINF:-1 tvg-name="قناة رووداو Rudaw HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/23/Rudaw_Media_Network_Logo.png" group-title="قنوات العراق 🇮🇶",قناة رووداو Rudaw HD
+https://live.rudaw.net/hls/rudaw-tv/master.m3u8
+#EXTINF:-1 tvg-name="قناة كوردستان 24 HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/d6/Kurdistan_24_logo.png" group-title="قنوات العراق 🇮🇶",قناة كوردستان 24 HD
+https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8
+#EXTINF:-1 tvg-name="قناة سامراء الفضائية" tvg-logo="https://samarra.tv/wp-content/uploads/2021/01/logo.png" group-title="قنوات العراق 🇮🇶",قناة سامراء الفضائية
+https://live.bradosti.net/live/samaraweb_playlist.m3u8
+#EXTINF:-1 tvg-name="قناة آي نيوز iNEWS TV HD" tvg-logo="https://i-news.tv/assets/images/logo.png" group-title="قنوات العراق 🇮🇶",قناة آي نيوز iNEWS TV HD
+https://live.i-news.tv/hls/stream.m3u8
