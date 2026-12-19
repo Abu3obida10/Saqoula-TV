@@ -1,0 +1,51 @@
+name: Media Content Sync (Mood TV)
+
+# كل ساعة + يدوي: بيسحب كتالوج «أفلام ومسلسلات» من مستودع Mood TV المفتوح
+# ويكتب docs/data/media_content.json + media_report.json. لو المحتوى ما اتغيرش
+# السكربت مش بيكتب ولا الكوميت مش بيتعمل.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: media-content-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync catalog from Firestore
+        run: python3 scripts/sync_media_content.py
+
+      - name: Commit if changed
+        run: |
+          set -e
+          git config user.name "saqoula-media"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data/media_content.json docs/data/media_report.json
+          if git diff --cached --quiet; then
+            echo "no content changes"
+            exit 0
+          fi
+          STAMP=$(date -u +%Y-%m-%dT%H:%MZ)
+          git commit -m "media: تحديث أفلام ومسلسلات من Mood TV ($STAMP)"
+          for i in 1 2 3 4 5 6; do
+            if git push origin HEAD:main; then
+              echo "PUSHED_OK"
+              exit 0
+            fi
+            sleep 8
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "PUSH_FAILED"
+          exit 1
