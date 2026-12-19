@@ -40,6 +40,11 @@ try:  # pragma: no cover
 except ImportError:  # pragma: no cover
     ZoneInfo = None
 
+try:  # حارس last5 المشترك (scripts/last5_guard.py) — نفس قواعد «آخر مباريات»: ممنوع مستقبلي/سالب/ناقص/مكرر
+    import last5_guard as _last5_guard
+except Exception as _last5_err:  # pragma: no cover — الحارس مش موجود؟ القاعدة محفوظة هنا كمان
+    _last5_guard = None
+
 TZ = "Africa/Cairo"
 DATA_DIR = pathlib.Path("docs/data")
 
@@ -571,21 +576,48 @@ def load_lineups(teams: dict[int, dict], by_ar: dict, by_en: dict):
 # ------------------------------------------------------------------ التجميع
 
 
-def summarize_recent(games: list[dict], team_id: int, limit: int = LAST_N):
-    """آخر N مباريات خلصت: النتيجة والشكل ومعدل النقاط ونظافة الشباك."""
+def _row_time(value, tzinfo) -> dt.datetime | None:
+    """وقت المباراة كـ datetime واعٍ بالمنطقة (نفس قراءة last5_guard)."""
+    parsed = parse_iso(value)
+    if parsed is None and _last5_guard is not None:
+        parsed = _last5_guard.parse_dt(value)
+    if parsed is None:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=tzinfo)
+
+
+def summarize_recent(games: list[dict], team_id: int, limit: int = LAST_N, now: dt.datetime | None = None):
+    """آخر N مباريات خلصت فعلًا: النتيجة والشكل ومعدل النقاط ونظافة الشباك.
+
+    نفس قاعدة last5_guard.py (عيب 19 ديسمبر 2026 — ‎-1--1‎ والمستقبلي):
+      • الماتش لازم يكون statusGroup=4 وكيك أوفه قبل دلوقتي (ممنوع مستقبلي)
+      • النتيجة لازم تكون موجودة وصحيحة وغير سالبة (ممنوع null أو -1)
+      • ممنوع تكرار بنفس game_id
+      وبعد الفلترة: الأحدث أولًا وآخر limit (10 = FORM_LIMIT في الحارس)،
+      والشكل/النقاط/الأرقام كلها تتحسب من الصفوف المتبقية بس.
+    """
+    now = now or now_cairo()
+    tzinfo = now.tzinfo or dt.timezone(dt.timedelta(hours=2))
     finished = []
+    seen: set = set()
     for game in games or []:
         if not isinstance(game, dict):
             continue
         if int_value(game.get("statusGroup")) != 4:
             continue
-        start = parse_iso(game.get("startTime"))
+        start = _row_time(game.get("startTime"), tzinfo)
         if start is None:
+            continue
+        if start > now:  # ماتش لسه ما خلصش — ممنوع يدخل last5
             continue
         home, away = game.get("home") or {}, game.get("away") or {}
         home_score = int_value(home.get("score"))
         away_score = int_value(away.get("score"))
-        if home_score is None or away_score is None:
+        if home_score is None or away_score is None or home_score < 0 or away_score < 0:
+            continue
+        game_id = game.get("id")
+        key = str(game_id) if game_id is not None else "%s|%s|%s" % (home.get("id"), away.get("id"), start.isoformat())
+        if key in seen:
             continue
         if int_value(home.get("id")) == team_id:
             ours, theirs, side = home_score, away_score, "home"
@@ -595,6 +627,7 @@ def summarize_recent(games: list[dict], team_id: int, limit: int = LAST_N):
             opponent = home.get("name")
         else:
             continue
+        seen.add(key)
         result = "W" if ours > theirs else "L" if ours < theirs else "D"
         finished.append(
             {
@@ -608,10 +641,10 @@ def summarize_recent(games: list[dict], team_id: int, limit: int = LAST_N):
                 "goals_for": ours,
                 "goals_against": theirs,
                 "result": result,
-                "game_id": game.get("id"),
+                "game_id": game_id,
             }
         )
-    finished.sort(key=lambda item: item["kickoff"] or "", reverse=True)
+    finished.sort(key=lambda item: _row_time(item.get("kickoff"), tzinfo) or dt.datetime.min.replace(tzinfo=tzinfo), reverse=True)
     picked = finished[:limit]
     if not picked:
         return {}, []
@@ -858,7 +891,7 @@ def build_teams(
                 "goals_per_game_total": round2((gf + ga) / played) if gf is not None and ga is not None else None,
             }
 
-        summary, matches = summarize_recent(recent_games.get(team_id), team_id)
+        summary, matches = summarize_recent(recent_games.get(team_id), team_id, now=now)
         if summary:
             payload["recent_10"] = summary
             team_form[str(team_id)] = {
@@ -1088,6 +1121,15 @@ def main() -> int:
     sizes["team_form.json"] = write_json(OUT_FORM, team_form)
     sizes["squads.json"] = write_json(OUT_SQUADS, squads)
     sizes["players_rich.json"] = write_json(OUT_PLAYERS, players_file)
+
+    # تحقق أخير بحارس last5 (نفس قواعد team_form): ممنوع مستقبلي/سكور سالب أو ناقص/مكرر
+    # وبعد أي تعديل يتعاد حساب الشكل والنقاط من الصفوف المتبقية — والحارس بيكتب تقريره
+    if _last5_guard is not None:
+        try:
+            _last5_guard.run(str(DATA_DIR), now=now)
+            team_form = load_json(OUT_FORM, team_form)
+        except Exception as error:  # noqa: BLE001 — الحارس مبيوقفش خط البيانات
+            print(f"last5_guard sweep failed: {error}")
 
     player_rows = list(players_file["players"].values())
     squad_counts = {team_id: len(rows) for team_id, rows in squads.items()}
