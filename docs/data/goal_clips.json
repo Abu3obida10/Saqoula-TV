@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T03:34:48+02:00",
+  "updated_at": "2026-12-19T04:01:59+02:00",
   "window_hours": 48,
   "note": "أهداف تيليجرام موحّدة (مفتاح: الفريقين + الدقيقة + اللاعب) — الأحدث الأول",
   "count": 70,
@@ -622,7 +622,7 @@
       "thumb": "https://cdn4.telesco.pe/file/T_lKt0Mdwsb_D6KmW0Bckrvq_KEbazjRbtqigmkIO8plGuB0nzWMxjBBr4eTEXYZXkvit7ab9E6f4SbHEplR6Npl5xjlm30xzre41CV5XfEeIepKdKo4iB6y1RHWXA28E-6UB0RvGy8-tdAKCnXlutN9ImwmSBmAVmDLG0bftXRYROU-D8275Bxg9oyP0hw_wCG4ALvDz1zGuZ0mtqLIzT6NfVdGC1u5TsRUfEEwo6VylO-E8HaREKUVj5ASZ29fqENHQqzemxXD9GUF_geecm0RXwkV8SErb-E_nD9MWiMU362V2tMAs3fNE4MD-wPzUc3rNY-dIvWFpppcp4OE_w",
       "thumb_local": "docs/assets/goals/tg-3937f4073b/36754.jpg",
       "raw_text": "د56' | هدف أول لـ ليتشي ضد إنتر ميلان. [1-3] ⚽️ ويليم كويبيلس.",
-      "media_kind": "none"
+      "media_kind": "thumb"
     },
     {
       "id": "d081d60afa8a",
@@ -866,7 +866,7 @@
       "thumb": "https://cdn4.telesco.pe/file/tuPDaN1xeZyx0qI3TIVIYI5qXe7XyOS_nqUwdtDCfzYC-2rnHoGEgVJPi9On5CN1O4hKKe1c3gVU4FYhnCtyaHg4ABgevq5wtLDCKiMKblND4bCPT6PzDEQLXL_P6WZlzqNABdS4I6ZyBUbUHtsMfHjqmIzsPbtNApQbwlmDOt-PkhpS9Vzk_nnkZ8NhVkFMBlGy2Tc4hAygd_ZtHkghY6oqRuH91QTOrphxN78CSnKDz4h1mtJzEeddYWLfdIx8wFobibFBLSpCL-y8gZbhebTiAR2xMO1zUxmwLbQJ2gtP9YOFSKMSP6Kekfj8Z2tHHgshSLwx2ZGOjh28KrgoGQ",
       "thumb_local": "docs/assets/goals/tg-25147472ad/7293.jpg",
       "raw_text": "د68' | هدف ثانٍ لـ شباب بلوزداد ضد مانيما يونيون. [2-0] ⚽️ محمد علي بن حمودة. 🎯 يسري بوزوق.",
-      "media_kind": "none"
+      "media_kind": "thumb"
     },
     {
       "id": "89ae26dbbcff",
@@ -2417,14 +2417,20 @@
       "fingerprint": "8b2d63a7a328",
       "channel": "worldsport2",
       "channels": [
-        "worldsport2"
+        "worldsport2",
+        "Koortk_Goals",
+        "OffsideOffside1"
       ],
       "sources": [
-        "https://t.me/worldsport2/118487"
+        "https://t.me/worldsport2/118487",
+        "https://t.me/Koortk_Goals/42674",
+        "https://t.me/OffsideOffside1/7278"
       ],
-      "sources_count": 1,
+      "sources_count": 3,
       "alt_posts": [
-        "https://t.me/worldsport2/118487"
+        "https://t.me/worldsport2/118487",
+        "https://t.me/Koortk_Goals/42674",
+        "https://t.me/OffsideOffside1/7278"
       ],
       "published_at": "2026-12-18T19:14:50+02:00",
       "date": "2026-12-18",
@@ -2436,7 +2442,7 @@
       "thumb": "https://cdn4.telesco.pe/file/EKT_EJKslqC4FBofDFOPZAlnmLD4d6_k3j7yiFvEe45PUbWPFxrh-fg7uKryx6M_ZmtioXUW5v057ZUHzjrGWWWDax-X6YI77APeEWrmiMGRECEpTmljtkvJ9s-34s5Gn9hY7UN1TxghTG0B8LUItQT_MWKpneLGFU8WNTFkRuBcBPCDdhV0MwG9bbsW4_a6qWODNocaAFtgZSP4Ftej8hhgI3oKjsJ62FzbqsaiXvmOUWTHPJzH7V3p7w9iZDsuJhaep5ebc_ynHm-AHYUb1QKhML8yQ45_USX-U0rlMy1vgfbBUHBPo4OQiblJrgjr9Zemq5hD0LKyVeJkuTFFVQ",
       "thumb_local": "docs/assets/goals/tg-209b46f57e/118487.jpg",
       "raw_text": "د 29' | هدف أول العين في مرمى السد . [1-0] ⚽️ الحسين رحيمي. 🅰️ ماتياس بالاسيوس",
-      "media_kind": "none"
+      "media_kind": "thumb"
     },
     {
       "id": "22d30c21bdab",
@@ -2678,7 +2684,7 @@
       "thumb": "https://cdn4.telesco.pe/file/PX0ztCaJmXpF6sVYBFgZIiwa945Fyua-zY3M4JjzpdDe2GQb61T3O_UjRGJAGk6sp7ed9uLSlS5ZxFlIeD_WKei7Bt2h4e15UEznWVPHM4P322neop0fshX0Za0rh4LYEWsua9RX32fdDuTQ3wGqjBFRPjLWo3Tb8gapIc4hz4xlMoZJkISqv7K821aomZK2wwCfWzpMOpyF8bx5IxfgcL61_0rzjA1MXZTeaDDXYpxZzgxAjnddxNsrZs0ZsTGSND1UQfUQ8kmbLLOfM-cWZ4T1ZxVY369-UBpV49rOgRV_rjJNemuMjDBUuvN363RhRZAGEsyyOKlH2AhlAI6fIg",
       "thumb_local": "docs/assets/goals/tg-67c8ccdc5c/7277.jpg",
       "raw_text": "د30' | هدف التعادل لـ الهلال السوداني ضد بيراميدز. [1-1] ⚽️ أحمد المختار. 🎯 أداما كوليبالي.",
-      "media_kind": "none"
+      "media_kind": "thumb"
     },
     {
       "id": "4bd9d053e1de",
