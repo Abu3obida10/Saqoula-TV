@@ -109,6 +109,12 @@ def main():
     }
     write_json(os.path.join(d, "channels_fill_report.json"), report)
     print("channels fill: +%d" % report["added"])
+    # حارس last5 بعد أي كتابة جديدة: شيل المستقبلي واللي من غير نتيجة، وارجّع اللي ضاع
+    try:
+        from last5_guard import run as _last5_run
+        _last5_run(d)
+    except Exception as e:  # noqa - الحارس مبيوقفش خط البيانات
+        print("last5_guard failed: %s: %s" % (type(e).__name__, e))
     return 0
 
 

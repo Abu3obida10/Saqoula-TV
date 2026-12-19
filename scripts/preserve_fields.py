@@ -23,4 +23,12 @@ def merge_by_game_id(entries, previous_path, section="matches"):
             cur = e.get(f)
             if not _filled(cur) or (f in ("channel","channel_ar") and _mangled(cur)):
                 e[f] = v; kept += 1
+    # حارس last5: حتى المحفوظ من نسخة قديمة يتنضف (ممنوع مستقبلي/من غير نتيجة/مكرر)
+    try:
+        from last5_guard import clean_last5
+    except ImportError:
+        clean_last5 = None
+    if clean_last5:
+        for e in entries:
+            if isinstance(e, dict): clean_last5(e)
     return kept
