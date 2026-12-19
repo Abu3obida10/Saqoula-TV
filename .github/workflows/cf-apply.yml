@@ -12,32 +12,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: fetch script
+      - name: data
+        run: python scripts/cf_data.py
+      - name: code
+        run: python scripts/cf_patch.py
+      - name: drop temp scripts
         run: |
-          curl -fL --retry 3 -o /tmp/apply_all.py "[[file-download-link-GQ5Z]]"
-          wc -c /tmp/apply_all.py
-          head -3 /tmp/apply_all.py
-      - name: apply
-        run: python /tmp/apply_all.py
-      - name: diff
-        run: |
-          git status --short | head -30
-          git diff --stat | tail -20
+          rm -f scripts/cf_data.py scripts/cf_patch.py
       - name: push
         run: |
           git config user.name "saqoula-bot"
           git config user.email "saqoula-bot@users.noreply.github.com"
           git add -A
-          git commit -m "fix: قنوات المبارة بترددات جدولها بس + غير متوفر + بدائل نفس الاسم + 0.91.7"
+          git commit -m "fix: قنوات المبارة بترددات جدولها + غير متوفر + بدائل نفس الاسم + 0.91.7" || echo nothing
           for i in 1 2 3 4 5; do
             git fetch origin main
             git rebase --autostash -X ours origin/main || { git rebase --abort; sleep 10; continue; }
             if git push origin HEAD:main; then echo pushed; exit 0; fi
             sleep 15
           done
-          echo "PUSH FAILED"; exit 1
+          echo PUSH_FAILED; exit 1
