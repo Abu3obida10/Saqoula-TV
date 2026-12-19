@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T22:49:35.078797+02:00",
+  "updated_at": "2026-12-19T02:10:14.258484+02:00",
   "note": "أسماء المعلقين والحكام والملاعب من مصادر نصية — مفيش تخمين",
   "entries": {
     "4886862": {
@@ -771,7 +771,13 @@
       "checked_at": "2026-12-17T13:51:15.020243+02:00",
       "venue_ar": "ملعب ريازور",
       "venue_ar_source": "browser-365scores",
-      "venue_ar_proof": "https://www.365scores.com/ar/football/game/4750748"
+      "venue_ar_proof": "https://www.365scores.com/ar/football/game/4750748",
+      "commentator_ar": "حسن العيدروس",
+      "commentator_ar_source": "telegram:@RealMadridWorldHD",
+      "commentator_ar_proof": "https://t.me/RealMadridWorldHD/75328",
+      "referee_ar": "لم يحدد",
+      "referee_ar_source": "telegram:@RealMadridWorldHD",
+      "referee_ar_proof": "https://t.me/RealMadridWorldHD/75328"
     },
     "4804814": {
       "venue": "Cairo Military Academy Stadium",

@@ -130,7 +130,7 @@
       "assists": null,
       "penalty_goals": 0,
       "penalty_missed": null,
-      "rating": 8.6,
+      "rating": 8.4,
       "yellow_cards": null,
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/65785",
@@ -226,7 +226,7 @@
       "team": "RB Leipzig",
       "team_ar": "لايبزيج",
       "goals": 6,
-      "assists": 3,
+      "assists": null,
       "penalty_goals": 1,
       "penalty_missed": 0,
       "rating": 7.5,
@@ -272,11 +272,11 @@
     },
     {
       "rank": 15,
-      "name": "Maurice Krattenmacher",
-      "player_ar": "موريس كراتينماخر",
-      "player_id": 177252,
-      "team": "SV 07 Elversberg",
-      "team_ar": "إلفرسبيرج",
+      "name": "Luis Diaz",
+      "player_ar": null,
+      "player_id": 47123,
+      "team": "Bayern Munich",
+      "team_ar": "بايرن ميونخ",
       "goals": 5,
       "assists": null,
       "penalty_goals": 0,
@@ -284,9 +284,8 @@
       "rating": null,
       "yellow_cards": null,
       "red_cards": null,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/177252",
-      "matches_played": null,
-      "player_ar_source": "worker:player_names_ar"
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/47123",
+      "matches_played": null
     }
   ],
   "stats_fields": {
@@ -303,13 +302,13 @@
     "with_rating": 7,
     "with_penalties": 15,
     "with_cards": 2,
-    "with_assists": 1,
+    "with_assists": 0,
     "with_image": 15,
     "with_name_ar": 0
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-18T22:44:27.119950+02:00",
+  "fetched_at": "2026-12-19T02:06:53.791988+02:00",
   "sportmonks": {
     "season_id": 28321,
     "league_id": 82,

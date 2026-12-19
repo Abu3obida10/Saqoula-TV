@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-18T22:44:27.119950+02:00",
-  "duration_sec": 16.9,
+  "generated_at": "2026-12-19T02:06:53.791988+02:00",
+  "duration_sec": 17.0,
   "mode": "auto",
-  "group": 1,
+  "group": 0,
   "stopped_early": false,
   "competitions_total": 23,
   "processed": 23,
-  "written": 21,
-  "players_total": 315,
-  "no_stats_count": 2,
+  "written": 19,
+  "players_total": 285,
+  "no_stats_count": 4,
   "failed_count": 0,
   "competitions": [
     {
@@ -63,7 +63,7 @@
         "with_rating": 7,
         "with_penalties": 15,
         "with_cards": 1,
-        "with_assists": 3,
+        "with_assists": 4,
         "with_image": 15,
         "with_name_ar": 0
       }
@@ -82,7 +82,7 @@
         "with_rating": 7,
         "with_penalties": 15,
         "with_cards": 2,
-        "with_assists": 1,
+        "with_assists": 0,
         "with_image": 15,
         "with_name_ar": 0
       }
@@ -93,10 +93,18 @@
       "name_ar": "الدوري الفرنسي",
       "season": 94,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_35.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 6,
+        "with_penalties": 15,
+        "with_cards": 3,
+        "with_assists": 3,
+        "with_image": 15,
+        "with_name_ar": 0
+      }
     },
     {
       "competition_id": 552,
@@ -104,18 +112,10 @@
       "name_ar": "الدوري المصري",
       "season": 74,
       "is_current_season": true,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_552.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 7,
-        "with_penalties": 15,
-        "with_cards": 1,
-        "with_assists": 3,
-        "with_image": 15,
-        "with_name_ar": 15
-      }
+      "tables": []
     },
     {
       "competition_id": 565,
@@ -244,10 +244,10 @@
         "players": 15,
         "with_rating": 9,
         "with_penalties": 15,
-        "with_cards": 0,
-        "with_assists": 1,
+        "with_cards": 1,
+        "with_assists": 2,
         "with_image": 15,
-        "with_name_ar": 2
+        "with_name_ar": 1
       }
     },
     {
@@ -261,10 +261,10 @@
       "file": "scorers_627.json",
       "coverage": {
         "players": 15,
-        "with_rating": 9,
+        "with_rating": 10,
         "with_penalties": 15,
         "with_cards": 3,
-        "with_assists": 3,
+        "with_assists": 2,
         "with_image": 15,
         "with_name_ar": 3
       }
@@ -313,18 +313,10 @@
       "name_ar": "كأس الخليج العربي",
       "season": 34,
       "is_current_season": false,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_5452.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 9,
-        "with_penalties": 15,
-        "with_cards": 2,
-        "with_assists": 1,
-        "with_image": 14,
-        "with_name_ar": 0
-      }
+      "tables": []
     },
     {
       "competition_id": 5582,
@@ -343,18 +335,10 @@
       "name_ar": "كأس العالم",
       "season": 25,
       "is_current_season": false,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_5930.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 9,
-        "with_penalties": 15,
-        "with_cards": 0,
-        "with_assists": 3,
-        "with_image": 15,
-        "with_name_ar": 4
-      }
+      "tables": []
     },
     {
       "competition_id": 6196,

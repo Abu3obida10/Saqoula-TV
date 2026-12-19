@@ -1,32 +1,4 @@
 {
-  "4789396": {
-    "match_id": 115195,
-    "href": "/ksa-league/3040/match/115195/%d8%a7%d9%84%d8%ae%d9%84%d9%8a%d8%ac-%d8%a7%d9%84%d8%af%d8%b1%d8%b9%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#MC_MatcheDetails",
-    "channel": "ثمانية 2",
-    "source": "yallakora.com (صفحة مباريات اليوم)",
-    "checked_at": "2026-12-18T05:59:06.270102+02:00"
-  },
-  "4789393": {
-    "match_id": 115196,
-    "href": "/ksa-league/3040/match/115196/%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%88%d9%86-%d8%a7%d9%84%d9%81%d9%8a%d8%b5%d9%84%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a#MC_MatcheDetails",
-    "channel": "ثمانية 1",
-    "source": "yallakora.com (صفحة مباريات اليوم)",
-    "checked_at": "2026-12-18T05:59:06.270102+02:00"
-  },
-  "4886669": {
-    "match_id": null,
-    "href": null,
-    "channel": null,
-    "source": null,
-    "checked_at": "2026-12-17T22:26:25.746281+02:00"
-  },
-  "4886676": {
-    "match_id": null,
-    "href": null,
-    "channel": null,
-    "source": null,
-    "checked_at": "2026-12-18T05:59:06.270102+02:00"
-  },
   "4886674": {
     "match_id": null,
     "href": null,
@@ -41,33 +13,12 @@
     "source": null,
     "checked_at": "2026-12-18T01:46:17.787616+02:00"
   },
-  "4732588": {
-    "match_id": null,
-    "href": null,
-    "channel": null,
-    "source": null,
-    "checked_at": "2026-12-17T22:26:25.746281+02:00"
-  },
-  "4732586": {
-    "match_id": null,
-    "href": null,
-    "channel": null,
-    "source": null,
-    "checked_at": "2026-12-17T22:26:25.746281+02:00"
-  },
   "4732583": {
     "match_id": null,
     "href": null,
     "channel": null,
     "source": null,
     "checked_at": "2026-12-18T01:46:17.787616+02:00"
-  },
-  "4755309": {
-    "match_id": null,
-    "href": null,
-    "channel": null,
-    "source": null,
-    "checked_at": "2026-12-18T05:59:06.270102+02:00"
   },
   "4755300": {
     "match_id": null,
@@ -121,13 +72,6 @@
   "4804817": {
     "match_id": 112162,
     "href": "/egyptian-league/3031/match/112162/%d8%a7%d9%84%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%8a-%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a#fixture-matches",
-    "channel": null,
-    "source": null,
-    "checked_at": "2026-12-15T22:06:09.576224+02:00"
-  },
-  "4904316": {
-    "match_id": 115120,
-    "href": "/african-confederation-cup/3051/match/115120/%d8%b4%d8%a8%d8%a7%d8%a8-%d8%a8%d9%84%d9%88%d8%b2%d8%af%d8%a7%d8%af-%d8%a3%d8%b3-%d9%85%d8%a7%d9%86%d9%8a%d9%85%d8%a7-%d9%8a%d9%88%d9%86%d9%8a%d9%88%d9%86-%d8%a7%d9%84%d9%83%d9%88%d9%86%d9%81%d9%8a%d8%af%d8%b1%d8%a7%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a9#fixture-matches",
     "channel": null,
     "source": null,
     "checked_at": "2026-12-15T22:06:09.576224+02:00"
@@ -474,5 +418,40 @@
     "channel": null,
     "source": null,
     "checked_at": "2026-12-18T01:46:17.787616+02:00"
+  },
+  "4741941": {
+    "match_id": 115079,
+    "href": "/epl/3033/match/115079/%d8%a3%d8%b3%d8%aa%d9%88%d9%86-%d9%81%d9%8a%d9%84%d8%a7--%d9%84%d9%8a%d8%af%d8%b2-%d9%8a%d9%88%d9%86%d8%a7%d9%8a%d8%aa%d8%af-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a#fixture-matches",
+    "channel": null,
+    "source": null,
+    "checked_at": "2026-12-19T02:07:12.378547+02:00"
+  },
+  "4741937": {
+    "match_id": 115083,
+    "href": "/epl/3033/match/115083/%d9%81%d9%88%d9%84%d9%87%d8%a7%d9%85-%d8%a8%d8%b1%d8%a7%d9%8a%d8%aa%d9%88%d9%86-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a#fixture-matches",
+    "channel": null,
+    "source": null,
+    "checked_at": "2026-12-19T02:07:12.378547+02:00"
+  },
+  "4741938": {
+    "match_id": 115081,
+    "href": "/epl/3033/match/115081/%d8%a5%d9%8a%d9%81%d8%b1%d8%aa%d9%88%d9%86-%d8%b3%d9%86%d8%af%d8%b1%d9%84%d8%a7%d9%86%d8%af-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a#fixture-matches",
+    "channel": null,
+    "source": null,
+    "checked_at": "2026-12-19T02:07:12.378547+02:00"
+  },
+  "4741936": {
+    "match_id": 115084,
+    "href": "/epl/3033/match/115084/%d9%87%d8%a7%d9%84-%d8%b3%d9%8a%d8%aa%d9%8a-%d9%84%d9%8a%d9%81%d8%b1%d8%a8%d9%88%d9%84-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a#fixture-matches",
+    "channel": null,
+    "source": null,
+    "checked_at": "2026-12-19T02:07:12.378547+02:00"
+  },
+  "4892092": {
+    "match_id": null,
+    "href": null,
+    "channel": null,
+    "source": null,
+    "checked_at": "2026-12-19T02:07:12.378547+02:00"
   }
 }

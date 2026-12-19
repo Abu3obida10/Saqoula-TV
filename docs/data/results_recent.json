@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-18T22:50:16.825623+02:00",
+  "updated_at": "2026-12-19T02:10:45.179647+02:00",
   "window_days": 4,
-  "window_from": "2026-12-14",
-  "window_to": "2026-12-18",
+  "window_from": "2026-12-15",
+  "window_to": "2026-12-19",
   "source": "365scores.com + madrid-live worker + 365scores (details) + yallakora.com + live-feed.net + madrid-live worker (channels)",
-  "count": 65,
+  "count": 61,
   "competitions": [
     "الدوري الإيطالي",
+    "الدوري الألماني",
     "دوري أبطال أفريقيا",
+    "كأس الكونفدرالية الأفريقية",
     "الدوري السعودي",
     "دوري المؤتمر الأوروبي",
     "كأس الرابطة الإنجليزية",
     "كأس ملك إسبانيا",
     "كأس إيطاليا",
-    "الدوري المصري",
-    "الدوري الإنجليزي",
-    "الدوري الإسباني"
+    "الدوري المصري"
   ],
   "by_competition": [
     {
@@ -31,17 +31,17 @@
       "rounds": []
     },
     {
-      "competition_ar": "الدوري المصري",
-      "count": 10,
-      "rounds": [
-        11
-      ]
-    },
-    {
       "competition_ar": "الدوري السعودي",
       "count": 9,
       "rounds": [
         16
+      ]
+    },
+    {
+      "competition_ar": "الدوري المصري",
+      "count": 6,
+      "rounds": [
+        11
       ]
     },
     {
@@ -51,10 +51,16 @@
     },
     {
       "competition_ar": "الدوري الإيطالي",
-      "count": 3,
+      "count": 2,
       "rounds": [
-        15,
         16
+      ]
+    },
+    {
+      "competition_ar": "دوري أبطال أفريقيا",
+      "count": 2,
+      "rounds": [
+        3
       ]
     },
     {
@@ -63,28 +69,845 @@
       "rounds": []
     },
     {
-      "competition_ar": "دوري أبطال أفريقيا",
+      "competition_ar": "الدوري الألماني",
+      "count": 1,
+      "rounds": [
+        14
+      ]
+    },
+    {
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
       "count": 1,
       "rounds": [
         3
       ]
-    },
-    {
-      "competition_ar": "الدوري الإنجليزي",
-      "count": 1,
-      "rounds": [
-        15
-      ]
-    },
-    {
-      "competition_ar": "الدوري الإسباني",
-      "count": 1,
-      "rounds": [
-        16
-      ]
     }
   ],
   "matches": [
+    {
+      "game_id": 4732586,
+      "competition": "Serie A",
+      "competition_ar": "الدوري الإيطالي",
+      "country_ar": "إيطاليا",
+      "round": 16,
+      "stage": null,
+      "home": "Lecce",
+      "away": "Inter Milan",
+      "home_ar": "ليتشي",
+      "away_ar": "إنتر ميلان",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/246",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/224",
+      "kickoff": "2026-12-18T21:45:00+02:00",
+      "status": "finished",
+      "home_score": 1,
+      "away_score": 5,
+      "venue": "Stadio Ettore Giardiniero - Via del Mare",
+      "venue_ar": "ملعب إيتوري جياردينيرو - فيا ديل ماري",
+      "referee": "Juan Luca Sacchi",
+      "referee_ar": "خوان لوكا ساكي",
+      "attendance": null,
+      "channel": "StarzPlay",
+      "channel_ar": "ستارزبلاي",
+      "channel_en": "StarzPlay",
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "عيسى الحربين",
+      "commentator_ar": "عيسى الحربين",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 11843.0,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": null,
+          "encryption": null
+        }
+      ],
+      "goals": [
+        {
+          "minute": 15,
+          "added_time": 0,
+          "team": "away",
+          "player": "Pio Esposito",
+          "player_ar": null,
+          "assist": "Lautaro Martinez",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 17,
+          "added_time": 0,
+          "team": "away",
+          "player": "Nicolo Barella",
+          "player_ar": null,
+          "assist": "Federico Dimarco",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 43,
+          "added_time": 0,
+          "team": "away",
+          "player": "Nicolo Barella",
+          "player_ar": null,
+          "assist": "Lautaro Martinez",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 55,
+          "added_time": 0,
+          "team": "home",
+          "player": "Willem Geubbels",
+          "player_ar": null,
+          "assist": "Konan N’Dri",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 64,
+          "added_time": 0,
+          "team": "away",
+          "player": "Marcus Thuram",
+          "player_ar": null,
+          "assist": "Pio Esposito",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 83,
+          "added_time": 0,
+          "team": "away",
+          "player": "Ange-Yoan Bonny",
+          "player_ar": null,
+          "assist": "Federico Dimarco",
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
+      "cards": [
+        {
+          "minute": 88,
+          "added_time": 0,
+          "team": "away",
+          "player": "Cristian Chivu",
+          "player_ar": null,
+          "card": "yellow"
+        }
+      ],
+      "substitutions": [
+        {
+          "minute": 46,
+          "added_time": 0,
+          "team": "home",
+          "player": "Konan N’Dri",
+          "player_ar": null,
+          "with": "Amar Fatah",
+          "direction": "in"
+        },
+        {
+          "minute": 46,
+          "added_time": 0,
+          "team": "home",
+          "player": "Tiago Gabriel",
+          "player_ar": null,
+          "with": "Ali Dembélé",
+          "direction": "in"
+        },
+        {
+          "minute": 61,
+          "added_time": 0,
+          "team": "away",
+          "player": "Curtis Jones",
+          "player_ar": null,
+          "with": "Henrik Mkhitaryan",
+          "direction": "in"
+        },
+        {
+          "minute": 62,
+          "added_time": 0,
+          "team": "away",
+          "player": "Marcus Thuram",
+          "player_ar": null,
+          "with": "Lautaro Martinez",
+          "direction": "in"
+        },
+        {
+          "minute": 66,
+          "added_time": 0,
+          "team": "home",
+          "player": "Olaf Gorter",
+          "player_ar": null,
+          "with": "Lassana Coulibaly",
+          "direction": "in"
+        },
+        {
+          "minute": 76,
+          "added_time": 0,
+          "team": "home",
+          "player": "Joel Monteiro",
+          "player_ar": null,
+          "with": "Youssef Maleh",
+          "direction": "in"
+        },
+        {
+          "minute": 76,
+          "added_time": 0,
+          "team": "away",
+          "player": "Alessandro Bastoni",
+          "player_ar": null,
+          "with": "Yann Bisseck",
+          "direction": "in"
+        },
+        {
+          "minute": 76,
+          "added_time": 0,
+          "team": "away",
+          "player": "Ange-Yoan Bonny",
+          "player_ar": null,
+          "with": "Pio Esposito",
+          "direction": "in"
+        },
+        {
+          "minute": 85,
+          "added_time": 0,
+          "team": "away",
+          "player": "Leonardo Bovio",
+          "player_ar": null,
+          "with": "Djed Spence",
+          "direction": "in"
+        }
+      ],
+      "statistics": {
+        "home": {
+          "possession": 32,
+          "expected_goals": 1.71,
+          "shots": 18,
+          "shots_on_target": 8,
+          "big_chances_created": 3,
+          "corners": 8,
+          "offsides": 1,
+          "passes_completed": 245,
+          "red_cards": 0,
+          "fouls": 14,
+          "yellow_cards": 0
+        },
+        "away": {
+          "possession": 68,
+          "expected_goals": 1.89,
+          "shots": 8,
+          "shots_on_target": 7,
+          "big_chances_created": 5,
+          "corners": 1,
+          "offsides": 3,
+          "passes_completed": 643,
+          "red_cards": 0,
+          "fouls": 8,
+          "yellow_cards": 0
+        },
+        "source": "365scores.com",
+        "updated_at": "2026-12-19T02:10:46.080374+02:00"
+      },
+      "lineup": {
+        "home_formation": "5-3-2",
+        "away_formation": "3-5-2",
+        "home_starters": 11,
+        "away_starters": 11,
+        "status": "مؤكد"
+      },
+      "source": "365scores.com",
+      "details_source": "madrid-live worker + 365scores (details)",
+      "details_checked_at": "2026-12-19T02:10:45.179647+02:00"
+    },
+    {
+      "game_id": 4755309,
+      "competition": "Bundesliga",
+      "competition_ar": "الدوري الألماني",
+      "country_ar": "ألمانيا",
+      "round": 14,
+      "stage": null,
+      "home": "Bayern Munich",
+      "away": "Werder Bremen",
+      "home_ar": "بايرن ميونخ",
+      "away_ar": "فيردر بريمن",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/331",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/332",
+      "kickoff": "2026-12-18T21:30:00+02:00",
+      "status": "finished",
+      "home_score": 2,
+      "away_score": 0,
+      "venue": "Allianz Arena",
+      "venue_ar": "أليانز أرينا",
+      "referee": "T. Gerach",
+      "referee_ar": "تي جيراش",
+      "attendance": null,
+      "channel": "MBC شاهد",
+      "channel_ar": "MBC شاهد",
+      "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": "عصام عبده",
+      "commentator_ar": "عصام عبده",
+      "satellites": [
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12673.0,
+          "polarity": "V",
+          "symbol_rate": 30000,
+          "fec": null,
+          "encryption": null
+        }
+      ],
+      "goals": [
+        {
+          "minute": 13,
+          "added_time": 0,
+          "team": "home",
+          "player": "Luis Diaz",
+          "player_ar": null,
+          "assist": "Alphonso Davies",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 66,
+          "added_time": 0,
+          "team": "home",
+          "player": "Dayot Upamecano",
+          "player_ar": null,
+          "assist": "Tom Bischof",
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
+      "cards": [],
+      "substitutions": [
+        {
+          "minute": 68,
+          "added_time": 0,
+          "team": "away",
+          "player": "Paul Erevbenagie",
+          "player_ar": null,
+          "with": "Justin Njinmah",
+          "direction": "in"
+        },
+        {
+          "minute": 75,
+          "added_time": 0,
+          "team": "home",
+          "player": "Noah Codjo-Evora",
+          "player_ar": null,
+          "with": "Serge Gnabry",
+          "direction": "in"
+        },
+        {
+          "minute": 81,
+          "added_time": 0,
+          "team": "home",
+          "player": "Bara Sapoko Ndiaye",
+          "player_ar": null,
+          "with": "Lennart Karl",
+          "direction": "in"
+        },
+        {
+          "minute": 85,
+          "added_time": 0,
+          "team": "home",
+          "player": "Hiroki Ito",
+          "player_ar": null,
+          "with": "Alphonso Davies",
+          "direction": "in"
+        },
+        {
+          "minute": 86,
+          "added_time": 0,
+          "team": "away",
+          "player": "Felix Agu",
+          "player_ar": null,
+          "with": "Arthur",
+          "direction": "in"
+        },
+        {
+          "minute": 86,
+          "added_time": 0,
+          "team": "away",
+          "player": "Chuki",
+          "player_ar": null,
+          "with": "Eren Dinkci",
+          "direction": "in"
+        }
+      ],
+      "statistics": {
+        "home": {
+          "possession": 64,
+          "expected_goals": 2.22,
+          "shots": 19,
+          "shots_on_target": 9,
+          "big_chances_created": 3,
+          "corners": 8,
+          "offsides": 1,
+          "passes_completed": 720,
+          "red_cards": 0,
+          "fouls": 3,
+          "yellow_cards": 0
+        },
+        "away": {
+          "possession": 36,
+          "expected_goals": 0.99,
+          "shots": 7,
+          "shots_on_target": 4,
+          "big_chances_created": 1,
+          "corners": 1,
+          "offsides": 0,
+          "passes_completed": 371,
+          "red_cards": 0,
+          "fouls": 4,
+          "yellow_cards": 0
+        },
+        "source": "365scores.com",
+        "updated_at": "2026-12-19T02:10:46.169572+02:00"
+      },
+      "lineup": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "3-5-1-1",
+        "home_starters": 11,
+        "away_starters": 11,
+        "status": "مؤكد"
+      },
+      "source": "365scores.com",
+      "details_source": "madrid-live worker + 365scores (details)",
+      "details_checked_at": "2026-12-19T02:10:45.179647+02:00"
+    },
+    {
+      "game_id": 4886676,
+      "competition": "CAF Champions League - Group Stage",
+      "competition_ar": "دوري أبطال أفريقيا",
+      "country_ar": "أفريقيا",
+      "round": 3,
+      "stage": "Group Stage",
+      "home": "Esperance ST",
+      "away": "Petro Luanda",
+      "home_ar": "الترجي التونسي",
+      "away_ar": "بترو أتلتيكو",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8235",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/11284",
+      "kickoff": "2026-12-18T21:00:00+02:00",
+      "status": "finished",
+      "home_score": 4,
+      "away_score": 3,
+      "venue": "Stade Olympique Hammadi Agrebi",
+      "venue_ar": "استاد حمادي العقربي",
+      "referee": "Alhadi Allaou Mahamat",
+      "referee_ar": "الهادي علاو محمد",
+      "attendance": null,
+      "channel": null,
+      "channel_ar": null,
+      "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": null,
+      "commentator_ar": null,
+      "satellites": [],
+      "goals": [
+        {
+          "minute": 5,
+          "added_time": 0,
+          "team": "home",
+          "player": "Imad Faraj",
+          "player_ar": null,
+          "assist": "Lucas Ribeiro",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 20,
+          "added_time": 0,
+          "team": "home",
+          "player": "Lucas Ribeiro",
+          "player_ar": null,
+          "assist": "Youcef Belaili",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 45,
+          "added_time": 1,
+          "team": "home",
+          "player": "Youcef Belaili",
+          "player_ar": null,
+          "assist": "Imad Faraj",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 45,
+          "added_time": 3,
+          "team": "away",
+          "player": "Jonathan Rubio Toro",
+          "player_ar": null,
+          "assist": "Tiago Reis",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 47,
+          "added_time": 0,
+          "team": "away",
+          "player": "Jonathan Rubio Toro",
+          "player_ar": null,
+          "assist": null,
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 50,
+          "added_time": 0,
+          "team": "away",
+          "player": "Tiago Reis",
+          "player_ar": null,
+          "assist": "Ilídio",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 88,
+          "added_time": 0,
+          "team": "home",
+          "player": "Hazem Mastouri",
+          "player_ar": null,
+          "assist": "Mohamed Dräger",
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
+      "cards": [
+        {
+          "minute": 19,
+          "added_time": 0,
+          "team": "home",
+          "player": "Raed Chikhaoui",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 90,
+          "added_time": 6,
+          "team": "home",
+          "player": "Imad Faraj",
+          "player_ar": null,
+          "card": "yellow"
+        }
+      ],
+      "substitutions": [
+        {
+          "minute": 46,
+          "added_time": 0,
+          "team": "away",
+          "player": "Tiago Azulão",
+          "player_ar": null,
+          "with": "Deybi Flores",
+          "direction": "in"
+        },
+        {
+          "minute": 73,
+          "added_time": 0,
+          "team": "away",
+          "player": "Depú",
+          "player_ar": null,
+          "with": "Tiago Reis",
+          "direction": "in"
+        },
+        {
+          "minute": 74,
+          "added_time": 0,
+          "team": "home",
+          "player": "Hazem Mastouri",
+          "player_ar": null,
+          "with": "Youcef Belaili",
+          "direction": "in"
+        },
+        {
+          "minute": 74,
+          "added_time": 0,
+          "team": "home",
+          "player": "Elies Araar Fernandez",
+          "player_ar": null,
+          "with": "Adem Alilet",
+          "direction": "in"
+        },
+        {
+          "minute": 81,
+          "added_time": 0,
+          "team": "home",
+          "player": "Moez Ben Haj Ali",
+          "player_ar": null,
+          "with": "Abdramane Konaté",
+          "direction": "in"
+        },
+        {
+          "minute": 81,
+          "added_time": 0,
+          "team": "away",
+          "player": "Ruben Aderito",
+          "player_ar": null,
+          "with": "Ilídio",
+          "direction": "in"
+        },
+        {
+          "minute": 89,
+          "added_time": 0,
+          "team": "away",
+          "player": "Mário Balbúrdia",
+          "player_ar": null,
+          "with": "Jonathan Rubio Toro",
+          "direction": "in"
+        },
+        {
+          "minute": 90,
+          "added_time": 2,
+          "team": "home",
+          "player": "Hamza Rafia",
+          "player_ar": null,
+          "with": "Hadj Mahmoud",
+          "direction": "in"
+        },
+        {
+          "minute": 90,
+          "added_time": 3,
+          "team": "home",
+          "player": "Khalil Guenichi",
+          "player_ar": null,
+          "with": "Lucas Ribeiro",
+          "direction": "in"
+        }
+      ],
+      "statistics": {
+        "home": {
+          "possession": 52,
+          "expected_goals": 1.93,
+          "shots": 14,
+          "shots_on_target": 6,
+          "big_chances_created": 6,
+          "corners": 3,
+          "offsides": 1,
+          "passes_completed": 387,
+          "red_cards": 0,
+          "fouls": 11,
+          "yellow_cards": 2
+        },
+        "away": {
+          "possession": 48,
+          "expected_goals": 0.92,
+          "shots": 7,
+          "shots_on_target": 4,
+          "big_chances_created": 2,
+          "corners": 3,
+          "offsides": 0,
+          "passes_completed": 351,
+          "red_cards": 0,
+          "fouls": 14,
+          "yellow_cards": 0
+        },
+        "source": "365scores.com",
+        "updated_at": "2026-12-19T02:10:46.252163+02:00"
+      },
+      "lineup": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-4-2",
+        "home_starters": 11,
+        "away_starters": 11,
+        "status": "مؤكد"
+      },
+      "source": "365scores.com",
+      "details_source": "madrid-live worker + 365scores (details)",
+      "details_checked_at": "2026-12-19T02:10:45.179647+02:00"
+    },
+    {
+      "game_id": 4904316,
+      "competition": "CAF Confederation Cup",
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "country_ar": "أفريقيا",
+      "round": 3,
+      "stage": null,
+      "home": "CR Belouizdad",
+      "away": "As Maniema Union",
+      "home_ar": "شباب بلوزداد",
+      "away_ar": "أس مانيما يونيون",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8225",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/50818",
+      "kickoff": "2026-12-18T21:00:00+02:00",
+      "status": "finished",
+      "home_score": 2,
+      "away_score": 0,
+      "venue": "Stade de Nelson Mandela",
+      "venue_ar": "ملعب نيلسون مانديلا",
+      "referee": "Antsino Twanyanyukwa",
+      "referee_ar": "أنتسينو توانانيوكوا",
+      "attendance": null,
+      "channel": null,
+      "channel_ar": null,
+      "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
+      "commentator": null,
+      "commentator_ar": null,
+      "satellites": [],
+      "goals": [
+        {
+          "minute": 45,
+          "added_time": 6,
+          "team": "home",
+          "player": "Yousri Bouzok",
+          "player_ar": null,
+          "assist": null,
+          "penalty": true,
+          "own_goal": false
+        },
+        {
+          "minute": 68,
+          "added_time": 0,
+          "team": "home",
+          "player": "Mohamed Ali Ben Hammouda",
+          "player_ar": null,
+          "assist": "Yousri Bouzok",
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
+      "cards": [
+        {
+          "minute": 17,
+          "added_time": 0,
+          "team": "away",
+          "player": "Edouard Apakati",
+          "player_ar": null,
+          "card": "yellow"
+        }
+      ],
+      "substitutions": [
+        {
+          "minute": 64,
+          "added_time": 0,
+          "team": "home",
+          "player": "Djaber Kaassis",
+          "player_ar": null,
+          "with": "Kouceila Boualia",
+          "direction": "in"
+        },
+        {
+          "minute": 69,
+          "added_time": 0,
+          "team": "away",
+          "player": "Barclet Bakadi",
+          "player_ar": null,
+          "with": "Clément Pitroipa",
+          "direction": "in"
+        },
+        {
+          "minute": 69,
+          "added_time": 0,
+          "team": "away",
+          "player": "Souleymane Kane",
+          "player_ar": null,
+          "with": "Obed Mbala Titan",
+          "direction": "in"
+        },
+        {
+          "minute": 73,
+          "added_time": 0,
+          "team": "home",
+          "player": "Chouaib Keddad",
+          "player_ar": null,
+          "with": "Sofiane Bouchar",
+          "direction": "in"
+        },
+        {
+          "minute": 73,
+          "added_time": 0,
+          "team": "home",
+          "player": "Benahmed Bendahmane",
+          "player_ar": null,
+          "with": "Farid El Mellali",
+          "direction": "in"
+        },
+        {
+          "minute": 83,
+          "added_time": 0,
+          "team": "away",
+          "player": "A. Djakalé",
+          "player_ar": null,
+          "with": "Exaucia Moanda Kia Moanda",
+          "direction": "in"
+        },
+        {
+          "minute": 87,
+          "added_time": 0,
+          "team": "home",
+          "player": "Bilal Boukerchaoui",
+          "player_ar": null,
+          "with": "Abdelmalek Kelaleche",
+          "direction": "in"
+        },
+        {
+          "minute": 87,
+          "added_time": 0,
+          "team": "home",
+          "player": "Haithem Elkouacher",
+          "player_ar": null,
+          "with": "Youcef Amine Laouafi",
+          "direction": "in"
+        },
+        {
+          "minute": 88,
+          "added_time": 0,
+          "team": "away",
+          "player": "Andy Junior Magagula",
+          "player_ar": null,
+          "with": "Israël Mudiayi Ekofo",
+          "direction": "in"
+        }
+      ],
+      "statistics": {
+        "home": {
+          "possession": 69,
+          "shots": 12,
+          "shots_on_target": 2,
+          "big_chances_created": 0,
+          "corners": 6,
+          "offsides": 4,
+          "passes_completed": 458,
+          "red_cards": 0,
+          "fouls": 14,
+          "yellow_cards": 0
+        },
+        "away": {
+          "possession": 31,
+          "shots": 4,
+          "shots_on_target": 2,
+          "big_chances_created": 0,
+          "corners": 0,
+          "offsides": 3,
+          "passes_completed": 161,
+          "red_cards": 0,
+          "fouls": 20,
+          "yellow_cards": 1
+        },
+        "source": "365scores.com",
+        "updated_at": "2026-12-19T02:10:46.343057+02:00"
+      },
+      "lineup": {
+        "home_formation": "4-3-3",
+        "away_formation": "4-2-3-1",
+        "home_starters": 11,
+        "away_starters": 11,
+        "status": "مؤكد"
+      },
+      "source": "365scores.com",
+      "details_source": "madrid-live worker + 365scores (details)",
+      "details_checked_at": "2026-12-19T02:10:45.179647+02:00"
+    },
     {
       "game_id": 4732588,
       "competition": "Serie A",
@@ -106,238 +929,29 @@
       "venue_ar": "ملعب بينيتو ستيربي",
       "referee": "Simone Sozza",
       "referee_ar": "سيموني سوزا",
-      "channel": "Starz Play App",
+      "attendance": null,
+      "channel": "StarzPlay",
       "channel_ar": "تطبيق ستارز بلاي",
-      "channel_en": null,
+      "channel_en": "StarzPlay",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالله السعدي",
       "commentator_ar": "عبدالله السعدي",
       "satellites": [
-        {
-          "satellite": "Eutelsat 16D",
-          "position": "16.0E",
-          "frequency": 10721.0,
-          "polarity": "H",
-          "symbol_rate": 30000,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Irdeto 2VideoGuard",
-          "service_name": null,
-          "transponder_id": "eutelsat-16d-107210h",
-          "primary": true
-        },
-        {
-          "satellite": "Hispasat 30W-5",
-          "position": "30.0W",
-          "frequency": 12398.8,
-          "polarity": "H",
-          "symbol_rate": 27500,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Nagravision 3",
-          "service_name": null,
-          "transponder_id": "hispasat-30w-5-123988h",
-          "primary": true
-        },
-        {
-          "satellite": "Thor 6",
-          "position": "0.8W",
-          "frequency": 12687.3,
-          "polarity": "H",
-          "symbol_rate": 27500,
-          "fec": "3/4",
-          "standard": "DVB-S",
-          "encryption": "encrypted",
-          "service_name": "Digi Sport 2",
-          "transponder_id": "intelsat-10-02-126873h",
-          "primary": true
-        },
         {
           "satellite": "Hot Bird 13F",
           "position": "13.0E",
           "frequency": 10796.0,
           "polarity": "V",
           "symbol_rate": 27500,
-          "fec": "5/6",
-          "standard": null,
-          "encryption": "Conax Irdeto 2 Mediaguard 3 Nagravision 3 Viaccess 3.0",
-          "service_name": "Eleven Sports 1 HD",
-          "transponder_id": "hot-bird-13g-107958v",
-          "primary": true
-        },
-        {
-          "satellite": "Thor 6",
-          "position": "0.8W",
-          "frequency": 12475.8,
-          "polarity": "H",
-          "symbol_rate": 30000,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "encrypted",
-          "service_name": null,
-          "transponder_id": null,
-          "primary": true
-        },
-        {
-          "satellite": "Hot Bird 13F",
-          "position": "13.0E",
-          "frequency": 11938.4,
-          "polarity": "H",
-          "symbol_rate": 30000,
-          "fec": "5/6",
-          "standard": "DVB-S2",
-          "encryption": "Irdeto 2",
-          "service_name": "Magenta Sport 5",
-          "transponder_id": "hot-bird-13f-119384h",
-          "primary": true
-        },
-        {
-          "satellite": "Thor 6",
-          "position": "0.8W",
-          "frequency": 11958.0,
-          "polarity": "V",
-          "symbol_rate": 28000,
-          "fec": "7/8",
-          "standard": "DVB-S",
-          "encryption": "ConaxCryptoworksIrdeto 2Nagravision 3",
-          "service_name": "Match4",
-          "transponder_id": "thor-6-119580v",
-          "primary": true
-        },
-        {
-          "satellite": "Hot Bird 13G",
-          "position": "13.0E",
-          "frequency": 12666.5,
-          "polarity": "V",
-          "symbol_rate": 27500,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "encrypted",
-          "service_name": "MAX Sport 3 HD",
-          "transponder_id": "hot-bird-13f-126665v",
-          "primary": true
-        },
-        {
-          "satellite": "Hellas Sat 3",
-          "position": "39.0E",
-          "frequency": 12156.3,
-          "polarity": "H",
-          "symbol_rate": 30000,
-          "fec": "5/6",
-          "standard": "DVB-S2",
-          "encryption": "encrypted",
-          "service_name": null,
-          "transponder_id": null,
-          "primary": false
-        },
-        {
-          "satellite": "Thor 6",
-          "position": "0.8W",
-          "frequency": 12723.3,
-          "polarity": "H",
-          "symbol_rate": 27500,
-          "fec": "3/4",
-          "standard": "DVB-S",
-          "encryption": "encrypted",
-          "service_name": "Prima Sport 2",
-          "transponder_id": "intelsat-10-02-127233h",
-          "primary": true
-        },
-        {
-          "satellite": "Hellas Sat 3",
-          "position": "39.0E",
-          "frequency": 12565.6,
-          "polarity": "V",
-          "symbol_rate": 30000,
-          "fec": "7/8",
-          "standard": "DVB-S",
-          "encryption": "encrypted",
-          "service_name": null,
-          "transponder_id": null,
-          "primary": false
-        },
-        {
-          "satellite": "Hot Bird 13G",
-          "position": "13.0E",
-          "frequency": 11957.3,
-          "polarity": "V",
-          "symbol_rate": 27500,
-          "fec": "3/4",
-          "standard": "DVB-S",
-          "encryption": "encrypted",
-          "service_name": "Sky Sport Calcio HD",
-          "transponder_id": "hot-bird-13f-119573v",
-          "primary": true
-        },
-        {
-          "satellite": "Hispasat 30W-5",
-          "position": "30.0W",
-          "frequency": 12360.3,
-          "polarity": "H",
-          "symbol_rate": 27500,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Nagravision 3",
-          "service_name": "Sport TV 1 HD",
-          "transponder_id": "hispasat-30w-5-123603h",
-          "primary": true
-        },
-        {
-          "satellite": "Eutelsat 16D",
-          "position": "16.0E",
-          "frequency": 11231.3,
-          "polarity": "V",
-          "symbol_rate": 42000,
-          "fec": "5/6",
-          "standard": "DVB-S2",
-          "encryption": "Irdeto 2VideoGuard",
-          "service_name": "Sport TV 1",
-          "transponder_id": "eutelsat-16d-112313v",
-          "primary": false
-        },
-        {
-          "satellite": "Thor 6",
-          "position": "0.8W",
-          "frequency": 10778.3,
-          "polarity": "H",
-          "symbol_rate": 25000,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "ConaxNagravision 3VideoGuard",
-          "service_name": "TV4 Sportkanalen HD",
-          "transponder_id": "thor-6-107783h",
-          "primary": true
-        },
-        {
-          "satellite": "Eutelsat 16D",
-          "position": "16.0E",
-          "frequency": 10804.0,
-          "polarity": "H",
-          "symbol_rate": 29950,
-          "fec": "2/3",
-          "standard": "DVB-S2",
-          "encryption": "encrypted",
-          "service_name": "Tring Sport 1 HD",
-          "transponder_id": "eutelsat-16d-108040h",
-          "primary": true
-        },
-        {
-          "satellite": "Astra 3C",
-          "position": "23.5E",
-          "frequency": 12129.1,
-          "polarity": "V",
-          "symbol_rate": 29900,
-          "fec": "3/4",
-          "standard": "DVB-S2",
-          "encryption": "Mediaguard 3 Nagravision 3 Viaccess 5.0",
-          "service_name": "Ziggo Sport 2",
-          "transponder_id": "astra-3c-121291v",
-          "primary": true
+          "fec": null,
+          "encryption": null
         }
       ],
       "goals": [
         {
           "minute": 29,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Fisayo Dele-Bashiru",
           "player_ar": null,
@@ -347,7 +961,7 @@
         },
         {
           "minute": 44,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Gustav Isaksen",
           "player_ar": null,
@@ -357,7 +971,7 @@
         },
         {
           "minute": 46,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Nicolo Rovella",
           "player_ar": null,
@@ -367,7 +981,7 @@
         },
         {
           "minute": 55,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Nicolo Rovella",
           "player_ar": null,
@@ -377,7 +991,7 @@
         },
         {
           "minute": 63,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Mattia Zaccagni",
           "player_ar": null,
@@ -387,7 +1001,7 @@
         },
         {
           "minute": 64,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Davide Frattesi",
           "player_ar": null,
@@ -397,7 +1011,7 @@
         },
         {
           "minute": 82,
-          "added_time": null,
+          "added_time": 0,
           "team": "home",
           "player": "Antonio Raimondo",
           "player_ar": null,
@@ -407,7 +1021,7 @@
         },
         {
           "minute": 86,
-          "added_time": null,
+          "added_time": 0,
           "team": "home",
           "player": "Romano Schmid",
           "player_ar": null,
@@ -416,9 +1030,170 @@
           "own_goal": false
         }
       ],
-      "cards": [],
-      "substitutions": [],
-      "statistics": null,
+      "cards": [
+        {
+          "minute": 8,
+          "added_time": 0,
+          "team": "home",
+          "player": "Tomas Bobcek",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 10,
+          "added_time": 0,
+          "team": "away",
+          "player": "Mattia Zaccagni",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 37,
+          "added_time": 0,
+          "team": "away",
+          "player": "Romano Floriani",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 58,
+          "added_time": 0,
+          "team": "away",
+          "player": "Manuel Lazzari",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 58,
+          "added_time": 0,
+          "team": "home",
+          "player": "Giorgio Cittadini",
+          "player_ar": null,
+          "card": "yellow"
+        }
+      ],
+      "substitutions": [
+        {
+          "minute": 48,
+          "added_time": 0,
+          "team": "away",
+          "player": "Davide Frattesi",
+          "player_ar": null,
+          "with": "Fisayo Dele-Bashiru",
+          "direction": "in"
+        },
+        {
+          "minute": 48,
+          "added_time": 0,
+          "team": "away",
+          "player": "Manuel Lazzari",
+          "player_ar": null,
+          "with": "Romano Floriani",
+          "direction": "in"
+        },
+        {
+          "minute": 56,
+          "added_time": 0,
+          "team": "home",
+          "player": "Alessio Zerbin",
+          "player_ar": null,
+          "with": "Gabriele Bracaglia",
+          "direction": "in"
+        },
+        {
+          "minute": 56,
+          "added_time": 0,
+          "team": "home",
+          "player": "Antonio Raimondo",
+          "player_ar": null,
+          "with": "Giorgi Kvernadze",
+          "direction": "in"
+        },
+        {
+          "minute": 65,
+          "added_time": 0,
+          "team": "away",
+          "player": "Andrea Pinamonti",
+          "player_ar": null,
+          "with": "Mattia Zaccagni",
+          "direction": "in"
+        },
+        {
+          "minute": 65,
+          "added_time": 0,
+          "team": "away",
+          "player": "Matteo Cancellieri",
+          "player_ar": null,
+          "with": "Gustav Isaksen",
+          "direction": "in"
+        },
+        {
+          "minute": 67,
+          "added_time": 0,
+          "team": "home",
+          "player": "Enzo Tchato",
+          "player_ar": null,
+          "with": "Farès Ghedjemis",
+          "direction": "in"
+        },
+        {
+          "minute": 67,
+          "added_time": 0,
+          "team": "home",
+          "player": "Anouar El Azzouzi",
+          "player_ar": null,
+          "with": "Giacomo Calò",
+          "direction": "in"
+        },
+        {
+          "minute": 76,
+          "added_time": 0,
+          "team": "home",
+          "player": "Aleksa Terzić",
+          "player_ar": null,
+          "with": "Tomas Bobcek",
+          "direction": "in"
+        },
+        {
+          "minute": 76,
+          "added_time": 0,
+          "team": "away",
+          "player": "Albert Gudmundsson",
+          "player_ar": null,
+          "with": "Tijanni Noslin",
+          "direction": "in"
+        }
+      ],
+      "statistics": {
+        "home": {
+          "possession": 49,
+          "expected_goals": 2.69,
+          "shots": 21,
+          "shots_on_target": 8,
+          "big_chances_created": 2,
+          "corners": 5,
+          "offsides": 2,
+          "passes_completed": 286,
+          "red_cards": 0,
+          "fouls": 13,
+          "yellow_cards": 2
+        },
+        "away": {
+          "possession": 51,
+          "expected_goals": 2.81,
+          "shots": 17,
+          "shots_on_target": 9,
+          "big_chances_created": 6,
+          "corners": 4,
+          "offsides": 0,
+          "passes_completed": 302,
+          "red_cards": 0,
+          "fouls": 10,
+          "yellow_cards": 3
+        },
+        "source": "365scores.com",
+        "updated_at": "2026-12-19T02:10:46.425901+02:00"
+      },
       "lineup": {
         "home_formation": "4-2-3-1",
         "away_formation": "4-3-3",
@@ -427,8 +1202,8 @@
         "status": "مؤكد"
       },
       "source": "365scores.com",
-      "details_source": "game_details.json",
-      "details_checked_at": "2026-12-18T22:44:59.204775+02:00",
+      "details_source": "madrid-live worker + 365scores (details)",
+      "details_checked_at": "2026-12-19T02:10:45.179647+02:00",
       "channels": [
         {
           "name": "Starz Play App",
@@ -441,8 +1216,7 @@
           "satellites": [],
           "sources": []
         }
-      ],
-      "summary_text": "فاز لاتسيو على فروزينوني 6-2 — الأهداف: Fisayo Dele-Bashiru (29') لاتسيو، Gustav Isaksen (44') لاتسيو، Nicolo Rovella (46') لاتسيو، Nicolo Rovella (55') لاتسيو، Mattia Zaccagni (63') لاتسيو، Davide Frattesi (64') لاتسيو، Antonio Raimondo (82' ض.ج) فروزينوني، Romano Schmid (86') فروزينوني"
+      ]
     },
     {
       "game_id": 4886669,
@@ -465,69 +1239,47 @@
       "venue_ar": "استاد 30 يونيو",
       "referee": "Jean-Jacques Ngambo Ndala",
       "referee_ar": "جان جاك نجامبو ندالا",
-      "channel": "beIN SPORTS 1",
+      "attendance": null,
+      "channel": "بي إن سبورت 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "جواد بدة",
       "commentator_ar": "جواد بدة",
       "satellites": [
         {
-          "satellite": "Eutelsat 8 West B",
-          "position": "8.0W",
-          "frequency": 11013.0,
-          "polarity": "H",
-          "symbol_rate": 27500,
-          "fec": "2/3",
-          "standard": "DVB-S2 8PSK",
-          "encryption": "encrypted",
-          "service_name": "beIN Sports 1 HD",
-          "transponder_id": "eutelsat-8-west-b-110128h",
-          "primary": true
-        },
-        {
-          "satellite": "Astra 1N",
-          "position": "19.2E",
-          "frequency": 12168.7,
-          "polarity": "V",
-          "symbol_rate": 29700,
-          "fec": "2/3",
-          "standard": "DVB-S2",
-          "encryption": "Nagravision 3 Viaccess 4.0",
-          "service_name": "BeIN Sport 1 HD",
-          "transponder_id": "astra-1n-121687v",
-          "primary": false
-        },
-        {
           "satellite": "Es'hail-2",
           "position": "26.0E",
-          "frequency": 10810.0,
+          "frequency": 10810,
           "polarity": "H",
           "symbol_rate": 27500,
           "fec": "2/3",
-          "standard": "DVB-S2 8PSK",
-          "encryption": "encrypted",
-          "service_name": "beIN Sports 1 HD",
-          "transponder_id": "es-hail-2-108100h",
-          "primary": false
+          "encryption": "encrypted"
+        },
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "encryption": "encrypted"
         },
         {
           "satellite": "Eutelsat 7 West A",
           "position": "7.3W",
-          "frequency": 12245.2,
+          "frequency": 12245,
           "polarity": "V",
           "symbol_rate": 27500,
           "fec": "2/3",
-          "standard": "DVB-S2 8PSK",
-          "encryption": "encrypted",
-          "service_name": "BeIN Sport 1 HD",
-          "transponder_id": "eutelsat-7-west-a-122452v",
-          "primary": false
+          "encryption": "encrypted"
         }
       ],
       "goals": [
         {
           "minute": 12,
-          "added_time": null,
+          "added_time": 0,
           "team": "home",
           "player": "Ahmed Samy",
           "player_ar": null,
@@ -537,7 +1289,7 @@
         },
         {
           "minute": 30,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Ahmed Moctar",
           "player_ar": null,
@@ -546,9 +1298,127 @@
           "own_goal": false
         }
       ],
-      "cards": [],
-      "substitutions": [],
-      "statistics": null,
+      "cards": [
+        {
+          "minute": 34,
+          "added_time": 0,
+          "team": "home",
+          "player": "El Karti",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 34,
+          "added_time": 0,
+          "team": "home",
+          "player": "Mohamed Chibi",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 45,
+          "added_time": 0,
+          "team": "away",
+          "player": "Ahmed M'Bracek",
+          "player_ar": null,
+          "card": "yellow"
+        }
+      ],
+      "substitutions": [
+        {
+          "minute": 70,
+          "added_time": 0,
+          "team": "home",
+          "player": "Ahmed Abdelkader",
+          "player_ar": null,
+          "with": "Mostafa Fathi",
+          "direction": "in"
+        },
+        {
+          "minute": 71,
+          "added_time": 0,
+          "team": "home",
+          "player": "Ewerton",
+          "player_ar": null,
+          "with": "Mostafa Ziko",
+          "direction": "in"
+        },
+        {
+          "minute": 71,
+          "added_time": 0,
+          "team": "home",
+          "player": "Hamed Hamdan",
+          "player_ar": null,
+          "with": "El Karti",
+          "direction": "in"
+        },
+        {
+          "minute": 78,
+          "added_time": 0,
+          "team": "home",
+          "player": "Youssef Ibrahim Obama",
+          "player_ar": null,
+          "with": "Nasser Maher",
+          "direction": "in"
+        },
+        {
+          "minute": 83,
+          "added_time": 0,
+          "team": "home",
+          "player": "Ahmed Atef Otta",
+          "player_ar": null,
+          "with": "Mohanad Lasheen",
+          "direction": "in"
+        },
+        {
+          "minute": 85,
+          "added_time": 0,
+          "team": "away",
+          "player": "Ansumana Samura",
+          "player_ar": null,
+          "with": "Ahmed Moctar",
+          "direction": "in"
+        },
+        {
+          "minute": 90,
+          "added_time": 1,
+          "team": "away",
+          "player": "Haman Mandjan",
+          "player_ar": null,
+          "with": "Adama Coulibaly",
+          "direction": "in"
+        }
+      ],
+      "statistics": {
+        "home": {
+          "possession": 69,
+          "expected_goals": 0.71,
+          "shots": 12,
+          "shots_on_target": 3,
+          "big_chances_created": 3,
+          "corners": 8,
+          "offsides": 2,
+          "passes_completed": 480,
+          "red_cards": 0,
+          "fouls": 10,
+          "yellow_cards": 2
+        },
+        "away": {
+          "possession": 31,
+          "expected_goals": 1.2,
+          "shots": 11,
+          "shots_on_target": 4,
+          "big_chances_created": 1,
+          "corners": 2,
+          "offsides": 1,
+          "passes_completed": 192,
+          "red_cards": 0,
+          "fouls": 7,
+          "yellow_cards": 1
+        },
+        "source": "365scores.com",
+        "updated_at": "2026-12-19T02:10:46.517750+02:00"
+      },
       "lineup": {
         "home_formation": "4-2-3-1",
         "away_formation": "4-4-2",
@@ -557,8 +1427,8 @@
         "status": "مؤكد"
       },
       "source": "365scores.com",
-      "details_source": "game_details.json",
-      "details_checked_at": "2026-12-18T22:44:59.204775+02:00",
+      "details_source": "madrid-live worker + 365scores (details)",
+      "details_checked_at": "2026-12-19T02:10:45.179647+02:00",
       "channels": [
         {
           "name": "beIN SPORTS 1",
@@ -630,8 +1500,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل بيراميدز مع الهلال السوداني 1-1 — الأهداف: Ahmed Samy (12') بيراميدز، Ahmed Moctar (30') الهلال السوداني"
+      ]
     },
     {
       "game_id": 4789393,
@@ -654,9 +1523,12 @@
       "venue_ar": "مدينة الملك عبدالله الرياضية",
       "referee": "Abdulsamad Bakri",
       "referee_ar": "عبد الصمد بكري",
+      "attendance": null,
       "channel": "ثمانية 1",
       "channel_ar": "ثمانية 1",
       "channel_en": "Thmanyah.1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -690,7 +1562,7 @@
       "goals": [
         {
           "minute": 45,
-          "added_time": null,
+          "added_time": 1,
           "team": "home",
           "player": "Younes El Bahraoui",
           "player_ar": null,
@@ -700,7 +1572,7 @@
         },
         {
           "minute": 49,
-          "added_time": null,
+          "added_time": 0,
           "team": "home",
           "player": "Younes El Bahraoui",
           "player_ar": null,
@@ -709,9 +1581,144 @@
           "own_goal": false
         }
       ],
-      "cards": [],
-      "substitutions": [],
-      "statistics": null,
+      "cards": [
+        {
+          "minute": 12,
+          "added_time": 0,
+          "team": "away",
+          "player": "Jaime Seoane",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 15,
+          "added_time": 0,
+          "team": "home",
+          "player": "Faris Al-Ghamdi",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 51,
+          "added_time": 0,
+          "team": "home",
+          "player": "Parfait Guiagon",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 52,
+          "added_time": 0,
+          "team": "home",
+          "player": "Bassam Al-Hurayji",
+          "player_ar": null,
+          "card": "red"
+        }
+      ],
+      "substitutions": [
+        {
+          "minute": 26,
+          "added_time": 0,
+          "team": "away",
+          "player": "Abdullah Al-Mogren",
+          "player_ar": null,
+          "with": "Christian Bassogog",
+          "direction": "in"
+        },
+        {
+          "minute": 26,
+          "added_time": 0,
+          "team": "away",
+          "player": "Abdullah Bin Subayt",
+          "player_ar": null,
+          "with": "Andrei Girotto",
+          "direction": "in"
+        },
+        {
+          "minute": 58,
+          "added_time": 0,
+          "team": "home",
+          "player": "Nasser Al-Haleel",
+          "player_ar": null,
+          "with": "Parfait Guiagon",
+          "direction": "in"
+        },
+        {
+          "minute": 76,
+          "added_time": 0,
+          "team": "away",
+          "player": "Yousef Al Shammari",
+          "player_ar": null,
+          "with": "Abdulaziz Al-Bishi",
+          "direction": "in"
+        },
+        {
+          "minute": 76,
+          "added_time": 0,
+          "team": "away",
+          "player": "Abdulrahman Al-Shereaf",
+          "player_ar": null,
+          "with": "Jaime Seoane",
+          "direction": "in"
+        },
+        {
+          "minute": 79,
+          "added_time": 0,
+          "team": "home",
+          "player": "Marin Petkov",
+          "player_ar": null,
+          "with": "Mohammed Al Kuwaykibi",
+          "direction": "in"
+        },
+        {
+          "minute": 83,
+          "added_time": 0,
+          "team": "away",
+          "player": "Hussain Al-Zarie",
+          "player_ar": null,
+          "with": "Mohammed Al Shanqiti",
+          "direction": "in"
+        },
+        {
+          "minute": 87,
+          "added_time": 0,
+          "team": "home",
+          "player": "Nedim Bajrami",
+          "player_ar": null,
+          "with": "Younes El Bahraoui",
+          "direction": "in"
+        }
+      ],
+      "statistics": {
+        "home": {
+          "possession": 44,
+          "expected_goals": 1.07,
+          "shots": 9,
+          "shots_on_target": 3,
+          "big_chances_created": 2,
+          "corners": 4,
+          "offsides": 0,
+          "passes_completed": 302,
+          "red_cards": 1,
+          "fouls": 18,
+          "yellow_cards": 2
+        },
+        "away": {
+          "possession": 56,
+          "expected_goals": 1.03,
+          "shots": 18,
+          "shots_on_target": 3,
+          "big_chances_created": 2,
+          "corners": 7,
+          "offsides": 2,
+          "passes_completed": 406,
+          "red_cards": 0,
+          "fouls": 7,
+          "yellow_cards": 1
+        },
+        "source": "365scores.com",
+        "updated_at": "2026-12-19T02:10:46.609615+02:00"
+      },
       "lineup": {
         "home_formation": "4-3-3",
         "away_formation": "4-3-3",
@@ -720,8 +1727,8 @@
         "status": "مؤكد"
       },
       "source": "365scores.com",
-      "details_source": "game_details.json",
-      "details_checked_at": "2026-12-18T22:44:59.204775+02:00",
+      "details_source": "madrid-live worker + 365scores (details)",
+      "details_checked_at": "2026-12-19T02:10:45.179647+02:00",
       "channels": [
         {
           "name": "ثمانية 1",
@@ -765,8 +1772,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز التعاون على الفيصلي 2-0 — الأهداف: Younes El Bahraoui (45') التعاون، Younes El Bahraoui (49') التعاون"
+      ]
     },
     {
       "game_id": 4789396,
@@ -789,9 +1795,12 @@
       "venue_ar": "استاد الأمير محمد بن فهد",
       "referee": "Sami Al Jurays",
       "referee_ar": "سامي الجريس",
+      "attendance": null,
       "channel": "ثمانية 2",
       "channel_ar": "ثمانية 2",
       "channel_en": "Thmanyah.2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -812,7 +1821,7 @@
       "goals": [
         {
           "minute": 2,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Enzo Millot",
           "player_ar": null,
@@ -822,7 +1831,7 @@
         },
         {
           "minute": 37,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Darwin Nunez",
           "player_ar": null,
@@ -832,7 +1841,7 @@
         },
         {
           "minute": 39,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Darwin Nunez",
           "player_ar": null,
@@ -842,7 +1851,7 @@
         },
         {
           "minute": 53,
-          "added_time": null,
+          "added_time": 0,
           "team": "home",
           "player": "Joshua King",
           "player_ar": null,
@@ -852,7 +1861,7 @@
         },
         {
           "minute": 59,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Idrissa Gueye",
           "player_ar": null,
@@ -862,7 +1871,7 @@
         },
         {
           "minute": 64,
-          "added_time": null,
+          "added_time": 0,
           "team": "away",
           "player": "Darwin Nunez",
           "player_ar": null,
@@ -871,9 +1880,169 @@
           "own_goal": false
         }
       ],
-      "cards": [],
-      "substitutions": [],
-      "statistics": null,
+      "cards": [
+        {
+          "minute": 4,
+          "added_time": 0,
+          "team": "home",
+          "player": "Ahmad Asiri",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 15,
+          "added_time": 0,
+          "team": "home",
+          "player": "Majed Kanabah",
+          "player_ar": null,
+          "card": "red"
+        },
+        {
+          "minute": 17,
+          "added_time": 0,
+          "team": "away",
+          "player": "Enzo Millot",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 31,
+          "added_time": 0,
+          "team": "home",
+          "player": "Joshua King",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 67,
+          "added_time": 0,
+          "team": "home",
+          "player": "Mateo Benegas",
+          "player_ar": null,
+          "card": "yellow"
+        },
+        {
+          "minute": 74,
+          "added_time": 0,
+          "team": "home",
+          "player": "Mansour Hamzi",
+          "player_ar": null,
+          "card": "yellow"
+        }
+      ],
+      "substitutions": [
+        {
+          "minute": 46,
+          "added_time": 0,
+          "team": "home",
+          "player": "Mateo Benegas",
+          "player_ar": null,
+          "with": "Musa Barrow",
+          "direction": "in"
+        },
+        {
+          "minute": 70,
+          "added_time": 0,
+          "team": "home",
+          "player": "Abdoulie Mboge",
+          "player_ar": null,
+          "with": "Fawaz Al-Sagour",
+          "direction": null
+        },
+        {
+          "minute": 70,
+          "added_time": 0,
+          "team": "away",
+          "player": "Abdulelah Al Malki",
+          "player_ar": null,
+          "with": "Idrissa Gueye",
+          "direction": "in"
+        },
+        {
+          "minute": 70,
+          "added_time": 0,
+          "team": "away",
+          "player": "Hussain Al-Qahtani",
+          "player_ar": null,
+          "with": "Sultan Farhan",
+          "direction": "in"
+        },
+        {
+          "minute": 75,
+          "added_time": 0,
+          "team": "away",
+          "player": "Meshari Al-Nemer",
+          "player_ar": null,
+          "with": "Darwin Nunez",
+          "direction": "in"
+        },
+        {
+          "minute": 76,
+          "added_time": 0,
+          "team": "away",
+          "player": "Clayton Diandy",
+          "player_ar": null,
+          "with": "Adil Boulbina",
+          "direction": null
+        },
+        {
+          "minute": 80,
+          "added_time": 0,
+          "team": "home",
+          "player": "Hussain Al-Eissa",
+          "player_ar": null,
+          "with": "Joshua King",
+          "direction": "in"
+        },
+        {
+          "minute": 80,
+          "added_time": 0,
+          "team": "home",
+          "player": "Thamer Al Khaibri",
+          "player_ar": null,
+          "with": "Angelo Fulgini",
+          "direction": "in"
+        },
+        {
+          "minute": 82,
+          "added_time": 0,
+          "team": "away",
+          "player": "Abdullah Al-Zaid",
+          "player_ar": null,
+          "with": "Enzo Millot",
+          "direction": "in"
+        }
+      ],
+      "statistics": {
+        "home": {
+          "possession": 33,
+          "expected_goals": 1.93,
+          "shots": 9,
+          "shots_on_target": 3,
+          "big_chances_created": 5,
+          "corners": 2,
+          "offsides": 2,
+          "passes_completed": 232,
+          "red_cards": 1,
+          "fouls": 8,
+          "yellow_cards": 4
+        },
+        "away": {
+          "possession": 67,
+          "expected_goals": 4.59,
+          "shots": 31,
+          "shots_on_target": 12,
+          "big_chances_created": 7,
+          "corners": 8,
+          "offsides": 1,
+          "passes_completed": 523,
+          "red_cards": 0,
+          "fouls": 8,
+          "yellow_cards": 1
+        },
+        "source": "365scores.com",
+        "updated_at": "2026-12-19T02:10:46.695610+02:00"
+      },
       "lineup": {
         "home_formation": "4-4-2",
         "away_formation": "3-4-3",
@@ -882,8 +2051,8 @@
         "status": "ليس مؤكد"
       },
       "source": "365scores.com",
-      "details_source": "game_details.json",
-      "details_checked_at": "2026-12-18T18:28:34.756083+02:00",
+      "details_source": "madrid-live worker + 365scores (details)",
+      "details_checked_at": "2026-12-19T02:10:45.179647+02:00",
       "channels": [
         {
           "name": "ثمانية 2",
@@ -913,8 +2082,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز الدرعية على الخليج 5-1 — الأهداف: Enzo Millot (2') الدرعية، Darwin Nunez (37') الدرعية، Darwin Nunez (39') الدرعية، Joshua King (53') الخليج، Idrissa Gueye (59') الدرعية، Darwin Nunez (64') الدرعية"
+      ]
     },
     {
       "game_id": 4828834,
@@ -927,7 +2095,7 @@
       "away": "Brighton",
       "home_ar": "باناثينايكوس",
       "away_ar": "برايتون",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/1022",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/38",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "status": "finished",
@@ -937,9 +2105,12 @@
       "venue_ar": "الملعب الأولمبي سبيروس لويس",
       "referee": "Miloš Milanović",
       "referee_ar": "ميلوش ميلانوفيتش",
+      "attendance": null,
       "channel": "beIN SPORTS 3",
       "channel_ar": "بي إن سبورت 3",
       "channel_en": "beIN SPORTS 3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "حسن العيدروس",
       "commentator_ar": "حسن العيدروس",
       "satellites": [
@@ -1148,8 +2319,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل باناثينايكوس مع برايتون 1-1 — الأهداف: Charalampos Kostoulas (32') برايتون، Facundo Pellistri (62') باناثينايكوس"
+      ]
     },
     {
       "game_id": 4828835,
@@ -1172,9 +2342,12 @@
       "venue_ar": "ملعب براغا البلدي",
       "referee": "Martin Matoša",
       "referee_ar": "مارتن ماتوسا",
+      "attendance": null,
       "channel": "beIN Sports MENA 6",
       "channel_ar": "بي إن سبورت 6",
       "channel_en": "beIN Sports MENA 6",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "نوفل باشي",
       "commentator_ar": "نوفل باشي",
       "satellites": [
@@ -1438,8 +2611,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز براغا على إغناتيا 4-2 — الأهداف: Pau Victor (9') براغا، Diogo Travassos (32') براغا، Daniel Adjessa (35') إغناتيا، Ildi Gruda (41') إغناتيا، Gabriel Silva (54') براغا، Ricardo Horta (68') براغا"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828836,
@@ -1462,9 +2634,12 @@
       "venue_ar": "ألفاميغا ستاديوم",
       "referee": "Juan Martínez",
       "referee_ar": "خوان مارتينيز",
+      "attendance": null,
       "channel": "بي إن سبورت إكسترا 2",
       "channel_ar": "بي إن سبورت إكسترا 2",
       "channel_en": "beIN Sports Xtra 2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "سمير اليعقوبي",
       "commentator_ar": "سمير اليعقوبي",
       "satellites": [
@@ -1685,8 +2860,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز هارتس على بافوس 2-0 — الأهداف: Cláudio Braga (7' ض.ج) هارتس، Rogers Mato (86') هارتس"
+      ]
     },
     {
       "game_id": 4828837,
@@ -1709,9 +2883,12 @@
       "venue_ar": "المركب الرياضي في كرايوفا",
       "referee": "Damian Sylwestrzak",
       "referee_ar": "داميان سيلويسترزاك",
+      "attendance": null,
       "channel": "beIN Sports Xtra 1",
       "channel_ar": "بي إن سبورت إكسترا 1",
       "channel_en": "beIN Sports Xtra 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد نضال",
       "commentator_ar": "محمد نضال",
       "satellites": [
@@ -1934,8 +3111,7 @@
             }
           ]
         }
-      ],
-      "summary_text": "فاز كوبنهاجن على كرايوفا 3-0 — الأهداف: Thapelo Maseko (26') كوبنهاجن، Robert (50') كوبنهاجن، Mohamed Elyounoussi (71') كوبنهاجن"
+      ]
     },
     {
       "game_id": 4828838,
@@ -1958,9 +3134,12 @@
       "venue_ar": "ملعب الجيش البلغاري",
       "referee": "T. Stieler",
       "referee_ar": "تي ستيلر",
+      "attendance": null,
       "channel": "بي إن سبورت إكسترا 3",
       "channel_ar": "بي إن سبورت إكسترا 3",
       "channel_en": "beIN Sports Xtra 3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "بكر علوان",
       "commentator_ar": "بكر علوان",
       "satellites": [
@@ -2212,8 +3391,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز سسكا صوفيا على ثون 4-1 — الأهداف: Dinis Almeida (29') سسكا صوفيا، Ioannis Pittas (54') سسكا صوفيا، Tamimou Ouorou (62') سسكا صوفيا، Dorian Derbaci (76') ثون، Joël Zwarts (86') سسكا صوفيا"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828839,
@@ -2236,9 +3414,12 @@
       "venue_ar": "بلانيت غروب أرينا",
       "referee": "Nikola Dabanović",
       "referee_ar": "نيكولا دابانوفيتش",
+      "attendance": null,
       "channel": "beIN Sports MENA 7",
       "channel_ar": "بي إن سبورت 7",
       "channel_en": "beIN Sports MENA 7",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عامر الخوذيري",
       "commentator_ar": "عامر الخوذيري",
       "satellites": [
@@ -2468,8 +3649,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز جنت على بران 2-0 — الأهداف: Momodou Sonko (13') جنت، Ibrahima Cisse (48') جنت"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828840,
@@ -2492,9 +3672,12 @@
       "venue_ar": "ملعب اتحاد أندورا",
       "referee": "Dominik Stary",
       "referee_ar": "دومينيك ستاري",
+      "attendance": null,
       "channel": null,
       "channel_ar": null,
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -2617,8 +3800,7 @@
       "details_source": "madrid-live worker + 365scores (details)",
       "details_checked_at": "2026-12-18T01:51:16.629073+02:00",
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "تعادل إنتر إسكالديس مع آرهوس 0-0"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828841,
@@ -2641,9 +3823,12 @@
       "venue_ar": "ملعب داريوس وجيريناس",
       "referee": "Urs Schnyder",
       "referee_ar": "أورس شنايدر",
+      "attendance": null,
       "channel": "beIN SPORTS 8",
       "channel_ar": "بي إن سبورت 8",
       "channel_en": "beIN SPORTS 8",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد عبده",
       "commentator_ar": "أحمد عبده",
       "satellites": [
@@ -2865,8 +4050,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز فرايبورج على كاوناس زالجيري 3-0 — الأهداف: Matthias Ginter (43') فرايبورج، Vincenzo Grifo (45') فرايبورج، Max Rosenfelder (90') فرايبورج"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828842,
@@ -2889,9 +4073,12 @@
       "venue_ar": "ملعب ستشيلنيتسه",
       "referee": "Sascha Stegemann",
       "referee_ar": "ساشا ستيجمان",
+      "attendance": null,
       "channel": null,
       "channel_ar": null,
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -3100,8 +4287,7 @@
       "details_source": "madrid-live worker + 365scores (details)",
       "details_checked_at": "2026-12-18T01:51:16.629073+02:00",
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز يابلونيتس على نادي ايبيريا 1999 1-0 — الأهداف: Richard Sedláček (81') يابلونيتس"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828843,
@@ -3115,7 +4301,7 @@
       "home_ar": "النجم الأحمر",
       "away_ar": "طرابزون سبور",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8957",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/950",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "status": "finished",
       "home_score": 2,
@@ -3124,9 +4310,12 @@
       "venue_ar": "ملعب رايكو ميتيتش",
       "referee": "Luís Godinho",
       "referee_ar": "لويس جودينهو",
+      "attendance": null,
       "channel": "beIN SPORTS 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN SPORTS 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "علي محمد علي",
       "commentator_ar": "علي محمد علي",
       "satellites": [
@@ -3361,8 +4550,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز النجم الأحمر على طرابزون سبور 2-1 — الأهداف: Tim Jabol-Folcarelli (43') طرابزون سبور، Bamba Dieng (64') النجم الأحمر، Tomás Händel (85') النجم الأحمر"
+      ]
     },
     {
       "game_id": 4828844,
@@ -3385,9 +4573,12 @@
       "venue_ar": "دي غرولش فيسته",
       "referee": "Patrik Kolarić",
       "referee_ar": "باتريك كولاريتش",
+      "attendance": null,
       "channel": "BeIn Sports Xtra 8",
       "channel_ar": "بي إن سبورت 8",
       "channel_en": "BeIn Sports Xtra 8",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -3621,8 +4812,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز تفينتي على كايرات ألماتي 1-0 — الأهداف: Krzysztof Kurowski (12') تفينتي"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828845,
@@ -3645,9 +4835,12 @@
       "venue_ar": "رايت تو دريم بارك",
       "referee": "Mateo Erceg",
       "referee_ar": "ماتيو إرسيج",
+      "attendance": null,
       "channel": "منصة TOD",
       "channel_ar": "منصة TOD",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "تعليق انجليزي",
       "commentator_ar": "تعليق انجليزي",
       "satellites": [],
@@ -3871,8 +5064,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز نوردشيلاند على كوبس 5-1 — الأهداف: Ibrahim Adel (37') نوردشيلاند، Ibrahim Adel (44') نوردشيلاند، Prince Amoako (55') نوردشيلاند، Hjalte Rasmussen (72') نوردشيلاند، Ibrahim Adel (76' ض.ج) نوردشيلاند، Joslyn Luyeye-Lutumba (90') كوبس"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828846,
@@ -3895,9 +5087,12 @@
       "venue_ar": "الملعب البلدي",
       "referee": "W. Delajod",
       "referee_ar": "دبليو ديلجود",
+      "attendance": null,
       "channel": "beIN Sports Xtra 4",
       "channel_ar": "بي إن سبورت إكسترا 4",
       "channel_en": "beIN Sports Xtra 4",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد البلوشي",
       "commentator_ar": "أحمد البلوشي",
       "satellites": [
@@ -4144,8 +5339,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز ريجا على بوراتس بانيا لوكا 6-0 — الأهداف: Orlando Galo (5') ريجا، Muhammed Badamosi (49' ض.ج) ريجا، Caio Ferreira (53') ريجا، Samuel Pedro (60') ريجا، Meïssa Diop (71') ريجا، Ahmed Ankrah (81') ريجا"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828847,
@@ -4168,9 +5362,12 @@
       "venue_ar": "إيدراتسبارك",
       "referee": "Elçin Məsiyev",
       "referee_ar": "إلتشين ماسييف",
+      "attendance": null,
       "channel": "beIN Sports Xtra 5",
       "channel_ar": "بي إن سبورت إكسترا 5",
       "channel_en": "beIN Sports Xtra 5",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد فؤاد",
       "commentator_ar": "أحمد فؤاد",
       "satellites": [
@@ -4364,8 +5561,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "تعادل ميتيولاند مع هايدوك سبليت 0-0"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828848,
@@ -4388,9 +5584,12 @@
       "venue_ar": "إيه آي إل أرينا",
       "referee": "Vassilios Fotias",
       "referee_ar": "فاسيليوس فوتياس",
+      "attendance": null,
       "channel": "beIN Sports Xtra 7",
       "channel_ar": "بي إن سبورت إكسترا 7",
       "channel_en": "beIN Sports Xtra 7",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "باسم الزير",
       "commentator_ar": "باسم الزير",
       "satellites": [
@@ -4646,8 +5845,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز لوجانو على سينت ترويدن 2-0 — الأهداف: Antonios Papadopoulos (23') لوجانو، Leo Kokubo (28') لوجانو"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828849,
@@ -4661,7 +5859,7 @@
       "home_ar": "أتالانتا",
       "away_ar": "ميالبي",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/232",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20301.png",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/1906",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "status": "finished",
       "home_score": 4,
@@ -4670,9 +5868,12 @@
       "venue_ar": "نيو بالانس أرينا",
       "referee": "Manfredas Lukjančukas",
       "referee_ar": "مانفريد لوكيانشوك",
+      "attendance": null,
       "channel": "بي إن سبورت 5",
       "channel_ar": "بي إن سبورت 5",
       "channel_en": "beIN Sports MENA 5",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالله الغامدي",
       "commentator_ar": "عبدالله الغامدي",
       "satellites": [
@@ -4883,8 +6084,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز أتالانتا على ميالبي 4-0 — الأهداف: Gianluca Scamacca (7') أتالانتا، Lazar Samardzic (24') أتالانتا، Éderson (43' ض.ج) أتالانتا، Gianluca Scamacca (87') أتالانتا"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828850,
@@ -4898,7 +6098,7 @@
       "home_ar": "موناكو",
       "away_ar": "لينكولن ريد إمبس",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/471",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17856.png",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/16037",
       "kickoff": "2026-12-17T22:00:00+02:00",
       "status": "finished",
       "home_score": 6,
@@ -4907,9 +6107,12 @@
       "venue_ar": "ملعب لويس الثاني",
       "referee": "Oliver Reitala",
       "referee_ar": "أوليفر ريتالا",
+      "attendance": null,
       "channel": "beIN SPORTS 2",
       "channel_ar": "بي إن سبورت 2",
       "channel_en": "beIN SPORTS 2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "منتصر الأزهري",
       "commentator_ar": "منتصر الأزهري",
       "satellites": [
@@ -5185,8 +6388,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز موناكو على لينكولن ريد إمبس 6-0 — الأهداف: Edan Diop (10') موناكو، Folarin Balogun (27') موناكو، Matthis Abline (35') موناكو، Mathys Detourbet (41') موناكو، Jordan Teze (45') موناكو، Stanis Idumbo (86') موناكو"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4828851,
@@ -5209,9 +6411,12 @@
       "venue_ar": "يوهان كرويف أرينا",
       "referee": "Antoni Bandić",
       "referee_ar": "أنتوني بانديتش",
+      "attendance": null,
       "channel": "beIN SPORTS 4",
       "channel_ar": "بي إن سبورت 4",
       "channel_en": "beIN SPORTS 4",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "جواد بدة",
       "commentator_ar": "جواد بدة",
       "satellites": [
@@ -5464,8 +6669,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز خيتافي على أياكس 2-1 — الأهداف: Aaron Bouwman (21') أياكس، Alberto Risco (83') خيتافي، Zaid Romero (87') خيتافي"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4887227,
@@ -5488,9 +6692,12 @@
       "venue_ar": "هايبري ستاديوم",
       "referee": "Ruebyn Ricardo",
       "referee_ar": "روبين ريكاردو",
+      "attendance": null,
       "channel": "beIN SPORTS 9",
       "channel_ar": "بي إن سبورت 9",
       "channel_en": "beIN SPORTS 9",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد بركات",
       "commentator_ar": "محمد بركات",
       "satellites": [
@@ -5703,8 +6910,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز إيفرتون على فليتوود تاون 4-0 — الأهداف: James Tarkowski (26') إيفرتون، Thierno Barry (49') إيفرتون، Thierno Barry (55') إيفرتون، Tyrique George (90') إيفرتون"
+      ]
     },
     {
       "game_id": 4906028,
@@ -5727,9 +6933,12 @@
       "venue_ar": "ملعب أدولفو سواريث البلدي",
       "referee": "Manuel Orellana",
       "referee_ar": "مانويل أوريانا",
+      "attendance": null,
       "channel": "MBC شاهد",
       "channel_ar": "MBC شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عصام عبده",
       "commentator_ar": "عصام عبده",
       "satellites": [
@@ -5812,8 +7021,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ريال مدريد على ريال أفيلا 3-1 — الأهداف: Denzel Dumfries (5') ريال مدريد، Carlos Espí (63') ريال مدريد، Vinicius Júnior (74') ريال مدريد، Andriy Lunin (90') ريال أفيلا"
+      ]
     },
     {
       "game_id": 4906037,
@@ -5836,9 +7044,12 @@
       "venue_ar": "ملعب لوس كارمينيس",
       "referee": "Francisco Hernández",
       "referee_ar": "فرانسيسكو هيرنانديز",
+      "attendance": null,
       "channel": "MBC شاهد",
       "channel_ar": "MBC شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "فهد عريشي",
       "commentator_ar": "فهد عريشي",
       "satellites": [
@@ -6055,8 +7266,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز أتلتيك بلباو على غرناطة 6-0 — الأهداف: Beñat Gerenabarrena (8') أتلتيك بلباو، Robert Navarro (28') أتلتيك بلباو، Nico Williams (33') أتلتيك بلباو، Jesús Areso (50') أتلتيك بلباو، Robert Navarro (57') أتلتيك بلباو، Maroan Sannadi (86') أتلتيك بلباو"
+      ]
     },
     {
       "game_id": 4906049,
@@ -6079,9 +7289,12 @@
       "venue_ar": "الملعب الوطني",
       "referee": "Germán Cid",
       "referee_ar": "سيد الألماني",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبد العزيز الزيد",
       "commentator_ar": "عبد العزيز الزيد",
       "satellites": [],
@@ -6379,8 +7592,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل أندورا سي إف مع تينيريفي 1-1 — الأهداف: Julian Rijkhoff (10') أندورا سي إف، Christian Gomis (51') تينيريفي"
+      ]
     },
     {
       "game_id": 4906050,
@@ -6403,9 +7615,12 @@
       "venue_ar": "ملعب نويفو ميرانديا",
       "referee": "Dámaso Arcediano",
       "referee_ar": "داماسو أرسيديانو",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالله المحيسن",
       "commentator_ar": "عبدالله المحيسن",
       "satellites": [],
@@ -6703,8 +7918,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز سبورتينج خيخون على قادش 4-2 — الأهداف: García Pascual (10') قادش، Aimar Duñabeitia (84') سبورتينج خيخون، Antonio Cordero (91') قادش، César Gelabert (97') سبورتينج خيخون، Antonio Casas (103') سبورتينج خيخون، Manu Rivera (105') سبورتينج خيخون"
+      ]
     },
     {
       "game_id": 4789397,
@@ -6727,9 +7941,12 @@
       "venue_ar": "كينغدم أرينا",
       "referee": "Sven Jablonski",
       "referee_ar": "سفين جابلونسكي",
+      "attendance": null,
       "channel": "ثمانية 1",
       "channel_ar": "ثمانية 1",
       "channel_en": "Thmanyah.1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -6896,8 +8113,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز الهلال على أبها 1-0 — الأهداف: Sergej Milinković-Savić (88') الهلال"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4789395,
@@ -6924,6 +8140,8 @@
       "channel": "ثمانية 1",
       "channel_ar": "ثمانية 1",
       "channel_en": "Thmanyah.1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -7150,8 +8368,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز الاتحاد على الرياض 2-0 — الأهداف: Youssef En-Nesyri (11') الاتحاد، Youssef En-Nesyri (23') الاتحاد"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4856829,
@@ -7164,7 +8381,7 @@
       "away": "Fiorentina",
       "home_ar": "نابولي",
       "away_ar": "فيورنتينا",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/234",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/228",
       "kickoff": "2026-12-16T22:00:00+02:00",
       "status": "finished",
@@ -7174,9 +8391,12 @@
       "venue_ar": "ملعب دييغو أرماندو مارادونا",
       "referee": "Gianluca Manganiello",
       "referee_ar": "جيانلوكا مانجانيلو",
+      "attendance": null,
       "channel": "إم بي سي شاهد رياضة",
       "channel_ar": "إم بي سي شاهد رياضة",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "غازي العمري",
       "commentator_ar": "غازي العمري",
       "satellites": [
@@ -7485,8 +8705,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل نابولي مع فيورنتينا 1-1 — الأهداف: Alieu Njie (24') فيورنتينا، Costantino Favasuli (72') نابولي"
+      ]
     },
     {
       "game_id": 4886861,
@@ -7509,9 +8728,12 @@
       "venue_ar": "أنفيلد",
       "referee": "P. Tierney",
       "referee_ar": "بي تيرني",
+      "attendance": null,
       "channel": "بي إن سبورت 2",
       "channel_ar": "بي إن سبورت 2",
       "channel_en": "beIN Sports MENA 2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالله الغامدي",
       "commentator_ar": "عبدالله الغامدي",
       "satellites": [
@@ -7804,8 +9026,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ليفربول على بورنموث 4-2 — الأهداف: James McConnell (36') ليفربول، Víctor Muñoz (40') ليفربول، Víctor Muñoz (50') ليفربول، Trey Nyoni (58') ليفربول، Bafodé Diakite (62') بورنموث، Amine Adli (73') بورنموث"
+      ]
     },
     {
       "game_id": 4906027,
@@ -7828,9 +9049,12 @@
       "venue_ar": "ملعب ألومبا",
       "referee": "Miguel Sesma",
       "referee_ar": "ميغيل سيسما",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد حسين",
       "commentator_ar": "محمد حسين",
       "satellites": [],
@@ -8027,8 +9251,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز أتلتيكو مدريد على أروسا إس سي 5-0 — الأهداف: Cristian Romero (11') أتلتيكو مدريد، Arnau Ortiz (56') أتلتيكو مدريد، Arnau Ortiz (60') أتلتيكو مدريد، Arnau Ortiz (74') أتلتيكو مدريد، Arnau Ortiz (80') أتلتيكو مدريد"
+      ]
     },
     {
       "game_id": 4906031,
@@ -8051,9 +9274,12 @@
       "venue_ar": "ملعب سيرو ديل إسبينو",
       "referee": "César Soto",
       "referee_ar": "سيزار سوتو",
+      "attendance": null,
       "channel": null,
       "channel_ar": null,
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
@@ -8264,8 +9490,7 @@
       "lineup": null,
       "source": "365scores.com",
       "details_source": "madrid-live worker + 365scores (details)",
-      "details_checked_at": "2026-12-17T00:37:39.289338+02:00",
-      "summary_text": "فاز رايو ماجاداهوندا على أوساسونا 2-1 — الأهداف: Jorge Herrando (52') رايو ماجاداهوندا، Rubén Quintanilla (58') رايو ماجاداهوندا، Raúl García (67') أوساسونا"
+      "details_checked_at": "2026-12-17T00:37:39.289338+02:00"
     },
     {
       "game_id": 4906032,
@@ -8288,9 +9513,12 @@
       "venue_ar": "ملعب نارسيس سالا",
       "referee": "José Luis Munuera Montero",
       "referee_ar": "خوسيه لويس مونويرا مونتيرو",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عائد العصيمي",
       "commentator_ar": "عائد العصيمي",
       "satellites": [],
@@ -8467,8 +9695,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز فالنسيا على القديس أندرو 2-1 — الأهداف: Alexis García (31') القديس أندرو، Hugo Duro (58') فالنسيا، Hugo Duro (90' ض.ج) فالنسيا"
+      ]
     },
     {
       "game_id": 4906034,
@@ -8491,9 +9718,12 @@
       "venue_ar": "ملعب أندوفا",
       "referee": "Adrián Cordero",
       "referee_ar": "أدريان كورديرو",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد الخامسي",
       "commentator_ar": "محمد الخامسي",
       "satellites": [],
@@ -8711,8 +9941,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ديبورتيفو لاكورونيا على ميرانديس 2-1 — الأهداف: Raul Martínez (67') ميرانديس، Adama Traoré (73') ديبورتيفو لاكورونيا، Bil Nsongo (90') ديبورتيفو لاكورونيا"
+      ]
     },
     {
       "game_id": 4886863,
@@ -8739,6 +9968,8 @@
       "channel": "بي إن سبورت 3",
       "channel_ar": "بي إن سبورت 3",
       "channel_en": "beIN Sports MENA 3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد المبروكي",
       "commentator_ar": "محمد المبروكي",
       "satellites": [
@@ -8964,8 +10195,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز كريستال بالاس على سندرلاند 1-0 — الأهداف: Quinten Timber (42') كريستال بالاس"
+      ]
     },
     {
       "game_id": 4804799,
@@ -8988,9 +10218,12 @@
       "venue_ar": "استاد السلام",
       "referee": "Abdel Salah",
       "referee_ar": "عبد صلاح",
+      "attendance": null,
       "channel": "ON Sport MAX",
       "channel_ar": "أون سبورت ماكس",
       "channel_en": "ON Sport MAX",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد الغياتي",
       "commentator_ar": "محمد الغياتي",
       "satellites": [
@@ -9174,8 +10407,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز إنبي على طلائع الجيش 1-0 — الأهداف: Mohamed El Nahas (55') إنبي"
+      ]
     },
     {
       "game_id": 4804805,
@@ -9198,9 +10430,12 @@
       "venue_ar": "استاد السويس",
       "referee": "Mahmoud Wafa",
       "referee_ar": "محمود وفاء",
+      "attendance": null,
       "channel": "ON Sport",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد مصطفى عفيفي",
       "commentator_ar": "محمد مصطفى عفيفي",
       "satellites": [
@@ -9442,8 +10677,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل المصري مع غزل المحلة 2-2 — الأهداف: Mostafa Oufa (23') غزل المحلة، Ahmed Hamed Shousha (45' ض.ج) غزل المحلة، Kheir Eddine Toual (58') المصري، Ali Sulieman (90') المصري"
+      ]
     },
     {
       "game_id": 4906029,
@@ -9466,9 +10700,12 @@
       "venue_ar": "ملعب كامب نو البلدي",
       "referee": "Miguel Ortiz",
       "referee_ar": "ميغيل أورتيز",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبد العزيز الزيد",
       "commentator_ar": "عبد العزيز الزيد",
       "satellites": [],
@@ -9661,8 +10898,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ريال سوسيداد على ريوس إف سي ريديس 2-1 — الأهداف: Pol Fernández (31') ريوس إف سي ريديس، Orri Óskarsson (50') ريال سوسيداد، Jon Aramburu (65') ريال سوسيداد"
+      ]
     },
     {
       "game_id": 4906036,
@@ -9689,6 +10925,8 @@
       "channel": "MBC شاهد",
       "channel_ar": "MBC شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالعزيز السبر",
       "commentator_ar": "عبدالعزيز السبر",
       "satellites": [
@@ -9908,8 +11146,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ألافيس على جيرونا 3-0 — الأهداف: Miguel Rodríguez (6') ألافيس، Carles Aleñà (45') ألافيس، Carles Aleñà (54') ألافيس"
+      ]
     },
     {
       "game_id": 4906051,
@@ -9936,6 +11173,8 @@
       "channel": "MBC شاهد",
       "channel_ar": "MBC شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد إبراهيم",
       "commentator_ar": "أحمد إبراهيم",
       "satellites": [],
@@ -10171,8 +11410,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز كاستيون على ألباسيتي 3-1 — الأهداف: Álvaro García (5') كاستيون، Ilias Kostis (32') ألباسيتي، Álvaro García (49') كاستيون، Ilias Kostis (57') كاستيون"
+      ]
     },
     {
       "game_id": 4789399,
@@ -10195,9 +11433,12 @@
       "venue_ar": "مدينة المجمعة الرياضية",
       "referee": "Abdullah Al Owaydan",
       "referee_ar": "عبد الله العويدان",
+      "attendance": null,
       "channel": "ثمانية 1",
       "channel_ar": "ثمانية 1",
       "channel_en": "Thmanyah.1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10413,8 +11654,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز النصر على الفيحاء 4-2 — الأهداف: Mohamed Simakan (8') النصر، Samú Costa (35') النصر، Lazaro (45') الفيحاء، Cristiano Ronaldo (66') النصر، Alfa Semedo (73') الفيحاء، Cristiano Ronaldo (82') النصر"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4804806,
@@ -10437,9 +11677,12 @@
       "venue_ar": "استاد المقاولون العرب",
       "referee": "Mohamed Abassa",
       "referee_ar": "محمد عباسة",
+      "attendance": null,
       "channel": "ON Sport",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "طارق الأدور",
       "commentator_ar": "طارق الأدور",
       "satellites": [
@@ -10706,8 +11949,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز مودرن سبورت على المقاولون العرب 3-1 — الأهداف: Mohamed Hamed (7') المقاولون العرب، Arnold Eba (75') مودرن سبورت، Mahmoud Mamdouh (86') مودرن سبورت، Adem Redjem (90') مودرن سبورت"
+      ]
     },
     {
       "game_id": 4789394,
@@ -10721,7 +11963,7 @@
       "home_ar": "الشباب",
       "away_ar": "نيوم",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8945",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/55793",
       "kickoff": "2026-12-16T16:45:00+02:00",
       "status": "finished",
       "home_score": 4,
@@ -10734,6 +11976,8 @@
       "channel": "ثمانية 2",
       "channel_ar": "ثمانية 2",
       "channel_en": "Thmanyah.2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": null,
       "commentator_ar": null,
       "satellites": [
@@ -10959,8 +12203,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز الشباب على نيوم 4-2 — الأهداف: Mohannad Mahmoud Abu Taha (42') نيوم، Roger Martínez (57') الشباب، Yannick Carrasco (66' ض.ج) الشباب، Said Benrahma (73' ض.ج) نيوم، Thomas Partey (83') الشباب، Yacine Adli (86') الشباب"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4789400,
@@ -10987,6 +12230,8 @@
       "channel": "ثمانية 3",
       "channel_ar": "ثمانية 3",
       "channel_en": "Thmanyah.3",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد معنوزة",
       "commentator_ar": "محمد معنوزة",
       "satellites": [
@@ -11210,8 +12455,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز الخلود على الفتح 2-1 — الأهداف: Lukas Haraslín (35') الفتح، Guga (71') الخلود، Coba da Costa (89') الخلود"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4845723,
@@ -11234,9 +12478,12 @@
       "venue_ar": "ملعب ريناتو دالارا",
       "referee": "Alberto Ruben Arena",
       "referee_ar": "ألبرتو روبن أرينا",
+      "attendance": null,
       "channel": "MBC Action",
       "channel_ar": "إم بي سي أكشن",
       "channel_en": "MBC Action",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد أبو كبده",
       "commentator_ar": "محمد أبو كبده",
       "satellites": [
@@ -11494,8 +12741,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل بولونيا مع باليرمو 1-1 — الأهداف: Samuel Mbangula (35') بولونيا، Alessandro Gabrielloni (62') باليرمو"
+      ]
     },
     {
       "game_id": 4886862,
@@ -11518,9 +12764,12 @@
       "venue_ar": "ملعب الاتحاد",
       "referee": "Adam Herczeg",
       "referee_ar": "آدم هيرتزيج",
+      "attendance": null,
       "channel": "بي إن سبورت 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "حسن العيدروس",
       "commentator_ar": "حسن العيدروس",
       "satellites": [
@@ -11762,8 +13011,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز مانشستر سيتي على برادفورد سيتي 5-0 — الأهداف: Nico O'Reilly (3') مانشستر سيتي، Rico Lewis (33') مانشستر سيتي، Rayan Ait Nouri (47') مانشستر سيتي، Rayan Cherki (51') مانشستر سيتي، Macaulay Gillesphey (53') مانشستر سيتي"
+      ]
     },
     {
       "game_id": 4906030,
@@ -11786,9 +13034,12 @@
       "venue_ar": "ملعب إيبيركاخا",
       "referee": "Alejandro Quintero",
       "referee_ar": "أليخاندرو كوينتيرو",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "أحمد النفيسة",
       "commentator_ar": "أحمد النفيسة",
       "satellites": [],
@@ -12022,8 +13273,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز برشلونة على رويال سرقسطة 3-0 — الأهداف: Gabriel Jesus (7') برشلونة، Karim Adeyemi (12') برشلونة، Gabriel Jesus (42') برشلونة"
+      ]
     },
     {
       "game_id": 4906033,
@@ -12046,9 +13296,12 @@
       "venue_ar": "ملعب كارتاخونوفا",
       "referee": "Isidro Díaz de Mera Escuderos",
       "referee_ar": "إيسيدرو دياز دي ميرا إسكوديروس",
+      "attendance": null,
       "channel": "إم بي سي شاهد رياضة · تطبيق",
       "channel_ar": "إم بي سي شاهد رياضة · تطبيق",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالله الشهري",
       "commentator_ar": "عبدالله الشهري",
       "satellites": [],
@@ -12307,8 +13560,7 @@
           "satellites": [],
           "sources": []
         }
-      ],
-      "summary_text": "تعادل قرطاجنة مع إشبيلية 1-1 — الأهداف: Manu Bueno (42') إشبيلية، Iban Ribeiro (85') قرطاجنة"
+      ]
     },
     {
       "game_id": 4906039,
@@ -12331,9 +13583,12 @@
       "venue_ar": "ملعب الماولي",
       "referee": "José Sánchez",
       "referee_ar": "خوسيه سانشيز",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "نور الدين آيت علي",
       "commentator_ar": "نور الدين آيت علي",
       "satellites": [],
@@ -12627,8 +13882,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل أنتقيرة CF مع فياريال 1-1 — الأهداف: Gerard Moreno (20') فياريال، Adrià Gené (61') أنتقيرة CF"
+      ]
     },
     {
       "game_id": 4804787,
@@ -12651,9 +13905,12 @@
       "venue_ar": "استاد قناة السويس",
       "referee": "Mohamed Al Kalawy",
       "referee_ar": "محمد القلاوي",
+      "attendance": null,
       "channel": "ON Sport",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "بلال علام",
       "commentator_ar": "بلال علام",
       "satellites": [
@@ -12854,8 +14111,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز الاتحاد على القناة 2-0 — الأهداف: Nour Alaa (10') الاتحاد، Mohamed Tony (90') الاتحاد"
+      ]
     },
     {
       "game_id": 4804789,
@@ -12878,9 +14134,12 @@
       "venue_ar": "استاد السلام",
       "referee": "Ahmed Ghandour",
       "referee_ar": "أحمد غندور",
+      "attendance": null,
       "channel": "On Sport Max",
       "channel_ar": "أون سبورت ماكس",
       "channel_en": "On Sport Max",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "هشام معمر",
       "commentator_ar": "هشام معمر",
       "satellites": [
@@ -13078,8 +14337,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل وادي دجلة مع سيراميكا كليوباترا 1-1 — الأهداف: Mahmoud Diasty (56') وادي دجلة، Mohamed El Maghraby (80') سيراميكا كليوباترا"
+      ]
     },
     {
       "game_id": 4906035,
@@ -13102,9 +14360,12 @@
       "venue_ar": "ملعب روتا دي لا بلاتا",
       "referee": "Mateo Busquets",
       "referee_ar": "ماتيو بوسكيتس",
+      "attendance": null,
       "channel": "شاهد",
       "channel_ar": "شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "فهد الدريبي",
       "commentator_ar": "فهد الدريبي",
       "satellites": [],
@@ -13306,8 +14567,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز ريال بيتيس على سامورا 3-0 — الأهداف: Alvaro Fidalgo (33') ريال بيتيس، Aitor Ruibal (69') ريال بيتيس، Iker Losada (86') ريال بيتيس"
+      ]
     },
     {
       "game_id": 4906038,
@@ -13330,9 +14590,12 @@
       "venue_ar": "ملعب نو ساردينيا",
       "referee": "Carlos Muñiz",
       "referee_ar": "كارلوس مونييز",
+      "attendance": null,
       "channel": "MBC شاهد",
       "channel_ar": "MBC شاهد",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "عبدالعزيز السبر",
       "commentator_ar": "عبدالعزيز السبر",
       "satellites": [],
@@ -13530,8 +14793,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "فاز أوروبا على مالقا 1-0 — الأهداف: Khalid Noureddine (81') أوروبا"
+      ]
     },
     {
       "game_id": 4789401,
@@ -13554,9 +14816,12 @@
       "venue_ar": "مدينة الملك عبدالله الرياضية",
       "referee": "Ali Al Qahtani",
       "referee_ar": "ريم علي القحطاني",
+      "attendance": null,
       "channel": "منصة ثمانية",
       "channel_ar": "منصة ثمانية",
       "channel_en": null,
+      "platform": null,
+      "platform_ar": null,
       "commentator": "جعفر الصليح",
       "commentator_ar": "جعفر الصليح",
       "satellites": [],
@@ -13774,8 +15039,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز أهلي جدة على الاتفاق 3-1 — الأهداف: Matheus Gonçalves (19') أهلي جدة، Wenderson Galeno (41') أهلي جدة، Jack Hendry (45') الاتفاق، Ivan Toney (90' ض.ج) أهلي جدة"
+      "lineup_source": "espn"
     },
     {
       "game_id": 4804785,
@@ -13798,9 +15062,12 @@
       "venue_ar": "استاد خالد بشارة",
       "referee": "Mohamed El Ghazi",
       "referee_ar": "محمد الغازي",
+      "attendance": null,
       "channel": "ON Sport",
       "channel_ar": "أون سبورت",
       "channel_en": "ON Sport",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "محمد محمود عفيفي",
       "commentator_ar": "محمد محمود عفيفي",
       "satellites": [
@@ -14030,8 +15297,7 @@
             "channels.json"
           ]
         }
-      ],
-      "summary_text": "تعادل الجونة مع أبو قير للأسمدة 1-1 — الأهداف: Nour El Sayed (14' ض.ج) الجونة، Ziad Farag (90') أبو قير للأسمدة"
+      ]
     },
     {
       "game_id": 4789398,
@@ -14054,9 +15320,12 @@
       "venue_ar": "استاد الرس",
       "referee": "Shukri Al Hanfosh",
       "referee_ar": "شكري الحنفوش",
+      "attendance": null,
       "channel": "ثمانية 2",
       "channel_ar": "ثمانية 2",
       "channel_en": "Thmanyah.2",
+      "platform": null,
+      "platform_ar": null,
       "commentator": "ماهر المصطفى",
       "commentator_ar": "ماهر المصطفى",
       "satellites": [
@@ -14294,2059 +15563,7 @@
         }
       ],
       "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز القادسية على الحزم 6-1 — الأهداف: Julian Quinones (4') القادسية، Mateo Retegui (6') القادسية، Aboubacar Diakité (30') الحزم، Julian Quinones (38') القادسية، Julian Quinones (64') القادسية، Nacho Fernández (73') القادسية، Abdullah Al Salem (76') القادسية"
-    },
-    {
-      "game_id": 4741956,
-      "competition": "Premier League",
-      "competition_ar": "الدوري الإنجليزي",
-      "country_ar": "إنجلترا",
-      "round": 15,
-      "stage": null,
-      "home": "Hull City",
-      "away": "Tottenham",
-      "home_ar": "هال سيتي",
-      "away_ar": "توتنهام",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/11",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/114",
-      "kickoff": "2026-12-14T22:00:00+02:00",
-      "status": "finished",
-      "home_score": 2,
-      "away_score": 0,
-      "venue": "The MKM Stadium",
-      "venue_ar": "ملعب إم كيه إم",
-      "referee": "Tony Harrington",
-      "referee_ar": "توني هارينجتون",
-      "attendance": 24466,
-      "channel": "beIN Sports MENA 1",
-      "channel_ar": "بي إن سبورت 1",
-      "channel_en": "beIN Sports MENA 1",
-      "commentator": "علي محمد علي",
-      "commentator_ar": "علي محمد علي",
-      "satellites": [
-        {
-          "sat": "Eutelsat 8 West B 8.0W",
-          "tp": "11013 H 27500 DVB-S2 8PSK"
-        },
-        {
-          "sat": "Astra 1N 19.2E",
-          "tp": "12168.7 V 29700 DVB-S2"
-        },
-        {
-          "sat": "Es'hail-2 26.0E",
-          "tp": "10810 H 27500 DVB-S2 8PSK"
-        },
-        {
-          "sat": "Eutelsat 7 West A 7.3W",
-          "tp": "12245.2 V 27500 DVB-S2 8PSK"
-        }
-      ],
-      "goals": [
-        {
-          "minute": 10,
-          "added_time": 0,
-          "team": "home",
-          "player": "Antonín Kinský",
-          "player_ar": null,
-          "assist": null,
-          "penalty": false,
-          "own_goal": true
-        },
-        {
-          "minute": 21,
-          "added_time": 0,
-          "team": "home",
-          "player": "Oliver McBurnie",
-          "player_ar": "أوليفر مكبورني",
-          "assist": null,
-          "penalty": true,
-          "own_goal": false
-        }
-      ],
-      "cards": [
-        {
-          "minute": 12,
-          "added_time": 0,
-          "team": "home",
-          "player": "Matt Crooks",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 21,
-          "added_time": 0,
-          "team": "home",
-          "player": "Oliver McBurnie",
-          "player_ar": "أوليفر مكبورني",
-          "card": "yellow"
-        },
-        {
-          "minute": 31,
-          "added_time": 0,
-          "team": "home",
-          "player": "John Egan",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 51,
-          "added_time": 0,
-          "team": "home",
-          "player": "Ryan Giles",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 54,
-          "added_time": 0,
-          "team": "away",
-          "player": "Marcos Senesi",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 90,
-          "added_time": 1,
-          "team": "away",
-          "player": "Rodrigo Bentancur",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 90,
-          "added_time": 7,
-          "team": "away",
-          "player": "Pedro Porro",
-          "player_ar": null,
-          "card": "yellow"
-        }
-      ],
-      "substitutions": [
-        {
-          "minute": 46,
-          "added_time": 0,
-          "team": "away",
-          "player": "Marcos Senesi",
-          "player_ar": null,
-          "with": "Tosin Adarabioyo",
-          "direction": null
-        },
-        {
-          "minute": 56,
-          "added_time": 0,
-          "team": "home",
-          "player": "Ilyas Ansah",
-          "player_ar": null,
-          "with": "Oliver McBurnie",
-          "direction": null
-        },
-        {
-          "minute": 68,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mohamed Bachir Belloumi",
-          "player_ar": null,
-          "with": "Ryan Giles",
-          "direction": null
-        },
-        {
-          "minute": 69,
-          "added_time": 0,
-          "team": "home",
-          "player": "Brooke Norton-Cuffy",
-          "player_ar": null,
-          "with": "Sorba Thomas",
-          "direction": null
-        },
-        {
-          "minute": 71,
-          "added_time": 0,
-          "team": "away",
-          "player": "Destiny Udogie",
-          "player_ar": null,
-          "with": "Andrew Robertson",
-          "direction": null
-        },
-        {
-          "minute": 72,
-          "added_time": 0,
-          "team": "away",
-          "player": "Mathys Tel",
-          "player_ar": null,
-          "with": "Lucá Williams-Barnett",
-          "direction": null
-        },
-        {
-          "minute": 78,
-          "added_time": 0,
-          "team": "home",
-          "player": "Jens Hjerto-Dahl",
-          "player_ar": null,
-          "with": "Matt Crooks",
-          "direction": null
-        },
-        {
-          "minute": 78,
-          "added_time": 0,
-          "team": "home",
-          "player": "Lucas Herrington",
-          "player_ar": null,
-          "with": "Lewie Coyle",
-          "direction": null
-        },
-        {
-          "minute": 80,
-          "added_time": 0,
-          "team": "away",
-          "player": "Dejan Kulusevski",
-          "player_ar": null,
-          "with": "Archie Gray",
-          "direction": null
-        },
-        {
-          "minute": 80,
-          "added_time": 0,
-          "team": "away",
-          "player": "Omar Marmoush",
-          "player_ar": null,
-          "with": "James Maddison",
-          "direction": null
-        }
-      ],
-      "statistics": {
-        "home": {
-          "possession": 20,
-          "expected_goals": 1.37,
-          "shots": 11,
-          "shots_on_target": 5,
-          "big_chances_created": 1,
-          "corners": 5,
-          "offsides": 2,
-          "passes_completed": 98,
-          "red_cards": 0,
-          "fouls": 14,
-          "yellow_cards": 4
-        },
-        "away": {
-          "possession": 80,
-          "expected_goals": 1.63,
-          "shots": 21,
-          "shots_on_target": 6,
-          "big_chances_created": 3,
-          "corners": 12,
-          "offsides": 0,
-          "passes_completed": 612,
-          "red_cards": 0,
-          "fouls": 9,
-          "yellow_cards": 3
-        },
-        "source": "365scores.com",
-        "updated_at": "2026-12-16T00:28:36.753776+02:00"
-      },
-      "lineup": null,
-      "source": "365scores.com",
-      "details_source": "madrid-live worker + 365scores (details)",
-      "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
-      "channels": [
-        {
-          "name": "beIN Sports MENA 1",
-          "name_ar": "بي إن سبورت 1",
-          "name_en": "beIN Sports MENA 1",
-          "commentator": "علي محمد علي",
-          "channel_id": "beinsports1",
-          "kind": "tv",
-          "satellites": [
-            {
-              "sat": "Eutelsat 8 West B 8.0W",
-              "tp": "11013 H 27500 DVB-S2 8PSK"
-            },
-            {
-              "sat": "Astra 1N 19.2E",
-              "tp": "12168.7 V 29700 DVB-S2"
-            },
-            {
-              "sat": "Es'hail-2 26.0E",
-              "tp": "10810 H 27500 DVB-S2 8PSK"
-            },
-            {
-              "sat": "Eutelsat 7 West A 7.3W",
-              "tp": "12245.2 V 27500 DVB-S2 8PSK"
-            }
-          ]
-        }
-      ],
-      "summary_text": "فاز هال سيتي على توتنهام 2-0 — الأهداف: Antonín Kinský (10') هال سيتي، Oliver McBurnie (21' ض.ج) هال سيتي"
-    },
-    {
-      "game_id": 4750757,
-      "competition": "LaLiga",
-      "competition_ar": "الدوري الإسباني",
-      "country_ar": "إسبانيا",
-      "round": 16,
-      "stage": null,
-      "home": "Espanyol",
-      "away": "Celta Vigo",
-      "home_ar": "إسبانيول",
-      "away_ar": "سيلتا فيجو",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/136",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/158",
-      "kickoff": "2026-12-14T22:00:00+02:00",
-      "status": "finished",
-      "home_score": 1,
-      "away_score": 1,
-      "venue": "RCDE Stadium",
-      "venue_ar": "ملعب آر سي دي إي",
-      "referee": "César Soto",
-      "referee_ar": "سيزار سوتو",
-      "attendance": 21601,
-      "channel": "بي إن سبورت 2",
-      "channel_ar": "بي إن سبورت 2",
-      "channel_en": "beIN Sports MENA 2",
-      "commentator": "عامر الخوذيري",
-      "commentator_ar": "عامر الخوذيري",
-      "satellites": [
-        {
-          "satellite": "Es'hail-2",
-          "position": "26.0E",
-          "frequency": 10810,
-          "polarity": "H",
-          "symbol_rate": 27500,
-          "fec": "2/3",
-          "encryption": "encrypted"
-        },
-        {
-          "satellite": "Eutelsat 8 West B",
-          "position": "8.0W",
-          "frequency": 11013,
-          "polarity": "H",
-          "symbol_rate": 27500,
-          "fec": "2/3",
-          "encryption": "encrypted"
-        },
-        {
-          "satellite": "Eutelsat 7 West A",
-          "position": "7.3W",
-          "frequency": 12245,
-          "polarity": "V",
-          "symbol_rate": 27500,
-          "fec": "2/3",
-          "encryption": "encrypted"
-        }
-      ],
-      "goals": [
-        {
-          "minute": 16,
-          "added_time": 0,
-          "team": "home",
-          "player": "Javi Hernández",
-          "player_ar": null,
-          "assist": "Roberto Fernández",
-          "penalty": false,
-          "own_goal": false,
-          "assist_ar": "روبرتو فيرنانديز"
-        },
-        {
-          "minute": 84,
-          "added_time": 0,
-          "team": "away",
-          "player": "Ilaix Moriba",
-          "player_ar": null,
-          "assist": "Williot Swedberg",
-          "penalty": false,
-          "own_goal": false
-        }
-      ],
-      "cards": [
-        {
-          "minute": 25,
-          "added_time": 0,
-          "team": "away",
-          "player": "Javi Rodríguez",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 48,
-          "added_time": 0,
-          "team": "home",
-          "player": "Javi Hernández",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 90,
-          "added_time": 2,
-          "team": "home",
-          "player": "Jofre Carreras",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 90,
-          "added_time": 2,
-          "team": "away",
-          "player": "Ferran Jutglà",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 90,
-          "added_time": 2,
-          "team": "away",
-          "player": "Ilaix Moriba",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 90,
-          "added_time": 3,
-          "team": "away",
-          "player": "Aleix Febas",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 90,
-          "added_time": 4,
-          "team": "away",
-          "player": "Aleix Febas",
-          "player_ar": null,
-          "card": "red"
-        }
-      ],
-      "substitutions": [
-        {
-          "minute": 62,
-          "added_time": 0,
-          "team": "away",
-          "player": "Sergio Carreira",
-          "player_ar": null,
-          "with": "Javi Rodríguez",
-          "direction": null
-        },
-        {
-          "minute": 62,
-          "added_time": 0,
-          "team": "away",
-          "player": "Williot Swedberg",
-          "player_ar": null,
-          "with": "Javier Galán",
-          "direction": null
-        },
-        {
-          "minute": 70,
-          "added_time": 0,
-          "team": "home",
-          "player": "Pol Lozano",
-          "player_ar": null,
-          "with": "Alejandro Santiago",
-          "direction": null
-        },
-        {
-          "minute": 70,
-          "added_time": 0,
-          "team": "home",
-          "player": "Jofre Carreras",
-          "player_ar": null,
-          "with": "Marcos Fernández",
-          "direction": null
-        },
-        {
-          "minute": 79,
-          "added_time": 0,
-          "team": "away",
-          "player": "Ilaix Moriba",
-          "player_ar": null,
-          "with": "Marcos Alonso",
-          "direction": null
-        },
-        {
-          "minute": 83,
-          "added_time": 0,
-          "team": "home",
-          "player": "Leandro Cabrera",
-          "player_ar": null,
-          "with": "Javi Hernández",
-          "direction": null
-        },
-        {
-          "minute": 83,
-          "added_time": 0,
-          "team": "home",
-          "player": "Tyrhys Dolan",
-          "player_ar": null,
-          "with": "Bryan Zaragoza",
-          "direction": null
-        },
-        {
-          "minute": 89,
-          "added_time": 0,
-          "team": "home",
-          "player": "Javi Puado",
-          "player_ar": null,
-          "with": "Roger Hinojo",
-          "direction": null
-        },
-        {
-          "minute": 89,
-          "added_time": 0,
-          "team": "away",
-          "player": "Couhaib Driouech",
-          "player_ar": null,
-          "with": "Hugo Álvarez",
-          "direction": null
-        },
-        {
-          "minute": 89,
-          "added_time": 0,
-          "team": "away",
-          "player": "Hugo González",
-          "player_ar": null,
-          "with": "Pablo Durán",
-          "direction": null
-        }
-      ],
-      "statistics": {
-        "home": {
-          "possession": 53,
-          "expected_goals": 2.59,
-          "shots": 21,
-          "shots_on_target": 6,
-          "big_chances_created": 5,
-          "corners": 11,
-          "offsides": 1,
-          "passes_completed": 397,
-          "red_cards": 0,
-          "fouls": 18,
-          "yellow_cards": 2
-        },
-        "away": {
-          "possession": 47,
-          "expected_goals": 1.23,
-          "shots": 13,
-          "shots_on_target": 4,
-          "big_chances_created": 1,
-          "corners": 7,
-          "offsides": 2,
-          "passes_completed": 339,
-          "red_cards": 1,
-          "fouls": 13,
-          "yellow_cards": 4
-        },
-        "source": "365scores.com",
-        "updated_at": "2026-12-16T00:28:36.984437+02:00"
-      },
-      "lineup": null,
-      "source": "365scores.com",
-      "details_source": "madrid-live worker + 365scores (details)",
-      "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
-      "channels": [
-        {
-          "name": "بي إن سبورت 2",
-          "name_ar": "بي إن سبورت 2",
-          "name_en": "beIN Sports MENA 2",
-          "channel_id": "beinsports2",
-          "platform": null,
-          "commentator": "عامر الخوذيري",
-          "kind": "tv",
-          "satellites": [
-            {
-              "sat": "Eutelsat 8 West B 8.0W",
-              "tp": "11013 H 27500 DVB-S2 8PSK"
-            },
-            {
-              "sat": "Astra 1P 19.2E",
-              "tp": "11856.7 V 29700 DVB-S2"
-            },
-            {
-              "sat": "Es'hail-2 26.0E",
-              "tp": "10810 H 27500 DVB-S2 8PSK"
-            },
-            {
-              "sat": "Eutelsat 7 West A 7.3W",
-              "tp": "12245.2 V 27500 DVB-S2 8PSK"
-            }
-          ],
-          "sources": [
-            "channels.json"
-          ]
-        }
-      ],
-      "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "تعادل إسبانيول مع سيلتا فيجو 1-1 — الأهداف: Javi Hernández (16') إسبانيول، Ilaix Moriba (84') سيلتا فيجو"
-    },
-    {
-      "game_id": 4732596,
-      "competition": "Serie A",
-      "competition_ar": "الدوري الإيطالي",
-      "country_ar": "إيطاليا",
-      "round": 15,
-      "stage": null,
-      "home": "Juventus",
-      "away": "Monza",
-      "home_ar": "يوفنتوس",
-      "away_ar": "مونزا",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/226",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
-      "kickoff": "2026-12-14T21:45:00+02:00",
-      "status": "finished",
-      "home_score": 1,
-      "away_score": 2,
-      "venue": "Allianz Stadium",
-      "venue_ar": "ملعب أليانز (يوفنتوس)",
-      "referee": "Matteo Marchetti",
-      "referee_ar": "ماتيو ماركيتي",
-      "attendance": 31185,
-      "channel": "StarzPlay",
-      "channel_ar": "ستارزبلاي",
-      "channel_en": "StarzPlay",
-      "commentator": "حازم عبدالسلام",
-      "commentator_ar": "حازم عبدالسلام",
-      "satellites": [
-        {
-          "satellite": "Hot Bird 13F",
-          "position": "13.0E",
-          "frequency": 10796.0,
-          "polarity": "V",
-          "symbol_rate": 27500,
-          "fec": null,
-          "encryption": null
-        }
-      ],
-      "goals": [
-        {
-          "minute": 35,
-          "added_time": 0,
-          "team": "home",
-          "player": "Nick Woltemade",
-          "player_ar": null,
-          "assist": "Weston McKennie",
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 77,
-          "added_time": 0,
-          "team": "away",
-          "player": "Idrissa Touré",
-          "player_ar": null,
-          "assist": "Andrea Carboni",
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 87,
-          "added_time": 0,
-          "team": "away",
-          "player": "Federico Gatti",
-          "player_ar": null,
-          "assist": null,
-          "penalty": false,
-          "own_goal": true
-        }
-      ],
-      "cards": [
-        {
-          "minute": 5,
-          "added_time": 0,
-          "team": "home",
-          "player": "Kerim Alajbegovic",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 15,
-          "added_time": 0,
-          "team": "away",
-          "player": "Jan Ziółkowski",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 40,
-          "added_time": 0,
-          "team": "away",
-          "player": "Jay Robinson",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 85,
-          "added_time": 0,
-          "team": "away",
-          "player": "Ivan Jurić",
-          "player_ar": null,
-          "card": "yellow"
-        }
-      ],
-      "substitutions": [
-        {
-          "minute": 63,
-          "added_time": 0,
-          "team": "away",
-          "player": "Patrick Cutrone",
-          "player_ar": null,
-          "with": "Jay Robinson",
-          "direction": null
-        },
-        {
-          "minute": 64,
-          "added_time": 0,
-          "team": "away",
-          "player": "Exequiel Zeballos",
-          "player_ar": null,
-          "with": "Dany Mota",
-          "direction": null
-        },
-        {
-          "minute": 65,
-          "added_time": 0,
-          "team": "home",
-          "player": "Nicolas Gonzalez",
-          "player_ar": null,
-          "with": "Francisco Conceição",
-          "direction": null
-        },
-        {
-          "minute": 65,
-          "added_time": 0,
-          "team": "home",
-          "player": "Federico Gatti",
-          "player_ar": null,
-          "with": "Pierre Kalulu",
-          "direction": null
-        },
-        {
-          "minute": 75,
-          "added_time": 0,
-          "team": "home",
-          "player": "Jeremie Boga",
-          "player_ar": null,
-          "with": "Kerim Alajbegovic",
-          "direction": null
-        },
-        {
-          "minute": 84,
-          "added_time": 0,
-          "team": "away",
-          "player": "Ebenezer Akinsanmiro",
-          "player_ar": null,
-          "with": "Leonardo Colombo",
-          "direction": null
-        },
-        {
-          "minute": 84,
-          "added_time": 0,
-          "team": "away",
-          "player": "Saba Goglichidze",
-          "player_ar": null,
-          "with": "Eddy Kouadio",
-          "direction": null
-        },
-        {
-          "minute": 86,
-          "added_time": 0,
-          "team": "home",
-          "player": "Kenan Yıldız",
-          "player_ar": null,
-          "with": "Andrea Cambiaso",
-          "direction": null
-        },
-        {
-          "minute": 86,
-          "added_time": 0,
-          "team": "home",
-          "player": "Jeff Ekhator",
-          "player_ar": null,
-          "with": "Zeki Celik",
-          "direction": null
-        },
-        {
-          "minute": 89,
-          "added_time": 0,
-          "team": "away",
-          "player": "Manga Foe-Ondoa",
-          "player_ar": null,
-          "with": "Gustavo Varela",
-          "direction": null
-        }
-      ],
-      "statistics": {
-        "home": {
-          "possession": 55,
-          "expected_goals": 1.34,
-          "shots": 13,
-          "shots_on_target": 3,
-          "big_chances_created": 2,
-          "corners": 3,
-          "offsides": 4,
-          "passes_completed": 401,
-          "red_cards": 0,
-          "fouls": 7,
-          "yellow_cards": 1
-        },
-        "away": {
-          "possession": 45,
-          "expected_goals": 0.16,
-          "shots": 5,
-          "shots_on_target": 2,
-          "big_chances_created": 0,
-          "corners": 2,
-          "offsides": 0,
-          "passes_completed": 301,
-          "red_cards": 0,
-          "fouls": 9,
-          "yellow_cards": 2
-        },
-        "source": "365scores.com",
-        "updated_at": "2026-12-16T00:28:37.210669+02:00"
-      },
-      "lineup": null,
-      "source": "365scores.com",
-      "details_source": "madrid-live worker + 365scores (details)",
-      "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
-      "channels": [
-        {
-          "name": "StarzPlay",
-          "name_ar": "ستارزبلاي",
-          "name_en": "StarzPlay",
-          "channel_id": "starzplay-admn",
-          "platform": "StarzPlay",
-          "commentator": "حازم عبدالسلام",
-          "kind": "app",
-          "satellites": [],
-          "sources": [
-            "channels.json"
-          ],
-          "platform_ar": "ستارزبلاي"
-        }
-      ],
-      "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز مونزا على يوفنتوس 2-1 — الأهداف: Nick Woltemade (35') يوفنتوس، Idrissa Touré (77') مونزا، Federico Gatti (87') مونزا"
-    },
-    {
-      "game_id": 4804783,
-      "competition": "Premier League",
-      "competition_ar": "الدوري المصري",
-      "country_ar": "مصر",
-      "round": 11,
-      "stage": null,
-      "home": "Pyramids",
-      "away": "National Bank Of Egypt",
-      "home_ar": "بيراميدز",
-      "away_ar": "البنك الأهلي",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/22143",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/50527",
-      "kickoff": "2026-12-14T20:00:00+02:00",
-      "status": "finished",
-      "home_score": 2,
-      "away_score": 0,
-      "venue": "30 June Air Defence Stadium",
-      "venue_ar": "استاد 30 يونيو",
-      "referee": "Tarek Magdy",
-      "referee_ar": "طارق مجدي",
-      "channel": "On Sport Max",
-      "channel_ar": "أون سبورت ماكس",
-      "channel_en": "On Sport Max",
-      "commentator": "محمد الشاذلي",
-      "commentator_ar": "محمد الشاذلي",
-      "satellites": [
-        {
-          "satellite": "Nilesat 201",
-          "position": "7.0W",
-          "frequency": 11977,
-          "polarity": "V",
-          "symbol_rate": 27500,
-          "fec": "5/6",
-          "encryption": "clear"
-        }
-      ],
-      "goals": [
-        {
-          "minute": 30,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mostafa Ziko",
-          "player_ar": "مصطفى زيكو",
-          "assist": "Nasser Maher",
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 90,
-          "added_time": 1,
-          "team": "home",
-          "player": "Abdelrahman Magdi",
-          "player_ar": null,
-          "assist": null,
-          "penalty": false,
-          "own_goal": false
-        }
-      ],
-      "cards": [
-        {
-          "minute": 66,
-          "added_time": 0,
-          "team": "home",
-          "player": "Ahmed Samy",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 83,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mahmoud Marei",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 83,
-          "added_time": 0,
-          "team": "away",
-          "player": "Ahmed Amin Oufa",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 89,
-          "added_time": 0,
-          "team": "away",
-          "player": "Amir Medhat",
-          "player_ar": null,
-          "card": "yellow"
-        }
-      ],
-      "substitutions": [
-        {
-          "minute": 46,
-          "added_time": 0,
-          "team": "away",
-          "player": "Salah Bouchama",
-          "player_ar": null,
-          "with": "Karim Hamed",
-          "direction": null
-        },
-        {
-          "minute": 56,
-          "added_time": 0,
-          "team": "away",
-          "player": "Ahmed Amin Oufa",
-          "player_ar": null,
-          "with": "Ahmed Yasser Rayan",
-          "direction": null
-        },
-        {
-          "minute": 60,
-          "added_time": 0,
-          "team": "home",
-          "player": "El Karti",
-          "player_ar": null,
-          "with": "Nasser Maher",
-          "direction": null
-        },
-        {
-          "minute": 60,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mohanad Lasheen",
-          "player_ar": null,
-          "with": "Mostafa Fathi",
-          "direction": null
-        },
-        {
-          "minute": 61,
-          "added_time": 0,
-          "team": "away",
-          "player": "Ahmed Madbouli",
-          "player_ar": null,
-          "with": "Anderson Ceará",
-          "direction": null
-        },
-        {
-          "minute": 75,
-          "added_time": 0,
-          "team": "home",
-          "player": "Ahmed Abdelkader",
-          "player_ar": null,
-          "with": "Mostafa Ziko",
-          "direction": null
-        },
-        {
-          "minute": 75,
-          "added_time": 0,
-          "team": "home",
-          "player": "Odeh Fakhouri",
-          "player_ar": null,
-          "with": "Mahmoud Saber",
-          "direction": null
-        },
-        {
-          "minute": 79,
-          "added_time": 0,
-          "team": "home",
-          "player": "Abdelrahman Magdi",
-          "player_ar": null,
-          "with": "Ahmed Atef Otta",
-          "direction": null
-        },
-        {
-          "minute": 82,
-          "added_time": 0,
-          "team": "away",
-          "player": "Mostafa Dowidar",
-          "player_ar": null,
-          "with": "Mohamed Ashraf Bencharki",
-          "direction": null
-        },
-        {
-          "minute": 82,
-          "added_time": 0,
-          "team": "away",
-          "player": "Mohamed Reda",
-          "player_ar": null,
-          "with": "Hesham Salah",
-          "direction": null
-        }
-      ],
-      "statistics": {
-        "home": {
-          "possession": 52,
-          "expected_goals": 1.26,
-          "shots": 11,
-          "shots_on_target": 5,
-          "big_chances_created": 1,
-          "corners": 5,
-          "offsides": 2,
-          "passes_completed": 398,
-          "red_cards": 0,
-          "fouls": 16,
-          "yellow_cards": 2
-        },
-        "away": {
-          "possession": 48,
-          "expected_goals": 1.11,
-          "shots": 9,
-          "shots_on_target": 1,
-          "big_chances_created": 1,
-          "corners": 3,
-          "offsides": 2,
-          "passes_completed": 358,
-          "red_cards": 0,
-          "fouls": 7,
-          "yellow_cards": 2
-        },
-        "source": "365scores.com",
-        "updated_at": "2026-12-16T00:28:37.442116+02:00"
-      },
-      "lineup": null,
-      "source": "365scores.com",
-      "details_source": "madrid-live worker + 365scores (details)",
-      "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
-      "channels": [
-        {
-          "name": "On Sport Max",
-          "name_ar": "أون سبورت ماكس",
-          "name_en": "On Sport Max",
-          "channel_id": "onsportmax",
-          "platform": null,
-          "commentator": "محمد الشاذلي",
-          "kind": "tv",
-          "satellites": [
-            {
-              "sat": "Nilesat 201 7.0W",
-              "tp": "11977 V 27500 DVB-S QPSK"
-            }
-          ],
-          "sources": [
-            "channels.json"
-          ]
-        }
-      ],
-      "summary_text": "فاز بيراميدز على البنك الأهلي 2-0 — الأهداف: Mostafa Ziko (30') بيراميدز، Abdelrahman Magdi (90') بيراميدز"
-    },
-    {
-      "game_id": 4804786,
-      "competition": "Premier League",
-      "competition_ar": "الدوري المصري",
-      "country_ar": "مصر",
-      "round": 11,
-      "stage": null,
-      "home": "Al Ahly SC",
-      "away": "Petrol Asyut",
-      "home_ar": "الأهلي",
-      "away_ar": "بترول أسيوط",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8200",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/12254",
-      "kickoff": "2026-12-14T20:00:00+02:00",
-      "status": "finished",
-      "home_score": 4,
-      "away_score": 1,
-      "venue": "Al Salam Stadium",
-      "venue_ar": "استاد السلام",
-      "referee": "Ibrahim Ghuloum Mohamed",
-      "referee_ar": "ابراهيم غلوم محمد",
-      "channel": "ON Sport",
-      "channel_ar": "أون سبورت",
-      "channel_en": "ON Sport",
-      "commentator": "محمد الكواليني",
-      "commentator_ar": "محمد الكواليني",
-      "satellites": [
-        {
-          "sat": "Nilesat 201 7.0W",
-          "tp": "11977 V 27500 DVB-S QPSK"
-        }
-      ],
-      "goals": [
-        {
-          "minute": 7,
-          "added_time": 0,
-          "team": "home",
-          "player": "Achraf Bencharki",
-          "player_ar": "أشرف بن شرقي",
-          "assist": null,
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 61,
-          "added_time": 0,
-          "team": "home",
-          "player": "Ali Mahmoud",
-          "player_ar": "علي محمود",
-          "assist": "Achraf Bencharki",
-          "penalty": false,
-          "own_goal": false,
-          "assist_ar": "أشرف بن شرقي"
-        },
-        {
-          "minute": 63,
-          "added_time": 0,
-          "team": "home",
-          "player": "Emam Ashour",
-          "player_ar": "إمام عاشور",
-          "assist": null,
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 71,
-          "added_time": 0,
-          "team": "away",
-          "player": "Mohamed Eid",
-          "player_ar": "محمد عيد",
-          "assist": "Fathy Gamal",
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 75,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mohamed Hany",
-          "player_ar": "محمد هاني",
-          "assist": "Ahmed Sayed Zizo",
-          "penalty": false,
-          "own_goal": false,
-          "assist_ar": "أحمد سيد زيزو"
-        }
-      ],
-      "cards": [
-        {
-          "minute": 5,
-          "added_time": 0,
-          "team": "away",
-          "player": "Zeyad Tarek",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 9,
-          "added_time": 0,
-          "team": "away",
-          "player": "Joshua Egaji",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 15,
-          "added_time": 0,
-          "team": "away",
-          "player": "Ahmed Shokry",
-          "player_ar": null,
-          "card": "yellow"
-        }
-      ],
-      "substitutions": [
-        {
-          "minute": 46,
-          "added_time": 0,
-          "team": "home",
-          "player": "Aqtay Abdallah",
-          "player_ar": "أقطاي عبد الله",
-          "with": "Hussein El Shahat",
-          "direction": null
-        },
-        {
-          "minute": 66,
-          "added_time": 0,
-          "team": "home",
-          "player": "Akram Tawfik",
-          "player_ar": null,
-          "with": "Ali Mahmoud",
-          "direction": null
-        },
-        {
-          "minute": 66,
-          "added_time": 0,
-          "team": "home",
-          "player": "Omar El Saaiy",
-          "player_ar": null,
-          "with": "Emam Ashour",
-          "direction": null
-        },
-        {
-          "minute": 68,
-          "added_time": 0,
-          "team": "away",
-          "player": "Mohamed Tayeb Hesha",
-          "player_ar": null,
-          "with": "Che Corines Bodne",
-          "direction": null
-        },
-        {
-          "minute": 69,
-          "added_time": 0,
-          "team": "away",
-          "player": "Mohamed Eid",
-          "player_ar": "محمد عيد",
-          "with": "Alabi Folarin Salam",
-          "direction": null
-        },
-        {
-          "minute": 69,
-          "added_time": 0,
-          "team": "away",
-          "player": "Fathy Gamal",
-          "player_ar": null,
-          "with": "Joshua Egaji",
-          "direction": null
-        },
-        {
-          "minute": 72,
-          "added_time": 0,
-          "team": "home",
-          "player": "Soufiane Benjdida",
-          "player_ar": null,
-          "with": "Achraf Bencharki",
-          "direction": null
-        },
-        {
-          "minute": 78,
-          "added_time": 0,
-          "team": "home",
-          "player": "Omar Moawad",
-          "player_ar": null,
-          "with": "Ahmed Sayed Zizo",
-          "direction": null
-        },
-        {
-          "minute": 81,
-          "added_time": 0,
-          "team": "away",
-          "player": "Mahmoud Okal",
-          "player_ar": null,
-          "with": "Ibrahim Abbas",
-          "direction": null
-        },
-        {
-          "minute": 84,
-          "added_time": 0,
-          "team": "away",
-          "player": "Moamen Eid",
-          "player_ar": null,
-          "with": "Ahmed Magdy",
-          "direction": null
-        }
-      ],
-      "statistics": {
-        "home": {
-          "possession": 68,
-          "expected_goals": 2.14,
-          "shots": 16,
-          "shots_on_target": 8,
-          "big_chances_created": 4,
-          "corners": 6,
-          "offsides": 5,
-          "passes_completed": 408,
-          "red_cards": 0,
-          "fouls": 13,
-          "yellow_cards": 0
-        },
-        "away": {
-          "possession": 32,
-          "expected_goals": 0.59,
-          "shots": 10,
-          "shots_on_target": 4,
-          "big_chances_created": 1,
-          "corners": 5,
-          "offsides": 0,
-          "passes_completed": 150,
-          "red_cards": 0,
-          "fouls": 17,
-          "yellow_cards": 3
-        },
-        "source": "365scores.com",
-        "updated_at": "2026-12-15T20:15:04.425014+02:00"
-      },
-      "lineup": null,
-      "source": "365scores.com",
-      "details_source": "game_details.json",
-      "details_checked_at": "2026-12-15T11:37:28.623111+02:00",
-      "channels": [
-        {
-          "name": "ON Sport",
-          "name_ar": "أون سبورت",
-          "name_en": "ON Sport",
-          "commentator": "محمد الكواليني",
-          "channel_id": "onsport",
-          "kind": "tv",
-          "satellites": [
-            {
-              "sat": "Nilesat 201 7.0W",
-              "tp": "11977 V 27500 DVB-S QPSK"
-            }
-          ]
-        }
-      ],
-      "summary_text": "فاز الأهلي على بترول أسيوط 4-1 — الأهداف: Achraf Bencharki (7') الأهلي، Ali Mahmoud (61') الأهلي، Emam Ashour (63') الأهلي، Mohamed Eid (71') بترول أسيوط، Mohamed Hany (75') الأهلي"
-    },
-    {
-      "game_id": 4732600,
-      "competition": "Serie A",
-      "competition_ar": "الدوري الإيطالي",
-      "country_ar": "إيطاليا",
-      "round": 15,
-      "stage": null,
-      "home": "Atalanta",
-      "away": "Genoa",
-      "home_ar": "أتالانتا",
-      "away_ar": "جنوى",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/232",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/231",
-      "kickoff": "2026-12-14T19:30:00+02:00",
-      "status": "finished",
-      "home_score": 3,
-      "away_score": 0,
-      "venue": "New Balance Arena",
-      "venue_ar": "نيو بالانس أرينا",
-      "referee": "L. Pairetto",
-      "referee_ar": "إل باريتو",
-      "attendance": 20132,
-      "channel": "StarzPlay",
-      "channel_ar": "ستارزبلاي",
-      "channel_en": "StarzPlay",
-      "commentator": "أحمد خير",
-      "commentator_ar": "أحمد خير",
-      "satellites": [
-        {
-          "satellite": "Hot Bird 13F",
-          "position": "13.0E",
-          "frequency": 11843.0,
-          "polarity": "V",
-          "symbol_rate": 29900,
-          "fec": null,
-          "encryption": null
-        }
-      ],
-      "goals": [
-        {
-          "minute": 28,
-          "added_time": 0,
-          "team": "home",
-          "player": "Eljif Elmas",
-          "player_ar": null,
-          "assist": null,
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 56,
-          "added_time": 0,
-          "team": "home",
-          "player": "Nikola Krstovic",
-          "player_ar": null,
-          "assist": null,
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 90,
-          "added_time": 1,
-          "team": "home",
-          "player": "Gianluca Scamacca",
-          "player_ar": null,
-          "assist": "Jonathan Rowe",
-          "penalty": false,
-          "own_goal": false
-        }
-      ],
-      "cards": [
-        {
-          "minute": 31,
-          "added_time": 0,
-          "team": "away",
-          "player": "Mario Mitaj",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 45,
-          "added_time": 1,
-          "team": "home",
-          "player": "Giorgio Scalvini",
-          "player_ar": null,
-          "card": "yellow"
-        }
-      ],
-      "substitutions": [
-        {
-          "minute": 60,
-          "added_time": 0,
-          "team": "away",
-          "player": "Stephan El Shaarawy",
-          "player_ar": null,
-          "with": "Mikael Ellertsson",
-          "direction": null
-        },
-        {
-          "minute": 66,
-          "added_time": 0,
-          "team": "home",
-          "player": "Éderson",
-          "player_ar": null,
-          "with": "Charles de Ketelaere",
-          "direction": null
-        },
-        {
-          "minute": 72,
-          "added_time": 0,
-          "team": "away",
-          "player": "Tommaso Baldanzi",
-          "player_ar": null,
-          "with": "Djibril Sow",
-          "direction": null
-        },
-        {
-          "minute": 72,
-          "added_time": 0,
-          "team": "away",
-          "player": "Lorenzo Venturino",
-          "player_ar": null,
-          "with": "Kingsley Ehizibue",
-          "direction": null
-        },
-        {
-          "minute": 75,
-          "added_time": 0,
-          "team": "home",
-          "player": "Sead Kolasinac",
-          "player_ar": null,
-          "with": "Davide Zappacosta",
-          "direction": null
-        },
-        {
-          "minute": 75,
-          "added_time": 0,
-          "team": "home",
-          "player": "Lazar Samardzic",
-          "player_ar": null,
-          "with": "Franck Kessié",
-          "direction": null
-        },
-        {
-          "minute": 75,
-          "added_time": 0,
-          "team": "home",
-          "player": "Jonathan Rowe",
-          "player_ar": null,
-          "with": "Eljif Elmas",
-          "direction": null
-        },
-        {
-          "minute": 83,
-          "added_time": 0,
-          "team": "away",
-          "player": "Vitinha",
-          "player_ar": null,
-          "with": "Junior Messias",
-          "direction": null
-        },
-        {
-          "minute": 84,
-          "added_time": 0,
-          "team": "away",
-          "player": "Ethan Meichtry",
-          "player_ar": null,
-          "with": "Morten Frendrup",
-          "direction": null
-        },
-        {
-          "minute": 87,
-          "added_time": 0,
-          "team": "home",
-          "player": "Gianluca Scamacca",
-          "player_ar": null,
-          "with": "Nikola Krstovic",
-          "direction": null
-        }
-      ],
-      "statistics": {
-        "home": {
-          "possession": 50,
-          "expected_goals": 2.45,
-          "shots": 20,
-          "shots_on_target": 8,
-          "big_chances_created": 4,
-          "corners": 5,
-          "offsides": 2,
-          "passes_completed": 464,
-          "red_cards": 0,
-          "fouls": 10,
-          "yellow_cards": 1
-        },
-        "away": {
-          "possession": 50,
-          "expected_goals": 0.92,
-          "shots": 12,
-          "shots_on_target": 3,
-          "big_chances_created": 3,
-          "corners": 3,
-          "offsides": 2,
-          "passes_completed": 473,
-          "red_cards": 0,
-          "fouls": 11,
-          "yellow_cards": 1
-        },
-        "source": "365scores.com",
-        "updated_at": "2026-12-16T00:28:37.654841+02:00"
-      },
-      "lineup": null,
-      "source": "365scores.com",
-      "details_source": "madrid-live worker + 365scores (details)",
-      "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
-      "channels": [
-        {
-          "name": "StarzPlay",
-          "name_ar": "ستارزبلاي",
-          "name_en": "StarzPlay",
-          "channel_id": "starzplay-admn",
-          "platform": "StarzPlay",
-          "commentator": "أحمد خير",
-          "kind": "app",
-          "satellites": [],
-          "sources": [
-            "channels.json"
-          ],
-          "platform_ar": "ستارزبلاي"
-        }
-      ],
-      "lineups_available": true,
-      "lineup_source": "espn",
-      "summary_text": "فاز أتالانتا على جنوى 3-0 — الأهداف: Eljif Elmas (28') أتالانتا، Nikola Krstovic (56') أتالانتا، Gianluca Scamacca (90') أتالانتا"
-    },
-    {
-      "game_id": 4804782,
-      "competition": "Premier League",
-      "competition_ar": "الدوري المصري",
-      "country_ar": "مصر",
-      "round": 11,
-      "stage": null,
-      "home": "Smouha",
-      "away": "Zamalek SC",
-      "home_ar": "سموحة",
-      "away_ar": "الزمالك",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8309",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8201",
-      "kickoff": "2026-12-14T17:00:00+02:00",
-      "status": "finished",
-      "home_score": 1,
-      "away_score": 0,
-      "venue": "Borg El Arab Stadium",
-      "venue_ar": "استاد برج العرب",
-      "referee": "Mohamed Maarouf",
-      "referee_ar": "محمد معروف",
-      "channel": "On Sport Plus",
-      "channel_ar": "أون سبورت",
-      "channel_en": "On Sport Plus",
-      "commentator": "أيمن الكاشف",
-      "commentator_ar": "أيمن الكاشف",
-      "satellites": [
-        {
-          "satellite": "Nilesat 201",
-          "position": "7.0W",
-          "frequency": 11977,
-          "polarity": "V",
-          "symbol_rate": 27500,
-          "fec": "5/6",
-          "encryption": "clear"
-        }
-      ],
-      "goals": [
-        {
-          "minute": 74,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mohamed Said Makrona",
-          "player_ar": null,
-          "assist": null,
-          "penalty": false,
-          "own_goal": false
-        }
-      ],
-      "cards": [
-        {
-          "minute": 26,
-          "added_time": 0,
-          "team": "home",
-          "player": "Amr El Sisi",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 32,
-          "added_time": 0,
-          "team": "home",
-          "player": "Clément Niyigena",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 79,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mohamed Ragab",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 90,
-          "added_time": 1,
-          "team": "home",
-          "player": "Abdelghani Mohamed",
-          "player_ar": null,
-          "card": "yellow"
-        }
-      ],
-      "substitutions": [
-        {
-          "minute": 46,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mohamed Ragab",
-          "player_ar": null,
-          "with": "Fady Farid",
-          "direction": null
-        },
-        {
-          "minute": 46,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mohamed Said Makrona",
-          "player_ar": null,
-          "with": "Ahmed El Nadry",
-          "direction": null
-        },
-        {
-          "minute": 68,
-          "added_time": 0,
-          "team": "away",
-          "player": "Ahmed Esho",
-          "player_ar": null,
-          "with": "Ahmed Rabie",
-          "direction": null
-        },
-        {
-          "minute": 69,
-          "added_time": 0,
-          "team": "away",
-          "player": "Mohamed Hamad",
-          "player_ar": null,
-          "with": "Ahmed Sherif",
-          "direction": null
-        },
-        {
-          "minute": 70,
-          "added_time": 0,
-          "team": "home",
-          "player": "Kone Mohamed",
-          "player_ar": null,
-          "with": "Pape Badji",
-          "direction": null
-        },
-        {
-          "minute": 82,
-          "added_time": 0,
-          "team": "away",
-          "player": "Hossam Ashraf",
-          "player_ar": null,
-          "with": "Mahmoud Bentayg",
-          "direction": null
-        },
-        {
-          "minute": 87,
-          "added_time": 0,
-          "team": "home",
-          "player": "Ali Gamal",
-          "player_ar": null,
-          "with": "Hesham Hafez",
-          "direction": null
-        },
-        {
-          "minute": 87,
-          "added_time": 0,
-          "team": "home",
-          "player": "Abdelghani Mohamed",
-          "player_ar": null,
-          "with": "Abdelrahman Amer",
-          "direction": null
-        },
-        {
-          "minute": 89,
-          "added_time": 0,
-          "team": "away",
-          "player": "El sayed Osama",
-          "player_ar": null,
-          "with": "Mohamed Ismail",
-          "direction": null
-        }
-      ],
-      "statistics": {
-        "home": {
-          "possession": 33,
-          "expected_goals": 0.24,
-          "shots": 4,
-          "shots_on_target": 1,
-          "big_chances_created": 2,
-          "corners": 2,
-          "offsides": 3,
-          "passes_completed": 173,
-          "red_cards": 0,
-          "fouls": 16,
-          "yellow_cards": 4
-        },
-        "away": {
-          "possession": 67,
-          "expected_goals": 1.63,
-          "shots": 24,
-          "shots_on_target": 4,
-          "big_chances_created": 4,
-          "corners": 7,
-          "offsides": 3,
-          "passes_completed": 436,
-          "red_cards": 0,
-          "fouls": 7,
-          "yellow_cards": 0
-        },
-        "source": "365scores.com",
-        "updated_at": "2026-12-16T00:28:37.980547+02:00"
-      },
-      "lineup": null,
-      "source": "365scores.com",
-      "details_source": "madrid-live worker + 365scores (details)",
-      "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
-      "channels": [
-        {
-          "name": "On Sport Plus",
-          "name_ar": "أون سبورت",
-          "name_en": "On Sport Plus",
-          "channel_id": "onsportplus",
-          "platform": null,
-          "commentator": "أيمن الكاشف",
-          "kind": "tv",
-          "satellites": [
-            {
-              "sat": "Nilesat 201 7.0W",
-              "tp": "11977 V 27500 DVB-S QPSK"
-            }
-          ],
-          "sources": [
-            "channels.json"
-          ]
-        }
-      ],
-      "summary_text": "فاز سموحة على الزمالك 1-0 — الأهداف: Mohamed Said Makrona (74') سموحة"
-    },
-    {
-      "game_id": 4804784,
-      "competition": "Premier League",
-      "competition_ar": "الدوري المصري",
-      "country_ar": "مصر",
-      "round": 11,
-      "stage": null,
-      "home": "Zed FC",
-      "away": "Petrojet",
-      "home_ar": "زد",
-      "away_ar": "بتروجت",
-      "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/29732",
-      "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8302",
-      "kickoff": "2026-12-14T17:00:00+02:00",
-      "status": "finished",
-      "home_score": 5,
-      "away_score": 2,
-      "venue": "Arab Contractors Stadium (Osman Ahmed Osman Stadium)",
-      "venue_ar": "استاد المقاولون العرب",
-      "referee": "Mahmoud Bassiouni",
-      "referee_ar": "محمود بسيوني",
-      "channel": "ON Sport",
-      "channel_ar": "أون سبورت",
-      "channel_en": "ON Sport",
-      "commentator": "مؤمن حسن",
-      "commentator_ar": "مؤمن حسن",
-      "satellites": [
-        {
-          "sat": "Nilesat 201 7.0W",
-          "tp": "11977 V 27500 DVB-S QPSK"
-        }
-      ],
-      "goals": [
-        {
-          "minute": 10,
-          "added_time": 0,
-          "team": "away",
-          "player": "Badr Mousa",
-          "player_ar": null,
-          "assist": "Omar Diyaa",
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 36,
-          "added_time": 0,
-          "team": "home",
-          "player": "Ahmed Atef",
-          "player_ar": "أحمد عاطف",
-          "assist": null,
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 51,
-          "added_time": 0,
-          "team": "home",
-          "player": "Abdo Gouda",
-          "player_ar": null,
-          "assist": "Ahmed El-Saghiri",
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 75,
-          "added_time": 0,
-          "team": "home",
-          "player": "Abdelrahman El Banouby",
-          "player_ar": null,
-          "assist": "Ahmed Atef",
-          "penalty": false,
-          "own_goal": false,
-          "assist_ar": "أحمد عاطف"
-        },
-        {
-          "minute": 81,
-          "added_time": 0,
-          "team": "home",
-          "player": "Abdelrahman El Banouby",
-          "player_ar": null,
-          "assist": "Ahmed Atef",
-          "penalty": false,
-          "own_goal": false,
-          "assist_ar": "أحمد عاطف"
-        },
-        {
-          "minute": 89,
-          "added_time": 0,
-          "team": "home",
-          "player": "Tarek Alaa",
-          "player_ar": null,
-          "assist": "Mohamed Ibrahim",
-          "penalty": false,
-          "own_goal": false
-        },
-        {
-          "minute": 90,
-          "added_time": 1,
-          "team": "away",
-          "player": "Abubakar Liadi",
-          "player_ar": null,
-          "assist": "Mostafa El Badry",
-          "penalty": false,
-          "own_goal": false
-        }
-      ],
-      "cards": [
-        {
-          "minute": 4,
-          "added_time": 0,
-          "team": "home",
-          "player": "Abdallah Bakri",
-          "player_ar": null,
-          "card": "yellow"
-        },
-        {
-          "minute": 57,
-          "added_time": 0,
-          "team": "away",
-          "player": "Omar Diyaa",
-          "player_ar": null,
-          "card": "yellow"
-        }
-      ],
-      "substitutions": [
-        {
-          "minute": 54,
-          "added_time": 0,
-          "team": "away",
-          "player": "Abubakar Liadi",
-          "player_ar": null,
-          "with": "Mohamed Dodo",
-          "direction": null
-        },
-        {
-          "minute": 54,
-          "added_time": 0,
-          "team": "away",
-          "player": "Adham Hamed",
-          "player_ar": null,
-          "with": "Islam Abdallah",
-          "direction": null
-        },
-        {
-          "minute": 67,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mohamed Ezz",
-          "player_ar": null,
-          "with": "Marwane Hajij",
-          "direction": null
-        },
-        {
-          "minute": 68,
-          "added_time": 0,
-          "team": "home",
-          "player": "Abdelrahman El Banouby",
-          "player_ar": null,
-          "with": "Ahmed Adel Messi",
-          "direction": null
-        },
-        {
-          "minute": 70,
-          "added_time": 0,
-          "team": "away",
-          "player": "Freddy Michael Kouablan",
-          "player_ar": null,
-          "with": "Godwin Chika",
-          "direction": null
-        },
-        {
-          "minute": 83,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mahmoud Ouka",
-          "player_ar": null,
-          "with": "Mostafa Saad Messi",
-          "direction": null
-        },
-        {
-          "minute": 84,
-          "added_time": 0,
-          "team": "away",
-          "player": "Mostafa El Badry",
-          "player_ar": null,
-          "with": "Badr Mousa",
-          "direction": null
-        },
-        {
-          "minute": 84,
-          "added_time": 0,
-          "team": "away",
-          "player": "Abdelrahman Ramadan",
-          "player_ar": null,
-          "with": "Amadou Djoulde Bah",
-          "direction": null
-        },
-        {
-          "minute": 85,
-          "added_time": 0,
-          "team": "home",
-          "player": "Mohamed Ibrahim",
-          "player_ar": null,
-          "with": "Maata Magassa",
-          "direction": null
-        },
-        {
-          "minute": 85,
-          "added_time": 0,
-          "team": "home",
-          "player": "Rafaat Khalil",
-          "player_ar": null,
-          "with": "Ahmed Atef",
-          "direction": null
-        }
-      ],
-      "statistics": {
-        "home": {
-          "possession": 44,
-          "expected_goals": 2.84,
-          "shots": 11,
-          "shots_on_target": 8,
-          "big_chances_created": 6,
-          "corners": 4,
-          "offsides": 4,
-          "passes_completed": 296,
-          "red_cards": 0,
-          "fouls": 11,
-          "yellow_cards": 1
-        },
-        "away": {
-          "possession": 56,
-          "expected_goals": 0.45,
-          "shots": 11,
-          "shots_on_target": 5,
-          "big_chances_created": 1,
-          "corners": 2,
-          "offsides": 2,
-          "passes_completed": 415,
-          "red_cards": 0,
-          "fouls": 14,
-          "yellow_cards": 1
-        },
-        "source": "365scores.com",
-        "updated_at": "2026-12-16T00:28:38.198647+02:00"
-      },
-      "lineup": null,
-      "source": "365scores.com",
-      "details_source": "madrid-live worker + 365scores (details)",
-      "details_checked_at": "2026-12-16T00:28:33.714349+02:00",
-      "channels": [
-        {
-          "name": "ON Sport",
-          "name_ar": "أون سبورت",
-          "name_en": "ON Sport",
-          "commentator": "مؤمن حسن",
-          "channel_id": "onsport",
-          "kind": "tv",
-          "satellites": [
-            {
-              "sat": "Nilesat 201 7.0W",
-              "tp": "11977 V 27500 DVB-S QPSK"
-            }
-          ]
-        }
-      ],
-      "summary_text": "فاز زد على بتروجت 5-2 — الأهداف: Badr Mousa (10') بتروجت، Ahmed Atef (36') زد، Abdo Gouda (51') زد، Abdelrahman El Banouby (75') زد، Abdelrahman El Banouby (81') زد، Tarek Alaa (89') زد، Abubakar Liadi (90') بتروجت"
+      "lineup_source": "espn"
     }
   ]
 }

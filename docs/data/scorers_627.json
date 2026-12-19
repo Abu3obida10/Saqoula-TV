@@ -68,6 +68,23 @@
     },
     {
       "rank": 4,
+      "name": "Mohamed Ali Ben Hammouda",
+      "player_ar": null,
+      "player_id": 74426,
+      "team": "CR Belouizdad",
+      "team_ar": "شباب بلوزداد",
+      "goals": 2,
+      "assists": null,
+      "penalty_goals": 0,
+      "penalty_missed": null,
+      "rating": 7.4,
+      "yellow_cards": null,
+      "red_cards": null,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/74426",
+      "matches_played": null
+    },
+    {
+      "rank": 5,
       "name": "Taher Mohamed Taher",
       "player_ar": "طاهر محمد طاهر",
       "player_id": 52888,
@@ -84,7 +101,25 @@
       "matches_played": null
     },
     {
-      "rank": 5,
+      "rank": 6,
+      "name": "Yousri Bouzok",
+      "player_ar": "يسري بوزوق",
+      "player_id": 115411,
+      "team": "CR Belouizdad",
+      "team_ar": "شباب بلوزداد",
+      "goals": 2,
+      "assists": null,
+      "penalty_goals": 1,
+      "penalty_missed": 0,
+      "rating": 7.4,
+      "yellow_cards": null,
+      "red_cards": null,
+      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/115411",
+      "matches_played": null,
+      "player_ar_source": "worker:player_names_ar"
+    },
+    {
+      "rank": 7,
       "name": "Ali Maaloul",
       "player_ar": "علي معلول",
       "player_id": 13061,
@@ -102,7 +137,7 @@
       "player_ar_source": "worker:player_names_ar"
     },
     {
-      "rank": 6,
+      "rank": 8,
       "name": "Achraf Bencharki",
       "player_ar": "أشرف بن شرقي",
       "player_id": 52811,
@@ -119,7 +154,7 @@
       "matches_played": null
     },
     {
-      "rank": 7,
+      "rank": 9,
       "name": "Adam Yusuph",
       "player_ar": "آدم يوسف",
       "player_id": 232143,
@@ -137,7 +172,7 @@
       "player_ar_source": "worker:player_names_ar"
     },
     {
-      "rank": 8,
+      "rank": 10,
       "name": "Alou Doumbia",
       "player_ar": "ألو دومبيا",
       "player_id": 190395,
@@ -155,7 +190,7 @@
       "player_ar_source": "worker:player_names_ar"
     },
     {
-      "rank": 9,
+      "rank": 11,
       "name": "Aqtay Abdallah",
       "player_ar": "أقطاي عبد الله",
       "player_id": 206933,
@@ -172,7 +207,7 @@
       "matches_played": null
     },
     {
-      "rank": 10,
+      "rank": 12,
       "name": "Beni Namboka",
       "player_ar": "بني نامبوكا",
       "player_id": 189954,
@@ -190,7 +225,7 @@
       "player_ar_source": "worker:player_names_ar"
     },
     {
-      "rank": 11,
+      "rank": 13,
       "name": "Bouara Diarra",
       "player_ar": "بوارا ديارا",
       "player_id": 246228,
@@ -208,7 +243,7 @@
       "player_ar_source": "worker:player_names_ar"
     },
     {
-      "rank": 12,
+      "rank": 14,
       "name": "Dago Tshibamba",
       "player_ar": "داغو تشيبامبا",
       "player_id": 184313,
@@ -226,7 +261,7 @@
       "player_ar_source": "worker:player_names_ar"
     },
     {
-      "rank": 13,
+      "rank": 15,
       "name": "Edouard Apataki Tumbela",
       "player_ar": null,
       "player_id": 227091,
@@ -241,41 +276,6 @@
       "red_cards": null,
       "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/227091",
       "matches_played": null
-    },
-    {
-      "rank": 14,
-      "name": "Farid Boulaya",
-      "player_ar": "فريد بولاية",
-      "player_id": 47721,
-      "team": "USM Alger",
-      "team_ar": "اتحاد العاصمة",
-      "goals": 1,
-      "assists": 1,
-      "penalty_goals": 0,
-      "penalty_missed": null,
-      "rating": 7.3,
-      "yellow_cards": null,
-      "red_cards": null,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/47721",
-      "matches_played": null,
-      "player_ar_source": "worker:player_names_ar"
-    },
-    {
-      "rank": 15,
-      "name": "Farid El Mellali",
-      "player_ar": null,
-      "player_id": 60870,
-      "team": "CR Belouizdad",
-      "team_ar": "شباب بلوزداد",
-      "goals": 1,
-      "assists": null,
-      "penalty_goals": 0,
-      "penalty_missed": null,
-      "rating": null,
-      "yellow_cards": null,
-      "red_cards": null,
-      "player_image": "https://imagecache.365scores.com/image/upload/v8/Athletes/60870",
-      "matches_played": null
     }
   ],
   "stats_fields": {
@@ -289,14 +289,14 @@
   },
   "stats_coverage": {
     "players": 15,
-    "with_rating": 9,
+    "with_rating": 10,
     "with_penalties": 15,
     "with_cards": 3,
-    "with_assists": 3,
+    "with_assists": 2,
     "with_image": 15,
     "with_name_ar": 3
   },
   "source": "365scores.com",
   "enriched_by": "collect_scorers_all",
-  "fetched_at": "2026-12-18T22:44:27.119950+02:00"
+  "fetched_at": "2026-12-19T02:06:53.791988+02:00"
 }

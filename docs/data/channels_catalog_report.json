@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-18T20:50:15Z",
+  "generated_at_utc": "2026-12-19T00:10:44Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -40,22 +40,82 @@
   "satellites_covered": 32,
   "fixtures": {
     "total": 75,
-    "with_channels": 75,
-    "with_satellites": 60,
-    "without_channels": 0,
-    "channel_entries": 160,
+    "with_channels": 67,
+    "with_satellites": 52,
+    "without_channels": 8,
+    "channel_entries": 83,
     "matched_by_worker": {
-      "unmatched": 29,
-      "exact": 44,
+      "exact": 45,
+      "unmatched": 28,
       "fuzzy": 2
     },
-    "without_channel_reasons": {}
+    "without_channel_reasons": {
+      "worker_row_without_pairs": 5,
+      "no_worker_row": 3
+    }
   },
   "channels_resolution": {
-    "exact": 154,
-    "none": 6
+    "exact": 76,
+    "none": 7
   },
-  "without_channel": [],
+  "without_channel": [
+    {
+      "home": "أستون فيلا",
+      "away": "ليدز يونايتد",
+      "kickoff": "2026-12-26T14:30:00+02:00",
+      "competition": "الدوري الإنجليزي",
+      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
+    },
+    {
+      "home": "توتنهام",
+      "away": "بورنموث",
+      "kickoff": "2026-12-26T17:00:00+02:00",
+      "competition": "الدوري الإنجليزي",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
+    {
+      "home": "إبسويتش",
+      "away": "برينتفورد",
+      "kickoff": "2026-12-26T17:00:00+02:00",
+      "competition": "الدوري الإنجليزي",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
+    {
+      "home": "فولهام",
+      "away": "برايتون",
+      "kickoff": "2026-12-26T17:00:00+02:00",
+      "competition": "الدوري الإنجليزي",
+      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
+    },
+    {
+      "home": "إيفرتون",
+      "away": "سندرلاند",
+      "kickoff": "2026-12-26T17:00:00+02:00",
+      "competition": "الدوري الإنجليزي",
+      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
+    },
+    {
+      "home": "الفيصلي",
+      "away": "البقعة",
+      "kickoff": "2026-12-26T17:00:00+02:00",
+      "competition": "الدوري الأردني",
+      "why": "مفيش صف للمباراة في الوركر (match_channels/match_satellite)، فمفيش قناة منشورة"
+    },
+    {
+      "home": "هال سيتي",
+      "away": "ليفربول",
+      "kickoff": "2026-12-26T19:30:00+02:00",
+      "competition": "الدوري الإنجليزي",
+      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
+    },
+    {
+      "home": "نيوكاسل يونايتد",
+      "away": "مانشستر سيتي",
+      "kickoff": "2026-12-26T22:00:00+02:00",
+      "competition": "الدوري الإنجليزي",
+      "why": "الوركر عنده المباراة بس لسه منشرش قناة/معلق لها"
+    }
+  ],
   "unresolved_channel_names": [
     "الأردن الرياضية",
     "Starz Play App"
