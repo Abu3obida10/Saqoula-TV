@@ -146,6 +146,7 @@ object MatchExtrasRepository {
         Triple("possession", "الاستحواذ", true),
         Triple("shots", "التسديدات", false),
         Triple("shots_on_target", "على المرمى", false),
+        Triple("shots_off_target", "خارج المرمى", false),
         Triple("corners", "الركنيات", false),
         Triple("fouls", "الأخطاء", false),
         Triple("offsides", "التسلل", false),
@@ -153,7 +154,9 @@ object MatchExtrasRepository {
         Triple("red_cards", "البطاقات الحمراء", false),
         Triple("expected_goals", "الأهداف المتوقعة", false),
         Triple("big_chances_created", "الفرص الكبيرة", false),
-        Triple("passes_completed", "التمريرات", false),
+        Triple("passes_completed", "التمريرات المكتملة", false),
+        Triple("passes_accuracy", "دقة التمرير", true),
+        Triple("saves", "التصديات", false),
     )
 
     // ----------------------------------------------------------------
@@ -227,7 +230,7 @@ object MatchExtrasRepository {
             statOrder.forEach { (field, label, percent) ->
                 val homeValue = home?.let { doubleOrNull(it, field) }
                 val awayValue = away?.let { doubleOrNull(it, field) }
-                if (homeValue == null && awayValue == null) return@forEach
+                if (homeValue == null || awayValue == null) return@forEach
                 rows += StatPair(label = label, home = homeValue, away = awayValue, percent = percent)
             }
             if (rows.isNotEmpty()) table[key] = rows

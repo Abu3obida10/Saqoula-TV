@@ -91,8 +91,9 @@ fun LazyListScope.matchExtrasItems(
             TeamStateSection(homeName, extras.homeStatus, awayName, extras.awayStatus)
         }
     }
-    if (extras.stats.isNotEmpty()) {
-        item(key = "extras_stats") { MatchStatsSection(extras.stats, homeName, awayName) }
+    val visibleStats = extras.stats.filter { it.home != null && it.away != null }
+    if (visibleStats.isNotEmpty()) {
+        item(key = "extras_stats") { MatchStatsSection(visibleStats, homeName, awayName) }
     }
 }
 
@@ -312,14 +313,7 @@ private fun TeamStateColumn(
             fontWeight = FontWeight.Bold
         )
         val results = status?.results.orEmpty()
-        if (results.isEmpty()) {
-            Text(
-                text = "مفيش نتايج محفوظة للفريق",
-                color = Muted,
-                fontSize = ExtrasMetaSize,
-                maxLines = 1,
-            )
-        } else {
+        if (results.isNotEmpty()) {
             results.forEach { result -> TeamResultRow(result) }
             AutoSizeText(
                 text = "أهداف " + (status?.goalsFor ?: 0) + " / عليه " + (status?.goalsAgainst ?: 0) + " في آخر " + results.size,

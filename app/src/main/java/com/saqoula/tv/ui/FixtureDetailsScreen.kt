@@ -456,11 +456,11 @@ private fun FixtureDetailsBody(
     val channelEn = cleanName(fixture.channelEn)
     val satLines = satelliteLines(fixture.satellites)
     val commentator = cleanName(fixture.commentator) ?: details?.commentatorLabel
-    val referee = details?.refereeLabel ?: results?.refereeLabel
+    val referee = details?.refereeLabel ?: results?.refereeLabel ?: cleanName(fixture.referee)
     val attendance = details?.attendanceLabel ?: results?.attendanceLabel
 
     val venueRaw = details?.venueLabel ?: results?.venueLabel ?: cleanName(fixture.venue)
-    val venueAr = venueArabicName(venueRaw)
+    val venueAr = cleanName(venueRaw)?.takeIf { hasArabicLetters(it) } ?: venueArabicName(venueRaw)
     val venueEn = if (venueAr == null) venueRaw else null
     val venueLine = venueAr ?: venueEn
 
@@ -540,6 +540,9 @@ private fun FixtureDetailsBody(
     var teamScorers by remember(fixture.gameId) {
         mutableStateOf<Map<String, List<PlayerStatRow>>>(emptyMap())
     }
+    var teamAssisters by remember(fixture.gameId) {
+        mutableStateOf<Map<String, List<PlayerStatRow>>>(emptyMap())
+    }
     LaunchedEffect(fixture.gameId, homeName, awayName) {
         // 0.90.30: كل القراءة والتحليل على خيط IO — الشاشة تفضل مستجيبة للريموت وهي بتجيب الهدافين.
         val next = withContext(Dispatchers.IO) {
@@ -555,14 +558,16 @@ private fun FixtureDetailsBody(
                     table.rows,
                     listOfNotNull(cleanName(fixture.awayAr), cleanName(fixture.away), cleanName(awayName)),
                 )
-                if (homeRows.isNotEmpty() || awayRows.isNotEmpty()) {
-                    mapOf("home" to homeRows, "away" to awayRows)
-                } else {
-                    emptyMap()
-                }
+                val homeAssists = topAssistersFor(table.rows, listOfNotNull(cleanName(fixture.homeAr), cleanName(fixture.home), cleanName(homeName)))
+                val awayAssists = topAssistersFor(table.rows, listOfNotNull(cleanName(fixture.awayAr), cleanName(fixture.away), cleanName(awayName)))
+                if (homeRows.isEmpty() && awayRows.isEmpty() && homeAssists.isEmpty() && awayAssists.isEmpty()) null
+                else (mapOf("home" to homeRows, "away" to awayRows) to mapOf("home" to homeAssists, "away" to awayAssists))
             }.getOrNull()
-        } ?: emptyMap()
-        if (next != teamScorers) teamScorers = next
+        }
+        if (next != null) {
+            teamScorers = next.first
+            teamAssisters = next.second
+        }
     }
 
     LazyColumn(
@@ -618,13 +623,15 @@ private fun FixtureDetailsBody(
 
         item(key = "reminder") { FixtureReminderCard(fixture, homeName, awayName) }
 
-        if (teamScorers.isNotEmpty()) {
+        if (teamScorers.isNotEmpty() || teamAssisters.isNotEmpty()) {
             item(key = "teamScorers") {
                 TeamScorersCard(
                     homeName = homeName,
                     awayName = awayName,
-                    homeRows = teamScorers["home"].orEmpty(),
-                    awayRows = teamScorers["away"].orEmpty(),
+                    homeScorers = teamScorers["home"].orEmpty(),
+                    awayScorers = teamScorers["away"].orEmpty(),
+                    homeAssisters = teamAssisters["home"].orEmpty(),
+                    awayAssisters = teamAssisters["away"].orEmpty(),
                 )
             }
         }
@@ -2288,10 +2295,14 @@ private fun fixtureCompetitionOf(fixture: Fixture): String =
 private fun TeamScorersCard(
     homeName: String,
     awayName: String,
-    homeRows: List<PlayerStatRow>,
-    awayRows: List<PlayerStatRow>,
+    homeScorers: List<PlayerStatRow>,
+    awayScorers: List<PlayerStatRow>,
+    homeAssisters: List<PlayerStatRow> = emptyList(),
+    awayAssisters: List<PlayerStatRow> = emptyList(),
 ) {
-    DetailSection(title = "هدافين الفريقين") {
+    val homeRows = mergeLeaders(homeScorers, homeAssisters)
+    val awayRows = mergeLeaders(awayScorers, awayAssisters)
+    DetailSection(title = "هدافين وصنّاع الأسيست") {
         if (homeRows.isNotEmpty() && awayRows.isNotEmpty()) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -2352,9 +2363,13 @@ private fun TeamScorersColumn(
                     modifier = Modifier.weight(1f),
                     expand = true
                 )
-                row.goals?.let { goals ->
+                val stat = listOfNotNull(
+                    row.goals?.takeIf { it > 0 }?.let { ltr("$it") + " هدف" },
+                    row.assists?.takeIf { it > 0 }?.let { ltr("$it") + " أسيست" },
+                ).joinToString(" • ")
+                if (stat.isNotBlank()) {
                     Text(
-                        text = ltr("$goals") + " هدف",
+                        text = stat,
                         color = Gold,
                         fontSize = MetaSize,
                         fontWeight = FontWeight.Bold,
@@ -2383,14 +2398,34 @@ private fun scorersCompetitionFor(
     return null
 }
 
+private fun mergeLeaders(scorers: List<PlayerStatRow>, assisters: List<PlayerStatRow>): List<PlayerStatRow> {
+    val byName = LinkedHashMap<String, PlayerStatRow>()
+    scorers.forEach { byName[it.name] = it }
+    assisters.forEach { row ->
+        val old = byName[row.name]
+        byName[row.name] = if (old == null) row else old.copy(assists = old.assists ?: row.assists)
+    }
+    return byName.values.take(5)
+}
+
 /** أول 3 هدافين لفريق واحد (بعدد الأهداف) من صفوف جدول الهدافين. */
 private fun topScorersFor(rows: List<PlayerStatRow>, teamNames: List<String>): List<PlayerStatRow> {
     val keys = teamNames.map { teamKey(it) }.filter { it.isNotBlank() }.toSet()
     if (keys.isEmpty()) return emptyList()
     return rows
-        .filter { teamKey(it.team) in keys }
+        .filter { teamKey(it.team) in keys && (it.goals ?: 0) > 0 }
         .sortedByDescending { it.goals ?: 0 }
         .take(3)
+}
+
+/** أول صانعي أسيست لفريق واحد (بعدد الأسيست) من صفوف جدول الهدافين. */
+private fun topAssistersFor(rows: List<PlayerStatRow>, teamNames: List<String>): List<PlayerStatRow> {
+    val keys = teamNames.map { teamKey(it) }.filter { it.isNotBlank() }.toSet()
+    if (keys.isEmpty()) return emptyList()
+    return rows
+        .filter { teamKey(it.team) in keys && (it.assists ?: 0) > 0 }
+        .sortedByDescending { it.assists ?: 0 }
+        .take(2)
 }
 
 private fun teamKey(raw: String?): String {

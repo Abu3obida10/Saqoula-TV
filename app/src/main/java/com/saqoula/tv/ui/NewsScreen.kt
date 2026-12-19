@@ -32,6 +32,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import java.util.Locale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -65,6 +70,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
  */
 @Composable
 fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
+    val context = LocalContext.current
     var items by remember { mutableStateOf<List<NewsItem>>(emptyList()) }
     var clips by remember { mutableStateOf<List<GoalClip>>(emptyList()) }
     var loaded by remember { mutableStateOf(false) }
@@ -142,6 +148,7 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
                                 index = index,
                                 clip = clipForNewsItem(item, clips),
                                 onWatch = { clip -> playing = clip },
+                                onWatchExternal = { url -> openVideoLink(context, url) },
                                 onOpen = { onOpenArticle(item) },
                                 modifier = Modifier.fillMaxWidth(),
                             )
@@ -188,7 +195,39 @@ fun NewsScreen(onBack: () -> Unit, onOpenArticle: (NewsItem) -> Unit) {
 /** خبر فيه هدف: يا إما الهدف جاي معاه في news.json، يا إما بوست الهدف نفسه. */
 private fun clipForNewsItem(item: NewsItem, clips: List<GoalClip>): GoalClip? {
     item.goal?.asClip(item.title, item.link)?.let { return it }
+    item.directVideoUrl()?.let { url ->
+        return GoalClip(
+            id = "news-" + kotlin.math.abs((item.link ?: item.title).hashCode()),
+            playerAr = item.title,
+            postUrl = item.link,
+            mediaUrl = url,
+            thumb = item.image,
+            channel = item.source,
+        )
+    }
     return GoalLink.clipForLink(clips, item.link)
+}
+
+private fun NewsItem.directVideoUrl(): String? =
+    listOfNotNull(videoUrl, summaryUrl).firstOrNull { url ->
+        val c = url.trim().lowercase(Locale.ROOT)
+        c.startsWith("http") && (c.contains(".mp4") || c.contains(".m3u8") || c.contains(".webm") || c.contains(".mkv") || c.contains(".mov"))
+    }
+
+private fun NewsItem.externalVideoUrl(): String? {
+    val id = videoId?.trim().orEmpty()
+    if (id.isNotEmpty()) return "https://www.youtube.com/watch?v=" + id
+    val urls = listOfNotNull(videoUrl, summaryUrl).map { it.trim() }.filter { it.isNotEmpty() }
+    return urls.firstOrNull { u -> val c = u.lowercase(Locale.ROOT); c.startsWith("http") && (c.contains("youtube.com") || c.contains("youtu.be")) }
+        ?: urls.firstOrNull { u -> u.lowercase(Locale.ROOT).startsWith("http") && directVideoUrl() == null }
+}
+
+private fun openVideoLink(context: Context, url: String) {
+    val opened = runCatching {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(httpUrl(url))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    }.getOrDefault(false)
+    if (!opened) openInBrowser(context, url)
 }
 
 private val NewsRowHeight = 44.dp
@@ -200,6 +239,7 @@ private fun NewsRow(
     index: Int,
     clip: GoalClip?,
     onWatch: (GoalClip) -> Unit,
+    onWatchExternal: (String) -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -210,6 +250,7 @@ private fun NewsRow(
     val canOpen = item.link != null
     val hasVideo = clip != null && clip.playable
     val playedClip = clip
+    val externalVideo = remember(item) { item.externalVideoUrl() }
 
     Row(
         modifier = modifier
@@ -235,10 +276,9 @@ private fun NewsRow(
             expand = true
         )
         if (hasVideo && playedClip != null) {
-            WatchNowButton(
-                compact = true,
-                onClick = { onWatch(playedClip) },
-            )
+            WatchNowButton(compact = true, onClick = { onWatch(playedClip) })
+        } else if (externalVideo != null) {
+            WatchNowButton(compact = true, onClick = { onWatchExternal(externalVideo) })
         }
         item.source?.takeIf { it.isNotBlank() }?.let { source ->
             Text(

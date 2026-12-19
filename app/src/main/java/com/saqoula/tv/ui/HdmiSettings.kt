@@ -260,7 +260,7 @@ internal fun HdmiAppPickerOverlay(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 AutoSizeText(
-                    text = "اختار تطبيق HDMI $input",
+                    text = "اختر تطبيق HDMI $input",
                     color = Gold,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,

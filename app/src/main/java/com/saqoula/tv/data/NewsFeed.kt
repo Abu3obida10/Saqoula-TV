@@ -37,6 +37,9 @@ data class NewsItem(
     val body: String? = null,
     val images: List<String> = emptyList(),
     val goal: NewsGoal? = null,
+    val videoUrl: String? = null,
+    val summaryUrl: String? = null,
+    val videoId: String? = null,
 )
 
 /**
@@ -66,6 +69,16 @@ object NewsFeed {
         for (index in 0 until items.length()) {
             val item = items.optJSONObject(index) ?: continue
             val title = arabicTitle(item) ?: continue
+            val link = (item.optString("link").ifBlank { item.optString("url") }).trim().ifBlank { null }
+            val imageUrls = imagesFrom(item)
+            val image = imageUrls.firstOrNull()
+            val videoUrl = textOf(item, "video_url", "video", "media_url")
+            val summaryUrl = textOf(item, "summary_url", "summary_video_url")
+            val videoId = textOf(item, "video_id")
+            val goal = goalFrom(item.optJSONObject("goal"))
+            val hasVideo = videoUrl != null || summaryUrl != null || videoId != null || goal?.mediaUrl != null
+            if (link == null || image == null) continue
+            if (!hasVideo && (title.contains("فيديو") || title.contains("بالفيديو"))) continue
             val publishedRaw = item.optString("published_at").trim().ifBlank { null }
             val moment = publishedRaw?.let { raw ->
                 runCatching { OffsetDateTime.parse(raw).toInstant() }.getOrNull()
@@ -76,13 +89,16 @@ object NewsFeed {
             parsed += NewsItem(
                 title = title,
                 source = item.optString("source").trim().ifBlank { null },
-                link = (item.optString("link").ifBlank { item.optString("url") }).trim().ifBlank { null },
+                link = link,
                 publishedAt = publishedRaw,
-                image = item.optString("image").trim().ifBlank { null },
+                image = image,
                 body = textOf(item, "body_ar", "body", "content", "full_text", "article_text", "text")
                     ?: textOf(item, "summary_ar", "summary"),
-                images = imagesFrom(item),
-                goal = goalFrom(item.optJSONObject("goal")),
+                images = imageUrls,
+                goal = goal,
+                videoUrl = videoUrl,
+                summaryUrl = summaryUrl,
+                videoId = videoId,
             ) to moment
         }
         return parsed
@@ -157,14 +173,26 @@ object NewsFeed {
             for (index in 0 until items.length()) {
                 val item = items.optJSONObject(index) ?: continue
                 val title = arabicTitle(item) ?: continue
+                val link = item.optString("link").trim().ifBlank { null }
+                val imageUrls = imagesFrom(item)
+                val image = imageUrls.firstOrNull()
+                if (link == null || image == null) continue
+                val videoUrl = textOf(item, "video_url", "video", "media_url")
+                val summaryUrl = textOf(item, "summary_url", "summary_video_url")
+                val videoId = textOf(item, "video_id")
+                if (videoUrl == null && summaryUrl == null && videoId == null &&
+                    (title.contains("فيديو") || title.contains("بالفيديو"))) continue
                 list += NewsItem(
                     title = title,
                     source = item.optString("source").trim().ifBlank { null },
-                    link = item.optString("link").trim().ifBlank { null },
+                    link = link,
                     publishedAt = item.optString("published_at").trim().ifBlank { null },
-                    image = item.optString("image").trim().ifBlank { null },
+                    image = image,
                     body = textOf(item, "summary", "body", "content"),
-                    images = imagesFrom(item),
+                    images = imageUrls,
+                    videoUrl = videoUrl,
+                    summaryUrl = summaryUrl,
+                    videoId = videoId,
                 )
             }
             if (list.isNotEmpty()) {

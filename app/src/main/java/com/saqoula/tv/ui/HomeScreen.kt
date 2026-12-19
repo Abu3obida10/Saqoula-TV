@@ -1000,6 +1000,7 @@ internal fun openHdmiInput(context: Context, input: String) {
     // لو الاختيار فاضي أو التطبيق مش متاح/مش متثبت، بنكمل على سلسلة إعدادات المداخل.
     val chosen = HdmiAppsStore.packageFor(input)
     if (chosen.isNotBlank() && HdmiAppsStore.launchChosen(context, chosen)) return
+    if (TvInputLauncher.openInput(context, input)) return
     val candidates = listOf(
         Intent("android.settings.TV_INPUT_SETTINGS"),
         Intent("android.intent.action.TV_INPUT"),
