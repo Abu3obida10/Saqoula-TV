@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T02:10:53.073398+02:00",
+  "updated_at": "2026-12-19T07:42:43.156954+02:00",
   "fixtures_total": 75,
   "lineups_complete": 46,
   "lineups_complete_pct": 61.3,
@@ -12,13 +12,13 @@
   "lineups_starters_total": 1012,
   "referee": 32,
   "referee_ar": 32,
-  "venue": 67,
-  "venue_ar": 70,
+  "venue": 68,
+  "venue_ar": 71,
   "attendance": 6,
   "channel": 67,
   "channels_list": 67,
   "var_referees": 0,
-  "commentator": 62,
+  "commentator": 72,
   "fotmob_id": 0,
   "espn_id": 0,
   "per_competition": {
@@ -26,7 +26,7 @@
       "total": 17,
       "lineups_complete": 10,
       "referee": 10,
-      "venue": 16,
+      "venue": 17,
       "channel": 10
     },
     "الدوري الإسباني": {

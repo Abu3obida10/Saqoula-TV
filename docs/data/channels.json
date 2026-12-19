@@ -1,14 +1,14 @@
 {
   "schema": "saqoula-channels/1",
-  "generated_at_utc": "2026-12-19T01:15:20Z",
+  "generated_at_utc": "2026-12-19T05:41:11Z",
   "source": "madrid-live worker: channels_frequencies.json + channel_sat_map.json + sat_frequencies.json + satellites.json + match_channels.json + match_satellite.json",
   "note": "صف واحد لكل قناة، وكل سطر قمر عليه source (المصدر) و sources (الأدلة) — كل الأقمار المتاحة لكل قناة من كل المصادر من غير حذف ولا تكرار. الحقل الناقص null مش مخمّن.",
   "counts": {
-    "channels": 946,
-    "with_frequency": 942,
-    "frequency_lines": 2773,
+    "channels": 949,
+    "with_frequency": 945,
+    "frequency_lines": 2813,
     "kind_tv": 693,
-    "kind_discovered": 182,
+    "kind_discovered": 185,
     "app_only": 8,
     "kind_app": 8,
     "kind_both": 3,
@@ -52,7 +52,7 @@
     {
       "satellite": "Hot Bird 13F",
       "position": "13.0E",
-      "channels": 378,
+      "channels": 398,
       "satellite_id": "hot-bird-13f"
     },
     {
@@ -133,7 +133,7 @@
     {
       "satellite": "Es'hail 2",
       "position": "26.0E",
-      "channels": 456,
+      "channels": 466,
       "satellite_id": "es-hail-2"
     },
     {
@@ -301,7 +301,7 @@
     {
       "satellite": "Eutelsat 7 West A",
       "position": "7.3W",
-      "channels": 281
+      "channels": 287
     },
     {
       "satellite": "Eutelsat 70.5E",
@@ -316,7 +316,7 @@
     {
       "satellite": "Eutelsat 8 West B",
       "position": "8.0W",
-      "channels": 391,
+      "channels": 395,
       "satellite_id": "eutelsat-8-west-b"
     },
     {
@@ -639,6 +639,74 @@
       }
     },
     {
+      "channel_id": "5goldamos",
+      "name_ar": "5 Gold [Amos]",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "5 Gold [Amos]",
+        "unknown"
+      ],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11054.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat",
+            "bein.com/en/frequencies",
+            "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Es'hail 2",
+          "position": "26.0E",
+          "frequency": 11390.0,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat",
+            "bein.com/en/frequencies",
+            "cne-eg.com beIN tuning page"
+          ]
+        }
+      ],
+      "sources": [
+        "channels_frequencies",
+        "match_channels"
+      ],
+      "source": "channels_frequencies + match_channels",
+      "field_sources": {
+        "name_ar": "channels_frequencies/channel_sat_map",
+        "name_en": "channels_frequencies/channel_sat_map",
+        "platform": "channels_frequencies/channel_sat_map",
+        "kind": "channels_frequencies/channel_sat_map",
+        "satellites": "match_channels",
+        "satellites.fields": "source+sources على كل سطر قمر"
+      }
+    },
+    {
       "channel_id": "5liveamos",
       "name_ar": "5 Live [Amos]",
       "name_en": null,
@@ -651,6 +719,26 @@
         "unknown"
       ],
       "satellites": [
+        {
+          "satellite": "Es'hail 2",
+          "position": "26.0E",
+          "frequency": 10810.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat",
+            "bein.com/en/frequencies",
+            "cne-eg.com beIN tuning page"
+          ]
+        },
         {
           "satellite": "Eutelsat 8 West B",
           "position": "8.0W",
@@ -673,10 +761,10 @@
           ]
         },
         {
-          "satellite": "Es'hail 2",
-          "position": "26.0E",
-          "frequency": 10810.0,
-          "polarity": "H",
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245.0,
+          "polarity": "V",
           "symbol_rate": 27500,
           "fec": "2/3",
           "standard": "DVB-S2 8PSK",
@@ -688,6 +776,7 @@
           "source": "match_channels",
           "sources": [
             "KingOfSat",
+            "LyngSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
           ]
@@ -971,6 +1060,24 @@
             "KingOfSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245.2,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat https://en.kingofsat.net/pos-7.0W (read 2026-12-13T09:20:00Z): KingOfSat 7.0W: 12245.20 V 27500 2/3 lists beIN Sport 1 HD and beIN Sport 2 HD"
           ]
         }
       ],
@@ -3776,6 +3883,24 @@
           ]
         },
         {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
           "satellite": "Es'hail 2",
           "position": "26.0E",
           "frequency": 10810.0,
@@ -5476,6 +5601,24 @@
           ]
         },
         {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
           "satellite": "Badr 8",
           "position": "26.0E",
           "frequency": 12130.0,
@@ -7094,6 +7237,24 @@
         {
           "satellite": "Hot Bird 13F",
           "position": "13.0E",
+          "frequency": 11843.0,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for DAZN 1 ITA: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
           "frequency": 12673.0,
           "polarity": "V",
           "symbol_rate": 30000,
@@ -7446,6 +7607,24 @@
           "source": "match_channels",
           "sources": [
             "live-feed.net tv-guide card (tp + satellite group) for DAZN 1 ITA: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
           ]
         },
         {
@@ -8506,6 +8685,24 @@
           ]
         },
         {
+          "satellite": "Es'hail 2",
+          "position": "26.0E",
+          "frequency": 10850.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat transponder listing (26.0E 10850 H, checked 2026-12-07)"
+          ]
+        },
+        {
           "satellite": "Eutelsat 16D",
           "position": "16.0E",
           "frequency": 10721.0,
@@ -8599,6 +8796,24 @@
             "LyngSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245.2,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat transponder listing (7.3W 12245.2 V, checked 2026-12-07)"
           ]
         }
       ],
@@ -9325,6 +9540,24 @@
           "satellite": "Es'hail 2",
           "position": "26.0E",
           "frequency": 10850.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat transponder listing (26.0E 10850 H, checked 2026-12-07)"
+          ]
+        },
+        {
+          "satellite": "Es'hail 2",
+          "position": "26.0E",
+          "frequency": 10850.0,
           "polarity": "V",
           "symbol_rate": 27500,
           "fec": "2/3",
@@ -9378,6 +9611,24 @@
             "LyngSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245.2,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat transponder listing (7.3W 12245.2 V, checked 2026-12-07)"
           ]
         }
       ],
@@ -10099,6 +10350,24 @@
             "LyngSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
           ]
         },
         {
@@ -17923,6 +18192,75 @@
       }
     },
     {
+      "channel_id": "dazn5por",
+      "name_ar": "DAZN 5 POR",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "DAZN 5 POR",
+        "unknown"
+      ],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat",
+            "LyngSat",
+            "bein.com/en/frequencies",
+            "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Es'hail 2",
+          "position": "26.0E",
+          "frequency": 10810.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat",
+            "bein.com/en/frequencies",
+            "cne-eg.com beIN tuning page"
+          ]
+        }
+      ],
+      "sources": [
+        "channels_frequencies",
+        "match_channels"
+      ],
+      "source": "channels_frequencies + match_channels",
+      "field_sources": {
+        "name_ar": "channels_frequencies/channel_sat_map",
+        "name_en": "channels_frequencies/channel_sat_map",
+        "platform": "channels_frequencies/channel_sat_map",
+        "kind": "channels_frequencies/channel_sat_map",
+        "satellites": "match_channels",
+        "satellites.fields": "source+sources على كل سطر قمر"
+      }
+    },
+    {
       "channel_id": "dazn5portugal",
       "name_ar": null,
       "name_en": "DAZN 5 Portugal",
@@ -19922,6 +20260,24 @@
         {
           "satellite": "Hot Bird 13F",
           "position": "13.0E",
+          "frequency": 11843.0,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for DAZN 1 ITA: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
           "frequency": 12673.0,
           "polarity": "V",
           "symbol_rate": 30000,
@@ -21222,6 +21578,24 @@
             "KingOfSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
           ]
         },
         {
@@ -25494,6 +25868,24 @@
         {
           "satellite": "Hot Bird 13F",
           "position": "13.0E",
+          "frequency": 10796.0,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Eleven Sports 1: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
           "frequency": 12673.0,
           "polarity": "V",
           "symbol_rate": 30000,
@@ -26285,6 +26677,24 @@
             "LyngSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
           ]
         },
         {
@@ -30998,6 +31408,24 @@
       ],
       "satellites": [
         {
+          "satellite": "Es'hail 2",
+          "position": "26.0E",
+          "frequency": 10850.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat transponder listing (26.0E 10850 H, checked 2026-12-07)"
+          ]
+        },
+        {
           "satellite": "Eutelsat 8 West B",
           "position": "8.0W",
           "frequency": 11054.0,
@@ -31066,7 +31494,7 @@
           "transponder_id": null,
           "primary": true,
           "verified": false,
-          "source": "channels.json+channels_frequencies+match_satellite:unverified",
+          "source": "channels.json+channels_frequencies+match_channels+match_satellite:unverified",
           "sources": [
             "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)",
             "live-feed.net/tv-guide (A7Sats)"
@@ -31090,6 +31518,24 @@
             "KingOfSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245.2,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat transponder listing (7.3W 12245.2 V, checked 2026-12-07)"
           ]
         }
       ],
@@ -31942,6 +32388,24 @@
           "source": "match_channels",
           "sources": [
             "live-feed.net tv-guide card (tp + satellite group) for DAZN 1 ITA: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
           ]
         },
         {
@@ -38357,6 +38821,24 @@
         {
           "satellite": "Hot Bird 13F",
           "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
           "frequency": 12673.0,
           "polarity": "V",
           "symbol_rate": 30000,
@@ -38498,6 +38980,24 @@
             "KingOfSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
           ]
         },
         {
@@ -44554,6 +45054,7 @@
           "verified": false,
           "source": "match_channels",
           "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Eleven Sports 1: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)",
             "live-feed.net tv-guide card (tp + satellite group) for Eleven Sports 2: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
           ]
         },
@@ -46301,6 +46802,24 @@
             "LyngSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
           ]
         },
         {
@@ -52194,6 +52713,24 @@
           ]
         },
         {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
           "satellite": "Astra 28.2E",
           "position": "28.2E",
           "frequency": 12012.0,
@@ -55549,6 +56086,24 @@
           ]
         },
         {
+          "satellite": "Es'hail 2",
+          "position": "26.0E",
+          "frequency": 10850.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat transponder listing (26.0E 10850 H, checked 2026-12-07)"
+          ]
+        },
+        {
           "satellite": "Eutelsat 16D",
           "position": "16.0E",
           "frequency": 11429.3,
@@ -55626,6 +56181,24 @@
           ]
         },
         {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
           "satellite": "Amos 4.0W",
           "position": "4.0W",
           "frequency": 11259.0,
@@ -55699,7 +56272,8 @@
           "verified": false,
           "source": "match_channels",
           "sources": [
-            "KingOfSat https://en.kingofsat.net/pos-7.0W (read 2026-12-13T09:20:00Z): KingOfSat 7.0W: 12245.20 V 27500 2/3 lists beIN Sport 1 HD and beIN Sport 2 HD"
+            "KingOfSat https://en.kingofsat.net/pos-7.0W (read 2026-12-13T09:20:00Z): KingOfSat 7.0W: 12245.20 V 27500 2/3 lists beIN Sport 1 HD and beIN Sport 2 HD",
+            "KingOfSat transponder listing (7.3W 12245.2 V, checked 2026-12-07)"
           ]
         }
       ],
@@ -57431,6 +58005,24 @@
           ]
         },
         {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 11843.0,
+          "polarity": "V",
+          "symbol_rate": 29900,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for DAZN 1 ITA: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
           "satellite": "Es'hail 2",
           "position": "26.0E",
           "frequency": 10810.0,
@@ -57923,6 +58515,24 @@
           "source": "match_channels",
           "sources": [
             "live-feed.net tv-guide card (tp + satellite group) for Eleven Sports 1: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
           ]
         },
         {
@@ -61099,6 +61709,24 @@
           ]
         },
         {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
+          ]
+        },
+        {
           "satellite": "Es'hail 2",
           "position": "26.0E",
           "frequency": 10810.0,
@@ -61379,6 +62007,26 @@
           ]
         },
         {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11054.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat",
+            "bein.com/en/frequencies",
+            "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
           "satellite": "Hot Bird 13F",
           "position": "13.0E",
           "frequency": 11843.0,
@@ -61401,6 +62049,26 @@
           "position": "26.0E",
           "frequency": 10810.0,
           "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat",
+            "bein.com/en/frequencies",
+            "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Es'hail 2",
+          "position": "26.0E",
+          "frequency": 11390.0,
+          "polarity": "V",
           "symbol_rate": 27500,
           "fec": "2/3",
           "standard": "DVB-S2 8PSK",
@@ -62457,6 +63125,75 @@
           "position": "26.0E",
           "frequency": 11390.0,
           "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat",
+            "bein.com/en/frequencies",
+            "cne-eg.com beIN tuning page"
+          ]
+        }
+      ],
+      "sources": [
+        "channels_frequencies",
+        "match_channels"
+      ],
+      "source": "channels_frequencies + match_channels",
+      "field_sources": {
+        "name_ar": "channels_frequencies/channel_sat_map",
+        "name_en": "channels_frequencies/channel_sat_map",
+        "platform": "channels_frequencies/channel_sat_map",
+        "kind": "channels_frequencies/channel_sat_map",
+        "satellites": "match_channels",
+        "satellites.fields": "source+sources على كل سطر قمر"
+      }
+    },
+    {
+      "channel_id": "supersportvariety2",
+      "name_ar": "SuperSport Variety 2",
+      "name_en": null,
+      "platform": "unknown",
+      "kind": "discovered",
+      "app_only": false,
+      "in_our_data": false,
+      "aliases": [
+        "SuperSport Variety 2",
+        "unknown"
+      ],
+      "satellites": [
+        {
+          "satellite": "Eutelsat 8 West B",
+          "position": "8.0W",
+          "frequency": 11013.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat",
+            "LyngSat",
+            "bein.com/en/frequencies",
+            "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Es'hail 2",
+          "position": "26.0E",
+          "frequency": 10810.0,
+          "polarity": "H",
           "symbol_rate": 27500,
           "fec": "2/3",
           "standard": "DVB-S2 8PSK",
@@ -65432,6 +66169,24 @@
       ],
       "satellites": [
         {
+          "satellite": "Es'hail 2",
+          "position": "26.0E",
+          "frequency": 10850.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat transponder listing (26.0E 10850 H, checked 2026-12-07)"
+          ]
+        },
+        {
           "satellite": "Eutelsat 8 West B",
           "position": "8.0W",
           "frequency": 11013.0,
@@ -65547,7 +66302,8 @@
           "verified": false,
           "source": "match_channels",
           "sources": [
-            "KingOfSat https://en.kingofsat.net/pos-7.0W (read 2026-12-13T09:20:00Z): KingOfSat 7.0W: 12245.20 V 27500 2/3 lists beIN Sport 1 HD and beIN Sport 2 HD"
+            "KingOfSat https://en.kingofsat.net/pos-7.0W (read 2026-12-13T09:20:00Z): KingOfSat 7.0W: 12245.20 V 27500 2/3 lists beIN Sport 1 HD and beIN Sport 2 HD",
+            "KingOfSat transponder listing (7.3W 12245.2 V, checked 2026-12-07)"
           ]
         },
         {
@@ -68137,6 +68893,24 @@
       ],
       "satellites": [
         {
+          "satellite": "Es'hail 2",
+          "position": "26.0E",
+          "frequency": 10850.0,
+          "polarity": "H",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat transponder listing (26.0E 10850 H, checked 2026-12-07)"
+          ]
+        },
+        {
           "satellite": "Eutelsat 7 West A",
           "position": "7.3W",
           "frequency": 11559.0,
@@ -68194,6 +68968,24 @@
             "KingOfSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
           ]
         },
         {
@@ -68289,6 +69081,24 @@
             "KingOfSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Eutelsat 7 West A",
+          "position": "7.3W",
+          "frequency": 12245.2,
+          "polarity": "V",
+          "symbol_rate": 27500,
+          "fec": "2/3",
+          "standard": "DVB-S2 8PSK",
+          "encryption": "encrypted",
+          "service_name": null,
+          "transponder_id": null,
+          "primary": false,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "KingOfSat transponder listing (7.3W 12245.2 V, checked 2026-12-07)"
           ]
         },
         {
@@ -68556,6 +69366,24 @@
             "LyngSat",
             "bein.com/en/frequencies",
             "cne-eg.com beIN tuning page"
+          ]
+        },
+        {
+          "satellite": "Hot Bird 13F",
+          "position": "13.0E",
+          "frequency": 12169.0,
+          "polarity": "H",
+          "symbol_rate": 30000,
+          "fec": null,
+          "standard": "unknown",
+          "encryption": null,
+          "service_name": null,
+          "transponder_id": null,
+          "primary": true,
+          "verified": false,
+          "source": "match_channels",
+          "sources": [
+            "live-feed.net tv-guide card (tp + satellite group) for Magenta Sport 3: https://live-feed.net/tv-guide (read 2026-12-14T15:53:35.892Z)"
           ]
         },
         {
@@ -70333,7 +71161,7 @@
     },
     {
       "channel_id": "viaplaysportnews",
-      "name_ar": null,
+      "name_ar": "Viaplay Sport News",
       "name_en": "Viaplay Sport News",
       "platform": null,
       "kind": "tv",
@@ -70372,13 +71200,14 @@
           "symbol_rate": 25000,
           "fec": "3/4",
           "standard": "DVB-S2",
-          "encryption": "Conax Nagravision 3 VideoGuard",
+          "encryption": "ConaxNagravision 3VideoGuard",
           "service_name": "Viaplay Sport News",
           "transponder_id": "thor-5-113250h",
           "primary": true,
-          "verified": false,
-          "source": "channels.json+channel_sat_map+sat_frequencies",
+          "verified": true,
+          "source": "channels.json+channels_frequencies+channel_sat_map+sat_frequencies",
           "sources": [
+            "KingOfSat Thor 5 11 11325.0 H Viaplay Sport News (directory row \"Viaplay Sport News\", read 2026-12-19T05:04:47Z)",
             "https://en.kingofsat.net/pos-0.8W",
             "sat_frequencies:Viaplay Sport News"
           ]
@@ -70407,16 +71236,17 @@
       "sources": [
         "channel_sat_map",
         "channels.json",
+        "channels_frequencies",
         "match_channels",
         "sat_frequencies"
       ],
-      "source": "channel_sat_map + channels.json + match_channels + sat_frequencies",
+      "source": "channel_sat_map + channels.json + channels_frequencies + match_channels + sat_frequencies",
       "field_sources": {
         "name_ar": "channels_frequencies/channel_sat_map",
         "name_en": "channels_frequencies/channel_sat_map",
         "platform": "channels_frequencies/channel_sat_map",
         "kind": "channels_frequencies/channel_sat_map",
-        "satellites": "channel_sat_map + channels.json + match_channels + sat_frequencies",
+        "satellites": "channel_sat_map + channels.json + channels_frequencies + match_channels + sat_frequencies",
         "satellites.fields": "source+sources على كل سطر قمر"
       }
     },
@@ -76101,7 +76931,9 @@
       "in_our_data": false,
       "aliases": [
         "المغربية الرياضية",
-        "Arriadia"
+        "Arriadia",
+        "Arryadia",
+        "الأرضية"
       ],
       "satellites": [
         {

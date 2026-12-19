@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-19T02:06:53.791988+02:00",
-  "duration_sec": 17.0,
+  "generated_at": "2026-12-19T07:36:19.054626+02:00",
+  "duration_sec": 18.0,
   "mode": "auto",
-  "group": 0,
+  "group": 1,
   "stopped_early": false,
   "competitions_total": 23,
   "processed": 23,
-  "written": 19,
-  "players_total": 285,
-  "no_stats_count": 4,
+  "written": 21,
+  "players_total": 315,
+  "no_stats_count": 2,
   "failed_count": 0,
   "competitions": [
     {
@@ -112,10 +112,18 @@
       "name_ar": "الدوري المصري",
       "season": 74,
       "is_current_season": true,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_552.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 7,
+        "with_penalties": 15,
+        "with_cards": 1,
+        "with_assists": 3,
+        "with_image": 15,
+        "with_name_ar": 15
+      }
     },
     {
       "competition_id": 565,
@@ -161,18 +169,10 @@
       "name_ar": "دوري أبطال أوروبا",
       "season": 74,
       "is_current_season": true,
-      "status": "ok",
-      "players": 15,
+      "status": "no_stats",
+      "players": 0,
       "file": "scorers_572.json",
-      "coverage": {
-        "players": 15,
-        "with_rating": 7,
-        "with_penalties": 15,
-        "with_cards": 0,
-        "with_assists": 2,
-        "with_image": 15,
-        "with_name_ar": 5
-      }
+      "tables": []
     },
     {
       "competition_id": 573,
@@ -313,10 +313,18 @@
       "name_ar": "كأس الخليج العربي",
       "season": 34,
       "is_current_season": false,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_5452.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 9,
+        "with_penalties": 15,
+        "with_cards": 2,
+        "with_assists": 1,
+        "with_image": 14,
+        "with_name_ar": 0
+      }
     },
     {
       "competition_id": 5582,
@@ -335,10 +343,18 @@
       "name_ar": "كأس العالم",
       "season": 25,
       "is_current_season": false,
-      "status": "no_stats",
-      "players": 0,
+      "status": "ok",
+      "players": 15,
       "file": "scorers_5930.json",
-      "tables": []
+      "coverage": {
+        "players": 15,
+        "with_rating": 9,
+        "with_penalties": 15,
+        "with_cards": 0,
+        "with_assists": 3,
+        "with_image": 15,
+        "with_name_ar": 4
+      }
     },
     {
       "competition_id": 6196,

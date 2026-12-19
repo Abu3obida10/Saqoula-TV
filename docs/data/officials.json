@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T02:10:14.258484+02:00",
+  "updated_at": "2026-12-19T07:40:23.143435+02:00",
   "note": "أسماء المعلقين والحكام والملاعب من مصادر نصية — مفيش تخمين",
   "entries": {
     "4886862": {
@@ -630,7 +630,10 @@
       "checked_at": "2026-12-17T13:50:54.990256+02:00",
       "venue_ar": "استاد القاهرة الدولي",
       "venue_ar_source": "browser-365scores",
-      "venue_ar_proof": "https://www.365scores.com/ar/football/game/4886674"
+      "venue_ar_proof": "https://www.365scores.com/ar/football/game/4886674",
+      "commentator_ar": "علي محمد علي",
+      "commentator_ar_source": "telegram:@YSMSPRZ72",
+      "commentator_ar_proof": "https://t.me/YSMSPRZ72/124743"
     },
     "4886675": {
       "venue": "Stade Olympique Hammadi Agrebi",

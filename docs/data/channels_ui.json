@@ -1,8 +1,8 @@
 {
   "schema": "saqoula-channels-ui/1",
-  "generated_at_utc": "2026-12-19T01:15:20Z",
+  "generated_at_utc": "2026-12-19T05:41:11Z",
   "note": "النسخة المختصرة fallback — كل قناة معاها عدد سطور أقمارها في n.",
-  "count": 946,
+  "count": 949,
   "channels": [
     {
       "i": "vamos",
@@ -60,15 +60,26 @@
       "n": 2
     },
     {
-      "i": "5liveamos",
-      "a": "5 Live [Amos]",
+      "i": "5goldamos",
+      "a": "5 Gold [Amos]",
       "e": null,
       "s": "Eutelsat 8 West B",
-      "f": "11013 H 27500",
+      "f": "11054 H 27500",
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
       "n": 2
+    },
+    {
+      "i": "5liveamos",
+      "a": "5 Live [Amos]",
+      "e": null,
+      "s": "Es'hail 2",
+      "f": "10810 H 27500",
+      "st": "DVB-S2 8PSK",
+      "c": "encrypted",
+      "x": false,
+      "n": 3
     },
     {
       "i": "5plusamos",
@@ -101,7 +112,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 3
+      "n": 4
     },
     {
       "i": "abolatv",
@@ -486,7 +497,7 @@
       "st": "DVB-S2",
       "c": "Irdeto 2VideoGuard",
       "x": false,
-      "n": 11
+      "n": 12
     },
     {
       "i": "arenapremium3",
@@ -607,7 +618,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 10
+      "n": 11
     },
     {
       "i": "arenasport1crnagora",
@@ -739,7 +750,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 4
+      "n": 5
     },
     {
       "i": "arenasport2slovenija",
@@ -772,7 +783,7 @@
       "st": "DVB-S2",
       "c": "Irdeto 2VideoGuard",
       "x": false,
-      "n": 12
+      "n": 13
     },
     {
       "i": "arenasport3srb",
@@ -882,7 +893,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 6
+      "n": 8
     },
     {
       "i": "arenasport6hungary",
@@ -970,7 +981,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 4
+      "n": 6
     },
     {
       "i": "arenasport9",
@@ -1091,7 +1102,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 3
+      "n": 4
     },
     {
       "i": "btsportmosaic",
@@ -2359,6 +2370,17 @@
       "n": 1
     },
     {
+      "i": "dazn5por",
+      "a": "DAZN 5 POR",
+      "e": null,
+      "s": "Eutelsat 8 West B",
+      "f": "11013 H 27500",
+      "st": "DVB-S2 8PSK",
+      "c": "encrypted",
+      "x": false,
+      "n": 2
+    },
+    {
       "i": "dazn5portugal",
       "a": "DAZN 5 Portugal",
       "e": "DAZN 5 Portugal",
@@ -2565,7 +2587,7 @@
       "st": "DVB-S QPSK",
       "c": "clear",
       "x": false,
-      "n": 10
+      "n": 11
     },
     {
       "i": "dubaiadhan",
@@ -2763,7 +2785,7 @@
       "st": "DVB-S2 8PSK",
       "c": "clear",
       "x": false,
-      "n": 9
+      "n": 10
     },
     {
       "i": "espn2p",
@@ -3313,7 +3335,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 4
+      "n": 5
     },
     {
       "i": "go3sport3",
@@ -3401,7 +3423,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 3
+      "n": 4
     },
     {
       "i": "idmantv",
@@ -3990,12 +4012,12 @@
       "i": "magentasport3",
       "a": "Magenta Sport 3",
       "e": null,
-      "s": "Eutelsat 8 West B",
-      "f": "11054 H 27500",
+      "s": "Es'hail 2",
+      "f": "10850 H 27500",
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 5
+      "n": 7
     },
     {
       "i": "magentasport3league",
@@ -4094,7 +4116,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 16
+      "n": 17
     },
     {
       "i": "matchfutbol1",
@@ -4963,7 +4985,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 5
+      "n": 6
     },
     {
       "i": "novasportbul",
@@ -4974,7 +4996,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 5
+      "n": 6
     },
     {
       "i": "novasportbulgaria",
@@ -5975,7 +5997,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 5
+      "n": 6
     },
     {
       "i": "skysport1germany",
@@ -6767,7 +6789,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 7
+      "n": 8
     },
     {
       "i": "skysportsmaineventuhd",
@@ -7174,7 +7196,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 9
+      "n": 11
     },
     {
       "i": "sport3amos",
@@ -7339,7 +7361,7 @@
       "st": "DVB-S2",
       "c": "Irdeto 2VideoGuard",
       "x": false,
-      "n": 7
+      "n": 8
     },
     {
       "i": "sporttv1tv1",
@@ -7383,7 +7405,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 6
+      "n": 7
     },
     {
       "i": "sporttv4",
@@ -7735,7 +7757,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 5
+      "n": 6
     },
     {
       "i": "supersportfootballplus",
@@ -7768,7 +7790,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 4
+      "n": 6
     },
     {
       "i": "supersportlaliga",
@@ -7846,6 +7868,17 @@
       "c": "encrypted",
       "x": false,
       "n": 4
+    },
+    {
+      "i": "supersportvariety2",
+      "a": "SuperSport Variety 2",
+      "e": null,
+      "s": "Eutelsat 8 West B",
+      "f": "11013 H 27500",
+      "st": "DVB-S2 8PSK",
+      "c": "encrypted",
+      "x": false,
+      "n": 2
     },
     {
       "i": "supersportvariety3",
@@ -8302,12 +8335,12 @@
       "i": "tvpsport",
       "a": "TVP Sport",
       "e": "TVP Sport",
-      "s": "Eutelsat 8 West B",
-      "f": "11013 H 27500",
+      "s": "Es'hail 2",
+      "f": "10850 H 27500",
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 7
+      "n": 8
     },
     {
       "i": "tvrsport",
@@ -8687,12 +8720,12 @@
       "i": "vsport2",
       "a": "V Sport 2",
       "e": "V Sport 2",
-      "s": "Eutelsat 7 West A",
-      "f": "11559 V 27500",
-      "st": "DVB-S QPSK",
-      "c": "clear",
+      "s": "Es'hail 2",
+      "f": "10850 H 27500",
+      "st": "DVB-S2 8PSK",
+      "c": "encrypted",
       "x": false,
-      "n": 9
+      "n": 12
     },
     {
       "i": "vsport2suomi",
@@ -8736,7 +8769,7 @@
       "st": "DVB-S2 8PSK",
       "c": "encrypted",
       "x": false,
-      "n": 4
+      "n": 5
     },
     {
       "i": "vsportfootball",

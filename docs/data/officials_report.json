@@ -1,27 +1,35 @@
 {
-  "updated_at": "2026-12-19T02:10:14.258484+02:00",
+  "updated_at": "2026-12-19T07:40:23.143435+02:00",
   "matches_total": 75,
-  "commentator_before": 24,
-  "commentator_after": 31,
+  "commentator_before": 33,
+  "commentator_after": 36,
   "referee_before": 31,
   "referee_after": 32,
   "referee_arabic_before": 0,
   "referee_arabic_after": 2,
-  "venue_before": 67,
-  "venue_after": 67,
-  "venue_arabic_before": 26,
-  "venue_arabic_after": 26,
+  "venue_before": 68,
+  "venue_after": 68,
+  "venue_arabic_before": 29,
+  "venue_arabic_after": 29,
   "arabic_names_filled": 0,
   "matches_json_cards_linked": 3,
-  "game_details_fields_filled": 65,
+  "game_details_fields_filled": 75,
   "added_this_run": {
-    "commentator_ar": 1,
+    "commentator_ar": 2,
     "referee_ar": 2,
     "venue_ar": 0
   },
   "conflicts_skipped": [],
   "skipped_unmatched": [],
   "telegram_samples": [
+    {
+      "channel": "YSMSPRZ72",
+      "post": "https://t.me/YSMSPRZ72/124743",
+      "name": "علي محمد علي",
+      "field": "commentator",
+      "matched": true,
+      "text": "يــوم الـمـبـاراة | دوري أبطال أفريقيا 🏆 🔥 ⚽ الزمالك 🆚 يانج أفريكانز 🏆 البطولة: دوري أبطال أفريقيا – دور المجموعات (الجو"
+    },
     {
       "channel": "RealMadridWorldHD",
       "post": "https://t.me/RealMadridWorldHD/75328",
@@ -65,7 +73,7 @@
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "26 قناة، 440 بوست، 9 فيهم كلمة معلق/حكم، 3 فيهم اسم، 3 اتطبقوا"
+      "note": "26 قناة، 442 بوست، 10 فيهم كلمة معلق/حكم، 4 فيهم اسم، 4 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
@@ -75,6 +83,15 @@
     }
   ],
   "evidence": [
+    {
+      "game_id": 4886674,
+      "match": "Zamalek SC x Young Africans",
+      "kickoff": "2026-12-19T18:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "علي محمد علي",
+      "source": "telegram:@YSMSPRZ72",
+      "proof": "https://t.me/YSMSPRZ72/124743"
+    },
     {
       "game_id": 4750748,
       "match": "Deportivo A Coruña x Real Madrid",
@@ -128,6 +145,11 @@
       "name": "ml3bcom1",
       "kind": "telegram",
       "status": "empty"
+    },
+    {
+      "name": "liveonsat.com",
+      "kind": "site",
+      "status": "error"
     },
     {
       "name": "live-feed.net",

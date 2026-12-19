@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-19T01:15:20Z",
+  "generated_at_utc": "2026-12-19T05:41:11Z",
   "before": {
-    "channels": 946,
+    "channels": 949,
     "with_satellites": 758,
     "satellite_lines": 950,
     "distinct_satellites": 28,
@@ -37,9 +37,9 @@
     ]
   },
   "after": {
-    "channels": 946,
-    "with_satellites": 942,
-    "satellite_lines": 2773,
+    "channels": 949,
+    "with_satellites": 945,
+    "satellite_lines": 2813,
     "distinct_satellites": 49,
     "satellites": [
       "Al Yah 1",
@@ -93,7 +93,7 @@
       "Türksat 4A"
     ]
   },
-  "added_lines": 1823,
+  "added_lines": 1863,
   "added_satellites": [
     "Amos 4.0W",
     "Astra 19.2E",
@@ -122,9 +122,9 @@
     "channel_sat_map": 844,
     "sat_frequencies": 980,
     "channel_sat_map:dropped_transponders": 140,
-    "match_channels": 1440,
+    "match_channels": 1481,
     "match_satellite:unverified": 246,
-    "channels_frequencies": 269,
+    "channels_frequencies": 270,
     "channels_frequencies:frequency_dropped": 13,
     "match_satellite": 1
   },

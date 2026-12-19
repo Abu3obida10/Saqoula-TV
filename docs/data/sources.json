@@ -1,11 +1,11 @@
 {
-  "probed_at": "2026-12-19T02:09:51.890456+02:00",
+  "probed_at": "2026-12-19T07:39:36.383532+02:00",
   "total": 52,
   "summary": {
-    "ok": 28,
+    "ok": 27,
     "blocked": 18,
     "empty": 5,
-    "error": 1
+    "error": 2
   },
   "sources": [
     {
@@ -23,7 +23,7 @@
       "post_count": 7,
       "note": null,
       "final_url": "https://t.me/s/onsidear2",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -40,7 +40,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/magicoo3",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -53,7 +53,7 @@
       "post_count": 0,
       "note": "no_posts_found",
       "final_url": "https://t.me/matches_today2317260",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -68,7 +68,7 @@
       "post_count": 1,
       "note": null,
       "final_url": "https://t.me/s/infosat44",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -81,7 +81,7 @@
       "post_count": 0,
       "note": "no_posts_found",
       "final_url": "https://t.me/s/AlwanSports",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -90,15 +90,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "🚨 ⚽️ • بداية المُباراة [البوندسليغا — الجولة الرابعة عشر]: • [ ⚽️ ] البايرن ميونخ 🆚 فيردر بريمن [ ⚽️ ] 🌟 • [عصام عبده – MBC Shahid]",
         "🚨 ⚽️ • بداية المُباراة [الكالتشيو — الجولة السادسة عشر]: • [ ⚽️ ] ليتشي 🆚 أنتر ميلان [ ⚽️ ] 🌟 • [عيسى الحربين - Starz Play]",
-        "كووووووووووووووووووووووووووووووووووووووووووووووووووووول الاوووول الانتررر ضضد لييتششي 1-0 اسبووززيييتتتوووو"
+        "كووووووووووووووووووووووووووووووووووووووووووووووووووووول الاوووول الانتررر ضضد لييتششي 1-0 اسبووززيييتتتوووو",
+        "🚨 ⚽️ • نهاية الشوط الأول [البوندسليغا — الجولة الرابعة عشر]: • [ ⚽️ ] البايرن ميونخ 1 - 0 فيردر بريمن [ ⚽️ ] 🔴 ⚽️ • لويس دياز 🅰 ألفونسو ديفيز."
       ],
       "title": "اخبار كرة القدم | sport news",
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/sport_news_6",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -115,7 +115,7 @@
       "post_count": 19,
       "note": null,
       "final_url": "https://t.me/s/Offsideahdaff",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -132,7 +132,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/Europaking_md26",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -141,15 +141,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "🚨 ⚽️ • نهاية المباراة [الدوري الألماني — الجولة 14]: • [ ⚽️ ] بايرن ميونخ 2 - 0 فيردر بريمن [ ⚽️ ] • ⚽️ ⚽️ لويس دياز 🅰️ ألفونسو ديفيز • ⚽️ ⚽️ دايوت أوباميكانو 🅰️ توم بيشوف",
-        "⚽️ • بايرن ميونخ يعود للمركز الثاني مؤقتًا.",
-        "الانتر يسجل الخامس لكن يلغى بداعي التسلل"
+        "🚨 ⚽️ | نهاية المباراة [الدوري الإيطالي - الجولة السادسة عشر] : • [ ⚽️ ] انتر ميلان 5 - 1 ليتشي [ ⚽️ ] ⭐️ ⚽️ بيو إسبوزيتو 🅰️ لاوتارو مارتينيز. ⭐️ ⚽️ نيكولو باريلا 🅰️ ديماركو. ⭐️ ⚽️ نيكولو باريلا 🅰️ لاوتارو مارتينيز. ⭐️ ⚽️ ماركوس تورام 🅰️ بيو",
+        "🚨 📊 • إنتر ميلان هذا الموسم في جميع المسابقات : 🏟️ • 23 مباراة ✅ • 15 فوز 🤝 • 4 تعادل ❌ • 4 خسائر • سجل 60 هدف • استقبل 33 هدف",
+        "اهداف الترجي و بيترو اتليتيكو كامله عبر قناة الميديا وكذلك شباب بلوزداد"
       ],
       "title": "أهداف المباريات | YSM Sports",
       "post_count": 16,
       "note": null,
       "final_url": "https://t.me/s/YSMSPRZ72",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -166,7 +166,7 @@
       "post_count": 10,
       "note": null,
       "final_url": "https://t.me/s/Koortk_Goals",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -183,7 +183,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/FASTERGOALEGYY",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -200,7 +200,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/OffsideOffside1",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -217,7 +217,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/MEDIAYSMSPORTS1",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -226,15 +226,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "🏆 | كأس الرابطة الإنجليزية – ربع النهائي ⚽️ | ليفربول 4️⃣ ❌ 2️⃣ بورنموث #ليفربول_بورنموث #CarabaoCup #SportsDesigns #تصاميم_رياضية",
         "🏆 | دوري المؤتمر الأوروبي – الجولة السادسة ⚽️ | طرابزون 𝐕 ريد ستار 🏟 | ملعب راجكو ميتيتش 📅 | الخميس 17 ديسمبر 2026 ⏰ | 20:00 بتوقيت غرينتش 23:00 بتوقيت مكة المكرمة 🕋 #طرابزون_سبور #ConferenceLeague #SportsDesigns #تصاميم_رياضية",
-        "🏆 | الدوري السعودي – الجولة 16 ⚽️ | الهلال 𝐕 أبها 🏟 | ملعب المملكة أرينا 📅 | الخميس 17 ديسمبر 2026 ⏰ | 16:00 بتوقيت غرينتش 19:00 بتوقيت مكة المكرمة 🕋 #الهلال_أبها #دوري_روشن #SportsDesigns #تصاميم_رياضية"
+        "🏆 | الدوري السعودي – الجولة 16 ⚽️ | الهلال 𝐕 أبها 🏟 | ملعب المملكة أرينا 📅 | الخميس 17 ديسمبر 2026 ⏰ | 16:00 بتوقيت غرينتش 19:00 بتوقيت مكة المكرمة 🕋 #الهلال_أبها #دوري_روشن #SportsDesigns #تصاميم_رياضية",
+        "🏆 | كاس ملك اسبانيا - دور ال 32 🏐 | ريال مدريد 𝐕 ريال افيلا ▫️ | تـــشكيلة الـــمباراة #CopaDelRey | #كأس_ملك_إسبانيا #ادعمونا_للاستمرار 👌"
       ],
       "title": "Sports Designs",
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/d_s29",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -243,15 +243,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "• 📲 | #سـيـرخـيـو_رامـوس عـبـرَ الـ [ 📱 ] 👤 : — عندما كان كريستيانو يحبّني ... ✌️ ❤️ 😂",
-        "📸 - الملك جود بيلينغهام من تدريبات الفريق هذا اليوم 👑 🤍 . - #RMA 👑 | #Laliga 🤟 🤩 🤩 🤩 🤩 🤩 🤩",
-        "ريال مدريد بالعربي 💯 💢 pinned a photo"
+        "ريال مدريد بالعربي 💯 💢 pinned a photo",
+        "• 📲 | #إبـراهـيـمـا_كـونـاتـي عـبـرَ الـ [ IG ] : • لحظات كهذه تذكّرنا بمدى قِيمة الصحة الجيدة، ومدى حظنا في التمتع بها، أحيانًا دون أن ندرك ذلك . • أفكارنا مع كل هؤلاء الأطفال وكل من يواجه المرض حول العالم. نتمنى لهم الشفاء العاجل، وقبل كل",
+        "• 📲 | #إدواردو_كـامـافـيـنـغـا عـبـرَ الـ [ IG ] 🇫🇷 : ••★ @RealMadrIdArabic18 ★•• ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━"
       ],
       "title": "ريال مدريد بالعربي 💯💢",
-      "post_count": 19,
+      "post_count": 18,
       "note": null,
       "final_url": "https://t.me/s/RealMadrIdArabic18",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -265,10 +265,10 @@
         "📸 ⚽️ — السوبر جود من تدريبات الفريق لهذا اليوم استعدادا لمواجهة لاكورونيا. ⚽️"
       ],
       "title": "عالم ريال مدريد",
-      "post_count": 17,
+      "post_count": 18,
       "note": null,
       "final_url": "https://t.me/s/RealMadridWorldHD",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -285,7 +285,7 @@
       "post_count": 14,
       "note": null,
       "final_url": "https://t.me/s/GOOL53",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -298,7 +298,7 @@
       "post_count": 0,
       "note": "channel_exists_no_public_posts",
       "final_url": "https://t.me/Satellite2024",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -307,15 +307,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "🛑 صافرات استهجان في ملعب مارادونا من جمهور نابولي على اليغري مطالبين بإقالته 😁",
         "- ماهي أجمل ذكرى لك عشتها مع البيغ ميلان ❓ - ماهي اسوأ ذكرى لك عشتها مع البيغ ميلان ❓ #ذكرى_التأسيس ⚽️",
-        "Channel photo updated"
+        "Channel photo updated",
+        "الأحمر والأسود.. لونان لم يكونا يوماً مجرد ألوان لشعار، بل حكاية عشقٍ وهويةٍ وكبرياء. ❤️ 🖤 الأحمر يرمز إلى الشغف الذي يسكن القلوب، والأسود إلى الخوف الذي يزرعه هذا الكيان في قلوب خصومه. هنا ميلان، حيث لا تُقاس العظمة بمرور السنوات، ولا تتغي"
       ],
       "title": "🔴 ميلان بالعربية ⚫️",
       "post_count": 19,
       "note": null,
       "final_url": "https://t.me/s/Milan_Arabic",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -324,15 +324,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "🚨 ⚽️ | ميكيل ارتيتا [ارسنال] — GW16: • غياب ساكا. ❌ ساكا سيعود إلى التدرب قريبًا، لكن لم يتم تحديد موعد عودته إلى الفريق.\" ⚠️ • جاهزية زوبيميندي. ✅ • جاهزية باقي اللاعبين. ✅",
-        "🚨 ⚽️ | غاري أونيل [ايبسويتش تاون] — GW16: • استمرار غياب بالاسيوس & فورلونغ للإصابة. ❌ • لا توجد إصابات أخرى ✅ • جاهزية كل اللاعبين. ✅",
-        "🚨 ⚽️ | أوليفير غلاسنر [نوتنغهام فورست] — GW16: • إستمرار غياب دومينيغيز & مكاتي. ❌ • غياب موريلو للايقاف. 🟥 • من المتوقع تواجد سافونا في قائمة الفريق. ✅ • من المتوقع مشاركة ايغور جيسوس. ✅ • جاهزية باقي اللاعبين. ✅"
+        "🚨 ⚽️ | أوليفير غلاسنر [نوتنغهام فورست] — GW16: • إستمرار غياب دومينيغيز & مكاتي. ❌ • غياب موريلو للايقاف. 🟥 • من المتوقع تواجد سافونا في قائمة الفريق. ✅ • من المتوقع مشاركة ايغور جيسوس. ✅ • جاهزية باقي اللاعبين. ✅",
+        "🚨 ⚽️ | توماس فرانك [كريستال بالاس] — GW16: • استمرار غياب شادي رياض & اسماعيلا سار. ❌ • سيتم اختبار إمكانية مشاركة ميتشيل. ⚠️ • تعرض والتر بينيتيز إلى إصابة طفيفة و شكوك حول تواجده. ⚠️ • يقترب اسماعيلا سار من العودة إلى التدريبات و قد يتمكن",
+        "🚨 ⚽️ | روبيرتو دي زيربي [توتنهام] — GW16: • إستمرار غياب سافيو & مودريك & أودوبيرت & سيمونز. ❌ • غياب لوكا ويليامز بسبب الإرهاق. ❌ • غياب توسين بسبب الإصابة. ❌ • جاهزية تونالي & فان هيكي بعد التعافي من المرض. ✅ • جاهزية باقي اللاعبين. ✅"
       ],
       "title": "⚽اخبار الكرة العالمية⚽",
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/Akhbar_Alkora",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -346,10 +346,10 @@
         "⌯ 🎙 #رامـون_الـفـاريـز ⇆ ❰ صَـحـفـي ❱ : أعتقد أن من الخطأ التعامل مع قضية إندريك بمنطق وجود طرف جيد وآخر سيئ، فموقف كل طرف مفهوم وله مبرراته. في النهاية، هناك عقد ملزم يتعين احترامه ما لم يتوصل الطرفان إلى اتفاق لإنهائه. فكما يجد ريال مدريد"
       ],
       "title": "ريال مدريد بالعربية️️³⁶. ¹⁵🏆",
-      "post_count": 12,
+      "post_count": 13,
       "note": null,
       "final_url": "https://t.me/s/Madrid50k",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -366,7 +366,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/ReallMadridNews",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -379,7 +379,7 @@
       "post_count": 0,
       "note": "channel_exists_no_public_posts",
       "final_url": "https://t.me/alnaassrr",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -396,7 +396,7 @@
       "post_count": 19,
       "note": null,
       "final_url": "https://t.me/s/RealMadridNewsHD",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -413,7 +413,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/Arsenal_Arabic_Channel",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -422,15 +422,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "إبراهيم فايق: حصل استطلاع لرأي أليو ديانج، واللاعب حابب يكمّل تجربة الاحتراف، لكن لو الدنيا اتقفلت قدامه برّه وفكّر يرجع مصر، رجوعه هيبقى للنادي الأهلي.",
-        "ياسين منصور وخالد مرتجي وسيد عبد الحفيظ يزورون الكابتن محمود الخطيب في ألمانيا يوم الاثنين المقبل.",
-        "إبراهيم فايق: الأهلي متكلمش مع محمود ممدوح مهاجم مودرن، ولا مع عبد الرحمن شيكا لاعب غزل المحلة، ومفتحش القصة دي أصلًا. الأهلي بيفكّر في ضم مدافع، ولاعب وسط أفريقي، ووينج يمين أو شمال."
+        "كريم رمزي: وكيل إبراهيم عادل قال لنا إن الأهلي دخل في المفاوضات لضم اللاعب قبل انتقاله من الجزيرة الإماراتي لنورشيلاند بـ24 ساعة بس. الأهلي احترم جدًا رغبة إبراهيم عادل في الاحتراف بأوروبا، ومضغطش عليه في أي مرحلة من المراحل، ومن ساعتها الم",
+        "كريم رمزي: النهاردة جمهور الأهلي لو سألته يقولك: مبسوطين، فرحانين، حالتنا المعنوية جيدة، في ذكريات عظيمة استرجعناها النهاردة. كل ده لما شافوا وسام أبو علي موجود النهاردة في الأهلي، هذا البطل الفدائي الرائع اللي ساب ذكرى عظيمة جدًا عند الجما",
+        "كريم رمزي: هل ممكن وسام أبو علي يرجع الأهلي؟ ده سؤال بيتسأل طول الوقت من جماهير الأهلي لما شافوه كمان في النادي. بالتأكيد الأمر صعب. هو انتقل لفريقه كولومبوس كرو برقم كبير جدًا من الأهلي ومش هيشتريه من النادي الأمريكي. لو النادي الأمريكي سا"
       ],
       "title": "الاهلي المصري | Al Ahly News",
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/Ahly_News72",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -439,15 +439,15 @@
       "status": "ok",
       "http_status": 200,
       "items_sample": [
-        "‏أنقذني من سنوات من الاكتئاب. 🔵 •••★ @PSG_Arabic_3 ★••• ⚪ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━",
-        "‏ 🚨 لم يحسم باريس سان جيرمان حتى الآن اختيار ملعبه المستقبلي! 🏟️ ❌ ‏لا تزال ثلاث خيارات قيد الدراسة: ‏ ▫️ بارك دي برانس ‏ ▫️ بواسي ‏ ▫️ ماسي ‏كان من المقرر اتخاذ القرار في 20 ديسمبر، لكن قد يُؤجَّل إلى بداية عام 2027. ‏ويواصل النادي الباريس",
-        "منذ 2020 دوري فرنسي باريس (6مرات) كاس فرنسا باريس (4مرات) كاس سوبر فرنسي باريس (5مرات) دوري ابطال باريس (مرتين) كاس سوبر اوروبي باريس (مرتين) كاس قارات باريس (مرتين) كاس رابطه فرنسيه فاز بها باريس (مره واحده) 🔵 •••★ @PSG_Arabic_3 ★••• ⚪ ━ ━"
+        "🚨 🎖️ -عثمان ديمبيلي في طريقه لتمديد عقده مع باريس سان جيرمان حتى يونيو 2029، مع خيار التمديد حتى يونيو 2030. من المقرر توقيع العقد قبل نهاية الشهر الجاري. 🔵 •••★ @PSG_Arabic_3 ★••• ⚪ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━",
+        "‏مساء الخير، نودّ اليوم أن نتحدث إليكم عن مهدي، أحد عشّاق باريس سان جيرمان، الذي يحتفل بعيد ميلاده ولم يتلقّ للأسف سوى عدد قليل جدًا من الرسائل. ‏يحلم بمقابلة اللاعبين أو بمشاهدة مباراة في ملعب بارك دي برانس الذي يحبّه كثيرًا. ‏فماذا لو أبد",
+        "🚨 🏆 𝗟𝗨𝗜𝗦 𝗘𝗡𝗥𝗜𝗤𝗨𝗘'𝗦 𝗧𝗥𝗢𝗣𝗛𝗬 𝗥𝗘𝗖𝗢𝗥𝗗 𝗪𝗜𝗧𝗛 𝗣𝗦𝗚 🏆 Ligue 1 (2023) ✅ 🏆 Coupe de France (2023) ✅ 🏆 des Champions (2023) ✅ 🏆 Champions League (2023) ❌ 🏆 Ligue 1 (2024) ✅ 🏆 Coupe de (2024) ✅ 🏆 des Champions (2024) ✅ 🏆 Champions League (2024) ✅ 🏆 Club"
       ],
       "title": "باريس سان جيرمان بالعربية",
-      "post_count": 15,
+      "post_count": 16,
       "note": null,
       "final_url": "https://t.me/s/PSG_Arabic_3",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -464,7 +464,7 @@
       "post_count": 20,
       "note": null,
       "final_url": "https://t.me/s/mercato077",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -481,7 +481,7 @@
       "post_count": 18,
       "note": null,
       "final_url": "https://t.me/s/ZTT9I",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -494,7 +494,7 @@
       "post_count": 0,
       "note": "channel_exists_no_public_posts",
       "final_url": "https://t.me/ml3bcom1",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "telegram",
@@ -511,23 +511,18 @@
       "post_count": 14,
       "note": null,
       "final_url": "https://t.me/s/MTVLauncher",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "site",
       "handle": "liveonsat.com",
       "url": "https://liveonsat.com/quickindex.html",
-      "status": "ok",
-      "http_status": 200,
-      "items_sample": [
-        "MEMBERS 1.0",
-        "Renewals for 2026/27",
-        "- 1.Bundesliga"
-      ],
-      "title": "*** LJs LiveOnSat Football / Soccer Schedules on TV",
-      "note": null,
-      "final_url": "https://liveonsat.com/quickindex.html",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "status": "error",
+      "http_status": null,
+      "items_sample": [],
+      "title": null,
+      "note": "TimeoutError: The read operation timed out",
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "site",
@@ -542,7 +537,7 @@
       "title": "Live Feed",
       "note": "needs_javascript",
       "final_url": "https://live-feed.net/tv-guide",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "site",
@@ -553,7 +548,7 @@
       "items_sample": [],
       "title": null,
       "note": "http_403",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "site",
@@ -569,7 +564,7 @@
       "title": "حريف 7arif | لعبة كورة يومية وأسئلة كورة ببلاش",
       "note": null,
       "final_url": "https://www.7arif.com",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "site",
@@ -580,7 +575,7 @@
       "items_sample": [],
       "title": null,
       "note": "http_404",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -592,7 +587,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=mi2040mim&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -604,7 +599,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=mj_aldamkhi&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -616,7 +611,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=TOSPORTHD&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -628,7 +623,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=kuwaity__10&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -640,7 +635,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=euroAS2020&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -652,7 +647,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=Fotball_Today&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -664,7 +659,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=ASK_JEDDAH2018&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -676,7 +671,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=7ASRI_SPORTS&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -688,7 +683,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=MOCODE11&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -700,7 +695,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=eisa_news&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -712,7 +707,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=Saad_iQ7&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -724,7 +719,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=Siiros2&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -736,7 +731,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=SfrSport_&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -748,7 +743,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=Khzammm&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -760,7 +755,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=Goal_X2&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     },
     {
       "kind": "x",
@@ -772,7 +767,7 @@
       "note": "http_403; no_tweets_in_syndication",
       "syndication_http_status": 200,
       "syndication_url": "https://cdn.syndication.twimg.com/timeline/profile?screen_name=ml3b_football&suppress_response_codes=true&lang=ar&with_replies=false",
-      "probed_at": "2026-12-19T02:09:51.890456+02:00"
+      "probed_at": "2026-12-19T07:39:36.383532+02:00"
     }
   ]
 }
