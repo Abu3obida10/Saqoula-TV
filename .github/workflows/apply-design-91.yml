@@ -1,0 +1,36 @@
+name: Apply home and drawer design 0.91
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Apply redesign patch on main
+        run: |
+          git config user.name "saqoula-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git fetch origin ci/design-91
+          git show origin/ci/design-91:app/src/main/java/com/saqoula/tv/ui/HomeDesign.kt > app/src/main/java/com/saqoula/tv/ui/HomeDesign.kt
+          git show origin/ci/design-91:tools/apply_design_91.py > "$RUNNER_TEMP/apply_design_91.py"
+          python3 "$RUNNER_TEMP/apply_design_91.py"
+          git rm --quiet .github/workflows/apply-design-91.yml
+
+      - name: Commit and push to main
+        run: |
+          git add app/src/main/java/com/saqoula/tv/ui/HomeScreen.kt app/src/main/java/com/saqoula/tv/ui/HomeDesign.kt app/build.gradle.kts
+          git diff --cached --quiet && { echo "no changes"; exit 1; }
+          VER=$(grep -m1 'versionName' app/build.gradle.kts | sed -E 's/.*"(.*)".*/\1/')
+          git commit -m "${VER}: الرئيسية + الدرج — تصميم زجاجي احترافي ودرج ديناميكي بالريموت"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          git push origin --delete ci/design-91 || true
