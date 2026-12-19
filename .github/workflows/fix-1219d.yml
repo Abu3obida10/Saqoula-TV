@@ -1,0 +1,65 @@
+name: tmp fix 1219d body_ar fallback
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sync body_ar
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0, 'scripts')
+          from translate import is_arabic
+          DATA = pathlib.Path('docs/data')
+          tp = pathlib.Path('scripts/translate.py')
+          t = tp.read_text(encoding='utf-8')
+          old = '            if not item.get("body_ar"):\n                item["body_ar"] = item.get("summary_ar") or item.get("title_ar") or item.get("title") or ""\n'
+          new = ('            body_source = item.get("full_text") or item.get("body") or item.get("text") or item.get("caption")\n'
+                 '            if not item.get("body_ar") or (not body_source and is_arabic(item.get("summary_ar") or "") and not is_arabic(item.get("body_ar") or "")):\n'
+                 '                item["body_ar"] = item.get("summary_ar") or item.get("title_ar") or item.get("title") or ""\n')
+          if old in t:
+              tp.write_text(t.replace(old, new, 1), encoding='utf-8')
+              print('translate.py fallback updated')
+          else:
+              print('fallback snippet not found')
+          for fname in ('news_telegram.json', 'news.json'):
+              path = DATA / fname
+              doc = json.loads(path.read_text(encoding='utf-8'))
+              fixed = 0
+              for it in doc.get('items') or []:
+                  body_source = it.get('full_text') or it.get('body') or it.get('text') or it.get('caption')
+                  if not body_source and is_arabic(it.get('summary_ar') or '') and not is_arabic(it.get('body_ar') or ''):
+                      it['body_ar'] = it['summary_ar']
+                      fixed += 1
+              path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+              print(fname, 'body_ar synced', fixed)
+          PY
+      - name: Commit and push, remove temp workflow
+        run: |
+          git config user.name "saqoula-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data/news.json docs/data/news_telegram.json scripts/translate.py
+          git rm --quiet .github/workflows/fix-1219d.yml
+          git commit -m "data: body_ar follows Arabic summary_ar when item has no body (translate.py fallback updated)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git pull --rebase --autostash -X ours origin main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 15
+          done
+          echo "push failed after 5 attempts"
+          exit 1
