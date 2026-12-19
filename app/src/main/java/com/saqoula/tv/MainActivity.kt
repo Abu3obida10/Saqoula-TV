@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -249,6 +250,47 @@ private fun matchingFixture(fixtures: List<Fixture>, match: ClubMatch): Fixture?
         sameTime &&
             sameTeamName(fixture.home, fixture.homeAr, match.home, match.homeNameAr) &&
             sameTeamName(fixture.away, fixture.awayAr, match.away, match.awayNameAr)
+    }
+}
+
+private fun fixtureInstantMillis(kickoff: String?): Long? {
+    val raw = kickoff?.trim().orEmpty()
+    if (raw.isEmpty()) return null
+    return runCatching { OffsetDateTime.parse(raw).toInstant().toEpochMilli() }.getOrNull()
+}
+
+/**
+ * 0.91.x: دمج matches مع fixtures بفهرس وقت واحد (كل تاريخ بيتفك مرة واحدة)
+ * وبدل ما كل مباراة تلف على كل الـfixtures.
+ */
+private fun mergeDisplayMatches(matches: List<ClubMatch>, fixtures: List<Fixture>): List<ClubMatch> {
+    if (matches.isEmpty() || fixtures.isEmpty()) return matches
+    val byInstant = HashMap<Long, MutableList<Fixture>>()
+    fixtures.forEach { fixture ->
+        val instant = fixtureInstantMillis(fixture.kickoff) ?: return@forEach
+        byInstant.getOrPut(instant) { ArrayList(4) }.add(fixture)
+    }
+    return matches.map { match ->
+        val instant = fixtureInstantMillis(match.kickoff)
+        val candidates = if (instant != null) byInstant[instant].orEmpty() else fixtures
+        val twin = candidates.firstOrNull { fixture ->
+            sameTeamName(fixture.home, fixture.homeAr, match.home, match.homeNameAr) &&
+                sameTeamName(fixture.away, fixture.awayAr, match.away, match.awayNameAr)
+        } ?: return@map match
+        val fixtureFinished = twin.status.equals("finished", ignoreCase = true)
+        val fixtureLive = twin.status == "live" || twin.status == "halftime"
+        val status = when {
+            fixtureFinished -> "finished"
+            fixtureLive -> twin.status
+            match.status == "finished" -> "finished"
+            else -> match.status
+        }
+        val useScore = fixtureFinished || fixtureLive
+        match.copy(
+            status = status,
+            homeScore = if (useScore && twin.homeScore != null) twin.homeScore else match.homeScore,
+            awayScore = if (useScore && twin.awayScore != null) twin.awayScore else match.awayScore,
+        )
     }
 }
 
@@ -505,8 +547,12 @@ class MainActivity : ComponentActivity() {
         IslandOverlay.sync(this)
         setContent {
             val density = LocalDensity.current
-            val settings = SaqoulaSettings.state
-            val uiPrefs = AppPrefs.state
+            // بنقرا الحقول اللي بتأثر على الجذر بس — أي تغيير في الإعدادات
+            // ما يعيدش تركيب التطبيق كله (كان بيعيد رسم الشجرة كلها على جهاز 1GB).
+            val motionState = remember { derivedStateOf { SaqoulaSettings.state.motionEnabled } }
+            val fontScaleState = remember { derivedStateOf { AppPrefs.state.fontScale } }
+            val motionEnabled = motionState.value
+            val fontScale = fontScaleState.value
             val fontId = SaqoulaLook.fontId
             val fontFamily = SaqoulaFonts.rememberFamily(fontId)
             val systemReduced = remember { !ValueAnimator.areAnimatorsEnabled() }
@@ -517,11 +563,11 @@ class MainActivity : ComponentActivity() {
             SaqoulaTheme(fontFamily = fontFamily) {
                 CompositionLocalProvider(
                     LocalLayoutDirection provides LayoutDirection.Rtl,
-                    LocalReducedMotion provides (!settings.motionEnabled || systemReduced),
+                    LocalReducedMotion provides (!motionEnabled || systemReduced),
                     LocalDensity provides Density(
                         density = density.density,
                         // 0.65.0: ثلاث درجات لحجم الخط (صغير/عادي/كبير) من الإعدادات.
-                        fontScale = density.fontScale * uiPrefs.fontScale,
+                        fontScale = density.fontScale * fontScale,
                     ),
                 ) {
                     Box(
@@ -698,25 +744,13 @@ private fun SaqoulaApp() {
         if (!freshFixtures.isNullOrEmpty()) fixtures = freshFixtures
     }
 
-    // 0.90.9: الكارت ياخد الحالة والنتيجة من المصدر الأحدث — fixtures.json
-    // بيصحّح matches.json لو لسه فيه حالة قديمة (بين الشوطين/نتيجة قديمة).
-    val displayMatches = remember(matches, fixtures) {
-        matches.map { match ->
-            val twin = matchingFixture(fixtures, match) ?: return@map match
-            val fixtureFinished = twin.status.equals("finished", ignoreCase = true)
-            val fixtureLive = twin.status == "live" || twin.status == "halftime"
-            val status = when {
-                fixtureFinished -> "finished"
-                fixtureLive -> twin.status
-                match.status == "finished" -> "finished"
-                else -> match.status
-            }
-            val useScore = fixtureFinished || fixtureLive
-            match.copy(
-                status = status,
-                homeScore = if (useScore && twin.homeScore != null) twin.homeScore else match.homeScore,
-                awayScore = if (useScore && twin.awayScore != null) twin.awayScore else match.awayScore,
-            )
+    // 0.91.x: الدمج بقى على Dispatchers.Default بفهرس للتاريخ — قبل كده كان
+    // بيلف على كل الـfixtures ويفك تاريخ كل واحدة على الخيط الرئيسي كل دقيقة
+    // (ومع كل تحديث بيانات) → تجميد متكرر حتى وإنت واقف في الإعدادات.
+    var displayMatches by remember { mutableStateOf(matches) }
+    LaunchedEffect(matches, fixtures) {
+        displayMatches = withContext(Dispatchers.Default) {
+            mergeDisplayMatches(matches, fixtures)
         }
     }
 
@@ -910,6 +944,9 @@ private fun SaqoulaApp() {
         delay(90L)
         runCatching { rootFocus.requestFocus() }
         delay(40L)
+        // شاشة الإعدادات بتطلب الفوكس لبندها الأول بنفسها — ما ننافسهاش
+        // عشان الفوكس ما يقفز لصف تاني أثناء فتح الإعدادات.
+        if (navEntry.screen is Screen.Settings) return@LaunchedEffect
         val movedNext = runCatching { focusManager.moveFocus(FocusDirection.Next) }.getOrDefault(false)
         if (!movedNext) {
             val movedDown = runCatching { focusManager.moveFocus(FocusDirection.Down) }.getOrDefault(false)
