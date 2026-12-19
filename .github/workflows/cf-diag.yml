@@ -1,0 +1,25 @@
+name: CF diag
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cf-diag
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/tmp_cf_diag.py
+      - run: |
+          git config user.name "saqoula-data"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/reports/cf-diag.json
+          git commit -m "diag: قنوات المباراة والترددات"
+          git push origin HEAD:cf-diag
