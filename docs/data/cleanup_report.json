@@ -1,22 +1,22 @@
 {
- "updated_at": "2026-12-19T16:08:06+02:00",
+ "updated_at": "2026-12-19T18:19:24+02:00",
  "rule": "التنظيف بيشيل اللي ميت بس: صف مكرر، حقل تزييني فاضي في كل الصفوف (SAFE_STRIP)، ورابط بيرجع 404/410. حقول التطبيق الأساسية ما بتتشالش. مفيش حقل بيتملى بقيمة مخترعة.",
  "files": {
   "fixtures.json#matches": {
-   "rows_before": 79,
-   "rows_after": 77
+   "rows_before": 75,
+   "rows_after": 75
   },
   "fixtures.json#results": {
-   "rows_before": 61,
-   "rows_after": 61
+   "rows_before": 65,
+   "rows_after": 65
   },
   "fixtures_upcoming.json#matches": {
-   "rows_before": 54,
-   "rows_after": 53
+   "rows_before": 49,
+   "rows_after": 49
   },
   "results_recent.json#matches": {
-   "rows_before": 63,
-   "rows_after": 63
+   "rows_before": 65,
+   "rows_after": 65
   },
   "matches.json": {
    "rows_before": 3,
@@ -27,43 +27,111 @@
    "rows_after": 59
   }
  },
- "duplicates": [
+ "duplicates": [],
+ "duplicates_merged": 0,
+ "fields_merged": 0,
+ "fields_removed": [
   {
-   "file": "fixtures.json#matches",
-   "key": "ليفربول|توتنهام|2026-12-19",
-   "rows": 2,
-   "kept_game_id": 4741945
-  },
-  {
-   "file": "fixtures.json#matches",
-   "key": "توتنهام|بورنموث|2026-12-26",
-   "rows": 2,
-   "kept_game_id": 4741932
+   "file": "fixtures.json#results",
+   "fields": [
+    "platform",
+    "platform_ar"
+   ]
   },
   {
    "file": "fixtures_upcoming.json#matches",
-   "key": "توتنهام|بورنموث|2026-12-26",
-   "rows": 2,
-   "kept_game_id": 4741932
+   "fields": [
+    "platform",
+    "platform_ar"
+   ]
+  },
+  {
+   "file": "results_recent.json#matches",
+   "fields": [
+    "platform",
+    "platform_ar"
+   ]
   }
  ],
- "duplicates_merged": 3,
- "fields_merged": 15,
- "fields_removed": [],
- "fields_removed_count": 0,
+ "fields_removed_count": 6,
  "links_checked": 300,
  "links_dead": [],
  "links_removed": 0,
  "assets_missing": [],
  "assets_removed": 0,
  "errors": [],
- "bad_names_cleaned": [],
+ "bad_names_cleaned": [
+  {
+   "scope": "results",
+   "game_id": 4828845,
+   "field": "commentator",
+   "old": "تعليق انجليزي",
+   "new": null,
+   "why": "اسم مشبه للجملة/رقم/رمز"
+  },
+  {
+   "scope": "results",
+   "game_id": 4828845,
+   "field": "commentator_ar",
+   "old": "تعليق انجليزي",
+   "new": null,
+   "why": "اسم مشبه للجملة/رقم/رمز"
+  },
+  {
+   "scope": "results",
+   "game_id": 4828845,
+   "field": "channels[].commentator",
+   "old": "تعليق انجليزي",
+   "new": null,
+   "why": "اسم معلق مشوه"
+  },
+  {
+   "scope": "results",
+   "game_id": 4906049,
+   "field": "referee_ar",
+   "old": "سيد الألماني",
+   "new": null,
+   "why": "اسم مشبه للجملة/رقم/رمز"
+  },
+  {
+   "scope": "results",
+   "game_id": 4906033,
+   "field": "referee",
+   "old": "Isidro Díaz de Mera Escuderos",
+   "new": null,
+   "why": "اسم مشبه للجملة/رقم/رمز"
+  },
+  {
+   "scope": "results",
+   "game_id": 4906033,
+   "field": "referee_ar",
+   "old": "إيسيدرو دياز دي ميرا إسكوديروس",
+   "new": null,
+   "why": "اسم مشبه للجملة/رقم/رمز"
+  },
+  {
+   "scope": "results",
+   "game_id": 4906033,
+   "field": "channel",
+   "old": "إم بي سي شاهد رياضة · تطبيق",
+   "new": null,
+   "why": "اسم قناة مشوه"
+  },
+  {
+   "scope": "results",
+   "game_id": 4906033,
+   "field": "channel_ar",
+   "old": "إم بي سي شاهد رياضة · تطبيق",
+   "new": null,
+   "why": "اسم قناة مشوه"
+  }
+ ],
  "totals": {
-  "rows_before": 319,
+  "rows_before": 316,
   "rows_after": 316,
-  "duplicates_merged": 3,
-  "fields_merged": 15,
-  "fields_removed": 0,
+  "duplicates_merged": 0,
+  "fields_merged": 0,
+  "fields_removed": 6,
   "links_checked": 300,
   "links_removed": 0,
   "assets_removed": 0
