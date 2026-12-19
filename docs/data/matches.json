@@ -1,195 +1,192 @@
 [
-  {
-    "club_id": "ahly",
-    "club_name": "الأهلي",
-    "home": "Al Ahly SC",
-    "away": "Raja Casablanca",
-    "kickoff": "2026-12-20T18:00:00+02:00",
-    "status": "scheduled",
-    "minute": null,
-    "home_score": null,
-    "away_score": null,
-    "channels": [],
-    "scorers_home": [],
-    "scorers_away": [],
-    "source": "365scores.com",
-    "fetched_at": "2026-12-19T12:18:17.242821+02:00",
-    "home_name_ar": "الأهلي",
-    "away_name_ar": "الرجاء البيضاوي",
-    "venue": "Cairo International Stadium",
-    "venue_ar": "استاد القاهرة الدولي",
-    "referee": null,
-    "referee_ar": null,
-    "lineups_available": null,
-    "goals": [],
-    "channel": "بي إن سبورت 2",
-    "channel_ar": "بي إن سبورت 2",
-    "satellites": [
-      {
-        "sat": "Eutelsat 7 West A 7.0W",
-        "tp": "12245.2 V",
-        "satellite": "Eutelsat 7 West A",
-        "frequency": 12245.2,
-        "source": "channels.json:channel_sat_map"
-      },
-      {
-        "sat": "Astra 1P 19.2E",
-        "tp": "11856.7 V",
-        "satellite": "Astra 1P",
-        "frequency": 11856.7,
-        "source": "channels.json:channel_sat_map"
-      },
-      {
-        "sat": "Es'hail 2 26.0E",
-        "tp": "10810 H 27500",
-        "satellite": "Es'hail 2",
-        "frequency": 10810.0,
-        "source": "channels.json:channel_sat_map+channels_frequencies"
-      },
-      {
-        "sat": "Eutelsat 7 West A 7.3W",
-        "tp": "12245.2 V 27500",
-        "satellite": "Eutelsat 7 West A",
-        "frequency": 12245.2,
-        "source": "channels.json:channels_frequencies"
-      },
-      {
-        "sat": "Eutelsat 8 West B 8.0W",
-        "tp": "11012.8 H",
-        "satellite": "Eutelsat 8 West B",
-        "frequency": 11012.8,
-        "source": "channels.json:channel_sat_map"
-      },
-      {
-        "sat": "Eutelsat 8 West B 8.0W",
-        "tp": "11013 H 27500",
-        "satellite": "Eutelsat 8 West B",
-        "frequency": 11013.0,
-        "source": "channels.json:channels_frequencies"
-      }
-    ]
-  },
-  {
-    "club_id": "madrid",
-    "club_name": "ريال مدريد",
-    "home": "Deportivo A Coruña",
-    "away": "Real Madrid",
-    "kickoff": "2026-12-20T22:00:00+02:00",
-    "status": "scheduled",
-    "minute": null,
-    "home_score": null,
-    "away_score": null,
-    "channels": [],
-    "scorers_home": [],
-    "scorers_away": [],
-    "source": "365scores.com",
-    "fetched_at": "2026-12-19T12:18:17.242821+02:00",
-    "home_name_ar": "ديبورتيفو لاكورونيا",
-    "away_name_ar": "ريال مدريد",
-    "venue": "Estadio Abanca-Riazor",
-    "venue_ar": "ملعب ريازور",
-    "referee": null,
-    "referee_ar": null,
-    "lineups_available": true,
-    "goals": [],
-    "commentator": "حسن العيدروس",
-    "commentator_ar": "حسن العيدروس",
-    "channel": "بى ان سبورت 3 HD",
-    "channel_ar": "بي إن سبورت 3 HD",
-    "satellites": [
-      {
-        "sat": "Eutelsat 8 West B 8.0W",
-        "tp": "11012.8 H",
-        "satellite": "Eutelsat 8 West B",
-        "frequency": 11012.8,
-        "source": "channels.json:channel_sat_map"
-      },
-      {
-        "sat": "Es'hail 2 26.0E",
-        "tp": "10810 H 27500",
-        "satellite": "Es'hail 2",
-        "frequency": 10810.0,
-        "source": "channels.json:channel_sat_map+channels_frequencies"
-      },
-      {
-        "sat": "Eutelsat 8 West B 8.0W",
-        "tp": "11013 H 27500",
-        "satellite": "Eutelsat 8 West B",
-        "frequency": 11013.0,
-        "source": "channels.json:channels_frequencies"
-      }
-    ]
-  },
-  {
-    "club_id": "united",
-    "club_name": "مانشستر يونايتد",
-    "home": "Arsenal",
-    "away": "Manchester United",
-    "kickoff": "2026-12-20T18:30:00+02:00",
-    "status": "scheduled",
-    "minute": null,
-    "home_score": null,
-    "away_score": null,
-    "channels": [],
-    "scorers_home": [],
-    "scorers_away": [],
-    "source": "365scores.com",
-    "fetched_at": "2026-12-19T12:18:17.242821+02:00",
-    "home_name_ar": "أرسنال",
-    "away_name_ar": "مانشستر يونايتد",
-    "venue": "Emirates Stadium",
-    "venue_ar": "ملعب الإمارات",
-    "referee": "Jarred Gillett",
-    "referee_ar": null,
-    "lineups_available": true,
-    "goals": [],
-    "commentator": "علي سعيد الكعبي",
-    "commentator_ar": "علي سعيد الكعبي",
-    "channel": "بي إن سبورت 1",
-    "channel_ar": "بي إن سبورت 1",
-    "satellites": [
-      {
-        "sat": "Eutelsat 7 West A 7.0W",
-        "tp": "12245.2 V",
-        "satellite": "Eutelsat 7 West A",
-        "frequency": 12245.2,
-        "source": "channels.json:channel_sat_map"
-      },
-      {
-        "sat": "Astra 1N 19.2E",
-        "tp": "12168.7 V",
-        "satellite": "Astra 1N",
-        "frequency": 12168.7,
-        "source": "channels.json:channel_sat_map"
-      },
-      {
-        "sat": "Es'hail 2 26.0E",
-        "tp": "10810 H 27500",
-        "satellite": "Es'hail 2",
-        "frequency": 10810.0,
-        "source": "channels.json:channel_sat_map+channels_frequencies"
-      },
-      {
-        "sat": "Eutelsat 7 West A 7.3W",
-        "tp": "12245.2 V 27500",
-        "satellite": "Eutelsat 7 West A",
-        "frequency": 12245.2,
-        "source": "channels.json:channels_frequencies"
-      },
-      {
-        "sat": "Eutelsat 8 West B 8.0W",
-        "tp": "11012.8 H",
-        "satellite": "Eutelsat 8 West B",
-        "frequency": 11012.8,
-        "source": "channels.json:channel_sat_map"
-      },
-      {
-        "sat": "Eutelsat 8 West B 8.0W",
-        "tp": "11013 H 27500",
-        "satellite": "Eutelsat 8 West B",
-        "frequency": 11013.0,
-        "source": "channels.json:channels_frequencies"
-      }
-    ]
-  }
+ {
+  "club_id": "ahly",
+  "club_name": "الأهلي",
+  "home": "Al Ahly SC",
+  "away": "Raja Casablanca",
+  "kickoff": "2026-12-20T18:00:00+02:00",
+  "status": "scheduled",
+  "minute": null,
+  "home_score": null,
+  "away_score": null,
+  "channels": [],
+  "scorers_home": [],
+  "scorers_away": [],
+  "source": "365scores.com",
+  "fetched_at": "2026-12-19T12:18:17.242821+02:00",
+  "home_name_ar": "الأهلي",
+  "away_name_ar": "الرجاء البيضاوي",
+  "venue": "Cairo International Stadium",
+  "venue_ar": "استاد القاهرة الدولي",
+  "referee": null,
+  "lineups_available": null,
+  "goals": [],
+  "channel": "بي إن سبورت 2",
+  "channel_ar": "بي إن سبورت 2",
+  "satellites": [
+   {
+    "sat": "Eutelsat 7 West A 7.0W",
+    "tp": "12245.2 V",
+    "satellite": "Eutelsat 7 West A",
+    "frequency": 12245.2,
+    "source": "channels.json:channel_sat_map"
+   },
+   {
+    "sat": "Astra 1P 19.2E",
+    "tp": "11856.7 V",
+    "satellite": "Astra 1P",
+    "frequency": 11856.7,
+    "source": "channels.json:channel_sat_map"
+   },
+   {
+    "sat": "Es'hail 2 26.0E",
+    "tp": "10810 H 27500",
+    "satellite": "Es'hail 2",
+    "frequency": 10810.0,
+    "source": "channels.json:channel_sat_map+channels_frequencies"
+   },
+   {
+    "sat": "Eutelsat 7 West A 7.3W",
+    "tp": "12245.2 V 27500",
+    "satellite": "Eutelsat 7 West A",
+    "frequency": 12245.2,
+    "source": "channels.json:channels_frequencies"
+   },
+   {
+    "sat": "Eutelsat 8 West B 8.0W",
+    "tp": "11012.8 H",
+    "satellite": "Eutelsat 8 West B",
+    "frequency": 11012.8,
+    "source": "channels.json:channel_sat_map"
+   },
+   {
+    "sat": "Eutelsat 8 West B 8.0W",
+    "tp": "11013 H 27500",
+    "satellite": "Eutelsat 8 West B",
+    "frequency": 11013.0,
+    "source": "channels.json:channels_frequencies"
+   }
+  ]
+ },
+ {
+  "club_id": "madrid",
+  "club_name": "ريال مدريد",
+  "home": "Deportivo A Coruña",
+  "away": "Real Madrid",
+  "kickoff": "2026-12-20T22:00:00+02:00",
+  "status": "scheduled",
+  "minute": null,
+  "home_score": null,
+  "away_score": null,
+  "channels": [],
+  "scorers_home": [],
+  "scorers_away": [],
+  "source": "365scores.com",
+  "fetched_at": "2026-12-19T12:18:17.242821+02:00",
+  "home_name_ar": "ديبورتيفو لاكورونيا",
+  "away_name_ar": "ريال مدريد",
+  "venue": "Estadio Abanca-Riazor",
+  "venue_ar": "ملعب ريازور",
+  "referee": null,
+  "lineups_available": true,
+  "goals": [],
+  "commentator": "حسن العيدروس",
+  "commentator_ar": "حسن العيدروس",
+  "channel": "بى ان سبورت 3 HD",
+  "channel_ar": "بي إن سبورت 3 HD",
+  "satellites": [
+   {
+    "sat": "Eutelsat 8 West B 8.0W",
+    "tp": "11012.8 H",
+    "satellite": "Eutelsat 8 West B",
+    "frequency": 11012.8,
+    "source": "channels.json:channel_sat_map"
+   },
+   {
+    "sat": "Es'hail 2 26.0E",
+    "tp": "10810 H 27500",
+    "satellite": "Es'hail 2",
+    "frequency": 10810.0,
+    "source": "channels.json:channel_sat_map+channels_frequencies"
+   },
+   {
+    "sat": "Eutelsat 8 West B 8.0W",
+    "tp": "11013 H 27500",
+    "satellite": "Eutelsat 8 West B",
+    "frequency": 11013.0,
+    "source": "channels.json:channels_frequencies"
+   }
+  ]
+ },
+ {
+  "club_id": "united",
+  "club_name": "مانشستر يونايتد",
+  "home": "Arsenal",
+  "away": "Manchester United",
+  "kickoff": "2026-12-20T18:30:00+02:00",
+  "status": "scheduled",
+  "minute": null,
+  "home_score": null,
+  "away_score": null,
+  "channels": [],
+  "scorers_home": [],
+  "scorers_away": [],
+  "source": "365scores.com",
+  "fetched_at": "2026-12-19T12:18:17.242821+02:00",
+  "home_name_ar": "أرسنال",
+  "away_name_ar": "مانشستر يونايتد",
+  "venue": "Emirates Stadium",
+  "venue_ar": "ملعب الإمارات",
+  "referee": "Jarred Gillett",
+  "lineups_available": true,
+  "goals": [],
+  "commentator": "علي سعيد الكعبي",
+  "commentator_ar": "علي سعيد الكعبي",
+  "channel": "بي إن سبورت 1",
+  "channel_ar": "بي إن سبورت 1",
+  "satellites": [
+   {
+    "sat": "Eutelsat 7 West A 7.0W",
+    "tp": "12245.2 V",
+    "satellite": "Eutelsat 7 West A",
+    "frequency": 12245.2,
+    "source": "channels.json:channel_sat_map"
+   },
+   {
+    "sat": "Astra 1N 19.2E",
+    "tp": "12168.7 V",
+    "satellite": "Astra 1N",
+    "frequency": 12168.7,
+    "source": "channels.json:channel_sat_map"
+   },
+   {
+    "sat": "Es'hail 2 26.0E",
+    "tp": "10810 H 27500",
+    "satellite": "Es'hail 2",
+    "frequency": 10810.0,
+    "source": "channels.json:channel_sat_map+channels_frequencies"
+   },
+   {
+    "sat": "Eutelsat 7 West A 7.3W",
+    "tp": "12245.2 V 27500",
+    "satellite": "Eutelsat 7 West A",
+    "frequency": 12245.2,
+    "source": "channels.json:channels_frequencies"
+   },
+   {
+    "sat": "Eutelsat 8 West B 8.0W",
+    "tp": "11012.8 H",
+    "satellite": "Eutelsat 8 West B",
+    "frequency": 11012.8,
+    "source": "channels.json:channel_sat_map"
+   },
+   {
+    "sat": "Eutelsat 8 West B 8.0W",
+    "tp": "11013 H 27500",
+    "satellite": "Eutelsat 8 West B",
+    "frequency": 11013.0,
+    "source": "channels.json:channels_frequencies"
+   }
+  ]
+ }
 ]
